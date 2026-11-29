@@ -11481,7 +11481,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.77.3';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -13347,7 +13347,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
           c.addEventListener('click', () => Shell.go(Stage, i));
           wrap.appendChild(c);
         });
-        const ch = h('button', 'card unit chap tk-chc', `<span class="u-num rv-ic">${BOLT}</span><span class="tx"><b>Challenge Your Typing Speed</b><span class="u-desc">Type as many words as you can in 60 seconds.</span><span class="meta">${best ? `<span class="tk-best">Best: ${best} 타</span>` : '<span class="tk-best">No record yet</span>'}</span></span>`);
+        const ch = h('button', 'card unit chap tk-chc', `<span class="u-num rv-ic">${BOLT}</span><span class="tx"><b>Challenge Your Typing Speed</b><span class="u-desc">Type as many words as you can in 60 seconds.</span><span class="meta">${best ? `<span class="tk-best">Best: ${best} 타</span>` : '<span class="tk-best">No record yet</span>'}<span class="sc-tag" aria-label="Earn 20 coins each time">${SecCoin.COIN}<b>+20</b></span></span></span>`);
         ch.type = 'button'; ch.style.setProperty('--i', STAGES.length);
         ch.addEventListener('click', () => Shell.go(Challenge));
         wrap.appendChild(ch);
@@ -13476,7 +13476,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
           <div class="tk-kbw"><div class="tk-kbh"><span class="tkc-cnt">0 words</span><button class="tk-hint" type="button"></button></div></div>
           <div class="tkc-stage"><div class="tkc-q"></div><p class="tk-got" lang="ko"></p><p class="tkc-next" lang="ko"></p></div>
           <div class="tk-type"></div>
-          <div class="tkc-intro"><div class="tkc-ic" aria-hidden="true">${BOLT}</div><h3 class="pr-h">Challenge Your Typing Speed</h3><p class="pr-say">Type as many words as you can in ${SEC} seconds. Your speed is counted like Hancom Taja: keys per minute (타).</p>${S.best ? `<p class="tk-best big">Best: ${S.best} 타</p>` : ''}<button class="cta tkc-go" type="button">Start</button></div>
+          <div class="tkc-intro"><div class="tkc-ic" aria-hidden="true">${BOLT}</div><h3 class="pr-h">Challenge Your Typing Speed</h3><p class="pr-say">Type as many words as you can in ${SEC} seconds. Your speed is counted like Hancom Taja: keys per minute (타).</p><p class="pr-coin">${SecCoin.COIN}+20 coins every time you finish</p>${S.best ? `<p class="tk-best big">Best: ${S.best} 타</p>` : ''}<button class="cta tkc-go" type="button">Start</button></div>
           <div class="tkc-end" hidden></div>
         </section>`;
         root = v.firstElementChild;
@@ -13540,7 +13540,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         S.phase = 'end'; root.dataset.phase = 'end'; cancelAnimationFrame(S.raf); io.blur(); kb.mark(null);
         const keys = S.keys + (S.partial || 0), spd = Math.round(keys / (SEC / 60)), acc = keys + S.wrong ? Math.round(keys / (keys + S.wrong) * 100) : 100;
         const rec = !hidden && spd > S.best; if (rec) store.set('lrh-type-best', String(spd));
-        const coins = hidden ? 0 : Math.min(10, Math.floor(spd / 100));
+        const coins = hidden || !S.done ? 0 : 20;      // 134단계: 타수와 관계없이 한 판(60초)을 끝내면 +20 (한 낱말도 안 쳤거나 도중에 나가면 없음)
         if (coins) { try { HUB.bonus('type:ch:' + Date.now().toString(36), 'Hangul · Typing Speed', coins); } catch (e) { /* 무시 */ } }
         const lv = spd >= 500 ? 'Typing master!' : spd >= 350 ? 'Very fast!' : spd >= 200 ? 'Nice speed!' : spd >= 100 ? 'Good start!' : 'Keep practicing!';
         const e = root.querySelector('.tkc-end'); e.hidden = false;
