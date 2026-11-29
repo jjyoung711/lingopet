@@ -11481,7 +11481,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.77.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -13253,10 +13253,10 @@ function bootHangul(HROOT, HOSTEL, HUB) {
 
     /* ── 단계 ── */
     const STAGES = [
-      { id: 'vowels', title: 'Simple Vowels', ko: '단모음', desc: 'ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ, then 아야 · 우유 · 오이', items: ['ㅏ', 'ㅑ', 'ㅓ', 'ㅕ', 'ㅗ', 'ㅛ', 'ㅜ', 'ㅠ', 'ㅡ', 'ㅣ', '아야', '어여', '오요', '우유', '오이', '아이', '이유', '여우'], tip: 'Vowels are on the right side. A syllable starts with ㅇ when there is no consonant sound.' },
-      { id: 'consonants', title: 'Basic Consonants', ko: '단자음', desc: 'ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅈ ㅎ, then 나무 · 바다', items: ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅈ', 'ㅎ', '나무', '바다', '모자', '아기', '가수', '하마', '지도', '나비', '머리', '우리'], tip: 'Consonants are on the left side.' },
+      { id: 'vowels', title: 'Simple Vowels', ko: '단모음', desc: 'ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ', items: ['ㅏ', 'ㅑ', 'ㅓ', 'ㅕ', 'ㅗ', 'ㅛ', 'ㅜ', 'ㅠ', 'ㅡ', 'ㅣ', '아야', '어여', '오요', '우유', '오이', '아이', '이유', '여우'], tip: 'Vowels are on the right side. A syllable starts with ㅇ when there is no consonant sound.' },
+      { id: 'consonants', title: 'Basic Consonants', ko: '단자음', desc: 'ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅈ ㅎ', items: ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅈ', 'ㅎ', '나무', '바다', '모자', '아기', '가수', '하마', '지도', '나비', '머리', '우리'], tip: 'Consonants are on the left side.' },
       { id: 'tense', title: 'Tense Consonants', ko: '경음', desc: 'ㄲ ㄸ ㅃ ㅆ ㅉ with Shift', items: ['ㄲ', 'ㄸ', 'ㅃ', 'ㅆ', 'ㅉ', '아빠', '오빠', '꼬리', '뿌리', '아저씨', '가짜', '이따가', '싸요'], tip: 'Hold Shift (⇧), then tap ㄱ ㄷ ㅂ ㅅ ㅈ.' },
-      { id: 'aspirated', title: 'Aspirated Consonants', ko: '격음', desc: 'ㅋ ㅌ ㅍ ㅊ, then 기차 · 포도', items: ['ㅋ', 'ㅌ', 'ㅍ', 'ㅊ', '코', '기차', '치마', '포도', '토마토', '피아노', '커피', '우표', '스키', '고추'], tip: 'These four are on the bottom row.' },
+      { id: 'aspirated', title: 'Aspirated Consonants', ko: '격음', desc: 'ㅋ ㅌ ㅍ ㅊ', items: ['ㅋ', 'ㅌ', 'ㅍ', 'ㅊ', '코', '기차', '치마', '포도', '토마토', '피아노', '커피', '우표', '스키', '고추'], tip: 'These four are on the bottom row.' },
       { id: 'compound', title: 'Compound Vowels', ko: '이중모음', desc: 'ㅐ ㅔ ㅒ ㅖ ㅘ ㅝ ㅚ ㅟ ㅢ…', items: ['ㅐ', 'ㅔ', 'ㅒ', 'ㅖ', 'ㅘ', 'ㅝ', 'ㅚ', 'ㅟ', 'ㅢ', '개', '얘기', '시계', '사과', '돼지', '회사', '뭐', '웨이터', '귀', '의자'], tip: 'ㅘ = ㅗ + ㅏ, ㅝ = ㅜ + ㅓ. Tap the two vowels one after the other.' },
       { id: 'finals', title: 'Final Consonants', ko: '받침', desc: 'Batchim: 산 · 밥 · 한국 · 선생님', items: ['산', '밥', '물', '집', '책', '강', '곰', '꽃', '한국', '친구', '학생', '선생님', '닭', '앉다', '있어요', '없어요'], tip: 'Type the bottom consonant right after the vowel.' },
     ];
