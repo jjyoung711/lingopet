@@ -1,0 +1,4 @@
+# LingoPet: 이미 완성된 정적 파일이라 빌드 없이 그대로 배포
+[build]
+  publish = "."
+  command = ""
