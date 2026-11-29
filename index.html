@@ -3047,6 +3047,18 @@ button.pr-g:active{transform:translateY(1px)}
 .ja-ink{fill:none;stroke:#2F6FD8;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 .ja-wmsg{margin:0;min-height:20px;font:800 15px/1.35 var(--font-ui);color:#55606B;text-align:center}.ja-wmsg.ok{color:#118A69}.ja-wmsg.no{color:#C9383D}
 .ja-wbtns{display:flex;gap:10px}
+/* 141단계: Picture Match 소리 단추에 뜻(영어)도 */
+.ja-play .ja-pt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left}
+.ja-pm .ja-play .ja-pt .t{font:900 20px/1.2 var(--font-ko)}
+.ja-pm .ja-play .ja-pt .e{font:700 14.5px/1.25 var(--font-ui);opacity:.9}
+/* 142단계: 표현 카드 = 그림 + 음절(가나) 칸 + 읽는 법 + 뜻 + 상황 */
+.ja-card.jt-card{cursor:default}.ja-card.jt-card:active{transform:none}
+.jt-card .jt-pic{display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;max-width:100%}
+.jt-card .jt-pic:active{transform:scale(.985)}
+.jt-card .be-tiles{margin:6px 0 2px}
+.jt-card button.ja-spk{border:0;cursor:pointer}
+.ja-card.jt-card{min-width:0;width:100%;box-sizing:border-box;overflow:hidden}
+.jt-card .be-tiles{--ts:26px;min-width:0;max-width:100%}
 </style>
 </head>
 <body>
@@ -11058,49 +11070,92 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         v.appendChild(wrap); GameArt.watch(wrap.querySelector('.ggrid'));
       },
     };
-    const JaBELearn = (() => {
+    /* 141단계: Learn Expressions · Picture Match를 한국어·일본어가 같은 화면으로 씀 (c = 언어별 설정) */
+    const KO_RO = ['Annyeonghaseyo.', 'Mannaseo bangawoyo.', 'Jal jinaesseoyo?', 'Gamsahamnida.', 'Anieyo.', 'Joesonghamnida.', 'Sillyehamnida.', 'Annyeonghi gaseyo.', 'Annyeonghi gyeseyo.', 'Yeoboseyo.', 'Yeogiyo!'];
+    const JA_C = {
+      lang: 'ja', ch: '表現', key: 'jbe', back: () => Shell.go(JaBEMenu), match: () => JaMatch,
+      list: () => JB().map((x) => ({ t: x.ja, kana: x.kana || x.ja.replace(/[。！？!?]/g, ''), rd: x.kana && x.kana !== x.ja.replace(/[。！？!?]/g, '') ? x.ja : '', ro: x.ro, en: x.en, sit: x.sit, img: x.img, wh: x.wh })),
+      tiles: (x) => JT.html(x), fit: (box, x) => JT.fit(box, JT.units(x.kana).length),
+      tap: (x, k, s, idx, n) => say(JT.snd(x, s, idx, n), 'jsyl:' + k + ':' + idx + ':' + Date.now().toString(36)),
+      say: (t, key) => say(t, key),
+      endWon: (heard, n) => heard.size >= n - 1 && once('be:learn', 'Japanese · Basic Expressions'),
+      att: { app: 'ja', game: 'ja-match', cid: 'ja-match:', why: 'Japanese Basic Expressions Picture Match' }, matched: () => kv.set('c:be:match', '1'),
+    };
+    /* 한국어: 제대로 들은(끝까지 들은) 표현마다 +1, 한 바퀴에 표현마다 한 번, 하루에 표현마다 3번까지 (예전 단어 넘기기와 같은 규칙·같은 기록) */
+    const koDay = () => { const d = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+    const koPay = (k, pass) => {
+      if (pass.has(k)) return; pass.add(k);
+      let o; try { o = JSON.parse(Pet.kv.get('sw:pc:basic') || '{}'); } catch (e) { o = {}; }
+      if (o.d !== koDay()) o = { d: koDay(), c: {} };
+      const n = o.c[k] || 0; if (n >= 3) return;
+      o.c[k] = n + 1; try { Pet.kv.set('sw:pc:basic', JSON.stringify(o)); } catch (e) { /* 무시 */ }
+      window.__swCard = (window.__swCard || 0) + 1;
+      try { const A = Attempt.make({ app: 'basic', game: 'be-swipe', cid: 'swc:basic:' + k + ':' + Date.now().toString(36), timer: false, why: 'Basic Expressions Learn' }); A.right(); A.close(); } catch (e) { /* 무시 */ }
+      try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
+    };
+    const KO_C = {
+      lang: 'ko', ch: '표현', key: 'kbe', back: () => Shell.go(BasicMenu), match: () => KoMatch,
+      list: () => BASIC_EXP.map((x, i) => ({ t: x.ko, rd: '', ro: KO_RO[i] || '', en: x.en, sit: x.sit, img: x.img, wh: x.wh })),
+      say: (t, key) => AudioHub.say({ text: t, lang: 'ko', key }),
+      tiles: (x) => SylTiles.html(x.t, 'jt'), fit: (box, x) => SylTiles.fit(box, x.t, 58, 26, 420),
+      tap: (x, k, s, idx) => { let rec; try { rec = (typeof REC_VOICE !== 'undefined' && REC_VOICE['be:' + k + ':' + idx]) || undefined; } catch (e) { rec = undefined; } AudioHub.say({ text: s, lang: 'ko', key: 'ksyl:' + k + ':' + idx + ':' + Date.now().toString(36), rec }); },      // 음절 칸 = 선생님 음절 녹음
+      played: koPay, endWon: () => false,
+      att: { app: 'basic', game: 'be-match', cid: 'be-match:', why: 'Basic Expressions Picture Match' }, matched: () => { try { Pet.kv.set('be:g:match', 1); } catch (e) { /* 무시 */ } },
+    };
+    const JT = {
+      units(kana) { const out = []; [...String(kana || '')].forEach((ch) => { if (/[ゃゅょぁぃぅぇぉャュョァィゥェォー]/.test(ch) && out.length) out[out.length - 1] += ch; else if (!/[。！？!?、\s]/.test(ch)) out.push(ch); }); return out; },
+      html(x) { const u = JT.units(x.kana), tail = (String(x.t).match(/[。！？!?]+$/) || [''])[0]; return `<div class="be-tiles jt" lang="ja"><span class="be-w">${u.map((s) => `<button type="button" class="be-t" data-s="${s}" aria-label="Listen: ${s}">${s}</button>`).join('')}${tail ? `<i class="be-p">${esc(tail)}</i>` : ''}</span></div>`; },
+      fit(box, n) { const W = Math.min(box.clientWidth || (innerWidth - 64), 420), ts = Math.max(22, Math.min(58, Math.floor((W - n * 4 - 14) / Math.max(1, n)))); box.style.setProperty('--ts', ts + 'px'); },
+      snd(x, s, i, n) { if (s === 'を') return 'お'; if (s === 'は' && i === n - 1 && /^(こんにちは|こんばんは)$/.test(x.kana)) return 'わ'; return s; },      // 읽는 소리대로 (조사 は·を)
+    };
+    function beLearn(c) {
       let L;
       function mount(v) {
-        L = Life(); const heard = new Set();
-        Shell.title('Learn Expressions'); Shell.back(() => Shell.go(JaBEMenu)); Sound.song('calm');
+        L = Life(); const heard = new Set(), pass = new Set(), X = c.list();
+        Shell.title('Learn Expressions'); Shell.back(c.back); Sound.song('calm');
         v.classList.remove('scroll');
-        v.innerHTML = `<section class="ja-cards"><div class="ip-top"><span class="ip-ch" lang="ja">表現</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div><div class="ja-stage"></div><p class="ja-swipe">Swipe up for the next expression</p></section>`;
+        v.innerHTML = `<section class="ja-cards"><div class="ip-top"><span class="ip-ch" lang="${c.lang}">${c.ch}</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div><div class="ja-stage"></div><p class="ja-swipe">Swipe up for the next expression</p></section>`;
         const root = v.firstElementChild, stage = root.querySelector('.ja-stage');
-        JB().forEach((x) => { const im = new Image(); im.src = x.img; });
-        const play = (k) => { AudioHub.voiceReset(); heard.add(k); say(JB()[k].ja, 'jbe:' + k); };
-        const P = Pager(stage, JB().length, (pg, k) => {
-          const x = JB()[k], rd = x.kana && x.kana !== x.ja.replace(/[。！？!?]/g, '') ? `<span class="ja-rd" lang="ja">${esc(x.kana)}</span>` : '';
-          pg.innerHTML = `<button class="ja-card be" type="button" aria-label="Listen"><img src="${x.img}" alt="" draggable="false" style="aspect-ratio:${x.wh[0]}/${x.wh[1]}"><span class="ja-be-ja" lang="ja">${esc(x.ja)}</span>${rd}<span class="ja-ro">${esc(x.ro)}</span><span class="ja-be-en">${esc(x.en)}</span><span class="ja-be-sit">${esc(x.sit)}</span><span class="ja-spk" aria-hidden="true">${SPK}</span></button>`;
-          pg.querySelector('.ja-card').addEventListener('click', () => play(k));
-          root.querySelector('.ip-bar i').style.width = ((k + 1) / JB().length * 100) + '%'; root.querySelector('.ip-n').textContent = `${k + 1}/${JB().length}`;
+        X.forEach((x) => { const im = new Image(); im.src = x.img; });
+        let cur = 0;
+        const play = (k) => { AudioHub.voiceReset(); heard.add(k); Promise.resolve(c.say(X[k].t, c.key + ':' + k + ':' + Date.now().toString(36))).then(() => { if (c.played && L && L.alive && cur === k) c.played(k, pass); }); };
+        const P = Pager(stage, X.length, (pg, k) => {
+          const x = X[k]; cur = k;
+          pg.innerHTML = `<div class="ja-card be jt-card"><button class="jt-pic" type="button" aria-label="Listen"><img src="${x.img}" alt="" draggable="false" style="aspect-ratio:${x.wh[0]}/${x.wh[1]}"></button>${c.tiles(x)}${x.rd ? `<span class="ja-rd" lang="${c.lang}">${esc(x.rd)}</span>` : ''}${x.ro ? `<span class="ja-ro">${esc(x.ro)}</span>` : ''}<span class="ja-be-en">${esc(x.en)}</span><span class="ja-be-sit">${esc(x.sit)}</span><button class="ja-spk" type="button" aria-label="Listen to the whole expression">${SPK}</button></div>`;      // 142단계: 한 음절(가나)씩 들을 수 있는 칸
+          pg.querySelector('.jt-pic').addEventListener('click', () => play(k)); pg.querySelector('.ja-spk').addEventListener('click', () => play(k));
+          { const box = pg.querySelector('.be-tiles'), ts = [...box.querySelectorAll('.be-t')]; ts.forEach((t, idx) => t.addEventListener('click', (e) => { e.stopPropagation(); AudioHub.voiceReset(); t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); window.__sylTiles = (window.__sylTiles || 0) + 1; c.tap(x, k, t.dataset.s, idx, ts.length); }));
+            requestAnimationFrame(() => c.fit(box, x)); }
+          root.querySelector('.ip-bar i').style.width = ((k + 1) / X.length * 100) + '%'; root.querySelector('.ip-n').textContent = `${k + 1}/${X.length}`;
           L.later(() => play(k), 350);
         }, () => {
-          const won = heard.size >= JB().length - 1 && once('be:learn', 'Japanese · Basic Expressions');
-          stage.innerHTML = `<div class="ja-pg cur ja-end"><h3>All ${JB().length} expressions!</h3>${won ? '<p class="pr-coin">+10 coins</p>' : ''}<div class="btns"><button class="cta" type="button" data-a="m">Picture Match</button><button class="ghost" type="button" data-a="b">Back</button></div></div>`;
-          stage.querySelector('[data-a="m"]').addEventListener('click', () => Shell.go(JaMatch)); stage.querySelector('[data-a="b"]').addEventListener('click', () => Shell.go(JaBEMenu));
+          cur = -1;
+          const won = c.endWon(heard, X.length);
+          stage.innerHTML = `<div class="ja-pg cur ja-end"><h3>All ${X.length} expressions!</h3>${won ? '<p class="pr-coin">+10 coins</p>' : ''}<div class="btns"><button class="cta" type="button" data-a="m">Picture Match</button><button class="ghost" type="button" data-a="b">Back</button></div></div>`;
+          stage.querySelector('[data-a="m"]').addEventListener('click', () => Shell.go(c.match())); stage.querySelector('[data-a="b"]').addEventListener('click', c.back);
           if (won) CoinFx.fanfare();
         });
         P.show(0, 0);
       }
-      return { id: 'ja-be-learn', mount, unmount() { if (L) L.end(); AudioHub.voiceReset(); } };
-    })();
-    /* Picture Match: 일본어를 듣고 알맞은 그림 고르기 (8문제 · 그림 3개) */
-    const JaMatch = (() => {
+      return { id: c.lang + '-be-learn', mount, unmount() { if (L) L.end(); AudioHub.voiceReset(); } };
+    }
+    /* Picture Match: 듣고 알맞은 그림 고르기 (8문제 · 그림 3개). 소리 단추에 뜻(영어)도 */
+    function beMatch(c) {
       let L, G;
       function mount(v) {
-        L = Life(); const qs = shuffle(JB().map((_, i) => i)).slice(0, 8);
+        const X = c.list(); L = Life(); const qs = shuffle(X.map((_, i) => i)).slice(0, 8);
         G = { i: 0, ok: 0, A: null };
-        Shell.title('Picture Match'); Shell.back(() => Shell.go(JaBEMenu)); Sound.song('calm');
+        Shell.title('Picture Match'); Shell.back(c.back); Sound.song('calm');
         v.classList.add('scroll');
         v.innerHTML = `<section class="ja-ls ja-pm"><div class="ip-top"><span class="ip-ch">Picture Match</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div>
-          <button class="ja-play" type="button" aria-label="Listen again">${SPK}<span lang="ja"></span></button><div class="ja-pics"></div><p class="ja-msg" aria-live="polite"></p><div class="ja-done" hidden></div></section>`;
+          <button class="ja-play" type="button" aria-label="Listen again">${SPK}<span class="ja-pt"><span class="t" lang="${c.lang}"></span><small class="e"></small></span></button><div class="ja-pics"></div><p class="ja-msg" aria-live="polite"></p><div class="ja-done" hidden></div></section>`;
         const root = v.firstElementChild, pics = root.querySelector('.ja-pics'), msg = root.querySelector('.ja-msg');
+        const sayQ = (k, tag) => c.say(X[qs[k]].t, 'm' + c.key + ':' + k + ':' + tag + ':' + Date.now().toString(36));
         const ask = () => {
           if (G.A) G.A.close();
-          const a = qs[G.i], x = JB()[a]; G.A = Attempt.make({ app: 'ja', game: 'ja-match', cid: 'ja-match:' + a, timer: false, kind: 'choice', why: 'Japanese Basic Expressions Picture Match' });
-          const others = shuffle(JB().map((_, i) => i).filter((i) => i !== a)).slice(0, 2), ch = shuffle([a, ...others]);
-          root.querySelector('.ja-play span').textContent = x.ja;
-          pics.innerHTML = ch.map((i) => `<button class="ja-pic" type="button" data-i="${i}"><img src="${JB()[i].img}" alt="${esc(JB()[i].en)}" draggable="false"></button>`).join('');
+          const a = qs[G.i], x = X[a]; G.A = Attempt.make({ app: c.att.app, game: c.att.game, cid: c.att.cid + a, timer: false, kind: 'choice', why: c.att.why });
+          const others = shuffle(X.map((_, i) => i).filter((i) => i !== a)).slice(0, 2), ch = shuffle([a, ...others]);
+          root.querySelector('.ja-pt .t').textContent = x.t; root.querySelector('.ja-pt .e').textContent = x.en;
+          pics.innerHTML = ch.map((i) => `<button class="ja-pic" type="button" data-i="${i}"><img src="${X[i].img}" alt="${esc(X[i].en)}" draggable="false"></button>`).join('');
           msg.textContent = ''; msg.className = 'ja-msg';
           root.querySelector('.ip-bar i').style.width = (G.i / qs.length * 100) + '%'; root.querySelector('.ip-n').textContent = `${G.i + 1}/${qs.length}`;
           let tried = false;
@@ -11109,9 +11164,9 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
             if (+b.dataset.i === a) {
               b.classList.add('right'); pics.querySelectorAll('.ja-pic').forEach((o) => { o.disabled = true; });
               if (!tried) G.ok++; try { G.A.right(); } catch (e) { /* 무시 */ }
-              Sound.success(); msg.textContent = `${x.ja} = ${x.en}`; msg.className = 'ja-msg ok';
-              L.later(() => { G.i++; if (G.i >= qs.length) end(); else { ask(); L.later(() => say(JB()[qs[G.i]].ja, 'jm:' + G.i), 250); } }, 1300);
-            } else { tried = true; b.classList.add('wrong'); b.disabled = true; Sound.pop ? Sound.pop() : Sound.tap(); try { G.A.wrong(); } catch (e) { /* 무시 */ } msg.textContent = `That one is “${JB()[+b.dataset.i].ja}”. Listen again!`; msg.className = 'ja-msg no'; say(x.ja, 'jm:' + G.i + ':r'); }
+              Sound.success(); msg.textContent = `${x.t} = ${x.en}`; msg.className = 'ja-msg ok';
+              L.later(() => { G.i++; if (G.i >= qs.length) end(); else { ask(); L.later(() => sayQ(G.i, 'a'), 250); } }, 1300);
+            } else { tried = true; b.classList.add('wrong'); b.disabled = true; Sound.pop ? Sound.pop() : Sound.tap(); try { G.A.wrong(); } catch (e) { /* 무시 */ } msg.textContent = `That one is “${X[+b.dataset.i].t}”. Listen again!`; msg.className = 'ja-msg no'; sayQ(G.i, 'r'); }
           }));
         };
         const end = () => {
@@ -11119,17 +11174,17 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           pics.innerHTML = ''; msg.textContent = ''; root.querySelector('.ja-play').hidden = true;
           const d = root.querySelector('.ja-done'); d.hidden = false;
           d.innerHTML = `<h2>Done!</h2><p class="fin-sum">${G.ok} of ${qs.length} right on the first try</p><div class="btns"><button class="cta" type="button" data-a="a">Play Again</button><button class="ghost" type="button" data-a="b">Back</button></div>`;
-          d.querySelector('[data-a="a"]').addEventListener('click', () => Shell.go(screen)); d.querySelector('[data-a="b"]').addEventListener('click', () => Shell.go(JaBEMenu));
-          kv.set('c:be:match', '1'); CoinFx.attach(d, d.querySelector('.btns'), G); CoinFx.fanfare();
+          d.querySelector('[data-a="a"]').addEventListener('click', () => Shell.go(screen)); d.querySelector('[data-a="b"]').addEventListener('click', c.back);
+          c.matched(); CoinFx.attach(d, d.querySelector('.btns'), G); CoinFx.fanfare();
         };
-        root.querySelector('.ja-play').addEventListener('click', () => { AudioHub.voiceReset(); say(JB()[qs[G.i]].ja, 'jm:' + G.i + ':p'); });
-        ask(); L.later(() => say(JB()[qs[0]].ja, 'jm:0'), 400);
+        root.querySelector('.ja-play').addEventListener('click', () => { AudioHub.voiceReset(); sayQ(G.i, 'p'); });
+        ask(); L.later(() => sayQ(0, 's'), 400);
       }
-      const screen = { id: 'ja-match', mount, unmount() { if (L) L.end(); if (G && G.A) G.A.close(); AudioHub.voiceReset(); } };
+      const screen = { id: c.lang + '-match', mount, unmount() { if (L) L.end(); if (G && G.A) G.A.close(); AudioHub.voiceReset(); } };
       return screen;
-    })();
-    window.__ja = { jaKana, JB };      // 확인용
-    return { LangPick, JaHub, JaLetters, JaCards, JaListen, JaWrite, JaBEMenu, JaBELearn, JaMatch };
+    }
+    const JaBELearn = beLearn(JA_C), JaMatch = beMatch(JA_C), KoBELearn = beLearn(KO_C), KoMatch = beMatch(KO_C);
+    return { LangPick, JaHub, JaLetters, JaCards, JaListen, JaWrite, JaBEMenu, JaBELearn, JaMatch, KoBELearn, KoMatch };
   })();
   const LangPick = Ja.LangPick;
   /* ═════════ 통합 앱: 공통 홈 · 메뉴 · 코인 판정 · 한글 앱 연결 ═════════ */
@@ -11482,7 +11537,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.12';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.77.14';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -18469,10 +18524,10 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
         <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
         <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('bematch', { status: BE_DONE('match'), attrs: 'data-game="match"' })}${GameArt.card('say', { status: BE_DONE('say'), attrs: 'data-game="say"' })}</div>`);
-      wrap.querySelector('.be-mode').addEventListener('click', () => { Sound.tap(); Shell.go(BeSwipe, beSwipeTopic()); });      // 90단계: 단어 넘기기와 같은 화면 (위로 넘기기, 끝나면 처음으로)
+      wrap.querySelector('.be-mode').addEventListener('click', () => { Sound.tap(); Shell.go(Ja.KoBELearn); });      // 141단계: 일본어와 같은 카드 화면      // 90단계: 단어 넘기기와 같은 화면 (위로 넘기기, 끝나면 처음으로)
       wrap.querySelectorAll('.gcard').forEach((c) => c.addEventListener('click', () => {
         Sound.tap();
-        if (c.dataset.game === 'match') Shell.go(BeMatch);
+        if (c.dataset.game === 'match') Shell.go(Ja.KoMatch);      // 141단계: 듣고 그림 고르기 (일본어와 같은 화면)
         else Shell.go(BeSay, { id: 'basic', words: beWords(), app: 'basic', game: 'be-say', why: 'Basic Expressions Say the Word', penalty: true, exit: () => { try { Pet.kv.set('be:g:say', 1); } catch (e) { /* 무시 */ } Shell.go(BasicMenu); } });      // 한글·어휘와 같은 말하기 게임 (섞어서)
       }));
       v.appendChild(wrap); GameArt.watch(wrap.querySelector('.ggrid'));
