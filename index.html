@@ -3062,6 +3062,7 @@ button.pr-g:active{transform:translateY(1px)}
 /* 143단계: Picture Match 그림 밑에 뜻 (작고 연한 회색) */
 .ja-pic .ja-pic-en{display:block;margin:2px 0 1px;font:600 12px/1.25 var(--font-ui);color:#B3BCC4;text-align:center}
 .ja-pic.right .ja-pic-en,.ja-pic.wrong .ja-pic-en{color:inherit;opacity:.75}
+.ja-card.jt-card{cursor:pointer}.ja-card.jt-card:active{transform:translateY(2px)}      /* 144단계: 카드 전체가 소리 단추 */
 </style>
 </head>
 <body>
@@ -11125,7 +11126,9 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const P = Pager(stage, X.length, (pg, k) => {
           const x = X[k]; cur = k;
           pg.innerHTML = `<div class="ja-card be jt-card"><button class="jt-pic" type="button" aria-label="Listen"><img src="${x.img}" alt="" draggable="false" style="aspect-ratio:${x.wh[0]}/${x.wh[1]}"></button>${c.tiles(x)}${x.rd ? `<span class="ja-rd" lang="${c.lang}">${esc(x.rd)}</span>` : ''}${x.ro ? `<span class="ja-ro">${esc(x.ro)}</span>` : ''}<span class="ja-be-en">${esc(x.en)}</span><span class="ja-be-sit">${esc(x.sit)}</span><button class="ja-spk" type="button" aria-label="Listen to the whole expression">${SPK}</button></div>`;      // 142단계: 한 음절(가나)씩 들을 수 있는 칸
-          pg.querySelector('.jt-pic').addEventListener('click', () => play(k)); pg.querySelector('.ja-spk').addEventListener('click', () => play(k));
+          { const card = pg.querySelector('.ja-card'); let y0 = null;      // 144단계: 카드 빈 곳(그림·글자·스피커 포함)을 누르면 전체 소리. 음절 칸은 그 음절만. 밀어 넘길 때는 소리 없음
+            card.addEventListener('pointerdown', (e) => { y0 = e.clientY; });
+            card.addEventListener('click', (e) => { if (y0 != null && Math.abs(e.clientY - y0) > 12) return; if (e.target.closest('.be-t')) return; play(k); }); }
           { const box = pg.querySelector('.be-tiles'), ts = [...box.querySelectorAll('.be-t')]; ts.forEach((t, idx) => t.addEventListener('click', (e) => { e.stopPropagation(); AudioHub.voiceReset(); t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); window.__sylTiles = (window.__sylTiles || 0) + 1; c.tap(x, k, t.dataset.s, idx, ts.length); }));
             requestAnimationFrame(() => c.fit(box, x)); }
           root.querySelector('.ip-bar i').style.width = ((k + 1) / X.length * 100) + '%'; root.querySelector('.ip-n').textContent = `${k + 1}/${X.length}`;
@@ -11540,7 +11543,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.15';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.77.16';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
