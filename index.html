@@ -10859,7 +10859,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       mount(v) {
         Shell.title('Japanese Letters'); Shell.back(() => Shell.go(JaHub)); Sound.song('calm');
         v.classList.add('scroll');
-        const sec = (sc) => `<section class="ja-sc ${sc.id}"><h2 class="h-title"><span lang="ja">${sc.jp}</span> ${sc.name}</h2><div class="ja-sample" lang="ja" aria-hidden="true">${JA_ROWS.slice(0, 2).map((r) => r[sc.col]).join('').split('').join(' ')} …</div>
+        const sec = (sc) => `<section class="ja-sc ${sc.id}"><h2 class="h-title">${sc.name}</h2><div class="ja-sample" lang="ja" aria-hidden="true">${JA_ROWS.slice(0, 2).map((r) => r[sc.col]).join('').split('').join(' ')} …</div>
           <div class="ja-acts">${ACTS.map(([id, t, d]) => `<button class="tile-card ja-act" type="button" data-s="${sc.id}" data-a="${id}"><span class="ja-aic">${ACT_IC[id]}</span><span class="tx"><b>${t}</b></span>${done(sc.id + ':' + id) ? '<span class="ja-ok" aria-label="Done">✓</span>' : ''}</button>`).join('')}</div></section>`;
         const wrap = h('section', 'ja-let-list', sec(JA_SCRIPTS.hira) + sec(JA_SCRIPTS.kata) + '<p class="ja-credit">Stroke order data: KanjiVG by Ulrich Apel (CC BY-SA 3.0)</p>');
         voiceNote(wrap);
@@ -11482,7 +11482,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.10';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.77.11';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
