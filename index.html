@@ -3059,6 +3059,9 @@ button.pr-g:active{transform:translateY(1px)}
 .jt-card button.ja-spk{border:0;cursor:pointer}
 .ja-card.jt-card{min-width:0;width:100%;box-sizing:border-box;overflow:hidden}
 .jt-card .be-tiles{--ts:26px;min-width:0;max-width:100%}
+/* 143단계: Picture Match 그림 밑에 뜻 (작고 연한 회색) */
+.ja-pic .ja-pic-en{display:block;margin:2px 0 1px;font:600 12px/1.25 var(--font-ui);color:#B3BCC4;text-align:center}
+.ja-pic.right .ja-pic-en,.ja-pic.wrong .ja-pic-en{color:inherit;opacity:.75}
 </style>
 </head>
 <body>
@@ -11147,15 +11150,15 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         Shell.title('Picture Match'); Shell.back(c.back); Sound.song('calm');
         v.classList.add('scroll');
         v.innerHTML = `<section class="ja-ls ja-pm"><div class="ip-top"><span class="ip-ch">Picture Match</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div>
-          <button class="ja-play" type="button" aria-label="Listen again">${SPK}<span class="ja-pt"><span class="t" lang="${c.lang}"></span><small class="e"></small></span></button><div class="ja-pics"></div><p class="ja-msg" aria-live="polite"></p><div class="ja-done" hidden></div></section>`;
+          <button class="ja-play" type="button" aria-label="Listen again">${SPK}<span class="ja-pt"><span class="t" lang="${c.lang}"></span></span></button><div class="ja-pics"></div><p class="ja-msg" aria-live="polite"></p><div class="ja-done" hidden></div></section>`;
         const root = v.firstElementChild, pics = root.querySelector('.ja-pics'), msg = root.querySelector('.ja-msg');
         const sayQ = (k, tag) => c.say(X[qs[k]].t, 'm' + c.key + ':' + k + ':' + tag + ':' + Date.now().toString(36));
         const ask = () => {
           if (G.A) G.A.close();
           const a = qs[G.i], x = X[a]; G.A = Attempt.make({ app: c.att.app, game: c.att.game, cid: c.att.cid + a, timer: false, kind: 'choice', why: c.att.why });
           const others = shuffle(X.map((_, i) => i).filter((i) => i !== a)).slice(0, 2), ch = shuffle([a, ...others]);
-          root.querySelector('.ja-pt .t').textContent = x.t; root.querySelector('.ja-pt .e').textContent = x.en;
-          pics.innerHTML = ch.map((i) => `<button class="ja-pic" type="button" data-i="${i}"><img src="${X[i].img}" alt="${esc(X[i].en)}" draggable="false"></button>`).join('');
+          root.querySelector('.ja-pt .t').textContent = x.t;
+          pics.innerHTML = ch.map((i) => `<button class="ja-pic" type="button" data-i="${i}"><img src="${X[i].img}" alt="" draggable="false"><span class="ja-pic-en">${esc(X[i].en)}</span></button>`).join('');
           msg.textContent = ''; msg.className = 'ja-msg';
           root.querySelector('.ip-bar i').style.width = (G.i / qs.length * 100) + '%'; root.querySelector('.ip-n').textContent = `${G.i + 1}/${qs.length}`;
           let tried = false;
@@ -11537,7 +11540,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.14';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.77.15';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
