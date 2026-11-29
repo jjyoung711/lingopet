@@ -10892,11 +10892,11 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         v.classList.remove('scroll');
         v.innerHTML = `<section class="ja-cards"><div class="ip-top"><span class="ip-ch" lang="ja">${sc.jp}</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div><div class="ja-stage"></div><p class="ja-swipe">Swipe up for the next card</p></section>`;
         const root = v.firstElementChild, stage = root.querySelector('.ja-stage');
-        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); say(x.k, 'jk:' + k).then(() => { const ex = JA_EX[x.k]; if (ex && ex[0] !== x.k && L && L.alive) say(ex[0], 'jx:' + k); }); };
+        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); say(x.k, 'jk:' + k); };      // 140단계: 글자 소리만 (예시 낱말 없음)
         P = Pager(stage, ks.length, (pg, k) => {
-          const x = ks[k], ex = JA_EX[x.k] || ['', '', ''];
+          const x = ks[k];
           pg.innerHTML = `<button class="ja-card" type="button" aria-label="Listen: ${x.ro}"><span class="ja-big" lang="ja">${x.k}</span><span class="ja-ro">${x.ro}</span>
-            <span class="ja-ex"><span class="ja-emo" aria-hidden="true">${ex[1]}</span><span lang="ja">${esc(ex[0])}</span><small>${esc(ex[2])}</small></span><span class="ja-spk" aria-hidden="true">${SPK}</span></button>`;
+            <span class="ja-spk" aria-hidden="true">${SPK}</span></button>`;
           pg.querySelector('.ja-card').addEventListener('click', () => play(x, k));
           root.querySelector('.ip-bar i').style.width = ((k + 1) / ks.length * 100) + '%'; root.querySelector('.ip-n').textContent = `${k + 1}/${ks.length}`;
           L.later(() => play(x, k), 350);
@@ -11482,7 +11482,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.11';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.77.12';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
