@@ -105,7 +105,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       rows.map(([base,standalone]) => `<tr><th scope="row"><button type="button" class="py-row-play py-base" data-seq="${tones.map(n=>standalone+n).join(',')}" aria-label="Play all four tones of ${base}"><b>${base}</b>${speakIcon}</button></th>${tones.map(n=>`<td>${sound(standalone+n)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
   }
   function referenceBody(i) {
-    if (i === 0) return `<div class="py-tone-grid">${tones.map(n => sound('ma'+n, null, `${curve(+n)}<small>${n} · ${toneNames[n-1]}</small>`)).join('')}</div>${rowPlay(tones.map(n=>'ma'+n),'all four tones')}`;
+    if (i === 0) return `<div class="py-tone-grid">${tones.map(n => sound('ma'+n, null, `${curve(+n)}<small>${n}</small>`)).join('')}</div>${rowPlay(tones.map(n=>'ma'+n),'all four tones')}`;
     if (i === 1) return matrix(vowels);
     if (i === 2) return `<div class="py-families">${initialGroups.map(group=>`<div class="py-family">${rowPlay(group,'this group')}${group.map(initialCard).join('')}</div>`).join('')}</div>`;
     return `<div class="py-example"><span lang="zh-Latn">z + ai + 4</span><span aria-hidden="true">→</span>${sound('zai4','zài · 在')}</div>${matrix(finals)}`;
@@ -118,7 +118,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       Shell.title(s.name); Shell.back(() => Shell.go(menu)); Sound.song('calm'); view.classList.add('scroll');
       const page = h('section','ja-ls py-ref',`<div class="ip-top"><span class="ip-ch">Pinyin</span><span class="ip-bar"><i style="width:${(i+1)*20}%"></i></span><span class="ip-n">${i+1}/5</span></div>
         <div class="py-reference">${referenceBody(i)}</div><div class="btns py-start"><button type="button" class="cta">Practice</button></div>
-        <p class="py-note" role="status">${i === 1 ? 'i → yi　u → wu　ü → yu' : ''}</p>`);
+        <p class="py-note" role="status"></p>`);
       const note = page.querySelector('.py-note'), usual = note.textContent;
       const ref = page.querySelector('.py-reference');
       ref.setAttribute('aria-label','Tap a sound');
@@ -130,7 +130,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
         const result = await play(keys, k => { clear(); const cell = ref.querySelector(`[data-sound="${k}"]`); if (cell) cell.classList.add('py-active'); });
         if (!life.alive || result === 'cut') return;
         clear();
-        if (result === true && single && tapCoin(s.id, single, 'Chinese · ' + s.name) === 'paid') note.textContent = '+1 coin';
+        if (result === true && !single) { const r = tapCoin(s.id, button.dataset.seq, 'Chinese · ' + s.name); if (r === 'paid') note.textContent = '+1 coin'; else if (r === 'cap') note.textContent = 'Today\'s 3 coins are done. Come back tomorrow!'; }      // LingoPet 183: a whole row listened to the end = +1 coin (3 a day)
         if (result === false) note.textContent = 'Audio unavailable. Tap to retry.';
       });
       page.querySelector('.cta').onclick = () => { Sound.tap(); Shell.go(listening, {practice:round(i)}); };

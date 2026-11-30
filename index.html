@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '11.99.0', hidAt = 0;
+  var APPV = '11.99.1', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -2903,6 +2903,9 @@ html.tab-land .app{box-shadow:0 0 0 1px rgba(60,40,20,.05),0 18px 48px -18px rgb
 /* 180단계: 일본어 음절 칸 (가나 글꼴) */
 .jv-tiles .be-t{font-family:var(--font-ja,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif);font-weight:800}
 .jv-w .jv-tiles{margin-top:2px}
+/* 182단계: 똥봉투 그림 (img) — 예전 svg와 같은 자리·크기 */
+img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.sh-bag .sh-ic img.bag-ic{width:50px;height:50px}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -10580,7 +10583,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     happy: [[5, 650]]
   };
   const LEASH_COLORS = [['mint', 'Mint']];      // 153단계: 목줄은 민트색 하나 (공용)
-  const BAG_IC = '<svg class="bag-ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 7.5c1.5 1.6 3 2.1 4.5 2.1s3-.5 4.5-2.1l1.2 3.4c4 2.3 6 6 6 10.1 0 5.4-5 8.5-11.7 8.5S4.3 26.4 4.3 21c0-4.1 2-7.8 6-10.1z" fill="#8FD9B6" stroke="#3E9C74" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.4 7.2c1.8-2.6 3.6-3.7 5.6-3.7s3.8 1.1 5.6 3.7" fill="none" stroke="#3E9C74" stroke-width="1.8" stroke-linecap="round"/><path d="M10 16.5c2 1.3 4 1.8 6 1.8s4-.5 6-1.8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg>';      // 똥봉투
+  const BAG_IC = '<img class="bag-ic" src="img/poobag.webp" alt="" draggable="false">';      // 182단계: 선생님이 보낸 똥봉투 그림 (민트색 두루마리)
   const leashName = (c) => (LEASH_COLORS.find((x) => x[0] === c) || [c, c])[1];
   const POO_SVG = '<svg viewBox="0 0 20 16"><path d="M4 15c-3 0-3.6-3.4-1-4.2C2 9 3.6 7.6 5.6 8c0-2.6 2.4-3.8 4-2.2 0-2.4 2-4 3.6-3.6-.6 1.6.4 2.6 1.6 3.4 2 1.2 1.6 3.4.4 4 2.6.4 3 4.4.2 5.4z" fill="#9B6A3F"/></svg>';
   const WALK_IC = UIC('walk');      // 86단계: 사람이 강아지와 산책하는 아이콘 (첨부 그림)
@@ -12699,6 +12702,17 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     const JaBELearn = beLearn(JA_C), JaMatch = beMatch(JA_C), KoBELearn = beLearn(KO_C), KoMatch = beMatch(KO_C);
     return { LangPick, JaHub, JaLetters, JaCards, JaListen, speakIcon:SPK, JaWrite, JaBEMenu, JaBELearn, JaMatch, KoBELearn, KoMatch };
   })();
+  /* 183단계: 중국어 병음 — 한 줄(행)을 끝까지 들으면 +1코인, 하루 3코인까지 (낱칸은 코인 없음) */
+  function payRowListen(scope, key, why) {
+    const d0 = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()), day = d0.getFullYear() + '-' + (d0.getMonth() + 1) + '-' + d0.getDate();
+    let o; try { o = JSON.parse(Pet.kv.get('zh:row') || '{}') || {}; } catch (e) { o = {}; }
+    if (o.d !== day) o = { d: day, n: 0 };
+    if (o.n >= 3) return 'cap';
+    o.n++; try { Pet.kv.set('zh:row', JSON.stringify(o)); } catch (e) { /* 무시 */ }
+    try { const A = Attempt.make({ app: 'zh', game: 'zh-sounds', cid: 'zhr:' + scope + ':' + Date.now().toString(36), timer: false, why }); A.right(); A.close(); } catch (e) { /* 무시 */ }
+    try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
+    return 'paid';
+  }
   function paySoundTap(language, scope, key, why) {
     const prefix = language === 'hangul' ? 'hg' : 'zh';
     const d0 = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()), day = d0.getFullYear() + '-' + (d0.getMonth() + 1) + '-' + d0.getDate();
@@ -12920,7 +12934,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   function pinyinCourse() {
     if (!mandarinCourse) mandarinCourse = window.makePinyinCourse({
       Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon:Ja.speakIcon, goIcon:ICON.go,
-      picker:LangPick, listening:zhListening, speaking:zhSpeaking, tapCoin:(scope,key,why)=>paySoundTap('zh',scope,key,why)
+      picker:LangPick, listening:zhListening, speaking:zhSpeaking, tapCoin:(scope,key,why)=>payRowListen(scope,key,why)
     });
     return mandarinCourse;
   }
@@ -13276,7 +13290,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.99.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.99.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
