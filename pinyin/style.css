@@ -72,3 +72,16 @@
 }
 .py-say .sw2-ko { overflow:visible; padding-block:2px; }
 .py-family em { color:#116a50; font-style:normal; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#92d2b8; }
+/* LingoPet 204: more syllables per initial, and tabs for the four groups of finals */
+.py-hint { margin:2px 0 10px; color:#51635b; font:700 14px/1.4 var(--font-ui); text-align:center; }
+.py-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:2px 2px 10px; }
+.py-tabs::-webkit-scrollbar { display:none; }
+.py-tab { flex:0 0 auto; padding:9px 12px; border-radius:999px; border:2px solid #dce6e1; background:white; color:#33463e; font:800 14px/1 var(--font-ui); }
+.py-tab.on { border-color:#2fc09a; background:#effbf6; color:#116a50; }
+.py-tab.done::after { content:' ✓'; color:#2fc09a; }
+.py-more { display:grid; grid-template-columns:42px repeat(4,minmax(0,1fr)); gap:5px; margin-top:-6px; padding:6px 0; border-radius:14px; background:#f1f8f4; }
+.py-more[hidden] { display:none; }
+.py-more-h { display:grid; place-items:center; color:#116a50; font:900 17px/1 var(--font-ui); }
+.py-more .py-cell { padding:4px 1px; }
+.py-more em { color:#116a50; font-style:normal; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#92d2b8; }
+@media (max-width:380px) { .py-more { grid-template-columns:38px repeat(4,minmax(0,1fr)); gap:3px; } }

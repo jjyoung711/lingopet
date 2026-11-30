@@ -10,10 +10,33 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     ['z','ou',3,'走'], ['k','ou',3,'口'], ['d','ou',1,'都'], ['h','ao',3,'好'],
     ['b','ao',1,'包'], ['p','ao',3,'跑'], ['b','ei',1,'杯'], ['b','ei',3,'北'], ['l','ei',4,'累']
   ];
+  // LingoPet 204: four more syllables for every initial (tap a card to see them) and the finals not covered before, in four small groups
+  const EX = {
+    ba1:['bai2','ben3','bing4','bu4'], pa1:['pao3','peng2','pian4','pu3'], ma1:['mai3','men2','ming2','mao4'], fa1:['fan4','fei1','feng1','fu4'],
+    da1:['dou1','dian4','dong1','dui4'], ta1:['tai4','tou2','tian1','tong2'], na1:['nan2','neng2','nü3','niu2'], la1:['lai2','lao3','lü4','liang3'],
+    ge1:['gao1','gou3','gua1','gong1'], ke1:['kai1','kan4','kuai4','kong1'], he1:['hao3','hen3','hua1','huang2'],
+    ji1:['jia1','jiu3','jue2','jun1'], qi1:['qing3','qian2','qu4','quan2'], xi1:['xie4','xiao3','xue2','xiong2'],
+    zhi4:['zhao3','zhen1','zhong1','zhuo1'], chi4:['cha2','chang2','chu1','chun1'], shi4:['shang4','shei2','shou3','shui3'], ri4:['re4','ren2','rou4','ruan3'],
+    zi1:['zai4','zou3','zuo4','zong3'], ci1:['cai4','cong2','cuo4','ceng2'], si1:['san1','song4','suo3','sui4']
+  };
+  const FIN = [
+    {id:'nasal', name:'an · ang', note:'-n ends with the tongue behind the teeth. -ng ends far back, like “song”. ong never stands alone, so it is shown as hōng.',
+      rows:[['an','an'],['en','en'],['ang','ang'],['eng','eng'],['ong','hong']]},
+    {id:'i', name:'ia · ie · in', note:'With no initial, i is written y: ia → ya, in → yin, iu → you.',
+      rows:[['ia','ya'],['ie','ye'],['iao','yao'],['iu','you'],['ian','yan'],['in','yin'],['iang','yang'],['ing','ying'],['iong','yong']]},
+    {id:'u', name:'ua · uo · ui', note:'With no initial, u is written w: ua → wa, ui → wei, un → wen.',
+      rows:[['ua','wa'],['uo','wo'],['uai','wai'],['ui','wei'],['uan','wan'],['un','wen'],['uang','wang'],['ueng','weng']]},
+    {id:'ü', name:'üe · ün · er', note:'Alone, ü is written yu: yuè, yún. After j, q, x the dots drop: jué, quán, xùn.',
+      rows:[['üe','yue'],['üan','yuan'],['ün','yun'],['er','er']]}
+  ];
+  const PAIR = {an:'ang',ang:'an',en:'eng',eng:'en',ong:'eng',in:'ing',ing:'in',ian:'iang',iang:'ian',iong:'ing',uan:'uang',uang:'uan',un:'uan',ün:'in',üe:'ie',üan:'ian',ie:'üe',iu:'iao',uo:'ou',ui:'uai',ueng:'uang',er:'e'};
+  const finKey = id => 'zh:pinyin:fin:' + id;
+  let finTab = 0;
   const stage = [
     {id:'tones', name:'Four tones', sample:'mā  má  mǎ  mà'},
     {id:'vowels', name:'Vowels', sample:'a  o  e  i  u  ü'},
     {id:'initials', name:'Initials', sample:'bā  pā  mā  fā'},
+    {id:'finals', name:'More finals', sample:'an  ·  ang  ·  ia  ·  uo  ·  üe'},
     {id:'syllables', name:'Build syllables', sample:'z + ai → zài'},
     {id:'words', name:'Try with words', sample:'píngguǒ  ·  yǔsǎn'}
   ];
@@ -48,10 +71,9 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
   const curve = n => `<svg class="py-contour" aria-hidden="true" viewBox="0 0 36 30"><path d="${curves[n-1]}"/></svg>`;
   let bank = null, loading = null, sequence = 0;
   function load() {
-    if (!loading) loading = fetch('pinyin/recordings.json').then(r => {
-      if (!r.ok) throw new Error('Audio unavailable');
-      return r.json();
-    }).then(data => (bank = data)).catch(() => { loading = null; return null; });
+    const get = u => fetch(u).then(r => { if (!r.ok) throw new Error('Audio unavailable'); return r.json(); });
+    if (!loading) loading = Promise.all([get('pinyin/recordings.json'), get('pinyin/more.json').catch(() => ({}))])
+      .then(([a, b]) => (bank = Object.assign({}, a, b))).catch(() => { loading = null; return null; });
     return loading;
   }
   function stop() { sequence++; AudioHub.voiceReset(); }
@@ -84,30 +106,37 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       Shell.title('Pinyin'); Shell.back(() => Shell.go(hub)); Sound.song('calm'); view.classList.add('scroll');
       const n = stage.filter(s => done(s.id)).length, current = stage.findIndex(s => !done(s.id));
       const page = h('section','ja-let-list py-menu',`<section class="ja-sc">
-        <div class="ip-top"><h2 class="h-title" lang="zh-CN">拼音</h2><span class="ip-bar"><i style="width:${n * 20}%"></i></span><span class="ip-n">${n}/5</span></div>
+        <div class="ip-top"><h2 class="h-title" lang="zh-CN">拼音</h2><span class="ip-bar"><i style="width:${Math.round(n / stage.length * 100)}%"></i></span><span class="ip-n">${n}/${stage.length}</span></div>
         <div class="ja-toc">${stage.map((s,i) => `<button class="ja-rw py-stage${done(s.id) ? ' done' : ''}" type="button" data-i="${i}" ${i === current ? 'aria-current="step"' : ''}>
            <strong class="py-num">${i+1}</strong><span class="py-name"><b>${s.name}</b><small lang="zh-Latn">${s.sample}</small></span>
            ${done(s.id) ? '<i class="ja-ok" aria-label="Completed">✓</i>' : '<span class="py-go" aria-hidden="true">' + goIcon + '</span>'}</button>`).join('')}</div>
         </section><details class="py-credits"><summary>Audio credits</summary><p>Syllables · Chen Wang, Hugo Lopez, Nicolas Vion (2013), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Words · Yue Tan, Shtooka Project, <a href="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA 3.0 US</a>. <a href="https://github.com/hugolpz/audio-cmn">Original recordings</a>.</p></details>`);
       page.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
         Sound.tap(); const i = +b.dataset.i;
-        if (i === 4) openWords(); else Shell.go(reference, i);
+        if (stage[i].id === 'words') openWords(); else Shell.go(reference, i);
       });
       load(); view.appendChild(page);
     }
   };
   const sound = (key, label, extra='') => `<button type="button" class="py-cell" data-sound="${key}" aria-label="Play ${mark(key)}">${extra}<b lang="zh-Latn">${label || mark(key)}</b></button>`;
   const initial = key => /^(zh|ch|sh|[bpmfdtnlgkhjqxzcsr])/.exec(key)[0];
-  const initialCard = key => { const onset=initial(key); return sound(key, '<em>'+onset+'</em>'+mark(key).slice(onset.length)); };
+  const initialCard = (key, more) => { const onset=initial(key); return sound(key, '<em>'+onset+'</em>'+mark(key).slice(onset.length)).replace('<button ', more ? '<button ' : '<button data-ini="1" '); };
   const rowPlay = (keys, name) => `<button type="button" class="py-row-play" data-seq="${keys.join(',')}" aria-label="Play ${name}">${speakIcon}</button>`;
   function matrix(rows) {
     return `<table class="py-matrix" aria-label="Vowels by tone"><thead><tr><th scope="col"><span class="py-sr">Vowel</span></th>${tones.map(n => `<th scope="col"><span>${n}</span>${curve(+n)}</th>`).join('')}</tr></thead><tbody>` +
       rows.map(([base,standalone]) => `<tr><th scope="row"><button type="button" class="py-row-play py-base" data-seq="${tones.map(n=>standalone+n).join(',')}" aria-label="Play all four tones of ${base}"><b>${base}</b>${speakIcon}</button></th>${tones.map(n=>`<td>${sound(standalone+n)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
   }
+  function finalsBody() {
+    const G = FIN[finTab];
+    return `<div class="py-tabs" role="tablist" aria-label="Final groups">${FIN.map((g, k) => `<button type="button" role="tab" class="py-tab${k === finTab ? ' on' : ''}${Pet.kv.get(finKey(g.id)) ? ' done' : ''}" data-tab="${k}" aria-selected="${k === finTab}">${g.name}</button>`).join('')}</div>
+      <p class="py-hint">${G.note}</p>${matrix(G.rows)}`;
+  }
   function referenceBody(i) {
+    const id = stage[i].id;
+    if (id === 'finals') return finalsBody();
     if (i === 0) return `<div class="py-tone-grid">${tones.map(n => sound('ma'+n, null, `${curve(+n)}<small>${n}</small>`)).join('')}</div>${rowPlay(tones.map(n=>'ma'+n),'all four tones')}`;
     if (i === 1) return matrix(vowels);
-    if (i === 2) return `<div class="py-families">${initialGroups.map(group=>`<div class="py-family">${rowPlay(group,'this group')}${group.map(initialCard).join('')}</div>`).join('')}</div>`;
+    if (i === 2) return `<p class="py-hint">Tap a sound to hear more syllables with it.</p><div class="py-families">${initialGroups.map(group=>`<div class="py-family">${rowPlay(group,'this group')}${group.map(k => initialCard(k)).join('')}</div><div class="py-more" hidden></div>`).join('')}</div>`;
     return `<div class="py-example"><span lang="zh-Latn">z + ai + 4</span><span aria-hidden="true">→</span>${sound('zai4','zài · 在')}</div>${matrix(finals)}`;
   }
   let refLife;
@@ -116,14 +145,21 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       refLife = Life(); const life = refLife, s = stage[i];
       view.dataset.pinyinGame = 'zh-sounds';
       Shell.title(s.name); Shell.back(() => Shell.go(menu)); Sound.song('calm'); view.classList.add('scroll');
-      const page = h('section','ja-ls py-ref',`<div class="ip-top"><span class="ip-ch">Pinyin</span><span class="ip-bar"><i style="width:${(i+1)*20}%"></i></span><span class="ip-n">${i+1}/5</span></div>
+      const page = h('section','ja-ls py-ref',`<div class="ip-top"><span class="ip-ch">Pinyin</span><span class="ip-bar"><i style="width:${Math.round((i+1) / stage.length * 100)}%"></i></span><span class="ip-n">${i+1}/${stage.length}</span></div>
         <div class="py-reference">${referenceBody(i)}</div><div class="btns py-start"><button type="button" class="cta">Practice</button></div>
         <p class="py-note" role="status"></p>`);
       const note = page.querySelector('.py-note'), usual = note.textContent;
       const ref = page.querySelector('.py-reference');
       ref.setAttribute('aria-label','Tap a sound');
       ref.addEventListener('click', async e => {
+        const tab = e.target.closest('[data-tab]');
+        if (tab) { Sound.tap(); stop(); finTab = +tab.dataset.tab; ref.innerHTML = referenceBody(i); return; }
         const button = e.target.closest('button'); if (!button) return;
+        if (button.dataset.ini) {      // LingoPet 204: show four more syllables that start with this initial
+          const more = button.closest('.py-family').nextElementSibling, onset = initial(button.dataset.sound);
+          ref.querySelectorAll('.py-more').forEach(m => { if (m !== more) m.hidden = true; });
+          more.innerHTML = `<span class="py-more-h" lang="zh-Latn">${onset}</span>` + EX[button.dataset.sound].map(k => initialCard(k, true)).join(''); more.hidden = false;
+        }
         const single = button.dataset.sound, keys = single ? [single] : button.dataset.seq.split(',');
         const clear = () => ref.querySelectorAll('.py-active').forEach(el => el.classList.remove('py-active'));
         clear(); note.textContent = usual;
@@ -140,7 +176,8 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     unmount() { if (refLife) refLife.end(); stop(); }
   };
   function take(pool, n) { return shuffle(pool.slice()).slice(0,n); }
-  function questions(i) {
+  function questions(i, fin) {
+    const id = stage[i].id;
     const q = (key, answer, options, prompt='', detail=mark(key)) => ({key, answer, options:shuffle(options.slice()), prompt, detail});
     if (i === 0) {
       // First separate opposite contours, then the two easy-to-confuse contours, then mix all four.
@@ -154,14 +191,29 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       const first = shuffle(vowels.slice()).map(row=>ask(row,1));
       return first.concat(take(vowels,4).map((row,j)=>ask(row,[2,3,4,2][j])));
     }
-    if (i === 2) {
-      const all = initialGroups.flat();
-      const representatives = initialGroups.map(group=>take(group,1)[0]);
-      const chosen = shuffle([...representatives,...take(all.filter(k=>!representatives.includes(k)),4)]);
+    if (id === 'initials') {
+      // LingoPet 204: questions come from all 105 example syllables, one from each family plus four more; choices are the look-alike initials
+      const fams = initialGroups.map(g => g.flatMap(k => [k, ...EX[k]])), all = fams.flat();
+      const onsets = [...new Set(initialGroups.flat().map(initial))];
+      const reps = fams.map(f => take(f,1)[0]);
+      const chosen = shuffle([...reps, ...take(all.filter(k => !reps.includes(k)), 4)]);
       return chosen.map(k => {
-        const similar = initialGroups.find(g=>g.includes(k)).filter(other=>other!==k);
-        const others = [...similar,...take(all.filter(x=>x!==k && !similar.includes(x)),3)].slice(0,3).map(initial);
-        return q(k,initial(k),[initial(k),...others],'',initial(k)+' · '+mark(k));
+        const ini = initial(k), fi = fams.findIndex(f => f.includes(k));
+        const similar = initialGroups[fi].map(initial).filter(x => x !== ini);
+        const others = [...shuffle(similar), ...take(onsets.filter(x => x !== ini && !similar.includes(x)), 3)].slice(0,3);
+        return q(k, ini, [ini, ...others], '', ini + ' · ' + mark(k));
+      });
+    }
+    if (id === 'finals') {
+      // every final in the group once, then random ones up to 10; the look-alike final is always a choice
+      const G = fin || FIN[0], bases = G.rows.map(r => r[0]);
+      const pick = shuffle(G.rows.slice());
+      while (pick.length < 10) pick.push(take(G.rows,1)[0]);
+      return pick.map(([base, st]) => {
+        const key = st + take(tones,1)[0], opts = [base];
+        if (PAIR[base]) opts.push(PAIR[base]);
+        take(bases.filter(b => !opts.includes(b)), 4 - opts.length).forEach(b => opts.push(b));
+        return q(key, base, opts, '', base + ' · ' + mark(key));
       });
     }
     const example = built[0], examples = [example,...take(built.slice(1),9)];
@@ -172,16 +224,21 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     });
   }
   function round(i) {
-    const s = stage[i];
-    return {title:s.name, label:'Pinyin '+(i+1), game:'zh-'+s.id, questions:()=>questions(i),
-      play:key=>play([key]), stop, toMenu:()=>Shell.go(menu), back:()=>Shell.go(reference,i), finish:()=>markDone(s)};
+    const s = stage[i], fin = s.id === 'finals' ? FIN[finTab] : null;
+    return {title:fin ? fin.name : s.name, label:'Pinyin '+(i+1), game:'zh-'+s.id, questions:()=>questions(i, fin),
+      play:key=>play([key]), stop, toMenu:()=>Shell.go(menu), back:()=>Shell.go(reference,i),
+      finish:()=>{
+        if (!fin) return markDone(s);
+        Pet.kv.set(finKey(fin.id), '1');      // a group is done after one practice round; the step is done when all four are
+        if (FIN.every(g => Pet.kv.get(finKey(g.id)))) markDone(s); else Pet.gameDone('zh-pinyin:fin-' + fin.id + ':' + Date.now().toString(36), 'zh-finals');
+      }};
   }
   function openWords() {
     const lookup = vocabulary.map(([, ,ko,en]) => ({ko,en}));
     WordArt.apply([lookup], ART, 'il');
     const words = vocabulary.map(([zh,pinyin,,en,traditional,spoken],i)=>({ko:zh, zh, pinyin, en, alts:traditional ? [traditional] : [], spoken, art:lookup[i].art}));
     WordArt.preload(words);
-    Shell.go(speaking, {id:'zh:pinyin:words', app:'zh', game:'zh-words', lang:'zh', title:stage[4].name, why:'Chinese · Try with words',
+    Shell.go(speaking, {id:'zh:pinyin:words', app:'zh', game:'zh-words', lang:'zh', title:stage[stage.length - 1].name, why:'Chinese · Try with words',
       words, keepOrder:true, penalty:true, play:w=>play([w.zh]), stop, alternative:()=>openWordListening(words), exit:()=>Shell.go(menu),
       onFinish:({graded,total})=>{ if (graded === total) markDone(stage[4]); }});
   }
@@ -189,7 +246,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     const byWord = new Map(words.map(w=>[w.zh,w]));
     const menuBack = ()=>Shell.go(menu);
     Shell.go(listening, {practice:{
-      title:'Listen & choose', label:'Pinyin 5', game:'zh-word-listen',
+      title:'Listen & choose', label:'Pinyin ' + stage.length, game:'zh-word-listen',
       questions:()=>take(words,10).map(w=>({
         key:w.zh, answer:w.zh, prompt:'', detail:w.zh+' · '+w.pinyin,
         options:shuffle([w,...take(words.filter(other=>other!==w),3)]).map(other=>other.zh)
