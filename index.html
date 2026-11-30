@@ -2717,6 +2717,20 @@ button.pr-g:active{transform:translateY(1px)}
 .ms-cb{flex:none;height:42px;padding:0 16px;border:0;border-radius:12px;background:var(--mint,#2FC09A);color:#fff;font:900 14.5px var(--font-ui);cursor:pointer}
 .ms-cm{min-height:18px;margin:6px 4px 0;font:800 13px/1.35 var(--font-ui);color:var(--ink-2)}
 .ms-cm.ok{color:var(--mint-deep,#1F9E7D)}.ms-cm.warn{color:#D9534F}
+/* 160단계: 카드 버튼 층위 — 한 줄의 카드는 높이가 같고, 사기·받기·적용·착용 버튼(또는 Owned·Equipped 표시)은 늘 카드 맨 아래 같은 높이
+   (이름이 두 줄이거나 ×개수·설명 줄이 있는 카드와 없는 카드가 섞여도) */
+.lsh-shop, .dc-grid, .sh-tiers, .shop-body .sh-grid{align-items:stretch}
+:is(.sh-item:not(.sh-bible), .sh-tier, .sh-deco, .lsh-buy) > :is(.buy, .st, .price, .ghost, .dc-eq, .dc-buy, .dc-apply, .st-in, .pl){margin-top:auto}
+:is(.sh-item:not(.sh-bible), .sh-tier, .sh-deco, .lsh-buy) > :is(.buy, .st, .price, .ghost, .dc-eq, .dc-buy, .dc-apply, .st-in, .pl) ~ :is(.buy, .st, .ghost, .dc-eq, .dc-buy, .dc-apply, .st-in, .pl){margin-top:0}
+/*   · 버튼 자리에 놓이는 것(Owned·Equipped 표시, Wear·Take off·Put on)도 옆 카드의 사기 버튼과 같은 크기 → 윗선·아랫선이 한 줄 */
+.sh-item:not(.sh-bible) > .ghost, .sh-item:not(.sh-bible) > .st:last-child{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:44px;border-radius:14px}
+.sh-item:not(.sh-bible) > .st:last-child{padding:0 8px;font-size:14px}
+.lsh-buy > .dc-eq{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:40px}
+/*   · My Items 줄: 버튼이 이름 위로 겹치지 않게 — 자리가 모자라면 버튼은 아래 줄 오른쪽으로 */
+.mi-row{flex-wrap:wrap;row-gap:8px}
+.mi-row .tx{flex:1 1 110px}
+.mi-row .tx b{overflow-wrap:break-word}
+.mi-row .mi-b{margin-left:auto}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -3167,6 +3181,7 @@ button.pr-g:active{transform:translateY(1px)}
 .ja-pass-again{font:800 13px/1 var(--font-ui);color:#7C8790}
 @keyframes ja-pass-in{from{opacity:0}to{opacity:1}}@keyframes ja-pass-out{to{opacity:0}}
 @media (prefers-color-scheme: dark){.ja-pass{background:rgba(20,22,24,.5)}.ja-pass-c{background:#2A2E33}.ja-pass-c b{color:#EEF1F3}}
+.ja-swipe.cap{color:#C98A1B}
 </style>
 </head>
 <body>
@@ -11558,31 +11573,26 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
 
   const Ja = (() => {
     const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-    const say = (t, key, on) => AudioHub.say({ text: t, lang: 'ja', key, onstart: (d) => { voiceOk(); if (on) on(d); } });      // 147단계: 일본어 소리가 실제로 나면 '음성 없음' 안내를 지움
+    /* 160단계: '일본어 음성 없음' 안내는 기기 음성 목록을 보고 띄우지 않음 (목록에 일본어가 없어도 소리가 나는 폰이 많음)
+       → 일본어 소리를 실제로 내 보았는데 시작도 못 했을 때만 띄움. 한 번이라도 소리가 나면 그 기기에서는 다시 안 띄움 */
+    let jaFail = false;
+    const say = (t, key, on) => { let st = false;
+      const p = AudioHub.say({ text: t, lang: 'ja', key, onstart: (d) => { st = true; voiceOk(); if (on) on(d); } });
+      Promise.resolve(p).then((r) => { if (st || r === 'cut' || !(r === true || r === false)) return; try { if (AudioHub.cfg && AudioHub.cfg.voiceVol * AudioHub.cfg.master <= 0) return; } catch (e) { /* 무시 */ } if (document.visibilityState === 'hidden') return; voiceFail(); });
+      return p; };      // 147단계: 일본어 소리가 실제로 나면 '음성 없음' 안내를 지움
     const kv = { get: (k) => { try { return Pet.kv.get('ja:' + k); } catch (e) { return null; } }, set: (k, v) => { try { Pet.kv.set('ja:' + k, v); } catch (e) { /* 무시 */ } } };
     const once = (id, why) => { if (kv.get('c:' + id)) return false; kv.set('c:' + id, '1'); try { Pet.judge('ja-sec:' + id, 'bonus', 'ja-lesson', why, 10); } catch (e) { /* 무시 */ } return true; };
     const done = (id) => !!kv.get('c:' + id);
     /* 147단계: 일본어 음성 안내 — 기기 음성 목록은 늦게 오거나(안드로이드) 설치 뒤 바로 바뀌지 않음.
        목록에 일본어가 보이거나 일본어 소리가 한 번 나면 그 기기에서는 다시 안 띄움. 목록을 아직 못 받았으면 안 띄움 */
-    const jaVoiceIn = () => { try { return (speechSynthesis.getVoices() || []).some((v) => /^ja\b|^ja[-_]|^jpn/i.test(String(v.lang)) || /japan|日本/i.test(String(v.name))); } catch (e) { return false; } };
-    const voiceOk = () => { try { if (!Pet.kv.get('ja:voice')) Pet.kv.set('ja:voice', '1'); } catch (e) { /* 무시 */ } document.querySelectorAll('.ja-note').forEach((n) => { n.hidden = true; }); };
-    const hasVoice = () => { try { if (Pet.kv.get('ja:voice')) return true; } catch (e) { /* 무시 */ } if (jaVoiceIn()) { voiceOk(); return true; } return false; };
+    const voiceOk = () => { jaFail = false; try { if (!Pet.kv.get('ja:voice')) Pet.kv.set('ja:voice', '1'); } catch (e) { /* 무시 */ } document.querySelectorAll('.ja-note').forEach((n) => { n.hidden = true; }); };
+    const played = () => { try { return !!Pet.kv.get('ja:voice'); } catch (e) { return false; } };
+    const FAIL_TX = 'Japanese sounds are not playing on this device. To add a Japanese voice — iPhone: Settings → Accessibility → Spoken Content → Voices → Japanese. Android: Settings → Text-to-speech → Speech Services by Google → install Japanese.';
+    function voiceFail() { if (played()) return; jaFail = true; document.querySelectorAll('.ja-note').forEach((n) => { n.hidden = false; n.textContent = FAIL_TX; }); }
     const voiceNote = (box) => {
       const n = h('p', 'ja-note'); n.hidden = true; box.appendChild(n);
-      const chk = (final) => {
-        if (!n.isConnected) return;
-        if (!('speechSynthesis' in window)) { n.hidden = false; n.textContent = 'This browser cannot play Japanese sounds.'; return; }
-        if (hasVoice()) { n.hidden = true; return; }
-        const list = speechSynthesis.getVoices() || [];
-        if (!list.length && !final) return;                              // 목록을 아직 못 받음 → 기다림
-        n.hidden = false; n.textContent = 'No Japanese voice was found on this device, so sounds may not play. iPhone: Settings → Accessibility → Spoken Content → Voices → Japanese. Android: Settings → Text-to-speech → install Japanese.';
-      };
-      const again = () => chk(false), vis = () => { if (document.visibilityState === 'visible') setTimeout(again, 400); };
-      try { speechSynthesis.addEventListener('voiceschanged', again); } catch (e) { /* 무시 */ }
-      document.addEventListener('visibilitychange', vis); window.addEventListener('focus', again);      // 설정에서 돌아오면 다시 확인
-      const stop = () => { if (n.isConnected) return; try { speechSynthesis.removeEventListener('voiceschanged', again); } catch (e) { /* 무시 */ } document.removeEventListener('visibilitychange', vis); window.removeEventListener('focus', again); clearInterval(tk); };
-      const tk = setInterval(() => { if (!n.isConnected) stop(); else again(); }, 2500);
-      setTimeout(again, 600); setTimeout(() => chk(true), 4000);
+      if (!('speechSynthesis' in window)) { n.hidden = false; n.textContent = 'This browser cannot play Japanese sounds.'; return; }
+      if (jaFail && !played()) { n.hidden = false; n.textContent = FAIL_TX; }
     };
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -11649,7 +11659,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       });
       return { leave() { if (!left) left = performance.now(); } };
     }
-    function Pager(stage, n, render, onEnd) {      // 146단계: 끝에서 멈추지 않음 — 마지막 다음은 첫 카드 + "Start again" (onEnd = 한 바퀴 끝)
+    function Pager(stage, n, render, onEnd, onFwd) {      // 146단계: 끝에서 멈추지 않음 — 마지막 다음은 첫 카드 + "Start again" (onEnd = 한 바퀴 끝) · 160단계: onFwd(i) = 카드 i를 위로 넘김
       let i = 0, busy = false, y0 = null, t0 = 0, againT = 0;
       const again = () => {
         let el = stage.parentElement.querySelector('.sw-again');
@@ -11663,6 +11673,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       };
       const show = (k, dir) => {
         if (busy || k < 0) return;
+        if (onFwd && dir > 0 && stage.querySelector('.ja-pg.cur')) { try { onFwd(i); } catch (e) { /* 무시 */ } }
         if (k >= n) { if (busy) return; let held = false; try { held = !!onEnd(); } catch (e) { /* 무시 */ } k = 0; if (!held) again(); }
         const old = stage.querySelector('.ja-pg.cur'), pg = h('div', 'ja-pg cur'); render(pg, k);
         if (old && dir) { busy = true; pg.style.transform = `translateY(${dir > 0 ? 100 : -100}%)`; stage.appendChild(pg); void pg.offsetWidth; pg.style.transform = ''; old.classList.remove('cur'); old.style.transform = `translateY(${dir > 0 ? -100 : 100}%)`; old.style.opacity = '.3'; setTimeout(() => { old.remove(); busy = false; }, 400); }
@@ -11685,7 +11696,11 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         v.innerHTML = `<section class="ja-cards"><div class="ip-top"><span class="ip-ch" lang="ja">${rowName(sc, r)}</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div><div class="ja-stage"></div><p class="ja-swipe">Swipe up for the next card</p></section>`;
         const root = v.firstElementChild, stage = root.querySelector('.ja-stage');
         const pass = new Set(); let curK = 0, lis = null;
-        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); if (lis) lis.leave(); lis = listen((on) => say(x.k, 'jk:' + sc.id + ':' + x.k + ':' + Date.now().toString(36), on), x.k, 'ja', () => { if (L && L.alive) payCard('ja-' + sc.id, x.k, pass, { app: 'ja', game: 'ja-cards', why: 'Japanese · ' + sc.name + ' Cards' }); }); };      // 154단계: 80% 넘게 들으면 +1
+        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); say(x.k, 'jk:' + sc.id + ':' + x.k + ':' + Date.now().toString(36)); };
+        /* 160단계: 히라가나·가타카나 카드는 위로 넘길 때마다 +1 (소리를 끝까지 듣지 않아도) — 한 바퀴에 카드마다 한 번, 하루 2바퀴까지 (날이 바뀌면 다시) */
+        let capSaid = false;
+        const fwd = (k) => { const x = ks[k]; if (!x || !L || !L.alive) return; const r2 = payCard('ja-' + sc.id, x.k, pass, { app: 'ja', game: 'ja-cards', why: 'Japanese · ' + sc.name + ' Cards' }, KANA_DAY);
+          if (r2 === 'cap' && !capSaid) { capSaid = true; const f = root.querySelector('.ja-swipe'); if (f) { f.textContent = 'Coins: 2 rounds a day. More tomorrow!'; f.classList.add('cap'); } } };
         P = Pager(stage, ks.length, (pg, k) => {
           const x = ks[k]; if (curK !== k && lis) lis.leave(); curK = k;
           pg.innerHTML = `<button class="ja-card" type="button" aria-label="Listen: ${x.ro}"><span class="ja-big" lang="ja">${x.k}</span><span class="ja-ro">${x.ro}</span>
@@ -11697,7 +11712,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           const first = !rowDone(sc, r); kv.set('r:' + sc.id + ':' + r, '1');      // 한 바퀴 → 목차에 체크
           showNext(first); pass.clear(); heard.clear();
           return false;
-        });
+        }, fwd);
         /* 다음 행 버튼: 이 행을 한 바퀴 다 보면(또는 이미 끝낸 행이면) 카드 아래에 */
         const nx = r + 1 < JA_ROWS.length ? r + 1 : -1, foot = root.querySelector('.ja-swipe');
         const showNext = (fresh) => {
@@ -11874,15 +11889,17 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     /* 한국어: 제대로 들은(끝까지 들은) 표현마다 +1, 한 바퀴에 표현마다 한 번, 하루에 표현마다 3번까지 (예전 단어 넘기기와 같은 규칙·같은 기록) */
     const koDay = () => { const d = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
     /* 150단계: 한국어·일본어 배우기 카드 코인 통일 — 끝까지 들은 카드마다 +1 (한 바퀴에 한 번, 하루에 카드마다 3번까지) */
-    const payCard = (id, k, pass, att) => {
-      if (pass.has(k)) return; pass.add(k);
+    const KANA_DAY = 2;      // 160단계: 글자 카드는 하루 2바퀴까지
+    const payCard = (id, k, pass, att, max = 3) => {
+      if (pass.has(k)) return 'pass'; pass.add(k);
       let o; try { o = JSON.parse(Pet.kv.get('sw:pc:' + id) || '{}'); } catch (e) { o = {}; }
       if (o.d !== koDay()) o = { d: koDay(), c: {} };
-      const n = o.c[k] || 0; if (n >= 3) return;
+      const n = o.c[k] || 0; if (n >= max) return 'cap';
       o.c[k] = n + 1; try { Pet.kv.set('sw:pc:' + id, JSON.stringify(o)); } catch (e) { /* 무시 */ }
       window.__swCard = (window.__swCard || 0) + 1;
       try { const A = Attempt.make({ app: att.app, game: att.game, cid: 'swc:' + id + ':' + k + ':' + Date.now().toString(36), timer: false, why: att.why }); A.right(); A.close(); } catch (e) { /* 무시 */ }
       try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
+      return 'paid';
     };
     const koPay = (k, pass) => payCard('basic', k, pass, { app: 'basic', game: 'be-swipe', why: 'Basic Expressions Learn' });
     const jaBePay = (k, pass) => payCard('ja-basic', k, pass, { app: 'ja', game: 'ja-be-learn', why: 'Japanese · Basic Expressions Learn' });
@@ -12150,6 +12167,22 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       deck: (list, cap) => DeckCore.make(list, cap),          // 한 판의 문제 묶음: 단어 수 + 약 30%, 매번 무작위 (어휘 게임과 같은 규칙)
       nearest: (typed, words) => DeckCore.nearest(typed, words),
       done: (game) => Pet.gameDone('hg-done:' + game + ':' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), game),
+      /* 160단계: 한글 Learn Sounds — 카드를 누를 때마다 한 번씩 세고 3번이면 +1코인. 같은 카드는 하루 3번까지만 셈 · 날이 바뀌면 처음부터 (Play All은 세지 않음) */
+      tapCoin: (scope, key, why) => {
+        const d0 = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()), day = d0.getFullYear() + '-' + (d0.getMonth() + 1) + '-' + d0.getDate();
+        let o; try { o = JSON.parse(Pet.kv.get('hg:tap') || '{}') || {}; } catch (e) { o = {}; }
+        if (o.d !== day) o = { d: day, c: {}, r: 0 };
+        const k = scope + '|' + key, n = o.c[k] || 0;
+        if (n >= 3) return 'cap';
+        o.c[k] = n + 1; o.r = (o.r || 0) + 1; let paid = false;
+        if (o.r >= 3) { o.r -= 3; paid = true; }
+        try { Pet.kv.set('hg:tap', JSON.stringify(o)); } catch (e) { /* 무시 */ }
+        if (!paid) return 'count';
+        try { const A = Attempt.make({ app: 'hangul', game: 'hg-sounds', cid: 'hgt:' + scope + ':' + Date.now().toString(36), timer: false, why }); A.right(); A.close(); } catch (e) { /* 무시 */ }
+        try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
+        window.__hgTapPaid = (window.__hgTapPaid || 0) + 1;
+        return 'paid';
+      },
       bonus: (id, why, n) => { try { return Pet.judge('hg-sec:' + id, 'bonus', 'hg-lesson', why, n || 10); } catch (e) { return null; } },      // 103단계: 한글 입문·발음 규칙 한 과를 처음 마치면 +10 (한 번만)
       ready: () => Pet.ready,
       active: () => app.dataset.screen === 'hangul',
@@ -12341,7 +12374,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.87.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.88.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -14788,7 +14821,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       if (S.heard.size >= S.total) Progress.done(u.id, 'sounds');
     }
     async function play(s, el) {
-      S.run++;
+      S.run++; try { if (HUB.tapCoin) HUB.tapCoin(u.id, s, 'Hangul · ' + u.title + ' Learn Sounds'); } catch (e) { /* 무시 */ }
       root.querySelectorAll('.playing').forEach((b) => b.classList.remove('playing'));
       if (el) el.classList.add('playing');
       heard(s);
