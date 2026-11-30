@@ -15,7 +15,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     {id:'vowels', name:'Vowels', sample:'a  o  e  i  u  ü'},
     {id:'initials', name:'Initials', sample:'bā  pā  mā  fā'},
     {id:'syllables', name:'Build syllables', sample:'z + ai → zài'},
-    {id:'words', name:'Say two syllables', sample:'píngguǒ  ·  yǔsǎn'}
+    {id:'words', name:'Try with words', sample:'píngguǒ  ·  yǔsǎn'}
   ];
   // The Korean lookup keys select illustrations from the same registry as the vocabulary games.
   const vocabulary = [
@@ -180,7 +180,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     WordArt.apply([lookup], ART, 'il');
     const words = vocabulary.map(([zh,pinyin,,en,traditional,spoken],i)=>({ko:zh, zh, pinyin, en, alts:traditional ? [traditional] : [], spoken, art:lookup[i].art}));
     WordArt.preload(words);
-    Shell.go(speaking, {id:'zh:pinyin:words', app:'zh', game:'zh-words', lang:'zh', title:stage[4].name, why:'Chinese · Say two syllables',
+    Shell.go(speaking, {id:'zh:pinyin:words', app:'zh', game:'zh-words', lang:'zh', title:stage[4].name, why:'Chinese · Try with words',
       words, keepOrder:true, penalty:true, play:w=>play([w.zh]), stop, alternative:()=>openWordListening(words), exit:()=>Shell.go(menu),
       onFinish:({graded,total})=>{ if (graded === total) markDone(stage[4]); }});
   }
