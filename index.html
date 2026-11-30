@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '11.96.0', hidAt = 0;
+  var APPV = '11.97.0', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -2878,6 +2878,16 @@ button.pr-g:active{transform:translateY(1px)}
 /* 167단계: 태블릿 가로 — 앱 기둥 양옆을 부드러운 배경으로, 기둥은 살짝 떠 보이게 */
 html.tab-land,html.tab-land body{background:#EFE9DF}
 html.tab-land .app{box-shadow:0 0 0 1px rgba(60,40,20,.05),0 18px 48px -18px rgba(60,40,20,.28)}
+/* 170단계: 일본어 Vocabulary — 낱말 카드(표기 + 읽기), 정답 뒤 표기·읽기, 묶음 안내 */
+.jv-w{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 2px;cursor:pointer;font-family:var(--font-ja,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif)}
+.jv-w .jv-wr{font:900 clamp(34px,10vw,52px)/1.1 var(--font-ja,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif);color:var(--ink);letter-spacing:.02em;text-align:center;overflow-wrap:anywhere}
+.jv-w .jv-rd{font:700 clamp(15px,4.4vw,19px)/1.2 var(--font-ja,"Hiragino Sans","Noto Sans JP",sans-serif);color:var(--muted)}
+.sy-meaning .jv-rv{display:block;font:900 22px/1.3 var(--font-ja,"Hiragino Sans","Noto Sans JP",sans-serif);color:var(--ink)}
+.sy-meaning .jv-rv rt,.rn-card ruby rt,.wc-txt ruby rt,.result .ko ruby rt{font-size:.5em;font-weight:700;color:var(--muted)}
+.sy-meaning .jv-en{display:block}
+.jv-note{margin:2px 2px 10px;padding:10px 12px;border-radius:14px;background:#F6F3FF;color:#4C4470;font:700 13.5px/1.45 var(--font-ui)}
+.jv-note [lang=ja]{font-weight:900;color:#2E2856}
+.wc-txt[lang=ja],.jv-toc .toc-en[lang=ja]{font-family:var(--font-ja,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif)}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -3480,7 +3490,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       ] },
   ];
 
-  const wordsFor = (tp, gameId) => tp.words.filter((w) => !w.only || w.only.includes(gameId));
+  const wordsFor = (tp, gameId) => tp.words.filter((w) => !w.only || w.only.includes(gameId)).map((w) => (tp.jv ? JV.pick(w) : w));      // 170단계: 요일은 그림 중 하나
   const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return w + (c >= 0 && c <= 11171 && c % 28 ? a : b); };
 
   /* ───────── 게임 설정 ───────── */
@@ -3494,6 +3504,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   const JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'.split('');
   const JONG = [''].concat('ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'.split(''));
   function compose(parts) {
+    if (typeof JV !== 'undefined' && JV.isKanaParts(parts)) return JV.compose(parts);
     const [c, v, t] = parts;
     if (!v) return c;
     const ci = CHO.indexOf(c), vi = JUNG.indexOf(v), ti = t ? JONG.indexOf(t) : 0;
@@ -3508,6 +3519,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   }
   const CONFUSE = { 'ㅏ': ['ㅓ', 'ㅑ'], 'ㅓ': ['ㅏ', 'ㅕ'], 'ㅗ': ['ㅜ', 'ㅓ'], 'ㅜ': ['ㅗ', 'ㅡ'], 'ㅕ': ['ㅓ', 'ㅑ'], 'ㅐ': ['ㅔ', 'ㅏ'], 'ㅔ': ['ㅐ', 'ㅓ'], 'ㅘ': ['ㅏ', 'ㅗ'], 'ㅣ': ['ㅡ', 'ㅓ'], 'ㅡ': ['ㅜ', 'ㅣ'] };
   function mergePlan(w) {
+    if (w.jv) return JV.mergePlan(w);      // 170단계: 가나 조합
     const syllables = Array.from(w.ko).map((s) => { const d = decompose(s); return { s, init: d.cho, add: [d.jung].concat(d.jong ? [d.jong] : []) }; });
     const need = syllables.flatMap((y) => y.add);
     let decoys = w.decoys;
@@ -4408,7 +4420,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     { id: 'say', name: 'Say the Word', desc: 'Listen, then say the word.', demo: '' },
     { id: 'beat', name: 'Say It on the Beat', desc: 'Look at the pictures and say the Korean words on the beat.', demo: '' },
   ];
-  const gameTitle = (id, tp) => (tp ? tp.name + ' · ' : '') + GAMES.find((x) => x.id === id).name;
+  const gameTitle = (id, tp) => (tp ? tp.name + ' · ' : '') + ((tp && tp.jv && JV.NAMES[id]) || GAMES.find((x) => x.id === id).name);
   const toModes = (t) => (t && t.exit ? t.exit() : Shell.go(Modes, t));
   const Modes = {
     id: 'modes',
@@ -4664,7 +4676,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (run !== S.run) return;
       await L.say(S.word.ko, 'ko');                       // ① 한국어
       if (run !== S.run) return;
-      E.rKo.textContent = S.word.ko; E.rEn.textContent = S.word.en;
+      if (S.word.jv) E.rKo.innerHTML = JV.ruby(S.word); else E.rKo.textContent = S.word.ko; E.rEn.textContent = S.word.en;
       E.result.hidden = false;
       await L.wait(220);
       await L.say(S.word.en, 'en');                       // ② 영어
@@ -4886,7 +4898,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     let PS, Q, RP, L, v, topic, words, E, S, ro, raf = 0, Wd = 0, Hd = 0, lanes = [], voiceTok = 0, btnPause, btnRestart, scoreEl;
     function mount(view, tp) {
       v = view; topic = tp; L = Life();
-      words = wordsFor(tp, 'rain').map((w) => ({ ko: w.ko.normalize('NFC'), en: w.en }));
+      words = wordsFor(tp, 'rain').map((w) => ({ ko: w.ko.normalize('NFC'), en: w.en, jv: w.jv, key: w.key }));
       Shell.title(gameTitle('rain', tp)); Shell.back(() => toModes(topic)); Sound.song('rain');
       btnPause = iconBtn(ICON.pause, 'Pause'); btnRestart = iconBtn(ICON.restart, 'Restart');
       btnPause.disabled = btnRestart.disabled = true;
@@ -4894,7 +4906,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       const sc = h('div', 'score', 'Words <b>0</b>'); scoreEl = sc.querySelector('b'); Shell.sub(sc);
       RP = h('div', 'sr-rain', '<span class="pnum"><b>0</b>/<span>0</span></span><div class="bar" aria-hidden="true"><i></i></div>'); $('subbar').appendChild(RP);
       Study.whenReady(L, () => { Q = Study.session(topic, 'rain', wordsFor(topic, 'rain')); Q.dropAll(); rainProg(); });
-      v.innerHTML = `<div class="rn"><div class="rn-play"><div class="rn-floor" aria-hidden="true"></div><div class="rn-stage" aria-hidden="true"></div><div class="rn-over start"><button class="cta" type="button">Start</button></div><div class="rn-over dim pause" hidden><button class="cta" type="button">Continue</button></div></div><form class="rn-input" autocomplete="off" novalidate><div class="rn-field"><input type="text" lang="ko" inputmode="text" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the word, then Enter" aria-label="Type the word" disabled></div></form></div>`;
+      v.innerHTML = `<div class="rn"><div class="rn-play"><div class="rn-floor" aria-hidden="true"></div><div class="rn-stage" aria-hidden="true"></div><div class="rn-over start"><button class="cta" type="button">Start</button></div><div class="rn-over dim pause" hidden><button class="cta" type="button">Continue</button></div></div><form class="rn-input" autocomplete="off" novalidate><div class="rn-field"><input type="text" lang="${typeof tp !== 'undefined' && tp && tp.jv ? 'ja' : 'ko'}" inputmode="text" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the word, then Enter" aria-label="Type the word" disabled></div></form></div>`;
       const root = v.firstElementChild;
       E = { root, play: root.querySelector('.rn-play'), stage: root.querySelector('.rn-stage'), start: root.querySelector('.start'), pause: root.querySelector('.pause'), form: root.querySelector('form'), field: root.querySelector('.rn-field'), input: root.querySelector('input') };
       S = { phase: 'ready', t: 0, nextSpawn: 0, last: performance.now(), score: 0, cards: [], deck: [], lastLane: -1 };
@@ -4927,7 +4939,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     }
     /* 틀린 철자를 입력함 (냉장고 → 냉중고): 떨어지는 단어 가운데 가장 비슷한 단어의 오답 → −1 코인 (문제당 한 번만) */
     function wrongTyped(val) {
-      if (S.cards.some((o) => o.state !== 'fall' && o.word.ko === val)) return;      // 방금 바닥에 닿았거나 이미 맞힌 단어를 한발 늦게 친 것: 또 깎지 않음
+      if (S.cards.some((o) => o.state !== 'fall' && (o.word.jv ? JV.typedOk(o.word, val) : o.word.ko === val))) return;      // 방금 바닥에 닿았거나 이미 맞힌 단어를 한발 늦게 친 것: 또 깎지 않음
       const fall = S.cards.filter((o) => o.state === 'fall').sort((a, b) => b.p - a.p);
       const c = fall[DeckCore.nearest(val, fall.map((o) => o.word.ko))];
       Sound.fail();
@@ -4988,7 +5000,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       const t = Q.next(S.cards.map((c) => c.word.id));
       if (!t) return null;
       const w0 = Q.word(t);
-      return { id: t.id, ko: w0.ko.normalize('NFC'), en: w0.en, t, rights: Q.rights(t.id) };
+      return { id: t.id, ko: w0.ko.normalize('NFC'), en: w0.en, jv: w0.jv, t, rights: Q.rights(t.id) };
     }
     function isFree(x, y, w, hh) {
       for (const o of S.cards) { const oy = yOf(o); if (x < o.x + o.w + C.gap && x + w + C.gap > o.x && y < oy + o.h + C.gap && y + hh + C.gap > oy) return false; }
@@ -4998,7 +5010,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (!Wd || !Hd || !lanes.length) return false;
       const word = drawWord();
       if (!word) return false;
-      const el = h('div', 'rn-word'), card = h('div', 'rn-card'), txt = h('span', 'ko', word.ko);
+      const el = h('div', 'rn-word'), card = h('div', 'rn-card'), txt = h('span', 'ko', word.jv ? JV.ruby(word) : word.ko);
       txt.lang = 'ko';
       card.appendChild(txt); el.appendChild(card);
       el.style.visibility = 'hidden';
@@ -5102,7 +5114,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (S.phase !== 'running') return;
       const val = E.input.value.normalize('NFC').trim();
       if (!val) return;
-      const c = S.cards.find((o) => o.state === 'fall' && o.word.ko === val);
+      const c = S.cards.find((o) => o.state === 'fall' && (o.word.jv ? JV.typedOk(o.word, val) : o.word.ko === val));
       if (c) { solve(c); E.input.value = ''; feedback('right', 260); }
       else { feedback('wrong', 360); wrongTyped(val); }
     }
@@ -10017,7 +10029,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ═════════ 게임 한 판의 문제 묶음 + 단어별 기록·복습 날짜를 기존 게임에 연결 ═════════ */
   const Study = (() => {
     const C = SRS_CONFIG;
-    const idOf = (tp, w) => (w._u || tp.id) + ':' + w.ko;   // 고유 단어 ID (총복습은 원래 단원으로) (예: "1-1:프랑스")
+    const idOf = (tp, w) => (w._u || tp.id) + ':' + (w.key || w.ko);      // 170단계: 일본어는 고정 id   // 고유 단어 ID (총복습은 원래 단원으로) (예: "1-1:프랑스")
     const data = () => Pet.srs();
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const md = (t) => { const d = new Date(t); return MON[d.getMonth()] + ' ' + d.getDate(); };
@@ -10419,14 +10431,14 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       const c = h('section', 'sw-card');
       c.setAttribute('aria-roledescription', 'word card'); c.setAttribute('aria-label', `${i + 1} of ${words.length}: ${w.ko}, ${w.en}`);
       c.innerHTML = `<figure class="art sw-art" style="--tint:${tp.tint || '#EAF6F1'}">${w.pic != null ? w.pic : artHTML(w.art)}</figure>
-        ${SylTiles.html(w.ko, 'sw-tiles')}
+        ${w.jv ? JV.cardWord(w) : SylTiles.html(w.ko, 'sw-tiles')}
         <p class="sw-en${w.sub ? ' has-sub' : ''}" lang="en">${w.en}</p>${w.sub ? `<p class="sw-sub" lang="en">${esc(w.sub)}</p>` : ''}
         <button class="be-spk big sw-play" type="button" aria-label="Play the whole word: ${w.ko}">${ICON.speaker}</button>
         <button class="sw-tap" type="button" hidden>${ICON.speaker}<b>Tap to play</b></button>`;
       const replay = () => { SwipeVoice.unlock(); if (i === active && !moving) speak(i); };   // 지금 소리를 끊고 처음부터
       c.querySelector('.sw-play').addEventListener('click', replay);
-      { const box = c.querySelector('.be-tiles'); SylTiles.wire(box, (ch, k) => { SwipeVoice.unlock(); AudioHub.say({ text: ch, lang: 'ko', key: 'swsyl:' + i + ':' + k + ':' + Date.now(), rec: w.sylRec ? w.sylRec(k) : undefined }); });      // 66단계: 음절 칸을 누르면 그 음절
-        requestAnimationFrame(() => SylTiles.fit(box, w.ko, 64, 30, 420)); }
+      if (!w.jv) { const box = c.querySelector('.be-tiles'); SylTiles.wire(box, (ch, k) => { SwipeVoice.unlock(); AudioHub.say({ text: ch, lang: 'ko', key: 'swsyl:' + i + ':' + k + ':' + Date.now(), rec: w.sylRec ? w.sylRec(k) : undefined }); });      // 66단계: 음절 칸을 누르면 그 음절
+        requestAnimationFrame(() => SylTiles.fit(box, w.ko, 64, 30, 420)); } else c.querySelector('.jv-w').addEventListener('click', replay);      // 170단계: 일본어 낱말을 누르면 전체 소리
       c.querySelector('.sw-tap').addEventListener('click', replay);
       return c;
     }
@@ -11155,9 +11167,11 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     }
     window.__recOf = (t) => !!recOf(t, 'ko');      // 확인용
     function say(req) {
-      const text = String(req && req.text != null ? req.text : '').trim();
+      let text = String(req && req.text != null ? req.text : '').trim();
       if (!text || hidden) return Promise.resolve(false);
-      const lang = req.lang === 'en' || req.lang === 'ja' ? req.lang : 'ko', now = performance.now();      // 133단계: 일본어(ja)도
+      let lang = req.lang === 'en' || req.lang === 'ja' ? req.lang : 'ko', now = performance.now();      // 133단계: 일본어(ja)도
+      if (lang === 'ko' && typeof JV !== 'undefined' && JV.isJa(text)) { text = JV.tts(text); lang = 'ja'; req = Object.assign({}, req, { rec: null }); }      // 170단계: 한국어 엔진이 일본어 낱말·가나를 읽으라고 하면 일본어 음성 (지금 묶음의 읽기: 十 = じゅう·とお)
+      else if (lang === 'ja' && typeof JV !== 'undefined' && JV.cur && JV.cur.has(text)) text = JV.tts(text);
       const key = req.key != null ? 'k:' + req.key : null, soft = 't:' + lang + ':' + text;
       const last = recent.get(key || soft);
       if (last && last.epoch === epoch && now - last.at < DUP_MS) { log('merge', { text, lang, key: req.key }); return last.p; }      // 같은 카드·같은 동작의 실수성 연속 입력
@@ -12205,10 +12219,12 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         v.classList.add('scroll');
         const wrap = h('section', 'hub ja-hub', `<h2 class="h-title">Japanese <span lang="ja">日本語</span></h2>
           <button class="tile-card hub-card ja-be" type="button"><span class="hb-big" lang="ja">表現</span><span class="tx"><b>Basic Expressions</b></span><span class="go">${ICON.go}</span></button>
-          <button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="ja">かな</span><span class="tx"><b>Japanese Letters</b></span><span class="go">${ICON.go}</span></button>`);
+          <button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="ja">かな</span><span class="tx"><b>Japanese Letters</b></span><span class="go">${ICON.go}</span></button>
+          <button class="tile-card hub-card vocab ja-voc" type="button"><span class="hb-big" lang="ja">単語</span><span class="tx"><b>Vocabulary</b></span><span class="go">${ICON.go}</span></button>`);      // 170단계: 한국어 홈의 Vocabulary와 같은 버튼
         voiceNote(wrap);
         wrap.querySelector('.ja-be').addEventListener('click', () => { Sound.tap(); Shell.go(JaBEMenu); });
         wrap.querySelector('.ja-let').addEventListener('click', () => { Sound.tap(); Shell.go(JaLetters); });
+        wrap.querySelector('.ja-voc').addEventListener('click', () => { Sound.tap(); Shell.go(JV.Topics); });
         v.appendChild(wrap);
       },
     };
@@ -12598,6 +12614,191 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     return { LangPick, JaHub, JaLetters, JaCards, JaListen, JaWrite, JaBEMenu, JaBELearn, JaMatch, KoBELearn, KoMatch };
   })();
   const LangPick = Ja.LangPick;
+  /* make_ja_vocab.py: 일본어 Vocabulary 자료 (7 주제 · 9 묶음 · 127 낱말 · 그림 135장) */
+  const JA_VOCAB = {"cats": [{"id": "countries", "en": "Countries", "ko": "나라", "ja": "国", "decks": ["countries"]}, {"id": "jobs", "en": "Jobs", "ko": "직업", "ja": "職業", "decks": ["jobs"]}, {"id": "objects", "en": "Everyday Objects", "ko": "물건", "ja": "身の回りの物", "decks": ["objects"]}, {"id": "places", "en": "Places", "ko": "장소", "ja": "場所", "decks": ["places"]}, {"id": "numbers", "en": "Numbers", "ko": "숫자", "ja": "数字", "decks": ["numbers-sino", "numbers-native"]}, {"id": "weekdays", "en": "Days of the Week", "ko": "요일", "ja": "曜日", "decks": ["weekdays"]}, {"id": "counters", "en": "Numbers with Counters", "ko": "단위명사와 합친 숫자", "ja": "助数詞", "decks": ["counter-ko", "counter-nin"]}], "decks": [{"id": "countries", "cat": "countries", "en": "Countries", "ko": "나라", "ja": "国", "n": 15}, {"id": "jobs", "cat": "jobs", "en": "Jobs", "ko": "직업", "ja": "職業", "n": 15}, {"id": "objects", "cat": "objects", "en": "Everyday Objects", "ko": "물건", "ja": "身の回りの物", "n": 15}, {"id": "places", "cat": "places", "en": "Places", "ko": "장소", "ja": "場所", "n": 15}, {"id": "numbers-sino", "cat": "numbers", "en": "Sino-Japanese Numbers", "ko": "한자계 숫자", "ja": "漢語系の数え方", "n": 15}, {"id": "numbers-native", "cat": "numbers", "en": "Native Japanese Numbers", "ko": "고유어 숫자", "ja": "和語の数え方", "n": 15}, {"id": "weekdays", "cat": "weekdays", "en": "Days of the Week", "ko": "요일", "ja": "曜日", "n": 7}, {"id": "counter-ko", "cat": "counters", "en": "Objects (個)", "ko": "개", "ja": "物の数（個）", "n": 15}, {"id": "counter-nin", "cat": "counters", "en": "People (人)", "ko": "명", "ja": "人の数（人）", "n": 15}], "words": [{"id": "ja.countries.jp", "deck": "countries", "order": 1, "kind": "word", "written": "日本", "reading": "にほん", "kana": "にほん", "mora": ["に", "ほ", "ん"], "en": "Japan", "ko": "일본", "romaji": "Nihon", "tts": "にほん", "readings": ["にほん", "にっぽん"], "forms": ["日本", "にほん", "にっぽん"], "img": ["jv/countries/jp.webp"]}, {"id": "ja.countries.kr", "deck": "countries", "order": 2, "kind": "word", "written": "韓国", "reading": "かんこく", "kana": "かんこく", "mora": ["か", "ん", "こ", "く"], "en": "South Korea", "ko": "한국", "romaji": "Kankoku", "tts": "かんこく", "readings": ["かんこく"], "forms": ["韓国", "かんこく"], "img": ["jv/countries/kr.webp"]}, {"id": "ja.countries.cn", "deck": "countries", "order": 3, "kind": "word", "written": "中国", "reading": "ちゅうごく", "kana": "ちゅうごく", "mora": ["ちゅ", "う", "ご", "く"], "en": "China", "ko": "중국", "romaji": "Chūgoku", "tts": "ちゅうごく", "readings": ["ちゅうごく"], "forms": ["中国", "ちゅうごく"], "img": ["jv/countries/cn.webp"]}, {"id": "ja.countries.us", "deck": "countries", "order": 4, "kind": "word", "written": "アメリカ", "reading": "あめりか", "kana": "アメリカ", "mora": ["ア", "メ", "リ", "カ"], "en": "United States", "ko": "미국", "romaji": "Amerika", "tts": "アメリカ", "readings": ["あめりか"], "forms": ["アメリカ", "あめりか"], "img": ["jv/countries/us.webp"]}, {"id": "ja.countries.ca", "deck": "countries", "order": 5, "kind": "word", "written": "カナダ", "reading": "かなだ", "kana": "カナダ", "mora": ["カ", "ナ", "ダ"], "en": "Canada", "ko": "캐나다", "romaji": "Kanada", "tts": "カナダ", "readings": ["かなだ"], "forms": ["カナダ", "かなだ"], "img": ["jv/countries/ca.webp"]}, {"id": "ja.countries.gb", "deck": "countries", "order": 6, "kind": "word", "written": "イギリス", "reading": "いぎりす", "kana": "イギリス", "mora": ["イ", "ギ", "リ", "ス"], "en": "United Kingdom", "ko": "영국", "romaji": "Igirisu", "tts": "イギリス", "readings": ["いぎりす"], "forms": ["イギリス", "いぎりす"], "img": ["jv/countries/gb.webp"]}, {"id": "ja.countries.fr", "deck": "countries", "order": 7, "kind": "word", "written": "フランス", "reading": "ふらんす", "kana": "フランス", "mora": ["フ", "ラ", "ン", "ス"], "en": "France", "ko": "프랑스", "romaji": "Furansu", "tts": "フランス", "readings": ["ふらんす"], "forms": ["フランス", "ふらんす"], "img": ["jv/countries/fr.webp"]}, {"id": "ja.countries.de", "deck": "countries", "order": 8, "kind": "word", "written": "ドイツ", "reading": "どいつ", "kana": "ドイツ", "mora": ["ド", "イ", "ツ"], "en": "Germany", "ko": "독일", "romaji": "Doitsu", "tts": "ドイツ", "readings": ["どいつ"], "forms": ["ドイツ", "どいつ"], "img": ["jv/countries/de.webp"]}, {"id": "ja.countries.it", "deck": "countries", "order": 9, "kind": "word", "written": "イタリア", "reading": "いたりあ", "kana": "イタリア", "mora": ["イ", "タ", "リ", "ア"], "en": "Italy", "ko": "이탈리아", "romaji": "Itaria", "tts": "イタリア", "readings": ["いたりあ"], "forms": ["イタリア", "いたりあ"], "img": ["jv/countries/it.webp"]}, {"id": "ja.countries.es", "deck": "countries", "order": 10, "kind": "word", "written": "スペイン", "reading": "すぺいん", "kana": "スペイン", "mora": ["ス", "ペ", "イ", "ン"], "en": "Spain", "ko": "스페인", "romaji": "Supein", "tts": "スペイン", "readings": ["すぺいん"], "forms": ["スペイン", "すぺいん"], "img": ["jv/countries/es.webp"]}, {"id": "ja.countries.mx", "deck": "countries", "order": 11, "kind": "word", "written": "メキシコ", "reading": "めきしこ", "kana": "メキシコ", "mora": ["メ", "キ", "シ", "コ"], "en": "Mexico", "ko": "멕시코", "romaji": "Mekishiko", "tts": "メキシコ", "readings": ["めきしこ"], "forms": ["メキシコ", "めきしこ"], "img": ["jv/countries/mx.webp"]}, {"id": "ja.countries.au", "deck": "countries", "order": 12, "kind": "word", "written": "オーストラリア", "reading": "おーすとらりあ", "kana": "オーストラリア", "mora": ["オ", "ー", "ス", "ト", "ラ", "リ", "ア"], "en": "Australia", "ko": "호주", "romaji": "Ōsutoraria", "tts": "オーストラリア", "readings": ["おーすとらりあ"], "forms": ["オーストラリア", "おーすとらりあ"], "img": ["jv/countries/au.webp"]}, {"id": "ja.countries.in", "deck": "countries", "order": 13, "kind": "word", "written": "インド", "reading": "いんど", "kana": "インド", "mora": ["イ", "ン", "ド"], "en": "India", "ko": "인도", "romaji": "Indo", "tts": "インド", "readings": ["いんど"], "forms": ["インド", "いんど"], "img": ["jv/countries/in.webp"]}, {"id": "ja.countries.vn", "deck": "countries", "order": 14, "kind": "word", "written": "ベトナム", "reading": "べとなむ", "kana": "ベトナム", "mora": ["ベ", "ト", "ナ", "ム"], "en": "Vietnam", "ko": "베트남", "romaji": "Betonamu", "tts": "ベトナム", "readings": ["べとなむ"], "forms": ["ベトナム", "べとなむ"], "img": ["jv/countries/vn.webp"]}, {"id": "ja.countries.th", "deck": "countries", "order": 15, "kind": "word", "written": "タイ", "reading": "たい", "kana": "タイ", "mora": ["タ", "イ"], "en": "Thailand", "ko": "태국", "romaji": "Tai", "tts": "タイ", "readings": ["たい"], "forms": ["タイ", "たい"], "img": ["jv/countries/th.webp"]}, {"id": "ja.jobs.teacher", "deck": "jobs", "order": 1, "kind": "word", "written": "教師", "reading": "きょうし", "kana": "きょうし", "mora": ["きょ", "う", "し"], "en": "teacher", "ko": "교사", "romaji": "kyōshi", "tts": "きょうし", "readings": ["きょうし"], "forms": ["教師", "きょうし"], "img": ["jv/jobs/teacher.webp"]}, {"id": "ja.jobs.doctor", "deck": "jobs", "order": 2, "kind": "word", "written": "医者", "reading": "いしゃ", "kana": "いしゃ", "mora": ["い", "しゃ"], "en": "doctor", "ko": "의사", "romaji": "isha", "tts": "いしゃ", "readings": ["いしゃ"], "forms": ["医者", "いしゃ"], "img": ["jv/jobs/doctor.webp"]}, {"id": "ja.jobs.nurse", "deck": "jobs", "order": 3, "kind": "word", "written": "看護師", "reading": "かんごし", "kana": "かんごし", "mora": ["か", "ん", "ご", "し"], "en": "nurse", "ko": "간호사", "romaji": "kangoshi", "tts": "かんごし", "readings": ["かんごし"], "forms": ["看護師", "かんごし"], "img": ["jv/jobs/nurse.webp"]}, {"id": "ja.jobs.office-worker", "deck": "jobs", "order": 4, "kind": "word", "written": "会社員", "reading": "かいしゃいん", "kana": "かいしゃいん", "mora": ["か", "い", "しゃ", "い", "ん"], "en": "company employee", "ko": "회사원", "romaji": "kaishain", "tts": "かいしゃいん", "readings": ["かいしゃいん"], "forms": ["会社員", "かいしゃいん"], "img": ["jv/jobs/office-worker.webp"]}, {"id": "ja.jobs.shop-assistant", "deck": "jobs", "order": 5, "kind": "word", "written": "店員", "reading": "てんいん", "kana": "てんいん", "mora": ["て", "ん", "い", "ん"], "en": "shop assistant", "ko": "점원", "romaji": "ten’in", "tts": "てんいん", "readings": ["てんいん"], "forms": ["店員", "てんいん"], "img": ["jv/jobs/shop-assistant.webp"]}, {"id": "ja.jobs.cook", "deck": "jobs", "order": 6, "kind": "word", "written": "料理人", "reading": "りょうりにん", "kana": "りょうりにん", "mora": ["りょ", "う", "り", "に", "ん"], "en": "cook", "ko": "요리사", "romaji": "ryōrinin", "tts": "りょうりにん", "readings": ["りょうりにん"], "forms": ["料理人", "りょうりにん"], "img": ["jv/jobs/cook.webp"]}, {"id": "ja.jobs.police-officer", "deck": "jobs", "order": 7, "kind": "word", "written": "警察官", "reading": "けいさつかん", "kana": "けいさつかん", "mora": ["け", "い", "さ", "つ", "か", "ん"], "en": "police officer", "ko": "경찰관", "romaji": "keisatsukan", "tts": "けいさつかん", "readings": ["けいさつかん"], "forms": ["警察官", "けいさつかん"], "img": ["jv/jobs/police-officer.webp"]}, {"id": "ja.jobs.firefighter", "deck": "jobs", "order": 8, "kind": "word", "written": "消防士", "reading": "しょうぼうし", "kana": "しょうぼうし", "mora": ["しょ", "う", "ぼ", "う", "し"], "en": "firefighter", "ko": "소방관", "romaji": "shōbōshi", "tts": "しょうぼうし", "readings": ["しょうぼうし"], "forms": ["消防士", "しょうぼうし"], "img": ["jv/jobs/firefighter.webp"]}, {"id": "ja.jobs.taxi-driver", "deck": "jobs", "order": 9, "kind": "word", "written": "タクシー運転手", "reading": "たくしーうんてんしゅ", "kana": "タクシーうんてんしゅ", "mora": ["タ", "ク", "シ", "ー", "う", "ん", "て", "ん", "しゅ"], "en": "taxi driver", "ko": "택시 기사", "romaji": "takushī untenshu", "tts": "タクシーうんてんしゅ", "readings": ["たくしーうんてんしゅ"], "forms": ["タクシー運転手", "タクシーうんてんしゅ", "たくしーうんてんしゅ"], "img": ["jv/jobs/taxi-driver.webp"]}, {"id": "ja.jobs.pharmacist", "deck": "jobs", "order": 10, "kind": "word", "written": "薬剤師", "reading": "やくざいし", "kana": "やくざいし", "mora": ["や", "く", "ざ", "い", "し"], "en": "pharmacist", "ko": "약사", "romaji": "yakuzaishi", "tts": "やくざいし", "readings": ["やくざいし"], "forms": ["薬剤師", "やくざいし"], "img": ["jv/jobs/pharmacist.webp"]}, {"id": "ja.jobs.dentist", "deck": "jobs", "order": 11, "kind": "word", "written": "歯医者", "reading": "はいしゃ", "kana": "はいしゃ", "mora": ["は", "い", "しゃ"], "en": "dentist", "ko": "치과 의사", "romaji": "haisha", "tts": "はいしゃ", "readings": ["はいしゃ"], "forms": ["歯医者", "はいしゃ"], "img": ["jv/jobs/dentist.webp"]}, {"id": "ja.jobs.hairdresser", "deck": "jobs", "order": 12, "kind": "word", "written": "美容師", "reading": "びようし", "kana": "びようし", "mora": ["び", "よ", "う", "し"], "en": "hairdresser", "ko": "미용사", "romaji": "biyōshi", "tts": "びようし", "readings": ["びようし"], "forms": ["美容師", "びようし"], "img": ["jv/jobs/hairdresser.webp"]}, {"id": "ja.jobs.postal-carrier", "deck": "jobs", "order": 13, "kind": "word", "written": "郵便配達員", "reading": "ゆうびんはいたついん", "kana": "ゆうびんはいたついん", "mora": ["ゆ", "う", "び", "ん", "は", "い", "た", "つ", "い", "ん"], "en": "mail carrier", "ko": "우편 집배원", "romaji": "yūbin haitatsuin", "tts": "ゆうびんはいたついん", "readings": ["ゆうびんはいたついん"], "forms": ["郵便配達員", "ゆうびんはいたついん"], "img": ["jv/jobs/postal-carrier.webp"]}, {"id": "ja.jobs.programmer", "deck": "jobs", "order": 14, "kind": "word", "written": "プログラマー", "reading": "ぷろぐらまー", "kana": "プログラマー", "mora": ["プ", "ロ", "グ", "ラ", "マ", "ー"], "en": "programmer", "ko": "프로그래머", "romaji": "puroguramā", "tts": "プログラマー", "readings": ["ぷろぐらまー"], "forms": ["プログラマー", "ぷろぐらまー"], "img": ["jv/jobs/programmer.webp"]}, {"id": "ja.jobs.baker", "deck": "jobs", "order": 15, "kind": "word", "written": "パン職人", "reading": "ぱんしょくにん", "kana": "パンしょくにん", "mora": ["パ", "ン", "しょ", "く", "に", "ん"], "en": "baker", "ko": "제빵사", "romaji": "pan shokunin", "tts": "パンしょくにん", "readings": ["ぱんしょくにん"], "forms": ["パン職人", "パンしょくにん", "ぱんしょくにん"], "img": ["jv/jobs/baker.webp"]}, {"id": "ja.objects.phone", "deck": "objects", "order": 1, "kind": "word", "written": "スマホ", "reading": "すまほ", "kana": "スマホ", "mora": ["ス", "マ", "ホ"], "en": "smartphone", "ko": "스마트폰", "romaji": "sumaho", "tts": "スマホ", "readings": ["すまほ"], "forms": ["スマホ", "すまほ"], "img": ["jv/objects/phone.webp"]}, {"id": "ja.objects.key", "deck": "objects", "order": 2, "kind": "word", "written": "鍵", "reading": "かぎ", "kana": "かぎ", "mora": ["か", "ぎ"], "en": "key", "ko": "열쇠", "romaji": "kagi", "tts": "かぎ", "readings": ["かぎ"], "forms": ["鍵", "かぎ"], "img": ["jv/objects/key.webp"]}, {"id": "ja.objects.wallet", "deck": "objects", "order": 3, "kind": "word", "written": "財布", "reading": "さいふ", "kana": "さいふ", "mora": ["さ", "い", "ふ"], "en": "wallet", "ko": "지갑", "romaji": "saifu", "tts": "さいふ", "readings": ["さいふ"], "forms": ["財布", "さいふ"], "img": ["jv/objects/wallet.webp"]}, {"id": "ja.objects.bag", "deck": "objects", "order": 4, "kind": "word", "written": "かばん", "reading": "かばん", "kana": "かばん", "mora": ["か", "ば", "ん"], "en": "bag", "ko": "가방", "romaji": "kaban", "tts": "かばん", "readings": ["かばん"], "forms": ["かばん", "鞄", "カバン"], "img": ["jv/objects/bag.webp"]}, {"id": "ja.objects.umbrella", "deck": "objects", "order": 5, "kind": "word", "written": "傘", "reading": "かさ", "kana": "かさ", "mora": ["か", "さ"], "en": "umbrella", "ko": "우산", "romaji": "kasa", "tts": "かさ", "readings": ["かさ"], "forms": ["傘", "かさ"], "img": ["jv/objects/umbrella.webp"]}, {"id": "ja.objects.glasses", "deck": "objects", "order": 6, "kind": "word", "written": "眼鏡", "reading": "めがね", "kana": "めがね", "mora": ["め", "が", "ね"], "en": "glasses", "ko": "안경", "romaji": "megane", "tts": "めがね", "readings": ["めがね"], "forms": ["眼鏡", "めがね", "メガネ"], "img": ["jv/objects/glasses.webp"]}, {"id": "ja.objects.book", "deck": "objects", "order": 7, "kind": "word", "written": "本", "reading": "ほん", "kana": "ほん", "mora": ["ほ", "ん"], "en": "book", "ko": "책", "romaji": "hon", "tts": "ほん", "readings": ["ほん"], "forms": ["本", "ほん"], "img": ["jv/objects/book.webp"]}, {"id": "ja.objects.notebook", "deck": "objects", "order": 8, "kind": "word", "written": "ノート", "reading": "のーと", "kana": "ノート", "mora": ["ノ", "ー", "ト"], "en": "notebook", "ko": "공책", "romaji": "nōto", "tts": "ノート", "readings": ["のーと"], "forms": ["ノート", "のーと"], "img": ["jv/objects/notebook.webp"]}, {"id": "ja.objects.pencil", "deck": "objects", "order": 9, "kind": "word", "written": "鉛筆", "reading": "えんぴつ", "kana": "えんぴつ", "mora": ["え", "ん", "ぴ", "つ"], "en": "pencil", "ko": "연필", "romaji": "enpitsu", "tts": "えんぴつ", "readings": ["えんぴつ"], "forms": ["鉛筆", "えんぴつ"], "img": ["jv/objects/pencil.webp"]}, {"id": "ja.objects.pen", "deck": "objects", "order": 10, "kind": "word", "written": "ボールペン", "reading": "ぼーるぺん", "kana": "ボールペン", "mora": ["ボ", "ー", "ル", "ペ", "ン"], "en": "ballpoint pen", "ko": "볼펜", "romaji": "bōrupen", "tts": "ボールペン", "readings": ["ぼーるぺん"], "forms": ["ボールペン", "ぼーるぺん"], "img": ["jv/objects/pen.webp"]}, {"id": "ja.objects.eraser", "deck": "objects", "order": 11, "kind": "word", "written": "消しゴム", "reading": "けしごむ", "kana": "けしゴム", "mora": ["け", "し", "ゴ", "ム"], "en": "eraser", "ko": "지우개", "romaji": "keshigomu", "tts": "けしゴム", "readings": ["けしごむ"], "forms": ["消しゴム", "けしゴム", "けしごむ"], "img": ["jv/objects/eraser.webp"]}, {"id": "ja.objects.scissors", "deck": "objects", "order": 12, "kind": "word", "written": "はさみ", "reading": "はさみ", "kana": "はさみ", "mora": ["は", "さ", "み"], "en": "scissors", "ko": "가위", "romaji": "hasami", "tts": "はさみ", "readings": ["はさみ"], "forms": ["はさみ", "鋏", "ハサミ"], "img": ["jv/objects/scissors.webp"]}, {"id": "ja.objects.watch", "deck": "objects", "order": 13, "kind": "word", "written": "腕時計", "reading": "うでどけい", "kana": "うでどけい", "mora": ["う", "で", "ど", "け", "い"], "en": "wristwatch", "ko": "손목시계", "romaji": "udedokei", "tts": "うでどけい", "readings": ["うでどけい"], "forms": ["腕時計", "うでどけい"], "img": ["jv/objects/watch.webp"]}, {"id": "ja.objects.laptop", "deck": "objects", "order": 14, "kind": "word", "written": "ノートパソコン", "reading": "のーとぱそこん", "kana": "ノートパソコン", "mora": ["ノ", "ー", "ト", "パ", "ソ", "コ", "ン"], "en": "laptop", "ko": "노트북 컴퓨터", "romaji": "nōto pasokon", "tts": "ノートパソコン", "readings": ["のーとぱそこん"], "forms": ["ノートパソコン", "のーとぱそこん"], "img": ["jv/objects/laptop.webp"]}, {"id": "ja.objects.bottle", "deck": "objects", "order": 15, "kind": "word", "written": "水筒", "reading": "すいとう", "kana": "すいとう", "mora": ["す", "い", "と", "う"], "en": "reusable water bottle", "ko": "휴대용 물병", "romaji": "suitō", "tts": "すいとう", "readings": ["すいとう"], "forms": ["水筒", "すいとう"], "img": ["jv/objects/bottle.webp"]}, {"id": "ja.places.station", "deck": "places", "order": 1, "kind": "word", "written": "駅", "reading": "えき", "kana": "えき", "mora": ["え", "き"], "en": "train station", "ko": "기차역·전철역", "romaji": "eki", "tts": "えき", "readings": ["えき"], "forms": ["駅", "えき"], "img": ["jv/places/station.webp"]}, {"id": "ja.places.convenience-store", "deck": "places", "order": 2, "kind": "word", "written": "コンビニ", "reading": "こんびに", "kana": "コンビニ", "mora": ["コ", "ン", "ビ", "ニ"], "en": "convenience store", "ko": "편의점", "romaji": "konbini", "tts": "コンビニ", "readings": ["こんびに"], "forms": ["コンビニ", "こんびに"], "img": ["jv/places/convenience-store.webp"]}, {"id": "ja.places.supermarket", "deck": "places", "order": 3, "kind": "word", "written": "スーパー", "reading": "すーぱー", "kana": "スーパー", "mora": ["ス", "ー", "パ", "ー"], "en": "supermarket", "ko": "슈퍼마켓", "romaji": "sūpā", "tts": "スーパー", "readings": ["すーぱー"], "forms": ["スーパー", "すーぱー"], "img": ["jv/places/supermarket.webp"]}, {"id": "ja.places.school", "deck": "places", "order": 4, "kind": "word", "written": "学校", "reading": "がっこう", "kana": "がっこう", "mora": ["が", "っ", "こ", "う"], "en": "school", "ko": "학교", "romaji": "gakkō", "tts": "がっこう", "readings": ["がっこう"], "forms": ["学校", "がっこう"], "img": ["jv/places/school.webp"]}, {"id": "ja.places.hospital", "deck": "places", "order": 5, "kind": "word", "written": "病院", "reading": "びょういん", "kana": "びょういん", "mora": ["びょ", "う", "い", "ん"], "en": "hospital", "ko": "병원", "romaji": "byōin", "tts": "びょういん", "readings": ["びょういん"], "forms": ["病院", "びょういん"], "img": ["jv/places/hospital.webp"]}, {"id": "ja.places.pharmacy", "deck": "places", "order": 6, "kind": "word", "written": "薬局", "reading": "やっきょく", "kana": "やっきょく", "mora": ["や", "っ", "きょ", "く"], "en": "pharmacy", "ko": "약국", "romaji": "yakkyoku", "tts": "やっきょく", "readings": ["やっきょく"], "forms": ["薬局", "やっきょく"], "img": ["jv/places/pharmacy.webp"]}, {"id": "ja.places.bank", "deck": "places", "order": 7, "kind": "word", "written": "銀行", "reading": "ぎんこう", "kana": "ぎんこう", "mora": ["ぎ", "ん", "こ", "う"], "en": "bank", "ko": "은행", "romaji": "ginkō", "tts": "ぎんこう", "readings": ["ぎんこう"], "forms": ["銀行", "ぎんこう"], "img": ["jv/places/bank.webp"]}, {"id": "ja.places.post-office", "deck": "places", "order": 8, "kind": "word", "written": "郵便局", "reading": "ゆうびんきょく", "kana": "ゆうびんきょく", "mora": ["ゆ", "う", "び", "ん", "きょ", "く"], "en": "post office", "ko": "우체국", "romaji": "yūbinkyoku", "tts": "ゆうびんきょく", "readings": ["ゆうびんきょく"], "forms": ["郵便局", "ゆうびんきょく"], "img": ["jv/places/post-office.webp"]}, {"id": "ja.places.library", "deck": "places", "order": 9, "kind": "word", "written": "図書館", "reading": "としょかん", "kana": "としょかん", "mora": ["と", "しょ", "か", "ん"], "en": "library", "ko": "도서관", "romaji": "toshokan", "tts": "としょかん", "readings": ["としょかん"], "forms": ["図書館", "としょかん"], "img": ["jv/places/library.webp"]}, {"id": "ja.places.park", "deck": "places", "order": 10, "kind": "word", "written": "公園", "reading": "こうえん", "kana": "こうえん", "mora": ["こ", "う", "え", "ん"], "en": "park", "ko": "공원", "romaji": "kōen", "tts": "こうえん", "readings": ["こうえん"], "forms": ["公園", "こうえん"], "img": ["jv/places/park.webp"]}, {"id": "ja.places.restaurant", "deck": "places", "order": 11, "kind": "word", "written": "レストラン", "reading": "れすとらん", "kana": "レストラン", "mora": ["レ", "ス", "ト", "ラ", "ン"], "en": "restaurant", "ko": "레스토랑", "romaji": "resutoran", "tts": "レストラン", "readings": ["れすとらん"], "forms": ["レストラン", "れすとらん"], "img": ["jv/places/restaurant.webp"]}, {"id": "ja.places.cafe", "deck": "places", "order": 12, "kind": "word", "written": "カフェ", "reading": "かふぇ", "kana": "カフェ", "mora": ["カ", "フェ"], "en": "café", "ko": "카페", "romaji": "kafe", "tts": "カフェ", "readings": ["かふぇ"], "forms": ["カフェ", "かふぇ"], "img": ["jv/places/cafe.webp"]}, {"id": "ja.places.bakery", "deck": "places", "order": 13, "kind": "word", "written": "パン屋", "reading": "ぱんや", "kana": "パンや", "mora": ["パ", "ン", "や"], "en": "bakery", "ko": "빵집", "romaji": "pan’ya", "tts": "パンや", "readings": ["ぱんや"], "forms": ["パン屋", "パンや", "ぱんや"], "img": ["jv/places/bakery.webp"]}, {"id": "ja.places.cinema", "deck": "places", "order": 14, "kind": "word", "written": "映画館", "reading": "えいがかん", "kana": "えいがかん", "mora": ["え", "い", "が", "か", "ん"], "en": "cinema", "ko": "영화관", "romaji": "eigakan", "tts": "えいがかん", "readings": ["えいがかん"], "forms": ["映画館", "えいがかん"], "img": ["jv/places/cinema.webp"]}, {"id": "ja.places.airport", "deck": "places", "order": 15, "kind": "word", "written": "空港", "reading": "くうこう", "kana": "くうこう", "mora": ["く", "う", "こ", "う"], "en": "airport", "ko": "공항", "romaji": "kūkō", "tts": "くうこう", "readings": ["くうこう"], "forms": ["空港", "くうこう"], "img": ["jv/places/airport.webp"]}, {"id": "ja.numbers-sino.0", "deck": "numbers-sino", "order": 1, "kind": "number", "written": "零", "reading": "れい", "kana": "れい", "mora": ["れ", "い"], "en": "zero", "ko": "영", "romaji": "rei", "tts": "れい", "readings": ["れい", "ぜろ"], "forms": ["零", "れい", "ゼロ"], "img": ["jv/numbers-sino/0.webp"], "value": 0}, {"id": "ja.numbers-sino.1", "deck": "numbers-sino", "order": 2, "kind": "number", "written": "一", "reading": "いち", "kana": "いち", "mora": ["い", "ち"], "en": "one", "ko": "일", "romaji": "ichi", "tts": "いち", "readings": ["いち"], "forms": ["一", "いち"], "img": ["jv/numbers-sino/1.webp"], "value": 1}, {"id": "ja.numbers-sino.2", "deck": "numbers-sino", "order": 3, "kind": "number", "written": "二", "reading": "に", "kana": "に", "mora": ["に"], "en": "two", "ko": "이", "romaji": "ni", "tts": "に", "readings": ["に"], "forms": ["二", "に"], "img": ["jv/numbers-sino/2.webp"], "value": 2}, {"id": "ja.numbers-sino.3", "deck": "numbers-sino", "order": 4, "kind": "number", "written": "三", "reading": "さん", "kana": "さん", "mora": ["さ", "ん"], "en": "three", "ko": "삼", "romaji": "san", "tts": "さん", "readings": ["さん"], "forms": ["三", "さん"], "img": ["jv/numbers-sino/3.webp"], "value": 3}, {"id": "ja.numbers-sino.4", "deck": "numbers-sino", "order": 5, "kind": "number", "written": "四", "reading": "し", "kana": "し", "mora": ["し"], "en": "four", "ko": "사", "romaji": "shi", "tts": "し", "readings": ["し", "よん"], "forms": ["四", "し", "よん"], "img": ["jv/numbers-sino/4.webp"], "value": 4}, {"id": "ja.numbers-sino.5", "deck": "numbers-sino", "order": 6, "kind": "number", "written": "五", "reading": "ご", "kana": "ご", "mora": ["ご"], "en": "five", "ko": "오", "romaji": "go", "tts": "ご", "readings": ["ご"], "forms": ["五", "ご"], "img": ["jv/numbers-sino/5.webp"], "value": 5}, {"id": "ja.numbers-sino.6", "deck": "numbers-sino", "order": 7, "kind": "number", "written": "六", "reading": "ろく", "kana": "ろく", "mora": ["ろ", "く"], "en": "six", "ko": "육", "romaji": "roku", "tts": "ろく", "readings": ["ろく"], "forms": ["六", "ろく"], "img": ["jv/numbers-sino/6.webp"], "value": 6}, {"id": "ja.numbers-sino.7", "deck": "numbers-sino", "order": 8, "kind": "number", "written": "七", "reading": "しち", "kana": "しち", "mora": ["し", "ち"], "en": "seven", "ko": "칠", "romaji": "shichi", "tts": "しち", "readings": ["しち", "なな"], "forms": ["七", "しち", "なな"], "img": ["jv/numbers-sino/7.webp"], "value": 7}, {"id": "ja.numbers-sino.8", "deck": "numbers-sino", "order": 9, "kind": "number", "written": "八", "reading": "はち", "kana": "はち", "mora": ["は", "ち"], "en": "eight", "ko": "팔", "romaji": "hachi", "tts": "はち", "readings": ["はち"], "forms": ["八", "はち"], "img": ["jv/numbers-sino/8.webp"], "value": 8}, {"id": "ja.numbers-sino.9", "deck": "numbers-sino", "order": 10, "kind": "number", "written": "九", "reading": "きゅう", "kana": "きゅう", "mora": ["きゅ", "う"], "en": "nine", "ko": "구", "romaji": "kyū", "tts": "きゅう", "readings": ["きゅう", "く"], "forms": ["九", "きゅう", "く"], "img": ["jv/numbers-sino/9.webp"], "value": 9}, {"id": "ja.numbers-sino.10", "deck": "numbers-sino", "order": 11, "kind": "number", "written": "十", "reading": "じゅう", "kana": "じゅう", "mora": ["じゅ", "う"], "en": "ten", "ko": "십", "romaji": "jū", "tts": "じゅう", "readings": ["じゅう"], "forms": ["十", "じゅう"], "img": ["jv/numbers-sino/10.webp"], "value": 10}, {"id": "ja.numbers-sino.20", "deck": "numbers-sino", "order": 12, "kind": "number", "written": "二十", "reading": "にじゅう", "kana": "にじゅう", "mora": ["に", "じゅ", "う"], "en": "twenty", "ko": "이십", "romaji": "nijū", "tts": "にじゅう", "readings": ["にじゅう"], "forms": ["二十", "にじゅう"], "img": ["jv/numbers-sino/20.webp"], "value": 20}, {"id": "ja.numbers-sino.100", "deck": "numbers-sino", "order": 13, "kind": "number", "written": "百", "reading": "ひゃく", "kana": "ひゃく", "mora": ["ひゃ", "く"], "en": "one hundred", "ko": "백", "romaji": "hyaku", "tts": "ひゃく", "readings": ["ひゃく"], "forms": ["百", "ひゃく"], "img": ["jv/numbers-sino/100.webp"], "value": 100}, {"id": "ja.numbers-sino.1000", "deck": "numbers-sino", "order": 14, "kind": "number", "written": "千", "reading": "せん", "kana": "せん", "mora": ["せ", "ん"], "en": "one thousand", "ko": "천", "romaji": "sen", "tts": "せん", "readings": ["せん"], "forms": ["千", "せん"], "img": ["jv/numbers-sino/1000.webp"], "value": 1000}, {"id": "ja.numbers-sino.10000", "deck": "numbers-sino", "order": 15, "kind": "number", "written": "一万", "reading": "いちまん", "kana": "いちまん", "mora": ["い", "ち", "ま", "ん"], "en": "ten thousand", "ko": "일만", "romaji": "ichiman", "tts": "いちまん", "readings": ["いちまん"], "forms": ["一万", "いちまん"], "img": ["jv/numbers-sino/10000.webp"], "value": 10000}, {"id": "ja.numbers-native.1", "deck": "numbers-native", "order": 1, "kind": "native-count", "written": "一つ", "reading": "ひとつ", "kana": "ひとつ", "mora": ["ひ", "と", "つ"], "en": "one thing", "ko": "하나", "romaji": "hitotsu", "tts": "ひとつ", "readings": ["ひとつ"], "forms": ["一つ", "ひとつ", "1つ"], "img": ["jv/numbers-native/1.webp"], "value": 1}, {"id": "ja.numbers-native.2", "deck": "numbers-native", "order": 2, "kind": "native-count", "written": "二つ", "reading": "ふたつ", "kana": "ふたつ", "mora": ["ふ", "た", "つ"], "en": "two things", "ko": "둘", "romaji": "futatsu", "tts": "ふたつ", "readings": ["ふたつ"], "forms": ["二つ", "ふたつ", "2つ"], "img": ["jv/numbers-native/2.webp"], "value": 2}, {"id": "ja.numbers-native.3", "deck": "numbers-native", "order": 3, "kind": "native-count", "written": "三つ", "reading": "みっつ", "kana": "みっつ", "mora": ["み", "っ", "つ"], "en": "three things", "ko": "셋", "romaji": "mittsu", "tts": "みっつ", "readings": ["みっつ"], "forms": ["三つ", "みっつ", "3つ"], "img": ["jv/numbers-native/3.webp"], "value": 3}, {"id": "ja.numbers-native.4", "deck": "numbers-native", "order": 4, "kind": "native-count", "written": "四つ", "reading": "よっつ", "kana": "よっつ", "mora": ["よ", "っ", "つ"], "en": "four things", "ko": "넷", "romaji": "yottsu", "tts": "よっつ", "readings": ["よっつ"], "forms": ["四つ", "よっつ", "4つ"], "img": ["jv/numbers-native/4.webp"], "value": 4}, {"id": "ja.numbers-native.5", "deck": "numbers-native", "order": 5, "kind": "native-count", "written": "五つ", "reading": "いつつ", "kana": "いつつ", "mora": ["い", "つ", "つ"], "en": "five things", "ko": "다섯", "romaji": "itsutsu", "tts": "いつつ", "readings": ["いつつ"], "forms": ["五つ", "いつつ", "5つ"], "img": ["jv/numbers-native/5.webp"], "value": 5}, {"id": "ja.numbers-native.6", "deck": "numbers-native", "order": 6, "kind": "native-count", "written": "六つ", "reading": "むっつ", "kana": "むっつ", "mora": ["む", "っ", "つ"], "en": "six things", "ko": "여섯", "romaji": "muttsu", "tts": "むっつ", "readings": ["むっつ"], "forms": ["六つ", "むっつ", "6つ"], "img": ["jv/numbers-native/6.webp"], "value": 6}, {"id": "ja.numbers-native.7", "deck": "numbers-native", "order": 7, "kind": "native-count", "written": "七つ", "reading": "ななつ", "kana": "ななつ", "mora": ["な", "な", "つ"], "en": "seven things", "ko": "일곱", "romaji": "nanatsu", "tts": "ななつ", "readings": ["ななつ"], "forms": ["七つ", "ななつ", "7つ"], "img": ["jv/numbers-native/7.webp"], "value": 7}, {"id": "ja.numbers-native.8", "deck": "numbers-native", "order": 8, "kind": "native-count", "written": "八つ", "reading": "やっつ", "kana": "やっつ", "mora": ["や", "っ", "つ"], "en": "eight things", "ko": "여덟", "romaji": "yattsu", "tts": "やっつ", "readings": ["やっつ"], "forms": ["八つ", "やっつ", "8つ"], "img": ["jv/numbers-native/8.webp"], "value": 8}, {"id": "ja.numbers-native.9", "deck": "numbers-native", "order": 9, "kind": "native-count", "written": "九つ", "reading": "ここのつ", "kana": "ここのつ", "mora": ["こ", "こ", "の", "つ"], "en": "nine things", "ko": "아홉", "romaji": "kokonotsu", "tts": "ここのつ", "readings": ["ここのつ"], "forms": ["九つ", "ここのつ", "9つ"], "img": ["jv/numbers-native/9.webp"], "value": 9}, {"id": "ja.numbers-native.10", "deck": "numbers-native", "order": 10, "kind": "native-count", "written": "十", "reading": "とお", "kana": "とお", "mora": ["と", "お"], "en": "ten things", "ko": "열", "romaji": "tō", "tts": "とお", "readings": ["とお"], "forms": ["十", "とお"], "img": ["jv/numbers-native/10.webp"], "value": 10}, {"id": "ja.numbers-native.how-many", "deck": "numbers-native", "order": 11, "kind": "native-expression", "written": "いくつ", "reading": "いくつ", "kana": "いくつ", "mora": ["い", "く", "つ"], "en": "how many things?", "ko": "몇 개", "romaji": "ikutsu", "tts": "いくつ", "readings": ["いくつ"], "forms": ["いくつ"], "img": ["jv/numbers-native/how-many.webp"]}, {"id": "ja.numbers-native.one-more", "deck": "numbers-native", "order": 12, "kind": "native-expression", "written": "もう一つ", "reading": "もうひとつ", "kana": "もうひとつ", "mora": ["も", "う", "ひ", "と", "つ"], "en": "one more", "ko": "하나 더", "romaji": "mō hitotsu", "tts": "もうひとつ", "readings": ["もうひとつ"], "forms": ["もう一つ", "もうひとつ"], "img": ["jv/numbers-native/one-more.webp"]}, {"id": "ja.numbers-native.only-one", "deck": "numbers-native", "order": 13, "kind": "native-expression", "written": "一つだけ", "reading": "ひとつだけ", "kana": "ひとつだけ", "mora": ["ひ", "と", "つ", "だ", "け"], "en": "only one", "ko": "딱 하나만", "romaji": "hitotsu dake", "tts": "ひとつだけ", "readings": ["ひとつだけ"], "forms": ["一つだけ", "ひとつだけ"], "img": ["jv/numbers-native/only-one.webp"]}, {"id": "ja.numbers-native.one-each", "deck": "numbers-native", "order": 14, "kind": "native-expression", "written": "一つずつ", "reading": "ひとつずつ", "kana": "ひとつずつ", "mora": ["ひ", "と", "つ", "ず", "つ"], "en": "one each", "ko": "하나씩", "romaji": "hitotsu zutsu", "tts": "ひとつずつ", "readings": ["ひとつずつ"], "forms": ["一つずつ", "ひとつずつ"], "img": ["jv/numbers-native/one-each.webp"]}, {"id": "ja.numbers-native.two-each", "deck": "numbers-native", "order": 15, "kind": "native-expression", "written": "二つずつ", "reading": "ふたつずつ", "kana": "ふたつずつ", "mora": ["ふ", "た", "つ", "ず", "つ"], "en": "two each", "ko": "둘씩", "romaji": "futatsu zutsu", "tts": "ふたつずつ", "readings": ["ふたつずつ"], "forms": ["二つずつ", "ふたつずつ"], "img": ["jv/numbers-native/two-each.webp"]}, {"id": "ja.weekdays.mon", "deck": "weekdays", "order": 1, "kind": "weekday", "written": "月曜日", "reading": "げつようび", "kana": "げつようび", "mora": ["げ", "つ", "よ", "う", "び"], "en": "Monday", "ko": "월요일", "romaji": "getsuyōbi", "tts": "げつようび", "readings": ["げつようび"], "forms": ["月曜日", "げつようび"], "img": ["jv/weekdays/mon.webp", "jv/weekdays/mon-planner.webp", "jv/weekdays/mon-daypage.webp"], "value": 1}, {"id": "ja.weekdays.tue", "deck": "weekdays", "order": 2, "kind": "weekday", "written": "火曜日", "reading": "かようび", "kana": "かようび", "mora": ["か", "よ", "う", "び"], "en": "Tuesday", "ko": "화요일", "romaji": "kayōbi", "tts": "かようび", "readings": ["かようび"], "forms": ["火曜日", "かようび"], "img": ["jv/weekdays/tue.webp", "jv/weekdays/tue-planner.webp"], "value": 2}, {"id": "ja.weekdays.wed", "deck": "weekdays", "order": 3, "kind": "weekday", "written": "水曜日", "reading": "すいようび", "kana": "すいようび", "mora": ["す", "い", "よ", "う", "び"], "en": "Wednesday", "ko": "수요일", "romaji": "suiyōbi", "tts": "すいようび", "readings": ["すいようび"], "forms": ["水曜日", "すいようび"], "img": ["jv/weekdays/wed.webp", "jv/weekdays/wed-planner.webp"], "value": 3}, {"id": "ja.weekdays.thu", "deck": "weekdays", "order": 4, "kind": "weekday", "written": "木曜日", "reading": "もくようび", "kana": "もくようび", "mora": ["も", "く", "よ", "う", "び"], "en": "Thursday", "ko": "목요일", "romaji": "mokuyōbi", "tts": "もくようび", "readings": ["もくようび"], "forms": ["木曜日", "もくようび"], "img": ["jv/weekdays/thu.webp", "jv/weekdays/thu-planner.webp"], "value": 4}, {"id": "ja.weekdays.fri", "deck": "weekdays", "order": 5, "kind": "weekday", "written": "金曜日", "reading": "きんようび", "kana": "きんようび", "mora": ["き", "ん", "よ", "う", "び"], "en": "Friday", "ko": "금요일", "romaji": "kin’yōbi", "tts": "きんようび", "readings": ["きんようび"], "forms": ["金曜日", "きんようび"], "img": ["jv/weekdays/fri.webp", "jv/weekdays/fri-planner.webp"], "value": 5}, {"id": "ja.weekdays.sat", "deck": "weekdays", "order": 6, "kind": "weekday", "written": "土曜日", "reading": "どようび", "kana": "どようび", "mora": ["ど", "よ", "う", "び"], "en": "Saturday", "ko": "토요일", "romaji": "doyōbi", "tts": "どようび", "readings": ["どようび"], "forms": ["土曜日", "どようび"], "img": ["jv/weekdays/sat.webp", "jv/weekdays/sat-planner.webp"], "value": 6}, {"id": "ja.weekdays.sun", "deck": "weekdays", "order": 7, "kind": "weekday", "written": "日曜日", "reading": "にちようび", "kana": "にちようび", "mora": ["に", "ち", "よ", "う", "び"], "en": "Sunday", "ko": "일요일", "romaji": "nichiyōbi", "tts": "にちようび", "readings": ["にちようび"], "forms": ["日曜日", "にちようび"], "img": ["jv/weekdays/sun.webp", "jv/weekdays/sun-planner.webp"], "value": 7}, {"id": "ja.counter-ko.1", "deck": "counter-ko", "order": 1, "kind": "counter", "written": "一個", "reading": "いっこ", "kana": "いっこ", "mora": ["い", "っ", "こ"], "en": "one small object", "ko": "한 개", "romaji": "ikko", "tts": "いっこ", "readings": ["いっこ"], "forms": ["一個", "いっこ", "1個"], "img": ["jv/counter-ko/1.webp"], "value": 1}, {"id": "ja.counter-ko.2", "deck": "counter-ko", "order": 2, "kind": "counter", "written": "二個", "reading": "にこ", "kana": "にこ", "mora": ["に", "こ"], "en": "two small objects", "ko": "두 개", "romaji": "niko", "tts": "にこ", "readings": ["にこ"], "forms": ["二個", "にこ", "2個"], "img": ["jv/counter-ko/2.webp"], "value": 2}, {"id": "ja.counter-ko.3", "deck": "counter-ko", "order": 3, "kind": "counter", "written": "三個", "reading": "さんこ", "kana": "さんこ", "mora": ["さ", "ん", "こ"], "en": "three small objects", "ko": "세 개", "romaji": "sanko", "tts": "さんこ", "readings": ["さんこ"], "forms": ["三個", "さんこ", "3個"], "img": ["jv/counter-ko/3.webp"], "value": 3}, {"id": "ja.counter-ko.4", "deck": "counter-ko", "order": 4, "kind": "counter", "written": "四個", "reading": "よんこ", "kana": "よんこ", "mora": ["よ", "ん", "こ"], "en": "four small objects", "ko": "네 개", "romaji": "yonko", "tts": "よんこ", "readings": ["よんこ"], "forms": ["四個", "よんこ", "4個"], "img": ["jv/counter-ko/4.webp"], "value": 4}, {"id": "ja.counter-ko.5", "deck": "counter-ko", "order": 5, "kind": "counter", "written": "五個", "reading": "ごこ", "kana": "ごこ", "mora": ["ご", "こ"], "en": "five small objects", "ko": "다섯 개", "romaji": "goko", "tts": "ごこ", "readings": ["ごこ"], "forms": ["五個", "ごこ", "5個"], "img": ["jv/counter-ko/5.webp"], "value": 5}, {"id": "ja.counter-ko.6", "deck": "counter-ko", "order": 6, "kind": "counter", "written": "六個", "reading": "ろっこ", "kana": "ろっこ", "mora": ["ろ", "っ", "こ"], "en": "six small objects", "ko": "여섯 개", "romaji": "rokko", "tts": "ろっこ", "readings": ["ろっこ"], "forms": ["六個", "ろっこ", "6個"], "img": ["jv/counter-ko/6.webp"], "value": 6}, {"id": "ja.counter-ko.7", "deck": "counter-ko", "order": 7, "kind": "counter", "written": "七個", "reading": "ななこ", "kana": "ななこ", "mora": ["な", "な", "こ"], "en": "seven small objects", "ko": "일곱 개", "romaji": "nanako", "tts": "ななこ", "readings": ["ななこ"], "forms": ["七個", "ななこ", "7個"], "img": ["jv/counter-ko/7.webp"], "value": 7}, {"id": "ja.counter-ko.8", "deck": "counter-ko", "order": 8, "kind": "counter", "written": "八個", "reading": "はっこ", "kana": "はっこ", "mora": ["は", "っ", "こ"], "en": "eight small objects", "ko": "여덟 개", "romaji": "hakko", "tts": "はっこ", "readings": ["はっこ", "はちこ"], "forms": ["八個", "はっこ", "8個", "はちこ"], "img": ["jv/counter-ko/8.webp"], "value": 8}, {"id": "ja.counter-ko.9", "deck": "counter-ko", "order": 9, "kind": "counter", "written": "九個", "reading": "きゅうこ", "kana": "きゅうこ", "mora": ["きゅ", "う", "こ"], "en": "nine small objects", "ko": "아홉 개", "romaji": "kyūko", "tts": "きゅうこ", "readings": ["きゅうこ"], "forms": ["九個", "きゅうこ", "9個"], "img": ["jv/counter-ko/9.webp"], "value": 9}, {"id": "ja.counter-ko.10", "deck": "counter-ko", "order": 10, "kind": "counter", "written": "十個", "reading": "じゅっこ", "kana": "じゅっこ", "mora": ["じゅ", "っ", "こ"], "en": "ten small objects", "ko": "열 개", "romaji": "jukko", "tts": "じゅっこ", "readings": ["じゅっこ", "じっこ"], "forms": ["十個", "じゅっこ", "10個", "じっこ"], "img": ["jv/counter-ko/10.webp"], "value": 10}, {"id": "ja.counter-ko.11", "deck": "counter-ko", "order": 11, "kind": "counter", "written": "十一個", "reading": "じゅういっこ", "kana": "じゅういっこ", "mora": ["じゅ", "う", "い", "っ", "こ"], "en": "eleven small objects", "ko": "열한 개", "romaji": "jūikko", "tts": "じゅういっこ", "readings": ["じゅういっこ"], "forms": ["十一個", "じゅういっこ", "11個"], "img": ["jv/counter-ko/11.webp"], "value": 11}, {"id": "ja.counter-ko.12", "deck": "counter-ko", "order": 12, "kind": "counter", "written": "十二個", "reading": "じゅうにこ", "kana": "じゅうにこ", "mora": ["じゅ", "う", "に", "こ"], "en": "twelve small objects", "ko": "열두 개", "romaji": "jūniko", "tts": "じゅうにこ", "readings": ["じゅうにこ"], "forms": ["十二個", "じゅうにこ", "12個"], "img": ["jv/counter-ko/12.webp"], "value": 12}, {"id": "ja.counter-ko.13", "deck": "counter-ko", "order": 13, "kind": "counter", "written": "十三個", "reading": "じゅうさんこ", "kana": "じゅうさんこ", "mora": ["じゅ", "う", "さ", "ん", "こ"], "en": "thirteen small objects", "ko": "열세 개", "romaji": "jūsanko", "tts": "じゅうさんこ", "readings": ["じゅうさんこ"], "forms": ["十三個", "じゅうさんこ", "13個"], "img": ["jv/counter-ko/13.webp"], "value": 13}, {"id": "ja.counter-ko.14", "deck": "counter-ko", "order": 14, "kind": "counter", "written": "十四個", "reading": "じゅうよんこ", "kana": "じゅうよんこ", "mora": ["じゅ", "う", "よ", "ん", "こ"], "en": "fourteen small objects", "ko": "열네 개", "romaji": "jūyonko", "tts": "じゅうよんこ", "readings": ["じゅうよんこ"], "forms": ["十四個", "じゅうよんこ", "14個"], "img": ["jv/counter-ko/14.webp"], "value": 14}, {"id": "ja.counter-ko.15", "deck": "counter-ko", "order": 15, "kind": "counter", "written": "十五個", "reading": "じゅうごこ", "kana": "じゅうごこ", "mora": ["じゅ", "う", "ご", "こ"], "en": "fifteen small objects", "ko": "열다섯 개", "romaji": "jūgoko", "tts": "じゅうごこ", "readings": ["じゅうごこ"], "forms": ["十五個", "じゅうごこ", "15個"], "img": ["jv/counter-ko/15.webp"], "value": 15}, {"id": "ja.counter-nin.1", "deck": "counter-nin", "order": 1, "kind": "counter", "written": "一人", "reading": "ひとり", "kana": "ひとり", "mora": ["ひ", "と", "り"], "en": "one person", "ko": "한 명", "romaji": "hitori", "tts": "ひとり", "readings": ["ひとり"], "forms": ["一人", "ひとり", "1人"], "img": ["jv/counter-nin/1.webp"], "value": 1}, {"id": "ja.counter-nin.2", "deck": "counter-nin", "order": 2, "kind": "counter", "written": "二人", "reading": "ふたり", "kana": "ふたり", "mora": ["ふ", "た", "り"], "en": "two people", "ko": "두 명", "romaji": "futari", "tts": "ふたり", "readings": ["ふたり"], "forms": ["二人", "ふたり", "2人"], "img": ["jv/counter-nin/2.webp"], "value": 2}, {"id": "ja.counter-nin.3", "deck": "counter-nin", "order": 3, "kind": "counter", "written": "三人", "reading": "さんにん", "kana": "さんにん", "mora": ["さ", "ん", "に", "ん"], "en": "three people", "ko": "세 명", "romaji": "sannin", "tts": "さんにん", "readings": ["さんにん"], "forms": ["三人", "さんにん", "3人"], "img": ["jv/counter-nin/3.webp"], "value": 3}, {"id": "ja.counter-nin.4", "deck": "counter-nin", "order": 4, "kind": "counter", "written": "四人", "reading": "よにん", "kana": "よにん", "mora": ["よ", "に", "ん"], "en": "four people", "ko": "네 명", "romaji": "yonin", "tts": "よにん", "readings": ["よにん"], "forms": ["四人", "よにん", "4人"], "img": ["jv/counter-nin/4.webp"], "value": 4}, {"id": "ja.counter-nin.5", "deck": "counter-nin", "order": 5, "kind": "counter", "written": "五人", "reading": "ごにん", "kana": "ごにん", "mora": ["ご", "に", "ん"], "en": "five people", "ko": "다섯 명", "romaji": "gonin", "tts": "ごにん", "readings": ["ごにん"], "forms": ["五人", "ごにん", "5人"], "img": ["jv/counter-nin/5.webp"], "value": 5}, {"id": "ja.counter-nin.6", "deck": "counter-nin", "order": 6, "kind": "counter", "written": "六人", "reading": "ろくにん", "kana": "ろくにん", "mora": ["ろ", "く", "に", "ん"], "en": "six people", "ko": "여섯 명", "romaji": "rokunin", "tts": "ろくにん", "readings": ["ろくにん"], "forms": ["六人", "ろくにん", "6人"], "img": ["jv/counter-nin/6.webp"], "value": 6}, {"id": "ja.counter-nin.7", "deck": "counter-nin", "order": 7, "kind": "counter", "written": "七人", "reading": "ななにん", "kana": "ななにん", "mora": ["な", "な", "に", "ん"], "en": "seven people", "ko": "일곱 명", "romaji": "nananin", "tts": "ななにん", "readings": ["ななにん", "しちにん"], "forms": ["七人", "ななにん", "7人", "しちにん"], "img": ["jv/counter-nin/7.webp"], "value": 7}, {"id": "ja.counter-nin.8", "deck": "counter-nin", "order": 8, "kind": "counter", "written": "八人", "reading": "はちにん", "kana": "はちにん", "mora": ["は", "ち", "に", "ん"], "en": "eight people", "ko": "여덟 명", "romaji": "hachinin", "tts": "はちにん", "readings": ["はちにん"], "forms": ["八人", "はちにん", "8人"], "img": ["jv/counter-nin/8.webp"], "value": 8}, {"id": "ja.counter-nin.9", "deck": "counter-nin", "order": 9, "kind": "counter", "written": "九人", "reading": "きゅうにん", "kana": "きゅうにん", "mora": ["きゅ", "う", "に", "ん"], "en": "nine people", "ko": "아홉 명", "romaji": "kyūnin", "tts": "きゅうにん", "readings": ["きゅうにん", "くにん"], "forms": ["九人", "きゅうにん", "9人", "くにん"], "img": ["jv/counter-nin/9.webp"], "value": 9}, {"id": "ja.counter-nin.10", "deck": "counter-nin", "order": 10, "kind": "counter", "written": "十人", "reading": "じゅうにん", "kana": "じゅうにん", "mora": ["じゅ", "う", "に", "ん"], "en": "ten people", "ko": "열 명", "romaji": "jūnin", "tts": "じゅうにん", "readings": ["じゅうにん"], "forms": ["十人", "じゅうにん", "10人"], "img": ["jv/counter-nin/10.webp"], "value": 10}, {"id": "ja.counter-nin.11", "deck": "counter-nin", "order": 11, "kind": "counter", "written": "十一人", "reading": "じゅういちにん", "kana": "じゅういちにん", "mora": ["じゅ", "う", "い", "ち", "に", "ん"], "en": "eleven people", "ko": "열한 명", "romaji": "jūichinin", "tts": "じゅういちにん", "readings": ["じゅういちにん"], "forms": ["十一人", "じゅういちにん", "11人"], "img": ["jv/counter-nin/11.webp"], "value": 11}, {"id": "ja.counter-nin.12", "deck": "counter-nin", "order": 12, "kind": "counter", "written": "十二人", "reading": "じゅうににん", "kana": "じゅうににん", "mora": ["じゅ", "う", "に", "に", "ん"], "en": "twelve people", "ko": "열두 명", "romaji": "jūninin", "tts": "じゅうににん", "readings": ["じゅうににん"], "forms": ["十二人", "じゅうににん", "12人"], "img": ["jv/counter-nin/12.webp"], "value": 12}, {"id": "ja.counter-nin.13", "deck": "counter-nin", "order": 13, "kind": "counter", "written": "十三人", "reading": "じゅうさんにん", "kana": "じゅうさんにん", "mora": ["じゅ", "う", "さ", "ん", "に", "ん"], "en": "thirteen people", "ko": "열세 명", "romaji": "jūsannin", "tts": "じゅうさんにん", "readings": ["じゅうさんにん"], "forms": ["十三人", "じゅうさんにん", "13人"], "img": ["jv/counter-nin/13.webp"], "value": 13}, {"id": "ja.counter-nin.14", "deck": "counter-nin", "order": 14, "kind": "counter", "written": "十四人", "reading": "じゅうよにん", "kana": "じゅうよにん", "mora": ["じゅ", "う", "よ", "に", "ん"], "en": "fourteen people", "ko": "열네 명", "romaji": "jūyonin", "tts": "じゅうよにん", "readings": ["じゅうよにん"], "forms": ["十四人", "じゅうよにん", "14人"], "img": ["jv/counter-nin/14.webp"], "value": 14}, {"id": "ja.counter-nin.15", "deck": "counter-nin", "order": 15, "kind": "counter", "written": "十五人", "reading": "じゅうごにん", "kana": "じゅうごにん", "mora": ["じゅ", "う", "ご", "に", "ん"], "en": "fifteen people", "ko": "열다섯 명", "romaji": "jūgonin", "tts": "じゅうごにん", "readings": ["じゅうごにん"], "forms": ["十五人", "じゅうごにん", "15人"], "img": ["jv/counter-nin/15.webp"], "value": 15}]};
+  /* ═════════ 170단계: 일본어 Vocabulary — 한국어 Vocabulary와 같은 화면·같은 게임 엔진에 일본어 자료와 일본어 처리만 얹음 ═════════
+     · 7 주제 → (숫자 · 단위명사는 두 묶음 중 하나 고르기) → 묶음 화면(Learn Words + 게임 7개, 한국어 단원 화면과 같은 배치)
+     · 낱말 = 한국어 엔진의 낱말 모양 { ko: 일본어 표기, en: 영어 뜻, art, key: 고정 id, _u: 'ja', jv: {…일본어 자료} }
+       진도·오답은 고정 id(key)로 ('ja:ja.numbers-sino.10' ≠ 'ja:ja.numbers-native.10' — 둘 다 十)
+     · 소리: AudioHub가 일본어 글자를 보면 ja-JP로 — 지금 묶음의 표기면 그 낱말의 ttsText(十 = じゅう / とお)
+     · 조립 게임: 가나 박(moraTiles) · 가나 조합(き+ょ → きょ, か+゛ → が) · 입력은 등록 표기·읽기로 채점 */
+  const JV = (() => {
+    const D = JA_VOCAB, DECK = new Map(D.decks.map((k) => [k.id, k])), CAT = new Map(D.cats.map((c) => [c.id, c]));
+    const TINT = { countries: '#EAF2FF', jobs: '#FFF1E6', objects: '#EEF7EC', places: '#EAF2FF', 'numbers-sino': '#F3EDFF', 'numbers-native': '#FFF4DB', weekdays: '#E8F6F8', 'counter-ko': '#FDEDEF', 'counter-nin': '#EEF7EC' };
+    const NUMERIC = new Set(['number', 'native-count', 'counter']);
+    /* ── 글자 ── */
+    const KANA = /[぀-ヿ]/, KANJI = /[㐀-鿿]/;
+    const k2h = (s) => String(s).replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+    const h2k = (s) => String(s).replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+    /* 비교용: 전각·반각 통일(NFKC) · 떨어진 탁점(゛゜·결합 문자)을 붙임 · 가타카나 → 히라가나 · 띄어쓰기·문장부호 없앰. 작은 っ·장음 ー는 그대로 (발음 차이) */
+    function norm(s) {
+      let t = String(s == null ? '' : s).replace(/゛/g, '゙').replace(/゜/g, '゚').normalize('NFKC').normalize('NFC');
+      t = t.replace(/ｰ|ー|―|—|−/g, 'ー');
+      return k2h(t).replace(/[\s　・、。，．,.!?！？「」『』（）()〜~]/g, '');
+    }
+    /* ── 탁점·반탁점: 가 = か + ゛, ぱ = は + ゜ (히라가나·가타카나) ── */
+    const DAK = {}, HAN = {};
+    'かきくけこさしすせそたちつてとはひふへほ'.split('').forEach((c) => { DAK[c] = String.fromCharCode(c.charCodeAt(0) + 1); });
+    'はひふへほ'.split('').forEach((c) => { HAN[c] = String.fromCharCode(c.charCodeAt(0) + 2); });
+    DAK['う'] = 'ゔ';
+    const UNV = {}; Object.entries(DAK).forEach(([a, b]) => { UNV[b] = [a, '゛']; UNV[h2k(b)] = [h2k(a), '゛']; }); Object.entries(HAN).forEach(([a, b]) => { UNV[b] = [a, '゜']; UNV[h2k(b)] = [h2k(a), '゜']; });
+    const SMALL = /[ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ]/;
+    function voice(base, mark) { const hira = k2h(base), kata = hira !== base, m = mark === '゛' ? DAK[hira] : mark === '゜' ? HAN[hira] : null; return m ? (kata ? h2k(m) : m) : base + mark; }
+    /* 박 하나 → 조립 부품: [처음에 놓인 글자, 넣을 타일들]. 탁점·작은 글자가 없는 박은 빈 칸 + 그 글자 한 장 */
+    function partsOf(m) {
+      const ch = [...m], base = ch[0], uv = UNV[base], small = ch.slice(1).filter((c) => SMALL.test(c));
+      if (!uv && !small.length) return { s: m, init: '', add: [m] };
+      return { s: m, init: uv ? uv[0] : base, add: (uv ? [uv[1]] : []).concat(small) };
+    }
+    const isKanaParts = (parts) => (parts || []).some((p) => p && (KANA.test(p) || p === '゛' || p === '゜'));
+    function compose(parts) {
+      let base = '', marks = [], tail = '';
+      (parts || []).forEach((p) => { if (!p) return; if (p === '゛' || p === '゜') marks.push(p); else if (!base && !SMALL.test(p)) base = p; else tail += p; });
+      if (!base) return marks.join('') + tail;
+      let b = base; marks.forEach((mk) => { b = voice(b, mk); });
+      return b + tail;
+    }
+    /* 헷갈리기 쉬운 가나 (자모 게임의 덤 타일) */
+    const LOOK = { 'っ': ['つ'], 'つ': ['っ', 'し'], 'ゃ': ['や', 'ゅ'], 'ゅ': ['ゆ', 'ょ'], 'ょ': ['よ', 'ゃ'], 'ん': ['そ', 'し'], 'し': ['つ', 'も'], 'さ': ['ち', 'き'], 'き': ['さ', 'ち'], 'ち': ['さ', 'ら'], 'ぬ': ['め', 'ね'], 'め': ['ぬ', 'あ'], 'ね': ['れ', 'わ'], 'れ': ['わ', 'ね'], 'わ': ['れ', 'ね'], 'る': ['ろ', 'ら'], 'ろ': ['る', 'ら'], 'は': ['ほ', 'け'], 'ほ': ['は', 'ま'], 'ま': ['も', 'ほ'], 'も': ['し', 'ま'], 'い': ['り', 'こ'], 'り': ['い', 'わ'], 'こ': ['に', 'い'], 'に': ['こ', 'た'], 'た': ['な', 'に'], 'な': ['た', 'は'], 'あ': ['お', 'め'], 'お': ['あ', 'す'], 'す': ['む', 'お'], 'む': ['す', 'ね'], 'う': ['ら', 'つ'], 'ら': ['ち', 'う'], 'く': ['へ', 'し'], 'へ': ['く', 'ぺ'], 'け': ['は', 'に'], 'と': ['ど', 'こ'], 'そ': ['ん', 'て'], 'て': ['そ', 'と'], 'よ': ['ま', 'ょ'], 'や': ['か', 'ゃ'], 'か': ['や', 'が'], 'ゆ': ['ぬ', 'ゅ'], 'ひ': ['ぴ', 'び'], 'ふ': ['ぶ', 'ぷ'], 'ー': ['う', '一'],
+      'シ': ['ツ', 'ソ'], 'ツ': ['シ', 'ソ'], 'ソ': ['ン', 'リ'], 'ン': ['ソ', 'シ'], 'ク': ['ケ', 'タ'], 'タ': ['ク', 'ヌ'], 'ス': ['ヌ', 'フ'], 'ヌ': ['ス', 'メ'], 'フ': ['ラ', 'ワ'], 'ワ': ['ウ', 'フ'], 'ウ': ['ワ', 'ラ'], 'ラ': ['フ', 'ヲ'], 'コ': ['ユ', 'ロ'], 'ユ': ['コ', 'ヨ'], 'ロ': ['コ', 'ヨ'], 'カ': ['ガ', '力'], 'ナ': ['メ', 'チ'], 'チ': ['テ', 'ナ'], 'テ': ['チ', 'ラ'], 'ト': ['ド', 'ナ'], 'リ': ['ソ', 'ン'], 'メ': ['ナ', 'ヌ'], 'イ': ['ト', 'ィ'], 'ア': ['マ', 'ヤ'], 'マ': ['ア', 'ム'], 'パ': ['バ', 'ハ'], 'ペ': ['ベ', 'へ'], 'ー': ['一', 'ニ'], 'ェ': ['エ', 'ィ'], 'ャ': ['ヤ', 'ュ'], 'ョ': ['ヨ', 'ュ'], 'ュ': ['ユ', 'ョ'] };
+    function mergePlan(w) {
+      const syllables = w.jv.mora.map(partsOf), need = syllables.flatMap((y) => y.add), dec = [];
+      const push = (c) => { if (c && dec.length < 3 && !need.includes(c) && !dec.includes(c)) dec.push(c); };
+      need.forEach((c) => { if (c === '゛') push('゜'); else if (c === '゜') push('゛'); else (LOOK[c] || []).forEach(push); });
+      const pool = []; deckWords(w).forEach((o) => o.jv.mora.forEach((m) => partsOf(m).add.forEach((c) => { if (c !== '゛' && c !== '゜') pool.push(c); })));
+      for (const c of shuffle(pool)) { if (dec.length >= 3) break; push(c); }
+      for (const c of ['な', 'こ', 'し', 'ト', 'ン']) push(c);
+      return { syllables, decoys: dec.slice(0, 3) };
+    }
+    /* 박 배열 게임의 덤 타일: 같은 묶음 다른 낱말의 박 (정답 박은 빼고) */
+    function decoys(word, list, n) {
+      const ans = word.jv.mora, all = [...new Set((list || []).filter((o) => o !== word && o.jv).flatMap((o) => o.jv.mora))].filter((m) => !ans.includes(m));
+      const near = shuffle(all.filter((m) => ans.some((a) => a[0] === m[0] || (LOOK[a] || []).includes(m))));
+      const out = []; for (const m of near.concat(shuffle(all))) { if (out.length >= n) break; if (!out.includes(m)) out.push(m); }
+      return out;
+    }
+    /* 입력 채점: 일반 표기 문제 = 등록 표기 + 읽기 / 읽기 문제(reading) = 읽기만. 로마자·숫자만으로는 통과하지 않음 */
+    function typedOk(w, val, reading) {
+      const n = norm(val); if (!n || /^[0-9a-z]+$/i.test(n)) return false;
+      const ok = (reading ? w.jv.readings : w.jv.forms.concat(w.jv.readings)).map(norm);
+      return ok.includes(n);
+    }
+    /* ── 보여 주기 ── */
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const same = (w) => k2h(w.jv.written) === k2h(w.jv.reading) || w.jv.written === w.jv.reading;
+    const ruby = (w) => (same(w) ? `<span lang="ja">${esc(w.jv.written)}</span>` : `<ruby lang="ja">${esc(w.jv.written)}<rt>${esc(w.jv.reading)}</rt></ruby>`);
+    const cardWord = (w) => `<div class="jv-w" lang="ja"><b class="jv-wr">${esc(w.jv.written)}</b>${same(w) ? '' : `<span class="jv-rd">${esc(w.jv.reading)}</span>`}</div>`;
+    const reveal = (w) => `<span class="jv-rv">${ruby(w)}</span><span class="jv-en">${esc(w.en)}</span>`;
+    /* ── 낱말 · 묶음 ── */
+    const artKey = (id, k) => 'jv:' + id + (k ? '~' + k : '');
+    const svgOf = (src) => `<svg xmlns="http://www.w3.org/2000/svg" class="il wa jv" viewBox="0 0 160 120" aria-hidden="true"><image href="${src}" x="23" y="3" width="114" height="114" preserveAspectRatio="xMidYMid meet"/></svg>`;
+    let ready = false;
+    function ensure() {
+      if (ready) return; ready = true;
+      D.words.forEach((x) => x.img.forEach((src, k) => { ART[artKey(x.id, k)] = svgOf(src); }));
+      Object.assign(GAME_CARD, {
+        jjamo: Object.assign({}, GAME_CARD.jamo, { name: 'Kana Game', desc: 'Drag kana together to build the word.', art: '<span class="ga ga-jamo" aria-hidden="true" lang="ja"><i class="j j1">か</i><i class="j j2">゛</i><i class="j j3">ょ</i><i class="res">が</i></span>' }),
+        jsyl: Object.assign({}, GAME_CARD.syllable, { art: '<span class="ga ga-syl" aria-hidden="true" lang="ja"><i class="bx b1"></i><i class="bx b2"></i><i class="tl t1">が</i><i class="tl t3">こ</i><i class="tl t2">っ</i></span>' }),
+        jbuild: Object.assign({}, GAME_CARD.build, { art: '<span class="ga ga-syl ga-bw" aria-hidden="true" lang="ja"><i class="en">book</i><i class="bx b1"></i><i class="bx b2"></i><i class="tl t1">ほ</i><i class="tl t2">ん</i></span>' }),
+        jconnect: Object.assign({}, GAME_CARD.connect, { desc: 'Match identical Japanese words.', art: '<span class="ga ga-con" aria-hidden="true" lang="ja"><i class="ln"></i><i class="tl c1">本</i><i class="tl c2">駅</i><i class="tl c3">傘</i><i class="tl c4">本</i></span>' }),
+        jrain: Object.assign({}, GAME_CARD.rain, { art: '<span class="ga ga-rain" aria-hidden="true" lang="ja"><i class="fl"></i><i class="tl r2">駅</i><i class="tl r1">本</i></span>' }),
+        jsay: Object.assign({}, GAME_CARD.say, { art: GAME_CARD.say.art.replace('<i class="tl w">말</i>', '<i class="tl w" lang="ja">本</i>') }),
+        jbeat: Object.assign({}, GAME_CARD.beat, { desc: 'Look at the pictures and say the Japanese words on the beat.' }),
+      });
+    }
+    const wordOf = (x) => ({ ko: x.written, en: x.en, art: artKey(x.id, 0), key: x.id, _u: 'ja', jv: x });
+    const topics = new Map();
+    function topic(deckId) {
+      if (topics.has(deckId)) return topics.get(deckId);
+      const k = DECK.get(deckId), cat = CAT.get(k.cat), words = D.words.filter((x) => x.deck === deckId).map(wordOf);
+      const tp = { id: 'jv-' + deckId, jv: true, lang: 'ja', deck: deckId, cat: k.cat, name: k.en, en: '', theme: k.ko, tint: TINT[deckId] || '#EEF2F6', words, app: 'ja', noun: ['word', 'words'],
+        exit: () => Shell.go(Modes, tp) };
+      topics.set(deckId, tp); return tp;
+    }
+    function deckWords(w) { const tp = topics.get(w.jv.deck); return tp ? tp.words : []; }
+    /* 지금 묶음: 소리(十 = じゅう·とお)를 고를 때 씀 */
+    let cur = null;
+    const use = (tp) => { cur = tp && tp.jv ? new Map(tp.words.map((w) => [w.ko, w])) : cur; };
+    function tts(text) {
+      const t = String(text).trim(); if (cur && cur.has(t)) return cur.get(t).jv.tts;
+      const w = D.words.find((x) => x.written === t || x.reading === t); return w ? w.tts : t;
+    }
+    const isJa = (t) => { const s = String(t || ''); return !/[가-힣ㄱ-ㆎ]/.test(s) && (KANA.test(s) || KANJI.test(s) || /[゛゜]/.test(s)); };
+    /* 게임에 낼 낱말: 요일은 기본 그림·달력 그림 중 하나 (같은 id = 같은 진도) */
+    const pick = (w) => (w.jv && w.jv.img.length > 1 ? Object.assign({}, w, { art: artKey(w.jv.id, Math.floor(Math.random() * w.jv.img.length)) }) : w);
+    /* 말하기 채점용: 숫자·단위명사 묶음은 한자·숫자만 들린 결과로 읽기를 가를 수 없음 → 가나가 있어야 채점 */
+    const needKana = (w) => !!(w.jv && NUMERIC.has(w.jv.kind));
+    function sayWords(list) {
+      return list.map((w) => ({ ko: w.ko, ja: w.jv.written, kana: w.jv.reading, en: w.en, art: w.art, key: w.key,
+        alts: [...new Set(w.jv.readings.concat(needKana(w) ? w.jv.forms.filter((f) => !KANJI.test(f) && !/\d/.test(f)) : w.jv.forms))], needKana: needKana(w) }));
+    }
+    /* 리듬 말하기: 받아쓴 글 속의 표기를 읽기로 (숫자·단위명사 묶음은 한자·숫자를 바꾸지 않음 → 가나로 들린 것만) */
+    function beatMap(list) {
+      const out = []; (list || []).forEach((w) => { if (!w.jv) return; if (!needKana(w)) w.jv.forms.forEach((f) => { if (KANJI.test(f)) out.push([f, w.jv.reading]); }); });
+      return out.sort((a, b) => b[0].length - a[0].length);
+    }
+    /* ── 화면 ── */
+    const thumbs = (ws) => ws.slice(0, 3).map((w) => `<div class="thumb">${artHTML(w.art)}</div>`).join('');
+    const back = { topics: () => Shell.go(Topics), sub: (catId) => Shell.go(Sub, catId) };
+    const Topics = {
+      id: 'jv-topics',
+      mount(v) {
+        ensure(); Shell.title('Vocabulary'); Shell.back(() => Shell.go(Ja.JaHub)); Sound.song('calm');
+        v.classList.add('scroll');
+        const wrap = h('section', 'toc jv-toc', '<h2 class="h-title">Choose a Topic</h2><div class="toc-grid"></div>'), grid = wrap.querySelector('.toc-grid');
+        D.cats.forEach((c, i) => {
+          const ws = c.decks.flatMap((d) => topic(d).words), card = h('button', 'tile-card toc-card', `<div class="toc-art">${thumbs(ws)}</div><div class="toc-cap"><b>${esc(c.en)}</b><span class="toc-en" lang="ja">${esc(c.ja)}</span></div>`);
+          card.type = 'button'; card.dataset.cat = c.id; card.style.setProperty('--tint', TINT[c.decks[0]] || '#EEF2F6'); card.style.setProperty('--i', i);
+          card.setAttribute('aria-label', `Topic ${i + 1}, ${c.en}`);
+          card.addEventListener('click', () => { Sound.tap(); if (c.decks.length > 1) Shell.go(Sub, c.id); else Shell.go(Modes, topic(c.decks[0])); });
+          grid.appendChild(card);
+        });
+        v.appendChild(wrap);
+      },
+    };
+    const Sub = {
+      id: 'jv-sub',
+      mount(v, catId) {
+        ensure(); const c = CAT.get(catId); Shell.title(c.en); Shell.back(back.topics); Sound.song('calm');
+        v.classList.add('scroll');
+        const wrap = h('section', 'toc jv-toc jv-sub', `<h2 class="h-title">${c.id === 'numbers' ? 'Choose a Number System' : 'Choose a Counter'}</h2><div class="toc-grid"></div>`), grid = wrap.querySelector('.toc-grid');
+        c.decks.forEach((d, i) => {
+          const tp = topic(d), k = DECK.get(d), card = h('button', 'tile-card toc-card', `<div class="toc-art">${thumbs(tp.words)}</div><div class="toc-cap"><b>${esc(k.en)}</b><span class="toc-en" lang="ja">${esc(k.ja)}</span></div>`);
+          card.type = 'button'; card.dataset.deck = d; card.style.setProperty('--tint', tp.tint); card.style.setProperty('--i', i);
+          card.setAttribute('aria-label', `${k.en}, ${tp.words.length} words`);
+          card.addEventListener('click', () => { Sound.tap(); Shell.go(Modes, tp); });
+          grid.appendChild(card);
+        });
+        v.appendChild(wrap);
+      },
+    };
+    const NOTE = {
+      'numbers-sino': 'Sino-Japanese numbers. <span lang="ja">四</span> is practiced as <span lang="ja">し</span> and <span lang="ja">七</span> as <span lang="ja">しち</span>; the everyday <span lang="ja">よん</span> and <span lang="ja">なな</span> are also correct. <span lang="ja">九</span> = <span lang="ja">きゅう</span> or <span lang="ja">く</span>, <span lang="ja">零</span> = <span lang="ja">れい</span> or <span lang="ja">ゼロ</span>. With counters, each card uses its own reading.',
+      'numbers-native': 'Native Japanese counting: <span lang="ja">一つ</span> (<span lang="ja">ひとつ</span>) to <span lang="ja">九つ</span> (<span lang="ja">ここのつ</span>), and <span lang="ja">十</span> is <span lang="ja">とお</span> here.',
+      'counter-ko': '<span lang="ja">個</span> counts small, separate things like apples. Watch the small <span lang="ja">っ</span>: <span lang="ja">いっこ</span>, <span lang="ja">ろっこ</span>, <span lang="ja">はっこ</span>, <span lang="ja">じゅっこ</span>.',
+      'counter-nin': '<span lang="ja">人</span> counts people: <span lang="ja">ひとり</span>, <span lang="ja">ふたり</span>, then <span lang="ja">さんにん</span>… Note <span lang="ja">よにん</span> (4) and <span lang="ja">じゅうよにん</span> (14).',
+    };
+    const KIND = { merge: 'jjamo', syllable: 'jsyl', build: 'jbuild', connect: 'jconnect', rain: 'jrain', beat: 'jbeat', say: 'jsay' };
+    const Modes = {
+      id: 'jv-modes',
+      mount(v, tp) {
+        ensure(); use(tp); const c = CAT.get(tp.cat);
+        Shell.title(tp.name); Shell.back(() => (c.decks.length > 1 ? back.sub(c.id) : back.topics())); Sound.song('calm');
+        v.classList.add('scroll');
+        const wrap = h('section', 'modes jv-modes', '<h2 class="h-title">Games</h2>');
+        if (NOTE[tp.deck]) wrap.prepend(h('p', 'jv-note', NOTE[tp.deck]));
+        wrap.prepend(h('h2', 'h-title', 'Learn'), Swipe.modeCard(tp));
+        const grid = h('div', 'ggrid', GAMES.map((g) => GameArt.card(KIND[g.id], { attrs: `data-game="${g.id}"` })).join(''));
+        grid.querySelectorAll('.gcard').forEach((cd) => cd.addEventListener('click', () => { Sound.tap(); use(tp); Shell.go({ merge: MergeGame, syllable: SylDrag, build: BuildWord, connect: ConnectGame, rain: RainGame, beat: BeatGame, say: VocabSay }[cd.dataset.game], tp); }));
+        wrap.appendChild(grid); GameArt.watch(grid);
+        v.appendChild(wrap);
+      },
+    };
+    const NAMES = { merge: 'Kana Game' };
+    return { D, topic, Topics, Sub, Modes, NAMES, norm, k2h, compose, isKanaParts, partsOf, mergePlan, decoys, typedOk, ruby, cardWord, reveal, tts, isJa, use, pick, sayWords, beatMap, needKana, ensure,
+      get cur() { return cur; } };
+  })();
+  window.__jv = JV;      // 확인용
   /* ═════════ 통합 앱: 공통 홈 · 메뉴 · 코인 판정 · 한글 앱 연결 ═════════ */
 
   const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>';
@@ -12964,7 +13165,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.96.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.97.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -13089,6 +13290,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
   const JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'.split('');
   const JONG = [''].concat('ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'.split(''));
   function compose(parts) {
+    if (typeof JV !== 'undefined' && JV.isKanaParts(parts)) return JV.compose(parts);
     const [c, v, t] = parts;
     if (!v) return c;
     const ci = CHO.indexOf(c), vi = JUNG.indexOf(v), ti = t ? JONG.indexOf(t) : 0;
@@ -17965,7 +18167,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         v.innerHTML = `<div class="rn"><div class="rn-play"><div class="rn-floor" aria-hidden="true"></div><div class="rn-stage" aria-hidden="true"></div>
           <div class="rn-over start"><div class="rn-how"><p>Words fall from the top.<br>Type each word in Korean and press Enter<br>before it reaches the bottom.</p><button class="cta" type="button">Start</button></div></div>
           <div class="rn-over dim pause" hidden><button class="cta" type="button">Continue</button></div></div>
-          <form class="rn-input" autocomplete="off" novalidate><div class="rn-field"><input type="text" lang="ko" inputmode="text" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the word, then press Enter" aria-label="Type the word" disabled></div></form></div>`;
+          <form class="rn-input" autocomplete="off" novalidate><div class="rn-field"><input type="text" lang="${typeof tp !== 'undefined' && tp && tp.jv ? 'ja' : 'ko'}" inputmode="text" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the word, then press Enter" aria-label="Type the word" disabled></div></form></div>`;
         const root = v.firstElementChild;
         E = { root, play: root.querySelector('.rn-play'), stage: root.querySelector('.rn-stage'), start: root.querySelector('.start'), pause: root.querySelector('.pause'), form: root.querySelector('form'), field: root.querySelector('.rn-field'), input: root.querySelector('input') };
         S = { phase: 'ready', t: 0, nextSpawn: 0, last: performance.now(), score: 0, hits: 0, cards: [], deck: [], lastLane: -1 };
@@ -18046,7 +18248,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         if (!Wd || !Hd || !lanes.length) return false;
         const word = drawWord();
         if (!word) return false;
-        const el = h('div', 'rn-word'), card = h('div', 'rn-card'), txt = h('span', 'ko', word.ko);
+        const el = h('div', 'rn-word'), card = h('div', 'rn-card'), txt = h('span', 'ko', word.jv ? JV.ruby(word) : word.ko);
         txt.lang = 'ko';
         card.appendChild(txt); el.appendChild(card);
         el.style.visibility = 'hidden';
@@ -18698,7 +18900,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       GAME = tp.game || 'connect'; APP = tp.app || 'snu';
       Shell.title(tp.exit ? 'Word Connect' : gameTitle('connect', tp)); Shell.back(exit); Sound.song('calm');
       const rs = iconBtn(ICON.restart, 'Shuffle the cards'); rs.classList.add('wc-mix'); rs.addEventListener('click', () => { if (R && !R.done && !R.shuffling && !R.peek && !R.busy) { Sound.tap(); mix(false); } }); Shell.tools(rs);      // 한 번 누르면 한 번만 섞임 (시간·라운드·힌트는 그대로)
-      v.innerHTML = `<section class="wc"><div class="wc-head"><p class="wc-ins"><b>Match identical Korean words.</b><span class="wc-earn">${WC_EARN_IC}Earn Bonus 10 coins</span></p>
+      v.innerHTML = `<section class="wc"><div class="wc-head"><p class="wc-ins"><b>Match identical ${topic.jv ? 'Japanese' : 'Korean'} words.</b><span class="wc-earn">${WC_EARN_IC}Earn Bonus 10 coins</span></p>
         <div class="wc-stats"><span class="wc-time" aria-label="Time">0:00</span><span class="wc-round"></span><span class="wc-combo" aria-live="polite"></span><span class="wc-left"><b>0</b> Pairs left</span></div></div>
         <div class="wc-board" role="grid" aria-label="Word cards"></div>
         <p class="wc-msg" role="status" aria-live="polite"></p>
@@ -18716,7 +18918,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       CoinFx.restart();                                         // 같은 화면에서 새 판: 지난 연출 정리
       Cheer.screen();                                          // 새 판: 응원용 누적 정답은 0부터
       const seen = new Map();
-      (topic.words || []).forEach((w) => { if (w && w.ko && !seen.has(w.ko)) seen.set(w.ko, { id: topic.id + ':' + w.ko, ko: w.ko, en: w.en, art: w.art, pic: w.pic }); });   // 같은 표제어는 하나로
+      (topic.words || []).forEach((w) => { if (w && w.ko && !seen.has(w.ko)) seen.set(w.ko, { id: topic.id + ':' + w.ko, ko: w.ko, en: w.en, art: w.art, pic: w.pic, jv: w.jv, key: w.key }); });      // 170단계: 일본어 자료도 같이   // 같은 표제어는 하나로
       const order = shuffle([...seen.values()]), parts = [];
       E.root.classList.toggle('empty', !order.length);
       if (!order.length) { if (RL) RL.end(); R = null; G = null; E.msg.className = 'wc-msg show'; E.msg.textContent = 'No words available yet.'; return; }   // 단어가 없으면 시작하지 않음
@@ -18750,7 +18952,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       cells.forEach((k, i) => {
         if (k == null) return;
         const pic = picOf(byKo.get(k));
-        const b = h('button', 'wc-card up', `<span class="wc-sh"><span class="wc-in"><span class="wc-face wc-back"><i></i></span><span class="wc-face wc-front"><span class="wc-tile">${pic ? `<span class="wc-pic">${pic}</span>` : ''}<span class="wc-txt" lang="ko">${koHTML(k)}</span></span></span></span></span>`);
+        const b = h('button', 'wc-card up', `<span class="wc-sh"><span class="wc-in"><span class="wc-face wc-back"><i></i></span><span class="wc-face wc-front"><span class="wc-tile">${pic ? `<span class="wc-pic">${pic}</span>` : ''}<span class="wc-txt" lang="${topic.jv ? 'ja' : 'ko'}">${topic.jv && byKo.get(k) && byKo.get(k).jv ? JV.ruby(byKo.get(k)) : koHTML(k)}</span></span></span></span></span>`);
         b.type = 'button'; b.dataset.w = k; b.setAttribute('aria-label', k); b.setAttribute('role', 'gridcell');
         const card = { key: k, cell: i, el: b, gone: false, up: true, seen: false };
         b.addEventListener('click', () => tap(card));
@@ -19047,7 +19249,13 @@ function bootHangul(HROOT, HOSTEL, HUB) {
 
     /* ── 한글 글자 비교 (학습자 발음·받아쓰기 표기 차이에 너그럽게) ── */
     const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
-    const isSyl = (ch) => ch >= '가' && ch <= '힣';
+    /* 170단계: 일본어 낱말 — 가나 한 글자가 한 단위. JA = [표기, 읽기] 바꾸기 목록 (받아쓴 한자 표기를 읽기로) · null이면 한국어 */
+    let JA = null;
+    const k2h = (t) => String(t).replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+    const VOI = 'かがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどはばひびふぶへべほぼ', SMK = { 'っ': 'つ', 'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': 'お' };
+    const kanaBase = (c) => { const i = VOI.indexOf(c); if (i >= 0) return VOI[i - (i % 2)]; const hj = 'ぱぴぷぺぽ'.indexOf(c); return hj >= 0 ? 'はひふへほ'[hj] : SMK[c] || c; };
+    function setLang(lang, map) { JA = lang === 'ja' ? (map || []) : null; }
+    const isSyl = (ch) => (JA ? /[\u3041-\u3096ー]/.test(ch) : ch >= '가' && ch <= '힣');
     const split = (ch) => { const c = ch.charCodeAt(0) - 0xAC00; return [Math.floor(c / 588), Math.floor((c % 588) / 28), c % 28]; };
     const CGRP = ['ㄱㅋㄲ', 'ㄷㅌㄸ', 'ㅂㅍㅃ', 'ㅈㅊㅉ', 'ㅅㅆ'];
     const choCost = (a, b) => {
@@ -19061,7 +19269,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     const jungCost = (a, b) => { if (a === b) return 0; const x = JUNG[a], y = JUNG[b]; for (const [g, c] of VNEAR) if (g.indexOf(x) >= 0 && g.indexOf(y) >= 0) return c; return 1; };
     const REP = { 'ㄱ': 'ㄱ', 'ㄲ': 'ㄱ', 'ㅋ': 'ㄱ', 'ㄳ': 'ㄱ', 'ㄺ': 'ㄱ', 'ㄴ': 'ㄴ', 'ㄵ': 'ㄴ', 'ㄶ': 'ㄴ', 'ㄷ': 'ㄷ', 'ㅅ': 'ㄷ', 'ㅆ': 'ㄷ', 'ㅈ': 'ㄷ', 'ㅊ': 'ㄷ', 'ㅌ': 'ㄷ', 'ㅎ': 'ㄷ', 'ㄹ': 'ㄹ', 'ㄼ': 'ㄹ', 'ㄽ': 'ㄹ', 'ㄾ': 'ㄹ', 'ㅀ': 'ㄹ', 'ㅁ': 'ㅁ', 'ㄻ': 'ㅁ', 'ㅂ': 'ㅂ', 'ㅍ': 'ㅂ', 'ㅄ': 'ㅂ', 'ㄿ': 'ㅂ', 'ㅇ': 'ㅇ' };
     const jongCost = (a, b) => { if (a === b) return 0; if (!a || !b) return 0.5; return REP[JONG[a]] === REP[JONG[b]] ? 0.1 : 0.7; };      // 받침은 덜 엄격하게
-    const sylDist = (p, q) => { if (p === q) return 0; const a = split(p), b = split(q); return (choCost(a[0], b[0]) + jungCost(a[1], b[1]) + 0.6 * jongCost(a[2], b[2])) / 2.6; };
+    const sylDist = (p, q) => { if (p === q) return 0; if (JA) return kanaBase(p) === kanaBase(q) ? 0.35 : 1; const a = split(p), b = split(q); return (choCost(a[0], b[0]) + jungCost(a[1], b[1]) + 0.6 * jongCost(a[2], b[2])) / 2.6; };
     /* 두 글자열의 거리(0 = 같음 … 1 = 전혀 다름): 음절 단위 편집 거리 ÷ 긴 쪽 길이 */
     function dist(a, b) {
       const n = a.length, m = b.length; if (!n || !m) return 1;
@@ -19076,6 +19284,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     const NATIVE = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'], SINO = ['영', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구', '십'];
     /* 받아쓴 글 → 한글 음절만. 숫자로 적힌 수는 이번 네 단어에 있는 읽기(하나 / 일)로 바꿈 */
     function hangul(text, vocab) {
+      if (JA) { let s = String(text || '').normalize('NFKC'); JA.forEach(([f, r]) => { s = s.split(f).join(r); }); s = k2h(s); let out = ''; for (const ch of s) if (isSyl(ch)) out += ch; return out; }      // 170단계
       const want = new Set(vocab || []);
       let s = String(text || '').normalize('NFC').replace(/\d+/g, (d) => {
         const n = +d; if (!(n >= 0 && n <= 10)) return '';
@@ -19174,7 +19383,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     function tally(res) { const n = { ok: 0, wrong: 0, unclear: 0, none: 0, tech: 0, wait: 0 }; res.forEach((r) => { n[r.st] = (n[r.st] || 0) + 1; }); return n; }
     /* 라운드 한 판의 코인 판정: 8장 중 6장 이상 맞으면 +1, 다른 단어·알아듣기 어려운 말이 3장 이상이면 −1. 못 들음·미확인은 감점하지 않음 */
     function roundKind(res) { const n = tally(res); if (n.tech > 2 || n.wait) return null; if (n.ok >= 6) return 'right'; if (n.wrong + n.unclear >= 3) return 'wrong'; return null; }
-    return { BPM, CARDS, ROUNDS, LEAD, GAP, TEACH, REST, FIXED, layout, pick, hangul, dist, need, judge, stream, align, tally, roundKind };
+    return { BPM, CARDS, ROUNDS, LEAD, GAP, TEACH, REST, FIXED, layout, pick, hangul, setLang, dist, need, judge, stream, align, tally, roundKind };
   })();
   /* make_dj.py: DJ 8칸(4×2, 칸 256) — 기기 자리를 맞춘 그림. discR/discL = 첫 칸에서 오른쪽(초록)·왼쪽(빨강) 판 가운데 */
   const DJ_META = {"greyhound": {"img": "dj/greyhound.webp", "discR": [187.6, 205.4], "discL": [66.7, 208.0]}, "shihtzu": {"img": "dj/shihtzu.webp", "discR": [187.7, 204.5], "discL": [102.9, 171.8]}, "siamese": {"img": "dj/siamese.webp", "discR": [190.0, 200.1], "discL": [66.9, 201.1]}, "djungarian": {"img": "dj/djungarian.webp", "discR": [189.5, 201.4], "discL": [69.1, 202.0]}, "hamster": {"img": "dj/hamster.webp", "discR": [189.0, 202.1], "discL": [92.3, 185.9]}, "minirex": {"img": "dj/minirex.webp", "discR": [179.0, 199.3], "discL": [69.6, 208.7]}, "british": {"img": "dj/british.webp", "discR": [188.7, 205.6], "discL": [66.8, 206.9]}, "ragdoll": {"img": "dj/ragdoll.webp", "discR": [189.2, 203.0], "discL": [65.6, 204.1]}, "lop": {"img": "dj/lop.webp", "discR": [188.9, 201.1], "discL": [66.2, 202.3]}, "korshort": {"img": "dj/korshort.webp", "discR": [189.6, 203.5], "discL": [88.8, 169.4]}, "pom": {"img": "dj/pom.webp", "discR": [189.1, 203.1], "discL": [72.2, 177.8]}, "jrt": {"img": "dj/jrt.webp", "discR": [188.4, 203.1], "discL": [82.7, 190.5]}, "yorkie": {"img": "dj/yorkie.webp", "discR": [189.1, 203.5], "discL": [85.7, 185.2]}, "maltese": {"img": "dj/maltese.webp", "discR": [189.2, 202.6], "discL": [74.1, 197.4]}, "golden": {"img": "dj/golden.webp", "discR": [189.4, 201.0], "discL": [69.4, 199.5]}, "giraffe": {"img": "dj/giraffe.webp", "discR": [206.7, 210.2], "discL": [138.2, 240.4]}, "sloth": {"img": "dj/sloth.webp", "discR": [187.3, 215.7], "discL": [70.6, 215.2]}, "chihuahua": {"img": "dj/chihuahua.webp", "discR": [181.0, 214.1], "discL": [75.7, 211.5]}};
@@ -19195,7 +19404,8 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     const BEAT_WIN = { rate: 0.7, coins: 50 };
     const GO_MIN = 1.0;      // 81단계: 'Go!' 뒤 첫 카드까지 최소 1초 (박에 맞춰 1박 이상 — 1×: 1박=1초, 1.5×·2×: 2박=1.33·1초)
     const BT_SACK = `<svg class="bt-sack" viewBox="0 0 200 132" aria-hidden="true"><defs><radialGradient id="btSk" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#EDB874"/><stop offset=".6" stop-color="#CB8A45"/><stop offset="1" stop-color="#985F2B"/></radialGradient><radialGradient id="btCn" cx="34%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF4B8"/><stop offset=".5" stop-color="#FFCD33"/><stop offset="1" stop-color="#E29A00"/></radialGradient></defs><ellipse cx="100" cy="124" rx="78" ry="7" fill="#7A5410" opacity=".12"/><g stroke="#C98400" stroke-width="2"><circle cx="82" cy="30" r="11" fill="url(#btCn)"/><circle cx="118" cy="30" r="11" fill="url(#btCn)"/><circle cx="100" cy="22" r="12" fill="url(#btCn)"/><circle cx="90" cy="38" r="11" fill="url(#btCn)"/><circle cx="111" cy="39" r="11" fill="url(#btCn)"/></g><path d="M74 46 C46 56 36 84 42 104 C46 118 64 124 100 124 C136 124 154 118 158 104 C164 84 154 56 126 46 Z" fill="url(#btSk)"/><path d="M58 96 C60 112 76 118 100 118" fill="none" stroke="#FFF" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/><path d="M68 42 Q76 33 84 41 Q92 31 100 40 Q108 31 116 41 Q124 33 132 42 L128 51 L72 51 Z" fill="#D9A05C"/><rect x="70" y="46" width="60" height="9" rx="4.5" fill="#8A5626"/><path d="M128 51 q10 6 6 16 M128 51 q-2 10 -10 13" fill="none" stroke="#8A5626" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="88" r="19" fill="url(#btCn)" stroke="#C98400" stroke-width="2.5"/><g fill="#C27A00"><ellipse cx="100" cy="94" rx="7.5" ry="6"/><circle cx="91.5" cy="84.5" r="3.2"/><circle cx="97" cy="80" r="3.2"/><circle cx="103" cy="80" r="3.2"/><circle cx="108.5" cy="84.5" r="3.2"/></g><g stroke="#C98400" stroke-width="2"><ellipse cx="30" cy="118" rx="13" ry="5.5" fill="#FFCD33"/><ellipse cx="30" cy="115.5" rx="13" ry="5.5" fill="url(#btCn)"/><ellipse cx="170" cy="119" rx="12" ry="5" fill="#FFCD33"/><ellipse cx="170" cy="116.5" rx="12" ry="5" fill="url(#btCn)"/><circle cx="150" cy="108" r="10" fill="url(#btCn)"/><ellipse cx="54" cy="122" rx="10" ry="4" fill="url(#btCn)"/><circle cx="186" cy="104" r="7.5" fill="url(#btCn)"/></g><g fill="#FFD84D"><path class="tw" d="M22 72l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="tw t2" d="M176 64l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z"/><path class="tw t3" d="M150 20l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z"/></g></svg>`;      // 78단계: 코인이 두둑한 자루 + 흩어진 코인      // 78단계: 성공 기준(정답 비율)·성공 코인 — 여기 한 곳에서 조정
-    const NAME = 'Say It on the Beat', HOW = 'Look at the pictures and say the Korean words on the beat.';
+    const NAME = 'Say It on the Beat', HOW0 = 'Look at the pictures and say the Korean words on the beat.';
+    let HOW = HOW0;      // 170단계: 일본어 묶음이면 Japanese
     const exit = () => (tp.exit ? tp.exit() : Shell.go(Modes, tp.base || tp));
     const hasPic = (w) => !!(w.pic != null ? w.pic : artHTML(w.art));
     const picOf = (w) => (w.pic != null ? w.pic : artHTML(w.art)) || `<b class="bt-ko" lang="ko">${esc(w.ko)}</b>`;      // 그림이 없는 단어는 글자로 (엉뚱한 그림을 붙이지 않음)
@@ -19264,9 +19474,11 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     const pnow = () => performance.now() / 1000;
 
     function mount(view, t) {
-      v = view; tp = t; L = Life(); hg = tp.app === 'hangul'; offs = []; E = null;
+      v = view; tp = t; L = Life(); hg = tp.app === 'hangul'; offs = []; E = null; HOW = tp.jv ? HOW0.replace('Korean', 'Japanese') : HOW0;
       Shell.title(NAME); Shell.back(exit); Shell.sub();                 // 제목이 길어 단원 이름은 붙이지 않음
-      const words = (hg ? tp.words : wordsFor(tp, 'beat')).filter((w) => w && w.ko && C.hangul(w.ko));
+      C.setLang(tp.jv ? 'ja' : 'ko', tp.jv ? JV.beatMap(tp.words) : null);      // 170단계: 일본어 묶음이면 가나로 맞춤
+      const said = (w) => (w.jv ? JV.k2h(w.jv.reading) : C.hangul(w.ko));
+      const words = (hg ? tp.words : wordsFor(tp, 'beat')).filter((w) => w && w.ko && said(w));
       let hist = null; try { hist = JSON.parse(Pet.kv.get('beat:' + tp.id) || 'null'); } catch (e) { hist = null; }
       const p = C.pick(words, hist);
       if (p.error) {                                                    // 서로 다른 단어가 4개 미만: 다른 단원의 단어를 섞지 않고 알림
@@ -19278,7 +19490,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       const bpm = window.__beatBpm > 0 ? +window.__beatBpm : C.BPM;      // (__beatBpm: 시험에서만 빠르게)
       /* 23단계: 빠르기 1× / 2× — 시작 화면에서 고름. 2×는 박이 두 배 빠름(음악·카드·채점 시각이 모두 G.B를 따름). 고른 값은 다음 판에도 그대로 */
       let spd = 1; try { spd = +Pet.kv.get('beat:spd'); } catch (e) { spd = 1; } if (SPEEDS.indexOf(spd) < 0) spd = 1;      // 24단계: 1.5×도
-      G = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), words: p.words, vocab: p.words.map((w) => C.hangul(w.ko)), rounds: C.layout(p.variant, Math.random, hist && hist.v),
+      G = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), words: p.words, vocab: p.words.map(said), rounds: C.layout(p.variant, Math.random, hist && hist.v),
         hist: Object.assign({}, p.hist), mode: 'practice', scored: false, phase: 'intro', B: 60 / (bpm * spd), bpm, spd, audio: null, lastT: 0, run: null, runs: 0, cards: [], stream: null, listen: [], hearing: false,
         res: null, shown: -1, dirty: false, resume: null, coins: null, started: false, got: 0, ask: 0 };
       G.hist.v = G.rounds.slice(5);
@@ -19350,7 +19562,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       starting: 'Waiting for the microphone…',
       not_granted: 'The microphone is not allowed, so answers cannot be checked. You can play without scoring.',
       dismissed: 'The microphone question was closed. Press Start to try again.',
-      unavailable: 'Korean speech recognition is not available here. You can play without scoring.',
+      get unavailable() { return (tp && tp.jv ? 'Japanese' : 'Korean') + ' speech recognition is not available here. You can play without scoring.'; },
       rate_limited: 'Speech recognition is busy. Try again in a moment, or play without scoring.',
       upstream_error: 'Speech recognition is not working right now. Try again, or play without scoring.',
       no_answer: 'The microphone did not answer. Try again, or start without scoring.',
@@ -19370,7 +19582,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     }
     function earStart() {                                               // 반드시 누른 그 자리에서 바로 불러야 함
       const d = Ear.api; if (!d) return Promise.reject({ code: 'unavailable' });
-      let p; try { p = d.start({ language: 'ko' }); } catch (e) { p = Promise.reject(e); }
+      let p; try { p = d.start({ language: tp && tp.jv ? 'ja' : 'ko' }); } catch (e) { p = Promise.reject(e); }
       return Promise.resolve(p);
     }
     function earStop() {                                                // 마지막 글자까지 받고 끝냄 (오래 걸리면 4초에서 그만 기다림)
@@ -20449,6 +20661,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       if (G.R !== R) return;
       const text = R.finals.join(' ').trim(), conf = R.conf.length ? Math.max(...R.conf) : null;
       if (!text) { endRec(R, R.partial || R.heardSound ? 'unclear' : 'silence'); return; }
+      if (G.lang === 'ja' && G.words[G.i] && G.words[G.i].needKana && !/[\u3040-\u30ff]/.test(text)) { log('kanji-only', { text }); endRec(R, 'unclear'); return; }      // 170단계: 숫자·단위명사 — 한자·숫자만 들리면 어느 읽기인지 모름 → 채점하지 않고 다시
       if (conf != null && conf > 0 && conf < 0.15) { log('low-conf', { conf }); endRec(R, 'unclear'); return; }      // 엔진 스스로 믿지 못하는 결과는 채점하지 않음
       endRec(R, null, text);
     }
@@ -20530,7 +20743,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     return { screen, match };
   })();
   /* 어휘 단원 · 한글 범위 · Basic Expressions 에서 여는 화면 */
-  const VocabSay = { id: 'say', mount: (v, tp) => SayWord.screen.mount(v, { id: 'snu:' + tp.id, words: wordsFor(tp, 'say'), app: 'snu', game: 'say', why: (tp.name ? tp.name + ' ' : '') + 'Say the Word', exit: () => toModes(tp.base || tp) }), unmount: () => SayWord.screen.unmount() };
+  const VocabSay = { id: 'say', mount: (v, tp) => SayWord.screen.mount(v, tp.jv ? { id: 'ja:' + tp.id, lang: 'ja', words: JV.sayWords(wordsFor(tp, 'say')), app: 'ja', game: 'say', why: tp.name + ' Say the Word', exit: () => toModes(tp.base || tp) } : { id: 'snu:' + tp.id, words: wordsFor(tp, 'say'), app: 'snu', game: 'say', why: (tp.name ? tp.name + ' ' : '') + 'Say the Word', exit: () => toModes(tp.base || tp) }), unmount: () => SayWord.screen.unmount() };
   const HgSay = { id: 'hg-say', mount: (v, tp) => SayWord.screen.mount(v, tp), unmount: () => SayWord.screen.unmount() };
   const BeSay = { id: 'be-say', mount: (v, tp) => SayWord.screen.mount(v, tp), unmount: () => SayWord.screen.unmount() };
   /* ═════════ 게임 카드의 동작 아이콘 (한글·어휘 공통) ═════════
@@ -20599,7 +20812,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
 
     function mount(view, t) {
       v = view; tp = t; L = Life(); PS = null; Q = null; HG = tp.app === 'hangul'; BW = !!tp.build;
-      words = (HG ? tp.words.slice() : wordsFor(tp, 'syllable')).filter((w) => !BW || (w.en && toks(w.ko).some(isSyl)));      // Check the Meaning: 영어 뜻이 있는 단어만 (한글 Total Review도)
+      words = (HG ? tp.words.slice() : wordsFor(tp, 'syllable')).filter((w) => !BW || (w.en && (w.jv || toks(w.ko).some(isSyl))));      // Check the Meaning: 영어 뜻이 있는 단어만 (한글 Total Review도)
       Shell.title(tp.exit ? (tp.title || 'Picture Game') : gameTitle(BW ? 'build' : 'syllable', tp)); Shell.back(exit); Sound.song('uke');
       prog = progressBar(); Shell.sub(prog.el);
       S = { word: null, tiles: [], slots: [], drag: null, kb: null, locked: false, run: 0, t: 68, s: 72, fw: 0, fh: 0, miss: false, clean: 0, asked: 0 };
@@ -20622,6 +20835,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
 
     /* 보기 음절: 정답 음절 + 헷갈리는 음절 2개 (한글 범위는 그 범위의 규칙으로, 어휘는 같은 단원의 다른 단어에서) */
     function decoysFor(word) {
+      if (word.jv) return JV.decoys(word, words, CONFIG.syllableDecoys);      // 170단계: 같은 묶음 다른 낱말의 박
       const ans = toks(word.ko).filter(isSyl);
       if (tp.decoys) return RecSyl.pick(tp.decoys(word.ko).filter((c) => !ans.includes(c)), ans, CONFIG.syllableDecoys);      // 68단계: 녹음 있는 음절만
       const all = [...new Set(words.flatMap((w) => toks(w.ko).filter(isSyl)))].filter((c) => !ans.includes(c));
@@ -20644,8 +20858,8 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       E.meaning.textContent = ''; E.meaning.classList.remove('show');
       if (BW) { E.en.textContent = S.word.en; S.wordSaid = false; }      // 영어 뜻만 보여 줌 (한국어 정답은 처음부터 보이지 않음)
       S.slots = [];
-      toks(S.word.ko).forEach((ch) => {
-        if (!isSyl(ch)) { E.slots.appendChild(h('span', ch.trim() ? 'sd-fix' : 'sd-gap', ch.trim() ? esc(ch) : '')); return; }
+      (S.word.jv ? S.word.jv.mora : toks(S.word.ko)).forEach((ch) => {      // 170단계: 일본어 = 발음 박(moraTiles) 하나가 한 칸
+        if (!S.word.jv && !isSyl(ch)) { E.slots.appendChild(h('span', ch.trim() ? 'sd-fix' : 'sd-gap', ch.trim() ? esc(ch) : '')); return; }
         const k = S.slots.length, el = h('div', 'sy-slot');
         el.dataset.k = k; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `Box ${k + 1}, empty`); el.tabIndex = -1;
         el.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && S.kb != null) { e.preventDefault(); kbDrop(k); } });
@@ -20659,7 +20873,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       S.tiles = shuffle(ans.concat(dec)).map((ch, id) => {      // 23단계: Build the Word도 헷갈리는 음절 2개를 섞음
         const ghost = h('span', 'sd-ghost'); ghost.setAttribute('aria-hidden', 'true'); E.field.appendChild(ghost);
         const el = h('button', 'sy-tile sd-tile', esc(ch));
-        el.type = 'button'; el.lang = 'ko'; el.dataset.id = id; el.dataset.ch = ch; el.setAttribute('aria-label', `Syllable ${ch}`);
+        el.type = 'button'; el.lang = S.word.jv ? 'ja' : 'ko'; el.dataset.id = id; el.dataset.ch = ch; el.setAttribute('aria-label', `Syllable ${ch}`);
         const r = Math.round((Math.random() * 2 - 1) * 60) / 10;
         el.style.setProperty('--r', r + 'deg'); el.style.setProperty('--d', (id * 45) + 'ms'); ghost.style.setProperty('--r', r + 'deg');
         const tile = { id, ch, el, ghost, r, x: 0, y: 0, slot: null, locked: false };
@@ -20819,6 +21033,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       S.slots.forEach((x, k) => { const el = tileOf(x.tile).el; el.style.setProperty('--i', k); el.classList.add('right'); });
       S.tiles.forEach((t) => { if (t.slot == null) t.el.classList.add('spare'); });      // 남은 음절(헷갈리는 것)은 흐리게
       Sound.success();                                                          // 효과음은 발음 차례를 기다리지 않고 바로
+      if (S.word.jv) { E.meaning.innerHTML = JV.reveal(S.word); E.meaning.classList.add('show'); }      // 170단계: 다 맞힌 뒤 표기·읽기
       let whole = Promise.resolve(false);
       if (!S.wordSaid) { S.wordSaid = true; whole = WordVoice.play(S.word.ko, qkey() + ':word'); }      // ③ 완성된 단어 (전역 대기열 → 마지막 음절 뒤에)
       await L.guard(whole);
@@ -20844,7 +21059,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         await L.wait(560);
         await sayKo(S.word.ko);                               // ① 한국어
         if (run !== S.run) return;
-        E.meaning.textContent = S.word.en; E.meaning.classList.add('show');
+        if (S.word.jv) E.meaning.innerHTML = JV.reveal(S.word); else E.meaning.textContent = S.word.en; E.meaning.classList.add('show');      // 170단계: 일본어는 다 맞힌 뒤에 표기·읽기
         const shownAt = performance.now();
         await L.wait(250);
         await L.say(S.word.en, 'en');                         // ② 영어
