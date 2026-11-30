@@ -1,5 +1,5 @@
 /* 89단계: 웹사이트판 오프라인·빠른 열기. 앱 본문(index.html)은 인터넷 먼저(새 버전 바로), 그림·소리는 한 번 받으면 저장본 */
-const V = 'kt-11.86.0-202611300017';
+const V = 'kt-11.87.0-202611300038';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('kt-') && k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
