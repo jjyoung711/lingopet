@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '11.99.3', hidAt = 0;
+  var APPV = '12.0.0', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -2909,6 +2909,96 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 /* 184단계: 일본어 음절 칸도 한국어와 같은 크기 — 칸 줄이 카드 폭 전체를 써서 크기를 계산 */
 .sw-card .jv-w{align-self:stretch;width:100%}
 .sw-card .jv-w .jv-tiles{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
+/* 187단계: 휴대폰에 설치하기 안내 — 어르신용 큰 글씨, 한 화면에 한 단계, 누를 곳에 빨간 동그라미 */
+.ig{position:fixed;inset:0;z-index:9500;background:rgba(20,30,28,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.ig.on{opacity:1}
+.ig-card{position:relative;width:100%;max-width:520px;max-height:100%;overflow:auto;background:#FFFDF8;border-radius:28px 28px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px -10px rgba(0,0,0,.35);text-align:center;font-family:var(--font-ui);color:#1F2A27;transform:translateY(30px);transition:transform .25s}
+.ig.on .ig-card{transform:none}
+.ig-x{position:absolute;top:10px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:#EEF1EF;font:700 30px/46px var(--font-ui);color:#4A5552;cursor:pointer;padding:0}
+.ig-logo{width:76px;height:76px;border-radius:20px;margin:8px auto 4px;display:block;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+.ig-card h2{font:900 clamp(26px,7.4vw,32px)/1.25 var(--font-ui);margin:6px 0 2px}
+.ig-en{margin:2px 0 6px;font:700 15px/1.35 var(--font-ui);color:#7A8582}
+.ig-q{margin:14px 0 10px;font:900 22px/1.3 var(--font-ui)}
+.ig-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 2px}
+.ig-pick button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 6px 14px;border:3px solid #DCE5E1;border-bottom-width:6px;border-radius:22px;background:#fff;cursor:pointer;color:#1F2A27}
+.ig-pick button.me{border-color:#2FC09A}
+.ig-pick button.me::after{content:"이 폰";position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:99px;background:#2FC09A;color:#fff;font:900 14px/1.2 var(--font-ui)}
+.ig-pick b{font:900 22px/1.2 var(--font-ui)}.ig-pick small{font:800 18px/1.2 var(--font-ui);color:#5B6663}
+.ig-pi{width:54px;height:84px;border:5px solid #1F2A27;border-radius:14px;position:relative;margin-bottom:6px}
+.ig-pi::after{content:"";position:absolute;left:50%;top:5px;width:16px;height:5px;margin-left:-8px;border-radius:5px;background:#1F2A27}
+.ig-pi.a{border-radius:10px}.ig-pi.a::after{top:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%}
+.ig-later{margin:16px auto 2px;display:block;border:0;background:none;color:#6A7572;font:800 18px/1.3 var(--font-ui);text-decoration:underline;cursor:pointer;padding:10px}
+.ig-later small,.ig-card .cta small,.ig-ok small{font-size:.7em;opacity:.8;margin-left:4px}
+.ig-top{display:flex;align-items:center;gap:10px;margin:0 52px 8px 0}
+.ig-back{width:46px;height:46px;border:0;border-radius:50%;background:#EEF1EF;font:900 30px/44px var(--font-ui);color:#3E4946;cursor:pointer;padding:0;flex:none}
+.ig-dots{display:flex;gap:6px;flex:1;justify-content:center}.ig-dots i{width:12px;height:12px;border-radius:50%;background:#DCE3E0}.ig-dots i.done{background:#9ADFC9}.ig-dots i.on{background:#2FC09A;transform:scale(1.25)}
+.ig-num{font:900 18px/1 var(--font-ui);color:#3E4946;flex:none}
+.ig-say{margin:12px 2px 0;font:800 clamp(22px,6.2vw,26px)/1.45 var(--font-ui)}
+.ig-say small{font-size:.72em;color:#5B6663}
+.ig-say .k{display:inline-block;padding:0 8px;border-radius:10px;background:#FFE1DC;color:#C62E1E}
+.ig-say .ig-sv{width:1.1em;height:1.1em;vertical-align:-.15em;color:#0A84FF}
+.ig-nav{margin-top:14px}.ig-nav .cta,.ig-ok{width:100%;max-width:360px;font-size:24px;padding:16px}
+.ig-alt{margin:10px 0 0}.ig-sw,.ig-manual{border:0;background:none;color:#1B7F66;font:800 17px/1.3 var(--font-ui);text-decoration:underline;cursor:pointer;padding:8px}
+.ig-note{margin:4px 0 0;font:700 15px/1.35 var(--font-ui);color:#8A6A2A}
+.ig-quick .ig-now{width:100%;max-width:360px;font-size:26px;padding:20px;margin:18px auto 6px;display:block}
+.ig-or{font:700 16px/1.4 var(--font-ui);color:#6A7572}
+/* 휴대폰 그림 */
+.ig-ph{width:min(62vw,240px);aspect-ratio:9/17;margin:6px auto 0;border-radius:30px;background:#20232A;padding:9px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.ig-sc{position:relative;width:100%;height:100%;border-radius:22px;background:#fff;overflow:hidden;font:600 11px/1.3 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#111;text-align:left}
+.ig-sb{display:flex;justify-content:space-between;padding:6px 14px 2px;font-size:10px}
+.ig-page{position:absolute;left:0;right:0;top:44px;bottom:60px;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:24px;background:linear-gradient(#F3FBF7,#fff)}
+.ig-page img{width:46px;height:46px;border-radius:12px}.ig-page b{font-size:14px}.ig-page i{width:70%;height:9px;border-radius:5px;background:#E7EEEB}.ig-page i.s{width:45%}
+.ig-ph.dim .ig-page{filter:brightness(.6)}
+.ig-t{position:relative;display:inline-block}
+.ig-hl{position:absolute;left:50%;top:50%;width:calc(100% + 14px);min-width:38px;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #FF3B30;border-radius:50%;box-shadow:0 0 0 4px rgba(255,59,48,.25);animation:ig-pulse 1.2s ease-in-out infinite;pointer-events:none}
+.ig-t.row,.ig-t.cell{display:block}.ig-t.row .ig-hl,.ig-t.cell .ig-hl{width:calc(100% + 6px);aspect-ratio:auto;height:calc(100% + 6px);border-radius:12px}
+.ig-t.app{display:inline-block}
+.ig-hand{position:absolute;right:-16px;bottom:-22px;width:30px;height:30px;animation:ig-tap 1.2s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.ig-hand svg{width:100%;height:100%}
+@keyframes ig-pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes ig-tap{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-5px)}}
+@media (prefers-reduced-motion:reduce){.ig-hl,.ig-hand{animation:none}}
+.ig-sv{width:18px;height:18px;vertical-align:middle}
+/* 아이폰 iOS 26 */
+.ig-i26{position:absolute;left:8px;right:8px;bottom:12px;display:flex;align-items:center;gap:6px}
+.ig-i26 .b{width:34px;height:34px;border-radius:50%;background:rgba(240,240,244,.95);box-shadow:0 2px 6px rgba(0,0,0,.18);display:grid;place-items:center;font:900 16px/1 -apple-system,sans-serif;flex:none}
+.ig-i26 .u{flex:1;height:34px;border-radius:17px;background:rgba(240,240,244,.95);box-shadow:0 2px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:12px}
+.ig-pop{position:absolute;right:10px;bottom:56px;width:70%;background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:4px 0;z-index:2}
+.ig-pop p{margin:0;padding:8px 12px;border-bottom:1px solid #EEE;display:flex;align-items:center;gap:6px}
+.ig-pop p.on,.ig-sheet p.on,.ig-dlg p.on,.ig-cmenu p.on,.ig-sgrid p.on{color:#0A60D0;font-weight:800;background:#EAF3FF}
+/* 아이폰 예전 */
+.ig-iurl{position:absolute;left:10px;right:10px;bottom:52px;height:26px;border-radius:9px;background:#EFEFF3;display:grid;place-items:center;font-size:11px}
+.ig-iold{position:absolute;left:0;right:0;bottom:0;height:46px;background:#F7F7F9;border-top:1px solid #DDD;display:flex;justify-content:space-around;align-items:center;color:#0A84FF;font:700 18px/1 -apple-system,sans-serif}
+.ig-iold .ig-sv{width:20px;height:20px}
+/* 공유 시트 · 홈 화면에 추가 */
+.ig-sheet{position:absolute;left:0;right:0;bottom:0;top:34%;background:#F2F2F6;border-radius:16px 16px 0 0;padding:8px;z-index:2}
+.ig-shead{display:flex;align-items:center;gap:8px;padding:4px 4px 8px}.ig-shead img{width:28px;height:28px;border-radius:7px}
+.ig-sheet p{margin:0 0 3px;padding:8px 10px;background:#fff;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+.ig-add{position:absolute;inset:34px 0 0;background:#F2F2F6;padding:8px}
+.ig-atop{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 12px;font-size:12px}.ig-atop span{color:#0A84FF}.ig-atop .add{font-weight:800}
+.ig-arow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px}.ig-arow img{width:40px;height:40px;border-radius:10px}
+.ig-tog{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:10px;margin-top:8px}
+.ig-tog i{width:34px;height:20px;border-radius:10px;background:#34C759;position:relative}.ig-tog i::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.ig-home{position:absolute;inset:34px 0 0;background:linear-gradient(160deg,#8EC5FC,#E0C3FC);display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 14px;align-content:start;justify-items:center}
+.ig-home i{width:38px;height:38px;border-radius:10px}.ig-home img{width:38px;height:38px;border-radius:10px;display:block}
+.ig-appc{display:flex;flex-direction:column;align-items:center;gap:3px}.ig-appc b{font-size:9px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* 삼성 인터넷 */
+.ig-surl{position:absolute;left:8px;right:8px;top:26px;height:26px;border-radius:13px;background:#F1F1F5;display:flex;align-items:center;padding-left:10px;font-size:11px}
+.ig-sbar{position:absolute;left:0;right:0;bottom:0;height:44px;background:#FAFAFC;border-top:1px solid #E2E2E8;display:flex;justify-content:space-around;align-items:center;font:700 16px/1 sans-serif;color:#444}
+.ig-sgrid{position:absolute;left:0;right:0;bottom:0;top:42%;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -4px 14px rgba(0,0,0,.18);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 8px;align-content:start}
+.ig-sgrid p,.ig-sgrid .ig-t.cell p{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;text-align:center;padding:4px 2px;border-radius:10px}
+.ig-sgrid p i{width:26px;height:26px;border-radius:50%;background:#E9E6F7;display:grid;place-items:center;font-style:normal;color:#6B4FD8;font-weight:900}
+.ig-dlg{position:absolute;left:10px;right:10px;bottom:14px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:2}
+.ig-dlg>b{display:block;font-size:12px;margin-bottom:8px}.ig-dlg p{margin:0;padding:8px 6px;border-radius:8px}
+.ig-btn2{display:flex;justify-content:flex-end;gap:16px;margin-top:10px;font-weight:800;color:#3F63E0}.ig-btn2 span{padding:4px 6px}
+/* 크롬 */
+.ig-curl{position:absolute;left:0;right:0;top:30px;height:36px;background:#F1F3F4;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 10px;font-size:11px}
+.ig-curl b{font:900 18px/1 sans-serif;padding:4px 8px}
+.ig-cmenu{position:absolute;right:6px;top:30px;width:66%;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.28);padding:4px 0;z-index:2}
+.ig-cmenu p{margin:0;padding:7px 12px}
+.ig-curl,.ig-surl{z-index:3}.ig-ph .ig-curl~.ig-page{top:66px}
+.ig-appc b{white-space:nowrap;font-size:8.5px}
+.ig-cmenu{z-index:4}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -3363,6 +3453,7 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .ja-note:not([hidden]){display:flex;align-items:flex-start;gap:8px}
 .ja-note>span{flex:1}
 .ja-nx{flex:none;width:30px;height:30px;margin:-4px -4px 0 0;border-radius:50%;border:0;background:rgba(138,90,30,.12);color:#8A5A1E;font:900 18px/1 var(--font-ui);cursor:pointer}
+/* 171단계: 졸업 (GRAD_ON일 때만 보임) — 다음 단계에서 채움 */
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -5453,6 +5544,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     status: { good: 50, care: 25 },                              // 가장 낮은 게이지 50~100 Good · 25~49 Needs care · 0~24 Critical
     mess: { everyH: 4, extraPerHour: 15, max: 3, sp: ['dog'] },   // 35단계: 강아지는 활동 4시간마다 오줌·똥 하나(최대 3). 치우기 전까지 하나마다 펫 위생·방 청결이 시간당 15씩 더 떨어짐
     revive: { price: 100, gauge: 50 },
+    grad: { price: 200, xpMax: 140, step: 10, adultAt: 70, colors: ['navy', 'pink', 'black', 'whiteNavy', 'whitePink'], seats: 20, window: [1, 6, 11, 16], windowFirst: ['yorkie'] },      // 171단계: 14일 생존 성장 · 서울 유학
     walk: { price: 10, aff: 20, colors: ['mint'], bag: 10, poo: 20 },      // 153단계: 목줄 10코인(한 번 사면 모든 펫이 계속) · 똥봉투 1장 10코인 · 똥 줍기 +20코인      // 80단계: 산책 목줄 20코인 · 산책 5번 · 산책을 끝내면 애정도 +20   // 61단계: Revival Bible — 100코인, 부활하면 밥·물·위생·애정 50 (방 청결은 50 이상으로)
     deathAfterZeroH: 48,         // 31단계: 배고픔·갈증·청결(펫+방 둘 다 0)·애정 중 하나라도 0인 채로 48시간(이틀, 정지 기간 제외) → 무지개다리(무덤)
     endAtZero: false,             // false: 0이 되어도 펫이 떠나지 않고 'Critical'로 남음 (8 활동 시간이면 0이 되므로 끔). true로 바꾸면 예전처럼 사망·가출
@@ -5635,6 +5727,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     function settle(S, now, pauses) {
       const D = S.dog; if (!D || D.status !== 'home') return null;
       const v = view(D, now, pauses);
+      xpInit(S, D, now); xpRun(D, v, now);      // 171단계: 생존 XP를 같은 시각으로 정산 (사망이면 그 직전까지)
       const t = v.status === 'home' ? now : v.endAt;
       const z0 = {}; for (const k of GAUGES) z0[k] = zeroSince(D, k, pauses);
       const newMess = messTimes(D, t, pauses);
@@ -5655,6 +5748,61 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         return v.status;
       }
       return null;
+    }
+    /* ── 171단계: 생존 XP — 한 개체가 살아서 24시간(86,400,000ms, 고정 길이)을 온전히 마칠 때마다 +10, 최대 140 ──
+       · D.xp = { v: 누적 XP, seg: 지금 생존 구간의 시작(죽어 있으면 null), nx: 다음 +10 경계, at: 마지막 정산, src: 'born'(입양부터 소급) | 'upd'(업데이트 시점부터) }
+       · 경계는 seg + k×24h 로 고정 → 같은 경계는 한 번만 (새로고침·두 탭·자정·DST·시계 역행에도 겹쳐 주지 않음)
+       · 사망 시각과 경계가 같으면 사망 우선(그 10점 없음) · 비석인 동안 정지 · 부활 시각부터 새 24시간
+       · 출발(departing)·졸업(grad)한 펫은 더 계산하지 않음 */
+    const GC = C.grad;
+    const strictDays = (a, end) => Math.max(0, Math.ceil((end - a) / DAY) - 1);      // a + k×DAY < end 인 k(≥1)의 수
+    function xpInit(S, D, now) {
+      if (D.xp && typeof D.xp.v === 'number') return D.xp;
+      const pre = D.id + ':', revs = Object.entries(S.revived || {}).filter(([k]) => k.indexOf(pre) === 0)
+        .map(([k, t]) => [+k.slice(pre.length), +t]).filter(([a, b]) => isFinite(a) && isFinite(b) && b >= a).sort((a, b) => a[0] - b[0]);
+      const full = Number.isFinite(D.born) && (D.revives || 0) === revs.length;      // 입양·사망·부활 이력이 모두 남아 있을 때만 소급
+      if (!full) { const live = D.status === 'home'; D.xp = { v: 0, seg: live ? now : null, nx: live ? now + DAY : null, at: now, src: 'upd' }; return D.xp; }
+      let v = 0, seg = D.born;
+      for (const [death, rev] of revs) { v = Math.min(GC.xpMax, v + GC.step * strictDays(seg, death)); seg = rev; }
+      D.xp = { v, seg, nx: seg + DAY, at: now, src: 'born' };
+      return D.xp;
+    }
+    function xpRun(D, vw, now) {
+      const X = D.xp; if (!X || D.status === 'departing' || D.status === 'grad' || X.seg == null || X.nx == null) return X;
+      const dead = !!(vw && vw.status === 'dead'), end = dead ? vw.endAt : now;
+      while (X.v < GC.xpMax && (dead ? X.nx < end : X.nx <= end)) { X.v += GC.step; X.nx += DAY; }
+      if (dead) { X.seg = null; X.nx = null; }
+      if (now > (X.at || 0)) X.at = now;
+      return X;
+    }
+    function xpSync(S, now, pauses) {      // 저장된 XP를 지금 시각까지 정산 (게이지는 건드리지 않음)
+      const D = S.dog; if (!D) return null;
+      const before = D.xp ? [D.xp.v, D.xp.seg, D.xp.nx] : null;
+      xpInit(S, D, now); xpRun(D, view(D, now, pauses), now);
+      const changed = !before || before[0] !== D.xp.v || before[1] !== D.xp.seg || before[2] !== D.xp.nx;
+      return { changed, v: D.xp.v, grown: !!(before && before[0] < GC.adultAt && D.xp.v >= GC.adultAt) };
+    }
+    function xpView(S, now, pauses) {      // 화면용 (저장하지 않음)
+      const D = S.dog; if (!D) return null;
+      const T = { id: D.id, born: D.born, revives: D.revives, status: D.status, xp: D.xp ? Object.assign({}, D.xp) : null };
+      xpInit(S, T, now); xpRun(T, view(D, now, pauses), now);
+      const v = T.xp.v;
+      return { v, max: GC.xpMax, adultAt: GC.adultAt, stage: v >= GC.adultAt ? 'adult' : 'baby', next: T.xp.nx || 0, seg: T.xp.seg, src: T.xp.src };
+    }
+    /* ── 171단계: 졸업(서울 유학) ── */
+    function gradOf(S) {
+      if (!S.grad || typeof S.grad !== 'object') S.grad = { v: 1, list: [], tix: {}, cur: null };
+      if (!Array.isArray(S.grad.list)) S.grad.list = []; if (!S.grad.tix || typeof S.grad.tix !== 'object') S.grad.tix = {};
+      return S.grad;
+    }
+    function seatFor(G, breed) {      // 첫 빈 고정 좌석 (반마다 20석, 21번째는 다음 반의 1번) · 요크셔테리어는 빈 창가석이 있으면 먼저
+      const taken = new Set(G.list.map((g) => g.seat));
+      for (let cls = 0; cls < 10000; cls++) {
+        const base = cls * GC.seats;
+        if (GC.windowFirst.includes(breed)) for (const n of GC.window) if (!taken.has(base + n - 1)) return base + n - 1;
+        for (let n = 0; n < GC.seats; n++) if (!taken.has(base + n)) return base + n;
+      }
+      return G.list.length;
     }
     function stat(S, game, now) {
       const g = S.games[game] || (S.games[game] = { ms: 0, done: 0, right: 0, wrong: 0, slow: 0 });
@@ -5746,19 +5894,21 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         if (S.revived[key]) return { ok: false, why: 'done' };
         const P = C.revive.price, g = C.revive.gauge;
         if (S.coins.balance < P) return { ok: false, why: 'coins', need: P - S.coins.balance, zero: S.coins.balance <= 0 };
+        xpInit(S, D, now); xpRun(D, view(D, now, pauses), now);      // 171단계: 죽기 전까지의 XP 확정 (부활 기록을 남기기 전에)
         S.coins.balance -= P; S.coins.spent += P; S.revived[key] = now;
         push(S.purchases, { t: now, id: 'bible', price: P }, 100);
         push(S.ledger, { t: now, d: -P, w: 'Revival Bible' }, 200);
         D.status = 'home'; D.endAt = 0; D.at = now;
         D.food = g; D.water = g; D.aff = g; D.petClean = g; D.roomClean = Math.max(clamp(D.roomClean || 0), g);
         D.zero = {}; D.mess = []; D.messNext = 0; D.revives = (D.revives || 0) + 1;
+        if (D.xp) { D.xp.seg = now; D.xp.nx = now + DAY; }      // 171단계: 부활 시각부터 새 24시간 (죽어 있던 시간은 합치지 않음)
         push(S.careLog, { t: now, a: 'revived' }, 120);
         return { ok: true, gauge: g, price: P };
       },
       adopt(S, breed, name, now) {
         S.dog = { id: 'p' + now.toString(36), breed, name, born: now, at: now, status: 'home', endAt: 0,
           food: C.startGauge, water: C.startGauge, petClean: C.startGauge, roomClean: C.startGauge, cv: 2, aff: C.startGauge, last: { food: 0, water: 0, clean: 0 },
-          affLog: [], roomLog: [], dust: [], dustSeq: 0, graceUntil: 0, quest: 0, start: S.clock && Number.isFinite(S.clock.start) ? S.clock.start : C.activeStart };
+          affLog: [], roomLog: [], dust: [], dustSeq: 0, graceUntil: 0, quest: 0, xp: { v: 0, seg: now, nx: now + DAY, at: now, src: 'born' }, start: S.clock && Number.isFinite(S.clock.start) ? S.clock.start : C.activeStart };
         let gift = null;
         if (!S.giftGiven) {                        // 가입 선물은 계정마다 한 번 (재입양·재로그인에는 없음)
           S.giftGiven = true; gift = C.gift;
@@ -6006,6 +6156,41 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         D.graceUntil = now + C.findPet.graceHours * HR;
         push(S.careLog, { t: now, a: D.name + ' came home' }, 120);
         return { ok: true, n: C.findPet.goal, back: true };
+      },
+      xpSync, xpView, gradOf,
+      /* 171단계: 항공권 결제 = 한 거래 — 최신 상태로 다시 정산 → 살아 있음·140 XP·잔액 확인 → −200 · 이 개체의 항공권 · 출발 · 졸업 기록(좌석)을 함께.
+         이미 산 개체(같은 petId)는 다시 차감하지 않고 그 기록을 돌려줌 (연타·두 탭·재실행) */
+      graduate(S, now, pauses, color) {
+        upgrade(S); const G = gradOf(S), D = S.dog;
+        if (!D) return { ok: false, why: 'nopet' };
+        if (G.tix[D.id]) { const g = G.list.find((x) => x.gid === G.tix[D.id]); return { ok: true, dup: true, gid: G.tix[D.id], seat: g ? g.seat : null }; }
+        if (D.status === 'home') settle(S, now, pauses);
+        if (D.status !== 'home') return { ok: false, why: D.status === 'dead' ? 'dead' : 'away' };
+        xpInit(S, D, now); xpRun(D, view(D, now, pauses), now);
+        if (D.xp.v < GC.xpMax) return { ok: false, why: 'xp', xp: D.xp.v };
+        if (S.coins.balance < GC.price) return { ok: false, why: 'coins', need: GC.price - S.coins.balance };
+        const col = GC.colors.includes(color) ? color : GC.colors[0], gid = 'g-' + D.id, seat = seatFor(G, D.breed);
+        S.coins.balance -= GC.price; S.coins.spent += GC.price;
+        push(S.purchases, { t: now, id: 'ticket:' + D.id, price: GC.price }, 100);
+        push(S.ledger, { t: now, d: -GC.price, w: 'Flight ticket to Seoul (' + D.name + ')' }, 200);
+        G.tix[D.id] = gid; G.cur = gid;
+        G.list.push({ gid, pid: D.id, breed: D.breed, name: D.name, color: col, born: D.born, t: now, done: 0, seat });
+        D.status = 'departing'; D.gid = gid; D.depart = now;
+        push(S.careLog, { t: now, a: 'left for Seoul' }, 120);
+        return { ok: true, gid, seat, price: GC.price };
+      },
+      /* 비행을 마침(또는 건너뜀): 같은 졸업 기록 하나로 — 몇 번 불러도 같음 */
+      landed(S, gid, now) {
+        const G = gradOf(S), g = G.list.find((x) => x.gid === gid); if (!g) return { ok: false };
+        let ch = false;
+        if (!g.done) { g.done = now; ch = true; }
+        const D = S.dog; if (D && D.id === g.pid && D.status === 'departing') { D.status = 'grad'; ch = true; }
+        if (G.cur === gid) { G.cur = null; ch = true; }
+        return { ok: true, changed: ch };
+      },
+      gradColor(S, gid, color) {      // 과잠 색 바꾸기 (무료) — 그 개체만
+        const g = gradOf(S).list.find((x) => x.gid === gid); if (!g || !GC.colors.includes(color) || g.color === color) return { ok: false };
+        g.color = color; return { ok: true };
       },
       rename(S, name) { if (S.dog && name) { S.dog.name = name; return true; } return false; },
     };
@@ -7215,6 +7400,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       mode: 'guest',
       load() { try { const o = JSON.parse(store.get(KEY) || 'null'); return o && o.v === 3 ? o : null; } catch (e) { return null; } },
       save(S) { store.set(KEY, JSON.stringify(S)); return Promise.resolve(true); },
+      saveNow(S) { try { const j = JSON.stringify(S); localStorage.setItem(KEY, j); return Promise.resolve(localStorage.getItem(KEY) === j); } catch (e) { return Promise.resolve(false); } },      // 171단계: 결제처럼 저장이 꼭 돼야 하는 일 (실패를 알려 줌)
       flush() { return Promise.resolve(true); },
       subscribe(cb) { const f = (e) => { if (e.key === KEY && e.newValue) { try { cb(JSON.parse(e.newValue)); } catch (err) { /* 무시 */ } } }; window.addEventListener('storage', f); return () => window.removeEventListener('storage', f); },
       clear() { store.set(KEY, ''); },
@@ -7235,6 +7421,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       mode: 'account',
       load() { return ref.get().then((s) => (s.exists ? JSON.parse(JSON.stringify(s.data())) : null)); },   // 받은 문서는 읽기 전용이라 복사해서 씀
       save(S) { pending = S; if (!t) t = setTimeout(write, 600); return Promise.resolve(true); },
+      saveNow(S) { pending = S; return write(); },      // 171단계: 바로 쓰고 결과(true/false)를 기다림
       flush: write,
       subscribe(cb) { try { return ref.onSnapshot((s) => { if (s.exists && !s.metadata.hasPendingWrites) cb(JSON.parse(JSON.stringify(s.data()))); }, () => {}); } catch (e) { return () => {}; } },
       clear() { return ref.delete(); },
@@ -7245,6 +7432,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   const Pet = (() => {
     let S = PetCore.blank('guest', Date.now()), st = null, mode = 'connecting', notice = '', owner = false, offset = 0, skew = 0;
     let shared = { pauses: [] }, sharedRef = null, db = null, unsub = null, ready = false;
+    let gradBusy = false;
     const teacher = /#teacher\b/.test(location.hash);
     const queue = [], subs = new Set();
     const now = () => Date.now() + offset + skew * HR;
@@ -7318,6 +7506,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (any) commit('study');
     }
     setInterval(flushStudy, 15000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && ready && S.dog && typeof GRAD_ON !== 'undefined' && GRAD_ON) { try { const r = PetCore.xpSync(S, now(), pauses()); if (r && r.changed) commit('xp', r); } catch (e) { /* 무시 */ } } });      // 171단계: 앱으로 돌아오면 생존 XP 정산
     document.addEventListener('visibilitychange', () => { if (document.hidden && !window.__skipExitSave) { flushStudy(true); if (st) st.flush(); } });
     window.addEventListener('pagehide', () => { if (window.__skipExitSave) return; flushStudy(true); if (st) st.flush(); });      // __skipExitSave: 시험에서 저장값을 직접 바꾼 뒤 새로고침할 때만 씀
 
@@ -7363,6 +7552,29 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       pooPick(walkId) { const r = PetCore.pooPick(S, walkId, now()); if (r.ok) commit('coins', 0); return r; },      // 봉투 1장 · +20코인을 한 번에 저장
       pendClear() { PetCore.pendClear(S); commit('leash'); },
       walkDone(walkId, petId, leashId) { const r = PetCore.walkDone(S, walkId, petId, leashId, now(), pauses()); if (r.ok) commit('care', 'walk'); return r; },
+      /* 171단계: 생존 XP · 졸업 */
+      xp() { return S.dog ? PetCore.xpView(S, now(), pauses()) : null; },
+      xpSync() { if (!ready || !S.dog) return null; const r = PetCore.xpSync(S, now(), pauses()); if (r && r.changed) commit('xp', r); return r; },
+      grad() { return S.grad || { v: 1, list: [], tix: {}, cur: null }; },
+      adultTold(on) { if (S.dog && S.dog.xp && on && !S.dog.xp.told) { S.dog.xp.told = 1; commit('xp'); } return !!(S.dog && S.dog.xp && S.dog.xp.told); },
+      /* 항공권 결제: 다른 탭과 겹치지 않게(잠금) → 저장된 최신 상태를 다시 읽고 → 한 거래로 바꾼 뒤 → 바로 저장. 저장이 안 되면 잔액·출발을 함께 되돌림 */
+      async graduate(color) {
+        if (!ready) return { ok: false, why: 'wait' };
+        if (gradBusy) return { ok: false, why: 'busy' };
+        gradBusy = true;
+        const run = async () => {
+          try { const o = await withTimeout(Promise.resolve(st.load()), 5000); if (o && o.v === 3 && (o.rev || 0) > (S.rev || 0)) { S = PetCore.upgrade(o); emit('change', 'remote'); } } catch (e) { /* 지금 값으로 */ }
+          const keep = JSON.stringify(S), r = PetCore.graduate(S, now(), pauses(), color);
+          if (!r.ok || r.dup) return r;
+          S.rev = (S.rev || 0) + 1; S.savedAt = now();
+          let saved = false; try { saved = (await withTimeout(st.saveNow ? st.saveNow(S) : Promise.resolve(st.save(S)), 9000)) === true; } catch (e) { saved = false; }
+          if (!saved) { S = PetCore.upgrade(JSON.parse(keep)); emit('change', 'revert'); return { ok: false, why: 'save' }; }
+          emit('coins', -r.price); emit('change', 'grad'); return r;
+        };
+        try { return navigator.locks && navigator.locks.request ? await navigator.locks.request('lingopet-grad', run) : await run(); } finally { gradBusy = false; }
+      },
+      landed(gid) { const r = PetCore.landed(S, gid, now()); if (r.ok && r.changed) commit('grad', gid); return r; },
+      gradColor(gid, c) { const r = PetCore.gradColor(S, gid, c); if (r.ok) commit('grad', gid); return r; },
       revive(deathId) { const r = PetCore.revive(S, now(), pauses(), deathId); if (r.ok) commit('revive', 0); return r; },      // 61단계: 코인 차감과 부활을 한 번에 저장
       /* 집·가구 (동물 종류별) */
       home(sp) { const r = HomeCore.home(S, sp, now()), m = HomeCore.migrate(S, sp, now()); if (r.created || r.upgraded || m) commit('home'); return S.home[sp]; },
@@ -7745,7 +7957,6 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           wrap.classList.remove('enter-j'); void wrap.offsetWidth; wrap.classList.add('enter-j');
           if (st.step === 0) {
             wrap.innerHTML = `${dots()}<div class="j-hero multi j-welcome" aria-hidden="true">${[['maltese', 66], ['greyhound', 84], ['sloth', 70], ['hamster', 46]].map(([b, hgt]) => dogSVG(b, 'happy', `height:${hgt}%`)).join('')}</div><h2 class="h-title">Welcome to LingoPet!</h2>
-              ${Pet.mode === 'account' ? '' : window.__SITE ? '<div class="j-acct guest"><b>Saved on this phone</b><span>Your pet and progress stay in this app on this device. Always open it from the same app icon.</span></div>' : '<div class="j-acct guest"><b>Guest demo</b><span>Your pet and progress are saved only in this browser on this device.</span></div>'}
               <button class="cta j-next" type="button">Let's start</button>`;
             tapBtn(wrap.querySelector('.j-next'), () => { Sound.tap(); st.step = 1; render(); });
           } else if (st.step === 1) {
@@ -7969,6 +8180,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       dust();
       if (E.pop && !E.pop.hidden) popPaint();
       setSpd(); paint(); setExpr();
+      Grad.paint(E); stackSide();      // 171단계: XP 바 · 학사모/한국 버튼 · 벽 사진
     }
     /* 벽지·바닥: 가구·펫과 따로 있는 배경 층 (바꿔도 가구 배치·펫 상태는 그대로) */
     function paintDeco() {
@@ -9409,6 +9621,11 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     function ended() {
       if (endedOn) return; endedOn = true; clearTimeout(happyT); happyUntil = 0;
       const d = D(), dead = d.status === 'dead';
+      if (d.status === 'departing' || d.status === 'grad') {      // 171단계: 서울로 출발(비행이 끝나지 않음) · 졸업 → 빈 방 + 카드
+        E.stage.classList.add('away'); E.bar.classList.add('off'); E.dog.hidden = true;
+        const c = Grad.card(E, d); E.card.hidden = false; E.card.innerHTML = c.html; c.wire(E.card); E.msg.textContent = '';
+        Grad.paint(E); stackSide(); return;
+      }
       E.stage.classList.add(dead ? 'rest' : 'away'); E.bar.classList.add('off'); E.dog.hidden = true;
       if (dead && !E.stage.querySelector('.rm-grave')) E.stage.insertAdjacentHTML('beforeend', `<div class="rm-grave tomb" style="bottom:${((1 - RM.feet) * 100).toFixed(2)}%"><img src="img/tomb.webp" alt="" draggable="false"></div>`);      // 31단계: 펫 자리에 무덤 · 61단계: 첨부한 비석 그림 (이름·안내는 글자로)
       const days = Math.max(1, Math.round(((d.endAt || Pet.now()) - d.born) / (24 * HR)));
@@ -9419,6 +9636,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       E.card.querySelector('.cta').addEventListener('click', () => { Sound.tap(); if (dead) Shell.go(Shop, { tab: 'care', focus: 'bible' }); else Shell.go(Quest, {}); });      // 61단계: Revive → 펫 가게 Care의 성경책 카드
       E.msg.textContent = '';
       if (dead) Sound.soft();
+      Grad.paint(E); stackSide();
     }
     function studyHint() {
       const cta = v && v.querySelector('.study-cta.in-room'); if (!cta || cta.parentNode.querySelector('.study-arrow')) return;
@@ -9476,15 +9694,15 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           <div class="pr-wall"></div><div class="pr-floorl"></div>
           <div class="rm-stage pr-stage" data-room="${SP.id}">
             ${SP.id === 'cat' ? `<div class="pr-win">${WIN_SVG}</div>` : ''}
-            <div class="pr-rug"></div><div class="pr-dustl"></div><div class="pr-glowl" aria-hidden="true"></div><div class="pr-messl"></div><div class="pr-furn"></div><div class="pr-items"></div><div class="pr-toyb"></div>
+            ${Grad.wallHTML()}<div class="pr-rug"></div><div class="pr-dustl"></div><div class="pr-glowl" aria-hidden="true"></div><div class="pr-messl"></div><div class="pr-furn"></div><div class="pr-items"></div><div class="pr-toyb"></div>
             <div class="rm-dog" data-expr="normal" style="bottom:${((1 - RM.feet) * 100).toFixed(2)}%;aspect-ratio:${FR[2]}/${FR[3]}"><div class="rm-flip"><div class="rm-hop"><div class="pet-body"><span class="pet-spr big" data-sheet="${PID}" style="${sprStyle(PID, 'normal', FR)}"></span>${CLIP ? `<span class="pet-clip" style="${sprStyle(PID, 'normal', FR)};background-image:url(${CLIP.img});background-size:${CLIP.cols * 100}% ${CLIP.rows * 100}%" hidden></span>` : ''}${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}</div><div class="rm-foam"></div><i class="pt-mouth" style="left:${((PM.head[0] + PM.head[2] * 0.45 - FR[0]) / FR[2] * 100).toFixed(2)}%;top:${((PM.head[1] + PM.head[2] * 0.2 - FR[1]) / FR[3] * 100).toFixed(2)}%"></i></div></div><div class="bubble" lang="ko"></div></div>
             <div class="pr-furn pr-furnf"></div><div class="rm-shower"></div><div class="rm-fx"></div><span class="pr-palm" aria-hidden="true">${IC.pet}<i class="ph">${IC.love}</i></span>
             <button class="sponge" type="button" aria-label="Drag over your pet" hidden>${HY.tool === 'sponge' ? IC.sponge : TOOL_IC[HY.tool]}</button>
             <div class="pr-vac" hidden>${actPic(actId(PID), 1, 2, true)}</div>
             <div class="rm-card" hidden></div>
           </div>
-          <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 'button')}${g('aff', UIC('aff'), 'Affection')}</div>
-            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${StudyCTA.html('in-room')}${WalkCTA.html()}<button class="study-cta move-cta in-room" type="button" aria-label="Move furniture" aria-pressed="false" hidden><span class="sc-ic">${MOVE_IC}</span><span class="sc-tx" aria-hidden="true"><b>Move</b></span></button>
+          <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 'button')}${g('aff', UIC('aff'), 'Affection')}</div>${Grad.xpHTML()}
+            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${StudyCTA.html('in-room')}${WalkCTA.html()}<button class="study-cta move-cta in-room" type="button" aria-label="Move furniture" aria-pressed="false" hidden><span class="sc-ic">${MOVE_IC}</span><span class="sc-tx" aria-hidden="true"><b>Move</b></span></button>${Grad.btnHTML()}
             <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav></div>
           <div class="pr-pop" role="dialog" aria-label="Cleanliness" hidden></div>
           <div class="pr-ckp" role="dialog" aria-label="Active time" hidden></div>
@@ -9530,6 +9748,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         window.__dishSpot = (food) => { const d = dishSpot(food); return d && { x: Math.round(d.x), y: Math.round(d.y), w: Math.round(d.w) }; };
         sec.querySelector('.study-cta').addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
         { const wb = sec.querySelector('.walk-cta'); if (wb) wb.addEventListener('click', () => { Sound.tap(); Shell.go(WalkScreen, {}); }); }
+        Grad.wire(E);      // 171단계: 졸업 버튼·한국 버튼·벽 사진
         E.moveB = sec.querySelector('.move-cta'); E.moveB.addEventListener('click', () => { Sound.tap(); arrange(!E.arr); });      // 164단계: 가구 옮기기 버튼      // 80단계: 산책      // 26단계: 언제든 공부하러
         L.on(document, 'pointerdown', (e) => { if (!E.ckp.hidden && !e.target.closest('.pr-ckp') && !e.target.closest('.pr-clock')) E.ckp.hidden = true; });
         sec.querySelectorAll('.pr-nav button').forEach((nb) => nb.addEventListener('click', () => { if (busy || mode || nb.dataset.k === 'room') return; Sound.tap(); Shell.go(Shop, {}); }));     // 방의 옆 버튼은 방·상점만 (7-Day Streak는 홈 화면에)
@@ -9549,7 +9768,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         L.every(() => { if (busy || mode) return; const vw = Pet.settleIfEnded(); if (vw && vw.status !== 'home') ended(); else hud(); }, 15000);
         const off = Pet.on((t) => { if (t === 'change' && !busy && !mode && L.alive) { if (D() && D().status !== 'home') ended(); else hud(); } });
         const onSize = () => { const W2 = stageBox().width; if (!W2 || Math.abs(W2 - (E.lastW || 0)) < 0.5) return; stopWalk(); x = clampX(x * W2 / (E.lastW || W2)); E.lastW = W2; stopWalk(); E.dog.style.left = x + 'px'; };   // 크기가 바뀌어도 같은 비율 위치
-        if (window.ResizeObserver) { E.ro = new ResizeObserver(() => { fit(); onSize(); stackSide(); }); E.ro.observe(E.room); } else L.on(window, 'resize', () => { fit(); onSize(); stackSide(); });
+        if (window.ResizeObserver) { E.ro = new ResizeObserver(() => { fit(); onSize(); stackSide(); Grad.paint(E); }); E.ro.observe(E.room); } else L.on(window, 'resize', () => { fit(); onSize(); stackSide(); });
         fit(); onSize();
         /* 뒤로(화면 버튼·휴대폰 뒤로): 열린 창 → 청소 → 목욕 순서로 먼저 닫음 */
         Shell.esc(() => {
@@ -10086,6 +10305,330 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
 
   /* ───────── 설정: 화면은 하나(music_sheet.js의 Settings 시트). 예전의 소리 파일 바꾸기·초안 시험 도구는 사용자 화면에서 뺌 ───────── */
   const Settings = { open: () => MusicSheet.open(), close: () => MusicSheet.close(), isOpen: () => MusicSheet.isOpen() };
+  /* 171단계: 졸업(서울 유학) 좌표 — 원본 2048 기준 (build/make_grad.py가 만듦) */
+  const GRAD_META = {"canvas":2048,"petAtlas":{"size":2048,"inset":24,"cell":400,"columns":5,"rows":5,"travelRow":["boardWalk","boardStep","peek","wave","graduationPortrait"],"classRows":["listen","actionStart","actionPeak","actionEnd"],"classColumns":["navy","pink","black","whiteNavy","whitePink"]},"objectsFile":"Campus_Objects_2048.png","objects":{"planeBoard":[12,114,488,283],"planeCruise":[524,133,488,246],"planeLand":[1036,119,488,273],"windowGlass":[1602,12,379,488],"owlIdle":[97,524,318,488],"owlPoint":[555,524,426,488],"owlRead":[1105,524,349,488],"lectern":[1584,524,416,488],"chair":[111,1036,289,488],"desk":[524,1143,488,274],"photoFrame":[1038,1036,484,488],"capButton":[1548,1091,488,378],"koreaButton":[89,1548,334,488],"ticket":[524,1617,488,350],"suitcase":[1127,1548,306,488],"windowRim":[1602,1548,379,488]},"roomFile":"Campus_20_Seats_2048.png","cabin":{"file":"Seoul_Cabin_Window_2048.png","windowGlassPolygon":[[1494,1000],[1494,1040],[1493,1083],[1491,1127],[1488,1171],[1481,1217],[1471,1262],[1455,1308],[1432,1351],[1406,1391],[1372,1426],[1333,1455],[1290,1476],[1244,1491],[1195,1499],[1148,1503],[1102,1504],[1058,1504],[1014,1504],[970,1504],[924,1504],[879,1503],[833,1498],[786,1489],[740,1473],[697,1452],[658,1422],[624,1390],[596,1349],[573,1307],[557,1262],[545,1217],[539,1171],[534,1127],[531,1084],[529,1042],[529,1000],[529,957],[531,915],[532,870],[537,825],[544,779],[555,735],[570,688],[593,645],[619,604],[653,568],[692,541],[737,519],[784,508],[833,503],[882,503],[926,503],[970,503],[1014,503],[1057,503],[1101,503],[1146,503],[1194,503],[1244,506],[1292,518],[1338,537],[1377,567],[1411,601],[1437,643],[1458,688],[1473,733],[1483,781],[1488,826],[1493,870],[1494,915],[1494,957]],"windowFaceRect":[534,603,957,957]},"lecture":{"owlBox":[850,248,385,380],"lecternInBackground":[1166,437,160,188]},"seats":[{"seat":1,"centerX":358,"petTop":604,"petSize":236,"clipY":808,"desk":[244,762,227,128]},{"seat":2,"centerX":691,"petTop":604,"petSize":236,"clipY":808,"desk":[578,762,227,128]},{"seat":3,"centerX":1024,"petTop":604,"petSize":236,"clipY":808,"desk":[910,762,227,128]},{"seat":4,"centerX":1357,"petTop":604,"petSize":236,"clipY":808,"desk":[1244,762,227,128]},{"seat":5,"centerX":1690,"petTop":604,"petSize":236,"clipY":808,"desk":[1576,762,227,128]},{"seat":6,"centerX":324,"petTop":925,"petSize":261,"clipY":1151,"desk":[200,1101,247,139]},{"seat":7,"centerX":674,"petTop":925,"petSize":261,"clipY":1151,"desk":[550,1101,247,139]},{"seat":8,"centerX":1024,"petTop":925,"petSize":261,"clipY":1151,"desk":[900,1101,247,139]},{"seat":9,"centerX":1374,"petTop":925,"petSize":261,"clipY":1151,"desk":[1250,1101,247,139]},{"seat":10,"centerX":1724,"petTop":925,"petSize":261,"clipY":1151,"desk":[1600,1101,247,139]},{"seat":11,"centerX":284,"petTop":1253,"petSize":284,"clipY":1499,"desk":[148,1444,273,154]},{"seat":12,"centerX":654,"petTop":1253,"petSize":284,"clipY":1499,"desk":[518,1444,273,154]},{"seat":13,"centerX":1024,"petTop":1253,"petSize":284,"clipY":1499,"desk":[888,1444,273,154]},{"seat":14,"centerX":1394,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1258,1444,273,154]},{"seat":15,"centerX":1764,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1628,1444,273,154]},{"seat":16,"centerX":252,"petTop":1584,"petSize":310,"clipY":1852,"desk":[102,1791,301,169]},{"seat":17,"centerX":638,"petTop":1584,"petSize":310,"clipY":1852,"desk":[488,1791,301,169]},{"seat":18,"centerX":1024,"petTop":1584,"petSize":310,"clipY":1852,"desk":[874,1791,301,169]},{"seat":19,"centerX":1410,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1260,1791,301,169]},{"seat":20,"centerX":1796,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1646,1791,301,169]}],"backdropsFile":"Seoul_Flight_Backgrounds_2048.png","backdrops":{"depart":[0,0,1024,1024],"sky":[1024,0,1024,1024],"approach":[0,1024,1024,1024],"land":[1024,1024,1024,1024]},"groupSheets":{"files":["Seoul_Boarding_18_2048.png","Seoul_Window_18_2048.png","Graduation_Portraits_18_2048.png"],"colCount":5,"rowCount":4,"left":24,"top":224,"cell":400,"speciesOrder":["maltese","italian_greyhound","shih_tzu","pomeranian","golden_retriever","yorkshire_terrier","jack_russell","chihuahua","orange_tabby","blue_cat","siamese","ragdoll","white_rabbit","lop_rabbit","golden_hamster","dwarf_hamster","giraffe","sloth"]},"suitcaseWalk":{"file":"Seoul_Suitcase_Walk_18_2048.png","size":2048,"columns":6,"rows":6,"inset":16,"cell":336,"framesPerPet":2,"phaseOrder":["stride","passing"],"baselineInCell":324,"speciesOrder":["maltese","italian_greyhound","shih_tzu","pomeranian","golden_retriever","yorkshire_terrier","jack_russell","chihuahua","orange_tabby","blue_cat","siamese","ragdoll","white_rabbit","lop_rabbit","golden_hamster","dwarf_hamster","giraffe","sloth"],"frameDurationMs":200,"packedWithSuitcase":true},"app":["maltese","greyhound","shihtzu","pom","golden","yorkie","jrt","chihuahua","korshort","british","siamese","ragdoll","minirex","lop","hamster","djungarian","giraffe","sloth"],"pack":{"owl":{"size":[558,244],"k":0.5,"r":{"owlIdle":[0,0,159,244],"owlPoint":[163,0,213,244],"owlRead":[380,0,174,244]}},"planes":{"size":[488,814],"k":1.0,"r":{"planeBoard":[0,0,488,283],"planeCruise":[0,287,488,246],"planeLand":[0,537,488,273]}}},"frameHole":[74,78,336,328,484,488],"files":{"flight":1800,"cabin":1600,"campus":1800},"acts":["Typing on a laptop","Raising a paw to ask a question","Reading a book","Taking notes with a pencil","Passing a handout to a friend","Looking out the window, ears up","Nodding along with headphones","Eating a piece of gimbap","Following the chalk on the board","Studying a chart with a magnifier","Practicing a presentation","Organizing notes with sticky tabs","Writing with a carrot pen","Lifting a floppy ear and nodding","Snacking on sunflower seeds","Reviewing seed word cards","Checking the horns in a hand mirror","Dozing off, then waking up"]};
+  /* ═════════ 171단계: 졸업 — 14일 생존 성장 · 서울 유학 · 부엉이 교수님의 20석 강의실 ═════════
+     · 생존 XP(엔진: PetCore.xp*) → 방의 얇은 XP 바 · 140이면 오른쪽 줄에 학사모 'Graduate'
+     · 200코인 항공권(한 거래) → 공항~서울 비행(약 10초) → 방 벽의 졸업사진 · 'Korea' 버튼 → 강의실
+     · 그림: build/make_grad.py가 원화에서 만든 파생 WebP (grad/…) — 지금 화면에 필요한 것만 읽음
+     · GRAD_ON: 공개 배포는 별도 단계 → 평소 빌드는 false (build.py에 GRAD=1을 주면 켜짐) */
+  const GRAD_ON = false;
+  const Grad = (() => {
+    const M = GRAD_META, GC = PET_CONFIG.grad, COLORS = GC.colors, DAYMS = 86400000;
+    const CNAME = { navy: 'Navy', pink: 'Pink', black: 'All black', whiteNavy: 'White & navy', whitePink: 'White & pink' };
+    const CSW = { navy: ['#22325E', '#22325E'], pink: ['#E68DB9', '#E68DB9'], black: ['#26272B', '#26272B'], whiteNavy: ['#F5F1E8', '#22325E'], whitePink: ['#F5F1E8', '#E68DB9'] };
+    const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const T = (b) => 'grad/t-' + b + '.webp', CL = (b) => 'grad/c-' + b + '.webp';
+    const pos = (n, i) => (n > 1 ? (i / (n - 1)) * 100 : 0);
+    const cellCss = (url, cols, rows, c, r) => `background-image:url(${url});background-size:${cols * 100}% ${rows * 100}%;background-position:${pos(cols, c)}% ${pos(rows, r)}%`;
+    const TR = { boardWalk: [0, 0], boardStep: [1, 0], peek: [2, 0], wave: [3, 0], portrait: [0, 1], walkA: [1, 1], walkB: [2, 1], framed: [3, 1] };
+    const tcell = (b, k) => cellCss(T(b), 4, 2, TR[k][0], TR[k][1]);
+    const ccell = (b, row, color) => cellCss(CL(b), 5, 5, Math.max(0, COLORS.indexOf(color)), row);      // row 0 듣기 · 1 준비 · 2 동작 · 3 마무리
+    const framed = (b) => cellCss(CL(b), 5, 5, 0, 4);
+    function packCss(pk, name) {
+      const P = M.pack[pk], r = P.r[name], [W, H] = P.size;
+      return `background-image:url(grad/${pk}.webp);background-size:${(W / r[2]) * 100}% ${(H / r[3]) * 100}%;background-position:${W === r[2] ? 0 : (r[0] / (W - r[2])) * 100}% ${H === r[3] ? 0 : (r[1] / (H - r[3])) * 100}%`;
+    }
+    const ratio = (pk, name) => M.pack[pk].r[name][2] / M.pack[pk].r[name][3];
+    const ICON = (k, cls = '') => `<span class="gd-ic${cls ? ' ' + cls : ''}" style="background-position:${k * 50}% 0" aria-hidden="true"></span>`;      // 0 학사모 · 1 한국 지도 · 2 비행기표
+    const nameOf = (g) => esc(g.name || '');
+    const breedName = (b) => (BREEDS[b] && BREEDS[b].name) || b;
+    const actOf = (b) => { const i = M.app.indexOf(b); return i >= 0 ? M.acts[i] : ''; };
+    const dateOf = (t) => { try { return new Date(t).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } };
+    function preload(urls, ms = 6000) {
+      return Promise.all(urls.map((u) => new Promise((ok) => {
+        const im = new Image(); let done = false; const fin = (v) => { if (!done) { done = true; ok(v); } };
+        im.onload = () => (im.decode ? im.decode().then(() => fin(true), () => fin(true)) : fin(true)); im.onerror = () => fin(false); setTimeout(() => fin(false), ms); im.src = u;
+      })));
+    }
+    const hash = (s) => { let h0 = 2166136261; for (let i = 0; i < String(s).length; i++) { h0 ^= String(s).charCodeAt(i); h0 = Math.imul(h0, 16777619); } return h0 >>> 0; };
+    const rnd = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+    const done = () => Pet.grad().list.filter((g) => g.done);
+
+    /* ── 방: XP 바 · 오른쪽 버튼 · 벽의 졸업사진 ── */
+    const xpHTML = () => (GRAD_ON ? `<div class="pr-xp" role="progressbar" aria-valuemin="0" aria-valuemax="${GC.xpMax}" hidden><b class="xs"></b><span class="xt"><i></i><u aria-hidden="true"></u></span><em class="xn"></em></div><small class="pr-xq" hidden></small>` : '');
+    const btnHTML = () => (GRAD_ON ? `<button class="study-cta grad-cta in-room" type="button" hidden><span class="sc-ic">${ICON(0)}</span><span class="sc-tx" aria-hidden="true"><b>Graduate</b></span></button><button class="study-cta korea-cta in-room" type="button" hidden aria-label="Korea: your graduates' classroom in Seoul"><span class="sc-ic">${ICON(1)}</span><span class="sc-tx" aria-hidden="true"><b>Korea</b></span></button>` : '');
+    const wallHTML = () => (GRAD_ON ? '<button class="pr-grads" type="button" hidden></button>' : '');
+    function wire(E) {
+      if (!GRAD_ON || !E || !E.room) return;
+      const cap = E.room.querySelector('.grad-cta'), kr = E.room.querySelector('.korea-cta'), wall = E.room.querySelector('.pr-grads');
+      if (cap) cap.addEventListener('click', () => { Sound.tap(); ticket(); });
+      if (kr) kr.addEventListener('click', () => { Sound.tap(); openKorea(); });
+      if (wall) wall.addEventListener('click', () => { Sound.tap(); gallery(); });
+    }
+    function paint(E) {
+      if (!GRAD_ON || !E || !E.room) return;
+      const S = Pet.S, D = S.dog, G = Pet.grad(), fin = done();
+      const live = !!(D && (D.status === 'home' || D.status === 'dead'));
+      const x = live ? Pet.xp() : null, vw = live ? Pet.view() : null;
+      if (x && D.xp && x.v !== D.xp.v) { try { Pet.xpSync(); } catch (e) { /* 무시 */ } }
+      const bar = E.room.querySelector('.pr-xp'), q = E.room.querySelector('.pr-xq');
+      if (bar) {
+        bar.hidden = !x; if (q) q.hidden = !x;
+        if (x) {
+          const adult = x.v >= GC.adultAt, st = adult ? 'Young adult' : 'Baby', left = GC.xpMax - x.v;
+          bar.querySelector('.xs').textContent = st; bar.querySelector('.xn').textContent = `${x.v}/${GC.xpMax} XP`;
+          bar.querySelector('.xt i').style.width = (x.v / GC.xpMax) * 100 + '%';
+          bar.setAttribute('aria-valuenow', x.v); bar.setAttribute('aria-valuetext', `${st}, ${x.v} of ${GC.xpMax} XP`); bar.dataset.stage = x.stage;
+          if (q) { q.textContent = !adult ? '' : left > 0 ? `${left} XP to graduation` : (vw && vw.status === 'dead' ? 'Revive to graduate' : 'Ready to graduate!'); q.hidden = !q.textContent; }
+          E.room.dataset.stage = x.stage;
+          if (adult && D.xp && !D.xp.told && D.status === 'home') { Pet.adultTold(true); toast(E, `${esc(D.name)} is a young adult now!`); }
+        }
+      }
+      const cap = E.room.querySelector('.grad-cta'), kr = E.room.querySelector('.korea-cta');
+      const can = !!(x && vw && vw.status === 'home' && D.status === 'home' && x.v >= GC.xpMax && !G.tix[D.id]);
+      if (cap) { cap.hidden = !can; if (can) { cap.setAttribute('aria-label', `Graduate: send ${D.name} to study in Seoul`); } }
+      if (kr) kr.hidden = !fin.length;
+      wallPhoto(E, fin);
+    }
+    function toast(E, html) {
+      const t = h('div', 'gd-toast', `${ICON(0)}<b>${html}</b>`); t.setAttribute('role', 'status'); (E.room || document.body).appendChild(t);
+      try { Sound.fanfare ? Sound.fanfare() : Sound.pop(); } catch (e) { /* 무시 */ }
+      setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3100);
+    }
+    /* 벽 사진: 가구·버튼·창문을 가리지 않는 벽 자리 가운데 첫 빈 곳. 가장 최근 졸업생 + 사진 수 */
+    function wallPhoto(E, fin) {
+      const el = E.room.querySelector('.pr-grads'); if (!el) return;
+      if (!fin.length) { el.hidden = true; return; }
+      const g = fin[fin.length - 1], key = g.gid + '|' + fin.length;
+      if (el.dataset.k !== key) {
+        el.dataset.k = key;
+        el.innerHTML = `<span class="gp-pic" style="${framed(g.breed)}"></span><span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
+        el.setAttribute('aria-label', `Graduation photo of ${g.name}${fin.length > 1 ? `, ${fin.length} photos` : ''}. Open the photo gallery`);
+      }
+      el.hidden = false; place(E, el);
+    }
+    function place(E, el) {
+      const room = E.room.getBoundingClientRect(), stage = E.stage.getBoundingClientRect(); if (!stage.width) return;
+      const w = Math.round(Math.max(62, Math.min(96, stage.width * 0.2))), hgt = Math.round(w * 1.0);
+      const hud = [...E.room.querySelectorAll('.pr-gauges, .pr-xp:not([hidden]), .pr-xq:not([hidden])')].reduce((m, n) => Math.max(m, n.getBoundingClientRect().bottom), stage.top);
+      const fl = E.room.querySelector('.pr-floorl'), wallBottom = fl && fl.getBoundingClientRect().height ? fl.getBoundingClientRect().top : stage.top + stage.height * 0.48;
+      const obs = [...E.room.querySelectorAll('.f-item[data-id], .pr-win, .pr-hud > .in-room:not([hidden]), .pr-hud > .pr-nav, .study-arrow, .rm-dog')].map((n) => n.getBoundingClientRect()).filter((r) => r.width);
+      const top0 = hud + 10, cands = [];
+      for (const fy of [0, 0.5, 1]) for (const fx of [0.05, 0.3, 0.5, 0.18, 0.62]) {
+        const top = top0 + (wallBottom - top0 - hgt - 8) * fy, left = stage.left + stage.width * fx - (fx >= 0.3 ? w / 2 : 0);
+        if (top + hgt > wallBottom - 4 || top < top0) continue;
+        cands.push([left, top]);
+      }
+      const hit = ([l, t]) => obs.reduce((a, r) => a + Math.max(0, Math.min(l + w, r.right) - Math.max(l, r.left)) * Math.max(0, Math.min(t + hgt, r.bottom) - Math.max(t, r.top)), 0);
+      const best = cands.find((c) => hit(c) === 0) || cands.sort((a, b) => hit(a) - hit(b))[0] || [stage.left + stage.width * 0.05, top0];
+      el.style.cssText = `left:${(best[0] - stage.left).toFixed(1)}px;top:${(best[1] - stage.top).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${w}px`;
+    }
+
+    /* ── 졸업사진 모아 보기 ── */
+    function overlay(cls, html, onClose) {
+      const el = h('div', 'gd-ov ' + cls, html); document.body.appendChild(el);
+      const prevBack = () => Shell.back(null);
+      const close = () => { if (!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 220); prevBack(); if (onClose) onClose(); };
+      Shell.back(close);      // 화면의 뒤로·휴대폰 뒤로 = 닫기
+      el.addEventListener('click', (e) => { if (e.target === el) close(); });
+      return { el, close };
+    }
+    function gallery() {
+      const fin = done(); if (!fin.length) return;
+      const O = overlay('gd-gal', `<div class="gd-card" role="dialog" aria-modal="true" aria-label="Graduation photos"><button class="gd-x" type="button" aria-label="Close">×</button><h2>Graduation Photos</h2>
+        <div class="gd-grid">${fin.slice().reverse().map((g) => `<figure class="gd-fig"><span class="gp-pic" style="${framed(g.breed)}"><span class="gp-nm">${nameOf(g)}</span></span><figcaption><b>${nameOf(g)}</b><small>${esc(breedName(g.breed))} · ${dateOf(g.done)}</small></figcaption></figure>`).join('')}</div>
+        <button class="cta gd-go" type="button">${ICON(1)}Visit the classroom</button></div>`);
+      O.el.querySelector('.gd-x').addEventListener('click', () => { Sound.tap(); O.close(); });
+      O.el.querySelector('.gd-go').addEventListener('click', () => { Sound.tap(); O.close(); openKorea(); });
+    }
+
+    /* ── 학사모 → 항공권 창 ── */
+    function ticket() {
+      const S = Pet.S, D = S.dog; if (!D) return;
+      let color = 'navy';
+      const name = esc(D.name), b = D.breed;
+      const O = overlay('gt', `<div class="gd-card gt-card" role="dialog" aria-modal="true" aria-labelledby="gtH"><button class="gd-x" type="button" aria-label="Close">×</button>
+        <h2 id="gtH">${ICON(0, 'sm')}Graduate</h2>
+        <div class="gt-top"><span class="gt-photo" style="${tcell(b, 'framed')}" role="img" aria-label="${name}'s graduation photo"><span class="gp-nm">${name}</span></span>
+          <span class="gt-tk">${ICON(2, 'tk')}<b>Seoul, Korea</b></span></div>
+        <p class="gt-q">${name}'s ticket to Korea is <b>200 coins</b>. Send ${name} to study in Seoul?</p>
+        <dl class="gt-sum"><div><dt>Your coins</dt><dd class="gt-bal"></dd></div><div><dt>Ticket</dt><dd>−200</dd></div><div><dt>After</dt><dd class="gt-aft"></dd></div></dl>
+        <div class="gt-jk"><b>Class jacket <small>free</small></b><div class="gt-jrow"><span class="gt-prev" role="img"></span><div class="gt-sw" role="radiogroup" aria-label="Class jacket color">${COLORS.map((c) => `<button type="button" role="radio" data-c="${c}" aria-label="${CNAME[c]}" style="--b:${CSW[c][0]};--s:${CSW[c][1]}"><i></i></button>`).join('')}</div></div><small class="gt-cn"></small></div>
+        <p class="gt-need" role="alert" hidden></p>
+        <div class="gt-btns"><button class="ghost gt-later" type="button">Later</button><button class="cta gt-buy" type="button">Buy ticket &amp; fly · 200 coins</button></div></div>`);
+      const q = (s) => O.el.querySelector(s), buy = q('.gt-buy'), need = q('.gt-need');
+      const paintSum = () => {
+        const bal = Pet.S.coins.balance, short = Math.max(0, GC.price - bal);
+        q('.gt-bal').innerHTML = `${coinIc()} ${bal}`; q('.gt-aft').innerHTML = `${coinIc()} ${Math.max(0, bal - GC.price)}`;
+        need.hidden = !short; need.textContent = short ? `You need ${short} more coins.` : '';
+        buy.classList.toggle('dim', !!short); buy.setAttribute('aria-disabled', short ? 'true' : 'false');
+      };
+      const paintCol = () => {
+        q('.gt-prev').setAttribute('style', ccell(b, 0, color)); q('.gt-prev').setAttribute('aria-label', `${D.name} in a ${CNAME[color]} jacket`); q('.gt-cn').textContent = CNAME[color];
+        O.el.querySelectorAll('.gt-sw button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.c === color)));
+      };
+      O.el.querySelectorAll('.gt-sw button').forEach((x) => x.addEventListener('click', () => { Sound.tap(); color = x.dataset.c; paintCol(); }));
+      q('.gd-x').addEventListener('click', () => { Sound.tap(); O.close(); });
+      q('.gt-later').addEventListener('click', () => { Sound.tap(); O.close(); });
+      let busy = false;
+      buy.addEventListener('click', async () => {
+        if (busy) return;
+        if (Pet.S.coins.balance < GC.price) { try { Sound.error(); } catch (e) { /* 무시 */ } need.classList.remove('nope'); void need.offsetWidth; need.classList.add('nope'); return; }
+        busy = true; buy.classList.add('dim'); buy.textContent = 'Buying…';
+        const r = await Pet.graduate(color);
+        if (r.ok) { try { Sound.cash(); } catch (e) { /* 무시 */ } O.close(); fly(r.gid); return; }
+        busy = false; buy.classList.remove('dim'); buy.innerHTML = 'Buy ticket &amp; fly · 200 coins'; paintSum();
+        if (r.why === 'coins') return;
+        need.hidden = false; need.textContent = r.why === 'save' ? 'Could not save. Your coins were not used. Please try again.' : r.why === 'dead' ? `${D.name} needs to be revived first.` : r.why === 'xp' ? `${D.name} needs 140 XP to graduate.` : 'Please try again.';
+      });
+      paintSum(); paintCol();
+      preload([T(b), CL(b)]);
+    }
+
+    /* ── 공항 → 서울 비행 (약 10초) ── */
+    let flying = null;
+    function fly(gid, opt = {}) {
+      if (flying) return;
+      const G = Pet.grad(), g = G.list.find((x) => x.gid === gid); if (!g) return;
+      const b = g.breed, rm = reduce(), timers = [];
+      const later = (f, ms) => timers.push(setTimeout(f, ms));
+      const BG = (k) => { const r = M.backdrops[k]; return `background-image:url(grad/flight.webp);background-size:200% 200%;background-position:${r[0] ? 100 : 0}% ${r[1] ? 100 : 0}%`; };
+      const el = h('div', 'gf' + (rm ? ' rm' : ''), `<div class="gf-blur"></div><div class="gf-st" role="img" aria-label="${esc(g.name)} flies to Seoul, Korea">
+          <div class="gf-sc dep on"><i class="gf-bg" style="${BG('depart')}"></i><i class="gf-pl pb" style="${packCss('planes', 'planeBoard')}"></i><i class="gf-pet gf-walk" style="${tcell(b, 'walkA')}"></i><i class="gf-pet gf-climb" style="${tcell(b, 'boardStep')}" hidden></i></div>
+          <div class="gf-sc sky"><i class="gf-bg gf-pan" style="${BG('sky')}"></i><i class="gf-cl c1"></i><i class="gf-cl c2"></i><i class="gf-cl c3"></i><i class="gf-pl pc" style="${packCss('planes', 'planeCruise')}"></i></div>
+          <div class="gf-sc cab"><div class="gf-cz"><i class="gf-bg" style="background-image:url(grad/cabin.webp);background-size:100% 100%"></i><div class="gf-glass"><i class="gf-face" style="${tcell(b, 'peek')}"></i><i class="gf-sheen"></i></div></div></div>
+          <div class="gf-sc app"><i class="gf-bg gf-pan2" style="${BG('approach')}"></i><i class="gf-pl pa" style="${packCss('planes', 'planeCruise')}"></i></div>
+          <div class="gf-sc land"><i class="gf-bg" style="${BG('land')}"></i><i class="gf-sh"></i><i class="gf-pl pl" style="${packCss('planes', 'planeLand')}"></i><i class="gf-dust d1"></i><i class="gf-dust d2"></i><i class="gf-dust d3"></i></div>
+          <p class="gf-msg" role="status" aria-live="polite"></p></div>
+        <button class="gf-skip" type="button">Skip</button>`);
+      document.body.appendChild(el); flying = el;
+      const q = (s) => el.querySelector(s), st = q('.gf-st');
+      // 유리창 모양으로 자르기 (원화 좌표 그대로 → 백분율)
+      q('.gf-glass').style.clipPath = 'polygon(' + M.cabin.windowGlassPolygon.map(([x, y]) => `${((x / 2048) * 100).toFixed(2)}% ${((y / 2048) * 100).toFixed(2)}%`).join(',') + ')';
+      { const [fx, fy, fw, fh] = M.cabin.windowFaceRect, f = q('.gf-face'); f.style.cssText += `;left:${(fx / 2048) * 100}%;top:${(fy / 2048) * 100}%;width:${(fw / 2048) * 100}%;height:${(fh / 2048) * 100}%`; }
+      const blur = q('.gf-blur'), scene = (k) => { el.querySelectorAll('.gf-sc').forEach((s) => s.classList.toggle('on', s.classList.contains(k))); const bg = el.querySelector('.gf-sc.' + k + ' .gf-bg'); blur.setAttribute('style', bg ? bg.getAttribute('style') : ''); };
+      scene('dep');
+      let ended = false;
+      const finish = () => {
+        if (ended) return; ended = true; timers.forEach(clearTimeout); clearInterval(walkT);
+        try { Pet.landed(gid); } catch (e) { /* 저장이 다음에 다시 시도됨 */ }
+        el.classList.add('out'); setTimeout(() => { el.remove(); flying = null; }, 380);
+        Shell.back(null); Shell.go(Room, {});
+      };
+      q('.gf-skip').addEventListener('click', () => { Sound.tap(); finish(); });
+      Shell.back(finish);      // 휴대폰 뒤로 = 건너뛰기 (같은 졸업 기록으로 끝남)
+      const msg = (t) => { q('.gf-msg').textContent = t; q('.gf-msg').classList.toggle('on', !!t); };
+      // 공항: 캐리어를 끄는 두 발 보행 A/B (0.2초씩), 펫+캐리어 한 레이어로 오른쪽 → 계단 첫 단 → 계단 컷으로 바꿔 문까지
+      const walk = q('.gf-walk'), climb = q('.gf-climb'); let ab = 0;
+      const walkT = setInterval(() => { ab ^= 1; walk.setAttribute('style', tcell(b, ab ? 'walkB' : 'walkA')); }, M.suitcaseWalk.frameDurationMs || 200);
+      const A = (n, kf, o) => { try { return n.animate(kf, Object.assign({ fill: 'forwards' }, o)); } catch (e) { return null; } };
+      const start = () => {
+        if (rm) {      // 모션 줄이기: 출발 정지 화면 → 서울 도착 정지 화면 → 완료
+          clearInterval(walkT); walk.hidden = true; climb.hidden = false; climb.classList.add('still');
+          later(() => { scene('land'); q('.gf-pl.pl').classList.add('still'); msg('Arrived in Seoul, Korea!'); try { Sound.fanfare(); } catch (e) { /* 무시 */ } }, 1400);
+          later(finish, 3400); return;
+        }
+        A(walk, [{ transform: 'translateX(-120%)' }, { transform: 'translateX(0)' }], { duration: 1500, easing: 'linear' });
+        later(() => {
+          clearInterval(walkT); walk.hidden = true; climb.hidden = false;
+          A(climb, [{ transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(36%, -30%)', opacity: 1, offset: 0.75 }, { transform: 'translate(52%, -42%) scale(.86)', opacity: 0 }], { duration: 800, easing: 'ease-in-out' });
+        }, 1500);
+        later(() => { scene('sky'); A(q('.gf-pl.pc'), [{ transform: 'translate(-60%, 40%) rotate(-9deg)' }, { transform: 'translate(170%, -150%) rotate(-12deg)' }], { duration: 2000, easing: 'ease-in' }); }, 2400);
+        later(() => {
+          scene('cab'); A(q('.gf-cz'), [{ transform: 'scale(.9)' }, { transform: 'scale(1.06)' }], { duration: 2200, easing: 'ease-out' });
+          const f = q('.gf-face'); A(f, [{ transform: 'translateY(62%)' }, { transform: 'translateY(62%)', offset: 0.25 }, { transform: 'translateY(-5%)', offset: 0.8 }, { transform: 'translateY(0)' }], { duration: 1100, easing: 'ease-out' });
+          later(() => { f.setAttribute('style', f.getAttribute('style').replace(/background-image[^;]*;background-size[^;]*;background-position[^;]*/, tcell(b, 'wave'))); }, 1300);
+        }, 4400);
+        later(() => { scene('app'); A(q('.gf-pl.pa'), [{ transform: 'translate(-80%, -40%) rotate(4deg) scale(1)' }, { transform: 'translate(110%, 70%) rotate(7deg) scale(.82)' }], { duration: 2000, easing: 'ease-in-out' }); }, 6600);
+        later(() => {
+          scene('land');
+          const pl = q('.gf-pl.pl'), sh = q('.gf-sh');
+          A(pl, [{ transform: 'translate(-150%, -70%)' }, { transform: 'translate(-20%, 0)', offset: 0.55 }, { transform: 'translate(18%, 0)' }], { duration: 1700, easing: 'cubic-bezier(.2,.6,.3,1)' });
+          A(sh, [{ transform: 'translate(-150%, 0) scaleX(1.5)', opacity: 0.15 }, { transform: 'translate(-20%, 0) scaleX(1)', opacity: 0.45, offset: 0.55 }, { transform: 'translate(18%, 0) scaleX(.9)', opacity: 0.5 }], { duration: 1700, easing: 'cubic-bezier(.2,.6,.3,1)' });
+          later(() => el.querySelectorAll('.gf-dust').forEach((d, i) => A(d, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 0.85, transform: 'scale(1)', offset: 0.3 }, { opacity: 0, transform: `translate(${-30 - i * 12}%, -40%) scale(1.6)` }], { duration: 900, easing: 'ease-out' })), 900);
+        }, 8600);
+        later(() => { msg('Arrived in Seoul, Korea!'); try { Sound.fanfare(); } catch (e) { /* 무시 */ } }, 10300);
+        later(finish, 11800);
+      };
+      // 지금 펫의 여행 컷·배경만 읽음. 늦거나 실패해도 2.5초 뒤에는 시작 (그림 없이도 끝까지 감)
+      let go = false; const begin = () => { if (go || ended) return; go = true; start(); };
+      preload([T(b), 'grad/flight.webp', 'grad/planes.webp', 'grad/cabin.webp'], 2500).then(begin); setTimeout(begin, 2600);
+      window.__gradFly = { gid, el, finish };
+    }
+
+    /* ── 한국: 20석 강의실 ── */
+    function openKorea(cls) { const fin = done(); if (!fin.length) return; Shell.go(Campus, { cls: cls != null ? cls : Math.floor(fin[fin.length - 1].seat / GC.seats) }); }
+    const ROW = { listen: 0, start: 1, peak: 2, end: 3 };
+    let CamL = null;
+    const Campus = {
+      id: 'campus',
+      mount(v, opt = {}) {
+        const L = CamL = Life(); Shell.title('Korea'); Shell.back(() => Shell.go(Room, {})); Sound.song('calm'); v.classList.add('scroll');
+        const fin = done(); if (!fin.length) { setTimeout(() => Shell.go(Room, {}), 0); return; }
+        const classes = Math.max(1, Math.floor(Math.max(...fin.map((g) => g.seat)) / GC.seats) + 1);
+        let cls = Math.min(classes - 1, Math.max(0, opt.cls || 0));
+        const sec = h('section', 'gc'); v.appendChild(sec);
+        const draw = () => {
+          const here = fin.filter((g) => Math.floor(g.seat / GC.seats) === cls), bySeat = new Map(here.map((g) => [g.seat % GC.seats, g]));
+          sec.innerHTML = `<div class="gc-head"><button class="icon-btn gc-prev" type="button" aria-label="Previous class" ${cls <= 0 ? 'disabled' : ''}>‹</button><b class="gc-cls" aria-live="polite">Class ${cls + 1} · ${here.length}/${GC.seats}</b><button class="icon-btn gc-next" type="button" aria-label="Next class" ${cls >= classes - 1 ? 'disabled' : ''}>›</button></div>
+            <div class="gc-room"><i class="gc-bg"></i><i class="gc-owl" aria-hidden="true"></i>
+              ${M.seats.map((s, i) => { const g = bySeat.get(i); if (!g) return ''; const L0 = s.centerX - s.petSize / 2;
+                return `<button class="gc-seat" type="button" data-i="${i}" aria-label="${nameOf(g)}, ${esc(breedName(g.breed))}, seat ${i + 1}" style="left:${(L0 / 2048) * 100}%;top:${(s.petTop / 2048) * 100}%;width:${(s.petSize / 2048) * 100}%;height:${((s.clipY - s.petTop) / 2048) * 100}%"><i class="gc-pet" style="height:${(s.petSize / (s.clipY - s.petTop)) * 100}%;${ccell(g.breed, 0, g.color)};animation-delay:-${(hash(g.gid) % 3000) / 1000}s"></i></button>
+                  <span class="gc-nm" style="left:${(s.centerX / 2048) * 100}%;top:${((s.desk[1] + s.desk[3] * 0.62) / 2048) * 100}%">${nameOf(g)}</span>`; }).join('')}</div>
+            <p class="gc-tip">Tap a student to see them up close.</p>`;
+          sec.querySelector('.gc-prev').addEventListener('click', () => { if (cls > 0) { Sound.tap(); cls--; draw(); } });
+          sec.querySelector('.gc-next').addEventListener('click', () => { if (cls < classes - 1) { Sound.tap(); cls++; draw(); } });
+          sec.querySelectorAll('.gc-seat').forEach((s) => s.addEventListener('click', () => { Sound.tap(); detail(bySeat.get(+s.dataset.i), draw); }));
+          animate(sec, here);
+        };
+        let loop = 0;
+        const animate = (sec2, here) => {
+          clearInterval(loop);
+          const owl = sec2.querySelector('.gc-owl'), OB = M.lecture.owlBox, OW = ['owlIdle', 'owlPoint', 'owlIdle', 'owlRead'], OD = [2600, 1800, 1200, 2600];
+          const setOwl = (k) => { const r = ratio('owl', k), hgt = OB[3], w = hgt * r; owl.setAttribute('style', `${packCss('owl', k)};left:${((OB[0] + OB[2] / 2 - w / 2) / 2048) * 100}%;top:${(OB[1] / 2048) * 100}%;width:${(w / 2048) * 100}%;height:${(hgt / 2048) * 100}%`); };
+          let oi = 0, oNext = 0; setOwl(OW[0]);
+          const P = here.map((g) => {      // 듣기 → 준비 → 자기 동작 → 마무리 → 듣기 (펫마다 안정적인 시차)
+            const R = rnd(hash(g.gid)), sp = (BREEDS[g.breed] || {}).sp, slow = g.breed === 'sloth', twice = sp === 'hamster';
+            const plan = () => { const seq = [['listen', 2500 + R() * 3500], ['start', 400 + R() * 500], ['peak', slow ? 1300 + R() * 900 : 400 + R() * 500]]; if (twice) seq.push(['start', 300 + R() * 300], ['peak', 400 + R() * 400]); seq.push(['end', 800 + R() * 600]); return seq; };
+            return { g, el: sec2.querySelector(`.gc-seat[data-i="${g.seat % GC.seats}"] .gc-pet`), plan, seq: null, k: 0, until: performance.now() + (hash(g.gid) % 4000) };
+          });
+          const tick = () => {
+            if (document.hidden || !L.alive) return;
+            const t = performance.now();
+            if (t >= oNext) { oi = (oi + 1) % OW.length; setOwl(OW[oi]); oNext = t + OD[oi]; }
+            P.forEach((p) => {
+              if (t < p.until || !p.el) return;
+              if (!p.seq || p.k >= p.seq.length) { p.seq = p.plan(); p.k = 0; }
+              const [ph, ms] = p.seq[p.k++]; p.until = t + ms;
+              p.el.style.backgroundPosition = `${pos(5, Math.max(0, COLORS.indexOf(p.g.color)))}% ${pos(5, ROW[ph])}%`;
+            });
+          };
+          oNext = performance.now() + OD[0]; loop = L.every(tick, 100);
+          window.__campus = { cls, here: here.map((g) => [g.name, g.breed, g.seat]), seats: sec2.querySelectorAll('.gc-seat').length };
+        };
+        // 이 반에 앉은 펫의 교실 시트만 읽음
+        preload(['grad/campus.webp', 'grad/owl.webp'].concat([...new Set(fin.map((g) => CL(g.breed)))]), 8000);
+        draw();
+      },
+      unmount() { if (CamL) CamL.end(); document.querySelectorAll('.gd-ov').forEach((o) => o.remove()); },
+    };
+    /* 좌석을 누르면: 이름 · 종 · 졸업일 · 과잠 색(바꾸기 무료) · 동작 크게 */
+    function detail(g, redraw) {
+      if (!g) return;
+      const O = overlay('gd-det', `<div class="gd-card gd-dcard" role="dialog" aria-modal="true" aria-label="${nameOf(g)}"><button class="gd-x" type="button" aria-label="Close">×</button>
+        <span class="gd-big" role="img" aria-label="${nameOf(g)} in class"></span>
+        <h2>${nameOf(g)}</h2><p class="gd-meta">${esc(breedName(g.breed))} · Graduated ${dateOf(g.done)}</p><p class="gd-act">${esc(actOf(g.breed))}</p>
+        <div class="gt-jk"><b>Class jacket</b><div class="gt-sw" role="radiogroup" aria-label="Class jacket color">${COLORS.map((c) => `<button type="button" role="radio" data-c="${c}" aria-label="${CNAME[c]}" style="--b:${CSW[c][0]};--s:${CSW[c][1]}"><i></i></button>`).join('')}</div><small class="gt-cn"></small></div></div>`, () => { clearInterval(t2); redraw(); });
+      const big = O.el.querySelector('.gd-big'); let k = 0;
+      const paint = () => { big.setAttribute('style', ccell(g.breed, k, g.color)); O.el.querySelector('.gt-cn').textContent = CNAME[g.color]; O.el.querySelectorAll('.gt-sw button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.c === g.color))); };
+      const t2 = setInterval(() => { k = (k + 1) % 4; paint(); }, 900);
+      O.el.querySelectorAll('.gt-sw button').forEach((x) => x.addEventListener('click', () => { Sound.tap(); Pet.gradColor(g.gid, x.dataset.c); g.color = x.dataset.c; paint(); }));
+      O.el.querySelector('.gd-x').addEventListener('click', () => { Sound.tap(); O.close(); });
+      paint();
+    }
+    /* 방 가운데 카드: 비행 중(앱이 꺼졌던 경우) · 졸업 뒤 */
+    function card(E, D) {
+      const G = Pet.grad(), g = G.list.find((x) => x.pid === D.id) || {};
+      E.room.classList.add('gd-empty');
+      if (D.status === 'departing') return { html: `<span class="rip-nm">${esc(D.name)}</span><b>${esc(D.name)} is on the way to Seoul!</b><p>The flight was not finished.</p><div class="gd-cbtn"><button class="cta gd-watch" type="button">Watch the flight</button><button class="ghost gd-skipf" type="button">Skip to Seoul</button></div>`,
+        wire: (c) => { c.querySelector('.gd-watch').addEventListener('click', () => { Sound.tap(); fly(g.gid); }); c.querySelector('.gd-skipf').addEventListener('click', () => { Sound.tap(); Pet.landed(g.gid); Shell.go(Room, {}); }); } };
+      return { html: `<span class="gd-cph" style="${framed(D.breed)}"></span><b>${esc(D.name)} is studying in Seoul!</b><p>Visit the classroom any time, or adopt a new pet.</p><div class="gd-cbtn"><button class="cta gd-new" type="button">Adopt a new pet</button><button class="ghost gd-kor" type="button">${ICON(1)}Visit Korea</button></div>`,
+        wire: (c) => { c.querySelector('.gd-new').addEventListener('click', () => { Sound.tap(); Shell.go(Join, { again: true }); }); c.querySelector('.gd-kor').addEventListener('click', () => { Sound.tap(); openKorea(); }); } };
+    }
+    return { on: GRAD_ON, xpHTML, btnHTML, wallHTML, wire, paint, place, ticket, fly, gallery, openKorea, Campus, card, get flying() { return !!flying; } };
+  })();
+  window.__grad = Grad;      // 확인용
   /* ═════════ 게임 한 판의 문제 묶음 + 단어별 기록·복습 날짜를 기존 게임에 연결 ═════════ */
   const Study = (() => {
     const C = SRS_CONFIG;
@@ -12176,6 +12719,125 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   })();
   window.__conj = { present: CONJ.present };      // 확인용
   const JA_STROKES = {"あ":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,20-2.12,29.5-4.25c1.51-0.34,4.62-0.88,6.62-0.5","M49.76,17.62c0.88,1,1.82,3.26,1.38,5.25c-3.75,16.75-6.25,38.13-5.13,53.63c0.41,5.7,1.88,10.88,3.38,13.62","M65.63,44.12c0.75,1.12,1.16,4.39,0.5,6.12c-4.62,12.26-11.24,23.76-25.37,35.76c-6.86,5.83-15.88,3.75-16.25-8.38c-0.34-10.87,13.38-23.12,32.38-26.74c12.42-2.37,27,1.38,30.5,12.75c4.05,13.18-3.76,26.37-20.88,30.49"],"い":["M21.5,29.66c2.01,2.17,2.61,4.68,2.17,7.43c-3.09,19.16-1.03,32.01,7.93,41.45c6.12,6.45,6.26,3.14,7.04-5.21","M72.96,36.51c9.44,8.05,17.79,18.82,18.41,33.83"],"う":["M42,15.5c5.62,2.12,9.62,3,12.88,3c8.27,0,8,1.12-0.38,5.5","M33,42.38c2.12,1.12,4.12,2.88,8.5,1.38c4.38-1.5,12.75-7.12,18.5-7c5.75,0.12,10.25,5,10.25,18c0,15.49-8.25,30.24-24.37,41.24"],"え":["M40.52,13.25c5.62,2.12,10,3,14.12,3c8.27,0,8,1.12-0.38,5.5","M32.52,45.12c1.88,1.25,4.5,1.75,7.38,0.62c3.29-1.29,17-7.88,21.25-9.88c4.25-2,8.32,0.04,4.38,4.62c-12.26,14.27-27.26,31.52-39.51,44.4c-3.26,3.42-0.58,3.54,1.5,1.37c13.5-14.12,18.12-20.12,23.62-20.12c7.13,0,3.5,16.75,6.75,22.38c3.25,5.63,19.12,3.75,26.12,2.12"],"お":["M22.88,35.12c1.38,1,3.62,2.38,6,2.12c2.38-0.26,19.62-5.12,21.12-5.74c1.5-0.62,4-1.25,5.88-2","M41.5,16.12c2.25,1,3.59,4.39,3.12,7.38c-2.5,16.12-3.37,45.53-2.25,58.38c0.75,8.62-0.64,10.45-7.12,7.12c-5.13-2.62-13.75-8-13.75-12.38c0-7.5,24.38-23.62,44.75-23.62c17.25,0,25,8.25,25,17.25c0,8.25-9.38,18.88-26.75,21","M73,22.12c5.38,2.62,8.88,5.88,10.62,8.25c2.27,3.08,0.38,4.5-1.12,5"],"か":["M24.62,38.62c1.88,1.62,4.65,2.33,8.62,1c25.5-8.5,29.5-4.13,29.5,7.62c0,9.38-1.24,17.46-4.25,25.25c-7.62,19.76-10.87,17.39-16.12,10.89","M48.5,17.5c1,1.38,1.29,4.7,0.5,7.12c-5,15.25-18.02,40.93-19.62,43.88c-3.12,5.75-6.38,11.88-9.38,16.25","M77.37,31.62c7.5,6.88,13.25,15.75,15,24.88"],"き":["M30.5,30.25c1.88,0.75,4.64,1.06,5.88,0.88c6.75-1,22.25-4.5,26.5-6c2.17-0.76,3.5-1.25,4.88-2.12","M36.25,48.7c2.01,0.85,4.97,1.2,6.29,0.99c7.23-1.13,23.82-5.09,28.37-6.79c2.32-0.86,3.75-1.41,5.22-2.4","M42,14.12c1.5,0.88,3.13,2.94,4,5.12c5.5,13.76,16,29.26,26.37,40.76c7.64,8.47,9.12,9.38-6,3.88","M33.75,83.25c10.62,9.75,27.25,8.62,38.12,5"],"く":["M60.66,15c0.5,1.62,0.35,5.44-1,7.38c-6.75,9.62-14.3,19.08-18.62,24.5c-4,5-3.79,7.03-0.88,11c5.5,7.5,12.75,18.75,17.62,27.25c1.48,2.59,2.75,4.75,4.5,8.62"],"け":["M24.67,19.75c1.25,1.5,2.62,3.75,2.12,6.38c-3,15.88-6.5,29.5-4.88,44.62c2.02,18.84,2.25,4.75,6.75-3.5","M53.67,38.62c2.12,1.38,4.28,1.89,6.88,1.5c8.25-1.25,15.39-2.57,20.62-4c2.76-0.74,5.26-1.12,6.88-1.12","M71.67,14.38c2.13,1.37,2.88,3.35,2.88,5.12c0,11.62,0.12,20.38,0.12,30.12c0,20.75-0.62,30.88-12.5,42.25"],"こ":["M34.75,26.75c1.12,0.88,2.91,2.01,6,1.5c7.62-1.25,14.11-2.56,22.38-2.62c15.5-0.12,5.88,5-5.75,9","M30,68.12c2.25,14.5,15.26,17.96,31,16.75c6.5-0.5,11.88-1.25,17.62-2.88"],"さ":["M27,38.9c2.42,1.33,5.38,1.47,8.32,1.06c8.79-1.24,28.67-7.76,34.15-10.43c2.79-1.36,3.78-1.91,6.28-3.53","M41.5,13.88c1.5,0.88,3.63,2.94,4.5,5.12c5.5,13.75,15.25,27.62,26.87,39.5c7.98,8.15,6.38,10-6,3.12","M35.25,80.5c4.5,11.75,20.88,12.5,38.38,7.5"],"し":["M39.12,17.5c1.25,3.12,0.93,6.74,0.38,10.25c-2.12,13.5-3,26.5-3,39.12c0,27.38,19.88,30.12,45.5,17.25"],"す":["M15.5,37.12c2.88,2.12,6.94,1.51,12.75,0.25c16.12-3.5,36.14-5.38,46.62-6.5c7-0.75,11.88-0.62,17.75,0.12","M57.62,13.38c2,1.5,2.75,3.25,2.75,5.88c0,10.38,0,35.12,0,40.75c0,14.62-15.62,16.38-15.62,1.75c0-14.25,18-14.12,18,6.38c0,13.25-7.75,21.5-16,28.38"],"せ":["M16.5,49.93c2.88,2.42,6.86,1.57,12.75,0.53c19-3.34,33-5.72,47.12-7.64c6.99-0.95,11.88-1.21,17.75-0.36","M69.74,17.75c2,1.5,2.75,3.25,2.75,5.88c0,10.38,0,17.88,0,23.5c0,25.62-5.75,23.25-11.88,19","M35.62,26.25c2,1.5,2.75,3.25,2.75,5.88c0,10.38,0,28.38,0,34c0,14.5,6.38,19.55,20.14,19.55c10.24,0,13.74,0.07,22.61-1.68"],"そ":["M38.4,22c1.88,1.25,4.98,1.05,7.5,0.38c6.5-1.75,13.25-3.75,19.38-5.38c4.63-1.23,7.18,2.06,3.62,5.25c-12.12,10.87-31.14,24.4-40,30.25c-6.25,4.12-5.88,5.75,1.38,3.88c17.08-4.42,35.96-8.68,50.12-10.38c9.38-1.12,9.62,0.12,0.5,1.38c-15.82,2.17-34.38,14.25-34.38,26.5c0,12.88,11.62,20.38,31.5,16.62"],"た":["M24.38,35.38c1.38,0.62,3.88,1.51,6.38,1.12c6.5-1,16.25-2.88,24.88-4.75c2.64-0.57,5.38-1.5,7.62-2.38","M45,16.88c0.75,1.25,0.87,3.62,0.38,5.25c-6.35,20.94-12.75,36.37-18.88,52.37c-1.36,3.56-4.75,11.75-6,14.62","M56.38,53.25c12.38-2.75,18.25-3.7,23.62-3.12c15.12,1.62-1.12,2.25-4.25,4.88","M54.13,82.25c4.38,7,14.25,8.12,34.5,5.62"],"ち":["M24.5,32.62c1.38,0.62,3.88,1.51,6.38,1.12c6.5-1,18.25-4.12,26.88-6c2.64-0.57,5.38-1.5,7.62-2.38","M45.62,15.62c0.75,1.25,0.71,3.58,0.38,5.25c-3,15-4.25,22.59-8.38,38.62c-3.25,12.62-5.38,11.12,3.62,4.38c8.29-6.21,19.75-9.5,28.5-9.5c8.62,0,14.58,5.88,14.5,14.5c-0.12,13.5-16.5,20.62-29.88,23.25"],"つ":["M14,44.75c1.88,1.62,4.68,2.09,8.12,0.62c17.88-7.62,30-11.12,44.88-10.88c12.56,0.21,22.98,7.17,22.87,19.17c-0.18,18.77-24.75,28.71-45.01,32.08"],"て":["M20.5,26.38c1.87,1.62,4.42,1.97,8.12,1.37c21.75-3.5,33-5.12,50.12-8.38c12.34-2.34,13-0.88,0.38,1.38c-17.89,3.19-33.78,19.12-33.78,37.62c0,20.5,17.91,30.25,35.16,30.25"],"と":["M35.5,18.38c1.74,0.74,3.62,2.62,4.12,5.37c0.5,2.75,4.75,25,5.38,28.12","M78.12,25.5c0.25,1.88,0.04,4.09-2.25,5.75c-6.37,4.63-13.22,8.49-22.75,15.25c-12.88,9.12-21.62,18.38-21.62,27.5c0,10.12,8.5,13.88,26.88,13.88c6.25,0,14.75-0.12,21.62-1.25"],"な":["M22.88,28.96c1.18,0.58,3.3,1.1,5.47,1.05c5.53-0.13,10.9-0.98,16.52-2.42c4.82-1.23,9.13-3.12,11.38-4.22","M42.99,14c0.63,0.89,0.56,2.52,0.31,3.72c-2.96,14.16-7.95,26.56-14.25,37.87c-2.05,3.69-4.25,7.24-6.55,10.65","M72.26,23.25c6.88,2.5,12.62,5.62,14.75,9.5c4.06,7.41-0.25,3.38-3.5,3.88","M68.88,44.62c-1,1.88-2.14,5.24-1.88,8.25c0.62,7,1.5,13.12,1.5,20.62c0,20-27.88,19.75-27.88,9.38c0-5.62,8.25-8.25,13.88-8.25c8.75,0,21.5,3.25,29.75,11.5"],"に":["M24.53,22.75c1.25,1.5,1.62,3.75,1.12,6.38c-3,15.88-9,32.5-7.38,47.62c2.02,18.84,4.5,5.75,8.5-3.5","M53.2,30.64c0.96,0.79,2.44,1.58,5.1,1.35c6.98-0.61,15.01-3.3,22.04-3.36c13.19-0.11,1.5,3.75-8.39,7.35","M52.53,68c1.76,12.92,11.92,16.01,24.23,14.93c5.08-0.45,8.9-0.8,14.27-2.06"],"ぬ":["M25.38,28.5c2,1.38,2.97,3.23,3.38,5.88c1.87,12.18,4.12,23.92,8.54,34.67c1.79,4.36,3.96,8.33,6.84,12.46","M57.12,19.25c0.88,2.12,1.06,3.79,0.62,5.88c-3.12,15-13.14,39.81-18.12,48.62c-11.87,21-20.62,1.25-20.62-4.5c0-22.63,43.75-44.25,62.36-29.59c7.66,6.03,9.8,14.58,9.14,23.34c-2,26.75-32.88,28.38-32.88,16.88c0-9.38,17.38-7.12,27.12-1.12c3.1,1.91,7.25,5.25,9.5,7.5"],"ね":["M33.29,14.5c1.62,1.62,2.1,3.21,1.88,5.88c-1.03,11.93-2.06,31.66-2.53,53.12c-0.1,4.62-0.18,9.31-0.22,14","M17.16,37.88c1.62,0.88,3.25,1.38,5.62,0.75c2.14-0.56,7.8-2.31,12.37-4.03c6.26-2.35,6.88-1.47,3.12,3.63c-5.56,7.53-13.02,17.38-18.48,26.77c-5.6,9.62-3.45,8.3,2,3c19.12-18.62,38.5-39.12,54.12-39.12c11.38,0,12.88,11.25,12.88,32.5c0,28.62-30.18,24.88-30.18,16.26c0-9.63,18.73-7.82,28.06-1.88c2.75,1.75,5.88,4.88,7.5,6.75"],"の":["M53.82,28.62c1,1.5,1.34,4.12,0.88,6.62c-1.75,9.5-6.89,25-10.75,33.12c-9.63,20.26-16.55,14.74-24.38-1.98c-9.13-19.5,23.5-48.88,50.63-40.38c32.38,10.15,28,54.62-4.75,60.88"],"は":["M24.51,18c1.25,1.5,2.15,4,1.62,6.62c-3.5,17.62-6.98,36.4-4,54.88c2.5,15.5,1.12,2,5.62-6.25","M49.64,37.89c2.41,1.57,4.85,2.16,7.8,1.71c9.36-1.43,17.46-2.94,23.4-4.57c3.12-0.86,5.96-1.29,7.8-1.29","M69.77,16.5c2.25,2.12,2.88,4.12,2.88,6.5c0,2.38,1.5,38.62,1.5,48c0,22.5-30.62,19.62-30.62,10.5c0-9.75,23.88-5.62,29.5-2.88c5.62,2.74,11.98,8.26,13.36,9.38"],"ひ":["M20,25.12c1.25,0.88,3.75,2.25,6.5,1.38c2.75-0.87,7.31-2.38,11.38-4.5c6-3.12,8.42-1.01,4.25,4c-27.13,32.62-23.76,58.5-1.52,62.88c18.07,3.56,37.63-16.38,35.63-56.51c-0.72-14.5-0.17-14.78,4.12-1.75c3.76,11.38,10.26,20.76,16.14,26.5"],"ふ":["M42.63,15.62c3.62,3.38,7.5,5.38,12.74,6.13c9.59,1.37,3.5,3.38-1.88,6.12","M43.63,46.88c1.88,4.62,7.5,9.41,14.25,17.5c10.62,12.74,0.49,30-19.13,21.62","M16.5,73.38c0.75,4,1.88,8.12,5,10.12c1.16,0.74,0.12-3.38,13.25-9.12","M80.13,61.88c5.12,3.38,10.28,7.49,11.38,8.88c6.75,8.5-0.25,4.62-4.62,7.12"],"へ":["M15,48.75c2.25,1.62,4.67,1.96,7-0.38c3.62-3.62,7.46-6.54,11.25-10.5c5.5-5.75,8.48-4.75,13.12-0.88c12.12,10.12,30.38,25.12,33.38,27.38c3,2.26,12.37,10.38,13.87,11.63"],"ほ":["M24.51,18.75c1.25,1.5,2.15,4,1.62,6.62c-3.5,17.63-6.98,37.4-4,55.88c2.5,15.5,1.12,2,5.62-6.25","M53.08,21.13c1.9,1.28,3.82,1.76,6.14,1.4c7.36-1.17,13.73-2.4,18.41-3.73c2.46-0.7,4.69-1.05,6.13-1.05","M53.83,44.3c2.21,1.44,4.46,1.98,7.16,1.57c8.59-1.31,15.78-2.44,21.23-3.94c2.87-0.79,5.72-1.18,7.41-1.18","M72.51,23c1.38,1.62,1.62,4.12,1.62,6.5c0,2.38,2,35.12,2,44.5c0,17.5-29.88,17.12-29.88,8c0-9.75,21.38-7.88,29.5-2.88c5.33,3.28,12,8.25,13.38,9.38"],"ま":["M29.83,32.28c2.2,1.15,4.43,1.5,7.14,1.26c11.54-1.04,25.94-3.12,34.66-4.85c2.87-0.57,5.45-0.44,7.13-0.44","M33.83,51.84c2.45,1.61,4.94,1.72,7.94,1.26c9.52-1.46,17.87-3.1,27.03-5.16c3.22-0.72,6.34-1.32,8.21-1.32","M55.81,14c1.52,1.8,1.8,4.57,1.8,7.19c0,2.63,0.46,43.88,0.46,54.25c0,21.3-30.07,19.96-30.07,9.86c0-10.79,25.88-9.93,38.57-3.18c6.12,3.25,11.55,6.38,14.8,9.13"],"み":["M32.5,26c1.88,1.75,4.06,1.7,6.88,1.25c3.88-0.62,7.62-1.75,11.88-3.12c4.26-1.37,6.25-0.12,4.5,5.12c-1.75,5.24-6.66,17.39-12,30.12c-13.63,32.51-29.26,29.26-29.26,18.63c0-14.25,20.48-15.36,33-13.5c18.5,2.75,30,6.62,44.38,14.25","M79.38,54.75c0.75,2.38,0.49,4.37,0,6.25c-2.12,8.12-7.5,25-22.12,33.75"],"む":["M19.59,31.65c2.1,1.55,4.24,1.66,6.81,1.21c8.17-1.41,15.33-2.98,23.19-4.96c2.76-0.69,5.44-1.27,7.05-1.27","M37.02,15.5c1.62,1.25,2.31,2.88,2.12,5.25c-0.88,11.12-1.5,20.75-4,34.88c-3.61,20.44-19.25,16.99-18.62,7.37c0.5-7.74,6.25-12.86,12.62-13.5c5-0.5,14.28,1.93,5.88,15c-12.62,19.62-11.42,24.51,5.11,25.54c10.98,0.68,19.26,0.72,28.49-0.92c14.15-2.5,7.4-2.63,7.4-11.13","M78.52,36.25c6.88,3.12,11.71,5.95,14.88,10.12c6.25,8.25-1.38,3.62-4.5,4.5"],"め":["M27.48,31.75c1.75,1,2.41,3.09,2.5,5.25c0.5,11.62,2.75,23.5,7.25,31.38c1.39,2.44,5.38,8.5,7.25,10.38","M59.6,19.38c1,1.5,1.35,4.12,0.88,6.62c-2.75,14.62-13.62,37.75-20.1,47.24c-12.28,17.14-16.78,13.14-22.28,0.64c-5.38-15.38,26.4-42.18,53.42-35.28c29.08,8.27,23.96,46.02-7.98,50.15"],"も":["M49.17,14.75c1.88,1.88,1.86,4.52,1.12,8c-3,14.25-5,26.62-7,42.12c-2.55,19.73-0.75,29.88,17,29.86c20.25-0.02,28.63-13.11,20.01-35.73","M26.54,34.62c1.12,0.88,2.87,2.21,6,2c11.12-0.75,20-2.12,27.74-3.46c3.88-0.67,5.88-1.17,8.88-1.04","M26.42,53.38c-1.5,4,1,6.75,7.75,6.75c8.75,0,17.62-1,22.88-1.88c2.01-0.33,5.38-1,7.5-1.75"],"や":["M18,49.38c1.88,1.62,5.25,2.5,8.62,0.88c18.51-8.88,35.76-19.38,50.83-19.26c9.02,0.14,16.01,4.13,15.93,12.29c0,8.33-10.88,16.58-24.5,17.83","M47.13,15.88c5.12,0.88,10.41,4.05,11.5,6.62c2.12,5-1,2.38-2.88,2.62","M30,24.38c2.38,1.88,3.28,2.87,3.88,5.25c2.62,10.5,11.12,41.12,14.75,52.5c0.65,2.04,1.88,6.25,2.88,9.38"],"ゆ":["M21.05,25.38c1.38,1.5,2.02,4.13,1.5,6.25c-2.88,11.75-4,22.25-2.12,35c2.77,18.85,1.12,3.88,3.25-1.5c9-22.75,27.24-34.5,44.38-34.5c16.88,0,21.88,11.38,21.88,20.25c0,27.38-30.88,29.62-43,16.75","M58.42,16.75c2.62,1.75,3.17,3.13,3.5,7.12c0.88,10.5,1.4,18.72,1.62,29.38c0.5,24-6.25,32-12.38,39.25"],"よ":["M58.24,35.38c7.5-1.28,13.74-2.63,18.5-4.1c2.5-0.77,4.77-1.15,6.25-1.15","M54.62,13.88c2.25,2.12,2.98,4.13,2.88,6.5c-0.75,17-0.12,34.88,1.39,53.5c1.88,23.07-34.89,20.88-34.89,11.5c0-12,26.25-8,35.98-4.12c8.1,3.23,11.52,4.88,18.52,10.38"],"ら":["M35.33,15c3.75,3,9.22,4.41,16.5,4.25c11.12-0.25-0.25,2.38-1.25,3.5","M35.83,35.75c-2.14,4.34-2.79,8.67-3.11,13.24c-0.42,5.84-0.31,12.05-2.14,19.13c-3.16,12.27,1.49,4.77,3,3.5c11.88-10,21.7-12.67,32.61-12.49c9.21,0.15,16.85,5.19,16.76,13.88c-0.12,13.6-14.24,21.49-32.49,22.49"],"り":["M38.75,25.25c1.25,1.5,2.24,4.03,1.62,6.62c-2.88,12.13-6.29,29.65-4.25,42.38c2,12.5,1.75-0.75,5.62-6.25","M69.37,18.75c2.25,2.12,2.88,4.12,2.88,6.5c0,2.38,0,26.38,0,35.75c0,16.5-5,25.75-12.62,33.12"],"る":["M34.31,20.38c1.75,1.25,4.62,2.62,8.5,1.5c3.88-1.12,9.62-2.5,15.62-4.62c6-2.12,7.5-0.12,4.38,4.25c-3.12,4.37-18.89,24.62-27.75,34c-8.5,9-13.09,11.89,0.75,3.25c15.62-9.75,43-10.88,43,13.38c0,22.5-40.88,24.5-40.88,12.62c0-11.25,18.12-8.75,24.38-0.38"],"れ":["M34.48,13c1.5,1.38,2.83,3.74,2.5,6.38c-0.5,4-2.75,44.5-2.75,52.88c0,8.38,0.12,16.62,0.12,19.5","M16.98,40.75c2.12,1.38,3.74,1.46,7.5,0c4.5-1.75,6.55-2.66,13-5.5c4.25-1.88,4.4,0.24,2.5,3.5c-5.25,9-10.5,16.75-18.88,27.62c-7.55,9.81-6.93,12.85,3.25,3.12c14-13.38,20.34-19.76,33.88-32.5c6.38-6,19.39-12.09,18.14,0.88c-1.02,10.63-1.89,22.13-2.29,30.75c-1.02,21.71,11.53,18,20.15,8.63"],"ろ":["M36.95,21.88c1.5,2,4.62,3.62,8.5,2.5c3.88-1.12,8.12-2.25,14.12-4.38c6-2.13,6.53-0.1,3.38,4.25c-7.88,10.88-18,22.75-27.5,35.25c-7.49,9.86-10.68,11.32,2.88,2.25c17.38-11.62,46.62-14,46.62,8.12c0,15.62-16,22.5-32.12,25.12"],"わ":["M38.53,14.75c1.5,1.38,2.22,3.73,2,6.38c-1,11.87-2.75,44.49-2.75,52.87c0,8.38-0.62,16.62-0.62,19.5","M17.53,40.75c2.12,1.38,3.68,1.3,7.5,0c5.88-2,9.8-3.16,16.25-6c4.25-1.88,6.12,0,2.75,4c-6.72,7.96-13,16.5-22.12,27.88c-7.75,9.66-7.54,12.21,3,2.88c21.88-19.38,49.75-35.62,63.5-21c14.36,15.27,1.62,36.62-23.38,42.62"],"を":["M28.56,27.87c1.62,1.13,3.17,1.64,6.01,1.12c10.86-1.99,16.74-3.37,24.71-4.72c3.64-0.62,5.65-0.93,8.4-0.75","M49.93,14.38c0.75,1,1.48,3.22,0.38,5.62c-4.62,10.12-10,20.75-17.12,30.25c-9.25,12.33-9.25,11.19,2.12,2.5c9-6.88,23.75-12.12,22.88,19.88","M83.06,39.88c0.62,1.75,0,4-3,5.75c-3,1.75-49.62,24.16-44.75,38.25c3.28,9.48,17.93,9.12,29.98,7.75c4.48-0.51,9.15-1.12,12.4-1.75"],"ん":["M56.35,16.5c0.75,1.75,1.13,5.83-0.38,8.25c-7,11.25-27.22,43.47-33.88,54.37c-9,14.75-7.62,16.25,1.5,1.25c17.86-29.36,32-23.76,32-6.75c0,25,19,26.5,34.25-5"],"ア":["M23.5,26.25c2.41,1.56,3.98,1.44,8.51,0.75c11.4-1.75,37.77-5.5,48.28-6.78c5.23-0.64,7.99,2.06,2.62,6.04c-6.75,5-13.12,9.5-23.25,16","M53.12,41.12c0.79,1.5,1.02,3.24,0.58,5.28c-4.04,18.48-9.92,31.85-19.92,45.48"],"イ":["M69.75,16.75c0.12,1.75-0.34,3.86-1.62,5.5c-10.13,12.87-23.75,29.63-45.63,42.87","M56.38,43.88c1,1.12,1.25,3,1.25,4.62c0,1.62,0,32.75,0,34.62c0,1.87-0.13,9.13-0.13,11.76"],"ウ":["M53.25,14.62c1,1.12,1.25,3,1.25,4.62c0,1.62,0,10.76,0,12.64","M26.5,31.25c1,1.12,1.22,3,1.25,4.62c0.09,4.45,0.29,10.95,0.45,16.37c0.07,2.5,0.14,4.77,0.18,6.5","M29.12,35.88c19.38-2.25,40.25-4.25,49-5.5c8.75-1.25,8.28,0.84,6.25,6.88c-5,14.88-20.12,43.5-41,56.62"],"エ":["M31.87,35.68c2.32,0.71,5.14,0.66,7.48,0.29c8.57-1.35,22.4-2.85,33.66-3.85c2.26-0.2,4.52-0.19,6.77,0.22","M53.34,38.13c1,1.12,1.31,3,1.25,4.62c-0.18,4.74-0.51,12.89-0.83,22.25c-0.08,2.31-0.16,4.7-0.23,7.12","M19,75.46c3.41,0.94,7.57,0.88,11.01,0.39c17.78-2.48,34.53-3.86,50.55-3.9c3.34-0.01,7.23,0.42,10.46,1.8"],"オ":["M19.5,37.85c3.91,1.78,7.55,1.55,11.01,1.02c18.03-2.75,34.4-4.5,50.55-5.41c3.34-0.19,6.35,0.17,10.46,1.38","M60.38,16.38c1.32,1.49,1.65,3.97,1.65,6.12c0,8-0.25,46.23-0.25,58.63c0,20.38-5.88,7.5-9.25,5.5","M60.29,36.38c0,1.62-1.64,3.61-3.62,6c-7.88,9.5-21.12,22.75-34.62,33"],"カ":["M25.5,40.62c1.88,1.25,4.51,1.87,7.12,1.5c17.88-2.5,32.78-4.51,42.5-5.88c7.12-1,10.59,0.24,8.62,7.88c-2.12,8.25-4.47,17.81-9.25,29.12c-10.49,24.88-14.11,14.51-19.24,11.88","M55.88,17.12c0.88,1.62,1.29,3.83,0.75,6.75c-4.25,22.88-15.88,45.25-30.25,58.88"],"キ":["M27,40.5c1.75,0.62,4.77,1.09,7.25,0.38c11.75-3.38,30.62-8.13,37.5-9.88c2.62-0.67,6.75-1.12,9-1","M19.5,65.8c2.28,0.84,6.24,1.18,9.46,0.17c17.79-5.59,32.67-9.09,49.17-12.99c3.43-0.81,8.81-1.52,11.74-1.35","M48.87,16.75c2.5,1.75,3.43,3.24,3.88,6.12c2.12,13.62,6.38,45.38,8.25,59.25c0.4,3,1,8.38,1.38,11.12"],"ク":["M50,19.62c0.38,1.5,0.34,3.48-0.5,5.12c-4.12,8.12-7.88,15.5-16.12,24.12","M51.25,28.62c2.62,0.25,5.67-0.39,7.62-0.88c6-1.5,9.75-2.38,15.12-3.88c5.79-1.62,7.53-0.42,5.12,4.88c-10.36,22.88-26.24,44.14-48.61,60.51"],"ケ":["M40.96,17.88c0.44,1.9,0.39,4.42-0.59,6.5c-4.82,10.31-9.21,19.67-18.87,30.62","M37.88,37.62c2.12,0.88,4.15,1.04,6.62,0.5c12.62-2.75,25.5-4.88,35.75-6.5c3.61-0.57,6.25-0.75,9.25-0.5","M64.46,38.88c0.44,1.9,0.5,4.27-0.08,6.5c-3.63,13.75-9.25,31.25-24.63,43.87"],"コ":["M30.13,35c1.75,1,3.01,2.18,6.5,1.62c14.25-2.25,29.62-4.25,37.38-5.5c9.37-1.51,9.88,0.25,8,7.5c-2.77,10.71-5.25,22.12-7,34.88","M27.5,77.38c2.62,1.12,4.38,1.51,8.25,1c11.38-1.5,22.62-3,33.75-3.38c4-0.13,5.88,0,9.62,0.5"],"サ":["M16.5,44.34c2.84,1.27,4.77,1.91,8.93,1.13c17.2-3.22,40.45-5.35,58.53-5.34c4.33,0,6.92,0.37,10.42,0.82","M36.63,23.38c1.12,1.38,1.19,2.5,1.25,4.75c0.25,9,0.38,20.25,0.75,28.88c0.14,3.25,0.38,7.12,0.38,9.25","M69.63,16.62c1.5,2,1.62,2.87,1.62,6.25c0,8.25-0.16,9-0.16,15.88c0,23.25-9.34,42.5-23.21,53"],"シ":["M39.87,19.75c5.14,1.57,9.79,6.01,11.5,8.62","M26,42.62c3.25,0.88,10.25,5.5,12.25,8.13","M33,85c3.75,0.88,7.12,0.49,10.38-1.38c17.87-10.24,32.37-23.87,46.12-42.87"],"ス":["M30.13,29.38c1.75,1.5,4.15,1.98,6.62,1.38c13.25-3.25,24.25-5.62,31.25-7.38c7-1.76,8.64,1.16,6.5,5.75c-11.24,24.12-28.37,45.87-53.5,57.25","M61,57.25c11,7.38,21,17,28,28.62"],"セ":["M17,49.38c3.12,1.5,5.04,2.18,8.62,1.38c23.5-5.25,31.24-7.43,50.62-11.62c23.12-5,6.5,7.75-3.25,18.12","M42.38,19.5c2,2.25,2.15,3.5,2.12,6.62c-0.12,17.5-0.88,31.75-0.88,41.12c0,14,3.13,16.99,12.38,17.12c8.38,0.12,14.12,0.12,18,0.12c3.88,0,7.5-0.5,10.5-1.12"],"ソ":["M23.5,25.5c3.92,4.1,7.71,9.93,10.75,17.88","M83.5,21c1.25,2.5,1.3,4.44,0.12,8.5c-5.87,20.38-26.24,49.5-45.62,61.25"],"タ":["M48.83,19.75c0.43,1.72,0.39,4-0.58,5.89c-4.77,9.34-9.1,17.82-18.63,27.73","M49.75,30.38c2.75,0.5,5,0,7.62-0.62c6.02-1.43,10.5-2.62,15.88-4.12c5.79-1.62,8.22,0.31,5.88,5.62c-10.88,24.62-22.13,43.99-50.13,59.99","M43.38,45.62c6.75,3.5,10.62,7.88,14.75,15.25"],"チ":["M69.76,15.25c-0.38,2.62-2.01,4.37-3.88,5.38c-7.88,4.25-18.62,9.75-35.5,13.25","M18.5,51.5c2.88,0.88,4.39,1.65,7.88,1.25c22-2.5,36.38-4.25,56.12-4.88c4.88-0.15,7.88,0.51,10.88,1.51","M54.88,30.75c0.88,0.75,1.75,2.49,1.75,4.75c0,6.03,0.03,11.25,0.03,18.27c0,14.98-5.03,29.48-16.53,39.23"],"ツ":["M21.5,31.38c2.38,3,4.5,9.38,4.88,13.88","M45.62,23.75c3.38,3.5,6.62,9.5,7,14.88","M84.62,27.88c0.75,2.25,0.39,5.26-0.75,8c-7.63,18.37-21.25,41.12-46,52.5"],"テ":["M36.5,21.5c2.12,1.25,4.38,1.59,7.25,1.25c10.62-1.25,16.88-2.25,24.62-3.25c3.73-0.48,5.63-0.5,8.13-0.25","M20,44.12c2.88,1,5.26,1.05,7.5,0.75c22.38-3,37-5.62,54.13-6.12c5.62-0.16,7.75,0,10.38,0.62","M58,43.25c0.88,1,1.32,2.63,1.12,4.38c-1.74,15.37-11.62,34.99-24.62,41.87"],"ト":["M44,16.38c1.25,1.12,2.12,3.25,2.12,5.5c0,26.12,0,53.5,0,57.62c0,4.12,0,10.5,0,13.38","M49.24,43.12c11.75,4.12,18.25,10.62,24.5,18.75"],"ナ":["M18.5,44.12c2.62,1,4.77,1.17,9.12,0.5c19.38-3,37.75-4.75,52.38-5.62c3.75-0.22,8.88-0.25,11.88,0.12","M53.26,14.5c1.75,1.25,2.75,3,2.75,6c0,3,0.12,21.5,0.12,24.25c0,20-6,37.62-18.38,49.12"],"ニ":["M32.63,34.69c2.5,1.19,4.33,1.6,7.45,1.35c11.55-0.91,18.3-2.41,27.04-3.18c2.64-0.23,6.27-0.16,8.39,0.08","M20,74.88c2.62,1,4.78,1.45,9.12,0.75c20.25-3.25,36.5-3.88,52.38-3.88c3.75,0,8,1,11.12,2.38"],"ヌ":["M33.38,27.62c2.75,1.25,5.38,1.16,8.5,0.62c10.12-1.75,19-3.12,28.62-5c6.67-1.3,7.75-0.12,5.38,5.62c-6.7,16.22-20.63,40.52-48.88,57.89","M44.88,46.38c12,6.75,22.38,15.38,30.62,28.12"],"ネ":["M51.38,12.38c3.38,2.12,8,5.88,11,10.88","M26.88,36.16c2.62,1.46,5.45,1.93,8.5,1.19c10.75-2.6,20.75-4.98,30.88-7.5c6.53-1.62,7.81,1.27,4.62,4.68c-11.63,12.47-22.76,23.35-48.88,37.97","M54.38,54.12c1.38,1.75,1.62,3.5,1.62,6c0,2.5,0,27.5,0,29.38c0,1.88,0,4,0,6.88","M65.38,53.62c12.5,6,19.88,11.75,24.88,18.88"],"ノ":["M72.37,25.25c0.75,2,0.92,4.89,0.25,7.25c-7.12,25-25.38,44.75-43.62,56.88"],"ハ":["M39.33,36.88c0.38,1.14,0.46,2.88-0.12,4.14c-6.33,13.73-13.33,23.86-22.21,32.23","M65.5,36.38c13,9.12,23.12,22.62,28,33.38"],"ヒ":["M35.38,44.5c1.75,1.38,4.51,2.19,6.88,1.88c10.24-1.38,17.24-2.88,24.24-4.26c3.01-0.59,7.12-1,9.38-0.88","M31,17.62c1.38,1.26,1.88,3.38,1.88,6.13c0,2.75-0.88,44-0.88,47.25c0,9.75,4,14.62,13.75,14.62c6,0,16.38,0.12,21.38,0c5-0.12,9.5-0.62,13.5-1.5"],"フ":["M24.5,30c1.88,1.88,3.5,2.04,6.5,1.62c14.5-2,29-4.38,43.75-6.88c6.82-1.16,10.58,2.29,6.88,9.12c-10.38,19.14-21.25,39.52-50.01,53.64"],"ヘ":["M15.5,49.02c2.78,1.55,5.39,0.64,6.95-0.9c4.05-4.01,9.47-8.3,12-10.88c3.16-3.23,7.32-5.26,12.01-1.16c11.25,9.82,25.03,21.45,35.78,30.36c4.28,3.55,7.71,6.85,11.25,9.56"],"ホ":["M22.63,40.38c2.62,1,4.75,1.71,9.12,1.25c17.75-1.88,29.25-2.75,45.38-3.88c3.74-0.26,7.38-0.12,11.12,0.62","M53.75,17.12c1.38,1.88,1.38,4.5,1.38,7.38c0,2.88-0.12,46.62-0.12,51.88c0,23.12-6.25,11.25-9.75,9.62","M27.38,59.38c0.5,9.25-1.38,16.62-6.38,21.88","M73.25,52.75c10.88,9.63,15.5,17.63,16.63,24.87"],"マ":["M21.5,33.75c1.88,1.88,3.5,1.99,6.5,1.62c19.62-2.38,33.5-4,51.25-6.38c6.85-0.92,9.37,1.67,4.38,7.62c-7.12,8.5-17.88,20-28.75,31.62","M43.38,58.88c8.43,6.5,16.6,15.93,20.25,26.25"],"ミ":["M41.87,20c10.4,2.57,20.5,6.3,25,10.38","M42,46.88c10.72,2.69,21.11,6.6,25.75,10.88","M36.5,75c15.71,4.49,30.95,11,37.75,18.12"],"ム":["M53.84,22.5c0.88,1.75,0.78,4.57-0.38,6.88c-9.25,18.38-16.19,30.96-25.25,45.75c-3.75,6.12-3,8.38,4.38,7.12c7.38-1.26,46.62-8.12,49.62-8.88","M72.21,60.12c6.88,6.38,13.62,14.88,16,25.38"],"メ":["M73.38,19.12c0.88,1.75,0.48,4.44-0.38,6.88c-7.75,22.12-21.75,47.62-45,62.88","M39.51,39.5c16.54,7.76,32.12,18,38.5,30.88"],"モ":["M27.88,26.19c2.5,1.19,4.33,1.6,7.45,1.35c11.55-0.91,21.93-2.16,32.79-3.93c2.62-0.42,6.27-0.41,8.39-0.17","M17.5,54.38c2.62,1,4.78,1.45,9.12,0.75c20.26-3.25,33.88-5.38,51.64-6.13c3.75-0.16,7.38,0.25,11.12,0.88","M48.76,29.88c1.12,1.62,1.42,3.62,1.42,6.12c0,6.53-0.65,33.56-0.65,35.88c0,7.67,3.09,11.08,10.53,11.76c5.33,0.49,12.31,0.24,16.37,0c4.46-0.26,6.52-0.74,9.59-1.43"],"ヤ":["M18,45.75c2.12,1.62,6.15,2.35,10.12,1.38c18.88-4.62,33.39-7.83,48.88-11.88c22-5.75,1.5,14.25-2.75,20","M38.47,19.38c1.65,1.4,2.54,2.67,3.18,5.21c0.64,2.54,11.95,52.9,12.59,55.57c0.64,2.67,2.16,9.16,3.05,12.46"],"ユ":["M29.5,35.38c2.38,1.5,5.14,2.08,9.25,1.5c13.25-1.88,18.02-2.4,27.62-4c6.75-1.12,7.78,0.16,6.5,6.38c-2.38,11.5-4.88,24.5-6.5,34.5","M17,76.88c2.75,1.5,4.76,2.05,9.12,1.5c22.62-2.88,36-3.88,54.12-3.88c3.75,0,7.38,0.5,11.12,1.12"],"ヨ":["M29.13,30.12c2.38,1.5,5.12,1.98,9.25,1.5c14-1.62,26.71-3.04,36.38-4.25c6-0.75,6.88,0.5,6.5,6.38c-1,15.51-1.89,30.63-3.01,42.25","M29.25,52.88c2.38,1.5,5.12,1.98,9.25,1.5c10.5-1.22,22.81-2.29,31.11-3.04c2.77-0.25,5.27,0.04,7.77,0.54","M23.5,78.84c2.75,1.3,4.74,1.68,9.12,1.3c12.5-1.08,29.37-2.9,41.38-2.9c3.38,0,5.62,0,9.38,0.54"],"ラ":["M38.63,21.06c2.07,1.86,4.43,2.53,8.05,2.15c9.2-0.96,14.34-2.01,21.57-2.95c2.41-0.31,4.13-0.53,6.51-0.19","M26,41.89c2.38,1.7,5.12,2.24,9.25,1.7c14-1.84,31.21-4.95,40.88-6.32c6-0.85,8.14,0.62,6.25,5.72c-6.88,18.62-22,38.25-45.25,48.62"],"リ":["M35,18.38c1.12,1.5,1.62,3,1.62,4.88c0,1.88,0,25,0,27c0,2,0,6.12,0,7.75","M71,15.38c1.5,1.25,2.38,3.12,2.38,5.38c0,2.26-0.12,28.88-0.12,32.88c0,19.62-9.5,32.25-21.75,40.38"],"ル":["M34.38,31.88c1.12,1.5,1.72,3,1.62,4.88c-1.12,22.88-8.88,40.62-17.5,49.5","M56.51,19.62c1.5,1.25,2.38,3.12,2.38,5.38c0,2.26-0.12,47.62-0.12,51.62c0,10.5,0.52,10.21,9.38,2.75c9.5-8,16.5-14.62,26.38-25.62"],"レ":["M34.5,19.75c1.5,1.25,2.38,3.12,2.38,5.38c0,2.26-0.12,50.12-0.12,54.12c-0.02,8.75-0.14,8.63,9.36,3.75c13.23-6.79,33.38-22.5,43.25-33.5"],"ロ":["M25,33.25c1.5,1.25,2.16,3.14,2.38,5.38c0.96,10.07,2.14,23.67,3.14,34.88c0.31,3.4,0.59,6.58,0.86,9.38","M28.13,36.12c9.25-1,37.62-3.12,45.62-4.25c8-1.13,9.57,0.53,8.38,6.62c-2.13,10.89-4.13,21.89-6.75,34.89","M32,78.12c5.38-0.5,33.62-3,36.5-3c2.88,0,7.88-0.25,11.5,0.25"],"ワ":["M25,23.62c1.5,1.25,2.16,3.14,2.38,5.38c0.96,10.07,0.89,8.17,1.89,19.38c0.31,3.4,0.59,6.58,0.86,9.38","M27.75,26.38c3.12,0.38,5.16,0.22,8.23-0.06c13.77-1.29,27.15-2.32,41.65-3.7c8.04-0.76,9.44,0.51,8.38,6.62c-4.76,27.26-20.64,47.64-43.88,61.51"],"ヲ":["M30.24,25.14c2.38,1.7,5.11,2.13,9.25,1.7c12.32-1.29,21.94-2.6,30.48-3.64c2.81-0.34,5.51-0.65,8.14-0.93","M29,46.69c2.25,1.44,4.44,1.9,8.05,1.4c8.19-1.15,19.93-2.64,28.56-3.79c2.38-0.31,4.65-0.62,6.75-0.92","M78,22.88c0.88,2,0.62,4.64,0.12,7c-4.88,22.5-23.5,47.12-44.12,60.74"],"ン":["M26.5,24.88c5.76,2.15,12.68,8.47,15.75,14.25","M28.62,83.75c2.5,1.62,5.12,0.96,7.75-0.62c20.13-12.13,35-24.63,49.63-41.13"]};      // 133단계: 가나 획순 (KanjiVG, CC BY-SA 3.0)
+  /* ═════════ 187단계: 휴대폰에 앱으로 설치하기 — 어르신도 따라 할 수 있는 그림 안내 ═════════
+     · 웹사이트판을 브라우저로 처음 열면(이미 설치한 앱으로 연 게 아니면) 'iPhone / Other phones'를 고르고, 한 화면에 한 단계씩
+     · 그림 = 실제 화면을 본뜬 그림(사파리 · 삼성 인터넷 · 크롬). 누를 곳에 빨간 동그라미와 손가락
+     · 안드로이드에서 설치 창을 바로 띄울 수 있으면(beforeinstallprompt) '지금 설치하기' 단추 하나로
+     · 카카오톡 같은 앱 안 브라우저에서는 먼저 InApp 안내(사파리/크롬에서 열기)가 뜸 → 이 안내는 그다음에 */
+  const InstallGuide = (() => {
+    const ICO = 'data:image/webp;base64,UklGRmwEAABXRUJQVlA4IGAEAAAQGACdASpgAGAAPlEmj0YjoiEhIOxQcAoJYwDTzGV5hRNucBtgPMBuQHUAc+17KL9Dqa399qD4ZuUNN3WZt/fuX7gn8e/pf+74B0s21cO7w/J7TXhV2slJDkc+m7dDdDy+QEhroTHPU+GEP/8qCWbLD1fzzOxG+OsCkneaC9NevhrG2csVsZFGMrNbDxAdR4WS11wgGrumTDZYvjtYyJ4YizdnJOOYn1xynJ2OrBSzbmkN7Msdv4am5dL/6j648YAKb6iPxrn1oAAA/vuqVkSH/+CClyphx1mqy5tKm9TFOhd81pEE++c4BZR4OHGU3yzpIUB1YU+5Umh60v/wXIvYCt1dVrUpBSTQdGeEj0UgEcXxArP7C1T291RBTdg6VHf+LF+VjYgDUulThjBqAivGFLHLkA2gE0G/k62rUO1jPaqXZFzlPOUPDTaFqZcRO1hE57W6mUHJS/5P46IU94i6w67WquVVDo9rCKfBlhpn3+XrP5ggD6CKbEiI/R9B0an8X+OnGlgipG1jO/LmwuqVZaDKQ0c5TfudFWOrgFmd0lwSH8UwZLVGekJnKGNE3QuJtWV+cWTaH7FPmnePgf2cNT8Z98x5L6fGL0wOQl35kNEV6cCEcKG6yP457422/v+gimKAx073pLkfUf/IX3Suqtrl3e3XuiuQdt9T5ATym2MnDbl909v9nN3X0rsRjSlv/yeKytW3c3h+5qsKzK2Rwz9cj2qSY217GsgOdtAdMFAA1L5VH0mt5JiDUsAZ1CmmaHUid94bDeRadTIj9Kuw505RH+t8r20H6ON2TgktvsxKk5Lm6WRttE41sGlQ75jtO/wFa4/wv/6HRonmP8iaMHiz+Cc0UcnbB4gZoRn/E37f7/zvH8H8d42w8f/Pr35F+PkIQ0bmwi6nw5z5eD3IjXDX/IIr5duwAdH9SzGzQUOSgSQ9pU0zSbdf/iCxV2yNF+eR6OWBL7Sp4yLarbKDNMItWc5ViceJf62MEhs2f7uhv5qmstn9zEG/6IfXuHgfCWMRwq92eH4XSMFx5BPUBjxe2f4+yv1F9Qyc9Z2Cf73E74Bitpf8wemSpIdWqfl4FCHymBVnjIA49I279MIVUAkMrsMF4HiSTzI+uZzIiDicCGiKUSG1JNUF2EfxXOAd6/T9cLysvZgKhE2Nel7vLemo/eXvfzk/LS3wfDtCa+QkMclV24MYK+XtyNZAiRphMJjkH+OpT1Gg5iiF8tktLZ3dz11aO/UnJTB0ZOL5c0pzhraKDdzG3Z/pQ7ezP6luiu5I8cQ2rNk1tQSMiDMee0HCEXpfH4OcD3B6MkC2rCmll3wdnh38F78wWZnvuU84gt3akQVccvqXcUTPfeV45jSIj/f9za/qOYzWlLIDSlT9P4PChpoBa7PpTbFQ3W58siUCQpP+RSExAh0jdZ8BGdnbgB4oYZwVCzV/dYmVQdre+lhSomPL/J1iO4/zZ01x6JieXup9zDwRwvvk6AAA';      // 앱 아이콘 (작게, 파일 없이)
+    const ua = navigator.userAgent || '';
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    const android = /Android/i.test(ua), samsung = /SamsungBrowser/i.test(ua);
+    const safariVer = +((/Version\/(\d+)/.exec(ua) || [])[1] || 0);
+    const standalone = () => { try { return !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } };
+    let deferred = null, el = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; if (el) render(); });
+    window.addEventListener('appinstalled', () => { deferred = null; try { localStorage.setItem('ig-done', '1'); } catch (e) { /* 무시 */ } if (el) { S.k = 'done'; S.i = 0; render(); } });
+    const need = () => !!window.__SITE && !standalone() && !(typeof InApp !== 'undefined' && InApp.is);
+    /* ── 그림 조각 ── */
+    const HL = '<i class="ig-hl" aria-hidden="true"></i><i class="ig-hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l.6-.2a1.5 1.5 0 0 1 1.9 1l.1.3.5-.2a1.5 1.5 0 0 1 1.9.9l.1.4.4-.1a1.5 1.5 0 0 1 1.8 1.2l.7 4.3A5 5 0 0 1 15.1 23H12a5 5 0 0 1-4.1-2.1L4.6 16a1.5 1.5 0 0 1 2.3-1.9L9 16z" fill="#fff" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/></svg></i>';
+    const hl = (inner, cls = '') => `<span class="ig-t${cls ? ' ' + cls : ''}">${inner}${HL}</span>`;
+    const page = `<div class="ig-page"><img src="${ICO}" alt=""><b>LingoPet</b><i></i><i></i><i class="s"></i></div>`;
+    const phone = (inner, cls = '') => `<div class="ig-ph ${cls}" aria-hidden="true"><div class="ig-sc"><div class="ig-sb"><b>9:41</b><span>▮▮▮ ◔</span></div>${inner}</div></div>`;
+    const SHARE = '<svg viewBox="0 0 24 24" class="ig-sv"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const PLUSBOX = '<svg viewBox="0 0 24 24" class="ig-sv"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    // 아이폰 (iOS 26 사파리: 아래 주소 막대 오른쪽 ··· )
+    const iosBar26 = (dots) => `<div class="ig-i26"><span class="b">‹</span><span class="u">lingopet…</span>${dots ? hl('<span class="b">···</span>') : '<span class="b">···</span>'}</div>`;
+    const iosBarOld = (sh) => `<div class="ig-iurl">lingopet…</div><div class="ig-iold"><span>‹</span><span>›</span>${sh ? hl(`<span>${SHARE}</span>`) : `<span>${SHARE}</span>`}<span>▭</span><span>⧉</span></div>`;
+    const iosMenu = `${page}<div class="ig-pop">${['북마크 추가', '읽기 목록에 추가'].map((t) => `<p>${t}</p>`).join('')}${hl(`<p class="on">${SHARE}공유</p>`, 'row')}<p>페이지에서 찾기</p></div>${iosBar26(false)}`;
+    const iosShare = `<div class="ig-sheet"><div class="ig-shead"><img src="${ICO}" alt=""><b>LingoPet</b></div><p>복사</p><p>읽기 목록에 추가</p><p>북마크 추가</p><p>즐겨찾기에 추가</p>${hl(`<p class="on">홈 화면에 추가${PLUSBOX}</p>`, 'row')}</div>`;
+    const iosAdd = (webapp) => `<div class="ig-add"><div class="ig-atop"><span>취소</span><b>홈 화면에 추가</b>${hl('<span class="add">추가</span>')}</div><div class="ig-arow"><img src="${ICO}" alt=""><span>LingoPet</span></div>${webapp ? '<div class="ig-tog"><span>웹 앱으로 열기</span><i></i></div>' : ''}</div>`;
+    const home = `<div class="ig-home">${['#FF9F43', '#54A0FF', '#1DD1A1', '#FF6B6B', '#A29BFE', '#FECA57', '#48DBFB', '#C8D6E5'].map((c) => `<i style="background:${c}"></i>`).join('')}<span class="ig-appc">${hl(`<img src="${ICO}" alt="">`, 'app')}<b>LingoPet</b></span></div>`;
+    // 삼성 인터넷 (아래 막대 오른쪽 ≡)
+    const sBar = (menu) => `<div class="ig-surl">🔒 lingopet…</div>${page}<div class="ig-sbar"><span>‹</span><span>›</span><span>⌂</span><span>☆</span><span>▢</span>${menu ? hl('<span>≡</span>') : '<span>≡</span>'}</div>`;
+    const sMenu = `<div class="ig-surl">🔒 lingopet…</div><div class="ig-sgrid">${['북마크', '방문 기록', '다운로드', '광고 차단', '설정', '확대/축소'].map((t) => `<p><i></i>${t}</p>`).join('')}${hl('<p class="on"><i>＋</i>현재 페이지 추가</p>', 'cell')}<p><i></i>공유</p></div>`;
+    const sWhere = `<div class="ig-dlg"><b>다음에 현재 웹페이지 추가</b><p>북마크</p><p>빠른 실행</p>${hl('<p class="on">홈 화면</p>', 'row')}<p>저장된 페이지</p></div>`;
+    const sAdd = `<div class="ig-dlg"><b>홈 화면에 추가</b><div class="ig-arow"><img src="${ICO}" alt=""><span>LingoPet</span></div><div class="ig-btn2"><span>취소</span>${hl('<span class="add">추가</span>')}</div></div>`;
+    // 크롬 (위 주소 막대 오른쪽 ⋮)
+    const cBar = (dots) => `<div class="ig-curl"><span>🔒 lingopet…</span>${dots ? hl('<b>⋮</b>') : '<b>⋮</b>'}</div>${page}`;
+    const cMenu = `<div class="ig-curl"><span>🔒 lingopet…</span><b>⋮</b></div><div class="ig-cmenu"><p>새 탭</p><p>새 시크릿 탭</p><p>방문 기록</p><p>북마크</p><p>공유…</p><p>페이지에서 찾기</p>${hl('<p class="on">홈 화면에 추가</p>', 'row')}<p>데스크톱 사이트</p></div>`;
+    const cAdd = `<div class="ig-dlg"><b>앱 설치</b><div class="ig-arow"><img src="${ICO}" alt=""><span>LingoPet</span></div><div class="ig-btn2"><span>취소</span>${hl('<span class="add">설치</span>')}</div></div>`;
+    /* ── 단계 ── */
+    const P = {
+      ios26: [
+        [phone(page + iosBar26(true)), '화면 <b>맨 아래 오른쪽</b>의<br><b class="k">···</b> 를 누르세요', 'Tap ··· at the bottom right.'],
+        [phone(iosMenu), '<b class="k">공유</b> 를 누르세요', 'Tap “Share”.'],
+        [phone(page + iosShare, 'dim'), '아래로 내려서<br><b class="k">홈 화면에 추가</b> 를 누르세요', 'Scroll down and tap “Add to Home Screen”.'],
+        [phone(iosAdd(true)), '<b>웹 앱으로 열기</b>가 켜진 채로<br>오른쪽 위 <b class="k">추가</b> 를 누르세요', 'Keep “Open as Web App” on. Tap “Add”.'],
+      ],
+      iosOld: [
+        [phone(page + iosBarOld(true)), '화면 <b>맨 아래 가운데</b>의<br><b class="k">공유 단추</b> ' + SHARE + ' 를 누르세요', 'Tap the Share button at the bottom.'],
+        [phone(page + iosShare, 'dim'), '아래로 내려서<br><b class="k">홈 화면에 추가</b> 를 누르세요', 'Scroll down and tap “Add to Home Screen”.'],
+        [phone(iosAdd(false)), '오른쪽 위 <b class="k">추가</b> 를 누르세요', 'Tap “Add”.'],
+      ],
+      samsung: [
+        [phone(sBar(true)), '화면 <b>맨 아래 오른쪽</b>의<br><b class="k">≡</b> (줄 세 개) 를 누르세요', 'Tap ≡ at the bottom right.'],
+        [phone(sMenu), '<b class="k">현재 페이지 추가</b> 를 누르세요', 'Tap “Add page to”.'],
+        [phone(page + sWhere, 'dim'), '<b class="k">홈 화면</b> 을 누르세요', 'Tap “Home screen”.'],
+        [phone(page + sAdd, 'dim'), '<b class="k">추가</b> 를 누르세요<br><small>한 번 더 물어보면 또 <b>추가</b></small>', 'Tap “Add” (again if asked).'],
+      ],
+      chrome: [
+        [phone(cBar(true)), '화면 <b>맨 위 오른쪽</b>의<br><b class="k">⋮</b> (점 세 개) 를 누르세요', 'Tap ⋮ at the top right.'],
+        [phone(cMenu), '<b class="k">홈 화면에 추가</b> 를 누르세요<br><small>‘앱 설치’라고 보이면 그것을 누르세요</small>', 'Tap “Add to Home screen” (or “Install app”).'],
+        [phone(page + cAdd, 'dim'), '<b class="k">설치</b> (또는 <b>추가</b>) 를 누르세요', 'Tap “Install” (or “Add”).'],
+      ],
+    };
+    const DONE = [phone(home), '다 됐어요! 이제 <b>휴대폰 화면</b>에 생긴<br><b class="k">링고펫</b> 그림을 눌러서 여세요', 'Done! Open LingoPet from your home screen.'];
+    let S = { k: 'pick', i: 0 };
+    const path = () => (S.k === 'iphone' ? (S.old ? P.iosOld : P.ios26) : S.k === 'android' ? (S.chrome ? P.chrome : P.samsung) : null);
+    function render() {
+      if (!el) return;
+      const box = el.querySelector('.ig-card');
+      if (S.k === 'pick') {
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="닫기 Close">×</button><img class="ig-logo" src="${ICO}" alt="">
+          <h2>링고펫을 휴대폰에<br>설치해요</h2><p class="ig-en">Put LingoPet on your phone</p><p class="ig-q">어떤 휴대폰을 쓰세요?</p>
+          <div class="ig-pick"><button type="button" data-k="iphone"${ios ? ' class="me"' : ''}><span class="ig-pi"></span><b>iPhone</b><small>아이폰</small></button>
+            <button type="button" data-k="android"${android ? ' class="me"' : ''}><span class="ig-pi a"></span><b>Other phones</b><small>갤럭시 등</small></button></div>
+          <button class="ig-later" type="button">나중에 할게요 <small>Later</small></button>`;
+        box.querySelectorAll('.ig-pick button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: b.dataset.k, i: 0, old: ios && safariVer > 0 && safariVer < 26, chrome: android && !samsung }; render(); }));
+        box.querySelector('.ig-later').addEventListener('click', () => { Sound.tap(); close(); });
+      } else if (S.k === 'done') {
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="닫기 Close">×</button>${DONE[0]}<p class="ig-say">${DONE[1]}</p><p class="ig-en">${DONE[2]}</p><button class="cta ig-ok" type="button">알겠어요 <small>OK</small></button>`;
+        box.querySelector('.ig-ok').addEventListener('click', () => { Sound.tap(); close(); });
+      } else {
+        const L = path(), last = S.i >= L.length, st = last ? DONE : L[S.i], n = L.length + 1;
+        const quick = S.k === 'android' && deferred && S.i === 0;      // 설치 창을 바로 띄울 수 있으면 단추 하나
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="닫기 Close">×</button>
+          <div class="ig-top"><button class="ig-back" type="button" aria-label="이전 Back">‹</button><span class="ig-dots">${Array.from({ length: n }, (_, k) => `<i class="${k === S.i ? 'on' : k < S.i ? 'done' : ''}"></i>`).join('')}</span><b class="ig-num">${S.i + 1} / ${n}</b></div>
+          ${quick ? `<div class="ig-quick"><p class="ig-say">아래 <b class="k">초록 단추</b>를 누르고,<br>뜨는 창에서 <b class="k">설치</b>를 누르세요</p><button class="cta ig-now" type="button">지금 설치하기 <small>Install now</small></button><p class="ig-or">안 되면 <button type="button" class="ig-manual">그림으로 따라 하기</button></p></div>`
+            : `${st[0]}<p class="ig-say">${st[1]}</p><p class="ig-en">${st[2]}</p>`}
+          ${!quick ? `<div class="ig-nav">${last ? '<button class="cta ig-ok" type="button">알겠어요 <small>OK</small></button>' : '<button class="cta ig-next" type="button">다음 <small>Next</small> ›</button>'}</div>` : ''}
+          ${!last && !quick ? `<p class="ig-alt">${S.k === 'iphone' ? `<button type="button" class="ig-sw">${S.old ? '화면 아래에 ··· 가 있어요' : '화면 아래에 ··· 가 없어요'}</button>` : `<button type="button" class="ig-sw">${S.chrome ? '삼성 인터넷이에요' : '크롬(Chrome)이에요'}</button>`}</p>` : ''}
+          ${S.k === 'android' && !S.chrome && !last && !quick ? '<p class="ig-note">‘쉬운 사용 모드’에서는 안 될 수 있어요.</p>' : ''}`;
+        const q = (s) => box.querySelector(s);
+        q('.ig-back').addEventListener('click', () => { Sound.tap(); if (S.i > 0) S.i--; else S = { k: 'pick', i: 0 }; render(); });
+        if (q('.ig-next')) q('.ig-next').addEventListener('click', () => { Sound.tap(); S.i++; render(); });
+        if (q('.ig-ok')) q('.ig-ok').addEventListener('click', () => { Sound.tap(); close(); });
+        if (q('.ig-sw')) q('.ig-sw').addEventListener('click', () => { Sound.tap(); if (S.k === 'iphone') S.old = !S.old; else S.chrome = !S.chrome; S.i = 0; render(); });
+        if (q('.ig-now')) q('.ig-now').addEventListener('click', async () => { Sound.tap(); const d = deferred; if (!d) { render(); return; } try { d.prompt(); const r = await d.userChoice; deferred = null; if (r && r.outcome === 'accepted') { S = { k: 'done', i: 0 }; } } catch (e) { deferred = null; } render(); });
+        if (q('.ig-manual')) q('.ig-manual').addEventListener('click', () => { Sound.tap(); deferred = null; render(); });
+      }
+      const x = box.querySelector('.ig-x'); if (x) x.addEventListener('click', () => { Sound.tap(); close(); });
+      box.scrollTop = 0;
+    }
+    function open() {
+      if (el) return;
+      S = { k: 'pick', i: 0 };
+      el = h('div', 'ig', '<div class="ig-card" role="dialog" aria-modal="true" aria-label="휴대폰에 설치하기 Install LingoPet" lang="ko"></div>');
+      document.body.appendChild(el); render();
+      requestAnimationFrame(() => el && el.classList.add('on'));
+    }
+    function close() { if (!el) return; const e0 = el; el = null; e0.classList.remove('on'); setTimeout(() => e0.remove(), 250); try { sessionStorage.setItem('ig-seen', '1'); } catch (e) { /* 무시 */ } }
+    /* 앱을 열 때: 웹사이트판을 브라우저로 열었으면 이번 방문에 한 번 */
+    function maybe() {
+      if (!need()) return;
+      try { if (sessionStorage.getItem('ig-seen')) return; } catch (e) { /* 무시 */ }
+      setTimeout(() => { if (need() && !el && !document.querySelector('.ia-sheet')) open(); }, 1600);
+    }
+    return { need, open, close, maybe, isOpen: () => !!el };
+  })();
+  window.__install = InstallGuide;      // 확인용
   /* ═════════ 133단계: 일본어 (Japanese) — 공부를 시작할 때 Korean / Japanese 고르기
      · Japanese = Basic Expressions(한국어 11표현을 일본어로 · 같은 그림) + Japanese Letters(위: ひらがな, 아래: カタカナ)
      · 글자마다: 위로 넘기며 배우는 카드(누르면 소리) · 듣고 고르기 · 쓰기(획순 = KanjiVG, CC BY-SA 3.0)
@@ -13045,12 +13707,13 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (el) { close(); return; }
       const cur = MENU_OF[app.dataset.screen] || 'home', ic = { home: typeof BOOK_IC !== 'undefined' ? BOOK_IC : ICON_HOME, pet: IC.paw, stats: ICON_CAL, settings: IC.gear };
       const noPet = !(Pet.S && Pet.S.profile && Pet.S.dog);      // 125단계: 처음 입양하기 전에는 메뉴에도 Study·Statistics 없음
-      el = h('div', 'mm-wrap', `<div class="mm" role="menu" aria-label="Menu">${MENU.filter(([k]) => !noPet || k === 'pet' || k === 'settings').map(([k, l]) => `<button class="mm-row" type="button" role="menuitem" data-k="${k}"${k === cur ? ' aria-current="page"' : ''}>${ic[k]}<span>${l}</span></button>`).join('')}</div>`);
+      el = h('div', 'mm-wrap', `<div class="mm" role="menu" aria-label="Menu">${MENU.filter(([k]) => !noPet || k === 'pet' || k === 'settings').map(([k, l]) => `<button class="mm-row" type="button" role="menuitem" data-k="${k}"${k === cur ? ' aria-current="page"' : ''}>${ic[k]}<span>${l}</span></button>`).join('')}${InstallGuide.need() ? `<button class="mm-row" type="button" role="menuitem" data-k="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3"/></svg><span>Install app · 설치</span></button>` : ''}</div>`);
       el.addEventListener('click', (e) => { if (e.target === el) close(); });
       el.querySelectorAll('.mm-row').forEach((b) => b.addEventListener('click', () => {
         close(); Sound.tap();
         const k = b.dataset.k;
-        if (k === 'settings') { Sound.unlock(); Settings.open(); return; }      // 닫으면 보던 화면 그대로
+        if (k === 'settings') { Sound.unlock(); Settings.open(); return; }
+        if (k === 'install') { InstallGuide.open(); return; }      // 187단계      // 닫으면 보던 화면 그대로
         if (k === 'home') Shell.go(LangPick);      // 133단계: 공부 첫 화면 = Korean / Japanese
         else if (k === 'stats') Shell.go(Stats, {});            // 달력: 날짜별 사용 시간·얻은 코인 (+ 7-Day Streak)
         else if (!Pet.S.profile || !Pet.S.dog) Shell.go(Join, {});
@@ -13293,7 +13956,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.99.3';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.0.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -13313,7 +13976,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   const Start = {
     id: 'start',
     mount(v) {
-      Splash.once(); Shell.title(APP_NAME); Shell.back(null); InApp.check();      // 82단계: 카카오톡 등 앱 안 브라우저면 크롬/사파리로 열기 안내
+      Splash.once(); Shell.title(APP_NAME); Shell.back(null); InApp.check(); InstallGuide.maybe();      /* 187단계: 웹사이트를 브라우저로 열었으면 '휴대폰에 설치하기' 그림 안내 */      // 82단계: 카카오톡 등 앱 안 브라우저면 크롬/사파리로 열기 안내
       const go = () => { openMe(); StreakHello.maybe(600); };      // 162단계: 그날 처음 열면 Streak 알림 (시작 애니메이션이 끝난 뒤)
       if (Pet.ready) { go(); return; }
       v.innerHTML = '<div class="pet-wait"><span class="spin"></span></div>';
@@ -13353,7 +14016,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const S = Pet.S, D = S.dog;
         hi.textContent = S.profile ? `Hi, ${S.profile.nick}!` : 'Welcome!';
         if (Pet.ready) {                                               // 환영 장면의 주인공 = 지금 키우는 펫 (바뀌었을 때만 다시 그림 → 다시 그릴 때마다 깜빡이지 않음)
-          const vw = D ? Pet.view() : null, key = S.profile && D ? (vw && vw.status === 'dead' ? 'rip:' + D.name : D.breed) : '-';
+          const vw = D ? Pet.view() : null, key = S.profile && D ? (vw && vw.status === 'dead' ? 'rip:' + D.name : (D.status === 'departing' || D.status === 'grad') ? '-' : D.breed) : '-';      // 171단계: 서울로 간 펫은 첫 화면에 없음
           try { localStorage.setItem('hero-own', key.startsWith('rip:') ? '-' : key); } catch (e) { /* 무시 */ }
           if (hero.dataset.k !== key) heroMount(key);
         }
