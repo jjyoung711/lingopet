@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '12.1.1', hidAt = 0;
+  var APPV = '12.2.0', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -3579,6 +3579,20 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .pr-room.gd-empty .rm-card{left:10px;right:64px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 18px);padding:12px}
 .pr-room.gd-empty .pr-bar{visibility:hidden}
 @media (max-height:700px){.gd-cph{width:84px;height:84px;--gw:84px}.pr-room.gd-empty .rm-card b{font-size:16px}}
+
+/* 190단계: 졸업 연습 (숨김 모드) */
+.gy-badge{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:8000;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:30px;padding:0 10px 0 4px;border:2px solid #fff;border-radius:999px;background:#FFE58A;box-shadow:0 3px 8px rgba(60,40,0,.25);font:800 13px/1 var(--font-ui);color:#6B4A00;cursor:pointer}
+.gy-badge .gy-bi{width:24px;height:24px}
+.gy-ov{position:fixed;inset:0;z-index:9500;background:rgba(18,26,24,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.gy-card{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 18px 16px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.gy-card .gy-ic{width:64px;height:64px}
+.gy-card h3{margin:0;font:800 21px/1.2 var(--font-ui);color:#1E2B28}
+.gy-card p{margin:0;font:600 15px/1.4 var(--font-ui);color:#4A5552}
+.gy-card small{margin-top:-4px;font:600 13px/1.3 var(--font-ui);color:#7A8582}
+.gy-card .cta{width:100%;min-height:52px}
+.gy-card .cta[disabled]{opacity:.45}
+.gy-card .gy-no,.gy-card .gy-again,.gy-card .gy-out{width:100%;min-height:46px;border:2px solid #DDE3E1;border-radius:16px;background:#fff;font:800 16px/1 var(--font-ui);color:#3C4744;cursor:pointer}
+.gy-card .gy-out{border-color:#F2C9C4;color:#B5483B}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -7518,9 +7532,12 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     'hg-sounds': 'Hangul · Learn Sounds', say: 'SNU Korean+ · Say the Word', 'hg-say': 'Hangul · Say the Word', 'be-say': 'Basic Expressions · Say the Word', 'be-match': 'Basic Expressions · Picture Match', 'hg-cards': 'Hangul · Word Cards', 'hg-write': 'Hangul · Write Letters', 'hg-intro-play': 'Hangul · Introduction', 'hg-finals': 'Hangul · Final Consonants', 'hg-f6-learn': 'Hangul · Final Consonants · Learn' };
   const withTimeout = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise((r) => setTimeout(() => r(null), ms))]);
 
+  /* 190단계: 졸업 연습 모드 (숨김) — 주소 끝 #grad-try 또는 홈 버전 글자 5번 탭. 진짜 저장과 따로 '연습용 복사본'에만 저장 */
+  const GRAD_TRY = (() => { try { if (/#grad-try\b/.test(location.hash)) sessionStorage.setItem('grad-try', '1'); return sessionStorage.getItem('grad-try') === '1'; } catch (e) { return false; } })();
+  const REAL_KEY = 'korean-study-guest-v1', TRY_KEY = 'korean-study-gradtry-v1';
+  window.addEventListener('hashchange', () => { if (!GRAD_TRY && /#grad-try\b/.test(location.hash)) location.reload(); });      // 열린 탭에서 주소에 #grad-try만 붙였을 때
   /* 저장소 1: 게스트 데모 (이 브라우저에만 저장) */
-  function GuestStore() {
-    const KEY = 'korean-study-guest-v1';
+  function GuestStore(KEY = REAL_KEY) {
     return {
       mode: 'guest',
       load() { try { const o = JSON.parse(store.get(KEY) || 'null'); return o && o.v === 3 ? o : null; } catch (e) { return null; } },
@@ -7572,15 +7589,17 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     function adoptRemote(o) { if (o && o.v === 3 && (o.rev || 0) > (S.rev || 0)) { S = PetCore.upgrade(o); emit('change', 'remote'); } }
     function startGuest(msg) {
       if (unsub) unsub();
-      st = GuestStore(); mode = 'guest'; notice = msg || '';
-      S = PetCore.upgrade(st.load() || PetCore.blank('guest', now()));      // 예전 저장(장난감 '보유' 표시 등)은 여기서 한 번 새 구조로
+      st = GuestStore(GRAD_TRY ? TRY_KEY : REAL_KEY); mode = 'guest'; notice = msg || '';
+      let first = st.load();
+      if (!first && GRAD_TRY) { try { const o = JSON.parse(localStorage.getItem(REAL_KEY) || 'null'); if (o && o.v === 3) first = o; } catch (e) { /* 무시 */ } }      // 연습 첫 시작: 지금 펫을 복사해 옴 (진짜 저장은 그대로)
+      S = PetCore.upgrade(first || PetCore.blank('guest', now()));      // 예전 저장(장난감 '보유' 표시 등)은 여기서 한 번 새 구조로
       unsub = st.subscribe(adoptRemote);
     }
     async function serverClock() {   // 서버 시간 (응답 Date 헤더). 실패하면 기기 시간
       try { const r = await withTimeout(fetch(location.href, { method: 'HEAD', cache: 'no-store' }), 4000); const d = r && Date.parse(r.headers.get('Date')); if (d) offset = d - Date.now(); } catch (e) { /* 기기 시간 */ }
     }
     async function boot() {
-      const C = window.claude && typeof window.claude.use === 'function' ? window.claude : null;
+      const C = !GRAD_TRY && window.claude && typeof window.claude.use === 'function' ? window.claude : null;      // 연습 모드는 계정에 쓰지 않음
       let user = null, uid = null;
       if (C) {
         [db, user] = await Promise.all([withTimeout(C.use('db'), 9000), withTimeout(C.use('user'), 9000)]);
@@ -7645,6 +7664,15 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     return {
       get S() { return S; }, get mode() { return mode; }, get ready() { return ready; }, get notice() { return notice; },
       get owner() { return owner; }, get teacher() { return teacher || owner; }, get hasShared() { return !!sharedRef; },
+      gradTry: GRAD_TRY,
+      tryReady() {      // 연습: 지금 펫을 140 XP(졸업 가능) + 코인 200 이상으로
+        if (!GRAD_TRY || !ready) return false;
+        settleIfEnded(); const D = S.dog; if (!D || D.status !== 'home') return false;
+        const t = now(); D.xp = { v: PET_CONFIG.grad.xpMax, seg: t, nx: t + 864e5, at: t, src: 'born', told: 1 };
+        S.coins.balance = Math.max(S.coins.balance || 0, PET_CONFIG.grad.price);
+        commit(); return true;
+      },
+      tryExit(reset) { try { if (reset) localStorage.removeItem(TRY_KEY); else sessionStorage.removeItem('grad-try'); } catch (e) { /* 무시 */ } window.__skipExitSave = true; location.replace(location.pathname + location.search); },
       now, pauses, view, settleIfEnded, judge, later, on(f) { subs.add(f); return () => subs.delete(f); },
       addStudy(game, ms) { studyBuf[game] = (studyBuf[game] || 0) + ms; },
       addUse(ms) { useBuf += ms; },
@@ -10752,9 +10780,56 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       return { html: `<span class="gd-cph" style="${framed(D.breed)}"></span><b>${esc(D.name)} is studying in Seoul!</b><p>Visit the classroom any time, or adopt a new pet.</p><div class="gd-cbtn"><button class="cta gd-new" type="button">Adopt a new pet</button><button class="ghost gd-kor" type="button">${ICON(1)}Visit Korea</button></div>`,
         wire: (c) => { c.querySelector('.gd-new').addEventListener('click', () => { Sound.tap(); Shell.go(Join, { again: true }); }); c.querySelector('.gd-kor').addEventListener('click', () => { Sound.tap(); openKorea(); }); } };
     }
-    return { on: GRAD_ON, xpHTML, btnHTML, wallHTML, wire, paint, place, ticket, fly, gallery, openKorea, Campus, card, get flying() { return !!flying; } };
+    return { on: GRAD_ON, xpHTML, btnHTML, wallHTML, wire, paint, place, ticket, fly, gallery, openKorea, Campus, card, icon: ICON, get flying() { return !!flying; } };
   })();
   window.__grad = Grad;      // 확인용
+
+  /* 190단계: 졸업 연습 (숨김 — 주소 #grad-try 또는 홈 버전 글자 5번 탭). 진짜 펫·코인은 그대로, 연습용 복사본에서만 */
+  const GradTry = (() => {
+    let sheet = null;
+    function close() { if (sheet) { sheet.remove(); sheet = null; } }
+    function open(html, wire) {
+      close(); sheet = document.createElement('div'); sheet.className = 'gy-ov'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
+      sheet.innerHTML = `<div class="gy-card">${Grad.icon(0, 'gy-ic')}${html}</div>`;
+      sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
+      document.body.appendChild(sheet); wire(sheet);
+    }
+    function ask() {      // 일반 모드에서: 연습을 시작할까?
+      if (!GRAD_ON) return;
+      if (Pet.gradTry) { menu(); return; }
+      open(`<h3>Graduation practice</h3><p>Try graduating with a practice copy of your pet. Your real pet and coins will not change.</p>
+        <button type="button" class="cta gy-go">Start practice</button><button type="button" class="gy-no">Cancel</button>`, (c) => {
+        c.querySelector('.gy-go').addEventListener('click', () => { Sound.tap(); try { sessionStorage.setItem('grad-try', '1'); sessionStorage.removeItem('grad-try-intro'); } catch (e) { /* 무시 */ } window.__skipExitSave = false; location.reload(); });
+        c.querySelector('.gy-no').addEventListener('click', () => { Sound.tap(); close(); });
+      });
+    }
+    function menu() {      // 연습 모드에서
+      const D = Pet.S.dog, home = D && D.status === 'home';
+      open(`<h3>Practice mode</h3><p>This is a practice copy. Your real pet and coins do not change.</p>
+        <button type="button" class="cta gy-ready"${home ? '' : ' disabled'}>Ready to graduate</button>
+        ${home ? '<small>140 XP and 200 coins, right now</small>' : '<small>Adopt a pet first.</small>'}
+        <button type="button" class="gy-again">Start over</button><button type="button" class="gy-out">Exit practice</button>`, (c) => {
+        c.querySelector('.gy-ready').addEventListener('click', () => {
+          Sound.tap(); close();
+          if (Pet.tryReady() && typeof Room !== 'undefined' && document.getElementById('app').dataset.screen !== 'room') Shell.go(Room);
+        });
+        c.querySelector('.gy-again').addEventListener('click', () => { Sound.tap(); Pet.tryExit(true); });
+        c.querySelector('.gy-out').addEventListener('click', () => { Sound.tap(); Pet.tryExit(false); });
+      });
+    }
+    function badge() {
+      if (!GRAD_ON || !Pet.gradTry || document.querySelector('.gy-badge')) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gy-badge'; b.innerHTML = `${Grad.icon(0, 'gy-bi')}<span>Practice</span>`;
+      b.setAttribute('aria-label', 'Graduation practice mode: options');
+      b.addEventListener('click', () => { Sound.tap(); menu(); });
+      document.body.appendChild(b);
+      let intro = false; try { intro = sessionStorage.getItem('grad-try-intro') === '1'; sessionStorage.setItem('grad-try-intro', '1'); } catch (e) { /* 무시 */ }
+      if (!intro) Pet.later(() => setTimeout(menu, 600));
+    }
+    if (Pet.gradTry) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', badge); else setTimeout(badge, 0); }
+    return { ask, menu, close };
+  })();
+  window.__gradTry = GradTry;
   /* ═════════ 게임 한 판의 문제 묶음 + 단어별 기록·복습 날짜를 기존 게임에 연결 ═════════ */
   const Study = (() => {
     const C = SRS_CONFIG;
@@ -14082,7 +14157,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.1.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.2.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -14135,7 +14210,11 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         if (key.startsWith('rip:')) { HomeHero.stop(); hero.insertAdjacentHTML('beforeend', `<div class="hp-rip"><img src="img/tomb.webp" alt="" draggable="false"></div>`); return; }      // 31단계: 펫이 떠났으면 무덤 · 61단계: 비석 그림
         HomeHero.mount(hero, key !== '-' ? { breed: key } : null); };
       { let last = '-'; try { last = localStorage.getItem('hero-own') || '-'; } catch (e) { /* 무시 */ } heroMount(last); }      // 저장을 읽는 동안에도 지난번 주인공으로 바로 보여 줌 (빈 화면 없음)
-      wrap.querySelector('.hub-set').addEventListener('click', () => { Sound.unlock(); Sound.tap(); Settings.open(); });      // 설정은 한 화면 (음량·음악)
+      wrap.querySelector('.hub-set').addEventListener('click', () => { Sound.unlock(); Sound.tap(); Settings.open(); });
+      { let n = 0, t0 = 0; wrap.querySelector('.hub-ver').addEventListener('click', () => {      // 190단계: 숨은 졸업 연습 — 버전 글자 5번 탭
+        const t = Date.now(); n = t - t0 < 1500 ? n + 1 : 1; t0 = t;
+        if (n >= 5 && typeof GradTry !== 'undefined') { n = 0; GradTry.ask(); }
+      }); }      // 설정은 한 화면 (음량·음악)
       const sk = wrap.querySelector('.hub-streak');     // 7-Day Streak: 홈 화면 맨 아래에서 바로 보임. 누르면 자세한 화면
       sk.addEventListener('click', () => { Sound.tap(); Shell.go(Progress, {}); });
       const paint = () => {
