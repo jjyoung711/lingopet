@@ -42,7 +42,7 @@
         if (one) { var old = one; one = null; try { old.r.abort(); } catch (e) { /* 무시 */ } }
         var r = new SR(), me = { r: r, err: '', stopReq: false, started: false, done: false };
         one = me;
-        r.lang = o && o.language === 'ja' ? 'ja-JP' : 'ko-KR'; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
+        r.lang = ({ja:'ja-JP', zh:'zh-CN', ko:'ko-KR'})[o && o.language] || 'ko-KR'; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
         var fin = function (reason) { if (me.done) return; me.done = true; if (one === me) one = null; setState('idle', reason); };
         r.onstart = function () { if (one !== me) return; me.started = true; setState('listening'); ok(); };
         r.onspeechstart = function () { if (one === me) emit('speech', { on: true }); };
@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '11.98.0', hidAt = 0;
+  var APPV = '11.99.0', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -256,6 +256,8 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<link rel="stylesheet" href="pinyin/style.css">
+<script defer src="pinyin/course.js"></script>
 <script data-k="tablet_fit">/* 167단계: 태블릿(아이패드·갤럭시탭) — 휴대폰 화면을 그대로 크게: 화면 높이에 맞춰 레이아웃 폭을 정하고 브라우저가 화면에 꽉 차게 확대.
    세로 = 앱이 화면 전체 (폭 460~560) · 가로 = 앱 기둥을 높이에 맞게 키우고 양옆은 부드러운 배경. 휴대폰·컴퓨터는 그대로 */
 (function () {
@@ -2898,6 +2900,9 @@ html.tab-land .app{box-shadow:0 0 0 1px rgba(60,40,20,.05),0 18px 48px -18px rgb
 .jv-km{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
 .jv-km .jv-kj{font-size:.5em;font-weight:700;color:var(--muted);line-height:1.1;margin-top:.08em}
 .jv-w .jv-rd.jv-kj{font-size:clamp(13px,3.8vw,16px);font-weight:700}
+/* 180단계: 일본어 음절 칸 (가나 글꼴) */
+.jv-tiles .be-t{font-family:var(--font-ja,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif);font-weight:800}
+.jv-w .jv-tiles{margin-top:2px}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -7191,7 +7196,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   const cleanName = (s, n) => String(s || '').replace(/[<>&"'`\\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
   const hrs = (ms) => { const h = ms / HR; return h >= 1 ? Math.ceil(h) + 'h' : Math.max(1, Math.ceil(ms / 60000)) + 'm'; };
   const fmtTime = (ms) => { const m = Math.round(ms / 60000); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
-  const GAME_NAMES = { 'ja-listen': 'Japanese · Listen & Choose', 'ja-write': 'Japanese · Write', 'ja-match': 'Japanese · Picture Match', 'ja-say': 'Japanese · Say the Word', conj: 'SNU Korean+ · Conjugation', merge: 'SNU Korean+ · Jamo Game', syllable: 'SNU Korean+ · Picture Game', build: 'SNU Korean+ · Check the Meaning', rain: 'SNU Korean+ · Word Rain', connect: 'SNU Korean+ · Word Connect', beat: 'SNU Korean+ · Say It on the Beat', 'hg-beat': 'Hangul · Say It on the Beat', 'hg-connect': 'Hangul · Word Connect', 'hg-syllable': 'Hangul · Picture Game', match: 'SNU Korean+ · Word Match', swipe: 'SNU Korean+ · Word Swipe', 'hg-swipe': 'Hangul · Learn Words', quest: 'Find my pet',
+  const GAME_NAMES = { 'zh-tones':'Chinese · Four tones', 'zh-vowels':'Chinese · Vowels', 'zh-initials':'Chinese · Initials', 'zh-syllables':'Chinese · Build syllables', 'zh-words':'Chinese · Say two syllables', 'zh-word-listen':'Chinese · Listen & Choose', 'zh-sounds':'Chinese · Learn sounds', 'ja-listen': 'Japanese · Listen & Choose', 'ja-write': 'Japanese · Write', 'ja-match': 'Japanese · Picture Match', 'ja-say': 'Japanese · Say the Word', conj: 'SNU Korean+ · Conjugation', merge: 'SNU Korean+ · Jamo Game', syllable: 'SNU Korean+ · Picture Game', build: 'SNU Korean+ · Check the Meaning', rain: 'SNU Korean+ · Word Rain', connect: 'SNU Korean+ · Word Connect', beat: 'SNU Korean+ · Say It on the Beat', 'hg-beat': 'Hangul · Say It on the Beat', 'hg-connect': 'Hangul · Word Connect', 'hg-syllable': 'Hangul · Picture Game', match: 'SNU Korean+ · Word Match', swipe: 'SNU Korean+ · Word Swipe', 'hg-swipe': 'Hangul · Learn Words', quest: 'Find my pet',
     'hg-letter': 'Hangul · Letter Game', 'hg-word': 'Hangul · Picture Game', 'hg-meaning': 'Hangul · Total Review · Check the Meaning', 'hg-build': 'Hangul · Jamo Game', 'hg-rv-build': 'Hangul · Total Review · Jamo Game', 'hg-syl': 'Hangul · Total Review · Picture Game', 'hg-rain': 'Hangul · Total Review · Word Rain',
     'hg-f6-sort': 'Hangul · Final Consonants · Sort', 'hg-f6-listen': 'Hangul · Final Consonants · Listen', 'hg-f6-read': 'Hangul · Final Consonants · Build & Read',
     'hg-sounds': 'Hangul · Learn Sounds', say: 'SNU Korean+ · Say the Word', 'hg-say': 'Hangul · Say the Word', 'be-say': 'Basic Expressions · Say the Word', 'be-match': 'Basic Expressions · Picture Match', 'hg-cards': 'Hangul · Word Cards', 'hg-write': 'Hangul · Write Letters', 'hg-intro-play': 'Hangul · Introduction', 'hg-finals': 'Hangul · Final Consonants', 'hg-f6-learn': 'Hangul · Final Consonants · Learn' };
@@ -7431,7 +7436,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     if (active) Pet.addUse(1000);                 // 앱 사용 시간 (Statistics 달력): 어느 화면이든, 탭이 보이고 60초 안에 입력이 있을 때
     let g = app.dataset.screen;
     if (g === 'hangul') { const x = app.dataset.hg || ''; if (!HG_STUDY.includes(x)) return; g = 'hg-' + x; }
-    else if (!STUDY_SCREENS.includes(g)) return;
+    else if (g === 'zh-pinyin-listen' || g === 'zh-pinyin-sounds') g = view.dataset.pinyinGame;
+    else if (g !== 'zh-words' && !STUDY_SCREENS.includes(g)) return;
     if (!active) return;
     Pet.addStudy(g, 1000);
   }, 1000);
@@ -10486,7 +10492,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       const replay = () => { SwipeVoice.unlock(); if (i === active && !moving) speak(i); };   // 지금 소리를 끊고 처음부터
       c.querySelector('.sw-play').addEventListener('click', replay);
       if (!w.jv) { const box = c.querySelector('.be-tiles'); SylTiles.wire(box, (ch, k) => { SwipeVoice.unlock(); AudioHub.say({ text: ch, lang: 'ko', key: 'swsyl:' + i + ':' + k + ':' + Date.now(), rec: w.sylRec ? w.sylRec(k) : undefined }); });      // 66단계: 음절 칸을 누르면 그 음절
-        requestAnimationFrame(() => SylTiles.fit(box, w.ko, 64, 30, 420)); } else c.querySelector('.jv-w').addEventListener('click', replay);      // 170단계: 일본어 낱말을 누르면 전체 소리
+        requestAnimationFrame(() => SylTiles.fit(box, w.ko, 64, 30, 420)); } else { const box = c.querySelector('.jv-tiles'); SylTiles.wire(box, (ch, k) => { SwipeVoice.unlock(); AudioHub.say({ text: JV.moraSay(w, k), lang: 'ja', key: 'swsyl:' + i + ':' + k + ':' + Date.now() }); });      // 180단계: 일본어도 음절 칸을 누르면 그 음절 소리
+          requestAnimationFrame(() => JV.fitTiles(box, w)); c.querySelector('.jv-w').addEventListener('click', replay); }      // 170단계: 일본어 낱말을 누르면 전체 소리
       c.querySelector('.sw-tap').addEventListener('click', replay);
       return c;
     }
@@ -11187,7 +11194,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       let ok = false;
       if (it.cheer) { try { ok = await playCheer(it); } catch (e) { ok = false; } return ok; }
       if (it.rec) { try { ok = await playClip(it); } catch (e) { ok = false; } if (ok || it.dead) return ok; }
-      if (it.dead) return false;
+      if (it.dead || it.recordedOnly) return false;
       if (voiceLevel() <= 0) return false;
       try { ok = await playTts(it); } catch (e) { ok = false; }
       return ok;
@@ -11217,7 +11224,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     function say(req) {
       let text = String(req && req.text != null ? req.text : '').trim();
       if (!text || hidden) return Promise.resolve(false);
-      let lang = req.lang === 'en' || req.lang === 'ja' ? req.lang : 'ko', now = performance.now();      // 133단계: 일본어(ja)도
+      let lang = ['en', 'ja', 'zh'].includes(req.lang) ? req.lang : 'ko', now = performance.now();      // 133단계: 일본어(ja)도
       if (lang === 'ko' && typeof JV !== 'undefined' && JV.isJa(text)) { text = JV.tts(text); lang = 'ja'; req = Object.assign({}, req, { rec: null }); }      // 170단계: 한국어 엔진이 일본어 낱말·가나를 읽으라고 하면 일본어 음성 (지금 묶음의 읽기: 十 = じゅう·とお)
       else if (lang === 'ja' && typeof JV !== 'undefined' && JV.cur && JV.cur.has(text)) text = JV.tts(text);
       const key = req.key != null ? 'k:' + req.key : null, soft = 't:' + lang + ':' + text;
@@ -11226,7 +11233,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (key) { const w = q.find((x) => x.k === key); if (w) { log('merge', { text, lang, key: req.key }); return w.p; } }           // 같은 요청이 아직 차례를 기다리는 중 → 쌓지 않음
       yieldCheer();                                                 // 학습 발음이 먼저: 나고 있던 응원 소리는 비켜 줌
       let done; const p = new Promise((r) => { done = r; });
-      const it = { text, lang, rec: req.rec || (req.noRec ? null : recOf(text, lang)),      /* noRec: 녹음 대신 기기 음성 (비교 음성을 같은 목소리로) */
+      const it = { text, lang, recordedOnly: !!req.recordedOnly, rec: req.rec || (req.noRec ? null : recOf(text, lang)),      /* noRec: 녹음 대신 기기 음성 (비교 음성을 같은 목소리로) */
          key: req.key, k: key, onstart: req.onstart, at: now, epoch, done, p, dead: false, cancel: null };
       recent.set(key || soft, { at: now, epoch, p });
       if (recent.size > 60) { for (const [k, v] of recent) { if (now - v.at > 2000) recent.delete(k); } }
@@ -12255,8 +12262,9 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const last = kv.get('lang') || 'ko';
         const wrap = h('section', 'ja-lang', `<h2 class="h-title">What do you want to study?</h2>
           <button class="tile-card ja-lc ko${last === 'ko' ? ' last' : ''}" type="button" data-l="ko"><span class="ja-flag" lang="ko">한</span><span class="tx"><b>Korean</b><span lang="ko">한국어</span></span><span class="go">${ICON.go}</span></button>
-          <button class="tile-card ja-lc ja${last === 'ja' ? ' last' : ''}" type="button" data-l="ja"><span class="ja-flag" lang="ja">あ</span><span class="tx"><b>Japanese</b><span lang="ja">日本語</span></span><span class="go">${ICON.go}</span></button>`);
-        wrap.querySelectorAll('.ja-lc').forEach((b) => b.addEventListener('click', () => { Sound.tap(); kv.set('lang', b.dataset.l); Shell.go(b.dataset.l === 'ja' ? JaHub : Hub); }));
+          <button class="tile-card ja-lc ja${last === 'ja' ? ' last' : ''}" type="button" data-l="ja"><span class="ja-flag" lang="ja">あ</span><span class="tx"><b>Japanese</b><span lang="ja">日本語</span></span><span class="go">${ICON.go}</span></button>
+          <button class="tile-card ja-lc zh${last === 'zh' ? ' last' : ''}" type="button" data-l="zh"><span class="ja-flag" lang="zh-CN">中</span><span class="tx"><b>Chinese</b><span lang="zh-CN">中文</span></span><span class="go">${ICON.go}</span></button>`);
+        wrap.querySelectorAll('.ja-lc').forEach((b) => b.addEventListener('click', () => { Sound.tap(); kv.set('lang', b.dataset.l); Shell.go(b.dataset.l === 'zh' ? pinyinCourse().hub : b.dataset.l === 'ja' ? JaHub : Hub); }));
         v.appendChild(wrap);
       },
     };
@@ -12380,53 +12388,83 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       return screen;
     })();
     /* ── 듣고 고르기 (10문제 · 보기 4개) ── */
-    const JaListen = (() => {
-      let L, G;
-      function mount(v, sc) {
-        L = Life(); const all = jaKana(sc), qs = shuffle(all.slice()).slice(0, 10);
-        G = { i: 0, ok: 0, A: null, sc };
-        Shell.title('Listen & Choose'); Shell.back(() => Shell.go(JaLetters)); Sound.song('calm');
-        v.classList.add('scroll');
-        v.innerHTML = `<section class="ja-ls"><div class="ip-top"><span class="ip-ch" lang="ja">${sc.jp}</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div>
-          <button class="ja-play" type="button" aria-label="Listen again">${SPK}<span>Listen</span></button><div class="ja-opts"></div><p class="ja-msg" aria-live="polite"></p><div class="ja-done" hidden></div></section>`;
-        const root = v.firstElementChild, opts = root.querySelector('.ja-opts'), msg = root.querySelector('.ja-msg');
-        const q = () => qs[G.i];
-        const ask = () => {
-          if (G.A) G.A.close();
-          const x = q(); G.A = Attempt.make({ app: 'ja', game: 'ja-listen', cid: 'ja-listen:' + sc.id + ':' + x.k, timer: false, kind: 'choice', why: 'Japanese · ' + sc.name + ' Listen & Choose' });
-          const near = all.filter((y) => y.k !== x.k && (y.row === x.row || y.ro.slice(-1) === x.ro.slice(-1)));
-          const pool = shuffle(near.slice()).slice(0, 3); while (pool.length < 3) { const y = all[Math.floor(Math.random() * all.length)]; if (y.k !== x.k && !pool.includes(y)) pool.push(y); }
-          const ch = shuffle([x, ...pool]);
-          opts.innerHTML = ch.map((y) => `<button class="ja-o" type="button" lang="ja" data-k="${y.k}">${y.k}</button>`).join('');
-          msg.textContent = ''; msg.className = 'ja-msg';
-          root.querySelector('.ip-bar i').style.width = (G.i / qs.length * 100) + '%'; root.querySelector('.ip-n').textContent = `${G.i + 1}/${qs.length}`;
-          let tried = false;
-          opts.querySelectorAll('.ja-o').forEach((b) => b.addEventListener('click', () => {
-            if (b.disabled) return;
-            const ok = b.dataset.k === x.k;
-            if (ok) {
-              b.classList.add('right'); opts.querySelectorAll('.ja-o').forEach((o) => { o.disabled = true; });
-              if (!tried) G.ok++; try { G.A.right(); } catch (e) { /* 무시 */ }
-              Sound.success(); msg.textContent = `${x.k} = ${x.ro}`; msg.className = 'ja-msg ok';
-              L.later(() => { G.i++; if (G.i >= qs.length) end(); else { ask(); L.later(() => say(q().k, 'jl:' + G.i), 250); } }, 1100);
-            } else { tried = true; b.classList.add('wrong'); b.disabled = true; Sound.pop ? Sound.pop() : Sound.tap(); try { G.A.wrong(); } catch (e) { /* 무시 */ } msg.textContent = `That is ${b.dataset.k} (${all.find((y) => y.k === b.dataset.k).ro}). Listen again!`; msg.className = 'ja-msg no'; say(x.k, 'jl:' + G.i + ':r'); }
-          }));
+    const JaListen = (function sharedListening() {
+      let life, attempt, activity;
+      function kanaRound(sc) {
+        const all = jaKana(sc);
+        return {
+          game:'ja-listen', title:'Listen & Choose', label:sc.jp,
+          questions:() => shuffle(all.slice()).slice(0,10).map(x => {
+            const near = all.filter(y => y.k !== x.k && (y.row === x.row || y.ro.slice(-1) === x.ro.slice(-1)));
+            const pool = shuffle(near.slice()).slice(0,3);
+            pool.push(...shuffle(all.filter(y=>y.k !== x.k && !pool.includes(y))).slice(0,3-pool.length));
+            return {key:x.k, answer:x.k, options:shuffle([x,...pool]).map(y=>y.k), detail:x.k+' = '+x.ro};
+          }),
+          why:'Japanese · '+sc.name+' Listen & Choose', play:(key,id)=>say(key,id), stop:()=>AudioHub.voiceReset(),
+          wrong:b=>`That is ${b} (${all.find(y=>y.k===b).ro}). Listen again!`,
+          finish:()=>{ kv.set('c:'+sc.id+':listen','1'); Pet.gameDone('ja-done:listen:'+Date.now().toString(36),'ja-listen'); },
+          back:()=>Shell.go(JaLetters), toMenu:()=>Shell.go(JaLetters)
         };
-        const end = () => {
-          if (G.A) G.A.close();
-          opts.innerHTML = ''; msg.textContent = ''; root.querySelector('.ja-play').hidden = true;
-          const d = root.querySelector('.ja-done'); d.hidden = false;
-          d.innerHTML = `<h2>Done!</h2><p class="fin-sum">${G.ok} of ${qs.length} right on the first try</p><div class="btns"><button class="cta" type="button" data-a="a">Play Again</button><button class="ghost" type="button" data-a="b">Back</button></div>`;
-          d.querySelector('[data-a="a"]').addEventListener('click', () => Shell.go(screen, sc)); d.querySelector('[data-a="b"]').addEventListener('click', () => Shell.go(JaLetters));
-          kv.set('c:' + sc.id + ':listen', '1');
-          CoinFx.attach(d, d.querySelector('.btns'), G); CoinFx.fanfare(); try { Pet.gameDone('ja-done:listen:' + Date.now().toString(36), 'ja-listen'); } catch (e) { /* 무시 */ }
-        };
-        root.querySelector('.ja-play').addEventListener('click', () => { AudioHub.voiceReset(); say(q().k, 'jl:' + G.i + ':p'); });
-        ask(); L.later(() => say(q().k, 'jl:0'), 400);
       }
-      const screen = { id: 'ja-listen', mount, unmount() { if (L) L.end(); if (G && G.A) G.A.close(); AudioHub.voiceReset(); } };
+      function mount(view, sc) {
+        const zh = !!sc.practice, a = activity = sc.practice || kanaRound(sc), qs = a.questions(), L = life = Life();
+        const result = {ok:0}; let index = 0, serial = 0;
+        if (zh) view.dataset.pinyinGame = a.game;
+        Shell.title(a.title); Shell.back(a.back); Sound.song('calm'); view.classList.add('scroll');
+        view.innerHTML = `<section class="ja-ls${zh ? ' py-quiz' : ''}"><div class="ip-top"><span class="ip-ch"${zh ? '' : ' lang="ja"'}>${a.label}</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div>
+          <button class="ja-play" type="button" aria-label="Listen again">${SPK}<span>Listen</span></button><p class="py-prompt" hidden></p><div class="ja-opts"></div><p class="ja-msg" aria-live="polite"></p><div class="ja-done" hidden></div></section>`;
+        const root = view.firstElementChild, options = root.querySelector('.ja-opts'), msg = root.querySelector('.ja-msg'), prompt = root.querySelector('.py-prompt'), speaker = root.querySelector('.ja-play');
+        const bar = root.querySelector('.ip-bar i'), progress = root.querySelector('.ip-n');
+        function ask() {
+          if (attempt) attempt.close();
+          const question = qs[index]; let tried = false, answered = false, heard = !zh;
+          const number = index;
+          attempt = Attempt.make({app:zh?'zh':'ja', game:a.game, cid:a.game+':'+(sc.id||'pinyin')+':'+question.key, timer:false, kind:'choice', why:a.why||'Chinese · '+a.title});
+          prompt.textContent = question.prompt || ''; prompt.hidden = !question.prompt;
+          options.innerHTML = question.options.map(t=>`<button class="ja-o${a.renderOption?' py-word-option':''}" type="button" lang="${zh?'zh-Latn':'ja'}" data-k="${t}"${zh?' disabled':''}>${a.renderOption?a.renderOption(t):t}</button>`).join('');
+          msg.textContent = ''; msg.className = 'ja-msg';
+          bar.style.width = index/qs.length*100+'%'; progress.textContent = (index+1)+'/'+qs.length;
+          async function listen() {
+            if (answered) return;
+            const seq = ++serial;
+            a.stop();
+            const ok = await a.play(question.key,(zh?'py':'jl')+':'+index+':'+seq);
+            if (!L.alive || answered || index!==number || seq!==serial || !zh || ok==='cut') return;
+            if (ok===true && !heard) { heard=true; options.querySelectorAll('button').forEach(b=>b.disabled=false); msg.textContent=''; }
+            if (ok===false && !heard) msg.textContent='Audio unavailable. Tap Listen to retry.';
+          }
+          speaker.onclick = listen;
+          options.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+            if (b.disabled || answered || !heard) return;
+            if (b.dataset.k === question.answer) {
+              answered = true; b.classList.add('right');
+              options.querySelectorAll('button').forEach(other=>other.disabled=true);
+              if (!tried) result.ok++;
+              attempt.right(); Sound.success(); msg.textContent=question.detail; msg.className='ja-msg ok';
+              L.later(()=>{ index++; if (index===qs.length) end(); else ask(); },1100);
+            } else {
+              tried=true; b.classList.add('wrong'); b.disabled=true; attempt.wrong();
+              Sound.pop ? Sound.pop() : Sound.tap();
+              msg.textContent = a.wrong ? a.wrong(b.dataset.k) : 'Try again'; msg.className='ja-msg no'; listen();
+            }
+          });
+          const cue=serial; L.later(()=>{ if (cue===serial) listen(); },index===0?300:250);
+        }
+        function end() {
+          if (attempt) attempt.close();
+          options.innerHTML=''; msg.textContent=''; speaker.hidden=true; prompt.hidden=true; bar.style.width='100%';
+          const d=root.querySelector('.ja-done'); d.hidden=false;
+          d.innerHTML=`<h2>Done!</h2><p class="fin-sum">${result.ok} of ${qs.length} right on the first try</p><div class="btns"><button class="cta" type="button" data-a="a">Play Again</button><button class="ghost" type="button" data-a="b">Back</button></div>`;
+          d.querySelector('[data-a="a"]').onclick=()=>Shell.go(zh ? zhListening : screen,sc);
+          d.querySelector('[data-a="b"]').onclick=a.toMenu;
+          a.finish(); CoinFx.attach(d,d.querySelector('.btns'),result); CoinFx.fanfare();
+        }
+        ask();
+      }
+      function unmount() { if (life) life.end(); if (attempt) attempt.close(); attempt=null; if (activity) activity.stop(); }
+      const screen={id:'ja-listen',mount,unmount};
       return screen;
-    })();
+})();
     /* ── 쓰기: 획순 보여 주기 → 한 획씩 따라 쓰기 (시작점 · 끝점 · 길을 따라갔는지) ── */
     const JaWrite = (() => {
       let L, G;
@@ -12659,8 +12697,24 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       return screen;
     }
     const JaBELearn = beLearn(JA_C), JaMatch = beMatch(JA_C), KoBELearn = beLearn(KO_C), KoMatch = beMatch(KO_C);
-    return { LangPick, JaHub, JaLetters, JaCards, JaListen, JaWrite, JaBEMenu, JaBELearn, JaMatch, KoBELearn, KoMatch };
+    return { LangPick, JaHub, JaLetters, JaCards, JaListen, speakIcon:SPK, JaWrite, JaBEMenu, JaBELearn, JaMatch, KoBELearn, KoMatch };
   })();
+  function paySoundTap(language, scope, key, why) {
+    const prefix = language === 'hangul' ? 'hg' : 'zh';
+    const d0 = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()), day = d0.getFullYear() + '-' + (d0.getMonth() + 1) + '-' + d0.getDate();
+    let o; try { o = JSON.parse(Pet.kv.get(prefix + ':tap') || '{}') || {}; } catch (e) { o = {}; }
+    if (o.d !== day) o = { d: day, c: {}, r: 0 };
+    const k = scope + '|' + key, n = o.c[k] || 0;
+    if (n >= 3) return 'cap';
+    o.c[k] = n + 1; o.r = (o.r || 0) + 1; let paid = false;
+    if (o.r >= 3) { o.r -= 3; paid = true; }
+    try { Pet.kv.set(prefix + ':tap', JSON.stringify(o)); } catch (e) { /* 무시 */ }
+    if (!paid) return 'count';
+    try { const A = Attempt.make({ app: language, game: prefix + '-sounds', cid: prefix + 't:' + scope + ':' + Date.now().toString(36), timer: false, why }); A.right(); A.close(); } catch (e) { /* 무시 */ }
+    try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
+    if (language === 'hangul') window.__hgTapPaid = (window.__hgTapPaid || 0) + 1;
+    return 'paid';
+  }
   const LangPick = Ja.LangPick;
   /* make_ja_vocab.py: 일본어 Vocabulary 자료 (7 주제 · 9 묶음 · 127 낱말 · 그림 135장) */
   const JA_VOCAB = {"cats": [{"id": "countries", "en": "Countries", "ko": "나라", "ja": "国", "decks": ["countries"]}, {"id": "jobs", "en": "Jobs", "ko": "직업", "ja": "職業", "decks": ["jobs"]}, {"id": "objects", "en": "Everyday Objects", "ko": "물건", "ja": "身の回りの物", "decks": ["objects"]}, {"id": "places", "en": "Places", "ko": "장소", "ja": "場所", "decks": ["places"]}, {"id": "numbers", "en": "Numbers", "ko": "숫자", "ja": "数字", "decks": ["numbers-sino", "numbers-native"]}, {"id": "weekdays", "en": "Days of the Week", "ko": "요일", "ja": "曜日", "decks": ["weekdays"]}, {"id": "counters", "en": "Numbers with Counters", "ko": "단위명사와 합친 숫자", "ja": "助数詞", "decks": ["counter-ko", "counter-nin"]}], "decks": [{"id": "countries", "cat": "countries", "en": "Countries", "ko": "나라", "ja": "国", "n": 15}, {"id": "jobs", "cat": "jobs", "en": "Jobs", "ko": "직업", "ja": "職業", "n": 15}, {"id": "objects", "cat": "objects", "en": "Everyday Objects", "ko": "물건", "ja": "身の回りの物", "n": 15}, {"id": "places", "cat": "places", "en": "Places", "ko": "장소", "ja": "場所", "n": 15}, {"id": "numbers-sino", "cat": "numbers", "en": "Sino-Japanese Numbers", "ko": "한자계 숫자", "ja": "漢語系の数え方", "n": 15}, {"id": "numbers-native", "cat": "numbers", "en": "Native Japanese Numbers", "ko": "고유어 숫자", "ja": "和語の数え方", "n": 15}, {"id": "weekdays", "cat": "weekdays", "en": "Days of the Week", "ko": "요일", "ja": "曜日", "n": 7}, {"id": "counter-ko", "cat": "counters", "en": "Objects (個)", "ko": "개", "ja": "物の数（個）", "n": 15}, {"id": "counter-nin", "cat": "counters", "en": "People (人)", "ko": "명", "ja": "人の数（人）", "n": 15}], "words": [{"id": "ja.countries.jp", "deck": "countries", "order": 1, "kind": "word", "written": "日本", "reading": "にほん", "kana": "にほん", "mora": ["に", "ほ", "ん"], "en": "Japan", "ko": "일본", "romaji": "Nihon", "tts": "にほん", "readings": ["にほん", "にっぽん"], "forms": ["日本", "にほん", "にっぽん"], "img": [["jv/countries.webp", 0, 0]]}, {"id": "ja.countries.kr", "deck": "countries", "order": 2, "kind": "word", "written": "韓国", "reading": "かんこく", "kana": "かんこく", "mora": ["か", "ん", "こ", "く"], "en": "South Korea", "ko": "한국", "romaji": "Kankoku", "tts": "かんこく", "readings": ["かんこく"], "forms": ["韓国", "かんこく"], "img": [["jv/countries.webp", 384, 0]]}, {"id": "ja.countries.cn", "deck": "countries", "order": 3, "kind": "word", "written": "中国", "reading": "ちゅうごく", "kana": "ちゅうごく", "mora": ["ちゅ", "う", "ご", "く"], "en": "China", "ko": "중국", "romaji": "Chūgoku", "tts": "ちゅうごく", "readings": ["ちゅうごく"], "forms": ["中国", "ちゅうごく"], "img": [["jv/countries.webp", 768, 0]]}, {"id": "ja.countries.us", "deck": "countries", "order": 4, "kind": "word", "written": "アメリカ", "reading": "あめりか", "kana": "アメリカ", "mora": ["ア", "メ", "リ", "カ"], "en": "United States", "ko": "미국", "romaji": "Amerika", "tts": "アメリカ", "readings": ["あめりか"], "forms": ["アメリカ", "あめりか"], "img": [["jv/countries.webp", 1152, 0]]}, {"id": "ja.countries.ca", "deck": "countries", "order": 5, "kind": "word", "written": "カナダ", "reading": "かなだ", "kana": "カナダ", "mora": ["カ", "ナ", "ダ"], "en": "Canada", "ko": "캐나다", "romaji": "Kanada", "tts": "カナダ", "readings": ["かなだ"], "forms": ["カナダ", "かなだ"], "img": [["jv/countries.webp", 1536, 0]]}, {"id": "ja.countries.gb", "deck": "countries", "order": 6, "kind": "word", "written": "イギリス", "reading": "いぎりす", "kana": "イギリス", "mora": ["イ", "ギ", "リ", "ス"], "en": "United Kingdom", "ko": "영국", "romaji": "Igirisu", "tts": "イギリス", "readings": ["いぎりす"], "forms": ["イギリス", "いぎりす"], "img": [["jv/countries.webp", 0, 384]]}, {"id": "ja.countries.fr", "deck": "countries", "order": 7, "kind": "word", "written": "フランス", "reading": "ふらんす", "kana": "フランス", "mora": ["フ", "ラ", "ン", "ス"], "en": "France", "ko": "프랑스", "romaji": "Furansu", "tts": "フランス", "readings": ["ふらんす"], "forms": ["フランス", "ふらんす"], "img": [["jv/countries.webp", 384, 384]]}, {"id": "ja.countries.de", "deck": "countries", "order": 8, "kind": "word", "written": "ドイツ", "reading": "どいつ", "kana": "ドイツ", "mora": ["ド", "イ", "ツ"], "en": "Germany", "ko": "독일", "romaji": "Doitsu", "tts": "ドイツ", "readings": ["どいつ"], "forms": ["ドイツ", "どいつ"], "img": [["jv/countries.webp", 768, 384]]}, {"id": "ja.countries.it", "deck": "countries", "order": 9, "kind": "word", "written": "イタリア", "reading": "いたりあ", "kana": "イタリア", "mora": ["イ", "タ", "リ", "ア"], "en": "Italy", "ko": "이탈리아", "romaji": "Itaria", "tts": "イタリア", "readings": ["いたりあ"], "forms": ["イタリア", "いたりあ"], "img": [["jv/countries.webp", 1152, 384]]}, {"id": "ja.countries.es", "deck": "countries", "order": 10, "kind": "word", "written": "スペイン", "reading": "すぺいん", "kana": "スペイン", "mora": ["ス", "ペ", "イ", "ン"], "en": "Spain", "ko": "스페인", "romaji": "Supein", "tts": "スペイン", "readings": ["すぺいん"], "forms": ["スペイン", "すぺいん"], "img": [["jv/countries.webp", 1536, 384]]}, {"id": "ja.countries.mx", "deck": "countries", "order": 11, "kind": "word", "written": "メキシコ", "reading": "めきしこ", "kana": "メキシコ", "mora": ["メ", "キ", "シ", "コ"], "en": "Mexico", "ko": "멕시코", "romaji": "Mekishiko", "tts": "メキシコ", "readings": ["めきしこ"], "forms": ["メキシコ", "めきしこ"], "img": [["jv/countries.webp", 0, 768]]}, {"id": "ja.countries.au", "deck": "countries", "order": 12, "kind": "word", "written": "オーストラリア", "reading": "おーすとらりあ", "kana": "オーストラリア", "mora": ["オ", "ー", "ス", "ト", "ラ", "リ", "ア"], "en": "Australia", "ko": "호주", "romaji": "Ōsutoraria", "tts": "オーストラリア", "readings": ["おーすとらりあ"], "forms": ["オーストラリア", "おーすとらりあ"], "img": [["jv/countries.webp", 384, 768]]}, {"id": "ja.countries.in", "deck": "countries", "order": 13, "kind": "word", "written": "インド", "reading": "いんど", "kana": "インド", "mora": ["イ", "ン", "ド"], "en": "India", "ko": "인도", "romaji": "Indo", "tts": "インド", "readings": ["いんど"], "forms": ["インド", "いんど"], "img": [["jv/countries.webp", 768, 768]]}, {"id": "ja.countries.vn", "deck": "countries", "order": 14, "kind": "word", "written": "ベトナム", "reading": "べとなむ", "kana": "ベトナム", "mora": ["ベ", "ト", "ナ", "ム"], "en": "Vietnam", "ko": "베트남", "romaji": "Betonamu", "tts": "ベトナム", "readings": ["べとなむ"], "forms": ["ベトナム", "べとなむ"], "img": [["jv/countries.webp", 1152, 768]]}, {"id": "ja.countries.th", "deck": "countries", "order": 15, "kind": "word", "written": "タイ", "reading": "たい", "kana": "タイ", "mora": ["タ", "イ"], "en": "Thailand", "ko": "태국", "romaji": "Tai", "tts": "タイ", "readings": ["たい"], "forms": ["タイ", "たい"], "img": [["jv/countries.webp", 1536, 768]]}, {"id": "ja.jobs.teacher", "deck": "jobs", "order": 1, "kind": "word", "written": "教師", "reading": "きょうし", "kana": "きょうし", "mora": ["きょ", "う", "し"], "en": "teacher", "ko": "교사", "romaji": "kyōshi", "tts": "きょうし", "readings": ["きょうし"], "forms": ["教師", "きょうし"], "img": [["jv/jobs.webp", 0, 0]]}, {"id": "ja.jobs.doctor", "deck": "jobs", "order": 2, "kind": "word", "written": "医者", "reading": "いしゃ", "kana": "いしゃ", "mora": ["い", "しゃ"], "en": "doctor", "ko": "의사", "romaji": "isha", "tts": "いしゃ", "readings": ["いしゃ"], "forms": ["医者", "いしゃ"], "img": [["jv/jobs.webp", 384, 0]]}, {"id": "ja.jobs.nurse", "deck": "jobs", "order": 3, "kind": "word", "written": "看護師", "reading": "かんごし", "kana": "かんごし", "mora": ["か", "ん", "ご", "し"], "en": "nurse", "ko": "간호사", "romaji": "kangoshi", "tts": "かんごし", "readings": ["かんごし"], "forms": ["看護師", "かんごし"], "img": [["jv/jobs.webp", 768, 0]]}, {"id": "ja.jobs.office-worker", "deck": "jobs", "order": 4, "kind": "word", "written": "会社員", "reading": "かいしゃいん", "kana": "かいしゃいん", "mora": ["か", "い", "しゃ", "い", "ん"], "en": "company employee", "ko": "회사원", "romaji": "kaishain", "tts": "かいしゃいん", "readings": ["かいしゃいん"], "forms": ["会社員", "かいしゃいん"], "img": [["jv/jobs.webp", 1152, 0]]}, {"id": "ja.jobs.shop-assistant", "deck": "jobs", "order": 5, "kind": "word", "written": "店員", "reading": "てんいん", "kana": "てんいん", "mora": ["て", "ん", "い", "ん"], "en": "shop assistant", "ko": "점원", "romaji": "ten’in", "tts": "てんいん", "readings": ["てんいん"], "forms": ["店員", "てんいん"], "img": [["jv/jobs.webp", 1536, 0]]}, {"id": "ja.jobs.cook", "deck": "jobs", "order": 6, "kind": "word", "written": "料理人", "reading": "りょうりにん", "kana": "りょうりにん", "mora": ["りょ", "う", "り", "に", "ん"], "en": "cook", "ko": "요리사", "romaji": "ryōrinin", "tts": "りょうりにん", "readings": ["りょうりにん"], "forms": ["料理人", "りょうりにん"], "img": [["jv/jobs.webp", 0, 384]]}, {"id": "ja.jobs.police-officer", "deck": "jobs", "order": 7, "kind": "word", "written": "警察官", "reading": "けいさつかん", "kana": "けいさつかん", "mora": ["け", "い", "さ", "つ", "か", "ん"], "en": "police officer", "ko": "경찰관", "romaji": "keisatsukan", "tts": "けいさつかん", "readings": ["けいさつかん"], "forms": ["警察官", "けいさつかん"], "img": [["jv/jobs.webp", 384, 384]]}, {"id": "ja.jobs.firefighter", "deck": "jobs", "order": 8, "kind": "word", "written": "消防士", "reading": "しょうぼうし", "kana": "しょうぼうし", "mora": ["しょ", "う", "ぼ", "う", "し"], "en": "firefighter", "ko": "소방관", "romaji": "shōbōshi", "tts": "しょうぼうし", "readings": ["しょうぼうし"], "forms": ["消防士", "しょうぼうし"], "img": [["jv/jobs.webp", 768, 384]]}, {"id": "ja.jobs.taxi-driver", "deck": "jobs", "order": 9, "kind": "word", "written": "タクシー運転手", "reading": "たくしーうんてんしゅ", "kana": "タクシーうんてんしゅ", "mora": ["タ", "ク", "シ", "ー", "う", "ん", "て", "ん", "しゅ"], "en": "taxi driver", "ko": "택시 기사", "romaji": "takushī untenshu", "tts": "タクシーうんてんしゅ", "readings": ["たくしーうんてんしゅ"], "forms": ["タクシー運転手", "タクシーうんてんしゅ", "たくしーうんてんしゅ"], "img": [["jv/jobs.webp", 1152, 384]]}, {"id": "ja.jobs.pharmacist", "deck": "jobs", "order": 10, "kind": "word", "written": "薬剤師", "reading": "やくざいし", "kana": "やくざいし", "mora": ["や", "く", "ざ", "い", "し"], "en": "pharmacist", "ko": "약사", "romaji": "yakuzaishi", "tts": "やくざいし", "readings": ["やくざいし"], "forms": ["薬剤師", "やくざいし"], "img": [["jv/jobs.webp", 1536, 384]]}, {"id": "ja.jobs.dentist", "deck": "jobs", "order": 11, "kind": "word", "written": "歯医者", "reading": "はいしゃ", "kana": "はいしゃ", "mora": ["は", "い", "しゃ"], "en": "dentist", "ko": "치과 의사", "romaji": "haisha", "tts": "はいしゃ", "readings": ["はいしゃ"], "forms": ["歯医者", "はいしゃ"], "img": [["jv/jobs.webp", 0, 768]]}, {"id": "ja.jobs.hairdresser", "deck": "jobs", "order": 12, "kind": "word", "written": "美容師", "reading": "びようし", "kana": "びようし", "mora": ["び", "よ", "う", "し"], "en": "hairdresser", "ko": "미용사", "romaji": "biyōshi", "tts": "びようし", "readings": ["びようし"], "forms": ["美容師", "びようし"], "img": [["jv/jobs.webp", 384, 768]]}, {"id": "ja.jobs.postal-carrier", "deck": "jobs", "order": 13, "kind": "word", "written": "郵便配達員", "reading": "ゆうびんはいたついん", "kana": "ゆうびんはいたついん", "mora": ["ゆ", "う", "び", "ん", "は", "い", "た", "つ", "い", "ん"], "en": "mail carrier", "ko": "우편 집배원", "romaji": "yūbin haitatsuin", "tts": "ゆうびんはいたついん", "readings": ["ゆうびんはいたついん"], "forms": ["郵便配達員", "ゆうびんはいたついん"], "img": [["jv/jobs.webp", 768, 768]]}, {"id": "ja.jobs.programmer", "deck": "jobs", "order": 14, "kind": "word", "written": "プログラマー", "reading": "ぷろぐらまー", "kana": "プログラマー", "mora": ["プ", "ロ", "グ", "ラ", "マ", "ー"], "en": "programmer", "ko": "프로그래머", "romaji": "puroguramā", "tts": "プログラマー", "readings": ["ぷろぐらまー"], "forms": ["プログラマー", "ぷろぐらまー"], "img": [["jv/jobs.webp", 1152, 768]]}, {"id": "ja.jobs.baker", "deck": "jobs", "order": 15, "kind": "word", "written": "パン職人", "reading": "ぱんしょくにん", "kana": "パンしょくにん", "mora": ["パ", "ン", "しょ", "く", "に", "ん"], "en": "baker", "ko": "제빵사", "romaji": "pan shokunin", "tts": "パンしょくにん", "readings": ["ぱんしょくにん"], "forms": ["パン職人", "パンしょくにん", "ぱんしょくにん"], "img": [["jv/jobs.webp", 1536, 768]]}, {"id": "ja.objects.phone", "deck": "objects", "order": 1, "kind": "word", "written": "スマホ", "reading": "すまほ", "kana": "スマホ", "mora": ["ス", "マ", "ホ"], "en": "smartphone", "ko": "스마트폰", "romaji": "sumaho", "tts": "スマホ", "readings": ["すまほ"], "forms": ["スマホ", "すまほ"], "img": [["jv/objects.webp", 0, 0]]}, {"id": "ja.objects.key", "deck": "objects", "order": 2, "kind": "word", "written": "鍵", "reading": "かぎ", "kana": "かぎ", "mora": ["か", "ぎ"], "en": "key", "ko": "열쇠", "romaji": "kagi", "tts": "かぎ", "readings": ["かぎ"], "forms": ["鍵", "かぎ"], "img": [["jv/objects.webp", 384, 0]]}, {"id": "ja.objects.wallet", "deck": "objects", "order": 3, "kind": "word", "written": "財布", "reading": "さいふ", "kana": "さいふ", "mora": ["さ", "い", "ふ"], "en": "wallet", "ko": "지갑", "romaji": "saifu", "tts": "さいふ", "readings": ["さいふ"], "forms": ["財布", "さいふ"], "img": [["jv/objects.webp", 768, 0]]}, {"id": "ja.objects.bag", "deck": "objects", "order": 4, "kind": "word", "written": "かばん", "reading": "かばん", "kana": "かばん", "mora": ["か", "ば", "ん"], "en": "bag", "ko": "가방", "romaji": "kaban", "tts": "かばん", "readings": ["かばん"], "forms": ["かばん", "鞄", "カバン"], "img": [["jv/objects.webp", 1152, 0]]}, {"id": "ja.objects.umbrella", "deck": "objects", "order": 5, "kind": "word", "written": "傘", "reading": "かさ", "kana": "かさ", "mora": ["か", "さ"], "en": "umbrella", "ko": "우산", "romaji": "kasa", "tts": "かさ", "readings": ["かさ"], "forms": ["傘", "かさ"], "img": [["jv/objects.webp", 1536, 0]]}, {"id": "ja.objects.glasses", "deck": "objects", "order": 6, "kind": "word", "written": "眼鏡", "reading": "めがね", "kana": "めがね", "mora": ["め", "が", "ね"], "en": "glasses", "ko": "안경", "romaji": "megane", "tts": "めがね", "readings": ["めがね"], "forms": ["眼鏡", "めがね", "メガネ"], "img": [["jv/objects.webp", 0, 384]]}, {"id": "ja.objects.book", "deck": "objects", "order": 7, "kind": "word", "written": "本", "reading": "ほん", "kana": "ほん", "mora": ["ほ", "ん"], "en": "book", "ko": "책", "romaji": "hon", "tts": "ほん", "readings": ["ほん"], "forms": ["本", "ほん"], "img": [["jv/objects.webp", 384, 384]]}, {"id": "ja.objects.notebook", "deck": "objects", "order": 8, "kind": "word", "written": "ノート", "reading": "のーと", "kana": "ノート", "mora": ["ノ", "ー", "ト"], "en": "notebook", "ko": "공책", "romaji": "nōto", "tts": "ノート", "readings": ["のーと"], "forms": ["ノート", "のーと"], "img": [["jv/objects.webp", 768, 384]]}, {"id": "ja.objects.pencil", "deck": "objects", "order": 9, "kind": "word", "written": "鉛筆", "reading": "えんぴつ", "kana": "えんぴつ", "mora": ["え", "ん", "ぴ", "つ"], "en": "pencil", "ko": "연필", "romaji": "enpitsu", "tts": "えんぴつ", "readings": ["えんぴつ"], "forms": ["鉛筆", "えんぴつ"], "img": [["jv/objects.webp", 1152, 384]]}, {"id": "ja.objects.pen", "deck": "objects", "order": 10, "kind": "word", "written": "ボールペン", "reading": "ぼーるぺん", "kana": "ボールペン", "mora": ["ボ", "ー", "ル", "ペ", "ン"], "en": "ballpoint pen", "ko": "볼펜", "romaji": "bōrupen", "tts": "ボールペン", "readings": ["ぼーるぺん"], "forms": ["ボールペン", "ぼーるぺん"], "img": [["jv/objects.webp", 1536, 384]]}, {"id": "ja.objects.eraser", "deck": "objects", "order": 11, "kind": "word", "written": "消しゴム", "reading": "けしごむ", "kana": "けしゴム", "mora": ["け", "し", "ゴ", "ム"], "en": "eraser", "ko": "지우개", "romaji": "keshigomu", "tts": "けしゴム", "readings": ["けしごむ"], "forms": ["消しゴム", "けしゴム", "けしごむ"], "img": [["jv/objects.webp", 0, 768]]}, {"id": "ja.objects.scissors", "deck": "objects", "order": 12, "kind": "word", "written": "はさみ", "reading": "はさみ", "kana": "はさみ", "mora": ["は", "さ", "み"], "en": "scissors", "ko": "가위", "romaji": "hasami", "tts": "はさみ", "readings": ["はさみ"], "forms": ["はさみ", "鋏", "ハサミ"], "img": [["jv/objects.webp", 384, 768]]}, {"id": "ja.objects.watch", "deck": "objects", "order": 13, "kind": "word", "written": "腕時計", "reading": "うでどけい", "kana": "うでどけい", "mora": ["う", "で", "ど", "け", "い"], "en": "wristwatch", "ko": "손목시계", "romaji": "udedokei", "tts": "うでどけい", "readings": ["うでどけい"], "forms": ["腕時計", "うでどけい"], "img": [["jv/objects.webp", 768, 768]]}, {"id": "ja.objects.laptop", "deck": "objects", "order": 14, "kind": "word", "written": "ノートパソコン", "reading": "のーとぱそこん", "kana": "ノートパソコン", "mora": ["ノ", "ー", "ト", "パ", "ソ", "コ", "ン"], "en": "laptop", "ko": "노트북 컴퓨터", "romaji": "nōto pasokon", "tts": "ノートパソコン", "readings": ["のーとぱそこん"], "forms": ["ノートパソコン", "のーとぱそこん"], "img": [["jv/objects.webp", 1152, 768]]}, {"id": "ja.objects.bottle", "deck": "objects", "order": 15, "kind": "word", "written": "水筒", "reading": "すいとう", "kana": "すいとう", "mora": ["す", "い", "と", "う"], "en": "reusable water bottle", "ko": "휴대용 물병", "romaji": "suitō", "tts": "すいとう", "readings": ["すいとう"], "forms": ["水筒", "すいとう"], "img": [["jv/objects.webp", 1536, 768]]}, {"id": "ja.places.station", "deck": "places", "order": 1, "kind": "word", "written": "駅", "reading": "えき", "kana": "えき", "mora": ["え", "き"], "en": "train station", "ko": "기차역·전철역", "romaji": "eki", "tts": "えき", "readings": ["えき"], "forms": ["駅", "えき"], "img": [["jv/places.webp", 0, 0]]}, {"id": "ja.places.convenience-store", "deck": "places", "order": 2, "kind": "word", "written": "コンビニ", "reading": "こんびに", "kana": "コンビニ", "mora": ["コ", "ン", "ビ", "ニ"], "en": "convenience store", "ko": "편의점", "romaji": "konbini", "tts": "コンビニ", "readings": ["こんびに"], "forms": ["コンビニ", "こんびに"], "img": [["jv/places.webp", 384, 0]]}, {"id": "ja.places.supermarket", "deck": "places", "order": 3, "kind": "word", "written": "スーパー", "reading": "すーぱー", "kana": "スーパー", "mora": ["ス", "ー", "パ", "ー"], "en": "supermarket", "ko": "슈퍼마켓", "romaji": "sūpā", "tts": "スーパー", "readings": ["すーぱー"], "forms": ["スーパー", "すーぱー"], "img": [["jv/places.webp", 768, 0]]}, {"id": "ja.places.school", "deck": "places", "order": 4, "kind": "word", "written": "学校", "reading": "がっこう", "kana": "がっこう", "mora": ["が", "っ", "こ", "う"], "en": "school", "ko": "학교", "romaji": "gakkō", "tts": "がっこう", "readings": ["がっこう"], "forms": ["学校", "がっこう"], "img": [["jv/places.webp", 1152, 0]]}, {"id": "ja.places.hospital", "deck": "places", "order": 5, "kind": "word", "written": "病院", "reading": "びょういん", "kana": "びょういん", "mora": ["びょ", "う", "い", "ん"], "en": "hospital", "ko": "병원", "romaji": "byōin", "tts": "びょういん", "readings": ["びょういん"], "forms": ["病院", "びょういん"], "img": [["jv/places.webp", 1536, 0]]}, {"id": "ja.places.pharmacy", "deck": "places", "order": 6, "kind": "word", "written": "薬局", "reading": "やっきょく", "kana": "やっきょく", "mora": ["や", "っ", "きょ", "く"], "en": "pharmacy", "ko": "약국", "romaji": "yakkyoku", "tts": "やっきょく", "readings": ["やっきょく"], "forms": ["薬局", "やっきょく"], "img": [["jv/places.webp", 0, 384]]}, {"id": "ja.places.bank", "deck": "places", "order": 7, "kind": "word", "written": "銀行", "reading": "ぎんこう", "kana": "ぎんこう", "mora": ["ぎ", "ん", "こ", "う"], "en": "bank", "ko": "은행", "romaji": "ginkō", "tts": "ぎんこう", "readings": ["ぎんこう"], "forms": ["銀行", "ぎんこう"], "img": [["jv/places.webp", 384, 384]]}, {"id": "ja.places.post-office", "deck": "places", "order": 8, "kind": "word", "written": "郵便局", "reading": "ゆうびんきょく", "kana": "ゆうびんきょく", "mora": ["ゆ", "う", "び", "ん", "きょ", "く"], "en": "post office", "ko": "우체국", "romaji": "yūbinkyoku", "tts": "ゆうびんきょく", "readings": ["ゆうびんきょく"], "forms": ["郵便局", "ゆうびんきょく"], "img": [["jv/places.webp", 768, 384]]}, {"id": "ja.places.library", "deck": "places", "order": 9, "kind": "word", "written": "図書館", "reading": "としょかん", "kana": "としょかん", "mora": ["と", "しょ", "か", "ん"], "en": "library", "ko": "도서관", "romaji": "toshokan", "tts": "としょかん", "readings": ["としょかん"], "forms": ["図書館", "としょかん"], "img": [["jv/places.webp", 1152, 384]]}, {"id": "ja.places.park", "deck": "places", "order": 10, "kind": "word", "written": "公園", "reading": "こうえん", "kana": "こうえん", "mora": ["こ", "う", "え", "ん"], "en": "park", "ko": "공원", "romaji": "kōen", "tts": "こうえん", "readings": ["こうえん"], "forms": ["公園", "こうえん"], "img": [["jv/places.webp", 1536, 384]]}, {"id": "ja.places.restaurant", "deck": "places", "order": 11, "kind": "word", "written": "レストラン", "reading": "れすとらん", "kana": "レストラン", "mora": ["レ", "ス", "ト", "ラ", "ン"], "en": "restaurant", "ko": "레스토랑", "romaji": "resutoran", "tts": "レストラン", "readings": ["れすとらん"], "forms": ["レストラン", "れすとらん"], "img": [["jv/places.webp", 0, 768]]}, {"id": "ja.places.cafe", "deck": "places", "order": 12, "kind": "word", "written": "カフェ", "reading": "かふぇ", "kana": "カフェ", "mora": ["カ", "フェ"], "en": "café", "ko": "카페", "romaji": "kafe", "tts": "カフェ", "readings": ["かふぇ"], "forms": ["カフェ", "かふぇ"], "img": [["jv/places.webp", 384, 768]]}, {"id": "ja.places.bakery", "deck": "places", "order": 13, "kind": "word", "written": "パン屋", "reading": "ぱんや", "kana": "パンや", "mora": ["パ", "ン", "や"], "en": "bakery", "ko": "빵집", "romaji": "pan’ya", "tts": "パンや", "readings": ["ぱんや"], "forms": ["パン屋", "パンや", "ぱんや"], "img": [["jv/places.webp", 768, 768]]}, {"id": "ja.places.cinema", "deck": "places", "order": 14, "kind": "word", "written": "映画館", "reading": "えいがかん", "kana": "えいがかん", "mora": ["え", "い", "が", "か", "ん"], "en": "cinema", "ko": "영화관", "romaji": "eigakan", "tts": "えいがかん", "readings": ["えいがかん"], "forms": ["映画館", "えいがかん"], "img": [["jv/places.webp", 1152, 768]]}, {"id": "ja.places.airport", "deck": "places", "order": 15, "kind": "word", "written": "空港", "reading": "くうこう", "kana": "くうこう", "mora": ["く", "う", "こ", "う"], "en": "airport", "ko": "공항", "romaji": "kūkō", "tts": "くうこう", "readings": ["くうこう"], "forms": ["空港", "くうこう"], "img": [["jv/places.webp", 1536, 768]]}, {"id": "ja.numbers-sino.0", "deck": "numbers-sino", "order": 1, "kind": "number", "written": "零", "reading": "れい", "kana": "れい", "mora": ["れ", "い"], "en": "zero", "ko": "영", "romaji": "rei", "tts": "れい", "readings": ["れい", "ぜろ"], "forms": ["零", "れい", "ゼロ"], "img": [["jv/numbers-sino.webp", 0, 0]], "value": 0}, {"id": "ja.numbers-sino.1", "deck": "numbers-sino", "order": 2, "kind": "number", "written": "一", "reading": "いち", "kana": "いち", "mora": ["い", "ち"], "en": "one", "ko": "일", "romaji": "ichi", "tts": "いち", "readings": ["いち"], "forms": ["一", "いち"], "img": [["jv/numbers-sino.webp", 384, 0]], "value": 1}, {"id": "ja.numbers-sino.2", "deck": "numbers-sino", "order": 3, "kind": "number", "written": "二", "reading": "に", "kana": "に", "mora": ["に"], "en": "two", "ko": "이", "romaji": "ni", "tts": "に", "readings": ["に"], "forms": ["二", "に"], "img": [["jv/numbers-sino.webp", 768, 0]], "value": 2}, {"id": "ja.numbers-sino.3", "deck": "numbers-sino", "order": 4, "kind": "number", "written": "三", "reading": "さん", "kana": "さん", "mora": ["さ", "ん"], "en": "three", "ko": "삼", "romaji": "san", "tts": "さん", "readings": ["さん"], "forms": ["三", "さん"], "img": [["jv/numbers-sino.webp", 1152, 0]], "value": 3}, {"id": "ja.numbers-sino.4", "deck": "numbers-sino", "order": 5, "kind": "number", "written": "四", "reading": "し", "kana": "し", "mora": ["し"], "en": "four", "ko": "사", "romaji": "shi", "tts": "し", "readings": ["し", "よん"], "forms": ["四", "し", "よん"], "img": [["jv/numbers-sino.webp", 1536, 0]], "value": 4}, {"id": "ja.numbers-sino.5", "deck": "numbers-sino", "order": 6, "kind": "number", "written": "五", "reading": "ご", "kana": "ご", "mora": ["ご"], "en": "five", "ko": "오", "romaji": "go", "tts": "ご", "readings": ["ご"], "forms": ["五", "ご"], "img": [["jv/numbers-sino.webp", 0, 384]], "value": 5}, {"id": "ja.numbers-sino.6", "deck": "numbers-sino", "order": 7, "kind": "number", "written": "六", "reading": "ろく", "kana": "ろく", "mora": ["ろ", "く"], "en": "six", "ko": "육", "romaji": "roku", "tts": "ろく", "readings": ["ろく"], "forms": ["六", "ろく"], "img": [["jv/numbers-sino.webp", 384, 384]], "value": 6}, {"id": "ja.numbers-sino.7", "deck": "numbers-sino", "order": 8, "kind": "number", "written": "七", "reading": "しち", "kana": "しち", "mora": ["し", "ち"], "en": "seven", "ko": "칠", "romaji": "shichi", "tts": "しち", "readings": ["しち", "なな"], "forms": ["七", "しち", "なな"], "img": [["jv/numbers-sino.webp", 768, 384]], "value": 7}, {"id": "ja.numbers-sino.8", "deck": "numbers-sino", "order": 9, "kind": "number", "written": "八", "reading": "はち", "kana": "はち", "mora": ["は", "ち"], "en": "eight", "ko": "팔", "romaji": "hachi", "tts": "はち", "readings": ["はち"], "forms": ["八", "はち"], "img": [["jv/numbers-sino.webp", 1152, 384]], "value": 8}, {"id": "ja.numbers-sino.9", "deck": "numbers-sino", "order": 10, "kind": "number", "written": "九", "reading": "きゅう", "kana": "きゅう", "mora": ["きゅ", "う"], "en": "nine", "ko": "구", "romaji": "kyū", "tts": "きゅう", "readings": ["きゅう", "く"], "forms": ["九", "きゅう", "く"], "img": [["jv/numbers-sino.webp", 1536, 384]], "value": 9}, {"id": "ja.numbers-sino.10", "deck": "numbers-sino", "order": 11, "kind": "number", "written": "十", "reading": "じゅう", "kana": "じゅう", "mora": ["じゅ", "う"], "en": "ten", "ko": "십", "romaji": "jū", "tts": "じゅう", "readings": ["じゅう"], "forms": ["十", "じゅう"], "img": [["jv/numbers-sino.webp", 0, 768]], "value": 10}, {"id": "ja.numbers-sino.20", "deck": "numbers-sino", "order": 12, "kind": "number", "written": "二十", "reading": "にじゅう", "kana": "にじゅう", "mora": ["に", "じゅ", "う"], "en": "twenty", "ko": "이십", "romaji": "nijū", "tts": "にじゅう", "readings": ["にじゅう"], "forms": ["二十", "にじゅう"], "img": [["jv/numbers-sino.webp", 384, 768]], "value": 20}, {"id": "ja.numbers-sino.100", "deck": "numbers-sino", "order": 13, "kind": "number", "written": "百", "reading": "ひゃく", "kana": "ひゃく", "mora": ["ひゃ", "く"], "en": "one hundred", "ko": "백", "romaji": "hyaku", "tts": "ひゃく", "readings": ["ひゃく"], "forms": ["百", "ひゃく"], "img": [["jv/numbers-sino.webp", 768, 768]], "value": 100}, {"id": "ja.numbers-sino.1000", "deck": "numbers-sino", "order": 14, "kind": "number", "written": "千", "reading": "せん", "kana": "せん", "mora": ["せ", "ん"], "en": "one thousand", "ko": "천", "romaji": "sen", "tts": "せん", "readings": ["せん"], "forms": ["千", "せん"], "img": [["jv/numbers-sino.webp", 1152, 768]], "value": 1000}, {"id": "ja.numbers-sino.10000", "deck": "numbers-sino", "order": 15, "kind": "number", "written": "一万", "reading": "いちまん", "kana": "いちまん", "mora": ["い", "ち", "ま", "ん"], "en": "ten thousand", "ko": "일만", "romaji": "ichiman", "tts": "いちまん", "readings": ["いちまん"], "forms": ["一万", "いちまん"], "img": [["jv/numbers-sino.webp", 1536, 768]], "value": 10000}, {"id": "ja.numbers-native.1", "deck": "numbers-native", "order": 1, "kind": "native-count", "written": "一つ", "reading": "ひとつ", "kana": "ひとつ", "mora": ["ひ", "と", "つ"], "en": "one thing", "ko": "하나", "romaji": "hitotsu", "tts": "ひとつ", "readings": ["ひとつ"], "forms": ["一つ", "ひとつ", "1つ"], "img": [["jv/numbers-native.webp", 0, 0]], "value": 1}, {"id": "ja.numbers-native.2", "deck": "numbers-native", "order": 2, "kind": "native-count", "written": "二つ", "reading": "ふたつ", "kana": "ふたつ", "mora": ["ふ", "た", "つ"], "en": "two things", "ko": "둘", "romaji": "futatsu", "tts": "ふたつ", "readings": ["ふたつ"], "forms": ["二つ", "ふたつ", "2つ"], "img": [["jv/numbers-native.webp", 384, 0]], "value": 2}, {"id": "ja.numbers-native.3", "deck": "numbers-native", "order": 3, "kind": "native-count", "written": "三つ", "reading": "みっつ", "kana": "みっつ", "mora": ["み", "っ", "つ"], "en": "three things", "ko": "셋", "romaji": "mittsu", "tts": "みっつ", "readings": ["みっつ"], "forms": ["三つ", "みっつ", "3つ"], "img": [["jv/numbers-native.webp", 768, 0]], "value": 3}, {"id": "ja.numbers-native.4", "deck": "numbers-native", "order": 4, "kind": "native-count", "written": "四つ", "reading": "よっつ", "kana": "よっつ", "mora": ["よ", "っ", "つ"], "en": "four things", "ko": "넷", "romaji": "yottsu", "tts": "よっつ", "readings": ["よっつ"], "forms": ["四つ", "よっつ", "4つ"], "img": [["jv/numbers-native.webp", 1152, 0]], "value": 4}, {"id": "ja.numbers-native.5", "deck": "numbers-native", "order": 5, "kind": "native-count", "written": "五つ", "reading": "いつつ", "kana": "いつつ", "mora": ["い", "つ", "つ"], "en": "five things", "ko": "다섯", "romaji": "itsutsu", "tts": "いつつ", "readings": ["いつつ"], "forms": ["五つ", "いつつ", "5つ"], "img": [["jv/numbers-native.webp", 1536, 0]], "value": 5}, {"id": "ja.numbers-native.6", "deck": "numbers-native", "order": 6, "kind": "native-count", "written": "六つ", "reading": "むっつ", "kana": "むっつ", "mora": ["む", "っ", "つ"], "en": "six things", "ko": "여섯", "romaji": "muttsu", "tts": "むっつ", "readings": ["むっつ"], "forms": ["六つ", "むっつ", "6つ"], "img": [["jv/numbers-native.webp", 0, 384]], "value": 6}, {"id": "ja.numbers-native.7", "deck": "numbers-native", "order": 7, "kind": "native-count", "written": "七つ", "reading": "ななつ", "kana": "ななつ", "mora": ["な", "な", "つ"], "en": "seven things", "ko": "일곱", "romaji": "nanatsu", "tts": "ななつ", "readings": ["ななつ"], "forms": ["七つ", "ななつ", "7つ"], "img": [["jv/numbers-native.webp", 384, 384]], "value": 7}, {"id": "ja.numbers-native.8", "deck": "numbers-native", "order": 8, "kind": "native-count", "written": "八つ", "reading": "やっつ", "kana": "やっつ", "mora": ["や", "っ", "つ"], "en": "eight things", "ko": "여덟", "romaji": "yattsu", "tts": "やっつ", "readings": ["やっつ"], "forms": ["八つ", "やっつ", "8つ"], "img": [["jv/numbers-native.webp", 768, 384]], "value": 8}, {"id": "ja.numbers-native.9", "deck": "numbers-native", "order": 9, "kind": "native-count", "written": "九つ", "reading": "ここのつ", "kana": "ここのつ", "mora": ["こ", "こ", "の", "つ"], "en": "nine things", "ko": "아홉", "romaji": "kokonotsu", "tts": "ここのつ", "readings": ["ここのつ"], "forms": ["九つ", "ここのつ", "9つ"], "img": [["jv/numbers-native.webp", 1152, 384]], "value": 9}, {"id": "ja.numbers-native.10", "deck": "numbers-native", "order": 10, "kind": "native-count", "written": "十", "reading": "とお", "kana": "とお", "mora": ["と", "お"], "en": "ten things", "ko": "열", "romaji": "tō", "tts": "とお", "readings": ["とお"], "forms": ["十", "とお"], "img": [["jv/numbers-native.webp", 1536, 384]], "value": 10}, {"id": "ja.numbers-native.how-many", "deck": "numbers-native", "order": 11, "kind": "native-expression", "written": "いくつ", "reading": "いくつ", "kana": "いくつ", "mora": ["い", "く", "つ"], "en": "how many things?", "ko": "몇 개", "romaji": "ikutsu", "tts": "いくつ", "readings": ["いくつ"], "forms": ["いくつ"], "img": [["jv/numbers-native.webp", 0, 768]]}, {"id": "ja.numbers-native.one-more", "deck": "numbers-native", "order": 12, "kind": "native-expression", "written": "もう一つ", "reading": "もうひとつ", "kana": "もうひとつ", "mora": ["も", "う", "ひ", "と", "つ"], "en": "one more", "ko": "하나 더", "romaji": "mō hitotsu", "tts": "もうひとつ", "readings": ["もうひとつ"], "forms": ["もう一つ", "もうひとつ"], "img": [["jv/numbers-native.webp", 384, 768]]}, {"id": "ja.numbers-native.only-one", "deck": "numbers-native", "order": 13, "kind": "native-expression", "written": "一つだけ", "reading": "ひとつだけ", "kana": "ひとつだけ", "mora": ["ひ", "と", "つ", "だ", "け"], "en": "only one", "ko": "딱 하나만", "romaji": "hitotsu dake", "tts": "ひとつだけ", "readings": ["ひとつだけ"], "forms": ["一つだけ", "ひとつだけ"], "img": [["jv/numbers-native.webp", 768, 768]]}, {"id": "ja.numbers-native.one-each", "deck": "numbers-native", "order": 14, "kind": "native-expression", "written": "一つずつ", "reading": "ひとつずつ", "kana": "ひとつずつ", "mora": ["ひ", "と", "つ", "ず", "つ"], "en": "one each", "ko": "하나씩", "romaji": "hitotsu zutsu", "tts": "ひとつずつ", "readings": ["ひとつずつ"], "forms": ["一つずつ", "ひとつずつ"], "img": [["jv/numbers-native.webp", 1152, 768]]}, {"id": "ja.numbers-native.two-each", "deck": "numbers-native", "order": 15, "kind": "native-expression", "written": "二つずつ", "reading": "ふたつずつ", "kana": "ふたつずつ", "mora": ["ふ", "た", "つ", "ず", "つ"], "en": "two each", "ko": "둘씩", "romaji": "futatsu zutsu", "tts": "ふたつずつ", "readings": ["ふたつずつ"], "forms": ["二つずつ", "ふたつずつ"], "img": [["jv/numbers-native.webp", 1536, 768]]}, {"id": "ja.weekdays.mon", "deck": "weekdays", "order": 1, "kind": "weekday", "written": "月曜日", "reading": "げつようび", "kana": "げつようび", "mora": ["げ", "つ", "よ", "う", "び"], "en": "Monday", "ko": "월요일", "romaji": "getsuyōbi", "tts": "げつようび", "readings": ["げつようび"], "forms": ["月曜日", "げつようび"], "img": [["jv/weekdays.webp", 0, 0], ["jv/weekdays.webp", 384, 0], ["jv/weekdays.webp", 768, 0]], "value": 1}, {"id": "ja.weekdays.tue", "deck": "weekdays", "order": 2, "kind": "weekday", "written": "火曜日", "reading": "かようび", "kana": "かようび", "mora": ["か", "よ", "う", "び"], "en": "Tuesday", "ko": "화요일", "romaji": "kayōbi", "tts": "かようび", "readings": ["かようび"], "forms": ["火曜日", "かようび"], "img": [["jv/weekdays.webp", 1152, 0], ["jv/weekdays.webp", 1536, 0]], "value": 2}, {"id": "ja.weekdays.wed", "deck": "weekdays", "order": 3, "kind": "weekday", "written": "水曜日", "reading": "すいようび", "kana": "すいようび", "mora": ["す", "い", "よ", "う", "び"], "en": "Wednesday", "ko": "수요일", "romaji": "suiyōbi", "tts": "すいようび", "readings": ["すいようび"], "forms": ["水曜日", "すいようび"], "img": [["jv/weekdays.webp", 0, 384], ["jv/weekdays.webp", 384, 384]], "value": 3}, {"id": "ja.weekdays.thu", "deck": "weekdays", "order": 4, "kind": "weekday", "written": "木曜日", "reading": "もくようび", "kana": "もくようび", "mora": ["も", "く", "よ", "う", "び"], "en": "Thursday", "ko": "목요일", "romaji": "mokuyōbi", "tts": "もくようび", "readings": ["もくようび"], "forms": ["木曜日", "もくようび"], "img": [["jv/weekdays.webp", 768, 384], ["jv/weekdays.webp", 1152, 384]], "value": 4}, {"id": "ja.weekdays.fri", "deck": "weekdays", "order": 5, "kind": "weekday", "written": "金曜日", "reading": "きんようび", "kana": "きんようび", "mora": ["き", "ん", "よ", "う", "び"], "en": "Friday", "ko": "금요일", "romaji": "kin’yōbi", "tts": "きんようび", "readings": ["きんようび"], "forms": ["金曜日", "きんようび"], "img": [["jv/weekdays.webp", 1536, 384], ["jv/weekdays.webp", 0, 768]], "value": 5}, {"id": "ja.weekdays.sat", "deck": "weekdays", "order": 6, "kind": "weekday", "written": "土曜日", "reading": "どようび", "kana": "どようび", "mora": ["ど", "よ", "う", "び"], "en": "Saturday", "ko": "토요일", "romaji": "doyōbi", "tts": "どようび", "readings": ["どようび"], "forms": ["土曜日", "どようび"], "img": [["jv/weekdays.webp", 384, 768], ["jv/weekdays.webp", 768, 768]], "value": 6}, {"id": "ja.weekdays.sun", "deck": "weekdays", "order": 7, "kind": "weekday", "written": "日曜日", "reading": "にちようび", "kana": "にちようび", "mora": ["に", "ち", "よ", "う", "び"], "en": "Sunday", "ko": "일요일", "romaji": "nichiyōbi", "tts": "にちようび", "readings": ["にちようび"], "forms": ["日曜日", "にちようび"], "img": [["jv/weekdays.webp", 1152, 768], ["jv/weekdays.webp", 1536, 768]], "value": 7}, {"id": "ja.counter-ko.1", "deck": "counter-ko", "order": 1, "kind": "counter", "written": "一個", "reading": "いっこ", "kana": "いっこ", "mora": ["い", "っ", "こ"], "en": "one small object", "ko": "한 개", "romaji": "ikko", "tts": "いっこ", "readings": ["いっこ"], "forms": ["一個", "いっこ", "1個"], "img": [["jv/counter-ko.webp", 0, 0]], "value": 1}, {"id": "ja.counter-ko.2", "deck": "counter-ko", "order": 2, "kind": "counter", "written": "二個", "reading": "にこ", "kana": "にこ", "mora": ["に", "こ"], "en": "two small objects", "ko": "두 개", "romaji": "niko", "tts": "にこ", "readings": ["にこ"], "forms": ["二個", "にこ", "2個"], "img": [["jv/counter-ko.webp", 384, 0]], "value": 2}, {"id": "ja.counter-ko.3", "deck": "counter-ko", "order": 3, "kind": "counter", "written": "三個", "reading": "さんこ", "kana": "さんこ", "mora": ["さ", "ん", "こ"], "en": "three small objects", "ko": "세 개", "romaji": "sanko", "tts": "さんこ", "readings": ["さんこ"], "forms": ["三個", "さんこ", "3個"], "img": [["jv/counter-ko.webp", 768, 0]], "value": 3}, {"id": "ja.counter-ko.4", "deck": "counter-ko", "order": 4, "kind": "counter", "written": "四個", "reading": "よんこ", "kana": "よんこ", "mora": ["よ", "ん", "こ"], "en": "four small objects", "ko": "네 개", "romaji": "yonko", "tts": "よんこ", "readings": ["よんこ"], "forms": ["四個", "よんこ", "4個"], "img": [["jv/counter-ko.webp", 1152, 0]], "value": 4}, {"id": "ja.counter-ko.5", "deck": "counter-ko", "order": 5, "kind": "counter", "written": "五個", "reading": "ごこ", "kana": "ごこ", "mora": ["ご", "こ"], "en": "five small objects", "ko": "다섯 개", "romaji": "goko", "tts": "ごこ", "readings": ["ごこ"], "forms": ["五個", "ごこ", "5個"], "img": [["jv/counter-ko.webp", 1536, 0]], "value": 5}, {"id": "ja.counter-ko.6", "deck": "counter-ko", "order": 6, "kind": "counter", "written": "六個", "reading": "ろっこ", "kana": "ろっこ", "mora": ["ろ", "っ", "こ"], "en": "six small objects", "ko": "여섯 개", "romaji": "rokko", "tts": "ろっこ", "readings": ["ろっこ"], "forms": ["六個", "ろっこ", "6個"], "img": [["jv/counter-ko.webp", 0, 384]], "value": 6}, {"id": "ja.counter-ko.7", "deck": "counter-ko", "order": 7, "kind": "counter", "written": "七個", "reading": "ななこ", "kana": "ななこ", "mora": ["な", "な", "こ"], "en": "seven small objects", "ko": "일곱 개", "romaji": "nanako", "tts": "ななこ", "readings": ["ななこ"], "forms": ["七個", "ななこ", "7個"], "img": [["jv/counter-ko.webp", 384, 384]], "value": 7}, {"id": "ja.counter-ko.8", "deck": "counter-ko", "order": 8, "kind": "counter", "written": "八個", "reading": "はっこ", "kana": "はっこ", "mora": ["は", "っ", "こ"], "en": "eight small objects", "ko": "여덟 개", "romaji": "hakko", "tts": "はっこ", "readings": ["はっこ", "はちこ"], "forms": ["八個", "はっこ", "8個", "はちこ"], "img": [["jv/counter-ko.webp", 768, 384]], "value": 8}, {"id": "ja.counter-ko.9", "deck": "counter-ko", "order": 9, "kind": "counter", "written": "九個", "reading": "きゅうこ", "kana": "きゅうこ", "mora": ["きゅ", "う", "こ"], "en": "nine small objects", "ko": "아홉 개", "romaji": "kyūko", "tts": "きゅうこ", "readings": ["きゅうこ"], "forms": ["九個", "きゅうこ", "9個"], "img": [["jv/counter-ko.webp", 1152, 384]], "value": 9}, {"id": "ja.counter-ko.10", "deck": "counter-ko", "order": 10, "kind": "counter", "written": "十個", "reading": "じゅっこ", "kana": "じゅっこ", "mora": ["じゅ", "っ", "こ"], "en": "ten small objects", "ko": "열 개", "romaji": "jukko", "tts": "じゅっこ", "readings": ["じゅっこ", "じっこ"], "forms": ["十個", "じゅっこ", "10個", "じっこ"], "img": [["jv/counter-ko.webp", 1536, 384]], "value": 10}, {"id": "ja.counter-ko.11", "deck": "counter-ko", "order": 11, "kind": "counter", "written": "十一個", "reading": "じゅういっこ", "kana": "じゅういっこ", "mora": ["じゅ", "う", "い", "っ", "こ"], "en": "eleven small objects", "ko": "열한 개", "romaji": "jūikko", "tts": "じゅういっこ", "readings": ["じゅういっこ"], "forms": ["十一個", "じゅういっこ", "11個"], "img": [["jv/counter-ko.webp", 0, 768]], "value": 11}, {"id": "ja.counter-ko.12", "deck": "counter-ko", "order": 12, "kind": "counter", "written": "十二個", "reading": "じゅうにこ", "kana": "じゅうにこ", "mora": ["じゅ", "う", "に", "こ"], "en": "twelve small objects", "ko": "열두 개", "romaji": "jūniko", "tts": "じゅうにこ", "readings": ["じゅうにこ"], "forms": ["十二個", "じゅうにこ", "12個"], "img": [["jv/counter-ko.webp", 384, 768]], "value": 12}, {"id": "ja.counter-ko.13", "deck": "counter-ko", "order": 13, "kind": "counter", "written": "十三個", "reading": "じゅうさんこ", "kana": "じゅうさんこ", "mora": ["じゅ", "う", "さ", "ん", "こ"], "en": "thirteen small objects", "ko": "열세 개", "romaji": "jūsanko", "tts": "じゅうさんこ", "readings": ["じゅうさんこ"], "forms": ["十三個", "じゅうさんこ", "13個"], "img": [["jv/counter-ko.webp", 768, 768]], "value": 13}, {"id": "ja.counter-ko.14", "deck": "counter-ko", "order": 14, "kind": "counter", "written": "十四個", "reading": "じゅうよんこ", "kana": "じゅうよんこ", "mora": ["じゅ", "う", "よ", "ん", "こ"], "en": "fourteen small objects", "ko": "열네 개", "romaji": "jūyonko", "tts": "じゅうよんこ", "readings": ["じゅうよんこ"], "forms": ["十四個", "じゅうよんこ", "14個"], "img": [["jv/counter-ko.webp", 1152, 768]], "value": 14}, {"id": "ja.counter-ko.15", "deck": "counter-ko", "order": 15, "kind": "counter", "written": "十五個", "reading": "じゅうごこ", "kana": "じゅうごこ", "mora": ["じゅ", "う", "ご", "こ"], "en": "fifteen small objects", "ko": "열다섯 개", "romaji": "jūgoko", "tts": "じゅうごこ", "readings": ["じゅうごこ"], "forms": ["十五個", "じゅうごこ", "15個"], "img": [["jv/counter-ko.webp", 1536, 768]], "value": 15}, {"id": "ja.counter-nin.1", "deck": "counter-nin", "order": 1, "kind": "counter", "written": "一人", "reading": "ひとり", "kana": "ひとり", "mora": ["ひ", "と", "り"], "en": "one person", "ko": "한 명", "romaji": "hitori", "tts": "ひとり", "readings": ["ひとり"], "forms": ["一人", "ひとり", "1人"], "img": [["jv/counter-nin.webp", 0, 0]], "value": 1}, {"id": "ja.counter-nin.2", "deck": "counter-nin", "order": 2, "kind": "counter", "written": "二人", "reading": "ふたり", "kana": "ふたり", "mora": ["ふ", "た", "り"], "en": "two people", "ko": "두 명", "romaji": "futari", "tts": "ふたり", "readings": ["ふたり"], "forms": ["二人", "ふたり", "2人"], "img": [["jv/counter-nin.webp", 384, 0]], "value": 2}, {"id": "ja.counter-nin.3", "deck": "counter-nin", "order": 3, "kind": "counter", "written": "三人", "reading": "さんにん", "kana": "さんにん", "mora": ["さ", "ん", "に", "ん"], "en": "three people", "ko": "세 명", "romaji": "sannin", "tts": "さんにん", "readings": ["さんにん"], "forms": ["三人", "さんにん", "3人"], "img": [["jv/counter-nin.webp", 768, 0]], "value": 3}, {"id": "ja.counter-nin.4", "deck": "counter-nin", "order": 4, "kind": "counter", "written": "四人", "reading": "よにん", "kana": "よにん", "mora": ["よ", "に", "ん"], "en": "four people", "ko": "네 명", "romaji": "yonin", "tts": "よにん", "readings": ["よにん"], "forms": ["四人", "よにん", "4人"], "img": [["jv/counter-nin.webp", 1152, 0]], "value": 4}, {"id": "ja.counter-nin.5", "deck": "counter-nin", "order": 5, "kind": "counter", "written": "五人", "reading": "ごにん", "kana": "ごにん", "mora": ["ご", "に", "ん"], "en": "five people", "ko": "다섯 명", "romaji": "gonin", "tts": "ごにん", "readings": ["ごにん"], "forms": ["五人", "ごにん", "5人"], "img": [["jv/counter-nin.webp", 1536, 0]], "value": 5}, {"id": "ja.counter-nin.6", "deck": "counter-nin", "order": 6, "kind": "counter", "written": "六人", "reading": "ろくにん", "kana": "ろくにん", "mora": ["ろ", "く", "に", "ん"], "en": "six people", "ko": "여섯 명", "romaji": "rokunin", "tts": "ろくにん", "readings": ["ろくにん"], "forms": ["六人", "ろくにん", "6人"], "img": [["jv/counter-nin.webp", 0, 384]], "value": 6}, {"id": "ja.counter-nin.7", "deck": "counter-nin", "order": 7, "kind": "counter", "written": "七人", "reading": "ななにん", "kana": "ななにん", "mora": ["な", "な", "に", "ん"], "en": "seven people", "ko": "일곱 명", "romaji": "nananin", "tts": "ななにん", "readings": ["ななにん", "しちにん"], "forms": ["七人", "ななにん", "7人", "しちにん"], "img": [["jv/counter-nin.webp", 384, 384]], "value": 7}, {"id": "ja.counter-nin.8", "deck": "counter-nin", "order": 8, "kind": "counter", "written": "八人", "reading": "はちにん", "kana": "はちにん", "mora": ["は", "ち", "に", "ん"], "en": "eight people", "ko": "여덟 명", "romaji": "hachinin", "tts": "はちにん", "readings": ["はちにん"], "forms": ["八人", "はちにん", "8人"], "img": [["jv/counter-nin.webp", 768, 384]], "value": 8}, {"id": "ja.counter-nin.9", "deck": "counter-nin", "order": 9, "kind": "counter", "written": "九人", "reading": "きゅうにん", "kana": "きゅうにん", "mora": ["きゅ", "う", "に", "ん"], "en": "nine people", "ko": "아홉 명", "romaji": "kyūnin", "tts": "きゅうにん", "readings": ["きゅうにん", "くにん"], "forms": ["九人", "きゅうにん", "9人", "くにん"], "img": [["jv/counter-nin.webp", 1152, 384]], "value": 9}, {"id": "ja.counter-nin.10", "deck": "counter-nin", "order": 10, "kind": "counter", "written": "十人", "reading": "じゅうにん", "kana": "じゅうにん", "mora": ["じゅ", "う", "に", "ん"], "en": "ten people", "ko": "열 명", "romaji": "jūnin", "tts": "じゅうにん", "readings": ["じゅうにん"], "forms": ["十人", "じゅうにん", "10人"], "img": [["jv/counter-nin.webp", 1536, 384]], "value": 10}, {"id": "ja.counter-nin.11", "deck": "counter-nin", "order": 11, "kind": "counter", "written": "十一人", "reading": "じゅういちにん", "kana": "じゅういちにん", "mora": ["じゅ", "う", "い", "ち", "に", "ん"], "en": "eleven people", "ko": "열한 명", "romaji": "jūichinin", "tts": "じゅういちにん", "readings": ["じゅういちにん"], "forms": ["十一人", "じゅういちにん", "11人"], "img": [["jv/counter-nin.webp", 0, 768]], "value": 11}, {"id": "ja.counter-nin.12", "deck": "counter-nin", "order": 12, "kind": "counter", "written": "十二人", "reading": "じゅうににん", "kana": "じゅうににん", "mora": ["じゅ", "う", "に", "に", "ん"], "en": "twelve people", "ko": "열두 명", "romaji": "jūninin", "tts": "じゅうににん", "readings": ["じゅうににん"], "forms": ["十二人", "じゅうににん", "12人"], "img": [["jv/counter-nin.webp", 384, 768]], "value": 12}, {"id": "ja.counter-nin.13", "deck": "counter-nin", "order": 13, "kind": "counter", "written": "十三人", "reading": "じゅうさんにん", "kana": "じゅうさんにん", "mora": ["じゅ", "う", "さ", "ん", "に", "ん"], "en": "thirteen people", "ko": "열세 명", "romaji": "jūsannin", "tts": "じゅうさんにん", "readings": ["じゅうさんにん"], "forms": ["十三人", "じゅうさんにん", "13人"], "img": [["jv/counter-nin.webp", 768, 768]], "value": 13}, {"id": "ja.counter-nin.14", "deck": "counter-nin", "order": 14, "kind": "counter", "written": "十四人", "reading": "じゅうよにん", "kana": "じゅうよにん", "mora": ["じゅ", "う", "よ", "に", "ん"], "en": "fourteen people", "ko": "열네 명", "romaji": "jūyonin", "tts": "じゅうよにん", "readings": ["じゅうよにん"], "forms": ["十四人", "じゅうよにん", "14人"], "img": [["jv/counter-nin.webp", 1152, 768]], "value": 14}, {"id": "ja.counter-nin.15", "deck": "counter-nin", "order": 15, "kind": "counter", "written": "十五人", "reading": "じゅうごにん", "kana": "じゅうごにん", "mora": ["じゅ", "う", "ご", "に", "ん"], "en": "fifteen people", "ko": "열다섯 명", "romaji": "jūgonin", "tts": "じゅうごにん", "readings": ["じゅうごにん"], "forms": ["十五人", "じゅうごにん", "15人"], "img": [["jv/counter-nin.webp", 1536, 768]], "value": 15}], "cell": 384, "size": {"countries": [1920, 1152], "jobs": [1920, 1152], "objects": [1920, 1152], "places": [1920, 1152], "numbers-sino": [1920, 1152], "numbers-native": [1920, 1152], "weekdays": [1920, 1152], "counter-ko": [1920, 1152], "counter-nin": [1920, 1152]}};
@@ -12737,7 +12791,19 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     /* 174단계: 이 단계에서는 한자를 배우지 않음 → 히라가나·가타카나가 큰 글씨, 한자 표기는 아래에 작게 */
     const kj = (w) => w.jv.written !== w.jv.kana && KANJI.test(w.jv.written);
     const ruby = (w) => `<span class="jv-km" lang="ja">${esc(w.jv.kana)}${kj(w) ? `<small class="jv-kj">${esc(w.jv.written)}</small>` : ''}</span>`;
-    const cardWord = (w) => `<div class="jv-w" lang="ja"><b class="jv-wr">${esc(w.jv.kana)}</b>${kj(w) ? `<span class="jv-rd jv-kj">${esc(w.jv.written)}</span>` : ''}</div>`;
+    /* 180단계: 낱말 카드 = 음절(모라)마다 네모 칸 — 칸을 누르면 그 음절 소리, 한자 표기는 아래 작게 */
+    const cardWord = (w) => `<div class="jv-w" lang="ja"><div class="be-tiles sw-tiles jv-tiles" lang="ja"><span class="be-w">${w.jv.mora.map((m, k) => `<button type="button" class="be-t" data-s="${esc(m)}" data-k="${k}" aria-label="Listen: ${esc(m)}">${esc(m)}</button>`).join('')}</span></div>${kj(w) ? `<span class="jv-rd jv-kj">${esc(w.jv.written)}</span>` : ''}</div>`;
+    /* 칸 하나의 소리: 장음 ー는 앞 음절을 늘여서, 작은 っ는 다음 음절과 붙여서 (혼자서는 소리가 없음) */
+    function moraSay(w, k) {
+      const M = w.jv.mora, m = M[k] || '';
+      if (/^[ーー]$/.test(m)) return (M[k - 1] || '') + 'ー';
+      if (/^[っッ]$/.test(m)) return m + (M[k + 1] || '');
+      return m;
+    }
+    function fitTiles(box, w) {
+      const n = Math.max(1, w.jv.mora.length), W = Math.min(box.clientWidth || (innerWidth - 64), 420);
+      const ts = Math.max(30, Math.min(64, Math.floor((W - n * 4 - 10) / n))); box.style.setProperty('--ts', ts + 'px'); return ts;
+    }
     const reveal = (w) => `<span class="jv-rv">${ruby(w)}</span><span class="jv-en">${esc(w.en)}</span>`;
     /* ── 낱말 · 묶음 ── */
     const artKey = (id, k) => 'jv:' + id + (k ? '~' + k : '');
@@ -12836,7 +12902,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         Shell.title(tp.name); Shell.back(() => (c.decks.length > 1 ? back.sub(c.id) : back.topics())); Sound.song('calm');
         v.classList.add('scroll');
         const wrap = h('section', 'modes jv-modes', '<h2 class="h-title">Games</h2>');
-        if (NOTE[tp.deck]) wrap.prepend(h('p', 'jv-note', NOTE[tp.deck]));
+        // 181단계: 숫자·조수사 묶음 안내 글은 뺌 (학생에게 필요 없음)
         wrap.prepend(h('h2', 'h-title', 'Learn'), Swipe.modeCard(tp));
         const grid = h('div', 'ggrid', GAMES.map((g) => GameArt.card(KIND[g.id], { attrs: `data-game="${g.id}"` })).join(''));
         grid.querySelectorAll('.gcard').forEach((cd) => cd.addEventListener('click', () => { Sound.tap(); use(tp); Shell.go({ merge: MergeGame, syllable: SylDrag, build: BuildWord, connect: ConnectGame, rain: RainGame, beat: BeatGame, say: VocabSay }[cd.dataset.game], tp); }));
@@ -12845,10 +12911,19 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       },
     };
     const NAMES = { merge: 'Kana Game' };
-    return { D, topic, Topics, Sub, Modes, NAMES, norm, k2h, compose, isKanaParts, partsOf, mergePlan, decoys, typedOk, ruby, cardWord, reveal, tts, isJa, use, pick, sayWords, beatMap, needKana, ensure, artOf: (id, k) => ART[artKey(id, k || 0)],
+    return { D, topic, Topics, Sub, Modes, NAMES, norm, k2h, compose, isKanaParts, partsOf, mergePlan, decoys, typedOk, ruby, cardWord, moraSay, fitTiles, reveal, tts, isJa, use, pick, sayWords, beatMap, needKana, ensure, artOf: (id, k) => ART[artKey(id, k || 0)],
       get cur() { return cur; } };
   })();
   window.__jv = JV;      // 확인용
+  const zhListening = { id:'zh-pinyin-listen', mount:Ja.JaListen.mount, unmount:Ja.JaListen.unmount };
+  let mandarinCourse;
+  function pinyinCourse() {
+    if (!mandarinCourse) mandarinCourse = window.makePinyinCourse({
+      Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon:Ja.speakIcon, goIcon:ICON.go,
+      picker:LangPick, listening:zhListening, speaking:zhSpeaking, tapCoin:(scope,key,why)=>paySoundTap('zh',scope,key,why)
+    });
+    return mandarinCourse;
+  }
   /* ═════════ 통합 앱: 공통 홈 · 메뉴 · 코인 판정 · 한글 앱 연결 ═════════ */
 
   const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>';
@@ -13009,21 +13084,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       nearest: (typed, words) => DeckCore.nearest(typed, words),
       done: (game) => Pet.gameDone('hg-done:' + game + ':' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), game),
       /* 160단계: 한글 Learn Sounds — 카드를 누를 때마다 한 번씩 세고 3번이면 +1코인. 같은 카드는 하루 3번까지만 셈 · 날이 바뀌면 처음부터 (Play All은 세지 않음) */
-      tapCoin: (scope, key, why) => {
-        const d0 = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()), day = d0.getFullYear() + '-' + (d0.getMonth() + 1) + '-' + d0.getDate();
-        let o; try { o = JSON.parse(Pet.kv.get('hg:tap') || '{}') || {}; } catch (e) { o = {}; }
-        if (o.d !== day) o = { d: day, c: {}, r: 0 };
-        const k = scope + '|' + key, n = o.c[k] || 0;
-        if (n >= 3) return 'cap';
-        o.c[k] = n + 1; o.r = (o.r || 0) + 1; let paid = false;
-        if (o.r >= 3) { o.r -= 3; paid = true; }
-        try { Pet.kv.set('hg:tap', JSON.stringify(o)); } catch (e) { /* 무시 */ }
-        if (!paid) return 'count';
-        try { const A = Attempt.make({ app: 'hangul', game: 'hg-sounds', cid: 'hgt:' + scope + ':' + Date.now().toString(36), timer: false, why }); A.right(); A.close(); } catch (e) { /* 무시 */ }
-        try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
-        window.__hgTapPaid = (window.__hgTapPaid || 0) + 1;
-        return 'paid';
-      },
+      tapCoin: (scope, key, why) => paySoundTap('hangul', scope, key, why),
       bonus: (id, why, n) => { try { return Pet.judge('hg-sec:' + id, 'bonus', 'hg-lesson', why, n || 10); } catch (e) { return null; } },      // 103단계: 한글 입문·발음 규칙 한 과를 처음 마치면 +10 (한 번만)
       ready: () => Pet.ready,
       active: () => app.dataset.screen === 'hangul',
@@ -13215,7 +13276,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.98.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.99.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -20525,6 +20586,19 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       if (!okN && best.s < 0.4) score = 0;
       return { score, japanese: true, cells: best.al.cells, extra: best.al.extra, show: best.F === disp0 ? w.ja : (w.kana || best.F), lang: 'ja' };
     }
+    function gradeZh(heard, w) {
+      const clean = str => String(str || '').normalize('NFKC').replace(/[\s，。！？、,.!?·「」『』]/g,'');
+      const H = clean(heard), forms = [w.zh, ...(w.alts || [])].map(clean);
+      const chinese = /[\u3400-\u9fff]/.test(H);
+      let best;
+      for (const form of forms) {
+        const al = alignSyl(form,H);
+        if (!best || al.sim > best.sim) best = al;
+      }
+      const exact = chinese && forms.includes(H);
+      return {score:exact ? 100 : Math.min(PASS-1,Math.round(best.sim*100)), chinese, lang:'zh',
+        cells:best.cells, extra:best.extra, show:w.zh};
+    }
     const score = (heard, target) => grade(heard, target).score;
     const match = (heard, target) => score(heard, target) >= PASS;
     function feedback(g) {
@@ -20547,22 +20621,22 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     const AS = (type) => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) { /* 이 기기에는 없음 */ } };      // 아이폰: 녹음하는 동안만 녹음+재생, 끝나면 재생
     function mount(view, t) {
       v = view; tp = t; L = Life(); offs = [];
-      Shell.title(NAME); Shell.back(exit); Shell.sub();
-      const JA = tp.lang === 'ja';
-      const words = (tp.words || []).filter((w) => w && (JA ? w.ja : hangul(w.ko))).slice(0, 40);
-      G = { words: tp.keepOrder ? words.slice() : shuffle(words.slice()), i: 0, phase: 'intro', scored: false, A: null, tok: 0, best: [], paidWrong: false, R: null, sess: 0, lang: JA ? 'ja' : 'ko' };
-      v.innerHTML = `<section class="sw2 sw3" data-phase="intro">
+      Shell.title(tp.title || NAME); Shell.back(exit); Shell.sub();
+      const JA = tp.lang === 'ja', ZH = tp.lang === 'zh';
+      const words = (tp.words || []).filter((w) => w && (ZH ? w.zh : JA ? w.ja : hangul(w.ko))).slice(0, 40);
+      G = { words: tp.keepOrder ? words.slice() : shuffle(words.slice()), i: 0, phase: 'intro', scored: false, A: null, tok: 0, best: [], paidWrong: false, R: null, sess: 0, lang: ZH ? 'zh' : JA ? 'ja' : 'ko' };
+      v.innerHTML = `<section class="sw2 sw3${ZH ? ' py-say' : ''}" data-phase="intro">
         <div class="sw2-top"><div class="sw2-prog"><i></i></div><span class="sw2-n"></span></div>
-        <div class="sw2-card"><figure class="sw2-pic" aria-hidden="true"></figure><p class="sw2-ko" lang="${JA ? 'ja' : 'ko'}"></p><p class="sw2-en"></p></div>
+        <div class="sw2-card"><figure class="sw2-pic" aria-hidden="true"></figure><p class="sw2-ko" lang="${ZH ? 'zh-Latn' : G.lang}"></p><p class="sw2-en"></p>${ZH ? '<small class="py-spoken" lang="zh-Latn" hidden></small>' : ''}</div>
         <p class="sw2-st" role="status" aria-live="polite"></p>
-        <div class="sw3-live" aria-hidden="true"><span class="sw3-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sw3-part" lang="ko"></span></div>
+        <div class="sw3-live" aria-hidden="true"><span class="sw3-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sw3-part" lang="${G.lang}"></span></div>
         <div class="sw3-ctl">
           <button class="icon-btn sw2-again" type="button" aria-label="Listen again">${SPK}</button>
           <button class="sw3-mic" type="button" aria-label="Tap to speak"><span class="sw2-ring"></span><span class="sw3-mb">${MIC}</span></button>
           <button class="icon-btn sw2-skip" type="button" aria-label="Next word">${NEXT}</button>
         </div>
         <div class="sw3-res" hidden></div>
-        <div class="sw2-intro"><p class="sw2-how">${HOW}</p><p class="sw2-mictx"></p>${InApp.chip()}<div class="btns"><button class="cta sw2-start" type="button" disabled>Start</button><button class="ghost sw2-prac" type="button" hidden>Practice without scoring</button></div></div>
+        <div class="sw2-intro">${ZH ? '' : '<p class="sw2-how">' + HOW + '</p>'}<p class="sw2-mictx"></p>${InApp.chip()}<div class="btns"><button class="cta sw2-start" type="button" disabled>Start</button><button class="ghost sw2-prac" type="button" hidden>Practice without scoring</button></div></div>
         <div class="sw2-done" hidden></div></section>`;
       const q = (s) => v.querySelector(s);
       G.E = { root: q('.sw2'), ko: q('.sw2-ko'), en: q('.sw2-en'), pic: q('.sw2-pic'), st: q('.sw2-st'), n: q('.sw2-n'), bar: q('.sw2-prog i'), start: q('.sw2-start'), prac: q('.sw2-prac'), mictx: q('.sw2-mictx'), done: q('.sw2-done'), res: q('.sw3-res'), mic: q('.sw3-mic'), part: q('.sw3-part'), live: q('.sw3-live') };
@@ -20583,9 +20657,14 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         G.ear = !!d;
         G.E.mictx.textContent = d ? 'Tap the microphone, then allow it when asked.' : 'Speech recognition is unavailable here, so there are no scores. You can still listen and practice saying the words.';
         G.E.start.disabled = false; G.E.start.textContent = d ? 'Start' : 'Practice'; G.E.prac.hidden = !d;
+        if (ZH) {
+          if (d) { begin(true); return; }
+          G.E.mictx.textContent = 'Microphone scoring unavailable.';
+          G.E.start.textContent = 'Practice aloud'; G.E.prac.hidden = false; G.E.prac.textContent = 'Listen & choose';
+        }
       });
       G.E.start.addEventListener('click', () => begin(!!G.ear));
-      G.E.prac.addEventListener('click', () => begin(false));
+      G.E.prac.addEventListener('click', () => { if (ZH && !G.ear) tp.alternative(); else begin(false); });
       q('.sw2-again').addEventListener('click', () => { if (G.phase === 'intro' || G.phase === 'done') return; Sound.tap(); listen(); });
       q('.sw2-skip').addEventListener('click', () => { if (G.phase !== 'intro' && G.phase !== 'done') { Sound.tap(); next(); } });
       G.E.mic.addEventListener('click', micTap);
@@ -20594,6 +20673,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         Sound.tap();
         if (b.dataset.a === 'listen') listen(true);
         else if (b.dataset.a === 'retry') ready(true);
+        else if (b.dataset.a === 'alternative' && tp.alternative) tp.alternative();
         else if (b.dataset.a === 'next') next();
       });
       G.E.pic.addEventListener('click', () => { if (G.phase === 'ready' || G.phase === 'result' || G.phase === 'error') listen(G.phase !== 'ready'); });
@@ -20602,7 +20682,13 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     function exit() { abortRec('exit'); if (tp && tp.exit) tp.exit(); else Shell.go(Hub); }
     function paint() {
       const w = G.words[G.i], E = G.E;
-      E.ko.textContent = w.ko; E.en.textContent = w.en || '';
+      E.ko.textContent = G.lang === 'zh' ? w.pinyin : w.ko;
+      E.en.textContent = G.lang === 'zh' ? w.zh + ' · ' + w.en : w.en || '';
+      if (G.lang === 'zh') {
+        const note = E.root.querySelector('.py-spoken'), neutral = w.pinyin.endsWith('zi');
+        note.hidden = !w.spoken && !neutral;
+        note.textContent = w.spoken ? w.pinyin + ' → ' + w.spoken : neutral ? 'zi · neutral tone' : '';
+      }
       if (window.__fitLine) window.__fitLine(E.ko, Math.min(44, Math.round(innerWidth * 0.1)), 18);      // 44단계: 한 줄
       const pic = w.img ? `<img src="${w.img}" alt="" draggable="false">` : (w.pic != null ? w.pic : (typeof artHTML === 'function' && w.art ? artHTML(w.art) : ''));
       E.pic.innerHTML = pic || ''; E.pic.hidden = !pic; E.root.classList.toggle('nopic', !pic);
@@ -20628,15 +20714,19 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     /* 정답 소리: 녹음 중이면 그 녹음은 버리고 마이크를 끈 뒤에 재생 (앱 소리가 내 말로 채점되지 않게) */
     function listen(keepResult) {
       if (G.R) abortRec('listen');
-      const tok = ++G.tok, w = G.words[G.i];
+      const current = G, tok = ++G.tok, w = G.words[G.i];
       clearTimeout(G.rt);
       if (!keepResult) { G.E.res.hidden = true; }
       setPhase(keepResult && G.phase === 'result' ? 'result' : 'listen'); if (G.phase === 'listen') say('Listen', 'listen');
       G.E.root.classList.add('playing');
-      Promise.resolve(G.lang === 'ja' ? AudioHub.say({ text: w.ja, lang: 'ja', key: 'say:' + G.i + ':' + tok }) : WordVoice.play(w.ko, 'say:' + G.i + ':' + tok)).then(() => {
-        if (!L || !L.alive || tok !== G.tok) return;
+      Promise.resolve(tp.play ? tp.play(w) : G.lang === 'ja' ? AudioHub.say({ text: w.ja, lang: 'ja', key: 'say:' + G.i + ':' + tok }) : WordVoice.play(w.ko, 'say:' + G.i + ':' + tok)).then(ok => {
+        if (!L || !L.alive || G !== current || tok !== G.tok) return;
         G.E.root.classList.remove('playing');
-        if (G.phase === 'listen') L.later(() => { if (tok === G.tok && G.phase === 'listen') ready(); }, GAP_MS);
+        if (G.phase === 'listen') L.later(() => {
+          if (tok !== G.tok || G.phase !== 'listen') return;
+          ready();
+          if (G.lang === 'zh' && ok === false) say('Audio unavailable. Tap the speaker to retry.', 'turn');
+        }, GAP_MS);
       });
     }
     function ready(retry) {
@@ -20644,33 +20734,34 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       G.tok++; G.E.res.hidden = true; G.E.root.classList.remove('playing');
       setPhase('ready');
       if (!G.scored) { say('Say it out loud, then tap Next', 'turn'); return; }
-      say(retry ? 'Try again: tap the microphone' : 'Your turn: tap the microphone', 'turn');
+      say(G.lang === 'zh' ? 'Tap to speak' : retry ? 'Try again: tap the microphone' : 'Your turn: tap the microphone', 'turn');
     }
     function micTap() {
       if (!G || !G.scored) return;
       const p = G.phase;
       if (p === 'rec') { stopRec('tap'); return; }                     // 다시 누르면 녹음 끝
       if (p === 'start' || p === 'wait' || p === 'intro' || p === 'done') return;      // 연달아 눌러도 세션은 하나
-      if (p === 'listen') { G.tok++; AudioHub.voiceReset(); G.E.root.classList.remove('playing'); setPhase('ready'); L.later(() => { if (G && G.phase === 'ready') startRec(); }, GAP_MS); return; }
+      if (p === 'listen') { G.tok++; if (tp.stop) tp.stop(); AudioHub.voiceReset(); G.E.root.classList.remove('playing'); setPhase('ready'); L.later(() => { if (G && G.phase === 'ready') startRec(); }, GAP_MS); return; }
       startRec();
     }
     /* ── 녹음 세션 하나: start → (말소리 감지) → stop → 최종 결과 → 채점 ── */
     function startRec() {
       const d = Ear.api; if (!d) return;
+      if (tp.stop) tp.stop();
       AudioHub.voiceReset(); try { Speech.stop(); } catch (e) { /* 무시 */ }
       Sound.hold(true); AS('play-and-record');                          // 배경음악을 멈추고 녹음
       const R = G.R = { id: ++G.sess, finals: [], partial: '', heardSound: false, at: performance.now(), conf: [] };
       setPhase('start'); say('Starting the microphone…', 'turn'); G.E.part.textContent = '';
       let p; try { p = d.start({ language: G.lang, once: true }); } catch (e) { p = Promise.reject(e); }
       Promise.resolve(p).then(() => {
-        if (G.R !== R) return;
+        if (!G || G.R !== R) return;
         log('rec-start', { id: R.id });
         setPhase('rec'); say('Listening… say it now', 'rec'); G.E.mic.setAttribute('aria-label', 'Stop recording');
         R.t0 = performance.now();
         R.quiet = setTimeout(() => { if (G.R === R && !R.partial && !R.finals.length && !R.heardSound) stopRec('nospeech'); }, NOSPEECH_MS);
         R.max = setTimeout(() => { if (G.R === R) stopRec('max'); }, MAX_MS);
       }, (e) => {
-        if (G.R !== R) return;
+        if (!G || G.R !== R) return;
         log('rec-fail', { code: e && e.code });
         endRec(R, e && /not.?allowed|denied|permission/i.test(String(e.code || e.name || e.message || '')) ? 'mic' : 'down');
       });
@@ -20737,27 +20828,31 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         : kind === 'down' ? (ios ? 'iPhone: turn on Dictation (Settings → General → Keyboard), and check the internet.' : 'Check the internet connection.') : 'Hold the phone close and speak clearly.';
       G.E.res.innerHTML = `<div class="sw3-err"><b>${esc(MSG[kind])}</b><span>${esc(tip)}</span></div>
         <div class="sw3-act"><button class="ghost" type="button" data-a="listen">${SPK}Listen Again</button><button class="cta" type="button" data-a="retry">${AGAIN}Try Again</button></div>`;
+      if (G.lang === 'zh' && tp.alternative && (kind === 'mic' || kind === 'down')) {
+        const alt = h('button','ghost','Listen &amp; choose'); alt.type='button'; alt.dataset.a='alternative';
+        G.E.res.querySelector('.sw3-act').appendChild(alt);
+      }
       G.E.res.hidden = false;
     }
     function petLine(n) {
       const id = Pet.S && Pet.S.dog && Pet.S.dog.breed;
       if (!id || typeof dogSVG !== 'function') return '';
-      const hi = n >= PASS, JA = G && G.lang === 'ja', line = JA ? (n === 100 ? 'すごい！' : hi ? 'よくできた！' : n >= FAIL ? 'あと少し！' : 'もう一回！') : n === 100 ? '최고야!' : hi ? '잘했어!' : n >= FAIL ? '거의 다 왔어!' : '다시 해 보자!';
+      const hi = n >= PASS, JA = G && G.lang === 'ja', line = G.lang === 'zh' ? (hi ? '真棒！' : '再试试！') : JA ? (n === 100 ? 'すごい！' : hi ? 'よくできた！' : n >= FAIL ? 'あと少し！' : 'もう一回！') : n === 100 ? '최고야!' : hi ? '잘했어!' : n >= FAIL ? '거의 다 왔어!' : '다시 해 보자!';
       let fig = ''; try { fig = dogSVG(id, hi ? 'happy' : ''); } catch (e) { return ''; }
-      return `<div class="sw3-pet ${hi ? 'hi' : 'lo'}"><span class="sw3-fig">${fig}</span><span class="sw3-say" lang="${JA ? 'ja' : 'ko'}">${line}</span></div>`;
+      return `<div class="sw3-pet ${hi ? 'hi' : 'lo'}"><span class="sw3-fig">${fig}</span><span class="sw3-say" lang="${G.lang}">${line}</span></div>`;
     }
     function showResult(text) {
-      const w = G.words[G.i], g = G.lang === 'ja' ? gradeJa(text, w) : grade(text, w.ko), n = g.score;
+      const w = G.words[G.i], g = G.lang === 'zh' ? gradeZh(text,w) : G.lang === 'ja' ? gradeJa(text, w) : grade(text, w.ko), n = g.score;
       setPhase('result'); window.__sayScore = n; log('score', { n, text });
       G.best[G.i] = Math.max(G.best[G.i] == null ? -1 : G.best[G.i], n);
       const lv = n >= 90 ? 'a' : n >= PASS ? 'b' : n >= FAIL ? 'c' : 'd';
       G.E.root.dataset.lv = lv;
       say(LABEL(n), n >= PASS ? 'right' : 'wrong');
       let k = 0;                                                       // 정답 그대로(띄어쓰기·문장부호 포함) 쓰고 한글 음절마다 색
-      const shown = G.lang === 'ja' ? g.show : w.ko, scoreCh = G.lang === 'ja' ? (ch) => jn(ch).length > 0 : isSyl;
+      const shown = G.lang === 'zh' || G.lang === 'ja' ? g.show : w.ko, scoreCh = G.lang === 'zh' ? ch => /[\u3400-\u9fff]/.test(ch) : G.lang === 'ja' ? (ch) => jn(ch).length > 0 : isSyl;
       const tgt = g.cells.length ? [...String(shown)].map((ch) => { if (!scoreCh(ch)) return esc(ch); const c = g.cells[k++]; return `<i class="${c && (c.st === 'ok' || c.near) ? 'ok' : 'no'}">${esc(ch)}</i>`; }).join('') : esc(shown);
       G.E.res.innerHTML = `<div class="sw3-card lv-${lv}">
-          <div class="sw3-top"><div class="sw3-score"><span>Score</span><b>${n}</b></div>${petLine(n)}</div>
+          <div class="sw3-top"><div class="sw3-score"><span>${G.lang === 'zh' ? 'Word match' : 'Score'}</span><b>${n}</b></div>${petLine(n)}</div>
           <dl><dt>Answer</dt><dd class="sw3-tgt" lang="${G.lang}">${tgt}</dd><dt>Response</dt><dd lang="${G.lang}">${esc(text)}</dd></dl>
         </div>
         <div class="sw3-act"><button class="ghost" type="button" data-a="listen">${SPK}Listen Again</button><button class="ghost" type="button" data-a="retry">${AGAIN}Try Again</button><button class="cta" type="button" data-a="next">Next${NEXT}</button></div>`;
@@ -20768,7 +20863,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         try { if (G.A) G.A.right(); } catch (e) { /* 무시 */ }        // 단어당 한 번만 (Attempt가 막음)
       } else {
         Sound.pop ? Sound.pop() : Sound.tap();
-        if (tp.penalty && n < FAIL && (g.korean || g.japanese) && !G.paidWrong) { G.paidWrong = true; try { if (G.A) G.A.wrong(); } catch (e) { /* 무시 */ } }      // 53단계: Basic Expressions
+        if (tp.penalty && n < FAIL && (g.korean || g.japanese || g.chinese) && !G.paidWrong) { G.paidWrong = true; try { if (G.A) G.A.wrong(); } catch (e) { /* 무시 */ } }      // 53단계: Basic Expressions
       }
     }
     function next() {
@@ -20781,25 +20876,28 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       setPhase('done'); if (G.A) G.A.close();
       G.E.bar.style.width = '100%'; G.E.res.hidden = true;
       const got = G.best.filter((x) => x != null), ok = got.filter((x) => x >= PASS).length;
+      if (tp.onFinish) tp.onFinish({graded:got.length, total:G.words.length});
       G.E.done.hidden = false;
       G.E.done.innerHTML = `<h2>Done!</h2>${G.scored && got.length ? `<p class="sw2-avg"><b>${Math.round(got.reduce((a, b) => a + b, 0) / got.length)}</b><span>Average score</span></p><p class="fin-sum">${ok} of ${G.words.length} words scored ${PASS}+</p>` : `<p class="fin-sum">You practiced ${G.words.length} words</p>`}<div class="btns"><button class="cta" type="button" data-a="again">Play Again</button><button class="ghost" type="button" data-a="back">Back</button></div>`;
-      G.E.done.querySelector('[data-a="again"]').addEventListener('click', () => { Sound.tap(); Shell.go(screen, tp); });
+      G.E.done.querySelector('[data-a="again"]').addEventListener('click', () => { Sound.tap(); Shell.go(G.lang === 'zh' ? zhSpeaking : screen, tp); });
       G.E.done.querySelector('[data-a="back"]').addEventListener('click', () => { Sound.tap(); exit(); });
       { const ref = G.E.done.querySelector('.fin-sum'); CoinFx.attach(G.E.done, ref.nextSibling, G); }      // 53단계: 다른 게임처럼 끝 화면 코인 연출
       CoinFx.fanfare();
     }
     function unmount() {
+      if (tp && tp.stop) tp.stop();
       if (G) { abortRec('unmount'); clearTimeout(G.rt); clearTimeout(G.vt); G.tok++; if (G.A) G.A.close(); }
       offs.forEach((f) => { try { f(); } catch (e) { /* 무시 */ } }); offs = [];
       Sound.hold(false); AS(window.__asPref || 'auto'); AudioHub.voiceReset(); if (L) L.end(); L = null; G = null;
     }
     const screen = { id: 'say', mount, unmount };
-    window.__say = { match, score, grade, gradeJa, pron, feedback, get G() { return G; } };      // 확인용
+    window.__say = { match, score, grade, gradeJa, gradeZh, pron, feedback, get G() { return G; } };      // 확인용
     return { screen, match };
   })();
   /* 어휘 단원 · 한글 범위 · Basic Expressions 에서 여는 화면 */
   const VocabSay = { id: 'say', mount: (v, tp) => SayWord.screen.mount(v, tp.jv ? { id: 'ja:' + tp.id, lang: 'ja', words: JV.sayWords(wordsFor(tp, 'say')), app: 'ja', game: 'say', why: tp.name + ' Say the Word', exit: () => toModes(tp.base || tp) } : { id: 'snu:' + tp.id, words: wordsFor(tp, 'say'), app: 'snu', game: 'say', why: (tp.name ? tp.name + ' ' : '') + 'Say the Word', exit: () => toModes(tp.base || tp) }), unmount: () => SayWord.screen.unmount() };
   const HgSay = { id: 'hg-say', mount: (v, tp) => SayWord.screen.mount(v, tp), unmount: () => SayWord.screen.unmount() };
+  const zhSpeaking = { id:'zh-words', mount:(v,tp)=>SayWord.screen.mount(v,tp), unmount:()=>SayWord.screen.unmount() };
   const BeSay = { id: 'be-say', mount: (v, tp) => SayWord.screen.mount(v, tp), unmount: () => SayWord.screen.unmount() };
   /* ═════════ 게임 카드의 동작 아이콘 (한글·어휘 공통) ═════════
      · 같은 게임 = 같은 이름·아이콘·움직임: GAME_CARD[kind] = { name, desc, art }

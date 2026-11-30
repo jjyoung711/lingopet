@@ -1,0 +1,74 @@
+.ja-lc.zh .ja-flag { background:linear-gradient(150deg,#16a186,#087858); }
+#app[data-screen="zh-hub"] .hb-big { background:#dcf5ec; color:#117454; }
+#app[data-screen="zh-hub"] .h-title span { color:#117454; }
+.py-menu, .py-reference { width:100%; max-width:490px; margin-inline:auto; }
+.py-menu .ip-top { width:100%; margin:0 0 14px; }
+.py-menu .h-title { margin:0; white-space:nowrap; }
+.py-menu .ja-toc { grid-template-columns:1fr; }
+.py-menu .py-stage { flex-direction:row; align-items:center; min-height:61px; gap:13px; padding:9px 15px; }
+.py-stage .py-num { flex:none; display:grid; place-items:center; width:35px; height:35px; border-radius:12px; background:#edf2f2; color:#526762; font:900 18px/1 var(--font-ui); }
+.py-menu [aria-current="step"] { border-color:#78c6ac; }
+.py-menu [aria-current="step"] .py-num,.py-stage.done .py-num { color:#0c7053; background:#d9f3e6; }
+.py-stage .py-name { display:flex; flex-direction:column; flex:1; gap:3px; letter-spacing:0; text-align:left; }
+.py-stage .py-name b { color:var(--ink,#25332f); font:900 17px/1.2 var(--font-ui); }
+.py-stage .py-name small { color:#586d65; font:700 14px/1.25 var(--font-ui); }
+.py-stage .py-go { width:17px; height:17px; color:#647b71; }
+.py-stage .py-go svg { width:100%; height:100%; }
+.py-menu .py-stage .ja-ok { position:static; flex:none; }
+.py-ref { gap:14px; }
+.py-reference { color:var(--ink,#26352e); text-align:center; }
+.py-reference button { color:inherit; cursor:pointer; touch-action:manipulation; }
+.py-cell,.py-row-play { border:2px solid #dce6e1; border-bottom-width:4px; border-radius:14px; background:white; min-width:0; min-height:44px; }
+.py-reference button:active,.py-reference button.py-active { border-color:#39a37c; background:#e0f7ea; color:#096b4c; }
+.py-reference button:focus-visible,.py-stage:focus-visible { outline:3px solid #086b54; outline-offset:2px; }
+.py-row-play { display:inline-flex; align-items:center; justify-content:center; padding:5px 9px; gap:3px; background:#eff6f2; }
+.py-row-play svg { width:19px; height:19px; }
+.py-cell b,.py-base b { font:850 clamp(19px,5.2vw,26px)/1.22 var(--font-ui); }
+.py-reference .py-contour { width:35px; height:27px; fill:none; stroke:currentColor; stroke-width:3.2; stroke-linejoin:round; stroke-linecap:round; color:#177954; }
+.py-tone-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:7px 0 15px; }
+.py-tone-grid .py-cell { min-height:102px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
+.py-tone-grid .py-cell b { font-size:29px; }
+.py-tone-grid small { font:750 13px/1.15 var(--font-ui); color:#586c62; }
+.py-matrix { width:100%; table-layout:fixed; border-spacing:3px 4px; }
+.py-matrix thead th { padding:0 0 2px; color:#315748; font:800 14px/1 var(--font-ui); }
+.py-matrix thead .py-contour { width:21px; height:17px; vertical-align:middle; margin-left:3px; }
+.py-matrix th,.py-matrix td { padding:0; }
+.py-matrix button { width:100%; min-height:44px; padding:2px; border-radius:10px; }
+.py-base { flex-direction:column; gap:0; }
+.py-base b { font-size:16px; }
+.py-base svg { width:13px; height:13px; }
+.py-families { display:grid; gap:12px; margin:8px 0; }
+.py-family { display:grid; grid-template-columns:42px repeat(4,minmax(0,1fr)); gap:5px; }
+.py-family .py-cell { padding:4px 1px; }
+.py-example { display:flex; align-items:center; justify-content:center; gap:12px; padding:8px 0 14px; font:800 20px/1.25 var(--font-ui); }
+.py-example button { padding:3px 12px; }
+.py-ref .py-start { display:flex; justify-content:center; width:100%; }
+.py-ref .py-start .cta { min-width:170px; }
+.py-note,.py-credits { margin:0; color:#51635b; font:700 14px/1.4 var(--font-ui); text-align:center; }
+.py-credits { font-size:12px; }
+.py-credits summary { cursor:pointer; padding:6px; }
+.py-credits a { color:#146a50; }
+.py-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.py-quiz .ja-o { height:clamp(74px,14vh,112px); font:850 clamp(26px,8vw,42px)/1.15 var(--font-ui); }
+.py-prompt { margin:0; color:#233d2f; font:850 24px/1.3 var(--font-ui); }
+.py-quiz .py-word-option { display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:18px; }
+.py-word-option .wa { width:75px; height:54px; }
+.py-say .py-spoken { color:#17634e; font:700 14px/1.35 var(--font-ui); }
+.py-say .sw2-ko { font-family:var(--font-ui); }
+.py-say .sw2-en { color:#46584f; }
+.py-say .sw2-intro[hidden],.py-ref [hidden],.py-quiz [hidden] { display:none; }
+@media(max-width:350px) {
+  .py-family { grid-template-columns:38px repeat(4,minmax(0,1fr)); gap:3px; }
+  .py-cell b { font-size:19px; }
+  .py-matrix { border-spacing:2px 4px; }
+}
+.py-menu .ip-top,.py-ref .ip-top,.py-quiz .ip-top { display:flex; align-items:center; gap:12px; width:100%; max-width:490px; color:#4a6155; font:800 14px/1.2 var(--font-ui); }
+.py-menu .ip-bar,.py-ref .ip-bar,.py-quiz .ip-bar { flex:1; height:7px; border-radius:99px; background:#e3eee8; overflow:hidden; }
+.py-menu .ip-bar i,.py-ref .ip-bar i,.py-quiz .ip-bar i { display:block; height:100%; background:#28a982; border-radius:inherit; }
+/* Keep space above vowels for tone marks, including with offline system fonts. */
+.py-stage .py-name small,.py-reference .py-cell b,.py-base b,.py-quiz .ja-o,.py-say .sw2-ko,.py-say .py-spoken {
+  font-family:Nunito,Arial,"DejaVu Sans",sans-serif;
+  line-height:1.4;
+}
+.py-say .sw2-ko { overflow:visible; padding-block:2px; }
+.py-family em { color:#116a50; font-style:normal; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#92d2b8; }
