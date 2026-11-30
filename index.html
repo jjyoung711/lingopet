@@ -2693,6 +2693,9 @@ button.pr-g:active{transform:translateY(1px)}
 .wr-pic{display:block;width:100%;aspect-ratio:5/4;padding:8px;border:0;border-radius:12px;background:#F7F3EA;cursor:pointer;transition:background .15s}
 .wr-card.on .wr-pic{background:#E6FAF3;box-shadow:inset 0 0 0 3px var(--mint,#2FC09A)}
 .wr-wear.off{color:var(--ink-2)}
+/* 158단계: 가게 탭 6개 → 3칸 × 2줄 (Accessories까지 글자가 잘리지 않게) */
+.shop .sh-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px}
+.shop .sh-tabs button{min-height:38px;padding:0 6px;font-size:13.5px;white-space:nowrap}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -8861,7 +8864,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── Pet Shop: 지금 키우는 동물에 맞는 상품만 ─────────
      Care(먹이·물·위생, 소모품) · Furniture(가구·생활용품) · Decor(장식) · My Items(산 가구 놓기·보관)
      가구는 한 번만 결제하는 영구 소유품. 사면 빈 추천 자리에 바로 놓이고, 집에 들어가면 보임 */
-  const SHOP_TABS = [['care', 'Care'], ['furniture', 'Furniture'], ['toys', 'Toys'], ['decor', 'Decor'], ['mine', 'My Items']];
+  const SHOP_TABS = [['care', 'Care'], ['furniture', 'Furniture'], ['toys', 'Toys'], ['decor', 'Decor'], ['wear', 'Accessories'], ['mine', 'My Items']];      // 158단계: 착용하는 것은 모두 Accessories
   /* 자리 고르기: 놓을 수 있는 자리만. 다른 물건이 있으면 그 물건은 보관함으로 */
   const SlotSheet = (() => {
     let el = null;
@@ -8912,8 +8915,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       waitReady(v, () => {
         const S = Pet.S, D = S.dog, sp = D ? spOf(D.breed).id : null;
         if (sp) Pet.home(sp);
-        if (Shop.tab === 'wear' && !(sp === 'dog' && PetAcc.has(petId(D.breed)))) Shop.tab = 'care';      // 156단계: Wear 탭은 강아지만
-        const sec = h('section', 'shop', `          <nav class="sh-tabs" role="tablist">${(sp === 'dog' && typeof PetAcc !== 'undefined' && PetAcc.has(petId(D.breed)) ? SHOP_TABS.slice(0, 4).concat([['wear', 'Wear']], SHOP_TABS.slice(4)) : SHOP_TABS).map(([k, l]) => `<button type="button" role="tab" data-k="${k}">${l}</button>`).join('')}</nav><div class="shop-body"></div><p class="shop-msg" role="status" aria-live="polite"></p>`);
+        const sec = h('section', 'shop', `          <nav class="sh-tabs" role="tablist">${SHOP_TABS.map(([k, l]) => `<button type="button" role="tab" data-k="${k}">${l}</button>`).join('')}</nav><div class="shop-body"></div><p class="shop-msg" role="status" aria-live="polite"></p>`);
         v.appendChild(sec);
         const body = sec.querySelector('.shop-body'), msg = sec.querySelector('.shop-msg');
         Shell.esc(() => { if (DecoPreview.isOpen()) { DecoPreview.close(); return true; } if (SlotSheet.isOpen()) { SlotSheet.close(); return true; } return false; });
@@ -8994,6 +8996,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
            머리 1개 + 목 1개, 강아지마다 따로 저장. 장난감 4종은 Toys에서 산 것(또는 여기서 사기)을 머리에 얹을 수 있음. 착용·미리보기는 꾸미기라 보상 없음 */
         function wearTab() {
           const pid = petId(D.breed), fr = frameOf(pid, true), box = h('div', 'wr');
+          const oldCollar = () => { if (!Pet.S.owned.collar) return; const it = PetCore.ITEM.collar, row = h('section', 'sh-line', `<h4>${esc(itemName(it))}</h4><div class="shop-grid wr-grid"></div>`); row.querySelector('.wr-grid').appendChild(toyCard(it, 0)); box.appendChild(row); };      // 예전에 산 목걸이·리본
+          if (!(typeof PetAcc !== 'undefined' && PetAcc.has(pid))) { box.appendChild(h('p', 'mi-empty', 'Accessories are for puppies for now. More friends are coming soon!')); oldCollar(); return box; }
           if (Shop.tryPet !== D.id) { Shop.tryPet = D.id; Shop.try = {}; }
           const T = Shop.try, worn = () => Pet.accOf(), shown = () => { const w = worn(); return { head: 'head' in T ? T.head : w.head, neck: 'neck' in T ? T.neck : w.neck }; };
           const nm = (a) => esc(PetCore.ACC[a.id].name);
@@ -9030,6 +9034,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
             const row = h('section', 'sh-line', `<h4>${title}</h4><div class="shop-grid wr-grid"></div>`), g = row.querySelector('.wr-grid');
             list.forEach((a) => g.appendChild(card(a, n++))); box.appendChild(row);
           });
+          oldCollar();
           paintFig();
           return box;
         }
@@ -9106,8 +9111,6 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         /* My Items: 이 동물의 집에 있는 가구 (놓기·옮기기·보관). 보관해도 소유는 그대로, 환불 없음 */
         function mine() {
           const box = h('div', 'mi-list'), hm = S.home[sp];
-          if (Pet.leashes().own) box.appendChild(h('div', 'mi-row', `<span class="mi-art lsh">${leashPic('mint', 44)}</span><span class="tx"><b>Leash</b><small class="on">For every pet</small></span><span class="mi-b"><span class="dc-eq">Owned</span></span>`));      // 153단계
-          if (Pet.bags()) box.appendChild(h('div', 'mi-row', `<span class="mi-art lsh">${BAG_IC}</span><span class="tx"><b>Poop Bags</b><small>For walks</small></span><span class="mi-b"><span class="dc-eq">×${Pet.bags()}</span></span>`));
           const list = Object.keys(hm.items).filter((id) => FURN[id]).sort((a, b) => (hm.items[a].slot ? 0 : 1) - (hm.items[b].slot ? 0 : 1) || hm.items[a].at - hm.items[b].at);
           if (!list.length) box.appendChild(h('p', 'mi-empty', `No furniture yet. Your ${esc(spOf(D.breed).pet)}'s home starts empty — buy something in Furniture or Decor and it will appear in the room.`));
           list.forEach((id) => {
@@ -9148,7 +9151,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           if (Shop.tab === 'care') {
             const care = PET_CONFIG.items.filter((it) => it.kind === 'use'); care.forEach((it, i) => grid.appendChild(careCard(it, i)));
             const bc = bibleCard(care.length); grid.appendChild(bc);
-            grid.appendChild(leashCard('mint', 'Mint', care.length + 1)); grid.appendChild(bagCard(care.length + 2));      // 153단계: 산책용품 = 공용 목줄 · 똥봉투
+            // 158단계: 목줄·똥봉투는 산책하기 화면에서만 보이고 삼 (가게에는 없음)
             if (Shop.focus === 'bible') { Shop.focus = null; bc.classList.add('flash'); requestAnimationFrame(() => { try { bc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { bc.scrollIntoView(); } }); }
           }
           else if (Shop.tab === 'wear') { body.appendChild(wearTab()); return; }
@@ -9196,7 +9199,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
             const cat = 'Decor';   // 벽·창가 장식 등 등급 세트에 없는 물건
             const fs = FURN_LIST.filter((f) => f.sp === sp && !f.tier && !f.retired).sort((a, b) => a.price - b.price);
             fs.forEach((f, i) => grid.appendChild(furnCard(f, i)));
-            PET_CONFIG.items.filter((it) => (cat === 'Furniture' ? it.kind === 'toy' && !it.sp : it.id === 'collar' && !!Pet.S.owned.collar)).forEach((it, i) => grid.appendChild(toyCard(it, fs.length + i)));      // 152단계: 목걸이는 상점에서 뺌 (이미 산 사람은 벗기·입히기만)
+            if (cat === 'Furniture') PET_CONFIG.items.filter((it) => it.kind === 'toy' && !it.sp).forEach((it, i) => grid.appendChild(toyCard(it, fs.length + i)));      // 158단계: 목걸이(예전에 산 사람)는 Accessories로
             if (!grid.children.length) more.remove();
             return;
           }
@@ -12206,7 +12209,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.81.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.82.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
