@@ -2671,6 +2671,8 @@ button.pr-g:active{transform:translateY(1px)}
 .wk-pick::before{content:'';width:0;height:0;border:8px solid transparent;border-bottom:10px solid rgba(255,255,255,.95);margin:-14px 0 -2px;transform:translateX(var(--ax,0px))}
 @keyframes wk-plus{0%{opacity:0;transform:translate(-50%,-60%) scale(.6)}20%{opacity:1;transform:translate(-50%,-100%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
 .sh-bag .sh-ic svg{width:46px;height:46px}
+/* 155단계: 방 그릇에 담긴 사료·물 */
+.pr-dfill{position:absolute;z-index:4;pointer-events:none;transform-origin:50% 60%;transition:transform .25s ease-out}.pr-dfill svg{display:block;width:100%;height:auto}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -5963,10 +5965,10 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
 
   /* 자리: x, y = 방 비율. back/floor/dish/rug는 밑변 가운데, wall은 가운데가 그 점. s = 뒤쪽 자리는 조금 작게 */
   const HOME_SLOTS = {
-    dog:     { wallL: { x: 0.2, y: 0.2, k: 'wall' }, wallR: { x: 0.8, y: 0.2, k: 'wall' }, backL: { x: 0.19, y: 0.64, k: 'back', s: 0.95 }, lamp: { x: 0.385, y: 0.625, k: 'back', s: 0.92 }, backR: { x: 0.81, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.1, y: 0.83, k: 'floor' }, floorR: { x: 0.9, y: 0.83, k: 'floor' }, dish: { x: 0.72, y: 0.72, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' } },
-    cat:     { wallL: { x: 0.17, y: 0.25, k: 'wall' }, wallR: { x: 0.83, y: 0.25, k: 'wall' }, window: { x: 0.5, y: 0.367, k: 'sill' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, toy: { x: 0.39, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.84, k: 'floor' }, floorR: { x: 0.89, y: 0.84, k: 'floor' }, dish: { x: 0.72, y: 0.72, k: 'dish' } },
-    hamster: { backL: { x: 0.21, y: 0.655, k: 'back', s: 0.95 }, backC: { x: 0.5, y: 0.64, k: 'back', s: 0.9 }, backR: { x: 0.79, y: 0.655, k: 'back', s: 0.95 }, bottle: { x: 0.645, y: 0.695, k: 'back', s: 0.95 }, floorL: { x: 0.13, y: 0.8, k: 'floor' }, floorR: { x: 0.87, y: 0.8, k: 'floor' }, dish: { x: 0.38, y: 0.72, k: 'dish' } },
-    rabbit:  { wallL: { x: 0.33, y: 0.37, k: 'wall' }, wallR: { x: 0.67, y: 0.37, k: 'wall' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.41, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.83, k: 'floor' }, floorR: { x: 0.89, y: 0.83, k: 'floor' }, dish: { x: 0.72, y: 0.72, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' } },
+    dog:     { wallL: { x: 0.2, y: 0.2, k: 'wall' }, wallR: { x: 0.8, y: 0.2, k: 'wall' }, backL: { x: 0.19, y: 0.64, k: 'back', s: 0.95 }, lamp: { x: 0.385, y: 0.625, k: 'back', s: 0.92 }, backR: { x: 0.81, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.1, y: 0.83, k: 'floor' }, floorR: { x: 0.9, y: 0.83, k: 'floor' }, dish: { x: 0.72, y: 0.865, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' } },
+    cat:     { wallL: { x: 0.17, y: 0.25, k: 'wall' }, wallR: { x: 0.83, y: 0.25, k: 'wall' }, window: { x: 0.5, y: 0.367, k: 'sill' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, toy: { x: 0.39, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.84, k: 'floor' }, floorR: { x: 0.89, y: 0.84, k: 'floor' }, dish: { x: 0.72, y: 0.865, k: 'dish' } },
+    hamster: { backL: { x: 0.21, y: 0.655, k: 'back', s: 0.95 }, backC: { x: 0.5, y: 0.64, k: 'back', s: 0.9 }, backR: { x: 0.79, y: 0.655, k: 'back', s: 0.95 }, bottle: { x: 0.645, y: 0.695, k: 'back', s: 0.95 }, floorL: { x: 0.13, y: 0.8, k: 'floor' }, floorR: { x: 0.87, y: 0.8, k: 'floor' }, dish: { x: 0.38, y: 0.825, k: 'dish' } },
+    rabbit:  { wallL: { x: 0.33, y: 0.37, k: 'wall' }, wallR: { x: 0.67, y: 0.37, k: 'wall' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.41, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.83, k: 'floor' }, floorR: { x: 0.89, y: 0.83, k: 'floor' }, dish: { x: 0.72, y: 0.87, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' } },
   };
 
   const SLOT_LABEL = { wallL: 'Left wall', wallR: 'Right wall', window: 'Windowsill', backL: 'Back left', backC: 'Back middle', lamp: 'Back middle', toy: 'Back middle', bottle: 'Bottle spot', backR: 'Back right', floorL: 'Floor left', floorR: 'Floor right', dish: 'Bowl spot', rug: 'Middle of the floor' };
@@ -7325,7 +7327,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       E.rug.replaceChildren(); E.furn.replaceChildren();
       for (const slot of Object.keys(used)) {
         const g = SL[slot]; if (!g) continue;
-        const id = used[slot], it = id ? FURN[id] : Object.assign({ w: sp === 'hamster' ? 0.12 : 0.15 }, BASIC_DISH);
+        const id = used[slot], it = id ? FURN[id] : Object.assign({ w: sp === 'hamster' ? 0.17 : 0.22 }, BASIC_DISH);      // 155단계: 기본 그릇을 크게 (펫이 가서 먹음)
         const w = it.w * (g.s || 1), xx = g.k === 'wall' || g.k === 'sill' ? g.x : Math.max(w / 2 + 0.01, Math.min(1 - w / 2 - 0.01, g.x));
         const el = h('div', `f-item f-${g.k}${slot === 'dish' ? ' f-dish' : ''}${slot === 'bottle' ? ' f-bottle' : ''}${it.img ? ' img' : ''}${id && !was.has(id) ? ' new' : ''}`, furnSVG(it));
         el.style.cssText = `left:${(xx * 100).toFixed(2)}%;top:${(g.y * 100).toFixed(2)}%;width:${(w * 100).toFixed(2)}%;z-index:${g.k === 'wall' || g.k === 'sill' ? 1 : Math.round(g.y * 100)}`;
@@ -7386,8 +7388,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     let walkA = null;
     function curX() { if (!walkA) return x; const r0 = E.dog.getBoundingClientRect(), b0 = stageBox(); return r0.left - b0.left + r0.width / 2; }
     function stopWalk() { if (E && E.wfOn) walkFrames(false); if (!walkA) return; const c = curX(); try { walkA.cancel(); } catch (e) { /* 무시 */ } walkA = null; E.dog.style.left = c + 'px'; x = c; if (E.hop) E.hop.classList.remove('step'); }
-    async function moveTo(px, run) {
-      stopClip(); stopWalk(); px = clampX(px);
+    async function moveTo(px, run, free) {
+      stopClip(); stopWalk(); if (free) { const W = stageBox().width, r = typeof free === 'number' ? free : reach() * 0.7; px = Math.max(r, Math.min(W - r, px)); } else px = clampX(px);
       const dist = Math.abs(px - x); if (dist < 4) return;
       turn(px > x ? 1 : -1);
       if ((NO_FLIP.has(PID) && px < x) || (CLIP && CLIP.seq && CLIP.seq.walk && px > x)) walkFrames(true, px > x ? 1 : -1);      // 80단계: 오른쪽 걷기 그림이 있으면 그것도
@@ -7427,9 +7429,35 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       const hasSleep = !!(CLIP && CLIP.seq && CLIP.seq.sleep);      // 77단계: 잠 그림이 있으면 그 그림이 뜰 때까지 표정은 그대로 (눈 뜬 웃는 얼굴 + Zzz 방지)
       E.nap = true; window.__nap = 1; E.dog.classList.add('napping'); E.dog.classList.toggle('hasslp', hasSleep); if (!hasSleep) { playExpr = 'happy'; setExpr(); }
       if (!E.zz && !(CLIP && CLIP.seq && CLIP.seq.sleep && !CLIP.noZ)) { E.zz = h('span', 'pr-zz', '<i>z</i><i>z</i><i>Z</i>'); E.dog.appendChild(E.zz); }      // 71단계: 잠 그림에 Z가 그려져 있으면(요크셔·잭 러셀) 앱의 Zzz는 겹치지 않게 뺌
-      if (!busy && !mode) sleepFrame(true);      // 75단계: 잠드는 즉시 잠 그림
+      if (bedEl()) goBed(); else if (!busy && !mode) sleepFrame(true);      // 75단계: 잠드는 즉시 잠 그림 · 155단계: 침대가 있으면 걸어가서 침대 위에서
+    }
+    /* 155단계: 침대(방석)를 놓으면 낮잠은 그 위에서 — 걸어가서 폴짝 올라가 누움, 깨면 내려옴 */
+    function bedEl() {
+      if (!E || !E.furn) return null;
+      return [...E.furn.querySelectorAll('.f-item[data-id]')].find((el) => { const f = FURN[el.dataset.id], part = f ? String(f.id).split('.')[1] : ''; return f && el.dataset.slot !== 'window' && (f.line === 'bed' || part === 'bed' || part === 'cushion'); }) || null;
+    }
+    async function goBed() {
+      const el = bedEl(); if (!el || !E.nap || E.onBed || E.bedGo) return false;
+      E.bedGo = true; sleepFrame(false);
+      const sc = Math.max(0.55, Math.min(1, (el.getBoundingClientRect().width * 1.25) / dogW()));      // 침대보다 너무 크지 않게
+      { const b = stageBox(), r = el.getBoundingClientRect(); await moveTo(r.left - b.left + r.width / 2, false, dogW() * sc * 0.5 + 4); }      // 누운 몸이 화면 밖으로 잘리지 않는 데까지
+      if (!E || !E.nap || busy || mode) { if (E) E.bedGo = false; return false; }
+      const b = stageBox(), r = el.getBoundingClientRect(), feet = b.height * RM.feet, top = r.bottom - b.top - r.height * 0.22, dy = top - feet;
+      E.onBed = el.dataset.id; E.bedDy = dy; E.bedSc = sc; window.__onBed = E.onBed;
+      try { E.dog.animate([{ translate: '0 0' }, { translate: `0 ${(Math.min(dy, 0) - 26).toFixed(1)}px`, offset: 0.55 }, { translate: `0 ${dy.toFixed(1)}px` }], { duration: 460, easing: 'ease-out' }); E.hop.animate([{ scale: '1' }, { scale: String(sc) }], { duration: 460, easing: 'ease-out' }); } catch (e) { /* 무시 */ }
+      E.dog.style.translate = `0 ${dy.toFixed(1)}px`; E.hop.style.scale = String(sc); E.dog.classList.add('on-bed');
+      try { Sound.bounce && Sound.bounce(0.35); } catch (e) { /* 무시 */ }
+      await L.wait(480); if (!E) return false; E.bedGo = false;
+      if (E.nap && !busy && !mode) sleepFrame(true);
+      return true;
+    }
+    function offBed() {
+      if (!E || !E.onBed) return; const dy = E.bedDy || 0, sc = E.bedSc || 1; E.onBed = null; window.__onBed = null; E.dog.classList.remove('on-bed');
+      try { E.dog.animate([{ translate: `0 ${dy.toFixed(1)}px` }, { translate: `0 ${(Math.min(dy, 0) - 20).toFixed(1)}px`, offset: 0.4 }, { translate: '0 0' }], { duration: 380, easing: 'ease-in' }); E.hop.animate([{ scale: String(sc) }, { scale: '1' }], { duration: 380 }); } catch (e) { /* 무시 */ }
+      E.dog.style.translate = ''; E.hop.style.scale = '';
     }
     function wake() {
+      if (E) { E.bedGo = false; offBed(); }
       if (!E || !E.nap) return;
       E.nap = false; window.__nap = 0; E.dog.classList.remove('napping', 'hasslp'); if (E.zz) { E.zz.remove(); E.zz = null; }
       if (playExpr === 'happy') { playExpr = ''; setExpr(); }
@@ -7486,6 +7514,22 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     /* ── 먹이·물: 그릇(따로 만든 요소)을 펫 앞에 놓고 → 먹고 → 끝났을 때만 물품 사용 ── */
     /* ── 먹이·물 주기: 그릇이 날아와 놓임 → 사료·물을 부음(소리) → 펫이 고개를 숙이고 먹음(사료·물방울이 튐) → 다 먹고 나면 수치 100 ──
        그림은 펫마다 한 장(acts/<id>.webp). 자기 시트가 없는 펫(말티즈·포메·정글리안)은 그릇·붓는 그림만 빌리고 몸은 원래 그림으로 숙임 */
+    /* 155단계: 방에 놓인 그릇(기본 그릇 또는 산 그릇 세트) — 밥은 왼쪽 그릇, 물은 오른쪽 그릇 (햄스터의 밥그릇 하나짜리는 가운데) */
+    function dishSpot(food) {
+      const el = E && E.furn && E.furn.querySelector('.f-dish'); if (!el) return null;
+      const b = stageBox(), r = el.getBoundingClientRect(); if (!r.width) return null;
+      const f = el.dataset.id ? FURN[el.dataset.id] : null, single = !!(f && f.line === 'bowl');
+      const fx = single ? 0.5 : food ? 0.27 : 0.73, w = r.width * (single ? 0.62 : 0.36);
+      return { el, x: r.left - b.left + r.width * fx, y: r.bottom - b.top - r.height * 0.1, rim: r.top - b.top + r.height * 0.36, w };
+    }
+    function dishFill(sp, food) {                                     // 그릇에 담긴 사료·물 (먹으면서 줄어듦)
+      const w = sp.w * 0.78, el = h('span', 'pr-dfill ' + (food ? 'food' : 'water'), food
+        ? `<svg viewBox="0 0 60 20" aria-hidden="true">${[[12, 13], [20, 9], [28, 12], [36, 8], [44, 12], [24, 15], [34, 15], [16, 9], [40, 15], [48, 9], [30, 6]].map(([cx, cy], i) => `<circle cx="${cx}" cy="${cy}" r="${4 + (i % 3) * 0.6}" fill="${['#B5753A', '#9C6230', '#C98B4E'][i % 3]}"/>`).join('')}</svg>`
+        : '<svg viewBox="0 0 60 20" aria-hidden="true"><ellipse cx="30" cy="11" rx="27" ry="7" fill="#7CC6EE"/><ellipse cx="24" cy="9" rx="11" ry="2.4" fill="#fff" opacity=".6"/></svg>');
+      el.style.cssText = `left:${(sp.x - w / 2).toFixed(1)}px;top:${(sp.rim - w * 0.18).toFixed(1)}px;width:${w.toFixed(1)}px`;
+      E.fx.appendChild(el); el.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'ease-out' });
+      return el;
+    }
     async function feedOrWater(kind) {
       const care = kind, c0 = Pet.canCare(care), food = kind === 'food';
       if (!c0.ok) return refuse(c0, care, food ? SP.food : 'Water');
@@ -7504,10 +7548,15 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (!own && CLIP && CLIP.seq[food ? 'eat' : 'drink'] && clipReady && E.clip) {
         const q = CLIP.seq[food ? 'eat' : 'drink'], show = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; window.__feed.frames = (window.__feed.frames || '') + q.indexOf(f); };
         stopWalk(); sleepFrame(false); step('frames'); turn(1);
+        const spot0 = dishSpot(food), bk0 = food ? 'eat' : 'drink', drawn = !(CLIP.bowlIn && CLIP.bowlIn[bk0] === false);
+        if (spot0) {                                                  // 155단계: 그릇 왼쪽에 서서 (오른쪽을 보고) 먹음
+          const d0 = E.dog.getBoundingClientRect(), sb0 = stageBox(), mouth = d0.left - sb0.left + d0.width * 0.74, want = x + (spot0.x - mouth);
+          if (Math.abs(clampX(want) - want) < 8) { await moveTo(want, false); turn(1); await life.wait(60); if (!life.alive) return; E.dishUse = spot0; if (drawn) spot0.el.style.visibility = 'hidden'; window.__feed.dish = 1; }
+        }
         const near = E.dog.getBoundingClientRect(), sb = stageBox();
         show(q[0]); E.clip.hidden = false; E.spr.style.visibility = 'hidden';
         let fb = null; const bk = food ? 'eat' : 'drink';      // 75단계: 그릇이 그려지지 않은 먹기 그림(요키·잭 러셀 새 시트)은 앱 그릇을 입 앞에 놓음
-        if (got && M && M.c && CLIP.bowlIn && CLIP.bowlIn[bk] === false && CLIP.bowlAt && CLIP.bowlAt[bk]) {
+        if (got && !E.dishUse && M && M.c && CLIP.bowlIn && CLIP.bowlIn[bk] === false && CLIP.bowlAt && CLIP.bowlAt[bk]) {
           const cr = E.clip.getBoundingClientRect(), ax = CLIP.bowlAt[bk][0], ay = CLIP.bowlAt[bk][1], w = cr.width * 0.34, m = M.c[food ? '01' : '03'], hg = w * m[3] / m[2];
           fb = h('span', 'pr-actp', actPic(aid, 0, food ? 1 : 3, true, w)); fb.style.left = (cr.left - sb.left + cr.width * ax / 512 - w / 2) + 'px'; fb.style.top = (cr.top - sb.top + cr.height * ay / 512 - hg) + 'px'; fb.style.width = w + 'px';
           E.fx.appendChild(fb); made.push(fb); fb.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); window.__feed.bowl = 1;
@@ -7530,6 +7579,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         show(q[5]); await life.wait(900); if (!life.alive) return;
         }
         if (fb) fb.remove();
+        if (E.dishUse) { E.dishUse.el.style.visibility = ''; E.dishUse = null; }
         E.clip.hidden = true; E.spr.style.visibility = '';
         playExpr = 'happy'; setExpr(); life.later(() => { playExpr = ''; if (life.alive) setExpr(); }, 1100);
         const r = finish(); step('done'); window.__feed.ok = !!r.ok; lock(false); return;
@@ -7542,7 +7592,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       { const r0 = E.dog.getBoundingClientRect(), b0 = stageBox(), cur = r0.left - b0.left + r0.width / 2;      // 걸어가던 중이었다면 지금 자리에서 멈춤 (그릇을 놓을 자리가 어긋나지 않게)
         if (walkA || Math.abs(cur - x) > 2) { stopWalk(); motion = ''; paint(); await life.wait(30); } }
       const b = stageBox(), fy = b.height * RM.feet, FIT = own && PET_FIT[PID] && PET_FIT[PID].a && PET_FIT[PID].a[food ? 'eat' : 'drink'];
-      const dir = NO_FLIP.has(PID) ? 1 : x < b.width / 2 ? 1 : -1;      // 그릇은 방 안쪽에 놓임 (뒤집지 않는 펫은 늘 오른쪽)
+      let dir = NO_FLIP.has(PID) ? 1 : x < b.width / 2 ? 1 : -1;      // 그릇은 방 안쪽에 놓임 (뒤집지 않는 펫은 늘 오른쪽)
+      const spot = dishSpot(food); let useDish = false;
       /* 시트 속 좌표 → 방 좌표. 자기 시트가 있으면 프레임을 지금 서 있는 그림(보통 표정) 위에 그대로 겹침: 얼굴 크기·위치가 같아서 그림이 바뀌어도 커지거나 튀지 않음 */
       /* 첫 프레임(보통 얼굴)은 서 있는 보통 그림에, 마지막 프레임(웃는 얼굴)은 웃는 그림에 맞춘 배율·자리를 씀 (시트 안에서도 프레임마다 머리 크기가 조금 달라서) */
       const fitOf = (last) => { if (!FIT) return null; if (!last) return { s: FIT.s0, d: FIT.d0 }; const t = exprFit(PID, 'happy'); return { s: FIT.s3 * t.s, d: [FIT.d3[0] * t.s + t.x, FIT.d3[1] * t.s + t.y] }; };
@@ -7553,25 +7604,32 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const mir = (px) => (dir > 0 ? px : 2 * cxD - px), bxu = L0 + k * (A.bowl[0] + A.bowl[2]) / 2;
         return { k, S, top: T0, left: dir > 0 ? L0 : 2 * cxD - (L0 + S), bw: k * (A.bowl[2] - A.bowl[0]), bh: k * (A.bowl[3] - A.bowl[1]), bx: mir(bxu), by: T0 + k * A.bowl[3] };
       };
+      if (spot) {                                                     // 155단계: 방의 그릇까지 걸어가서 (입이 그릇 위에 오게) 거기서 먹음
+        const cands = NO_FLIP.has(PID) ? [1] : spot.x >= x ? [1, -1] : [-1, 1];
+        for (const d of cands) { dir = d; turn(d); const g0 = geo(), want = x + (spot.x - g0.bx); if (Math.abs(clampX(want) - want) < 6) { if (Math.abs(want - x) > 3) { await moveTo(want, false); if (!life.alive) return; } useDish = true; break; } }
+        if (!useDish) dir = NO_FLIP.has(PID) ? 1 : x < b.width / 2 ? 1 : -1;
+      }
       turn(dir); let g = geo();
-      { const over = dir > 0 ? g.bx + g.bw / 2 + 8 - b.width : -(g.bx - g.bw / 2 - 8); if (over > 4) { await moveTo(clampX(x - dir * over), false); turn(dir); await life.wait(60); g = geo(); } }      // 그릇이 방 밖으로 나가면 펫이 조금 비켜섬
+      if (!useDish) { const over = dir > 0 ? g.bx + g.bw / 2 + 8 - b.width : -(g.bx - g.bw / 2 - 8); if (over > 4) { await moveTo(clampX(x - dir * over), false); turn(dir); await life.wait(60); g = geo(); } }      // 그릇이 방 밖으로 나가면 펫이 조금 비켜섬
       feel(['perk'], 0);
       let k = g.k, bw = g.bw, bh = g.bh, bx = g.bx, by = g.by;                                                 // 그릇 바닥의 가운데
+      if (useDish) { bx = spot.x; by = spot.y; bw = Math.min(bw, spot.w * 1.1); bh = bw * 0.45; }
       const pic = (r, c, w) => actPic(aid, r, c, true, w);
       const put = (r, c, w) => { const m = M.c['' + r + c], e = h('span', 'pr-actp', pic(r, c, w)), hg = w * m[3] / m[2]; e.style.left = (bx - w / 2) + 'px'; e.style.top = (by - hg) + 'px'; e.style.width = w + 'px'; E.fx.appendChild(e); made.push(e); return e; };
       const burst = (n, far) => { for (let i = 0; i < n; i++) { const w = k * (food ? 30 : 34) * (0.7 + Math.random() * 0.5);
         particle(bx + (Math.random() - 0.5) * bw * 0.5, by - bh * 0.9, pic(4, food ? 0 : 1, w), 'actp', (Math.random() - 0.5) * bw * (far ? 1.9 : 1.3), -bh * (0.5 + Math.random() * (far ? 1.3 : 0.9)), 520 + Math.random() * 260); } };
       /* 1) 빈 그릇이 날아와 통통 놓임 */
-      step('fly');
-      const bowl = put(0, food ? 0 : 2, bw), sx = dir * b.width * 0.55, sy = -(by + 60);
-      bowl.animate([{ transform: `translate(${sx}px,${sy}px) rotate(${dir * -300}deg)`, easing: 'cubic-bezier(.3,.1,.7,.6)' }, { transform: 'translate(0,0) rotate(0deg)', offset: 0.6, easing: 'ease-out' }, { transform: 'translate(0,-16px) rotate(4deg)', offset: 0.74, easing: 'ease-in' }, { transform: 'none', offset: 0.87, easing: 'ease-out' }, { transform: 'translate(0,-5px)', offset: 0.94, easing: 'ease-in' }, { transform: 'none' }], { duration: 720 });
-      life.later(() => Sound.bounce(0.6), 430); life.later(() => Sound.bounce(0.35), 620);
-      await life.wait(760);
+      step('fly'); window.__feed.dish = useDish ? 1 : 0;
+      const bowl = useDish ? null : put(0, food ? 0 : 2, bw), sx = dir * b.width * 0.55, sy = -(by + 60);
+      if (bowl) bowl.animate([{ transform: `translate(${sx}px,${sy}px) rotate(${dir * -300}deg)`, easing: 'cubic-bezier(.3,.1,.7,.6)' }, { transform: 'translate(0,0) rotate(0deg)', offset: 0.6, easing: 'ease-out' }, { transform: 'translate(0,-16px) rotate(4deg)', offset: 0.74, easing: 'ease-in' }, { transform: 'none', offset: 0.87, easing: 'ease-out' }, { transform: 'translate(0,-5px)', offset: 0.94, easing: 'ease-in' }, { transform: 'none' }], { duration: 720 });
+      if (bowl) { life.later(() => Sound.bounce(0.6), 430); life.later(() => Sound.bounce(0.35), 620); }
+      await life.wait(bowl ? 760 : 200);
       /* 2) 사료·물을 부음 (붓는 소리 + 튀는 알갱이·물방울) */
       step('pour');
       const pm = M.c[food ? '10' : '11'], P = M[food ? 'pourF' : 'pourW'], kp = bw / (P[1] - P[0]), pox = ((P[0] + P[1]) / 2 - pm[0]) * kp;
       const pour = h('span', 'pr-actp', actPic(aid, 1, food ? 0 : 1, true, pm[2] * kp)); pour.style.left = (bx - pox) + 'px'; pour.style.top = (by - (P[2] - pm[1]) * kp) + 'px'; pour.style.width = pm[2] * kp + 'px';
-      pour.style.transformOrigin = `${pox}px 100%`; E.fx.appendChild(pour); made.push(pour); bowl.style.visibility = 'hidden';
+      pour.style.transformOrigin = `${pox}px 100%`; E.fx.appendChild(pour); made.push(pour); if (bowl) bowl.style.visibility = 'hidden';
+      let fill = null; if (useDish) life.later(() => { if (life.alive) { fill = dishFill(spot, food); made.push(fill); } }, 520);      // 방 그릇에 사료·물이 담김
       const flip = dir > 0 ? ' scaleX(-1)' : '';      // 통·주전자는 펫 반대쪽에서 기울임 (펫 얼굴을 가리지 않게)
       pour.animate([{ opacity: 0, transform: `translateY(-18px)${flip}` }, { opacity: 1, transform: `translateY(0)${flip}`, offset: 0.14 }, { transform: `rotate(-2.5deg)${flip}`, offset: 0.34 }, { transform: `rotate(2deg)${flip}`, offset: 0.54 }, { transform: `rotate(-2deg)${flip}`, offset: 0.74 }, { opacity: 1, transform: `rotate(0deg)${flip}`, offset: 0.9 }, { opacity: 0, transform: `translateY(-10px)${flip}` }], { duration: 1150, fill: 'forwards' });
       if (food) Sound.kibble(); else { Sound.clip('pour_water', { gain: 0.85 }); Sound.clip('splash', { gain: 0.45, delay: 0.45 }); }
@@ -7580,7 +7638,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (!food) { rip = put(4, 2, bw * 1.25); rip.style.top = (by - bh * 0.95) + 'px'; rip.classList.add('rip'); }      // 물결
       await life.wait(1060);
       pour.remove(); if (rip) rip.remove();
-      const full = put(0, food ? 1 : 3, bw); bowl.remove(); feel(['perk', 'wag'], 0);
+      const full = useDish ? null : put(0, food ? 1 : 3, bw); if (bowl) bowl.remove(); feel(['perk', 'wag'], 0);
       step('full'); await life.wait(280);
       /* 3) 고개를 숙이고 먹음·마심 */
       step('eat');
@@ -7589,32 +7647,34 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         layer.style.width = S + 'px'; layer.style.height = S + 'px'; layer.style.left = g.left + 'px'; layer.style.top = g.top + 'px'; if (dir < 0) im.style.transform = 'scaleX(-1)';
         const frame = (c) => { im.style.backgroundPosition = `${(c * 256 / 768 * 100).toFixed(3)}% ${(row * 256 / 1280 * 100).toFixed(3)}%`; layer.dataset.f = c; window.__feed.frames = (window.__feed.frames || '') + c; };
         playExpr = 'normal'; setExpr();                                // 프레임 1(보통 얼굴)과 같은 얼굴에서 넘어감
-        layer.style.visibility = 'hidden'; E.fx.appendChild(layer); made.push(layer); frame(0); full.remove();
+        layer.style.visibility = 'hidden'; E.fx.appendChild(layer); made.push(layer); frame(0); if (full) full.remove();
         await new Promise((r) => requestAnimationFrame(() => r()));        // 같은 화면 프레임에서 바꿔 끼움: 두 그림이 겹쳐 보이는 순간(잔상)이 없음
         layer.style.visibility = ''; E.dog.style.visibility = 'hidden';
+        if (useDish) { spot.el.style.visibility = 'hidden'; if (fill) fill.style.visibility = 'hidden'; }      // 먹는 그림에 그릇이 그려져 있음 → 그동안 방 그릇은 숨김 (두 개로 보이지 않게)
         await life.wait(window.__feedHold || 200); frame(1); await life.wait(300);
         Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
-        for (let i = 0; i < 4; i++) { frame(2); burst(food ? 3 : 2, true); await life.wait(300); frame(1); await life.wait(210); }
+        for (let i = 0; i < 4; i++) { frame(2); burst(food ? 3 : 2, true); if (fill) fill.style.transform = `scale(${(1 - (i + 1) * 0.2).toFixed(2)})`; await life.wait(300); frame(1); await life.wait(210); }      // 먹을수록 줄어듦
         g = geo(true); k = g.k; bw = g.bw; bh = g.bh; bx = g.bx; by = g.by;      // 고개를 드는 마지막 프레임: 웃는 원래 그림과 얼굴 크기·자리가 같게
         layer.style.width = g.S + 'px'; layer.style.height = g.S + 'px'; layer.style.left = g.left + 'px'; layer.style.top = g.top + 'px';
         frame(3); burst(2, true); await life.wait(window.__feedHold || 760);
         playExpr = 'happy'; setExpr(); feel([], 0); motion = ''; paint();   // 웃는 프레임 → 웃는 원래 그림으로 (숙이던 몸짓은 미리 풀어 둠)
         await new Promise((r) => requestAnimationFrame(() => r()));
         E.dog.style.visibility = ''; layer.remove();
+        if (useDish) spot.el.style.visibility = '';
         life.later(() => { if (!busy || true) { playExpr = ''; if (life.alive) setExpr(); } }, 1100);
       } else {
         const off = dogW() * (mouthFrac() - 0.5); await moveTo(clampX(bx - dir * off), false); turn(dir); feel(['eat'], 0);
         Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
-        for (let i = 0; i < 4; i++) { burst(food ? 3 : 2, true); await life.wait(480); }
-        feel([], 0); full.remove();
+        for (let i = 0; i < 4; i++) { burst(food ? 3 : 2, true); if (fill) fill.style.transform = `scale(${(1 - (i + 1) * 0.2).toFixed(2)})`; await life.wait(480); }
+        feel([], 0); if (full) full.remove();
       }
       /* 4) 끝: 수치 반영, 빈 그릇은 날아감 */
-      const empty = put(0, food ? 0 : 2, bw);
+      if (fill) fill.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
+      const empty = useDish ? null : put(0, food ? 0 : 2, bw);
       let pud = null; if (!food) { pud = put(4, 3, bw * 0.7); pud.style.left = (bx + dir * bw * 0.55 - bw * 0.35) + 'px'; pud.style.top = (by - bw * 0.2) + 'px'; pud.animate([{ opacity: 0 }, { opacity: 0.9, offset: 0.2 }, { opacity: 0.9, offset: 0.7 }, { opacity: 0 }], { duration: 1500, fill: 'forwards' }); }
       const r = finish(); step('done'); window.__feed.ok = !!r.ok;
       await life.wait(500);
-      empty.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dir * b.width * 0.5}px,${-(by + 60)}px) rotate(${dir * 260}deg)`, opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
-      await life.wait(540);
+      if (empty) { empty.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dir * b.width * 0.5}px,${-(by + 60)}px) rotate(${dir * 260}deg)`, opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); await life.wait(540); }
       made.forEach((e) => e.remove()); lock(false);
     }
 
@@ -7704,7 +7764,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     /* 46단계: 목욕 단계 그림이 있는 펫(요키·잭 러셀) — 젖음 → 거품 → 문지르기 반응 → 헹굼 → 수건 → 보송. 그림에 거품이 있으므로 앱의 거품 층은 숨김(두 겹 방지) */
     function sleepFrame(on) {                                          // 46단계: 밤에는 시트의 잠자는 그림 (공과 함께 누워 숨쉬기) — 깨면 원래대로
       const q = CLIP && CLIP.seq.sleep;
-      if (!on || !q || !clipReady || !E.clip || E.bfOn || E.wfOn || clipOn) { if (E.slOn) { E.slOn = false; clearInterval(E.slT); E.clip.hidden = true; E.spr.style.visibility = ''; } if (E.dog) E.dog.classList.remove('zzin', 'slpic'); return; }
+      if (!on || E.bedGo || !q || !clipReady || !E.clip || E.bfOn || E.wfOn || clipOn) { if (E.slOn) { E.slOn = false; clearInterval(E.slT); E.clip.hidden = true; E.spr.style.visibility = ''; } if (E.dog) E.dog.classList.remove('zzin', 'slpic'); return; }
       if (E.slOn) return;
       E.slOn = true; let i = 1; const show = () => { const f = q[Math.min(q.length - 1, i)]; i = i >= q.length - 1 ? 1 : i + 1; E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; };
       show(); E.clip.hidden = false; E.spr.style.visibility = 'hidden'; clearInterval(E.slT); E.slT = setInterval(show, (CLIP.ms && CLIP.ms.sleep) || 900); window.__sleepFrame = 1;
@@ -8444,6 +8504,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         E.clock.hidden = true;      // 60단계: 활동 시간(수면 시간) 설정 단추 없앰
         { const v0 = Pet.view(); if (Math.random() < (PET_CONFIG.napChance || 0) && D().status === 'home' && v0 && Math.round(v0.low) >= 50) napStart(); }      // 63단계: 들어오자마자 정함 · 71단계: 돌봄이 필요하면(게이지 하나라도 50% 미만) 낮잠 대신 깨어서 배고픔·목마름 얼굴을 보여 줌
         window.__petNap = (on) => (on ? napStart() : wake());      // 확인용
+        window.__furnTry = (line) => { const sp = SP.id, f = FURN_LIST.find((x) => x.sp === sp && x.line === line && !x.retired); if (!f) return null; Pet.S.coins.balance += 500; Pet.buyFurn(f.id, 'test:' + Date.now()); const r = Pet.placeFurn(f.id, f.slots[0]); renderHome(); return { id: f.id, slot: f.slots[0], ok: r.ok }; };      // 확인용: 그 동물의 가구 하나를 사서 놓아 봄
+        window.__dishSpot = (food) => { const d = dishSpot(food); return d && { x: Math.round(d.x), y: Math.round(d.y), w: Math.round(d.w) }; };
         sec.querySelector('.study-cta').addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
         { const wb = sec.querySelector('.walk-cta'); if (wb) wb.addEventListener('click', () => { Sound.tap(); Shell.go(WalkScreen, {}); }); }      // 80단계: 산책      // 26단계: 언제든 공부하러
         L.on(document, 'pointerdown', (e) => { if (!E.ckp.hidden && !e.target.closest('.pr-ckp') && !e.target.closest('.pr-clock')) E.ckp.hidden = true; });
@@ -11781,7 +11843,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.78.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.79.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
