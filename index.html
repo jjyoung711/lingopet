@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '11.99.1', hidAt = 0;
+  var APPV = '11.99.2', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -2906,6 +2906,9 @@ html.tab-land .app{box-shadow:0 0 0 1px rgba(60,40,20,.05),0 18px 48px -18px rgb
 /* 182단계: 똥봉투 그림 (img) — 예전 svg와 같은 자리·크기 */
 img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .sh-bag .sh-ic img.bag-ic{width:50px;height:50px}
+/* 184단계: 일본어 음절 칸도 한국어와 같은 크기 — 칸 줄이 카드 폭 전체를 써서 크기를 계산 */
+.sw-card .jv-w{align-self:stretch;width:100%}
+.sw-card .jv-w .jv-tiles{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -10495,7 +10498,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       const replay = () => { SwipeVoice.unlock(); if (i === active && !moving) speak(i); };   // 지금 소리를 끊고 처음부터
       c.querySelector('.sw-play').addEventListener('click', replay);
       if (!w.jv) { const box = c.querySelector('.be-tiles'); SylTiles.wire(box, (ch, k) => { SwipeVoice.unlock(); AudioHub.say({ text: ch, lang: 'ko', key: 'swsyl:' + i + ':' + k + ':' + Date.now(), rec: w.sylRec ? w.sylRec(k) : undefined }); });      // 66단계: 음절 칸을 누르면 그 음절
-        requestAnimationFrame(() => SylTiles.fit(box, w.ko, 64, 30, 420)); } else { const box = c.querySelector('.jv-tiles'); SylTiles.wire(box, (ch, k) => { SwipeVoice.unlock(); AudioHub.say({ text: JV.moraSay(w, k), lang: 'ja', key: 'swsyl:' + i + ':' + k + ':' + Date.now() }); });      // 180단계: 일본어도 음절 칸을 누르면 그 음절 소리
+        requestAnimationFrame(() => SylTiles.fit(box, w.ko, 64, 30, 420)); } else { const box = c.querySelector('.jv-tiles'); SylTiles.wire(box, (ch, k) => { SwipeVoice.unlock(); AudioHub.voiceReset(); AudioHub.say({ text: JV.moraSay(w, k), lang: 'ja', key: 'swsyl:' + i + ':' + k + ':' + Date.now() }); });      // 180단계: 일본어도 음절 칸을 누르면 그 음절 소리
           requestAnimationFrame(() => JV.fitTiles(box, w)); c.querySelector('.jv-w').addEventListener('click', replay); }      // 170단계: 일본어 낱말을 누르면 전체 소리
       c.querySelector('.sw-tap').addEventListener('click', replay);
       return c;
@@ -12830,9 +12833,9 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         jjamo: Object.assign({}, GAME_CARD.jamo, { name: 'Kana Game', desc: 'Drag kana together to build the word.', art: '<span class="ga ga-jamo" aria-hidden="true" lang="ja"><i class="j j1">か</i><i class="j j2">゛</i><i class="j j3">ょ</i><i class="res">が</i></span>' }),
         jsyl: Object.assign({}, GAME_CARD.syllable, { art: '<span class="ga ga-syl" aria-hidden="true" lang="ja"><i class="bx b1"></i><i class="bx b2"></i><i class="tl t1">が</i><i class="tl t3">こ</i><i class="tl t2">っ</i></span>' }),
         jbuild: Object.assign({}, GAME_CARD.build, { art: '<span class="ga ga-syl ga-bw" aria-hidden="true" lang="ja"><i class="en">book</i><i class="bx b1"></i><i class="bx b2"></i><i class="tl t1">ほ</i><i class="tl t2">ん</i></span>' }),
-        jconnect: Object.assign({}, GAME_CARD.connect, { desc: 'Match identical Japanese words.', art: '<span class="ga ga-con" aria-hidden="true" lang="ja"><i class="ln"></i><i class="tl c1">本</i><i class="tl c2">駅</i><i class="tl c3">傘</i><i class="tl c4">本</i></span>' }),
-        jrain: Object.assign({}, GAME_CARD.rain, { art: '<span class="ga ga-rain" aria-hidden="true" lang="ja"><i class="fl"></i><i class="tl r2">駅</i><i class="tl r1">本</i></span>' }),
-        jsay: Object.assign({}, GAME_CARD.say, { art: GAME_CARD.say.art.replace('<i class="tl w">말</i>', '<i class="tl w" lang="ja">本</i>') }),
+        jconnect: Object.assign({}, GAME_CARD.connect, { desc: 'Match identical Japanese words.', art: '<span class="ga ga-con" aria-hidden="true" lang="ja"><i class="ln"></i><i class="tl c1">ほ</i><i class="tl c2">え</i><i class="tl c3">か</i><i class="tl c4">ほ</i></span>' }),
+        jrain: Object.assign({}, GAME_CARD.rain, { art: '<span class="ga ga-rain" aria-hidden="true" lang="ja"><i class="fl"></i><i class="tl r2">え</i><i class="tl r1">ほ</i></span>' }),
+        jsay: Object.assign({}, GAME_CARD.say, { art: GAME_CARD.say.art.replace('<i class="tl w">말</i>', '<i class="tl w" lang="ja">ほ</i>') }),
         jbeat: Object.assign({}, GAME_CARD.beat, { desc: 'Look at the pictures and say the Japanese words on the beat.' }),
       });
     }
@@ -12918,7 +12921,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const wrap = h('section', 'modes jv-modes', '<h2 class="h-title">Games</h2>');
         // 181단계: 숫자·조수사 묶음 안내 글은 뺌 (학생에게 필요 없음)
         wrap.prepend(h('h2', 'h-title', 'Learn'), Swipe.modeCard(tp));
-        const grid = h('div', 'ggrid', GAMES.map((g) => GameArt.card(KIND[g.id], { attrs: `data-game="${g.id}"` })).join(''));
+        const grid = h('div', 'ggrid', GAMES.filter((g) => g.id !== 'merge').map((g) => GameArt.card(KIND[g.id], { attrs: `data-game="${g.id}"` })).join(''));
         grid.querySelectorAll('.gcard').forEach((cd) => cd.addEventListener('click', () => { Sound.tap(); use(tp); Shell.go({ merge: MergeGame, syllable: SylDrag, build: BuildWord, connect: ConnectGame, rain: RainGame, beat: BeatGame, say: VocabSay }[cd.dataset.game], tp); }));
         wrap.appendChild(grid); GameArt.watch(grid);
         v.appendChild(wrap);
@@ -13290,7 +13293,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.99.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.99.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
