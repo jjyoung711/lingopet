@@ -3063,6 +3063,19 @@ button.pr-g:active{transform:translateY(1px)}
 .ja-pic .ja-pic-en{display:block;margin:2px 0 1px;font:600 12px/1.25 var(--font-ui);color:#B3BCC4;text-align:center}
 .ja-pic.right .ja-pic-en,.ja-pic.wrong .ja-pic-en{color:inherit;opacity:.75}
 .ja-card.jt-card{cursor:pointer}.ja-card.jt-card:active{transform:translateY(2px)}      /* 144단계: 카드 전체가 소리 단추 */
+/* 145단계: 히라가나·가타카나 행 목차 */
+.ja-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.ja-rw{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:11px 14px 12px;border-radius:18px;border:2px solid #E3E8EC;border-bottom-width:4px;background:#fff;text-align:left;cursor:pointer;color:var(--ink,#1F2A30);-webkit-tap-highlight-color:transparent}
+.ja-rw:active{transform:translateY(2px);border-bottom-width:2px}
+.ja-rw b{font:900 19px/1.1 var(--font-ko)}
+.ja-sc.hira .ja-rw b{color:#C9433B}.ja-sc.kata .ja-rw b{color:#2F6FD8}
+.ja-rw span{font:700 14px/1.2 var(--font-ko);color:#9AA6AE;letter-spacing:.04em}
+.ja-rw.done{border-color:#BDE7D7;background:#F3FBF8}
+.ja-rw .ja-ok{top:12px;transform:none;right:10px;width:22px;height:22px;font-size:12px;font-style:normal}
+.ja-endok{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#16B38A;color:#fff;font:900 28px/1 var(--font-ui)}
+.ja-end h3[lang="ja"]{font-family:var(--font-ko)}
+.ja-endk{margin:-4px 0 4px;font:800 24px/1.2 var(--font-ko);color:#8A95A0;letter-spacing:.08em}
+.ja-end .cta span[lang="ja"]{font-family:var(--font-ko)}
 </style>
 </head>
 <body>
@@ -10868,19 +10881,24 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     };
 
     /* ── Japanese Letters: 위 = ひらがな, 아래 = カタカナ ── */
-    const ACTS = [['cards', 'Learn Cards', 'Swipe up. Tap a card to hear it.'], ['listen', 'Listen & Choose', 'Hear a sound and pick the letter.'], ['write', 'Write', 'Follow the stroke order.']];
+    const ACTS = [['listen', 'Listen & Choose', 'Hear a sound and pick the letter.'], ['write', 'Write', 'Follow the stroke order.']];
+    const rowDone = (sc, r) => !!kv.get('r:' + sc.id + ':' + r);      // 145단계: 행마다 다 배웠는지
+    const rowName = (sc, r) => JA_ROWS[r][sc.col][0] + '行';
     const ACT_IC = { cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h4"/></svg>', listen: SPK, write: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>' };
     const JaLetters = {
       id: 'ja-letters',
-      mount(v) {
+      mount(v, o) {
         Shell.title('Japanese Letters'); Shell.back(() => Shell.go(JaHub)); Sound.song('calm');
         v.classList.add('scroll');
-        const sec = (sc) => `<section class="ja-sc ${sc.id}"><h2 class="h-title">${sc.name}</h2><div class="ja-sample" lang="ja" aria-hidden="true">${JA_ROWS.slice(0, 2).map((r) => r[sc.col]).join('').split('').join(' ')} …</div>
-          <div class="ja-acts">${ACTS.map(([id, t, d]) => `<button class="tile-card ja-act" type="button" data-s="${sc.id}" data-a="${id}"><span class="ja-aic">${ACT_IC[id]}</span><span class="tx"><b>${t}</b></span>${done(sc.id + ':' + id) ? '<span class="ja-ok" aria-label="Done">✓</span>' : ''}</button>`).join('')}</div></section>`;
+        const sec = (sc) => `<section class="ja-sc ${sc.id}" id="ja-sc-${sc.id}"><h2 class="h-title">${sc.name}</h2>
+          <div class="ja-toc">${JA_ROWS.map((r, i) => { const ok = rowDone(sc, i); return `<button class="ja-rw${ok ? ' done' : ''}" type="button" data-s="${sc.id}" data-r="${i}" aria-label="${rowName(sc, i)}: ${[...r[sc.col]].join(' ')}${ok ? ', done' : ''}"><b lang="ja">${rowName(sc, i)}</b><span lang="ja">${[...r[sc.col]].join(' ')}</span>${ok ? '<i class="ja-ok" aria-hidden="true">✓</i>' : ''}</button>`; }).join('')}</div>
+          <div class="ja-acts">${ACTS.map(([id, t]) => `<button class="tile-card ja-act" type="button" data-s="${sc.id}" data-a="${id}"><span class="ja-aic">${ACT_IC[id]}</span><span class="tx"><b>${t}</b></span>${done(sc.id + ':' + id) ? '<span class="ja-ok" aria-label="Done">✓</span>' : ''}</button>`).join('')}</div></section>`;
         const wrap = h('section', 'ja-let-list', sec(JA_SCRIPTS.hira) + sec(JA_SCRIPTS.kata) + '<p class="ja-credit">Stroke order data: KanjiVG by Ulrich Apel (CC BY-SA 3.0)</p>');
         voiceNote(wrap);
-        wrap.querySelectorAll('.ja-act').forEach((b) => b.addEventListener('click', () => { Sound.tap(); const sc = JA_SCRIPTS[b.dataset.s]; Shell.go({ cards: JaCards, listen: JaListen, write: JaWrite }[b.dataset.a], sc); }));
+        wrap.querySelectorAll('.ja-act').forEach((b) => b.addEventListener('click', () => { Sound.tap(); const sc = JA_SCRIPTS[b.dataset.s]; Shell.go({ listen: JaListen, write: JaWrite }[b.dataset.a], sc); }));
+        wrap.querySelectorAll('.ja-rw').forEach((b) => b.addEventListener('click', () => { Sound.tap(); Shell.go(JaCards, { sc: JA_SCRIPTS[b.dataset.s], r: +b.dataset.r }); }));
         v.appendChild(wrap);
+        if (o && o.to === 'kata') requestAnimationFrame(() => { const el = wrap.querySelector('#ja-sc-kata'); if (el) el.scrollIntoView({ block: 'start' }); });
       },
     };
 
@@ -10902,13 +10920,14 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     /* ── 글자 카드 ── */
     const JaCards = (() => {
       let L, P;
-      function mount(v, sc) {
-        L = Life(); const ks = jaKana(sc), heard = new Set();
-        Shell.title(sc.name + ' Cards'); Shell.back(() => Shell.go(JaLetters)); Sound.song('calm');
+      function mount(v, o) {
+        const sc = o.sc || o, r = Math.max(0, Math.min(JA_ROWS.length - 1, +(o.r || 0)));
+        L = Life(); const ks = jaKana(sc).filter((x) => JA_ROWS[r][sc.col].includes(x.k)), heard = new Set();
+        Shell.title(sc.name + ' · ' + rowName(sc, r)); Shell.back(() => Shell.go(JaLetters, { to: sc.id })); Sound.song('calm');
         v.classList.remove('scroll');
-        v.innerHTML = `<section class="ja-cards"><div class="ip-top"><span class="ip-ch" lang="ja">${sc.jp}</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div><div class="ja-stage"></div><p class="ja-swipe">Swipe up for the next card</p></section>`;
+        v.innerHTML = `<section class="ja-cards"><div class="ip-top"><span class="ip-ch" lang="ja">${rowName(sc, r)}</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div><div class="ja-stage"></div><p class="ja-swipe">Swipe up for the next card</p></section>`;
         const root = v.firstElementChild, stage = root.querySelector('.ja-stage');
-        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); say(x.k, 'jk:' + k); };      // 140단계: 글자 소리만 (예시 낱말 없음)
+        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); say(x.k, 'jk:' + sc.id + ':' + x.k); };
         P = Pager(stage, ks.length, (pg, k) => {
           const x = ks[k];
           pg.innerHTML = `<button class="ja-card" type="button" aria-label="Listen: ${x.ro}"><span class="ja-big" lang="ja">${x.k}</span><span class="ja-ro">${x.ro}</span>
@@ -10917,14 +10936,21 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           root.querySelector('.ip-bar i').style.width = ((k + 1) / ks.length * 100) + '%'; root.querySelector('.ip-n').textContent = `${k + 1}/${ks.length}`;
           L.later(() => play(x, k), 350);
         }, () => {
-          const won = heard.size >= ks.length * 0.8 && once(sc.id + ':cards', 'Japanese · ' + sc.name + ' Cards');
-          stage.innerHTML = `<div class="ja-pg cur ja-end"><h3>All ${ks.length} letters!</h3>${won ? '<p class="pr-coin">+10 coins</p>' : ''}<div class="btns"><button class="cta" type="button" data-a="l">Listen & Choose</button><button class="ghost" type="button" data-a="b">Back</button></div></div>`;
-          stage.querySelector('[data-a="l"]').addEventListener('click', () => Shell.go(JaListen, sc)); stage.querySelector('[data-a="b"]').addEventListener('click', () => Shell.go(JaLetters));
-          if (won) CoinFx.fanfare();
+          kv.set('r:' + sc.id + ':' + r, '1');                                   // 이 행 끝 → 목차에 체크
+          root.querySelector('.ja-swipe').hidden = true;
+          const all = JA_ROWS.every((_, i) => rowDone(sc, i)), won = all && once(sc.id + ':cards', 'Japanese · ' + sc.name + ' Cards');
+          const nx = r + 1 < JA_ROWS.length ? r + 1 : -1;
+          stage.innerHTML = `<div class="ja-pg cur ja-end"><span class="ja-endok" aria-hidden="true">✓</span><h3 lang="ja">${rowName(sc, r)}</h3><p class="ja-endk" lang="ja">${ks.map((x) => x.k).join(' ')}</p>${won ? '<p class="pr-coin">+10 coins</p>' : ''}
+            <div class="btns">${nx >= 0 ? `<button class="cta" type="button" data-a="n">Next: <span lang="ja">${rowName(sc, nx)}</span></button>` : `<button class="cta" type="button" data-a="l">Listen & Choose</button>`}<button class="ghost" type="button" data-a="b">Back to list</button></div></div>`;
+          const nb = stage.querySelector('[data-a="n"]'); if (nb) nb.addEventListener('click', () => Shell.go(screen, { sc, r: nx }));
+          const lb = stage.querySelector('[data-a="l"]'); if (lb) lb.addEventListener('click', () => Shell.go(JaListen, sc));
+          stage.querySelector('[data-a="b"]').addEventListener('click', () => Shell.go(JaLetters, { to: sc.id }));
+          Sound.success ? Sound.success() : Sound.chime && Sound.chime(); if (won) CoinFx.fanfare();
         });
         P.show(0, 0);
       }
-      return { id: 'ja-cards', mount, unmount() { if (L) L.end(); AudioHub.voiceReset(); } };
+      const screen = { id: 'ja-cards', mount, unmount() { if (L) L.end(); AudioHub.voiceReset(); } };
+      return screen;
     })();
     /* ── 듣고 고르기 (10문제 · 보기 4개) ── */
     const JaListen = (() => {
@@ -11543,7 +11569,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.16';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.77.17';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
