@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.9.3', pend = false, busy = false;
+  var APPV = '12.9.4', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -13923,7 +13923,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     const JaBELearn = beLearn(JA_C), JaMatch = beMatch(JA_C), KoBELearn = beLearn(KO_C), KoMatch = beMatch(KO_C);
     return { LangPick, JaHub, JaLetters, JaCards, JaListen, speakIcon:SPK, JaWrite, JaBEMenu, JaBELearn, JaMatch, KoBELearn, KoMatch };
   })();
-  /* 183단계: 중국어 병음 — 한 줄(행)을 끝까지 들으면 +1코인, 하루 3코인까지 (낱칸은 코인 없음) */
+  /* 183단계: 중국어 병음 — 한 줄(행)을 끝까지 들으면 +1코인, 하루 3코인까지. 204단계: 낱칸도 한글처럼 3번 들으면 +1코인 (paySoundTap 'zh') */
   function payRowListen(scope, key, why) {
     const d0 = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()), day = d0.getFullYear() + '-' + (d0.getMonth() + 1) + '-' + d0.getDate();
     let o; try { o = JSON.parse(Pet.kv.get('zh:row') || '{}') || {}; } catch (e) { o = {}; }
@@ -14155,7 +14155,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   function pinyinCourse() {
     if (!mandarinCourse) mandarinCourse = window.makePinyinCourse({
       Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon:Ja.speakIcon, goIcon:ICON.go,
-      picker:LangPick, listening:zhListening, speaking:zhSpeaking, tapCoin:(scope,key,why)=>payRowListen(scope,key,why)
+      picker:LangPick, listening:zhListening, speaking:zhSpeaking, tapCoin:(scope,key,why,one)=>one ? paySoundTap('zh',scope,key,why) : payRowListen(scope,key,why)
     });
     return mandarinCourse;
   }
@@ -14513,7 +14513,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.9.3';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.9.4';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;

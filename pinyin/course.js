@@ -130,6 +130,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
         const result = await play(keys, k => { clear(); const cell = ref.querySelector(`[data-sound="${k}"]`); if (cell) cell.classList.add('py-active'); });
         if (!life.alive || result === 'cut') return;
         clear();
+        if (result === true && single) { if (tapCoin(s.id, single, 'Chinese · ' + s.name, true) === 'paid') note.textContent = '+1 coin'; }      // LingoPet 204: single sounds count like Hangul Learn Sounds (every 3 = +1 coin, each sound 3 times a day)
         if (result === true && !single) { const r = tapCoin(s.id, button.dataset.seq, 'Chinese · ' + s.name); if (r === 'paid') note.textContent = '+1 coin'; else if (r === 'cap') note.textContent = 'Today\'s 3 coins are done. Come back tomorrow!'; }      // LingoPet 183: a whole row listened to the end = +1 coin (3 a day)
         if (result === false) note.textContent = 'Audio unavailable. Tap to retry.';
       });
