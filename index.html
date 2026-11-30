@@ -2648,6 +2648,29 @@ button.pr-g:active{transform:translateY(1px)}
 .sw3-err b{font:900 17px/1.3 var(--font-ui);color:#B4232A}.sw3-err span{font:700 13px/1.4 var(--font-ui);color:#7A4A40}
 .sw3 .sw2-st[data-k="rec"]{color:#E5484D}.sw3 .sw2-st[data-k="wait"]{color:#7C8790}
 .toc-cap .toc-en{font:800 17px/1.2 var(--font-ui);color:var(--ink-2)}      /* 139단계: 단원 이름은 영어로 */
+/* 153단계: 산책 — 똥봉투 수 · 똥 줍기 */
+.bag-ic{display:block;width:100%;height:100%}
+.wk-bagic{display:inline-grid;width:30px;height:30px}
+.wk-bagc .wk-bagic{width:52px;height:52px;margin:3px auto}
+.wk-sup{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.wk-sup .dc-eq{align-self:center}
+.wk-bags{position:absolute;right:12px;top:calc(72px + env(safe-area-inset-top));z-index:5;display:flex;align-items:center;gap:4px;padding:5px 12px 5px 7px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 4px 12px -6px rgba(0,0,0,.35);font:900 16px/1 var(--font-ui);color:#2C6B52}
+.wk-ui{position:absolute;inset:0;z-index:4;pointer-events:none}.wk-ui .wk-pick{pointer-events:auto}
+.wk-pick{position:absolute;z-index:4;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:6px;animation:wk-pick-in .3s cubic-bezier(.2,.9,.3,1.3) both}
+.wk-pick.off{animation:none;opacity:0;transition:opacity .2s}
+.wk-pick button{display:flex;align-items:center;gap:6px;padding:8px 14px 8px 8px;border:0;border-radius:999px;background:#2FC09A;color:#fff;font:900 15px/1 var(--font-ui);box-shadow:0 4px 0 #1E9677;cursor:pointer;white-space:nowrap}
+.wk-pick button:active{transform:translateY(3px);box-shadow:0 1px 0 #1E9677}
+.wk-pick button .bag-ic{width:26px;height:26px}
+.wk-pick .wk-buybag{background:#F2A23A;box-shadow:0 4px 0 #C67D1C}.wk-pick .wk-buybag .coin,.wk-pick .wk-buybag svg.coin{width:16px;height:16px}
+.wk-pick .wk-later{background:#fff;color:#4A5560;box-shadow:0 4px 0 #CBD3DA}
+.wk-pick-m{margin:0;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.95);font:800 13px/1.2 var(--font-ui);color:#B4552F;white-space:nowrap}
+.wk-grab{position:absolute;z-index:5;width:34px;height:34px;transform:translate(-50%,-50%)}
+.wk-plus{position:absolute;z-index:6;display:flex;align-items:center;gap:4px;transform:translate(-50%,-100%);font:900 22px/1 var(--font-ui);color:#F2A23A;text-shadow:0 2px 0 #fff,0 0 6px rgba(255,255,255,.9);animation:wk-plus 1.1s ease-out forwards;pointer-events:none}
+.wk-plus svg{width:22px;height:22px}
+@keyframes wk-pick-in{from{opacity:0;transform:translate(-50%,12px) scale(.7)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.wk-pick::before{content:'';width:0;height:0;border:8px solid transparent;border-bottom:10px solid rgba(255,255,255,.95);margin:-14px 0 -2px;transform:translateX(var(--ax,0px))}
+@keyframes wk-plus{0%{opacity:0;transform:translate(-50%,-60%) scale(.6)}20%{opacity:1;transform:translate(-50%,-100%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
+.sh-bag .sh-ic svg{width:46px;height:46px}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -5115,7 +5138,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     status: { good: 50, care: 25 },                              // 가장 낮은 게이지 50~100 Good · 25~49 Needs care · 0~24 Critical
     mess: { everyH: 4, extraPerHour: 15, max: 3, sp: ['dog'] },   // 35단계: 강아지는 활동 4시간마다 오줌·똥 하나(최대 3). 치우기 전까지 하나마다 펫 위생·방 청결이 시간당 15씩 더 떨어짐
     revive: { price: 100, gauge: 50 },
-    walk: { price: 20, uses: 5, aff: 20, colors: ['coral', 'sky', 'mint', 'lavender', 'gold'] },      // 80단계: 산책 목줄 20코인 · 산책 5번 · 산책을 끝내면 애정도 +20   // 61단계: Revival Bible — 100코인, 부활하면 밥·물·위생·애정 50 (방 청결은 50 이상으로)
+    walk: { price: 10, aff: 20, colors: ['mint'], bag: 10, poo: 20 },      // 153단계: 목줄 10코인(한 번 사면 모든 펫이 계속) · 똥봉투 1장 10코인 · 똥 줍기 +20코인      // 80단계: 산책 목줄 20코인 · 산책 5번 · 산책을 끝내면 애정도 +20   // 61단계: Revival Bible — 100코인, 부활하면 밥·물·위생·애정 50 (방 청결은 50 이상으로)
     deathAfterZeroH: 48,         // 31단계: 배고픔·갈증·청결(펫+방 둘 다 0)·애정 중 하나라도 0인 채로 48시간(이틀, 정지 기간 제외) → 무지개다리(무덤)
     endAtZero: false,             // false: 0이 되어도 펫이 떠나지 않고 'Critical'로 남음 (8 활동 시간이면 0이 되므로 끔). true로 바꾸면 예전처럼 사망·가출
     findPet: { goal: 10, minStats: 30, graceHours: 6 },
@@ -5152,6 +5175,11 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const a = D.petClean == null ? D.roomClean : D.petClean, b = D.roomClean == null ? D.petClean : D.roomClean, m = Math.min(a == null ? C.startGauge : a, b == null ? C.startGauge : b);
         D.petClean = D.roomClean = m; D.cv = 2;
       }
+      if (!S.leash || !S.leash.v2) {                                    // 153단계: 예전 색깔 목줄(횟수제)을 하나라도 샀으면 공용 목줄을 가진 것으로
+        const o = S.leash || {}, had = !!(o.own || (o.list && o.list.length) || (S.purchases || []).some((x) => x && /^leash/.test(String(x.id))) || Object.keys(S.walks || {}).length);
+        S.leash = { own: had, v2: 1 };
+      }
+      S.bags = Math.max(0, Math.floor(+S.bags || 0));
       return S;
     }
     function normPauses(list) {
@@ -5469,34 +5497,61 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       toyBack(S, id) { if (S.play && S.play.id === id) { S.inv[id] = (S.inv[id] || 0) + 1; S.play = null; return { ok: true, left: S.inv[id] }; } return { ok: false }; },
       /* 장난감 놀이 한 번을 끝까지 마쳤을 때: 등급(가격대)만큼 애정도 ↑. toyUse로 시작한 그 놀이에만 한 번 */
       /* 80단계: 산책 목줄 — 하나 사면 산책 5번. 같은 색을 여러 개 사도 하나하나 따로 (S.leash.list). 잔액 확인·차감·지급을 한 번에 */
+      /* 153단계: 공용 목줄 — 한 번 사면 끝 (모든 펫). 잔액 확인·차감·지급을 한 번에 */
       leashBuy(S, color, now, op) {
         upgrade(S); const W = C.walk;
-        if (!W.colors.includes(color)) return { ok: false, why: 'unknown' };
+        if (S.leash.own) return { ok: false, why: 'owned' };
         if (S.coins.balance < W.price) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: W.price - S.coins.balance };
         if (!once(S, op, now)) return { ok: false, why: 'dup' };
-        S.leash = S.leash || { list: [], on: null, n: 0 }; S.leash.n = (S.leash.n || 0) + 1;
-        const id = 'L' + now.toString(36) + '-' + S.leash.n; S.leash.list.push({ id, c: color, left: W.uses });
-        if (!S.leash.on || !S.leash.list.some((x) => x.id === S.leash.on)) S.leash.on = id;      // 장착한 목줄이 없으면 새 목줄을 바로 장착
+        S.leash.own = true;
         S.coins.balance -= W.price; S.coins.spent += W.price;
-        push(S.purchases, { t: now, id: 'leash:' + color, price: W.price }, 100);
+        push(S.purchases, { t: now, id: 'leash', price: W.price }, 100);
         push(S.ledger, { t: now, d: -W.price, w: 'Bought a leash' }, 200);
-        return { ok: true, id };
+        return { ok: true, id: 'L' };
       },
-      leashOn(S, id) { if (!S.leash || !S.leash.list.some((x) => x.id === id && x.left > 0)) return { ok: false }; S.leash.on = id; return { ok: true }; },
-      /* 80단계: 산책 끝 (하나의 작업): 같은 산책(walkId)은 한 번만 · 그 펫이 지금 키우는 펫이고 살아 있을 때 · 장착 목줄 1회 차감(0이면 그 목줄만 없앰) · 그 펫 애정도 +20 */
+      leashOn(S) { upgrade(S); return { ok: !!S.leash.own }; },
+      /* 똥봉투: 살 때마다 10코인 · 1장 */
+      bagBuy(S, now, op) {
+        upgrade(S); const W = C.walk;
+        if (S.coins.balance < W.bag) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: W.bag - S.coins.balance };
+        if (!once(S, op, now)) return { ok: false, why: 'dup' };
+        S.bags += 1; S.coins.balance -= W.bag; S.coins.spent += W.bag;
+        push(S.purchases, { t: now, id: 'bag', price: W.bag }, 100);
+        push(S.ledger, { t: now, d: -W.bag, w: 'Bought a poop bag' }, 200);
+        return { ok: true, bags: S.bags };
+      },
+      /* 산책 중 똥을 싸고 기다리는 중 (나갔다 와도 그 자리부터) — 산책 하나에 하나 */
+      pooWait(S, o, now) {
+        upgrade(S); S.pooDone = S.pooDone || {};
+        if (!o || !o.walkId || S.pooDone[o.walkId]) return { ok: false, why: 'done' };
+        if (S.walkPend && S.walkPend.walkId === o.walkId) return { ok: true, pend: S.walkPend };
+        S.walkPend = { walkId: o.walkId, petId: o.petId, p: o.p, from: o.from, order: o.order || null, t: now };
+        return { ok: true, pend: S.walkPend };
+      },
+      /* 똥 줍기 (하나의 작업): 봉투 1장 사용 + 20코인 — 같은 똥(산책)은 딱 한 번 */
+      pooPick(S, walkId, now) {
+        upgrade(S); S.pooDone = S.pooDone || {}; const W = C.walk, P = S.walkPend;
+        if (!walkId || S.pooDone[walkId] || !P || P.walkId !== walkId) return { ok: false, why: 'done' };
+        if (S.bags < 1) return { ok: false, why: 'bags' };
+        S.bags -= 1; S.coins.balance += W.poo; S.coins.earned += W.poo;
+        S.pooDone[walkId] = now; const ks = Object.keys(S.pooDone); if (ks.length > 60) ks.sort((a, b) => S.pooDone[a] - S.pooDone[b]).slice(0, ks.length - 60).forEach((k) => delete S.pooDone[k]);
+        P.picked = true;                                                // 산책은 이어서 (끝나면 지움)
+        push(S.ledger, { t: now, d: W.poo, w: 'Picked up poop on a walk' }, 200);
+        return { ok: true, gain: W.poo, bags: S.bags, coins: S.coins.balance };
+      },
+      pendClear(S) { S.walkPend = null; return { ok: true }; },
+      /* 산책 끝 (하나의 작업): 같은 산책(walkId)은 한 번만 · 그 펫이 지금 키우는 펫이고 살아 있을 때 · 공용 목줄 · 그 펫 애정도 +20 */
       walkDone(S, walkId, petId, leashId, now, pauses) {
         upgrade(S); settle(S, now, pauses); const D = S.dog, W = C.walk;
         S.walks = S.walks || {};
         if (!walkId || S.walks[walkId]) return { ok: false, why: 'done' };
         if (!D || D.status !== 'home' || D.id !== petId) return { ok: false, why: 'away' };
-        const L = S.leash && S.leash.list.find((x) => x.id === leashId);
-        if (!L || L.left <= 0) return { ok: false, why: 'leash' };
+        if (!S.leash.own) return { ok: false, why: 'leash' };
+        if (S.walkPend && S.walkPend.walkId === walkId) S.walkPend = null;
         S.walks[walkId] = now; const ks = Object.keys(S.walks); if (ks.length > 60) ks.sort((a, b) => S.walks[a] - S.walks[b]).slice(0, ks.length - 60).forEach((k) => delete S.walks[k]);
-        L.left -= 1; let gone = false;
-        if (L.left <= 0) { S.leash.list = S.leash.list.filter((x) => x.id !== L.id); if (S.leash.on === L.id) S.leash.on = S.leash.list.length ? S.leash.list[0].id : null; gone = true; }      /* 81단계: 다른 목줄이 있으면 그것을 바로 장착 */      // 다 쓴 그 목줄만 없앰 (같은 색 다른 목줄은 그대로)
         const before = D.aff; D.aff = clamp(D.aff + W.aff); const g = D.aff - before;
         push(S.careLog, { t: now, a: 'went for a walk' }, 120);
-        return { ok: true, gain: Math.round(g * 10) / 10, value: D.aff, left: gone ? 0 : L.left, gone, color: L.c };
+        return { ok: true, gain: Math.round(g * 10) / 10, value: D.aff, color: 'mint' };
       },
       bond(S, id, now, pauses, op) {
         settle(S, now, pauses);
@@ -6647,8 +6702,14 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       setClock(hour) { let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* 모름 */ } const r = PetCore.setClock(S, hour, now(), pauses(), tz); commit('dog'); return r; },   // 활동 시작 시각 (사용자별 저장)
       buy(id, op) { const r = PetCore.buy(S, id, now(), op); if (r.ok) commit('coins', 0); return r; },
       leashBuy(color, op) { const r = PetCore.leashBuy(S, color, now(), op); if (r.ok) commit('coins', 0); return r; },      // 80단계: 산책 목줄
-      leashOn(id) { const r = PetCore.leashOn(S, id); if (r.ok) commit('leash'); return r; },
-      leashes() { const L = S.leash || { list: [], on: null }; return { list: L.list.slice(), on: L.list.some((x) => x.id === L.on) ? L.on : null }; },
+      leashOn() { return PetCore.leashOn(S); },
+      leashes() { const own = !!(S.leash && S.leash.own); return { own, list: own ? [{ id: 'L', c: 'mint', left: Infinity }] : [], on: own ? 'L' : null }; },      // 153단계: 공용 목줄 하나
+      bags() { return Math.max(0, S.bags || 0); },
+      bagBuy(op) { const r = PetCore.bagBuy(S, now(), op); if (r.ok) commit('coins', 0); return r; },
+      walkPend() { return S.walkPend || null; },
+      pooWait(o) { const r = PetCore.pooWait(S, o, now()); if (r.ok) commit('leash'); return r; },
+      pooPick(walkId) { const r = PetCore.pooPick(S, walkId, now()); if (r.ok) commit('coins', 0); return r; },      // 봉투 1장 · +20코인을 한 번에 저장
+      pendClear() { PetCore.pendClear(S); commit('leash'); },
       walkDone(walkId, petId, leashId) { const r = PetCore.walkDone(S, walkId, petId, leashId, now(), pauses()); if (r.ok) commit('care', 'walk'); return r; },
       revive(deathId) { const r = PetCore.revive(S, now(), pauses(), deathId); if (r.ok) commit('revive', 0); return r; },      // 61단계: 코인 차감과 부활을 한 번에 저장
       /* 집·가구 (동물 종류별) */
@@ -8499,12 +8560,20 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           buy.addEventListener('click', () => { if (!once()) return; const r = Pet.buy(it.id, opId('buy:' + it.id)); if (r.ok) { Sound.cash(); say(`You got ${itemName(it)}!`); render(); return; } refuse(buy, r); });
           return c;
         }
-        function leashCard(c, n, i) {
-          const P = PET_CONFIG.walk.price, have = Pet.leashes().list.filter((x) => x.c === c).length, el = h('div', 'tile-card sh-item sh-leash'); el.style.setProperty('--i', i);
-          el.innerHTML = `<span class="sh-ic">${leashPic(c, 46)}</span><b>${n} Leash</b><small class="sh-desc">${PET_CONFIG.walk.uses} walks</small><span class="have" aria-label="You have ${have}">×${have}</span>
-            <button class="buy${S.coins.balance < P ? ' short' : ''}" type="button" aria-label="Buy ${n} leash for ${P} coins">${coinIc()}<span>${P}</span></button>`;
+        function leashCard(c, n, i) {      // 153단계: 공용 목줄 하나 (10코인, 한 번 사면 모든 펫이 계속)
+          const W = PET_CONFIG.walk, own = Pet.leashes().own, el = h('div', 'tile-card sh-item sh-leash' + (own ? ' owned' : '')); el.style.setProperty('--i', i);
+          el.innerHTML = `<span class="sh-ic">${leashPic('mint', 46)}</span><b>Leash</b><small class="sh-desc">For every pet</small>
+            ${own ? '<span class="st placed">Owned</span>' : `<button class="buy${S.coins.balance < W.price ? ' short' : ''}" type="button" aria-label="Buy a leash for ${W.price} coins">${coinIc()}<span>${W.price}</span></button>`}`;
           const b = el.querySelector('.buy');
-          b.addEventListener('click', () => { if (!once()) return; const r = Pet.leashBuy(c, opId('leash:' + c)); if (r.ok) { Sound.cash(); say(`You got a ${n} leash!`); render(); return; } refuse(b, r); });
+          if (b) b.addEventListener('click', () => { if (!once()) return; const r = Pet.leashBuy('mint', opId('leash')); if (r.ok) { Sound.cash(); say('You got a leash! Every pet can use it.'); render(); return; } refuse(b, r); });
+          return el;
+        }
+        function bagCard(i) {      // 153단계: 똥봉투 1장 10코인
+          const W = PET_CONFIG.walk, n = Pet.bags(), el = h('div', 'tile-card sh-item sh-bag'); el.style.setProperty('--i', i);
+          el.innerHTML = `<span class="sh-ic">${BAG_IC}</span><b>Poop Bag</b><small class="sh-desc">For walks</small><span class="have" aria-label="You have ${n}">×${n}</span>
+            <button class="buy${S.coins.balance < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button>`;
+          const b = el.querySelector('.buy');
+          b.addEventListener('click', () => { if (!once()) return; const r = Pet.bagBuy(opId('bag')); if (r.ok) { Sound.cash(); say('You got a poop bag!'); render(); return; } refuse(b, r); });
           return el;
         }
         /* 61단계: Revival Bible — Care 맨 아래. 세상을 떠난 펫에게만 구매(=바로 부활). 산 펫에게는 보이기만 */
@@ -8617,11 +8686,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         /* My Items: 이 동물의 집에 있는 가구 (놓기·옮기기·보관). 보관해도 소유는 그대로, 환불 없음 */
         function mine() {
           const box = h('div', 'mi-list'), hm = S.home[sp];
-          { const ls = Pet.leashes(); ls.list.forEach((x) => {      // 80단계: 목줄마다 따로 (남은 산책 횟수 · 장착)
-              const on = x.id === ls.on, row = h('div', 'mi-row', `<span class="mi-art lsh">${leashPic(x.c, 44)}</span><span class="tx"><b>${leashName(x.c)} Leash</b><small class="${on ? 'on' : ''}">${x.left}/${PET_CONFIG.walk.uses} walks left${on ? ' · Equipped' : ''}</small></span>
-                <span class="mi-b">${on ? '<span class="dc-eq">Equipped</span>' : '<button type="button" class="cta slim eq">Equip</button>'}</span>`);
-              const eq = row.querySelector('.eq'); if (eq) eq.addEventListener('click', () => { Sound.tap(); Pet.leashOn(x.id); render(); });
-              box.appendChild(row); }); }
+          if (Pet.leashes().own) box.appendChild(h('div', 'mi-row', `<span class="mi-art lsh">${leashPic('mint', 44)}</span><span class="tx"><b>Leash</b><small class="on">For every pet</small></span><span class="mi-b"><span class="dc-eq">Owned</span></span>`));      // 153단계
+          if (Pet.bags()) box.appendChild(h('div', 'mi-row', `<span class="mi-art lsh">${BAG_IC}</span><span class="tx"><b>Poop Bags</b><small>For walks</small></span><span class="mi-b"><span class="dc-eq">×${Pet.bags()}</span></span>`));
           const list = Object.keys(hm.items).filter((id) => FURN[id]).sort((a, b) => (hm.items[a].slot ? 0 : 1) - (hm.items[b].slot ? 0 : 1) || hm.items[a].at - hm.items[b].at);
           if (!list.length) box.appendChild(h('p', 'mi-empty', `No furniture yet. Your ${esc(spOf(D.breed).pet)}'s home starts empty — buy something in Furniture or Decor and it will appear in the room.`));
           list.forEach((id) => {
@@ -8662,7 +8728,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           if (Shop.tab === 'care') {
             const care = PET_CONFIG.items.filter((it) => it.kind === 'use'); care.forEach((it, i) => grid.appendChild(careCard(it, i)));
             const bc = bibleCard(care.length); grid.appendChild(bc);
-            LEASH_COLORS.forEach(([c, n], k) => grid.appendChild(leashCard(c, n, care.length + 1 + k)));      // 80단계: 산책 목줄 (20코인 · 산책 5번)
+            grid.appendChild(leashCard('mint', 'Mint', care.length + 1)); grid.appendChild(bagCard(care.length + 2));      // 153단계: 산책용품 = 공용 목줄 · 똥봉투
             if (Shop.focus === 'bible') { Shop.focus = null; bc.classList.add('flash'); requestAnimationFrame(() => { try { bc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { bc.scrollIntoView(); } }); }
           }
           else if (Shop.tab === 'toys') PET_CONFIG.items.filter((it) => it.kind === 'toy' && (!it.sp || it.sp === sp)).forEach((it, i) => grid.appendChild(toyCard(it, i)));
@@ -9159,7 +9225,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         L.later(() => { try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ } doneEl.classList.remove('on'); void doneEl.offsetWidth; doneEl.classList.add('on'); }, 250);
       }
     }
-    function again() {
+    function again(tries) {
+      try { if (typeof Cheer !== 'undefined' && Cheer.busy && Cheer.busy() && (tries || 0) < 20) { setTimeout(() => { if (againEl && againEl.isConnected) again((tries || 0) + 1); }, 160); return; } } catch (e) { /* 무시 */ }      // 154단계: 펫 응원과 겹치지 않게
       try { Sound.cheerTwinkle(); } catch (e) { /* 무시 */ }
       againEl.classList.remove('on'); void againEl.offsetWidth; againEl.classList.add('on');
       clearTimeout(againT); againT = setTimeout(() => againEl.classList.remove('on'), 1500);
@@ -9324,8 +9391,10 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     spin: [[30, 140], [31, 140], [32, 140], [33, 140], [34, 140], [35, 140]],      // 진짜 방향 그림을 차례로 (돌려서 흉내 내지 않음)
     happy: [[5, 650]]
   };
-  const LEASH_COLORS = [['coral', 'Coral Red'], ['sky', 'Sky Blue'], ['mint', 'Mint Green'], ['lavender', 'Lavender Purple'], ['gold', 'Golden Yellow']];
+  const LEASH_COLORS = [['mint', 'Mint']];      // 153단계: 목줄은 민트색 하나 (공용)
+  const BAG_IC = '<svg class="bag-ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 7.5c1.5 1.6 3 2.1 4.5 2.1s3-.5 4.5-2.1l1.2 3.4c4 2.3 6 6 6 10.1 0 5.4-5 8.5-11.7 8.5S4.3 26.4 4.3 21c0-4.1 2-7.8 6-10.1z" fill="#8FD9B6" stroke="#3E9C74" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.4 7.2c1.8-2.6 3.6-3.7 5.6-3.7s3.8 1.1 5.6 3.7" fill="none" stroke="#3E9C74" stroke-width="1.8" stroke-linecap="round"/><path d="M10 16.5c2 1.3 4 1.8 6 1.8s4-.5 6-1.8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg>';      // 똥봉투
   const leashName = (c) => (LEASH_COLORS.find((x) => x[0] === c) || [c, c])[1];
+  const POO_SVG = '<svg viewBox="0 0 20 16"><path d="M4 15c-3 0-3.6-3.4-1-4.2C2 9 3.6 7.6 5.6 8c0-2.6 2.4-3.8 4-2.2 0-2.4 2-4 3.6-3.6-.6 1.6.4 2.6 1.6 3.4 2 1.2 1.6 3.4.4 4 2.6.4 3 4.4.2 5.4z" fill="#9B6A3F"/></svg>';
   const WALK_IC = UIC('walk');      // 86단계: 사람이 강아지와 산책하는 아이콘 (첨부 그림)
   /* 목줄 그림 (위 행: 목걸이+리드줄 한 그림) — 한 장에서 그 색 자리만 */
   function leashPic(c, hgt) {
@@ -9388,42 +9457,89 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       stop(); v.classList.add('scroll');
       const D = Pet.S && Pet.S.dog, vw = Pet.view && Pet.view();
       if (!D || !vw || vw.status !== 'home') { v.replaceChildren(h('section', 'walk-prep', `<p class="mi-empty">Your pet can't go for a walk right now.</p><button class="cta" type="button">Back</button>`)); v.querySelector('.cta').addEventListener('click', () => leave()); return; }
-      const ls = Pet.leashes(), on = ls.on, bal = Pet.S.coins.balance, P = PET_CONFIG.walk.price;
+      const own = Pet.leashes().own, bal = Pet.S.coins.balance, W = PET_CONFIG.walk, bags = Pet.bags();
+      let pend = Pet.walkPend(); if (pend && pend.petId !== D.id) { Pet.pendClear(); pend = null; }      // 다른 펫의 산책은 이어 가지 않음
       const sec = h('section', 'walk-prep');
-      sec.innerHTML = `<h2 class="h-title">Go for a walk</h2><p class="j-p">A short walk in the park. ${esc(D.name)} gets <b>+${PET_CONFIG.walk.aff} affection</b> when you come home.</p>
-        ${ls.list.length ? `<h3 class="g-h">Your leashes</h3><div class="lsh-list">${ls.list.map((x) => `<button type="button" class="tile-card lsh-card${x.id === on ? ' on' : ''}" data-id="${x.id}" aria-pressed="${x.id === on}">${leashPic(x.c, 70)}<span class="tx"><b>${leashName(x.c)}</b><small>${x.left}/${PET_CONFIG.walk.uses} walks left</small></span>${x.id === on ? '<span class="dc-eq">Equipped</span>' : ''}</button>`).join('')}</div>` : `<p class="lsh-none">You need a leash to go for a walk.</p>`}
-        <h3 class="g-h">Buy a leash <small>· ${PET_CONFIG.walk.uses} walks each</small></h3>
-        <div class="lsh-shop">${LEASH_COLORS.map(([c, n]) => `<div class="tile-card lsh-buy">${leashPic(c, 58)}<b>${n}</b><button class="buy${bal < P ? ' short' : ''}" type="button" data-c="${c}" aria-label="Buy ${n} leash for ${P} coins">${coinIc()}<span>${P}</span></button></div>`).join('')}</div>
+      sec.innerHTML = `<h2 class="h-title">Go for a walk</h2><p class="j-p">A short walk in the park. ${esc(D.name)} gets <b>+${W.aff} affection</b> when you come home. Pick up poop with a bag: <b>+${W.poo} coins</b>.</p>
+        <div class="lsh-shop wk-sup">
+          <div class="tile-card lsh-buy">${leashPic('mint', 58)}<b>Leash</b>${own ? '<span class="dc-eq">Owned</span>' : `<button class="buy lsh-b${bal < W.price ? ' short' : ''}" type="button" aria-label="Buy a leash for ${W.price} coins">${coinIc()}<span>${W.price}</span></button>`}</div>
+          <div class="tile-card lsh-buy wk-bagc"><span class="wk-bagic">${BAG_IC}</span><b>Poop Bag</b><span class="have" aria-label="You have ${bags}">×${bags}</span><button class="buy bag-b${bal < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button></div>
+        </div>
         <p class="walk-msg" role="status">${note || ''}</p>
-        <button class="cta walk-go" type="button"${on ? '' : ' disabled'}>Start walk</button>`;
+        <button class="cta walk-go" type="button"${own ? '' : ' disabled'}>${pend ? 'Continue walk' : 'Start walk'}</button>`;
       v.replaceChildren(sec);
-      sec.querySelectorAll('.lsh-card').forEach((b) => b.addEventListener('click', () => { Sound.tap(); Pet.leashOn(b.dataset.id); prep(); }));
       let lock = false;
-      sec.querySelectorAll('.lsh-buy .buy').forEach((b) => b.addEventListener('click', () => {
-        if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450);      // 두 번 눌러도 한 번만
-        const r = Pet.leashBuy(b.dataset.c, 'leash:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7));
-        if (r.ok) { Sound.cash(); prep(`You got a ${leashName(b.dataset.c)} leash!`); return; }
-        Sound.error(); const m = sec.querySelector('.walk-msg'); m.textContent = r.why === 'coins' ? `${r.need} more coin${r.need > 1 ? 's' : ''} needed.` : 'Please try again.'; m.classList.add('warn');
-      }));
+      const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
+      const fail = (r) => { Sound.error(); const m = sec.querySelector('.walk-msg'); m.textContent = r.why === 'coins' ? `${r.need} more coin${r.need > 1 ? 's' : ''} needed.` : 'Please try again.'; m.classList.add('warn'); };
+      const lb = sec.querySelector('.lsh-b'); if (lb) lb.addEventListener('click', tap(() => { const r = Pet.leashBuy('mint', 'leash:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep('You got a leash! Every pet can use it.'); } else fail(r); }));
+      sec.querySelector('.bag-b').addEventListener('click', tap(() => { const r = Pet.bagBuy('bag:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep('You got a poop bag!'); } else fail(r); }));
       const go = sec.querySelector('.walk-go');
-      go.addEventListener('click', () => { if (go.disabled) return; go.disabled = true; Sound.tap(); start(); });      // 연속으로 눌러도 산책은 하나
+      go.addEventListener('click', () => { if (go.disabled) return; go.disabled = true; Sound.tap(); start(pend); });      // 연속으로 눌러도 산책은 하나
     }
     /* ── 산책 (공통: 무대·배경·음악·완료) ── */
-    function start() {
+    function start(pend) {
       const D = Pet.S.dog, ls = Pet.leashes(), id = breedOf(D.breed), lsh = ls.list.find((x) => x.id === ls.on);
       const W2 = typeof WALK2 !== 'undefined' ? WALK2[id] : null, C = clipsOf(id);
       if (!lsh || (!W2 && !(C && C.seq.wk))) { prep('Please try again.'); return; }
       const my = ++tok, art = WALK_ART.park, col = WALK_ART.leash.color[lsh.c] || '#E1615B';
-      const walkId = 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const walkId = pend ? pend.walkId : 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);      // 153단계: 이어 하기 = 같은 산책
       v.classList.remove('scroll'); full(true);
       const root = h('section', 'walk full');
       root.innerHTML = `<div class="wk-stage"><div class="wk-world"><div class="wk-bg"></div><div class="wk-marks"></div></div>
           ${W2 ? `<canvas class="wk-cv" role="img" aria-label="${esc(D.name)} on a walk"></canvas>` : `<div class="wk-pet" role="img" aria-label="${esc(D.name)} on a walk"></div>
           <svg class="wk-lead" aria-hidden="true"><path class="wk-line" fill="none" stroke="${col}" stroke-linecap="round"/><path class="wk-line2" fill="none" stroke="rgba(255,255,255,.55)" stroke-linecap="round"/></svg>
-          <svg class="wk-collar" aria-hidden="true"><ellipse class="wk-band" fill="none" stroke="${col}"/><circle class="wk-tag" fill="#F2C14E" stroke="#C9952A"/><circle class="wk-ring" fill="none" stroke="#C9952A"/></svg>`}</div>`;
+          <svg class="wk-collar" aria-hidden="true"><ellipse class="wk-band" fill="none" stroke="${col}"/><circle class="wk-tag" fill="#F2C14E" stroke="#C9952A"/><circle class="wk-ring" fill="none" stroke="#C9952A"/></svg>`}
+          <div class="wk-ui"></div><div class="wk-bags" aria-label="Poop bags"><span class="wk-bagic">${BAG_IC}</span><b>×${Pet.bags()}</b></div></div>`;
       v.replaceChildren(root);
       const E = { root, stage: root.querySelector('.wk-stage'), world: root.querySelector('.wk-world'), bg: root.querySelector('.wk-bg'), marks: root.querySelector('.wk-marks') };
-      S = { my, walkId, petId: D.id, leash: lsh.id, x: 0, x0: 0, travel: 1, t0: 0, last: 0, fi: -1, phase: 'walk' };
+      S = { my, walkId, petId: D.id, leash: lsh.id, x: 0, x0: 0, travel: 1, t0: 0, last: 0, fi: -1, phase: 'walk', pend: pend || null, from: pend && pend.from != null ? pend.from : null, resumeP: pend ? pend.p : null };
+      const bagsHud = () => { const b = root.querySelector('.wk-bags b'); if (b) b.textContent = '×' + Pet.bags(); };
+      /* ── 153단계: 똥 줍기 ── 대변이 끝나면 똥이 남고 펫이 기다림 → 봉투로 줍기(+20) 또는 그 자리에서 봉투 사기 / 나중에 이어 하기 */
+      const UI = root.querySelector('.wk-ui');
+      S.onPooAt = (p) => Pet.pooWait({ walkId, petId: D.id, p, from: S.from, order: S.order || null });      // 똥을 싼 그 순간 저장 (나갔다 와도 그 자리부터)
+      S.onPoo = (el, run) => {
+        if (!S || S.my !== my || !el) return;
+        const ui = h('div', 'wk-pick'); UI.appendChild(ui);                // 펫 위 층: 똥 아래쪽 풀밭에 단추 (펫에 가리지 않게)
+        const sx = () => parseFloat(el.style.left) + el.offsetWidth / 2 - S.x, sy = () => parseFloat(el.style.top) + el.offsetHeight / 2;
+        const place = () => { const hw = Math.max(60, ui.offsetWidth / 2 + 8), x = Math.max(hw, Math.min(S.W - hw, sx())); ui.style.left = x + 'px'; ui.style.top = (S.feetY + 12) + 'px'; ui.style.setProperty('--ax', (sx() - x) + 'px'); };
+        let busy = false;
+        const paint = (msg) => {
+          if (!S || S.my !== my) return;
+          const bags = Pet.bags(), bal = Pet.S.coins.balance, W = PET_CONFIG.walk;
+          ui.innerHTML = bags > 0 ? `<button class="wk-pick-b" type="button">${BAG_IC}<span>Pick up</span></button>`
+            : bal >= W.bag ? `<button class="wk-buybag" type="button">${BAG_IC}<span>Buy a bag · ${coinIc()}${W.bag}</span></button>`
+            : `<p class="wk-pick-m">${msg || 'Not enough coins for a bag.'}</p><button class="wk-later" type="button">Continue later</button>`;
+          place();
+          const pk = ui.querySelector('.wk-pick-b'), bb = ui.querySelector('.wk-buybag'), lt = ui.querySelector('.wk-later');
+          if (pk) pk.addEventListener('click', pick);
+          if (bb) bb.addEventListener('click', () => { if (busy) return; busy = true; const r = Pet.bagBuy('bag:' + walkId + ':' + Date.now().toString(36)); busy = false; if (r.ok) { Sound.cash(); bagsHud(); paint(); } else { Sound.error(); paint(r.why === 'coins' ? 'Not enough coins for a bag.' : 'Please try again.'); } });
+          if (lt) lt.addEventListener('click', () => { Sound.tap(); leave(); });      // 똥은 그대로 남음 → 다음 산책에서 그 자리부터
+        };
+        function pick() {
+          if (busy || !S || S.my !== my) return; busy = true;
+          const btn = ui.querySelector('.wk-pick-b'); if (btn) btn.disabled = true;
+          const bag = h('span', 'wk-grab'); bag.innerHTML = BAG_IC; UI.appendChild(bag);
+          const bx = parseFloat(ui.style.left), by = parseFloat(ui.style.top) + 22, px = sx(), py = sy();
+          bag.style.left = bx + 'px'; bag.style.top = by + 'px'; ui.classList.add('off');
+          const a1 = bag.animate([{ transform: 'translate(-50%,-50%) scale(.8)', left: bx + 'px', top: by + 'px' }, { transform: 'translate(-50%,-50%) scale(1.1) rotate(-12deg)', left: px + 'px', top: py + 'px', offset: 0.7 }, { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', left: px + 'px', top: py + 'px' }], { duration: 520, easing: 'ease-in-out', fill: 'forwards' });
+          a1.onfinish = () => {
+            if (!S || S.my !== my) return;
+            const r = Pet.pooPick(walkId);                                // 수거 성공한 순간: 봉투 1장 · +20 (한 번에 저장, 같은 똥은 딱 한 번)
+            if (!r.ok && r.why === 'bags') { bag.remove(); ui.classList.remove('off'); busy = false; paint(); return; }
+            el.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.2) translateY(-30%)', opacity: 0 }], { duration: 260, fill: 'forwards' });
+            bag.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(-50%,-160%) scale(.9)', opacity: 0 }], { duration: 520, delay: 200, easing: 'ease-in', fill: 'forwards' });
+            if (r.ok) {
+              const pl = h('span', 'wk-plus', `${coinIc()}<b>+${r.gain}</b>`); pl.style.left = px + 'px'; pl.style.top = (py - 20) + 'px'; UI.appendChild(pl);
+              try { Sound.coinDing ? Sound.coinDing(0) : Sound.cash(); setTimeout(() => { try { Sound.coinFinale ? Sound.coinFinale() : null; } catch (e) { /* 무시 */ } }, 160); } catch (e) { /* 무시 */ }
+              window.__pooPicked = (window.__pooPicked || 0) + 1;
+            }
+            bagsHud();
+            setTimeout(() => { el.remove(); bag.remove(); ui.remove(); if (S && S.my === my) run.resume(); }, 900);
+            setTimeout(() => { UI.querySelectorAll('.wk-plus').forEach((x) => x.remove()); }, 1400);
+          };
+        }
+        paint();
+      };
       const imgs = [W2 ? W2.img : C.img, art.img].map((src) => { const im = new Image(); im.src = src; return im; });
       E.stage.classList.add('loading');
       Promise.race([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), new Promise((ok) => setTimeout(ok, 3000))]).then(() => {
@@ -9438,6 +9554,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           return { W, H, bw, bh, feetY };
         };
         run.layout(bgLayout()); L.on(window, 'resize', () => { if (S && S.my === my) run.layout(bgLayout()); });
+        if (S.resumeHook) { const f = S.resumeHook; S.resumeHook = null; E.world.style.transform = `translate3d(${-S.x}px,0,0)`; f(); }      // 이어 하기: 똥 자리에서 다시
         if (WALK_CFG.music && AudioHub.cfg.bgmOn && !AudioHub.previewing) { try { AudioHub.preview(WALK_CFG.music); S.music = true; } catch (e) { /* 무시 */ } }      // 경쾌한 곡 (끝나면 원래 곡)
         S.t0 = S.last = performance.now();
         const tick = (now) => {
@@ -9458,7 +9575,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const r = Pet.walkDone(me.walkId, me.petId, me.leash);              // 목줄 1회 차감 + 애정도 +20 (같은 walkId는 한 번만)
         window.__walkDone = (window.__walkDone || 0) + (r.ok ? 1 : 0);
         const card = h('div', 'wk-done', r.ok
-          ? `<b class="wk-big">Walk complete!</b><span class="wk-aff"><i class="wk-hrt" aria-hidden="true">❤</i> Affection +${Math.round(r.gain)}${r.value >= 99.5 ? ' · full!' : ''}</span><span class="wk-lsh">${leashPic(r.color, 40)}${r.gone ? (Pet.leashes().on ? 'Leash worn out. Your next leash is on.' : 'Your leash is worn out.') : `${r.left}/${PET_CONFIG.walk.uses} walks left`}</span><button class="cta" type="button">Back to my pet</button>`
+          ? `<b class="wk-big">Walk complete!</b><span class="wk-aff"><i class="wk-hrt" aria-hidden="true">❤</i> Affection +${Math.round(r.gain)}${r.value >= 99.5 ? ' · full!' : ''}</span><button class="cta" type="button">Back to my pet</button>`
           : `<b class="wk-big">Welcome home!</b><span class="wk-lsh">This walk was already counted.</span><button class="cta" type="button">Back to my pet</button>`);
         E.stage.appendChild(card); window.__walkLog = me.log;
         if (r.ok) { Sound.success && Sound.success(); }
@@ -9470,7 +9587,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     function walkNew(E, W2, img, lsh, col, id, my) {
       const cv = E.root.querySelector('.wk-cv'), g = cv.getContext('2d'), B = BREEDS[id] || {};
       const sheet = WalkTint.get(W2.img, img, col), CELL = W2.cell, M = W2.m;
-      const order = ['sniff', 'hop', 'spin'].map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);      // 풍부화 행동: 셋 다 한 번씩, 순서는 매번 다르게
+      const order = S.pend && S.pend.order ? S.pend.order : ['sniff', 'hop', 'spin'].map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);      // 풍부화 행동: 셋 다 한 번씩, 순서는 매번 다르게 (이어 하기는 같은 순서)
+      S.order = order;
       const plan = [['stand'], ['walk', 0.17], [order[0]], ['walk', WALK2_CFG.pee], ['pee'], ['walk', 0.52], [order[1]], ['walk', WALK2_CFG.poo], ['poop'], ['walk', 0.86], [order[2]], ['walk', 1], ['happy']];
       const actMs = plan.reduce((a, p) => a + (p[0] === 'walk' ? 0 : WALK2_ACT[p[0]].reduce((x, f) => x + f[1], 0)), 0);
       const walkSecs = Math.max(2.5, WALK2_CFG.secs - actMs / 1000);        // 걷기 구간 전체 시간 (행동을 뺀 나머지)
@@ -9482,7 +9600,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const step = W2.bw * s * WALK2_CFG.stride / 4, speed = step / WALK2_CFG.ms * 1000;      // 걸음 한 칸마다 바닥이 가는 거리 = 속도 × 한 칸 시간
         const room = Math.max(60, bg.bw - bg.W), travel = Math.min(room, speed * walkSecs);
         if (S.from == null) S.from = Math.random();
-        const keep = S.travel > 1 ? (S.x - S.x0) / S.travel : 0, x0 = S.from * Math.max(0, room - travel);
+        const keep = S.travel > 1 ? (S.x - S.x0) / S.travel : (S.resumeP || 0), x0 = S.from * Math.max(0, room - travel);
         Object.assign(S, bg, { s, ps, step, speed, travel, x0, x: x0 + keep * travel, X: bg.W * WALK2_CFG.cx });
         cv.width = Math.round(bg.W * dpr); cv.height = Math.round(bg.H * dpr); cv.style.width = bg.W + 'px'; cv.style.height = bg.H + 'px';
         g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
@@ -9513,12 +9631,13 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       }
       function mark(kind, k) {                                             // 배변 흔적: 그림 속 마지막 자리 그대로 공원 좌표에 남김 (펫을 따라가지 않음)
         const o = at(k), s = S.s;
+        if (kind === 'poop' && !W2.poo) { const w = S.ps * 0.12, el = h('i', 'wk-poo svg'); el.style.cssText = `left:${S.x + o.x + S.ps * 0.25 - w / 2}px;top:${S.feetY - w * 0.8}px;width:${w}px;height:${w * 0.8}px`; el.innerHTML = POO_SVG; E.marks.appendChild(el); return el; }
         if (kind === 'poop' && W2.poo) {
           const b = W2.poo, w = (b[2] - b[0]) * s, hh = (b[3] - b[1]) * s, el = document.createElement('canvas'), dpr = Math.min(3, window.devicePixelRatio || 1);
           el.width = Math.max(1, Math.round(w * dpr)); el.height = Math.max(1, Math.round(hh * dpr)); el.className = 'wk-poo';
           el.getContext('2d').drawImage(sheet, M + (k % 6) * CELL + b[0], M + Math.floor(k / 6) * CELL + b[1], b[2] - b[0], b[3] - b[1], 0, 0, el.width, el.height);
           el.style.cssText = `left:${S.x + o.x + b[0] * s}px;top:${o.y + b[1] * s}px;width:${w}px;height:${hh}px`;
-          E.marks.appendChild(el);
+          E.marks.appendChild(el); return el;
         } else if (kind === 'pee' && W2.pee) {
           const w = W2.bw * s * 0.24, el = h('i', 'wk-pee');
           el.style.cssText = `left:${S.x + o.x + W2.pee[0] * s - w / 2}px;top:${S.feetY - w * 0.14}px;width:${w}px;height:${w * 0.28}px`;
@@ -9527,12 +9646,20 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       }
       function next() {
         const done = plan[Q.seg]; S.log.push(done[0]);
-        if (done[0] === 'poop' || done[0] === 'pee') mark(done[0], done[0] === 'pee' ? 21 : 17);      // 그림 속 효과가 끝난 뒤에만 남김 (겹쳐 그리지 않음)
+        if (done[0] === 'pee') mark('pee', 21);                            // 그림 속 효과가 끝난 뒤에만 남김 (겹쳐 그리지 않음)
+        if (done[0] === 'poop') pooStart();      // 153단계: 똥이 남고 펫은 몇 걸음 앞에서 기다림
         Q.seg++; Q.t = 0;
         return Q.seg >= plan.length;
       }
       function step(dt) {
         if (Q.hold != null) { Q.k = Q.hold; draw(dt); return ''; }      // 확인용: 한 칸에 멈춰 보기
+        if (Q.wait) {
+          if (Q.ahead > 0) {                                               // 똥이 몸에 가리지 않게 몇 걸음 앞으로
+            const mv = Math.min(Q.ahead, S.speed * dt / 1000); S.x += mv; Q.ahead -= mv; Q.dist += mv; Q.k = 1 + (Math.floor(Q.dist / S.step) % 4); S.phase = 'poo-step';
+            if (Q.ahead <= 0.01) { Q.ahead = 0; S.phase = 'poo-wait'; if (S.onPoo) S.onPoo(Q.pooEl, api); }
+          } else { S.phase = 'poo-wait'; Q.k = 5; }                         // 웃으며 주인을 보고 기다림
+          draw(dt); return '';
+        }
         const p = plan[Q.seg]; if (!p) return 'home';
         S.phase = p[0];
         if (p[0] === 'walk') {
@@ -9549,21 +9676,29 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         draw(dt);
         return '';
       }
+      function pooStart() {
+        Q.pooEl = mark('poop', 17); if (S.onPooAt) S.onPooAt(S.travel > 1 ? (S.x - S.x0) / S.travel : 0); Q.wait = true; S.phase = 'poo-step';
+        const el = Q.pooEl, right = el ? parseFloat(el.style.left) + el.offsetWidth - S.x : S.X, rear = S.X - W2.bw * S.s * 0.5;      // 똥 오른쪽 끝이 엉덩이 바로 뒤에 오도록 그만큼만 앞으로
+        Q.ahead = Math.max(S.ps * 0.08, Math.min(S.ps * 0.5, right - rear + 10));
+      }
+      const api = { layout, step, resume() { Q.wait = false; } };
+      /* 이어 하기: 똥 싼 자리부터 (아직 안 주웠으면 똥이 다시 놓이고 같은 몇 걸음 → 기다림) */
+      if (S.pend) { const i = plan.findIndex((p) => p[0] === 'poop'); Q.seg = i + 1; S.log = plan.slice(0, i + 1).map((p) => p[0]); S.resumeHook = () => { if (!S.pend.picked) pooStart(); }; }
       window.__walkHold = (k) => { Q.hold = k; Q.p2 = null; };      // 확인용 (null이면 다시 진행)
       window.__walkLead = () => Object.assign({ k: Q.k, phase: S && S.phase, seg: Q.seg, plan: S && S.plan, s: S && S.s, X: S && S.X, feetY: S && S.feetY }, Q.lead || {});      // 확인용
-      return { layout, step };
+      return api;
     }
     /* ── 이전 걷기 그림 (치와와·기린·나무늘보): 걷기 → 소변 → 걷기 → 대변 → 걷기, 같은 10초 ── */
     function walkOld(E, C, col, id, my) {
       E.pet = E.root.querySelector('.wk-pet'); E.line = E.root.querySelector('.wk-line'); E.line2 = E.root.querySelector('.wk-line2'); E.lead = E.root.querySelector('.wk-lead'); E.collar = E.root.querySelector('.wk-collar');
       const B = BREEDS[id] || {}, cells = C.cols, rows = C.rows, mb = (PET_MANIFEST.pets[id] || {}).box, FY = mb ? mb[3] : 474;      // FY: 512 공간에서 발 높이
-      Object.assign(S, { C, ev: null, done: { pee: false, poo: false } }); S.log = [];
+      Object.assign(S, { C, ev: null, done: { pee: !!S.pend, poo: !!S.pend } }); S.log = S.pend ? ['pee', 'poo'] : [];
       function layout(bg) {
         const ps = roomPetH(id, bg.W) / (mb ? (mb[3] - mb[1]) / 512 : 0.7);      // 방에서와 같은 몸 높이
         const room = Math.max(60, bg.bw - bg.W), step = ps * WALK_CFG.stride / C.seq.wk.length, ms = WALK_CFG.ms, speed = step / ms * 1000;
         const walkS = Math.max(1.5, WALK_CFG.secs - 2 * WALK_CFG.evMs / 1000), travel = Math.min(room, speed * walkS);
         if (S.from == null) S.from = Math.random();
-        const keep = S.travel > 1 ? (S.x - S.x0) / S.travel : 0, x0 = S.from * Math.max(0, room - travel);
+        const keep = S.travel > 1 ? (S.x - S.x0) / S.travel : (S.resumeP || 0), x0 = S.from * Math.max(0, room - travel);
         Object.assign(S, bg, { ps, travel, step, ms, speed, x0, x: x0 + keep * travel });
         E.pet.style.cssText = `width:${ps}px;height:${ps}px;left:${bg.W * 0.5 - ps * 0.5}px;top:${bg.feetY - ps * (FY / 512)}px;background-image:url(${C.img});background-size:${cells * 100}% ${rows * 100}%`;
         E.lead.setAttribute('viewBox', `0 0 ${bg.W} ${bg.H}`); E.collar.setAttribute('viewBox', `0 0 ${bg.W} ${bg.H}`); S.fi = -1;
@@ -9586,12 +9721,12 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         if (kind === 'poo' && C.wpooAt) {
           const b = C.wpooAt, f = C.seq.wpoo[C.seq.wpoo.length - 1], el = h('i', 'wk-poo');
           el.style.cssText = `left:${ox + b[0] * k}px;top:${oy + b[1] * k}px;width:${(b[2] - b[0]) * k}px;height:${(b[3] - b[1]) * k}px;background:url(${C.img}) ${-((f % cells) * S.ps + b[0] * k)}px ${-(Math.floor(f / cells) * S.ps + b[1] * k)}px/${cells * S.ps}px ${rows * S.ps}px no-repeat`;
-          E.marks.appendChild(el);
+          E.marks.appendChild(el); return el;
         } else {
           const el = h('i', kind === 'poo' ? 'wk-poo svg' : 'wk-pee'); const w = S.ps * (kind === 'poo' ? 0.1 : 0.2);
           el.style.cssText = `left:${ox + S.ps * 0.22 - w / 2}px;top:${S.feetY - w * (kind === 'poo' ? 0.8 : 0.18)}px;width:${w}px;height:${kind === 'poo' ? w * 0.8 : w * 0.28}px`;
-          if (kind === 'poo') el.innerHTML = '<svg viewBox="0 0 20 16"><path d="M4 15c-3 0-3.6-3.4-1-4.2C2 9 3.6 7.6 5.6 8c0-2.6 2.4-3.8 4-2.2 0-2.4 2-4 3.6-3.6-.6 1.6.4 2.6 1.6 3.4 2 1.2 1.6 3.4.4 4 2.6.4 3 4.4.2 5.4z" fill="#9B6A3F"/></svg>';
-          E.marks.appendChild(el);
+          if (kind === 'poo') el.innerHTML = POO_SVG;
+          E.marks.appendChild(el); return el;
         }
       }
       function step(dt) {
@@ -9605,14 +9740,20 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         } else if (S.phase === 'pee' || S.phase === 'poo') {             // 배변: 배경 멈춤, 그림만 차례로
           S.ev += dt; const q = C.seq[S.phase === 'pee' ? 'wpee' : 'wpoo'], i = Math.min(q.length - 1, Math.floor(S.ev / (WALK_CFG.evMs / q.length)));
           show(S.phase === 'pee' ? 'wpee' : 'wpoo', i);
-          if (S.ev >= WALK_CFG.evMs) { mark(S.phase); S.phase = 'walk'; }
-        }
+          if (S.ev >= WALK_CFG.evMs) { if (S.phase === 'poo') pooStart(); else { mark(S.phase); S.phase = 'walk'; } }      // 153단계: 똥이면 몇 걸음 앞에서 기다림
+        } else if (S.phase === 'poo-step') {
+          const mv = Math.min(S.ahead, S.speed * dt / 1000); S.x += mv; S.ahead -= mv; show('wk', Math.floor(S.x / S.step) % C.seq.wk.length);
+          if (S.ahead <= 0.01) { S.phase = 'poo-wait'; if (S.onPoo) S.onPoo(S.pooEl, api); }
+        } else if (S.phase === 'poo-wait') show('wk', 0);
         return '';
       }
-      return { layout, step };
+      function pooStart() { S.pooEl = mark('poo'); if (S.onPooAt) S.onPooAt(S.travel > 1 ? (S.x - S.x0) / S.travel : 0); S.ahead = S.ps * 0.22; S.phase = 'poo-step'; }
+      const api = { layout, step, resume() { if (S && S.phase === 'poo-wait') S.phase = 'walk'; } };
+      if (S.pend) S.resumeHook = () => { if (!S.pend.picked) pooStart(); };
+      return api;
     }
     function unmount() { stop(); if (L) L.end(); v = null; }
-    window.__walkState = () => (S ? { phase: S.phase, x: Math.round(S.x), travel: Math.round(S.travel || 0), x0: Math.round(S.x0 || 0), speed: Math.round(S.speed || 0), music: !!S.music, marks: v ? v.querySelectorAll('.wk-marks > *').length : 0, fi: S.fi, log: (S.log || []).slice() } : null);      // 확인용
+    window.__walkState = () => (S ? { walkId: S.walkId, phase: S.phase, x: Math.round(S.x), travel: Math.round(S.travel || 0), x0: Math.round(S.x0 || 0), speed: Math.round(S.speed || 0), music: !!S.music, marks: v ? v.querySelectorAll('.wk-marks > *').length : 0, fi: S.fi, log: (S.log || []).slice() } : null);      // 확인용
     return { id: 'walk', mount, unmount };
   })();
   /* ═════════ 82단계: 카카오톡·인스타 같은 '앱 안 브라우저'에서 열었을 때 ═════════
@@ -10857,7 +10998,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
 
   const Ja = (() => {
     const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-    const say = (t, key) => AudioHub.say({ text: t, lang: 'ja', key, onstart: voiceOk });      // 147단계: 일본어 소리가 실제로 나면 '음성 없음' 안내를 지움
+    const say = (t, key, on) => AudioHub.say({ text: t, lang: 'ja', key, onstart: (d) => { voiceOk(); if (on) on(d); } });      // 147단계: 일본어 소리가 실제로 나면 '음성 없음' 안내를 지움
     const kv = { get: (k) => { try { return Pet.kv.get('ja:' + k); } catch (e) { return null; } }, set: (k, v) => { try { Pet.kv.set('ja:' + k, v); } catch (e) { /* 무시 */ } } };
     const once = (id, why) => { if (kv.get('c:' + id)) return false; kv.set('c:' + id, '1'); try { Pet.judge('ja-sec:' + id, 'bonus', 'ja-lesson', why, 10); } catch (e) { /* 무시 */ } return true; };
     const done = (id) => !!kv.get('c:' + id);
@@ -10937,13 +11078,27 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     };
 
     /* 위·아래로 밀어 넘기는 카드 묶음 (글자 카드 · 표현 카드가 같이 씀) */
+    /* 154단계: 끝까지 들었거나, 80% 넘게 들은 뒤 넘겼으면 '들음' (소리 길이: 녹음은 실제 길이, 기기 음성은 글자 수로 어림) */
+    const estSec = (t, lang) => { const n = [...String(t)].filter((c) => /[\u3040-\u30ff\uac00-\ud7a3a-z]/i.test(c)).length; return Math.max(0.45, (lang === 'ja' ? 0.13 : 0.2) * n + 0.3); };
+    function listen(fn, text, lang, onHeard) {      // fn(on) = 소리 시작 (on(dur)은 소리가 시작될 때) → onHeard()는 많아야 한 번
+      let t0 = 0, dur = 0, left = 0, paid = false;
+      const pay = () => { if (paid) return; paid = true; onHeard(); };
+      Promise.resolve(fn((d) => { t0 = performance.now(); dur = d > 0 ? d : estSec(text, lang); })).then((ok) => {
+        if (ok === true) { pay(); return; }
+        if (t0 && ((left || performance.now()) - t0) / 1000 >= 0.8 * (dur || estSec(text, lang))) pay();
+      });
+      return { leave() { if (!left) left = performance.now(); } };
+    }
     function Pager(stage, n, render, onEnd) {      // 146단계: 끝에서 멈추지 않음 — 마지막 다음은 첫 카드 + "Start again" (onEnd = 한 바퀴 끝)
       let i = 0, busy = false, y0 = null, t0 = 0, againT = 0;
       const again = () => {
         let el = stage.parentElement.querySelector('.sw-again');
         if (!el) { el = h('div', 'sw-again', '<span class="sw-spark" aria-hidden="true">✦</span><b>Start again</b>'); el.setAttribute('role', 'status'); stage.parentElement.appendChild(el); }
-        try { Sound.cheerTwinkle(); } catch (e) { /* 무시 */ }
-        el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(againT); againT = setTimeout(() => el.classList.remove('on'), 1500);
+        const busy = () => { try { return typeof Cheer !== 'undefined' && Cheer.busy && Cheer.busy(); } catch (e) { return false; } };
+        let tries = 0; const go = () => { if (!el.isConnected) return; if (busy() && tries++ < 20) { setTimeout(go, 160); return; }      // 154단계: 펫 응원이 지나간 뒤에 (겹치지 않게)
+          try { Sound.cheerTwinkle(); } catch (e) { /* 무시 */ }
+          el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(againT); againT = setTimeout(() => el.classList.remove('on'), 1500); };
+        go();
         window.__swAgain = (window.__swAgain || 0) + 1;
       };
       const show = (k, dir) => {
@@ -10969,10 +11124,10 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         v.classList.remove('scroll');
         v.innerHTML = `<section class="ja-cards"><div class="ip-top"><span class="ip-ch" lang="ja">${rowName(sc, r)}</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div><div class="ja-stage"></div><p class="ja-swipe">Swipe up for the next card</p></section>`;
         const root = v.firstElementChild, stage = root.querySelector('.ja-stage');
-        const pass = new Set(); let curK = 0;
-        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); Promise.resolve(say(x.k, 'jk:' + sc.id + ':' + x.k + ':' + Date.now().toString(36))).then((ok) => { if (ok !== false && ok !== 'cut' && ok !== 'skip' && L && L.alive && curK === k) payCard('ja-' + sc.id, x.k, pass, { app: 'ja', game: 'ja-cards', why: 'Japanese · ' + sc.name + ' Cards' }); }); };      // 150단계: 끝까지 들은 글자마다 +1
+        const pass = new Set(); let curK = 0, lis = null;
+        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); if (lis) lis.leave(); lis = listen((on) => say(x.k, 'jk:' + sc.id + ':' + x.k + ':' + Date.now().toString(36), on), x.k, 'ja', () => { if (L && L.alive) payCard('ja-' + sc.id, x.k, pass, { app: 'ja', game: 'ja-cards', why: 'Japanese · ' + sc.name + ' Cards' }); }); };      // 154단계: 80% 넘게 들으면 +1
         P = Pager(stage, ks.length, (pg, k) => {
-          const x = ks[k]; curK = k;
+          const x = ks[k]; if (curK !== k && lis) lis.leave(); curK = k;
           pg.innerHTML = `<button class="ja-card" type="button" aria-label="Listen: ${x.ro}"><span class="ja-big" lang="ja">${x.k}</span><span class="ja-ro">${x.ro}</span>
             <span class="ja-spk" aria-hidden="true">${SPK}</span></button>`;
           pg.querySelector('.ja-card').addEventListener('click', () => play(x, k));
@@ -10981,7 +11136,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         }, () => {
           const first = !rowDone(sc, r); kv.set('r:' + sc.id + ':' + r, '1');      // 한 바퀴 → 목차에 체크
           showNext(first); pass.clear(); heard.clear();
-          return passFx(root, rowName(sc, r));
+          return false;
         });
         /* 다음 행 버튼: 이 행을 한 바퀴 다 보면(또는 이미 끝낸 행이면) 카드 아래에 */
         const nx = r + 1 < JA_ROWS.length ? r + 1 : -1, foot = root.querySelector('.ja-swipe');
@@ -11152,7 +11307,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       list: () => JB().map((x) => ({ t: x.ja, kana: x.kana || x.ja.replace(/[。！？!?]/g, ''), rd: x.kana && x.kana !== x.ja.replace(/[。！？!?]/g, '') ? x.ja : '', ro: x.ro, en: x.en, sit: x.sit, img: x.img, wh: x.wh })),
       tiles: (x) => JT.html(x), fit: (box, x) => JT.fit(box, JT.units(x.kana).length),
       tap: (x, k, s, idx, n) => say(JT.snd(x, s, idx, n), 'jsyl:' + k + ':' + idx + ':' + Date.now().toString(36)),
-      say: (t, key) => say(t, key),
+      say: (t, key, on) => say(t, key, on),
       played: (k, pass) => jaBePay(k, pass),
       att: { app: 'ja', game: 'ja-match', cid: 'ja-match:', why: 'Japanese Basic Expressions Picture Match' }, matched: () => kv.set('c:be:match', '1'),
     };
@@ -11185,7 +11340,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     const KO_C = {
       lang: 'ko', ch: '표현', key: 'kbe', back: () => Shell.go(BasicMenu), match: () => KoMatch,
       list: () => BASIC_EXP.map((x, i) => ({ t: x.ko, rd: '', ro: KO_RO[i] || '', en: x.en, sit: x.sit, img: x.img, wh: x.wh })),
-      say: (t, key) => AudioHub.say({ text: t, lang: 'ko', key }),
+      say: (t, key, on) => AudioHub.say({ text: t, lang: 'ko', key, onstart: on }),
       tiles: (x) => SylTiles.html(x.t, 'jt'), fit: (box, x) => SylTiles.fit(box, x.t, 58, 26, 420),
       tap: (x, k, s, idx) => { let rec; try { rec = (typeof REC_VOICE !== 'undefined' && REC_VOICE['be:' + k + ':' + idx]) || undefined; } catch (e) { rec = undefined; } AudioHub.say({ text: s, lang: 'ko', key: 'ksyl:' + k + ':' + idx + ':' + Date.now().toString(36), rec }); },      // 음절 칸 = 선생님 음절 녹음
       played: (k, pass) => koPay(k, pass),
@@ -11207,9 +11362,10 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const root = v.firstElementChild, stage = root.querySelector('.ja-stage');
         X.forEach((x) => { const im = new Image(); im.src = x.img; });
         let cur = 0;
-        const play = (k) => { AudioHub.voiceReset(); heard.add(k); Promise.resolve(c.say(X[k].t, c.key + ':' + k + ':' + Date.now().toString(36))).then((ok) => { if (ok !== false && ok !== 'cut' && ok !== 'skip' && c.played && L && L.alive && cur === k) c.played(k, pass); }); };      // 끝까지 들었을 때만
+        let lis = null;
+        const play = (k) => { AudioHub.voiceReset(); heard.add(k); if (lis) lis.leave(); lis = listen((on) => c.say(X[k].t, c.key + ':' + k + ':' + Date.now().toString(36), on), X[k].t, c.lang, () => { if (c.played && L && L.alive) c.played(k, pass); }); };      // 154단계: 80% 넘게 들으면 +1
         const P = Pager(stage, X.length, (pg, k) => {
-          const x = X[k]; cur = k;
+          const x = X[k]; if (cur !== k && lis) lis.leave(); cur = k;
           pg.innerHTML = `<div class="ja-card be jt-card"><button class="jt-pic" type="button" aria-label="Listen"><img src="${x.img}" alt="" draggable="false" style="aspect-ratio:${x.wh[0]}/${x.wh[1]}"></button>${c.tiles(x)}${x.rd ? `<span class="ja-rd" lang="${c.lang}">${esc(x.rd)}</span>` : ''}${x.ro ? `<span class="ja-ro">${esc(x.ro)}</span>` : ''}<span class="ja-be-en">${esc(x.en)}</span><span class="ja-be-sit">${esc(x.sit)}</span><button class="ja-spk" type="button" aria-label="Listen to the whole expression">${SPK}</button></div>`;      // 142단계: 한 음절(가나)씩 들을 수 있는 칸
           { const card = pg.querySelector('.ja-card'); let y0 = null;      // 144단계: 카드 빈 곳(그림·글자·스피커 포함)을 누르면 전체 소리. 음절 칸은 그 음절만. 밀어 넘길 때는 소리 없음
             card.addEventListener('pointerdown', (e) => { y0 = e.clientY; });
@@ -11220,7 +11376,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           L.later(() => play(k), 350);
         }, () => {
           pass.clear(); heard.clear();                                      // 한 바퀴 더 → 새로 셈 (표현마다 하루 3번까지)
-          return passFx(root, `All ${X.length} expressions!`);
+          return false;      // 154단계: 한국어처럼 'Start again'만 (창 없음)
         });
         P.show(0, 0);
       }
@@ -11625,7 +11781,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.21';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.78.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
