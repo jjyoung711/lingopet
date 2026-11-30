@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '12.5.0', hidAt = 0;
+  var APPV = '12.5.1', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -8230,9 +8230,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           wrap.classList.remove('enter-j'); void wrap.offsetWidth; wrap.classList.add('enter-j');
           if (st.step === 0) {
             wrap.innerHTML = `${dots()}<div class="j-hero multi j-welcome" aria-hidden="true">${[['maltese', 66], ['greyhound', 84], ['sloth', 70], ['hamster', 46]].map(([b, hgt]) => dogSVG(b, 'happy', `height:${hgt}%`)).join('')}</div><h2 class="h-title">Welcome to LingoPet!</h2>
-              <button class="cta j-next" type="button">Let's start</button><button class="j-have" type="button">I already have a pet <small>펫 가져오기</small></button>`;
+              <button class="cta j-next" type="button">Let's start</button>`;
             tapBtn(wrap.querySelector('.j-next'), () => { Sound.tap(); st.step = 1; render(); });
-            wrap.querySelector('.j-have').addEventListener('click', () => { Sound.tap(); PetMove.open(); });      // 195단계
           } else if (st.step === 1) {
             wrap.innerHTML = `${dots()}<h2 class="h-title">What should we call you?</h2>${field('Name', '', st.nick, 14)}<button class="cta j-next" type="button">Next</button>`;
             wire((inp) => { st.nick = cleanName(inp.value, 14); if (!st.nick) return false; inp.blur(); Sound.tap(); st.step = 2; render(); });
@@ -14098,7 +14097,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (el) { close(); return; }
       const cur = MENU_OF[app.dataset.screen] || 'home', ic = { home: typeof BOOK_IC !== 'undefined' ? BOOK_IC : ICON_HOME, pet: IC.paw, stats: ICON_CAL, settings: IC.gear };
       const noPet = !(Pet.S && Pet.S.profile && Pet.S.dog);      // 125단계: 처음 입양하기 전에는 메뉴에도 Study·Statistics 없음
-      el = h('div', 'mm-wrap', `<div class="mm" role="menu" aria-label="Menu">${MENU.filter(([k]) => !noPet || k === 'pet' || k === 'settings').map(([k, l]) => `<button class="mm-row" type="button" role="menuitem" data-k="${k}"${k === cur ? ' aria-current="page"' : ''}>${ic[k]}<span>${l}</span></button>`).join('')}${InstallGuide.need() ? `<button class="mm-row" type="button" role="menuitem" data-k="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3"/></svg><span>Install app · 설치</span></button>` : ''}<button class="mm-row" type="button" role="menuitem" data-k="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>Move my pet · 펫 옮기기</span></button></div>`);
+      el = h('div', 'mm-wrap', `<div class="mm" role="menu" aria-label="Menu">${MENU.filter(([k]) => !noPet || k === 'pet' || k === 'settings').map(([k, l]) => `<button class="mm-row" type="button" role="menuitem" data-k="${k}"${k === cur ? ' aria-current="page"' : ''}>${ic[k]}<span>${l}</span></button>`).join('')}${InstallGuide.need() ? `<button class="mm-row" type="button" role="menuitem" data-k="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3"/></svg><span>Install app · 설치</span></button>` : ''}</div>`);
       el.addEventListener('click', (e) => { if (e.target === el) close(); });
       el.querySelectorAll('.mm-row').forEach((b) => b.addEventListener('click', () => {
         close(); Sound.tap();
@@ -14348,7 +14347,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.5.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.5.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
