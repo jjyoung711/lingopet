@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '11.89.0', hidAt = 0;
+  var APPV = '11.90.0', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -6076,7 +6076,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   const FURN_LINES = {
     dog: [
       { line: 'house', name: 'Dog House', price: [20, 50, 90, 140], slots: ['backL', 'backR'], w: 0.25 },
-      { line: 'bed', name: 'Bed', price: [15, 40, 70, 110], slots: ['backR', 'backL', 'floorL', 'floorR'], w: 0.34 },      // 160단계: 침대(방석) 크게 — 펫이 올라가 잘 수 있게
+      { line: 'bed', name: 'Bed', price: [15, 40, 70, 110], slots: ['backR', 'backL', 'floorL', 'floorR'], w: 0.5 },      // 160단계: 침대(방석) 크게 — 펫이 쏙 들어가 누운 모습
       { line: 'bowls', name: 'Bowl Set', price: [10, 25, 45, 75], slots: ['dish'], w: 0.18, dish: true },
       { line: 'toybox', name: 'Toy Box', price: [10, 25, 45, 70], slots: ['floorR', 'floorL'], w: 0.15 },
       { line: 'rug', name: 'Rug', price: [10, 30, 50, 80], slots: ['rug'], w: 0.46 },
@@ -6084,7 +6084,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     ],
     cat: [
       { line: 'house', name: 'Cat House', price: [20, 50, 90, 140], slots: ['backL', 'backR', 'floorL', 'floorR'], w: 0.22 },
-      { line: 'bed', name: 'Bed', price: [15, 40, 70, 110], slots: ['floorL', 'floorR', 'backL', 'backR'], w: 0.3 },
+      { line: 'bed', name: 'Bed', price: [15, 40, 70, 110], slots: ['floorL', 'floorR', 'backL', 'backR'], w: 0.44 },
       { line: 'tower', name: 'Cat Tower', price: [25, 60, 100, 150], slots: ['backR', 'backL'], h: 0.5, blocks: { backL: 'wallL', backR: 'wallR' } },
       { line: 'scratcher', name: 'Scratcher', price: [10, 30, 50, 80], slots: ['floorR', 'floorL', 'backL', 'backR'], w: 0.17 },
       { line: 'bowls', name: 'Bowl Set', price: [10, 25, 45, 75], slots: ['dish'], w: 0.18, dish: true },
@@ -6097,11 +6097,11 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       { line: 'bowl', name: 'Food Bowl', price: [10, 25, 40, 65], slots: ['dish'], w: 0.14, dish: true },
       { line: 'tunnel', name: 'Tunnel', price: [10, 30, 50, 80], slots: ['floorR', 'floorL', 'backC'], w: 0.2 },
       { line: 'sandbath', name: 'Sand Bath', price: [10, 30, 50, 80], slots: ['floorL', 'floorR', 'backC'], w: 0.19 },
-      { line: 'bed', name: 'Bed', price: [15, 40, 70, 110], slots: ['floorL', 'floorR', 'backC'], w: 0.25 },      // 스타일 시트에 있는 햄스터 침대 (Basic 그림은 없음)
+      { line: 'bed', name: 'Bed', price: [15, 40, 70, 110], slots: ['floorL', 'floorR', 'backC'], w: 0.36 },      // 스타일 시트에 있는 햄스터 침대 (Basic 그림은 없음)
     ],
     rabbit: [
       { line: 'house', name: 'House', price: [20, 50, 90, 140], slots: ['backL', 'backR'], w: 0.24 },
-      { line: 'bed', name: 'Bed', price: [15, 40, 70, 110], slots: ['backR', 'backL', 'floorL', 'floorR'], w: 0.31 },
+      { line: 'bed', name: 'Bed', price: [15, 40, 70, 110], slots: ['backR', 'backL', 'floorL', 'floorR'], w: 0.46 },
       { line: 'hay', name: 'Hay Feeder', price: [10, 30, 50, 80], slots: ['backC', 'floorL', 'floorR'], w: 0.16 },
       { line: 'tunnel', name: 'Tunnel', price: [15, 35, 60, 95], slots: ['floorR', 'floorL'], w: 0.23 },
       { line: 'bowls', name: 'Bowl Set', price: [10, 25, 45, 75], slots: ['dish'], w: 0.17, dish: true },
@@ -12424,7 +12424,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.89.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.90.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
