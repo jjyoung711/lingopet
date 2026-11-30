@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '12.2.0', hidAt = 0;
+  var APPV = '12.3.0', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -3490,7 +3490,7 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .gt-top{display:flex;align-items:center;justify-content:center;gap:12px}
 .gt-photo{width:118px;height:118px;flex:none;--gw:118px}
 .gt-tk{display:flex;flex-direction:column;align-items:center;gap:2px}.gt-tk .gd-ic{width:92px;height:68px}.gt-tk b{font:900 14px/1.2 var(--font-ui);color:#2D5BB8}
-.gt-q{margin:12px 4px 8px;font:700 16px/1.45 var(--font-ui)}
+.gt-q{margin:12px 4px 8px;font:700 19px/1.3 var(--font-ui)}
 .gt-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
 .gt-sum div{background:#F3F6F4;border-radius:12px;padding:6px 4px}.gt-sum dt{font:800 11px/1.2 var(--font-ui);color:#6B7672}.gt-sum dd{margin:3px 0 0;font:900 17px/1.2 var(--font-ui);display:flex;align-items:center;justify-content:center;gap:3px}
 .gt-sum dd .coin,.gt-sum dd svg{width:18px;height:18px}
@@ -3593,6 +3593,21 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .gy-card .cta[disabled]{opacity:.45}
 .gy-card .gy-no,.gy-card .gy-again,.gy-card .gy-out{width:100%;min-height:46px;border:2px solid #DDE3E1;border-radius:16px;background:#fff;font:800 16px/1 var(--font-ui);color:#3C4744;cursor:pointer}
 .gy-card .gy-out{border-color:#F2C9C4;color:#B5483B}
+
+/* 191단계: 좌석 누르면 콩 */
+.gc-seat.gc-hop{animation:me-bark .55s cubic-bezier(.3,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){.gc-seat.gc-hop{animation:none}}
+
+/* 192단계: 교실 = 화면 가득, 테두리 없이. 세로를 꽉 채우고 옆으로 밀어 보기 · 반 이동은 아래 떠 있는 알약 */
+.app[data-screen="campus"] .view{padding:0!important;overflow:hidden!important;margin:0 calc(-1 * max(18px,env(safe-area-inset-right))) calc(-1 * max(14px,env(safe-area-inset-bottom))) calc(-1 * max(18px,env(safe-area-inset-left)))}      /* 앱 여백까지 덮어 가장자리 끝까지 */
+.gc{position:relative;height:100%;min-height:0}
+.gc-sc{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.gc-sc::-webkit-scrollbar{display:none}
+.gc-sc .gc-room{width:auto;height:100%;aspect-ratio:1;margin:0 auto;border-radius:0;box-shadow:none;container-type:inline-size}
+.gc-nm{max-width:17%;font-size:clamp(11px,2.3cqw,20px);padding:2px 7px;border-radius:8px}
+.gc-head{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:3;transform:translateX(-50%);margin:0;padding:4px;gap:6px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(40,25,5,.3)}
+.gc-head .icon-btn{width:40px;height:40px;border-radius:50%}
+.gc-cls{font-size:16px;min-width:118px}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -4315,6 +4330,59 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       fanfareShort() { if (!live()) return; const t = ctx.currentTime + 0.05; [784, 988, 1175, 1568].forEach((f, i) => bell(f, t + i * 0.08, 0.16, 0.24, sfx)); },
       cash() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.01; noise(t, 0.12, 0.03, 'highpass', 4000, 0, sfx); [1319, 1568, 2093].forEach((f, i) => bell(f, t + 0.04 + i * 0.07, 0.15, 0.3, sfx)); },
       soft() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.05; [784, 659, 587, 523].forEach((f, i) => bell(f, t + i * 0.3, 0.09, 0.9, sfx)); },
+      /* 192단계: 졸업 비행 소리 (녹음 없이 합성) — 공항 안내 차임 · 캐리어 바퀴 · 계단 · 엔진(이륙 굉음 → 순항 → 하강) · 좌석벨트 '띵' · 착륙(쿵 · 끼익 · 역추진) */
+      flightFx() {
+        const ok = () => live() && fxOn, made = [];
+        let eng = null;
+        const brown = () => {      // 2초 갈색 잡음 (엔진 바탕)
+          const fb = window.__flightBrown; if (fb && fb.sampleRate === ctx.sampleRate) return fb;
+          const n = Math.floor(ctx.sampleRate * 2), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); let last = 0;
+          for (let i = 0; i < n; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+          window.__flightBrown = b; return b;
+        };
+        const set = (p, v, t, tc) => { p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.setTargetAtTime(v, t, tc); };
+        return {
+          chime() { if (!ok()) return; const t = ctx.currentTime + 0.05; bell(659, t, 0.16, 1.1, sfx); bell(523, t + 0.55, 0.16, 1.4, sfx); },      // 딩—동 (공항 안내)
+          roll(ms, step) {      // 캐리어 바퀴 + 발소리
+            if (!ok()) return; const t0 = ctx.currentTime + 0.02, d = ms / 1000;
+            const s = ctx.createBufferSource(); s.buffer = brown(); s.loop = true;
+            const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 0.8;
+            const g = ctx.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.22, t0 + 0.15); g.gain.setValueAtTime(0.22, t0 + d - 0.2); g.gain.linearRampToValueAtTime(0, t0 + d);
+            s.connect(f); f.connect(g); g.connect(sfx); s.start(t0); s.stop(t0 + d + 0.05); made.push(s);
+            for (let x = 0; x < d - 0.05; x += step / 1000) { noise(t0 + x, 0.05, 0.03, 'bandpass', 2400, 3, sfx); tone('sine', 150, 90, t0 + x + 0.01, 0.003, 0.06, 0.05, sfx); }
+          },
+          steps(n, gap) { if (!ok()) return; const t = ctx.currentTime + 0.02; for (let i = 0; i < n; i++) { tone('triangle', 240, 140, t + i * gap, 0.002, 0.09, 0.08, sfx); noise(t + i * gap, 0.06, 0.04, 'bandpass', 1500, 2, sfx); } },      // 철제 계단 통통
+          engine() {      // 계속 도는 엔진: 갈색 잡음(굉음) + 높은 휘잉 + 낮은 웅웅
+            if (!ok() || eng) return; const t = ctx.currentTime;
+            const s = ctx.createBufferSource(); s.buffer = brown(); s.loop = true;
+            const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500; lp.Q.value = 0.7;
+            const g = ctx.createGain(); g.gain.value = 0;
+            const w = ctx.createOscillator(); w.type = 'sawtooth'; w.frequency.value = 1300;
+            const wf = ctx.createBiquadFilter(); wf.type = 'bandpass'; wf.frequency.value = 1300; wf.Q.value = 6;
+            const wg = ctx.createGain(); wg.gain.value = 0;
+            const r = ctx.createOscillator(); r.type = 'sine'; r.frequency.value = 55; const rg = ctx.createGain(); rg.gain.value = 0;
+            s.connect(lp); lp.connect(g); g.connect(sfx); w.connect(wf); wf.connect(wg); wg.connect(sfx); r.connect(rg); rg.connect(sfx);
+            s.start(t); w.start(t); r.start(t); made.push(s, w, r);
+            eng = { lp, g, w, wf, wg, rg };
+          },
+          thrust(level, bright, whine, tc) {      // 엔진 세기: level 0~1 · bright 막힘(낮음)~트임(높음) Hz · whine 휘잉 높이 Hz
+            if (!eng || !live()) return; const t = ctx.currentTime, k = tc || 0.4;
+            set(eng.g.gain, 0.55 * level, t, k); set(eng.lp.frequency, bright, t, k);
+            set(eng.wg.gain, 0.05 * level, t, k); set(eng.w.frequency, whine, t, k); set(eng.wf.frequency, whine, t, k); set(eng.rg.gain, 0.12 * level, t, k);
+          },
+          ding() { if (!ok()) return; const t = ctx.currentTime + 0.02; bell(1175, t, 0.12, 1.2, sfx); },      // 좌석벨트 띵
+          touchdown() {      // 쿵 + 타이어 끼익 두 번
+            if (!ok()) return; const t = ctx.currentTime + 0.01;
+            tone('sine', 90, 40, t, 0.004, 0.5, 0.35, sfx); noise(t, 0.25, 0.18, 'lowpass', 600, 0, sfx);
+            [0.05, 0.22].forEach((x, i) => { noise(t + x, 0.14 - i * 0.04, 0.16, 'bandpass', 2600 - i * 300, 4, sfx); tone('sine', 1900 - i * 200, 1500, t + x, 0.01, 0.03, 0.14, sfx); });
+          },
+          stop(fade) {
+            const t = live() ? ctx.currentTime : 0, f = fade == null ? 0.25 : fade;
+            if (eng && t) { set(eng.g.gain, 0, t, f / 3); set(eng.wg.gain, 0, t, f / 3); set(eng.rg.gain, 0, t, f / 3); }
+            made.forEach((n) => { try { n.stop(t ? t + f + 0.05 : 0); } catch (e) { /* 무시 */ } }); made.length = 0; eng = null;
+          },
+        };
+      },
     };
   })();
 
@@ -10596,7 +10664,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         <h2 id="gtH">${ICON(0, 'sm')}Graduate</h2>
         <div class="gt-top"><span class="gt-photo" style="${tcell(b, 'framed')}" role="img" aria-label="${name}'s graduation photo"><span class="gp-nm">${name}</span></span>
           <span class="gt-tk">${ICON(2, 'tk')}<b>Seoul, Korea</b></span></div>
-        <p class="gt-q">${name}'s ticket to Korea is <b>200 coins</b>. Send ${name} to study in Seoul?</p>
+        <p class="gt-q">Plane ticket · <b>200 coins</b></p>
         <dl class="gt-sum"><div><dt>Your coins</dt><dd class="gt-bal"></dd></div><div><dt>Ticket</dt><dd>−200</dd></div><div><dt>After</dt><dd class="gt-aft"></dd></div></dl>
         <div class="gt-jk"><b>Class jacket <small>free</small></b><div class="gt-jrow"><span class="gt-prev" role="img"></span><div class="gt-sw" role="radiogroup" aria-label="Class jacket color">${COLORS.map((c) => `<button type="button" role="radio" data-c="${c}" aria-label="${CNAME[c]}" style="--b:${CSW[c][0]};--s:${CSW[c][1]}"><i></i></button>`).join('')}</div></div><small class="gt-cn"></small></div>
         <p class="gt-need" role="alert" hidden></p>
@@ -10647,6 +10715,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           <p class="gf-msg" role="status" aria-live="polite"></p></div>
         <button class="gf-skip" type="button">Skip</button>`);
       document.body.appendChild(el); flying = el;
+      let FX = null; try { FX = Sound.flightFx ? Sound.flightFx() : null; Sound.hold(true); } catch (e) { FX = null; }      // 192단계: 비행 중엔 배경음악 끄고 비행 소리만
       const q = (s) => el.querySelector(s), st = q('.gf-st');
       // 유리창 모양으로 자르기 (원화 좌표 그대로 → 백분율)
       q('.gf-glass').style.clipPath = 'polygon(' + M.cabin.windowGlassPolygon.map(([x, y]) => `${((x / 2048) * 100).toFixed(2)}% ${((y / 2048) * 100).toFixed(2)}%`).join(',') + ')';
@@ -10656,6 +10725,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       let ended = false;
       const finish = () => {
         if (ended) return; ended = true; timers.forEach(clearTimeout); clearInterval(walkT);
+        try { if (FX) FX.stop(0.5); Sound.hold(false); } catch (e) { /* 무시 */ }
         try { Pet.landed(gid); } catch (e) { /* 저장이 다음에 다시 시도됨 */ }
         el.classList.add('out'); setTimeout(() => { el.remove(); flying = null; }, 380);
         Shell.back(null); Shell.go(Room, {});
@@ -10669,11 +10739,20 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       const A = (n, kf, o) => { try { return n.animate(kf, Object.assign({ fill: 'forwards' }, o)); } catch (e) { return null; } };
       const start = () => {
         if (rm) {      // 모션 줄이기: 출발 정지 화면 → 서울 도착 정지 화면 → 완료
-          clearInterval(walkT); walk.hidden = true; climb.hidden = false; climb.classList.add('still');
+          clearInterval(walkT); walk.hidden = true; climb.hidden = false; climb.classList.add('still'); if (FX) FX.chime();
           later(() => { scene('land'); q('.gf-pl.pl').classList.add('still'); msg('Arrived in Seoul, Korea!'); try { Sound.fanfare(); } catch (e) { /* 무시 */ } }, 1400);
           later(finish, 3400); return;
         }
         A(walk, [{ transform: 'translateX(-120%)' }, { transform: 'translateX(0)' }], { duration: 1500, easing: 'linear' });
+        if (FX) {      // 소리 순서: 딩동·캐리어 → 계단 → 이륙 굉음 → 기내(막힌 웅웅·띵) → 하강 → 쿵·끼익·역추진
+          FX.chime(); FX.engine(); FX.thrust(0.22, 420, 900, 0.5); FX.roll(1500, M.suitcaseWalk.frameDurationMs || 200);
+          later(() => FX.steps(4, 0.18), 1500);
+          later(() => FX.thrust(1, 3800, 2600, 0.45), 2400); later(() => FX.thrust(0.45, 1600, 2100, 0.7), 3700);
+          later(() => FX.thrust(0.35, 330, 700, 0.35), 4400); later(() => FX.ding(), 4800);
+          later(() => FX.thrust(0.55, 1400, 1700, 0.6), 6600);
+          later(() => FX.thrust(0.4, 900, 1300, 0.3), 8600); later(() => FX.touchdown(), 9500);
+          later(() => FX.thrust(0.95, 2600, 1800, 0.12), 9650); later(() => FX.thrust(0, 300, 600, 0.45), 10250);
+        }
         later(() => {
           clearInterval(walkT); walk.hidden = true; climb.hidden = false;
           A(climb, [{ transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(36%, -30%)', opacity: 1, offset: 0.75 }, { transform: 'translate(52%, -42%) scale(.86)', opacity: 0 }], { duration: 800, easing: 'ease-in-out' });
@@ -10708,22 +10787,22 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     const Campus = {
       id: 'campus',
       mount(v, opt = {}) {
-        const L = CamL = Life(); Shell.title('Korea'); Shell.back(() => Shell.go(Room, {})); Sound.song('calm'); v.classList.add('scroll');
+        const L = CamL = Life(); Shell.title('Korea'); Shell.back(() => Shell.go(Room, {})); Sound.song('calm');      // 192단계: 교실은 화면 가득 (세로 꽉, 옆으로 밀어 보기)
         const fin = done(); if (!fin.length) { setTimeout(() => Shell.go(Room, {}), 0); return; }
         const classes = Math.max(1, Math.floor(Math.max(...fin.map((g) => g.seat)) / GC.seats) + 1);
         let cls = Math.min(classes - 1, Math.max(0, opt.cls || 0));
         const sec = h('section', 'gc'); v.appendChild(sec);
         const draw = () => {
           const here = fin.filter((g) => Math.floor(g.seat / GC.seats) === cls), bySeat = new Map(here.map((g) => [g.seat % GC.seats, g]));
-          sec.innerHTML = `<div class="gc-head"><button class="icon-btn gc-prev" type="button" aria-label="Previous class" ${cls <= 0 ? 'disabled' : ''}>‹</button><b class="gc-cls" aria-live="polite">Class ${cls + 1} · ${here.length}/${GC.seats}</b><button class="icon-btn gc-next" type="button" aria-label="Next class" ${cls >= classes - 1 ? 'disabled' : ''}>›</button></div>
-            <div class="gc-room"><i class="gc-bg"></i><i class="gc-owl" aria-hidden="true"></i>
+          sec.innerHTML = `<div class="gc-sc"><div class="gc-room"><i class="gc-bg"></i><i class="gc-owl" aria-hidden="true"></i>
               ${M.seats.map((s, i) => { const g = bySeat.get(i); if (!g) return ''; const L0 = s.centerX - s.petSize / 2;
                 return `<button class="gc-seat" type="button" data-i="${i}" aria-label="${nameOf(g)}, ${esc(breedName(g.breed))}, seat ${i + 1}" style="left:${(L0 / 2048) * 100}%;top:${(s.petTop / 2048) * 100}%;width:${(s.petSize / 2048) * 100}%;height:${((s.clipY - s.petTop) / 2048) * 100}%"><i class="gc-pet" style="height:${(s.petSize / (s.clipY - s.petTop)) * 100}%;${ccell(g.breed, 0, g.color)};animation-delay:-${(hash(g.gid) % 3000) / 1000}s"></i></button>
-                  <span class="gc-nm" style="left:${(s.centerX / 2048) * 100}%;top:${((s.desk[1] + s.desk[3] * 0.62) / 2048) * 100}%">${nameOf(g)}</span>`; }).join('')}</div>
-            <p class="gc-tip">Tap a student to see them up close.</p>`;
+                  <span class="gc-nm" style="left:${(s.centerX / 2048) * 100}%;top:${((s.desk[1] + s.desk[3] * 0.62) / 2048) * 100}%">${nameOf(g)}</span>`; }).join('')}</div></div><div class="gc-head"><button class="icon-btn gc-prev" type="button" aria-label="Previous class" ${cls <= 0 ? 'disabled' : ''}>‹</button><b class="gc-cls" aria-live="polite">Class ${cls + 1} · ${here.length}/${GC.seats}</b><button class="icon-btn gc-next" type="button" aria-label="Next class" ${cls >= classes - 1 ? 'disabled' : ''}>›</button></div>`;
+          { const sc = sec.querySelector('.gc-sc'), last = here.reduce((m, g) => (!m || g.done > m.done ? g : m), null);      // 처음엔 가장 최근 학생이 화면 가운데 오게
+            requestAnimationFrame(() => { const W = sc.scrollWidth, x = last ? (M.seats[last.seat % GC.seats].centerX / 2048) * W : W / 2; sc.scrollLeft = Math.max(0, x - sc.clientWidth / 2); }); }
           sec.querySelector('.gc-prev').addEventListener('click', () => { if (cls > 0) { Sound.tap(); cls--; draw(); } });
           sec.querySelector('.gc-next').addEventListener('click', () => { if (cls < classes - 1) { Sound.tap(); cls++; draw(); } });
-          sec.querySelectorAll('.gc-seat').forEach((s) => s.addEventListener('click', () => { Sound.tap(); detail(bySeat.get(+s.dataset.i), draw); }));
+          sec.querySelectorAll('.gc-seat').forEach((s) => s.addEventListener('click', () => cry(bySeat.get(+s.dataset.i), s)));      // 191단계: 누르면 그 펫 소리(멍멍!·야옹! …)
           animate(sec, here);
         };
         let loop = 0;
@@ -10757,19 +10836,11 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       },
       unmount() { if (CamL) CamL.end(); document.querySelectorAll('.gd-ov').forEach((o) => o.remove()); },
     };
-    /* 좌석을 누르면: 이름 · 종 · 졸업일 · 과잠 색(바꾸기 무료) · 동작 크게 */
-    function detail(g, redraw) {
-      if (!g) return;
-      const O = overlay('gd-det', `<div class="gd-card gd-dcard" role="dialog" aria-modal="true" aria-label="${nameOf(g)}"><button class="gd-x" type="button" aria-label="Close">×</button>
-        <span class="gd-big" role="img" aria-label="${nameOf(g)} in class"></span>
-        <h2>${nameOf(g)}</h2><p class="gd-meta">${esc(breedName(g.breed))} · Graduated ${dateOf(g.done)}</p><p class="gd-act">${esc(actOf(g.breed))}</p>
-        <div class="gt-jk"><b>Class jacket</b><div class="gt-sw" role="radiogroup" aria-label="Class jacket color">${COLORS.map((c) => `<button type="button" role="radio" data-c="${c}" aria-label="${CNAME[c]}" style="--b:${CSW[c][0]};--s:${CSW[c][1]}"><i></i></button>`).join('')}</div><small class="gt-cn"></small></div></div>`, () => { clearInterval(t2); redraw(); }, () => Shell.go(Room, {}));
-      const big = O.el.querySelector('.gd-big'); let k = 0;
-      const paint = () => { big.setAttribute('style', ccell(g.breed, k, g.color)); O.el.querySelector('.gt-cn').textContent = CNAME[g.color]; O.el.querySelectorAll('.gt-sw button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.c === g.color))); };
-      const t2 = setInterval(() => { k = (k + 1) % 4; paint(); }, 900);
-      O.el.querySelectorAll('.gt-sw button').forEach((x) => x.addEventListener('click', () => { Sound.tap(); Pet.gradColor(g.gid, x.dataset.c); g.color = x.dataset.c; paint(); }));
-      O.el.querySelector('.gd-x').addEventListener('click', () => { Sound.tap(); O.close(); });
-      paint();
+    /* 191단계: 좌석을 누르면 — 상세 창 없이 그 펫의 소리 + 말풍선(멍멍! 야옹! 찍찍! 깡총!) + 콩 뛰기 */
+    function cry(g, el) {
+      if (!g || !el) return;
+      if (typeof petCry === 'function') petCry(el, g.breed); else Sound.tap();
+      el.classList.remove('gc-hop'); void el.offsetWidth; el.classList.add('gc-hop');
     }
     /* 방 가운데 카드: 비행 중(앱이 꺼졌던 경우) · 졸업 뒤 */
     function card(E, D) {
@@ -14157,7 +14228,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.2.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.3.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
