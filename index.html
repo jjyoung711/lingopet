@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.7.0', pend = false, busy = false;
+  var APPV = '12.7.1', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3027,6 +3027,11 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .pet-spr.baby,.pet-clip.baby{position:absolute;background-repeat:no-repeat}
 .bb-acc{position:absolute;inset:0;pointer-events:none}
 .pet-head.baby{background-repeat:no-repeat}
+/* 197단계: 아기가 눕거나 숙이거나 씻는 동안은 모자·목 장식을 잠깐 숨김 (착용은 그대로, 끝나면 다시 보임) */
+.rm-dog.baby.slpic .bb-acc,.rm-dog.baby.napping.hasslp .bb-acc,.fbath .rm-dog.baby .bb-acc,
+.rm-dog.baby .pet-clip:not([hidden])[data-f="8"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="9"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="10"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="11"]~.bb-acc,
+.rm-dog.baby .pet-clip:not([hidden])[data-f="13"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="14"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="15"]~.bb-acc,
+.rm-dog.baby .pet-clip:not([hidden])[data-f="24"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="25"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="26"]~.bb-acc{visibility:hidden}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -5777,7 +5782,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     }
     /* 한글 기차: 앉아서 타기(30)·손 흔들기(31), 몸 아래쪽은 객차 안 */
     function ride(id) { const ink = B.pets[id].ink[30], y0 = ink[1]; return { src: src(id), size: SIZE, p0: pos(30), p1: pos(31), cut: (y0 + 0.58 * (B.floor - y0)) / S, cx: (ink[0] + ink[2]) / 2 / S }; }
-    return { is, has, svg, svgExpr, mini, head, roomStyle, accStyle, clip, mouthX, pos, frameOf, src, stage, walk, cheer, ride, cols: C, rows: R };
+    const water = (id) => (B.pets[id] && B.pets[id].water) || 'bowl';
+    return { water, is, has, svg, svgExpr, mini, head, roomStyle, accStyle, clip, mouthX, pos, frameOf, src, stage, walk, cheer, ride, cols: C, rows: R };
   })();
   window.__baby = Baby;
   /* ───────── 효과음 파일 (실제 녹음, CC0 1.0 — 출처는 SOUND_CREDITS) ─────────
@@ -8997,6 +9003,11 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     /* ── 먹이·물 주기: 그릇이 날아와 놓임 → 사료·물을 부음(소리) → 펫이 고개를 숙이고 먹음(사료·물방울이 튐) → 다 먹고 나면 수치 100 ──
        그림은 펫마다 한 장(acts/<id>.webp). 자기 시트가 없는 펫(말티즈·포메·정글리안)은 그릇·붓는 그림만 빌리고 몸은 원래 그림으로 숙임 */
     /* 155단계: 방에 놓인 그릇(기본 그릇 또는 산 그릇 세트) — 밥은 왼쪽 그릇, 물은 오른쪽 그릇 (햄스터의 밥그릇 하나짜리는 가운데) */
+    function bottleSpot() {      // 197단계: 햄스터 물병 꼭지 (그림 가운데 아래)
+      const el = E && E.furn && E.furn.querySelector('.f-bottle'); if (!el) return null;
+      const b = stageBox(), r = el.getBoundingClientRect(); if (!r.width) return null;
+      return { el, x: r.left - b.left + r.width * 0.5, y: r.bottom - b.top, bottle: true };
+    }
     function dishSpot(food) {
       const el = E && E.furn && E.furn.querySelector('.f-dish'); if (!el) return null;
       const b = stageBox(), r = el.getBoundingClientRect(); if (!r.width) return null;
@@ -9088,7 +9099,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (!C2 && (!own || BB) && CLIP && CLIP.seq[food ? 'eat' : 'drink'] && clipReady && E.clip) {      // 197단계: 아기는 늘 아기 먹기 칸으로
         const q = CLIP.seq[food ? 'eat' : 'drink'], show = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; window.__feed.frames = (window.__feed.frames || '') + q.indexOf(f); };
         stopWalk(); sleepFrame(false); step('frames'); turn(1);
-        const spot0 = dishSpot(food), bk0 = food ? 'eat' : 'drink', drawn = !(CLIP.bowlIn && CLIP.bowlIn[bk0] === false);
+        const spot0 = (!food && BB && Baby.water(PID) === 'nozzle' && bottleSpot()) || dishSpot(food), bk0 = food ? 'eat' : 'drink', drawn = !(CLIP.bowlIn && CLIP.bowlIn[bk0] === false);      // 197단계: 아기 햄스터는 물병 꼭지에서
         if (spot0) {                                                  // 155단계: 그릇 왼쪽에 서서 (오른쪽을 보고) 먹음
           const d0 = E.dog.getBoundingClientRect(), sb0 = stageBox(), mouth = d0.left - sb0.left + d0.width * (BB ? Baby.mouthX(PID, FR, food) : 0.74), want = x + (spot0.x - mouth);
           if (Math.abs(clampX(want) - want) < 8) { await moveTo(want, false); turn(1); await life.wait(60); if (!life.alive) return; E.dishUse = spot0; if (drawn) spot0.el.style.visibility = 'hidden'; window.__feed.dish = 1; }
@@ -14462,7 +14473,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.7.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.7.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
