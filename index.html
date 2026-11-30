@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '11.94.0', hidAt = 0;
+  var APPV = '11.95.0', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -256,6 +256,27 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<script data-k="tablet_fit">/* 167단계: 태블릿(아이패드·갤럭시탭) — 휴대폰 화면을 그대로 크게: 화면 높이에 맞춰 레이아웃 폭을 정하고 브라우저가 화면에 꽉 차게 확대.
+   세로 = 앱이 화면 전체 (폭 460~560) · 가로 = 앱 기둥을 높이에 맞게 키우고 양옆은 부드러운 배경. 휴대폰·컴퓨터는 그대로 */
+(function () {
+  var meta = document.querySelector('meta[name=viewport]'); if (!meta) return;
+  var base = meta.getAttribute('content'), H0 = 760;
+  function tablet() { var s = Math.min(screen.width, screen.height); return s >= 600 && s <= 1100 && window.matchMedia && matchMedia('(pointer: coarse)').matches; }
+  function fit() {
+    var de = document.documentElement;
+    if (!tablet()) { if (meta.getAttribute('content') !== base) meta.setAttribute('content', base); de.classList.remove('tab', 'tab-land'); return; }
+    var a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height), port = matchMedia('(orientation: portrait)').matches;
+    var sw = port ? a : b, sh = port ? b : a, W = Math.round(sw * H0 / sh);
+    if (port) W = Math.max(460, Math.min(560, W));
+    var c = 'width=' + W + ', viewport-fit=cover, interactive-widget=resizes-content';
+    if (meta.getAttribute('content') !== c) meta.setAttribute('content', c);
+    de.classList.add('tab'); de.classList.toggle('tab-land', !port); window.__tabFit = { W: W, port: port, sw: sw, sh: sh };
+  }
+  fit();
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 150); });
+  try { matchMedia('(orientation: portrait)').addEventListener('change', fit); } catch (e) { /* 옛 브라우저 */ }
+})();</script>
+
 <meta name="theme-color" content="#FFFFFF">
 <title>LingoPet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2854,6 +2875,9 @@ button.pr-g:active{transform:translateY(1px)}
 /* 165단계: 첫 화면(입양 시작) — 배경 없이 네 마리만 */
 .j-hero.multi.j-welcome{background:none;border-radius:0;width:min(100%,340px);height:180px;padding:0 4px 4px;gap:0;cursor:default}
 .j-hero.multi.j-welcome .dog{max-width:27%}
+/* 167단계: 태블릿 가로 — 앱 기둥 양옆을 부드러운 배경으로, 기둥은 살짝 떠 보이게 */
+html.tab-land,html.tab-land body{background:#EFE9DF}
+html.tab-land .app{box-shadow:0 0 0 1px rgba(60,40,20,.05),0 18px 48px -18px rgba(60,40,20,.28)}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -5349,9 +5373,9 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       { id: 'clip-cherries', name: 'Cherry Clip', price: 15, slot: 'head', cat: 'clips' },
       { id: 'clip-star', name: 'Star Snap Clip', price: 15, slot: 'head', cat: 'clips' },
       { id: 'band-polka', name: 'Polka Dot Headband', price: 20, slot: 'head', cat: 'bands' },
-      { id: 'band-ribbon', name: 'Side Bow Headband', price: 20, slot: 'head', cat: 'bands' },
+      { id: 'band-ribbon', name: 'Side Bow Headband', price: 20, slot: 'head', cat: 'bands', retired: true },      // 168단계: 팔지 않음 (산 사람은 코인을 돌려받음)
       { id: 'band-flower', name: 'Flower Headband', price: 20, slot: 'head', cat: 'bands' },
-      { id: 'band-sprout', name: 'Sprout Headband', price: 20, slot: 'head', cat: 'bands' },
+      { id: 'band-sprout', name: 'Sprout Headband', price: 20, slot: 'head', cat: 'bands', retired: true },
       { id: 'hat-fedora', name: 'Fedora', price: 30, slot: 'head', cat: 'hats' },
       { id: 'hat-flatcap', name: 'Flat Cap', price: 30, slot: 'head', cat: 'hats' },
       { id: 'hat-beret', name: 'Beret', price: 30, slot: 'head', cat: 'hats' },
@@ -5426,7 +5450,17 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     function upgrade(S) {
       if (!S) return S;
       S.inv = S.inv || {}; S.owned = S.owned || {};
-      if (!S.acc || typeof S.acc !== 'object') S.acc = {}; S.acc.own = S.acc.own || {}; S.acc.wear = S.acc.wear || {};      // 156단계: 액세서리 (소유는 계정 전체, 착용은 펫마다)
+      if (!S.acc || typeof S.acc !== 'object') S.acc = {}; S.acc.own = S.acc.own || {}; S.acc.wear = S.acc.wear || {};
+      { S.acc.gone = S.acc.gone || {};                                // 168단계: 그만 파는 머리띠 — 가지고 있으면 한 번만 코인을 돌려주고 벗김
+        for (const a of C.acc) {
+          if (!a.retired || S.acc.gone[a.id]) continue;
+          S.acc.gone[a.id] = 1;
+          if (S.acc.own[a.id]) {
+            delete S.acc.own[a.id];
+            if (S.coins && typeof S.coins.balance === 'number') { S.coins.balance += a.price; S.coins.spent = Math.max(0, (S.coins.spent || 0) - a.price); if (Array.isArray(S.ledger)) S.ledger.unshift({ t: Date.now(), d: a.price, w: 'Refund: ' + a.name }); }
+          }
+          Object.values(S.acc.wear).forEach((w) => { if (w && w[a.slot] === a.id) w[a.slot] = null; });
+        } }      // 156단계: 액세서리 (소유는 계정 전체, 착용은 펫마다)
       C.items.forEach((it) => { if (it.kind === 'toy' && S.owned[it.id] !== undefined) { if (S.owned[it.id] && S.inv[it.id] === undefined) S.inv[it.id] = 1; delete S.owned[it.id]; } });
       const D = S.dog;
       if (D && D.cv !== 2) {                                            // 예전의 '하나짜리 청결도'(화면에 보이던 값 = 둘 중 낮은 쪽)를 방·펫 양쪽에 그대로 옮김 → 전환 직후 값이 달라지지 않음
@@ -5597,7 +5631,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     const PENALTY = /\((incorrect|too slow)\)$/;
     function ledgerDay(S, k) {
       let earn = 0, lost = 0;
-      for (const e of S.ledger || []) { if (dayKey(e.t) !== k) continue; if (e.d > 0) earn += e.d; else if (PENALTY.test(e.w || '')) lost -= e.d; }
+      for (const e of S.ledger || []) { if (dayKey(e.t) !== k) continue; if (e.d > 0 && !/^Refund/.test(e.w || '')) earn += e.d;      /* 168단계: 돌려받은 코인은 '얻은 코인'이 아님 */ else if (PENALTY.test(e.w || '')) lost -= e.d; }
       return { earn, lost };
     }
     function dayRec(S, now) { const k = dayKey(now); return S.days[k] || (S.days[k] = { ms: 0, done: 0, right: 0, wrong: 0, slow: 0 }); }
@@ -5770,7 +5804,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       /* 156단계: 액세서리 사기 (한 번만, 계정 전체) · 착용 (지금 펫, 머리 1 + 목 1). 장난감 4종은 buy()로 사고, 산 적이 있으면 착용 가능 */
       accBuy(S, id, now, op, toyAsAcc) {                              // 158단계: 강아지 장난감을 못 쓰는 동물은 장난감을 머리 장식으로만 삼 (놀이 수량 없음)
         upgrade(S); const a = ACC[id];
-        if (!a || (a.toy && !toyAsAcc)) return { ok: false, why: 'unknown' };
+        if (!a || a.retired || (a.toy && !toyAsAcc)) return { ok: false, why: 'unknown' };
         if (S.acc.own[id]) return { ok: false, why: 'owned' };
         if (S.coins.balance < a.price) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: a.price - S.coins.balance };
         if (!once(S, op, now)) return { ok: false, why: 'dup' };
@@ -5781,7 +5815,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       },
       accWear(S, id, on) {
         upgrade(S); const D = S.dog; if (!D) return { ok: false, why: 'nopet' };
-        const a = ACC[id]; if (!a) return { ok: false, why: 'unknown' };
+        const a = ACC[id]; if (!a || (on && a.retired)) return { ok: false, why: 'unknown' };
         if (!S.acc.own[id]) return { ok: false, why: 'notown' };
         const w = S.acc.wear[D.id] = Object.assign({ head: null, neck: null }, S.acc.wear[D.id]);
         if (on) w[a.slot] = id; else if (w[a.slot] === id) w[a.slot] = null;
@@ -9631,7 +9665,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           };
           let n = 0;
           PET_CONFIG.accCats.forEach(([cat, title]) => {
-            const list = PET_CONFIG.acc.filter((a) => a.cat === cat && PetAcc.META[a.id]); if (!list.length) return;
+            const list = PET_CONFIG.acc.filter((a) => a.cat === cat && !a.retired && PetAcc.META[a.id]); if (!list.length) return;      // 168단계: 그만 파는 것은 빼고
             const row = h('section', 'sh-line', `<h4>${title}</h4><div class="shop-grid wr-grid"></div>`), g = row.querySelector('.wr-grid');
             list.forEach((a) => g.appendChild(card(a, n++))); box.appendChild(row);
           });
@@ -12930,7 +12964,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.94.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.95.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
