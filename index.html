@@ -3076,6 +3076,16 @@ button.pr-g:active{transform:translateY(1px)}
 .ja-end h3[lang="ja"]{font-family:var(--font-ko)}
 .ja-endk{margin:-4px 0 4px;font:800 24px/1.2 var(--font-ko);color:#8A95A0;letter-spacing:.08em}
 .ja-end .cta span[lang="ja"]{font-family:var(--font-ko)}
+/* 150단계: 한 바퀴 끝 — 모은 코인이 지갑으로 (연출만) */
+.ja-cards{position:relative}
+.ja-pass{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:ja-pass-in .25s ease-out both}
+.ja-pass.out{animation:ja-pass-out .3s ease-in both}
+.ja-pass-c{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 26px 18px;border-radius:26px;background:#fff;box-shadow:0 18px 40px -16px rgba(31,42,48,.45);min-width:240px}
+.ja-pass-c b{font:900 22px/1.2 var(--font-ko);color:#1F2A30;text-align:center}
+.ja-pass-coins{width:100%}.ja-pass-coins .fin-coins{margin:4px auto 2px}
+.ja-pass-again{font:800 13px/1 var(--font-ui);color:#7C8790}
+@keyframes ja-pass-in{from{opacity:0}to{opacity:1}}@keyframes ja-pass-out{to{opacity:0}}
+@media (prefers-color-scheme: dark){.ja-pass{background:rgba(20,22,24,.5)}.ja-pass-c{background:#2A2E33}.ja-pass-c b{color:#EEF1F3}}
 </style>
 </head>
 <body>
@@ -4067,6 +4077,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     });
     document.addEventListener('pointerdown', arm, true);
     document.addEventListener('keydown', arm, true);
+    /* 151단계: 화면이 바뀌어 뒤로 버튼이 생기면 바로 준비 (예: 펫 방 → 공부 고르기에서 바로 휴대폰 뒤로 → 펫 방). 누른 직후라 기록이 건너뛰어지지 않음 */
+    try { const bb = $('btnBack'); if (bb) new MutationObserver(() => { if (!bb.hidden) arm(); }).observe(bb, { attributes: true, attributeFilter: ['hidden'] }); } catch (e) { /* 무시 */ }
     return { arm };
   })();
 
@@ -5740,7 +5752,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         ${[20, 40, 62, 85, 108, 130, 150].map((x, i) => `<path d="M${x - 9} ${i % 6 === 0 ? 40 : 26 - Math.abs(3 - i)}q9 -7 18 0" stroke="#A3C3EE" stroke-width="3.2" fill="none" stroke-linecap="round"/>`).join('')}
         <ellipse cx="85" cy="54" rx="60" ry="18" fill="#D7E7F8"/><ellipse cx="85" cy="52" rx="46" ry="11" fill="#E8F1FC"/>
         <path d="M9 56c8 14 38 22 76 22s68-8 76-22c2 10-4 22-20 26-16 4-36 5-56 5s-40-1-56-5C13 78 7 66 9 56z" fill="#8FB6E6"/><path d="M22 70c18 8 40 11 63 11" stroke="#AECBF0" stroke-width="3" fill="none" stroke-linecap="round"/>` },
-    { id: 'dog.frame', sp: 'dog', name: 'Wall Frame', cat: 'Decor', price: 15, slots: ['wallL', 'wallR'], w: 0.14, vb: [80, 74], desc: 'A little picture for the wall.',
+    { id: 'dog.frame', retired: true, sp: 'dog', name: 'Wall Frame', cat: 'Decor', price: 15, slots: ['wallL', 'wallR'], w: 0.14, vb: [80, 74], desc: 'A little picture for the wall.',
       art: `<path d="M40 5L17 20M40 5l23 15" stroke="#A88B6A" stroke-width="1.4" fill="none"/><circle cx="40" cy="5" r="2.6" fill="#9C8167"/>
         <rect x="8" y="18" width="64" height="52" rx="4" fill="#C9965F"/><rect x="8" y="18" width="64" height="4" rx="2" fill="#DDB07B"/><rect x="14" y="24" width="52" height="40" rx="2" fill="#FFF6E8"/>
         <rect x="18" y="28" width="44" height="32" fill="#CFE8F4"/><circle cx="52" cy="36" r="5" fill="#FFD36E"/><path d="M18 52c8-8 16-8 22-2 6-6 14-8 22 0v10H18z" fill="#9FD18B"/><rect x="27" y="47" width="9" height="8" fill="#F29B7E"/><path d="M25.5 47.5l6-5.5 6 5.5z" fill="#D9705A"/>` },
@@ -8697,7 +8709,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
             const cat = 'Decor';   // 벽·창가 장식 등 등급 세트에 없는 물건
             const fs = FURN_LIST.filter((f) => f.sp === sp && !f.tier && !f.retired).sort((a, b) => a.price - b.price);
             fs.forEach((f, i) => grid.appendChild(furnCard(f, i)));
-            PET_CONFIG.items.filter((it) => (cat === 'Furniture' ? it.kind === 'toy' && !it.sp : it.id === 'collar')).forEach((it, i) => grid.appendChild(toyCard(it, fs.length + i)));
+            PET_CONFIG.items.filter((it) => (cat === 'Furniture' ? it.kind === 'toy' && !it.sp : it.id === 'collar' && !!Pet.S.owned.collar)).forEach((it, i) => grid.appendChild(toyCard(it, fs.length + i)));      // 152단계: 목걸이는 상점에서 뺌 (이미 산 사람은 벗기·입히기만)
+            if (!grid.children.length) more.remove();
             return;
           }
           body.appendChild(grid);
@@ -9237,7 +9250,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       Sound.duck(true);                                     // 배경 음악은 작게
       root = h('div', 'sw');
       root.innerHTML = `<div class="sw-track"></div><div class="sw-pos" aria-live="polite"></div>
-        <div class="sw-again" role="status"><span class="sw-spark" aria-hidden="true">✦</span><b>Study again</b></div>
+        <div class="sw-again" role="status"><span class="sw-spark" aria-hidden="true">✦</span><b>Start again</b></div>
         <div class="sw-done" role="status"><span class="sw-coin" aria-hidden="true">${coinIc()}</span><b>All ${words.length} ${(tp.noun || [])[1] || 'words'}! +1</b></div>
         <div class="sw-hint" aria-hidden="true"><span class="sw-chev"></span><span>Swipe up</span></div>
         <div class="sw-start"><button class="cta sw-go" type="button">${ICON.speaker}<span>Tap to start</span></button><p>Swipe up for the next ${(tp.noun || [])[0] || 'word'} · ${words.length} ${(tp.noun || [])[1] || 'words'}</p></div>`;
@@ -10839,16 +10852,37 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     { ja: 'すみません！', kana: 'すみません', ro: 'Sumimasen!', en: "Excuse me! — to get a server's attention.", sit: 'Calling a server at a restaurant.', alts: [] },
   ];
   let JA_BE_C = null;
-  const JB = () => JA_BE_C || (JA_BE_C = JA_BE_RAW.map((x, i) => Object.assign(x, { img: BASIC_EXP[i].img, wh: BASIC_EXP[i].wh })));      // 그림은 한국어판과 같은 것 (불러온 뒤에 채움)
+  const JB = () => JA_BE_C || (JA_BE_C = JA_BE_RAW.map((x, i) => { const p = (x.ja.match(/[。！？!?]+$/) || [''])[0], kanji = x.ja;      // 148단계: 한자 없이 가나로만 보임 (한자로 알아들어도 맞음)
+    return Object.assign(x, { img: BASIC_EXP[i].img, wh: BASIC_EXP[i].wh, kanji, ja: (x.kana || kanji.replace(/[。！？!?]+$/, '')) + p, alts: [...new Set([...(x.alts || []), kanji])] }); }));      // 그림은 한국어판과 같은 것 (불러온 뒤에 채움)
 
   const Ja = (() => {
     const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-    const say = (t, key) => AudioHub.say({ text: t, lang: 'ja', key });
+    const say = (t, key) => AudioHub.say({ text: t, lang: 'ja', key, onstart: voiceOk });      // 147단계: 일본어 소리가 실제로 나면 '음성 없음' 안내를 지움
     const kv = { get: (k) => { try { return Pet.kv.get('ja:' + k); } catch (e) { return null; } }, set: (k, v) => { try { Pet.kv.set('ja:' + k, v); } catch (e) { /* 무시 */ } } };
     const once = (id, why) => { if (kv.get('c:' + id)) return false; kv.set('c:' + id, '1'); try { Pet.judge('ja-sec:' + id, 'bonus', 'ja-lesson', why, 10); } catch (e) { /* 무시 */ } return true; };
     const done = (id) => !!kv.get('c:' + id);
-    const hasVoice = () => { try { return (speechSynthesis.getVoices() || []).some((v) => /^ja/i.test(String(v.lang).replace('_', '-'))); } catch (e) { return false; } };
-    const voiceNote = (box) => { const n = h('p', 'ja-note'); n.hidden = true; box.appendChild(n); const chk = () => { if (!n.isConnected) return; if (!hasVoice()) { n.hidden = false; n.textContent = 'No Japanese voice was found on this device, so sounds may not play. iPhone: Settings → Accessibility → Spoken Content → Voices → Japanese. Android: Settings → Text-to-speech → install Japanese.'; } else n.hidden = true; }; setTimeout(chk, 1200); };
+    /* 147단계: 일본어 음성 안내 — 기기 음성 목록은 늦게 오거나(안드로이드) 설치 뒤 바로 바뀌지 않음.
+       목록에 일본어가 보이거나 일본어 소리가 한 번 나면 그 기기에서는 다시 안 띄움. 목록을 아직 못 받았으면 안 띄움 */
+    const jaVoiceIn = () => { try { return (speechSynthesis.getVoices() || []).some((v) => /^ja\b|^ja[-_]|^jpn/i.test(String(v.lang)) || /japan|日本/i.test(String(v.name))); } catch (e) { return false; } };
+    const voiceOk = () => { try { if (!Pet.kv.get('ja:voice')) Pet.kv.set('ja:voice', '1'); } catch (e) { /* 무시 */ } document.querySelectorAll('.ja-note').forEach((n) => { n.hidden = true; }); };
+    const hasVoice = () => { try { if (Pet.kv.get('ja:voice')) return true; } catch (e) { /* 무시 */ } if (jaVoiceIn()) { voiceOk(); return true; } return false; };
+    const voiceNote = (box) => {
+      const n = h('p', 'ja-note'); n.hidden = true; box.appendChild(n);
+      const chk = (final) => {
+        if (!n.isConnected) return;
+        if (!('speechSynthesis' in window)) { n.hidden = false; n.textContent = 'This browser cannot play Japanese sounds.'; return; }
+        if (hasVoice()) { n.hidden = true; return; }
+        const list = speechSynthesis.getVoices() || [];
+        if (!list.length && !final) return;                              // 목록을 아직 못 받음 → 기다림
+        n.hidden = false; n.textContent = 'No Japanese voice was found on this device, so sounds may not play. iPhone: Settings → Accessibility → Spoken Content → Voices → Japanese. Android: Settings → Text-to-speech → install Japanese.';
+      };
+      const again = () => chk(false), vis = () => { if (document.visibilityState === 'visible') setTimeout(again, 400); };
+      try { speechSynthesis.addEventListener('voiceschanged', again); } catch (e) { /* 무시 */ }
+      document.addEventListener('visibilitychange', vis); window.addEventListener('focus', again);      // 설정에서 돌아오면 다시 확인
+      const stop = () => { if (n.isConnected) return; try { speechSynthesis.removeEventListener('voiceschanged', again); } catch (e) { /* 무시 */ } document.removeEventListener('visibilitychange', vis); window.removeEventListener('focus', again); clearInterval(tk); };
+      const tk = setInterval(() => { if (!n.isConnected) stop(); else again(); }, 2500);
+      setTimeout(again, 600); setTimeout(() => chk(true), 4000);
+    };
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
     /* ── 공부 첫 화면: Korean / Japanese ── */
@@ -10903,10 +10937,18 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     };
 
     /* 위·아래로 밀어 넘기는 카드 묶음 (글자 카드 · 표현 카드가 같이 씀) */
-    function Pager(stage, n, render, onEnd) {
-      let i = 0, busy = false, y0 = null, t0 = 0;
+    function Pager(stage, n, render, onEnd) {      // 146단계: 끝에서 멈추지 않음 — 마지막 다음은 첫 카드 + "Start again" (onEnd = 한 바퀴 끝)
+      let i = 0, busy = false, y0 = null, t0 = 0, againT = 0;
+      const again = () => {
+        let el = stage.parentElement.querySelector('.sw-again');
+        if (!el) { el = h('div', 'sw-again', '<span class="sw-spark" aria-hidden="true">✦</span><b>Start again</b>'); el.setAttribute('role', 'status'); stage.parentElement.appendChild(el); }
+        try { Sound.cheerTwinkle(); } catch (e) { /* 무시 */ }
+        el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(againT); againT = setTimeout(() => el.classList.remove('on'), 1500);
+        window.__swAgain = (window.__swAgain || 0) + 1;
+      };
       const show = (k, dir) => {
-        if (busy || k < 0) return; if (k >= n) { onEnd(); return; }
+        if (busy || k < 0) return;
+        if (k >= n) { if (busy) return; let held = false; try { held = !!onEnd(); } catch (e) { /* 무시 */ } k = 0; if (!held) again(); }
         const old = stage.querySelector('.ja-pg.cur'), pg = h('div', 'ja-pg cur'); render(pg, k);
         if (old && dir) { busy = true; pg.style.transform = `translateY(${dir > 0 ? 100 : -100}%)`; stage.appendChild(pg); void pg.offsetWidth; pg.style.transform = ''; old.classList.remove('cur'); old.style.transform = `translateY(${dir > 0 ? -100 : 100}%)`; old.style.opacity = '.3'; setTimeout(() => { old.remove(); busy = false; }, 400); }
         else { if (old) old.remove(); stage.appendChild(pg); }
@@ -10927,26 +10969,29 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         v.classList.remove('scroll');
         v.innerHTML = `<section class="ja-cards"><div class="ip-top"><span class="ip-ch" lang="ja">${rowName(sc, r)}</span><span class="ip-bar"><i></i></span><span class="ip-n"></span></div><div class="ja-stage"></div><p class="ja-swipe">Swipe up for the next card</p></section>`;
         const root = v.firstElementChild, stage = root.querySelector('.ja-stage');
-        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); say(x.k, 'jk:' + sc.id + ':' + x.k); };
+        const pass = new Set(); let curK = 0;
+        const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); Promise.resolve(say(x.k, 'jk:' + sc.id + ':' + x.k + ':' + Date.now().toString(36))).then((ok) => { if (ok !== false && ok !== 'cut' && ok !== 'skip' && L && L.alive && curK === k) payCard('ja-' + sc.id, x.k, pass, { app: 'ja', game: 'ja-cards', why: 'Japanese · ' + sc.name + ' Cards' }); }); };      // 150단계: 끝까지 들은 글자마다 +1
         P = Pager(stage, ks.length, (pg, k) => {
-          const x = ks[k];
+          const x = ks[k]; curK = k;
           pg.innerHTML = `<button class="ja-card" type="button" aria-label="Listen: ${x.ro}"><span class="ja-big" lang="ja">${x.k}</span><span class="ja-ro">${x.ro}</span>
             <span class="ja-spk" aria-hidden="true">${SPK}</span></button>`;
           pg.querySelector('.ja-card').addEventListener('click', () => play(x, k));
           root.querySelector('.ip-bar i').style.width = ((k + 1) / ks.length * 100) + '%'; root.querySelector('.ip-n').textContent = `${k + 1}/${ks.length}`;
           L.later(() => play(x, k), 350);
         }, () => {
-          kv.set('r:' + sc.id + ':' + r, '1');                                   // 이 행 끝 → 목차에 체크
-          root.querySelector('.ja-swipe').hidden = true;
-          const all = JA_ROWS.every((_, i) => rowDone(sc, i)), won = all && once(sc.id + ':cards', 'Japanese · ' + sc.name + ' Cards');
-          const nx = r + 1 < JA_ROWS.length ? r + 1 : -1;
-          stage.innerHTML = `<div class="ja-pg cur ja-end"><span class="ja-endok" aria-hidden="true">✓</span><h3 lang="ja">${rowName(sc, r)}</h3><p class="ja-endk" lang="ja">${ks.map((x) => x.k).join(' ')}</p>${won ? '<p class="pr-coin">+10 coins</p>' : ''}
-            <div class="btns">${nx >= 0 ? `<button class="cta" type="button" data-a="n">Next: <span lang="ja">${rowName(sc, nx)}</span></button>` : `<button class="cta" type="button" data-a="l">Listen & Choose</button>`}<button class="ghost" type="button" data-a="b">Back to list</button></div></div>`;
-          const nb = stage.querySelector('[data-a="n"]'); if (nb) nb.addEventListener('click', () => Shell.go(screen, { sc, r: nx }));
-          const lb = stage.querySelector('[data-a="l"]'); if (lb) lb.addEventListener('click', () => Shell.go(JaListen, sc));
-          stage.querySelector('[data-a="b"]').addEventListener('click', () => Shell.go(JaLetters, { to: sc.id }));
-          Sound.success ? Sound.success() : Sound.chime && Sound.chime(); if (won) CoinFx.fanfare();
+          const first = !rowDone(sc, r); kv.set('r:' + sc.id + ':' + r, '1');      // 한 바퀴 → 목차에 체크
+          showNext(first); pass.clear(); heard.clear();
+          return passFx(root, rowName(sc, r));
         });
+        /* 다음 행 버튼: 이 행을 한 바퀴 다 보면(또는 이미 끝낸 행이면) 카드 아래에 */
+        const nx = r + 1 < JA_ROWS.length ? r + 1 : -1, foot = root.querySelector('.ja-swipe');
+        const showNext = (fresh) => {
+          if (root.querySelector('.ja-nextrow')) return;
+          const btn = h('button', 'cta ja-nextrow' + (fresh ? ' pop' : ''), nx >= 0 ? `Next: <span lang="ja">${rowName(sc, nx)}</span>` : 'Listen & Choose'); btn.type = 'button';
+          btn.addEventListener('click', () => { Sound.tap(); if (nx >= 0) Shell.go(screen, { sc, r: nx }); else Shell.go(JaListen, sc); });
+          foot.after(btn);
+        };
+        if (rowDone(sc, r)) showNext(false);
         P.show(0, 0);
       }
       const screen = { id: 'ja-cards', mount, unmount() { if (L) L.end(); AudioHub.voiceReset(); } };
@@ -11108,28 +11153,42 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       tiles: (x) => JT.html(x), fit: (box, x) => JT.fit(box, JT.units(x.kana).length),
       tap: (x, k, s, idx, n) => say(JT.snd(x, s, idx, n), 'jsyl:' + k + ':' + idx + ':' + Date.now().toString(36)),
       say: (t, key) => say(t, key),
-      endWon: (heard, n) => heard.size >= n - 1 && once('be:learn', 'Japanese · Basic Expressions'),
+      played: (k, pass) => jaBePay(k, pass),
       att: { app: 'ja', game: 'ja-match', cid: 'ja-match:', why: 'Japanese Basic Expressions Picture Match' }, matched: () => kv.set('c:be:match', '1'),
     };
     /* 한국어: 제대로 들은(끝까지 들은) 표현마다 +1, 한 바퀴에 표현마다 한 번, 하루에 표현마다 3번까지 (예전 단어 넘기기와 같은 규칙·같은 기록) */
     const koDay = () => { const d = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-    const koPay = (k, pass) => {
+    /* 150단계: 한국어·일본어 배우기 카드 코인 통일 — 끝까지 들은 카드마다 +1 (한 바퀴에 한 번, 하루에 카드마다 3번까지) */
+    const payCard = (id, k, pass, att) => {
       if (pass.has(k)) return; pass.add(k);
-      let o; try { o = JSON.parse(Pet.kv.get('sw:pc:basic') || '{}'); } catch (e) { o = {}; }
+      let o; try { o = JSON.parse(Pet.kv.get('sw:pc:' + id) || '{}'); } catch (e) { o = {}; }
       if (o.d !== koDay()) o = { d: koDay(), c: {} };
       const n = o.c[k] || 0; if (n >= 3) return;
-      o.c[k] = n + 1; try { Pet.kv.set('sw:pc:basic', JSON.stringify(o)); } catch (e) { /* 무시 */ }
+      o.c[k] = n + 1; try { Pet.kv.set('sw:pc:' + id, JSON.stringify(o)); } catch (e) { /* 무시 */ }
       window.__swCard = (window.__swCard || 0) + 1;
-      try { const A = Attempt.make({ app: 'basic', game: 'be-swipe', cid: 'swc:basic:' + k + ':' + Date.now().toString(36), timer: false, why: 'Basic Expressions Learn' }); A.right(); A.close(); } catch (e) { /* 무시 */ }
+      try { const A = Attempt.make({ app: att.app, game: att.game, cid: 'swc:' + id + ':' + k + ':' + Date.now().toString(36), timer: false, why: att.why }); A.right(); A.close(); } catch (e) { /* 무시 */ }
       try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
     };
+    const koPay = (k, pass) => payCard('basic', k, pass, { app: 'basic', game: 'be-swipe', why: 'Basic Expressions Learn' });
+    const jaBePay = (k, pass) => payCard('ja-basic', k, pass, { app: 'ja', game: 'ja-be-learn', why: 'Japanese · Basic Expressions Learn' });
+    /* 한 바퀴 끝: 이번 바퀴에 모은 코인이 있으면 'Coins collected' + 지갑으로 날아가는 연출(이미 받은 코인 — 두 번 주지 않음) */
+    function passFx(root, title) {
+      const r = window.__coinFx && window.__coinFx.run;
+      if (!r || !r.got) return false;
+      const ov = h('div', 'ja-pass', `<div class="ja-pass-c"><span class="ja-endok" aria-hidden="true">✓</span><b>${title}</b><div class="ja-pass-coins"></div><span class="ja-pass-again">↻ Start again</span></div>`);
+      ov.setAttribute('role', 'status'); root.appendChild(ov);
+      CoinFx.attach(ov.querySelector('.ja-pass-coins'), null, {}); CoinFx.fanfare();
+      let gone = false; const bye = () => { if (gone) return; gone = true; ov.classList.add('out'); setTimeout(() => ov.remove(), 300); };
+      ov.addEventListener('click', bye); setTimeout(bye, 2800);
+      return true;
+    }
     const KO_C = {
       lang: 'ko', ch: '표현', key: 'kbe', back: () => Shell.go(BasicMenu), match: () => KoMatch,
       list: () => BASIC_EXP.map((x, i) => ({ t: x.ko, rd: '', ro: KO_RO[i] || '', en: x.en, sit: x.sit, img: x.img, wh: x.wh })),
       say: (t, key) => AudioHub.say({ text: t, lang: 'ko', key }),
       tiles: (x) => SylTiles.html(x.t, 'jt'), fit: (box, x) => SylTiles.fit(box, x.t, 58, 26, 420),
       tap: (x, k, s, idx) => { let rec; try { rec = (typeof REC_VOICE !== 'undefined' && REC_VOICE['be:' + k + ':' + idx]) || undefined; } catch (e) { rec = undefined; } AudioHub.say({ text: s, lang: 'ko', key: 'ksyl:' + k + ':' + idx + ':' + Date.now().toString(36), rec }); },      // 음절 칸 = 선생님 음절 녹음
-      played: koPay, endWon: () => false,
+      played: (k, pass) => koPay(k, pass),
       att: { app: 'basic', game: 'be-match', cid: 'be-match:', why: 'Basic Expressions Picture Match' }, matched: () => { try { Pet.kv.set('be:g:match', 1); } catch (e) { /* 무시 */ } },
     };
     const JT = {
@@ -11148,7 +11207,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const root = v.firstElementChild, stage = root.querySelector('.ja-stage');
         X.forEach((x) => { const im = new Image(); im.src = x.img; });
         let cur = 0;
-        const play = (k) => { AudioHub.voiceReset(); heard.add(k); Promise.resolve(c.say(X[k].t, c.key + ':' + k + ':' + Date.now().toString(36))).then(() => { if (c.played && L && L.alive && cur === k) c.played(k, pass); }); };
+        const play = (k) => { AudioHub.voiceReset(); heard.add(k); Promise.resolve(c.say(X[k].t, c.key + ':' + k + ':' + Date.now().toString(36))).then((ok) => { if (ok !== false && ok !== 'cut' && ok !== 'skip' && c.played && L && L.alive && cur === k) c.played(k, pass); }); };      // 끝까지 들었을 때만
         const P = Pager(stage, X.length, (pg, k) => {
           const x = X[k]; cur = k;
           pg.innerHTML = `<div class="ja-card be jt-card"><button class="jt-pic" type="button" aria-label="Listen"><img src="${x.img}" alt="" draggable="false" style="aspect-ratio:${x.wh[0]}/${x.wh[1]}"></button>${c.tiles(x)}${x.rd ? `<span class="ja-rd" lang="${c.lang}">${esc(x.rd)}</span>` : ''}${x.ro ? `<span class="ja-ro">${esc(x.ro)}</span>` : ''}<span class="ja-be-en">${esc(x.en)}</span><span class="ja-be-sit">${esc(x.sit)}</span><button class="ja-spk" type="button" aria-label="Listen to the whole expression">${SPK}</button></div>`;      // 142단계: 한 음절(가나)씩 들을 수 있는 칸
@@ -11160,11 +11219,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           root.querySelector('.ip-bar i').style.width = ((k + 1) / X.length * 100) + '%'; root.querySelector('.ip-n').textContent = `${k + 1}/${X.length}`;
           L.later(() => play(k), 350);
         }, () => {
-          cur = -1;
-          const won = c.endWon(heard, X.length);
-          stage.innerHTML = `<div class="ja-pg cur ja-end"><h3>All ${X.length} expressions!</h3>${won ? '<p class="pr-coin">+10 coins</p>' : ''}<div class="btns"><button class="cta" type="button" data-a="m">Picture Match</button><button class="ghost" type="button" data-a="b">Back</button></div></div>`;
-          stage.querySelector('[data-a="m"]').addEventListener('click', () => Shell.go(c.match())); stage.querySelector('[data-a="b"]').addEventListener('click', c.back);
-          if (won) CoinFx.fanfare();
+          pass.clear(); heard.clear();                                      // 한 바퀴 더 → 새로 셈 (표현마다 하루 3번까지)
+          return passFx(root, `All ${X.length} expressions!`);
         });
         P.show(0, 0);
       }
@@ -11314,7 +11370,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 공통 메뉴: Home · My Pet · Statistics 세 개만 ─────────
      · Home = 공부 항목·단원·게임 (7-Day Streak도 홈 화면 안)  · My Pet = 펫 방·돌보기·상점·꾸미기  · Statistics = 기록·통계
      · 설정(소리·계정)은 메뉴 항목이 아니라 홈 화면 맨 아래의 작은 버튼, 활동 시작 시각은 펫 방 안에서 */
-  const MENU = [['pet', 'My Pet'], ['home', 'Study'], ['stats', 'Statistics'], ['settings', 'Settings']];      // 26단계: 펫 방이 첫 화면, 공부 목차는 'Study'      // Settings = 음량·음악·저장 안내 (화면을 옮기지 않고 그 자리에서 열림)
+  const MENU = [['pet', 'My Pet'], ['stats', 'Statistics'], ['settings', 'Settings']];      // 151단계: Study는 서류 가방 단추로만 (메뉴에서 뺌)      // 26단계: 펫 방이 첫 화면, 공부 목차는 'Study'      // Settings = 음량·음악·저장 안내 (화면을 옮기지 않고 그 자리에서 열림)
   const MENU_OF = { room: 'pet', shop: 'pet', join: 'pet', quest: 'pet', stats: 'stats', progress: 'stats' };      // 그 밖의 화면(목차·게임)은 Home
   const MainMenu = (() => {
     let el = null;
@@ -11569,7 +11625,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.77.17';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.77.21';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;

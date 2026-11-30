@@ -1,7 +1,7 @@
 {
- "name": "MyKoreanTG",
- "short_name": "MyKoreanTG",
- "description": "Learn Korean words and take care of your pet.",
+ "name": "LingoPet",
+ "short_name": "LingoPet",
+ "description": "Learn Korean and Japanese and take care of your pet.",
  "id": "../../",
  "start_url": "../../",
  "scope": "../../",
