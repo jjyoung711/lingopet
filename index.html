@@ -8245,16 +8245,18 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       b3Place();
       if (B3.step === 'scrub') { if (dist > 0) b3Scrub(dist); } else b3Loop(true);
     }
+    const SCRUB_MS = 3200;                                              // 160단계: 적어도 3.2초는 문질러야 거품 단계가 끝남 (예전보다 약 2초 더)
     function b3Scrub(dist) {
       const z = b3Zone(), fx = (B3.x - z.l) / z.w, fy = (B3.y - z.t) / z.h;
       if (fx < -0.04 || fx > 1.04 || fy < 0 || fy > 1.04) return;               // 몸 위에서만 (넉넉하게)
+      { const t0 = performance.now(); if (B3.rubT) B3.rubMs = (B3.rubMs || 0) + Math.min(120, t0 - B3.rubT); B3.rubT = t0; }      // 160단계: 실제로 문지른 시간 (멈춘 시간은 안 셈)
       B3.acc += dist;
       while (B3.acc >= 12 && B3.prog.scrub < 100) {
         B3.acc -= 12; B3.ticks++;
         const cx = Math.max(0.16, Math.min(0.84, fx)), cy = Math.max(0.22, Math.min(0.84, fy)), ux = face > 0 ? cx : 1 - cx;
-        for (let i = 0; i < 2; i++) { const f = h('span', 'foam foam3'), sz = Math.round(12 + Math.random() * 16); f.style.cssText = `left:${(ux * 100 + (Math.random() - 0.5) * 14).toFixed(1)}%;top:${(cy * 100 + (Math.random() - 0.5) * 12).toFixed(1)}%;width:${sz}px;height:${sz}px`; E.foam.appendChild(f); }
+        if (E.foam.children.length < 90) for (let i = 0; i < 2; i++) { const f = h('span', 'foam foam3'), sz = Math.round(12 + Math.random() * 16); f.style.cssText = `left:${(ux * 100 + (Math.random() - 0.5) * 14).toFixed(1)}%;top:${(cy * 100 + (Math.random() - 0.5) * 12).toFixed(1)}%;width:${sz}px;height:${sz}px`; E.foam.appendChild(f); }
         if (B3.ticks % 3 === 0) particle(B3.x + (Math.random() - 0.5) * 30, B3.y - 8, '<i class="bub"></i>', 'bubp', (Math.random() - 0.5) * 50, -36 - Math.random() * 30, 700);   // 떠올랐다가 톡 터지는 거품
-        b3Prog('scrub', B3.prog.scrub + 100 / 30);
+        b3Prog('scrub', Math.min(B3.prog.scrub + 100 / 30, (B3.rubMs || 0) / SCRUB_MS * 100));      // 160단계: 거품 문지르기 = 거리 + 최소 시간 (2초 더)
         if (!B3) return;
       }
       const t = performance.now();
@@ -12327,7 +12329,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.85.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.86.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
