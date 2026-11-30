@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '12.4.0', hidAt = 0;
+  var APPV = '12.5.0', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -2999,6 +2999,23 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .ig-curl,.ig-surl{z-index:3}.ig-ph .ig-curl~.ig-page{top:66px}
 .ig-appc b{white-space:nowrap;font-size:8.5px}
 .ig-cmenu{z-index:4}
+
+/* 195단계: 펫 옮기기 */
+.pm{position:fixed;inset:0;z-index:9600;background:rgba(20,30,28,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.pm-card{position:relative;width:min(380px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:22px 18px 18px;border-radius:24px;background:#FFFDF8;font-family:var(--font-ui);color:#1F2A27;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.pm-card h3{margin:0 36px 2px;font:900 21px/1.25 var(--font-ui)}
+.pm-card h3 small,.pm-card small{display:block;font:700 13px/1.35 var(--font-ko,var(--font-ui));color:#6B7672}
+.pm-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#EEF1EF;font:700 26px/40px var(--font-ui);color:#4A5552;cursor:pointer}
+.pm-steps{margin:0;padding:0 0 0 22px;text-align:left;font:700 15px/1.4 var(--font-ui)}
+.pm-steps li{margin:4px 0}
+.pm-card .cta{width:100%;min-height:54px}
+.pm-sec{width:100%;min-height:50px;border:2px solid #DDE3E1;border-radius:16px;background:#fff;font:800 17px/1 var(--font-ui);color:#3C4744;cursor:pointer}
+.pm-lead{margin:0;font:600 15px/1.45 var(--font-ui)}
+.pm-msg{margin:0;min-height:1.2em;font:700 14px/1.4 var(--font-ui);color:#1E7A5F}
+.pm-msg.bad{color:#B5483B}
+.pm-code{width:100%;box-sizing:border-box;padding:10px;border:2px solid #DDE3E1;border-radius:14px;font:500 13px/1.35 ui-monospace,monospace;resize:none;word-break:break-all}
+.j-have{margin:12px auto 0;display:block;padding:8px 14px;border:0;background:none;font:800 15px/1.3 var(--font-ui);color:#1E7A5F;text-decoration:underline;cursor:pointer}
+.j-have small{display:block;font:700 12px/1.3 var(--font-ko,var(--font-ui));color:#6B7672;text-decoration:none}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -7642,6 +7659,20 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     };
   }
 
+  /* 195단계: 펫 옮기기 코드 — gzip(가능하면) + base64url. 'g' 압축 · 'p' 그대로 */
+  async function packText(txt) {
+    const bytes = new TextEncoder().encode(txt); let out = null, tag = 'p';
+    if (typeof CompressionStream !== 'undefined') { try { out = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); tag = 'g'; } catch (e) { out = null; tag = 'p'; } }
+    if (!out) out = bytes;
+    let bin = ''; for (let i = 0; i < out.length; i += 0x8000) bin += String.fromCharCode.apply(null, out.subarray(i, i + 0x8000));
+    return tag + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  async function unpackText(code) {
+    const tag = code[0], b = code.slice(1).replace(/-/g, '+').replace(/_/g, '/'), bin = atob(b + '='.repeat((4 - (b.length % 4)) % 4));
+    const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    if (tag === 'g') return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    return new TextDecoder().decode(u);
+  }
   /* ───────── 세션: 화면과 게임이 쓰는 창구 ───────── */
   const Pet = (() => {
     let S = PetCore.blank('guest', Date.now()), st = null, mode = 'connecting', notice = '', owner = false, offset = 0, skew = 0;
@@ -7743,6 +7774,23 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const t = now(); D.xp = { v: PET_CONFIG.grad.xpMax, seg: t, nx: t + 864e5, at: t, src: 'born', told: 1 };
         S.coins.balance = Math.max(S.coins.balance || 0, PET_CONFIG.grad.price);
         commit(); return true;
+      },
+      /* 195단계: 펫 옮기기 — 이 기기의 기록 전체를 글자 코드 하나로 (아이폰: 사파리 ↔ 홈 화면 앱은 저장 공간이 따로) */
+      async exportCode() {
+        flushStudy(true);
+        const ls = {}; try { Object.keys(localStorage).filter((k) => /^(lrh-|hub-|hero-|snu-)/.test(k)).forEach((k) => { const v = localStorage.getItem(k); if (v != null && v.length < 300000) ls[k] = v; }); } catch (e) { /* 무시 */ }
+        return 'LINGOPET1:' + await packText(JSON.stringify({ app: 'lingopet', v: 1, t: now(), S, ls }));
+      },
+      async readCode(txt) {      // 코드 → { S, ls } (틀리면 null)
+        const m = String(txt || '').match(/LINGOPET1:([gp][A-Za-z0-9_-]+)/); if (!m) return null;
+        try { const o = JSON.parse(await unpackText(m[1])); return o && o.app === 'lingopet' && o.S && o.S.v === 3 ? o : null; } catch (e) { return null; }
+      },
+      async importData(o) {
+        if (!ready || !o || !o.S) return false;
+        const N = PetCore.upgrade(JSON.parse(JSON.stringify(o.S))); N.mode = mode; N.rev = Math.max(S.rev || 0, N.rev || 0) + 1; N.savedAt = now();
+        const ok = await st.saveNow(N); if (!ok) return false;
+        S = N; try { for (const k in o.ls || {}) localStorage.setItem(k, o.ls[k]); } catch (e) { /* 무시 */ }
+        emit('change', 'import'); return true;
       },
       tryExit(reset) { try { if (reset) localStorage.removeItem(TRY_KEY); else sessionStorage.removeItem('grad-try'); } catch (e) { /* 무시 */ } window.__skipExitSave = true; location.replace(location.pathname + location.search); },
       now, pauses, view, settleIfEnded, judge, later, on(f) { subs.add(f); return () => subs.delete(f); },
@@ -8182,8 +8230,9 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           wrap.classList.remove('enter-j'); void wrap.offsetWidth; wrap.classList.add('enter-j');
           if (st.step === 0) {
             wrap.innerHTML = `${dots()}<div class="j-hero multi j-welcome" aria-hidden="true">${[['maltese', 66], ['greyhound', 84], ['sloth', 70], ['hamster', 46]].map(([b, hgt]) => dogSVG(b, 'happy', `height:${hgt}%`)).join('')}</div><h2 class="h-title">Welcome to LingoPet!</h2>
-              <button class="cta j-next" type="button">Let's start</button>`;
+              <button class="cta j-next" type="button">Let's start</button><button class="j-have" type="button">I already have a pet <small>펫 가져오기</small></button>`;
             tapBtn(wrap.querySelector('.j-next'), () => { Sound.tap(); st.step = 1; render(); });
+            wrap.querySelector('.j-have').addEventListener('click', () => { Sound.tap(); PetMove.open(); });      // 195단계
           } else if (st.step === 1) {
             wrap.innerHTML = `${dots()}<h2 class="h-title">What should we call you?</h2>${field('Name', '', st.nick, 14)}<button class="cta j-next" type="button">Next</button>`;
             wire((inp) => { st.nick = cleanName(inp.value, 14); if (!st.nick) return false; inp.blur(); Sound.tap(); st.step = 2; render(); });
@@ -13110,6 +13159,76 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     return { need, open, close, maybe, isOpen: () => !!el };
   })();
   window.__install = InstallGuide;      // 확인용
+
+  /* 195단계: 펫 옮기기 — 아이폰은 사파리와 홈 화면 앱의 저장 공간이 따로라, 홈 화면 앱을 처음 열면 새 계정처럼 보임
+     여기(원래 쓰던 곳)에서 Copy my pet → 새 곳에서 Paste my pet. 서버 없이 글자 코드 하나로 */
+  const PetMove = (() => {
+    let el = null, code = '', making = null;
+    const pmEsc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const has = () => !!(Pet.S && Pet.S.profile && Pet.S.dog);
+    function close() { if (el) { el.remove(); el = null; } code = ''; making = null; }
+    function sheet(html) {
+      if (!el) { el = document.createElement('div'); el.className = 'pm'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Move my pet'); el.addEventListener('click', (e) => { if (e.target === el) close(); }); document.body.appendChild(el); }
+      el.innerHTML = `<div class="pm-card"><button class="pm-x" type="button" aria-label="Close">×</button>${html}</div>`;
+      el.querySelector('.pm-x').addEventListener('click', () => { Sound.tap(); close(); });
+      return (s) => el.querySelector(s);
+    }
+    function open() {
+      if (has()) { making = Pet.exportCode().then((c) => (code = c)).catch(() => ''); }      // 미리 만들어 둠 → 누르는 순간 바로 복사 (아이폰은 누른 직후에만 복사 허용)
+      const D = has() ? Pet.S.dog : null;
+      const q = sheet(`<h3>Move my pet <small>펫 옮기기</small></h3>
+        <ol class="pm-steps"><li><b>Copy my pet</b> on the phone or browser that has your pet. <small>펫이 있는 곳에서 복사</small></li><li>Open LingoPet in the new place. <small>새 곳에서 링고펫 열기</small></li><li>Tap <b>Paste my pet</b> there. <small>거기서 붙여넣기</small></li></ol>
+        ${D ? `<button class="cta pm-copy" type="button">Copy my pet · ${pmEsc(D.name)}</button>` : ''}
+        <button class="${D ? 'pm-sec' : 'cta'} pm-paste" type="button">Paste my pet</button>
+        <p class="pm-msg" role="status" aria-live="polite"></p>`);
+      const msg = (t, bad) => { const m = q('.pm-msg'); m.textContent = t; m.classList.toggle('bad', !!bad); };
+      if (q('.pm-copy')) q('.pm-copy').addEventListener('click', () => {
+        Sound.tap();
+        const done = () => { q('.pm-copy').textContent = 'Copied ✓'; msg('Now open LingoPet in the new place and tap “Paste my pet”. · 새 곳에서 붙여넣기를 누르세요.'); };
+        const fail = () => { manualCopy(); };
+        if (code && navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(done, fail); return; }
+        if (navigator.clipboard && window.ClipboardItem && making) {
+          try { navigator.clipboard.write([new ClipboardItem({ 'text/plain': making.then((c) => new Blob([c], { type: 'text/plain' })) })]).then(done, fail); return; } catch (e) { /* 아래로 */ }
+        }
+        (making || Promise.resolve(code)).then(() => fail());
+      });
+      q('.pm-paste').addEventListener('click', async () => {
+        Sound.tap();
+        let txt = '';
+        try { if (navigator.clipboard && navigator.clipboard.readText) txt = await navigator.clipboard.readText(); } catch (e) { txt = ''; }
+        if (/LINGOPET1:/.test(txt)) { bring(txt); return; }
+        manualPaste(txt ? 'The copied text is not a LingoPet code.' : '');
+      });
+      function manualCopy() {      // 복사가 막히면: 코드를 보여 주고 직접 길게 눌러 복사
+        const q2 = sheet(`<h3>Copy this code <small>이 글자를 모두 복사하세요</small></h3><textarea class="pm-code" readonly rows="5"></textarea><button class="cta pm-sel" type="button">Select all</button><p class="pm-msg">Long-press the box → Copy. · 상자를 길게 누르고 복사</p>`);
+        const ta = q2('.pm-code'); ta.value = code || ''; q2('.pm-sel').addEventListener('click', () => { ta.focus(); ta.select(); try { document.execCommand('copy'); } catch (e) { /* 무시 */ } });
+      }
+    }
+    function manualPaste(err) {
+      const q = sheet(`<h3>Paste my pet <small>펫 붙여넣기</small></h3><p class="pm-lead">Long-press the box and tap <b>Paste</b>. <small>상자를 길게 누르고 붙여넣기</small></p>
+        <textarea class="pm-code" rows="5" placeholder="LINGOPET1:…"></textarea><button class="cta pm-go" type="button">Bring my pet</button><p class="pm-msg bad" role="status" aria-live="polite">${err || ''}</p>`);
+      q('.pm-go').addEventListener('click', () => { Sound.tap(); bring(q('.pm-code').value); });
+    }
+    async function bring(txt) {
+      const o = await Pet.readCode(txt);
+      if (!o) { manualPaste('This is not a LingoPet code. Copy it again. · 링고펫 코드가 아니에요.'); return; }
+      const nw = o.S.dog ? o.S.dog.name : (o.S.profile && o.S.profile.nick) || 'your pet';
+      const go = async () => {
+        const q = sheet(`<h3>Bringing ${pmEsc(nw)}…</h3>`);
+        const ok = await Pet.importData(o);
+        if (!ok) { sheet(`<h3>Could not save</h3><p class="pm-lead">Please try again. · 다시 해 주세요.</p>`); return; }
+        q('h3').textContent = `Welcome back, ${nw}!`; try { Sound.fanfare(); } catch (e) { /* 무시 */ }
+        setTimeout(() => { window.__skipExitSave = true; location.reload(); }, 1200);
+      };
+      if (has() && Pet.S.dog && !(Pet.S.dog.name === nw && Pet.S.dog.id === (o.S.dog || {}).id)) {
+        const q = sheet(`<h3>Replace the pet here?</h3><p class="pm-lead">This phone has <b>${pmEsc(Pet.S.dog.name)}</b>. Bring <b>${pmEsc(nw)}</b> instead? <small>지금 있는 펫 대신 가져올까요?</small></p>
+          <button class="cta pm-yes" type="button">Bring ${pmEsc(nw)}</button><button class="pm-sec pm-no" type="button">Cancel</button>`);
+        q('.pm-yes').addEventListener('click', () => { Sound.tap(); go(); }); q('.pm-no').addEventListener('click', () => { Sound.tap(); close(); });
+      } else go();
+    }
+    return { open, close };
+  })();
+  window.__petMove = PetMove;
   /* ═════════ 133단계: 일본어 (Japanese) — 공부를 시작할 때 Korean / Japanese 고르기
      · Japanese = Basic Expressions(한국어 11표현을 일본어로 · 같은 그림) + Japanese Letters(위: ひらがな, 아래: カタカナ)
      · 글자마다: 위로 넘기며 배우는 카드(누르면 소리) · 듣고 고르기 · 쓰기(획순 = KanjiVG, CC BY-SA 3.0)
@@ -13979,13 +14098,14 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (el) { close(); return; }
       const cur = MENU_OF[app.dataset.screen] || 'home', ic = { home: typeof BOOK_IC !== 'undefined' ? BOOK_IC : ICON_HOME, pet: IC.paw, stats: ICON_CAL, settings: IC.gear };
       const noPet = !(Pet.S && Pet.S.profile && Pet.S.dog);      // 125단계: 처음 입양하기 전에는 메뉴에도 Study·Statistics 없음
-      el = h('div', 'mm-wrap', `<div class="mm" role="menu" aria-label="Menu">${MENU.filter(([k]) => !noPet || k === 'pet' || k === 'settings').map(([k, l]) => `<button class="mm-row" type="button" role="menuitem" data-k="${k}"${k === cur ? ' aria-current="page"' : ''}>${ic[k]}<span>${l}</span></button>`).join('')}${InstallGuide.need() ? `<button class="mm-row" type="button" role="menuitem" data-k="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3"/></svg><span>Install app · 설치</span></button>` : ''}</div>`);
+      el = h('div', 'mm-wrap', `<div class="mm" role="menu" aria-label="Menu">${MENU.filter(([k]) => !noPet || k === 'pet' || k === 'settings').map(([k, l]) => `<button class="mm-row" type="button" role="menuitem" data-k="${k}"${k === cur ? ' aria-current="page"' : ''}>${ic[k]}<span>${l}</span></button>`).join('')}${InstallGuide.need() ? `<button class="mm-row" type="button" role="menuitem" data-k="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3"/></svg><span>Install app · 설치</span></button>` : ''}<button class="mm-row" type="button" role="menuitem" data-k="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>Move my pet · 펫 옮기기</span></button></div>`);
       el.addEventListener('click', (e) => { if (e.target === el) close(); });
       el.querySelectorAll('.mm-row').forEach((b) => b.addEventListener('click', () => {
         close(); Sound.tap();
         const k = b.dataset.k;
         if (k === 'settings') { Sound.unlock(); Settings.open(); return; }
-        if (k === 'install') { InstallGuide.open(); return; }      // 187단계      // 닫으면 보던 화면 그대로
+        if (k === 'install') { InstallGuide.open(); return; }
+        if (k === 'move') { PetMove.open(); return; }      // 195단계      // 187단계      // 닫으면 보던 화면 그대로
         if (k === 'home') Shell.go(LangPick);      // 133단계: 공부 첫 화면 = Korean / Japanese
         else if (k === 'stats') Shell.go(Stats, {});            // 달력: 날짜별 사용 시간·얻은 코인 (+ 7-Day Streak)
         else if (!Pet.S.profile || !Pet.S.dog) Shell.go(Join, {});
@@ -14228,7 +14348,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.4.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.5.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
