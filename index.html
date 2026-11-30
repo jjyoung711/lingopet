@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '12.5.1', hidAt = 0;
+  var APPV = '12.6.0', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -3017,6 +3017,11 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .j-have{margin:12px auto 0;display:block;padding:8px 14px;border:0;background:none;font:800 15px/1.3 var(--font-ui);color:#1E7A5F;text-decoration:underline;cursor:pointer}
 .j-have small{display:block;font:700 12px/1.3 var(--font-ko,var(--font-ui));color:#6B7672;text-decoration:none}
 
+/* 197단계: 아기 그림 */
+.pet-spr.baby,.pet-clip.baby{position:absolute;background-repeat:no-repeat}
+.bb-acc{position:absolute;inset:0;pointer-events:none}
+.pet-head.baby{background-repeat:no-repeat}
+
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
 .fin-coins .fc-row{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:14px;background:#FFF8E1;border:2px solid #FBE3A3;font:800 15px/1.25 var(--font-ui,system-ui,sans-serif);color:var(--ink,#26303A)}
@@ -4658,11 +4663,12 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         if (current && current.unmount) current.unmount();
         Speech.stop(); if (typeof AudioHub !== 'undefined') AudioHub.stopAll(); if (Sound.stopClips) Sound.stopClips();
         $('tools').replaceChildren(); $('subbar').replaceChildren(); $('flyLayer').replaceChildren();
-        view.replaceChildren(); view.className = 'view';
+        view.scrollTop = 0; view.replaceChildren(); view.className = 'view'; view.scrollTop = 0;
         app.dataset.screen = screen.id;
         app.style.setProperty('--tint', (args[0] && args[0].tint) || '#F1F5F4');
         current = screen; currentArgs = args;
         screen.mount(view, ...args);
+        view.scrollTop = 0; requestAnimationFrame(() => { if (current === screen && !view.dataset.keepScroll) view.scrollTop = 0; });
         void view.offsetWidth;
         view.classList.add('enter');
         setTimeout(() => view.classList.remove('enter'), 460);
@@ -5637,19 +5643,22 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   function figCell(id, e) { const [c, r] = PET_MANIFEST.layout[e], t = exprFit(id, e); return { x: t.x, y: t.y, w: +(512 * t.s).toFixed(2), vb: `${c * 512} ${r * 512} 512 512` }; }
   function dogSVG(id0, cls = '', style = '') {
     const id = petId(id0), e = exprOf(cls), fr = frameOf(id, false), k = figCell(id, e);
+    if (typeof Baby !== 'undefined' && Baby.is(id)) return Baby.svg(id, e, cls, style);      // 197단계: 지금 아기인 펫
     return `<svg class="dog pet-fig ${cls}" data-breed="${id}" data-expr="${e}" viewBox="${fr.join(' ')}" preserveAspectRatio="xMidYMax meet"${style ? ` style="${style}"` : ''} aria-hidden="true"><svg class="pet-cell" x="${k.x}" y="${k.y}" width="${k.w}" height="${k.w}" viewBox="${k.vb}"><image href="data:image/webp;base64,${PET_SMALL[id]}" width="1536" height="1024"/></svg></svg>`;
   }
-  function figExpr(svg, id, e) { const k = figCell(id, e), c = svg.querySelector('.pet-cell'); if (!c) return; c.setAttribute('x', k.x); c.setAttribute('y', k.y); c.setAttribute('width', k.w); c.setAttribute('height', k.w); c.setAttribute('viewBox', k.vb); svg.dataset.expr = e; }
+  function figExpr(svg, id, e) { if (svg.dataset.baby) { Baby.svgExpr(svg, e); return; } const k = figCell(id, e), c = svg.querySelector('.pet-cell'); if (!c) return; c.setAttribute('x', k.x); c.setAttribute('y', k.y); c.setAttribute('width', k.w); c.setAttribute('height', k.w); c.setAttribute('viewBox', k.vb); svg.dataset.expr = e; }
   /* 작은 전신 그림 (가벼운 CSS 스프라이트): 높이를 정해 주면 너비는 비율대로 */
   function petMini(id0, e = 'normal') {
     PetSheet.ensureCSS();
     const id = petId(id0), fr = frameOf(id, false);
+    if (typeof Baby !== 'undefined' && Baby.is(id)) return Baby.mini(id, e);
     return `<span class="pet-mini" style="aspect-ratio:${fr[2]}/${fr[3]}" aria-hidden="true"><span class="pet-spr" data-sheet="${id}" style="${sprStyle(id, e, fr)}"></span></span>`;
   }
   /* 동그란 얼굴 사진: 같은 칸에서 얼굴 둘레만 크게 */
   function dogHead(id0, cls = '') {
     PetSheet.ensureCSS();
     const id = petId(id0), e = exprOf(cls), m = PET_MANIFEST.pets[id], [c, r] = PET_MANIFEST.layout[e];
+    if (typeof Baby !== 'undefined' && Baby.is(id)) return Baby.head(id, cls, e);
     let [hx, hy, hr] = m.head;
     if (e === 'lonely') { hx += m.neckL[0] - m.neck[0] - m.off.lonely[0]; hy += m.neckL[1] - m.neck[1] - m.off.lonely[1]; }   // 고개를 숙인 칸
     hr = Math.max(60, Math.min(hr, hx, hy, 512 - hx, 512 - hy));
@@ -5670,6 +5679,92 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     };
     return `<svg class="pet-acc" viewBox="0 0 512 512" style="left:${pct(-fx0 / fw * 100)};top:${pct(-fy0 / fh * 100)};width:${pct(512 / fw * 100)};height:${pct(512 / fh * 100)}" aria-hidden="true">${one(m.neck, 'acc-n')}${one(m.neckL, 'acc-l')}</svg>`;
   }
+  /* 197단계: 유아기 그림 자리표 (build/make_baby.py가 만듦) — baby/<품종>.webp 7×6칸(288), 칸마다 좌우 뒤집어 오른쪽을 봄 */
+  const BABY_META = {"cols":7,"rows":6,"cell":288,"floor":272,"ids":["idle","happy","lonely","sad","hungry","thirsty","tired","affection","eatReach","eatChew","drinkReach","drinkSwallow","yawn","sleepA","sleepB","wake","walkA","walkB","sniff","jump","poop","pee","turn","roll","bathFoam","bathRinse","shake","play","cheerUp","cheerFist","trainRide","trainWave","tilt","blink","nuzzle","clap","hero","cheerPompom","djA","djB"],"acts":{"idle":{"f":[0],"ms":440,"loop":false,"still":0},"happy":{"f":[1],"ms":440,"loop":false,"still":1},"lonely":{"f":[2],"ms":440,"loop":false,"still":2},"sad":{"f":[3],"ms":440,"loop":false,"still":3},"hungry":{"f":[4],"ms":440,"loop":false,"still":4},"thirsty":{"f":[5],"ms":440,"loop":false,"still":5},"tired":{"f":[6],"ms":440,"loop":false,"still":6},"affection":{"f":[7],"ms":440,"loop":false,"still":7},"eatReach":{"f":[8],"ms":440,"loop":false,"still":8},"eatChew":{"f":[9],"ms":440,"loop":false,"still":9},"drinkReach":{"f":[10],"ms":440,"loop":false,"still":10},"drinkSwallow":{"f":[11],"ms":440,"loop":false,"still":11},"yawn":{"f":[12],"ms":440,"loop":false,"still":12},"sleepA":{"f":[13],"ms":440,"loop":false,"still":13},"sleepB":{"f":[14],"ms":440,"loop":false,"still":14},"wake":{"f":[15],"ms":440,"loop":false,"still":15},"walkA":{"f":[16],"ms":440,"loop":false,"still":16},"walkB":{"f":[17],"ms":440,"loop":false,"still":17},"sniff":{"f":[18],"ms":440,"loop":false,"still":18},"jump":{"f":[19],"ms":440,"loop":false,"still":19},"poop":{"f":[20],"ms":440,"loop":false,"still":20},"pee":{"f":[21],"ms":440,"loop":false,"still":21},"turn":{"f":[22],"ms":440,"loop":false,"still":22},"roll":{"f":[23],"ms":440,"loop":false,"still":23},"bathFoam":{"f":[24],"ms":440,"loop":false,"still":24},"bathRinse":{"f":[25],"ms":440,"loop":false,"still":25},"shake":{"f":[26],"ms":440,"loop":false,"still":26},"play":{"f":[27,19,27],"ms":360,"loop":false,"still":27},"cheerUp":{"f":[28],"ms":440,"loop":false,"still":28},"cheerFist":{"f":[29],"ms":440,"loop":false,"still":29},"trainRide":{"f":[30],"ms":440,"loop":false,"still":30},"trainWave":{"f":[31],"ms":440,"loop":false,"still":31},"tilt":{"f":[32],"ms":440,"loop":false,"still":32},"blink":{"f":[33],"ms":440,"loop":false,"still":33},"nuzzle":{"f":[34],"ms":440,"loop":false,"still":34},"clap":{"f":[35],"ms":440,"loop":false,"still":35},"hero":{"f":[36],"ms":440,"loop":false,"still":36},"cheerPompom":{"f":[37],"ms":440,"loop":false,"still":37},"djA":{"f":[38],"ms":440,"loop":false,"still":38},"djB":{"f":[39],"ms":440,"loop":false,"still":39},"normal":{"f":[0],"ms":440,"loop":false,"still":0},"lonelyIdle":{"f":[2,32,2],"ms":640,"loop":false,"still":2},"weak":{"f":[6],"ms":440,"loop":false,"still":6},"sick":{"f":[6],"ms":440,"loop":false,"still":6},"petting":{"f":[7,34,7],"ms":420,"loop":false,"still":7},"blinkOnce":{"f":[0,33,0],"ms":150,"loop":false,"still":0},"eat":{"f":[8,9,8,9],"ms":260,"loop":true,"still":9},"drink":{"f":[10,11],"ms":250,"loop":true,"still":10},"sleep":{"f":[12,13,14,13],"ms":570,"loop":false,"still":13},"sleepLoop":{"f":[13,14],"ms":810,"loop":true,"still":13},"wakeUp":{"f":[15,0],"ms":450,"loop":false,"still":15},"walk_left":{"f":[16,17],"ms":220,"loop":true,"still":16},"walk_right":{"f":[16,17],"ms":220,"loop":true,"still":16},"park_walk":{"f":[16,17],"ms":220,"loop":true,"still":16},"park_sniff":{"f":[18,18,16],"ms":340,"loop":false,"still":18},"park_poop":{"f":[20],"ms":760,"loop":false,"still":20},"park_pee":{"f":[21],"ms":730,"loop":false,"still":21},"park_jump":{"f":[17,19,16],"ms":230,"loop":false,"still":19},"park_spin":{"f":[16,22,17],"ms":250,"loop":false,"still":22},"bath":{"f":[24,25,26],"ms":520,"loop":false,"still":24},"sandBath":{"f":[24,25,26],"ms":510,"loop":false,"still":24},"rollPlay":{"f":[23,27],"ms":470,"loop":false,"still":23},"cheer":{"f":[28,29,28],"ms":310,"loop":false,"still":28},"cheer_hero":{"f":[36,28],"ms":400,"loop":false,"still":36},"cheer_pompom":{"f":[37,28,37],"ms":330,"loop":false,"still":37},"cheer_clap":{"f":[35,28,35],"ms":260,"loop":false,"still":35},"dj":{"f":[38,39],"ms":260,"loop":true,"still":38},"train_ride":{"f":[30],"ms":640,"loop":false,"still":30},"train_wave":{"f":[30,31,30],"ms":400,"loop":false,"still":31},"adoption":{"f":[0],"ms":440,"loop":false,"still":0},"headTilt":{"f":[0,32,0],"ms":380,"loop":false,"still":32}},"pets":{"maltese":{"ink":[[26,24,261,271],[29,24,259,271],[24,24,263,271],[30,25,260,270],[36,24,251,271],[25,23,266,271],[18,90,270,271],[33,24,256,271],[23,95,264,271],[18,102,270,271],[23,104,266,272],[18,71,270,271],[32,24,255,271],[20,105,268,271],[18,117,270,271],[19,62,270,271],[17,66,271,272],[22,65,267,272],[17,100,271,272],[17,50,271,272],[17,64,271,271],[17,53,270,272],[34,24,254,272],[17,82,271,272],[24,51,265,272],[20,59,268,272],[17,60,271,271],[17,71,271,272],[30,23,258,271],[30,35,259,272],[17,64,271,272],[18,56,271,272],[32,24,257,270],[25,24,264,271],[29,24,259,270],[29,24,260,271],[27,24,262,272],[27,24,260,271],[27,25,260,271],[23,24,264,271]],"ref":[18,23,270,272],"water":"bowl","bath":"water"},"greyhound":{"ink":[[39,25,249,271],[41,25,249,271],[34,24,254,271],[34,25,256,270],[41,23,246,271],[38,23,253,271],[17,83,269,271],[44,24,245,271],[18,71,269,271],[24,89,265,271],[17,63,269,272],[24,39,267,271],[43,24,243,270],[18,93,271,270],[17,102,269,271],[19,31,270,270],[23,25,264,271],[28,31,261,270],[18,84,270,271],[44,25,245,271],[21,23,269,270],[18,33,270,270],[31,24,257,270],[18,73,271,270],[35,27,252,270],[36,36,253,271],[30,25,258,270],[18,67,271,270],[41,25,247,271],[30,23,259,271],[30,66,257,270],[18,53,270,271],[54,23,236,271],[48,23,241,271],[43,24,246,271],[39,23,248,271],[45,24,245,270],[34,25,253,271],[47,28,243,271],[41,24,247,271]],"ref":[17,23,269,272],"water":"bowl","bath":"water"},"shihtzu":{"ink":[[17,34,269,271],[26,25,264,271],[17,29,270,270],[20,25,268,270],[30,24,257,270],[25,23,265,270],[18,94,270,271],[18,48,269,271],[26,82,261,272],[18,83,270,272],[17,95,269,272],[20,71,268,271],[25,24,262,271],[18,106,270,271],[19,116,270,270],[18,47,270,271],[19,51,268,271],[18,59,271,271],[17,93,269,271],[19,54,271,272],[18,62,269,271],[19,49,271,270],[20,24,266,270],[18,70,271,271],[22,46,266,271],[23,59,267,272],[17,55,269,271],[18,64,271,272],[36,25,253,270],[26,26,264,271],[26,78,261,271],[18,72,271,271],[32,24,256,271],[26,24,262,270],[18,25,270,270],[34,25,255,270],[34,24,254,270],[32,25,255,271],[30,23,259,271],[25,26,263,270]],"ref":[17,23,270,272],"water":"bowl","bath":"water"},"pom":{"ink":[[17,29,269,271],[19,34,270,272],[18,47,269,272],[18,43,271,271],[19,23,267,271],[21,24,269,271],[19,110,270,270],[28,23,262,271],[22,76,266,271],[19,79,270,271],[22,66,266,272],[19,72,271,272],[21,25,266,270],[21,79,270,270],[18,90,270,270],[18,61,271,270],[18,41,269,272],[22,49,266,272],[18,62,270,271],[18,50,271,271],[18,51,270,271],[20,24,268,270],[40,23,246,271],[19,51,271,271],[20,44,267,272],[26,49,264,272],[17,40,269,271],[18,76,270,272],[43,24,244,271],[45,23,245,270],[20,35,267,270],[19,24,269,270],[28,23,262,270],[28,23,262,271],[18,23,271,271],[44,24,245,271],[32,23,255,270],[28,24,261,272],[25,23,264,272],[22,24,265,271]],"ref":[17,23,271,272],"water":"bowl","bath":"water"},"golden":{"ink":[[22,24,264,271],[32,24,256,271],[17,33,270,271],[26,24,263,271],[36,24,253,270],[26,24,265,271],[17,91,270,270],[30,24,259,270],[18,78,269,272],[19,81,269,271],[21,73,268,271],[19,68,270,271],[27,24,261,270],[20,104,268,271],[18,108,269,271],[18,66,269,271],[18,58,269,271],[25,59,265,272],[18,71,269,271],[19,52,271,272],[18,53,269,270],[18,37,271,270],[22,25,265,270],[18,73,271,271],[20,47,267,271],[18,60,270,272],[17,43,270,272],[19,76,270,271],[39,23,247,271],[34,27,256,271],[35,77,253,271],[18,76,270,271],[22,25,267,271],[29,25,258,271],[22,25,267,270],[35,25,253,271],[48,24,240,271],[23,25,264,272],[18,27,269,271],[29,28,260,272]],"ref":[17,24,270,272],"water":"bowl","bath":"water"},"yorkie":{"ink":[[46,24,242,271],[49,24,242,271],[18,42,270,271],[24,24,265,271],[45,24,244,271],[45,24,246,271],[18,89,269,271],[29,24,261,271],[18,50,269,272],[19,54,268,271],[19,55,269,271],[19,44,270,271],[34,24,254,270],[21,70,269,271],[19,76,269,271],[18,36,269,270],[34,27,252,272],[41,25,250,271],[17,64,269,271],[33,25,258,271],[33,23,254,271],[27,23,262,271],[37,24,250,270],[19,39,271,270],[36,31,252,271],[37,32,253,272],[24,24,263,271],[18,32,270,271],[45,27,243,271],[44,24,246,270],[30,26,257,271],[32,23,257,271],[49,23,238,272],[50,24,238,271],[51,24,238,270],[61,24,228,271],[55,24,232,271],[32,23,257,271],[41,23,249,270],[44,24,245,270]],"ref":[18,24,270,272],"water":"bowl","bath":"water"},"jrt":{"ink":[[45,24,243,271],[48,24,241,270],[18,25,270,271],[21,24,269,272],[51,23,236,271],[48,23,241,271],[17,112,270,270],[41,23,250,271],[18,65,269,271],[20,65,270,271],[19,77,270,272],[34,38,255,272],[54,23,233,271],[18,82,271,271],[17,102,269,271],[19,44,271,270],[26,24,261,272],[25,26,264,272],[18,70,270,270],[32,25,258,271],[26,24,261,271],[24,23,267,270],[55,23,231,270],[19,38,270,271],[40,55,247,272],[41,55,249,272],[18,50,270,271],[19,70,270,271],[48,23,241,271],[40,23,248,271],[42,46,246,270],[18,33,270,271],[48,23,242,270],[49,23,239,272],[49,23,239,270],[49,23,240,270],[57,23,231,272],[53,23,235,272],[38,23,250,272],[41,31,248,272]],"ref":[17,23,270,272],"water":"bowl","bath":"water"},"chihuahua":{"ink":[[46,24,243,271],[48,25,241,270],[17,59,269,271],[38,24,251,271],[39,23,250,271],[42,23,249,271],[17,93,270,271],[37,25,254,271],[23,56,266,271],[18,53,270,271],[23,61,263,271],[25,24,263,271],[46,24,243,271],[21,79,267,271],[18,87,270,270],[22,24,266,271],[27,24,262,270],[29,26,260,270],[18,81,269,271],[32,25,256,271],[18,31,269,270],[32,25,257,270],[58,24,231,271],[18,28,270,270],[42,52,247,271],[43,56,247,271],[18,51,270,271],[19,67,271,271],[50,24,238,270],[41,28,248,271],[33,54,256,271],[18,41,269,271],[53,24,235,272],[54,23,235,272],[51,23,237,272],[45,23,243,271],[56,23,233,272],[48,23,240,272],[44,23,244,272],[47,30,241,272]],"ref":[17,23,270,272],"water":"bowl","bath":"water"},"korshort":{"ink":[[30,24,258,271],[39,25,249,271],[18,32,270,270],[19,41,271,270],[34,23,255,270],[39,23,251,271],[17,88,269,271],[37,24,253,271],[21,74,267,272],[19,78,271,272],[18,79,270,272],[18,60,271,271],[36,23,252,271],[22,83,267,271],[17,93,270,271],[19,47,269,270],[18,35,269,272],[18,38,270,272],[17,82,269,272],[18,27,269,272],[17,38,269,270],[19,50,270,270],[50,23,238,270],[19,43,271,271],[24,32,262,271],[27,35,261,272],[17,33,269,272],[18,47,270,271],[43,33,244,270],[39,24,250,271],[33,42,256,271],[19,26,270,270],[33,24,256,270],[38,24,250,271],[31,25,259,270],[35,24,252,270],[39,24,251,271],[22,24,268,272],[20,28,269,271],[18,33,270,271]],"ref":[17,23,271,272],"water":"bowl","bath":"water"},"british":{"ink":[[30,24,259,271],[40,24,249,271],[17,33,269,272],[39,25,250,271],[39,24,248,271],[30,23,260,270],[17,103,270,270],[28,23,261,271],[20,52,267,271],[19,51,270,271],[19,64,267,272],[18,33,271,272],[31,23,255,271],[19,81,270,271],[19,107,269,271],[18,23,271,270],[17,40,269,271],[21,40,267,271],[19,81,269,272],[19,40,270,272],[18,35,269,270],[18,30,271,271],[23,23,264,270],[19,45,271,271],[24,38,262,272],[25,38,264,272],[18,34,270,272],[18,72,269,272],[47,24,241,271],[33,23,256,270],[45,60,243,271],[18,46,269,270],[35,23,255,272],[36,23,253,272],[31,23,257,271],[35,24,253,272],[39,24,251,271],[20,25,270,270],[20,27,268,270],[18,26,271,270]],"ref":[17,23,270,272],"water":"bowl","bath":"water"},"siamese":{"ink":[[40,24,248,271],[44,24,244,272],[18,33,270,272],[44,24,246,270],[46,23,241,271],[36,23,254,271],[17,107,269,271],[36,23,254,271],[21,65,267,271],[18,74,270,270],[17,83,270,271],[27,51,263,272],[47,23,242,270],[18,90,270,271],[19,114,270,271],[19,44,271,271],[17,26,269,272],[22,33,268,272],[17,73,269,272],[24,25,265,272],[17,28,269,271],[19,26,271,270],[30,23,258,271],[19,65,270,271],[27,31,260,271],[33,30,258,272],[21,25,268,272],[19,70,271,272],[29,25,258,271],[39,23,249,271],[42,53,246,271],[19,47,270,271],[45,24,243,271],[40,24,249,271],[38,24,249,271],[45,24,242,271],[44,24,244,272],[32,23,257,272],[32,24,258,272],[42,27,247,272]],"ref":[17,23,270,272],"water":"bowl","bath":"water"},"ragdoll":{"ink":[[26,25,263,272],[31,24,259,272],[17,43,270,272],[19,32,269,271],[31,23,257,270],[38,24,253,271],[18,117,270,270],[26,23,263,271],[26,83,260,271],[18,86,271,272],[19,65,269,271],[20,55,268,271],[29,23,259,271],[22,91,266,271],[18,106,270,271],[18,33,271,271],[20,73,269,272],[18,70,271,271],[17,63,269,271],[19,59,270,272],[18,51,269,271],[19,41,270,270],[28,23,258,271],[19,92,271,271],[23,53,264,272],[22,59,268,271],[17,56,269,271],[19,74,270,271],[43,31,244,271],[46,25,244,271],[23,38,264,270],[28,24,262,270],[36,23,253,272],[32,24,257,271],[33,23,256,271],[41,23,245,271],[37,24,251,271],[34,24,254,271],[33,27,256,270],[39,24,249,270]],"ref":[17,23,270,272],"water":"bowl","bath":"water"},"minirex":{"ink":[[56,25,233,271],[56,25,234,271],[18,28,269,271],[58,24,231,271],[57,24,231,271],[53,24,237,271],[18,110,270,271],[43,24,245,272],[25,25,263,272],[25,36,263,272],[30,40,258,272],[32,23,256,272],[42,24,246,271],[18,107,270,270],[20,110,267,270],[18,70,270,271],[49,23,241,272],[45,27,243,272],[17,23,271,272],[26,23,261,272],[40,23,249,272],[24,23,264,272],[37,23,251,272],[29,23,259,272],[40,23,248,272],[44,25,244,272],[41,23,247,272],[17,67,271,272],[61,25,228,272],[45,23,244,272],[51,28,237,272],[33,24,255,272],[54,24,235,272],[53,25,235,272],[57,24,230,272],[54,24,234,272],[60,24,228,271],[31,24,258,271],[54,23,236,271],[58,27,230,271]],"ref":[18,24,270,272],"water":"bowl","bath":"water"},"lop":{"ink":[[18,25,270,271],[19,31,271,272],[21,25,267,271],[18,31,270,270],[24,23,264,271],[23,23,267,270],[17,77,270,270],[19,26,270,271],[19,85,269,272],[19,85,270,272],[18,95,270,272],[18,59,269,272],[23,23,264,271],[18,106,270,270],[18,112,269,271],[18,73,269,270],[23,41,265,271],[18,52,270,272],[18,101,270,272],[20,25,269,272],[19,59,269,271],[19,53,270,271],[36,24,252,271],[18,71,270,270],[19,35,269,271],[21,45,268,270],[20,59,267,271],[18,101,270,271],[28,25,258,271],[28,26,261,271],[19,68,268,271],[18,58,270,271],[18,31,271,270],[18,40,271,271],[17,37,270,270],[19,24,271,271],[18,25,270,271],[18,38,271,271],[22,30,266,271],[19,32,270,270]],"ref":[17,23,271,272],"water":"bowl","bath":"water"},"hamster":{"ink":[[35,24,253,271],[39,24,251,272],[29,25,258,271],[29,24,260,271],[31,23,256,270],[27,23,262,271],[19,101,270,271],[25,23,264,270],[24,79,264,271],[19,71,271,272],[29,32,258,271],[33,24,255,272],[38,23,249,271],[21,82,269,271],[17,91,270,271],[18,49,271,271],[18,37,269,272],[23,42,267,272],[17,99,270,272],[19,36,271,272],[17,45,269,270],[19,64,269,270],[32,23,255,271],[19,45,270,270],[25,63,261,271],[18,76,271,272],[22,47,266,272],[18,92,271,271],[22,30,265,271],[37,25,253,271],[41,74,247,270],[18,69,270,270],[40,24,250,272],[44,25,245,272],[40,25,248,271],[38,24,250,272],[37,25,251,272],[18,37,269,272],[28,24,262,272],[30,24,261,271]],"ref":[19,23,270,272],"water":"nozzle","bath":"sand"},"djungarian":{"ink":[[38,24,250,271],[42,25,248,271],[21,24,268,270],[25,25,264,270],[39,24,249,271],[32,23,257,270],[17,107,270,271],[22,23,266,271],[22,112,266,272],[18,109,271,272],[29,29,259,272],[26,25,264,271],[32,24,256,271],[18,106,270,271],[18,110,268,271],[19,59,269,271],[18,59,269,271],[21,58,267,271],[18,96,269,270],[19,32,270,271],[18,53,269,270],[19,63,270,271],[24,24,265,271],[18,45,270,271],[19,68,267,271],[19,89,270,271],[18,56,268,272],[18,98,269,271],[52,27,234,270],[32,24,257,270],[40,71,248,271],[19,63,270,271],[40,24,249,271],[37,24,249,271],[36,24,253,271],[40,24,248,270],[37,24,252,271],[18,40,269,271],[30,23,260,271],[30,23,259,270]],"ref":[17,23,270,272],"water":"nozzle","bath":"sand"},"giraffe":{"ink":[[47,24,241,271],[40,24,249,271],[40,24,248,271],[35,24,253,271],[46,23,243,270],[37,23,251,271],[18,75,269,271],[35,24,253,271],[18,83,269,271],[23,94,264,270],[18,67,270,271],[21,25,267,271],[38,24,249,271],[18,99,270,271],[20,106,268,271],[18,65,270,270],[35,24,254,272],[36,28,251,270],[17,71,270,272],[43,25,246,272],[28,23,259,270],[28,23,261,271],[51,24,237,271],[18,71,270,271],[43,27,244,272],[44,26,246,272],[39,24,249,272],[18,79,270,272],[42,23,246,271],[50,24,240,271],[33,26,254,270],[19,23,269,270],[63,25,226,272],[50,24,238,272],[60,24,230,272],[47,24,242,271],[40,24,248,271],[45,23,243,271],[48,23,242,271],[48,23,240,271]],"ref":[18,23,269,272],"water":"bowl","bath":"water"},"sloth":{"ink":[[44,25,243,271],[40,24,248,271],[37,25,251,271],[45,23,243,271],[39,23,249,271],[40,23,249,271],[18,94,270,271],[23,23,267,271],[19,76,268,271],[18,78,271,271],[18,86,270,271],[27,61,262,271],[28,24,259,271],[21,88,268,271],[18,92,270,271],[19,37,271,271],[20,25,269,271],[24,31,266,272],[18,88,271,272],[27,25,263,272],[17,24,269,270],[18,45,270,271],[32,23,254,270],[18,79,270,271],[32,47,255,271],[38,50,251,272],[18,50,269,272],[19,90,271,272],[47,24,241,270],[36,24,254,271],[39,51,249,271],[19,50,270,271],[55,24,236,271],[50,24,236,272],[50,24,241,271],[44,24,244,271],[25,24,263,271],[26,23,263,271],[36,24,252,270],[36,26,251,270]],"ref":[18,23,270,272],"water":"bowl","bath":"water"}}};
+
+  /* ═════════ 197단계: 유아기 그림 (0~69 XP) ═════════
+     살아 있는 지금 펫이 아기(0~69 XP)면 그 품종의 baby/<품종>.webp(7×6칸, 칸 288, 오른쪽을 봄)를 씀. 70 XP부터 원래(청년기) 그림.
+     · 그림 고르기: Baby.is(품종) — 지금 펫과 같은 품종 · 집에 있음 · 유아기일 때만 (졸업 사진·교실·비행은 따로 청년기 그림)
+     · 입양 미리보기: Baby.svg(품종, 표정) 을 직접
+     · 방: 표정은 E.spr 한 칸, 동작(깜빡·인사·밥·물·잠·목욕·걷기)은 Baby.clip(품종) — 방의 동작 틀(CLIP)과 같은 모양이라 그대로 돎 */
+  const Baby = (() => {
+    const B = BABY_META, C = B.cols, R = B.rows, S = B.cell, W = C * S, H = R * S;
+    const EXPR = { normal: 0, happy: 1, lonely: 2, sad: 3, hungry: 4, thirsty: 5, dirty: 3, tired: 6, love: 7 };
+    const P = (n) => (+n).toFixed(3) + '%';
+    const has = (id) => !!(B.pets[id]);
+    const src = (id) => `baby/${id}.webp`;
+    const frameOf = (e) => (EXPR[e] != null ? EXPR[e] : 0);
+    const pos = (f) => `${P((f % C) / (C - 1) * 100)} ${P(Math.floor(f / C) / (R - 1) * 100)}`;
+    const SIZE = `${C * 100}% ${R * 100}%`;
+    function stage() { try { if (typeof GRAD_ON === 'undefined' || !GRAD_ON || !Pet.ready) return 'adult'; const x = Pet.xp(); return x && x.stage === 'baby' ? 'baby' : 'adult'; } catch (e) { return 'adult'; } }
+    /* 지금 펫이 이 품종의 살아 있는 아기인가 */
+    function is(id0) {
+      try {
+        const D = Pet.S && Pet.S.dog; if (!D) return false;
+        const id = breedOf(id0); if (!has(id) || breedOf(D.breed) !== id) return false;
+        const v = Pet.view(); if (!v || v.status !== 'home') return false;
+        return stage() === 'baby';
+      } catch (e) { return false; }
+    }
+    /* 그림 한 장 (SVG): 틀 = 표정 8칸이 다 들어가는 범위, 발은 바닥선 */
+    function svg(id, e = 'normal', cls = '', style = '') {
+      const r = B.pets[id].ref, f = frameOf(e);
+      return `<svg class="dog pet-fig baby ${cls}" data-breed="${id}" data-expr="${e}" data-baby="1" viewBox="${r[0]} ${r[1]} ${r[2] - r[0]} ${r[3] - r[1]}" preserveAspectRatio="xMidYMax meet"${style ? ` style="${style}"` : ''} aria-hidden="true"><svg class="pet-cell" x="0" y="0" width="${S}" height="${S}" viewBox="${(f % C) * S} ${Math.floor(f / C) * S} ${S} ${S}"><image href="${src(id)}" width="${W}" height="${H}"/></svg></svg>`;
+    }
+    function svgExpr(el, e) { const f = frameOf(e), c = el.querySelector('.pet-cell'); if (c) c.setAttribute('viewBox', `${(f % C) * S} ${Math.floor(f / C) * S} ${S} ${S}`); el.dataset.expr = e; }
+    /* 작은 전신 (CSS) */
+    function mini(id, e = 'normal') {
+      const r = B.pets[id].ref, w = r[2] - r[0], hh = r[3] - r[1];
+      return `<span class="pet-mini baby" style="aspect-ratio:${w}/${hh}" aria-hidden="true"><span class="pet-spr baby" style="left:${P(-r[0] / w * 100)};top:${P(-r[1] / hh * 100)};width:${P(S / w * 100)};height:${P(S / hh * 100)};background-image:url(${src(id)});background-size:${SIZE};background-position:${pos(frameOf(e))}"></span></span>`;
+    }
+    /* 동그란 얼굴: 평소 칸의 머리 둘레 (머리는 그림 위쪽 약 45%) */
+    function head(id, cls = '', e = 'normal') {
+      const ink = B.pets[id].ink[0], ih = B.floor - ink[1], cx = (ink[0] + ink[2]) / 2 - (ink[2] - ink[0]) * 0.04, cy = ink[1] + ih * 0.34, hr = Math.min(ih * 0.36, 120), f = frameOf(e);
+      const gx = (f % C) * S + cx - hr, gy = Math.floor(f / C) * S + cy - hr;
+      return `<span class="pet-head baby ${cls}" data-expr="${e}" style="background-image:url(${src(id)});background-size:${P(W / (2 * hr) * 100)} ${P(H / (2 * hr) * 100)};background-position:${P(gx / (W - 2 * hr) * 100)} ${P(gy / (H - 2 * hr) * 100)}" aria-hidden="true"></span>`;
+    }
+    /* 방: 청년기 틀(FR, 512 기준) 안에 아기 한 칸을 놓는 자리 — 키는 청년기의 k배, 발은 바닥선, 가운데 맞춤 */
+    const K = 0.7;
+    function place(id, FR) {
+      const ink = B.pets[id].ink[0], ih = B.floor - ink[1], cx = (ink[0] + ink[2]) / 2;
+      const s = K * FR[3] * S / ih, left = FR[0] + FR[2] / 2 - cx / S * s, top = FR[1] + FR[3] - B.floor / S * s;
+      return { s, left, top };
+    }
+    function roomStyle(id, FR, f = 0) {
+      const p = place(id, FR);
+      return `left:${P((p.left - FR[0]) / FR[2] * 100)};top:${P((p.top - FR[1]) / FR[3] * 100)};width:${P(p.s / FR[2] * 100)};height:${P(p.s / FR[3] * 100)};background-image:url(${src(id)});background-size:${SIZE};background-position:${pos(f)};transform:none`;
+    }
+    /* 장식(모자·목걸이)을 아기 머리·목으로: 청년기 머리 점 → 아기 머리 점, 머리 크기 비율로 */
+    function accStyle(id, FR) {
+      const m = PET_MANIFEST.pets[id]; if (!m) return '';
+      const p = place(id, FR), ink = B.pets[id].ink[0], ih = B.floor - ink[1];
+      const bx = p.left + ((ink[0] + ink[2]) / 2 - (ink[2] - ink[0]) * 0.04) / S * p.s, by = p.top + (ink[1] + ih * 0.34) / S * p.s, br = ih * 0.33 / S * p.s;
+      const k = br / Math.max(40, m.head[2] * 0.8), ax = m.head[0], ay = m.head[1];
+      const tx = bx - ax * k, ty = by - ay * k;      // 512 좌표에서: x' = k·x + tx
+      // 장식 층은 틀(FR) 기준 % 위치 → 틀 좌표로 바꿔 transform
+      const ox = (FR[0] * k + tx - FR[0]) / FR[2] * 100, oy = (FR[1] * k + ty - FR[1]) / FR[3] * 100;
+      return `transform-origin:0 0;transform:translate(${P(ox)},${P(oy)}) scale(${k.toFixed(4)})`;
+    }
+    /* 방의 동작 틀 (PET_CLIPS와 같은 모양) */
+    function clip(id) {
+      const pk = B.pets[id], e8 = pk.ink[8], d10 = pk.ink[10];
+      const bowl = (ink) => [Math.min(S - 8, ink[2] + 6) / S * 512, B.floor / S * 512];
+      return {
+        baby: true, img: src(id), cols: C, rows: R, noZ: true,
+        seq: { blink: [0, 33, 0], smile: [1, 1, 1], wave: [1, 7, 1, 7, 1], tilt: [0, 32, 32, 32, 0], sleep: [13, 14], lie: [13], wake: [15, 0], walk: [16, 17],
+               eat: [0, 8, 9, 8, 9, 1], drink: [0, 10, 11, 10, 11, 1], wet: [25], foam: [24], scrub: [24], rinse: [25], dry: [26], towel: [26] },
+        ms: { blink: 150, smile: 300, wave: 300, tilt: 300, sleep: 810, walk: 220, walkL: 220, wake: 450 },
+        bowlIn: { eat: false, drink: false }, bowlAt: { eat: bowl(e8), drink: bowl(d10) },
+      };
+    }
+    /* 방 그릇 앞에 설 때 입 위치 (틀 너비 대비) */
+    function mouthX(id, FR, food) {
+      const p = place(id, FR), ink = B.pets[id].ink[food ? 8 : 10];
+      return ((p.left + ink[2] / S * p.s) - FR[0]) / FR[2] - 0.02;
+    }
+    return { is, has, svg, svgExpr, mini, head, roomStyle, accStyle, clip, mouthX, pos, frameOf, src, stage };
+  })();
+  window.__baby = Baby;
   /* ───────── 효과음 파일 (실제 녹음, CC0 1.0 — 출처는 SOUND_CREDITS) ─────────
      값이 null인 칸은 녹음이 없어 소리를 내지 않습니다. 녹음 파일(data URI)을 넣으면 바로 재생됩니다. */
   const SOUND_FILES = {
@@ -7673,6 +7768,8 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     if (tag === 'g') return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     return new TextDecoder().decode(u);
   }
+  /* 197단계: 입양 미리보기 = 그 품종의 아기 (stage baby · status adoptionPreview) */
+  const babyPreview = (id, cls) => (typeof GRAD_ON !== 'undefined' && GRAD_ON && typeof Baby !== 'undefined' && Baby.has(breedOf(id)) ? Baby.svg(breedOf(id), cls.includes('happy') ? 'happy' : 'normal', cls) : '');
   /* ───────── 세션: 화면과 게임이 쓰는 창구 ───────── */
   const Pet = (() => {
     let S = PetCore.blank('guest', Date.now()), st = null, mode = 'connecting', notice = '', owner = false, offset = 0, skew = 0;
@@ -8251,7 +8348,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
               grid.replaceChildren(); grid.classList.toggle('one', ids.length === 1);
               ids.forEach((id, i) => {
                 const B = BREEDS[id];
-                const c = h('button', 'tile-card j-breed' + (st.breed === id ? ' on' : ''), `<span class="j-art" style="--tint:${B.tint}">${dogSVG(id)}</span><span class="j-cap"><b>${B.name}</b></span><span class="j-check">${ICON.check}</span>`);
+                const c = h('button', 'tile-card j-breed' + (st.breed === id ? ' on' : ''), `<span class="j-art" style="--tint:${B.tint}">${babyPreview(id, '') || dogSVG(id)}</span><span class="j-cap"><b>${B.name}</b></span><span class="j-check">${ICON.check}</span>`);
                 c.type = 'button'; c.style.setProperty('--i', i); c.setAttribute('aria-pressed', String(st.breed === id));
                 c.addEventListener('click', () => {
                   st.breed = id; sync();
@@ -8281,7 +8378,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
             });
           } else if (st.step === 3) {
             const B = BREEDS[st.breed], SP = spOf(st.breed);
-            wrap.innerHTML = `${dots()}<div class="j-hero big" style="--tint:${B.tint}">${dogSVG(st.breed, 'happy wag')}</div><h2 class="h-title">Name your ${SP.pet}</h2><p class="j-p">Korean or English names are both OK.</p>
+            wrap.innerHTML = `${dots()}<div class="j-hero big" style="--tint:${B.tint}">${babyPreview(st.breed, 'happy wag') || dogSVG(st.breed, 'happy wag')}</div><h2 class="h-title">Name your ${SP.pet}</h2><p class="j-p">Korean or English names are both OK.</p>
               ${field(`${SP.Pet} name`, '', st.name, 12)}<div class="j-ideas">${PET_IDEAS.map((n) => `<button type="button" class="j-idea">${n}</button>`).join('')}</div><button class="cta j-next" type="button">Adopt</button>`;
             wrap.querySelectorAll('.j-idea').forEach((b) => b.addEventListener('click', () => { const inp = wrap.querySelector('input'); inp.value = b.textContent; inp.dispatchEvent(new Event('input')); Sound.pop(); }));
             wrap.querySelector('.j-hero').addEventListener('click', () => Voice.bark(st.breed));
@@ -8356,7 +8453,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     let HY = HYGIENE.dog, homeKey = '';
     const PET_K = 0.8;      // 160단계: 방 안의 펫 크기 (가구와 어울리게 0.8배)
     let PID = 'maltese', PM = null, FR = [0, 0, 1, 1], expr = '', happyUntil = 0, happyT = 0, endedOn = false;
-    let CLIP = null, clipOn = '', clipT = 0, clipReady = false;      // 20단계: 동작 프레임이 있는 펫(정글리안)
+    let CLIP = null, clipOn = '', clipT = 0, clipReady = false, BB = false;      // BB = 197단계: 지금 아기(유아기) 그림      // 20단계: 동작 프레임이 있는 펫(정글리안)
     let L, v, E, B, RM, SP = SPECIES.dog, busy = false, mode = null, foam = 0, pd = null, capSaid = false, lastWhine = 0, x = 0, face = 1, playExpr = '';
     let vac = null, vacSound = null;
     const R = PET_CONFIG;
@@ -8381,7 +8478,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       if (!e) { if (!endedOn) { Pet.settleIfEnded(); ended(); } return; }   // 사망·가출이 먼저
       if (e === expr) return;
       const was = expr; expr = e; E.dog.dataset.expr = e; if (e !== 'normal' && e !== 'happy') stopClip();
-      PetSheet.apply(E.spr, PID, e, FR);
+      if (BB) { E.spr.style.backgroundPosition = Baby.pos(Baby.frameOf(e)); E.spr.dataset.expr = e; } else PetSheet.apply(E.spr, PID, e, FR);
       if (e !== 'happy' && was !== '' ) renderChip();
     }
     /* 쓰다듬기·놀이를 실제로 마쳤을 때만: 약 2초 happy → 다시 능력치로 */
@@ -8440,6 +8537,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     }
     function gauge(el, val) { const n = Math.round(val); el.querySelector('i').style.width = n + '%'; el.querySelector('em').textContent = n + '%'; el.setAttribute('aria-label', el.dataset.l + ' ' + n + '%'); el.title = el.dataset.l + ' ' + n + '%'; el.classList.toggle('low', n < 25); el.classList.toggle('mid', n >= 25 && n < 50); }
     function hud() {
+      if (E && D() && D().status === 'home' && typeof Baby !== 'undefined' && BB !== Baby.is(PID) && !busy && !mode) { setTimeout(() => { if (L && L.alive) Shell.go(Room, {}); }, 0); return; }      // 197단계: 아기 ↔ 청년기가 바뀌면 방을 새로
       const vw = Pet.view(); if (!vw) return;
       gauge(E.g.food, vw.food); gauge(E.g.water, vw.water); gauge(E.g.clean, vw.cleanPct); gauge(E.g.aff, vw.aff);      // 청결도 = (방 + 펫) ÷ 2, 둘 다 100일 때만 100
       { const m = vw.label === 'Good' ? 'good' : vw.label === 'Critical' ? 'crit' : 'care'; if (E.state.dataset.m !== m) { E.state.dataset.m = m; E.state.innerHTML = MOOD_IC[m]; } E.state.className = 'pr-state ' + m; E.state.setAttribute('aria-label', vw.label); E.state.title = vw.label; }
@@ -8972,12 +9070,12 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
       };
       /* 47단계: 자기 먹기·마시기 그림이 있는 펫(요키·잭 러셀): 시트의 그림만으로 — 그릇이 그려진 그림이라 앱 그릇은 띄우지 않음(두 개로 보이지 않음)
          준비(그릇 앞) → 고개 숙이기 → 먹기·마시기 3번 반복 → 만족 → 원래 그림. 모두 같은 배율·같은 바닥선, 한 장 안의 칸만 바꿈 */
-      if (!C2 && !own && CLIP && CLIP.seq[food ? 'eat' : 'drink'] && clipReady && E.clip) {
+      if (!C2 && (!own || BB) && CLIP && CLIP.seq[food ? 'eat' : 'drink'] && clipReady && E.clip) {      // 197단계: 아기는 늘 아기 먹기 칸으로
         const q = CLIP.seq[food ? 'eat' : 'drink'], show = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; window.__feed.frames = (window.__feed.frames || '') + q.indexOf(f); };
         stopWalk(); sleepFrame(false); step('frames'); turn(1);
         const spot0 = dishSpot(food), bk0 = food ? 'eat' : 'drink', drawn = !(CLIP.bowlIn && CLIP.bowlIn[bk0] === false);
         if (spot0) {                                                  // 155단계: 그릇 왼쪽에 서서 (오른쪽을 보고) 먹음
-          const d0 = E.dog.getBoundingClientRect(), sb0 = stageBox(), mouth = d0.left - sb0.left + d0.width * 0.74, want = x + (spot0.x - mouth);
+          const d0 = E.dog.getBoundingClientRect(), sb0 = stageBox(), mouth = d0.left - sb0.left + d0.width * (BB ? Baby.mouthX(PID, FR, food) : 0.74), want = x + (spot0.x - mouth);
           if (Math.abs(clampX(want) - want) < 8) { await moveTo(want, false); turn(1); await life.wait(60); if (!life.alive) return; E.dishUse = spot0; if (drawn) spot0.el.style.visibility = 'hidden'; window.__feed.dish = 1; }
         }
         const near = E.dog.getBoundingClientRect(), sb = stageBox();
@@ -9754,7 +9852,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
     function stroke(e) { window.__strokes = (window.__strokes || 0) + 1; rubAdd(RUB.touch, e); }
     let rubPend = 0, rubT = 0, mask = null, rubCapSaid = false;
     function maskLoad() {                                            // 지금 그림의 불투명한 부분 = 몸 (투명한 배경은 쓰다듬기로 치지 않음)
-      mask = null;
+      mask = null; if (BB) return;      // 아기 그림은 상자로 판정
       try {
         const m = /url\(["']?(.+?)["']?\)/.exec(getComputedStyle(E.spr).backgroundImage); if (!m) return;
         const img = new Image(), pid = PID;
@@ -9957,6 +10055,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
         const d = D(); d.breed = breedOf(d.breed); B = BREEDS[d.breed]; SP = spOf(d.breed); RM = roomOf(d.breed);
         PID = petId(d.breed); PM = PET_MANIFEST.pets[PID]; FR = frameOf(PID, true); expr = ''; happyUntil = 0; endedOn = false; PetSheet.ensureCSS();
         CLIP = (typeof PET_CLIPS !== 'undefined' && PET_CLIPS[PID]) || null; clipOn = ''; clearTimeout(clipT); clipReady = false;
+        BB = typeof Baby !== 'undefined' && Baby.is(PID); if (BB) CLIP = Baby.clip(PID);      // 197단계: 0~69 XP는 아기 그림 · 동작도 아기 칸으로
         HY = HYGIENE[SP.id] || HYGIENE.dog; homeKey = ''; Pet.home(SP.id);
         { const z = RM.zones[0]; Pet.relocateDust((x, y) => y < z[1] * 100 - 0.5 || y > z[3] * 100 + 0.5 || x < z[0] * 100 - 0.5 || x > z[2] * 100 + 0.5, (seq) => dustPlace(D(), seq)); }
         const sec = h('section', 'room pr');
@@ -9968,7 +10067,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           <div class="rm-stage pr-stage" data-room="${SP.id}">
             ${SP.id === 'cat' ? `<div class="pr-win">${WIN_SVG}</div>` : ''}
             ${Grad.wallHTML()}<div class="pr-rug"></div><div class="pr-dustl"></div><div class="pr-glowl" aria-hidden="true"></div><div class="pr-messl"></div><div class="pr-furn"></div><div class="pr-items"></div><div class="pr-toyb"></div>
-            <div class="rm-dog" data-expr="normal" style="bottom:${((1 - RM.feet) * 100).toFixed(2)}%;aspect-ratio:${FR[2]}/${FR[3]}"><div class="rm-flip"><div class="rm-hop"><div class="pet-body"><span class="pet-spr big" data-sheet="${PID}" style="${sprStyle(PID, 'normal', FR)}"></span>${CLIP ? `<span class="pet-clip" style="${sprStyle(PID, 'normal', FR)};background-image:url(${CLIP.img});background-size:${CLIP.cols * 100}% ${CLIP.rows * 100}%" hidden></span>` : ''}${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}</div><div class="rm-foam"></div><i class="pt-mouth" style="left:${((PM.head[0] + PM.head[2] * 0.45 - FR[0]) / FR[2] * 100).toFixed(2)}%;top:${((PM.head[1] + PM.head[2] * 0.2 - FR[1]) / FR[3] * 100).toFixed(2)}%"></i></div></div><div class="bubble" lang="ko"></div></div>
+            <div class="rm-dog${BB ? ' baby' : ''}" data-expr="normal" style="bottom:${((1 - RM.feet) * 100).toFixed(2)}%;aspect-ratio:${FR[2]}/${FR[3]}"><div class="rm-flip"><div class="rm-hop"><div class="pet-body">${BB ? `<span class="pet-spr big baby" style="${Baby.roomStyle(PID, FR, 0)}"></span><span class="pet-clip baby" style="${Baby.roomStyle(PID, FR, 0)}" hidden></span><span class="bb-acc" style="${Baby.accStyle(PID, FR)}">${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}</span>` : `<span class="pet-spr big" data-sheet="${PID}" style="${sprStyle(PID, 'normal', FR)}"></span>${CLIP ? `<span class="pet-clip" style="${sprStyle(PID, 'normal', FR)};background-image:url(${CLIP.img});background-size:${CLIP.cols * 100}% ${CLIP.rows * 100}%" hidden></span>` : ''}${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}`}</div><div class="rm-foam"></div><i class="pt-mouth" style="left:${((PM.head[0] + PM.head[2] * 0.45 - FR[0]) / FR[2] * 100).toFixed(2)}%;top:${((PM.head[1] + PM.head[2] * 0.2 - FR[1]) / FR[3] * 100).toFixed(2)}%"></i></div></div><div class="bubble" lang="ko"></div></div>
             <div class="pr-furn pr-furnf"></div><div class="rm-shower"></div><div class="rm-fx"></div><span class="pr-palm" aria-hidden="true">${IC.pet}<i class="ph">${IC.love}</i></span>
             <button class="sponge" type="button" aria-label="Drag over your pet" hidden>${HY.tool === 'sponge' ? IC.sponge : TOOL_IC[HY.tool]}</button>
             <div class="pr-vac" hidden>${actPic(actId(PID), 1, 2, true)}</div>
@@ -10002,7 +10101,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
           grip.addEventListener('pointerdown', (e) => { gy = e.clientY; }); grip.addEventListener('pointermove', (e) => { if (gy !== null && e.clientY - gy > 24) { gy = null; invClose(); } }); grip.addEventListener('pointerup', () => { gy = null; }); }
         maskLoad(); E.spr.addEventListener('load', maskLoad); actLoad(actId(PID));
         E.g.clean.addEventListener('click', () => { if (D().status !== 'home') return; Sound.tap(); E.pop.hidden = !E.pop.hidden; if (!E.pop.hidden) popPaint(); });
-        wirePointer(); wireFurn(); wireSponge(); wireClean(); wireBath3(); PetSheet.loadFull(PID, E.spr);
+        wirePointer(); wireFurn(); wireSponge(); wireClean(); wireBath3(); if (!BB) PetSheet.loadFull(PID, E.spr);
         E.clip = sec.querySelector('.pet-clip');
         if (E.accOff) E.accOff(); E.accOff = PetAcc.watch(E, PID, () => Pet.accOf());      // 156단계: 액세서리가 펫 그림을 따라감
         window.__clip = (n) => playClip(n); window.__clipState = () => ({ on: clipOn, ready: clipReady, has: !!CLIP });
@@ -14347,7 +14446,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.5.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.6.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
