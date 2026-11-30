@@ -93,7 +93,7 @@
   /* 160단계: 새 버전 바로 반영 — 홈 화면 앱은 켜 둔 채로 두면 예전 버전이 계속 돌아감.
      5분 넘게 다른 앱에 가 있다 돌아오면 서버의 version.txt를 보고, 새 버전이면 새로 고침 (기록은 기기에 저장돼 있어 그대로).
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
-  var APPV = '11.99.2', hidAt = 0;
+  var APPV = '11.99.3', hidAt = 0;
   function newVer(go) {
     if (!/^https:/.test(location.href)) return;
     fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -13293,7 +13293,7 @@ const REC_VOICE = {"가": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAA
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '11.99.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '11.99.3';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;

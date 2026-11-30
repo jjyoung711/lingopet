@@ -1,5 +1,5 @@
 /* 89단계: 웹사이트판 오프라인·빠른 열기. 앱 본문(index.html)은 인터넷 먼저(새 버전 바로), 그림·소리는 한 번 받으면 저장본 */
-const V = 'kt-11.99.2-202611301128';
+const V = 'kt-11.99.3-202611301134';
 const CORE = ['./', './index.html', './manifest.webmanifest', './acc/fit-v3/data.js', './acc/fit-v3/render.js', './icons/icon-192.png', './icons/icon-512.png',
   './pinyin/course.js', './pinyin/style.css', './pinyin/recordings.json',
   './wordart/b01.webp', './wordart/b03.webp', './wordart/b04.webp', './wordart/b06.webp', './wordart/b07.webp', './wordart/b09.webp', './wordart/b10.webp', './wordart/b12.webp'];
