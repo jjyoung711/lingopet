@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.15.2', pend = false, busy = false;
+  var APPV = '12.15.3', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -6092,9 +6092,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
        · 장난감: 놀이 한 번을 끝까지 마치면 가격대(등급)에 따라 +10 / +25 / +50. 기다림·횟수 한도 없음 */
     affection: { rubMs: 10000,   /* 87단계: 문지르기 1번 = 1000(1초) → 10번(10초) 문지르면 +1 (펫 화면이 횟수로 넘김) */ rubGain: 1, rubMaxStep: 60000, rubDayMax: 10 /* 98단계: 쓰다듬기로는 하루에 최대 +10 */ },
     toyTiers: [                     // 판매 가격으로 등급을 정함 (가격을 바꾸면 등급도 따라 바뀜)
-      { id: 'basic', label: 'Basic', under: 30, gain: 10 },
-      { id: 'mid', label: 'Mid', under: 60, gain: 25 },
-      { id: 'premium', label: 'Premium', under: Infinity, gain: 50 },
+      { id: 'basic', label: 'Basic', under: 30, bonus: 0 },              // 212단계: 애정도 = 가격 × (1 + 보너스) — 비쌀수록 더 이득
+      { id: 'mid', label: 'Mid', under: 60, bonus: 0.1 },                 // 30~59코인: +10% (50코인 → +55)
+      { id: 'premium', label: 'Premium', under: Infinity, bonus: 0.2 },   // 60코인 이상: +20% (80코인 → +96)
     ],
     room: { perDust: 5, capPer6h: 1000 },                        // 먼지 1개 = 방 청결도 5. 한 사이클을 끝내면 청결도 100
     status: { good: 50, care: 25 },                              // 가장 낮은 게이지 50~100 Good · 25~49 Needs care · 0~24 Critical
@@ -6400,7 +6400,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       if (keys.length < 1500) return;
       for (const k of keys) if (now - S.seen[k] > 3 * DAY) delete S.seen[k];
     }
-    const tierOf = (it) => { const t = C.toyTiers.find((x) => it.price < x.under) || C.toyTiers[C.toyTiers.length - 1]; return Object.assign({}, t, { gain: it.price }); };     // 가격대 → 등급 이름 · 58단계: 애정도는 가격과 같게 (24코인 공 → +24, 80코인 → +80)
+    const tierOf = (it) => { const t = C.toyTiers.find((x) => it.price < x.under) || C.toyTiers[C.toyTiers.length - 1]; const b = t.bonus || 0; return Object.assign({}, t, { gain: Math.round(it.price * (1 + b)), tag: t.label + (b ? ' +' + Math.round(b * 100) + '%' : '') }); };     // 가격대 → 등급 이름 · 58단계: 애정도는 가격과 같게 (24코인 공 → +24, 80코인 → +80)
     const once = (S, op, now) => { if (!op) return true; if (S.seen[op]) return false; S.seen[op] = now; pruneSeen(S, now); return true; };
 
     return {
@@ -9944,7 +9944,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       list.innerHTML = mine.map((it) => { const ok = usable(it), t = toyTier(it.id), who = ok ? '' : (SPECIES[it.sp] || {}).label || '';
         const n = cnt(it), use = ok && n > 0;
         return `<button type="button" class="iv-it${ok ? '' : ' off'}${ok && !n ? ' zero' : ''}" data-id="${it.id}" data-n="${n}" ${use ? '' : 'aria-disabled="true"'} aria-label="${itemName(it)}, ${n} left, ${t.label}, Affection +${t.gain}${use ? '. Drag into the room to play' : ok ? '. None left: buy more in the Pet Shop' : `. For a ${who.toLowerCase()} only`}">
-          <span class="art">${itemIc(it.id)}</span><i class="iv-n">×${n}</i><b>${itemName(it)}</b><small class="tier ${t.id}">${t.label}</small><span class="tag">${ok ? `${IC.love}+${t.gain}` : `${who} only`}</span></button>`; }).join('');
+          <span class="art">${itemIc(it.id)}</span><i class="iv-n">×${n}</i><b>${itemName(it)}</b><small class="tier ${t.id}">${t.tag}</small><span class="tag">${ok ? `${IC.love}+${t.gain}` : `${who} only`}</span></button>`; }).join('');
       list.querySelectorAll('.iv-it').forEach((b) => {
         if (b.classList.contains('off')) { b.addEventListener('click', () => { tip.textContent = b.querySelector('.tag').textContent + '.'; }); return; }
         if (b.classList.contains('zero')) { b.addEventListener('click', () => { Sound.tap(); invClose(); Shell.go(Shop, { tab: 'toys' }); }); return; }      // 0개: 쓸 수 없음 → 상점에서 다시 구매
@@ -10543,7 +10543,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         /* 공·씹는 장난감(놀이용, 영구) · 목걸이/리본(착용) — 예전 상품 그대로 */
         function toyCard(it, i) {
           const toy = it.kind === 'toy', n = toy ? S.inv[it.id] || 0 : 0, own = !toy && !!S.owned[it.id], c = h('div', 'tile-card sh-item' + (own ? ' owned' : '')); c.style.setProperty('--i', i);      // 장난감은 소모품: 1개 = 놀이 1번
-          c.innerHTML = `<span class="sh-ic${it.premium ? ' big' : ''}">${itemIc(it.id)}</span><b>${itemName(it)}</b>${it.kind === 'toy' ? `<small class="tier ${PetCore.tierOf(it).id}">${PetCore.tierOf(it).label}</small><span class="sh-aff" aria-label="Affection +${PetCore.toyGain(it.id)} each play">${IC.love}+${PetCore.toyGain(it.id)}</span>${n ? `<span class="sh-n" aria-label="You have ${n}">×${n}</span>` : ''}` : ''}${own ? priceTag(it.price) : ''}
+          c.innerHTML = `<span class="sh-ic${it.premium ? ' big' : ''}">${itemIc(it.id)}</span><b>${itemName(it)}</b>${it.kind === 'toy' ? `<small class="tier ${PetCore.tierOf(it).id}">${PetCore.tierOf(it).tag}</small><span class="sh-aff" aria-label="Affection +${PetCore.toyGain(it.id)} each play">${IC.love}+${PetCore.toyGain(it.id)}</span>${n ? `<span class="sh-n" aria-label="You have ${n}">×${n}</span>` : ''}` : ''}${own ? priceTag(it.price) : ''}
             ${own ? (it.id === 'collar' ? `<span class="st placed">${S.wear.collar ? 'Wearing' : 'Owned'}</span><button class="ghost wear" type="button">${S.wear.collar ? 'Take off' : 'Put on'}</button>` : '<span class="st owned">Owned</span>')
               : `<button class="buy${S.coins.balance < it.price ? ' short' : ''}" type="button" aria-label="Buy ${itemName(it)} for ${it.price} coins">${coinIc()}<span>${it.price}</span></button>`}`;
           const buy = c.querySelector('.buy');
@@ -15105,7 +15105,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.15.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.15.3';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
