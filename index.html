@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.17.6', pend = false, busy = false;
+  var APPV = '12.17.7', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3822,6 +3822,31 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .sk-days .sk-card{display:grid;place-items:center;width:100%;height:100%}
 .sk-days .sk-card svg{width:72%;height:72%;display:block}
 .sk-days li.last:not(.done) .sk-card svg{filter:saturate(.55);opacity:.85}
+/* 225단계: 앨범 — 화면에 꽉 차게, 한 쪽씩 책장 넘기기 */
+.al-view{overflow:hidden}
+.al{max-width:none;width:calc(100% + 16px);margin:0 -8px;height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;padding:2px 8px 10px}
+.al-head{flex:none;margin:2px 4px 8px}
+.al-book{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;perspective:1800px}
+.al-binder{padding:12px 10px 12px 30px;border-radius:20px;display:flex}
+.al-rings{left:7px}
+.al-stack{position:relative;flex:1;min-width:0;min-height:0;transform-style:preserve-3d}
+.al-stack .al-page{position:absolute;inset:0;display:none;grid-template-columns:repeat(3,var(--cw,90px));grid-auto-rows:calc(var(--cw,90px) * 1.4);justify-content:space-evenly;align-content:space-evenly;gap:10px;padding:10px;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.al-stack .al-page.cur{display:grid;z-index:2}
+.al-stack .al-page.under{z-index:1}
+.al-stack .al-page.turn-out{z-index:3;animation:alTurnOut .7s cubic-bezier(.45,.05,.3,1) forwards}
+.al-stack .al-page.turn-in{z-index:3;animation:alTurnIn .7s cubic-bezier(.45,.05,.3,1) forwards}
+@keyframes alTurnOut{0%{transform:rotateY(0);filter:brightness(1);box-shadow:0 0 0 rgba(0,0,0,0)}45%{filter:brightness(.92);box-shadow:-18px 0 30px rgba(0,0,0,.25)}100%{transform:rotateY(-108deg);filter:brightness(.7);box-shadow:-30px 0 40px rgba(0,0,0,0)}}
+@keyframes alTurnIn{0%{transform:rotateY(-108deg);filter:brightness(.7)}55%{filter:brightness(.92);box-shadow:-18px 0 30px rgba(0,0,0,.25)}100%{transform:rotateY(0);filter:brightness(1);box-shadow:0 0 0 rgba(0,0,0,0)}}
+.al-slot.empty{cursor:pointer}
+.al-slot.bop{animation:alBop .32s ease-out}
+@keyframes alBop{40%{transform:scale(.93) rotate(-1.5deg)}100%{transform:none}}
+.al-nav{flex:none;display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.al-nav .al-dots{margin:0}
+.al-arr{width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#3C4A8C;font:900 30px/1 var(--font-ui);box-shadow:0 2px 0 #D5D9E3,0 6px 14px -8px rgba(30,40,80,.5);display:grid;place-items:center;padding:0 0 4px;cursor:pointer}
+.al-arr:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){.al-stack .al-page.turn-out,.al-stack .al-page.turn-in{animation-duration:.01s}}
+.al-slot.blank{cursor:default;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.04)}
+.al-stack .al-slot{aspect-ratio:auto;width:100%;height:100%}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -4521,6 +4546,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       kibble() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.01; for (let i = 0; i < 16; i++) { const tt = t + i * 0.045 + Math.random() * 0.03; noise(tt, 0.16 + Math.random() * 0.1, 0.022, 'bandpass', 2600 + Math.random() * 2200, 3, sfx); } },
       /* 160단계: 램프 스위치 딸깍 · 집에서 얼굴 뿅 · 가구 들기 */
       click(on = true) { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; noise(t, 0.2, 0.012, 'highpass', 2600, 0.8, sfx); tone('square', on ? 2300 : 1900, on ? 1700 : 1400, t, 0.001, 0.05, 0.02, sfx, 0.01); noise(t + 0.06, 0.14, 0.01, 'highpass', 3200, 0.8, sfx); tone('square', on ? 1500 : 1200, 1050, t + 0.06, 0.001, 0.04, 0.018, sfx, 0.01); },
+      pageFlip() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; noise(t, 0.14, 0.2, 'bandpass', 1700, 0.9, sfx); noise(t + 0.06, 0.09, 0.16, 'highpass', 4200, 0.7, sfx); noise(t + 0.2, 0.05, 0.1, 'bandpass', 900, 1.2, sfx); tone('sine', 150, 90, t + 0.24, 0.004, 0.05, 0.08, sfx, 0.02); },      // 225단계: 앨범 책장 넘기는 소리
       ratchet() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.003; noise(t, 0.1, 0.008, 'highpass', 3200, 0.8, sfx); tone('square', 2000, 1500, t, 0.001, 0.028, 0.014, sfx, 0.006); },      // 215단계: 병음 눈금자 '따르륵' (한 칸에 한 번)
       pop() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; tone('sine', 380, 980, t, 0.004, 0.22, 0.09, sfx, 0.04); tone('sine', 760, 1500, t + 0.02, 0.003, 0.08, 0.06, sfx, 0.03); },
       lift() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; tone('sine', 300, 540, t, 0.01, 0.12, 0.12, sfx, 0.05); noise(t, 0.04, 0.05, 'bandpass', 1400, 1.2, sfx); },
@@ -11448,30 +11474,72 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const n = data().cards.length, bd = b.querySelector('.al-badge'); b.hidden = false;
       bd.hidden = !n; bd.textContent = String(n); b.setAttribute('aria-label', `Photocard album: ${n} card${n === 1 ? '' : 's'}`);
     }
-    /* 앨범 화면: 바인더 한 쪽에 9칸(3×3), 쪽은 옆으로 넘김 */
+    /* 앨범 화면: 바인더 한 쪽에 9칸(3×3)
+       225단계: 화면에 꽉 차게 · 한 쪽씩 책장 넘기듯 (밀거나 ‹ › 누르기, 종이 넘기는 소리) · 카드를 누르면 내 펫 목소리 */
+    let alOff = null;
     const Screen = {
       id: 'album',
       mount(v) {
         Shell.title('Photocard Album'); Shell.back(() => Shell.go(Room, {})); Sound.song('calm');
-        v.classList.add('scroll');
-        const A = data(), cards = A.cards, have = Math.min(SET, cards.length), shinyN = Math.max(0, cards.length - SET), st = Pet.streak ? Pet.streak() : { done: 0 };
+        v.classList.remove('scroll'); v.classList.add('al-view');
+        const A = data(), cards = A.cards, have = Math.min(SET, cards.length), shinyN = Math.max(0, cards.length - SET);
         const slots = []; for (let i = 0; i < SET; i++) slots.push(cards[i] || null);
         const shinies = cards.slice(SET);
         const pages = [slots.slice(0, 9), slots.slice(9, 12)]; if (shinies.length) for (let i = 0; i < shinies.length; i += 9) pages.push(shinies.slice(i, i + 9));
+        const BLANK = {}; pages.forEach((pg) => { while (pg.length < 9) pg.push(BLANK); });      // 쪽마다 9칸 (빈 비닐 칸까지 진짜 바인더처럼)
         const ghost = (i) => { const D = Pet.S.dog, c = { n: i + 1, m: PC_MOMENTS[i].id, breed: D ? D.breed : 'maltese', k: D && typeof Baby !== 'undefined' ? Baby.key(D.breed) : '', st: 'baby', name: '' }; return art(c); };
         v.innerHTML = `<section class="al">
           <header class="al-head"><div class="al-cov">${ALBUM_IC}</div><div><h2>${esc((Pet.S.dog && Pet.S.dog.name) || 'My')}'s Photocards</h2><p><b>${have}</b> / ${SET} collected${shinyN ? ` · <b>${shinyN}</b> shiny` : ''}</p></div></header>
-          <div class="al-binder"><div class="al-rings" aria-hidden="true"><i></i><i></i><i></i></div><div class="al-pages">${pages.map((pg, pi) => `<div class="al-page" aria-label="Page ${pi + 1}">${pg.map((c, k) => {
+          <div class="al-book"><div class="al-binder"><div class="al-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="al-stack">${pages.map((pg, pi) => `<div class="al-page${pi ? '' : ' cur'}" aria-label="Page ${pi + 1} of ${pages.length}"${pi ? ' aria-hidden="true"' : ''}>${pg.map((c, k) => {
             const idx = pi < 2 ? pi * 9 + k : SET + (pi - 2) * 9 + k;
+            if (c === BLANK) return '<div class="al-slot blank" aria-hidden="true"></div>';
             return c ? `<button class="al-slot full" type="button" data-n="${c.n}" aria-label="Card ${c.n}: ${esc(moOf(c.m).t)}">${cardHTML(c)}</button>`
-              : `<div class="al-slot empty" aria-label="Empty slot ${idx + 1}"><span class="al-ghost">${idx < SET ? ghost(idx) : ''}</span><span class="al-lock">No.${String(idx + 1).padStart(2, '0')}</span></div>`;
-          }).join('')}</div>`).join('')}</div></div>
-          <div class="al-dots" aria-hidden="true">${pages.map((p, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+              : `<button class="al-slot empty" type="button" aria-label="Empty slot ${idx + 1}"><span class="al-ghost">${idx < SET ? ghost(idx) : ''}</span><span class="al-lock">No.${String(idx + 1).padStart(2, '0')}</span></button>`;
+          }).join('')}</div>`).join('')}</div></div></div>
+          <nav class="al-nav"><button class="al-arr prev" type="button" aria-label="Previous page" disabled>‹</button><div class="al-dots" aria-hidden="true">${pages.map((p, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div><button class="al-arr next" type="button" aria-label="Next page"${pages.length > 1 ? '' : ' disabled'}>›</button></nav>
         </section>`;
-        const pg = v.querySelector('.al-pages'), dots = [...v.querySelectorAll('.al-dots i')];
-        pg.addEventListener('scroll', () => { const i = Math.round(pg.scrollLeft / Math.max(1, pg.clientWidth)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); }, { passive: true });
-        v.querySelectorAll('.al-slot.full').forEach((b) => b.addEventListener('click', () => { Sound.tap(); zoom(A.cards.find((c) => c.n === +b.dataset.n)); }));
+        const book = v.querySelector('.al-book'), binder = v.querySelector('.al-binder'), P = [...v.querySelectorAll('.al-page')], dots = [...v.querySelectorAll('.al-dots i')];
+        const prevB = v.querySelector('.al-arr.prev'), nextB = v.querySelector('.al-arr.next');
+        /* 화면에 맞춰 크기: 카드 5:7 × 3칸 × 3줄이 가로·세로 모두 들어가는 가장 큰 크기 */
+        function fit() {      // 바인더는 남은 화면을 다 채우고, 카드(5:7)는 그 안에 들어가는 가장 큰 크기
+          const r = book.getBoundingClientRect(); if (!r.width || !r.height) return;
+          const padX = 30 + 10 + 20, padY = 24 + 20, gap = 10;
+          const cw = Math.floor(Math.min((r.width - padX - 2 * gap) / 3, (r.height - padY - 4 * gap) / (3 * 1.4)));
+          binder.style.width = Math.floor(r.width) + 'px'; binder.style.height = Math.floor(r.height) + 'px';
+          binder.style.setProperty('--cw', cw + 'px');
+        }
+        fit(); requestAnimationFrame(fit);
+        let ro = null; try { ro = new ResizeObserver(() => fit()); ro.observe(book); } catch (e) { ro = null; }      // 화면 크기가 정해지거나 바뀔 때마다 다시 맞춤
+        const onResize = () => fit(); window.addEventListener('resize', onResize);
+        let down = false;
+        const onUp = (e) => { if (!down) return; down = false; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; turn(dx < 0 ? 1 : -1); setTimeout(() => { swiped = false; }, 350); } };
+        window.addEventListener('pointerup', onUp);
+        alOff = () => { window.removeEventListener('resize', onResize); window.removeEventListener('pointerup', onUp); if (ro) ro.disconnect(); };
+        /* 한 쪽씩 넘기기 */
+        let cur = 0, busy = false, sx = 0, sy = 0, swiped = false;
+        function paintNav() { dots.forEach((d, k) => d.classList.toggle('on', k === cur)); prevB.disabled = cur === 0; nextB.disabled = cur >= P.length - 1; P.forEach((p, k) => p.setAttribute('aria-hidden', String(k !== cur))); }
+        function turn(dir) {
+          const to = cur + dir; if (busy || to < 0 || to >= P.length) return;
+          busy = true; try { Sound.pageFlip ? Sound.pageFlip() : Sound.tap(); } catch (e) { /* 무시 */ }
+          const a = P[cur], b = P[to];
+          if (dir > 0) { b.classList.add('cur', 'under'); a.classList.add('turn-out'); }       // 지금 쪽이 왼쪽 고리 쪽으로 넘어감
+          else { a.classList.add('under'); b.classList.add('cur', 'turn-in'); }               // 앞 쪽이 넘어와 덮음
+          const done = () => { a.classList.remove('cur', 'turn-out', 'under', 'turn-in'); b.classList.remove('under', 'turn-in', 'turn-out'); b.classList.add('cur'); cur = to; busy = false; paintNav(); };
+          const t = setTimeout(done, 720); (dir > 0 ? a : b).addEventListener('animationend', () => { clearTimeout(t); done(); }, { once: true });
+        }
+        prevB.addEventListener('click', () => turn(-1)); nextB.addEventListener('click', () => turn(1));
+        binder.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; swiped = false; down = true; });
+        v.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') turn(1); else if (e.key === 'ArrowLeft') turn(-1); });
+        /* 카드 누르기: 내 펫 목소리 (+ 모은 카드는 크게 보기) */
+        const myBreed = () => (Pet.S && Pet.S.dog && Pet.S.dog.breed) || '';
+        v.querySelectorAll('.al-slot').forEach((b) => b.addEventListener('click', () => {
+          if (swiped) return;
+          try { if (typeof Voice !== 'undefined' && myBreed()) { Sound.unlock && Sound.unlock(); Voice.bark(myBreed()); } else Sound.tap(); } catch (e) { /* 무시 */ }
+          b.classList.remove('bop'); void b.offsetWidth; b.classList.add('bop');
+          if (b.classList.contains('full')) setTimeout(() => zoom(A.cards.find((c) => c.n === +b.dataset.n)), 260);
+        }));
       },
+      unmount() { if (alOff) { alOff(); alOff = null; } const vv = document.getElementById('view'); if (vv) vv.classList.remove('al-view'); },
     };
     /* 크게 보기 (손가락·기울기에 따라 반짝임) */
     function zoom(c, title) {
@@ -15282,7 +15350,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.17.6';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.17.7';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
