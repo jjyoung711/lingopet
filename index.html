@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.18.0', pend = false, busy = false;
+  var APPV = '12.18.1', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3885,6 +3885,26 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 @media (prefers-reduced-motion:reduce){.al-stack .al-page.turn-out,.al-stack .al-page.turn-in{animation-duration:.01s}}
 .al-slot.blank{cursor:default;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.04)}
 .al-stack .al-slot{aspect-ratio:auto;width:100%;height:100%}
+/* 226단계: 8개 중 4개 고르기 */
+.qs-pk{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 10px;font:900 16px/1 var(--font-ui);color:#22302B}
+.qs-dots{display:flex;gap:6px}.qs-dots i{width:12px;height:12px;border-radius:50%;background:#E6DFCC;transition:background .2s,transform .2s}.qs-dots i.on{background:#2FC09A;transform:scale(1.1)}
+.qs-list.pick li{display:block}
+.qs-pi{width:100%;border:2px solid transparent;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,opacity .15s,transform .1s}
+.qs-pi:active{transform:scale(.98)}
+.qs-pi.on{border-color:#2FC09A;background:#F1FBF6}
+.qs-pi.off{opacity:.5}
+.qs-pi.nope{animation:qs-nope .35s}
+@keyframes qs-nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qs-ck{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2.5px solid #D9D2BF;color:transparent;transition:background .15s,border-color .15s}
+.qs-ck svg{width:18px;height:18px}
+.qs-pi.on .qs-ck{background:#2FC09A;border-color:#2FC09A;color:#fff}
+.qs-start{display:block;width:100%;height:54px;margin-top:14px;border:0;border-radius:16px;background:#D9D2BF;color:#fff;font:900 18px/1 var(--font-ui);transition:background .2s}
+.qs-start.ready{background:#2FC09A;box-shadow:0 4px 0 #1E9C7B}
+.qs-start.ready:active{transform:translateY(3px);box-shadow:0 1px 0 #1E9C7B}
+.qs-chg{display:block;margin:14px auto 0;padding:8px 14px;border:0;background:none;font:800 14px/1 var(--font-ui);color:#7A8781}
+/* 226단계: XP 게이지 가운데 선 없앰 */
+.pr-xp.v .xt u{display:none}
+.qs-it[data-c="zhb"] .qs-cat{background:#F27BA8}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -11606,14 +11626,14 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   })();
   window.__album = Album;      // 확인용
   /* ═════════ 207단계 → 210단계: 오늘의 퀘스트 (Today's Quests) — 언어별 ═════════
-     · 퀘스트 창을 열면 먼저 언어 고르기: Korean · Japanese · Chinese → 고른 언어의 오늘 퀘스트 10개
+     · 퀘스트 창을 열면 먼저 언어 고르기: Korean · Japanese · Chinese → 고른 언어의 오늘 퀘스트 8개 중 4개를 골라서 함 (226단계)
      · 한 개 끝낼 때마다 +1 XP → 한 언어를 다 하면 +10 XP, 세 언어를 다 하면 +30 XP (하루)
      · 매일(기기 현지 날짜) 새로 — 날짜·학생마다 정해진 순서라 새로고침해도 같음
      · 교사 관점: 한 가지만 반복하지 않게 여러 갈래에서 고루
        한국어: 단원 어휘(최근 단원·다음 단원·지난 단원 복습)·한글·기본 표현·활용 / 일본어: 글자·기본 표현·어휘 주제 / 중국어: 병음 6단계 연습·듣기
      · 진행은 공부 신호(study-ev: right·done·lesson)로 셈 — 앱 어디서 공부해도 바로 반영 */
   const DailyQuest = (() => {
-    const N = 10;
+    const N = 8, PICK = 4;      // 226단계: 언어마다 8개가 올라오고 그중 4개를 골라서 함
     const LANGS = [
       { id: 'ko', name: 'Korean', native: '한국어', ic: '한', lang: 'ko' },
       { id: 'ja', name: 'Japanese', native: '日本語', ic: 'あ', lang: 'ja' },
@@ -11720,13 +11740,13 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const games = VG.map((x) => x[0]);
       if (L === 'ko') {
         const uq = []; units(S, r).forEach((u, k) => pickN(games, k === 0 ? 2 : 1, r).forEach((g) => uq.push('u:' + u + ':' + g)));
-        add(uq, 4); add(ofL('ko', 'hg'), 3); add(ofL('ko', 'be'), 1); add(ofL('ko', 'conj'), 1); add(ofL('ko', 'voc'), 1);
+        add(uq, 3); add(ofL('ko', 'hg'), 2); add(ofL('ko', 'be'), 1); add(ofL('ko', 'conj'), 1); add(ofL('ko', 'voc'), 1);
       } else if (L === 'ja') {
         const jg = games.filter((g) => g !== 'merge');      // 일본어 어휘에는 Jamo Game이 없음
         const dq = []; pickN(decks(), 2, r).forEach((d, k) => pickN(jg, k === 0 ? 2 : 1, r).forEach((g) => dq.push('j:' + d + ':' + g)));
-        add(ofL('ja', 'jal'), 4); add(ofL('ja', 'jab'), 2); add(dq, 3); add(ofL('ja', 'jav'), 1);
+        add(ofL('ja', 'jal'), 3); add(ofL('ja', 'jab'), 2); add(dq, 2); add(ofL('ja', 'jav'), 1);
       } else {
-        add(ofL('zh', 'zhp'), 5); add(ofL('zh', 'zhl'), 3); add(ofL('zh', 'zhb'), 2);      // 216단계: 병음 = 성조 · 모음 1·2·3 · 단어
+        add(ofL('zh', 'zhp'), 4); add(ofL('zh', 'zhl'), 2); add(ofL('zh', 'zhb'), 2);      // 216단계: 병음 = 성조 · 모음 1·2·3 · 단어
       }
       add(ofL(L), N - out.length);      // 모자라면 같은 언어에서
       if (L === 'zh') {
@@ -11739,32 +11759,40 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function state() {
       const S = Pet.S; if (!S) return null;
       const d = dayKey();
-      if (!S.quests || S.quests.d !== d || S.quests.v !== 3 || !S.quests.sets) {
-        const old = S.quests && S.quests.d === d ? S.quests : null;      // 같은 날 예전 모양(섞인 10개)에서 넘어오면 진행·XP는 이어 받음
-        S.quests = { v: 3, d, sets: {}, p: old ? old.p || {} : {}, ok: old ? old.ok || {} : {}, xp: old ? old.xp || 0 : 0, last: (S.quests && S.quests.last) || '' };
-        LANGS.forEach((x) => { S.quests.sets[x.id] = make(S, d, x.id); });
+      if (!S.quests || S.quests.d !== d || S.quests.v !== 4 || !S.quests.sets) {
+        const old = S.quests && S.quests.d === d ? S.quests : null;      // 같은 날 예전 모양(10개)에서 넘어오면 진행·XP는 이어 받음
+        S.quests = { v: 4, d, sets: {}, pick: {}, p: old ? old.p || {} : {}, ok: old ? old.ok || {} : {}, xp: old ? old.xp || 0 : 0, last: (S.quests && S.quests.last) || '' };
+        LANGS.forEach((x) => { const set = make(S, d, x.id); S.quests.sets[x.id] = set; const got = set.filter((id) => S.quests.ok[id]).slice(0, PICK); if (got.length) S.quests.pick[x.id] = got; });      // 이미 끝낸 퀘스트는 고른 것으로
         try { Pet.save('quests'); } catch (e) { /* 무시 */ }
       }
       return S.quests;
     }
-    function list(L) { const q = state(); if (!q) return []; L = L || q.last || 'ko'; return (q.sets[L] || []).map(defOf).filter(Boolean).map((x) => Object.assign(x, { have: Math.min(x.n, q.p[x.id] || 0), done: !!q.ok[x.id] })); }
-    const doneOf = (L) => list(L).filter((x) => x.done).length;
-    const left = (L) => list(L).filter((x) => !x.done).length;
+    const picksOf = (q, L) => ((q.pick || (q.pick = {}))[L] || []).filter((id) => (q.sets[L] || []).includes(id));
+    function list(L) { const q = state(); if (!q) return []; L = L || q.last || 'ko'; const pk = picksOf(q, L); return (q.sets[L] || []).map(defOf).filter(Boolean).map((x) => Object.assign(x, { have: Math.min(x.n, q.p[x.id] || 0), done: !!q.ok[x.id], picked: pk.includes(x.id) })); }
+    const doneOf = (L) => list(L).filter((x) => x.picked && x.done).length;
+    const left = (L) => Math.max(0, PICK - doneOf(L));
+    const ready = (L) => { const q = state(); return !!q && picksOf(q, L).length >= PICK; };      // 4개를 다 골랐음
+    /* 고른 퀘스트를 다 채웠으면 끝 (+1 XP · 알림) */
+    function finish(q, ids) {
+      const fin = [];
+      ids.forEach((id) => { const x = defOf(id); if (!x || q.ok[id] || (q.p[id] || 0) < x.n) return; const L = Object.keys(q.sets).find((k) => picksOf(q, k).includes(id)); if (!L) return; q.ok[id] = 1; fin.push(x); });
+      fin.forEach((x) => { const r = Pet.xpAdd(1, 'Quest: ' + x.t); if (r && r.added) q.xp = (q.xp || 0) + r.added; });
+      fin.forEach((x, k) => setTimeout(() => toast(x), 400 + k * 1800));
+      return fin.length;
+    }
     function tick(e) {
       if (!Pet.ready || !Pet.S) return;
-      const q = state(); if (!q) return; let changed = false; const fin = [];
+      const q = state(); if (!q) return; let changed = false;
       const ids = [...new Set(Object.values(q.sets).flat())];
-      for (const id of ids) {
-        if (q.ok[id]) continue; const x = defOf(id); if (!x) continue;
+      for (const id of ids) {                                        // 8개 모두 진행은 셈 (고르기 전에 한 것도 남음) · 끝(+XP)은 고른 4개만
+        if (q.ok[id]) continue; const x = defOf(id); if (!x || (q.p[id] || 0) >= x.n) continue;
         let hit = false; try { hit = x.m(e); } catch (err) { hit = false; }
         if (!hit) continue;
         q.p[id] = Math.min(x.n, (q.p[id] || 0) + 1); changed = true;
-        if (q.p[id] >= x.n) { q.ok[id] = 1; fin.push(x); }
       }
       if (!changed) return;
-      fin.forEach((x) => { const r = Pet.xpAdd(1, 'Quest: ' + x.t); if (r && r.added) q.xp = (q.xp || 0) + r.added; });
+      finish(q, ids);
       try { Pet.save('quests'); } catch (err) { /* 무시 */ }
-      fin.forEach((x, k) => setTimeout(() => toast(x), 400 + k * 1800));
       window.dispatchEvent(new CustomEvent('quest-change'));
     }
     window.addEventListener('study-ev', (ev) => { try { tick(ev.detail || {}); } catch (e) { console.error('quest', e); } });
@@ -11773,7 +11801,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function toast(x) {
       if (document.querySelector('.sk-toast, .qs-toast')) return void setTimeout(() => toast(x), 1200);      // 불꽃 알림·다른 퀘스트 알림과 겹치지 않게 차례로
       const lg = langOf(x.L);
-      const t = h('div', 'qs-toast', `<span class="qs-ic">${QUEST_IC}</span><span class="qs-tx"><b>Quest complete! <em>+1 XP</em></b><small>${esc(lg.name)} · ${esc(x.t)} · ${doneOf(x.L)}/${N}</small></span>`);
+      const t = h('div', 'qs-toast', `<span class="qs-ic">${QUEST_IC}</span><span class="qs-tx"><b>Quest complete! <em>+1 XP</em></b><small>${esc(lg.name)} · ${esc(x.t)} · ${doneOf(x.L)}/${PICK}</small></span>`);
       t.setAttribute('role', 'status'); document.body.appendChild(t);
       try { Sound.chime ? Sound.chime() : Sound.pop(); } catch (e) { /* 무시 */ }
       setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3100);
@@ -11833,9 +11861,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       if (document.querySelector('.qs-sheet')) return;
       const q = state(); if (!q) return;
       const el = sheet(`<header class="qs-head"><span class="qs-hic">${QUEST_IC}</span><div><h2>Today's Quests</h2></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>
-        <div class="qs-langs">${LANGS.map((x) => { const d = doneOf(x.id); return `<button class="qs-lang${d >= N ? ' all' : ''}" type="button" data-l="${x.id}" aria-label="${x.name}: ${d} of ${N} done">
-          <span class="ql-ic" lang="${x.lang}" aria-hidden="true">${x.ic}</span><span class="ql-tx"><b>${x.name}</b><small lang="${x.lang}">${x.native}</small><span class="ql-bar" aria-hidden="true"><i style="width:${d / N * 100}%"></i></span></span>
-          <span class="ql-n" aria-hidden="true">${d >= N ? CHECK_IC : `<span><b>${d}</b>/${N}</span>`}<em>+${d} XP</em></span></button>`; }).join('')}</div>
+        <div class="qs-langs">${LANGS.map((x) => { const d = doneOf(x.id); return `<button class="qs-lang${d >= PICK ? ' all' : ''}" type="button" data-l="${x.id}" aria-label="${x.name}: ${d} of ${PICK} done">
+          <span class="ql-ic" lang="${x.lang}" aria-hidden="true">${x.ic}</span><span class="ql-tx"><b>${x.name}</b><small lang="${x.lang}">${x.native}</small><span class="ql-bar" aria-hidden="true"><i style="width:${d / PICK * 100}%"></i></span></span>
+          <span class="ql-n" aria-hidden="true">${d >= PICK ? CHECK_IC : `<span><b>${d}</b>/${PICK}</span>`}<em>+${d} XP</em></span></button>`; }).join('')}</div>
       `);
       el.querySelector('.qs-x').addEventListener('click', () => { Sound.tap(); close(el); });
       el.querySelectorAll('.qs-lang').forEach((b) => b.addEventListener('click', () => {
@@ -11844,23 +11872,59 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       }));
       const f = el.querySelector('.qs-lang'); if (f) f.focus({ preventScroll: true });
     }
-    /* 2) 고른 언어의 퀘스트 10개 */
-    function openList(L) {
-      const all = list(L), n = all.filter((x) => x.done).length, lg = langOf(L);
-      const el = sheet(`<header class="qs-head"><button class="qs-bk" type="button" aria-label="Back to languages">‹</button><span class="qs-hic ql-ic" lang="${lg.lang}" aria-hidden="true">${lg.ic}</span><div><h2>${lg.name} Quests</h2></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>
-        <div class="qs-prog"><i style="width:${(n / Math.max(1, all.length)) * 100}%"></i></div>
-        <ol class="qs-list">${all.map((x) => `<li class="qs-it${x.done ? ' done' : ''}" data-c="${x.cat}">
-          <span class="qs-cat" lang="${CAT_L[x.cat] || 'ko'}" aria-hidden="true">${CAT_IC[x.cat] || '★'}</span>
-          <span class="qs-main"><b>${esc(x.t)}</b>${x.n > 1 && !x.done ? `<span class="qs-bar" aria-hidden="true"><i style="width:${(x.have / x.n) * 100}%"></i></span>` : ''}</span>
-          ${x.done ? `<span class="qs-ok" aria-label="Done, +1 XP">${CHECK_IC}<em>+1 XP</em></span>` : `<button class="qs-go" type="button" data-go="${x.go}" aria-label="Go: ${esc(x.t)}">${x.n > 1 ? `<small>${x.have}/${x.n}</small>` : ''}Go</button>`}
-        </li>`).join('')}</ol>
-      `);
+    /* 2) 고른 언어의 퀘스트: 8개 중 4개 고르기 → 고른 4개만 (Go) */
+    function openList(L, repick) {
+      const q = state(); if (!q) return;
+      const all = list(L), lg = langOf(L), mine = all.filter((x) => x.picked);
+      const pickMode = repick || mine.length < PICK;
+      const head = `<header class="qs-head"><button class="qs-bk" type="button" aria-label="Back to languages">‹</button><span class="qs-hic ql-ic" lang="${lg.lang}" aria-hidden="true">${lg.ic}</span><div><h2>${lg.name} Quests</h2></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>`;
+      const cat = (x) => `<span class="qs-cat" lang="${CAT_L[x.cat] || 'ko'}" aria-hidden="true">${CAT_IC[x.cat] || '★'}</span>`;
+      let el;
+      if (pickMode) {
+        let sel = mine.map((x) => x.id);
+        const locked = (x) => x.picked && (x.done || x.have > 0);      // 이미 시작한(진행이 있는) 고른 퀘스트는 못 뺌
+        el = sheet(`${head}
+          <div class="qs-pk" aria-live="polite"><b>Pick ${PICK}</b><span class="qs-dots" aria-hidden="true"></span></div>
+          <ol class="qs-list pick">${all.map((x) => `<li><button type="button" class="qs-it qs-pi${x.done ? ' done' : ''}" data-c="${x.cat}" data-id="${x.id}" aria-pressed="false"${locked(x) ? ' data-lock="1"' : ''}>
+            ${cat(x)}<span class="qs-main"><b>${esc(x.t)}</b>${x.n > 1 && x.have && !x.done ? `<span class="qs-bar" aria-hidden="true"><i style="width:${(x.have / x.n) * 100}%"></i></span>` : ''}</span>
+            <span class="qs-ck" aria-hidden="true">${CHECK_IC}</span></button></li>`).join('')}</ol>
+          <button type="button" class="qs-start" disabled>Start</button>`);
+        const paint = () => {
+          el.querySelectorAll('.qs-pi').forEach((b) => { const on = sel.includes(b.dataset.id); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('off', !on && sel.length >= PICK); });
+          el.querySelector('.qs-dots').innerHTML = Array.from({ length: PICK }, (_, k) => `<i class="${k < sel.length ? 'on' : ''}"></i>`).join('');
+          const st = el.querySelector('.qs-start'); st.disabled = sel.length < PICK; st.classList.toggle('ready', sel.length >= PICK);
+        };
+        el.querySelectorAll('.qs-pi').forEach((b) => b.addEventListener('click', () => {
+          const id = b.dataset.id, i = sel.indexOf(id);
+          if (i >= 0) { if (b.dataset.lock) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return; } sel.splice(i, 1); }
+          else if (sel.length < PICK) sel.push(id); else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return; }
+          Sound.tap(); paint();
+        }));
+        el.querySelector('.qs-start').addEventListener('click', () => {
+          if (sel.length < PICK) return; Sound.tap();
+          q.pick[L] = sel.slice(); finish(q, sel);
+          try { Pet.save('quests'); } catch (e) { /* 무시 */ }
+          window.dispatchEvent(new CustomEvent('quest-change'));
+          el.remove(); openList(L);
+        });
+        paint();
+      } else {
+        const n = mine.filter((x) => x.done).length, fresh = !mine.some((x) => x.done || x.have > 0);
+        el = sheet(`${head}
+          <div class="qs-prog"><i style="width:${(n / PICK) * 100}%"></i></div>
+          <ol class="qs-list">${mine.map((x) => `<li class="qs-it${x.done ? ' done' : ''}" data-c="${x.cat}">
+            ${cat(x)}<span class="qs-main"><b>${esc(x.t)}</b>${x.n > 1 && !x.done ? `<span class="qs-bar" aria-hidden="true"><i style="width:${(x.have / x.n) * 100}%"></i></span>` : ''}</span>
+            ${x.done ? `<span class="qs-ok" aria-label="Done, +1 XP">${CHECK_IC}<em>+1 XP</em></span>` : `<button class="qs-go" type="button" data-go="${x.go}" aria-label="Go: ${esc(x.t)}">${x.n > 1 ? `<small>${x.have}/${x.n}</small>` : ''}Go</button>`}
+          </li>`).join('')}</ol>
+          ${fresh ? '<button type="button" class="qs-chg">↺ Change</button>' : ''}`);
+        el.querySelectorAll('.qs-go').forEach((b) => b.addEventListener('click', () => { Sound.tap(); el.remove(); go(b.dataset.go); }));
+        const c = el.querySelector('.qs-chg'); if (c) c.addEventListener('click', () => { Sound.tap(); el.remove(); openList(L, true); });
+      }
       el.querySelector('.qs-x').addEventListener('click', () => { Sound.tap(); close(el); });
       el.querySelector('.qs-bk').addEventListener('click', () => { Sound.tap(); el.remove(); open(); });
-      el.querySelectorAll('.qs-go').forEach((b) => b.addEventListener('click', () => { Sound.tap(); el.remove(); go(b.dataset.go); }));
-      const f = el.querySelector('.qs-go') || el.querySelector('.qs-x'); if (f) f.focus({ preventScroll: true });
+      const f = el.querySelector('.qs-go, .qs-pi') || el.querySelector('.qs-x'); if (f) f.focus({ preventScroll: true });
     }
-    return { state, list, left, tick, open, openList, go, btnHTML, paintBtn, defOf, make, LANGS };
+    return { state, list, left, ready, tick, open, openList, go, btnHTML, paintBtn, defOf, make, LANGS, N, PICK };
   })();
   window.__quest = DailyQuest;      // 확인용
   /* ═════════ 218단계: 화면 자판 (휴대폰 자판 대신) ═════════
@@ -15453,7 +15517,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.18.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.18.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
