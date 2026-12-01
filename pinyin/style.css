@@ -1,5 +1,5 @@
 .ja-lc.zh .ja-flag { background:linear-gradient(150deg,#16a186,#087858); }
-#app[data-screen="zh-hub"] .hb-big { background:#dcf5ec; color:#117454; }
+/* LingoPet 229: hub icon colours come from the app (same as Korean and Japanese) */
 #app[data-screen="zh-hub"] .h-title span { color:#117454; }
 .py-menu, .py-reference { width:100%; max-width:490px; margin-inline:auto; }
 .py-menu .ip-top { width:100%; margin:0 0 14px; }

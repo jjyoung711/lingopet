@@ -2565,7 +2565,7 @@ button.pr-g:active{transform:translateY(1px)}
 .me-work{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:2px solid var(--line);border-bottom-width:4px;background:#FFF6EA;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .me-work svg{width:26px;height:26px;display:block}
 .me-work:active{transform:translateY(2px);border-bottom-width:2px}
-.me-work[hidden],.app[data-screen="hub"] .me-work,.app[data-screen="room"] .me-work,.app[data-screen="join"] .me-work{display:none}
+.me-work[hidden],.app[data-screen="hub"] .me-work,.app[data-screen="ja-hub"] .me-work,.app[data-screen="zh-hub"] .me-work,.app[data-screen="lang"] .me-work,.app[data-screen="room"] .me-work,.app[data-screen="join"] .me-work{display:none}
 @media (max-width:400px){.me-work{width:36px;height:36px}.me-work svg{width:23px;height:23px}}
 @media (max-width:350px){.me-work{width:32px;height:32px}.me-work svg{width:20px;height:20px}}
 
@@ -3668,6 +3668,15 @@ svg.il.zv image{image-rendering:auto}
 .sd.rv .sd-tile.spare,.sd.rv .sd-ghost{opacity:0!important;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .sd.rv .sy-meaning{position:relative;z-index:3}
 .sy-meaning .zv-rv i{font:700 17px/1.2 var(--font-ui)}
+
+/* 229단계: 세 언어 첫 화면 아이콘 색 = 같은 종류 같은 색 (글자 초록 · 표현 주황 · 단어 파랑 · 활용 보라) */
+.hub-card.ja-let .hb-big,.hub-card.hangul .hb-big{background:var(--mint)}
+.hub-card.ja-be .hb-big,.hub-card.basic .hb-big{background:#F29B38}
+.hub-card.vocab .hb-big{background:#4C8DF6}
+.hub-card .hb-big[lang^="zh"],.hub-card .hb-big[lang="ja"]{font-size:24px}
+
+/* 229단계: 그림 게임 정답 아래 병음·뜻 가운데 정렬 */
+.sy-meaning{text-align:center}
 /* 171단계: 졸업 — 생존 XP 바 · 학사모/한국 버튼 · 벽 사진 · 항공권 창 · 비행 · 강의실 (GRAD_ON일 때만 쓰임) */
 .gd-ic{display:block;width:100%;height:100%;background-repeat:no-repeat}
 .study-cta.grad-cta .sc-ic,.study-cta.korea-cta .sc-ic{padding:5px}
@@ -5392,7 +5401,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     { id: 'say', name: 'Say the Word', desc: 'Listen, then say the word.', demo: '' },
     { id: 'beat', name: 'Say It on the Beat', desc: 'Look at the pictures and say the Korean words on the beat.', demo: '' },
   ];
-  const gameTitle = (id, tp) => (tp ? tp.name + ' · ' : '') + ((tp && tp.jv && JV.NAMES[id]) || GAMES.find((x) => x.id === id).name);
+  const gameTitle = (id, tp) => (tp && tp.jv && JV.NAMES[id]) || GAMES.find((x) => x.id === id).name;      // 229단계: 게임 화면 제목 = 게임 이름만 (단원 이름은 앞 화면에)
   const toModes = (t) => (t && t.exit ? t.exit() : Shell.go(Modes, t));
   const Modes = {
     id: 'modes',
@@ -8755,7 +8764,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         try { await withTimeout(st.clear(), 4000); } catch (e) { /* 무시 */ }
         S = PetCore.blank(mode, now()); commit('dog');
         try { await withTimeout(st.flush(), 4000); } catch (e) { /* 무시 */ }
-        try { Object.keys(localStorage).filter((k) => /^(korean-study|lrh-|hub-|hero-|snu-)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* 무시 */ }
+        try { if (typeof Cloud !== 'undefined' && Cloud.wipe) await withTimeout(Cloud.wipe(), 6000); } catch (e) { /* 무시 */ }      // 229단계: 구글 계정에 저장된 펫도 비움
+        try { Object.keys(localStorage).filter((k) => !/^(lp-cloud|sb-)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* 무시 */ }      // 229단계: 이 기기 기록 전부 (로그인만 남김)
         try { sessionStorage.clear(); } catch (e) { /* 무시 */ }
         return true;
       },
@@ -12895,7 +12905,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function mount(view, topic) {
       v = view; tp = topic; L = Life(); words = tp.words.slice();
       idx = 0; active = -1; started = false; moving = false; drag = null; H = 0; anim = 0; dirty = false; cur = null; pass = { n: 0, seen: new Set(), heard: new Set(), paid: false };
-      Shell.title(tp.title || `${tp.name} · Learn Words`); Shell.back(() => (tp.exit ? tp.exit() : Shell.go(Modes, tp)));      // 78단계: 한글 단원의 Learn Words도 이 화면
+      Shell.title(tp.app === 'hangul' && tp.title ? tp.title : 'Learn Words');      // 229단계: 게임 이름만 Shell.back(() => (tp.exit ? tp.exit() : Shell.go(Modes, tp)));      // 78단계: 한글 단원의 Learn Words도 이 화면
       Sound.duck(true);                                     // 배경 음악은 작게
       root = h('div', 'sw');
       root.innerHTML = `<div class="sw-track"></div><div class="sw-pos" aria-live="polite"></div>
@@ -13413,13 +13423,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     /* len = 루프 한 바퀴(초). 파일은 [앞 0.5초: 끝부분] + [본문 len] + [뒤 0.5초: 첫부분] 으로 되어 있어 어느 지점에서 len만큼 돌려도 이음매가 없음 */
     const TRACKS = [
       { id: 'original', name: 'Original', tag: 'Kalimba' },
-      { id: 'citypop', name: 'Modern City Pop', tag: 'City pop', file: 'bgm/citypop.mp3', len: 48 * 240 / 108, gain: 0.36 },
+      { id: 'citypop', name: 'City Pop', tag: 'City pop', file: 'bgm/citypop.mp3', len: 48 * 240 / 108, gain: 0.36 },
       { id: 'lofi', name: 'Cozy Lo-fi', tag: 'Lo-fi', file: 'bgm/lofi.mp3', len: 32 * 240 / 78, gain: 0.44 },
       { id: 'adventure', name: 'Adventure', tag: 'Marimba', file: 'bgm/adventure.mp3', len: 40 * 240 / 104, gain: 0.46 },
       { id: 'jazz', name: 'Jazz', tag: 'Swing', file: 'bgm/jazz.mp3', len: 32 * 240 / 116, gain: 0.44 },
       { id: 'kpop', name: 'K-Pop', tag: 'Dance pop', file: 'bgm/kpop.mp3', len: 32 * 240 / 120, gain: 0.42 },      // 228단계: 가사 없는 K-팝풍
-      { id: 'kfolk', name: 'K-Folk', tag: 'Gayageum', file: 'bgm/kfolk.mp3', len: 16 * 12 * 20 / 66, gain: 0.44 },
-      { id: 'ksubway', name: 'K-Subway', tag: 'Gugak pop', file: 'bgm/ksubway.mp3', len: 32 * 240 / 124, gain: 0.44 },      // 228단계: 새로 지은 국악 퓨전 (도착 차임 · 가야금 · 장구)      // 228단계: 굿거리 장단 · 가야금 · 대금      // 228단계: 스윙 재즈 (워킹 베이스·로즈·비브라폰)
+      { id: 'kfolk', name: 'K-Folk', tag: 'Arirang', file: 'bgm/kfolk.mp3', len: 32 * 180 / 81, gain: 0.44 },      // 229단계: 본조 아리랑 선율 (가야금·대금·세마치 장단)
     ];
     const T = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
     /* master = 앱 전체 음량(배경음악·효과음·발음에 모두 곱해짐). 켬/끔 스위치는 없음: 음량 0 = 꺼짐 (bgmOn·sfxOn은 음량에서 따라 나오는 값) */
@@ -13729,7 +13738,6 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       jazz: S('<path d="M9 21V7l12-2.5v13"/><circle cx="6.5" cy="21" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M9 11l12-2.5"/>'),   // 228단계: 재즈 (음표)
       kpop: S('<rect x="10" y="3" width="8" height="12" rx="4"/><path d="M6.5 12a7.5 7.5 0 0 0 15 0M14 19.5V24M10 24h8"/><path d="M3 5l1 1.5M25 5l-1 1.5M3.5 11h1.5M23 11h1.5"/>'),   // 228단계: K-팝 (마이크)
       kfolk: S('<path d="M5 9c4 2 4 8 0 10M23 9c-4 2-4 8 0 10"/><path d="M5 9h18M5 19h18"/><ellipse cx="5" cy="14" rx="2" ry="5"/><ellipse cx="23" cy="14" rx="2" ry="5"/>'),   // 228단계: K-포크 (장구)
-      ksubway: S('<rect x="6" y="4" width="16" height="17" rx="4"/><path d="M6 13h16M10 21l-2.5 3.5M18 21l2.5 3.5"/><circle cx="10" cy="17" r="1.2"/><circle cx="18" cy="17" r="1.2"/><path d="M10 8h8"/>'),   // 228단계: K-지하철 (전동차)
     };
     const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>', STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>';
     const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -14974,9 +14982,20 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const c = await client(); const { data, error } = await c.from('outings').select('id,owner,owner_nick,pet,ends_at,pets').eq('host', user.id).eq('status', 'out').gt('ends_at', new Date().toISOString());
       if (error) throw error; return data || [];
     }
+    /* 229단계: Reset all — 계정에 저장된 펫도 비움 (안 비우면 새로고침 때 계정의 옛 펫을 다시 가져옴). 로그인은 그대로 */
+    async function wipe() {
+      if (!user) return false;
+      try {
+        const c = await client(); clearTimeout(timer);
+        const { error } = await c.from('saves').upsert({ user_id: user.id, data: { S: null, reset: Date.now() }, rev: 0, updated_at: new Date().toISOString() });
+        if (error) throw error;
+        try { if (typeof Rank !== 'undefined') await c.from('board').upsert(Object.assign({ user_id: user.id, updated_at: new Date().toISOString() }, Rank.mine())); } catch (e) { /* 무시 */ }
+        return true;
+      } catch (e) { console.warn('cloud wipe', e); return false; }
+    }
     const label = () => (user ? (user.email || 'Google account') : 'Sign in with Google');
     window.__cloud = { get user() { return user; }, get status() { return status; }, push, pull: () => (user ? pull() : null) };      // 확인용
-    return { on, start, signIn, signOut, tap, label, G, push, top, rankOf, friends, boardOf, guests,
+    return { on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests,
       request: (id) => rpc('request_friend', { target: id }), answer: (id, ok) => rpc('answer_friend', { other: id, ok: !!ok }), unfriend: (id) => rpc('unfriend', { other: id }),
       sendPet: (host, pet, minutes, nick) => rpc('send_pet', { host_id: host, pet_info: pet, minutes, nick }),
       petGuest: (id) => rpc('pet_guest', { outing_id: id }), endOuting: (id) => rpc('end_outing', { outing_id: id }), get user() { return user; }, onChange(f) { subs.add(f); return () => subs.delete(f); } };
@@ -15530,16 +15549,17 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       mount(v) {
         Shell.title('Japanese'); Shell.back(() => Shell.go(LangPick)); Sound.song('calm');
         v.classList.add('scroll');
-        const wrap = h('section', 'hub ja-hub', `<h2 class="h-title">Japanese <span lang="ja">日本語</span></h2>
+        const wrap = h('section', 'hub ja-hub', `<button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="ja">かな</span><span class="tx"><b>Japanese Letters</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card hub-card ja-be" type="button"><span class="hb-big" lang="ja">表現</span><span class="tx"><b>Basic Expressions</b></span><span class="go">${ICON.go}</span></button>
-          <button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="ja">かな</span><span class="tx"><b>Japanese Letters</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card hub-card vocab ja-voc" type="button"><span class="hb-big" lang="ja">単語</span><span class="tx"><b>Vocabulary</b></span><span class="go">${ICON.go}</span></button>`);      // 170단계: 한국어 홈의 Vocabulary와 같은 버튼
         voiceNote(wrap);
         wrap.querySelector('.ja-be').addEventListener('click', () => { Sound.tap(); Shell.go(JaBEMenu); });
         wrap.querySelector('.ja-let').addEventListener('click', () => { Sound.tap(); Shell.go(JaLetters); });
         wrap.querySelector('.ja-voc').addEventListener('click', () => { Sound.tap(); Shell.go(JV.Topics); });
+        this.off = hubFoot(wrap);      // 229단계: 세 언어 같은 아래쪽 (7-Day Streak · 버전)
         v.appendChild(wrap);
       },
+      unmount() { if (this.off) this.off(); this.off = null; },
     };
 
     /* ── Japanese Letters: 위 = ひらがな, 아래 = カタカナ ── */
@@ -15816,7 +15836,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const demo = `<span class="be-mdemo" aria-hidden="true"><img src="${JB()[0].img}" alt=""><b lang="ja">こんにちは</b></span>`;
         const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
           <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
-          <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('bematch', { status: done('be:match') ? 2 : 0, attrs: 'data-game="match"' })}${GameArt.card('say', { status: done('be:say') ? 2 : 0, attrs: 'data-game="say"' })}</div>`);
+          <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('jbematch', { status: done('be:match') ? 2 : 0, attrs: 'data-game="match"' })}${GameArt.card('jbesay', { status: done('be:say') ? 2 : 0, attrs: 'data-game="say"' })}</div>`);
         voiceNote(wrap);
         wrap.querySelector('.be-mode').addEventListener('click', () => { Sound.tap(); Shell.go(JaBELearn); });
         wrap.querySelectorAll('.gcard').forEach((c) => c.addEventListener('click', () => {
@@ -15836,7 +15856,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const demo = `<span class="be-mdemo" aria-hidden="true"><img src="${ZB()[0].img}" alt=""><b lang="zh-CN">你好</b></span>`;
         const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
           <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
-          <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('bematch', { status: done('zbe:match') ? 2 : 0, attrs: 'data-game="match"' })}${GameArt.card('say', { status: done('zbe:say') ? 2 : 0, attrs: 'data-game="say"' })}</div>`);
+          <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('zbematch', { status: done('zbe:match') ? 2 : 0, attrs: 'data-game="match"' })}${GameArt.card('zbesay', { status: done('zbe:say') ? 2 : 0, attrs: 'data-game="say"' })}</div>`);
         wrap.querySelector('.be-mode').addEventListener('click', () => { Sound.tap(); Shell.go(ZhBELearn); });
         wrap.querySelectorAll('.gcard').forEach((c) => c.addEventListener('click', () => {
           Sound.tap();
@@ -16849,7 +16869,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const nm = (src === 'ko' ? tps[a].name + (a === b ? '' : '–' + tps[b].name) : a === b ? tps[a].name : 'Review');
         let list = pick();
         if (src === 'zh') { go.classList.add('busy'); try { list = await Promise.all(list.map((t) => ZV.open(t.deck))); } catch (e) { go.classList.remove('busy'); go.classList.add('fail'); setTimeout(() => go.classList.remove('fail'), 1500); return; } go.classList.remove('busy'); }
-        const tp = { id: (src === 'zh' ? 'zv-' : src === 'ja' ? 'jv-' : '') + 'rv-' + tps[a].id + '~' + tps[b].id, name: nm, title: nm + ' · ' + G.name, en: 'Review', theme: '복습', tint: tps[a].tint, words: rvWords(list), review: true, exit: () => Shell.go(ReviewRange, back) };
+        const tp = { id: (src === 'zh' ? 'zv-' : src === 'ja' ? 'jv-' : '') + 'rv-' + tps[a].id + '~' + tps[b].id, name: nm, title: G.name, en: 'Review', theme: '복습', tint: tps[a].tint, words: rvWords(list), review: true, exit: () => Shell.go(ReviewRange, back) };
         if (src === 'ja') Object.assign(tp, { jv: true, lang: 'ja', app: 'ja' });
         if (src === 'zh') Object.assign(tp, { zv: true, lang: 'zh', app: 'zh' });
         if (src === 'ja') JV.use(tp); if (src === 'zh') ZV.use(tp);
@@ -16918,63 +16938,54 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     },
     unmount() { if (this.off) this.off(); this.off = null; },
   };
+  /* 229단계: 세 언어 첫 화면의 아래쪽 (같은 모양) — 7-Day Streak · 버전. wrap에 붙이고, 끄는 함수를 돌려줌 */
+  function hubFoot(wrap) {
+    const sk = h('button', 'hub-streak'); sk.type = 'button'; sk.hidden = true;
+    const ver = h('p', 'hub-ver', 'v' + APP_VER); ver.setAttribute('aria-label', 'Version');
+    wrap.append(sk, ver);
+    sk.addEventListener('click', () => { Sound.tap(); Shell.go(Progress, {}); });
+    { let n = 0, t0 = 0; ver.addEventListener('click', () => {      // 190단계: 숨은 졸업 연습 — 버전 글자 5번 탭
+      const t = Date.now(); n = t - t0 < 1500 ? n + 1 : 1; t0 = t;
+      if (n >= 5 && typeof GradTry !== 'undefined') { n = 0; GradTry.ask(); }
+    }); }
+    const paint = () => {
+      sk.hidden = !Pet.ready; if (!Pet.ready) return;
+      const st = Pet.streak();
+      sk.setAttribute('aria-label', `7-Day Streak: ${st.done} of 7 days${st.todayDone ? ', done for today' : ''}. 7 days in a row = a new photocard`);
+      sk.innerHTML = `<span class="hs-top"><span class="hs-ic">${TAB_IC.progress}</span><b>7-Day Streak</b></span>${streakDays(st)}`;
+    };
+    paint(); return Pet.on(paint);
+  }
+  window.hubFoot = hubFoot;
+  /* 한국어 첫 화면 — 일본어·중국어와 같은 순서·모양: 글자 → 표현 → 단어 (→ 활용) */
   const Hub = {
     id: 'hub',
     mount(v) {
-      Shell.title(APP_NAME); Shell.back(() => Shell.go(LangPick)); Sound.song('calm');      // 133단계: 한국어 공부 첫 화면의 뒤로 = 언어 고르기
+      Shell.title('Korean'); Shell.back(() => Shell.go(LangPick)); Sound.song('calm');      // 133단계: 한국어 공부 첫 화면의 뒤로 = 언어 고르기
       v.classList.add('scroll');
       const wrap = h('section', 'hub');
-      wrap.innerHTML = `<div class="hub-hero-box"><p class="hub-hi"></p></div>
+      wrap.innerHTML = `<button class="tile-card hub-card hangul" type="button"><span class="hb-big" lang="ko">한글</span><span class="tx"><b>Hangul</b></span><span class="go">${ICON.go}</span></button>
         <button class="tile-card hub-card basic" type="button"><span class="hb-big" lang="ko">표현</span><span class="tx"><b>Basic Expressions</b><small class="hb-prog"></small></span><span class="go">${ICON.go}</span></button>
-        <button class="tile-card hub-card hangul" type="button"><span class="hb-big" lang="ko">한글</span><span class="tx"><b>Hangul</b></span><span class="go">${ICON.go}</span></button>
         <button class="tile-card hub-card vocab" type="button"><span class="hb-big" lang="ko">단어</span><span class="tx"><b>Vocabulary</b></span><span class="go">${ICON.go}</span></button>
         <button class="tile-card hub-card conj" type="button"><span class="hb-big" lang="ko">활용</span><span class="tx"><b>Conjugation Practice</b></span><span class="go">${ICON.go}</span></button>
-        <button class="tile-card hub-pet" type="button" hidden></button>
-        <button class="hub-streak" type="button" hidden></button>
-        <p class="hub-mode"></p>
-        <div class="hub-ctl"><button class="hub-set" type="button" aria-label="Settings" title="Settings">${IC.gear}</button></div><p class="hub-ver" aria-label="Version">v${APP_VER}</p>`;
-      wrap.querySelector('.basic').addEventListener('click', () => { Sound.tap(); Shell.go(BasicMenu); });      // 52단계: 메뉴(Learn · Games) // 39단계: 홈 순서 Basic Expressions → Hangul → Vocabulary
+        <button class="hub-shop" type="button" hidden></button><p class="hub-mode"></p>`;
+      wrap.querySelector('.basic').addEventListener('click', () => { Sound.tap(); Shell.go(BasicMenu); });
       { const n = BasicExp.count(), pg = wrap.querySelector('.basic .hb-prog'); pg.textContent = n ? `${n} / ${BASIC_EXP.length}` : ''; }
       wrap.querySelector('.hangul').addEventListener('click', () => { Sound.tap(); Shell.go(HangulScreen); });
       wrap.querySelector('.vocab').addEventListener('click', () => { Sound.tap(); Shell.go(VocabBooks); });
       wrap.querySelector('.conj').addEventListener('click', () => { Sound.tap(); Shell.go(ConjBooks); });      // 127단계: 동사 활용 연습
-      const pet = wrap.querySelector('.hub-pet'), hi = wrap.querySelector('.hub-hi'), md = wrap.querySelector('.hub-mode'), hero = wrap.querySelector('.hub-hero-box');
-      const heroMount = (key) => { hero.dataset.k = key; hero.querySelectorAll('.hp-pet, .hp-wall, .hp-floor, .hp-rip').forEach((e) => e.remove());
-        if (key.startsWith('rip:')) { HomeHero.stop(); hero.insertAdjacentHTML('beforeend', `<div class="hp-rip"><img src="img/tomb.webp" alt="" draggable="false"></div>`); return; }      // 31단계: 펫이 떠났으면 무덤 · 61단계: 비석 그림
-        HomeHero.mount(hero, key !== '-' ? { breed: key } : null); };
-      { let last = '-'; try { last = localStorage.getItem('hero-own') || '-'; } catch (e) { /* 무시 */ } heroMount(last); }      // 저장을 읽는 동안에도 지난번 주인공으로 바로 보여 줌 (빈 화면 없음)
-      wrap.querySelector('.hub-set').addEventListener('click', () => { Sound.unlock(); Sound.tap(); Settings.open(); });
-      { let n = 0, t0 = 0; wrap.querySelector('.hub-ver').addEventListener('click', () => {      // 190단계: 숨은 졸업 연습 — 버전 글자 5번 탭
-        const t = Date.now(); n = t - t0 < 1500 ? n + 1 : 1; t0 = t;
-        if (n >= 5 && typeof GradTry !== 'undefined') { n = 0; GradTry.ask(); }
-      }); }      // 설정은 한 화면 (음량·음악)
-      const sk = wrap.querySelector('.hub-streak');     // 7-Day Streak: 홈 화면 맨 아래에서 바로 보임. 누르면 자세한 화면
-      sk.addEventListener('click', () => { Sound.tap(); Shell.go(Progress, {}); });
+      const shop = wrap.querySelector('.hub-shop'), md = wrap.querySelector('.hub-mode');
       const paint = () => {
         const S = Pet.S, D = S.dog;
-        hi.textContent = S.profile ? `Hi, ${S.profile.nick}!` : 'Welcome!';
-        if (Pet.ready) {                                               // 환영 장면의 주인공 = 지금 키우는 펫 (바뀌었을 때만 다시 그림 → 다시 그릴 때마다 깜빡이지 않음)
-          const vw = D ? Pet.view() : null, key = S.profile && D ? (vw && vw.status === 'dead' ? 'rip:' + D.name : (D.status === 'departing' || D.status === 'grad') ? '-' : D.breed) : '-';      // 171단계: 서울로 간 펫은 첫 화면에 없음
-          try { localStorage.setItem('hero-own', key.startsWith('rip:') ? '-' : key); } catch (e) { /* 무시 */ }
-          if (hero.dataset.k !== key) heroMount(key);
-        }
-        sk.hidden = !Pet.ready;
-        if (!Pet.ready) { pet.hidden = true; return; }
-        const st = Pet.streak();
-        sk.setAttribute('aria-label', `7-Day Streak: ${st.done} of 7 days${st.todayDone ? ', done for today' : ''}. 7 days in a row = a new photocard`);
-        sk.innerHTML = `<span class="hs-top"><span class="hs-ic">${TAB_IC.progress}</span><b>7-Day Streak</b></span>${streakDays(st)}`;
-        /* 펫이 있으면 목록에는 넣지 않음: 머리줄의 얼굴 아이콘(#btnPet)이 펫 방으로 감. 아직 펫이 없을 때만 펫샵 가게 */
-        if (!(S.profile && D)) {
-          pet.hidden = false;
-          if (!pet.classList.contains('hub-shop')) { pet.className = 'hub-shop'; pet.setAttribute('aria-label', 'Pet Shop: adopt a pet'); pet.innerHTML = shopHTML(); }
-        } else { pet.hidden = true; pet.className = 'tile-card hub-pet'; pet.innerHTML = ''; }
+        const need = Pet.ready && !(S.profile && D);      // 아직 펫이 없을 때만 펫샵
+        shop.hidden = !need; if (need && !shop.firstChild) { shop.setAttribute('aria-label', 'Pet Shop: adopt a pet'); shop.innerHTML = shopHTML(); }
         md.textContent = Pet.mode === 'guest' && !window.__SITE ? 'Guest demo: progress is saved only in this browser on this device.' : '';      // 89단계: 웹사이트판은 기기 저장이 보통 방식이라 안내 안 함
       };
-      pet.addEventListener('click', () => { if (pet.classList.contains('hub-shop')) enterShop(pet, openMe); else { Sound.tap(); openMe(); } });
-      paint(); this.off = Pet.on(paint);
+      shop.addEventListener('click', () => enterShop(shop, openMe));
+      paint(); this.offs = [Pet.on(paint), hubFoot(wrap)];
       v.appendChild(wrap);
     },
-    unmount() { if (this.off) this.off(); HomeHero.stop(); },
+    unmount() { (this.offs || []).forEach((f) => { if (typeof f === 'function') f(); }); this.offs = null; },
   };
 
   /* 114단계: 왼쪽으로 쓱 밀면 뒤로 (뒤로 단추를 누른 것과 같음). 단추는 따로 없음.
@@ -22646,7 +22657,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     function mount(view, tp) {
       v = view; topic = tp; L = Life(); RL = null;
       GAME = tp.game || 'connect'; APP = tp.app || 'snu';
-      Shell.title(tp.exit ? 'Word Connect' : gameTitle('connect', tp)); Shell.back(exit); Sound.song('calm');
+      Shell.title('Word Connect'); Shell.back(exit); Sound.song('calm');
       const rs = iconBtn(ICON.restart, 'Shuffle the cards'); rs.classList.add('wc-mix'); rs.addEventListener('click', () => { if (R && !R.done && !R.shuffling && !R.peek && !R.busy) { Sound.tap(); mix(false); } }); Shell.tools(rs);      // 한 번 누르면 한 번만 섞임 (시간·라운드·힌트는 그대로)
       v.innerHTML = `<section class="wc"><div class="wc-head"><p class="wc-ins"><b>Match identical ${topic.jv ? 'Japanese' : topic.zv ? 'Chinese' : 'Korean'} words.</b><span class="wc-earn">${WC_EARN_IC}1 coin per pair</span></p>
         <div class="wc-stats"><span class="wc-time" aria-label="Time">0:00</span><span class="wc-round"></span><span class="wc-combo" aria-live="polite"></span><span class="wc-left"><b>0</b> Pairs left</span></div></div>
@@ -24560,6 +24571,13 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     sort: { name: 'Sort', desc: 'Drag each letter to its sound group.', art: '<span class="ga ga-sort" aria-hidden="true"><i class="bk k1">ㄱ</i><i class="bk k2">ㄷ</i><i class="tl">ㅅ</i></span>' },
     bread: { name: 'Build & Read', desc: 'Complete the word. Then listen.', art: '<span class="ga ga-bread" aria-hidden="true"><i class="tl m"><i class="a">가</i><i class="b">강</i></i><i class="pc">ㅇ</i></span>' },
   };
+  /* 229단계: 일본어·중국어 Basic Expressions 카드는 그 언어 글자 (한국어 '안녕'·'말'이 보이지 않게) */
+  Object.assign(GAME_CARD, {
+    jbematch: Object.assign({}, GAME_CARD.bematch, { art: GAME_CARD.bematch.art.replace('<i class="tl">안녕</i>', '<i class="tl" lang="ja">やあ</i>') }),
+    zbematch: Object.assign({}, GAME_CARD.bematch, { art: GAME_CARD.bematch.art.replace('<i class="tl">안녕</i>', '<i class="tl" lang="zh-Hans">你好</i>') }),
+    jbesay: Object.assign({}, GAME_CARD.say, { art: GAME_CARD.say.art.replace('<i class="tl w">말</i>', '<i class="tl w" lang="ja">やあ</i>') }),
+    zbesay: Object.assign({}, GAME_CARD.say, { art: GAME_CARD.say.art.replace('<i class="tl w">말</i>', '<i class="tl w" lang="zh-Hans">你好</i>') }),
+  });
   const GameArt = (() => {
     const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.500"/></svg>';
     const roots = new Set();
@@ -24575,7 +24593,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     /* 정사각형 게임 카드 하나. kind = GAME_CARD의 열쇠, o = { desc?, status?(0·1·2), disabled?, attrs? } */
     function card(kind, o = {}) {
       const g = GAME_CARD[kind], s = o.status || 0, desc = o.desc || g.desc;
-      const bonus = { beat: 10 }[kind];      // 78단계 → 205단계: 끝까지 하면 코인을 더 주는 게임만 표시 (Say It on the Beat +10 · Word Connect 보너스는 없앰)
+      const bonus = /beat$/.test(kind) ? 10 : 0;      // 229단계: 일본어·중국어 Say It on the Beat도 같은 +10 표시      // 78단계 → 205단계: 끝까지 하면 코인을 더 주는 게임만 표시 (Say It on the Beat +10 · Word Connect 보너스는 없앰)
       return `<button class="gcard" type="button" data-kind="${kind}" data-s="${s}"${o.attrs ? ' ' + o.attrs : ''}${o.disabled ? ' disabled' : ''} aria-label="${g.name}. ${desc}${bonus ? ` Finish to earn ${bonus} coins.` : ''}${s === 2 ? ' Completed.' : s === 1 ? ' In progress.' : ''}">${bonus ? `<span class="gbonus" aria-hidden="true"><i></i>+${bonus}</span>` : ''}${g.art}<b>${g.name}</b><span class="gs" aria-hidden="true">${CHECK}</span></button>`;
     }
     return { card, watch, of: (k) => GAME_CARD[k] };
@@ -24614,7 +24632,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     function mount(view, t) {
       v = view; tp = t; L = Life(); PS = null; Q = null; HG = tp.app === 'hangul'; BW = !!tp.build;
       words = (HG ? tp.words.slice() : wordsFor(tp, 'syllable')).filter((w) => !BW || (w.en && (w.jv || w.zv || toks(w.ko).some(isSyl))));      // Check the Meaning: 영어 뜻이 있는 단어만 (한글 Total Review도)
-      Shell.title(tp.exit ? (tp.title || 'Picture Game') : gameTitle(BW ? 'build' : 'syllable', tp)); Shell.back(exit); Sound.song('uke');
+      Shell.title(HG ? (tp.title || 'Picture Game') : gameTitle(BW ? 'build' : 'syllable', tp));      // 229단계: 게임 제목 = 게임 이름만 (세 언어 같게) Shell.back(exit); Sound.song('uke');
       prog = progressBar(); Shell.sub(prog.el);
       S = { word: null, tiles: [], slots: [], drag: null, kb: null, locked: false, run: 0, t: 68, s: 72, fw: 0, fh: 0, miss: false, clean: 0, asked: 0 };
       v.innerHTML = `<div class="sy sd${BW ? ' bw' : ''}"><div class="sd-top">${BW ? `<figure class="art" hidden></figure><p class="bw-en" lang="en"></p><button class="sd-say icon-btn" type="button" aria-label="Listen again">${SPEAK}</button>` : `<figure class="art" role="img" aria-label="Word picture"></figure>${HG ? `<button class="sd-say icon-btn" type="button" aria-label="Listen again">${SPEAK}</button>` : ''}`}</div>
