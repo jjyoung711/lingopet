@@ -111,3 +111,7 @@
 .py-base.off { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:5px 9px; color:#b7c6bf; }
 .py-matrix.ini .py-cell b,.py-matrix.ini .py-base b { font-size:clamp(14px,4vw,20px); }
 .py-matrix.ini .py-cell { padding-inline:1px; }
+/* LingoPet 221: vowel column on the far left when an initial is chosen */
+.py-matrix.ini col.py-vc { width:40px; }
+.py-matrix.ini th.py-v { color:#3b8a6c; font:900 clamp(14px,3.8vw,17px)/1 var(--font-ui); text-align:center; white-space:nowrap; letter-spacing:-.3px; }
+.py-matrix.ini .py-base.off { min-height:44px; font:800 18px/1 var(--font-ui); }

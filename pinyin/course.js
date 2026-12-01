@@ -182,11 +182,14 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     const head = `<table class="py-matrix${ini ? ' ini' : ''}" aria-label="Vowels by tone"><thead><tr><th scope="col"><span class="py-sr">Vowel</span></th>${tones.map(n => `<th scope="col"><span>${n}</span>${curve(+n)}</th>`).join('')}</tr></thead><tbody>`;
     if (!ini) return head + rows.map(([base,standalone]) => `<tr><th scope="row"><button type="button" class="py-row-play py-base" data-seq="${tones.map(n=>standalone+n).join(',')}" aria-label="Play all four tones of ${base}"><b>${base}</b>${speakIcon}</button></th>${tones.map(n=>`<td>${sound(standalone+n)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
     // LingoPet 216: with an initial chosen, every row joins it; a sound that Mandarin does not have stays empty
+    // LingoPet 221: the vowel column stays on the far left, so you always see which vowel the initial joined
     const lab = (key) => `<em>${ini}</em>${mark(key).slice(ini.length)}`;
-    return head + rows.map(([fin]) => {
+    const headI = `<table class="py-matrix ini" aria-label="Vowels by tone"><colgroup><col class="py-vc"><col><col><col><col><col></colgroup><thead><tr><th scope="col"><span class="py-sr">Vowel</span></th><th scope="col"><span class="py-sr">Syllable</span></th>${tones.map(n => `<th scope="col"><span>${n}</span>${curve(+n)}</th>`).join('')}</tr></thead><tbody>`;
+    return headI + rows.map(([fin]) => {
       const syl = spell(ini, fin), have = syl && idx && idx[syl] ? tones.filter(n => idx[syl][n]) : [];
-      if (!have.length) return `<tr class="py-none"><th scope="row"><span class="py-base off"><b>${fin}</b></span></th>${tones.map(() => '<td><span class="py-cell off" aria-hidden="true">–</span></td>').join('')}</tr>`;
-      return `<tr><th scope="row"><button type="button" class="py-row-play py-base" data-seq="${have.map(n=>syl+n).join(',')}" aria-label="Play ${syl}"><b><em>${ini}</em>${syl.slice(ini.length)}</b>${speakIcon}</button></th>${tones.map(n => `<td>${have.includes(n) ? sound(syl+n, lab(syl+n)) : '<span class="py-cell off" aria-hidden="true">–</span>'}</td>`).join('')}</tr>`;
+      const v = `<th scope="row" class="py-v" lang="zh-Latn">${fin}</th>`;
+      if (!have.length) return `<tr class="py-none">${v}<td><span class="py-base off" aria-hidden="true">–</span></td>${tones.map(() => '<td><span class="py-cell off" aria-hidden="true">–</span></td>').join('')}</tr>`;
+      return `<tr>${v}<td><button type="button" class="py-row-play py-base" data-seq="${have.map(n=>syl+n).join(',')}" aria-label="Play ${syl}"><b><em>${ini}</em>${syl.slice(ini.length)}</b>${speakIcon}</button></td>${tones.map(n => `<td>${have.includes(n) ? sound(syl+n, lab(syl+n)) : '<span class="py-cell off" aria-hidden="true">–</span>'}</td>`).join('')}</tr>`;
     }).join('') + '</tbody></table>';
   }
   function finalsBody() {
