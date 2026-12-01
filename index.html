@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.23.5', pend = false, busy = false;
+  var APPV = '12.23.6', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -1114,6 +1114,31 @@ em.neg,b.neg{color:var(--red-deep);font-style:normal}
 .sw-done.on{animation:sw-done 1.9s ease both}
 @keyframes sw-done{0%{opacity:0;transform:translate(-50%,-8px) scale(.85)}12%{opacity:1;transform:translate(-50%,0) scale(1.06)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px) scale(.96)}}
 @media (prefers-reduced-motion:reduce){.sw-done.on{animation:none;opacity:1;transform:translate(-50%,0)}}
+
+/* 230단계: 라운드 점 · 첫 화면 방향 안내 · 끝 화면 */
+.sw-rd{display:inline-flex;gap:4px;margin-right:8px;vertical-align:1px}
+.sw-rd i{width:7px;height:7px;border-radius:50%;background:#DCE2E8}
+.sw-rd i.done{background:#9FE1CB}.sw-rd i.on{background:var(--ink,#26303A)}
+.sw-how{display:flex;gap:12px;width:min(340px,88%)}
+.sw-how .hw{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 14px;border-radius:22px;background:#fff;box-shadow:0 10px 26px -18px rgba(38,48,58,.6)}
+.sw-how .hw b{font:900 17px/1.1 var(--font-ui);white-space:nowrap}
+.sw-how .hw-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.sw-how .hw-ic svg{width:26px;height:26px}
+.sw-how .hw-ar{width:34px;height:34px}
+.sw-how .hw-ar svg{width:100%;height:100%}
+.sw-how .l{color:#D9771F}.sw-how .l .hw-ic{background:#F2994A}.sw-how .l .hw-ar{transform:scaleX(-1);animation:hw-l 1.2s ease-in-out infinite}
+.sw-how .r{color:#1F9E7C}.sw-how .r .hw-ic{background:#2FC09A}.sw-how .r .hw-ar{animation:hw-r 1.2s ease-in-out infinite}
+@keyframes hw-l{50%{translate:-7px 0}}
+@keyframes hw-r{50%{translate:7px 0}}
+.sw-fin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;transform:scale(.92);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.sw-fin[hidden]{display:none}
+.sw-fin.on{opacity:1;transform:none}
+.sw-fin-ic{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:#2FC09A;color:#fff;box-shadow:0 14px 30px -16px rgba(47,192,154,.9)}
+.sw-fin-ic svg{width:48px;height:48px}
+.sw-fin b{font:900 28px/1.1 var(--font-ui);color:var(--ink,#26303A)}
+.sw-re{display:inline-flex;align-items:center;gap:8px;padding:14px 26px}
+.sw-re svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.sw-how .hw-ar{animation:none}}
 /* ───────── 강아지 방 배경 ───────── */
 .rm-stage{background:#FFF4E6}
 .rm-wall{position:absolute;left:0;right:0;top:0;height:62.5%;z-index:0;pointer-events:none;
@@ -12719,7 +12744,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
 
   const Swipe = (() => {
     const C = SWIPE_CONFIG;
-    let L, v, tp, words, root, track, cardEls = [], posEl, hintEl, startEl, againEl, doneEl, againT = 0, H = 0, idx = 0, active = -1, started = false, pass = { n: 0, seen: new Set(), heard: new Set(), paid: false };
+    let L, v, tp, words, root, track, cardEls = [], posEl, hintEl, startEl, againEl, finEl, againT = 0, H = 0, idx = 0, active = -1, started = false, pass = { n: 0, seen: new Set(), heard: new Set(), paid: false };
     let anim = 0, settleT = 0, moving = false, drag = null, ro = null, saveT = 0, dirty = false;
     const idOf = (w) => tp.id + ':' + w.ko;
 
@@ -12767,34 +12792,41 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const c = cur, s = vis; cur = null; vis = null;
       if (c) {
         if (c.n !== pass.n) return;                                   // 바퀴가 바뀌었으면 셈하지 않음
-        if (full || (performance.now() - c.at) / 1000 >= c.dur * HEARD_PART) { pass.heard.add(c.i); payCheck(); }
+        if (full || (performance.now() - c.at) / 1000 >= c.dur * HEARD_PART) pass.heard.add(c.i);
         return;
       }
       /* 95단계: 소리가 시작됐다는 신호가 끝내 안 온 카드(첫 카드에서 폰이 소리를 늦게·막아서 등) — 그 단어 길이의 80%만큼 머물렀으면 들은 것으로
          → 첫 바퀴만 코인이 안 나오던 것. 빨리 넘기면 여전히 안 셈 */
-      if (s && s.n === pass.n && !pass.heard.has(s.i) && (performance.now() - s.at) / 1000 >= SWIPE_CONFIG.speakDelayMs / 1000 + estDur(words[s.i].ko) * HEARD_PART + 0.25) { pass.heard.add(s.i); window.__swDwell = (window.__swDwell || 0) + 1; payCheck(); }
+      if (s && s.n === pass.n && !pass.heard.has(s.i) && (performance.now() - s.at) / 1000 >= SWIPE_CONFIG.speakDelayMs / 1000 + estDur(words[s.i].ko) * HEARD_PART + 0.25) { pass.heard.add(s.i); window.__swDwell = (window.__swDwell || 0) + 1; }
     }
 
-    /* ── 229단계: 카드 더미 — 오른쪽으로 넘기면 '알아요'(더미에서 빠짐), 왼쪽으로 넘기면 '다시'(더미 맨 뒤로 → 오른쪽으로 넘길 때까지 다시 나옴).
-       더미가 비면 한 바퀴 끝('All N words!') → 처음부터 새 바퀴 */
-    let queue = [], known = 0;
+    /* ── 230단계: 라운드 — 오른쪽 = 알아요(다음 라운드에 안 나옴), 왼쪽 = 몰라요(다음 라운드에 다시). 한 라운드 안에서는 한 번씩만.
+       모른다고 한 카드가 없거나 3라운드가 끝나면 끝. 왼쪽·오른쪽 상관없이 넘긴 카드 3장 = 1코인 (소리를 80% 들었을 때) */
+    const ROUNDS = 3;
+    let queue = [], nextQ = [], round = 1, roundN = 0, decided = 0, knownAll = new Set(), finished = false;
+    const dots = () => `<span class="sw-rd" aria-label="Round ${round} of ${ROUNDS}">${[1, 2, 3].map((r) => `<i class="${r < round ? 'done' : r === round ? 'on' : ''}"></i>`).join('')}</span>`;
     function stackPaint() {
-      const top = queue[0], nx = queue[1];
+      const top = finished ? -1 : queue[0], nx = finished ? -1 : queue[1];
       cardEls.forEach((c, k) => {
         const on = k === top, second = k === nx && nx !== top;
         c.classList.toggle('on', on); c.classList.toggle('next', second); c.hidden = !(on || second);
         c.setAttribute('aria-hidden', on ? 'false' : 'true'); c.querySelectorAll('button').forEach((b) => { b.tabIndex = on ? 0 : -1; });
         if (!on) { c.style.transform = ''; c.style.setProperty('--dx', 0); }
       });
-      posEl.innerHTML = `<b>${known}</b> / ${words.length}`;
+      posEl.innerHTML = `${dots()}<b>${decided}</b> / ${roundN}`;
     }
     function showTop() {
       const i = queue[0]; active = i; idx = i; stackPaint();
       rec(i, 'seen'); pass.seen.add(i); speak(i);
     }
+    function startRounds() {
+      queue = words.map((_, k) => k); nextQ = []; round = 1; roundN = queue.length; decided = 0; knownAll = new Set(); finished = false;
+      pass = { n: pass.n + 1, seen: new Set(), heard: new Set(), paid: false };
+    }
     function decide(dir) {
-      if (!started || moving || !queue.length) return;
+      if (!started || moving || finished || !queue.length) return;
       const i = queue[0], c = cardEls[i]; moving = true; silence(); hintEl.classList.add('gone');
+      if (pass.heard.has(i)) paySwipe(i);
       try { if (dir > 0) Sound.pop(); else Sound.tap(); } catch (e) { /* 무시 */ }
       c.style.transition = 'transform .3s cubic-bezier(.3,.6,.4,1), opacity .3s'; c.style.setProperty('--dx', dir);
       c.style.transform = `translateX(${dir * 120}%) rotate(${dir * 16}deg)`; c.style.opacity = '0';
@@ -12802,15 +12834,29 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       settleT = setTimeout(() => {
         if (my !== anim || !L.alive) return;
         c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.setProperty('--dx', 0);
-        queue.shift(); if (dir > 0) known++; else queue.push(i);
+        queue.shift(); decided++; if (dir > 0) knownAll.add(i); else nextQ.push(i);
         moving = false;
-        if (!queue.length) roundDone(); else showTop();
+        if (queue.length) showTop(); else roundEnd();
       }, 300);
     }
-    function roundDone() {
-      tally(); payCheck(true); posEl.innerHTML = `<b>${known}</b> / ${words.length}`;
-      const my = anim;
-      L.later(() => { if (my !== anim) return; again(); pass = { n: pass.n + 1, seen: new Set(), heard: new Set(), paid: false }; queue = words.map((_, k) => k); known = 0; showTop(); }, 1300);
+    function roundEnd() {
+      tally(); stackPaint();
+      if (!nextQ.length || round >= ROUNDS) { finish(); return; }
+      round++; queue = nextQ; nextQ = []; roundN = queue.length; decided = 0;
+      pass = { n: pass.n + 1, seen: new Set(), heard: new Set(), paid: false };
+      again(`Round ${round}`); stackPaint(); moving = true;      // 'Round 2' 동안은 넘기지 않음
+      const my = anim; L.later(() => { if (my !== anim || finished) return; moving = false; showTop(); }, 1300);
+    }
+    function finish() {
+      finished = true; active = -1; stackPaint();
+      const all = knownAll.size === words.length, noun = (tp.noun || [])[1] || 'words';
+      finEl.querySelector('b').textContent = all ? `All ${words.length} ${noun}!` : `${knownAll.size} / ${words.length}`;
+      finEl.classList.toggle('all', all); finEl.hidden = false; void finEl.offsetWidth; finEl.classList.add('on');
+      try { Sound.cheerTwinkle(); } catch (e) { /* 무시 */ }
+      try { if (tp.done) tp.done(); } catch (e) { /* 무시 */ }
+    }
+    function restart() {
+      Sound.tap(); finEl.classList.remove('on'); finEl.hidden = true; startRounds(); showTop();
     }
     /* 78단계 → 87단계: 코인 1개는 한 바퀴 동안 모든 단어를 (각각 소리의 80% 이상) 들었을 때 */
     /* 120단계: Basic Expressions(tp.perCard) — 다 들어야 1개가 아니라, 제대로 들은 표현마다 +1 (빨리 넘기면 0). 한 바퀴에 표현마다 한 번, 하루에 표현마다 3번까지 */
@@ -12819,31 +12865,20 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function pcLoad() { try { const o = JSON.parse(Pet.kv.get('sw:pc:' + tp.id) || '{}'); return o.d === dayKey() ? o : { d: dayKey(), c: {} }; } catch (e) { return { d: dayKey(), c: {} }; } }
     /* 229단계: 모든 단어 카드 공부 (한국어·일본어·중국어 · 한글 포함) — 소리를 80% 이상 들은 카드가 3장 모일 때마다 +1.
        한 바퀴에 카드마다 한 번 세고, 하루에 카드마다 3번(= 3바퀴)까지. 날이 바뀌면 다시 */
-    function payCards() {
-      const cp = pass.cp || (pass.cp = new Set()); let o = null, due = 0;
-      pass.heard.forEach((i) => {
-        if (cp.has(i)) return; cp.add(i);
-        o = o || pcLoad(); const n = o.c[i] || 0; if (n >= PC_MAX) return;
-        o.c[i] = n + 1; o.r = (o.r || 0) + 1; if (o.r >= 3) { o.r -= 3; due++; }
-      });
-      if (o) { try { Pet.kv.set('sw:pc:' + tp.id, JSON.stringify(o)); } catch (e) { /* 무시 */ } }
-      for (let k = 0; k < due; k++) {
-        window.__swCard = (window.__swCard || 0) + 1;
-        try { const A = Attempt.make({ flat: true, app: tp.app || 'snu', game: tp.game || 'swipe', cid: 'swc:' + tp.id + ':' + Date.now().toString(36) + ':' + k, timer: false, why: (tp.name ? tp.name + ' ' : '') + 'Learn' }); A.right(); A.close(); } catch (e) { /* 무시 */ }
-        try { Sound.coinDing ? Sound.coinDing(k) : Sound.chime(); } catch (e) { /* 무시 */ }
-      }
+    function paySwipe(i) {
+      const cp = pass.cp || (pass.cp = new Set()); if (cp.has(i)) return; cp.add(i);
+      const o = pcLoad(), n = o.c[i] || 0; if (n >= PC_MAX) return;
+      o.c[i] = n + 1; o.r = (o.r || 0) + 1; let due = 0; if (o.r >= 3) { o.r -= 3; due = 1; }
+      try { Pet.kv.set('sw:pc:' + tp.id, JSON.stringify(o)); } catch (e) { /* 무시 */ }
+      if (!due) return;
+      window.__swCard = (window.__swCard || 0) + 1;
+      try { const A = Attempt.make({ flat: true, app: tp.app || 'snu', game: tp.game || 'swipe', cid: 'swc:' + tp.id + ':' + Date.now().toString(36), timer: false, why: (tp.name ? tp.name + ' ' : '') + 'Learn' }); A.right(); A.close(); } catch (e) { /* 무시 */ }
+      try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
     }
-    function payCheck(end) {
-      payCards();
-      if (end && !pass.paid) {      // 한 바퀴 끝(다 알아요): 'All N words!' (한글은 Learn Words 완료)
-        pass.paid = true; doneEl.querySelector('b').textContent = `All ${words.length} ${(tp.noun || [])[1] || 'words'}!`; doneEl.querySelector('.sw-coin').hidden = true;
-        try { if (tp.done) tp.done(); } catch (e) { /* 무시 */ }
-        L.later(() => { doneEl.classList.remove('on'); void doneEl.offsetWidth; doneEl.classList.add('on'); }, 250);
-      }
-    }
-    function again(tries) {
-      try { if (typeof Cheer !== 'undefined' && Cheer.busy && Cheer.busy() && (tries || 0) < 20) { setTimeout(() => { if (againEl && againEl.isConnected) again((tries || 0) + 1); }, 160); return; } } catch (e) { /* 무시 */ }      // 154단계: 펫 응원과 겹치지 않게
+    function again(label, tries) {
+      try { if (typeof Cheer !== 'undefined' && Cheer.busy && Cheer.busy() && (tries || 0) < 20) { setTimeout(() => { if (againEl && againEl.isConnected) again(label, (tries || 0) + 1); }, 160); return; } } catch (e) { /* 무시 */ }      // 154단계: 펫 응원과 겹치지 않게
       try { Sound.cheerTwinkle(); } catch (e) { /* 무시 */ }
+      if (label) againEl.querySelector('b').textContent = label;
       againEl.classList.remove('on'); void againEl.offsetWidth; againEl.classList.add('on');
       clearTimeout(againT); againT = setTimeout(() => againEl.classList.remove('on'), 1500);
       window.__swAgain = (window.__swAgain || 0) + 1;
@@ -12882,6 +12917,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       root.style.setProperty('--sw-h', H + 'px');
     }
     const SW_KNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+    const SW_ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
     const SW_AGAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 3.6v5h5"/></svg>';
 
     function card(w, i) {
@@ -12906,17 +12942,21 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function mount(view, topic) {
       v = view; tp = topic; L = Life(); words = tp.words.slice();
       idx = 0; active = -1; started = false; moving = false; drag = null; H = 0; anim = 0; dirty = false; cur = null; pass = { n: 0, seen: new Set(), heard: new Set(), paid: false };
-      queue = words.map((_, k) => k); known = 0;
+      startRounds();
       Shell.title(tp.app === 'hangul' && tp.title ? tp.title : 'Learn Words');      // 229단계: 게임 이름만
       Shell.back(() => (tp.exit ? tp.exit() : Shell.go(Modes, tp)));      // 78단계: 한글 단원의 Learn Words도 이 화면
       Sound.duck(true);                                     // 배경 음악은 작게
       root = h('div', 'sw deck');
       root.innerHTML = `<div class="sw-track"></div><div class="sw-pos" aria-live="polite"></div>
         <div class="sw-again" role="status"><span class="sw-spark" aria-hidden="true">✦</span><b>Start again</b></div>
-        <div class="sw-done" role="status"><span class="sw-coin" aria-hidden="true">${coinIc()}</span><b>All ${words.length} ${(tp.noun || [])[1] || 'words'}!</b></div>
+        <div class="sw-fin" role="status" hidden><span class="sw-fin-ic" aria-hidden="true">${SW_KNOW}</span><b></b><button class="cta sw-re" type="button">${SW_AGAIN}<span>Again</span></button></div>
         <div class="sw-hint lr-hint" aria-hidden="true"><span class="lr l">${SW_AGAIN}</span><span class="lr r">${SW_KNOW}</span></div>
-        <div class="sw-start"><button class="cta sw-go" type="button">${ICON.speaker}<span>Tap to start</span></button></div>`;      // 229단계: 설명 문장 없이 둥둥 뜨는 화살표 + Swipe (세 언어 같음)
-      againEl = root.querySelector('.sw-again'); doneEl = root.querySelector('.sw-done');
+        <div class="sw-start"><div class="sw-how" role="img" aria-label="Swipe left if you don't know it. Swipe right if you know it.">
+          <span class="hw l"><span class="hw-ar">${SW_ARR}</span><span class="hw-ic">${SW_AGAIN}</span><b>Don't know</b></span>
+          <span class="hw r"><span class="hw-ar">${SW_ARR}</span><span class="hw-ic">${SW_KNOW}</span><b>Know</b></span></div>
+          <button class="cta sw-go" type="button">${ICON.speaker}<span>Tap to start</span></button></div>`;      // 230단계: 첫 화면에 왼쪽 = 몰라요 · 오른쪽 = 알아요      // 229단계: 설명 문장 없이 둥둥 뜨는 화살표 + Swipe (세 언어 같음)
+      againEl = root.querySelector('.sw-again'); finEl = root.querySelector('.sw-fin');
+      finEl.querySelector('.sw-re').addEventListener('click', restart);
       track = root.querySelector('.sw-track'); posEl = root.querySelector('.sw-pos'); hintEl = root.querySelector('.sw-hint'); startEl = root.querySelector('.sw-start');
       cardEls = words.map(card); track.append(...cardEls);  // 그림은 앱 안에 들어 있어 모든 카드를 미리 그려 둠
       v.appendChild(root);
@@ -12946,7 +12986,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       card.addEventListener('click', () => Shell.go(Swipe, tp));
       return card;
     }
-    return { id: 'swipe', mount, unmount, modeCard, get state() { return { idx, active, moving, started, H, queue: queue.slice(), known }; } };
+    return { id: 'swipe', mount, unmount, modeCard, get state() { return { idx, active, moving, started, H, queue: queue.slice(), next: nextQ.slice(), round, decided, known: knownAll.size, finished }; } };
   })();
   const HgSwipe = { id: 'hg-swipe', mount: (v, tp) => Swipe.mount(v, tp), unmount: () => Swipe.unmount() };      // 78단계: 한글 단원의 Learn Words
   window.__swState = () => Swipe.state;      // 시험용
@@ -16870,7 +16910,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.23.5';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.23.6';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
