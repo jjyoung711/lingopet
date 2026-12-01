@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.24.0', pend = false, busy = false;
+  var APPV = '12.24.1', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -1759,7 +1759,7 @@ button.pr-g:active{transform:translateY(1px)}
 .tour-hole{position:fixed;box-shadow:0 0 0 200vmax rgba(18,22,28,.62);transition:left .35s cubic-bezier(.3,.9,.3,1),top .35s cubic-bezier(.3,.9,.3,1),width .35s,height .35s,border-radius .35s;pointer-events:none}
 .tour-svg{position:fixed;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .tc{fill:none;stroke:#FFD43B;stroke-linecap:round;stroke-linejoin:round}
-.tc.o{stroke-width:5.5}.tc.o2{stroke-width:2.6;opacity:.65}.tc.a,.tc.ah{stroke-width:4.6}
+.tc.o{stroke-width:5}.tc.a,.tc.ah{stroke-width:4.5}
 .tour-cap{position:fixed;margin:0;white-space:nowrap;font:900 clamp(22px,6.6vw,28px)/1.2 var(--font-ui);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) rotate(-1.5deg);transition:opacity .25s .3s,transform .3s .3s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
 .tour-cap.on{opacity:1;transform:rotate(-1.5deg)}
 .tour-dots{position:fixed;left:50%;top:calc(24px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:6px;pointer-events:none}
@@ -3231,6 +3231,33 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .ig-test button svg{width:22px;height:22px;flex:none}.ig-test b{font:900 19px/1 var(--font-ui)}
 .ig-test .ig-r{font:900 14px/1 var(--font-ui);font-style:normal}
 .ig-test button.ok{background:#E7F8F2;color:#127A5E}.ig-test button.no{background:#FFF0F2;color:#D9455B}
+/* 230단계: 오디오 개선하기 — 휴대폰 설정 화면 그림 (One UI · iOS 느낌) */
+.au-scr{position:absolute;inset:22px 0 0;background:#F2F3F5;padding:4px 8px 8px;text-align:left;overflow:hidden}
+.au-scr.ios{background:#F2F2F7}
+.au-h{margin:16px 6px 10px;font-size:17px;font-weight:800;line-height:1.15;color:#111}
+.au-scr.ios .au-h{font-size:18px}
+.au-g{background:#fff;border-radius:14px;padding:3px 0;margin-bottom:7px}
+.au-scr.ios .au-g{border-radius:11px}
+.au-r{display:flex;align-items:center;gap:7px;margin:0;padding:7px 10px;min-height:16px;font-size:11px;line-height:1.25}
+.au-r>i{width:15px;height:15px;border-radius:5px;flex:none;background:#C9CED6}
+.au-r.on>i{background:#7C8BA1}
+.au-r b{font-weight:700;color:#111}
+.au-r b small{display:block;font-size:9px;font-weight:600;color:#3E7BFA;margin-top:1px}
+.au-r.ph span{display:block;height:7px;border-radius:4px;background:#E1E4E9}
+.au-r .g{margin-left:auto;display:grid;place-items:center;width:20px;height:20px;color:#555B66;flex:none}
+.au-r .g.dl{color:#3E7BFA}
+.au-ic{width:16px;height:16px;display:block}
+.au-r .rad{width:12px;height:12px;border-radius:50%;border:2px solid #9AA0A6;flex:none;box-sizing:border-box}
+.au-r .rad.on{border-color:#3E7BFA;background:radial-gradient(circle,#3E7BFA 0 38%,transparent 42%)}
+.au-home{position:absolute;inset:22px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;padding:22px 10px;align-content:start;background:linear-gradient(165deg,#BFD9FF,#E9DAFF)}
+.au-home.ios{background:linear-gradient(165deg,#FFD6C9,#C9D7FF)}
+.au-app{display:flex;flex-direction:column;align-items:center;gap:3px}
+.au-app i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
+.au-app em{display:block;width:26px;height:5px;border-radius:3px;background:rgba(255,255,255,.75)}
+.au-app.set i{background:#8E96A3;color:#fff}.au-app.set .au-ic{width:24px;height:24px}
+.au-app.set em{width:auto;height:auto;background:none;font-style:normal;font-size:10px;font-weight:700;color:#1E2430}
+.ig-t.row .au-r{position:relative}
+.au-r b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -9330,7 +9357,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       waitT = setTimeout(go, 1200);
     }
     function open() {
-      el = h('div', 'tour', `<div class="tour-hole"></div><svg class="tour-svg" aria-hidden="true"><defs><filter id="tourCrayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4"/></filter></defs><g filter="url(#tourCrayon)"><path class="tc o"/><path class="tc o2"/><path class="tc a"/><path class="tc ah"/></g></svg><p class="tour-cap" role="status" aria-live="polite"></p><div class="tour-dots" aria-hidden="true"></div><button class="tour-skip" type="button">Skip</button>`);
+      el = h('div', 'tour', `<div class="tour-hole"></div><svg class="tour-svg" aria-hidden="true"><path class="tc o"/><path class="tc a"/><path class="tc ah"/></svg><p class="tour-cap" role="status" aria-live="polite"></p><div class="tour-dots" aria-hidden="true"></div><button class="tour-skip" type="button">Skip</button>`);
       el.addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('.tour-skip')) { finish(); return; } try { Sound.tap(); } catch (er) { /* 무시 */ } next(); });
       document.body.appendChild(el); requestAnimationFrame(() => { if (el) el.classList.add('on'); });
       window.addEventListener('resize', place);
@@ -9340,7 +9367,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     /* 손으로 두 번 그린 듯한 동그라미 (조금 삐뚤게, 끝이 겹치게) */
     function oval(cx, cy, rx, ry, a0, turns, wob) {
       const n = 56, pts = [];
-      for (let k = 0; k <= n; k++) { const f = k / n, t = a0 + f * turns * 2 * Math.PI, j = 1 + wob * Math.sin(k * 1.9) + f * 0.07; pts.push(`${(cx + Math.cos(t) * rx * j).toFixed(1)} ${(cy + Math.sin(t) * ry * j).toFixed(1)}`); }
+      for (let k = 0; k <= n; k++) { const f = k / n, t = a0 + f * turns * 2 * Math.PI, j = 1 + wob * Math.sin(k * 0.9) + f * 0.035; pts.push(`${(cx + Math.cos(t) * rx * j).toFixed(1)} ${(cy + Math.sin(t) * ry * j).toFixed(1)}`); }
       return 'M' + pts.join(' L');
     }
     function draw(p, len, ms, delay) { p.style.transition = 'none'; p.style.strokeDasharray = len; p.style.strokeDashoffset = len; void p.getBoundingClientRect(); p.style.transition = `stroke-dashoffset ${ms}ms ease-out ${delay}ms`; p.style.strokeDashoffset = 0; }
@@ -9351,7 +9378,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const hole = el.querySelector('.tour-hole'), cap = el.querySelector('.tour-cap'), P = el.querySelectorAll('.tc');
       Object.assign(hole.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px', borderRadius: Math.min(r.width, r.height) / 2 + pad + 'px' });
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2, rx = r.width / 2 + pad + 9, ry = r.height / 2 + pad + 9;
-      P[0].setAttribute('d', oval(cx, cy, rx, ry, -2.3, 1.12, 0.03)); P[1].setAttribute('d', oval(cx + 1.5, cy - 1, rx * 1.04, ry * 1.05, -2.0, 1.0, 0.025));
+      P[0].setAttribute('d', oval(cx, cy, rx, ry, -2.3, 1.04, 0.012));      // 230단계: 한 바퀴만 (끝이 살짝 겹치게)
       cap.classList.remove('on'); cap.textContent = txt;
       const cw = cap.offsetWidth, ch = cap.offsetHeight, below = cy < H * 0.48, gap = 78;
       const left = Math.max(16, Math.min(W - 16 - cw, cx - cw / 2)), top = below ? Math.min(H - ch - 40, cy + ry + gap) : Math.max(56, cy - ry - gap - ch);
@@ -9361,10 +9388,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const th = Math.atan2(sy - cy, sx - cx), ex = cx + Math.cos(th) * (rx + 8), ey = cy + Math.sin(th) * (ry + 8);
       const mx = (sx + ex) / 2, my = (sy + ey) / 2, dx = ex - sx, dy = ey - sy, dl = Math.hypot(dx, dy) || 1, bend = Math.min(34, dl * 0.28) * (cx < W / 2 ? 1 : -1);
       const qx = mx - dy / dl * bend, qy = my + dx / dl * bend;
-      P[2].setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+      P[1].setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
       const ang = Math.atan2(ey - qy, ex - qx), L1 = 15, s1 = 0.5;
-      P[3].setAttribute('d', `M${(ex - L1 * Math.cos(ang - s1)).toFixed(1)} ${(ey - L1 * Math.sin(ang - s1)).toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${(ex - L1 * Math.cos(ang + s1)).toFixed(1)} ${(ey - L1 * Math.sin(ang + s1)).toFixed(1)}`);
-      draw(P[0], P[0].getTotalLength(), 480, 120); draw(P[1], P[1].getTotalLength(), 420, 300); draw(P[2], P[2].getTotalLength(), 300, 560); draw(P[3], P[3].getTotalLength(), 140, 840);
+      P[2].setAttribute('d', `M${(ex - L1 * Math.cos(ang - s1)).toFixed(1)} ${(ey - L1 * Math.sin(ang - s1)).toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${(ex - L1 * Math.cos(ang + s1)).toFixed(1)} ${(ey - L1 * Math.sin(ang + s1)).toFixed(1)}`);
+      draw(P[0], P[0].getTotalLength(), 520, 120); draw(P[1], P[1].getTotalLength(), 300, 600); draw(P[2], P[2].getTotalLength(), 140, 880);
       requestAnimationFrame(() => cap.classList.add('on'));
       el.querySelector('.tour-dots').innerHTML = list.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('');
     }
@@ -14750,8 +14777,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     /* 226단계: 먼저 English / 한국어를 고르고, 안내는 고른 말로만 (그림 속 휴대폰 메뉴 글자도 그 말로) */
     const W = {
       ko: { mDl: '휴대폰에 설치하기', mAu: '오디오 개선하기', start: '시작하기', android: '안드로이드', notYet: '아직 없어요',
-        au: { android: ['<b class="k">설정</b>', '<b class="k">일반</b>', '<b class="k">글자 읽어주기</b>', '<b class="k">기본 엔진</b> → <b>Google</b>', 'Google 옆 ⚙ → <b class="k">음성 데이터 설치</b>', '<b class="k">중국어</b> · <b class="k">일본어</b> 다운로드', '링고펫을 닫았다가 다시 열기'],
-          iphone: ['<b class="k">설정</b>', '<b class="k">손쉬운 사용</b>', '<b class="k">말하기 콘텐츠</b>', '<b class="k">음성</b>', '<b class="k">중국어</b> · <b class="k">일본어</b> 다운로드', '링고펫을 닫았다가 다시 열기'] },
+        galaxy: '갤럭시', reopen: '링고펫을 닫았다가<br>다시 열어요',
+        A: { set: '설정', gen: '일반', tts: '글자 읽어주기', eng: '기본 엔진', sam: '삼성 TTS 엔진', goo: 'Google 음성 인식 및 합성', inst: '음성 데이터 설치', zh: '중국어 (중국)', ja: '일본어 (일본)',
+          acc: '손쉬운 사용', spk: '말하기 콘텐츠', voi: '음성', izh: '중국어 (중국 본토)', ija: '일본어' },
+        as: ['<b class="k">설정</b>', '아래로 내려서<br><b class="k">일반</b>', '<b class="k">글자 읽어주기</b>', '<b class="k">기본 엔진</b>', '<b class="k">Google 음성 인식 및 합성</b>', 'Google 옆 <b class="k">⚙</b>', '<b class="k">음성 데이터 설치</b>', '<b class="k">중국어</b> 누르고 <b class="k">⬇</b><br><small>일본어도 똑같이</small>'],
+        ai: ['<b class="k">설정</b>', '<b class="k">손쉬운 사용</b>', '<b class="k">말하기 콘텐츠</b>', '<b class="k">음성</b>', '<b class="k">중국어</b> → 목소리 → <b class="k">⬇</b><br><small>일본어도 똑같이</small>'],
         share: '공유', bm: '북마크 추가', rl: '읽기 목록에 추가', find: '페이지에서 찾기', copy: '복사', fav: '즐겨찾기에 추가', a2h: '홈 화면에 추가', cancel: '취소', add: '추가', webapp: '웹 앱으로 열기',
         sm: ['북마크', '방문 기록', '다운로드', '광고 차단', '설정', '확대/축소'], sAdd: '현재 페이지 추가', sWhere: '다음에 현재 웹페이지 추가', sRows: ['북마크', '빠른 실행', '홈 화면', '저장된 페이지'],
         cm: ['새 탭', '새 시크릿 탭', '방문 기록', '북마크', '공유…', '페이지에서 찾기'], cA2h: '홈 화면에 추가', cDesk: '데스크톱 사이트', inst: '앱 설치', instBtn: '설치',
@@ -14765,8 +14795,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           chrome: ['오른쪽 위 <b class="k">⋮</b>', '<b class="k">홈 화면에 추가</b><br><small>또는 앱 설치</small>', '<b class="k">설치</b>'],
           done: '다 됐어요!<br>새 <b class="k">링고펫</b> 아이콘으로 여세요' } },
       en: { mDl: 'Download to your phone', mAu: 'Improve your audio', start: 'Start', android: 'Android', notYet: 'Not yet',
-        au: { android: ['<b class="k">Settings</b>', '<b class="k">General management</b>', '<b class="k">Text-to-speech</b>', '<b class="k">Preferred engine</b> → <b>Google</b>', '⚙ next to Google → <b class="k">Install voice data</b>', 'Download <b class="k">Chinese</b> · <b class="k">Japanese</b>', 'Close and reopen LingoPet'],
-          iphone: ['<b class="k">Settings</b>', '<b class="k">Accessibility</b>', '<b class="k">Spoken Content</b>', '<b class="k">Voices</b>', 'Download <b class="k">Chinese</b> · <b class="k">Japanese</b>', 'Close and reopen LingoPet'] },
+        galaxy: 'Galaxy', reopen: 'Close LingoPet<br>and open it again',
+        A: { set: 'Settings', gen: 'General management', tts: 'Text-to-speech', eng: 'Preferred engine', sam: 'Samsung text-to-speech engine', goo: 'Speech Services by Google', inst: 'Install voice data', zh: 'Chinese (China)', ja: 'Japanese (Japan)',
+          acc: 'Accessibility', spk: 'Spoken Content', voi: 'Voices', izh: 'Chinese (China mainland)', ija: 'Japanese' },
+        as: ['<b class="k">Settings</b>', 'Scroll down<br><b class="k">General management</b>', '<b class="k">Text-to-speech</b>', '<b class="k">Preferred engine</b>', '<b class="k">Speech Services by Google</b>', '<b class="k">⚙</b> next to Google', '<b class="k">Install voice data</b>', 'Tap <b class="k">Chinese</b>, then <b class="k">⬇</b><br><small>Same for Japanese</small>'],
+        ai: ['<b class="k">Settings</b>', '<b class="k">Accessibility</b>', '<b class="k">Spoken Content</b>', '<b class="k">Voices</b>', '<b class="k">Chinese</b> → a voice → <b class="k">⬇</b><br><small>Same for Japanese</small>'],
         share: 'Share', bm: 'Add Bookmark', rl: 'Add to Reading List', find: 'Find on Page', copy: 'Copy', fav: 'Add to Favorites', a2h: 'Add to Home Screen', cancel: 'Cancel', add: 'Add', webapp: 'Open as Web App',
         sm: ['Bookmarks', 'History', 'Downloads', 'Ad blockers', 'Settings', 'Zoom'], sAdd: 'Add page to', sWhere: 'Add current page to', sRows: ['Bookmarks', 'Quick access', 'Home screen', 'Saved pages'],
         cm: ['New tab', 'New Incognito tab', 'History', 'Bookmarks', 'Share…', 'Find in page'], cA2h: 'Add to Home screen', cDesk: 'Desktop site', inst: 'Install app', instBtn: 'Install',
@@ -14808,7 +14841,41 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     };
     const home = `<div class="ig-home">${['#FF9F43', '#54A0FF', '#1DD1A1', '#FF6B6B', '#A29BFE', '#FECA57', '#48DBFB', '#C8D6E5'].map((c) => `<i style="background:${c}"></i>`).join('')}<span class="ig-appc">${hl(`<img src="${ICO}" alt="">`, 'app')}<b>LingoPet</b></span></div>`;
     const DONE = () => [phone(home), w().st.done];
-    const path = () => { const p = P(); return S.k === 'iphone' ? (S.old ? p.iosOld : p.ios26) : S.k === 'android' ? (S.chrome ? p.chrome : p.samsung) : null; };
+    /* 230단계: 오디오 개선하기 — 갤럭시(One UI 7부터 다른 앱은 삼성 TTS를 못 써서 Google 엔진으로 돌아감 → Google 음성 데이터를 받음) · 아이폰. 한 장에 한 단계 */
+    const GEAR = '<svg viewBox="0 0 24 24" class="au-ic"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8 3.5-.1-1.2 2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2-1.2L15 3h-4l-.5 2.5a7.6 7.6 0 0 0-2 1.2l-2.4-.9-2 3.4 2 1.6L6 12l.1 1.2-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2 1.2L11 21h4l.5-2.5a7.6 7.6 0 0 0 2-1.2l2.4.9 2-3.4-2-1.6.1-1.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    const DLI = '<svg viewBox="0 0 24 24" class="au-ic"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const PH = (n) => Array.from({ length: n }, (_, k) => `<p class="au-r ph"><i></i><span style="width:${[62, 48, 70, 54, 40][k % 5]}%"></span></p>`).join('');      // 다른 줄은 회색 막대 (정확히 모르는 글자는 그리지 않음)
+    const grp = (rows) => `<div class="au-g">${rows}</div>`;
+    const scr = (title, body, ios) => `<div class="au-scr${ios ? ' ios' : ''}"><h4 class="au-h">${title}</h4>${body}</div>`;
+    const AP = () => {
+      const a = w().A, row = (txt, extra = '') => `<p class="au-r on"><i></i><b>${txt}</b>${extra}</p>`;
+      const home = (ios) => `<div class="au-home${ios ? ' ios' : ''}">${Array.from({ length: 10 }, (_, k) => `<span class="au-app"><i style="background:${['#FF9F43', '#54A0FF', '#1DD1A1', '#FF6B6B', '#A29BFE', '#FECA57', '#48DBFB', '#C8D6E5', '#FD79A8', '#55EFC4'][k]}"></i><em></em></span>`).join('')}${hl(`<span class="au-app set"><i>${GEAR}</i><em>${a.set}</em></span>`)}</div>`;
+      const engines = (pick, gear) => scr(a.eng, grp(`<p class="au-r"><span class="rad${pick ? '' : ' on'}"></span><b>${a.sam}</b><span class="g">${GEAR}</span></p>${pick
+        ? `<p class="au-r"><span class="rad on"></span><b>${a.goo}</b>${gear ? hl(`<span class="g">${GEAR}</span>`) : `<span class="g">${GEAR}</span>`}</p>`
+        : hl(`<p class="au-r on"><span class="rad"></span><b>${a.goo}</b><span class="g">${GEAR}</span></p>`, 'row')}`));
+      return {
+        galaxy: [
+          [phone(home(false)), 0],
+          [phone(scr(a.set, grp(PH(3)) + grp(PH(3)) + grp(PH(1) + hl(row(a.gen), 'row')))), 1],
+          [phone(scr(a.gen, grp(PH(3)) + grp(hl(row(a.tts), 'row') + PH(1)) + grp(PH(2)))), 2],
+          [phone(scr(a.tts, grp(hl(`<p class="au-r on"><b>${a.eng}<small>${a.sam}</small></b><span class="g">${GEAR}</span></p>`, 'row') + PH(1)) + grp(PH(2)))), 3],
+          [phone(engines(false)), 4],
+          [phone(engines(true, true)), 5],
+          [phone(scr(a.goo, grp(hl(row(a.inst), 'row') + PH(2)) + grp(PH(2)))), 6],
+          [phone(scr(a.inst, grp(PH(2) + hl(`<p class="au-r on"><b>${a.zh}</b><span class="g dl">${DLI}</span></p>`, 'row') + PH(1) + `<p class="au-r"><b>${a.ja}</b><span class="g dl">${DLI}</span></p>` + PH(1)))), 7],
+        ],
+        iphone: [
+          [phone(home(true)), 0],
+          [phone(scr(a.set, grp(PH(3)) + grp(PH(2) + hl(row(a.acc), 'row')) + grp(PH(2)), true)), 1],
+          [phone(scr(a.acc, grp(PH(3)) + grp(PH(1) + hl(row(a.spk), 'row') + PH(1)), true)), 2],
+          [phone(scr(a.spk, grp(PH(2)) + grp(hl(row(a.voi), 'row') + PH(1)), true)), 3],
+          [phone(scr(a.voi, grp(PH(2) + hl(row(a.izh, `<span class="g dl">${DLI}</span>`), 'row') + PH(1) + `<p class="au-r"><i></i><b>${a.ija}</b></p>` + PH(1)), true)), 4],
+        ],
+      };
+    };
+    const AUDONE = () => [`<div class="ig-test"><button type="button" data-l="zh" lang="zh-CN">${AU_IC}<b>中文</b><i class="ig-r"></i></button><button type="button" data-l="ja" lang="ja">${AU_IC}<b>日本語</b><i class="ig-r"></i></button></div>`, w().reopen];
+    const isAu = () => S.k === 'audioS' || S.k === 'audioI';
+    const path = () => { if (isAu()) { const q = AP()[S.k === 'audioI' ? 'iphone' : 'galaxy'], t = w(); return q.map(([pic, k]) => [pic, (S.k === 'audioI' ? t.ai : t.as)[k]]); } const p = P(); return S.k === 'iphone' ? (S.old ? p.iosOld : p.ios26) : S.k === 'android' ? (S.chrome ? p.chrome : p.samsung) : null; };
     /* 230단계: 처음 여는 사람 공지 — 언어 고르기 → 휴대폰에 설치하기 · 오디오 개선하기(기기에 중국어·일본어 음성 받기) */
     const DL_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></svg>';
     const AU_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
@@ -14849,35 +14916,31 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         box.querySelector('.ig-lback').addEventListener('click', () => { Sound.tap(); S = { k: 'lang', i: 0, lang: S.lang }; render(); });
         box.querySelector('.ig-start').addEventListener('click', () => { Sound.tap(); close(); });
       } else if (S.k === 'audio') {
-        const plat = S.plat || (ios ? 'iphone' : 'android');
         box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button><button class="ig-back ig-lback" type="button" aria-label="${t.back}">‹</button>
           <span class="ig-aui" aria-hidden="true">${AU_IC}</span><h2>${t.mAu}</h2>
-          <div class="ig-seg" role="tablist"><button type="button" role="tab" data-p="android" aria-selected="${plat === 'android'}">${t.android}</button><button type="button" role="tab" data-p="iphone" aria-selected="${plat === 'iphone'}">${t.iphone}</button></div>
-          <ol class="ig-steps">${t.au[plat].map((x) => `<li>${x}</li>`).join('')}</ol>
-          <div class="ig-test"><button type="button" data-l="zh" lang="zh-CN">${AU_IC}<b>中文</b><i class="ig-r"></i></button><button type="button" data-l="ja" lang="ja">${AU_IC}<b>日本語</b><i class="ig-r"></i></button></div>
-          <button class="cta ig-ok" type="button">${t.ok}</button>`;
-        box.querySelectorAll('.ig-seg button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S.plat = b.dataset.p; render(); }));
-        box.querySelectorAll('.ig-test button').forEach((b) => b.addEventListener('click', () => {      // 그 말 음성이 있으면 읽어 주고 ✓, 없으면 '아직 없어요'
-          const l = b.dataset.l, ok = hasV(l), r = b.querySelector('.ig-r');
-          b.classList.toggle('ok', ok); b.classList.toggle('no', !ok); r.textContent = ok ? '✓' : t.notYet;
-          if (ok) { try { Speech.unlock(); Speech.say(l === 'zh' ? '你好' : 'こんにちは', l); } catch (e) { /* 무시 */ } } else Sound.tap();
-        }));
+          <div class="ig-pick ${S.lang}"><button type="button" data-k="audioS"${!ios ? ' class="me"' : ''}><span class="ig-pi a"></span><b>${t.galaxy}</b></button>
+            <button type="button" data-k="audioI"${ios ? ' class="me"' : ''}><span class="ig-pi"></span><b>${t.iphone}</b></button></div>`;
+        box.querySelectorAll('.ig-pick button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: b.dataset.k, i: 0, lang: S.lang, dl: S.dl }; render(); }));
         box.querySelector('.ig-lback').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang, dl: S.dl }; render(); });
-        box.querySelector('.ig-ok').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang, dl: S.dl }; render(); });
       } else {
-        const L = path(), last = S.i >= L.length, st = last ? DONE() : L[S.i], n = L.length + 1;
+        const L = path(), au = isAu(), last = S.i >= L.length, st = last ? (au ? AUDONE() : DONE()) : L[S.i], n = L.length + 1;
         const quick = S.k === 'android' && deferred && S.i === 0;      // 설치 창을 바로 띄울 수 있으면 단추 하나
         box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button>
           <div class="ig-top"><button class="ig-back" type="button" aria-label="${t.back}">‹</button><span class="ig-dots">${Array.from({ length: n }, (_, k) => `<i class="${k === S.i ? 'on' : k < S.i ? 'done' : ''}"></i>`).join('')}</span><b class="ig-num">${S.i + 1} / ${n}</b></div>
           ${quick ? `<div class="ig-quick"><p class="ig-say">${t.quick}</p><button class="cta ig-now" type="button">${t.now}</button><p class="ig-or">${t.or} <button type="button" class="ig-manual">${t.manual}</button></p></div>`
             : `${st[0]}<p class="ig-say">${st[1]}</p>`}
           ${!quick ? `<div class="ig-nav">${last ? `<button class="cta ig-ok" type="button">${t.ok}</button>` : `<button class="cta ig-next" type="button">${t.next}</button>`}</div>` : ''}
-          ${!last && !quick ? `<p class="ig-alt"><button type="button" class="ig-sw">${S.k === 'iphone' ? t.swI(S.old) : t.swA(S.chrome)}</button></p>` : ''}
+          ${!last && !quick && !au ? `<p class="ig-alt"><button type="button" class="ig-sw">${S.k === 'iphone' ? t.swI(S.old) : t.swA(S.chrome)}</button></p>` : ''}
           ${S.k === 'android' && !S.chrome && !last && !quick ? `<p class="ig-note">${t.easy}</p>` : ''}`;
         const q = (s) => box.querySelector(s);
-        q('.ig-back').addEventListener('click', () => { Sound.tap(); if (S.i > 0) S.i--; else S = { k: 'pick', i: 0, lang: S.lang, dl: S.dl }; render(); });
+        q('.ig-back').addEventListener('click', () => { Sound.tap(); if (S.i > 0) S.i--; else S = { k: au ? 'audio' : 'pick', i: 0, lang: S.lang, dl: S.dl }; render(); });
         if (q('.ig-next')) q('.ig-next').addEventListener('click', () => { Sound.tap(); S.i++; render(); });
-        if (q('.ig-ok')) q('.ig-ok').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang, dl: true }; render(); });
+        if (q('.ig-ok')) q('.ig-ok').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang, dl: au ? S.dl : true }; render(); });
+        box.querySelectorAll('.ig-test button').forEach((b) => b.addEventListener('click', () => {      // 그 말 음성이 있으면 읽어 주고 ✓, 없으면 '아직 없어요'
+          const l = b.dataset.l, ok = hasV(l), r = b.querySelector('.ig-r');
+          b.classList.toggle('ok', ok); b.classList.toggle('no', !ok); r.textContent = ok ? '✓' : t.notYet;
+          if (ok) { try { Speech.unlock(); Speech.say(l === 'zh' ? '你好' : 'こんにちは', l); } catch (e) { /* 무시 */ } } else Sound.tap();
+        }));
         if (q('.ig-sw')) q('.ig-sw').addEventListener('click', () => { Sound.tap(); if (S.k === 'iphone') S.old = !S.old; else S.chrome = !S.chrome; S.i = 0; render(); });
         if (q('.ig-now')) q('.ig-now').addEventListener('click', async () => { Sound.tap(); const d = deferred; if (!d) { render(); return; } try { d.prompt(); const r = await d.userChoice; deferred = null; if (r && r.outcome === 'accepted') { S = { k: 'done', i: 0, lang: S.lang }; } } catch (e) { deferred = null; } render(); });
         if (q('.ig-manual')) q('.ig-manual').addEventListener('click', () => { Sound.tap(); deferred = null; render(); });
@@ -17035,7 +17098,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.24.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.24.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   const Start = {
     id: 'start',
