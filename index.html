@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.17.9', pend = false, busy = false;
+  var APPV = '12.18.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -4693,13 +4693,14 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   const Speech = (() => {
     const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
     const Utter = window.SpeechSynthesisUtterance;
-    const voices = { ko: null, en: null, ja: null };
+    const voices = { ko: null, en: null, ja: null, zh: null };
     let token = 0, cut = null, kick = false;
     const NOVELTY = /(novelty|whisper|bad news|bells|boing|bubbles|cellos|zarvox|trinoids|albert|fred|jester|organ|superstar|wobble|good news|hysterical|deranged)/;
     function rank(v, want) {
       const lang = String(v.lang || '').replace('_', '-').toLowerCase(), nm = String(v.name || '').toLowerCase();
       let s;
       if (want === 'ko') { if (!lang.startsWith('ko')) return -1; s = lang === 'ko-kr' ? 100 : 60; if (nm.includes('google')) s += 20; if (/yuna|sora|heami|sunhi|injoon|seoyeon|jimin/.test(nm)) s += 12; }
+      else if (want === 'zh') { if (!/^(zh|cmn)/.test(lang) || /hk|tw|yue|hant|mo/.test(lang)) return -1; s = lang === 'zh-cn' ? 100 : 60; if (nm.includes('google')) s += 20; if (/tingting|ting-ting|lili|lilian|yu-shu|xiaoxiao|yunxi|yunyang|huihui|yaoyao|kangkang|xiaoyi/.test(nm)) s += 12; if (/cantonese|taiwan|粵|台灣/.test(nm)) s -= 60; }
       else if (want === 'ja') { if (!lang.startsWith('ja')) return -1; s = lang === 'ja-jp' ? 100 : 60; if (nm.includes('google')) s += 20; if (/kyoko|otoya|nanami|haruka|ayumi|sayaka|mizuki|o-ren|hattori|ichiro|keita/.test(nm)) s += 12; }
       else { if (!lang.startsWith('en')) return -1; s = lang === 'en-us' ? 100 : 40; if (nm.includes('google us english')) s += 30; if (/samantha|aria|jenny|ava|allison|zira|michelle|karen|moira|tessa|serena|susan|victoria|kate|female/.test(nm)) s += 12; if (/\b(alex|guy|david|daniel|fred|tom|aaron|arthur|eddy|reed|rocko|grandpa|ralph|junior)\b/.test(nm)) s -= 8; }
       if (/natural|neural|online|premium|enhanced/.test(nm)) s += 25;
@@ -4710,7 +4711,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function pickVoices() {
       if (!synth) return;
       const list = synth.getVoices() || [];
-      for (const want of ['ko', 'en', 'ja']) { let best = null, bs = -1; for (const v of list) { const s = rank(v, want); if (s > bs) { bs = s; best = v; } } voices[want] = bs >= 0 ? best : null; }
+      for (const want of ['ko', 'en', 'ja', 'zh']) { let best = null, bs = -1; for (const v of list) { const s = rank(v, want); if (s > bs) { bs = s; best = v; } } voices[want] = bs >= 0 ? best : null; }
     }
     if (synth) { pickVoices(); if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', pickVoices); else synth.onvoiceschanged = pickVoices; }
     function unlock() { if (!synth || !Utter) return; try { pickVoices(); const u = new Utter(' '); u.volume = 0; u.lang = 'ko-KR'; synth.speak(u); } catch (e) { /* 무시 */ } }
@@ -4738,10 +4739,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         };
         const make = () => {
           const x = new Utter(text);
-          x.lang = lang === 'en' ? 'en-US' : lang === 'ja' ? 'ja-JP' : 'ko-KR';      // 영어는 영어 음성, 한국어는 한국어 음성, 일본어는 일본어 음성
+          x.lang = lang === 'en' ? 'en-US' : lang === 'ja' ? 'ja-JP' : lang === 'zh' ? 'zh-CN' : 'ko-KR';      // 영어는 영어 음성, 한국어는 한국어 음성, 일본어는 일본어 음성
           if (!voices[lang]) pickVoices();
           if (voices[lang]) x.voice = voices[lang];
-          x.rate = (opt && opt.rate) || (lang === 'en' ? 0.95 : lang === 'ja' ? 0.9 : 0.88); x.pitch = (opt && opt.pitch) || 1; x.volume = Math.max(0, Math.min(1, vol == null ? 1 : vol));      // opt: 응원 한 마디만 조금 높고 빠르게
+          x.rate = (opt && opt.rate) || (lang === 'en' ? 0.95 : lang === 'ja' ? 0.9 : lang === 'zh' ? 0.85 : 0.88); x.pitch = (opt && opt.pitch) || 1; x.volume = Math.max(0, Math.min(1, vol == null ? 1 : vol));      // opt: 응원 한 마디만 조금 높고 빠르게
           x.onstart = begin;
           x.onend = () => { if (!started && !mine && tries < 2 && Date.now() - spokeAt < 400) { retry(); return; } finish(true); };      // 시작도 안 하고 바로 끝남 = 삼켜짐
           x.onerror = (e) => {
@@ -8068,7 +8069,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   const cleanName = (s, n) => String(s || '').replace(/[<>&"'`\\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
   const hrs = (ms) => { const h = ms / HR; return h >= 1 ? Math.ceil(h) + 'h' : Math.max(1, Math.ceil(ms / 60000)) + 'm'; };
   const fmtTime = (ms) => { const m = Math.round(ms / 60000); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
-  const GAME_NAMES = { 'zh-tones':'Chinese · Four tones', 'zh-vowels':'Chinese · Vowels', 'zh-initials':'Chinese · Initials', 'zh-finals':'Chinese · More finals', 'zh-syllables':'Chinese · Build syllables', 'zh-words':'Chinese · Try with words', 'zh-word-listen':'Chinese · Listen & Choose', 'zh-sounds':'Chinese · Learn sounds', 'ja-listen': 'Japanese · Listen & Choose', 'ja-write': 'Japanese · Write', 'ja-match': 'Japanese · Picture Match', 'ja-say': 'Japanese · Say the Word', conj: 'SNU Korean+ · Conjugation', merge: 'SNU Korean+ · Jamo Game', syllable: 'SNU Korean+ · Picture Game', build: 'SNU Korean+ · Check the Meaning', rain: 'SNU Korean+ · Word Rain', connect: 'SNU Korean+ · Word Connect', beat: 'SNU Korean+ · Say It on the Beat', 'hg-beat': 'Hangul · Say It on the Beat', 'hg-connect': 'Hangul · Word Connect', 'hg-syllable': 'Hangul · Picture Game', match: 'SNU Korean+ · Word Match', swipe: 'SNU Korean+ · Word Swipe', 'hg-swipe': 'Hangul · Learn Words', quest: 'Find my pet',
+  const GAME_NAMES = { 'zh-tones':'Chinese · Four tones', 'zh-vowels':'Chinese · Vowels', 'zh-initials':'Chinese · Initials', 'zh-finals':'Chinese · More finals', 'zh-syllables':'Chinese · Build syllables', 'zh-words':'Chinese · Try with words', 'zh-word-listen':'Chinese · Listen & Choose', 'zh-sounds':'Chinese · Learn sounds', 'zh-be-learn':'Chinese · Basic Expressions', 'zh-match':'Chinese · Picture Match', 'zh-say':'Chinese · Say the Word', 'ja-listen': 'Japanese · Listen & Choose', 'ja-write': 'Japanese · Write', 'ja-match': 'Japanese · Picture Match', 'ja-say': 'Japanese · Say the Word', conj: 'SNU Korean+ · Conjugation', merge: 'SNU Korean+ · Jamo Game', syllable: 'SNU Korean+ · Picture Game', build: 'SNU Korean+ · Check the Meaning', rain: 'SNU Korean+ · Word Rain', connect: 'SNU Korean+ · Word Connect', beat: 'SNU Korean+ · Say It on the Beat', 'hg-beat': 'Hangul · Say It on the Beat', 'hg-connect': 'Hangul · Word Connect', 'hg-syllable': 'Hangul · Picture Game', match: 'SNU Korean+ · Word Match', swipe: 'SNU Korean+ · Word Swipe', 'hg-swipe': 'Hangul · Learn Words', quest: 'Find my pet',
     'hg-letter': 'Hangul · Letter Game', 'hg-word': 'Hangul · Picture Game', 'hg-meaning': 'Hangul · Total Review · Check the Meaning', 'hg-build': 'Hangul · Jamo Game', 'hg-rv-build': 'Hangul · Total Review · Jamo Game', 'hg-syl': 'Hangul · Total Review · Picture Game', 'hg-rain': 'Hangul · Total Review · Word Rain',
     'hg-f6-sort': 'Hangul · Final Consonants · Sort', 'hg-f6-listen': 'Hangul · Final Consonants · Listen', 'hg-f6-read': 'Hangul · Final Consonants · Build & Read',
     'hg-sounds': 'Hangul · Learn Sounds', say: 'SNU Korean+ · Say the Word', 'hg-say': 'Hangul · Say the Word', 'be-say': 'Basic Expressions · Say the Word', 'be-match': 'Basic Expressions · Picture Match', 'hg-cards': 'Hangul · Word Cards', 'hg-write': 'Hangul · Write Letters', 'hg-intro-play': 'Hangul · Introduction', 'hg-finals': 'Hangul · Final Consonants', 'hg-f6-learn': 'Hangul · Final Consonants · Learn' };
@@ -11666,6 +11667,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       'zh-l-vowels': { L: 'zh', cat: 'zhl', t: 'Listen to 3 sounds in Vowels 1', sub: 'Pinyin 2 · tap the sounds', n: 1, m: zhTap('vowels'), go: 'zh-2' },
       'zh-l-finals': { L: 'zh', cat: 'zhl', t: 'Listen to 6 sounds in Vowels 2', sub: 'Pinyin 3 · tap the sounds', n: 2, m: zhTap('finals'), go: 'zh-3' },
       'zh-l-syl': { L: 'zh', cat: 'zhl', t: 'Listen to 3 sounds in Vowels 3', sub: 'Pinyin 4 · tap the sounds', n: 1, m: zhTap('syllables'), go: 'zh-4' },
+      'zh-be': { L: 'zh', cat: 'zhb', t: 'Learn 3 Chinese expressions', sub: 'Chinese · Basic Expressions', n: 1, m: (e) => e.k === 'right' && e.game === 'zh-be-learn', go: 'zh-be' },      // 226단계: 중국어 Basic Expressions (일본어와 같은 퀘스트)
+      'zh-match': { L: 'zh', cat: 'zhb', t: 'Get 3 right in Picture Match', sub: 'Chinese · Basic Expressions', n: 3, m: (e) => e.k === 'right' && e.game === 'zh-match', go: 'zh-be' },
+      'zh-say': { L: 'zh', cat: 'zhb', t: 'Say 3 Chinese expressions', sub: 'Chinese · Say It', n: 3, m: (e) => e.k === 'right' && e.game === 'zh-say', go: 'zh-be' },
       'zh-finish': { L: 'zh', cat: 'zhp', t: 'Finish a Pinyin practice', sub: 'Any Pinyin step, to the end', n: 1, m: (e) => e.k === 'done' && /^zh-/.test(e.game || ''), go: 'zh' },
     };
     /* 한국어 단원 퀘스트 'u:4-2:rain' · 일본어 어휘 주제 퀘스트 'j:countries:rain' */
@@ -11722,7 +11726,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const dq = []; pickN(decks(), 2, r).forEach((d, k) => pickN(jg, k === 0 ? 2 : 1, r).forEach((g) => dq.push('j:' + d + ':' + g)));
         add(ofL('ja', 'jal'), 4); add(ofL('ja', 'jab'), 2); add(dq, 3); add(ofL('ja', 'jav'), 1);
       } else {
-        add(ofL('zh', 'zhp'), 6); add(ofL('zh', 'zhl'), 4);      // 216단계: 병음 = 성조 · 모음 1·2·3 · 단어
+        add(ofL('zh', 'zhp'), 5); add(ofL('zh', 'zhl'), 3); add(ofL('zh', 'zhb'), 2);      // 216단계: 병음 = 성조 · 모음 1·2·3 · 단어
       }
       add(ofL(L), N - out.length);      // 모자라면 같은 언어에서
       if (L === 'zh') {
@@ -11784,6 +11788,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         if (where === 'ja-letters') return Shell.go(Ja.JaLetters);
         if (where === 'ja-be') return Shell.go(Ja.JaBEMenu);
         if (where === 'ja-voc') return Shell.go(JV.Topics);
+        if (where === 'zh-be') return Shell.go(Ja.ZhBEMenu);
         const C = () => pinyinCourse();
         if (where === 'zh') return Shell.go(C().menu || C().hub);
         if (where === 'zh-charts') return Shell.go(C().charts || C().menu || C().hub);
@@ -11813,8 +11818,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       bd.textContent = n ? String(n) : '✓'; bd.classList.toggle('all', !n);
       b.setAttribute('aria-label', `Today's quests: ${langOf(L).name}, ${n} left`);
     }
-    const CAT_IC = { hg: '한', voc: '단', be: '표', conj: '활', jal: 'あ', jab: '表', jav: '語', zhp: '拼', zhl: '音' };
-    const CAT_L = { jal: 'ja', jab: 'ja', jav: 'ja', zhp: 'zh-CN', zhl: 'zh-CN' };
+    const CAT_IC = { hg: '한', voc: '단', be: '표', conj: '활', jal: 'あ', jab: '表', jav: '語', zhp: '拼', zhl: '音', zhb: '表' };
+    const CAT_L = { jal: 'ja', jab: 'ja', jav: 'ja', zhp: 'zh-CN', zhl: 'zh-CN', zhb: 'zh-CN' };
     function sheet(html) {
       const el = h('div', 'qs-sheet', `<div class="qs-shade"></div><section class="qs-box" role="dialog" aria-modal="true" aria-label="Today's quests">${html}</section>`);
       document.body.appendChild(el);
@@ -14310,6 +14315,22 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     { ja: 'もしもし。', kana: 'もしもし', ro: 'Moshi moshi.', en: 'Hello? — on the phone.', sit: 'Answering or starting a phone call.', alts: [] },
     { ja: 'すみません！', kana: 'すみません', ro: 'Sumimasen!', en: "Excuse me! — to get a server's attention.", sit: 'Calling a server at a restaurant.', alts: [] },
   ];
+  /* 226단계: Basic Expressions 중국어판 (한국어·일본어판과 같은 그림 · 같은 순서) · keys = 글자마다 병음 녹음 (null = 경성: 기기 음성) */
+  const ZH_BE_RAW = [
+    { zh: '你好。', py: 'Nǐ hǎo.', keys: ['ni3', 'hao3'], en: 'Hello.', sit: 'When you meet someone.' },
+    { zh: '很高兴认识你。', py: 'Hěn gāoxìng rènshi nǐ.', keys: ['hen3', 'gao1', 'xing4', 'ren4', 'shi2', 'ni3'], en: 'Nice to meet you.', sit: 'When you meet someone for the first time.' },
+    { zh: '你最近好吗？', py: 'Nǐ zuìjìn hǎo ma?', keys: ['ni3', 'zui4', 'jin4', 'hao3', null], en: 'How have you been?', sit: 'Asking someone you know how they are.' },
+    { zh: '谢谢。', py: 'Xièxie.', keys: ['xie4', 'xie4'], en: 'Thank you.', sit: 'When someone helps you.' },
+    { zh: '不客气。', py: 'Bú kèqi.', keys: ['bu2', 'ke4', 'qi4'], en: "You're welcome.", sit: 'Answering “Thank you.”' },
+    { zh: '对不起。', py: 'Duìbuqǐ.', keys: ['dui4', 'bu4', 'qi3'], en: "I'm sorry.", sit: 'After you make a mistake.' },
+    { zh: '打扰一下。', py: 'Dǎrǎo yíxià.', keys: ['da3', 'rao3', 'yi2', 'xia4'], en: 'Excuse me.', sit: 'Passing by someone, or entering a room.' },
+    { zh: '慢走。', py: 'Màn zǒu.', keys: ['man4', 'zou3'], en: 'Take care. — said to someone leaving.', sit: 'You stay. The other person leaves.' },
+    { zh: '再见。', py: 'Zàijiàn.', keys: ['zai4', 'jian4'], en: 'See you. — said by the person leaving.', sit: 'You leave. The other person stays.' },
+    { zh: '喂？', py: 'Wéi?', keys: ['wei2'], en: 'Hello? — on the phone.', sit: 'Answering or starting a phone call.' },
+    { zh: '服务员！', py: 'Fúwùyuán!', keys: ['fu2', 'wu4', 'yuan2'], en: "Excuse me! — to get a server's attention.", sit: 'Calling a server at a restaurant.' },
+  ];
+  let ZH_BE_C = null;
+  const ZB = () => ZH_BE_C || (ZH_BE_C = ZH_BE_RAW.map((x, i) => Object.assign(x, { img: BASIC_EXP[i].img, wh: BASIC_EXP[i].wh })));
   let JA_BE_C = null;
   const JB = () => JA_BE_C || (JA_BE_C = JA_BE_RAW.map((x, i) => { const p = (x.ja.match(/[。！？!?]+$/) || [''])[0], kanji = x.ja;      // 148단계: 한자 없이 가나로만 보임 (한자로 알아들어도 맞음)
     return Object.assign(x, { img: BASIC_EXP[i].img, wh: BASIC_EXP[i].wh, kanji, ja: (x.kana || kanji.replace(/[。！？!?]+$/, '')) + p, alts: [...new Set([...(x.alts || []), kanji])] }); }));      // 그림은 한국어판과 같은 것 (불러온 뒤에 채움)
@@ -14400,7 +14421,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
 
     /* 위·아래로 밀어 넘기는 카드 묶음 (글자 카드 · 표현 카드가 같이 씀) */
     /* 154단계: 끝까지 들었거나, 80% 넘게 들은 뒤 넘겼으면 '들음' (소리 길이: 녹음은 실제 길이, 기기 음성은 글자 수로 어림) */
-    const estSec = (t, lang) => { const n = [...String(t)].filter((c) => /[\u3040-\u30ff\uac00-\ud7a3a-z]/i.test(c)).length; return Math.max(0.45, (lang === 'ja' ? 0.13 : 0.2) * n + 0.3); };
+    const estSec = (t, lang) => { const n = [...String(t)].filter((c) => /[\u3040-\u30ff\uac00-\ud7a3\u3400-\u9fffa-z]/i.test(c)).length; return Math.max(0.45, (lang === 'ja' ? 0.13 : lang === 'zh' ? 0.3 : 0.2) * n + 0.3); };
     function listen(fn, text, lang, onHeard) {      // fn(on) = 소리 시작 (on(dur)은 소리가 시작될 때) → onHeard()는 많아야 한 번
       let t0 = 0, dur = 0, left = 0, paid = false;
       const pay = () => { if (paid) return; paid = true; onHeard(); };
@@ -14661,6 +14682,49 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         v.appendChild(wrap); GameArt.watch(wrap.querySelector('.ggrid'));
       },
     };
+    /* ── 226단계: Basic Expressions (중국어) — 일본어와 같은 구조 · 같은 코인 ── */
+    const ZhBEMenu = {
+      id: 'zh-be',
+      mount(v) {
+        Shell.title('Basic Expressions'); Shell.back(() => Shell.go(pinyinCourse().hub)); Sound.song('calm');
+        v.classList.add('scroll');
+        const demo = `<span class="be-mdemo" aria-hidden="true"><img src="${ZB()[0].img}" alt=""><b lang="zh-CN">你好</b></span>`;
+        const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
+          <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
+          <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('bematch', { status: done('zbe:match') ? 2 : 0, attrs: 'data-game="match"' })}${GameArt.card('say', { status: done('zbe:say') ? 2 : 0, attrs: 'data-game="say"' })}</div>`);
+        wrap.querySelector('.be-mode').addEventListener('click', () => { Sound.tap(); Shell.go(ZhBELearn); });
+        wrap.querySelectorAll('.gcard').forEach((c) => c.addEventListener('click', () => {
+          Sound.tap();
+          if (c.dataset.game === 'match') Shell.go(ZhMatch);
+          else Shell.go(BeSay, { id: 'zh-basic', lang: 'zh', words: ZB().map((x) => ({ ko: x.zh, zh: x.zh, pinyin: x.py, alts: [], en: x.en, img: x.img })), app: 'zh', game: 'zh-say', why: 'Chinese Basic Expressions Say the Word',
+            play: (w) => zhSay(w.zh, 'zsay:' + w.zh + ':' + Date.now().toString(36)), exit: () => { kv.set('c:zbe:say', '1'); Shell.go(ZhBEMenu); } });
+        }));
+        v.appendChild(wrap); GameArt.watch(wrap.querySelector('.ggrid'));
+      },
+    };
+    /* 중국어 소리: 문장 = 기기 중국어 음성 (없으면 글자마다 병음 녹음을 이어서) · 글자 칸 = 병음 녹음 */
+    const zhSay = (t, key, on) => { let st = false;
+      return Promise.resolve(AudioHub.say({ text: t, lang: 'zh', key, onstart: (d) => { st = true; if (on) on(d); } })).then((r) => {
+        if (r === true || r === 'cut' || st) return r;
+        const x = ZB().find((e) => e.zh === t), ks = x ? x.keys.filter(Boolean) : [];
+        if (!ks.length) return r;
+        if (on) on(0.5 * ks.length + 0.2);
+        return pinyinCourse().play(ks);
+      }); };
+    const zhSyl = (key, ch, tag) => (key ? pinyinCourse().play([key]) : AudioHub.say({ text: ch, lang: 'zh', key: tag }));
+    const isHan = (ch) => /[\u3400-\u9fff]/.test(ch);
+    const ZT = {
+      html(x) { const u = [...x.t].filter(isHan), tail = (String(x.t).match(/[。！？!?]+$/) || [''])[0]; return `<div class="be-tiles jt zh" lang="zh-CN"><span class="be-w">${u.map((s) => `<button type="button" class="be-t" data-s="${s}" aria-label="Listen: ${s}">${s}</button>`).join('')}${tail ? `<i class="be-p">${esc(tail)}</i>` : ''}</span></div>`; },
+    };
+    const ZH_C = {
+      lang: 'zh', ch: '表达', key: 'zbe', back: () => Shell.go(ZhBEMenu), match: () => ZhMatch,
+      list: () => ZB().map((x) => ({ t: x.zh, rd: '', ro: x.py, en: x.en, sit: x.sit, img: x.img, wh: x.wh, keys: x.keys })),
+      tiles: (x) => ZT.html(x), fit: (box, x) => JT.fit(box, [...x.t].filter(isHan).length),
+      tap: (x, k, s, idx) => zhSyl(x.keys[idx], s, 'zsyl:' + k + ':' + idx + ':' + Date.now().toString(36)),
+      say: (t, key, on) => zhSay(t, key, on),
+      played: (k, pass) => zhBePay(k, pass),
+      att: { app: 'zh', game: 'zh-match', cid: 'zh-match:', why: 'Chinese Basic Expressions Picture Match' }, matched: () => kv.set('c:zbe:match', '1'),
+    };
     /* 141단계: Learn Expressions · Picture Match를 한국어·일본어가 같은 화면으로 씀 (c = 언어별 설정) */
     const KO_RO = ['Annyeonghaseyo.', 'Mannaseo bangawoyo.', 'Jal jinaesseoyo?', 'Gamsahamnida.', 'Anieyo.', 'Joesonghamnida.', 'Sillyehamnida.', 'Annyeonghi gaseyo.', 'Annyeonghi gyeseyo.', 'Yeoboseyo.', 'Yeogiyo!'];
     const JA_C = {
@@ -14691,6 +14755,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     };
     const koPay = (k, pass) => payCard('basic', k, pass, { app: 'basic', game: 'be-swipe', why: 'Basic Expressions Learn' });
     const jaBePay = (k, pass) => payCard('ja-basic', k, pass, { app: 'ja', game: 'ja-be-learn', why: 'Japanese · Basic Expressions Learn' });
+    const zhBePay = (k, pass) => payCard('zh-basic', k, pass, { app: 'zh', game: 'zh-be-learn', why: 'Chinese · Basic Expressions Learn' });
     /* 한 바퀴 끝: 이번 바퀴에 모은 코인이 있으면 'Coins collected' + 지갑으로 날아가는 연출(이미 받은 코인 — 두 번 주지 않음) */
     function passFx(root, title) {
       const r = window.__coinFx && window.__coinFx.run;
@@ -14792,8 +14857,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const screen = { id: c.lang + '-match', mount, unmount() { if (L) L.end(); if (G && G.A) G.A.close(); AudioHub.voiceReset(); } };
       return screen;
     }
-    const JaBELearn = beLearn(JA_C), JaMatch = beMatch(JA_C), KoBELearn = beLearn(KO_C), KoMatch = beMatch(KO_C);
-    return { LangPick, JaHub, JaLetters, JaCards, JaListen, speakIcon:SPK, JaWrite, JaBEMenu, JaBELearn, JaMatch, KoBELearn, KoMatch };
+    const JaBELearn = beLearn(JA_C), JaMatch = beMatch(JA_C), KoBELearn = beLearn(KO_C), KoMatch = beMatch(KO_C), ZhBELearn = beLearn(ZH_C), ZhMatch = beMatch(ZH_C);
+    return { LangPick, JaHub, JaLetters, JaCards, JaListen, speakIcon:SPK, JaWrite, JaBEMenu, JaBELearn, JaMatch, KoBELearn, KoMatch, ZhBEMenu, ZhBELearn, ZhMatch };
   })();
   /* 183단계: 중국어 병음 — 한 줄(행)을 끝까지 들으면 +1코인, 하루 3코인까지. 204단계: 낱칸도 한글처럼 3번 들으면 +1코인 (paySoundTap 'zh') */
   function payRowListen(scope, key, why) {
@@ -15028,7 +15093,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   function pinyinCourse() {
     if (!mandarinCourse) mandarinCourse = window.makePinyinCourse({
       Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon:Ja.speakIcon, goIcon:ICON.go,
-      picker:LangPick, listening:zhListening, speaking:zhSpeaking, tapCoin:(scope,key,why,mode)=>mode === 'word' ? paySoundTap('zh',scope,key,why,1,'zh-words') : paySoundTap('zh',scope,key,why)
+      picker:LangPick, listening:zhListening, speaking:zhSpeaking, basic:Ja.ZhBEMenu, tapCoin:(scope,key,why,mode)=>mode === 'word' ? paySoundTap('zh',scope,key,why,1,'zh-words') : paySoundTap('zh',scope,key,why)
     });
     return mandarinCourse;
   }
@@ -15388,7 +15453,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.17.9';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.18.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -15538,13 +15603,14 @@ function bootHangul(HROOT, HOSTEL, HUB) {
   const Speech = (() => {
     const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
     const Utter = window.SpeechSynthesisUtterance;
-    const voices = { ko: null, en: null, ja: null };
+    const voices = { ko: null, en: null, ja: null, zh: null };
     let token = 0, cut = null, kick = false;
     const NOVELTY = /(novelty|whisper|bad news|bells|boing|bubbles|cellos|zarvox|trinoids|albert|fred|jester|organ|superstar|wobble|good news|hysterical|deranged)/;
     function rank(v, want) {
       const lang = String(v.lang || '').replace('_', '-').toLowerCase(), nm = String(v.name || '').toLowerCase();
       let s;
       if (want === 'ko') { if (!lang.startsWith('ko')) return -1; s = lang === 'ko-kr' ? 100 : 60; if (nm.includes('google')) s += 20; if (/yuna|sora|heami|sunhi|injoon|seoyeon|jimin/.test(nm)) s += 12; }
+      else if (want === 'zh') { if (!/^(zh|cmn)/.test(lang) || /hk|tw|yue|hant|mo/.test(lang)) return -1; s = lang === 'zh-cn' ? 100 : 60; if (nm.includes('google')) s += 20; if (/tingting|ting-ting|lili|lilian|yu-shu|xiaoxiao|yunxi|yunyang|huihui|yaoyao|kangkang|xiaoyi/.test(nm)) s += 12; if (/cantonese|taiwan|粵|台灣/.test(nm)) s -= 60; }
       else if (want === 'ja') { if (!lang.startsWith('ja')) return -1; s = lang === 'ja-jp' ? 100 : 60; if (nm.includes('google')) s += 20; if (/kyoko|otoya|nanami|haruka|ayumi|sayaka|mizuki|o-ren|hattori|ichiro|keita/.test(nm)) s += 12; }
       else { if (!lang.startsWith('en')) return -1; s = lang === 'en-us' ? 100 : 40; if (nm.includes('google us english')) s += 30; if (/samantha|aria|jenny|ava|allison|zira|michelle|karen|moira|tessa|serena|susan|victoria|kate|female/.test(nm)) s += 12; if (/\b(alex|guy|david|daniel|fred|tom|aaron|arthur|eddy|reed|rocko|grandpa|ralph|junior)\b/.test(nm)) s -= 8; }
       if (/natural|neural|online|premium|enhanced/.test(nm)) s += 25;
@@ -15555,7 +15621,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     function pickVoices() {
       if (!synth) return;
       const list = synth.getVoices() || [];
-      for (const want of ['ko', 'en', 'ja']) { let best = null, bs = -1; for (const v of list) { const s = rank(v, want); if (s > bs) { bs = s; best = v; } } voices[want] = bs >= 0 ? best : null; }
+      for (const want of ['ko', 'en', 'ja', 'zh']) { let best = null, bs = -1; for (const v of list) { const s = rank(v, want); if (s > bs) { bs = s; best = v; } } voices[want] = bs >= 0 ? best : null; }
     }
     if (synth) { pickVoices(); if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', pickVoices); else synth.onvoiceschanged = pickVoices; }
     function unlock() { if (!synth || !Utter) return; try { pickVoices(); const u = new Utter(' '); u.volume = 0; u.lang = 'ko-KR'; synth.speak(u); } catch (e) { /* 무시 */ } }

@@ -1,5 +1,5 @@
 'use strict';
-window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon, goIcon, picker, listening, speaking, tapCoin}) {
+window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon, goIcon, picker, listening, speaking, tapCoin, basic}) {
   const tones = ['1', '2', '3', '4'];
   const vowels = [['a','a'], ['o','o'], ['e','e'], ['i','yi'], ['u','wu'], ['ü','yu']];
   const finals = [['ai','ai'], ['ei','ei'], ['ao','ao'], ['ou','ou']];
@@ -107,8 +107,10 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     id:'zh-hub', mount(view) {
       Shell.title('Chinese'); Shell.back(() => Shell.go(picker)); Sound.song('calm'); view.classList.add('scroll');
       const page = h('section','hub ja-hub',`<h2 class="h-title">Chinese <span lang="zh-CN">中文</span></h2>
-        <button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="zh-CN">拼音</span><span class="tx"><b>Pinyin</b></span><span class="go">${goIcon}</span></button>`);
-      page.querySelector('button').onclick = () => { Sound.tap(); Shell.go(menu); };
+        <button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="zh-CN">拼音</span><span class="tx"><b>Pinyin</b></span><span class="go">${goIcon}</span></button>
+        ${basic ? `<button class="tile-card hub-card ja-be zh-be" type="button"><span class="hb-big" lang="zh-CN">表达</span><span class="tx"><b>Basic Expressions</b></span><span class="go">${goIcon}</span></button>` : ''}`);
+      page.querySelector('.ja-let').onclick = () => { Sound.tap(); Shell.go(menu); };
+      if (basic) page.querySelector('.zh-be').onclick = () => { Sound.tap(); Shell.go(basic); };      // LingoPet 226: Basic Expressions after Pinyin
       view.appendChild(page);
     }
   };
@@ -314,5 +316,5 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       finish:()=>Pet.gameDone('zh-word-listen:'+Date.now().toString(36),'zh-word-listen')
     }});
   }
-  return {hub, menu, reference, charts:menu};
+  return {hub, menu, reference, charts:menu, play, stop};
 };
