@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.15.1', pend = false, busy = false;
+  var APPV = '12.15.2', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -11661,12 +11661,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function open() {
       if (document.querySelector('.qs-sheet')) return;
       const q = state(); if (!q) return;
-      const tot = LANGS.reduce((s, x) => s + doneOf(x.id), 0);
-      const el = sheet(`<header class="qs-head"><span class="qs-hic">${QUEST_IC}</span><div><h2>Today's Quests</h2><p>Pick a language · 10 quests each · <b>+1 XP</b> per quest</p></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>
+      const el = sheet(`<header class="qs-head"><span class="qs-hic">${QUEST_IC}</span><div><h2>Today's Quests</h2></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>
         <div class="qs-langs">${LANGS.map((x) => { const d = doneOf(x.id); return `<button class="qs-lang${d >= N ? ' all' : ''}" type="button" data-l="${x.id}" aria-label="${x.name}: ${d} of ${N} done">
           <span class="ql-ic" lang="${x.lang}" aria-hidden="true">${x.ic}</span><span class="ql-tx"><b>${x.name}</b><small lang="${x.lang}">${x.native}</small><span class="ql-bar" aria-hidden="true"><i style="width:${d / N * 100}%"></i></span></span>
           <span class="ql-n" aria-hidden="true">${d >= N ? CHECK_IC : `<span><b>${d}</b>/${N}</span>`}<em>+${d} XP</em></span></button>`; }).join('')}</div>
-        <p class="qs-foot">${tot >= N * 3 ? 'All three languages done! <b>+30 XP</b> today.' : `One language = <b>+10 XP</b> · all three = <b>+30 XP</b> a day.`}</p>`);
+      `);
       el.querySelector('.qs-x').addEventListener('click', () => { Sound.tap(); close(el); });
       el.querySelectorAll('.qs-lang').forEach((b) => b.addEventListener('click', () => {
         Sound.tap(); q.last = b.dataset.l; try { Pet.save('quests'); } catch (e) { /* 무시 */ }
@@ -11677,14 +11676,14 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     /* 2) 고른 언어의 퀘스트 10개 */
     function openList(L) {
       const all = list(L), n = all.filter((x) => x.done).length, lg = langOf(L);
-      const el = sheet(`<header class="qs-head"><button class="qs-bk" type="button" aria-label="Back to languages">‹</button><span class="qs-hic ql-ic" lang="${lg.lang}" aria-hidden="true">${lg.ic}</span><div><h2>${lg.name} Quests</h2><p>${n}/${all.length} done · each quest = <b>+1 XP</b></p></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>
+      const el = sheet(`<header class="qs-head"><button class="qs-bk" type="button" aria-label="Back to languages">‹</button><span class="qs-hic ql-ic" lang="${lg.lang}" aria-hidden="true">${lg.ic}</span><div><h2>${lg.name} Quests</h2></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>
         <div class="qs-prog"><i style="width:${(n / Math.max(1, all.length)) * 100}%"></i></div>
         <ol class="qs-list">${all.map((x) => `<li class="qs-it${x.done ? ' done' : ''}" data-c="${x.cat}">
           <span class="qs-cat" lang="${CAT_L[x.cat] || 'ko'}" aria-hidden="true">${CAT_IC[x.cat] || '★'}</span>
-          <span class="qs-main"><b>${esc(x.t)}</b><small>${esc(x.sub || '')}</small>${x.n > 1 && !x.done ? `<span class="qs-bar" aria-hidden="true"><i style="width:${(x.have / x.n) * 100}%"></i></span>` : ''}</span>
+          <span class="qs-main"><b>${esc(x.t)}</b>${x.n > 1 && !x.done ? `<span class="qs-bar" aria-hidden="true"><i style="width:${(x.have / x.n) * 100}%"></i></span>` : ''}</span>
           ${x.done ? `<span class="qs-ok" aria-label="Done, +1 XP">${CHECK_IC}<em>+1 XP</em></span>` : `<button class="qs-go" type="button" data-go="${x.go}" aria-label="Go: ${esc(x.t)}">${x.n > 1 ? `<small>${x.have}/${x.n}</small>` : ''}Go</button>`}
         </li>`).join('')}</ol>
-        <p class="qs-foot">${n >= all.length ? `All done! <b>+10 XP</b> from ${esc(lg.name)} today.` : `Finish all 10 for <b>+10 XP</b>. New quests every day.`}</p>`);
+      `);
       el.querySelector('.qs-x').addEventListener('click', () => { Sound.tap(); close(el); });
       el.querySelector('.qs-bk').addEventListener('click', () => { Sound.tap(); el.remove(); open(); });
       el.querySelectorAll('.qs-go').forEach((b) => b.addEventListener('click', () => { Sound.tap(); el.remove(); go(b.dataset.go); }));
@@ -15106,7 +15105,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.15.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.15.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
