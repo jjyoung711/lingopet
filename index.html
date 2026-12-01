@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.17.8', pend = false, busy = false;
+  var APPV = '12.17.9', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -160,39 +160,51 @@
     down: '<svg viewBox="0 0 40 56"><path d="M20 4v40M8 32l12 14 12-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
   var ic = function (k) { return '<span class="si-ic">' + SVG[k] + '</span>'; };
-  /* 기기별 단계: [영어, 한국어] · 화살표 자리 */
-  function plan() {
+  /* 226단계: 그림 위주 안내 — 단계마다 작은 폰 그림(누를 자리가 반짝) + 아래에 짧은 말 (영어 · 한국어) */
+  var framed = (function () { try { return window.top !== window.self; } catch (e) { return true; } })();      // Claude 미리보기(틀 안)에서는 설치 안내 없음
+  window.__inClaude = framed || /(^|\.)claude\.ai$|claudeusercontent|anthropic/i.test(location.hostname);      // 앱의 설치 안내(InstallGuide)도 이것을 봄
+  var hit = function (inner, cls) { return '<span class="si-hit' + (cls ? ' ' + cls : '') + '">' + inner + '</span>'; };
+  var bar = function (where, pos, icon) { return '<div class="si-bar ' + where + '"><i class="u"></i>' + '<span class="si-at ' + pos + '">' + hit(SVG[icon]) + '</span></div>'; };
+  var rows = function (icon, n) { var o = ''; for (var i = 0; i < 4; i++) o += i === n ? '<span class="si-row on">' + hit('<span class="si-rc">' + SVG[icon] + '</span><i></i>', 'row') + '</span>' : '<span class="si-row"><b></b><i></i></span>'; return '<div class="si-menu">' + o + '</div>'; };
+  var dlg = function () { return '<div class="si-dlg"><img src="' + iconSrc(iconPet, 192) + '" alt=""><i></i>' + hit('', 'btn') + '</div>'; };
+  var sheetAdd = function () { return '<div class="si-sh"><span class="si-shh"><i></i>' + hit('', 'add') + '</span><img src="' + iconSrc(iconPet, 192) + '" alt=""><i class="l"></i></div>'; };
+  var ph = function (inner) { return '<span class="si-ph">' + inner + '</span>'; };
+  function plan() {      // 단계: [그림, 영어, 한국어] · 화살표 자리
     if (ios && !iosOther && ios26) return { at: 'br', steps: [
-      ['Tap ' + ic('dots') + ' at the bottom right.', '오른쪽 아래 ' + ic('dots') + ' 를 누르세요.'],
-      ['Tap ' + ic('share') + ' <b>Share</b>.', ic('share') + ' <b>공유</b>를 누르세요.'],
-      ['Scroll down. Tap ' + ic('plus') + ' <b>Add to Home Screen</b>.', '아래로 내려서 ' + ic('plus') + ' <b>홈 화면에 추가</b>를 누르세요.'],
-      ['Tap <b>Add</b> at the top right.', '오른쪽 위 <b>추가</b>를 누르세요.']] };
+      [ph(bar('b', 'r', 'dots')), 'Tap ···', '··· 누르기'],
+      [ph(rows('share', 0)), 'Share', '공유'],
+      [ph(rows('plus', 2)), 'Add to Home Screen', '홈 화면에 추가'],
+      [ph(sheetAdd()), 'Add', '추가']] };
     if (ios && !iosOther) return { at: 'bc', steps: [
-      ['Tap ' + ic('share') + ' at the bottom.', '아래쪽 ' + ic('share') + ' 를 누르세요.'],
-      ['Scroll down. Tap ' + ic('plus') + ' <b>Add to Home Screen</b>.', '아래로 내려서 ' + ic('plus') + ' <b>홈 화면에 추가</b>를 누르세요.'],
-      ['Tap <b>Add</b> at the top right.', '오른쪽 위 <b>추가</b>를 누르세요.']] };
+      [ph(bar('b', 'c', 'share')), 'Tap Share', '공유 누르기'],
+      [ph(rows('plus', 2)), 'Add to Home Screen', '홈 화면에 추가'],
+      [ph(sheetAdd()), 'Add', '추가']] };
     if (ios) return { at: 'tr', steps: [
-      ['Tap ' + ic('share') + ' at the top right.', '오른쪽 위 ' + ic('share') + ' 를 누르세요.'],
-      ['Tap ' + ic('plus') + ' <b>Add to Home Screen</b>.', ic('plus') + ' <b>홈 화면에 추가</b>를 누르세요.'],
-      ['Tap <b>Add</b>.', '<b>추가</b>를 누르세요.']] };
+      [ph(bar('t', 'r', 'share')), 'Tap Share', '공유 누르기'],
+      [ph(rows('plus', 1)), 'Add to Home Screen', '홈 화면에 추가'],
+      [ph(sheetAdd()), 'Add', '추가']] };
     if (samsung) return { at: 'br', steps: [
-      ['Tap ' + ic('burger') + ' at the bottom right.', '오른쪽 아래 ' + ic('burger') + ' 를 누르세요.'],
-      ['Tap <b>Add page to</b> → <b>Home screen</b>.', '<b>현재 페이지 추가</b> → <b>홈 화면</b>을 누르세요.'],
-      ['Tap <b>Add</b>.', '<b>추가</b>를 누르세요.']] };
+      [ph(bar('b', 'r', 'burger')), 'Tap ☰', '☰ 누르기'],
+      [ph(rows('plus', 1)), 'Add page to<br>→ Home screen', '현재 페이지 추가<br>→ 홈 화면'],
+      [ph(dlg()), 'Add', '추가']] };
     return { at: 'tr', steps: [
-      ['Tap ' + ic('vdots') + ' at the top right.', '오른쪽 위 ' + ic('vdots') + ' 를 누르세요.'],
-      ['Tap <b>Add to Home screen</b> or <b>Install app</b>.', '<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요.'],
-      ['Tap <b>Install</b> (or <b>Add</b>).', '<b>설치</b>(또는 <b>추가</b>)를 누르세요.']] };
+      [ph(bar('t', 'r', 'vdots')), 'Tap ⋮', '⋮ 누르기'],
+      [ph(rows('plus', 1)), 'Add to Home screen', '홈 화면에 추가'],
+      [ph(dlg()), 'Install', '설치']] };
   }
-  var NOTE = '<p class="si-note">Your pet is saved in the home-screen app, so start there.<br><span lang="ko">펫은 홈 화면 앱 안에 저장돼요. 꼭 새 아이콘으로 여세요.</span></p>';
+  /* 펫은 홈 화면 앱 안에 저장됨 → 꼭 새 아이콘으로 열기 (그림 한 줄) */
+  function note() { return '<p class="si-note"><img src="' + iconSrc(iconPet, 192) + '" alt=""><span>Your pet lives in this icon.<small lang="ko">펫은 이 아이콘 안에 살아요.</small></span></p>'; }
+  function home() {      // 홈 화면 그림: 앱 칸들 사이에 내 펫 아이콘
+    var t = ''; for (var i = 0; i < 8; i++) t += i === 5 ? '<span class="si-me"><img class="si-app" src="' + iconSrc(iconPet, 192) + '" alt=""><i class="si-plus">+</i></span>' : '<i class="si-tile c' + (i % 4) + '"></i>';
+    return '<div class="si-home" aria-hidden="true">' + t + '</div>';
+  }
   function welcome() {
-    if (shown || standalone || inapp || !(ios || android) || snoozed()) return; shown = true;
+    if (shown || standalone || inapp || window.__inClaude || window.__install || !(ios || android) || snoozed()) return; shown = true;      // 226단계: 앱 안의 그림 안내(InstallGuide)가 있으면 이 옛 안내는 띄우지 않음 (두 번 겹쳐 뜨던 것)
     root = document.createElement('div'); root.className = 'si-wrap'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Add to Home Screen');
-    var pick = adopted() ? '' : '<div class="si-pick" aria-label="Choose your app icon"><span class="si-pick-t">Choose your icon · <span lang="ko">아이콘 고르기</span></span><div class="si-pets">' +
-      PETS.map(function (id) { return '<button type="button" class="si-pet' + (id === iconPet ? ' on' : '') + '" data-id="' + id + '" aria-label="' + id + '"><img src="' + iconSrc(id, 192) + '" alt="" width="52" height="52" loading="lazy"></button>'; }).join('') + '</div></div>';
-    root.innerHTML = '<div class="si-card"><img class="si-app" src="' + iconSrc(iconPet, 192) + '" alt="" width="88" height="88"><b class="si-name">LingoPet</b>' +
-      '<p class="si-sub">Put the app on your home screen.<br><span lang="ko">홈 화면에 앱을 놓아 두세요.</span></p>' + pick +
-      '<button type="button" class="si-go">' + ic('plus') + '<span>Add to Home Screen<small lang="ko">홈 화면에 추가하기</small></span></button>' + NOTE +
+    var pick = adopted() ? '' : '<div class="si-pets" aria-label="Choose your app icon">' +
+      PETS.map(function (id) { return '<button type="button" class="si-pet' + (id === iconPet ? ' on' : '') + '" data-id="' + id + '" aria-label="' + id + '"><img src="' + iconSrc(id, 192) + '" alt="" width="52" height="52" loading="lazy"></button>'; }).join('') + '</div>';
+    root.innerHTML = '<div class="si-card">' + home() + '<b class="si-name">LingoPet</b>' + pick +
+      '<button type="button" class="si-go">' + ic('plus') + '<span>Add to Home Screen<small lang="ko">홈 화면에 추가하기</small></span></button>' + note() +
       '<button type="button" class="si-no">Not now · <span lang="ko">나중에</span></button></div>';
     document.body.appendChild(root);
     root.querySelector('.si-go').addEventListener('click', go);
@@ -201,7 +213,7 @@
         var id = b.getAttribute('data-id'); if (id === iconPet) return;
         try { localStorage.setItem('site-icon-pet', id); } catch (e) { /* 무시 */ }
         if (android) { location.reload(); return; }      // 안드로이드는 설치 창이 페이지를 열 때의 아이콘을 쓰므로 새 아이콘으로 다시 열기
-        setIcon(id); root.querySelector('.si-app').src = iconSrc(id, 192);
+        setIcon(id); Array.prototype.forEach.call(root.querySelectorAll('.si-app,.si-note img'), function (im) { im.src = iconSrc(id, 192); });
         Array.prototype.forEach.call(root.querySelectorAll('.si-pet'), function (x) { x.classList.toggle('on', x === b); });
       });
     });
@@ -221,17 +233,17 @@
   function guide() {
     var P = plan(); if (!root) { root = document.createElement('div'); document.body.appendChild(root); }
     root.className = 'si-wrap guide at-' + P.at;
-    root.innerHTML = '<div class="si-arrow" aria-hidden="true">' + SVG.down + '</div><div class="si-card"><b class="si-t">Add to Home Screen<small lang="ko">홈 화면에 추가하기</small></b><ol class="si-steps">' +
-      P.steps.map(function (st, i) { return '<li><i>' + (i + 1) + '</i><span>' + st[0] + '<small lang="ko">' + st[1] + '</small></span></li>'; }).join('') + '</ol>' + NOTE +
+    root.innerHTML = '<div class="si-arrow" aria-hidden="true">' + SVG.down + '</div><div class="si-card"><b class="si-t">Add to Home Screen<small lang="ko">홈 화면에 추가하기</small></b><ol class="si-steps n' + P.steps.length + '">' +
+      P.steps.map(function (st, i) { return '<li><i class="si-n">' + (i + 1) + '</i>' + st[0] + '<b class="si-cap">' + st[1] + '<small lang="ko">' + st[2] + '</small></b></li>'; }).join('') + '</ol>' + note() +
       '<button type="button" class="si-no">Close · <span lang="ko">닫기</span></button></div>';
     root.querySelector('.si-no').addEventListener('click', function () { later(); close(); });
   }
   function done() {
     if (!root) { root = document.createElement('div'); document.body.appendChild(root); }
     root.className = 'si-wrap';
-    root.innerHTML = '<div class="si-card"><img class="si-app" src="' + iconSrc(iconPet, 192) + '" alt="" width="88" height="88"><b class="si-name">Done! · <span lang="ko">완료!</span></b>' +
-      '<p class="si-sub">Close this page and open <b>LingoPet</b> from your home screen.<br><span lang="ko">이 창을 닫고 홈 화면의 <b>LingoPet</b> 아이콘으로 여세요.</span></p>' +
-      '<button type="button" class="si-no">OK</button></div>';
+    root.innerHTML = '<div class="si-card">' + home() + '<b class="si-name">Done! · <span lang="ko">완료!</span></b>' +
+      '<p class="si-sub">Open <b>LingoPet</b> from your home screen.<small lang="ko">홈 화면의 <b>LingoPet</b>으로 여세요.</small></p>' +
+      '<button type="button" class="si-no ok">OK</button></div>';
     root.querySelector('.si-no').addEventListener('click', function () { later(); close(); });
   }
   window.__siteInstall = { welcome: function () { shown = false; welcome(); }, guide: guide, done: done };      // 확인용
@@ -240,27 +252,49 @@
   document.addEventListener('DOMContentLoaded', function () {
     var st = document.createElement('style');
     st.textContent = '.si-wrap{position:fixed;inset:0;z-index:3500;display:flex;align-items:flex-end;justify-content:center;padding:16px 14px calc(16px + env(safe-area-inset-bottom));background:rgba(28,34,32,.55);animation:si-fade .25s both;font:600 15px/1.4 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#24302C}' +
-      '.si-card{width:min(100%,420px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:24px 20px 16px;border-radius:26px;background:#fff;box-shadow:0 20px 40px -12px rgba(0,0,0,.4);animation:si-up .35s cubic-bezier(.2,.9,.3,1.2) both}' +
-      '.si-app{width:88px;height:88px;border-radius:22px;box-shadow:0 8px 18px -8px rgba(200,70,110,.6)}.si-name{font-size:24px;font-weight:900;letter-spacing:-.01em}' +
-      '.si-sub{margin:0;color:#4C5A55}.si-sub span,.si-note span{font-weight:700}' +
-      '.si-go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;margin-top:6px;border:0;border-radius:20px;background:#2FC09A;color:#fff;box-shadow:0 6px 0 #1E9677;font:900 22px/1.15 system-ui,-apple-system,sans-serif;cursor:pointer}' +
-      '.si-go:active{transform:translateY(4px);box-shadow:0 2px 0 #1E9677}.si-go span{display:flex;flex-direction:column;align-items:flex-start}.si-go small{font-size:15px;font-weight:700;opacity:.92;margin-top:2px}.si-go .si-ic{width:34px;height:34px;color:#fff}.si-go .si-ic svg{width:34px;height:34px}' +
-      '.si-pick{width:100%;margin-top:2px}.si-pick-t{display:block;font-size:13px;color:#6B7873;margin-bottom:6px}' +
-      '.si-pets{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}' +
-      '.si-pet{flex:none;width:60px;height:60px;padding:3px;border:3px solid transparent;border-radius:18px;background:none;cursor:pointer;scroll-snap-align:center}.si-pet img{width:100%;height:100%;border-radius:13px;display:block}' +
-      '.si-pet.on{border-color:#2FC09A;box-shadow:0 0 0 2px #fff inset}' +
-      '.si-note{margin:2px 0 0;font-size:13px;color:#7A5A1F;background:#FFF5DC;border-radius:12px;padding:8px 12px}' +
-      '.si-no{border:0;background:none;padding:10px 14px;font:700 15px system-ui,-apple-system,sans-serif;color:#6B7873;cursor:pointer}' +
-      '.si-ic{display:inline-grid;place-items:center;width:24px;height:24px;vertical-align:-6px;color:#2F7CF6}.si-ic svg{width:22px;height:22px}' +
-      '.si-t{font-size:20px;font-weight:900;display:flex;flex-direction:column}.si-t small{font-size:15px;color:#4C5A55}' +
-      '.si-steps{list-style:none;margin:4px 0 0;padding:0;width:100%;text-align:left;display:flex;flex-direction:column;gap:10px}' +
-      '.si-steps li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.35}.si-steps li>i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2FC09A;color:#fff;font:900 16px system-ui,-apple-system,sans-serif;font-style:normal}' +
-      '.si-steps small{display:block;font-size:15px;color:#4C5A55;margin-top:2px}' +
+      '.si-card{width:min(100%,400px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:22px 18px 12px;border-radius:28px;background:#fff;box-shadow:0 20px 40px -12px rgba(0,0,0,.4);animation:si-up .35s cubic-bezier(.2,.9,.3,1.2) both}' +
+      '.si-card small{display:block;font-size:.8em;font-weight:700;color:#7A8782;margin-top:1px}.si-card p{margin:0;text-wrap:balance}' +
+      '.si-home{display:grid;grid-template-columns:repeat(4,46px);gap:12px;padding:16px 18px;border-radius:24px;background:linear-gradient(160deg,#E9F7F2,#FDEFF3)}' +
+      '.si-tile{width:46px;height:46px;border-radius:13px;background:#fff;opacity:.85}.si-tile.c1{background:#FFF3D6}.si-tile.c2{background:#E3EEFF}.si-tile.c3{background:#F1E7FF}' +
+      '.si-me{position:relative;width:46px;height:46px}.si-me .si-app{position:absolute;inset:-10px;width:66px;height:66px;border-radius:17px;box-shadow:0 8px 16px -6px rgba(200,70,110,.55);animation:si-pop 2.4s ease-in-out infinite}' +
+      '.si-plus{position:absolute;right:-16px;top:-16px;width:24px;height:24px;border-radius:50%;background:#2FC09A;color:#fff;font:900 18px/24px system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 3px #fff}' +
+      '.si-name{font-size:24px;font-weight:900;letter-spacing:-.01em;margin-top:2px}' +
+      '.si-go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;border:0;border-radius:20px;background:#2FC09A;color:#fff;box-shadow:0 6px 0 #1E9677;font:900 21px/1.15 system-ui,-apple-system,sans-serif;cursor:pointer}' +
+      '.si-go:active{transform:translateY(4px);box-shadow:0 2px 0 #1E9677}.si-go span{display:flex;flex-direction:column;align-items:flex-start}.si-go small{font-size:14px;color:#fff;opacity:.92}.si-go .si-ic{width:32px;height:32px;color:#fff}.si-go .si-ic svg{width:32px;height:32px}' +
+      '.si-pets{width:100%;display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.si-pets::-webkit-scrollbar{display:none}' +
+      '.si-pet{flex:none;width:56px;height:56px;padding:3px;border:3px solid transparent;border-radius:17px;background:none;cursor:pointer;scroll-snap-align:center}.si-pet img{width:100%;height:100%;border-radius:12px;display:block}' +
+      '.si-pet.on{border-color:#2FC09A}' +
+      '.si-note{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 14px;border-radius:16px;background:#FFF5DC;color:#7A5A1F;font-size:14px;font-weight:800;text-align:left}' +
+      '.si-note img{flex:none;width:36px;height:36px;border-radius:10px}.si-note small{color:#9A7A3C}' +
+      '.si-sub{color:#4C5A55}' +
+      '.si-no{border:0;background:none;padding:8px 14px;font:700 15px system-ui,-apple-system,sans-serif;color:#7A8782;cursor:pointer}.si-no.ok{min-width:140px;padding:12px 20px;border-radius:16px;background:#2FC09A;color:#fff;font-weight:900;box-shadow:0 4px 0 #1E9677}' +
+      '.si-ic{display:inline-grid;place-items:center;width:24px;height:24px;color:#2F7CF6}.si-ic svg{width:22px;height:22px}' +
+      '.si-t{font-size:20px;font-weight:900;line-height:1.2}.si-t small{font-size:14px}' +
+      '.si-steps{list-style:none;margin:2px 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.si-steps.n4{grid-template-columns:repeat(2,1fr);max-width:260px;margin:2px auto 0}' +
+      '.si-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}' +
+      '.si-n{position:absolute;left:-4px;top:-6px;z-index:2;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2FC09A;color:#fff;font:900 14px system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 3px #fff}' +
+      '.si-cap{font-size:13px;font-weight:900;line-height:1.25;text-wrap:balance}.si-cap small{font-size:12px}' +
+      '.si-ph{position:relative;display:block;width:100%;max-width:112px;aspect-ratio:4/5;border:2px solid #E1E7E4;border-radius:16px;background:#F5F8F6;overflow:hidden;box-sizing:border-box}' +
+      '.si-bar{position:absolute;left:0;right:0;height:26%;display:flex;align-items:center;padding:0 8%;background:#fff;box-shadow:0 1px 0 #E1E7E4}.si-bar.t{top:0}.si-bar.b{bottom:0;box-shadow:0 -1px 0 #E1E7E4}' +
+      '.si-bar .u{display:block;height:34%;width:58%;border-radius:99px;background:#E6ECE9}.si-bar.b .u{display:none}' +
+      '.si-at{position:absolute;top:50%;transform:translate(-50%,-50%)}.si-at.r{left:82%}.si-at.c{left:50%}' +
+      '.si-hit{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#2F7CF6;background:#fff}.si-hit svg{width:20px;height:20px}' +
+      '.si-hit::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:3px solid #FF5A7A;animation:si-ping 1.4s ease-out infinite;pointer-events:none}' +
+      '.si-menu{position:absolute;inset:10% 8%;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 6px;border-radius:10px;background:#fff;box-shadow:0 4px 10px -6px rgba(0,0,0,.3)}' +
+      '.si-row{display:flex;align-items:center;gap:6px;height:18%}.si-row b{width:14px;height:14px;border-radius:4px;background:#E6ECE9}.si-row i{flex:1;height:5px;border-radius:9px;background:#E6ECE9}' +
+      '.si-hit.row{display:flex;align-items:center;gap:6px;width:100%;height:100%;padding:0 4px;border-radius:8px;background:#EAF3FF}.si-hit.row i{flex:1;height:5px;border-radius:9px;background:#9CC0FA}.si-rc{display:grid;place-items:center}.si-rc svg{width:16px;height:16px}' +
+      '.si-dlg{position:absolute;left:8%;right:8%;top:22%;bottom:22%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;border-radius:12px;background:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}' +
+      '.si-dlg img{width:30%;border-radius:8px}.si-dlg>i{display:block;width:60%;height:5px;border-radius:9px;background:#E6ECE9}' +
+      '.si-hit.btn{width:62%;height:18%;border-radius:99px;background:#2FC09A}.si-hit.add{width:30%;height:70%;border-radius:99px;background:#2F7CF6}' +
+      '.si-sh{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:12%;background:#fff}.si-shh{display:flex;align-items:center;justify-content:space-between;width:100%;height:24%;padding:0 6% 0 10%;box-sizing:border-box;background:#F5F8F6}.si-shh>i{width:30%;height:5px;border-radius:9px;background:#E1E7E4}' +
+      '.si-sh img{width:34%;border-radius:9px}.si-sh .l{display:block;width:56%;height:6px;border-radius:9px;background:#E6ECE9}' +
       '.si-wrap.guide{background:rgba(28,34,32,.35)}.si-wrap.guide.at-tr{align-items:flex-end}.si-wrap.guide.at-br,.si-wrap.guide.at-bc{align-items:flex-start;padding-top:calc(16px + env(safe-area-inset-top))}' +
       '.si-arrow{position:fixed;width:44px;height:62px;color:#FF5A7A;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));animation:si-bob 1s ease-in-out infinite}.si-arrow svg{width:100%;height:100%}' +
       '.at-br .si-arrow{right:16px;bottom:calc(8px + env(safe-area-inset-bottom))}.at-bc .si-arrow{left:calc(50% - 22px);bottom:calc(8px + env(safe-area-inset-bottom))}' +
       '.at-tr .si-arrow{right:10px;top:calc(6px + env(safe-area-inset-top));transform:rotate(180deg);animation-name:si-bob-up}' +
-      '@keyframes si-bob{50%{translate:0 10px}}@keyframes si-bob-up{50%{translate:0 -10px}}@keyframes si-up{from{transform:translateY(40px);opacity:0}}@keyframes si-fade{from{opacity:0}}';
+      '@keyframes si-ping{0%{opacity:.95;transform:scale(.85)}100%{opacity:0;transform:scale(1.35)}}@keyframes si-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}' +
+      '@keyframes si-bob{50%{translate:0 10px}}@keyframes si-bob-up{50%{translate:0 -10px}}@keyframes si-up{from{transform:translateY(40px);opacity:0}}@keyframes si-fade{from{opacity:0}}' +
+      '@media (prefers-reduced-motion:reduce){.si-hit::after,.si-me .si-app,.si-arrow{animation:none}}';
     document.head.appendChild(st);
     setTimeout(welcome, 700);
   });
@@ -3056,6 +3090,10 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .j-sp .av,.j-sp .av{width:100%;height:100%;margin:0;box-shadow:0 0 0 2px var(--line);transition:box-shadow .15s,transform .15s}
 .j-sp[aria-selected="true"] .av{box-shadow:0 0 0 3px var(--mint),0 0 0 7px rgba(47,192,154,.18);transform:scale(1.06)}
 .j-sp:focus-visible{outline-offset:5px}
+/* 226단계: 설치 안내 — 짧은 말, 가운데, 줄 균형 */
+.ig-say,.ig-en{text-wrap:balance;text-align:center}
+.ig-say small{display:block;margin-top:2px}
+.ig-en{font-size:14px}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -14049,7 +14087,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     let deferred = null, el = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; if (el) render(); });
     window.addEventListener('appinstalled', () => { deferred = null; try { localStorage.setItem('ig-done', '1'); } catch (e) { /* 무시 */ } if (el) { S.k = 'done'; S.i = 0; render(); } });
-    const need = () => !!window.__SITE && !standalone() && !(typeof InApp !== 'undefined' && InApp.is);
+    const need = () => !!window.__SITE && !window.__inClaude && !standalone() && !(typeof InApp !== 'undefined' && InApp.is);      // 226단계: Claude 미리보기 안에서는 안 띄움
     /* ── 그림 조각 ── */
     const HL = '<i class="ig-hl" aria-hidden="true"></i><i class="ig-hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l.6-.2a1.5 1.5 0 0 1 1.9 1l.1.3.5-.2a1.5 1.5 0 0 1 1.9.9l.1.4.4-.1a1.5 1.5 0 0 1 1.8 1.2l.7 4.3A5 5 0 0 1 15.1 23H12a5 5 0 0 1-4.1-2.1L4.6 16a1.5 1.5 0 0 1 2.3-1.9L9 16z" fill="#fff" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/></svg></i>';
     const hl = (inner, cls = '') => `<span class="ig-t${cls ? ' ' + cls : ''}">${inner}${HL}</span>`;
@@ -14076,29 +14114,29 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     /* ── 단계 ── */
     const P = {
       ios26: [
-        [phone(page + iosBar26(true)), '화면 <b>맨 아래 오른쪽</b>의<br><b class="k">···</b> 를 누르세요', 'Tap ··· at the bottom right.'],
-        [phone(iosMenu), '<b class="k">공유</b> 를 누르세요', 'Tap “Share”.'],
-        [phone(page + iosShare, 'dim'), '아래로 내려서<br><b class="k">홈 화면에 추가</b> 를 누르세요', 'Scroll down and tap “Add to Home Screen”.'],
-        [phone(iosAdd(true)), '<b>웹 앱으로 열기</b>가 켜진 채로<br>오른쪽 위 <b class="k">추가</b> 를 누르세요', 'Keep “Open as Web App” on. Tap “Add”.'],
+        [phone(page + iosBar26(true)), '오른쪽 아래 <b class="k">···</b>', 'Tap ··· (bottom right)'],
+        [phone(iosMenu), '<b class="k">공유</b>', 'Share'],
+        [phone(page + iosShare, 'dim'), '아래로 내려서<br><b class="k">홈 화면에 추가</b>', 'Add to Home Screen'],
+        [phone(iosAdd(true)), '<b>웹 앱으로 열기</b> 켠 채로<br><b class="k">추가</b>', 'Keep “Open as Web App” on · Add'],
       ],
       iosOld: [
-        [phone(page + iosBarOld(true)), '화면 <b>맨 아래 가운데</b>의<br><b class="k">공유 단추</b> ' + SHARE + ' 를 누르세요', 'Tap the Share button at the bottom.'],
-        [phone(page + iosShare, 'dim'), '아래로 내려서<br><b class="k">홈 화면에 추가</b> 를 누르세요', 'Scroll down and tap “Add to Home Screen”.'],
-        [phone(iosAdd(false)), '오른쪽 위 <b class="k">추가</b> 를 누르세요', 'Tap “Add”.'],
+        [phone(page + iosBarOld(true)), '아래 가운데 <b class="k">' + SHARE + '</b>', 'Tap Share (bottom)'],
+        [phone(page + iosShare, 'dim'), '아래로 내려서<br><b class="k">홈 화면에 추가</b>', 'Add to Home Screen'],
+        [phone(iosAdd(false)), '<b class="k">추가</b>', 'Add'],
       ],
       samsung: [
-        [phone(sBar(true)), '화면 <b>맨 아래 오른쪽</b>의<br><b class="k">≡</b> (줄 세 개) 를 누르세요', 'Tap ≡ at the bottom right.'],
-        [phone(sMenu), '<b class="k">현재 페이지 추가</b> 를 누르세요', 'Tap “Add page to”.'],
-        [phone(page + sWhere, 'dim'), '<b class="k">홈 화면</b> 을 누르세요', 'Tap “Home screen”.'],
-        [phone(page + sAdd, 'dim'), '<b class="k">추가</b> 를 누르세요<br><small>한 번 더 물어보면 또 <b>추가</b></small>', 'Tap “Add” (again if asked).'],
+        [phone(sBar(true)), '오른쪽 아래 <b class="k">≡</b>', 'Tap ≡ (bottom right)'],
+        [phone(sMenu), '<b class="k">현재 페이지 추가</b>', 'Add page to'],
+        [phone(page + sWhere, 'dim'), '<b class="k">홈 화면</b>', 'Home screen'],
+        [phone(page + sAdd, 'dim'), '<b class="k">추가</b>', 'Add'],
       ],
       chrome: [
-        [phone(cBar(true)), '화면 <b>맨 위 오른쪽</b>의<br><b class="k">⋮</b> (점 세 개) 를 누르세요', 'Tap ⋮ at the top right.'],
-        [phone(cMenu), '<b class="k">홈 화면에 추가</b> 를 누르세요<br><small>‘앱 설치’라고 보이면 그것을 누르세요</small>', 'Tap “Add to Home screen” (or “Install app”).'],
-        [phone(page + cAdd, 'dim'), '<b class="k">설치</b> (또는 <b>추가</b>) 를 누르세요', 'Tap “Install” (or “Add”).'],
+        [phone(cBar(true)), '오른쪽 위 <b class="k">⋮</b>', 'Tap ⋮ (top right)'],
+        [phone(cMenu), '<b class="k">홈 화면에 추가</b><br><small>또는 앱 설치</small>', 'Add to Home screen · Install app'],
+        [phone(page + cAdd, 'dim'), '<b class="k">설치</b>', 'Install'],
       ],
     };
-    const DONE = [phone(home), '다 됐어요! 이제 <b>휴대폰 화면</b>에 생긴<br><b class="k">링고펫</b> 그림을 눌러서 여세요', 'Done! Open LingoPet from your home screen.'];
+    const DONE = [phone(home), '다 됐어요!<br>새 <b class="k">링고펫</b> 아이콘으로 여세요', 'Open LingoPet from the new icon'];
     let S = { k: 'pick', i: 0 };
     const path = () => (S.k === 'iphone' ? (S.old ? P.iosOld : P.ios26) : S.k === 'android' ? (S.chrome ? P.chrome : P.samsung) : null);
     function render() {
@@ -15350,7 +15388,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.17.8';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.17.9';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
