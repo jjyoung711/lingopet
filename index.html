@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.20.1', pend = false, busy = false;
+  var APPV = '12.21.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -4016,6 +4016,54 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .vs-gpic{display:block;width:100%;aspect-ratio:1;border-radius:14px;background-color:#F4EFE4;box-shadow:inset 0 0 0 2px #EADBC2}
 .vs-gp b{font:800 12.5px/1.2 var(--font-ui);color:#22302B;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vs-none{margin:8px 0;text-align:center;font:900 22px/1 var(--font-ui);color:#9AA3AB}
+/* ═════ 226단계: 친구 · 외출 ═════ */
+.rk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px;padding:4px;border-radius:16px;background:rgba(255,255,255,.7)}
+.rk-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;border-radius:12px;background:none;font:900 15px/1 var(--font-ui);color:#7A8781;cursor:pointer}
+.rk-tab svg{width:22px;height:22px}.rk-tab span{font-size:17px}
+.rk-tab.on{background:#fff;color:#22302B;box-shadow:0 2px 6px -3px rgba(60,40,10,.4)}
+.rk-tbadge{position:absolute;top:4px;right:10px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#FF5A4D;color:#fff;font:900 11px/18px var(--font-ui);font-style:normal;text-align:center}
+.rk-tbadge[hidden]{display:none}
+.rk-row.req{grid-template-columns:44px 32px minmax(0,1fr) auto;background:#FFF8E6;border-color:#F4D58A}
+.rk-yn{display:flex;gap:6px}
+.rk-yes,.rk-no2{width:40px;height:40px;border:0;border-radius:14px;font:900 19px/1 var(--font-ui);cursor:pointer}
+.rk-yes{background:#2FC09A;color:#fff;box-shadow:0 3px 0 #1E9C7B}.rk-no2{background:#EEF1EF;color:#6B7672}
+.rk-row.wait{opacity:.62}.rk-waitic{display:grid;place-items:center;width:40px;height:40px}.rk-waitic svg{width:26px;height:26px}
+.rk-hint{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 10px;border-radius:18px;border:2px dashed #E6D9B5;font:900 15px/1 var(--font-ui);color:#7A5A12}
+.rk-hint>svg{width:38px;height:38px}.rk-hint span{display:flex;align-items:center;gap:6px}.rk-hint span svg{width:24px;height:24px;color:#2FC09A}
+.vs-fr{display:contents}
+.vs-btn.dim{opacity:.6}
+.vs-btn .sc-ic svg{width:31px;height:31px}
+.vs-room .vs-mine{left:24%}
+/* 보내기 창 */
+.fs-trip{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 30px 2px}
+.fs-pet,.fs-home{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.fs-pet svg.fs-fig{height:76px;width:auto}.fs-home .rk-paw{--s:60px}
+.fs-pet b,.fs-home b{font:900 15px/1.1 var(--font-ui);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-arrow{font:900 30px/1 var(--font-ui);color:#2FC09A}
+.fs-time{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fs-chip{min-height:46px;border:2px solid #DDE3E1;border-bottom-width:4px;border-radius:14px;background:#fff;font:900 16px/1 var(--font-ui);color:#3C4744;cursor:pointer}
+.fs-chip.on{border-color:#2FC09A;background:#E9FBF5;color:#1E7A5F}
+.fs-go{display:flex;align-items:center;justify-content:center;gap:8px}.fs-go svg{width:28px;height:28px}
+/* 외출 중: 빈 방 */
+.pr-stage.out .rm-dog{display:none}
+.pet-out .pr-bar{opacity:.4;pointer-events:none}
+.pet-out .walk-cta,.pet-out .grad-cta{display:none}
+.fo-card{position:absolute;left:50%;top:50%;z-index:24;transform:translate(-50%,-50%);display:grid;grid-template-columns:auto 1fr;grid-template-areas:'pic tx' 'pic time' 'back back';align-items:center;column-gap:12px;row-gap:4px;width:min(78vw,300px);padding:14px 16px;border-radius:24px;background:rgba(255,255,255,.95);box-shadow:0 14px 34px -14px rgba(60,40,10,.55)}
+.fo-pic{grid-area:pic;display:grid;place-items:center;width:84px;height:84px;border-radius:20px;background:#F4EFE4}.fo-pic svg{height:74px;width:auto}
+.fo-tx{grid-area:tx;display:flex;flex-direction:column;gap:2px;min-width:0}.fo-tx b{font:900 18px/1.15 var(--font-ui);color:#22302B}.fo-tx small{font:900 14px/1.2 var(--font-ui);color:#7A5A12;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fo-time{grid-area:time;font:900 15px/1 var(--font-ui);color:#4A5753;font-variant-numeric:tabular-nums}
+.fo-back{grid-area:back;margin-top:8px;min-height:44px;border:0;border-radius:14px;background:#2FC09A;color:#fff;font:900 22px/1 var(--font-ui);box-shadow:0 3px 0 #1E9C7B;cursor:pointer}
+/* 손님 펫 */
+.pr-stage .fg-pet{left:24%;z-index:4;cursor:pointer}
+.fg-tag{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.95);box-shadow:0 2px 6px -2px rgba(0,0,0,.25);white-space:nowrap;font:900 12.5px/1.2 var(--font-ui);color:#22302B}
+.fg-tag i{display:flex;align-items:center;gap:2px;font-style:normal;color:#E0476E}.fg-tag svg{width:14px;height:14px}.fg-tag em{font-style:normal}
+.fg-pet.bop{animation:vsBop .4s}
+.fg-heart{position:absolute;left:50%;top:10%;width:30px;height:30px;margin-left:-15px;pointer-events:none;animation:fgUp .9s ease-out forwards}.fg-heart svg{width:100%;height:100%}
+@keyframes fgUp{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:1;transform:translateY(-10px) scale(1.15)}100%{transform:translateY(-60px) scale(.9);opacity:0}}
+.fr-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 74px);z-index:9700;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:18px;background:#fff;box-shadow:0 12px 26px -12px rgba(0,0,0,.45);font:900 15px/1.3 var(--font-ui);color:#22302B;animation:cl-in .3s both}
+.fr-toast svg{width:30px;height:30px;flex:none}.fr-toast svg.fr-tfig{height:40px;width:auto}
+.fr-toast.out{opacity:0;transition:opacity .45s}
+.pr-rank.dot::after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#FF5A4D;box-shadow:0 0 0 2px #fff}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -8277,7 +8325,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const queue = [], subs = new Set();
     const now = () => Date.now() + offset + skew * HR;
     const localPause = () => { try { return JSON.parse(store.get('korean-study-demo-pause') || '[]'); } catch (e) { return []; } };
-    const pauses = () => PET_CONFIG.pauses.concat(shared.pauses || [], mode === 'guest' ? localPause() : []);
+    const outP = () => (Array.isArray(S.outs) ? S.outs : []).filter((o) => o && o.from && o.to).map((o) => ({ from: o.from, to: o.to }));      // 226단계: 친구 집에 외출한 동안은 게이지가 멈춤
+    const pauses = () => PET_CONFIG.pauses.concat(shared.pauses || [], mode === 'guest' ? localPause() : [], outP());
     const emit = (type, data) => subs.forEach((f) => { try { f(type, data); } catch (e) { console.error(e); } });
     function commit(type, data) {
       if (!ready) return;
@@ -8426,6 +8475,24 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       /* 171단계: 생존 XP · 졸업 */
       xp() { return S.dog ? PetCore.xpView(S, now(), pauses()) : null; },
       xpTotal() { try { return PetCore.xpTotal(S, now(), pauses()); } catch (e) { return 0; } },      // 226단계: 명예의 전당 누적 XP
+      /* 226단계: 친구 집 외출 (진짜 외출 — 방이 비고 게이지가 멈춤) */
+      outNow() { const o = S.out; return o && o.to > now() ? o : null; },
+      outStale() { const o = S.out; return o && o.to <= now() ? o : null; },
+      goOut(o) {
+        if (!ready || !S.dog || S.dog.status !== 'home' || this.outNow()) return false;
+        const t = now(); PetCore.settle(S, t, pauses());
+        S.out = { id: o.id, host: o.host, hostNick: String(o.hostNick || '').slice(0, 20), from: t, to: o.to };
+        S.outs = (Array.isArray(S.outs) ? S.outs : []).concat([{ from: t, to: o.to }]).slice(-20);
+        commit('out'); return true;
+      },
+      comeBack(pets) {
+        const o = S.out; if (!ready || !o) return null;
+        const t = now(), last = (S.outs || []).find((x) => x.from === o.from); if (last) last.to = Math.min(last.to, t);
+        S.out = null;
+        const bonus = Math.min(20, Math.max(0, Math.round(pets || 0)) * 2);
+        if (S.dog && S.dog.status === 'home') { PetCore.settle(S, t, pauses()); if (bonus) S.dog.aff = Math.min(100, (S.dog.aff || 0) + bonus); }
+        commit('out'); return { bonus, host: o.hostNick };
+      },
       xpSync() { if (!ready || !S.dog) return null; const r = PetCore.xpSync(S, now(), pauses()); if (r && r.changed) commit('xp', r); return r; },
       grad() { return S.grad || { v: 1, list: [], tix: {}, cur: null }; },
       adultTold(on) { if (S.dog && S.dog.xp && on && !S.dog.xp.told) { S.dog.xp.told = 1; commit('xp'); } return !!(S.dog && S.dog.xp && S.dog.xp.told); },
@@ -10649,6 +10716,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         sec.querySelector('.study-cta').addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
         { const wb = sec.querySelector('.walk-cta'); if (wb) wb.addEventListener('click', () => { Sound.tap(); Shell.go(WalkScreen, {}); }); }
         Grad.wire(E);      // 171단계: 졸업 버튼·한국 버튼·벽 사진
+        if (typeof Friends !== 'undefined') { try { Friends.room(E, sec); } catch (e) { console.warn('friends room', e); } }      // 226단계: 외출 중 빈 방 · 친구 펫 손님
         { const qb = sec.querySelector('.quest-cta'), ab = sec.querySelector('.album-cta');      // 207·208단계: 오늘의 퀘스트 · 포토카드 앨범
           if (qb) qb.addEventListener('click', () => { Sound.tap(); DailyQuest.open(); });
           if (ab) ab.addEventListener('click', () => { Sound.tap(); Shell.go(Album.Screen); });
@@ -14636,9 +14704,29 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const { count, error } = await c.from('board').select('user_id', { count: 'exact', head: true }).gt('xp', xp);
       if (error) throw error; return (count || 0) + 1;
     }
+    /* 226단계: 친구 · 외출 */
+    const rpc = async (fn, args) => { const c = await client(); const { data, error } = await c.rpc(fn, args); if (error) throw error; return data; };
+    async function friends() {
+      if (!user) return [];
+      const c = await client(); const { data, error } = await c.from('friends').select('a,b,status'); if (error) throw error;
+      return (data || []).map((f) => ({ other: f.a === user.id ? f.b : f.a, status: f.status, dir: f.a === user.id ? 'out' : 'in' }));
+    }
+    async function boardOf(ids) {
+      if (!ids || !ids.length) return [];
+      const c = await client(); const { data, error } = await c.from('board').select('user_id,nick,xp,pet,room,album,grads').in('user_id', ids); if (error) throw error;
+      return data || [];
+    }
+    async function guests() {      // 지금 내 방에 놀러 와 있는 친구 펫
+      if (!user) return [];
+      const c = await client(); const { data, error } = await c.from('outings').select('id,owner,owner_nick,pet,ends_at,pets').eq('host', user.id).eq('status', 'out').gt('ends_at', new Date().toISOString());
+      if (error) throw error; return data || [];
+    }
     const label = () => (user ? (user.email || 'Google account') : 'Sign in with Google');
     window.__cloud = { get user() { return user; }, get status() { return status; }, push, pull: () => (user ? pull() : null) };      // 확인용
-    return { on, start, signIn, signOut, tap, label, G, push, top, rankOf, get user() { return user; }, onChange(f) { subs.add(f); return () => subs.delete(f); } };
+    return { on, start, signIn, signOut, tap, label, G, push, top, rankOf, friends, boardOf, guests,
+      request: (id) => rpc('request_friend', { target: id }), answer: (id, ok) => rpc('answer_friend', { other: id, ok: !!ok }), unfriend: (id) => rpc('unfriend', { other: id }),
+      sendPet: (host, pet, minutes, nick) => rpc('send_pet', { host_id: host, pet_info: pet, minutes, nick }),
+      petGuest: (id) => rpc('pet_guest', { outing_id: id }), endOuting: (id) => rpc('end_outing', { outing_id: id }), get user() { return user; }, onChange(f) { subs.add(f); return () => subs.delete(f); } };
   })();
   /* ═════════ 226단계: 명예의 전당 (Hall of Fame) — 링고펫 사용자 전체의 누적 XP 순위 ═════════
      · 등급: 누적 XP 280마다 한 단계 (Lv.1 Pebble … Lv.20 Diamond) — 발자국 그림 20장 (rank/paws.webp 한 장에 5×4)
@@ -14715,14 +14803,18 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     try { Pet.on((type) => { if (type === 'xp' || type === 'boot' || type === 'change') setTimeout(checkUp, 600); }); } catch (e) { /* 무시 */ }
     /* ── 명예의 전당 ── */
     let Lf = null;
+    let tabNow = 'all';
     const Board = {
       id: 'rank',
-      mount(v) {
+      mount(v, o) {
         Lf = Life();
-        Shell.title(''); Shell.back(() => Shell.go(Room, {}));      // 제목은 화면 안 '🏆 Hall of Fame 🏆' 하나만 Sound.song('calm');
+        Shell.title(''); Shell.back(() => Shell.go(Room, {})); Sound.song('calm');      // 제목은 화면 안 '🏆 Hall of Fame 🏆' 하나만
         v.classList.add('scroll');
+        if (o && o.tab) tabNow = o.tab;
         const me = mine(), lv = lvOf(me.xp), into = me.xp - (lv - 1) * STEP, maxed = lv >= MAX;
         const online = typeof Cloud !== 'undefined' && Cloud.on(), signed = online && !!Cloud.user;
+        if (!signed) tabNow = 'all';
+        const FIC = typeof Friends !== 'undefined' ? Friends.IC : {};
         const wrap = h('section', 'rk', `<div class="rk-me">
             <div class="rk-mepaw">${paw(lv, 'big')}</div>
             <div class="rk-meinfo"><b class="rk-tier">Lv.${lv} ${nameOf(lv)}</b><span class="rk-xp">${fmt(me.xp)} XP</span>
@@ -14731,40 +14823,78 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             <div class="rk-myrank" aria-label="My rank"${online && !signed ? ' hidden' : ''}><span>#</span><b>–</b></div>
           </div>
           ${online && !signed ? `<button class="rk-join" type="button">${Cloud.G}<span>Sign in to join</span></button>` : ''}
-          <div class="rk-hall"><div class="rk-hhead">${TROPHY}<b>Hall of Fame</b>${TROPHY}</div><ol class="rk-list" aria-live="polite"><li class="rk-wait"><span class="spin"></span></li></ol></div>`);
+          <div class="rk-hall"><div class="rk-hhead">${TROPHY}<b>Hall of Fame</b>${TROPHY}</div>
+            ${signed ? `<div class="rk-tabs" role="tablist"><button class="rk-tab" type="button" role="tab" data-t="all"><span aria-hidden="true">🌏</span><b>All</b></button><button class="rk-tab" type="button" role="tab" data-t="fr">${FIC.friends || ''}<b>Friends</b><i class="rk-tbadge" hidden></i></button></div>` : ''}
+            <ol class="rk-list" aria-live="polite"><li class="rk-wait"><span class="spin"></span></li></ol></div>`);
         v.appendChild(wrap);
         const list = wrap.querySelector('.rk-list'), myNo = wrap.querySelector('.rk-myrank b');
         const j = wrap.querySelector('.rk-join'); if (j) j.addEventListener('click', () => { Sound.tap(); Cloud.signIn(); });
-        const row = (r, n, isMe) => {
+        const row = (r, n, isMe, wait) => {
           const lvR = lvOf(r.xp);
-          return `<li class="rk-row${isMe ? ' me' : ''}${n <= 3 ? ' t' + n : ''}">
-            <span class="rk-no">${n <= 3 ? laurel(n) : `<b>${n}</b>`}</span>
+          return `<li class="rk-row${isMe ? ' me' : ''}${n && n <= 3 ? ' t' + n : ''}${wait ? ' wait' : ''}">
+            <span class="rk-no">${!n ? '' : n <= 3 ? laurel(n) : `<b>${n}</b>`}</span>
             ${paw(lvR, 'sm')}
             <span class="rk-who"><b>${rEsc(r.nick || 'Player')}</b><small><i>${nameOf(lvR)}</i> · <i>${fmt(r.xp)} XP</i></small></span>
             <span class="rk-pet">${petFig(r.pet, 'rk-fig')}</span>
-            <button class="rk-visit" type="button" data-id="${rEsc(r.user_id || '')}" aria-label="Visit ${rEsc(r.nick || 'Player')}">${HOUSE}</button></li>`;
+            ${wait ? `<span class="rk-waitic" aria-label="Request sent">${FIC.wait || '⏳'}</span>` : `<button class="rk-visit" type="button" data-id="${rEsc(r.user_id || '')}" aria-label="Visit ${rEsc(r.nick || 'Player')}">${HOUSE}</button>`}</li>`;
         };
+        const reqRow = (r) => { const lvR = lvOf(r.xp); return `<li class="rk-row req" data-id="${rEsc(r.user_id)}"><span class="rk-no"><b>👋</b></span>${paw(lvR, 'sm')}
+            <span class="rk-who"><b>${rEsc(r.nick || 'Player')}</b><small><i>${nameOf(lvR)}</i> · <i>${fmt(r.xp)} XP</i></small></span>
+            <span class="rk-yn"><button class="rk-yes" type="button" aria-label="Accept">✓</button><button class="rk-no2" type="button" aria-label="No">✕</button></span></li>`; };
+        let ALL = null, FR = null, rank = 0;
+        const meRow = Object.assign({ user_id: signed ? Cloud.user.id : 'me', me: true }, me);
         const wire = (rows) => list.querySelectorAll('.rk-visit').forEach((b) => b.addEventListener('click', () => {
           Sound.tap(); const r = rows.find((x) => (x.user_id || '') === b.dataset.id);
           if (!r || r.me) { Shell.go(Room, {}); return; }
-          Shell.go(Visit, r);
+          Shell.go(Visit, Object.assign({ back: tabNow }, r));
         }));
-        const meRow = Object.assign({ user_id: signed ? Cloud.user.id : 'me', me: true }, me);
-        if (!online) { list.innerHTML = row(meRow, 1, true); myNo.textContent = '1'; wire([meRow]); return; }      // Claude 미리보기: 나만
+        function paint() {
+          wrap.querySelectorAll('.rk-tab').forEach((b) => { const on = b.dataset.t === tabNow; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+          if (tabNow === 'fr') {
+            if (!FR) { list.innerHTML = '<li class="rk-wait"><span class="spin"></span></li>'; return; }
+            const fr = FR.rows.filter((r) => r.rel === 'friend').concat([meRow]).sort((a, b) => b.xp - a.xp);
+            let html = FR.rows.filter((r) => r.rel === 'in').map(reqRow).join('');
+            html += fr.map((r, i) => row(r, i + 1, r.me)).join('');
+            html += FR.rows.filter((r) => r.rel === 'out').map((r) => row(r, 0, false, true)).join('');
+            if (fr.length < 2) html += `<li class="rk-hint">${FIC.add || ''}<span>${HOUSE}<b>＋ Friend</b></span></li>`;
+            list.innerHTML = html; wire(fr);
+            list.querySelectorAll('.rk-row.req').forEach((li) => {
+              const id = li.dataset.id, yes = li.querySelector('.rk-yes'), no = li.querySelector('.rk-no2');
+              yes.addEventListener('click', async () => { Sound.tap(); yes.disabled = no.disabled = true; try { await Cloud.answer(id, true); try { Sound.success(); } catch (e) { /* 무시 */ } await loadFr(true); paint(); } catch (e) { yes.disabled = no.disabled = false; } });
+              no.addEventListener('click', async () => { Sound.tap(); yes.disabled = no.disabled = true; try { await Cloud.answer(id, false); await loadFr(true); paint(); } catch (e) { yes.disabled = no.disabled = false; } });
+            });
+            return;
+          }
+          if (!ALL) { list.innerHTML = '<li class="rk-wait"><span class="spin"></span></li>'; return; }
+          let html = ALL.rows.map((r, i) => row(r, i + 1, r.me)).join('');
+          if (ALL.extra) html += `<li class="rk-gap" aria-hidden="true">⋯</li>` + row(meRow, rank, true);
+          if (!ALL.rows.length) html = '<li class="rk-empty">🏆</li>';
+          list.innerHTML = html; wire(ALL.rows.concat(ALL.extra ? [meRow] : []));
+          const mr = list.querySelector('.rk-row.me'); if (mr && rank > 6) mr.scrollIntoView({ block: 'center' });
+        }
+        async function loadFr(force) {
+          const fl = await Friends.load(force), ids = fl.map((f) => f.other), rows = await Cloud.boardOf(ids);
+          rows.forEach((r) => { r.rel = Friends.rel(r.user_id); });
+          FR = { rows };
+          const nIn = rows.filter((r) => r.rel === 'in').length, bd = wrap.querySelector('.rk-tbadge');
+          if (bd) { bd.hidden = !nIn; bd.textContent = nIn; }
+        }
+        wrap.querySelectorAll('.rk-tab').forEach((b) => b.addEventListener('click', () => { if (tabNow === b.dataset.t) return; Sound.tap(); tabNow = b.dataset.t; paint(); }));
+        if (!online) { ALL = { rows: [meRow] }; rank = 1; myNo.textContent = '1'; paint(); return; }      // Claude 미리보기: 나만
+        paint();
         (async () => {
           try {
             if (signed) { try { await Promise.race([Cloud.push(), new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* 무시 */ } }
-            const rows = await Cloud.top(50); if (!Lf || !Lf.alive) return;
+            const [rows] = await Promise.all([Cloud.top(50), signed ? loadFr(true).catch((e) => { console.warn('friends', e); FR = { rows: [] }; }) : null]);
+            if (!Lf || !Lf.alive) return;
             const myId = signed ? Cloud.user.id : null;
             rows.forEach((r) => { if (r.user_id === myId) { r.me = true; Object.assign(r, me); } });
             rows.sort((a, b) => b.xp - a.xp);
-            let html = rows.map((r, i) => row(r, i + 1, r.me)).join('');
-            let rank = rows.findIndex((r) => r.me) + 1;
-            if (signed && !rank) { rank = await Cloud.rankOf(me.xp); html += `<li class="rk-gap" aria-hidden="true">⋯</li>` + row(meRow, rank, true); rows.push(meRow); }
-            if (!rows.length) html = '<li class="rk-empty">🏆</li>';
-            list.innerHTML = html; wire(rows);
+            rank = rows.findIndex((r) => r.me) + 1; let extra = false;
+            if (signed && !rank) { rank = await Cloud.rankOf(me.xp); extra = true; }
+            ALL = { rows, extra };
             myNo.textContent = rank ? String(rank) : '–';
-            const mr = list.querySelector('.rk-row.me'); if (mr && rank > 6) mr.scrollIntoView({ block: 'center' });
+            paint();
           } catch (e) {
             console.warn('rank', e); if (!Lf || !Lf.alive) return;
             list.innerHTML = '<li class="rk-err"><button type="button" class="rk-retry" aria-label="Try again">↻</button></li>';
@@ -14824,7 +14954,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const breed = p ? breedOf(p.breed) : 'maltese';
         let sp = room.sp || 'dog'; try { if (!room.sp) sp = spOf(breed).id; } catch (e) { sp = 'dog'; }
         const RMv = roomOf(breed), feet = RMv && RMv.feet ? RMv.feet : 0.94;
-        Shell.title(''); Shell.back(() => Shell.go(Board)); Sound.song('calm');
+        Shell.title(''); Shell.back(() => Shell.go(Board, { tab: r.back || 'all' })); Sound.song('calm');
         v.classList.remove('scroll');
         const it = (id, kind) => (typeof DECO !== 'undefined' ? (DECO[id] || DECO[kind + '-default']) : null);
         const W0 = it(room.wall, 'wall'), F0 = it(room.floor, 'floor');
@@ -14835,13 +14965,14 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             <div class="pr-wall${W0 && W0.sheet ? ' tiled' : ''}"${W0 ? ` style="background-image:url(${decoImg(W0, sp)})"` : ''}></div><div class="pr-floorl${F0 && F0.sheet ? ' tiled' : ''}"${F0 ? ` style="background-image:url(${decoImg(F0, sp)})"` : ''}></div>
             <div class="rm-stage pr-stage" data-room="${sp}">${sp === 'cat' ? `<div class="pr-win">${WIN_SVG}</div>` : ''}
               <div class="pr-rug">${F.rug}</div><div class="pr-furn">${F.back}</div>
-              ${roomPet(p, feet)}
+              ${roomPet(p, feet)}${(() => { const o = Pet.outNow && Pet.outNow(); if (!o || o.host !== r.user_id || !Pet.S.dog) return ''; const D = Pet.S.dog; let k = ''; try { k = Baby.key(D.breed); } catch (e) { k = ''; } const mp = roomPet({ breed: D.breed, name: D.name, k }, feet); return mp.replace('class="rm-dog vs-dog', 'class="rm-dog vs-dog vs-mine').replace('class="vs-dog svg', 'class="vs-dog svg vs-mine'); })()}
               <div class="pr-furn pr-furnf">${F.front}</div>
             </div>
             <div class="vs-tag">${paw(lv, 'md')}<span><b>${rEsc(r.nick || 'Player')}</b><small>Lv.${lv} ${nameOf(lv)} · ${fmt(r.xp)} XP</small></span></div>
             <div class="vs-side">
               <button class="study-cta vs-btn" type="button" data-k="album"><span class="sc-ic">${ALBUM_IC}${cards.length ? `<i class="vs-badge">${Math.min(Album.SET, cards.length)}</i>` : ''}</span><span class="sc-tx"><b>Album</b></span></button>
               <button class="study-cta vs-btn" type="button" data-k="col"><span class="sc-ic">${Grad.icon(0)}${gN ? `<i class="vs-badge">${gN}</i>` : ''}</span><span class="sc-tx"><b>Collection</b></span></button>
+              <span class="vs-fr">${typeof Friends !== 'undefined' ? Friends.sideHTML(r) : ''}</span>
             </div>
           </div>`;
         v.appendChild(sec);
@@ -14855,9 +14986,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           sec.querySelector('.pr-wall').style.height = Y0 + 'px'; sec.querySelector('.pr-floorl').style.top = Y0 + 'px';
           const h0 = 0.56, feetY = Y0 + Math.min(H * 0.2, (barTop - Y0) * 0.62), Hs = (feetY - Y0) / (feet - h0), st = Y0 - h0 * Hs;
           const stg = sec.querySelector('.pr-stage'); stg.style.top = Math.round(st) + 'px'; stg.style.height = Math.round(Hs) + 'px';
-          const dg = sec.querySelector('.vs-dog'); if (!dg) return;
+          const dg = sec.querySelector('.vs-dog:not(.vs-mine)'); if (!dg) return;
           const size = (BREEDS[breed] && BREEDS[breed].size) || 1, petH = (RMv && RMv.petH) || 0.48, room2 = st + feet * Hs - hb - 100;
           dg.style.height = Math.round(Math.max(48, Math.min(petH * size * W * 0.9 * 0.8, room2))) + 'px';
+          const mn = sec.querySelector('.vs-mine'); if (mn) { const D = Pet.S && Pet.S.dog, s2 = D && BREEDS[breedOf(D.breed)] ? BREEDS[breedOf(D.breed)].size || 1 : 1; mn.style.height = Math.round(Math.max(48, Math.min(petH * s2 * W * 0.9 * 0.8, room2))) + 'px'; }
         };
         fit(); requestAnimationFrame(fit); const t1 = setTimeout(fit, 350); window.addEventListener('resize', fit);
         let ro = null; try { ro = new ResizeObserver(() => fit()); ro.observe(sec.querySelector('.pr-room')); const tp = app.querySelector('.top'); if (tp) ro.observe(tp); } catch (e) { ro = null; }
@@ -14869,11 +15001,161 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           Shell.go(Album.Screen, { S: { album: { v: 1, cards: cards.slice() }, dog: p ? { breed: p.breed, name: p.name || r.nick } : null }, back: () => Shell.go(Visit, r) });
         });
         sec.querySelector('[data-k="col"]').addEventListener('click', () => { Sound.tap(); collection(r); });
+        if (typeof Friends !== 'undefined') {      // 226단계: ＋ Friend · Accept · Send
+          const slot = sec.querySelector('.vs-fr'), redraw = () => { slot.innerHTML = Friends.sideHTML(r); Friends.wireSide(sec, r, redraw); };
+          Friends.wireSide(sec, r, redraw);
+          if (Friends.signed()) Friends.load().then(() => { if (sec.isConnected) redraw(); }).catch(() => {});
+        }
       },
       unmount() { document.querySelectorAll('.vs-col').forEach((n) => n.remove()); if (visitOff) { visitOff(); visitOff = null; } },
     };
     window.__rank = { lvOf, nameOf, mine, STEP };      // 확인용
-    return { lvOf, nameOf, paw, laurel, mine, btnHTML, paintBtn, Board, Visit, STEP, MAX };
+    return { lvOf, nameOf, paw, laurel, mine, btnHTML, paintBtn, Board, Visit, STEP, MAX, petFig, roomPet };
+  })();
+  /* ═════════ 226단계: 친구 + 펫 외출 (진짜 외출) ═════════
+     · 친구: 방문한 방에서 ＋ Friend → 상대가 명예의 전당 Friends 탭에서 ✓ 수락
+     · 외출: 친구 방에서 Send → 30분·1시간·3시간. 그동안 내 방은 비고 게이지가 멈춤 (Pet.outs = 멈춤 구간)
+     · 친구 방에는 손님 펫으로 나옴 — 쓰다듬으면 ♥ (주인 펫 애정 +2씩, 최대 +20) · 쓰다듬은 친구도 처음 3번은 +1코인
+     · 서버: friends · outings 표 + 함수(request_friend · answer_friend · send_pet · pet_guest · end_outing) */
+  const Friends = (() => {
+    const REL = new Map();      // 상대 id → 'friend' | 'in'(나에게 신청) | 'out'(내가 신청)
+    let loaded = 0;
+    const fEsc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const IC = {
+      add: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="11" r="5.5" fill="#FFB27A" stroke="#C9733A" stroke-width="1.6"/><path d="M3.5 27c.8-5.4 4.6-8.5 9.5-8.5s8.7 3.1 9.5 8.5z" fill="#7FB8F0" stroke="#3E7FC2" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24.5" cy="10.5" r="6" fill="#2FC09A"/><path d="M24.5 7.3v6.4M21.3 10.5h6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+      wait: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14M9 28h14M10.5 4c0 7 11 7 11 12s-11 5-11 12M21.5 4c0 7-11 7-11 12s11 5 11 12" fill="none" stroke="#8A96A3" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 25c1-2.5 6-2.5 7 0z" fill="#F2C14E"/></svg>',
+      ok: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#2FC09A"/><path d="m10 16.5 4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      send: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 15.5 6v6h9.5v8h-9.5v6z" fill="#FFC94D" stroke="#C98A00" stroke-width="1.6" stroke-linejoin="round"/><g fill="#8D5A2B"><ellipse cx="11" cy="16" rx="2.2" ry="2"/><circle cx="8.4" cy="13.2" r="1.1"/><circle cx="10.4" cy="11.9" r="1.1"/><circle cx="12.9" cy="12.4" r="1.1"/></g></svg>',
+      friends: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.6" fill="#FFB27A"/><circle cx="16" cy="9.5" r="3.1" fill="#FFCFA6"/><path d="M2.5 20c.6-3.8 3-6 6-6s5.4 2.2 6 6z" fill="#7FB8F0"/><path d="M12.5 20c.4-3 2.2-4.8 4.5-4.8s4.1 1.8 4.5 4.8z" fill="#A6D4F7"/></svg>',
+      heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.9A5 5 0 0 1 12 6.1a5 5 0 0 1 8.4 6.8z" fill="#FF6F91"/></svg>',
+    };
+    const signed = () => typeof Cloud !== 'undefined' && Cloud.on() && !!Cloud.user;
+    async function load(force) {
+      if (!signed()) { REL.clear(); return []; }
+      if (!force && Date.now() - loaded < 15000) return [...REL.entries()].map(([other, rel]) => ({ other, rel }));
+      const list = await Cloud.friends(); REL.clear();
+      list.forEach((f) => REL.set(f.other, f.status === 'accepted' ? 'friend' : f.dir));
+      loaded = Date.now(); return list.map((f) => ({ other: f.other, rel: REL.get(f.other) }));
+    }
+    const rel = (id) => REL.get(id) || null;
+    function toast(html, ms) {
+      const t = h('div', 'fr-toast', html); t.setAttribute('role', 'status'); document.body.appendChild(t);
+      setTimeout(() => t.classList.add('out'), ms || 2800); setTimeout(() => t.remove(), (ms || 2800) + 450);
+    }
+    const myPet = () => { const D = Pet.S && Pet.S.dog; if (!D) return null; let k = ''; try { k = typeof Baby !== 'undefined' ? Baby.key(D.breed) : ''; } catch (e) { k = ''; } return { breed: D.breed, name: D.name, k: k || '' }; };
+    const canSend = () => !!(Pet.ready && Pet.S && Pet.S.dog && Pet.S.dog.status === 'home' && !Pet.outNow() && (() => { const v = Pet.view(); return v && v.status === 'home'; })());
+    /* ── 방문한 방의 오른쪽 둥근 단추 (Album · Collection 아래) ── */
+    function sideHTML(r) {
+      if (!signed() || !r || !r.user_id || r.me) return '';
+      const st = rel(r.user_id);
+      if (st === 'friend') return canSend() ? `<button class="study-cta vs-btn" type="button" data-k="send"><span class="sc-ic">${IC.send}</span><span class="sc-tx"><b>Send</b></span></button>`
+        : (Pet.outNow() && Pet.outNow().host === r.user_id ? '' : `<button class="study-cta vs-btn dim" type="button" data-k="send" disabled><span class="sc-ic">${IC.send}</span><span class="sc-tx"><b>Send</b></span></button>`);
+      if (st === 'in') return `<button class="study-cta vs-btn" type="button" data-k="accept"><span class="sc-ic">${IC.ok}</span><span class="sc-tx"><b>Accept</b></span></button>`;
+      if (st === 'out') return `<button class="study-cta vs-btn dim" type="button" data-k="wait" disabled><span class="sc-ic">${IC.wait}</span><span class="sc-tx"><b>Sent</b></span></button>`;
+      return `<button class="study-cta vs-btn" type="button" data-k="add"><span class="sc-ic">${IC.add}</span><span class="sc-tx"><b>Friend</b></span></button>`;
+    }
+    function wireSide(sec, r, redraw) {
+      const q = (k) => sec.querySelector(`.vs-btn[data-k="${k}"]`);
+      if (q('add')) q('add').addEventListener('click', async () => {
+        Sound.tap(); const b = q('add'); b.disabled = true;
+        try { const s = await Cloud.request(r.user_id); REL.set(r.user_id, s === 'accepted' ? 'friend' : 'out'); toast(`${IC.add}<b>${s === 'accepted' ? '🤝' : '⏳'}</b>`); } catch (e) { b.disabled = false; toast('↻'); return; }
+        redraw();
+      });
+      if (q('accept')) q('accept').addEventListener('click', async () => {
+        Sound.tap(); try { await Cloud.answer(r.user_id, true); REL.set(r.user_id, 'friend'); try { Sound.success(); } catch (e) { /* 무시 */ } toast(`${IC.ok}<b>🤝 ${fEsc(r.nick || '')}</b>`); } catch (e) { toast('↻'); return; }
+        redraw();
+      });
+      if (q('send') && !q('send').disabled) q('send').addEventListener('click', () => { Sound.tap(); sendSheet(r); });
+    }
+    /* ── 보내기 창: 내 펫 → 친구 방 · 시간 고르기 ── */
+    function sendSheet(r) {
+      const p = myPet(); if (!p) return;
+      const el = h('div', 'pm fr-send'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Send my pet');
+      let min = 60;
+      el.innerHTML = `<div class="pm-card"><button class="pm-x" type="button" aria-label="Close">×</button>
+        <div class="fs-trip"><span class="fs-pet">${Rank.petFig(p, 'fs-fig')}<b>${fEsc(p.name)}</b></span><span class="fs-arrow" aria-hidden="true">→</span><span class="fs-home">${Rank.paw(Rank.lvOf(r.xp), 'md')}<b>${fEsc(r.nick || '')}</b></span></div>
+        <div class="fs-time" role="radiogroup" aria-label="How long">${[[30, '30m'], [60, '1h'], [180, '3h']].map(([m, t]) => `<button type="button" class="fs-chip${m === min ? ' on' : ''}" data-m="${m}" role="radio" aria-checked="${m === min}">⏱ ${t}</button>`).join('')}</div>
+        <button class="cta fs-go" type="button">${IC.send}<span>Send</span></button></div>`;
+      const bye = () => el.remove();
+      el.addEventListener('click', (e) => { if (e.target === el) bye(); });
+      el.querySelector('.pm-x').addEventListener('click', () => { Sound.tap(); bye(); });
+      el.querySelectorAll('.fs-chip').forEach((c) => c.addEventListener('click', () => { Sound.tap(); min = +c.dataset.m; el.querySelectorAll('.fs-chip').forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); }); }));
+      el.querySelector('.fs-go').addEventListener('click', async () => {
+        const go = el.querySelector('.fs-go'); if (go.disabled) return; go.disabled = true; Sound.tap();
+        try {
+          const nick = (Pet.S.profile && Pet.S.profile.nick) || 'Player';
+          const id = await Cloud.sendPet(r.user_id, p, min, nick);
+          if (!id || !Pet.goOut({ id, host: r.user_id, hostNick: r.nick || '', to: Pet.now() + min * 60000 })) throw new Error('out');
+          try { Cloud.push(); } catch (e) { /* 무시 */ }
+          bye(); try { Sound.fanfare ? Sound.fanfare() : Sound.success(); } catch (e) { /* 무시 */ }
+          toast(`${Rank.petFig(p, 'fr-tfig')}<b>${fEsc(p.name)} → ${fEsc(r.nick || '')}</b>`, 3200);
+          Shell.go(Room, {});
+        } catch (e) { console.warn('send pet', e); go.disabled = false; toast('↻'); }
+      });
+      document.body.appendChild(el);
+    }
+    /* ── 외출이 끝남: 서버에서 ♥ 수를 받아 애정에 더함 ── */
+    let finishing = false;
+    async function finish(early) {
+      const o = Pet.S && Pet.S.out; if (!o || finishing) return; finishing = true;
+      let n = 0; try { if (signed()) { const x = await Cloud.endOuting(o.id); n = x > 0 ? x : 0; } } catch (e) { n = 0; }
+      const r = Pet.comeBack(n); finishing = false; if (!r) return;
+      const D = Pet.S.dog; try { Sound.success(); } catch (e) { /* 무시 */ }
+      toast(`${IC.heart}<b>${fEsc(D ? D.name : '')} 🏠${r.bonus ? ` ♥ +${r.bonus}` : ''}</b>`, 3400);
+      try { Cloud.push(); } catch (e) { /* 무시 */ }
+      if (typeof Room !== 'undefined' && document.getElementById('app').dataset.screen === 'room') Shell.go(Room, {});
+      void early;
+    }
+    const hms = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60; return (hh ? hh + ':' + String(mm).padStart(2, '0') : String(mm)) + ':' + String(ss).padStart(2, '0'); };
+    /* ── 내 방 (Room이 부름): 외출 중이면 빈 방 + 남은 시간 · 친구 펫 손님 ── */
+    let lastRoom = null, hooked = false;
+    function guestsIn(E, sec) {
+      if (!signed() || !sec.isConnected || sec.dataset.guests) return;
+      sec.dataset.guests = '1';
+      load(true).then((l) => { const n = l.filter((f) => f.rel === 'in').length, b = sec.querySelector('.pr-rank'); if (b) b.classList.toggle('dot', n > 0); }).catch(() => {});      // 받은 친구 신청 = 발자국 단추에 빨간 점
+      Cloud.guests().then((list) => { if (!sec.isConnected || !list.length) return; list.slice(0, 2).forEach((g, i) => addGuest(E, sec, g, i)); }).catch(() => { delete sec.dataset.guests; });
+    }
+    function room(E, sec) {
+      if (!E || !sec) return;
+      lastRoom = { E, sec };
+      if (!hooked && typeof Cloud !== 'undefined') { hooked = true; Cloud.onChange((st) => { if (st === 'in' && lastRoom && lastRoom.sec.isConnected) guestsIn(lastRoom.E, lastRoom.sec); }); }      // 로그인이 늦게 끝나도 손님 펫이 보이게
+      if (Pet.outStale()) { finish(false); return; }
+      const o = Pet.outNow();
+      if (o) {
+        E.stage.classList.add('out'); sec.classList.add('pet-out');
+        const D = Pet.S.dog, p = myPet();
+        const card = h('div', 'fo-card', `<span class="fo-pic">${Rank.petFig(p, 'fo-fig')}</span><span class="fo-tx"><b>${fEsc(D.name)}</b><small>🏠 ${fEsc(o.hostNick || '')}</small></span><span class="fo-time">⏱ <b>${hms(o.to - Pet.now())}</b></span><button class="fo-back" type="button" aria-label="Call back">↩</button>`);
+        (E.room || sec).appendChild(card);
+        const tb = card.querySelector('.fo-time b');
+        const tick = setInterval(() => { if (!card.isConnected) { clearInterval(tick); return; } const left = o.to - Pet.now(); tb.textContent = hms(left); if (left <= 0) { clearInterval(tick); finish(false); } }, 1000);
+        card.querySelector('.fo-back').addEventListener('click', () => { Sound.tap(); clearInterval(tick); finish(true); });
+      }
+      guestsIn(E, sec);
+    }
+    function addGuest(E, sec, g, i) {
+      const p = g.pet || {}; let feet = 0.87; try { feet = roomOf(p.breed).feet || 0.87; } catch (e) { /* 무시 */ }
+      const box = document.createElement('div'); box.innerHTML = Rank.roomPet(p, feet); const el = box.firstElementChild; if (!el) return;
+      el.classList.add('fg-pet'); el.style.left = (i ? 78 : 24) + '%'; el.dataset.id = g.id;
+      const tag = h('span', 'fg-tag', `<b>${fEsc(p.name || '')}</b><i>${IC.heart}<em>${g.pets || 0}</em></i>`); el.appendChild(tag);
+      E.stage.appendChild(el);
+      const size = () => { if (E.dog && E.dog.style.height) el.style.height = E.dog.style.height; };
+      size(); setTimeout(size, 400); setTimeout(size, 1200);
+      const ends = Date.parse(g.ends_at) || 0, gone = setInterval(() => { if (!el.isConnected) { clearInterval(gone); return; } if (Date.now() > ends) { clearInterval(gone); el.remove(); } }, 15000);
+      let mine = 0, busy = false;
+      el.addEventListener('click', async (e) => {
+        e.stopPropagation(); if (busy) return; busy = true;
+        el.classList.remove('bop'); void el.offsetWidth; el.classList.add('bop');
+        const hb = h('i', 'fg-heart', IC.heart); el.appendChild(hb); setTimeout(() => hb.remove(), 900);
+        try { if (typeof Voice !== 'undefined') Voice.bark(p.breed); } catch (err) { /* 무시 */ }
+        try {
+          const n = await Cloud.petGuest(g.id);
+          if (n >= 0) { tag.querySelector('em').textContent = n; if (mine < 3) { mine++; try { Pet.judge('fg:' + g.id + ':' + mine, 'bonus', 'friend', 'Petted ' + (p.name || 'a friend\'s pet'), 1); } catch (err) { /* 무시 */ } } }
+        } catch (err) { /* 무시 */ }
+        setTimeout(() => { busy = false; }, 450);
+      });
+    }
+    window.__friends = { REL, load, finish };      // 확인용
+    return { IC, load, rel, sideHTML, wireSide, sendSheet, room, finish, toast, signed };
   })();
   /* ═════════ 133단계: 일본어 (Japanese) — 공부를 시작할 때 Korean / Japanese 고르기
      · Japanese = Basic Expressions(한국어 11표현을 일본어로 · 같은 그림) + Japanese Letters(위: ひらがな, 아래: カタカナ)
@@ -16064,7 +16346,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.20.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.21.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
