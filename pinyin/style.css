@@ -86,9 +86,7 @@
 .py-more em { color:#116a50; font-style:normal; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#92d2b8; }
 @media (max-width:380px) { .py-more { grid-template-columns:38px repeat(4,minmax(0,1fr)); gap:3px; } }
 
-/* LingoPet 215: Pinyin chart — a ruler of initials on top, the finals join it below */
-.py-home { gap:16px; }
-.pyc { width:100%; }
+/* LingoPet 215·216: the initials ruler on top of Vowels 1·2·3 */
 .pyc-top { position:sticky; top:0; z-index:4; margin:0 -4px 12px; padding:10px 8px 10px; border-radius:20px; background:#fff; box-shadow:0 1px 0 #e3ece7,0 8px 18px -12px rgba(20,60,45,.45); }
 .pyc-rwrap { position:relative; }
 .pyc-ruler { display:flex; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; touch-action:pan-x; outline:none;
@@ -105,24 +103,11 @@
 .pyc-ruler:focus-visible .pyc-ini.on { outline:3px solid #086b54; outline-offset:-4px; border-radius:10px; }
 .pyc-needle { position:absolute; left:50%; bottom:0; width:0; height:0; margin-left:-7px; border:7px solid transparent; border-bottom:10px solid #e0574f; border-top:0; pointer-events:none; }
 .pyc-needle::after { content:""; position:absolute; left:-1px; top:10px; width:2px; height:0; }
-.pyc-tones { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:9px; }
-.pyc-t { display:flex; align-items:center; justify-content:center; gap:3px; min-height:40px; border:2px solid #dce6e1; border-bottom-width:3px; border-radius:12px; background:#fff; color:#557067; cursor:pointer; touch-action:manipulation; }
-.pyc-t b { font:900 19px/1 var(--font-ui); }
-.pyc-t .py-contour { width:24px; height:20px; fill:none; stroke:currentColor; stroke-width:3.2; stroke-linejoin:round; stroke-linecap:round; }
-.pyc-t.on { border-color:#39a37c; background:#e0f7ea; color:#096b4c; }
-.pyc-grid { display:grid; gap:10px; }
-.pyc-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(72px,1fr)); gap:7px; }
-.pyc-c { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-height:58px; padding:5px 2px; border:2px solid #dce6e1; border-bottom-width:4px; border-radius:14px; background:#fff; color:var(--ink,#26352e); cursor:pointer; touch-action:manipulation; }
-.pyc-c b { font:850 21px/1.15 var(--font-ui); white-space:nowrap; }
-.pyc-c b em { font-style:normal; color:#d2483f; }
-.pyc-c small { font:700 13px/1.1 'Noto Sans SC','PingFang SC',sans-serif; color:#7d9188; }
-.pyc-c:active,.pyc-c.py-active { border-color:#39a37c; background:#e0f7ea; color:#096b4c; }
-.pyc-c.err { border-color:#e7a39d; }
-.pyc-c.off { border-style:dashed; background:transparent; color:#c3d0ca; cursor:default; }
-.pyc-c.off b { font-size:17px; }
-.pyc-c.dim { background:#f6f9f7; color:#b4c3bc; cursor:default; }
-.pyc-c.wait { color:#b4c3bc; cursor:default; }
-.pyc-coin { position:absolute; right:4px; top:-10px; padding:2px 7px; border-radius:99px; background:#ffcf4a; color:#7a4d00; font:900 12px/1.2 var(--font-ui); font-style:normal; pointer-events:none; animation:pycCoin .9s ease-out forwards; }
-@keyframes pycCoin { 0% { transform:translateY(6px); opacity:0; } 20% { transform:none; opacity:1; } 100% { transform:translateY(-14px); opacity:0; } }
-.py-prac .ip-top { margin-top:4px; }
-@media (prefers-reduced-motion:reduce) { .pyc-ini { transition:none; } .pyc-coin { animation:none; } }
+@media (prefers-reduced-motion:reduce) { .pyc-ini { transition:none; } }
+
+.py-ref .pyc-top { margin:0 0 12px; }
+.py-cell em,.py-base em { font-style:normal; color:#d2483f; }
+.py-cell.off { display:flex; align-items:center; justify-content:center; border-style:dashed; border-bottom-width:2px; background:transparent; color:#c3d0ca; font:800 18px/1 var(--font-ui); }
+.py-base.off { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:5px 9px; color:#b7c6bf; }
+.py-matrix.ini .py-cell b,.py-matrix.ini .py-base b { font-size:clamp(14px,4vw,20px); }
+.py-matrix.ini .py-cell { padding-inline:1px; }
