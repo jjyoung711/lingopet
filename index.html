@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.15.6', pend = false, busy = false;
+  var APPV = '12.16.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -269,7 +269,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="stylesheet" href="pinyin/style.css">
-<script defer src="pinyin/guide.js"></script>
 <script defer src="pinyin/course.js"></script>
 <script data-k="tablet_fit">/* 167단계: 태블릿(아이패드·갤럭시탭) — 휴대폰 화면을 그대로 크게: 화면 높이에 맞춰 레이아웃 폭을 정하고 브라우저가 화면에 꽉 차게 확대.
    세로 = 앱이 화면 전체 (폭 460~560) · 가로 = 앱 기둥을 높이에 맞게 키우고 양옆은 부드러운 배경. 휴대폰·컴퓨터는 그대로 */
@@ -4501,6 +4500,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       kibble() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.01; for (let i = 0; i < 16; i++) { const tt = t + i * 0.045 + Math.random() * 0.03; noise(tt, 0.16 + Math.random() * 0.1, 0.022, 'bandpass', 2600 + Math.random() * 2200, 3, sfx); } },
       /* 160단계: 램프 스위치 딸깍 · 집에서 얼굴 뿅 · 가구 들기 */
       click(on = true) { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; noise(t, 0.2, 0.012, 'highpass', 2600, 0.8, sfx); tone('square', on ? 2300 : 1900, on ? 1700 : 1400, t, 0.001, 0.05, 0.02, sfx, 0.01); noise(t + 0.06, 0.14, 0.01, 'highpass', 3200, 0.8, sfx); tone('square', on ? 1500 : 1200, 1050, t + 0.06, 0.001, 0.04, 0.018, sfx, 0.01); },
+      ratchet() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.003; noise(t, 0.1, 0.008, 'highpass', 3200, 0.8, sfx); tone('square', 2000, 1500, t, 0.001, 0.028, 0.014, sfx, 0.006); },      // 215단계: 병음 눈금자 '따르륵' (한 칸에 한 번)
       pop() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; tone('sine', 380, 980, t, 0.004, 0.22, 0.09, sfx, 0.04); tone('sine', 760, 1500, t + 0.02, 0.003, 0.08, 0.06, sfx, 0.03); },
       lift() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; tone('sine', 300, 540, t, 0.01, 0.12, 0.12, sfx, 0.05); noise(t, 0.04, 0.05, 'bandpass', 1400, 1.2, sfx); },
       bounce(v = 1) { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; tone('sine', 230, 110, t, 0.003, 0.3 * v, 0.09, sfx, 0.05); noise(t, 0.08 * v, 0.03, 'lowpass', 900, 0.7, sfx); },
@@ -8307,7 +8307,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     if (active) Pet.addUse(1000);                 // 앱 사용 시간 (Statistics 달력): 어느 화면이든, 탭이 보이고 60초 안에 입력이 있을 때
     let g = app.dataset.screen;
     if (g === 'hangul') { const x = app.dataset.hg || ''; if (!HG_STUDY.includes(x)) return; g = 'hg-' + x; }
-    else if (g === 'zh-pinyin-listen' || g === 'zh-pinyin-sounds' || g === 'zh-pinyin-guided') g = view.dataset.pinyinGame;
+    else if (g === 'zh-pinyin-listen' || g === 'zh-pinyin-sounds' || g === 'zh-pinyin') g = view.dataset.pinyinGame;
     else if (g !== 'zh-words' && !STUDY_SCREENS.includes(g)) return;
     if (!active) return;
     Pet.addStudy(g, 1000);
@@ -11540,8 +11540,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       'zh-l-initials': { L: 'zh', cat: 'zhl', t: 'Listen to 6 sounds in Initials', sub: 'Pinyin 3 · tap the sounds', n: 2, m: zhTap('initials'), go: 'zh-3' },
       'zh-l-finals': { L: 'zh', cat: 'zhl', t: 'Listen to 6 sounds in More finals', sub: 'Pinyin 4 · tap the sounds', n: 2, m: zhTap('finals'), go: 'zh-4' },
       'zh-l-syl': { L: 'zh', cat: 'zhl', t: 'Listen to 3 sounds in Build syllables', sub: 'Pinyin 5 · tap the sounds', n: 1, m: zhTap('syllables'), go: 'zh-5' },
-      'zh-lesson': { L: 'zh', cat: 'zhp', t: 'Finish a Pinyin lesson', sub: 'Pinyin · today\'s lesson or a review', n: 1, m: (e) => e.k === 'done' && /^zh:guided:finish:/.test(e.evt || ''), go: 'zh' },      // 211단계: 병음 39과 수업
-      'zh-finish': { L: 'zh', cat: 'zhp', t: 'Finish a Pinyin practice', sub: 'Sound charts & word practice', n: 1, m: (e) => e.k === 'done' && /^zh-/.test(e.game || '') && !/^zh:guided:/.test(e.evt || ''), go: 'zh-charts' },
+      'zh-chart': { L: 'zh', cat: 'zhl', t: 'Tap 6 sounds in the Pinyin chart', sub: 'Pinyin chart', n: 2, m: zhTap('chart'), go: 'zh' },      // 215단계: 병음 차트 (눈금자)
+      'zh-finish': { L: 'zh', cat: 'zhp', t: 'Finish a Pinyin practice', sub: 'Any Pinyin step, to the end', n: 1, m: (e) => e.k === 'done' && /^zh-/.test(e.game || ''), go: 'zh' },
     };
     /* 한국어 단원 퀘스트 'u:4-2:rain' · 일본어 어휘 주제 퀘스트 'j:countries:rain' */
     const VG = [
@@ -11597,7 +11597,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const dq = []; pickN(decks(), 2, r).forEach((d, k) => pickN(jg, k === 0 ? 2 : 1, r).forEach((g) => dq.push('j:' + d + ':' + g)));
         add(ofL('ja', 'jal'), 4); add(ofL('ja', 'jab'), 2); add(dq, 3); add(ofL('ja', 'jav'), 1);
       } else {
-        add(['zh-lesson'], 1); add(ofL('zh', 'zhp'), 5); add(ofL('zh', 'zhl'), 3); add(['zh-finish'], 1);
+        add(['zh-chart'], 1); add(ofL('zh', 'zhp'), 5); add(ofL('zh', 'zhl'), 3); add(['zh-finish'], 1);
       }
       add(ofL(L), N - out.length);      // 모자라면 같은 언어에서
       if (L === 'zh') {
@@ -14558,18 +14558,18 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
     return 'paid';
   }
-  function paySoundTap(language, scope, key, why) {
-    const prefix = language === 'hangul' ? 'hg' : 'zh';
+  function paySoundTap(language, scope, key, why, every = 3, game) {      // 215단계: every = 몇 번 눌러야 +1코인 (단어 말하기는 1) · 같은 키는 하루 3번까지
+    const prefix = language === 'hangul' ? 'hg' : 'zh', store = every === 1 ? ':wtap' : ':tap';
     const d0 = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()), day = d0.getFullYear() + '-' + (d0.getMonth() + 1) + '-' + d0.getDate();
-    let o; try { o = JSON.parse(Pet.kv.get(prefix + ':tap') || '{}') || {}; } catch (e) { o = {}; }
+    let o; try { o = JSON.parse(Pet.kv.get(prefix + store) || '{}') || {}; } catch (e) { o = {}; }
     if (o.d !== day) o = { d: day, c: {}, r: 0 };
     const k = scope + '|' + key, n = o.c[k] || 0;
     if (n >= 3) return 'cap';
     o.c[k] = n + 1; o.r = (o.r || 0) + 1; let paid = false;
-    if (o.r >= 3) { o.r -= 3; paid = true; }
-    try { Pet.kv.set(prefix + ':tap', JSON.stringify(o)); } catch (e) { /* 무시 */ }
+    if (o.r >= every) { o.r -= every; paid = true; }
+    try { Pet.kv.set(prefix + store, JSON.stringify(o)); } catch (e) { /* 무시 */ }
     if (!paid) return 'count';
-    try { const A = Attempt.make({ flat: true, app: language, game: prefix + '-sounds', cid: prefix + 't:' + scope + ':' + Date.now().toString(36), timer: false, why }); A.right(); A.close(); } catch (e) { /* 무시 */ }
+    try { const A = Attempt.make({ flat: true, app: language, game: game || prefix + '-sounds', cid: prefix + 't:' + scope + ':' + Date.now().toString(36), timer: false, why }); A.right(); A.close(); } catch (e) { /* 무시 */ }
     try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
     if (language === 'hangul') window.__hgTapPaid = (window.__hgTapPaid || 0) + 1;
     return 'paid';
@@ -14780,13 +14780,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   function pinyinCourse() {
     if (!mandarinCourse) mandarinCourse = window.makePinyinCourse({
       Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon:Ja.speakIcon, goIcon:ICON.go,
-      gradeGuided:(id,game,title,right,missed)=>{      // 211단계: 병음 39과 수업 — 정답·오답 기록과 코인은 다른 문제와 같은 규칙 (처음 2 · 틀린 뒤 1)
-        const result=Pet.judge(id+(right?':right':':miss'),right?'right':'wrong',game,'Chinese · '+title,
-          right ? COIN_RULES.pay[missed?1:0] : undefined);
-        if (right && result.ok) Cheer.hit({app:'zh',game});
-        return result;
-      },
-      picker:LangPick, listening:zhListening, speaking:zhSpeaking, tapCoin:(scope,key,why,one)=>one ? paySoundTap('zh',scope,key,why) : payRowListen(scope,key,why)
+      picker:LangPick, listening:zhListening, speaking:zhSpeaking, tapCoin:(scope,key,why,mode)=>mode === 'word' ? paySoundTap('zh',scope,key,why,1,'zh-words') : paySoundTap('zh',scope,key,why)
     });
     return mandarinCourse;
   }
@@ -15146,7 +15140,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.15.6';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.16.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -22584,7 +22578,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       if (!L || !L.alive) return;
       paint(); if (G.A) G.A.close();
       const w = G.words[G.i];
-      G.A = G.scored ? Attempt.make({ app: tp.app || 'snu', game: tp.game || 'say', cid: (tp.id || 'say') + ':' + w.ko, timer: false, kind: 'choice', why: tp.why || NAME }) : null;
+      G.A = G.scored && !tp.noScoreCoin ? Attempt.make({ app: tp.app || 'snu', game: tp.game || 'say', cid: (tp.id || 'say') + ':' + w.ko, timer: false, kind: 'choice', why: tp.why || NAME }) : null;
       G.paidWrong = false; G.E.res.hidden = true; G.E.res.innerHTML = '';
       listen();
     }
@@ -22623,6 +22617,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     }
     /* ── 녹음 세션 하나: start → (말소리 감지) → stop → 최종 결과 → 채점 ── */
     function startRec() {
+      if (tp.onTry && G.scored) { try { tp.onTry(G.words[G.i]); } catch (e) { /* 무시 */ } }      // 215단계: 말해 보려고 누르기만 해도 +1코인 (단어당 하루 3번) — 인식 결과와 상관없이
       const d = Ear.api; if (!d) return;
       if (tp.stop) tp.stop();
       AudioHub.voiceReset(); try { Speech.stop(); } catch (e) { /* 무시 */ }
