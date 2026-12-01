@@ -1,0 +1,174 @@
+{
+  "id": "zh.hsk4.01",
+  "level": 4,
+  "topicNumber": 1,
+  "nameKo": "가족·세대",
+  "nameEn": "Family & generations",
+  "words": [
+    {
+      "id": "zh.hsk.5bb6-5ead",
+      "rank": 1,
+      "hanzi": "家庭",
+      "pinyin": "jiātíng",
+      "en": "family; household",
+      "ko": "가정, 가족",
+      "image": "zv/art/h4/01-01.webp",
+      "pictureDescriptionEn": "Family gathered around kitchen table.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6bcd-4eb2",
+      "rank": 2,
+      "hanzi": "母亲",
+      "pinyin": "mǔqīn",
+      "en": "mother",
+      "ko": "어머니",
+      "image": "zv/art/h4/01-02.webp",
+      "pictureDescriptionEn": "Mother with child, focus on adult woman.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5973-6027",
+      "rank": 3,
+      "hanzi": "女性",
+      "pinyin": "nǚxìng",
+      "en": "women; female",
+      "ko": "여성",
+      "image": "zv/art/h4/01-03.webp",
+      "pictureDescriptionEn": "Two adult women with different hairstyles.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7236-4eb2",
+      "rank": 4,
+      "hanzi": "父亲",
+      "pinyin": "fùqīn",
+      "en": "father",
+      "ko": "아버지",
+      "image": "zv/art/h4/01-04.webp",
+      "pictureDescriptionEn": "Father with child, focus on adult man.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9752-5e74",
+      "rank": 5,
+      "hanzi": "青年",
+      "pinyin": "qīngnián",
+      "en": "young adult",
+      "ko": "청년",
+      "image": "zv/art/h4/01-05.webp",
+      "pictureDescriptionEn": "Young adult with backpack stepping forward.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.513f-7ae5",
+      "rank": 6,
+      "hanzi": "儿童",
+      "pinyin": "értóng",
+      "en": "children",
+      "ko": "어린이",
+      "image": "zv/art/h4/01-06.webp",
+      "pictureDescriptionEn": "Children playing with blocks.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5144-5f1f",
+      "rank": 7,
+      "hanzi": "兄弟",
+      "pinyin": "xiōngdì",
+      "en": "brothers",
+      "ko": "형제",
+      "image": "zv/art/h4/01-07.webp",
+      "pictureDescriptionEn": "Two brothers with arms around each other.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7236-6bcd",
+      "rank": 8,
+      "hanzi": "父母",
+      "pinyin": "fùmǔ",
+      "en": "parents",
+      "ko": "부모",
+      "image": "zv/art/h4/01-08.webp",
+      "pictureDescriptionEn": "Mother and father together with their child.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4eba-751f",
+      "rank": 9,
+      "hanzi": "人生",
+      "pinyin": "rénshēng",
+      "en": "a person's life",
+      "ko": "인생",
+      "image": "zv/art/h4/01-09.webp",
+      "pictureDescriptionEn": "Life stages from baby to elder in a curve.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7537-6027",
+      "rank": 10,
+      "hanzi": "男性",
+      "pinyin": "nánxìng",
+      "en": "men; male",
+      "ko": "남성",
+      "image": "zv/art/h4/01-10.webp",
+      "pictureDescriptionEn": "Two adult men standing together.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7231-60c5",
+      "rank": 11,
+      "hanzi": "爱情",
+      "pinyin": "àiqíng",
+      "en": "romantic love",
+      "ko": "연인 사이의 사랑",
+      "image": "zv/art/h4/01-11.webp",
+      "pictureDescriptionEn": "Adult couple affectionately linked by heart.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5c11-5e74",
+      "rank": 12,
+      "hanzi": "少年",
+      "pinyin": "shàonián",
+      "en": "adolescent",
+      "ko": "소년, 청소년",
+      "image": "zv/art/h4/01-12.webp",
+      "pictureDescriptionEn": "Adolescent boy with schoolbag and skateboard.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5e74-9f84",
+      "rank": 13,
+      "hanzi": "年龄",
+      "pinyin": "niánlíng",
+      "en": "age",
+      "ko": "나이",
+      "image": "zv/art/h4/01-13.webp",
+      "pictureDescriptionEn": "Measuring age with birthday candles and stages.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.611f-60c5",
+      "rank": 14,
+      "hanzi": "感情",
+      "pinyin": "gǎnqíng",
+      "en": "feelings; affection",
+      "ko": "감정, 정",
+      "image": "zv/art/h4/01-14.webp",
+      "pictureDescriptionEn": "Tiny red heart connecting two people's emotional bond.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5bb6-957f",
+      "rank": 15,
+      "hanzi": "家长",
+      "pinyin": "jiāzhǎng",
+      "en": "parent or guardian",
+      "ko": "학부모, 보호자",
+      "image": "zv/art/h4/01-15.webp",
+      "pictureDescriptionEn": "Parent attending child's school meeting.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

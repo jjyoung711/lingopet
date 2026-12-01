@@ -122,3 +122,12 @@
 /* LingoPet 223: Vowels 2 group buttons in 2 columns × 2 rows */
 .py-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px 0 12px; }
 .py-tab { width:100%; min-height:44px; padding:10px 8px; white-space:nowrap; }
+/* LingoPet 228: drag the ruler (finger or mouse) — the app moves it, so it also works inside the Claude preview */
+.pyc-ruler,.pyc-ini { touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.pyc-ruler { cursor:grab; }
+.pyc-ruler.drag { scroll-snap-type:none; cursor:grabbing; }
+.pyc-ruler.drag .pyc-ini { transition:none; }
+/* LingoPet 228: the vowel on the left plays on its own */
+.py-matrix.ini th.py-v .py-vbtn { min-width:34px; min-height:34px; padding:4px 6px; border:0; border-radius:10px; background:#EAF6F0; color:#2f8063; font:900 clamp(14px,3.8vw,17px)/1 var(--font-ui); letter-spacing:-.3px; cursor:pointer; }
+.py-matrix.ini th.py-v .py-vbtn:active { transform:scale(.95); background:#d6efe4; }
+.py-matrix.ini th.py-v .py-vbtn.py-active { background:#2FC09A; color:#fff; }

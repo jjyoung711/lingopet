@@ -1,0 +1,177 @@
+{
+  "id": "zh.hsk3.07",
+  "level": 3,
+  "topicNumber": 7,
+  "nameKo": "미디어·문화·여가",
+  "nameEn": "Media, culture & leisure",
+  "words": [
+    {
+      "id": "zh.hsk.5386-53f2",
+      "rank": 1,
+      "hanzi": "历史",
+      "pinyin": "lìshǐ",
+      "en": "history",
+      "ko": "역사",
+      "image": "zv/art/h3/07-01.webp",
+      "pictureDescriptionEn": "Timeline with pottery castle and old portrait for history.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7f51-7ad9",
+      "rank": 2,
+      "hanzi": "网站",
+      "pinyin": "wǎngzhàn",
+      "en": "website",
+      "ko": "웹사이트",
+      "image": "zv/art/h3/07-02.webp",
+      "pictureDescriptionEn": "Computer browser showing a whole website with linked pages.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6587-5316",
+      "rank": 3,
+      "hanzi": "文化",
+      "pinyin": "wénhuà",
+      "en": "culture",
+      "ko": "문화",
+      "image": "zv/art/h3/07-03.webp",
+      "pictureDescriptionEn": "People share traditional music dance and pottery.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6e38-620f",
+      "rank": 4,
+      "hanzi": "游戏",
+      "pinyin": "yóuxì",
+      "en": "game",
+      "ko": "게임, 놀이",
+      "image": "zv/art/h3/07-04.webp",
+      "pictureDescriptionEn": "Controller beside simple game board.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.65b0-95fb",
+      "rank": 5,
+      "hanzi": "新闻",
+      "pinyin": "xīnwén",
+      "en": "news",
+      "ko": "뉴스",
+      "image": "zv/art/h3/07-05.webp",
+      "pictureDescriptionEn": "Television newscaster with globe graphic.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7167-7247",
+      "rank": 6,
+      "hanzi": "照片",
+      "pinyin": "zhàopiàn",
+      "en": "photograph",
+      "ko": "사진",
+      "image": "zv/art/h3/07-06.webp",
+      "pictureDescriptionEn": "Printed photographic snapshot.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6545-4e8b",
+      "rank": 7,
+      "hanzi": "故事",
+      "pinyin": "gùshi",
+      "en": "story",
+      "ko": "이야기",
+      "image": "zv/art/h3/07-07.webp",
+      "pictureDescriptionEn": "An imaginary castle rises from an open storybook.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b14-9"
+    },
+    {
+      "id": "zh.hsk.6bd4-8d5b",
+      "rank": 8,
+      "hanzi": "比赛",
+      "pinyin": "bǐsài",
+      "en": "match; competition",
+      "ko": "경기, 시합하다",
+      "image": "zv/art/h3/07-08.webp",
+      "pictureDescriptionEn": "Two runners compete for finish tape.",
+      "artSource": "new-illustration",
+      "depictedSenseEn": "a competition",
+      "depictedSenseKo": "시합"
+    },
+    {
+      "id": "zh.hsk.97f3-4e50",
+      "rank": 9,
+      "hanzi": "音乐",
+      "pinyin": "yīnyuè",
+      "en": "music",
+      "ko": "음악",
+      "image": "zv/art/h3/07-09.webp",
+      "pictureDescriptionEn": "Music notes around an instrument.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.58f0-97f3",
+      "rank": 10,
+      "hanzi": "声音",
+      "pinyin": "shēngyīn",
+      "en": "sound; voice",
+      "ko": "소리, 목소리",
+      "image": "zv/art/h3/07-10.webp",
+      "pictureDescriptionEn": "Sound waves coming out of a speaker.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8282-76ee",
+      "rank": 11,
+      "hanzi": "节目",
+      "pinyin": "jiémù",
+      "en": "show; program",
+      "ko": "(방송·공연) 프로그램",
+      "image": "zv/art/h3/07-11.webp",
+      "pictureDescriptionEn": "Host presents a scheduled television show.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4f53-80b2",
+      "rank": 12,
+      "hanzi": "体育",
+      "pinyin": "tǐyù",
+      "en": "physical education; sports",
+      "ko": "체육, 스포츠",
+      "image": "zv/art/h3/07-12.webp",
+      "pictureDescriptionEn": "Sports equipment for team athletics.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8868-6f14",
+      "rank": 13,
+      "hanzi": "表演",
+      "pinyin": "biǎoyǎn",
+      "en": "to perform",
+      "ko": "공연하다, 연기하다",
+      "image": "zv/art/h3/07-13.webp",
+      "pictureDescriptionEn": "Performer takes stage under spotlight.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5174-8da3",
+      "rank": 14,
+      "hanzi": "兴趣",
+      "pinyin": "xìngqù",
+      "en": "interest",
+      "ko": "흥미, 관심",
+      "image": "zv/art/h3/07-14.webp",
+      "pictureDescriptionEn": "Child leans forward intrigued by a telescope.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.62a5-7eb8",
+      "rank": 15,
+      "hanzi": "报纸",
+      "pinyin": "bàozhǐ",
+      "en": "newspaper",
+      "ko": "신문",
+      "image": "zv/art/h3/07-15.webp",
+      "pictureDescriptionEn": "Folded newspaper with picture and columns.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

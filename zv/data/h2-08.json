@@ -1,0 +1,183 @@
+{
+  "id": "zh.hsk2.08",
+  "level": 2,
+  "topicNumber": 8,
+  "nameKo": "쇼핑·먹거리",
+  "nameEn": "Shopping, colors & food",
+  "words": [
+    {
+      "id": "zh.hsk.6761",
+      "rank": 1,
+      "hanzi": "条",
+      "pinyin": "tiáo",
+      "en": "counting word for long things",
+      "ko": "개·벌(길쭉한 물건이나 바지를 세는 단위)",
+      "image": "zv/art/h2/08-01.webp",
+      "pictureDescriptionEn": "Counting long scarves beside trousers.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.82b1",
+      "rank": 2,
+      "hanzi": "花",
+      "pinyin": "huā",
+      "en": "to spend money or time",
+      "ko": "(돈·시간을) 쓰다",
+      "image": "zv/art/h2/08-02.webp",
+      "pictureDescriptionEn": "Shopper spends coins from wallet.",
+      "artSource": "new-illustration",
+      "depictedSenseEn": "to spend money",
+      "depictedSenseKo": "돈을 쓰다"
+    },
+    {
+      "id": "zh.hsk.5305",
+      "rank": 3,
+      "hanzi": "包",
+      "pinyin": "bāo",
+      "en": "bag; to wrap",
+      "ko": "가방, 싸다",
+      "image": "zv/art/h2/08-03.webp",
+      "pictureDescriptionEn": "A green bag with shoulder straps.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b03-7",
+      "depictedSenseEn": "bag",
+      "depictedSenseKo": "가방"
+    },
+    {
+      "id": "zh.hsk.989c-8272",
+      "rank": 4,
+      "hanzi": "颜色",
+      "pinyin": "yánsè",
+      "en": "color",
+      "ko": "색깔",
+      "image": "zv/art/h2/08-04.webp",
+      "pictureDescriptionEn": "Palette of different colors.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7eff-8272",
+      "rank": 5,
+      "hanzi": "绿色",
+      "pinyin": "lǜsè",
+      "en": "green",
+      "ko": "초록색",
+      "image": "zv/art/h2/08-05.webp",
+      "pictureDescriptionEn": "Green paint and green leaf.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9c7c",
+      "rank": 6,
+      "hanzi": "鱼",
+      "pinyin": "yú",
+      "en": "fish",
+      "ko": "물고기, 생선",
+      "image": "zv/art/h2/08-06.webp",
+      "pictureDescriptionEn": "Whole fish.",
+      "artSource": "new-illustration",
+      "depictedSenseEn": "fish",
+      "depictedSenseKo": "물고기"
+    },
+    {
+      "id": "zh.hsk.8089",
+      "rank": 7,
+      "hanzi": "肉",
+      "pinyin": "ròu",
+      "en": "meat",
+      "ko": "고기",
+      "image": "zv/art/h2/08-07.webp",
+      "pictureDescriptionEn": "Fresh cut of meat on tray.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7ea2-8272",
+      "rank": 8,
+      "hanzi": "红色",
+      "pinyin": "hóngsè",
+      "en": "red",
+      "ko": "빨간색",
+      "image": "zv/art/h2/08-08.webp",
+      "pictureDescriptionEn": "Red paint swatch and cherry.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9ed1-8272",
+      "rank": 9,
+      "hanzi": "黑色",
+      "pinyin": "hēisè",
+      "en": "black",
+      "ko": "검은색",
+      "image": "zv/art/h2/08-09.webp",
+      "pictureDescriptionEn": "Black paint dab and charcoal.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5496-5561",
+      "rank": 10,
+      "hanzi": "咖啡",
+      "pinyin": "kāfēi",
+      "en": "coffee",
+      "ko": "커피",
+      "image": "zv/art/h2/08-10.webp",
+      "pictureDescriptionEn": "A cup of brown coffee.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b09-6"
+    },
+    {
+      "id": "zh.hsk.767d-8272",
+      "rank": 11,
+      "hanzi": "白色",
+      "pinyin": "báisè",
+      "en": "white",
+      "ko": "흰색",
+      "image": "zv/art/h2/08-11.webp",
+      "pictureDescriptionEn": "White paint on blue palette with white feather.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5546-573a",
+      "rank": 12,
+      "hanzi": "商场",
+      "pinyin": "shāngchǎng",
+      "en": "shopping mall",
+      "ko": "쇼핑센터, 백화점",
+      "image": "zv/art/h2/08-12.webp",
+      "pictureDescriptionEn": "Shopping mall with shops and escalator.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.88e4-5b50",
+      "rank": 13,
+      "hanzi": "裤子",
+      "pinyin": "kùzi",
+      "en": "trousers",
+      "ko": "바지",
+      "image": "zv/art/h2/08-13.webp",
+      "pictureDescriptionEn": "One full pair of trousers.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b07-2"
+    },
+    {
+      "id": "zh.hsk.624b-8868",
+      "rank": 14,
+      "hanzi": "手表",
+      "pinyin": "shǒubiǎo",
+      "en": "wristwatch",
+      "ko": "손목시계",
+      "image": "zv/art/h2/08-14.webp",
+      "pictureDescriptionEn": "Wristwatch and band.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5976-8336",
+      "rank": 15,
+      "hanzi": "奶茶",
+      "pinyin": "nǎichá",
+      "en": "milk tea",
+      "ko": "밀크티",
+      "image": "zv/art/h2/08-15.webp",
+      "pictureDescriptionEn": "Tall glass of milk tea and tea leaves.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

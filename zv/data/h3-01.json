@@ -1,0 +1,178 @@
+{
+  "id": "zh.hsk3.01",
+  "level": 3,
+  "topicNumber": 1,
+  "nameKo": "감정·대인관계",
+  "nameEn": "Feelings & relationships",
+  "words": [
+    {
+      "id": "zh.hsk.5173-7cfb",
+      "rank": 1,
+      "hanzi": "关系",
+      "pinyin": "guānxì",
+      "en": "relationship",
+      "ko": "관계",
+      "image": "zv/art/h3/01-01.webp",
+      "pictureDescriptionEn": "Two people connected by a relationship line.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5e2e-52a9",
+      "rank": 2,
+      "hanzi": "帮助",
+      "pinyin": "bāngzhù",
+      "en": "to help; assistance",
+      "ko": "돕다",
+      "image": "zv/art/h3/01-02.webp",
+      "pictureDescriptionEn": "Friend pulls another up over a step.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.76f8-4fe1",
+      "rank": 3,
+      "hanzi": "相信",
+      "pinyin": "xiāngxìn",
+      "en": "to believe; to trust",
+      "ko": "믿다",
+      "image": "zv/art/h3/01-03.webp",
+      "pictureDescriptionEn": "Child trusting friend's steady hands in a trust activity.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.522b-4eba",
+      "rank": 4,
+      "hanzi": "别人",
+      "pinyin": "biérén",
+      "en": "other people",
+      "ko": "다른 사람",
+      "image": "zv/art/h3/01-04.webp",
+      "pictureDescriptionEn": "Another person in focus away from the speaker.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.613f-610f",
+      "rank": 5,
+      "hanzi": "愿意",
+      "pinyin": "yuànyì",
+      "en": "to be willing",
+      "ko": "기꺼이 ~하려 하다",
+      "image": "zv/art/h3/01-05.webp",
+      "pictureDescriptionEn": "Volunteer readily raises a hand.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.611f-5230",
+      "rank": 6,
+      "hanzi": "感到",
+      "pinyin": "gǎndào",
+      "en": "to feel",
+      "ko": "느끼다",
+      "image": "zv/art/h3/01-06.webp",
+      "pictureDescriptionEn": "Person notices warmth from a cup against their cheeks.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6b22-8fce",
+      "rank": 7,
+      "hanzi": "欢迎",
+      "pinyin": "huānyíng",
+      "en": "to welcome",
+      "ko": "환영하다",
+      "image": "zv/art/h3/01-07.webp",
+      "pictureDescriptionEn": "People opening door and welcoming a visitor.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.62c5-5fc3",
+      "rank": 8,
+      "hanzi": "担心",
+      "pinyin": "dānxīn",
+      "en": "to worry",
+      "ko": "걱정하다",
+      "image": "zv/art/h3/01-08.webp",
+      "pictureDescriptionEn": "Worried person waiting for friend's arrival.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.540c-610f",
+      "rank": 9,
+      "hanzi": "同意",
+      "pinyin": "tóngyì",
+      "en": "to agree",
+      "ko": "동의하다",
+      "image": "zv/art/h3/01-09.webp",
+      "pictureDescriptionEn": "Two people nod in agreement.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5173-5fc3",
+      "rank": 10,
+      "hanzi": "关心",
+      "pinyin": "guānxīn",
+      "en": "to care about",
+      "ko": "관심을 갖다, 마음을 쓰다",
+      "image": "zv/art/h3/01-10.webp",
+      "pictureDescriptionEn": "Friend gently wraps scarf around someone shivering.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7ed3-5a5a",
+      "rank": 11,
+      "hanzi": "结婚",
+      "pinyin": "jiéhūn",
+      "en": "to get married",
+      "ko": "결혼하다",
+      "image": "zv/art/h3/01-11.webp",
+      "pictureDescriptionEn": "Couple exchanging wedding rings.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5bb3-6015",
+      "rank": 12,
+      "hanzi": "害怕",
+      "pinyin": "hàipà",
+      "en": "to be scared",
+      "ko": "무서워하다",
+      "image": "zv/art/h3/01-12.webp",
+      "pictureDescriptionEn": "Child startled by thunder hiding behind cushion.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Being afraid, in two characters.",
+      "senseHintKo": "무서워하는 두 글자예요."
+    },
+    {
+      "id": "zh.hsk.5f00-5fc3",
+      "rank": 13,
+      "hanzi": "开心",
+      "pinyin": "kāixīn",
+      "en": "happy; in a good mood",
+      "ko": "기분이 좋다, 즐겁다",
+      "image": "zv/art/h3/01-13.webp",
+      "pictureDescriptionEn": "Child smiles broadly with happy sparkles.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9047-5230",
+      "rank": 14,
+      "hanzi": "遇到",
+      "pinyin": "yùdào",
+      "en": "to encounter",
+      "ko": "마주치다, 만나다",
+      "image": "zv/art/h3/01-14.webp",
+      "pictureDescriptionEn": "Two friends unexpectedly bump into each other on a corner.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6015",
+      "rank": 15,
+      "hanzi": "怕",
+      "pinyin": "pà",
+      "en": "to fear",
+      "ko": "두려워하다",
+      "image": "zv/art/h3/01-15.webp",
+      "pictureDescriptionEn": "Small child hesitates anxiously before dark doorway.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Fear, in one character.",
+      "senseHintKo": "두려움을 나타내는 한 글자예요."
+    }
+  ]
+}

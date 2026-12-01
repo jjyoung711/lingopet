@@ -1,0 +1,174 @@
+{
+  "id": "zh.hsk2.02",
+  "level": 2,
+  "topicNumber": 2,
+  "nameKo": "부탁·설명·반응",
+  "nameEn": "Requests & responses",
+  "words": [
+    {
+      "id": "zh.hsk.8ba9",
+      "rank": 1,
+      "hanzi": "让",
+      "pinyin": "ràng",
+      "en": "to let someone do something",
+      "ko": "~하게 하다, ~하도록 해 주다",
+      "image": "zv/art/h2/02-01.webp",
+      "pictureDescriptionEn": "Parent lets child try painting.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8fd9-6837",
+      "rank": 2,
+      "hanzi": "这样",
+      "pinyin": "zhèyàng",
+      "en": "this way",
+      "ko": "이렇게, 이러한",
+      "image": "zv/art/h2/02-02.webp",
+      "pictureDescriptionEn": "Person demonstrates this way to fold a paper corner up close.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.53ef-80fd",
+      "rank": 3,
+      "hanzi": "可能",
+      "pinyin": "kěnéng",
+      "en": "possible",
+      "ko": "가능하다, 가능성",
+      "image": "zv/art/h2/02-03.webp",
+      "pictureDescriptionEn": "Unsure whether cloud will rain, two possible outcomes.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e3a-4ec0-4e48",
+      "rank": 4,
+      "hanzi": "为什么",
+      "pinyin": "wèi shénme",
+      "en": "why",
+      "ko": "왜, 무엇 때문에",
+      "image": "zv/art/h2/02-04.webp",
+      "pictureDescriptionEn": "Child wondering why plant wilted.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5e0c-671b",
+      "rank": 5,
+      "hanzi": "希望",
+      "pinyin": "xīwàng",
+      "en": "to hope",
+      "ko": "바라다, 희망하다",
+      "image": "zv/art/h2/02-05.webp",
+      "pictureDescriptionEn": "Child hopes for seed to sprout.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e00-8d77",
+      "rank": 6,
+      "hanzi": "一起",
+      "pinyin": "yìqǐ",
+      "en": "together",
+      "ko": "함께",
+      "image": "zv/art/h2/02-06.webp",
+      "pictureDescriptionEn": "Two friends lift one long box together.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.544a-8bc9",
+      "rank": 7,
+      "hanzi": "告诉",
+      "pinyin": "gàosu",
+      "en": "to tell",
+      "ko": "알려 주다, 말해 주다",
+      "image": "zv/art/h2/02-07.webp",
+      "pictureDescriptionEn": "Friend tells another some news.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.522b",
+      "rank": 8,
+      "hanzi": "别",
+      "pinyin": "bié",
+      "en": "don't",
+      "ko": "~하지 마라",
+      "image": "zv/art/h2/02-08.webp",
+      "pictureDescriptionEn": "Child makes don't gesture at a puddle.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.610f-601d",
+      "rank": 9,
+      "hanzi": "意思",
+      "pinyin": "yìsi",
+      "en": "meaning",
+      "ko": "뜻, 의미",
+      "image": "zv/art/h2/02-09.webp",
+      "pictureDescriptionEn": "Learner links word card to pictured apple representing meaning.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4ecb-7ecd",
+      "rank": 10,
+      "hanzi": "介绍",
+      "pinyin": "jièshào",
+      "en": "to introduce",
+      "ko": "소개하다",
+      "image": "zv/art/h2/02-10.webp",
+      "pictureDescriptionEn": "Host introduces two people.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5e2e",
+      "rank": 11,
+      "hanzi": "帮",
+      "pinyin": "bāng",
+      "en": "to help",
+      "ko": "돕다",
+      "image": "zv/art/h2/02-11.webp",
+      "pictureDescriptionEn": "Friend helps carry a bag.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.90a3-6837",
+      "rank": 12,
+      "hanzi": "那样",
+      "pinyin": "nàyàng",
+      "en": "that way",
+      "ko": "그렇게, 저렇게",
+      "image": "zv/art/h2/02-12.webp",
+      "pictureDescriptionEn": "Instructor points to distant example, that way.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9519",
+      "rank": 13,
+      "hanzi": "错",
+      "pinyin": "cuò",
+      "en": "wrong",
+      "ko": "틀리다, 잘못되다",
+      "image": "zv/art/h2/02-13.webp",
+      "pictureDescriptionEn": "Wrong piece against incompatible puzzle slot, X.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e0d-9519",
+      "rank": 14,
+      "hanzi": "不错",
+      "pinyin": "búcuò",
+      "en": "quite good",
+      "ko": "괜찮다, 꽤 좋다",
+      "image": "zv/art/h2/02-14.webp",
+      "pictureDescriptionEn": "Judge gives approving thumb-up on handmade cup.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5feb-4e50",
+      "rank": 15,
+      "hanzi": "快乐",
+      "pinyin": "kuàilè",
+      "en": "happy; joyful",
+      "ko": "즐겁다, 행복하다",
+      "image": "zv/art/h2/02-15.webp",
+      "pictureDescriptionEn": "Joyful child celebrating.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

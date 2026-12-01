@@ -1,0 +1,182 @@
+{
+  "id": "zh.hsk4.04",
+  "level": 4,
+  "topicNumber": 4,
+  "nameKo": "교육·연구",
+  "nameEn": "Education & research",
+  "words": [
+    {
+      "id": "zh.hsk.6280-672f",
+      "rank": 1,
+      "hanzi": "技术",
+      "pinyin": "jìshù",
+      "en": "technique; technology",
+      "ko": "기술",
+      "image": "zv/art/h4/04-01.webp",
+      "pictureDescriptionEn": "Technician uses precision tool on mechanism.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The skill or technique used to do the work.",
+      "senseHintKo": "일을 해내는 데 필요한 기술이에요."
+    },
+    {
+      "id": "zh.hsk.7814-7a76",
+      "rank": 2,
+      "hanzi": "研究",
+      "pinyin": "yánjiū",
+      "en": "to research",
+      "ko": "연구하다",
+      "image": "zv/art/h4/04-02.webp",
+      "pictureDescriptionEn": "Researcher studying samples with notes.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6559-80b2",
+      "rank": 3,
+      "hanzi": "教育",
+      "pinyin": "jiàoyù",
+      "en": "education",
+      "ko": "교육, 교육하다",
+      "image": "zv/art/h4/04-03.webp",
+      "pictureDescriptionEn": "Teacher and students in learning activity.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5185-5bb9",
+      "rank": 4,
+      "hanzi": "内容",
+      "pinyin": "nèiróng",
+      "en": "content",
+      "ko": "내용",
+      "image": "zv/art/h4/04-04.webp",
+      "pictureDescriptionEn": "Open book with several illustrated sections of content.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8d44-6599",
+      "rank": 5,
+      "hanzi": "资料",
+      "pinyin": "zīliào",
+      "en": "reference materials",
+      "ko": "자료",
+      "image": "zv/art/h4/04-05.webp",
+      "pictureDescriptionEn": "Folder of charts reference materials and documents.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Materials a researcher consults.",
+      "senseHintKo": "조사할 때 참고하는 자료예요."
+    },
+    {
+      "id": "zh.hsk.8fc7-7a0b",
+      "rank": 6,
+      "hanzi": "过程",
+      "pinyin": "guòchéng",
+      "en": "process",
+      "ko": "과정",
+      "image": "zv/art/h4/04-06.webp",
+      "pictureDescriptionEn": "Three stages from raw clay to finished pot.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.79d1-6280",
+      "rank": 7,
+      "hanzi": "科技",
+      "pinyin": "kējì",
+      "en": "science and technology",
+      "ko": "과학기술",
+      "image": "zv/art/h4/04-07.webp",
+      "pictureDescriptionEn": "Technology represented by computer chip and satellite.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Think of science and technology together.",
+      "senseHintKo": "과학과 기술을 함께 이르는 말이에요."
+    },
+    {
+      "id": "zh.hsk.79d1-5b66",
+      "rank": 8,
+      "hanzi": "科学",
+      "pinyin": "kēxué",
+      "en": "science",
+      "ko": "과학",
+      "image": "zv/art/h4/04-08.webp",
+      "pictureDescriptionEn": "Scientist studies flask under microscope.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The study of how nature works.",
+      "senseHintKo": "자연 현상을 탐구하는 학문이에요."
+    },
+    {
+      "id": "zh.hsk.4e13-4e1a",
+      "rank": 9,
+      "hanzi": "专业",
+      "pinyin": "zhuānyè",
+      "en": "academic major; specialty",
+      "ko": "전공, 전문적이다",
+      "image": "zv/art/h4/04-09.webp",
+      "pictureDescriptionEn": "Student chooses one field among study majors.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.80fd-529b",
+      "rank": 10,
+      "hanzi": "能力",
+      "pinyin": "nénglì",
+      "en": "ability",
+      "ko": "능력",
+      "image": "zv/art/h4/04-10.webp",
+      "pictureDescriptionEn": "Skilled person balances tricky assembly successfully.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.57fa-7840",
+      "rank": 11,
+      "hanzi": "基础",
+      "pinyin": "jīchǔ",
+      "en": "foundation",
+      "ko": "기초, 토대",
+      "image": "zv/art/h4/04-11.webp",
+      "pictureDescriptionEn": "Solid foundation stones supporting building.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6807-51c6",
+      "rank": 12,
+      "hanzi": "标准",
+      "pinyin": "biāozhǔn",
+      "en": "standard",
+      "ko": "기준, 표준",
+      "image": "zv/art/h4/04-12.webp",
+      "pictureDescriptionEn": "Standard ruler and reference sample used to judge quality.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5b66-9662",
+      "rank": 13,
+      "hanzi": "学院",
+      "pinyin": "xuéyuàn",
+      "en": "college; institute",
+      "ko": "단과대학, 전문 교육기관",
+      "image": "zv/art/h4/04-13.webp",
+      "pictureDescriptionEn": "College campus with academic emblem.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.91cd-70b9",
+      "rank": 14,
+      "hanzi": "重点",
+      "pinyin": "zhòngdiǎn",
+      "en": "main point; focus",
+      "ko": "중점, 핵심",
+      "image": "zv/art/h4/04-14.webp",
+      "pictureDescriptionEn": "One central point highlighted on a page.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6559-5e08",
+      "rank": 15,
+      "hanzi": "教师",
+      "pinyin": "jiàoshī",
+      "en": "teacher; educator",
+      "ko": "교사",
+      "image": "zv/art/h4/04-15.webp",
+      "pictureDescriptionEn": "Professional teacher giving class at board.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

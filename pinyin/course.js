@@ -1,5 +1,5 @@
 'use strict';
-window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon, goIcon, picker, listening, speaking, tapCoin, basic}) {
+window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon, goIcon, picker, listening, speaking, tapCoin, basic, vocab}) {
   const tones = ['1', '2', '3', '4'];
   const vowels = [['a','a'], ['o','o'], ['e','e'], ['i','yi'], ['u','wu'], ['ü','yu']];
   const finals = [['ai','ai'], ['ei','ei'], ['ao','ao'], ['ou','ou']];
@@ -103,14 +103,27 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     }
     return true;
   }
+  // LingoPet 227: Vocabulary asks for recordings ahead of time and uses them only when they are already here (no waiting at play time).
+  function warm(keys) {
+    load().then(() => {
+      if (keys.every(key => bank[key])) return;
+      return loadPart('pinyin/guided-audio.json').then(() => {
+        const packs = [...new Set(keys.filter(key => !bank[key]).map(key => SOUND_PACK[key[0]]).filter(Boolean))];
+        return Promise.all(packs.map(pk => loadPart('pinyin/sounds-' + pk + '.json')));
+      });
+    });
+  }
+  const clipNow = key => bank[key] || null;
   const hub = {
     id:'zh-hub', mount(view) {
       Shell.title('Chinese'); Shell.back(() => Shell.go(picker)); Sound.song('calm'); view.classList.add('scroll');
       const page = h('section','hub ja-hub',`<h2 class="h-title">Chinese <span lang="zh-CN">中文</span></h2>
         <button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="zh-CN">拼音</span><span class="tx"><b>Pinyin</b></span><span class="go">${goIcon}</span></button>
-        ${basic ? `<button class="tile-card hub-card ja-be zh-be" type="button"><span class="hb-big" lang="zh-CN">表达</span><span class="tx"><b>Basic Expressions</b></span><span class="go">${goIcon}</span></button>` : ''}`);
+        ${basic ? `<button class="tile-card hub-card ja-be zh-be" type="button"><span class="hb-big" lang="zh-CN">表达</span><span class="tx"><b>Basic Expressions</b></span><span class="go">${goIcon}</span></button>` : ''}
+        ${vocab ? `<button class="tile-card hub-card vocab zh-voc" type="button"><span class="hb-big" lang="zh-Hans">单词</span><span class="tx"><b>Vocabulary</b></span><span class="go">${goIcon}</span></button>` : ''}`);
       page.querySelector('.ja-let').onclick = () => { Sound.tap(); Shell.go(menu); };
       if (basic) page.querySelector('.zh-be').onclick = () => { Sound.tap(); Shell.go(basic); };      // LingoPet 226: Basic Expressions after Pinyin
+      if (vocab) page.querySelector('.zh-voc').onclick = () => { Sound.tap(); Shell.go(vocab); };      // LingoPet 227: HSK 1–6 Vocabulary
       view.appendChild(page);
     }
   };
@@ -136,29 +149,52 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
   }
   const packOf = ini => ini ? 'pinyin/sounds-' + (SOUND_PACK[ini[0]] || ini[0]) + '.json' : '';
   let rulerIni = 0;      // the chosen initial stays when moving between Vowels 1·2·3
-  const rulerHTML = () => `<div class="pyc-top"><div class="pyc-rwrap"><div class="pyc-ruler" tabindex="0" role="listbox" aria-label="Initial consonant">${INI.map((x,i) => `<button type="button" role="option" class="pyc-ini${i === rulerIni ? ' on' : ''}" data-i="${i}" aria-selected="${i === rulerIni}" aria-label="${x ? x : 'No initial'}" tabindex="-1">${x || '·'}</button>`).join('')}</div><i class="pyc-needle" aria-hidden="true"></i></div></div>`;
-  function wireRuler(page, life, onChange) {
+  // LingoPet 228: the ruler only lists initials that make at least one sound with this table's vowels (none = no button)
+  const rulerHTML = (list) => `<div class="pyc-top"><div class="pyc-rwrap"><div class="pyc-ruler" tabindex="0" role="listbox" aria-label="Initial consonant">${list.map((i) => { const x = INI[i]; return `<button type="button" role="option" class="pyc-ini${i === rulerIni ? ' on' : ''}" data-i="${i}" aria-selected="${i === rulerIni}" aria-label="${x ? x : 'No initial'}" tabindex="-1">${x || '·'}</button>`; }).join('')}</div><i class="pyc-needle" aria-hidden="true"></i></div></div>`;
+  function iniFor(rows) {
+    const idx = spellingIndex; if (!idx) return INI.map((_, i) => i);
+    return INI.map((_, i) => i).filter(i => !i || rows.some(([fin]) => { const syl = spell(INI[i], fin); return syl && idx[syl] && tones.some(n => idx[syl][n]); }));
+  }
+  function wireRuler(page, life, onChange, list) {
     const R = page.querySelector('.pyc-ruler'), items = [...R.querySelectorAll('.pyc-ini')];
     const W = () => items[0].offsetWidth || 56;      // layout width (the chosen letter is scaled up, which must not change the step)
+    const last = list.length - 1, posOf = (i) => Math.max(0, list.indexOf(i));
     let lastTick = 0, preT = 0, ready = false;
-    function set(i) {
-      if (i === rulerIni) return;
-      rulerIni = i; items.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', String(k === i)); });
+    function set(p) {
+      const i = list[p]; if (i == null || i === rulerIni) return;
+      rulerIni = i; items.forEach((b, k) => { b.classList.toggle('on', k === p); b.setAttribute('aria-selected', String(k === p)); });
       onChange(); clearTimeout(preT);
       const pk = packOf(INI[i]); if (pk) preT = setTimeout(() => { if (life.alive) loadPart(pk); }, 350);      // the sound pack for this initial, ready before the first tap
     }
     R.addEventListener('scroll', () => {
       if (!ready) return;
-      const i = Math.max(0, Math.min(INI.length - 1, Math.round(R.scrollLeft / W())));
-      if (i === rulerIni) return;
+      const p = Math.max(0, Math.min(last, Math.round(R.scrollLeft / W())));
+      if (list[p] === rulerIni) return;
       const t = performance.now();
       if (t - lastTick > 28) { lastTick = t; try { Sound.ratchet ? Sound.ratchet() : Sound.tap(); } catch (e) { /* ignore */ } try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) { /* ignore */ } }
-      set(i);
+      set(p);
     }, {passive:true});
-    const goTo = i => R.scrollTo({left: Math.max(0, Math.min(INI.length - 1, i)) * W(), behavior: 'smooth'});
-    R.addEventListener('click', e => { const b = e.target.closest('.pyc-ini'); if (b) goTo(+b.dataset.i); });
-    R.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(rulerIni + (e.key === 'ArrowRight' ? 1 : -1)); } });
-    requestAnimationFrame(() => { R.scrollLeft = rulerIni * W(); requestAnimationFrame(() => { ready = true; }); });      // back where it was, without ticking
+    const goTo = p => R.scrollTo({left: Math.max(0, Math.min(last, p)) * W(), behavior: 'smooth'});
+    // LingoPet 228: drag with a finger or the mouse (inside the Claude preview the page may not pass sideways swipes to the ruler)
+    let drag = null, moved = false;
+    R.addEventListener('pointerdown', e => { if (e.button) return; drag = {id: e.pointerId, x: e.clientX, left: R.scrollLeft, t: performance.now(), vx: 0, lx: e.clientX, lt: performance.now()}; moved = false; });
+    R.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) < 6) return;
+      if (!moved) { moved = true; R.classList.add('drag'); try { R.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } }
+      const t = performance.now(); if (t > drag.lt) { drag.vx = (e.clientX - drag.lx) / (t - drag.lt); drag.lx = e.clientX; drag.lt = t; }
+      R.scrollLeft = drag.left - dx; e.preventDefault();
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const was = moved, vx = drag.vx; drag = null; R.classList.remove('drag');
+      if (was) goTo(Math.round((R.scrollLeft - vx * 160) / W()));
+    };
+    R.addEventListener('pointerup', end); R.addEventListener('pointercancel', end); R.addEventListener('lostpointercapture', end);
+    R.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); e.stopPropagation(); return; } const b = e.target.closest('.pyc-ini'); if (b) goTo(posOf(+b.dataset.i)); }, true);
+    R.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(posOf(rulerIni) + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    requestAnimationFrame(() => { R.scrollLeft = posOf(rulerIni) * W(); requestAnimationFrame(() => { ready = true; }); });      // back where it was, without ticking
   }
   const menu = {
     id:'zh-pinyin', mount(view) {
@@ -189,7 +225,8 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     const headI = `<table class="py-matrix ini" aria-label="Vowels by tone"><colgroup><col class="py-vc"><col><col><col><col><col></colgroup><thead><tr><th scope="col"><span class="py-sr">Vowel</span></th><th scope="col"><span class="py-sr">Syllable</span></th>${tones.map(n => `<th scope="col"><span>${n}</span>${curve(+n)}</th>`).join('')}</tr></thead><tbody>`;
     return headI + rows.map(([fin]) => {
       const syl = spell(ini, fin), have = syl && idx && idx[syl] ? tones.filter(n => idx[syl][n]) : [];
-      const v = `<th scope="row" class="py-v" lang="zh-Latn">${fin}</th>`;
+      const solo = spell('', fin), soloT = solo && idx && idx[solo] ? tones.find(n => idx[solo][n]) : null;      // LingoPet 228: tap the vowel to hear it on its own
+      const v = `<th scope="row" class="py-v" lang="zh-Latn">${soloT ? `<button type="button" class="py-vbtn" data-sound="${solo + soloT}" aria-label="Play ${fin}">${fin}</button>` : fin}</th>`;
       if (!have.length) return `<tr class="py-none">${v}<td><span class="py-base off" aria-hidden="true">–</span></td>${tones.map(() => '<td><span class="py-cell off" aria-hidden="true">–</span></td>').join('')}</tr>`;
       return `<tr>${v}<td><button type="button" class="py-row-play py-base" data-seq="${have.map(n=>syl+n).join(',')}" aria-label="Play ${syl}"><b><em>${ini}</em>${syl.slice(ini.length)}</b>${speakIcon}</button></td>${tones.map(n => `<td>${have.includes(n) ? sound(syl+n, lab(syl+n)) : '<span class="py-cell off" aria-hidden="true">–</span>'}</td>`).join('')}</tr>`;
     }).join('') + '</tbody></table>';
@@ -206,7 +243,8 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     if (id === 'finals') return finalsBody();
     return matrix(finals);      // LingoPet 224: no example line on top
   }
-  let refLife;
+  let refLife, ruler = () => {};
+  const rowsOf = (i) => { const id = stage[i].id; return id === 'vowels' ? vowels : id === 'finals' ? FIN[finTab].rows : finals; };
   const reference = {
     id:'zh-pinyin-sounds', mount(view, i) {
       const s=stage[i]; if (!s) return Shell.go(menu);
@@ -215,14 +253,14 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       view.dataset.pinyinGame = 'zh-sounds';
       Shell.title(s.name); Shell.back(() => Shell.go(menu)); Sound.song('calm'); view.classList.add('scroll');
       const page = h('section','ja-ls py-ref',`<div class="ip-top"><span class="ip-ch">Pinyin</span><span class="ip-bar"><i style="width:${Math.round((i+1) / stage.length * 100)}%"></i></span><span class="ip-n">${i+1}/${stage.length}</span></div>
-        ${s.ruler ? rulerHTML() : ''}<div class="py-reference">${referenceBody(i)}</div><div class="btns py-start"><button type="button" class="cta">Practice</button></div>
+        ${s.ruler ? '<div class="pyc-slot"></div>' : ''}<div class="py-reference">${referenceBody(i)}</div><div class="btns py-start"><button type="button" class="cta">Practice</button></div>
         <p class="py-note" role="status"></p>`);
       const note = page.querySelector('.py-note'), usual = note.textContent;
       const ref = page.querySelector('.py-reference');
       ref.setAttribute('aria-label','Tap a sound');
       ref.addEventListener('click', async e => {
         const tab = e.target.closest('[data-tab]');
-        if (tab) { Sound.tap(); stop(); finTab = +tab.dataset.tab; ref.innerHTML = referenceBody(i); return; }
+        if (tab) { Sound.tap(); stop(); finTab = +tab.dataset.tab; if (s.ruler) ruler(); ref.innerHTML = referenceBody(i); return; }
         const button = e.target.closest('button'); if (!button) return;
         const single = button.dataset.sound, keys = single ? [single] : button.dataset.seq.split(',');
         const clear = () => ref.querySelectorAll('.py-active').forEach(el => el.classList.remove('py-active'));
@@ -239,8 +277,12 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       if (s.ruler) {      // LingoPet 216: pick an initial on the ruler → the whole page joins it
         const draw = () => { if (!life.alive) return; stop(); ref.innerHTML = referenceBody(i); };
         const redraw = () => { if (INI[rulerIni] && !spellingIndex) loadIndex().then(draw); else draw(); };
-        wireRuler(page, life, redraw);
-        if (INI[rulerIni] && !spellingIndex) loadIndex().then(draw);
+        ruler = () => {      // LingoPet 228: rebuilt for each table (Vowels 2 tabs), so only initials that work with these vowels show
+          const list = iniFor(rowsOf(i)); if (!list.includes(rulerIni)) rulerIni = 0;
+          const slot = page.querySelector('.pyc-slot'); slot.innerHTML = rulerHTML(list); wireRuler(slot, life, redraw, list);
+        };
+        ruler();
+        loadIndex().then(() => { if (!life.alive) return; ruler(); draw(); });
       }
     },
     unmount() { if (refLife) refLife.end(); stop(); }
@@ -316,5 +358,5 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       finish:()=>Pet.gameDone('zh-word-listen:'+Date.now().toString(36),'zh-word-listen')
     }});
   }
-  return {hub, menu, reference, charts:menu, play, stop};
+  return {hub, menu, reference, charts:menu, play, stop, warm, clipNow};
 };

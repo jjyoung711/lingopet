@@ -1,0 +1,183 @@
+{
+  "id": "zh.hsk1.02",
+  "level": 1,
+  "topicNumber": 2,
+  "nameKo": "가족·친구",
+  "nameEn": "Family & friends",
+  "words": [
+    {
+      "id": "zh.hsk.7231",
+      "rank": 1,
+      "hanzi": "爱",
+      "pinyin": "ài",
+      "en": "to love",
+      "ko": "사랑하다",
+      "image": "zv/art/h1/02-01.webp",
+      "pictureDescriptionEn": "Girl hugs a loved one with one tiny red heart, loving.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5bb6",
+      "rank": 2,
+      "hanzi": "家",
+      "pinyin": "jiā",
+      "en": "home; family",
+      "ko": "집, 가정",
+      "image": "zv/art/h1/02-02.webp",
+      "pictureDescriptionEn": "A house with a roof, front door and windows.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b05-1",
+      "senseHintEn": "The home or household.",
+      "senseHintKo": "집이나 가정을 말해요.",
+      "depictedSenseEn": "home",
+      "depictedSenseKo": "집"
+    },
+    {
+      "id": "zh.hsk.670b-53cb",
+      "rank": 3,
+      "hanzi": "朋友",
+      "pinyin": "péngyou",
+      "en": "friend",
+      "ko": "친구",
+      "image": "zv/art/h1/02-03.webp",
+      "pictureDescriptionEn": "Two friends giving each other a casual friendly high five.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5b69-5b50",
+      "rank": 4,
+      "hanzi": "孩子",
+      "pinyin": "háizi",
+      "en": "child",
+      "ko": "아이, 자녀",
+      "image": "zv/art/h1/02-04.webp",
+      "pictureDescriptionEn": "A little girl with a backpack waves.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b02-6"
+    },
+    {
+      "id": "zh.hsk.8ba4-8bc6",
+      "rank": 5,
+      "hanzi": "认识",
+      "pinyin": "rènshi",
+      "en": "to know someone",
+      "ko": "(사람을) 알다, 알게 되다",
+      "image": "zv/art/h1/02-05.webp",
+      "pictureDescriptionEn": "Two people recognize each other and greet one another.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.513f-5b50",
+      "rank": 6,
+      "hanzi": "儿子",
+      "pinyin": "érzi",
+      "en": "son",
+      "ko": "아들",
+      "image": "zv/art/h1/02-06.webp",
+      "pictureDescriptionEn": "A young boy stands in front of his parents, and the boy is highlighted.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5988-5988",
+      "rank": 7,
+      "hanzi": "妈妈",
+      "pinyin": "māma",
+      "en": "mom",
+      "ko": "엄마",
+      "image": "zv/art/h1/02-07.webp",
+      "pictureDescriptionEn": "Mother cradling little child, focus on the mother.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5973-513f",
+      "rank": 8,
+      "hanzi": "女儿",
+      "pinyin": "nǚ’ér",
+      "en": "daughter",
+      "ko": "딸",
+      "image": "zv/art/h1/02-08.webp",
+      "pictureDescriptionEn": "A young girl holds a parent’s hand, and the girl is highlighted.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.54e5-54e5",
+      "rank": 9,
+      "hanzi": "哥哥",
+      "pinyin": "gēge",
+      "en": "older brother",
+      "ko": "형, 오빠",
+      "image": "zv/art/h1/02-09.webp",
+      "pictureDescriptionEn": "An older boy kneels to help a younger child with a shoe.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5bb6-4eba",
+      "rank": 10,
+      "hanzi": "家人",
+      "pinyin": "jiārén",
+      "en": "family members",
+      "ko": "가족, 식구",
+      "image": "zv/art/h1/02-10.webp",
+      "pictureDescriptionEn": "Portrait of multigenerational family together under one little roof symbol.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The people in the household.",
+      "senseHintKo": "한 가족의 사람들을 말해요."
+    },
+    {
+      "id": "zh.hsk.7238-7238",
+      "rank": 11,
+      "hanzi": "爸爸",
+      "pinyin": "bàba",
+      "en": "dad",
+      "ko": "아빠",
+      "image": "zv/art/h1/02-11.webp",
+      "pictureDescriptionEn": "A child rides on an adult man’s shoulders.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b02-7"
+    },
+    {
+      "id": "zh.hsk.59d0-59d0",
+      "rank": 12,
+      "hanzi": "姐姐",
+      "pinyin": "jiějie",
+      "en": "older sister",
+      "ko": "언니, 누나",
+      "image": "zv/art/h1/02-12.webp",
+      "pictureDescriptionEn": "An older girl helps her younger sibling with their hair.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.59b9-59b9",
+      "rank": 13,
+      "hanzi": "妹妹",
+      "pinyin": "mèimei",
+      "en": "younger sister",
+      "ko": "여동생",
+      "image": "zv/art/h1/02-13.webp",
+      "pictureDescriptionEn": "A younger girl stands with an older sibling. The younger child is highlighted.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5f1f-5f1f",
+      "rank": 14,
+      "hanzi": "弟弟",
+      "pinyin": "dìdi",
+      "en": "younger brother",
+      "ko": "남동생",
+      "image": "zv/art/h1/02-14.webp",
+      "pictureDescriptionEn": "A little boy accepts a toy from his older sibling.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5973-670b-53cb",
+      "rank": 15,
+      "hanzi": "女朋友",
+      "pinyin": "nǚpéngyou",
+      "en": "girlfriend",
+      "ko": "여자 친구(연인)",
+      "image": "zv/art/h1/02-15.webp",
+      "pictureDescriptionEn": "A young woman accepts flowers from a romantic partner.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "id": "zh.hsk4.07",
+  "level": 4,
+  "topicNumber": 7,
+  "nameKo": "세계 지리·환경",
+  "nameEn": "Geography & environment",
+  "words": [
+    {
+      "id": "zh.hsk.533a",
+      "rank": 1,
+      "hanzi": "区",
+      "pinyin": "qū",
+      "en": "district",
+      "ko": "구역, 구",
+      "image": "zv/art/h4/07-01.webp",
+      "pictureDescriptionEn": "One local district highlighted within map of a city.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7701",
+      "rank": 2,
+      "hanzi": "省",
+      "pinyin": "shěng",
+      "en": "province",
+      "ko": "성(중국의 행정구역)",
+      "image": "zv/art/h4/07-02.webp",
+      "pictureDescriptionEn": "One province highlighted within country outline.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5168-7403",
+      "rank": 3,
+      "hanzi": "全球",
+      "pinyin": "quánqiú",
+      "en": "worldwide",
+      "ko": "전 세계",
+      "image": "zv/art/h4/07-03.webp",
+      "pictureDescriptionEn": "Globe encircled by connected locations worldwide.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.81ea-7136",
+      "rank": 4,
+      "hanzi": "自然",
+      "pinyin": "zìrán",
+      "en": "nature",
+      "ko": "자연",
+      "image": "zv/art/h4/07-04.webp",
+      "pictureDescriptionEn": "Natural scene with waterfall plants and mountain.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e9a-6d32",
+      "rank": 5,
+      "hanzi": "亚洲",
+      "pinyin": "Yàzhōu",
+      "en": "Asia",
+      "ko": "아시아",
+      "image": "zv/art/h4/07-05.webp",
+      "pictureDescriptionEn": "Asia highlighted on small world map.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.519c-6751",
+      "rank": 6,
+      "hanzi": "农村",
+      "pinyin": "nóngcūn",
+      "en": "countryside",
+      "ko": "농촌",
+      "image": "zv/art/h4/07-06.webp",
+      "pictureDescriptionEn": "Rural countryside with fields and farmhouses.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.57ce",
+      "rank": 7,
+      "hanzi": "城",
+      "pinyin": "chéng",
+      "en": "city; walled town",
+      "ko": "도시, 성곽 도시",
+      "image": "zv/art/h4/07-07.webp",
+      "pictureDescriptionEn": "Historic walled city skyline.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.516c-91cc",
+      "rank": 8,
+      "hanzi": "公里",
+      "pinyin": "gōnglǐ",
+      "en": "kilometer",
+      "ko": "킬로미터",
+      "image": "zv/art/h4/07-08.webp",
+      "pictureDescriptionEn": "One kilometer road distance marked by a 1 km milestone.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5404-5730",
+      "rank": 9,
+      "hanzi": "各地",
+      "pinyin": "gèdì",
+      "en": "various places",
+      "ko": "각지, 여러 지역",
+      "image": "zv/art/h4/07-09.webp",
+      "pictureDescriptionEn": "Pins scattered across many different places on map.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5730-7403",
+      "rank": 10,
+      "hanzi": "地球",
+      "pinyin": "dìqiú",
+      "en": "planet Earth",
+      "ko": "지구",
+      "image": "zv/art/h4/07-10.webp",
+      "pictureDescriptionEn": "Blue planet Earth with land and ocean.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e91",
+      "rank": 11,
+      "hanzi": "云",
+      "pinyin": "yún",
+      "en": "cloud",
+      "ko": "구름",
+      "image": "zv/art/h4/07-11.webp",
+      "pictureDescriptionEn": "One fluffy cloud.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8ddd-79bb",
+      "rank": 12,
+      "hanzi": "距离",
+      "pinyin": "jùlí",
+      "en": "distance",
+      "ko": "거리, 간격",
+      "image": "zv/art/h4/07-12.webp",
+      "pictureDescriptionEn": "Marked span between two points.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5149",
+      "rank": 13,
+      "hanzi": "光",
+      "pinyin": "guāng",
+      "en": "light",
+      "ko": "빛",
+      "image": "zv/art/h4/07-13.webp",
+      "pictureDescriptionEn": "Beam of light through a prism.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6751",
+      "rank": 14,
+      "hanzi": "村",
+      "pinyin": "cūn",
+      "en": "village",
+      "ko": "마을",
+      "image": "zv/art/h4/07-14.webp",
+      "pictureDescriptionEn": "Small village with cottages and path.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.68ee-6797",
+      "rank": 15,
+      "hanzi": "森林",
+      "pinyin": "sēnlín",
+      "en": "forest",
+      "ko": "숲, 삼림",
+      "image": "zv/art/h4/07-15.webp",
+      "pictureDescriptionEn": "Dense green forest of many trees.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

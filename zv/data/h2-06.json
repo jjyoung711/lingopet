@@ -1,0 +1,181 @@
+{
+  "id": "zh.hsk2.06",
+  "level": 2,
+  "topicNumber": 6,
+  "nameKo": "학교·학습",
+  "nameEn": "School & study",
+  "words": [
+    {
+      "id": "zh.hsk.51c6-5907",
+      "rank": 1,
+      "hanzi": "准备",
+      "pinyin": "zhǔnbèi",
+      "en": "to prepare",
+      "ko": "준비하다",
+      "image": "zv/art/h2/06-01.webp",
+      "pictureDescriptionEn": "Student packs schoolbag in preparation.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8bb0-5f97",
+      "rank": 2,
+      "hanzi": "记得",
+      "pinyin": "jìde",
+      "en": "to remember",
+      "ko": "기억하다",
+      "image": "zv/art/h2/06-02.webp",
+      "pictureDescriptionEn": "Child recalls keys in thought bubble.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6559",
+      "rank": 3,
+      "hanzi": "教",
+      "pinyin": "jiāo",
+      "en": "to teach",
+      "ko": "가르치다",
+      "image": "zv/art/h2/06-03.webp",
+      "pictureDescriptionEn": "Teacher showing pupil how to solve a puzzle.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.61c2",
+      "rank": 4,
+      "hanzi": "懂",
+      "pinyin": "dǒng",
+      "en": "to understand",
+      "ko": "이해하다",
+      "image": "zv/art/h2/06-04.webp",
+      "pictureDescriptionEn": "Pupil understands, bulb lights up.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8bcd",
+      "rank": 5,
+      "hanzi": "词",
+      "pinyin": "cí",
+      "en": "word",
+      "ko": "단어",
+      "image": "zv/art/h2/06-05.webp",
+      "pictureDescriptionEn": "Dictionary word entry highlighted.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8003-8bd5",
+      "rank": 6,
+      "hanzi": "考试",
+      "pinyin": "kǎoshì",
+      "en": "exam; to take an exam",
+      "ko": "시험, 시험을 보다",
+      "image": "zv/art/h2/06-06.webp",
+      "pictureDescriptionEn": "Students taking written examination in rows.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The examination as a whole. Two characters.",
+      "senseHintKo": "시험 자체를 가리키는 두 글자예요."
+    },
+    {
+      "id": "zh.hsk.73ed",
+      "rank": 7,
+      "hanzi": "班",
+      "pinyin": "bān",
+      "en": "class (group)",
+      "ko": "학급, 반",
+      "image": "zv/art/h2/06-07.webp",
+      "pictureDescriptionEn": "Class poses in front of board.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5fd8",
+      "rank": 8,
+      "hanzi": "忘",
+      "pinyin": "wàng",
+      "en": "to forget",
+      "ko": "잊다",
+      "image": "zv/art/h2/06-08.webp",
+      "pictureDescriptionEn": "Child forgets bag, fading memory.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9ad8-4e2d",
+      "rank": 9,
+      "hanzi": "高中",
+      "pinyin": "gāozhōng",
+      "en": "senior high school",
+      "ko": "고등학교",
+      "image": "zv/art/h2/06-09.webp",
+      "pictureDescriptionEn": "Teenagers outside high school wearing school blazers.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9898",
+      "rank": 10,
+      "hanzi": "题",
+      "pinyin": "tí",
+      "en": "test question",
+      "ko": "문제, 문항",
+      "image": "zv/art/h2/06-10.webp",
+      "pictureDescriptionEn": "Single test question with empty answer circles.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8003",
+      "rank": 11,
+      "hanzi": "考",
+      "pinyin": "kǎo",
+      "en": "to sit a test",
+      "ko": "시험을 치르다",
+      "image": "zv/art/h2/06-11.webp",
+      "pictureDescriptionEn": "One student taking a timed exam.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Taking a test. One character.",
+      "senseHintKo": "시험을 치르는 한 글자예요."
+    },
+    {
+      "id": "zh.hsk.7b14",
+      "rank": 12,
+      "hanzi": "笔",
+      "pinyin": "bǐ",
+      "en": "pen; writing instrument",
+      "ko": "펜, 필기구",
+      "image": "zv/art/h2/06-12.webp",
+      "pictureDescriptionEn": "One writing pen.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b04-2"
+    },
+    {
+      "id": "zh.hsk.6559-5ba4",
+      "rank": 13,
+      "hanzi": "教室",
+      "pinyin": "jiàoshì",
+      "en": "classroom",
+      "ko": "교실",
+      "image": "zv/art/h2/06-13.webp",
+      "pictureDescriptionEn": "A blackboard and rows of desks.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b03-1"
+    },
+    {
+      "id": "zh.hsk.5f00-5b66",
+      "rank": 14,
+      "hanzi": "开学",
+      "pinyin": "kāixué",
+      "en": "to start a school term",
+      "ko": "개학하다",
+      "image": "zv/art/h2/06-14.webp",
+      "pictureDescriptionEn": "Children return through gate on first day of term.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.672c-5b50",
+      "rank": 15,
+      "hanzi": "本子",
+      "pinyin": "běnzi",
+      "en": "notebook",
+      "ko": "공책",
+      "image": "zv/art/h2/06-15.webp",
+      "pictureDescriptionEn": "A spiral-bound notebook.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b03-9"
+    }
+  ]
+}

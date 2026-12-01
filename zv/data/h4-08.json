@@ -1,0 +1,182 @@
+{
+  "id": "zh.hsk4.08",
+  "level": 4,
+  "topicNumber": 8,
+  "nameKo": "의견·토론",
+  "nameEn": "Opinions & discussion",
+  "words": [
+    {
+      "id": "zh.hsk.652f-6301",
+      "rank": 1,
+      "hanzi": "支持",
+      "pinyin": "zhīchí",
+      "en": "to support",
+      "ko": "지지하다",
+      "image": "zv/art/h4/08-01.webp",
+      "pictureDescriptionEn": "Person supporting another's idea with thumbs-up.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8868-793a",
+      "rank": 2,
+      "hanzi": "表示",
+      "pinyin": "biǎoshì",
+      "en": "to express",
+      "ko": "나타내다, (뜻을) 표하다",
+      "image": "zv/art/h4/08-02.webp",
+      "pictureDescriptionEn": "Speaker uses expressive gesture to convey their view.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.63d0-51fa",
+      "rank": 3,
+      "hanzi": "提出",
+      "pinyin": "tíchū",
+      "en": "to put forward",
+      "ko": "(의견·문제를) 제기하다",
+      "image": "zv/art/h4/08-03.webp",
+      "pictureDescriptionEn": "Hand presents new idea card to group.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.63a5-53d7",
+      "rank": 4,
+      "hanzi": "接受",
+      "pinyin": "jiēshòu",
+      "en": "to accept",
+      "ko": "받아들이다",
+      "image": "zv/art/h4/08-04.webp",
+      "pictureDescriptionEn": "Hands accepting an offered proposal card.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.53cd-5bf9",
+      "rank": 5,
+      "hanzi": "反对",
+      "pinyin": "fǎnduì",
+      "en": "to oppose",
+      "ko": "반대하다",
+      "image": "zv/art/h4/08-05.webp",
+      "pictureDescriptionEn": "Person raises palm in opposition to proposal.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5efa-8bae",
+      "rank": 6,
+      "hanzi": "建议",
+      "pinyin": "jiànyì",
+      "en": "to suggest; suggestion",
+      "ko": "제안하다, 제안",
+      "image": "zv/art/h4/08-06.webp",
+      "pictureDescriptionEn": "Friend offers helpful idea represented by bulb.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Someone offers a possible course of action.",
+      "senseHintKo": "상대에게 해 볼 만한 행동을 제안해요."
+    },
+    {
+      "id": "zh.hsk.8bf4-660e",
+      "rank": 7,
+      "hanzi": "说明",
+      "pinyin": "shuōmíng",
+      "en": "to explain; to illustrate",
+      "ko": "설명하다, 설명",
+      "image": "zv/art/h4/08-07.webp",
+      "pictureDescriptionEn": "Instructor shows how an object works with diagram.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Illustrate how something works.",
+      "senseHintKo": "작동 방식을 보여 줘요."
+    },
+    {
+      "id": "zh.hsk.6307-51fa",
+      "rank": 8,
+      "hanzi": "指出",
+      "pinyin": "zhǐchū",
+      "en": "to point out",
+      "ko": "지적하다, 짚어 내다",
+      "image": "zv/art/h4/08-08.webp",
+      "pictureDescriptionEn": "Person pointing out one precise spot on map.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.89e3-91ca",
+      "rank": 9,
+      "hanzi": "解释",
+      "pinyin": "jiěshì",
+      "en": "to clarify; to explain",
+      "ko": "설명하다, 해석하다",
+      "image": "zv/art/h4/08-09.webp",
+      "pictureDescriptionEn": "Teacher clarifies a confusing diagram in steps.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Make something unclear understandable.",
+      "senseHintKo": "헷갈리는 내용을 풀어 줘요."
+    },
+    {
+      "id": "zh.hsk.610f-89c1",
+      "rank": 10,
+      "hanzi": "意见",
+      "pinyin": "yìjiàn",
+      "en": "opinion",
+      "ko": "의견",
+      "image": "zv/art/h4/08-10.webp",
+      "pictureDescriptionEn": "Person shares personal viewpoint in thought bubble.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Someone gives their own view of the issue.",
+      "senseHintKo": "어떤 일에 대한 자기 견해를 말해요."
+    },
+    {
+      "id": "zh.hsk.8bc1-660e",
+      "rank": 11,
+      "hanzi": "证明",
+      "pinyin": "zhèngmíng",
+      "en": "to prove",
+      "ko": "증명하다, 증명서",
+      "image": "zv/art/h4/08-11.webp",
+      "pictureDescriptionEn": "Person presents evidence fitting puzzle, proving point.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8ba8-8bba",
+      "rank": 12,
+      "hanzi": "讨论",
+      "pinyin": "tǎolùn",
+      "en": "to discuss",
+      "ko": "토론하다, 의논하다",
+      "image": "zv/art/h4/08-12.webp",
+      "pictureDescriptionEn": "Small group discussing with alternating speech bubbles.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8003-8651",
+      "rank": 13,
+      "hanzi": "考虑",
+      "pinyin": "kǎolǜ",
+      "en": "to consider",
+      "ko": "고려하다",
+      "image": "zv/art/h4/08-13.webp",
+      "pictureDescriptionEn": "Thoughtful person weighing two possibilities.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.80af-5b9a",
+      "rank": 14,
+      "hanzi": "肯定",
+      "pinyin": "kěndìng",
+      "en": "to affirm; certain",
+      "ko": "긍정하다, 확신하다",
+      "image": "zv/art/h4/08-14.webp",
+      "pictureDescriptionEn": "Confident nod and clear affirmative check mark.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8c08",
+      "rank": 15,
+      "hanzi": "谈",
+      "pinyin": "tán",
+      "en": "to talk",
+      "ko": "이야기하다, 논하다",
+      "image": "zv/art/h4/08-15.webp",
+      "pictureDescriptionEn": "Two adults engaged in a conversation.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

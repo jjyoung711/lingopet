@@ -1,0 +1,176 @@
+{
+  "id": "zh.hsk5.04",
+  "level": 5,
+  "topicNumber": 4,
+  "nameKo": "과학 연구·분석",
+  "nameEn": "Research & analysis",
+  "words": [
+    {
+      "id": "zh.hsk.5206-6790",
+      "rank": 1,
+      "hanzi": "分析",
+      "pinyin": "fēnxī",
+      "en": "to analyze",
+      "ko": "분석하다",
+      "image": "zv/art/h5/04-01.webp",
+      "pictureDescriptionEn": "Analyst separates chart into components with magnifier.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6570-636e",
+      "rank": 2,
+      "hanzi": "数据",
+      "pinyin": "shùjù",
+      "en": "data",
+      "ko": "데이터, 수치 자료",
+      "image": "zv/art/h5/04-02.webp",
+      "pictureDescriptionEn": "Table of data points and a small chart.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e13-5bb6",
+      "rank": 3,
+      "hanzi": "专家",
+      "pinyin": "zhuānjiā",
+      "en": "expert",
+      "ko": "전문가",
+      "image": "zv/art/h5/04-03.webp",
+      "pictureDescriptionEn": "Specialist consulted by two coworkers.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7406-8bba",
+      "rank": 4,
+      "hanzi": "理论",
+      "pinyin": "lǐlùn",
+      "en": "theory",
+      "ko": "이론",
+      "image": "zv/art/h5/04-04.webp",
+      "pictureDescriptionEn": "Scientist proposes abstract explanatory model on board.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7ed3-6784",
+      "rank": 5,
+      "hanzi": "结构",
+      "pinyin": "jiégòu",
+      "en": "structure",
+      "ko": "구조",
+      "image": "zv/art/h5/04-05.webp",
+      "pictureDescriptionEn": "Cutaway structural framework of building.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7efc-5408",
+      "rank": 6,
+      "hanzi": "综合",
+      "pinyin": "zōnghé",
+      "en": "to synthesize",
+      "ko": "종합하다",
+      "image": "zv/art/h5/04-06.webp",
+      "pictureDescriptionEn": "Combining separate findings into one overview.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7c7b",
+      "rank": 7,
+      "hanzi": "类",
+      "pinyin": "lèi",
+      "en": "category",
+      "ko": "종류, 부류",
+      "image": "zv/art/h5/04-07.webp",
+      "pictureDescriptionEn": "Objects sorted into separate categories.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9886-57df",
+      "rank": 8,
+      "hanzi": "领域",
+      "pinyin": "lǐngyù",
+      "en": "field of study",
+      "ko": "분야, 영역",
+      "image": "zv/art/h5/04-08.webp",
+      "pictureDescriptionEn": "Researcher working in one highlighted field of knowledge.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.73b0-8c61",
+      "rank": 9,
+      "hanzi": "现象",
+      "pinyin": "xiànxiàng",
+      "en": "phenomenon",
+      "ko": "현상",
+      "image": "zv/art/h5/04-09.webp",
+      "pictureDescriptionEn": "Person observing a rainbow as a natural phenomenon.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6a21-5f0f",
+      "rank": 10,
+      "hanzi": "模式",
+      "pinyin": "móshì",
+      "en": "pattern; model",
+      "ko": "방식, 모형",
+      "image": "zv/art/h5/04-10.webp",
+      "pictureDescriptionEn": "Objects repeat in a recognizable arrangement.",
+      "artSource": "new-illustration",
+      "senseHintEn": "A repeated or recognizable pattern.",
+      "senseHintKo": "반복되어 알아볼 수 있는 방식이에요."
+    },
+    {
+      "id": "zh.hsk.4e8b-5b9e",
+      "rank": 11,
+      "hanzi": "事实",
+      "pinyin": "shìshí",
+      "en": "fact",
+      "ko": "사실",
+      "image": "zv/art/h5/04-11.webp",
+      "pictureDescriptionEn": "Verified observation checked against tangible evidence.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6765-6e90",
+      "rank": 12,
+      "hanzi": "来源",
+      "pinyin": "láiyuán",
+      "en": "source",
+      "ko": "출처, 근원",
+      "image": "zv/art/h5/04-12.webp",
+      "pictureDescriptionEn": "Following a stream back to its spring, source.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.89c4-5f8b",
+      "rank": 13,
+      "hanzi": "规律",
+      "pinyin": "guīlǜ",
+      "en": "regularity; underlying law",
+      "ko": "법칙, 규칙성",
+      "image": "zv/art/h5/04-13.webp",
+      "pictureDescriptionEn": "Repeated pendulum motion revealing a regular pattern.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7a0b-5ea6",
+      "rank": 14,
+      "hanzi": "程度",
+      "pinyin": "chéngdù",
+      "en": "degree; extent",
+      "ko": "정도",
+      "image": "zv/art/h5/04-14.webp",
+      "pictureDescriptionEn": "Gauge with increasing degrees of intensity.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7edf-8ba1",
+      "rank": 15,
+      "hanzi": "统计",
+      "pinyin": "tǒngjì",
+      "en": "to compile statistics",
+      "ko": "통계를 내다, 집계하다",
+      "image": "zv/art/h5/04-15.webp",
+      "pictureDescriptionEn": "Person tallies observations and plots statistical bars.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

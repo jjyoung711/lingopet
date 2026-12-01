@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "language": "zh-Hans",
+  "audioLocale": "zh-CN",
+  "levels": [
+    {
+      "level": 1,
+      "name": "HSK 1",
+      "decks": [
+        {
+          "id": "zh.hsk1.01",
+          "nameEn": "People & introductions",
+          "nameKo": "사람·자기소개",
+          "data": "zv/data/h1-01.json",
+          "count": 15,
+          "cover": "zv/art/h1/01-01.webp"
+        },
+        {
+          "id": "zh.hsk1.02",
+          "nameEn": "Family & friends",
+          "nameKo": "가족·친구",
+          "data": "zv/data/h1-02.json",
+          "count": 15,
+          "cover": "zv/art/h1/02-01.webp"
+        },
+        {
+          "id": "zh.hsk1.03",
+          "nameEn": "Greetings & questions",
+          "nameKo": "인사·질문·부탁",
+          "data": "zv/data/h1-03.json",
+          "count": 15,
+          "cover": "zv/art/h1/03-01.webp"
+        },
+        {
+          "id": "zh.hsk1.04",
+          "nameEn": "Dates & time",
+          "nameKo": "날짜·시간",
+          "data": "zv/data/h1-04.json",
+          "count": 15,
+          "cover": "zv/art/h1/04-01.webp"
+        },
+        {
+          "id": "zh.hsk1.05",
+          "nameEn": "Numbers, prices & shopping",
+          "nameKo": "수량·가격·구매",
+          "data": "zv/data/h1-05.json",
+          "count": 15,
+          "cover": "zv/art/h1/05-01.webp"
+        },
+        {
+          "id": "zh.hsk1.06",
+          "nameEn": "Food & meals",
+          "nameKo": "음식·식사",
+          "data": "zv/data/h1-06.json",
+          "count": 15,
+          "cover": "zv/art/h1/06-01.webp"
+        },
+        {
+          "id": "zh.hsk1.07",
+          "nameEn": "Places & movement",
+          "nameKo": "장소·이동",
+          "data": "zv/data/h1-07.json",
+          "count": 15,
+          "cover": "zv/art/h1/07-01.webp"
+        },
+        {
+          "id": "zh.hsk1.08",
+          "nameEn": "School & learning",
+          "nameKo": "학교·공부",
+          "data": "zv/data/h1-08.json",
+          "count": 15,
+          "cover": "zv/art/h1/08-01.webp"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "name": "HSK 2",
+      "decks": [
+        {
+          "id": "zh.hsk2.01",
+          "nameEn": "Family, age & appearance",
+          "nameKo": "가족·성장·외모",
+          "data": "zv/data/h2-01.json",
+          "count": 15,
+          "cover": "zv/art/h2/01-01.webp"
+        },
+        {
+          "id": "zh.hsk2.02",
+          "nameEn": "Requests & responses",
+          "nameKo": "부탁·설명·반응",
+          "data": "zv/data/h2-02.json",
+          "count": 15,
+          "cover": "zv/art/h2/02-01.webp"
+        },
+        {
+          "id": "zh.hsk2.03",
+          "nameEn": "Position & direction",
+          "nameKo": "위치·방향",
+          "data": "zv/data/h2-03.json",
+          "count": 15,
+          "cover": "zv/art/h2/03-01.webp"
+        },
+        {
+          "id": "zh.hsk2.04",
+          "nameEn": "Transport & travel",
+          "nameKo": "교통·여행",
+          "data": "zv/data/h2-04.json",
+          "count": 15,
+          "cover": "zv/art/h2/04-01.webp"
+        },
+        {
+          "id": "zh.hsk2.05",
+          "nameEn": "Sports & hobbies",
+          "nameKo": "운동·취미",
+          "data": "zv/data/h2-05.json",
+          "count": 15,
+          "cover": "zv/art/h2/05-01.webp"
+        },
+        {
+          "id": "zh.hsk2.06",
+          "nameEn": "School & study",
+          "nameKo": "학교·학습",
+          "data": "zv/data/h2-06.json",
+          "count": 15,
+          "cover": "zv/art/h2/06-01.webp"
+        },
+        {
+          "id": "zh.hsk2.07",
+          "nameEn": "Body, actions & health",
+          "nameKo": "몸·동작·건강",
+          "data": "zv/data/h2-07.json",
+          "count": 15,
+          "cover": "zv/art/h2/07-01.webp"
+        },
+        {
+          "id": "zh.hsk2.08",
+          "nameEn": "Shopping, colors & food",
+          "nameKo": "쇼핑·먹거리",
+          "data": "zv/data/h2-08.json",
+          "count": 15,
+          "cover": "zv/art/h2/08-01.webp"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "name": "HSK 3",
+      "decks": [
+        {
+          "id": "zh.hsk3.01",
+          "nameEn": "Feelings & relationships",
+          "nameKo": "감정·대인관계",
+          "data": "zv/data/h3-01.json",
+          "count": 15,
+          "cover": "zv/art/h3/01-01.webp"
+        },
+        {
+          "id": "zh.hsk3.02",
+          "nameEn": "Learning & achievement",
+          "nameKo": "학습·성취",
+          "data": "zv/data/h3-02.json",
+          "count": 15,
+          "cover": "zv/art/h3/02-01.webp"
+        },
+        {
+          "id": "zh.hsk3.03",
+          "nameEn": "Office tasks & decisions",
+          "nameKo": "사무·업무 처리",
+          "data": "zv/data/h3-03.json",
+          "count": 15,
+          "cover": "zv/art/h3/03-01.webp"
+        },
+        {
+          "id": "zh.hsk3.04",
+          "nameEn": "Cities & directions",
+          "nameKo": "도시·길 찾기·교통",
+          "data": "zv/data/h3-04.json",
+          "count": 15,
+          "cover": "zv/art/h3/04-01.webp"
+        },
+        {
+          "id": "zh.hsk3.05",
+          "nameEn": "Nature, animals & seasons",
+          "nameKo": "자연·동식물·계절",
+          "data": "zv/data/h3-05.json",
+          "count": 15,
+          "cover": "zv/art/h3/05-01.webp"
+        },
+        {
+          "id": "zh.hsk3.06",
+          "nameEn": "Body & health",
+          "nameKo": "신체·건강",
+          "data": "zv/data/h3-06.json",
+          "count": 15,
+          "cover": "zv/art/h3/06-01.webp"
+        },
+        {
+          "id": "zh.hsk3.07",
+          "nameEn": "Media, culture & leisure",
+          "nameKo": "미디어·문화·여가",
+          "data": "zv/data/h3-07.json",
+          "count": 15,
+          "cover": "zv/art/h3/07-01.webp"
+        },
+        {
+          "id": "zh.hsk3.08",
+          "nameEn": "Food & ingredients",
+          "nameKo": "음식·식재료",
+          "data": "zv/data/h3-08.json",
+          "count": 15,
+          "cover": "zv/art/h3/08-01.webp"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "name": "HSK 4",
+      "decks": [
+        {
+          "id": "zh.hsk4.01",
+          "nameEn": "Family & generations",
+          "nameKo": "가족·세대",
+          "data": "zv/data/h4-01.json",
+          "count": 15,
+          "cover": "zv/art/h4/01-01.webp"
+        },
+        {
+          "id": "zh.hsk4.02",
+          "nameEn": "Work & organizations",
+          "nameKo": "직장·조직 운영",
+          "data": "zv/data/h4-02.json",
+          "count": 15,
+          "cover": "zv/art/h4/02-01.webp"
+        },
+        {
+          "id": "zh.hsk4.03",
+          "nameEn": "Markets & consumption",
+          "nameKo": "시장·소비",
+          "data": "zv/data/h4-03.json",
+          "count": 15,
+          "cover": "zv/art/h4/03-01.webp"
+        },
+        {
+          "id": "zh.hsk4.04",
+          "nameEn": "Education & research",
+          "nameKo": "교육·연구",
+          "data": "zv/data/h4-04.json",
+          "count": 15,
+          "cover": "zv/art/h4/04-01.webp"
+        },
+        {
+          "id": "zh.hsk4.05",
+          "nameEn": "News & online media",
+          "nameKo": "뉴스·온라인 미디어",
+          "data": "zv/data/h4-05.json",
+          "count": 15,
+          "cover": "zv/art/h4/05-01.webp"
+        },
+        {
+          "id": "zh.hsk4.06",
+          "nameEn": "Literature, film & performance",
+          "nameKo": "문학·촬영·공연",
+          "data": "zv/data/h4-06.json",
+          "count": 15,
+          "cover": "zv/art/h4/06-01.webp"
+        },
+        {
+          "id": "zh.hsk4.07",
+          "nameEn": "Geography & environment",
+          "nameKo": "세계 지리·환경",
+          "data": "zv/data/h4-07.json",
+          "count": 15,
+          "cover": "zv/art/h4/07-01.webp"
+        },
+        {
+          "id": "zh.hsk4.08",
+          "nameEn": "Opinions & discussion",
+          "nameKo": "의견·토론",
+          "data": "zv/data/h4-08.json",
+          "count": 15,
+          "cover": "zv/art/h4/08-01.webp"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "name": "HSK 5",
+      "decks": [
+        {
+          "id": "zh.hsk5.01",
+          "nameEn": "Government & society",
+          "nameKo": "정부·사회 제도",
+          "data": "zv/data/h5-01.json",
+          "count": 15,
+          "cover": "zv/art/h5/01-01.webp"
+        },
+        {
+          "id": "zh.hsk5.02",
+          "nameEn": "Business & management",
+          "nameKo": "기업·조직 운영",
+          "data": "zv/data/h5-02.json",
+          "count": 15,
+          "cover": "zv/art/h5/02-01.webp"
+        },
+        {
+          "id": "zh.hsk5.03",
+          "nameEn": "Production & trade",
+          "nameKo": "생산·거래·소비",
+          "data": "zv/data/h5-03.json",
+          "count": 15,
+          "cover": "zv/art/h5/03-01.webp"
+        },
+        {
+          "id": "zh.hsk5.04",
+          "nameEn": "Research & analysis",
+          "nameKo": "과학 연구·분석",
+          "data": "zv/data/h5-04.json",
+          "count": 15,
+          "cover": "zv/art/h5/04-01.webp"
+        },
+        {
+          "id": "zh.hsk5.05",
+          "nameEn": "Technology & media",
+          "nameKo": "디지털 기술·미디어",
+          "data": "zv/data/h5-05.json",
+          "count": 15,
+          "cover": "zv/art/h5/05-01.webp"
+        },
+        {
+          "id": "zh.hsk5.06",
+          "nameEn": "Regions, cities & rural life",
+          "nameKo": "지역·도시·농촌",
+          "data": "zv/data/h5-06.json",
+          "count": 15,
+          "cover": "zv/art/h5/06-01.webp"
+        },
+        {
+          "id": "zh.hsk5.07",
+          "nameEn": "Health & psychology",
+          "nameKo": "건강·심리",
+          "data": "zv/data/h5-07.json",
+          "count": 15,
+          "cover": "zv/art/h5/07-01.webp"
+        },
+        {
+          "id": "zh.hsk5.08",
+          "nameEn": "Culture, history & the arts",
+          "nameKo": "문화·역사·예술",
+          "data": "zv/data/h5-08.json",
+          "count": 15,
+          "cover": "zv/art/h5/08-01.webp"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "name": "HSK 6",
+      "decks": [
+        {
+          "id": "zh.hsk6.01",
+          "nameEn": "Civic life & public welfare",
+          "nameKo": "시민생활·공공복지",
+          "data": "zv/data/h6-01.json",
+          "count": 15,
+          "cover": "zv/art/h6/01-01.webp"
+        },
+        {
+          "id": "zh.hsk6.02",
+          "nameEn": "Economics & finance",
+          "nameKo": "경제·금융",
+          "data": "zv/data/h6-02.json",
+          "count": 15,
+          "cover": "zv/art/h6/02-01.webp"
+        },
+        {
+          "id": "zh.hsk6.03",
+          "nameEn": "Education, careers & hiring",
+          "nameKo": "교육·진로·인재 선발",
+          "data": "zv/data/h6-03.json",
+          "count": 15,
+          "cover": "zv/art/h6/03-01.webp"
+        },
+        {
+          "id": "zh.hsk6.04",
+          "nameEn": "Science & engineering",
+          "nameKo": "과학 연구·기술 개발",
+          "data": "zv/data/h6-04.json",
+          "count": 15,
+          "cover": "zv/art/h6/04-01.webp"
+        },
+        {
+          "id": "zh.hsk6.05",
+          "nameEn": "Media, publishing & the web",
+          "nameKo": "언론·출판·온라인",
+          "data": "zv/data/h6-05.json",
+          "count": 15,
+          "cover": "zv/art/h6/05-01.webp"
+        },
+        {
+          "id": "zh.hsk6.06",
+          "nameEn": "History, heritage & the arts",
+          "nameKo": "역사·문화유산·예술",
+          "data": "zv/data/h6-06.json",
+          "count": 15,
+          "cover": "zv/art/h6/06-01.webp"
+        },
+        {
+          "id": "zh.hsk6.07",
+          "nameEn": "Nature, ecology & energy",
+          "nameKo": "자연·생태·에너지",
+          "data": "zv/data/h6-07.json",
+          "count": 15,
+          "cover": "zv/art/h6/07-01.webp"
+        },
+        {
+          "id": "zh.hsk6.08",
+          "nameEn": "Medicine & public health",
+          "nameKo": "의료·공중보건",
+          "data": "zv/data/h6-08.json",
+          "count": 15,
+          "cover": "zv/art/h6/08-01.webp"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "use": "HSK 급수·주제",
+      "name": "중외언어교류협력센터, 《HSK 考试大纲》 (2025.11)",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H_DG_1110.pdf"
+    },
+    {
+      "use": "급수·병음 대조",
+      "name": "中文考试服务网 · 신 HSK 대강 조회",
+      "url": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "use": "PDF 전사 자료",
+      "name": "HSK Tutor · 급수별 표제어·병음·PDF 페이지",
+      "url": "https://github.com/uranbekanarbaev/hsk-3.0-vocabulary-dataset"
+    },
+    {
+      "use": "조회 자료 전사",
+      "name": "ofou/hsk · 대강 조회 시스템의 어휘·주제 표",
+      "url": "https://github.com/ofou/hsk"
+    },
+    {
+      "use": "사용 빈도",
+      "name": "Robyn Speer 외, wordfreq · 중국어 small_zh, 표기별 빈도",
+      "url": "https://github.com/rspeer/wordfreq"
+    },
+    {
+      "use": "자막 출현 횟수",
+      "name": "Hermit Dave, FrequencyWords · OpenSubtitles 2018 간체 중국어",
+      "url": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/zh_cn/zh_cn_50k.txt"
+    },
+    {
+      "use": "빈도 자료 이용 조건",
+      "name": "wordfreq·FrequencyWords 자료에서 고빈도 어휘를 발췌·재배열함. CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}

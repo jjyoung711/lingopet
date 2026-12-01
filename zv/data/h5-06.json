@@ -1,0 +1,180 @@
+{
+  "id": "zh.hsk5.06",
+  "level": 5,
+  "topicNumber": 6,
+  "nameKo": "지역·도시·농촌",
+  "nameEn": "Regions, cities & rural life",
+  "words": [
+    {
+      "id": "zh.hsk.5730-533a",
+      "rank": 1,
+      "hanzi": "地区",
+      "pinyin": "dìqū",
+      "en": "region",
+      "ko": "지역",
+      "image": "zv/art/h5/06-01.webp",
+      "pictureDescriptionEn": "One geographic region indicated on a larger map.",
+      "artSource": "new-illustration",
+      "senseHintEn": "A geographical region in general.",
+      "senseHintKo": "지리적인 지역을 넓게 말해요."
+    },
+    {
+      "id": "zh.hsk.4e2d-5fc3",
+      "rank": 2,
+      "hanzi": "中心",
+      "pinyin": "zhōngxīn",
+      "en": "center",
+      "ko": "중심, 중심지",
+      "image": "zv/art/h5/06-02.webp",
+      "pictureDescriptionEn": "Central dot in middle of a city hub.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.53bf",
+      "rank": 3,
+      "hanzi": "县",
+      "pinyin": "xiàn",
+      "en": "county",
+      "ko": "현(중국의 행정구역)",
+      "image": "zv/art/h5/06-03.webp",
+      "pictureDescriptionEn": "A county administrative area nested inside a province.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8d44-6e90",
+      "rank": 4,
+      "hanzi": "资源",
+      "pinyin": "zīyuán",
+      "en": "resources",
+      "ko": "자원",
+      "image": "zv/art/h5/06-04.webp",
+      "pictureDescriptionEn": "Natural resources timber water and mineral ore.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6b27-6d32",
+      "rank": 5,
+      "hanzi": "欧洲",
+      "pinyin": "Ōuzhōu",
+      "en": "Europe",
+      "ko": "유럽",
+      "image": "zv/art/h5/06-05.webp",
+      "pictureDescriptionEn": "Europe highlighted on small globe.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.533a-57df",
+      "rank": 6,
+      "hanzi": "区域",
+      "pinyin": "qūyù",
+      "en": "zone; area",
+      "ko": "구역, 권역",
+      "image": "zv/art/h5/06-06.webp",
+      "pictureDescriptionEn": "Several color-coded zones on a divided map.",
+      "artSource": "new-illustration",
+      "senseHintEn": "One zone within a divided area.",
+      "senseHintKo": "구분해 놓은 여러 구역 중 하나예요."
+    },
+    {
+      "id": "zh.hsk.5f53-5730",
+      "rank": 7,
+      "hanzi": "当地",
+      "pinyin": "dāngdì",
+      "en": "the local area",
+      "ko": "현지, 그 지역",
+      "image": "zv/art/h5/06-07.webp",
+      "pictureDescriptionEn": "Local resident pointing to their own town.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The specific place where something is happening.",
+      "senseHintKo": "그 일이 일어나는 바로 그 지역이에요."
+    },
+    {
+      "id": "zh.hsk.793e-533a",
+      "rank": 8,
+      "hanzi": "社区",
+      "pinyin": "shèqū",
+      "en": "community",
+      "ko": "지역 사회, 생활 공동체",
+      "image": "zv/art/h5/06-08.webp",
+      "pictureDescriptionEn": "Neighbors gather in shared community courtyard.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.571f-5730",
+      "rank": 9,
+      "hanzi": "土地",
+      "pinyin": "tǔdì",
+      "en": "land",
+      "ko": "토지, 땅",
+      "image": "zv/art/h5/06-09.webp",
+      "pictureDescriptionEn": "A bounded parcel of bare land.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.519c-4e1a",
+      "rank": 10,
+      "hanzi": "农业",
+      "pinyin": "nóngyè",
+      "en": "agriculture",
+      "ko": "농업",
+      "image": "zv/art/h5/06-10.webp",
+      "pictureDescriptionEn": "Farmer cultivating crops in a field.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4f4d-4e8e",
+      "rank": 11,
+      "hanzi": "位于",
+      "pinyin": "wèiyú",
+      "en": "to be located in",
+      "ko": "~에 위치하다",
+      "image": "zv/art/h5/06-11.webp",
+      "pictureDescriptionEn": "Map pin showing where a landmark is situated.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9762-79ef",
+      "rank": 12,
+      "hanzi": "面积",
+      "pinyin": "miànjī",
+      "en": "area (surface measure)",
+      "ko": "면적",
+      "image": "zv/art/h5/06-12.webp",
+      "pictureDescriptionEn": "Land parcel with square measuring grid for area.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5c45-6c11",
+      "rank": 13,
+      "hanzi": "居民",
+      "pinyin": "jūmín",
+      "en": "resident",
+      "ko": "주민",
+      "image": "zv/art/h5/06-13.webp",
+      "pictureDescriptionEn": "Residents standing outside their apartment building.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.519c-6c11",
+      "rank": 14,
+      "hanzi": "农民",
+      "pinyin": "nóngmín",
+      "en": "farmer",
+      "ko": "농민",
+      "image": "zv/art/h5/06-14.webp",
+      "pictureDescriptionEn": "Farmer in sunhat holding freshly harvested crops.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5e7f-573a",
+      "rank": 15,
+      "hanzi": "广场",
+      "pinyin": "guǎngchǎng",
+      "en": "public square",
+      "ko": "광장",
+      "image": "zv/art/h5/06-15.webp",
+      "pictureDescriptionEn": "Open public square with paving and central fountain.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

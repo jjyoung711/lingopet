@@ -1,0 +1,181 @@
+{
+  "id": "zh.hsk3.08",
+  "level": 3,
+  "topicNumber": 8,
+  "nameKo": "음식·식재료",
+  "nameEn": "Food & ingredients",
+  "words": [
+    {
+      "id": "zh.hsk.9152",
+      "rank": 1,
+      "hanzi": "酒",
+      "pinyin": "jiǔ",
+      "en": "alcoholic drink",
+      "ko": "술",
+      "image": "zv/art/h3/08-01.webp",
+      "pictureDescriptionEn": "Bottle and small glass of alcoholic drink.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7cd6",
+      "rank": 2,
+      "hanzi": "糖",
+      "pinyin": "táng",
+      "en": "sugar; candy",
+      "ko": "설탕, 사탕",
+      "image": "zv/art/h3/08-02.webp",
+      "pictureDescriptionEn": "Sugar bowl with cubes and spoon.",
+      "artSource": "new-illustration",
+      "depictedSenseEn": "sugar",
+      "depictedSenseKo": "설탕"
+    },
+    {
+      "id": "zh.hsk.65b0-9c9c",
+      "rank": 3,
+      "hanzi": "新鲜",
+      "pinyin": "xīnxiān",
+      "en": "fresh",
+      "ko": "신선하다",
+      "image": "zv/art/h3/08-03.webp",
+      "pictureDescriptionEn": "Fresh dewy vegetables.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.996e-6599",
+      "rank": 4,
+      "hanzi": "饮料",
+      "pinyin": "yǐnliào",
+      "en": "beverage",
+      "ko": "음료",
+      "image": "zv/art/h3/08-04.webp",
+      "pictureDescriptionEn": "Several different kinds of drinks.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b09-1"
+    },
+    {
+      "id": "zh.hsk.86cb-7cd5",
+      "rank": 5,
+      "hanzi": "蛋糕",
+      "pinyin": "dàngāo",
+      "en": "cake",
+      "ko": "케이크",
+      "image": "zv/art/h3/08-05.webp",
+      "pictureDescriptionEn": "A slice of frosted cake.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5564-9152",
+      "rank": 6,
+      "hanzi": "啤酒",
+      "pinyin": "píjiǔ",
+      "en": "beer",
+      "ko": "맥주",
+      "image": "zv/art/h3/08-06.webp",
+      "pictureDescriptionEn": "Mug of amber beer with foam.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.751c",
+      "rank": 7,
+      "hanzi": "甜",
+      "pinyin": "tián",
+      "en": "sweet",
+      "ko": "달다",
+      "image": "zv/art/h3/08-07.webp",
+      "pictureDescriptionEn": "Child tasting sweet candy with delight.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9999-8549",
+      "rank": 8,
+      "hanzi": "香蕉",
+      "pinyin": "xiāngjiāo",
+      "en": "banana",
+      "ko": "바나나",
+      "image": "zv/art/h3/08-08.webp",
+      "pictureDescriptionEn": "A bunch of yellow bananas.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b10-5"
+    },
+    {
+      "id": "zh.hsk.51b0-7bb1",
+      "rank": 9,
+      "hanzi": "冰箱",
+      "pinyin": "bīngxiāng",
+      "en": "refrigerator",
+      "ko": "냉장고",
+      "image": "zv/art/h3/08-09.webp",
+      "pictureDescriptionEn": "The refrigerator door is open.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b06-1"
+    },
+    {
+      "id": "zh.hsk.7897",
+      "rank": 10,
+      "hanzi": "碗",
+      "pinyin": "wǎn",
+      "en": "bowl",
+      "ko": "그릇, 공기",
+      "image": "zv/art/h3/08-10.webp",
+      "pictureDescriptionEn": "Empty rice bowl.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9971",
+      "rank": 11,
+      "hanzi": "饱",
+      "pinyin": "bǎo",
+      "en": "full after eating",
+      "ko": "배부르다",
+      "image": "zv/art/h3/08-11.webp",
+      "pictureDescriptionEn": "Contented diner pats a full belly.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.83dc-5355",
+      "rank": 12,
+      "hanzi": "菜单",
+      "pinyin": "càidān",
+      "en": "menu",
+      "ko": "메뉴판",
+      "image": "zv/art/h3/08-12.webp",
+      "pictureDescriptionEn": "A restaurant menu shows pictures of dishes.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b24-1"
+    },
+    {
+      "id": "zh.hsk.5c1d",
+      "rank": 13,
+      "hanzi": "尝",
+      "pinyin": "cháng",
+      "en": "to taste",
+      "ko": "맛보다",
+      "image": "zv/art/h3/08-13.webp",
+      "pictureDescriptionEn": "Cook tastes soup with a small spoon.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.897f-74dc",
+      "rank": 14,
+      "hanzi": "西瓜",
+      "pinyin": "xīguā",
+      "en": "watermelon",
+      "ko": "수박",
+      "image": "zv/art/h3/08-14.webp",
+      "pictureDescriptionEn": "A whole melon and one red wedge.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b10-4"
+    },
+    {
+      "id": "zh.hsk.76d8-5b50",
+      "rank": 15,
+      "hanzi": "盘子",
+      "pinyin": "pánzi",
+      "en": "plate",
+      "ko": "접시",
+      "image": "zv/art/h3/08-15.webp",
+      "pictureDescriptionEn": "One flat dinner plate with rim.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "zh.hsk6.08",
+  "level": 6,
+  "topicNumber": 8,
+  "nameKo": "의료·공중보건",
+  "nameEn": "Medicine & public health",
+  "words": [
+    {
+      "id": "zh.hsk.6b7b-4ea1",
+      "rank": 1,
+      "hanzi": "死亡",
+      "pinyin": "sǐwáng",
+      "en": "death; to die",
+      "ko": "사망하다, 죽다",
+      "image": "zv/art/h6/08-01.webp",
+      "pictureDescriptionEn": "One memorial candle beside framed portrait and soft flower, death and bereavement.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.75c5-6bd2",
+      "rank": 2,
+      "hanzi": "病毒",
+      "pinyin": "bìngdú",
+      "en": "virus",
+      "ko": "바이러스",
+      "image": "zv/art/h6/08-02.webp",
+      "pictureDescriptionEn": "Simple educational virus particle with rounded projections.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.81ea-6740",
+      "rank": 3,
+      "hanzi": "自杀",
+      "pinyin": "zìshā",
+      "en": "suicide; to die by suicide",
+      "ko": "자살하다",
+      "image": "zv/art/h6/08-03.webp",
+      "pictureDescriptionEn": "A distressed person sits with a trusted friend who offers support.",
+      "artSource": "new-illustration",
+      "senseHintEn": "A sensitive word about ending one's own life.",
+      "senseHintKo": "스스로 생을 마감한다는 뜻이에요."
+    },
+    {
+      "id": "zh.hsk.60a3-8005",
+      "rank": 4,
+      "hanzi": "患者",
+      "pinyin": "huànzhě",
+      "en": "patient",
+      "ko": "환자",
+      "image": "zv/art/h6/08-04.webp",
+      "pictureDescriptionEn": "Patient wearing hospital wristband in clinical care.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6000-5b55",
+      "rank": 5,
+      "hanzi": "怀孕",
+      "pinyin": "huáiyùn",
+      "en": "to be pregnant",
+      "ko": "임신하다",
+      "image": "zv/art/h6/08-05.webp",
+      "pictureDescriptionEn": "Pregnant adult with gently rounded abdomen.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.611f-67d3",
+      "rank": 6,
+      "hanzi": "感染",
+      "pinyin": "gǎnrǎn",
+      "en": "infection; to infect",
+      "ko": "감염되다, 감염시키다",
+      "image": "zv/art/h6/08-06.webp",
+      "pictureDescriptionEn": "Germs and an inflamed small skin patch examined with magnifier, infection.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7ec6-80de",
+      "rank": 7,
+      "hanzi": "细胞",
+      "pinyin": "xìbāo",
+      "en": "cell",
+      "ko": "세포",
+      "image": "zv/art/h6/08-07.webp",
+      "pictureDescriptionEn": "One cell cross-section with nucleus.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5a74-513f",
+      "rank": 8,
+      "hanzi": "婴儿",
+      "pinyin": "yīng’ér",
+      "en": "infant",
+      "ko": "영아, 아기",
+      "image": "zv/art/h6/08-08.webp",
+      "pictureDescriptionEn": "One swaddled baby.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.57fa-56e0",
+      "rank": 9,
+      "hanzi": "基因",
+      "pinyin": "jīyīn",
+      "en": "gene",
+      "ko": "유전자",
+      "image": "zv/art/h6/08-09.webp",
+      "pictureDescriptionEn": "Short section highlighted on DNA double helix, gene.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.795e-7ecf",
+      "rank": 10,
+      "hanzi": "神经",
+      "pinyin": "shénjīng",
+      "en": "nerve",
+      "ko": "신경",
+      "image": "zv/art/h6/08-10.webp",
+      "pictureDescriptionEn": "Nerve cell with branching fibers.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.533b-836f",
+      "rank": 11,
+      "hanzi": "医药",
+      "pinyin": "yīyào",
+      "en": "medicine and pharmacy",
+      "ko": "의약, 의학과 약학",
+      "image": "zv/art/h6/08-11.webp",
+      "pictureDescriptionEn": "Pharmacy medicine pack and mortar.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.75c7-72b6",
+      "rank": 12,
+      "hanzi": "症状",
+      "pinyin": "zhèngzhuàng",
+      "en": "symptom",
+      "ko": "증상",
+      "image": "zv/art/h6/08-12.webp",
+      "pictureDescriptionEn": "Fever and cough as symptoms with thermometer.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5fc3-810f",
+      "rank": 13,
+      "hanzi": "心脏",
+      "pinyin": "xīnzàng",
+      "en": "heart",
+      "ko": "심장",
+      "image": "zv/art/h6/08-13.webp",
+      "pictureDescriptionEn": "Human heart diagram, friendly clean textbook style.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.53d1-80b2",
+      "rank": 14,
+      "hanzi": "发育",
+      "pinyin": "fāyù",
+      "en": "to develop; to mature",
+      "ko": "발육하다, 발달하다",
+      "image": "zv/art/h6/08-14.webp",
+      "pictureDescriptionEn": "The same young child develops from lying down to sitting and then standing.",
+      "artSource": "new-illustration",
+      "depictedSenseEn": "to develop physically",
+      "depictedSenseKo": "발육하다"
+    },
+    {
+      "id": "zh.hsk.8840-6db2",
+      "rank": 15,
+      "hanzi": "血液",
+      "pinyin": "xuèyè",
+      "en": "blood",
+      "ko": "혈액",
+      "image": "zv/art/h6/08-15.webp",
+      "pictureDescriptionEn": "A small red blood drop and round red blood cells, clean health vocabulary.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

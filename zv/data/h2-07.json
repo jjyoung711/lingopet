@@ -1,0 +1,178 @@
+{
+  "id": "zh.hsk2.07",
+  "level": 2,
+  "topicNumber": 7,
+  "nameKo": "몸·동작·건강",
+  "nameEn": "Body, actions & health",
+  "words": [
+    {
+      "id": "zh.hsk.5feb",
+      "rank": 1,
+      "hanzi": "快",
+      "pinyin": "kuài",
+      "en": "fast",
+      "ko": "빠르다",
+      "image": "zv/art/h2/07-01.webp",
+      "pictureDescriptionEn": "Fast hare speeding by.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.62ff",
+      "rank": 2,
+      "hanzi": "拿",
+      "pinyin": "ná",
+      "en": "to take in one's hand",
+      "ko": "손에 들다, 집다",
+      "image": "zv/art/h2/07-02.webp",
+      "pictureDescriptionEn": "Hand picks up and holds cup.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.624b",
+      "rank": 3,
+      "hanzi": "手",
+      "pinyin": "shǒu",
+      "en": "hand",
+      "ko": "손",
+      "image": "zv/art/h2/07-03.webp",
+      "pictureDescriptionEn": "One open palm with five fingers.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b07-6"
+    },
+    {
+      "id": "zh.hsk.7b11",
+      "rank": 4,
+      "hanzi": "笑",
+      "pinyin": "xiào",
+      "en": "to smile; to laugh",
+      "ko": "웃다",
+      "image": "zv/art/h2/07-04.webp",
+      "pictureDescriptionEn": "Laughing cheerful child.",
+      "artSource": "new-illustration",
+      "depictedSenseEn": "to smile",
+      "depictedSenseKo": "웃다"
+    },
+    {
+      "id": "zh.hsk.52a8",
+      "rank": 5,
+      "hanzi": "动",
+      "pinyin": "dòng",
+      "en": "to move",
+      "ko": "움직이다",
+      "image": "zv/art/h2/07-05.webp",
+      "pictureDescriptionEn": "Child in motion with trajectory ticks.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8eab-4f53",
+      "rank": 6,
+      "hanzi": "身体",
+      "pinyin": "shēntǐ",
+      "en": "body",
+      "ko": "몸, 신체",
+      "image": "zv/art/h2/07-06.webp",
+      "pictureDescriptionEn": "Whole human body standing neutrally.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5934",
+      "rank": 7,
+      "hanzi": "头",
+      "pinyin": "tóu",
+      "en": "head",
+      "ko": "머리",
+      "image": "zv/art/h2/07-07.webp",
+      "pictureDescriptionEn": "Head and neck in profile.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6253-5f00",
+      "rank": 8,
+      "hanzi": "打开",
+      "pinyin": "dǎkāi",
+      "en": "to open",
+      "ko": "열다, 펼치다",
+      "image": "zv/art/h2/07-08.webp",
+      "pictureDescriptionEn": "Hand opens hinged box.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.773c-775b",
+      "rank": 9,
+      "hanzi": "眼睛",
+      "pinyin": "yǎnjing",
+      "en": "eyes",
+      "ko": "눈",
+      "image": "zv/art/h2/07-09.webp",
+      "pictureDescriptionEn": "Two friendly eyes.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.836f",
+      "rank": 10,
+      "hanzi": "药",
+      "pinyin": "yào",
+      "en": "medicine",
+      "ko": "약",
+      "image": "zv/art/h2/07-10.webp",
+      "pictureDescriptionEn": "A medicine bottle and tablets.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b06-6"
+    },
+    {
+      "id": "zh.hsk.6162",
+      "rank": 11,
+      "hanzi": "慢",
+      "pinyin": "màn",
+      "en": "slow",
+      "ko": "느리다",
+      "image": "zv/art/h2/07-11.webp",
+      "pictureDescriptionEn": "Slow snail.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6d17",
+      "rank": 12,
+      "hanzi": "洗",
+      "pinyin": "xǐ",
+      "en": "to wash",
+      "ko": "씻다",
+      "image": "zv/art/h2/07-12.webp",
+      "pictureDescriptionEn": "Washing hands with soap.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8212-670d",
+      "rank": 13,
+      "hanzi": "舒服",
+      "pinyin": "shūfu",
+      "en": "comfortable",
+      "ko": "편안하다, 몸이 편하다",
+      "image": "zv/art/h2/07-13.webp",
+      "pictureDescriptionEn": "Person comfortably reclining on cushion.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7d2f",
+      "rank": 14,
+      "hanzi": "累",
+      "pinyin": "lèi",
+      "en": "tired",
+      "ko": "피곤하다",
+      "image": "zv/art/h2/07-14.webp",
+      "pictureDescriptionEn": "Tired child slumping with drooping eyes.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.75bc",
+      "rank": 15,
+      "hanzi": "疼",
+      "pinyin": "téng",
+      "en": "to hurt; painful",
+      "ko": "아프다",
+      "image": "zv/art/h2/07-15.webp",
+      "pictureDescriptionEn": "Child holds sore elbow with a pain tick.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

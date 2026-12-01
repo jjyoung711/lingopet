@@ -1,0 +1,178 @@
+{
+  "id": "zh.hsk3.06",
+  "level": 3,
+  "topicNumber": 6,
+  "nameKo": "신체·건강",
+  "nameEn": "Body & health",
+  "words": [
+    {
+      "id": "zh.hsk.5065-5eb7",
+      "rank": 1,
+      "hanzi": "健康",
+      "pinyin": "jiànkāng",
+      "en": "healthy",
+      "ko": "건강하다",
+      "image": "zv/art/h3/06-01.webp",
+      "pictureDescriptionEn": "Energetic person with healthy heart and fruit.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.68c0-67e5",
+      "rank": 2,
+      "hanzi": "检查",
+      "pinyin": "jiǎnchá",
+      "en": "to examine",
+      "ko": "검사하다, 살펴보다",
+      "image": "zv/art/h3/06-02.webp",
+      "pictureDescriptionEn": "Clinician examines a patient with stethoscope.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8138",
+      "rank": 3,
+      "hanzi": "脸",
+      "pinyin": "liǎn",
+      "en": "face",
+      "ko": "얼굴",
+      "image": "zv/art/h3/06-03.webp",
+      "pictureDescriptionEn": "Person points to their face.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.811a",
+      "rank": 4,
+      "hanzi": "脚",
+      "pinyin": "jiǎo",
+      "en": "foot",
+      "ko": "발",
+      "image": "zv/art/h3/06-04.webp",
+      "pictureDescriptionEn": "Bare human foot in side profile.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.51fa-751f",
+      "rank": 5,
+      "hanzi": "出生",
+      "pinyin": "chūshēng",
+      "en": "to be born",
+      "ko": "태어나다",
+      "image": "zv/art/h3/06-05.webp",
+      "pictureDescriptionEn": "Swaddled newborn welcomed by parent in maternity room.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.817f",
+      "rank": 6,
+      "hanzi": "腿",
+      "pinyin": "tuǐ",
+      "en": "leg",
+      "ko": "다리",
+      "image": "zv/art/h3/06-06.webp",
+      "pictureDescriptionEn": "Single human leg with bent knee.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5634",
+      "rank": 7,
+      "hanzi": "嘴",
+      "pinyin": "zuǐ",
+      "en": "mouth",
+      "ko": "입",
+      "image": "zv/art/h3/06-07.webp",
+      "pictureDescriptionEn": "Person's mouth and lips.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5934-53d1",
+      "rank": 8,
+      "hanzi": "头发",
+      "pinyin": "tóufa",
+      "en": "hair",
+      "ko": "머리카락",
+      "image": "zv/art/h3/06-08.webp",
+      "pictureDescriptionEn": "Comb lifting a lock of hair.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5e72-51c0",
+      "rank": 9,
+      "hanzi": "干净",
+      "pinyin": "gānjìng",
+      "en": "clean",
+      "ko": "깨끗하다",
+      "image": "zv/art/h3/06-09.webp",
+      "pictureDescriptionEn": "A basin and mirror shine after cleaning.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b22-1"
+    },
+    {
+      "id": "zh.hsk.997f",
+      "rank": 10,
+      "hanzi": "饿",
+      "pinyin": "è",
+      "en": "hungry",
+      "ko": "배고프다",
+      "image": "zv/art/h3/06-10.webp",
+      "pictureDescriptionEn": "Hungry child with rumbling stomach thinking of food.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.75c5-4eba",
+      "rank": 11,
+      "hanzi": "病人",
+      "pinyin": "bìngrén",
+      "en": "patient",
+      "ko": "환자",
+      "image": "zv/art/h3/06-11.webp",
+      "pictureDescriptionEn": "Patient in hospital gown resting in bed.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.953b-70bc",
+      "rank": 12,
+      "hanzi": "锻炼",
+      "pinyin": "duànliàn",
+      "en": "to exercise; to train",
+      "ko": "운동하다, 단련하다",
+      "image": "zv/art/h3/06-12.webp",
+      "pictureDescriptionEn": "Person trains with light dumbbells.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8033-6735",
+      "rank": 13,
+      "hanzi": "耳朵",
+      "pinyin": "ěrduo",
+      "en": "ear",
+      "ko": "귀",
+      "image": "zv/art/h3/06-13.webp",
+      "pictureDescriptionEn": "A person in profile has a highlighted ear.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b07-5"
+    },
+    {
+      "id": "zh.hsk.7259",
+      "rank": 14,
+      "hanzi": "牙",
+      "pinyin": "yá",
+      "en": "tooth",
+      "ko": "이, 치아",
+      "image": "zv/art/h3/06-14.webp",
+      "pictureDescriptionEn": "A single white tooth.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b07-3"
+    },
+    {
+      "id": "zh.hsk.6d17-6fa1",
+      "rank": 15,
+      "hanzi": "洗澡",
+      "pinyin": "xǐzǎo",
+      "en": "to bathe; to shower",
+      "ko": "목욕하다, 샤워하다",
+      "image": "zv/art/h3/06-15.webp",
+      "pictureDescriptionEn": "A person washes their hair under a shower.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b30-6"
+    }
+  ]
+}

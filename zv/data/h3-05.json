@@ -1,0 +1,177 @@
+{
+  "id": "zh.hsk3.05",
+  "level": 3,
+  "topicNumber": 5,
+  "nameKo": "자연·동식물·계절",
+  "nameEn": "Nature, animals & seasons",
+  "words": [
+    {
+      "id": "zh.hsk.4e16-754c",
+      "rank": 1,
+      "hanzi": "世界",
+      "pinyin": "shìjiè",
+      "en": "world",
+      "ko": "세계",
+      "image": "zv/art/h3/05-01.webp",
+      "pictureDescriptionEn": "Globe with small diverse people around it.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.73af-5883",
+      "rank": 2,
+      "hanzi": "环境",
+      "pinyin": "huánjìng",
+      "en": "environment",
+      "ko": "환경",
+      "image": "zv/art/h3/05-02.webp",
+      "pictureDescriptionEn": "Healthy natural surroundings with water trees and air.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9a6c",
+      "rank": 3,
+      "hanzi": "马",
+      "pinyin": "mǎ",
+      "en": "horse",
+      "ko": "말(동물)",
+      "image": "zv/art/h3/05-03.webp",
+      "pictureDescriptionEn": "Horse standing in profile.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.52a8-7269",
+      "rank": 4,
+      "hanzi": "动物",
+      "pinyin": "dòngwù",
+      "en": "animal",
+      "ko": "동물",
+      "image": "zv/art/h3/05-04.webp",
+      "pictureDescriptionEn": "Small group of different animals.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5c71",
+      "rank": 5,
+      "hanzi": "山",
+      "pinyin": "shān",
+      "en": "mountain",
+      "ko": "산",
+      "image": "zv/art/h3/05-05.webp",
+      "pictureDescriptionEn": "Single rocky mountain.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.98ce",
+      "rank": 6,
+      "hanzi": "风",
+      "pinyin": "fēng",
+      "en": "wind",
+      "ko": "바람",
+      "image": "zv/art/h3/05-06.webp",
+      "pictureDescriptionEn": "Tree bends with wind and blowing leaves.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.592a-9633",
+      "rank": 7,
+      "hanzi": "太阳",
+      "pinyin": "tàiyáng",
+      "en": "sun",
+      "ko": "태양, 해",
+      "image": "zv/art/h3/05-07.webp",
+      "pictureDescriptionEn": "Bright sun disk and rays.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6d77",
+      "rank": 8,
+      "hanzi": "海",
+      "pinyin": "hǎi",
+      "en": "sea",
+      "ko": "바다",
+      "image": "zv/art/h3/05-08.webp",
+      "pictureDescriptionEn": "The sea stretches to the horizon beyond a sandy beach.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b08-7"
+    },
+    {
+      "id": "zh.hsk.725b",
+      "rank": 9,
+      "hanzi": "牛",
+      "pinyin": "niú",
+      "en": "cow",
+      "ko": "소",
+      "image": "zv/art/h3/05-09.webp",
+      "pictureDescriptionEn": "Brown and white cow.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6cb3",
+      "rank": 10,
+      "hanzi": "河",
+      "pinyin": "hé",
+      "en": "river",
+      "ko": "강",
+      "image": "zv/art/h3/05-10.webp",
+      "pictureDescriptionEn": "Winding river with two banks.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8349",
+      "rank": 11,
+      "hanzi": "草",
+      "pinyin": "cǎo",
+      "en": "grass",
+      "ko": "풀",
+      "image": "zv/art/h3/05-11.webp",
+      "pictureDescriptionEn": "Tuft of green grass.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9e21",
+      "rank": 12,
+      "hanzi": "鸡",
+      "pinyin": "jī",
+      "en": "chicken",
+      "ko": "닭",
+      "image": "zv/art/h3/05-12.webp",
+      "pictureDescriptionEn": "Brown hen.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6811",
+      "rank": 13,
+      "hanzi": "树",
+      "pinyin": "shù",
+      "en": "tree",
+      "ko": "나무",
+      "image": "zv/art/h3/05-13.webp",
+      "pictureDescriptionEn": "One leafy tree.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b07-9"
+    },
+    {
+      "id": "zh.hsk.590f-5929",
+      "rank": 14,
+      "hanzi": "夏天",
+      "pinyin": "xiàtiān",
+      "en": "summer",
+      "ko": "여름",
+      "image": "zv/art/h3/05-14.webp",
+      "pictureDescriptionEn": "A sunny beach, parasol and watermelon.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b34-8"
+    },
+    {
+      "id": "zh.hsk.82b1-56ed",
+      "rank": 15,
+      "hanzi": "花园",
+      "pinyin": "huāyuán",
+      "en": "garden",
+      "ko": "정원",
+      "image": "zv/art/h3/05-15.webp",
+      "pictureDescriptionEn": "Flower garden with path and watering can.",
+      "artSource": "new-illustration"
+    }
+  ]
+}
