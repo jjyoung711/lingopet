@@ -195,7 +195,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
   function finalsBody() {
     const G = FIN[finTab];
     return `<div class="py-tabs" role="tablist" aria-label="Final groups">${FIN.map((g, k) => `<button type="button" role="tab" class="py-tab${k === finTab ? ' on' : ''}${Pet.kv.get(finKey(g.id)) ? ' done' : ''}" data-tab="${k}" aria-selected="${k === finTab}">${g.name}</button>`).join('')}</div>
-      <p class="py-hint">${G.note}</p>${matrix(G.rows)}`;
+      ${matrix(G.rows)}`;      // LingoPet 223: no explanation line
   }
   function referenceBody(i) {
     const id = stage[i].id;

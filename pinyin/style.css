@@ -115,3 +115,10 @@
 .py-matrix.ini col.py-vc { width:40px; }
 .py-matrix.ini th.py-v { color:#3b8a6c; font:900 clamp(14px,3.8vw,17px)/1 var(--font-ui); text-align:center; white-space:nowrap; letter-spacing:-.3px; }
 .py-matrix.ini .py-base.off { min-height:44px; font:800 18px/1 var(--font-ui); }
+/* LingoPet 222: the ruler must never be wider than the screen (it scrolls inside itself, the page does not slide sideways) */
+.pyc-top { box-sizing:border-box; width:100%; max-width:100%; min-width:0; align-self:stretch; }
+.pyc-rwrap,.pyc-ruler { width:100%; max-width:100%; min-width:0; }
+.py-ref { min-width:0; max-width:100%; }
+/* LingoPet 223: Vowels 2 group buttons in 2 columns × 2 rows */
+.py-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px 0 12px; }
+.py-tab { width:100%; min-height:44px; padding:10px 8px; white-space:nowrap; }
