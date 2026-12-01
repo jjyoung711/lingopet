@@ -202,7 +202,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     if (id === 'tones') return `<div class="py-tone-grid">${tones.map(n => sound('ma'+n, null, `${curve(+n)}<small>${n}</small>`)).join('')}</div>${rowPlay(tones.map(n=>'ma'+n),'all four tones')}`;
     if (id === 'vowels') return matrix(vowels);
     if (id === 'finals') return finalsBody();
-    return `${INI[rulerIni] ? '' : `<div class="py-example"><span lang="zh-Latn">z + ai + 4</span><span aria-hidden="true">→</span>${sound('zai4','zài · 在')}</div>`}${matrix(finals)}`;
+    return matrix(finals);      // LingoPet 224: no example line on top
   }
   let refLife;
   const reference = {
