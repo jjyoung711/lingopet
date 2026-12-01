@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.15.4', pend = false, busy = false;
+  var APPV = '12.15.5', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -953,6 +953,16 @@ em.neg,b.neg{color:var(--red-deep);font-style:normal}
 .j-sp:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .j-breeds.one{grid-template-columns:minmax(0,1fr);max-width:260px;margin:0 auto;width:100%}
 @media (max-width:360px){.j-sp .av{width:44px;height:44px}.j-sp b{font-size:12.5px}}
+/* 214단계: 정해진 시간 방문 보상 말풍선 (펫 머리 위, 누르면 30코인) */
+.tg-bub{position:absolute;left:50%;bottom:98%;z-index:6;display:flex;align-items:center;gap:5px;padding:7px 13px 7px 9px;border:0;border-radius:18px;background:#fff;box-shadow:0 8px 20px -8px rgba(38,48,58,.45),0 0 0 3px #FFD15C inset;font:900 18px/1 var(--font-ui);color:#8A5A00;cursor:pointer;transform:translateX(-50%);animation:tgBob 1.6s ease-in-out infinite;touch-action:manipulation}
+.tg-bub[hidden]{display:none}
+.tg-bub::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+.tg-bub .coin{width:24px;height:24px;flex:none}.tg-bub .coin svg{width:100%;height:100%;display:block}
+.tg-bub:active{transform:translateX(-50%) scale(.94)}
+.bubble.show ~ .tg-bub{opacity:0;pointer-events:none}
+.pt.txt.coin b{color:#B37A00}
+@keyframes tgBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+@media (prefers-reduced-motion:reduce){.tg-bub{animation:none}}
 /* ───────── 간격 반복 표시 ───────── */
 .pr-dots{display:inline-flex;gap:4px;vertical-align:middle}
 .pr-dots i{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #CFE9E0}
@@ -6051,6 +6061,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     /* 156단계: 강아지 액세서리 (꾸미기 · 한 번 사면 계속 · 머리 1개 + 목 1개를 강아지마다 따로 착용). 착용·미리보기는 꾸미기라 애정도 보상 없음 */
     /* 159단계: 선생님 보상 코드 (설정 → Reward Code). 계정마다 코드 하나에 한 번만 */
     codes: { yunilove: 400 },
+    visitGift: { hours: [0, 9, 12, 18, 21], mins: 30, coins: 30 },      // 214단계: 아침 9시·점심 12시·저녁 6시·밤 9시·자정 — 정각부터 30분 안에 들어오면 펫 말풍선 30코인 (한 시간대에 한 번)
     acc: [
       { id: 'clip-gingham', name: 'Gingham Bow Clip', price: 15, slot: 'head', cat: 'clips' },
       { id: 'clip-daisy', name: 'Daisy Clip', price: 15, slot: 'head', cat: 'clips' },
@@ -6538,6 +6549,22 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       toyBack(S, id) { if (S.play && S.play.id === id) { S.inv[id] = (S.inv[id] || 0) + 1; S.play = null; return { ok: true, left: S.inv[id] }; } return { ok: false }; },
       /* 장난감 놀이 한 번을 끝까지 마쳤을 때: 등급(가격대)만큼 애정도 ↑. toyUse로 시작한 그 놀이에만 한 번 */
       /* 80단계: 산책 목줄 — 하나 사면 산책 5번. 같은 색을 여러 개 사도 하나하나 따로 (S.leash.list). 잔액 확인·차감·지급을 한 번에 */
+      /* 214단계: 정해진 시간 방문 보상 — 지금이 그 30분 안이고 이 시간대에 아직 안 받았으면 키('2026-11-30@9')를, 아니면 '' */
+      visitOpen(S, now) {
+        const V = C.visitGift, d = new Date(now), D = S.dog;
+        if (!D || D.status !== 'home' || d.getMinutes() >= V.mins || !V.hours.includes(d.getHours())) return '';
+        const k = dayKey(now) + '@' + d.getHours();
+        return S.visit && Array.isArray(S.visit.got) && S.visit.got.includes(k) ? '' : k;
+      },
+      visitClaim(S, now) {
+        upgrade(S); const k = this.visitOpen(S, now); if (!k) return { ok: false, why: 'closed' };
+        const n = C.visitGift.coins;
+        if (!S.visit || !Array.isArray(S.visit.got)) S.visit = { got: [] };
+        S.visit.got.unshift(k); if (S.visit.got.length > 20) S.visit.got.length = 20;
+        coinDay(S, n, now); S.coins.balance += n; S.coins.earned = (S.coins.earned || 0) + n;
+        push(S.ledger, { t: now, d: n, w: 'Visit bonus' }, 200);
+        return { ok: true, gain: n, key: k, balance: S.coins.balance };
+      },
       /* 159단계: 보상 코드 — 대소문자·띄어쓰기는 무시. 같은 코드는 한 번만 (S.codes에 쓴 시각) */
       redeem(S, code, now) {
         upgrade(S); const k = String(code || '').toLowerCase().replace(/\s+/g, ''), amt = C.codes[k];
@@ -8208,6 +8235,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       accBuy(id, op, toyAsAcc) { const r = PetCore.accBuy(S, id, now(), op, toyAsAcc); if (r.ok) commit('coins', 0); return r; },
       accWear(id, on) { const r = PetCore.accWear(S, id, on); if (r.ok) { commit('dog'); try { window.dispatchEvent(new CustomEvent('pet:acc')); } catch (e) { /* 없음 */ } } return r; },
       accOf(petId) { return PetCore.accOf(S, petId); },
+      visitOpen() { return ready ? PetCore.visitOpen(S, now()) : ''; },      // 214단계: 정해진 시간 방문 보상
+      visitClaim() { if (!ready) return { ok: false }; const r = PetCore.visitClaim(S, now()); if (r.ok) { commit('coins', r.gain); emit('coin-fx', r.gain); } return r; },
       redeem(code) { const r = PetCore.redeem(S, code, now()); if (r.ok) { commit('coins', r.gain); emit('coin-fx', r.gain); } return r; },      // 159단계: 보상 코드
       accOwn(id) { PetCore.upgrade(S); return !!S.acc.own[id]; },
       tutorial(done) { S.tutorialDone = !!done; commit('tut'); },
@@ -8805,7 +8834,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       dust();
       if (E.pop && !E.pop.hidden) popPaint();
       setSpd(); paint(); setExpr();
-      Grad.paint(E); DailyQuest.paintBtn(E.room); Album.paintBtn(E.room); stackSide();      // 171단계: XP 바 · 학사모/한국 버튼 · 벽 사진 · 207·208단계: 퀘스트·앨범 단추
+      Grad.paint(E); DailyQuest.paintBtn(E.room); Album.paintBtn(E.room); stackSide();
+      if (E.tg) { const on = !busy && !mode && !!Pet.visitOpen(); if (E.tg.hidden === on) E.tg.hidden = !on; }      // 214단계      // 171단계: XP 바 · 학사모/한국 버튼 · 벽 사진 · 207·208단계: 퀘스트·앨범 단추
     }
     /* 벽지·바닥: 가구·펫과 따로 있는 배경 층 (바꿔도 가구 배치·펫 상태는 그대로) */
     function paintDeco() {
@@ -10326,7 +10356,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           <div class="rm-stage pr-stage" data-room="${SP.id}">
             ${SP.id === 'cat' ? `<div class="pr-win">${WIN_SVG}</div>` : ''}
             ${Grad.wallHTML()}<div class="pr-rug"></div><div class="pr-dustl"></div><div class="pr-glowl" aria-hidden="true"></div><div class="pr-messl"></div><div class="pr-furn"></div><div class="pr-items"></div><div class="pr-toyb"></div>
-            <div class="rm-dog${BB ? ' baby' : ''}" data-expr="normal" style="bottom:${((1 - RM.feet) * 100).toFixed(2)}%;aspect-ratio:${FR[2]}/${FR[3]}"><div class="rm-flip"><div class="rm-hop"><div class="pet-body">${BB ? `<span class="pet-spr big baby" style="${Baby.roomStyle(PID, FR, 0)}"></span><span class="pet-clip baby" style="${Baby.roomStyle(PID, FR, 0)}" hidden></span><style>${Baby.hideCss(PID)}</style><span class="bb-acc" style="${Baby.accStyle(PID, FR)}">${PetAcc.layer(Baby.accKey(PID), FR, Pet.accOf())}</span>` : `<span class="pet-spr big" data-sheet="${PID}" style="${sprStyle(PID, 'normal', FR)}"></span>${CLIP ? `<span class="pet-clip" style="${sprStyle(PID, 'normal', FR)};background-image:url(${CLIP.img});background-size:${CLIP.cols * 100}% ${CLIP.rows * 100}%" hidden></span>` : ''}${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}`}</div><div class="rm-foam"></div><i class="pt-mouth" style="left:${((PM.head[0] + PM.head[2] * 0.45 - FR[0]) / FR[2] * 100).toFixed(2)}%;top:${((PM.head[1] + PM.head[2] * 0.2 - FR[1]) / FR[3] * 100).toFixed(2)}%"></i></div></div><div class="bubble" lang="ko"></div></div>
+            <div class="rm-dog${BB ? ' baby' : ''}" data-expr="normal" style="bottom:${((1 - RM.feet) * 100).toFixed(2)}%;aspect-ratio:${FR[2]}/${FR[3]}"><div class="rm-flip"><div class="rm-hop"><div class="pet-body">${BB ? `<span class="pet-spr big baby" style="${Baby.roomStyle(PID, FR, 0)}"></span><span class="pet-clip baby" style="${Baby.roomStyle(PID, FR, 0)}" hidden></span><style>${Baby.hideCss(PID)}</style><span class="bb-acc" style="${Baby.accStyle(PID, FR)}">${PetAcc.layer(Baby.accKey(PID), FR, Pet.accOf())}</span>` : `<span class="pet-spr big" data-sheet="${PID}" style="${sprStyle(PID, 'normal', FR)}"></span>${CLIP ? `<span class="pet-clip" style="${sprStyle(PID, 'normal', FR)};background-image:url(${CLIP.img});background-size:${CLIP.cols * 100}% ${CLIP.rows * 100}%" hidden></span>` : ''}${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}`}</div><div class="rm-foam"></div><i class="pt-mouth" style="left:${((PM.head[0] + PM.head[2] * 0.45 - FR[0]) / FR[2] * 100).toFixed(2)}%;top:${((PM.head[1] + PM.head[2] * 0.2 - FR[1]) / FR[3] * 100).toFixed(2)}%"></i></div></div><div class="bubble" lang="ko"></div><button type="button" class="tg-bub" hidden aria-label="Visit bonus: 30 coins. Tap to collect.">${coinIc()}<b>30</b></button></div>
             <div class="pr-furn pr-furnf"></div><div class="rm-shower"></div><div class="rm-fx"></div><span class="pr-palm" aria-hidden="true">${IC.pet}<i class="ph">${IC.love}</i></span>
             <button class="sponge" type="button" aria-label="Drag over your pet" hidden>${HY.tool === 'sponge' ? IC.sponge : TOOL_IC[HY.tool]}</button>
             <div class="pr-vac" hidden>${actPic(actId(PID), 1, 2, true)}</div>
@@ -10352,6 +10382,17 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           dust: q('.pr-dustl'), mess: q('.pr-messl'), rug: q('.pr-rug'), furn: q('.pr-furn:not(.pr-furnf)'), furnF: q('.pr-furnf'), glow: q('.pr-glowl'), items: q('.pr-items'), vac: q('.pr-vac'), msg: q('.pr-msg'), panel: q('.pr-panel'), pop: q('.pr-pop'), tut: q('.pr-tut'), sleep: q('.pr-sleep'), clock: q('.pr-clock'), ckp: q('.pr-ckp'), sponge: q('.sponge'), card: q('.rm-card'), bar: q('.pr-bar'), tb: q('.pr-toyb'), mouth: q('.pt-mouth'), inv: q('.pr-inv'), shade: q('.pr-shade'), palm: q('.pr-palm'), state: app.querySelector('.logo .pr-state') || h('span'),
           g: { food: q('.pr-g.food'), water: q('.pr-g.water'), clean: q('.pr-g.clean'), aff: q('.pr-g.aff') }, btns: {} };
         sec.querySelectorAll('.it').forEach((b) => { E.btns[b.dataset.k] = b; });
+        /* 214단계: 정해진 시간 방문 보상 말풍선 — 누르면 30코인 */
+        E.tg = q('.tg-bub');
+        if (E.tg) {
+          E.tg.addEventListener('pointerdown', (e) => e.stopPropagation());
+          E.tg.addEventListener('click', (e) => {
+            e.stopPropagation(); const r = Pet.visitClaim(); E.tg.hidden = true;
+            if (!r.ok) return;
+            try { Sound.cash ? Sound.cash() : Sound.pop(); } catch (err) { /* 무시 */ }
+            plus(`+${r.gain} coins`, 'coin'); beHappy(); setTimeout(() => { if (L && L.alive) say('고마워!', 1800); }, 1300);
+          });
+        }
         const act = { food: () => feedOrWater('food'), water: () => feedOrWater('water'), shampoo: startBath, clean: startClean, toys: invOpen };
         Object.entries(E.btns).forEach(([k, b]) => b.addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); if (k !== 'toys') invClose(); act[k](); }));
         E.shade.addEventListener('pointerdown', (e) => { e.preventDefault(); invClose(); });                     // 바깥을 누르면 닫힘
@@ -15107,7 +15148,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.15.4';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.15.5';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
