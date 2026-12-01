@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.18.1', pend = false, busy = false;
+  var APPV = '12.18.2', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3094,6 +3094,17 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .ig-say,.ig-en{text-wrap:balance;text-align:center}
 .ig-say small{display:block;margin-top:2px}
 .ig-en{font-size:14px}
+/* 226단계: 설치 안내 첫 화면 — English / 한국어 */
+.ig-lang{margin-top:18px}
+.ig-lang button{padding:22px 6px 18px;gap:8px}
+.ig-lang button.sel{border-color:#2FC09A}
+.ig-lg{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#EAF7F2;color:#1E9C7B;font:900 34px/1 var(--font-ui)}
+.ig-lang button[data-l="ko"] .ig-lg{font-family:var(--font-ko,var(--font-ui))}
+.ig-pick.en button.me::after{content:"This phone"}
+.ig-card{position:relative}
+.ig-lback{position:absolute;left:12px;top:10px}
+.ig-pick button.me::after{white-space:nowrap}
+.ig-atop{gap:6px}.ig-atop b{flex:1;min-width:0;text-align:center;line-height:1.15}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -14164,80 +14175,102 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const phone = (inner, cls = '') => `<div class="ig-ph ${cls}" aria-hidden="true"><div class="ig-sc"><div class="ig-sb"><b>9:41</b><span>▮▮▮ ◔</span></div>${inner}</div></div>`;
     const SHARE = '<svg viewBox="0 0 24 24" class="ig-sv"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const PLUSBOX = '<svg viewBox="0 0 24 24" class="ig-sv"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-    // 아이폰 (iOS 26 사파리: 아래 주소 막대 오른쪽 ··· )
-    const iosBar26 = (dots) => `<div class="ig-i26"><span class="b">‹</span><span class="u">lingopet…</span>${dots ? hl('<span class="b">···</span>') : '<span class="b">···</span>'}</div>`;
-    const iosBarOld = (sh) => `<div class="ig-iurl">lingopet…</div><div class="ig-iold"><span>‹</span><span>›</span>${sh ? hl(`<span>${SHARE}</span>`) : `<span>${SHARE}</span>`}<span>▭</span><span>⧉</span></div>`;
-    const iosMenu = `${page}<div class="ig-pop">${['북마크 추가', '읽기 목록에 추가'].map((t) => `<p>${t}</p>`).join('')}${hl(`<p class="on">${SHARE}공유</p>`, 'row')}<p>페이지에서 찾기</p></div>${iosBar26(false)}`;
-    const iosShare = `<div class="ig-sheet"><div class="ig-shead"><img src="${ICO}" alt=""><b>LingoPet</b></div><p>복사</p><p>읽기 목록에 추가</p><p>북마크 추가</p><p>즐겨찾기에 추가</p>${hl(`<p class="on">홈 화면에 추가${PLUSBOX}</p>`, 'row')}</div>`;
-    const iosAdd = (webapp) => `<div class="ig-add"><div class="ig-atop"><span>취소</span><b>홈 화면에 추가</b>${hl('<span class="add">추가</span>')}</div><div class="ig-arow"><img src="${ICO}" alt=""><span>LingoPet</span></div>${webapp ? '<div class="ig-tog"><span>웹 앱으로 열기</span><i></i></div>' : ''}</div>`;
-    const home = `<div class="ig-home">${['#FF9F43', '#54A0FF', '#1DD1A1', '#FF6B6B', '#A29BFE', '#FECA57', '#48DBFB', '#C8D6E5'].map((c) => `<i style="background:${c}"></i>`).join('')}<span class="ig-appc">${hl(`<img src="${ICO}" alt="">`, 'app')}<b>LingoPet</b></span></div>`;
-    // 삼성 인터넷 (아래 막대 오른쪽 ≡)
-    const sBar = (menu) => `<div class="ig-surl">🔒 lingopet…</div>${page}<div class="ig-sbar"><span>‹</span><span>›</span><span>⌂</span><span>☆</span><span>▢</span>${menu ? hl('<span>≡</span>') : '<span>≡</span>'}</div>`;
-    const sMenu = `<div class="ig-surl">🔒 lingopet…</div><div class="ig-sgrid">${['북마크', '방문 기록', '다운로드', '광고 차단', '설정', '확대/축소'].map((t) => `<p><i></i>${t}</p>`).join('')}${hl('<p class="on"><i>＋</i>현재 페이지 추가</p>', 'cell')}<p><i></i>공유</p></div>`;
-    const sWhere = `<div class="ig-dlg"><b>다음에 현재 웹페이지 추가</b><p>북마크</p><p>빠른 실행</p>${hl('<p class="on">홈 화면</p>', 'row')}<p>저장된 페이지</p></div>`;
-    const sAdd = `<div class="ig-dlg"><b>홈 화면에 추가</b><div class="ig-arow"><img src="${ICO}" alt=""><span>LingoPet</span></div><div class="ig-btn2"><span>취소</span>${hl('<span class="add">추가</span>')}</div></div>`;
-    // 크롬 (위 주소 막대 오른쪽 ⋮)
-    const cBar = (dots) => `<div class="ig-curl"><span>🔒 lingopet…</span>${dots ? hl('<b>⋮</b>') : '<b>⋮</b>'}</div>${page}`;
-    const cMenu = `<div class="ig-curl"><span>🔒 lingopet…</span><b>⋮</b></div><div class="ig-cmenu"><p>새 탭</p><p>새 시크릿 탭</p><p>방문 기록</p><p>북마크</p><p>공유…</p><p>페이지에서 찾기</p>${hl('<p class="on">홈 화면에 추가</p>', 'row')}<p>데스크톱 사이트</p></div>`;
-    const cAdd = `<div class="ig-dlg"><b>앱 설치</b><div class="ig-arow"><img src="${ICO}" alt=""><span>LingoPet</span></div><div class="ig-btn2"><span>취소</span>${hl('<span class="add">설치</span>')}</div></div>`;
-    /* ── 단계 ── */
-    const P = {
-      ios26: [
-        [phone(page + iosBar26(true)), '오른쪽 아래 <b class="k">···</b>', 'Tap ··· (bottom right)'],
-        [phone(iosMenu), '<b class="k">공유</b>', 'Share'],
-        [phone(page + iosShare, 'dim'), '아래로 내려서<br><b class="k">홈 화면에 추가</b>', 'Add to Home Screen'],
-        [phone(iosAdd(true)), '<b>웹 앱으로 열기</b> 켠 채로<br><b class="k">추가</b>', 'Keep “Open as Web App” on · Add'],
-      ],
-      iosOld: [
-        [phone(page + iosBarOld(true)), '아래 가운데 <b class="k">' + SHARE + '</b>', 'Tap Share (bottom)'],
-        [phone(page + iosShare, 'dim'), '아래로 내려서<br><b class="k">홈 화면에 추가</b>', 'Add to Home Screen'],
-        [phone(iosAdd(false)), '<b class="k">추가</b>', 'Add'],
-      ],
-      samsung: [
-        [phone(sBar(true)), '오른쪽 아래 <b class="k">≡</b>', 'Tap ≡ (bottom right)'],
-        [phone(sMenu), '<b class="k">현재 페이지 추가</b>', 'Add page to'],
-        [phone(page + sWhere, 'dim'), '<b class="k">홈 화면</b>', 'Home screen'],
-        [phone(page + sAdd, 'dim'), '<b class="k">추가</b>', 'Add'],
-      ],
-      chrome: [
-        [phone(cBar(true)), '오른쪽 위 <b class="k">⋮</b>', 'Tap ⋮ (top right)'],
-        [phone(cMenu), '<b class="k">홈 화면에 추가</b><br><small>또는 앱 설치</small>', 'Add to Home screen · Install app'],
-        [phone(page + cAdd, 'dim'), '<b class="k">설치</b>', 'Install'],
-      ],
+    /* 226단계: 먼저 English / 한국어를 고르고, 안내는 고른 말로만 (그림 속 휴대폰 메뉴 글자도 그 말로) */
+    const W = {
+      ko: { share: '공유', bm: '북마크 추가', rl: '읽기 목록에 추가', find: '페이지에서 찾기', copy: '복사', fav: '즐겨찾기에 추가', a2h: '홈 화면에 추가', cancel: '취소', add: '추가', webapp: '웹 앱으로 열기',
+        sm: ['북마크', '방문 기록', '다운로드', '광고 차단', '설정', '확대/축소'], sAdd: '현재 페이지 추가', sWhere: '다음에 현재 웹페이지 추가', sRows: ['북마크', '빠른 실행', '홈 화면', '저장된 페이지'],
+        cm: ['새 탭', '새 시크릿 탭', '방문 기록', '북마크', '공유…', '페이지에서 찾기'], cA2h: '홈 화면에 추가', cDesk: '데스크톱 사이트', inst: '앱 설치', instBtn: '설치',
+        title: '링고펫을 휴대폰에<br>설치해요', q: '어떤 휴대폰을 쓰세요?', iphone: '아이폰', other: '다른 휴대폰', otherSub: '갤럭시 등', later: '나중에 할게요', next: '다음 ›', ok: '알겠어요', back: '이전', close: '닫기',
+        quick: '아래 <b class="k">초록 단추</b>를 누르고,<br>뜨는 창에서 <b class="k">설치</b>를 누르세요', now: '지금 설치하기', or: '안 되면', manual: '그림으로 따라 하기',
+        swI: (old) => (old ? '화면 아래에 ··· 가 있어요' : '화면 아래에 ··· 가 없어요'), swA: (chrome) => (chrome ? '삼성 인터넷이에요' : '크롬(Chrome)이에요'), easy: '‘쉬운 사용 모드’에서는 안 될 수 있어요.',
+        st: {
+          ios26: ['오른쪽 아래 <b class="k">···</b>', '<b class="k">공유</b>', '아래로 내려서<br><b class="k">홈 화면에 추가</b>', '<b>웹 앱으로 열기</b> 켠 채로<br><b class="k">추가</b>'],
+          iosOld: ['아래 가운데 <b class="k">' + SHARE + '</b>', '아래로 내려서<br><b class="k">홈 화면에 추가</b>', '<b class="k">추가</b>'],
+          samsung: ['오른쪽 아래 <b class="k">≡</b>', '<b class="k">현재 페이지 추가</b>', '<b class="k">홈 화면</b>', '<b class="k">추가</b>'],
+          chrome: ['오른쪽 위 <b class="k">⋮</b>', '<b class="k">홈 화면에 추가</b><br><small>또는 앱 설치</small>', '<b class="k">설치</b>'],
+          done: '다 됐어요!<br>새 <b class="k">링고펫</b> 아이콘으로 여세요' } },
+      en: { share: 'Share', bm: 'Add Bookmark', rl: 'Add to Reading List', find: 'Find on Page', copy: 'Copy', fav: 'Add to Favorites', a2h: 'Add to Home Screen', cancel: 'Cancel', add: 'Add', webapp: 'Open as Web App',
+        sm: ['Bookmarks', 'History', 'Downloads', 'Ad blockers', 'Settings', 'Zoom'], sAdd: 'Add page to', sWhere: 'Add current page to', sRows: ['Bookmarks', 'Quick access', 'Home screen', 'Saved pages'],
+        cm: ['New tab', 'New Incognito tab', 'History', 'Bookmarks', 'Share…', 'Find in page'], cA2h: 'Add to Home screen', cDesk: 'Desktop site', inst: 'Install app', instBtn: 'Install',
+        title: 'Put LingoPet<br>on your phone', q: 'Which phone do you use?', iphone: 'iPhone', other: 'Other phones', otherSub: 'Galaxy etc.', later: 'Later', next: 'Next ›', ok: 'OK', back: 'Back', close: 'Close',
+        quick: 'Tap the <b class="k">green button</b>,<br>then tap <b class="k">Install</b>', now: 'Install now', or: "Didn't work?", manual: 'Follow the pictures',
+        swI: (old) => (old ? 'I see ··· at the bottom' : 'No ··· at the bottom'), swA: (chrome) => (chrome ? 'I use Samsung Internet' : 'I use Chrome'), easy: 'This may not work in Easy mode.',
+        st: {
+          ios26: ['Tap <b class="k">···</b><br>at the bottom right', 'Tap <b class="k">Share</b>', 'Scroll down.<br>Tap <b class="k">Add to Home Screen</b>', 'Keep <b>Open as Web App</b> on.<br>Tap <b class="k">Add</b>'],
+          iosOld: ['Tap <b class="k">' + SHARE + '</b><br>at the bottom', 'Scroll down.<br>Tap <b class="k">Add to Home Screen</b>', 'Tap <b class="k">Add</b>'],
+          samsung: ['Tap <b class="k">≡</b><br>at the bottom right', 'Tap <b class="k">Add page to</b>', 'Tap <b class="k">Home screen</b>', 'Tap <b class="k">Add</b>'],
+          chrome: ['Tap <b class="k">⋮</b><br>at the top right', 'Tap <b class="k">Add to Home screen</b><br><small>or Install app</small>', 'Tap <b class="k">Install</b>'],
+          done: 'All done!<br>Open <b class="k">LingoPet</b> from the new icon' } },
     };
-    const DONE = [phone(home), '다 됐어요!<br>새 <b class="k">링고펫</b> 아이콘으로 여세요', 'Open LingoPet from the new icon'];
-    let S = { k: 'pick', i: 0 };
-    const path = () => (S.k === 'iphone' ? (S.old ? P.iosOld : P.ios26) : S.k === 'android' ? (S.chrome ? P.chrome : P.samsung) : null);
+    let S = { k: 'lang', i: 0, lang: 'en' };
+    const w = () => W[S.lang] || W.en;
+    const P = () => {
+      const t = w(), x = t.st;
+      // 아이폰 (iOS 26 사파리: 아래 주소 막대 오른쪽 ··· )
+      const iosBar26 = (dots) => `<div class="ig-i26"><span class="b">‹</span><span class="u">lingopet…</span>${dots ? hl('<span class="b">···</span>') : '<span class="b">···</span>'}</div>`;
+      const iosBarOld = (sh) => `<div class="ig-iurl">lingopet…</div><div class="ig-iold"><span>‹</span><span>›</span>${sh ? hl(`<span>${SHARE}</span>`) : `<span>${SHARE}</span>`}<span>▭</span><span>⧉</span></div>`;
+      const iosMenu = `${page}<div class="ig-pop">${[t.bm, t.rl].map((m) => `<p>${m}</p>`).join('')}${hl(`<p class="on">${SHARE}${t.share}</p>`, 'row')}<p>${t.find}</p></div>${iosBar26(false)}`;
+      const iosShare = `<div class="ig-sheet"><div class="ig-shead"><img src="${ICO}" alt=""><b>LingoPet</b></div><p>${t.copy}</p><p>${t.rl}</p><p>${t.bm}</p><p>${t.fav}</p>${hl(`<p class="on">${t.a2h}${PLUSBOX}</p>`, 'row')}</div>`;
+      const iosAdd = (webapp) => `<div class="ig-add"><div class="ig-atop"><span>${t.cancel}</span><b>${t.a2h}</b>${hl(`<span class="add">${t.add}</span>`)}</div><div class="ig-arow"><img src="${ICO}" alt=""><span>LingoPet</span></div>${webapp ? `<div class="ig-tog"><span>${t.webapp}</span><i></i></div>` : ''}</div>`;
+      // 삼성 인터넷 (아래 막대 오른쪽 ≡)
+      const sBar = (menu) => `<div class="ig-surl">🔒 lingopet…</div>${page}<div class="ig-sbar"><span>‹</span><span>›</span><span>⌂</span><span>☆</span><span>▢</span>${menu ? hl('<span>≡</span>') : '<span>≡</span>'}</div>`;
+      const sMenu = `<div class="ig-surl">🔒 lingopet…</div><div class="ig-sgrid">${t.sm.map((m) => `<p><i></i>${m}</p>`).join('')}${hl(`<p class="on"><i>＋</i>${t.sAdd}</p>`, 'cell')}<p><i></i>${t.share}</p></div>`;
+      const sWhere = `<div class="ig-dlg"><b>${t.sWhere}</b><p>${t.sRows[0]}</p><p>${t.sRows[1]}</p>${hl(`<p class="on">${t.sRows[2]}</p>`, 'row')}<p>${t.sRows[3]}</p></div>`;
+      const sAdd = `<div class="ig-dlg"><b>${t.a2h}</b><div class="ig-arow"><img src="${ICO}" alt=""><span>LingoPet</span></div><div class="ig-btn2"><span>${t.cancel}</span>${hl(`<span class="add">${t.add}</span>`)}</div></div>`;
+      // 크롬 (위 주소 막대 오른쪽 ⋮)
+      const cBar = (dots) => `<div class="ig-curl"><span>🔒 lingopet…</span>${dots ? hl('<b>⋮</b>') : '<b>⋮</b>'}</div>${page}`;
+      const cMenu = `<div class="ig-curl"><span>🔒 lingopet…</span><b>⋮</b></div><div class="ig-cmenu">${t.cm.map((m) => `<p>${m}</p>`).join('')}${hl(`<p class="on">${t.cA2h}</p>`, 'row')}<p>${t.cDesk}</p></div>`;
+      const cAdd = `<div class="ig-dlg"><b>${t.inst}</b><div class="ig-arow"><img src="${ICO}" alt=""><span>LingoPet</span></div><div class="ig-btn2"><span>${t.cancel}</span>${hl(`<span class="add">${t.instBtn}</span>`)}</div></div>`;
+      return {
+        ios26: [[phone(page + iosBar26(true)), x.ios26[0]], [phone(iosMenu), x.ios26[1]], [phone(page + iosShare, 'dim'), x.ios26[2]], [phone(iosAdd(true)), x.ios26[3]]],
+        iosOld: [[phone(page + iosBarOld(true)), x.iosOld[0]], [phone(page + iosShare, 'dim'), x.iosOld[1]], [phone(iosAdd(false)), x.iosOld[2]]],
+        samsung: [[phone(sBar(true)), x.samsung[0]], [phone(sMenu), x.samsung[1]], [phone(page + sWhere, 'dim'), x.samsung[2]], [phone(page + sAdd, 'dim'), x.samsung[3]]],
+        chrome: [[phone(cBar(true)), x.chrome[0]], [phone(cMenu), x.chrome[1]], [phone(page + cAdd, 'dim'), x.chrome[2]]],
+      };
+    };
+    const home = `<div class="ig-home">${['#FF9F43', '#54A0FF', '#1DD1A1', '#FF6B6B', '#A29BFE', '#FECA57', '#48DBFB', '#C8D6E5'].map((c) => `<i style="background:${c}"></i>`).join('')}<span class="ig-appc">${hl(`<img src="${ICO}" alt="">`, 'app')}<b>LingoPet</b></span></div>`;
+    const DONE = () => [phone(home), w().st.done];
+    const path = () => { const p = P(); return S.k === 'iphone' ? (S.old ? p.iosOld : p.ios26) : S.k === 'android' ? (S.chrome ? p.chrome : p.samsung) : null; };
+    const lastLang = () => { try { const l = localStorage.getItem('ig-lang'); if (l === 'ko' || l === 'en') return l; } catch (e) { /* 무시 */ } return /^ko/i.test(navigator.language || '') ? 'ko' : 'en'; };
     function render() {
       if (!el) return;
-      const box = el.querySelector('.ig-card');
-      if (S.k === 'pick') {
-        box.innerHTML = `<button class="ig-x" type="button" aria-label="닫기 Close">×</button><img class="ig-logo" src="${ICO}" alt="">
-          <h2>링고펫을 휴대폰에<br>설치해요</h2><p class="ig-en">Put LingoPet on your phone</p><p class="ig-q">어떤 휴대폰을 쓰세요?</p>
-          <div class="ig-pick"><button type="button" data-k="iphone"${ios ? ' class="me"' : ''}><span class="ig-pi"></span><b>iPhone</b><small>아이폰</small></button>
-            <button type="button" data-k="android"${android ? ' class="me"' : ''}><span class="ig-pi a"></span><b>Other phones</b><small>갤럭시 등</small></button></div>
-          <button class="ig-later" type="button">나중에 할게요 <small>Later</small></button>`;
-        box.querySelectorAll('.ig-pick button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: b.dataset.k, i: 0, old: ios && safariVer > 0 && safariVer < 26, chrome: android && !samsung }; render(); }));
+      const box = el.querySelector('.ig-card'), t = w();
+      box.setAttribute('lang', S.k === 'lang' ? 'en' : S.lang);
+      if (S.k === 'lang') {      // 226단계: 맨 처음 — English / 한국어
+        const sel = lastLang();
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="Close">×</button><img class="ig-logo" src="${ICO}" alt="">
+          <div class="ig-pick ig-lang"><button type="button" data-l="en"${sel === 'en' ? ' class="sel"' : ''}><span class="ig-lg" aria-hidden="true">A</span><b>English</b></button>
+            <button type="button" data-l="ko" lang="ko"${sel === 'ko' ? ' class="sel"' : ''}><span class="ig-lg" aria-hidden="true">가</span><b>한국어</b></button></div>`;
+        box.querySelectorAll('.ig-lang button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: 'pick', i: 0, lang: b.dataset.l }; try { localStorage.setItem('ig-lang', S.lang); } catch (e) { /* 무시 */ } render(); }));
+      } else if (S.k === 'pick') {
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button><button class="ig-back ig-lback" type="button" aria-label="${t.back}">‹</button><img class="ig-logo" src="${ICO}" alt="">
+          <h2>${t.title}</h2><p class="ig-q">${t.q}</p>
+          <div class="ig-pick ${S.lang}"><button type="button" data-k="iphone"${ios ? ' class="me"' : ''}><span class="ig-pi"></span><b>${t.iphone}</b></button>
+            <button type="button" data-k="android"${android ? ' class="me"' : ''}><span class="ig-pi a"></span><b>${t.other}</b><small>${t.otherSub}</small></button></div>
+          <button class="ig-later" type="button">${t.later}</button>`;
+        box.querySelectorAll('.ig-pick button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: b.dataset.k, i: 0, lang: S.lang, old: ios && safariVer > 0 && safariVer < 26, chrome: android && !samsung }; render(); }));
+        box.querySelector('.ig-lback').addEventListener('click', () => { Sound.tap(); S = { k: 'lang', i: 0, lang: S.lang }; render(); });
         box.querySelector('.ig-later').addEventListener('click', () => { Sound.tap(); close(); });
       } else if (S.k === 'done') {
-        box.innerHTML = `<button class="ig-x" type="button" aria-label="닫기 Close">×</button>${DONE[0]}<p class="ig-say">${DONE[1]}</p><p class="ig-en">${DONE[2]}</p><button class="cta ig-ok" type="button">알겠어요 <small>OK</small></button>`;
+        const D = DONE();
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button>${D[0]}<p class="ig-say">${D[1]}</p><button class="cta ig-ok" type="button">${t.ok}</button>`;
         box.querySelector('.ig-ok').addEventListener('click', () => { Sound.tap(); close(); });
       } else {
-        const L = path(), last = S.i >= L.length, st = last ? DONE : L[S.i], n = L.length + 1;
+        const L = path(), last = S.i >= L.length, st = last ? DONE() : L[S.i], n = L.length + 1;
         const quick = S.k === 'android' && deferred && S.i === 0;      // 설치 창을 바로 띄울 수 있으면 단추 하나
-        box.innerHTML = `<button class="ig-x" type="button" aria-label="닫기 Close">×</button>
-          <div class="ig-top"><button class="ig-back" type="button" aria-label="이전 Back">‹</button><span class="ig-dots">${Array.from({ length: n }, (_, k) => `<i class="${k === S.i ? 'on' : k < S.i ? 'done' : ''}"></i>`).join('')}</span><b class="ig-num">${S.i + 1} / ${n}</b></div>
-          ${quick ? `<div class="ig-quick"><p class="ig-say">아래 <b class="k">초록 단추</b>를 누르고,<br>뜨는 창에서 <b class="k">설치</b>를 누르세요</p><button class="cta ig-now" type="button">지금 설치하기 <small>Install now</small></button><p class="ig-or">안 되면 <button type="button" class="ig-manual">그림으로 따라 하기</button></p></div>`
-            : `${st[0]}<p class="ig-say">${st[1]}</p><p class="ig-en">${st[2]}</p>`}
-          ${!quick ? `<div class="ig-nav">${last ? '<button class="cta ig-ok" type="button">알겠어요 <small>OK</small></button>' : '<button class="cta ig-next" type="button">다음 <small>Next</small> ›</button>'}</div>` : ''}
-          ${!last && !quick ? `<p class="ig-alt">${S.k === 'iphone' ? `<button type="button" class="ig-sw">${S.old ? '화면 아래에 ··· 가 있어요' : '화면 아래에 ··· 가 없어요'}</button>` : `<button type="button" class="ig-sw">${S.chrome ? '삼성 인터넷이에요' : '크롬(Chrome)이에요'}</button>`}</p>` : ''}
-          ${S.k === 'android' && !S.chrome && !last && !quick ? '<p class="ig-note">‘쉬운 사용 모드’에서는 안 될 수 있어요.</p>' : ''}`;
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button>
+          <div class="ig-top"><button class="ig-back" type="button" aria-label="${t.back}">‹</button><span class="ig-dots">${Array.from({ length: n }, (_, k) => `<i class="${k === S.i ? 'on' : k < S.i ? 'done' : ''}"></i>`).join('')}</span><b class="ig-num">${S.i + 1} / ${n}</b></div>
+          ${quick ? `<div class="ig-quick"><p class="ig-say">${t.quick}</p><button class="cta ig-now" type="button">${t.now}</button><p class="ig-or">${t.or} <button type="button" class="ig-manual">${t.manual}</button></p></div>`
+            : `${st[0]}<p class="ig-say">${st[1]}</p>`}
+          ${!quick ? `<div class="ig-nav">${last ? `<button class="cta ig-ok" type="button">${t.ok}</button>` : `<button class="cta ig-next" type="button">${t.next}</button>`}</div>` : ''}
+          ${!last && !quick ? `<p class="ig-alt"><button type="button" class="ig-sw">${S.k === 'iphone' ? t.swI(S.old) : t.swA(S.chrome)}</button></p>` : ''}
+          ${S.k === 'android' && !S.chrome && !last && !quick ? `<p class="ig-note">${t.easy}</p>` : ''}`;
         const q = (s) => box.querySelector(s);
-        q('.ig-back').addEventListener('click', () => { Sound.tap(); if (S.i > 0) S.i--; else S = { k: 'pick', i: 0 }; render(); });
+        q('.ig-back').addEventListener('click', () => { Sound.tap(); if (S.i > 0) S.i--; else S = { k: 'pick', i: 0, lang: S.lang }; render(); });
         if (q('.ig-next')) q('.ig-next').addEventListener('click', () => { Sound.tap(); S.i++; render(); });
         if (q('.ig-ok')) q('.ig-ok').addEventListener('click', () => { Sound.tap(); close(); });
         if (q('.ig-sw')) q('.ig-sw').addEventListener('click', () => { Sound.tap(); if (S.k === 'iphone') S.old = !S.old; else S.chrome = !S.chrome; S.i = 0; render(); });
-        if (q('.ig-now')) q('.ig-now').addEventListener('click', async () => { Sound.tap(); const d = deferred; if (!d) { render(); return; } try { d.prompt(); const r = await d.userChoice; deferred = null; if (r && r.outcome === 'accepted') { S = { k: 'done', i: 0 }; } } catch (e) { deferred = null; } render(); });
+        if (q('.ig-now')) q('.ig-now').addEventListener('click', async () => { Sound.tap(); const d = deferred; if (!d) { render(); return; } try { d.prompt(); const r = await d.userChoice; deferred = null; if (r && r.outcome === 'accepted') { S = { k: 'done', i: 0, lang: S.lang }; } } catch (e) { deferred = null; } render(); });
         if (q('.ig-manual')) q('.ig-manual').addEventListener('click', () => { Sound.tap(); deferred = null; render(); });
       }
       const x = box.querySelector('.ig-x'); if (x) x.addEventListener('click', () => { Sound.tap(); close(); });
@@ -14245,8 +14278,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     }
     function open() {
       if (el) return;
-      S = { k: 'pick', i: 0 };
-      el = h('div', 'ig', '<div class="ig-card" role="dialog" aria-modal="true" aria-label="휴대폰에 설치하기 Install LingoPet" lang="ko"></div>');
+      S = { k: 'lang', i: 0, lang: lastLang() };      // 226단계: 맨 처음은 English / 한국어 고르기
+      el = h('div', 'ig', '<div class="ig-card" role="dialog" aria-modal="true" aria-label="Install LingoPet" lang="en"></div>');
       document.body.appendChild(el); render();
       requestAnimationFrame(() => el && el.classList.add('on'));
     }
@@ -15517,7 +15550,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.18.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.18.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
