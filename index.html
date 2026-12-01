@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.19.0', pend = false, busy = false;
+  var APPV = '12.20.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3931,6 +3931,71 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 /* 226단계: XP 게이지 가운데 선 없앰 */
 .pr-xp.v .xt u{display:none}
 .qs-it[data-c="zhb"] .qs-cat{background:#F27BA8}
+/* ═════ 226단계: 명예의 전당 ═════ */
+.rk-paw{display:inline-block;flex:none;width:var(--s,40px);height:var(--s,40px);background:url(rank/paws.webp) no-repeat;background-size:500% 400%;background-position:calc(var(--c) * 25%) calc(var(--r) * 33.3333%)}
+.rk-paw.xs{--s:16px;vertical-align:-3px;margin-right:3px}.rk-paw.sm{--s:32px}
+.rk-myrank[hidden]{display:none}.rk-paw.md{--s:46px}.rk-paw.big{--s:68px}
+/* 방: XP 게이지 아래 발자국 단추 */
+.pr-rank{position:absolute;left:6px;top:296px;z-index:3;width:42px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 5px;border:0;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-rank .rk-paw{--s:32px}.pr-rank b{font:900 10px/1 var(--font-ui);color:#5B4A1A;letter-spacing:.2px}
+.pr-rank:active{transform:scale(.94)}
+/* 화면 */
+.rk{display:grid;gap:14px;padding:2px 0 28px}
+.rk-me{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px;border-radius:24px;background:linear-gradient(135deg,#FFF6DD,#FFFDF6 60%,#EFFAF5);box-shadow:0 1px 0 #EFE3C2,0 8px 20px -14px rgba(80,60,20,.5)}
+.rk-mepaw{display:grid;place-items:center;width:76px;height:76px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2px #F2E6C4}
+.rk-meinfo{min-width:0;display:flex;flex-direction:column;gap:4px}
+.rk-tier{font:900 19px/1.15 var(--font-ui);color:#2A2E33}
+.rk-xp{font:800 15px/1 var(--font-ui);color:#B07D00}
+.rk-bar{display:block;height:9px;border-radius:5px;background:#EFE7D2;overflow:hidden}.rk-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#FFC94D,#FF9F2E)}
+.rk-next{display:flex;align-items:center;font:800 11.5px/1 var(--font-ui);color:#8A8170}
+.rk-myrank{display:flex;align-items:baseline;justify-content:center;min-width:56px;height:56px;padding:0 8px;border-radius:18px;background:#2FC09A;color:#fff;box-shadow:0 4px 0 #1E9C7B}
+.rk-myrank span{font:900 14px/56px var(--font-ui);opacity:.85;margin-right:1px}.rk-myrank b{font:900 26px/56px var(--font-ui)}
+.rk-join{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border:2px solid #DDE3E1;border-bottom-width:4px;border-radius:16px;background:#fff;font:800 16px/1 var(--font-ui);color:#2E3641;cursor:pointer}
+.rk-hall{padding:12px 10px 10px;border-radius:24px;background:linear-gradient(180deg,#FFF3CF,#FFFBEF 120px);box-shadow:0 1px 0 #F0E1B5}
+.rk-hhead{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px}
+.rk-hhead svg{width:26px;height:26px}.rk-hhead b{font:900 18px/1 var(--font-ui);color:#7A5A12;letter-spacing:.3px}
+.rk-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rk-row{display:grid;grid-template-columns:44px 32px minmax(0,1fr) 48px 40px;align-items:center;gap:7px;padding:8px 8px 8px 6px;border-radius:18px;background:#fff;border:2px solid transparent;box-shadow:0 1px 0 #EFE7D3,0 4px 12px -9px rgba(60,40,10,.4)}
+.rk-row.t1{background:linear-gradient(90deg,#FFF1B8,#FFFDF3);border-color:#F2C94C}
+.rk-row.t2{background:linear-gradient(90deg,#EEF2F6,#FFFFFF);border-color:#C6CFD9}
+.rk-row.t3{background:linear-gradient(90deg,#FBE3CE,#FFFDF9);border-color:#E2AA7B}
+.rk-row.me{border-color:#2FC09A;box-shadow:0 0 0 2px rgba(47,192,154,.25),0 4px 12px -9px rgba(60,40,10,.4)}
+.rk-no{display:grid;place-items:center;height:44px}.rk-no b{font:900 18px/1 var(--font-ui);color:#8A96A3}
+.rk-medal{width:44px;height:44px;filter:drop-shadow(0 2px 2px rgba(80,50,0,.25))}
+.rk-who{min-width:0;display:flex;flex-direction:column;gap:3px}
+.rk-who b{font:900 15.5px/1.15 var(--font-ui);color:#22302B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-who small{font:800 11.5px/1.25 var(--font-ui);color:#7A8781}.rk-who small i{font-style:normal;white-space:nowrap}
+.rk-row.me .rk-who b{color:#1E9C7B}
+.rk-pet{display:flex;align-items:flex-end;justify-content:center;height:46px}
+.rk-pet svg,.rk-fig{height:46px;width:auto;max-width:52px}
+.rk-visit{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:14px;background:#2FC09A;color:#fff;box-shadow:0 3px 0 #1E9C7B;cursor:pointer}
+.rk-visit svg{width:21px;height:21px}.rk-visit:active{transform:translateY(2px);box-shadow:0 1px 0 #1E9C7B}
+.rk-wait,.rk-err,.rk-empty{display:grid;place-items:center;min-height:120px;font-size:40px}
+.rk-retry{width:56px;height:56px;border:0;border-radius:50%;background:#fff;font:900 26px/1 var(--font-ui);color:#4A5753;box-shadow:0 3px 10px -4px rgba(0,0,0,.3)}
+.rk-gap{text-align:center;color:#B9B2A0;font:900 18px/1 var(--font-ui);letter-spacing:4px}
+/* 등급 오름 */
+.rk-up{position:fixed;left:50%;top:30%;z-index:9800;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 28px 16px;border-radius:26px;background:#fff;box-shadow:0 20px 44px -14px rgba(60,40,10,.5);animation:rk-pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.rk-up .rk-paw{--s:86px}.rk-up b{font:900 26px/1 var(--font-ui);color:#B07D00}.rk-up span{font:900 17px/1 var(--font-ui);color:#22302B}
+.rk-up.out{opacity:0;transition:opacity .45s}
+@keyframes rk-pop{from{transform:translate(-50%,-50%) scale(.5);opacity:0}}
+/* 방문하기 */
+.vs{display:grid;gap:14px;padding:2px 0 28px}
+.vs-card{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 1px 0 #EFE7D3,0 10px 24px -16px rgba(60,40,10,.55)}
+.vs-scene{position:relative;height:min(78vw,330px);overflow:hidden;background:#F4EBDD}
+.vs-wall,.vs-floor{position:absolute;left:0;right:0;display:block;background-repeat:no-repeat;background-size:cover;background-position:center bottom}
+.vs-wall{top:0;height:66%}.vs-floor{bottom:0;height:34%;background-position:center top}
+.vs-wall.tiled{background-size:auto 100%;background-repeat:repeat-x}.vs-floor.tiled{background-size:110px auto;background-repeat:repeat}
+.vs-pet{position:absolute;left:50%;bottom:9%;height:62%;transform:translateX(-50%);display:flex;align-items:flex-end;cursor:pointer;filter:drop-shadow(0 6px 6px rgba(60,40,20,.25))}
+.vs-pet svg{height:100%;width:auto}
+.vs-pet.bop{animation:vsBop .4s}
+@keyframes vsBop{40%{transform:translateX(-50%) translateY(-7%) scale(1.04)}}
+.vs-name{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.92);font:900 14px/1.2 var(--font-ui);color:#22302B;box-shadow:0 2px 6px -2px rgba(0,0,0,.25)}
+.vs-info{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.vs-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.vs-who b{font:900 18px/1.15 var(--font-ui);color:#22302B}.vs-who small{font:800 12.5px/1.2 var(--font-ui);color:#7A8781}
+.vs-grad{display:flex;align-items:center;gap:2px;padding:6px 10px;border-radius:99px;background:#EEF3FF;font:900 15px/1 var(--font-ui);color:#2C4FA8}
+.vs-album{display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid #EADBC2;border-bottom-width:5px;border-radius:20px;background:#FFFDF8;cursor:pointer;color:#22302B}
+.vs-album svg{width:42px;height:42px}.vs-album b{flex:1;text-align:left;font:900 18px/1 var(--font-ui)}.vs-album span{font:900 15px/1 var(--font-ui);color:#7A5A12}
+.vs-album:active{transform:translateY(2px);border-bottom-width:3px}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -5970,9 +6035,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* 그림 한 장 (입양 화면 등): dogSVG(품종, 'happy') → happy 칸.
      SVG 틀(viewBox = 어느 표정이든 다 들어가는 범위) 안에 작은 시트를 두고, 안쪽 svg가 한 칸(512×512)만 잘라 보여 줌 */
   function figCell(id, e) { const [c, r] = PET_MANIFEST.layout[e], t = exprFit(id, e); return { x: t.x, y: t.y, w: +(512 * t.s).toFixed(2), vb: `${c * 512} ${r * 512} 512 512` }; }
-  function dogSVG(id0, cls = '', style = '') {
+  function dogSVG(id0, cls = '', style = '', adult = false) {      // 226단계: adult = 남의 펫(명예의 전당)처럼 늘 청년 그림
     const id = petId(id0), e = exprOf(cls), fr = frameOf(id, false), k = figCell(id, e);
-    if (typeof Baby !== 'undefined' && Baby.is(id)) return Baby.svg(id, e, cls, style);      // 197단계: 지금 아기인 펫
+    if (!adult && typeof Baby !== 'undefined' && Baby.is(id)) return Baby.svg(id, e, cls, style);      // 197단계: 지금 아기인 펫
     return `<svg class="dog pet-fig ${cls}" data-breed="${id}" data-expr="${e}" viewBox="${fr.join(' ')}" preserveAspectRatio="xMidYMax meet"${style ? ` style="${style}"` : ''} aria-hidden="true"><svg class="pet-cell" x="${k.x}" y="${k.y}" width="${k.w}" height="${k.w}" viewBox="${k.vb}"><image href="data:image/webp;base64,${PET_SMALL[id]}" width="1536" height="1024"/></svg></svg>`;
   }
   function figExpr(svg, id, e) { if (svg.dataset.baby) { Baby.svgExpr(svg, e); return; } const k = figCell(id, e), c = svg.querySelector('.pet-cell'); if (!c) return; c.setAttribute('x', k.x); c.setAttribute('y', k.y); c.setAttribute('width', k.w); c.setAttribute('height', k.w); c.setAttribute('viewBox', k.vb); svg.dataset.expr = e; }
@@ -6499,6 +6564,13 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const v = T.xp.v;
       return { v, max: GC.xpMax, adultAt: GC.adultAt, stage: v >= GC.adultAt ? 'adult' : 'baby', next: T.xp.nx || 0, seg: T.xp.seg, src: T.xp.src };
     }
+    /* 226단계: 전체 누적 XP (명예의 전당) = 예전 펫들(졸업·떠난 펫) + 지금 펫. 펫 id마다 한 번만 셈 */
+    function xpTotal(S, now, pauses) {
+      const ids = Object.assign({}, S.xpBank || {});
+      ((S.grad && Array.isArray(S.grad.list)) ? S.grad.list : []).forEach((g) => { if (g && g.pid && ids[g.pid] == null) ids[g.pid] = GC.xpMax; });
+      const D = S.dog; if (D && D.id) { const x = xpView(S, now, pauses); ids[D.id] = x ? x.v : (D.xp && D.xp.v) || 0; }
+      return Object.values(ids).reduce((a, b) => a + (+b || 0), 0);
+    }
     /* ── 171단계: 졸업(서울 유학) ── */
     function gradOf(S) {
       if (!S.grad || typeof S.grad !== 'object') S.grad = { v: 1, list: [], tix: {}, cur: null };
@@ -6612,6 +6684,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         return { ok: true, gauge: g, price: P };
       },
       adopt(S, breed, name, now) {
+        if (S.dog && S.dog.id) { if (!S.xpBank) S.xpBank = {}; if (S.xpBank[S.dog.id] == null) S.xpBank[S.dog.id] = (S.dog.xp && S.dog.xp.v) || 0; }      // 226단계: 예전 펫의 XP는 누적 XP로 남김
         S.dog = { id: 'p' + now.toString(36), breed, name, born: now, at: now, status: 'home', endAt: 0,
           food: C.startGauge, water: C.startGauge, petClean: C.startGauge, roomClean: C.startGauge, cv: 2, aff: C.startGauge, last: { food: 0, water: 0, clean: 0 },
           affLog: [], roomLog: [], dust: [], dustSeq: 0, graceUntil: 0, quest: 0, xp: { v: 0, seg: now, nx: now + DAY, at: now, src: 'born' }, start: S.clock && Number.isFinite(S.clock.start) ? S.clock.start : C.activeStart };
@@ -6879,7 +6952,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         push(S.careLog, { t: now, a: D.name + ' came home' }, 120);
         return { ok: true, n: C.findPet.goal, back: true };
       },
-      xpSync, xpView, xpAdd, gradOf,
+      xpSync, xpView, xpAdd, xpTotal, gradOf,
       /* 171단계: 항공권 결제 = 한 거래 — 최신 상태로 다시 정산 → 살아 있음·140 XP·잔액 확인 → −200 · 이 개체의 항공권 · 출발 · 졸업 기록(좌석)을 함께.
          이미 산 개체(같은 petId)는 다시 차감하지 않고 그 기록을 돌려줌 (연타·두 탭·재실행) */
       graduate(S, now, pauses, color) {
@@ -8332,6 +8405,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       walkDone(walkId, petId, leashId) { const r = PetCore.walkDone(S, walkId, petId, leashId, now(), pauses()); if (r.ok) commit('care', 'walk'); return r; },
       /* 171단계: 생존 XP · 졸업 */
       xp() { return S.dog ? PetCore.xpView(S, now(), pauses()) : null; },
+      xpTotal() { try { return PetCore.xpTotal(S, now(), pauses()); } catch (e) { return 0; } },      // 226단계: 명예의 전당 누적 XP
       xpSync() { if (!ready || !S.dog) return null; const r = PetCore.xpSync(S, now(), pauses()); if (r && r.changed) commit('xp', r); return r; },
       grad() { return S.grad || { v: 1, list: [], tix: {}, cur: null }; },
       adultTold(on) { if (S.dog && S.dog.xp && on && !S.dog.xp.told) { S.dog.xp.told = 1; commit('xp'); } return !!(S.dog && S.dog.xp && S.dog.xp.told); },
@@ -8968,7 +9042,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       dust();
       if (E.pop && !E.pop.hidden) popPaint();
       setSpd(); paint(); setExpr();
-      Grad.paint(E); DailyQuest.paintBtn(E.room); Album.paintBtn(E.room); stackSide();
+      Grad.paint(E); DailyQuest.paintBtn(E.room); Album.paintBtn(E.room); if (typeof Rank !== 'undefined') Rank.paintBtn(E.room); stackSide();
       if (E.tg) { const on = !busy && !mode && !!Pet.visitOpen(); if (E.tg.hidden === on) E.tg.hidden = !on; }      // 214단계      // 171단계: XP 바 · 학사모/한국 버튼 · 벽 사진 · 207·208단계: 퀘스트·앨범 단추
     }
     /* 벽지·바닥: 가구·펫과 따로 있는 배경 층 (바꿔도 가구 배치·펫 상태는 그대로) */
@@ -10496,7 +10570,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             <div class="pr-vac" hidden>${actPic(actId(PID), 1, 2, true)}</div>
             <div class="rm-card" hidden></div>
           </div>
-          <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 'button')}${g('aff', UIC('aff'), 'Affection')}</div>${Grad.xpHTML()}
+          <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 'button')}${g('aff', UIC('aff'), 'Affection')}</div>${Grad.xpHTML()}${typeof Rank !== 'undefined' ? Rank.btnHTML() : ''}
             <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${StudyCTA.html('in-room')}${WalkCTA.html()}${DailyQuest.btnHTML()}${Album.btnHTML()}<button class="study-cta move-cta in-room" type="button" aria-label="Move furniture" aria-pressed="false" hidden><span class="sc-ic">${MOVE_IC}</span><span class="sc-tx" aria-hidden="true"><b>Move</b></span></button>${Grad.btnHTML()}
             <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav></div>
           <div class="pr-pop" role="dialog" aria-label="Cleanliness" hidden></div>
@@ -10558,7 +10632,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         { const qb = sec.querySelector('.quest-cta'), ab = sec.querySelector('.album-cta');      // 207·208단계: 오늘의 퀘스트 · 포토카드 앨범
           if (qb) qb.addEventListener('click', () => { Sound.tap(); DailyQuest.open(); });
           if (ab) ab.addEventListener('click', () => { Sound.tap(); Shell.go(Album.Screen); });
-          DailyQuest.paintBtn(sec); Album.paintBtn(sec); }
+          const rb = sec.querySelector('.pr-rank'); if (rb) rb.addEventListener('click', () => { Sound.tap(); Shell.go(Rank.Board); });      // 226단계: 명예의 전당
+          DailyQuest.paintBtn(sec); Album.paintBtn(sec); if (typeof Rank !== 'undefined') Rank.paintBtn(sec); }
         E.moveB = sec.querySelector('.move-cta'); E.moveB.addEventListener('click', () => { Sound.tap(); arrange(!E.arr); });      // 164단계: 가구 옮기기 버튼      // 80단계: 산책      // 26단계: 언제든 공부하러
         L.on(document, 'pointerdown', (e) => { if (!E.ckp.hidden && !e.target.closest('.pr-ckp') && !e.target.closest('.pr-clock')) E.ckp.hidden = true; });
         sec.querySelectorAll('.pr-nav button').forEach((nb) => nb.addEventListener('click', () => { if (busy || mode || nb.dataset.k === 'room') return; Sound.tap(); Shell.go(Shop, {}); }));     // 방의 옆 버튼은 방·상점만 (7-Day Streak는 홈 화면에)
@@ -11566,17 +11641,18 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     let alOff = null;
     const Screen = {
       id: 'album',
-      mount(v) {
-        Shell.title('Photocard Album'); Shell.back(() => Shell.go(Room, {})); Sound.song('calm');
+      mount(v, o) {      // 226단계: o = { S: 남의 기록(앨범·펫), back } — 명예의 전당 방문하기
+        const SS = (o && o.S) || Pet.S;
+        Shell.title('Photocard Album'); Shell.back(() => (o && o.back ? o.back() : Shell.go(Room, {}))); Sound.song('calm');
         v.classList.remove('scroll'); v.classList.add('al-view');
-        const A = data(), cards = A.cards, have = Math.min(SET, cards.length), shinyN = Math.max(0, cards.length - SET);
+        const A = data(SS), cards = A.cards, have = Math.min(SET, cards.length), shinyN = Math.max(0, cards.length - SET);
         const slots = []; for (let i = 0; i < SET; i++) slots.push(cards[i] || null);
         const shinies = cards.slice(SET);
         const pages = [slots.slice(0, 9), slots.slice(9, 12)]; if (shinies.length) for (let i = 0; i < shinies.length; i += 9) pages.push(shinies.slice(i, i + 9));
         const BLANK = {}; pages.forEach((pg) => { while (pg.length < 9) pg.push(BLANK); });      // 쪽마다 9칸 (빈 비닐 칸까지 진짜 바인더처럼)
-        const ghost = (i) => { const D = Pet.S.dog, c = { n: i + 1, m: PC_MOMENTS[i].id, breed: D ? D.breed : 'maltese', k: D && typeof Baby !== 'undefined' ? Baby.key(D.breed) : '', st: 'baby', name: '' }; return art(c); };
+        const ghost = (i) => { const D = SS.dog, c = { n: i + 1, m: PC_MOMENTS[i].id, breed: D ? D.breed : 'maltese', k: D && typeof Baby !== 'undefined' ? Baby.key(D.breed) : '', st: 'baby', name: '' }; return art(c); };
         v.innerHTML = `<section class="al">
-          <header class="al-head"><div class="al-cov">${ALBUM_IC}</div><div><h2>${esc((Pet.S.dog && Pet.S.dog.name) || 'My')}'s Photocards</h2><p><b>${have}</b> / ${SET} collected${shinyN ? ` · <b>${shinyN}</b> shiny` : ''}</p></div></header>
+          <header class="al-head"><div class="al-cov">${ALBUM_IC}</div><div><h2>${esc((SS.dog && SS.dog.name) || 'My')}'s Photocards</h2><p><b>${have}</b> / ${SET} collected${shinyN ? ` · <b>${shinyN}</b> shiny` : ''}</p></div></header>
           <div class="al-book"><div class="al-binder"><div class="al-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="al-stack">${pages.map((pg, pi) => `<div class="al-page${pi ? '' : ' cur'}" aria-label="Page ${pi + 1} of ${pages.length}"${pi ? ' aria-hidden="true"' : ''}>${pg.map((c, k) => {
             const idx = pi < 2 ? pi * 9 + k : SET + (pi - 2) * 9 + k;
             if (c === BLANK) return '<div class="al-slot blank" aria-hidden="true"></div>';
@@ -11618,7 +11694,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         binder.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; swiped = false; down = true; });
         v.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') turn(1); else if (e.key === 'ArrowLeft') turn(-1); });
         /* 카드 누르기: 내 펫 목소리 (+ 모은 카드는 크게 보기) */
-        const myBreed = () => (Pet.S && Pet.S.dog && Pet.S.dog.breed) || '';
+        const myBreed = () => (SS && SS.dog && SS.dog.breed) || '';
         v.querySelectorAll('.al-slot').forEach((b) => b.addEventListener('click', () => {
           if (swiped) return;
           try { if (typeof Voice !== 'undefined' && myBreed()) { Sound.unlock && Sound.unlock(); Voice.bark(myBreed()); } else Sound.tap(); } catch (e) { /* 무시 */ }
@@ -14439,6 +14515,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           const d = Pet.snapshot(); if (!hasPet(d.S)) return false;
           const { error } = await sb.from('saves').upsert({ user_id: user.id, data: d, rev: d.S.rev || 0, updated_at: new Date().toISOString() });
           if (error) throw error;
+          if (typeof Rank !== 'undefined') { const b = await sb.from('board').upsert(Object.assign({ user_id: user.id, updated_at: new Date().toISOString() }, Rank.mine())); if (b.error) console.warn('board', b.error); }      // 226단계: 명예의 전당
           LS.set('lp-cloud-at', String(Date.now())); status = 'in'; tell(); return true;
         } catch (e) { console.warn('cloud push', e); status = 'err'; tell(); return false; }
         finally { pushing = null; if (again) { again = false; schedule(2000); } }
@@ -14529,9 +14606,179 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         <button class="pm-sec cl-out" type="button">Sign out</button>`);
       q('.cl-out').addEventListener('click', async () => { Sound.tap(); q('.cl-out').disabled = true; await signOut(); close(); note('Signed out. Your pet stays on this phone.'); });
     }
+    async function top(n) {      // 명예의 전당: 누적 XP 순 (로그인 안 해도 볼 수 있음)
+      const c = await client();
+      const { data, error } = await c.from('board').select('user_id,nick,xp,pet,room,album,grads').order('xp', { ascending: false }).order('updated_at', { ascending: true }).limit(n || 50);
+      if (error) throw error; return data || [];
+    }
+    async function rankOf(xp) {
+      const c = await client();
+      const { count, error } = await c.from('board').select('user_id', { count: 'exact', head: true }).gt('xp', xp);
+      if (error) throw error; return (count || 0) + 1;
+    }
     const label = () => (user ? (user.email || 'Google account') : 'Sign in with Google');
     window.__cloud = { get user() { return user; }, get status() { return status; }, push, pull: () => (user ? pull() : null) };      // 확인용
-    return { on, start, signIn, signOut, tap, label, G, get user() { return user; }, onChange(f) { subs.add(f); return () => subs.delete(f); } };
+    return { on, start, signIn, signOut, tap, label, G, push, top, rankOf, get user() { return user; }, onChange(f) { subs.add(f); return () => subs.delete(f); } };
+  })();
+  /* ═════════ 226단계: 명예의 전당 (Hall of Fame) — 링고펫 사용자 전체의 누적 XP 순위 ═════════
+     · 등급: 누적 XP 280마다 한 단계 (Lv.1 Pebble … Lv.20 Diamond) — 발자국 그림 20장 (rank/paws.webp 한 장에 5×4)
+     · 누적 XP = 예전 펫들(졸업·떠난 펫) + 지금 펫 (PetCore.xpTotal)
+     · 순위표: 구글로 로그인한 사람만 서버(board 표)에 올라감. 1·2·3등은 금·은·동 월계수
+     · 방문하기: 그 사람의 벽지·바닥 위에 지금 펫 + 포토카드 앨범 */
+  const RANK_TIERS = ['Pebble', 'Stone', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Crystal', 'Amber', 'Jade', 'Pearl', 'Garnet', 'Amethyst', 'Topaz', 'Opal', 'Aquamarine', 'Sapphire', 'Emerald', 'Ruby', 'Onyx', 'Diamond'];
+  const Rank = (() => {
+    const STEP = 280, MAX = RANK_TIERS.length;
+    const lvOf = (xp) => Math.min(MAX, Math.floor(Math.max(0, xp || 0) / STEP) + 1);
+    const nameOf = (lv) => RANK_TIERS[Math.max(1, Math.min(MAX, lv)) - 1];
+    const fmt = (n) => Math.round(n || 0).toLocaleString('en-US');
+    const rEsc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const paw = (lv, cls = '') => `<i class="rk-paw ${cls}" style="--c:${(lv - 1) % 5};--r:${Math.floor((lv - 1) / 5)}" aria-hidden="true"></i>`;
+    const HOUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg>';
+    const TROPHY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4.5a5 5 0 0 1-10 0z" fill="#FFC93A" stroke="#C98A00" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 6H4.5a2.5 2.5 0 0 0 3 3.6M17 6h2.5a2.5 2.5 0 0 1-3 3.6" fill="none" stroke="#C98A00" stroke-width="1.4"/><path d="M10.5 13.2h3l.5 3.3h-4z" fill="#E8A900"/><rect x="7.5" y="16.5" width="9" height="3.5" rx="1.2" fill="#8D5A2B"/></svg>';
+    /* 월계수 메달 (1·2·3등) */
+    const MEDAL = { 1: ['#FFE27A', '#F2B705', '#B07D00', '#7FB24A'], 2: ['#F1F4F8', '#B9C3CF', '#6F7C8B', '#8FA3B5'], 3: ['#FFD2A8', '#D98A4B', '#8E4E1E', '#B98457'] };
+    function laurel(n) {
+      const [hi, mid, dk, leaf] = MEDAL[n]; let lv = '';
+      for (let i = 0; i < 6; i++) {
+        const a = 104 + i * 23, r = a * Math.PI / 180, x = 24 + 19 * Math.cos(r), y = 25 + 19 * Math.sin(r);
+        lv += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.7" ry="5.4" transform="rotate(${(a + 18).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+        lv += `<ellipse cx="${(48 - x).toFixed(1)}" cy="${y.toFixed(1)}" rx="2.7" ry="5.4" transform="rotate(${(-a - 18).toFixed(0)} ${(48 - x).toFixed(1)} ${y.toFixed(1)})"/>`;
+      }
+      return `<svg class="rk-medal" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="rkm${n}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${hi}"/><stop offset=".6" stop-color="${mid}"/><stop offset="1" stop-color="${dk}"/></radialGradient></defs>
+        <g fill="${n === 1 ? mid : leaf}" stroke="${dk}" stroke-width=".7">${lv}</g>
+        <circle cx="24" cy="24" r="12.5" fill="url(#rkm${n})" stroke="${dk}" stroke-width="1.2"/><circle cx="24" cy="24" r="9.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1"/>
+        <text x="24" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="${dk}" stroke-width=".6" paint-order="stroke" font-family="system-ui,sans-serif">${n}</text></svg>`;
+    }
+    /* 펫 그림 (남의 펫: 아기면 아기 그림, 아니면 늘 청년 그림) */
+    function petFig(p, cls) {
+      if (!p || !p.breed) return '';
+      try {
+        if (p.k && typeof Baby !== 'undefined' && Baby.has(breedOf(p.breed))) return Baby.svg(p.breed, 'happy', cls, '', p.k);
+        return dogSVG(p.breed, 'happy ' + cls, '', true);
+      } catch (e) { return ''; }
+    }
+    /* 내 기록 (서버 board 표에 올라가는 한 줄) */
+    function mine() {
+      const S = Pet.S || {}, D = S.dog, xp = Pet.xpTotal ? Pet.xpTotal() : 0;
+      let k = ''; try { k = D && typeof Baby !== 'undefined' ? Baby.key(D.breed) : ''; } catch (e) { k = ''; }
+      const G = S.grad && Array.isArray(S.grad.list) ? S.grad.list.filter((g) => g && g.done).length : 0;
+      const cards = (S.album && Array.isArray(S.album.cards) ? S.album.cards : []).slice(0, 72).map((c) => ({ n: c.n, m: c.m, breed: c.breed, k: c.k, st: c.st, name: c.name }));
+      return { nick: String((S.profile && S.profile.nick) || 'Player').slice(0, 20), xp: Math.max(0, Math.round(xp)), grads: G,
+        pet: D ? { breed: D.breed, name: D.name, k: k || '', st: D.status || 'home' } : null,
+        room: S.deco ? { wall: S.deco.wall, floor: S.deco.floor } : null, album: { cards } };
+    }
+    /* ── 방의 단추 (XP 게이지 바로 아래): 내 발자국 + Lv ── */
+    const btnHTML = () => `<button class="pr-rank" type="button" aria-label="Hall of Fame">${paw(1)}<b>Lv.1</b></button>`;
+    function paintBtn(root) {
+      const b = root && root.querySelector('.pr-rank'); if (!b || !Pet.ready || !Pet.S || !Pet.S.dog) { if (b) b.hidden = true; return; }
+      const lv = lvOf(Pet.xpTotal()); b.hidden = false;
+      b.querySelector('.rk-paw').setAttribute('style', `--c:${(lv - 1) % 5};--r:${Math.floor((lv - 1) / 5)}`);
+      b.querySelector('b').textContent = 'Lv.' + lv; b.setAttribute('aria-label', `Hall of Fame · Lv.${lv} ${nameOf(lv)}`);
+      const xb = root.querySelector('.pr-xp.v'); b.style.top = xb && !xb.hidden && xb.offsetHeight ? (xb.offsetTop + xb.offsetHeight + 10) + 'px' : '';
+    }
+    /* ── 등급이 오르면 축하 ── */
+    let seenLv = 0;
+    function checkUp() {
+      if (!Pet.ready || !Pet.S || !Pet.S.dog) return;
+      const lv = lvOf(Pet.xpTotal()); let had = 0; try { had = +localStorage.getItem('rk:lv') || 0; } catch (e) { had = 0; }
+      if (!had) { try { localStorage.setItem('rk:lv', String(lv)); } catch (e) { /* 무시 */ } seenLv = lv; return; }
+      if (lv > had && lv > seenLv) {
+        seenLv = lv; try { localStorage.setItem('rk:lv', String(lv)); } catch (e) { /* 무시 */ }
+        const t = h('div', 'rk-up', `${paw(lv, 'big')}<b>Lv.${lv}</b><span>${nameOf(lv)}</span>`); t.setAttribute('role', 'status'); document.body.appendChild(t);
+        try { Sound.fanfare ? Sound.fanfare() : Sound.success(); } catch (e) { /* 무시 */ }
+        t.addEventListener('click', () => t.remove()); setTimeout(() => t.classList.add('out'), 3000); setTimeout(() => t.remove(), 3500);
+      }
+    }
+    try { Pet.on((type) => { if (type === 'xp' || type === 'boot' || type === 'change') setTimeout(checkUp, 600); }); } catch (e) { /* 무시 */ }
+    /* ── 명예의 전당 ── */
+    let Lf = null;
+    const Board = {
+      id: 'rank',
+      mount(v) {
+        Lf = Life();
+        Shell.title(''); Shell.back(() => Shell.go(Room, {}));      // 제목은 화면 안 '🏆 Hall of Fame 🏆' 하나만 Sound.song('calm');
+        v.classList.add('scroll');
+        const me = mine(), lv = lvOf(me.xp), into = me.xp - (lv - 1) * STEP, maxed = lv >= MAX;
+        const online = typeof Cloud !== 'undefined' && Cloud.on(), signed = online && !!Cloud.user;
+        const wrap = h('section', 'rk', `<div class="rk-me">
+            <div class="rk-mepaw">${paw(lv, 'big')}</div>
+            <div class="rk-meinfo"><b class="rk-tier">Lv.${lv} ${nameOf(lv)}</b><span class="rk-xp">${fmt(me.xp)} XP</span>
+              <span class="rk-bar" aria-hidden="true"><i style="width:${maxed ? 100 : (into / STEP * 100).toFixed(1)}%"></i></span>
+              ${maxed ? '' : `<small class="rk-next">${paw(lv + 1, 'xs')}${fmt(STEP - into)} XP</small>`}</div>
+            <div class="rk-myrank" aria-label="My rank"${online && !signed ? ' hidden' : ''}><span>#</span><b>–</b></div>
+          </div>
+          ${online && !signed ? `<button class="rk-join" type="button">${Cloud.G}<span>Sign in to join</span></button>` : ''}
+          <div class="rk-hall"><div class="rk-hhead">${TROPHY}<b>Hall of Fame</b>${TROPHY}</div><ol class="rk-list" aria-live="polite"><li class="rk-wait"><span class="spin"></span></li></ol></div>`);
+        v.appendChild(wrap);
+        const list = wrap.querySelector('.rk-list'), myNo = wrap.querySelector('.rk-myrank b');
+        const j = wrap.querySelector('.rk-join'); if (j) j.addEventListener('click', () => { Sound.tap(); Cloud.signIn(); });
+        const row = (r, n, isMe) => {
+          const lvR = lvOf(r.xp);
+          return `<li class="rk-row${isMe ? ' me' : ''}${n <= 3 ? ' t' + n : ''}">
+            <span class="rk-no">${n <= 3 ? laurel(n) : `<b>${n}</b>`}</span>
+            ${paw(lvR, 'sm')}
+            <span class="rk-who"><b>${rEsc(r.nick || 'Player')}</b><small><i>${nameOf(lvR)}</i> · <i>${fmt(r.xp)} XP</i></small></span>
+            <span class="rk-pet">${petFig(r.pet, 'rk-fig')}</span>
+            <button class="rk-visit" type="button" data-id="${rEsc(r.user_id || '')}" aria-label="Visit ${rEsc(r.nick || 'Player')}">${HOUSE}</button></li>`;
+        };
+        const wire = (rows) => list.querySelectorAll('.rk-visit').forEach((b) => b.addEventListener('click', () => {
+          Sound.tap(); const r = rows.find((x) => (x.user_id || '') === b.dataset.id);
+          if (!r || r.me) { Shell.go(Room, {}); return; }
+          Shell.go(Visit, r);
+        }));
+        const meRow = Object.assign({ user_id: signed ? Cloud.user.id : 'me', me: true }, me);
+        if (!online) { list.innerHTML = row(meRow, 1, true); myNo.textContent = '1'; wire([meRow]); return; }      // Claude 미리보기: 나만
+        (async () => {
+          try {
+            if (signed) { try { await Promise.race([Cloud.push(), new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* 무시 */ } }
+            const rows = await Cloud.top(50); if (!Lf || !Lf.alive) return;
+            const myId = signed ? Cloud.user.id : null;
+            rows.forEach((r) => { if (r.user_id === myId) { r.me = true; Object.assign(r, me); } });
+            rows.sort((a, b) => b.xp - a.xp);
+            let html = rows.map((r, i) => row(r, i + 1, r.me)).join('');
+            let rank = rows.findIndex((r) => r.me) + 1;
+            if (signed && !rank) { rank = await Cloud.rankOf(me.xp); html += `<li class="rk-gap" aria-hidden="true">⋯</li>` + row(meRow, rank, true); rows.push(meRow); }
+            if (!rows.length) html = '<li class="rk-empty">🏆</li>';
+            list.innerHTML = html; wire(rows);
+            myNo.textContent = rank ? String(rank) : '–';
+            const mr = list.querySelector('.rk-row.me'); if (mr && rank > 6) mr.scrollIntoView({ block: 'center' });
+          } catch (e) {
+            console.warn('rank', e); if (!Lf || !Lf.alive) return;
+            list.innerHTML = '<li class="rk-err"><button type="button" class="rk-retry" aria-label="Try again">↻</button></li>';
+            list.querySelector('.rk-retry').addEventListener('click', () => { Sound.tap(); Shell.go(Board); });
+          }
+        })();
+      },
+      unmount() { if (Lf) Lf.end(); Lf = null; },
+    };
+    /* ── 방문하기: 그 사람의 벽지·바닥 + 지금 펫 + 앨범 ── */
+    const Visit = {
+      id: 'visit',
+      mount(v, r) {
+        r = r || {}; const lv = lvOf(r.xp), p = r.pet || null, room = r.room || {}, cards = (r.album && Array.isArray(r.album.cards)) ? r.album.cards : [];
+        Shell.title(''); Shell.back(() => Shell.go(Board));      // 이름은 카드에 한 번만 Sound.song('calm');
+        v.classList.add('scroll');
+        let sp = 'dog'; try { sp = p ? ((BREEDS[breedOf(p.breed)] || {}).sp || 'dog') : 'dog'; } catch (e) { sp = 'dog'; }
+        const bg = (id, kind) => { const it = typeof DECO !== 'undefined' ? (DECO[id] || DECO[kind + '-default']) : null; return it ? `url(${decoImg(it, sp)})` : 'none'; };
+        const tiled = (id) => !!(typeof DECO !== 'undefined' && DECO[id] && DECO[id].sheet);
+        const have = Math.min(Album.SET, cards.length);
+        const wrap = h('section', 'vs', `<div class="vs-card">
+            <div class="vs-scene"><i class="vs-wall${tiled(room.wall) ? ' tiled' : ''}" style="background-image:${bg(room.wall, 'wall')}"></i><i class="vs-floor${tiled(room.floor) ? ' tiled' : ''}" style="background-image:${bg(room.floor, 'floor')}"></i>
+              <div class="vs-pet">${petFig(p, 'vs-fig')}</div>${p ? `<span class="vs-name">${rEsc(p.name || '')}</span>` : ''}</div>
+            <div class="vs-info">${paw(lv, 'md')}<span class="vs-who"><b>${rEsc(r.nick || 'Player')}</b><small>Lv.${lv} ${nameOf(lv)} · ${fmt(r.xp)} XP</small></span>${r.grads ? `<span class="vs-grad" aria-label="${r.grads} graduated">🎓<b>${r.grads}</b></span>` : ''}</div>
+          </div>
+          <button class="vs-album" type="button">${ALBUM_IC}<b>Album</b><span>${have} / ${Album.SET}</span></button>`);
+        v.appendChild(wrap);
+        const fig = wrap.querySelector('.vs-pet');
+        if (fig) fig.addEventListener('click', () => { try { if (p && typeof Voice !== 'undefined') { Sound.unlock && Sound.unlock(); Voice.bark(p.breed); } } catch (e) { /* 무시 */ } fig.classList.remove('bop'); void fig.offsetWidth; fig.classList.add('bop'); });
+        wrap.querySelector('.vs-album').addEventListener('click', () => {
+          Sound.tap();
+          Shell.go(Album.Screen, { S: { album: { v: 1, cards: cards.slice() }, dog: p ? { breed: p.breed, name: p.name || r.nick } : null }, back: () => Shell.go(Visit, r) });
+        });
+      },
+    };
+    window.__rank = { lvOf, nameOf, mine, STEP };      // 확인용
+    return { lvOf, nameOf, paw, laurel, mine, btnHTML, paintBtn, Board, Visit, STEP, MAX };
   })();
   /* ═════════ 133단계: 일본어 (Japanese) — 공부를 시작할 때 Korean / Japanese 고르기
      · Japanese = Basic Expressions(한국어 11표현을 일본어로 · 같은 그림) + Japanese Letters(위: ひらがな, 아래: カタカナ)
@@ -15722,7 +15969,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.19.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.20.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
