@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.23.4', pend = false, busy = false;
+  var APPV = '12.23.5', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3171,6 +3171,19 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .toc-art .thumb:not(:first-child){display:none}
 .toc-art .thumb{aspect-ratio:2/1}
 
+/* 230단계: 레벨 휠 — 화면 가운데, 어디서든 위아래로 밀어 고르고 탭해서 들어감 */
+.lw-view{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.lw{position:absolute;inset:0;perspective:800px}
+.lw-band{position:absolute;left:28px;right:28px;top:50%;height:88px;transform:translateY(-50%);border-radius:26px;background:#F2F4F7}
+.lw-list{position:absolute;inset:0;transform-style:preserve-3d}
+.lw-it{position:absolute;left:50%;top:50%;height:76px;min-width:220px;padding:0 18px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:12px;color:#A3ADB8;cursor:pointer;backface-visibility:hidden;will-change:transform,opacity;-webkit-tap-highlight-color:transparent}
+.lw-it b{font:900 46px/1 var(--font-ui);letter-spacing:.5px}
+.lw-it.on{color:var(--ink,#1F2A30)}
+.lw-it .go{display:inline-flex;width:30px;height:30px;color:var(--brand,#2FC09A);opacity:0;transition:opacity .2s}
+.lw-it .go svg{width:100%;height:100%}
+.lw-it.on .go{opacity:1}
+.lw-it:focus-visible{outline:3px solid var(--brand,#2FC09A);outline-offset:4px;border-radius:20px}
+
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
 .fin-coins .fc-row{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:14px;background:#FFF8E1;border:2px solid #FBE3A3;font:800 15px/1.25 var(--font-ui,system-ui,sans-serif);color:var(--ink,#26303A)}
@@ -3473,11 +3486,11 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .cj-ex .cj-out,.cj-ex .cj-eq{opacity:0}
 .cj-ex .cj-pc.e{opacity:0;max-width:0;padding-left:0;padding-right:0;margin-left:0}
 .cj-ex.play .cj-pc.st{animation:cj-in .4s var(--d,0s) both}
-.cj-ex.play .cj-dr::after{animation:cj-strike .35s calc(var(--d,0s) + .55s) ease-out both}
-.cj-ex.play .cj-dr{animation:cj-drop .45s calc(var(--d,0s) + 1.15s) ease-in both}
-.cj-ex.play .cj-pc.e{animation:cj-attach .5s calc(var(--d,0s) + 1.55s) cubic-bezier(.3,1.4,.5,1) both}
-.cj-ex.play .cj-eq{animation:cj-fade .3s calc(var(--d,0s) + 2.05s) both}
-.cj-ex.play .cj-out{animation:cj-boom .5s calc(var(--d,0s) + 2.2s) cubic-bezier(.3,1.6,.5,1) both}
+.cj-ex.play .cj-dr::after{animation:cj-strike .6s calc(var(--d,0s) + .7s) ease-out both}
+.cj-ex.play .cj-dr{animation:cj-drop .9s calc(var(--d,0s) + 1.7s) ease-in both}
+.cj-ex.play .cj-pc.e{animation:cj-attach .6s calc(var(--d,0s) + 2.6s) cubic-bezier(.3,1.4,.5,1) both}
+.cj-ex.play .cj-eq{animation:cj-fade .3s calc(var(--d,0s) + 3.15s) both}
+.cj-ex.play .cj-out{animation:cj-boom .5s calc(var(--d,0s) + 3.3s) cubic-bezier(.3,1.6,.5,1) both}
 @keyframes cj-in{from{opacity:0;transform:translateY(6px)}}
 @keyframes cj-strike{to{transform:scaleX(1)}}
 @keyframes cj-drop{0%{max-width:3.2em;opacity:1;transform:none}60%{opacity:.4;transform:translateY(10px) rotate(8deg)}100%{max-width:0;opacity:0;transform:translateY(18px) rotate(12deg)}}
@@ -3519,6 +3532,21 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .cj-row b{font:900 20px var(--font-ko);color:#127A5E}.cj-row small{grid-column:1/4;font:700 12px var(--font-ui);color:var(--ink-2,#6B7873);margin-top:-4px}.cj-row .cj-spk{grid-row:1/3;grid-column:4}
 .cj-fin .btns{display:flex;gap:10px;margin-top:6px}
 @media (max-width:350px){.cj-pc{font-size:18px;padding:5px 8px}.cj-out{font-size:21px}.cj-ex.play .cj-pc.e{--pe:8px}.cj-note{font-size:19px}}
+
+/* 230단계: 아요·어요·해요 상자마다 색 (배우기 카드와 같은 색: 아요 주황 · 어요 파랑 · 해요 보라) */
+.cj-box{border:0;box-shadow:0 5px 0 var(--bs,#C9B8FF)}
+.cj-box[data-k="a"]{--bs:#FFC46B;background:#FFF0D9;color:#B35C00}
+.cj-box[data-k="eo"]{--bs:#8CCBFF;background:#E2F2FF;color:#1B67B0}
+.cj-box[data-k="hae"]{--bs:#BBA6FF;background:#F0EAFF;color:#5B3CC4}
+.cj-box.hot{border:0;filter:saturate(1.25) brightness(.97);box-shadow:0 5px 0 var(--bs),0 0 0 4px var(--bs)}
+.cj-box.ok{border:0;background:#E7F8F2;color:#127A5E;box-shadow:0 5px 0 #2FC09A}
+.cj-box.no{border:0;background:#FFF0F2;color:#D9455B;box-shadow:0 5px 0 #F08A9A}
+.cj-box:active{transform:translateY(3px);box-shadow:0 2px 0 var(--bs)}
+
+/* 230단계: '다' 빠지는 동작 1초쯤 느리게 (줄 긋기 .6s → 잠깐 멈춤 → .9s 동안 떨어짐) · 어미 조각도 상자와 같은 색 */
+.cj-pc.e.k-a{background:#FFF0D9;color:#B35C00}
+.cj-pc.e.k-eo{background:#E2F2FF;color:#1B67B0}
+.cj-pc.e.k-hae{background:#F0EAFF;color:#5B3CC4}
 /* 133단계: 일본어 */
 .ja-lang{display:flex;flex-direction:column;gap:14px;padding-top:6px}
 .ja-lc{display:flex;align-items:center;gap:16px;padding:18px 18px;min-height:96px}
@@ -3718,6 +3746,25 @@ svg.il.zv image{image-rendering:auto}
 .bump{animation:it-bump .16s ease-out}
 @keyframes it-bump{50%{transform:scale(1.14)}}
 @media (prefers-reduced-motion:reduce){.pr-gift svg,.pr-gift{animation:none!important}}
+
+/* 229단계: Learn Words = 카드 더미. 오른쪽 = 알아요(✓, 빠짐) · 왼쪽 = 다시(↺, 맨 뒤로) */
+.sw.deck .sw-track{inset:0;transform:none!important}
+.sw.deck .sw-card{top:0;background:#fff;border-radius:22px;will-change:transform}
+.sw.deck .sw-card[hidden]{display:none}
+.sw.deck .sw-card.on{z-index:3}
+.sw.deck .sw-card.next{z-index:2;transform:scale(.94) translateY(14px);opacity:.55;pointer-events:none}
+.sw-mark{position:absolute;top:18%;z-index:4;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;pointer-events:none;opacity:0}
+.sw-mark svg{width:34px;height:34px}
+.sw-mark.yes{right:7%;background:#2FC09A;opacity:clamp(0,var(--dx,0),1)}
+.sw-mark.no{left:7%;background:#F2994A;opacity:clamp(0,calc(var(--dx,0) * -1),1)}
+.sw-hint.lr-hint{left:0;right:0;bottom:12px;transform:none;flex-direction:row;justify-content:space-between;padding:0 16px}
+.lr-hint .lr{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px -8px rgba(38,48,58,.5)}
+.lr-hint .lr svg{width:22px;height:22px}
+.lr-hint .l{background:#F2994A;animation:lr-l 1.4s ease-in-out infinite}
+.lr-hint .r{background:#2FC09A;animation:lr-r 1.4s ease-in-out infinite}
+@keyframes lr-l{50%{translate:-9px 0}}
+@keyframes lr-r{50%{translate:9px 0}}
+@media (prefers-reduced-motion:reduce){.lr-hint .lr{animation:none}}
 /* 171단계: 졸업 — 생존 XP 바 · 학사모/한국 버튼 · 벽 사진 · 항공권 창 · 비행 · 강의실 (GRAD_ON일 때만 쓰임) */
 .gd-ic{display:block;width:100%;height:100%;background-repeat:no-repeat}
 .study-cta.grad-cta .sc-ic,.study-cta.korea-cta .sc-ic{padding:5px}
@@ -5360,27 +5407,45 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   })();
 
   /* ───────── 휴대폰 '뒤로' = 화면 왼쪽 위 뒤로 버튼 ─────────
-     화면을 누를 때 방문 기록 한 칸을 넣어 두고, 휴대폰 뒤로를 누르면 앱 안에서 한 단계만 돌아감.
-     홈 화면(돌아갈 곳 없음)에서 누르면 원래대로 앱에서 나감 */
+     230단계: 크롬은 '뒤로'를 누른 뒤 화면에 손대지 않고 새로 넣은 방문 기록을 통째로 건너뜀 → 뒤로를 두 번 누르면 앱이 꺼졌음.
+     그래서 화면을 누를 때 기록을 미리 여러 칸(GUARD) 채워 두고, 뒤로를 누른 뒤에는 다시 넣지 않음.
+     펫 방(뒤로 버튼 없음)에 오면 남은 칸을 지움 → 펫 방에서 누르는 뒤로만 앱을 끔 */
   const BackKey = (() => {
-    let armed = false;
+    const GUARD = 12;
+    const posOf = (st) => (st && st.kb > 0 ? st.kb | 0 : 0);
+    let pos = posOf(history.state), unwinding = false, fresh = false, safeT = 0;
+    if (pos > 0) { unwinding = true; try { history.go(-pos); } catch (e) { unwinding = false; } }      // 새로 고침 전에 넣어 둔 칸이 남아 있으면 처음 칸으로 (한 번만)
     const menuOpen = () => (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) || (typeof Settings !== 'undefined' && Settings.isOpen());
     const canBack = () => menuOpen() || !$('btnBack').hidden;
-    function arm() { if (armed || !canBack()) return; try { history.pushState({ kb: 1 }, ''); armed = true; } catch (e) { /* 기록을 못 쓰는 곳 */ } }
-    window.addEventListener('popstate', () => {
-      if (!armed) return;
-      armed = false;
-      if (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) MainMenu.close();
-      else if (typeof Settings !== 'undefined' && Settings.isOpen()) Settings.close();
-      else if (!$('btnBack').hidden) $('btnBack').click();
-      else { try { history.back(); } catch (e) { /* 무시 */ } return; }      // 돌아갈 곳이 없으면 그대로 나감
-      setTimeout(arm, 0);
+    function topUp() {
+      if (unwinding || !fresh || !canBack()) return;
+      try { while (pos < GUARD) { history.pushState({ kb: pos + 1 }, ''); pos++; } } catch (e) { /* 기록을 못 쓰는 곳 */ }
+    }
+    function unwind() {
+      if (unwinding || pos <= 0 || canBack()) return;
+      unwinding = true; clearTimeout(safeT); safeT = setTimeout(() => { unwinding = false; pos = posOf(history.state); }, 2000);
+      try { history.go(-pos); } catch (e) { unwinding = false; }
+    }
+    function step() {
+      if (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) { MainMenu.close(); return true; }
+      if (typeof Settings !== 'undefined' && Settings.isOpen()) { Settings.close(); return true; }
+      if (!$('btnBack').hidden) { $('btnBack').click(); return true; }
+      return false;
+    }
+    window.addEventListener('popstate', (e) => {
+      const was = pos; pos = posOf(e.state); fresh = false;
+      if (unwinding) { if (pos === 0) { unwinding = false; clearTimeout(safeT); } return; }
+      for (let k = was - pos; k > 0; k--) if (!step()) break;      // 뒤로 한 번 = 앱 안에서 한 단계
+      unwind();
     });
-    document.addEventListener('pointerdown', arm, true);
-    document.addEventListener('keydown', arm, true);
-    /* 151단계: 화면이 바뀌어 뒤로 버튼이 생기면 바로 준비 (예: 펫 방 → 공부 고르기에서 바로 휴대폰 뒤로 → 펫 방). 누른 직후라 기록이 건너뛰어지지 않음 */
-    try { const bb = $('btnBack'); if (bb) new MutationObserver(() => { if (!bb.hidden) arm(); }).observe(bb, { attributes: true, attributeFilter: ['hidden'] }); } catch (e) { /* 무시 */ }
-    return { arm };
+    /* 크롬이 '사용자가 눌렀다'고 보는 순간: 손가락을 뗄 때(스크롤 제외)·마우스 누를 때·키·클릭 */
+    const touched = (e) => { if (!e.isTrusted) return; fresh = true; topUp(); setTimeout(() => { topUp(); unwind(); }, 0); };      // 코드가 누른 클릭(뒤로 처리 중)은 제외
+    document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') touched(e); }, true);
+    document.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') touched(e); }, true);
+    document.addEventListener('click', touched, true);
+    document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') touched(e); }, true);
+    try { const bb = $('btnBack'); if (bb) new MutationObserver(() => { topUp(); unwind(); }).observe(bb, { attributes: true, attributeFilter: ['hidden'] }); } catch (e) { /* 무시 */ }
+    return { get pos() { return pos; } };
   })();
 
   /* ───────── 첫 화면 ───────── */
@@ -9437,6 +9502,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     let walkA = null;
     function curX() { if (!walkA) return x; const r0 = E.dog.getBoundingClientRect(), b0 = stageBox(); return r0.left - b0.left + r0.width / 2; }
     function stopWalk() { if (E && E.wfOn) walkFrames(false); if (!walkA) return; const c = curX(); try { walkA.cancel(); } catch (e) { /* 무시 */ } walkA = null; E.dog.style.left = c + 'px'; x = c; if (E.hop) E.hop.classList.remove('step'); }
+    function moveMs(px, run, free) {      // 230단계: moveTo가 걸릴 시간 (붓기가 끝날 때 그릇에 닿게 걷기 시작을 맞춤)
+      if (free) { const W = stageBox().width, r = typeof free === 'number' ? free : reach() * 0.7; px = Math.max(r, Math.min(W - r, px)); } else px = clampX(px);
+      const dist = Math.abs(px - x); if (dist < 4) return 0;
+      const vw = Pet.view(), slow = vw && vw.low < 30 ? 0.55 : vw && vw.low < 60 ? 0.8 : 1;
+      return Math.max(250, dist / ((run ? 260 : 120) * slow) * 1000);
+    }
     async function moveTo(px, run, free) {
       stopClip(); stopWalk(); if (free) { const W = stageBox().width, r = typeof free === 'number' ? free : reach() * 0.7; px = Math.max(r, Math.min(W - r, px)); } else px = clampX(px);
       const dist = Math.abs(px - x); if (dist < 4) return;
@@ -9860,9 +9931,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         for (let i = 0; i < 7; i++) life.later(() => { if (life.alive) particle(x2 + (Math.random() - 0.5) * sp.rx * 0.6, sp.cy - sp.ry * 0.3, '<i class="pr-drop"></i>', '', (Math.random() - 0.5) * sp.rx * 1.6, -sp.ry * (1.5 + Math.random() * 2), 480); }, 380 + i * 120);
       }
       const t0 = performance.now(), T = 1150, grow = () => { if (!life.alive || !fill.isConnected) return; const f = Math.min(1, (performance.now() - t0 - 260) / T); if (f > 0) fill.lvl(f * f * (3 - 2 * f)); if (f < 1) requestAnimationFrame(grow); }; requestAnimationFrame(grow);
-      await life.wait(1560);
+      await life.wait(POUR_MS);
       return fill;
     }
+    const POUR_MS = 1560;
     async function feedOrWater(kind) {
       const care = kind, c0 = Pet.canCare(care), food = kind === 'food';
       if (!c0.ok) return refuse(c0, care, food ? SP.food : 'Water');
@@ -9890,27 +9962,32 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         stopWalk(); sleepFrame(false); step('frames'); turn(1);
         const spot0 = (!food && BB && Baby.water(PID) === 'nozzle' && bottleSpot()) || dishSpot(food), bk0 = food ? 'eat' : 'drink', drawn = !(CLIP.bowlIn && CLIP.bowlIn[bk0] === false);      // 197단계: 아기 햄스터는 물병 꼭지에서
         const nozzle = !food && BB && Baby.water(PID) === 'nozzle'; let pf0 = null;
-        if (spot0 && got && !nozzle && ACT_META[aid] && ACT_META[aid][food ? 'pourF' : 'pourW']) {      // 229단계: 아기도 먼저 사료·물을 그릇에 부음 (붓는 동안 그릇이 보이게 한 걸음 떨어져서)
-          step('pour');
-          if (Math.abs(x - spot0.cx) < dogW() * 0.8) { await moveTo(clampW(spot0.cx - dogW() * 1.0), false, reach() + 4); if (!life.alive) return; turn(1); }
-          try { pf0 = await pourInto(spot0, food, life, made, 1); } catch (e) { /* 붓기 그림이 없으면 건너뜀 */ }
-          if (!life.alive) return;
-        }
+        /* 230단계: 그릇 옆(먹는 자리)으로 바로 걸어가고, 걷는 동안 사료·물을 부음 → 닿자마자 먹기 (한 걸음 물러나 멈칫·앉았다 다시 일어나는 동작 없음) */
+        let want = null;
         if (spot0) {                                                  // 155단계: 그릇 왼쪽에 서서 (오른쪽을 보고) 먹음
-          const d0 = E.dog.getBoundingClientRect(), sb0 = stageBox(), mouth = d0.left - sb0.left + d0.width * (BB ? Baby.mouthX(PID, FR, food) : 0.74), want = x + (spot0.x - mouth);
-          if (Math.abs(clampX(want) - want) < 8) { await moveTo(want, false); turn(1); await life.wait(60); if (!life.alive) return; E.dishUse = spot0; if (drawn) { spot0.el.style.visibility = 'hidden'; if (pf0) pf0.style.visibility = 'hidden'; } window.__feed.dish = 1; }
+          const d0 = E.dog.getBoundingClientRect(), sb0 = stageBox(), mouth = d0.left - sb0.left + d0.width * (BB ? Baby.mouthX(PID, FR, food) : 0.74), w0 = x + (spot0.x - mouth);
+          if (Math.abs(clampX(w0) - w0) < 8) want = w0;
         }
-        const near = E.dog.getBoundingClientRect(), sb = stageBox();
-        show(q[0]); E.clip.hidden = false; E.spr.style.visibility = 'hidden';
+        if (spot0 && got && !nozzle && ACT_META[aid] && ACT_META[aid][food ? 'pourF' : 'pourW']) {      // 229단계: 아기도 먼저 사료·물을 그릇에 부음
+          step('pour');
+          const pp = pourInto(spot0, food, life, made, 1).catch(() => null);
+          if (want != null) { await life.wait(Math.max(0, POUR_MS - moveMs(want, false) + 30)); if (!life.alive) return; await moveTo(want, false); if (!life.alive) return; turn(1); }      // 붓기가 끝난 직후에 닿음 → 서 있는 그림 없이 바로 먹는 칸
+          pf0 = await pp; if (!life.alive) return;
+        } else if (want != null) { await moveTo(want, false); turn(1); await life.wait(60); if (!life.alive) return; }
+        if (want != null) { E.dishUse = spot0; if (drawn) { spot0.el.style.visibility = 'hidden'; if (pf0) pf0.style.visibility = 'hidden'; } window.__feed.dish = 1; }
+        const near = E.dog.getBoundingClientRect(), sb = stageBox(), poured = !!pf0 && q.length > 1;
+        show(poured ? q[1] : q[0]); E.clip.hidden = false; E.spr.style.visibility = 'hidden';      // 부었으면 앉는 첫 칸 없이 바로 숙여 먹는 칸으로
         let fb = null; const bk = food ? 'eat' : 'drink';      // 75단계: 그릇이 그려지지 않은 먹기 그림(요키·잭 러셀 새 시트)은 앱 그릇을 입 앞에 놓음
         if (got && !E.dishUse && M && M.c && CLIP.bowlIn && CLIP.bowlIn[bk] === false && CLIP.bowlAt && CLIP.bowlAt[bk]) {
           const cr = E.clip.getBoundingClientRect(), ax = CLIP.bowlAt[bk][0], ay = CLIP.bowlAt[bk][1], w = cr.width * 0.34, m = M.c[food ? '01' : '03'], hg = w * m[3] / m[2];
           fb = h('span', 'pr-actp', actPic(aid, 0, food ? 1 : 3, true, w)); fb.style.left = (cr.left - sb.left + cr.width * ax / 512 - w / 2) + 'px'; fb.style.top = (cr.top - sb.top + cr.height * ay / 512 - hg) + 'px'; fb.style.width = w + 'px';
           E.fx.appendChild(fb); made.push(fb); fb.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); window.__feed.bowl = 1;
         }
-        if (food) Sound.kibble(); else Sound.clip('pour_water', { gain: 0.8 });
-        for (let i = 0; i < 4; i++) particle(near.right - sb.left - near.width * 0.12, near.bottom - sb.top - near.height * 0.2, '✦', 'spark', (Math.random() - 0.5) * 40, -24, 600);
-        await life.wait(700); if (!life.alive) return;
+        if (!pf0) {      // 붓기 그림이 없을 때만: 붓는 소리·반짝이 + 잠깐 (부었으면 이미 다 보여 줌)
+          if (food) Sound.kibble(); else Sound.clip('pour_water', { gain: 0.8 });
+          for (let i = 0; i < 4; i++) particle(near.right - sb.left - near.width * 0.12, near.bottom - sb.top - near.height * 0.2, '✦', 'spark', (Math.random() - 0.5) * 40, -24, 600);
+          await life.wait(700); if (!life.alive) return;
+        }
         if (q.length === 1) {                                         // 70단계: 먹기·마시기 그림이 한 장(그릇이 그림 안에): 그 그림 + 오물오물 움직임 + 부스러기·물방울
           const cr = E.clip.getBoundingClientRect(), px = cr.left - sb.left + cr.width * 0.74, py = cr.top - sb.top + cr.height * 0.86, aid = actId(PID);
           E.clip.classList.add('feedbob'); Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
@@ -9920,7 +9997,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           }
           E.clip.classList.remove('feedbob'); await life.wait(350); if (!life.alive) return;
         } else {
-        show(q[1]); await life.wait(380);
+        show(q[1]); await life.wait(poured ? 260 : 380);
         Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
         for (let r = 0; r < 3; r++) { for (const k of [2, 3, 4]) { show(q[k]); await life.wait(260); if (!life.alive) return; } }
         show(q[5]); await life.wait(900); if (!life.alive) return;
@@ -9957,7 +10034,6 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const cands = NO_FLIP.has(PID) ? [1] : spot.cx >= x ? [1, -1] : [-1, 1]; let best = null;
         for (const d of cands) { turn(d); const g0 = geo(), want = x + (C2 ? spot.cx - d * spot.rx * 0.55 - mouthAt(d) : spot.cx - g0.bx), err = Math.abs(clampW(want) - want); if (!best || err < best.err - 2) best = { d, want, err }; if (err < 6) break; }
         dir = best.d; turn(dir); useDish = true; approach = clampW(best.want);      // 160단계: 그릇을 방 끝으로 옮겨도 닿게 (화면 끝까지)
-        if (Math.abs(x - spot.cx) < dogW() * 0.8) { await moveTo(clampW(spot.cx - dir * dogW() * 1.0), false, reach() + 4); if (!life.alive) return; turn(dir); }      // 붓는 동안은 그릇이 보이게 한 걸음 떨어져서 기다림
       }
       const geo2 = () => { const g0 = geo(); return C2 ? Object.assign({}, g0, { bx: mouthAt(dir), by: fy + 8 }) : g0; };      // 157단계: 날아오는 그릇도 입 아래에
       turn(dir); let g = geo2();
@@ -9974,13 +10050,16 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const bowl = useDish ? null : put(0, food ? 0 : 2, bw), sx = dir * b.width * 0.55, sy = -(by + 60);
       if (bowl) bowl.animate([{ transform: `translate(${sx}px,${sy}px) rotate(${dir * -300}deg)`, easing: 'cubic-bezier(.3,.1,.7,.6)' }, { transform: 'translate(0,0) rotate(0deg)', offset: 0.6, easing: 'ease-out' }, { transform: 'translate(0,-16px) rotate(4deg)', offset: 0.74, easing: 'ease-in' }, { transform: 'none', offset: 0.87, easing: 'ease-out' }, { transform: 'translate(0,-5px)', offset: 0.94, easing: 'ease-in' }, { transform: 'none' }], { duration: 720 });
       if (bowl) { life.later(() => Sound.bounce(0.6), 430); life.later(() => Sound.bounce(0.35), 620); }
-      await life.wait(bowl ? 760 : 200);
+      await life.wait(bowl ? 760 : 0);
       /* 2) 사료·물을 부음 (붓는 소리 + 튀는 알갱이·물방울) */
       step('pour');
       let fill = null;
       if (useDish) {                                                   // 158단계: 붓고 → 그릇으로 걸어가서 먹음
-        fill = await pourInto(spot, food, life, made, dir); if (!life.alive) return; feel(['perk', 'wag'], 0); Voice.yip && Voice.yip(D().breed);
-        if (approach != null && Math.abs(approach - x) > 3) { feel([], 0); await moveTo(approach, true, reach() + 4); if (!life.alive) return; } turn(dir); g = geo2(); k = g.k;
+        /* 230단계: 붓는 동안 그릇으로 걸어가 붓기가 끝날 때 닿음 → 바로 먹기 (멈칫·제자리 기다림 없음) */
+        const pp = pourInto(spot, food, life, made, dir), walk = approach != null && Math.abs(approach - x) > 3;
+        if (walk) { await life.wait(Math.max(0, POUR_MS - moveMs(approach, true, reach() + 4) + 30)); if (!life.alive) return; feel([], 0); await moveTo(approach, true, reach() + 4); if (!life.alive) return; }
+        fill = await pp; if (!life.alive) return; if (!walk) { feel(['perk', 'wag'], 0); Voice.yip && Voice.yip(D().breed); }
+        turn(dir); g = geo2(); k = g.k;
       }
       else {
       const pm = M.c[food ? '10' : '11'], P = M[food ? 'pourF' : 'pourW'], kp = bw / (P[1] - P[0]), pox = ((P[0] + P[1]) / 2 - pm[0]) * kp;
@@ -9996,7 +10075,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       pour.remove(); if (rip) rip.remove();
       }
       const full = useDish ? null : put(0, food ? 1 : 3, bw); if (bowl) bowl.remove(); feel(['perk', 'wag'], 0);
-      step('full'); await life.wait(280);
+      step('full'); if (!useDish) await life.wait(280);
       /* 3) 고개를 숙이고 먹음·마심 */
       step('eat');
       if (C2) {
@@ -12641,7 +12720,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   const Swipe = (() => {
     const C = SWIPE_CONFIG;
     let L, v, tp, words, root, track, cardEls = [], posEl, hintEl, startEl, againEl, doneEl, againT = 0, H = 0, idx = 0, active = -1, started = false, pass = { n: 0, seen: new Set(), heard: new Set(), paid: false };
-    let anim = 0, settleT = 0, moving = false, drag = null, wheelAcc = 0, wheelAt = 0, wheelLast = 0, ro = null, saveT = 0, dirty = false;
+    let anim = 0, settleT = 0, moving = false, drag = null, ro = null, saveT = 0, dirty = false;
     const idOf = (w) => tp.id + ':' + w.ko;
 
     /* ── 노출·청취 기록 (퀴즈 정답·코인과 따로) ── */
@@ -12680,7 +12759,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function silence() { tally(); SwipeVoice.stop(); cardEls.forEach((c, k) => setAudio(k, '')); }
     /* 87단계: 발음을 80% 넘게 들었으면 그 단어는 들은 것 (끝까지 듣기 전에 넘겨도). 녹음 길이를 모르면(기기 음성) 글자 수로 어림
        코인은 한 바퀴의 모든 단어를 그렇게 들었을 때만 (마구 위로 넘기기만 해서는 못 받음) */
-    const HEARD_PART = 0.8, PASS_PART = 1;
+    const HEARD_PART = 0.8;
     let cur = null, vis = null;
     window.__swCur = () => (cur ? { i: cur.i, dur: cur.dur, el: (performance.now() - cur.at) / 1000, heard: pass.heard.size, n: words.length, paid: pass.paid } : { heard: pass.heard.size, n: words ? words.length : 0, paid: pass.paid });      // 확인용
     const estDur = (ko) => 0.3 + 0.3 * [...String(ko || '')].filter((ch) => /[가-힣\u3400-\u9fff]/.test(ch)).length;      // 227단계: 한자도 한 음절
@@ -12696,87 +12775,70 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       if (s && s.n === pass.n && !pass.heard.has(s.i) && (performance.now() - s.at) / 1000 >= SWIPE_CONFIG.speakDelayMs / 1000 + estDur(words[s.i].ko) * HEARD_PART + 0.25) { pass.heard.add(s.i); window.__swDwell = (window.__swDwell || 0) + 1; payCheck(); }
     }
 
-    /* ── 위치·이동 ── */
-    const yOf = (i) => -i * H;
-    function place(y, dur) {
-      track.style.transition = dur ? `transform ${dur}ms cubic-bezier(.22,.8,.3,1)` : 'none';
-      track.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+    /* ── 229단계: 카드 더미 — 오른쪽으로 넘기면 '알아요'(더미에서 빠짐), 왼쪽으로 넘기면 '다시'(더미 맨 뒤로 → 오른쪽으로 넘길 때까지 다시 나옴).
+       더미가 비면 한 바퀴 끝('All N words!') → 처음부터 새 바퀴 */
+    let queue = [], known = 0;
+    function stackPaint() {
+      const top = queue[0], nx = queue[1];
+      cardEls.forEach((c, k) => {
+        const on = k === top, second = k === nx && nx !== top;
+        c.classList.toggle('on', on); c.classList.toggle('next', second); c.hidden = !(on || second);
+        c.setAttribute('aria-hidden', on ? 'false' : 'true'); c.querySelectorAll('button').forEach((b) => { b.tabIndex = on ? 0 : -1; });
+        if (!on) { c.style.transform = ''; c.style.setProperty('--dx', 0); }
+      });
+      posEl.innerHTML = `<b>${known}</b> / ${words.length}`;
     }
-    function currentY() { const m = getComputedStyle(track).transform; if (!m || m === 'none') return yOf(idx); try { return new DOMMatrixReadOnly(m).m42; } catch (e) { return yOf(idx); } }
-    function beginMove() {                                  // 카드 전환이 시작되면 지금 소리를 바로 끊음
-      if (!moving) { moving = true; silence(); }
-      anim++; clearTimeout(settleT);
+    function showTop() {
+      const i = queue[0]; active = i; idx = i; stackPaint();
+      rec(i, 'seen'); pass.seen.add(i); speak(i);
     }
-    /* 25단계: 끝없이 넘기기 — 마지막 카드 다음에는 첫 카드의 복사본(맨 뒤)이 오고, 거기 닿는 순간 진짜 첫 카드로 바꿔 끼움(같은 그림이라 티 안 남)
-       + 'Study again'과 반짝 소리. 앞으로만 돎(첫 카드에서 아래로는 그대로 멈춤) */
-    const last = () => (words.length > 1 ? words.length : words.length - 1);
-    function goTo(i, fromY) {
-      i = Math.max(0, Math.min(last(), i));
-      beginMove();
-      idx = i;
-      const y0 = fromY == null ? currentY() : fromY, dist = Math.abs(yOf(i) - y0);
-      const dur = dist < 1 ? 0 : Math.round(Math.min(C.maxDurMs, Math.max(C.minDurMs, C.durMs * Math.min(1, dist / H) + 30)));
-      place(yOf(i), dur);
+    function decide(dir) {
+      if (!started || moving || !queue.length) return;
+      const i = queue[0], c = cardEls[i]; moving = true; silence(); hintEl.classList.add('gone');
+      try { if (dir > 0) Sound.pop(); else Sound.tap(); } catch (e) { /* 무시 */ }
+      c.style.transition = 'transform .3s cubic-bezier(.3,.6,.4,1), opacity .3s'; c.style.setProperty('--dx', dir);
+      c.style.transform = `translateX(${dir * 120}%) rotate(${dir * 16}deg)`; c.style.opacity = '0';
+      const my = ++anim;
+      settleT = setTimeout(() => {
+        if (my !== anim || !L.alive) return;
+        c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.setProperty('--dx', 0);
+        queue.shift(); if (dir > 0) known++; else queue.push(i);
+        moving = false;
+        if (!queue.length) roundDone(); else showTop();
+      }, 300);
+    }
+    function roundDone() {
+      tally(); payCheck(true); posEl.innerHTML = `<b>${known}</b> / ${words.length}`;
       const my = anim;
-      const done = () => { if (my !== anim) return; settle(i); };
-      if (!dur) { done(); return; }
-      settleT = setTimeout(done, dur + 40);               // transitionend가 빠지는 경우 대비 (한 번만 실행)
-      track.addEventListener('transitionend', function te(e) { if (e.target !== track) return; track.removeEventListener('transitionend', te); clearTimeout(settleT); done(); });
-    }
-    function settle(i) {                                    // 다음 카드가 활성 카드로 확정됨 → 그 단어만 처음부터
-      anim++; moving = false;
-      const wrapped = i === words.length && words.length > 1;
-      if (wrapped) { tally(); i = 0; idx = 0; again(); pass = { n: pass.n + 1, seen: new Set(), heard: new Set(), paid: false }; }      // 73단계: 한 바퀴 더 → 새로 셈
-      place(yOf(i), 0);
-      const changed = i !== active;
-      active = i;
-      posEl.innerHTML = `<b>${i + 1}</b> / ${words.length}`;
-      cardEls.forEach((c, k) => { c.classList.toggle('on', k === i); c.setAttribute('aria-hidden', k === i ? 'false' : 'true'); c.querySelectorAll('button').forEach((b) => { b.tabIndex = k === i ? 0 : -1; }); });
-      if (changed) rec(i, 'seen');
-      pass.seen.add(i);
-      if (i > 0) hintEl.classList.add('gone');
-      if (wrapped) { const my = anim; L.later(() => { if (my === anim && active === 0 && !moving) speak(0); }, 650); }      // 반짝 소리 뒤에 첫 단어
-      else speak(i);
+      L.later(() => { if (my !== anim) return; again(); pass = { n: pass.n + 1, seen: new Set(), heard: new Set(), paid: false }; queue = words.map((_, k) => k); known = 0; showTop(); }, 1300);
     }
     /* 78단계 → 87단계: 코인 1개는 한 바퀴 동안 모든 단어를 (각각 소리의 80% 이상) 들었을 때 */
-    /* 95단계: 한글 Learn Words는 단원마다 하루 3바퀴까지만 코인 (tp.capRounds) — 그 뒤 바퀴는 '다 봤어요'만 */
-    const dayKey = () => { const d = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-    function roundsToday() { try { const v = String(Pet.kv.get('sw:rounds:' + tp.id) || '').split('|'); return v[0] === dayKey() ? (+v[1] || 0) : 0; } catch (e) { return 0; } }
     /* 120단계: Basic Expressions(tp.perCard) — 다 들어야 1개가 아니라, 제대로 들은 표현마다 +1 (빨리 넘기면 0). 한 바퀴에 표현마다 한 번, 하루에 표현마다 3번까지 */
+    const dayKey = () => { const d = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
     const PC_MAX = 3;
     function pcLoad() { try { const o = JSON.parse(Pet.kv.get('sw:pc:' + tp.id) || '{}'); return o.d === dayKey() ? o : { d: dayKey(), c: {} }; } catch (e) { return { d: dayKey(), c: {} }; } }
+    /* 229단계: 모든 단어 카드 공부 (한국어·일본어·중국어 · 한글 포함) — 소리를 80% 이상 들은 카드가 3장 모일 때마다 +1.
+       한 바퀴에 카드마다 한 번 세고, 하루에 카드마다 3번(= 3바퀴)까지. 날이 바뀌면 다시 */
     function payCards() {
-      const cp = pass.cp || (pass.cp = new Set()); let o = null;
+      const cp = pass.cp || (pass.cp = new Set()); let o = null, due = 0;
       pass.heard.forEach((i) => {
         if (cp.has(i)) return; cp.add(i);
         o = o || pcLoad(); const n = o.c[i] || 0; if (n >= PC_MAX) return;
-        o.c[i] = n + 1; window.__swCard = (window.__swCard || 0) + 1;
-        try { const A = Attempt.make({ flat: true, app: tp.app || 'snu', game: tp.game || 'swipe', cid: 'swc:' + tp.id + ':' + i + ':' + Date.now().toString(36), timer: false, why: (tp.name ? tp.name + ' ' : '') + 'Learn' }); A.right(); A.close(); } catch (e) { /* 무시 */ }
-        try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
+        o.c[i] = n + 1; o.r = (o.r || 0) + 1; if (o.r >= 3) { o.r -= 3; due++; }
       });
       if (o) { try { Pet.kv.set('sw:pc:' + tp.id, JSON.stringify(o)); } catch (e) { /* 무시 */ } }
-    }
-    function payCheck() {
-      if (tp.perCard) {
-        payCards();
-        if (!pass.paid && words.length > 1 && pass.heard.size >= words.length) {
-          pass.paid = true; doneEl.querySelector('b').textContent = `All ${words.length} ${(tp.noun || [])[1] || 'words'}!`;
-          try { if (tp.done) tp.done(); } catch (e) { /* 무시 */ }
-          L.later(() => { doneEl.classList.remove('on'); void doneEl.offsetWidth; doneEl.classList.add('on'); }, 250);
-        }
-        return;
+      for (let k = 0; k < due; k++) {
+        window.__swCard = (window.__swCard || 0) + 1;
+        try { const A = Attempt.make({ flat: true, app: tp.app || 'snu', game: tp.game || 'swipe', cid: 'swc:' + tp.id + ':' + Date.now().toString(36) + ':' + k, timer: false, why: (tp.name ? tp.name + ' ' : '') + 'Learn' }); A.right(); A.close(); } catch (e) { /* 무시 */ }
+        try { Sound.coinDing ? Sound.coinDing(k) : Sound.chime(); } catch (e) { /* 무시 */ }
       }
-      if (!pass.paid && words.length > 1 && pass.heard.size >= Math.ceil(words.length * PASS_PART)) {
-        pass.paid = true;
-        const capped = tp.capRounds && roundsToday() >= tp.capRounds;
-        doneEl.querySelector('b').textContent = `All ${words.length} ${(tp.noun || [])[1] || 'words'}!` + (capped ? '' : ' +1');
-        doneEl.querySelector('.sw-coin').hidden = !!capped;
-        if (capped) { window.__swCapped = (window.__swCapped || 0) + 1; try { if (tp.done) tp.done(); } catch (e) { /* 무시 */ } L.later(() => { doneEl.classList.remove('on'); void doneEl.offsetWidth; doneEl.classList.add('on'); }, 250); return; }
-        if (tp.capRounds) { try { Pet.kv.set('sw:rounds:' + tp.id, dayKey() + '|' + (roundsToday() + 1)); } catch (e) { /* 무시 */ } }
-        window.__swPaid = (window.__swPaid || 0) + 1;
-        try { const A = Attempt.make({ flat: true, app: tp.app || 'snu', game: tp.game || 'swipe', cid: 'swipe:' + tp.id + ':' + Date.now().toString(36) + ':' + pass.n, timer: false, why: (tp.name ? tp.name + ' ' : '') + 'Word Swipe' }); A.right(); A.close(); } catch (e) { /* 무시 */ }
-        try { if (tp.done) tp.done(); } catch (e) { /* 무시 */ }      // 한글: 다 들으면 Learn Words 완료
-        L.later(() => { try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ } doneEl.classList.remove('on'); void doneEl.offsetWidth; doneEl.classList.add('on'); }, 250);
+    }
+    function payCheck(end) {
+      payCards();
+      if (end && !pass.paid) {      // 한 바퀴 끝(다 알아요): 'All N words!' (한글은 Learn Words 완료)
+        pass.paid = true; doneEl.querySelector('b').textContent = `All ${words.length} ${(tp.noun || [])[1] || 'words'}!`; doneEl.querySelector('.sw-coin').hidden = true;
+        try { if (tp.done) tp.done(); } catch (e) { /* 무시 */ }
+        L.later(() => { doneEl.classList.remove('on'); void doneEl.offsetWidth; doneEl.classList.add('on'); }, 250);
       }
     }
     function again(tries) {
@@ -12787,66 +12849,40 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       window.__swAgain = (window.__swAgain || 0) + 1;
     }
 
-    /* ── 손가락·마우스 ── */
+    /* ── 손가락·마우스: 좌우로 끌기 ── */
     function onDown(e) {
-      if (!started || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      const y = moving ? currentY() : yOf(idx);
-      drag = { id: e.pointerId, sy: e.clientY, sx: e.clientX, y0: y, origin: idx, on: false, pts: [{ t: e.timeStamp, y: e.clientY }] };
-      if (moving) { place(y, 0); anim++; clearTimeout(settleT); drag.on = true; root.setPointerCapture(e.pointerId); }   // 넘어가는 중에 다시 잡으면: 가던 카드 기준으로 한 장 더
+      if (!started || moving || (e.pointerType === 'mouse' && e.button !== 0) || !queue.length) return;
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, on: false, pts: [{ t: e.timeStamp, x: e.clientX }] };
     }
     function onMove(e) {
       if (!drag || e.pointerId !== drag.id) return;
-      const dy = e.clientY - drag.sy;
-      if (!drag.on) {
-        if (Math.abs(dy) < C.dragStartPx || Math.abs(dy) < Math.abs(e.clientX - drag.sx)) return;
-        drag.on = true; root.setPointerCapture(e.pointerId); beginMove();
-      }
-      let y = drag.y0 + dy;
-      const min = yOf(last()), max = 0;
-      if (y > max) y = max + (y - max) * 0.32; else if (y < min) y = min + (y - min) * 0.32;   // 끝에서는 살짝만
-      place(y, 0);
-      drag.pts.push({ t: e.timeStamp, y: e.clientY }); if (drag.pts.length > 8) drag.pts.shift();
+      const dx = e.clientX - drag.sx;
+      if (!drag.on) { if (Math.abs(dx) < C.dragStartPx || Math.abs(dx) < Math.abs(e.clientY - drag.sy)) return; drag.on = true; try { root.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ } }
+      const c = cardEls[queue[0]], W = root.clientWidth || 360;
+      c.style.transition = 'none'; c.style.transform = `translateX(${dx}px) rotate(${(dx / W * 14).toFixed(2)}deg)`; c.style.setProperty('--dx', Math.max(-1, Math.min(1, dx / (W * 0.3))).toFixed(3));
+      drag.pts.push({ t: e.timeStamp, x: e.clientX }); if (drag.pts.length > 8) drag.pts.shift();
     }
     function onUp(e) {
       if (!drag || e.pointerId !== drag.id) return;
-      const d = drag; drag = null;
-      if (!d.on) return;                                   // 그냥 누른 것: 버튼이 처리
+      const d = drag; drag = null; if (!d.on) return;
       try { root.releasePointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
-      const now = e.timeStamp, recent = d.pts.filter((p) => now - p.t < 110), a = recent[0] || d.pts[0];
-      const vel = (e.clientY - a.y) / Math.max(16, now - a.t);   // px/ms (위로가 음수)
-      const origin = d.origin, gest = e.clientY - d.sy;              // 이번 손가락 움직임
-      const moved = (d.y0 + gest) - yOf(origin);                     // 가던(또는 있던) 카드 자리에서 얼마나 벗어났나
-      let target = origin;
-      if (Math.abs(vel) > C.flickV) {                                // 빠르게 튕김: 튕긴 방향으로 한 장
-        if (Math.sign(gest) === Math.sign(vel) || Math.abs(gest) < H * 0.08) target = origin + (vel < 0 ? 1 : -1);
-        // 한쪽으로 끌다가 반대로 튕기면 제자리
-      } else if (moved < -H * C.distFrac) target = origin + 1;       // 천천히: 충분히 끌었으면 한 장
-      else if (moved > H * C.distFrac) target = origin - 1;
-      goTo(Math.max(origin - 1, Math.min(origin + 1, target)));  // 한 번에 한 장만 (여러 장 건너뛰지 않음)
-    }
-    function onWheel(e) {
-      e.preventDefault();
-      if (!started) return;
-      const now = performance.now();
-      if (now - wheelLast > 220) wheelAcc = 0;
-      wheelLast = now;
-      if (now - wheelAt < C.wheelLockMs) return;
-      wheelAcc += e.deltaY * (e.deltaMode === 1 ? 16 : 1);
-      if (Math.abs(wheelAcc) >= C.wheelStep) { const dir = Math.sign(wheelAcc); wheelAcc = 0; wheelAt = now; goTo(idx + dir); }
+      const W = root.clientWidth || 360, dx = e.clientX - d.sx, a = d.pts.filter((p) => e.timeStamp - p.t < 110)[0] || d.pts[0], vel = (e.clientX - a.x) / Math.max(16, e.timeStamp - a.t);
+      if (Math.abs(dx) > W * 0.28 || (Math.abs(vel) > C.flickV && Math.sign(vel) === Math.sign(dx) && Math.abs(dx) > 24)) { decide(dx > 0 ? 1 : -1); return; }
+      const c = cardEls[queue[0]]; c.style.transition = 'transform .25s cubic-bezier(.3,1.4,.5,1)'; c.style.transform = ''; c.style.setProperty('--dx', 0);
     }
     function onKey(e) {
       if (!started || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && e.target === document.body)) { e.preventDefault(); goTo(idx + 1); }
-      else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(idx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); decide(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); decide(-1); }
     }
     function measure() {
       const nh = root.clientHeight;
       if (!nh || nh === H) return;
       H = nh;
-      cardEls.forEach((c, i) => { c.style.top = (i * H) + 'px'; c.style.height = H + 'px'; });
+      cardEls.forEach((c) => { c.style.top = '0px'; c.style.height = H + 'px'; });
       root.style.setProperty('--sw-h', H + 'px');
-      if (!moving) place(yOf(idx), 0);
     }
+    const SW_KNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+    const SW_AGAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 3.6v5h5"/></svg>';
 
     function card(w, i) {
       const c = h('section', 'sw-card');
@@ -12855,7 +12891,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         ${w.jv ? JV.cardWord(w) : w.zv ? ZV.cardWord(w) : SylTiles.html(w.ko, 'sw-tiles')}
         <p class="sw-en${w.sub ? ' has-sub' : ''}" lang="en">${w.en}</p>${w.sub ? `<p class="sw-sub" lang="en">${esc(w.sub)}</p>` : ''}
         <button class="be-spk big sw-play" type="button" aria-label="Play the whole word: ${w.ko}">${ICON.speaker}</button>
-        <button class="sw-tap" type="button" hidden>${ICON.speaker}<b>Tap to play</b></button>`;
+        <button class="sw-tap" type="button" hidden>${ICON.speaker}<b>Tap to play</b></button>
+        <span class="sw-mark no" aria-hidden="true">${SW_AGAIN}</span><span class="sw-mark yes" aria-hidden="true">${SW_KNOW}</span>`;
       const replay = () => { SwipeVoice.unlock(); if (i === active && !moving) speak(i); };   // 지금 소리를 끊고 처음부터
       c.querySelector('.sw-play').addEventListener('click', replay);
       if (w.zv) { c.querySelector('.zv-w').addEventListener('click', replay); requestAnimationFrame(() => ZV.wireTiles(c, w.zv.hanzi, w.zv.pinyin)); const im = c.querySelector('.sw-art'); im.setAttribute('role', 'img'); im.setAttribute('aria-label', w.zv.pictureDescriptionEn || ''); }      // 227단계: 한자를 누르면 낱말 소리 한 번
@@ -12869,30 +12906,29 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function mount(view, topic) {
       v = view; tp = topic; L = Life(); words = tp.words.slice();
       idx = 0; active = -1; started = false; moving = false; drag = null; H = 0; anim = 0; dirty = false; cur = null; pass = { n: 0, seen: new Set(), heard: new Set(), paid: false };
-      Shell.title(tp.app === 'hangul' && tp.title ? tp.title : 'Learn Words');      // 229단계: 게임 이름만 Shell.back(() => (tp.exit ? tp.exit() : Shell.go(Modes, tp)));      // 78단계: 한글 단원의 Learn Words도 이 화면
+      queue = words.map((_, k) => k); known = 0;
+      Shell.title(tp.app === 'hangul' && tp.title ? tp.title : 'Learn Words');      // 229단계: 게임 이름만
+      Shell.back(() => (tp.exit ? tp.exit() : Shell.go(Modes, tp)));      // 78단계: 한글 단원의 Learn Words도 이 화면
       Sound.duck(true);                                     // 배경 음악은 작게
-      root = h('div', 'sw');
+      root = h('div', 'sw deck');
       root.innerHTML = `<div class="sw-track"></div><div class="sw-pos" aria-live="polite"></div>
         <div class="sw-again" role="status"><span class="sw-spark" aria-hidden="true">✦</span><b>Start again</b></div>
-        <div class="sw-done" role="status"><span class="sw-coin" aria-hidden="true">${coinIc()}</span><b>All ${words.length} ${(tp.noun || [])[1] || 'words'}! +1</b></div>
-        <div class="sw-hint up-hint" aria-hidden="true"><span class="up-chev"></span><b>Swipe</b></div>
+        <div class="sw-done" role="status"><span class="sw-coin" aria-hidden="true">${coinIc()}</span><b>All ${words.length} ${(tp.noun || [])[1] || 'words'}!</b></div>
+        <div class="sw-hint lr-hint" aria-hidden="true"><span class="lr l">${SW_AGAIN}</span><span class="lr r">${SW_KNOW}</span></div>
         <div class="sw-start"><button class="cta sw-go" type="button">${ICON.speaker}<span>Tap to start</span></button></div>`;      // 229단계: 설명 문장 없이 둥둥 뜨는 화살표 + Swipe (세 언어 같음)
       againEl = root.querySelector('.sw-again'); doneEl = root.querySelector('.sw-done');
       track = root.querySelector('.sw-track'); posEl = root.querySelector('.sw-pos'); hintEl = root.querySelector('.sw-hint'); startEl = root.querySelector('.sw-start');
       cardEls = words.map(card); track.append(...cardEls);  // 그림은 앱 안에 들어 있어 모든 카드를 미리 그려 둠
-      if (words.length > 1) { const cl = card(words[0], 0); cl.classList.add('sw-clone'); cl.setAttribute('aria-hidden', 'true'); cardEls.push(cl); track.append(cl); }      // 맨 뒤: 첫 카드 복사본
       v.appendChild(root);
       measure();
       ro = new ResizeObserver(measure); ro.observe(root);
-      posEl.innerHTML = `<b>1</b> / ${words.length}`;
-      cardEls[0].classList.add('on');
+      active = 0; stackPaint();
       startEl.querySelector('.sw-go').addEventListener('click', () => {
         SwipeVoice.unlock();                              // 첫 터치 안에서 소리 허용
         started = true; startEl.classList.add('gone'); L.later(() => startEl.remove(), 300);
-        settle(0);
+        showTop();
       });
       L.on(root, 'pointerdown', onDown); L.on(root, 'pointermove', onMove); L.on(root, 'pointerup', onUp); L.on(root, 'pointercancel', onUp);
-      root.addEventListener('wheel', onWheel, { passive: false });
       L.on(document, 'keydown', onKey);
       L.on(document, 'visibilitychange', () => { if (document.hidden) { silence(); flush(); if (active >= 0) setAudio(active, 'paused'); } });   // 돌아와도 저절로 이어지지 않음
       L.on(window, 'pagehide', () => { silence(); flush(); });
@@ -12900,7 +12936,6 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function unmount() {
       silence(); flush(); anim++; clearTimeout(settleT); clearTimeout(againT);
       if (ro) ro.disconnect();
-      if (root) root.removeEventListener('wheel', onWheel);
       Sound.duck(false);
       L.end();
     }
@@ -12911,7 +12946,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       card.addEventListener('click', () => Shell.go(Swipe, tp));
       return card;
     }
-    return { id: 'swipe', mount, unmount, modeCard, get state() { return { idx, active, moving, started, H }; } };
+    return { id: 'swipe', mount, unmount, modeCard, get state() { return { idx, active, moving, started, H, queue: queue.slice(), known }; } };
   })();
   const HgSwipe = { id: 'hg-swipe', mount: (v, tp) => Swipe.mount(v, tp), unmount: () => Swipe.unmount() };      // 78단계: 한글 단원의 Learn Words
   window.__swState = () => Swipe.state;      // 시험용
@@ -14404,16 +14439,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     mount(v, o) {
       const b = CONJ.BOOKS.find((x) => x.id === o.book);
       Shell.title(b.name); Shell.back(() => Shell.go(ConjBooks)); Sound.song('calm');
-      v.classList.add('scroll');
-      const wrap = h('section', 'lv', '<div class="lv-grid"></div>');
-      b.levels.forEach((lv, i) => {
-        const c = h('button', 'tile-card lv-card', `<b>${lv.id}</b>`);
-        c.type = 'button'; c.style.setProperty('--i', i);
-        c.addEventListener('click', () => { Sound.tap(); Shell.go(ConjPick, { book: b.id, level: lv.id }); });
-        wrap.querySelector('.lv-grid').appendChild(c);
-      });
-      v.appendChild(wrap);
+      this.off = LevelWheel(v, b.levels.map((lv) => ({ id: lv.id, label: lv.id })), (it) => Shell.go(ConjPick, { book: b.id, level: it.id }), 'cj:' + b.id);      // 230단계: 레벨 = 가운데 휠
     },
+    unmount() { if (this.off) this.off(); this.off = null; },
   };
   /* 왼쪽 = 단어 묶음, 오른쪽 = 어미. 둘 다 고르면 Start */
   const ConjPick = {
@@ -14455,7 +14483,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       Shell.title(E.name); Shell.back(() => Shell.go(ConjPick, o)); Sound.song('calm');
       v.classList.add('scroll');
       /* 158단계: 기본형(먹다) → '다'에 줄을 긋고 빠짐 → 어미(어요)가 붙음 → 먹어요 */
-      const ex = (a, drop, b2, out, note) => `<button type="button" class="cj-ex" data-say="${out}"><span class="cj-ln"><span class="cj-w"><span class="cj-pc st" lang="ko">${a}<span class="cj-dr">${drop}</span></span><span class="cj-pc e" lang="ko"><span>${b2}</span></span></span><span class="cj-eq">→</span><b class="cj-out" lang="ko">${out}</b><span class="cj-spk">${CJ_SPK}</span></span>${note ? `<small class="cj-note" lang="ko">${note}</small>` : ''}</button>`;      // 160단계: 한 줄 고정 (칸 높이가 변하지 않게)
+      const ex = (a, drop, b2, out, note) => `<button type="button" class="cj-ex" data-say="${out}"><span class="cj-ln"><span class="cj-w"><span class="cj-pc st" lang="ko">${a}<span class="cj-dr">${drop}</span></span><span class="cj-pc e k-${b2 === '아요' ? 'a' : b2 === '어요' ? 'eo' : 'hae'}" lang="ko"><span>${b2}</span></span></span><span class="cj-eq">→</span><b class="cj-out" lang="ko">${out}</b><span class="cj-spk">${CJ_SPK}</span></span>${note ? `<small class="cj-note" lang="ko">${note}</small>` : ''}</button>`;      // 160단계: 한 줄 고정 (칸 높이가 변하지 않게)
       const wrap = h('section', 'cj-rules', `
         <h2 class="h-title">How It Works</h2>
         <div class="cj-card"><p>Take <b lang="ko">다</b> off the verb. Then add the ending.</p>${ex('먹', '다', '어요', '먹어요')}</div>
@@ -14809,7 +14837,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       return sb;
     }
     const returning = () => /[?&]code=/.test(location.search) || /[?&#]error(_description)?=/.test(location.search + location.hash);
-    const cleanUrl = () => { try { if (location.search) history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* 무시 */ } };
+    const cleanUrl = () => { try { if (location.search) history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) { /* 무시 */ } };
     const hasPet = (S) => !!(S && S.profile && S.dog);
     const stamp = (S) => (S && S.savedAt) || 0;
     async function start() {
@@ -15589,7 +15617,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const root = v.firstElementChild, stage = root.querySelector('.ja-stage');
         const pass = new Set(); let curK = 0, lis = null;
         /* 205단계: 소리를 90% 이상 들은 카드만 셈 (끝나기 조금 전에 넘겨도 됨) — 소리를 안 듣고 빨리 넘기기만 해서 코인을 모으지 못하게 */
-        const SND = {}, HEARD = 0.9;
+        const SND = {}, HEARD = 0.8;      // 229단계: 모든 카드 공부 = 소리 80%
         const play = (x, k) => { AudioHub.voiceReset(); heard.add(k); const t = SND[k] = { at: 0, dur: 0.7, done: false };
           Promise.resolve(say(x.k, 'jk:' + sc.id + ':' + x.k + ':' + Date.now().toString(36), (d) => { t.at = performance.now(); if (d > 0) t.dur = d; })).then((r) => { if (r === true) t.done = true; }); };
         const enough = (k) => { const t = SND[k]; return !!t && (t.done || (t.at > 0 && (performance.now() - t.at) / 1000 >= t.dur * HEARD)); };
@@ -15597,7 +15625,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         /* 160단계: 히라가나·가타카나 카드는 위로 넘긴 카드 3장마다 +1 — 한 바퀴에 카드마다 한 번 세고, 하루 2바퀴까지 (날이 바뀌면 다시) */
         let capSaid = false;
         const fwd = (k) => { const x = ks[k]; if (!x || !L || !L.alive || !enough(k)) return; const r2 = payCard('ja-' + sc.id, x.k, pass, { app: 'ja', game: 'ja-cards', why: 'Japanese · ' + sc.name + ' Cards' }, KANA_DAY, 3);
-          if (r2 === 'cap' && !capSaid) { capSaid = true; const f = root.querySelector('.ja-swipe'); if (f) { f.textContent = 'Coins: 2 rounds a day. More tomorrow!'; f.classList.add('cap'); } } };
+          };
         P = Pager(stage, ks.length, (pg, k) => {
           const x = ks[k]; if (curK !== k && lis) lis.leave(); curK = k;
           pg.innerHTML = `<button class="ja-card" type="button" aria-label="Listen: ${x.ro}"><span class="ja-big" lang="ja">${x.k}</span><span class="ja-ro">${x.ro}</span>
@@ -15859,7 +15887,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     /* 한국어: 제대로 들은(끝까지 들은) 표현마다 +1, 한 바퀴에 표현마다 한 번, 하루에 표현마다 3번까지 (예전 단어 넘기기와 같은 규칙·같은 기록) */
     const koDay = () => { const d = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
     /* 150단계: 한국어·일본어 배우기 카드 코인 통일 — 끝까지 들은 카드마다 +1 (한 바퀴에 한 번, 하루에 카드마다 3번까지) */
-    const KANA_DAY = 2;      // 160단계: 글자 카드는 하루 2바퀴까지
+    const KANA_DAY = 3;      // 229단계: 모든 카드 공부 = 하루 3바퀴까지
     const payCard = (id, k, pass, att, max = 3, every = 1) => {      // 160단계: every = 카드 몇 장마다 1코인 (글자 카드는 3장마다)
       if (pass.has(k)) return 'pass'; pass.add(k);
       let o; try { o = JSON.parse(Pet.kv.get('sw:pc:' + id) || '{}'); } catch (e) { o = {}; }
@@ -15873,9 +15901,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
       return 'paid';
     };
-    const koPay = (k, pass) => payCard('basic', k, pass, { app: 'basic', game: 'be-swipe', why: 'Basic Expressions Learn' });
-    const jaBePay = (k, pass) => payCard('ja-basic', k, pass, { app: 'ja', game: 'ja-be-learn', why: 'Japanese · Basic Expressions Learn' });
-    const zhBePay = (k, pass) => payCard('zh-basic', k, pass, { app: 'zh', game: 'zh-be-learn', why: 'Chinese · Basic Expressions Learn' });
+    const koPay = (k, pass) => payCard('basic', k, pass, { app: 'basic', game: 'be-swipe', why: 'Basic Expressions Learn' }, 3, 3);      // 229단계: 3장마다 +1 · 하루 3바퀴
+    const jaBePay = (k, pass) => payCard('ja-basic', k, pass, { app: 'ja', game: 'ja-be-learn', why: 'Japanese · Basic Expressions Learn' }, 3, 3);
+    const zhBePay = (k, pass) => payCard('zh-basic', k, pass, { app: 'zh', game: 'zh-be-learn', why: 'Chinese · Basic Expressions Learn' }, 3, 3);
     /* 한 바퀴 끝: 이번 바퀴에 모은 코인이 있으면 'Coins collected' + 지갑으로 날아가는 연출(이미 받은 코인 — 두 번 주지 않음) */
     const KO_C = {
       lang: 'ko', ch: '표현', key: 'kbe', back: () => Shell.go(BasicMenu), match: () => KoMatch,
@@ -16654,17 +16682,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     id: 'levels',
     mount(v) {
       Shell.title('SNU Korean+'); Shell.back(() => Shell.go(VocabBooks)); Sound.song('calm');
-      v.classList.add('scroll');
-      const wrap = h('section', 'lv', '<div class="lv-grid"></div>');
-      SNU_LEVELS.forEach((lv, i) => {
-        const tps = lv.topics(), n = tps.reduce((a, t) => a + t.words.length, 0);
-        const c = h('button', 'tile-card lv-card', `<b>${lv.id}</b>`);
-        c.type = 'button'; c.style.setProperty('--i', i); c.setAttribute('aria-label', `Level ${lv.id}, ${tps.length} units, ${n} words`);
-        c.addEventListener('click', () => { Sound.tap(); lv.open(); });
-        wrap.querySelector('.lv-grid').appendChild(c);
-      });
-      v.appendChild(wrap);
+      this.off = LevelWheel(v, SNU_LEVELS.map((lv) => { const tps = lv.topics(), n = tps.reduce((a, t) => a + t.words.length, 0); return { id: lv.id, label: lv.id, aria: `Level ${lv.id}, ${tps.length} units, ${n} words`, lv }; }), (it) => it.lv.open(), 'snu');
     },
+    unmount() { if (this.off) this.off(); this.off = null; },
   };
   const VocabBooks = {
     id: 'books',
@@ -16850,7 +16870,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.23.4';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.23.5';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
@@ -16897,6 +16917,71 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     paint(); return Pet.on(paint);
   }
   window.hubFoot = hubFoot;
+  /* 230단계: 레벨 고르기 = 화면 가운데 휠. 화면 어디서든 위아래로 밀면 도로로록 돌아가고, 탭하면 가운데 레벨로 들어감 */
+  function LevelWheel(v, items, pick, key) {
+    const ROW = 76, max = items.length - 1, kk = 'lw:' + key;
+    let y = 0; try { y = Math.max(0, items.findIndex((x) => x.id === Pet.kv.get(kk))); } catch (e) { /* 무시 */ }
+    let raf = 0, last = Math.round(y), drag = null, dragged = false, pressed = false, acc = 0, alive = true;
+    const root = h('section', 'lw', '<div class="lw-band" aria-hidden="true"></div><div class="lw-list" role="listbox" aria-label="Level"></div>');
+    const list = root.querySelector('.lw-list');
+    const els = items.map((it) => { const b = h('button', 'lw-it', `<b>${esc(it.label)}</b><span class="go" aria-hidden="true">${ICON.go}</span>`); b.type = 'button'; b.setAttribute('role', 'option'); if (it.aria) b.setAttribute('aria-label', it.aria); list.appendChild(b); return b; });
+    v.classList.remove('scroll'); v.classList.add('lw-view'); v.appendChild(root);
+    const cur = () => Math.round(Math.max(0, Math.min(max, y)));
+    function paint() {
+      const c = cur();
+      els.forEach((b, i) => {
+        const d = i - y, ad = Math.abs(d), a = Math.max(-1, Math.min(1, d / 3));
+        b.style.transform = `translate(-50%,-50%) translateY(${(d * ROW).toFixed(1)}px) rotateX(${(-a * 58).toFixed(1)}deg) scale(${(1 - Math.min(1, ad) * 0.3).toFixed(3)})`;
+        b.style.opacity = Math.max(0, 1 - ad * 0.3).toFixed(3); b.hidden = ad > 3.4;
+        b.classList.toggle('on', i === c); b.setAttribute('aria-selected', i === c ? 'true' : 'false'); b.tabIndex = i === c ? 0 : -1;
+      });
+      if (c !== last) { last = c; try { Sound.roll(c * 3); } catch (e) { /* 무시 */ } try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) { /* 무시 */ } }
+    }
+    function settle(t) {
+      cancelAnimationFrame(raf); try { Pet.kv.set(kk, items[t].id); } catch (e) { /* 무시 */ }
+      const stepF = () => { if (!alive) return; const d = t - y; if (Math.abs(d) < 0.003) { y = t; paint(); raf = 0; return; } y += d * 0.2; paint(); raf = requestAnimationFrame(stepF); };
+      raf = requestAnimationFrame(stepF);
+    }
+    function go() { const c = cur(); settle(c); Sound.tap(); pick(items[c]); }
+    function down(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      cancelAnimationFrame(raf); dragged = false; pressed = true;
+      drag = { id: e.pointerId, sy: e.clientY, y0: y, on: false, pts: [{ t: e.timeStamp, y: e.clientY }] };
+    }
+    function move(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dy = e.clientY - drag.sy;
+      if (!drag.on) { if (Math.abs(dy) < 8) return; drag.on = true; dragged = true; try { v.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ } }
+      const t = drag.y0 - dy / ROW; y = t < 0 ? t * 0.3 : t > max ? max + (t - max) * 0.3 : t; paint();
+      drag.pts.push({ t: e.timeStamp, y: e.clientY }); if (drag.pts.length > 6) drag.pts.shift();
+    }
+    function up(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      if (!d.on) { if (raf === 0 && Math.abs(y - cur()) > 0.003) settle(cur()); return; }
+      const a = d.pts.find((p) => e.timeStamp - p.t < 120) || d.pts[0], vel = -(e.clientY - a.y) / Math.max(16, e.timeStamp - a.t) / ROW;
+      settle(Math.round(Math.max(0, Math.min(max, y + vel * 240))));
+    }
+    function click(e) {
+      const hit = e.target.closest && e.target.closest('.lw-it'), i = hit ? els.indexOf(hit) : -1;
+      if (!pressed && !(e.detail === 0 && hit)) return;      // 이 화면을 연 그 클릭(앞 화면에서 누른 것)은 무시 · 키보드 Enter는 통과
+      pressed = false;
+      if (dragged) { dragged = false; return; }
+      if (i >= 0 && i !== cur()) { settle(i); return; }
+      go();
+    }
+    function wheel(e) { e.preventDefault(); acc += e.deltaY; if (Math.abs(acc) < 40) return; const t = Math.max(0, Math.min(max, cur() + Math.sign(acc))); acc = 0; settle(t); }
+    function key(e) { if (e.key === 'ArrowDown') { e.preventDefault(); settle(Math.min(max, cur() + 1)); } else if (e.key === 'ArrowUp') { e.preventDefault(); settle(Math.max(0, cur() - 1)); } }
+    v.addEventListener('pointerdown', down); v.addEventListener('pointermove', move); v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+    v.addEventListener('click', click); v.addEventListener('wheel', wheel, { passive: false }); document.addEventListener('keydown', key);
+    paint(); last = cur();
+    return () => {
+      alive = false; cancelAnimationFrame(raf); document.removeEventListener('keydown', key);
+      v.removeEventListener('pointerdown', down); v.removeEventListener('pointermove', move); v.removeEventListener('pointerup', up); v.removeEventListener('pointercancel', up);
+      v.removeEventListener('click', click); v.removeEventListener('wheel', wheel); v.classList.remove('lw-view');
+    };
+  }
+  window.LevelWheel = LevelWheel;
   /* 한국어 첫 화면 — 일본어·중국어와 같은 순서·모양: 글자 → 표현 → 단어 (→ 활용) */
   const Hub = {
     id: 'hub',
