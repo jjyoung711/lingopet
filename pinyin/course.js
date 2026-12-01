@@ -1,5 +1,5 @@
 'use strict';
-window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon, goIcon, picker, listening, speaking, tapCoin}) {
+window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon, goIcon, picker, listening, speaking, tapCoin, gradeGuided}) {
   const tones = ['1', '2', '3', '4'];
   const vowels = [['a','a'], ['o','o'], ['e','e'], ['i','yi'], ['u','wu'], ['ü','yu']];
   const finals = [['ai','ai'], ['ei','ei'], ['ao','ao'], ['ou','ou']];
@@ -69,18 +69,28 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     return (letters.slice(0, nucleus + 1) + toneMarks[+m[2] - 1] + letters.slice(nucleus + 1)).normalize('NFC');
   }
   const curve = n => `<svg class="py-contour" aria-hidden="true" viewBox="0 0 36 30"><path d="${curves[n-1]}"/></svg>`;
-  let bank = null, loading = null, sequence = 0;
-  function load() {
-    const get = u => fetch(u).then(r => { if (!r.ok) throw new Error('Audio unavailable'); return r.json(); });
-    if (!loading) loading = Promise.all([get('pinyin/recordings.json'), get('pinyin/more.json').catch(() => ({}))])
-      .then(([a, b]) => (bank = Object.assign({}, a, b))).catch(() => { loading = null; return null; });
-    return loading;
+  const bank = Object.create(null), parts = new Map();
+  // LingoPet 211: the lookup recordings ship in six packs (fewer files for the app host), grouped by first letter.
+  const SOUND_PACK = {b:'bpmf',p:'bpmf',m:'bpmf',f:'bpmf',d:'dtnl',t:'dtnl',n:'dtnl',l:'dtnl',g:'gkh',k:'gkh',h:'gkh',j:'jqx',q:'jqx',x:'jqx',z:'zc',c:'zc',s:'sr',r:'sr'};
+  let sequence = 0;
+  function loadPart(path) {
+    if (!parts.has(path)) parts.set(path, fetch(path).then(r => {
+      if (!r.ok) throw new Error('Audio unavailable');
+      return r.json();
+    }).then(data => { Object.assign(bank, data); return true; }).catch(() => { parts.delete(path); return false; }));
+    return parts.get(path);
   }
+  const load = () => Promise.all(['pinyin/recordings.json','pinyin/more.json'].map(loadPart));
   function stop() { sequence++; AudioHub.voiceReset(); }
-  async function play(keys, onCell) {
+  async function play(keys, onCell, lookup=false) {
     stop(); const ticket = sequence;
     if (Sound.unlock) Sound.unlock();
-    const clips = bank || await load();
+    if (!keys.every(key => bank[key])) await load();
+    if (ticket !== sequence) return 'cut';
+    if (!keys.every(key => bank[key])) await loadPart('pinyin/guided-audio.json');
+    if (ticket !== sequence) return 'cut';
+    if (lookup && keys.length===1 && !bank[keys[0]]) await loadPart('pinyin/sounds-'+(SOUND_PACK[keys[0][0]]||keys[0][0])+'.json');
+    const clips = bank;
     if (ticket !== sequence) return 'cut';
     if (!clips) return false;
     for (const key of keys) {
@@ -101,22 +111,68 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       view.appendChild(page);
     }
   };
-  const menu = {
-    id:'zh-pinyin', mount(view) {
-      Shell.title('Pinyin'); Shell.back(() => Shell.go(hub)); Sound.song('calm'); view.classList.add('scroll');
+  let spellingIndex = null;
+  function mountLookup(page, life) {
+    const box=page.querySelector('.pyg-lookup'), input=box.querySelector('input'), list=box.querySelector('.pyg-lookup-list'), status=box.querySelector('[role=status]');
+    let loadWait=null, serial=0;
+    function parse(text) {
+      let tone='', base='';
+      for(const c of text.toLowerCase().trim().replace(/u:/g,'ü').replace(/v/g,'ü').normalize('NFD')) {
+        const i=toneMarks.indexOf(c); if(i>=0)tone=String(i+1);else base+=c;
+      }
+      base=base.normalize('NFC');
+      const m=/^([a-zü]+)([1-4]?)$/.exec(base);
+      return m && (!tone||!m[2]||tone===m[2]) ? [m[1],tone||m[2]] : null;
+    }
+    async function render(){
+      const token=++serial;stop();list.replaceChildren();status.textContent='';
+      if(!box.open || !input.value.trim())return;
+      if(!spellingIndex){
+        if(!loadWait)loadWait=fetch('pinyin/syllables.json').then(r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>{spellingIndex=data;}).finally(()=>{loadWait=null;});
+        try{await loadWait;}catch(_){if(life.alive&&token===serial)status.textContent='Sound index unavailable. Try again.';return;}
+      }
+      if(!life.alive||token!==serial)return;
+      const query=parse(input.value);if(!query){status.textContent='Enter a pinyin syllable, such as ma or lǜ.';return;}
+      const [base,tone]=query, exact=spellingIndex[base];
+      if(exact){
+        for(const [t,han] of Object.entries(exact)){
+          if(tone&&tone!==t)continue;
+          const button=document.createElement('button');button.type='button';button.className='pyg-play';button.dataset.lookupSound=base+t;
+          button.textContent=mark(base+t)+' · '+han;button.setAttribute('aria-label','Play '+mark(base+t)+' · '+han);
+          button.onclick=async()=>{
+            const ticket=++serial;status.textContent='';
+            const ok=await play([base+t],null,true);
+            if(life.alive&&ticket===serial && ok===false)status.textContent='Recording unavailable. Tap to retry.';
+          };list.appendChild(button);
+        }
+      }else if(!tone){
+        Object.keys(spellingIndex).filter(b=>b.startsWith(base)).slice(0,6).forEach(b=>{
+          const button=document.createElement('button');button.type='button';button.className='pyg-play';button.textContent=b;button.onclick=()=>{input.value=b;render();};list.appendChild(button);
+        });
+      }
+      if(!list.childElementCount)status.textContent='No match in this sound index.';
+    }
+    input.addEventListener('input',render);input.addEventListener('search',render);box.addEventListener('toggle',render);
+  }
+
+  let chartLife;
+  const charts = {
+    id:'zh-pinyin-library', mount(view) {
+      chartLife=Life();
+      Shell.title('Sound charts & word practice'); Shell.back(() => Shell.go(menu)); Sound.song('calm'); view.classList.add('scroll');
       const n = stage.filter(s => done(s.id)).length, current = stage.findIndex(s => !done(s.id));
       const page = h('section','ja-let-list py-menu',`<section class="ja-sc">
         <div class="ip-top"><h2 class="h-title" lang="zh-CN">拼音</h2><span class="ip-bar"><i style="width:${Math.round(n / stage.length * 100)}%"></i></span><span class="ip-n">${n}/${stage.length}</span></div>
-        <div class="ja-toc">${stage.map((s,i) => `<button class="ja-rw py-stage${done(s.id) ? ' done' : ''}" type="button" data-i="${i}" ${i === current ? 'aria-current="step"' : ''}>
+        <details class="pyg-lookup"><summary>Find a syllable</summary><label>Search pinyin<input type="search" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ma, mā, ma3, lü…" /></label><div class="pyg-lookup-list"></div><p role="status" aria-live="polite"></p></details><div class="ja-toc">${stage.map((s,i) => `<button class="ja-rw py-stage${done(s.id) ? ' done' : ''}" type="button" data-i="${i}" ${i === current ? 'aria-current="step"' : ''}>
            <strong class="py-num">${i+1}</strong><span class="py-name"><b>${s.name}</b><small lang="zh-Latn">${s.sample}</small></span>
            ${done(s.id) ? '<i class="ja-ok" aria-label="Completed">✓</i>' : '<span class="py-go" aria-hidden="true">' + goIcon + '</span>'}</button>`).join('')}</div>
-        </section><details class="py-credits"><summary>Audio credits</summary><p>Syllables · Chen Wang, Hugo Lopez, Nicolas Vion (2013), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Words · Yue Tan, Shtooka Project, <a href="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA 3.0 US</a>. <a href="https://github.com/hugolpz/audio-cmn">Original recordings</a>.</p></details>`);
+        </section><details class="py-credits"><summary>Audio credits</summary><p>Syllables · Chen Wang, Hugo Lopez, Nicolas Vion (2013), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Words · Yue Tan, Shtooka Project, <a href="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA 3.0 US</a>. <a href="https://github.com/hugolpz/audio-cmn">Original recordings</a>. Sound index derived from Unicode 17.0 Unihan, kMandarin and kTGH. <a href="pinyin/unicode-LICENSE.txt">Unicode data license</a>.</p></details>`);
       page.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
         Sound.tap(); const i = +b.dataset.i;
         if (stage[i].id === 'words') openWords(); else Shell.go(reference, i);
       });
-      load(); view.appendChild(page);
-    }
+      mountLookup(page,chartLife);load(); view.appendChild(page);
+    }, unmount(){if(chartLife)chartLife.end();stop();}
   };
   const sound = (key, label, extra='') => `<button type="button" class="py-cell" data-sound="${key}" aria-label="Play ${mark(key)}">${extra}<b lang="zh-Latn">${label || mark(key)}</b></button>`;
   const initial = key => /^(zh|ch|sh|[bpmfdtnlgkhjqxzcsr])/.exec(key)[0];
@@ -142,9 +198,11 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
   let refLife;
   const reference = {
     id:'zh-pinyin-sounds', mount(view, i) {
-      refLife = Life(); const life = refLife, s = stage[i];
+      const s=stage[i]; if (!s) return Shell.go(charts);
+      if (s.id==='words') return openWords();
+      refLife = Life(); const life = refLife;
       view.dataset.pinyinGame = 'zh-sounds';
-      Shell.title(s.name); Shell.back(() => Shell.go(menu)); Sound.song('calm'); view.classList.add('scroll');
+      Shell.title(s.name); Shell.back(() => Shell.go(charts)); Sound.song('calm'); view.classList.add('scroll');
       const page = h('section','ja-ls py-ref',`<div class="ip-top"><span class="ip-ch">Pinyin</span><span class="ip-bar"><i style="width:${Math.round((i+1) / stage.length * 100)}%"></i></span><span class="ip-n">${i+1}/${stage.length}</span></div>
         <div class="py-reference">${referenceBody(i)}</div><div class="btns py-start"><button type="button" class="cta">Practice</button></div>
         <p class="py-note" role="status"></p>`);
@@ -226,7 +284,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
   function round(i) {
     const s = stage[i], fin = s.id === 'finals' ? FIN[finTab] : null;
     return {title:fin ? fin.name : s.name, label:'Pinyin '+(i+1), game:'zh-'+s.id, questions:()=>questions(i, fin),
-      play:key=>play([key]), stop, toMenu:()=>Shell.go(menu), back:()=>Shell.go(reference,i),
+      play:key=>play([key]), stop, toMenu:()=>Shell.go(charts), back:()=>Shell.go(reference,i),
       finish:()=>{
         if (!fin) return markDone(s);
         Pet.kv.set(finKey(fin.id), '1');      // a group is done after one practice round; the step is done when all four are
@@ -239,12 +297,12 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     const words = vocabulary.map(([zh,pinyin,,en,traditional,spoken],i)=>({ko:zh, zh, pinyin, en, alts:traditional ? [traditional] : [], spoken, art:lookup[i].art}));
     WordArt.preload(words);
     Shell.go(speaking, {id:'zh:pinyin:words', app:'zh', game:'zh-words', lang:'zh', title:stage[stage.length - 1].name, why:'Chinese · Try with words',
-      words, keepOrder:true, penalty:true, play:w=>play([w.zh]), stop, alternative:()=>openWordListening(words), exit:()=>Shell.go(menu),
-      onFinish:({graded,total})=>{ if (graded === total) markDone(stage[4]); }});
+      words, keepOrder:true, penalty:true, play:w=>play([w.zh]), stop, alternative:()=>openWordListening(words), exit:()=>Shell.go(charts),
+      onFinish:({graded,total})=>{ if (graded === total) markDone(stage.find(s => s.id === 'words')); }});
   }
   function openWordListening(words) {
     const byWord = new Map(words.map(w=>[w.zh,w]));
-    const menuBack = ()=>Shell.go(menu);
+    const menuBack = ()=>Shell.go(charts);
     Shell.go(listening, {practice:{
       title:'Listen & choose', label:'Pinyin ' + stage.length, game:'zh-word-listen',
       questions:()=>take(words,10).map(w=>({
@@ -256,5 +314,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       finish:()=>Pet.gameDone('zh-word-listen:'+Date.now().toString(36),'zh-word-listen')
     }});
   }
-  return {hub, menu, reference};
+  const menu = window.makePinyinGuide({Shell, Sound, Pet, WordArt, ART, h, mark, speakIcon, stop,
+    play:key=>play([key]), grade:gradeGuided, toLibrary:()=>Shell.go(charts), toHub:()=>Shell.go(hub)});
+  return {hub, menu, reference, charts};
 };

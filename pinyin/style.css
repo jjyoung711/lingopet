@@ -85,3 +85,244 @@
 .py-more .py-cell { padding:4px 1px; }
 .py-more em { color:#116a50; font-style:normal; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#92d2b8; }
 @media (max-width:380px) { .py-more { grid-template-columns:38px repeat(4,minmax(0,1fr)); gap:3px; } }
+
+/* Guided Pinyin uses the same controls and font as the other language courses. */
+.pyg-menu,.pyg-session {
+  width: min(100%,450px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--ink,#20382f);
+  padding: 10px 10px 24px;
+  box-sizing: border-box;
+  font-family: var(--font-ui,system-ui);
+}
+
+.pyg-menu .h-title,.pyg-session h2,.pyg-menu h3 {
+  margin: 0;
+  line-height: 1.22;
+}
+
+.pyg-today,.pyg-card,.pyg-read {
+  background: #fff;
+  border: 1.5px solid #cdded5;
+  border-radius: 19px;
+  padding: 20px 18px;
+}
+
+.pyg-today {
+  background: #f0f8f2;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+}
+.pyg-today p,.pyg-today h3 {
+  margin: 0;
+}
+.pyg-today p,.pyg-position {
+  color: #50645a;
+  font-size: 14px;
+  font-weight: 700;
+}
+.pyg-today h3 {
+  font-size: clamp(22px,5.5vw,29px);
+}
+
+.pyg-menu button,.pyg-session button,.pyg-menu summary,.pyg-session summary {
+  cursor: pointer;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.pyg-menu summary,.pyg-read summary {
+  padding: 12px 2px;
+}
+.pyg-menu button:focus-visible,.pyg-session button:focus-visible,.pyg-menu summary:focus-visible,.pyg-session summary:focus-visible {
+  outline: 3px solid #137353;
+  outline-offset: 3px;
+}
+
+.pyg-browse {
+  padding: 2px 12px;
+  border-bottom: 1px solid #d5e1da;
+}
+.pyg-browse details {
+  margin-left: 10px;
+}
+.pyg-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 8px;
+  color: inherit;
+  font: inherit;
+}
+.pyg-link span {
+  color: #167250;
+}
+.pyg-manual {
+  color: #155c4a;
+  font-weight: 700;
+}
+.pyg-wide {
+  width: 100%;
+}
+
+.pyg-position {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.pyg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: center;
+}
+.pyg-session p {
+  margin: 0;
+  line-height: 1.47;
+}
+.pyg-hint {
+  font-size: 15px;
+  color: #40544b;
+}
+.pyg-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pyg-pair button,.pyg-play {
+  border: 2px solid #cbdcd1;
+  border-bottom-width: 3px;
+  border-radius: 13px;
+  background: white;
+  color: #203d31;
+  font: 700 17px/1.35 var(--font-ui,system-ui);
+  min-width: 0;
+  padding: 9px 5px;
+}
+
+.pyg-pair button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+}
+.pyg-pair button b,.pyg-word b,.pyg-reading {
+  font: 800 clamp(25px,7vw,36px)/1.45 Nunito,Arial,sans-serif;
+}
+.pyg-pair button small {
+  font-size: 14px;
+}
+.pyg-pair button.heard {
+  border-color: #5f9f83;
+}
+.pyg-pair button.is-right {
+  opacity: 1;
+  background: #d7f1e1;
+  color: #174c33;
+  border-color: #42936b;
+}
+.pyg-pair button.is-wrong {
+  opacity: .78;
+  border-style: dashed;
+}
+.pyg-session button:disabled {
+  cursor: default;
+}
+.pyg-next:disabled,.pyg-pair button:disabled:not(.is-right):not(.is-wrong) {
+  opacity: .53;
+}
+
+.pyg-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.pyg-session button svg {
+  width: 22px;
+  height: 22px;
+}
+.pyg-word,.pyg-read-box {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+}
+.pyg-word .wa {
+  width: min(45vw,145px);
+  height: 90px;
+}
+.pyg-status {
+  min-height: 1.35em;
+  color: #225c43;
+  font-weight: 750;
+}
+.pyg-complete {
+  text-align: center;
+}
+.pyg-read {
+  text-align: left;
+  padding: 3px 13px;
+}
+.pyg-read-box {
+  padding: 5px 0 14px;
+  text-align: center;
+  gap: 9px;
+}
+.pyg-read-box>b,.pyg-result-word {
+  font: 800 31px/1.4 Nunito,Arial,sans-serif;
+}
+.pyg-read-box audio {
+  width: min(100%,280px);
+}
+.pyg-session [hidden] {
+  display: none!important;
+}
+.pyg-card h2:focus {
+  outline: none;
+}
+
+
+.pyg-lookup {
+  padding: 5px 12px 12px;
+  text-align: left;
+}
+.pyg-lookup summary {
+  cursor: pointer;
+  padding: 12px 0;
+  min-height: 44px;
+}
+.pyg-lookup label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.pyg-lookup input {
+  width: 100%;
+  font: inherit;
+  font-size: 17px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1.5px solid #b5cabb;
+  border-radius: 10px;
+}
+.pyg-lookup-list {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.pyg-lookup p {
+  margin: 5px 0;
+}
+.pyg-lookup .pyg-play {
+  min-height: 44px;
+}
