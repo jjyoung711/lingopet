@@ -256,5 +256,5 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       finish:()=>Pet.gameDone('zh-word-listen:'+Date.now().toString(36),'zh-word-listen')
     }});
   }
-  return {hub};
+  return {hub, menu, reference};
 };

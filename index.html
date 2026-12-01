@@ -95,7 +95,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.14.0', pend = false, busy = false;
+  var APPV = '12.15.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3703,6 +3703,30 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .qs-it[data-c="hg"] .qs-cat{background:#FF8A5B}.qs-it[data-c="voc"] .qs-cat{background:#4FA3F2}.qs-it[data-c="be"] .qs-cat{background:#F27BA8}
 .qs-it[data-c="conj"] .qs-cat{background:#9B7CF0}.qs-it[data-c="ja"] .qs-cat{background:#E85D75}.qs-it[data-c="zh"] .qs-cat{background:#E8A33D}
 .qs-it.done .qs-cat{filter:saturate(.45);opacity:.75}
+.qs-it[data-c="jal"] .qs-cat{background:#E85D75}.qs-it[data-c="jab"] .qs-cat{background:#F27BA8}.qs-it[data-c="jav"] .qs-cat{background:#4FA3F2}
+.qs-it[data-c="zhp"] .qs-cat{background:#E8A33D}.qs-it[data-c="zhl"] .qs-cat{background:#3FB6C9}
+.qs-it .qs-cat[lang="ja"],.qs-it .qs-cat[lang="zh-CN"]{font-family:'Noto Sans JP','Noto Sans SC','Hiragino Sans','PingFang SC',var(--font-ui)}
+/* 210단계: 언어 고르기 */
+.qs-langs{display:grid;gap:10px;margin-top:14px}
+.qs-lang{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:18px;background:#fff;text-align:left;box-shadow:0 1px 0 #EFE7D3,0 4px 14px -8px rgba(60,40,10,.4);color:inherit;font:inherit}
+.qs-lang:active{transform:translateY(1px)}
+.qs-lang.all{background:#F1FBF6}
+.ql-ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;font:900 24px/1 'Noto Sans KR','Noto Sans JP','Noto Sans SC','Apple SD Gothic Neo','Hiragino Sans','PingFang SC',var(--font-ui);background:#FF8A5B}
+.qs-lang[data-l="ja"] .ql-ic{background:#E85D75}.qs-lang[data-l="zh"] .ql-ic{background:#E8A33D}
+.qs-head .ql-ic{width:42px;height:42px;font-size:21px;border-radius:13px}
+.qs-head .ql-ic[lang="ja"]{background:#E85D75}.qs-head .ql-ic[lang="zh-CN"]{background:#E8A33D}
+.ql-tx{flex:1;min-width:0}
+.ql-tx b{display:block;font:900 16px/1.2 var(--font-ui);color:#22302B}
+.ql-tx small{display:block;margin-top:1px;font:700 12px/1.2 var(--font-ui);color:#7A8781}
+.ql-bar{display:block;height:6px;margin-top:7px;border-radius:3px;background:#EEE9DD;overflow:hidden}
+.ql-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5BD6B0,#2FC09A)}
+.ql-n{flex:none;min-width:52px;display:flex;flex-direction:column;align-items:center;gap:3px;font:800 13px/1 var(--font-ui);color:#7A8781}
+.ql-n b{font-size:18px;color:#22302B}
+.ql-n svg{width:24px;height:24px;color:#2FC09A}
+.ql-n em{font:900 10.5px/1 var(--font-ui);font-style:normal;color:#1E9C7B}
+.qs-bk{flex:none;width:34px;height:36px;margin-right:-4px;border:0;border-radius:12px;background:#F0ECE0;color:#4A5753;font:900 24px/1 var(--font-ui);padding:0 0 3px}
+.sk-toast{white-space:nowrap}.sk-toast.low{top:calc(max(70px,calc(env(safe-area-inset-top) + 64px)) + 70px)}.sk-toast b{white-space:nowrap}
+.sk-toast .sk-xp{white-space:nowrap;font:900 13px/1 var(--font-ui);font-style:normal;color:#fff;background:#2FC09A;border-radius:99px;padding:4px 8px}
 .qs-main{flex:1;min-width:0}
 .qs-main b{display:block;font:800 14px/1.25 var(--font-ui);color:#22302B}
 .qs-it.done .qs-main b{color:#5D7A6F;text-decoration:line-through;text-decoration-color:rgba(47,192,154,.7);text-decoration-thickness:2px}
@@ -8190,12 +8214,14 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       srs() { if (!S.srs) S.srs = SrsCore.blank(); return S.srs; },
       save(type, data) { commit(type, data); },
       expo() { if (!S.expo) S.expo = { v: 1, words: {} }; return S.expo; },   // 단어 넘기기: 본 횟수·들은 횟수 (퀴즈 기록과 따로)
-      /* 학습 한 라운드를 마침: 기록 + 오늘의 연속 학습 칸 (7일째면 +100코인, 한 번만) */
+      /* 학습 한 라운드를 마침: 기록 + 오늘의 연속 학습 칸 (하루 첫 칸 +10 XP, 7일째면 포토카드) */
       gameDone(evt, game) {
         if (!ready || !PetCore.finish(S, evt, game, now())) return;
         studyEv({ k: 'done', game, evt });
         const st = StreakCore.mark(S, now());
         commit('stats');
+        st.xp = 0;      // 210단계: 오늘 첫 공부(불꽃 한 칸) = +10 XP (하루 지나서 받는 +10 XP와 따로 → 공부한 날은 하루 20 XP)
+        if (st.changed && typeof GRAD_ON !== 'undefined' && GRAD_ON) { try { const xr = PetCore.xpAdd(S, 10, now(), pauses()); if (xr && xr.added) { st.xp = xr.added; commit('xp', xr); emit('xp-add', Object.assign({ why: 'Daily study' }, xr)); } } catch (e) { /* 무시 */ } }
         if (st.changed) emit('streak', st);
         if (st.reward) { emit('coin-fx', st.reward); emit('streak-reward', st); }
         if (st.card) emit('streak-card', st);      // 208단계: 포토카드
@@ -10760,7 +10786,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const sec = h('section', 'streak'); v.appendChild(sec);
         const paint = () => {
           const st = Pet.streak();
-          sec.innerHTML = `<h2 class="h-title">7-Day Streak</h2><p class="sk-p">Learn every day for 7 days to earn a new photocard!</p>
+          sec.innerHTML = `<h2 class="h-title">7-Day Streak</h2><p class="sk-p">Learn every day for 7 days to earn a new photocard! Each day you learn also gives your pet <b>+10 XP</b>.</p>
             ${streakDays(st)}
             <p class="sk-rule">${ALBUM_IC}<span>7 days in a row = 1 photocard</span></p><button class="ghost sk-al" type="button">Open my Album</button>
             ${st.todayDone ? `<p class="sk-done">${CHECK_IC}<span>Done for today! See you tomorrow.</span></p>` : '<button class="cta sk-go" type="button">Start learning</button>'}`;
@@ -10775,9 +10801,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   };
   /* 오늘 칸을 채웠을 때 작은 알림, 7일째에는 보물상자가 열리고 코인이 잔액으로 들어감 */
   const StreakFx = {
-    toast(n) {
-      const t = h('div', 'sk-toast', `${TAB_IC.progress}<b>Day ${n}</b>${CHECK_IC}`); t.setAttribute('role', 'status'); document.body.appendChild(t);
-      setTimeout(() => t.remove(), 2200);
+    toast(n, xp) {
+      const t = h('div', 'sk-toast', `${TAB_IC.progress}<b>Day ${n}</b>${xp ? `<em class="sk-xp">+${xp} XP</em>` : ''}${CHECK_IC}`); t.setAttribute('role', 'status'); if (document.querySelector('.qs-toast')) t.classList.add('low'); document.body.appendChild(t);
+      setTimeout(() => t.remove(), xp ? 2800 : 2200);
     },
     reward() {
       if (document.querySelector('.sk-fx')) return;
@@ -10800,7 +10826,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     },
   };
   Pet.on((type) => { if (type === 'xp-add') { try { const r = document.querySelector('.pr-room'); if (r && typeof Grad !== 'undefined') Grad.paint({ room: r, stage: r.querySelector('.pr-stage') }); } catch (e) { /* 무시 */ } } });      // 207단계: 퀘스트 XP → 막대
-  Pet.on((type, d) => { if (type === 'streak-reward') StreakFx.reward(); else if (type === 'streak-card') setTimeout(() => Album.reveal(d.card), 600); else if (type === 'streak' && d && !d.reward && !d.card) StreakFx.toast(d.n); });
+  Pet.on((type, d) => { if (type === 'streak-reward') StreakFx.reward(); else if (type === 'streak-card') setTimeout(() => Album.reveal(d.card), 600); else if (type === 'streak' && d && !d.reward && !d.card) StreakFx.toast(d.n, d.xp); });
+  window.__gameDoneTest = (g) => Pet.gameDone('test-done:' + Date.now().toString(36), g || 'test');      // 확인용 (한 판 끝 → 불꽃·XP)
 
   /* ───────── 162단계: 하루 첫 Streak 알림 ─────────
      그날(현지 날짜, 자정이 지나면 새날) 앱을 처음 열면: 7-Day Streak 카드가 뿅 → 지금까지 한 날의 불꽃이 차례로 활·활·활 → 내 펫이 폼폼을 들고 '파이팅!' → 저절로 사라짐.
@@ -11407,71 +11434,106 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     return { add, data, cardHTML, art, btnHTML, paintBtn, Screen, zoom, reveal, SET };
   })();
   window.__album = Album;      // 확인용
-  /* ═════════ 207단계: 오늘의 퀘스트 (Today's Quests) ═════════
-     · 매일(기기 현지 날짜) 새 퀘스트 10개 — 날짜·학생마다 정해진 순서로 골라서 새로고침해도 같음
-     · 하나를 끝내면 +1 XP (졸업까지 더 빨리). 펫이 없거나 졸업·비석이면 기록만
-     · 교사 관점: 한 가지 게임만 반복하지 않게 여러 갈래(한글 강의·쓰기·소리, 단원별 어휘 게임, 기본 표현, 활용, 복습)에서 고루 뽑음
-       단원 퀘스트는 최근에 공부한 단원 + 그 다음 단원 + 지난 단원 하나 (복습)
-     · 일본어·중국어를 공부한 기록이 있으면 그 언어 퀘스트도 섞음
+  /* ═════════ 207단계 → 210단계: 오늘의 퀘스트 (Today's Quests) — 언어별 ═════════
+     · 퀘스트 창을 열면 먼저 언어 고르기: Korean · Japanese · Chinese → 고른 언어의 오늘 퀘스트 10개
+     · 한 개 끝낼 때마다 +1 XP → 한 언어를 다 하면 +10 XP, 세 언어를 다 하면 +30 XP (하루)
+     · 매일(기기 현지 날짜) 새로 — 날짜·학생마다 정해진 순서라 새로고침해도 같음
+     · 교사 관점: 한 가지만 반복하지 않게 여러 갈래에서 고루
+       한국어: 단원 어휘(최근 단원·다음 단원·지난 단원 복습)·한글·기본 표현·활용 / 일본어: 글자·기본 표현·어휘 주제 / 중국어: 병음 6단계 연습·듣기
      · 진행은 공부 신호(study-ev: right·done·lesson)로 셈 — 앱 어디서 공부해도 바로 반영 */
   const DailyQuest = (() => {
     const N = 10;
+    const LANGS = [
+      { id: 'ko', name: 'Korean', native: '한국어', ic: '한', lang: 'ko' },
+      { id: 'ja', name: 'Japanese', native: '日本語', ic: 'あ', lang: 'ja' },
+      { id: 'zh', name: 'Chinese', native: '中文', ic: '中', lang: 'zh-CN' },
+    ];
     const dayKey = () => { const d = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
     const VOC = ['merge', 'syllable', 'build', 'rain', 'connect', 'beat', 'match', 'swipe', 'say'];
-    const unitIn = (ev, u) => !!u && new RegExp('(^|[:\\s])' + u.replace('-', '\\-') + '[:\\s]').test((ev.evt || '') + ' ' + (ev.why || '') + ' ');
-    const isG = (ev, list) => list.includes(ev.game);
+    const isJv = (e) => /(^|:)jv-/.test(e.evt || '');                       // 일본어 어휘 주제 (한국어와 같은 게임 엔진)
+    const koVoc = (e) => VOC.includes(e.game) && !isJv(e);
+    const unitIn = (ev, u) => !!u && new RegExp('(^|[:\\s])' + u.replace(/[-.]/g, '\\$&') + '[:\\s]').test((ev.evt || '') + ' ' + (ev.why || '') + ' ');
+    const has = (e, re) => re.test(e.evt || '');
     const HG_GAMES = ['hg-letter', 'hg-word', 'hg-build', 'hg-syl', 'hg-rv-build', 'hg-rain', 'hg-syllable', 'hg-connect', 'hg-beat', 'hg-f6-sort', 'hg-f6-listen', 'hg-f6-read', 'hg-write'];
-    const ZH_PRAC = ['zh-tones', 'zh-vowels', 'zh-initials', 'zh-finals', 'zh-syllables'];
-    /* 퀘스트 틀: id · 갈래(cat) · 글 · 목표 수(n) · 맞는 신호(m) · 가는 곳(go) */
+    const zhTap = (st) => (e) => e.k === 'right' && e.game === 'zh-sounds' && has(e, new RegExp('zh[tr]:' + st + ':'));
+    /* 퀘스트 틀: 언어(L) · 갈래(cat) · 글(t) · 작은 글(sub) · 목표 수(n) · 맞는 신호(m) · 가는 곳(go) */
     const T = {
-      'hg-lesson': { cat: 'hg', t: 'Watch a Hangul lesson', sub: 'Introduction or Pronunciation Rules', n: 1, m: (e) => e.k === 'lesson' && (e.u === 'intro' || e.u === 'pron' || /^pron/.test(e.u)), go: 'hangul' },
-      'hg-write': { cat: 'hg', t: 'Write 5 Hangul letters', sub: 'Hangul · Write', n: 5, m: (e) => e.k === 'right' && e.game === 'hg-write', go: 'hangul' },
-      'hg-sounds': { cat: 'hg', t: 'Listen to 6 Hangul sounds', sub: 'Hangul · Learn Sounds', n: 2, m: (e) => e.k === 'right' && e.game === 'hg-sounds', go: 'hangul' },
-      'hg-quiz': { cat: 'hg', t: 'Get 5 right in a Hangul game', sub: 'Any Hangul unit game', n: 5, m: (e) => e.k === 'right' && isG(e, HG_GAMES), go: 'hangul' },
-      'hg-finish': { cat: 'hg', t: 'Finish a Hangul game', sub: 'Play one round to the end', n: 1, m: (e) => e.k === 'done' && /^hg-/.test(e.game || ''), go: 'hangul' },
-      'hg-words': { cat: 'hg', t: 'Learn Hangul words with cards', sub: 'Hangul · Learn Words (3 cards)', n: 1, m: (e) => e.k === 'right' && e.game === 'hg-swipe', go: 'hangul' },
-      'hg-type': { cat: 'hg', t: 'Finish a typing lesson', sub: 'Hangul · Learn to Type', n: 1, m: (e) => e.k === 'lesson' && e.u === 'type', go: 'hangul' },
-      'hg-unit': { cat: 'hg', t: 'Finish a Hangul activity', sub: 'Any activity in a Hangul unit', n: 1, m: (e) => e.k === 'lesson' && !['intro', 'pron', 'type'].includes(e.u), go: 'hangul' },
-      'be-cards': { cat: 'be', t: 'Learn 3 Basic Expressions', sub: 'Basic Expressions · Learn', n: 1, m: (e) => e.k === 'right' && e.game === 'be-swipe', go: 'basic' },
-      'be-match': { cat: 'be', t: 'Get 3 right in Picture Match', sub: 'Basic Expressions · Picture Match', n: 3, m: (e) => e.k === 'right' && e.game === 'be-match', go: 'basic' },
-      'be-say': { cat: 'be', t: 'Say 3 Basic Expressions', sub: 'Basic Expressions · Say It', n: 3, m: (e) => e.k === 'right' && e.game === 'be-say', go: 'basic' },
-      'conj': { cat: 'conj', t: 'Get 5 right in Conjugation', sub: 'Conjugation Practice', n: 5, m: (e) => e.k === 'right' && e.game === 'conj', go: 'conj' },
-      'conj-done': { cat: 'conj', t: 'Finish a Conjugation round', sub: 'Conjugation Practice', n: 1, m: (e) => e.k === 'done' && e.game === 'conj', go: 'conj' },
-      'voc-any': { cat: 'voc', t: 'Get 5 right in any word game', sub: 'Vocabulary · any unit', n: 5, m: (e) => e.k === 'right' && isG(e, VOC), go: 'vocab' },
-      'ja-cards': { cat: 'ja', t: 'Learn 3 Japanese letters', sub: 'Japanese Letters · cards', n: 1, m: (e) => e.k === 'right' && e.game === 'ja-cards', go: 'ja' },
-      'ja-listen': { cat: 'ja', t: 'Get 5 right in Listen & Choose', sub: 'Japanese Letters', n: 5, m: (e) => e.k === 'right' && e.game === 'ja-listen', go: 'ja' },
-      'ja-write': { cat: 'ja', t: 'Write 3 Japanese letters', sub: 'Japanese Letters · Write', n: 3, m: (e) => e.k === 'right' && e.game === 'ja-write', go: 'ja' },
-      'ja-be': { cat: 'ja', t: 'Learn 3 Japanese expressions', sub: 'Japanese · Basic Expressions', n: 1, m: (e) => e.k === 'right' && (e.game === 'ja-be-learn' || e.game === 'ja-match'), go: 'ja' },
-      'zh-sounds': { cat: 'zh', t: 'Listen to 6 pinyin sounds', sub: 'Chinese · Pinyin', n: 2, m: (e) => e.k === 'right' && e.game === 'zh-sounds', go: 'zh' },
-      'zh-prac': { cat: 'zh', t: 'Get 5 right in pinyin practice', sub: 'Chinese · Pinyin', n: 5, m: (e) => e.k === 'right' && isG(e, ZH_PRAC), go: 'zh' },
-      'zh-words': { cat: 'zh', t: 'Get 5 right with Chinese words', sub: 'Chinese · Try with words', n: 5, m: (e) => e.k === 'right' && (e.game === 'zh-words' || e.game === 'zh-word-listen'), go: 'zh' },
+      /* 한국어 */
+      'hg-lesson': { L: 'ko', cat: 'hg', t: 'Watch a Hangul lesson', sub: 'Introduction or Pronunciation Rules', n: 1, m: (e) => e.k === 'lesson' && (e.u === 'intro' || /^pron/.test(e.u || '')), go: 'hangul' },
+      'hg-write': { L: 'ko', cat: 'hg', t: 'Write 5 Hangul letters', sub: 'Hangul · Write', n: 5, m: (e) => e.k === 'right' && e.game === 'hg-write', go: 'hangul' },
+      'hg-sounds': { L: 'ko', cat: 'hg', t: 'Listen to 6 Hangul sounds', sub: 'Hangul · Learn Sounds', n: 2, m: (e) => e.k === 'right' && e.game === 'hg-sounds', go: 'hangul' },
+      'hg-quiz': { L: 'ko', cat: 'hg', t: 'Get 5 right in a Hangul game', sub: 'Any Hangul unit game', n: 5, m: (e) => e.k === 'right' && HG_GAMES.includes(e.game), go: 'hangul' },
+      'hg-finish': { L: 'ko', cat: 'hg', t: 'Finish a Hangul game', sub: 'Play one round to the end', n: 1, m: (e) => e.k === 'done' && /^hg-/.test(e.game || ''), go: 'hangul' },
+      'hg-words': { L: 'ko', cat: 'hg', t: 'Learn Hangul words with cards', sub: 'Hangul · Learn Words (3 cards)', n: 1, m: (e) => e.k === 'right' && e.game === 'hg-swipe', go: 'hangul' },
+      'hg-type': { L: 'ko', cat: 'hg', t: 'Finish a typing lesson', sub: 'Hangul · Learn to Type', n: 1, m: (e) => e.k === 'lesson' && e.u === 'type', go: 'hangul' },
+      'hg-unit': { L: 'ko', cat: 'hg', t: 'Finish a Hangul activity', sub: 'Any activity in a Hangul unit', n: 1, m: (e) => e.k === 'lesson' && !['intro', 'type'].includes(e.u) && !/^pron/.test(e.u || ''), go: 'hangul' },
+      'be-cards': { L: 'ko', cat: 'be', t: 'Learn 3 Basic Expressions', sub: 'Basic Expressions · Learn', n: 1, m: (e) => e.k === 'right' && e.game === 'be-swipe', go: 'basic' },
+      'be-match': { L: 'ko', cat: 'be', t: 'Get 3 right in Picture Match', sub: 'Basic Expressions · Picture Match', n: 3, m: (e) => e.k === 'right' && e.game === 'be-match', go: 'basic' },
+      'be-say': { L: 'ko', cat: 'be', t: 'Say 3 Basic Expressions', sub: 'Basic Expressions · Say It', n: 3, m: (e) => e.k === 'right' && e.game === 'be-say', go: 'basic' },
+      'conj': { L: 'ko', cat: 'conj', t: 'Get 5 right in Conjugation', sub: 'Conjugation Practice', n: 5, m: (e) => e.k === 'right' && e.game === 'conj', go: 'conj' },
+      'conj-done': { L: 'ko', cat: 'conj', t: 'Finish a Conjugation round', sub: 'Conjugation Practice', n: 1, m: (e) => e.k === 'done' && e.game === 'conj', go: 'conj' },
+      'voc-any': { L: 'ko', cat: 'voc', t: 'Get 5 right in any word game', sub: 'Vocabulary · any unit', n: 5, m: (e) => e.k === 'right' && koVoc(e), go: 'vocab' },
+      'voc-finish': { L: 'ko', cat: 'voc', t: 'Finish a word game', sub: 'Vocabulary · any unit', n: 1, m: (e) => e.k === 'done' && koVoc(e), go: 'vocab' },
+      /* 일본어 */
+      'ja-hira': { L: 'ja', cat: 'jal', t: 'Learn 3 hiragana letters', sub: 'Japanese Letters · ひらがな cards', n: 1, m: (e) => e.k === 'right' && e.game === 'ja-cards' && has(e, /ja-hira:/), go: 'ja-letters' },
+      'ja-kata': { L: 'ja', cat: 'jal', t: 'Learn 3 katakana letters', sub: 'Japanese Letters · カタカナ cards', n: 1, m: (e) => e.k === 'right' && e.game === 'ja-cards' && has(e, /ja-kata:/), go: 'ja-letters' },
+      'ja-listen-h': { L: 'ja', cat: 'jal', t: 'Hiragana: 5 right in Listen & Choose', sub: 'Japanese Letters · ひらがな', n: 5, m: (e) => e.k === 'right' && e.game === 'ja-listen' && has(e, /:hira:/), go: 'ja-letters' },
+      'ja-listen-k': { L: 'ja', cat: 'jal', t: 'Katakana: 5 right in Listen & Choose', sub: 'Japanese Letters · カタカナ', n: 5, m: (e) => e.k === 'right' && e.game === 'ja-listen' && has(e, /:kata:/), go: 'ja-letters' },
+      'ja-write': { L: 'ja', cat: 'jal', t: 'Write 3 Japanese letters', sub: 'Japanese Letters · Write', n: 3, m: (e) => e.k === 'right' && e.game === 'ja-write', go: 'ja-letters' },
+      'ja-finish': { L: 'ja', cat: 'jal', t: 'Finish a Japanese letter game', sub: 'Listen & Choose or Write, to the end', n: 1, m: (e) => e.k === 'done' && /^ja-(listen|write)/.test(e.game || ''), go: 'ja-letters' },
+      'ja-be': { L: 'ja', cat: 'jab', t: 'Learn 3 Japanese expressions', sub: 'Japanese · Basic Expressions', n: 1, m: (e) => e.k === 'right' && e.game === 'ja-be-learn', go: 'ja-be' },
+      'ja-match': { L: 'ja', cat: 'jab', t: 'Get 3 right in Picture Match', sub: 'Japanese · Basic Expressions', n: 3, m: (e) => e.k === 'right' && e.game === 'ja-match', go: 'ja-be' },
+      'ja-say': { L: 'ja', cat: 'jab', t: 'Say 3 Japanese expressions', sub: 'Japanese · Say It', n: 3, m: (e) => e.k === 'right' && e.game === 'ja-say', go: 'ja-be' },
+      'jv-any': { L: 'ja', cat: 'jav', t: 'Get 5 right in any Japanese word game', sub: 'Japanese · Vocabulary', n: 5, m: (e) => e.k === 'right' && VOC.includes(e.game) && isJv(e), go: 'ja-voc' },
+      'jv-finish': { L: 'ja', cat: 'jav', t: 'Finish a Japanese word game', sub: 'Japanese · Vocabulary', n: 1, m: (e) => e.k === 'done' && VOC.includes(e.game) && isJv(e), go: 'ja-voc' },
+      /* 중국어 (병음 6단계) */
+      'zh-tones': { L: 'zh', cat: 'zhp', t: 'Four tones: 5 right in Practice', sub: 'Pinyin 1 · Four tones', n: 5, m: (e) => e.k === 'right' && e.game === 'zh-tones', go: 'zh-1' },
+      'zh-vowels': { L: 'zh', cat: 'zhp', t: 'Vowels: 5 right in Practice', sub: 'Pinyin 2 · Vowels', n: 5, m: (e) => e.k === 'right' && e.game === 'zh-vowels', go: 'zh-2' },
+      'zh-initials': { L: 'zh', cat: 'zhp', t: 'Initials: 5 right in Practice', sub: 'Pinyin 3 · Initials', n: 5, m: (e) => e.k === 'right' && e.game === 'zh-initials', go: 'zh-3' },
+      'zh-finals': { L: 'zh', cat: 'zhp', t: 'More finals: 5 right in Practice', sub: 'Pinyin 4 · More finals', n: 5, m: (e) => e.k === 'right' && e.game === 'zh-finals', go: 'zh-4' },
+      'zh-syllables': { L: 'zh', cat: 'zhp', t: 'Build syllables: 5 right', sub: 'Pinyin 5 · Build syllables', n: 5, m: (e) => e.k === 'right' && e.game === 'zh-syllables', go: 'zh-5' },
+      'zh-words': { L: 'zh', cat: 'zhp', t: 'Try with words: 5 right', sub: 'Pinyin 6 · Try with words', n: 5, m: (e) => e.k === 'right' && (e.game === 'zh-words' || e.game === 'zh-word-listen'), go: 'zh-6' },
+      'zh-l-tones': { L: 'zh', cat: 'zhl', t: 'Listen to 3 sounds in Four tones', sub: 'Pinyin 1 · tap the sounds', n: 1, m: zhTap('tones'), go: 'zh-1' },
+      'zh-l-vowels': { L: 'zh', cat: 'zhl', t: 'Listen to 3 sounds in Vowels', sub: 'Pinyin 2 · tap the sounds', n: 1, m: zhTap('vowels'), go: 'zh-2' },
+      'zh-l-initials': { L: 'zh', cat: 'zhl', t: 'Listen to 6 sounds in Initials', sub: 'Pinyin 3 · tap the sounds', n: 2, m: zhTap('initials'), go: 'zh-3' },
+      'zh-l-finals': { L: 'zh', cat: 'zhl', t: 'Listen to 6 sounds in More finals', sub: 'Pinyin 4 · tap the sounds', n: 2, m: zhTap('finals'), go: 'zh-4' },
+      'zh-l-syl': { L: 'zh', cat: 'zhl', t: 'Listen to 3 sounds in Build syllables', sub: 'Pinyin 5 · tap the sounds', n: 1, m: zhTap('syllables'), go: 'zh-5' },
+      'zh-finish': { L: 'zh', cat: 'zhp', t: 'Finish a Pinyin practice', sub: 'Any Pinyin step, to the end', n: 1, m: (e) => e.k === 'done' && /^zh-/.test(e.game || ''), go: 'zh' },
     };
-    /* 단원 퀘스트 (u = '4-2' 등) */
-    const UNIT_T = [
-      ['any', (u) => `Unit ${u}: get 5 right in any game`, 'Vocabulary · all games', 5, (e, u) => e.k === 'right' && isG(e, VOC) && unitIn(e, u)],
-      ['syllable', (u) => `Unit ${u}: Picture Game, 5 right`, 'Vocabulary · Picture Game', 5, (e, u) => e.k === 'right' && e.game === 'syllable' && unitIn(e, u)],
-      ['merge', (u) => `Unit ${u}: Jamo Game, 5 right`, 'Vocabulary · Jamo Game', 5, (e, u) => e.k === 'right' && e.game === 'merge' && unitIn(e, u)],
-      ['build', (u) => `Unit ${u}: Check the Meaning, 5 right`, 'Vocabulary · Check the Meaning', 5, (e, u) => e.k === 'right' && e.game === 'build' && unitIn(e, u)],
-      ['rain', (u) => `Unit ${u}: catch 5 words in Word Rain`, 'Vocabulary · Word Rain', 5, (e, u) => e.k === 'right' && e.game === 'rain' && unitIn(e, u)],
-      ['connect', (u) => `Unit ${u}: finish Word Connect`, 'Vocabulary · Word Connect', 1, (e, u) => e.k === 'done' && e.game === 'connect' && unitIn(e, u)],
-      ['beat', (u) => `Unit ${u}: Say It on the Beat`, 'Vocabulary · speaking', 1, (e, u) => e.k === 'done' && e.game === 'beat' && unitIn(e, u)],
-      ['swipe', (u) => `Unit ${u}: learn 3 words with cards`, 'Vocabulary · Word Swipe', 1, (e, u) => e.k === 'right' && e.game === 'swipe' && unitIn(e, u)],
+    /* 한국어 단원 퀘스트 'u:4-2:rain' · 일본어 어휘 주제 퀘스트 'j:countries:rain' */
+    const VG = [
+      ['any', 'get 5 right in any game', 'all games', 5, 'right', null],
+      ['syllable', 'Picture Game, 5 right', 'Picture Game', 5, 'right', 'syllable'],
+      ['merge', 'Jamo Game, 5 right', 'Jamo Game', 5, 'right', 'merge'],
+      ['build', 'Check the Meaning, 5 right', 'Check the Meaning', 5, 'right', 'build'],
+      ['rain', 'catch 5 words in Word Rain', 'Word Rain', 5, 'right', 'rain'],
+      ['connect', 'finish Word Connect', 'Word Connect', 1, 'done', 'connect'],
+      ['beat', 'Say It on the Beat', 'speaking', 1, 'done', 'beat'],
+      ['swipe', 'learn 3 words with cards', 'Word Swipe', 1, 'right', 'swipe'],
     ];
+    const vg = (g) => VG.find((x) => x[0] === g);
     function topics() { try { return TEXTBOOKS.flatMap((b) => b.topics()); } catch (e) { return []; } }
-    function topicOf(u) { return topics().find((t) => t.id === u) || null; }
+    function decks() { try { return JV.D.decks.map((k) => k.id); } catch (e) { return []; } }
+    function jvName(d) { try { return JV.D.decks.find((k) => k.id === d).en; } catch (e) { return d; } }
+    const gm = (x, e) => e.k === x[4] && (x[5] ? e.game === x[5] : VOC.includes(e.game));
     function defOf(id) {
       if (T[id]) return Object.assign({ id }, T[id]);
-      const m = /^u:([^:]+):(.+)$/.exec(id); if (!m) return null;
-      const x = UNIT_T.find((r) => r[0] === m[2]); if (!x) return null;
-      return { id, cat: 'voc', t: x[1](m[1]), sub: x[2], n: x[3], m: (e) => x[4](e, m[1]), go: 'unit:' + m[1] + ':' + m[2] };
+      let m = /^u:([^:]+):(.+)$/.exec(id);
+      if (m) {
+        const x = vg(m[2]), u = m[1]; if (!x) return null;
+        return { id, L: 'ko', cat: 'voc', t: `Unit ${u}: ${x[1]}`, sub: 'Vocabulary · ' + x[2], n: x[3], m: (e) => gm(x, e) && !isJv(e) && unitIn(e, u), go: 'unit:' + u + ':' + m[2] };
+      }
+      m = /^j:([^:]+):(.+)$/.exec(id);
+      if (m) {
+        const x = vg(m[2]), d = m[1], re = new RegExp('(^|:)jv-' + d.replace(/[-.]/g, '\\$&') + '[:\\s]'); if (!x) return null;
+        return { id, L: 'ja', cat: 'jav', t: `${jvName(d)}: ${x[1]}`, sub: 'Japanese · Vocabulary · ' + x[2], n: x[3], m: (e) => gm(x, e) && has(e, re), go: 'jv:' + d + ':' + m[2] };
+      }
+      return null;
     }
     /* 같은 날 같은 학생 = 같은 순서 */
     function rng(seed) { let h = 2166136261; for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
-    const pickN = (arr, n, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
-    function langs(S) {
-      const g = S.games || {}, used = (re) => Object.keys(g).some((k) => re.test(k) && (g[k].right || g[k].done));
-      return { ja: used(/^ja-/), zh: used(/^zh-/), ko: used(/^(?!ja-|zh-)/) || (!used(/^ja-/) && !used(/^zh-/)) };
-    }
+    const pickN = (arr, n, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, Math.max(0, n)); };
+    /* 한국어 단원: 최근에 공부한 단원 + 다음 단원 + 지난 단원 하나 (복습) */
     function units(S, r) {
       const all = topics().map((t) => t.id); if (!all.length) return [];
       const seen = []; (S.ledger || []).forEach((x) => { const m = /\b(\d+-\d+)\b/.exec(x.w || ''); if (m && all.includes(m[1]) && !seen.includes(m[1])) seen.push(m[1]); });
@@ -11479,37 +11541,48 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const older = all.slice(0, Math.max(0, i)); const old = older.length ? older[Math.floor(r() * older.length)] : null;
       return [...new Set([cur, next, old].filter(Boolean))];
     }
-    function make(S, day) {
-      const r = rng(day + '|' + ((S.profile && (S.profile.uid || S.profile.nick)) || '') + '|' + ((S.dog && S.dog.id) || '')), L = langs(S), out = [];
+    const ofL = (L, cat) => Object.keys(T).filter((id) => T[id].L === L && (!cat || T[id].cat === cat));
+    function make(S, day, L) {
+      const r = rng(day + '|' + L + '|' + ((S.profile && (S.profile.uid || S.profile.nick)) || '') + '|' + ((S.dog && S.dog.id) || '')), out = [];
       const add = (ids, n) => pickN(ids.filter((x) => !out.includes(x)), n, r).forEach((x) => out.push(x));
-      const extra = (L.ja ? 1 : 0) + (L.zh ? 1 : 0);
-      if (L.ja) add(['ja-cards', 'ja-listen', 'ja-write', 'ja-be'], L.ko ? 2 : 4);
-      if (L.zh) add(['zh-sounds', 'zh-prac', 'zh-words'], L.ko ? 2 : 3);
-      if (L.ko || out.length < N) {
-        const us = units(S, r), uq = [];
-        us.forEach((u, k) => pickN(UNIT_T.map((x) => x[0]), k === 0 ? 2 : 1, r).forEach((g) => uq.push('u:' + u + ':' + g)));
-        add(uq, Math.max(1, 4 - extra));
-        add(['hg-lesson', 'hg-write', 'hg-sounds', 'hg-quiz', 'hg-finish', 'hg-words', 'hg-type', 'hg-unit'], 3 - (extra > 1 ? 1 : 0));
-        add(['be-cards', 'be-match', 'be-say'], 1);
-        add(['conj', 'conj-done'], 1);
+      const games = VG.map((x) => x[0]);
+      if (L === 'ko') {
+        const uq = []; units(S, r).forEach((u, k) => pickN(games, k === 0 ? 2 : 1, r).forEach((g) => uq.push('u:' + u + ':' + g)));
+        add(uq, 4); add(ofL('ko', 'hg'), 3); add(ofL('ko', 'be'), 1); add(ofL('ko', 'conj'), 1); add(ofL('ko', 'voc'), 1);
+      } else if (L === 'ja') {
+        const jg = games.filter((g) => g !== 'merge');      // 일본어 어휘에는 Jamo Game이 없음
+        const dq = []; pickN(decks(), 2, r).forEach((d, k) => pickN(jg, k === 0 ? 2 : 1, r).forEach((g) => dq.push('j:' + d + ':' + g)));
+        add(ofL('ja', 'jal'), 4); add(ofL('ja', 'jab'), 2); add(dq, 3); add(ofL('ja', 'jav'), 1);
+      } else {
+        add(ofL('zh', 'zhp'), 6); add(ofL('zh', 'zhl'), 3); add(['zh-finish'], 1);
       }
-      const fill = Object.keys(T).filter((id) => (T[id].cat !== 'ja' || L.ja) && (T[id].cat !== 'zh' || L.zh));      // 모자라면 이 학생이 공부하는 언어의 갈래에서
-      add(fill, N - out.length);
+      add(ofL(L), N - out.length);      // 모자라면 같은 언어에서
+      if (L === 'zh') {
+        const step = (id) => { const m = /^zh-(\d)$/.exec(T[id].go); return m ? +m[1] : 9; };
+        out.sort((a, b) => step(a) - step(b) || (T[a].cat === 'zhl') - (T[b].cat === 'zhl'));      // 병음 1단계 → 6단계 순서
+      }
       return out.slice(0, N);
     }
-    /* 저장: S.quests = { d, ids, p: {id: 수}, ok: {id: 1}, xp } — 날이 바뀌면 새로 */
+    /* 저장: S.quests = { v: 2, d, sets: { ko, ja, zh }, p: {id: 수}, ok: {id: 1}, xp, last } — 날이 바뀌면 새로 */
     function state() {
       const S = Pet.S; if (!S) return null;
       const d = dayKey();
-      if (!S.quests || S.quests.d !== d || !Array.isArray(S.quests.ids)) { S.quests = { d, ids: make(S, d), p: {}, ok: {}, xp: 0 }; try { Pet.save('quests'); } catch (e) { /* 무시 */ } }
+      if (!S.quests || S.quests.d !== d || S.quests.v !== 2 || !S.quests.sets) {
+        const old = S.quests && S.quests.d === d ? S.quests : null;      // 같은 날 예전 모양(섞인 10개)에서 넘어오면 진행·XP는 이어 받음
+        S.quests = { v: 2, d, sets: {}, p: old ? old.p || {} : {}, ok: old ? old.ok || {} : {}, xp: old ? old.xp || 0 : 0, last: (S.quests && S.quests.last) || '' };
+        LANGS.forEach((x) => { S.quests.sets[x.id] = make(S, d, x.id); });
+        try { Pet.save('quests'); } catch (e) { /* 무시 */ }
+      }
       return S.quests;
     }
-    function list() { const q = state(); if (!q) return []; return q.ids.map(defOf).filter(Boolean).map((x) => Object.assign(x, { have: Math.min(x.n, q.p[x.id] || 0), done: !!q.ok[x.id] })); }
-    function left() { return list().filter((x) => !x.done).length; }
+    function list(L) { const q = state(); if (!q) return []; L = L || q.last || 'ko'; return (q.sets[L] || []).map(defOf).filter(Boolean).map((x) => Object.assign(x, { have: Math.min(x.n, q.p[x.id] || 0), done: !!q.ok[x.id] })); }
+    const doneOf = (L) => list(L).filter((x) => x.done).length;
+    const left = (L) => list(L).filter((x) => !x.done).length;
     function tick(e) {
       if (!Pet.ready || !Pet.S) return;
       const q = state(); if (!q) return; let changed = false; const fin = [];
-      for (const id of q.ids) {
+      const ids = [...new Set(Object.values(q.sets).flat())];
+      for (const id of ids) {
         if (q.ok[id]) continue; const x = defOf(id); if (!x) continue;
         let hit = false; try { hit = x.m(e); } catch (err) { hit = false; }
         if (!hit) continue;
@@ -11524,9 +11597,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     }
     window.addEventListener('study-ev', (ev) => { try { tick(ev.detail || {}); } catch (e) { console.error('quest', e); } });
     window.addEventListener('quest-change', () => { try { paintBtn(document); } catch (e) { /* 무시 */ } });
+    const langOf = (id) => LANGS.find((x) => x.id === id) || LANGS[0];
     function toast(x) {
-      const all = list(), n = all.filter((q) => q.done).length;
-      const t = h('div', 'qs-toast', `<span class="qs-ic">${QUEST_IC}</span><span class="qs-tx"><b>Quest complete! <em>+1 XP</em></b><small>${esc(x.t)} · ${n}/${all.length}</small></span>`);
+      if (document.querySelector('.sk-toast, .qs-toast')) return void setTimeout(() => toast(x), 1200);      // 불꽃 알림·다른 퀘스트 알림과 겹치지 않게 차례로
+      const lg = langOf(x.L);
+      const t = h('div', 'qs-toast', `<span class="qs-ic">${QUEST_IC}</span><span class="qs-tx"><b>Quest complete! <em>+1 XP</em></b><small>${esc(lg.name)} · ${esc(x.t)} · ${doneOf(x.L)}/${N}</small></span>`);
       t.setAttribute('role', 'status'); document.body.appendChild(t);
       try { Sound.chime ? Sound.chime() : Sound.pop(); } catch (e) { /* 무시 */ }
       setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3100);
@@ -11538,47 +11613,81 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         if (where === 'basic') return Shell.go(BasicMenu);
         if (where === 'conj') return Shell.go(ConjBooks);
         if (where === 'vocab') return Shell.go(VocabBooks);
-        if (where === 'ja') return Shell.go(Ja.JaHub);
-        if (where === 'zh') return Shell.go(pinyinCourse().hub);
-        const m = /^unit:([^:]+):(.+)$/.exec(where || '');
+        if (where === 'ja-letters') return Shell.go(Ja.JaLetters);
+        if (where === 'ja-be') return Shell.go(Ja.JaBEMenu);
+        if (where === 'ja-voc') return Shell.go(JV.Topics);
+        const C = () => pinyinCourse();
+        if (where === 'zh') return Shell.go(C().menu || C().hub);
+        let m = /^zh-(\d)$/.exec(where || '');
+        if (m) return C().reference ? Shell.go(C().reference, +m[1] - 1) : Shell.go(C().menu || C().hub);
+        m = /^jv:([^:]+):?(.*)$/.exec(where || '');
         if (m) {
-          const tp = topicOf(m[1]); if (!tp) return Shell.go(VocabBooks);
+          const tp = JV.topic(m[1]), G = { syllable: SylDrag, build: BuildWord, connect: ConnectGame, rain: RainGame, beat: BeatGame }[m[2]];
+          if (!G) return Shell.go(JV.Modes, tp);
+          try { JV.use(tp); } catch (e) { /* 무시 */ }
+          return Shell.go(G, tp);
+        }
+        m = /^unit:([^:]+):(.+)$/.exec(where || '');
+        if (m) {
+          const tp = topics().find((t) => t.id === m[1]); if (!tp) return Shell.go(VocabBooks);
           const G = { merge: MergeGame, syllable: SylDrag, build: BuildWord, connect: ConnectGame, rain: RainGame, beat: BeatGame }[m[2]];
           return G ? Shell.go(G, tp) : Shell.go(Modes, tp);
         }
         Shell.go(Hub);
       } catch (e) { console.error('quest go', e); try { Shell.go(Hub); } catch (err) { /* 무시 */ } }
     }
-    /* 방 단추 · 퀘스트 창 */
+    /* 방 단추: 숫자 = 마지막으로 고른 언어(처음엔 한국어)의 남은 퀘스트 */
     const btnHTML = () => `<button class="study-cta quest-cta in-room" type="button" aria-haspopup="dialog"><span class="sc-ic">${QUEST_IC}<i class="qs-badge" aria-hidden="true"></i></span><span class="sc-tx" aria-hidden="true"><b>Quests</b></span></button>`;
     function paintBtn(root) {
       const b = root && root.querySelector('.quest-cta'); if (!b || !Pet.ready || !Pet.S || !Pet.S.dog) { if (b) b.hidden = true; return; }
-      b.hidden = false; const n = left(), bd = b.querySelector('.qs-badge');
+      b.hidden = false; const q = state(), L = (q && q.last) || 'ko', n = left(L), bd = b.querySelector('.qs-badge');
       bd.textContent = n ? String(n) : '✓'; bd.classList.toggle('all', !n);
-      b.setAttribute('aria-label', n ? `Today's quests: ${n} left` : "Today's quests: all done");
+      b.setAttribute('aria-label', `Today's quests: ${langOf(L).name}, ${n} left`);
     }
-    const CAT_IC = { hg: '한', voc: '단', be: '표', conj: '활', ja: 'あ', zh: '中' };
+    const CAT_IC = { hg: '한', voc: '단', be: '표', conj: '활', jal: 'あ', jab: '表', jav: '語', zhp: '拼', zhl: '音' };
+    const CAT_L = { jal: 'ja', jab: 'ja', jav: 'ja', zhp: 'zh-CN', zhl: 'zh-CN' };
+    function sheet(html) {
+      const el = h('div', 'qs-sheet', `<div class="qs-shade"></div><section class="qs-box" role="dialog" aria-modal="true" aria-label="Today's quests">${html}</section>`);
+      document.body.appendChild(el);
+      el.querySelector('.qs-shade').addEventListener('click', () => close(el));
+      requestAnimationFrame(() => el.classList.add('on'));
+      return el;
+    }
+    function close(el) { el.classList.add('out'); setTimeout(() => el.remove(), 220); }
+    /* 1) 언어 고르기 */
     function open() {
       if (document.querySelector('.qs-sheet')) return;
-      const el = h('div', 'qs-sheet'), all = list(), q = state() || {}, n = all.filter((x) => x.done).length;
-      el.innerHTML = `<div class="qs-shade"></div><section class="qs-box" role="dialog" aria-modal="true" aria-label="Today's quests">
-        <header class="qs-head"><span class="qs-hic">${QUEST_IC}</span><div><h2>Today's Quests</h2><p>${n}/${all.length} done · each quest = <b>+1 XP</b></p></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>
+      const q = state(); if (!q) return;
+      const tot = LANGS.reduce((s, x) => s + doneOf(x.id), 0);
+      const el = sheet(`<header class="qs-head"><span class="qs-hic">${QUEST_IC}</span><div><h2>Today's Quests</h2><p>Pick a language · 10 quests each · <b>+1 XP</b> per quest</p></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>
+        <div class="qs-langs">${LANGS.map((x) => { const d = doneOf(x.id); return `<button class="qs-lang${d >= N ? ' all' : ''}" type="button" data-l="${x.id}" aria-label="${x.name}: ${d} of ${N} done">
+          <span class="ql-ic" lang="${x.lang}" aria-hidden="true">${x.ic}</span><span class="ql-tx"><b>${x.name}</b><small lang="${x.lang}">${x.native}</small><span class="ql-bar" aria-hidden="true"><i style="width:${d / N * 100}%"></i></span></span>
+          <span class="ql-n" aria-hidden="true">${d >= N ? CHECK_IC : `<span><b>${d}</b>/${N}</span>`}<em>+${d} XP</em></span></button>`; }).join('')}</div>
+        <p class="qs-foot">${tot >= N * 3 ? 'All three languages done! <b>+30 XP</b> today.' : `One language = <b>+10 XP</b> · all three = <b>+30 XP</b> a day.`}</p>`);
+      el.querySelector('.qs-x').addEventListener('click', () => { Sound.tap(); close(el); });
+      el.querySelectorAll('.qs-lang').forEach((b) => b.addEventListener('click', () => {
+        Sound.tap(); q.last = b.dataset.l; try { Pet.save('quests'); } catch (e) { /* 무시 */ }
+        el.remove(); openList(b.dataset.l); paintBtn(document);
+      }));
+      const f = el.querySelector('.qs-lang'); if (f) f.focus({ preventScroll: true });
+    }
+    /* 2) 고른 언어의 퀘스트 10개 */
+    function openList(L) {
+      const all = list(L), n = all.filter((x) => x.done).length, lg = langOf(L);
+      const el = sheet(`<header class="qs-head"><button class="qs-bk" type="button" aria-label="Back to languages">‹</button><span class="qs-hic ql-ic" lang="${lg.lang}" aria-hidden="true">${lg.ic}</span><div><h2>${lg.name} Quests</h2><p>${n}/${all.length} done · each quest = <b>+1 XP</b></p></div><button class="qs-x" type="button" aria-label="Close">✕</button></header>
         <div class="qs-prog"><i style="width:${(n / Math.max(1, all.length)) * 100}%"></i></div>
         <ol class="qs-list">${all.map((x) => `<li class="qs-it${x.done ? ' done' : ''}" data-c="${x.cat}">
-          <span class="qs-cat" lang="${x.cat === 'ja' ? 'ja' : x.cat === 'zh' ? 'zh' : 'ko'}" aria-hidden="true">${CAT_IC[x.cat] || '★'}</span>
+          <span class="qs-cat" lang="${CAT_L[x.cat] || 'ko'}" aria-hidden="true">${CAT_IC[x.cat] || '★'}</span>
           <span class="qs-main"><b>${esc(x.t)}</b><small>${esc(x.sub || '')}</small>${x.n > 1 && !x.done ? `<span class="qs-bar" aria-hidden="true"><i style="width:${(x.have / x.n) * 100}%"></i></span>` : ''}</span>
           ${x.done ? `<span class="qs-ok" aria-label="Done, +1 XP">${CHECK_IC}<em>+1 XP</em></span>` : `<button class="qs-go" type="button" data-go="${x.go}" aria-label="Go: ${esc(x.t)}">${x.n > 1 ? `<small>${x.have}/${x.n}</small>` : ''}Go</button>`}
         </li>`).join('')}</ol>
-        <p class="qs-foot">New quests every day. ${q.xp ? `You earned <b>+${q.xp} XP</b> today.` : 'Finish quests to graduate sooner!'}</p>
-      </section>`;
-      document.body.appendChild(el);
-      const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 220); };
-      el.querySelector('.qs-shade').addEventListener('click', close); el.querySelector('.qs-x').addEventListener('click', () => { Sound.tap(); close(); });
+        <p class="qs-foot">${n >= all.length ? `All done! <b>+10 XP</b> from ${esc(lg.name)} today.` : `Finish all 10 for <b>+10 XP</b>. New quests every day.`}</p>`);
+      el.querySelector('.qs-x').addEventListener('click', () => { Sound.tap(); close(el); });
+      el.querySelector('.qs-bk').addEventListener('click', () => { Sound.tap(); el.remove(); open(); });
       el.querySelectorAll('.qs-go').forEach((b) => b.addEventListener('click', () => { Sound.tap(); el.remove(); go(b.dataset.go); }));
-      requestAnimationFrame(() => el.classList.add('on'));
       const f = el.querySelector('.qs-go') || el.querySelector('.qs-x'); if (f) f.focus({ preventScroll: true });
     }
-    return { state, list, left, tick, open, go, btnHTML, paintBtn, defOf, make };
+    return { state, list, left, tick, open, openList, go, btnHTML, paintBtn, defOf, make, LANGS };
   })();
   window.__quest = DailyQuest;      // 확인용
   /* ═════════ 게임 한 판의 문제 묶음 + 단어별 기록·복습 날짜를 기존 게임에 연결 ═════════ */
@@ -14532,6 +14641,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const wordOf = (x) => ({ ko: x.kana, en: x.en, art: artKey(x.id, 0), key: x.id, _u: 'ja', jv: x });
     const topics = new Map();
     function topic(deckId) {
+      ensure();      // 210단계: 퀘스트에서 게임으로 바로 가도 그림이 준비되게
       if (topics.has(deckId)) return topics.get(deckId);
       const k = DECK.get(deckId), cat = CAT.get(k.cat), words = D.words.filter((x) => x.deck === deckId).map(wordOf);
       const tp = { id: 'jv-' + deckId, jv: true, lang: 'ja', deck: deckId, cat: k.cat, name: k.en, en: '', theme: k.ko, tint: TINT[deckId] || '#EEF2F6', words, app: 'ja', noun: ['word', 'words'],
@@ -14987,7 +15097,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.14.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.15.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   const Splash = {
     once() {
       let seen = Splash.done; Splash.done = true;
