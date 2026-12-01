@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.23.8', pend = false, busy = false;
+  var APPV = '12.23.9', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3192,6 +3192,31 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .lw-it .go svg{width:100%;height:100%}
 .lw-it.on .go{opacity:1}
 .lw-it:focus-visible{outline:3px solid var(--brand,#2FC09A);outline-offset:4px;border-radius:20px}
+/* 230단계: 처음 공지 — 설치하기 · 오디오 개선하기 */
+.ig-menu{display:flex;flex-direction:column;gap:12px;margin:14px 2px 4px}
+.ig-mi{display:flex;align-items:center;gap:14px;padding:16px 16px;border:0;border-radius:22px;background:#fff;box-shadow:0 0 0 2px #E3EAE6 inset,0 5px 0 #E3EAE6;cursor:pointer;color:#1F2A27;text-align:left}
+.ig-mi:active{transform:translateY(3px);box-shadow:0 0 0 2px #E3EAE6 inset,0 2px 0 #E3EAE6}
+.ig-mi b{flex:1;font:900 21px/1.25 var(--font-ui)}
+.ig-mic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.ig-mic svg{width:30px;height:30px}
+.ig-mi.dl .ig-mic{background:#4C8DF6}.ig-mi.au .ig-mic{background:#F2994A}
+.ig-go{font:900 30px/1 var(--font-ui);color:#A7B2AE}
+.ig-mi.ok .ig-go{width:30px;height:30px;border-radius:50%;background:#2FC09A;color:#fff;font-size:0;display:grid;place-items:center}
+.ig-mi.ok .ig-go::after{content:"✓";font:900 18px/1 var(--font-ui)}
+.ig-start{margin-top:18px;width:100%}
+.ig-aui{display:grid;place-items:center;width:64px;height:64px;margin:8px auto 0;border-radius:20px;background:#F2994A;color:#fff}.ig-aui svg{width:38px;height:38px}
+.ig-seg{display:inline-flex;gap:4px;margin:12px auto 4px;padding:4px;border-radius:99px;background:#EEF1EF}
+.ig-seg button{border:0;border-radius:99px;padding:9px 18px;background:none;font:900 17px/1 var(--font-ui);color:#5B6663;cursor:pointer}
+.ig-seg button[aria-selected="true"]{background:#fff;color:#1F2A27;box-shadow:0 2px 6px -2px rgba(0,0,0,.25)}
+.ig-steps{list-style:none;counter-reset:st;margin:10px 0 4px;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px}
+.ig-steps li{counter-increment:st;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:#fff;font:800 19px/1.35 var(--font-ui)}
+.ig-steps li::before{content:counter(st);flex:none;width:30px;height:30px;border-radius:50%;background:#1F2A27;color:#fff;display:grid;place-items:center;font:900 16px/1 var(--font-ui)}
+.ig-steps .k{display:inline-block;padding:0 7px;border-radius:9px;background:#FFE1DC;color:#C62E1E}
+.ig-test{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.ig-test button{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border:0;border-radius:16px;background:#EEF1EF;color:#1F2A27;cursor:pointer}
+.ig-test button svg{width:22px;height:22px;flex:none}.ig-test b{font:900 19px/1 var(--font-ui)}
+.ig-test .ig-r{font:900 14px/1 var(--font-ui);font-style:normal}
+.ig-test button.ok{background:#E7F8F2;color:#127A5E}.ig-test button.no{background:#FFF0F2;color:#D9455B}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -14636,7 +14661,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const PLUSBOX = '<svg viewBox="0 0 24 24" class="ig-sv"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     /* 226단계: 먼저 English / 한국어를 고르고, 안내는 고른 말로만 (그림 속 휴대폰 메뉴 글자도 그 말로) */
     const W = {
-      ko: { share: '공유', bm: '북마크 추가', rl: '읽기 목록에 추가', find: '페이지에서 찾기', copy: '복사', fav: '즐겨찾기에 추가', a2h: '홈 화면에 추가', cancel: '취소', add: '추가', webapp: '웹 앱으로 열기',
+      ko: { mDl: '휴대폰에 설치하기', mAu: '오디오 개선하기', start: '시작하기', android: '안드로이드', notYet: '아직 없어요',
+        au: { android: ['<b class="k">설정</b>', '<b class="k">일반</b>', '<b class="k">글자 읽어주기</b>', '<b class="k">기본 엔진</b> → <b>Google</b>', 'Google 옆 ⚙ → <b class="k">음성 데이터 설치</b>', '<b class="k">중국어</b> · <b class="k">일본어</b> 다운로드', '링고펫을 닫았다가 다시 열기'],
+          iphone: ['<b class="k">설정</b>', '<b class="k">손쉬운 사용</b>', '<b class="k">말하기 콘텐츠</b>', '<b class="k">음성</b>', '<b class="k">중국어</b> · <b class="k">일본어</b> 다운로드', '링고펫을 닫았다가 다시 열기'] },
+        share: '공유', bm: '북마크 추가', rl: '읽기 목록에 추가', find: '페이지에서 찾기', copy: '복사', fav: '즐겨찾기에 추가', a2h: '홈 화면에 추가', cancel: '취소', add: '추가', webapp: '웹 앱으로 열기',
         sm: ['북마크', '방문 기록', '다운로드', '광고 차단', '설정', '확대/축소'], sAdd: '현재 페이지 추가', sWhere: '다음에 현재 웹페이지 추가', sRows: ['북마크', '빠른 실행', '홈 화면', '저장된 페이지'],
         cm: ['새 탭', '새 시크릿 탭', '방문 기록', '북마크', '공유…', '페이지에서 찾기'], cA2h: '홈 화면에 추가', cDesk: '데스크톱 사이트', inst: '앱 설치', instBtn: '설치',
         title: '링고펫을 휴대폰에<br>설치해요', q: '어떤 휴대폰을 쓰세요?', iphone: '아이폰', other: '다른 휴대폰', otherSub: '갤럭시 등', later: '나중에 할게요', next: '다음 ›', ok: '알겠어요', back: '이전', close: '닫기',
@@ -14648,7 +14676,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           samsung: ['오른쪽 아래 <b class="k">≡</b>', '<b class="k">현재 페이지 추가</b>', '<b class="k">홈 화면</b>', '<b class="k">추가</b>'],
           chrome: ['오른쪽 위 <b class="k">⋮</b>', '<b class="k">홈 화면에 추가</b><br><small>또는 앱 설치</small>', '<b class="k">설치</b>'],
           done: '다 됐어요!<br>새 <b class="k">링고펫</b> 아이콘으로 여세요' } },
-      en: { share: 'Share', bm: 'Add Bookmark', rl: 'Add to Reading List', find: 'Find on Page', copy: 'Copy', fav: 'Add to Favorites', a2h: 'Add to Home Screen', cancel: 'Cancel', add: 'Add', webapp: 'Open as Web App',
+      en: { mDl: 'Download to your phone', mAu: 'Improve your audio', start: 'Start', android: 'Android', notYet: 'Not yet',
+        au: { android: ['<b class="k">Settings</b>', '<b class="k">General management</b>', '<b class="k">Text-to-speech</b>', '<b class="k">Preferred engine</b> → <b>Google</b>', '⚙ next to Google → <b class="k">Install voice data</b>', 'Download <b class="k">Chinese</b> · <b class="k">Japanese</b>', 'Close and reopen LingoPet'],
+          iphone: ['<b class="k">Settings</b>', '<b class="k">Accessibility</b>', '<b class="k">Spoken Content</b>', '<b class="k">Voices</b>', 'Download <b class="k">Chinese</b> · <b class="k">Japanese</b>', 'Close and reopen LingoPet'] },
+        share: 'Share', bm: 'Add Bookmark', rl: 'Add to Reading List', find: 'Find on Page', copy: 'Copy', fav: 'Add to Favorites', a2h: 'Add to Home Screen', cancel: 'Cancel', add: 'Add', webapp: 'Open as Web App',
         sm: ['Bookmarks', 'History', 'Downloads', 'Ad blockers', 'Settings', 'Zoom'], sAdd: 'Add page to', sWhere: 'Add current page to', sRows: ['Bookmarks', 'Quick access', 'Home screen', 'Saved pages'],
         cm: ['New tab', 'New Incognito tab', 'History', 'Bookmarks', 'Share…', 'Find in page'], cA2h: 'Add to Home screen', cDesk: 'Desktop site', inst: 'Install app', instBtn: 'Install',
         title: 'Put LingoPet<br>on your phone', q: 'Which phone do you use?', iphone: 'iPhone', other: 'Other phones', otherSub: 'Galaxy etc.', later: 'Later', next: 'Next ›', ok: 'OK', back: 'Back', close: 'Close',
@@ -14690,6 +14721,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const home = `<div class="ig-home">${['#FF9F43', '#54A0FF', '#1DD1A1', '#FF6B6B', '#A29BFE', '#FECA57', '#48DBFB', '#C8D6E5'].map((c) => `<i style="background:${c}"></i>`).join('')}<span class="ig-appc">${hl(`<img src="${ICO}" alt="">`, 'app')}<b>LingoPet</b></span></div>`;
     const DONE = () => [phone(home), w().st.done];
     const path = () => { const p = P(); return S.k === 'iphone' ? (S.old ? p.iosOld : p.ios26) : S.k === 'android' ? (S.chrome ? p.chrome : p.samsung) : null; };
+    /* 230단계: 처음 여는 사람 공지 — 언어 고르기 → 휴대폰에 설치하기 · 오디오 개선하기(기기에 중국어·일본어 음성 받기) */
+    const DL_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></svg>';
+    const AU_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
+    const hasV = (l) => { try { return !!(typeof Speech !== 'undefined' && Speech.voice && Speech.voice(l)); } catch (e) { return false; } };
+    const auOk = () => hasV('zh') && hasV('ja');
+    const seenNotice = () => { try { return localStorage.getItem('lp-notice') === '1'; } catch (e) { return true; } };
     const lastLang = () => { try { const l = localStorage.getItem('ig-lang'); if (l === 'ko' || l === 'en') return l; } catch (e) { /* 무시 */ } return /^ko/i.test(navigator.language || '') ? 'ko' : 'en'; };
     function render() {
       if (!el) return;
@@ -14700,7 +14737,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         box.innerHTML = `<button class="ig-x" type="button" aria-label="Close">×</button><img class="ig-logo" src="${ICO}" alt="">
           <div class="ig-pick ig-lang"><button type="button" data-l="en"${sel === 'en' ? ' class="sel"' : ''}><span class="ig-lg" aria-hidden="true">A</span><b>English</b></button>
             <button type="button" data-l="ko" lang="ko"${sel === 'ko' ? ' class="sel"' : ''}><span class="ig-lg" aria-hidden="true">가</span><b>한국어</b></button></div>`;
-        box.querySelectorAll('.ig-lang button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: 'pick', i: 0, lang: b.dataset.l }; try { localStorage.setItem('ig-lang', S.lang); } catch (e) { /* 무시 */ } render(); }));
+        box.querySelectorAll('.ig-lang button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: b.dataset.l }; try { localStorage.setItem('ig-lang', S.lang); } catch (e) { /* 무시 */ } render(); }));
       } else if (S.k === 'pick') {
         box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button><button class="ig-back ig-lback" type="button" aria-label="${t.back}">‹</button><img class="ig-logo" src="${ICO}" alt="">
           <h2>${t.title}</h2><p class="ig-q">${t.q}</p>
@@ -14708,12 +14745,37 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             <button type="button" data-k="android"${android ? ' class="me"' : ''}><span class="ig-pi a"></span><b>${t.other}</b><small>${t.otherSub}</small></button></div>
           <button class="ig-later" type="button">${t.later}</button>`;
         box.querySelectorAll('.ig-pick button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: b.dataset.k, i: 0, lang: S.lang, old: ios && safariVer > 0 && safariVer < 26, chrome: android && !samsung }; render(); }));
-        box.querySelector('.ig-lback').addEventListener('click', () => { Sound.tap(); S = { k: 'lang', i: 0, lang: S.lang }; render(); });
-        box.querySelector('.ig-later').addEventListener('click', () => { Sound.tap(); close(); });
+        box.querySelector('.ig-lback').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang }; render(); });
+        box.querySelector('.ig-later').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang }; render(); });
       } else if (S.k === 'done') {
         const D = DONE();
         box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button>${D[0]}<p class="ig-say">${D[1]}</p><button class="cta ig-ok" type="button">${t.ok}</button>`;
-        box.querySelector('.ig-ok').addEventListener('click', () => { Sound.tap(); close(); });
+        box.querySelector('.ig-ok').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang, dl: true }; render(); });
+      } else if (S.k === 'menu') {
+        const showDl = need(), au = auOk();
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button><button class="ig-back ig-lback" type="button" aria-label="${t.back}">‹</button><img class="ig-logo" src="${ICO}" alt="">
+          <div class="ig-menu">${showDl ? `<button type="button" class="ig-mi dl${S.dl ? ' ok' : ''}" data-k="pick"><span class="ig-mic">${DL_IC}</span><b>${t.mDl}</b><span class="ig-go" aria-hidden="true">›</span></button>` : ''}
+            <button type="button" class="ig-mi au${au ? ' ok' : ''}" data-k="audio"><span class="ig-mic">${AU_IC}</span><b>${t.mAu}</b><span class="ig-go" aria-hidden="true">›</span></button></div>
+          <button class="cta ig-ok ig-start" type="button">${t.start}</button>`;
+        box.querySelectorAll('.ig-mi').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: b.dataset.k, i: 0, lang: S.lang, dl: S.dl }; render(); }));
+        box.querySelector('.ig-lback').addEventListener('click', () => { Sound.tap(); S = { k: 'lang', i: 0, lang: S.lang }; render(); });
+        box.querySelector('.ig-start').addEventListener('click', () => { Sound.tap(); close(); });
+      } else if (S.k === 'audio') {
+        const plat = S.plat || (ios ? 'iphone' : 'android');
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button><button class="ig-back ig-lback" type="button" aria-label="${t.back}">‹</button>
+          <span class="ig-aui" aria-hidden="true">${AU_IC}</span><h2>${t.mAu}</h2>
+          <div class="ig-seg" role="tablist"><button type="button" role="tab" data-p="android" aria-selected="${plat === 'android'}">${t.android}</button><button type="button" role="tab" data-p="iphone" aria-selected="${plat === 'iphone'}">${t.iphone}</button></div>
+          <ol class="ig-steps">${t.au[plat].map((x) => `<li>${x}</li>`).join('')}</ol>
+          <div class="ig-test"><button type="button" data-l="zh" lang="zh-CN">${AU_IC}<b>中文</b><i class="ig-r"></i></button><button type="button" data-l="ja" lang="ja">${AU_IC}<b>日本語</b><i class="ig-r"></i></button></div>
+          <button class="cta ig-ok" type="button">${t.ok}</button>`;
+        box.querySelectorAll('.ig-seg button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S.plat = b.dataset.p; render(); }));
+        box.querySelectorAll('.ig-test button').forEach((b) => b.addEventListener('click', () => {      // 그 말 음성이 있으면 읽어 주고 ✓, 없으면 '아직 없어요'
+          const l = b.dataset.l, ok = hasV(l), r = b.querySelector('.ig-r');
+          b.classList.toggle('ok', ok); b.classList.toggle('no', !ok); r.textContent = ok ? '✓' : t.notYet;
+          if (ok) { try { Speech.unlock(); Speech.say(l === 'zh' ? '你好' : 'こんにちは', l); } catch (e) { /* 무시 */ } } else Sound.tap();
+        }));
+        box.querySelector('.ig-lback').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang, dl: S.dl }; render(); });
+        box.querySelector('.ig-ok').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang, dl: S.dl }; render(); });
       } else {
         const L = path(), last = S.i >= L.length, st = last ? DONE() : L[S.i], n = L.length + 1;
         const quick = S.k === 'android' && deferred && S.i === 0;      // 설치 창을 바로 띄울 수 있으면 단추 하나
@@ -14725,9 +14787,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           ${!last && !quick ? `<p class="ig-alt"><button type="button" class="ig-sw">${S.k === 'iphone' ? t.swI(S.old) : t.swA(S.chrome)}</button></p>` : ''}
           ${S.k === 'android' && !S.chrome && !last && !quick ? `<p class="ig-note">${t.easy}</p>` : ''}`;
         const q = (s) => box.querySelector(s);
-        q('.ig-back').addEventListener('click', () => { Sound.tap(); if (S.i > 0) S.i--; else S = { k: 'pick', i: 0, lang: S.lang }; render(); });
+        q('.ig-back').addEventListener('click', () => { Sound.tap(); if (S.i > 0) S.i--; else S = { k: 'pick', i: 0, lang: S.lang, dl: S.dl }; render(); });
         if (q('.ig-next')) q('.ig-next').addEventListener('click', () => { Sound.tap(); S.i++; render(); });
-        if (q('.ig-ok')) q('.ig-ok').addEventListener('click', () => { Sound.tap(); close(); });
+        if (q('.ig-ok')) q('.ig-ok').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang, dl: true }; render(); });
         if (q('.ig-sw')) q('.ig-sw').addEventListener('click', () => { Sound.tap(); if (S.k === 'iphone') S.old = !S.old; else S.chrome = !S.chrome; S.i = 0; render(); });
         if (q('.ig-now')) q('.ig-now').addEventListener('click', async () => { Sound.tap(); const d = deferred; if (!d) { render(); return; } try { d.prompt(); const r = await d.userChoice; deferred = null; if (r && r.outcome === 'accepted') { S = { k: 'done', i: 0, lang: S.lang }; } } catch (e) { deferred = null; } render(); });
         if (q('.ig-manual')) q('.ig-manual').addEventListener('click', () => { Sound.tap(); deferred = null; render(); });
@@ -14735,19 +14797,20 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const x = box.querySelector('.ig-x'); if (x) x.addEventListener('click', () => { Sound.tap(); close(); });
       box.scrollTop = 0;
     }
-    function open() {
+    function open(start) {
       if (el) return;
-      S = { k: 'lang', i: 0, lang: lastLang() };      // 226단계: 맨 처음은 English / 한국어 고르기
+      S = { k: start === 'audio' ? 'audio' : 'lang', i: 0, lang: lastLang() };      // 메뉴의 '오디오 개선하기'는 바로 그 안내로      // 226단계: 맨 처음은 English / 한국어 고르기
       el = h('div', 'ig', '<div class="ig-card" role="dialog" aria-modal="true" aria-label="Install LingoPet" lang="en"></div>');
       document.body.appendChild(el); render();
       requestAnimationFrame(() => el && el.classList.add('on'));
     }
-    function close() { if (!el) return; const e0 = el; el = null; e0.classList.remove('on'); setTimeout(() => e0.remove(), 250); try { sessionStorage.setItem('ig-seen', '1'); } catch (e) { /* 무시 */ } }
+    function close() { if (!el) return; const e0 = el; el = null; e0.classList.remove('on'); setTimeout(() => e0.remove(), 250); try { sessionStorage.setItem('ig-seen', '1'); localStorage.setItem('lp-notice', '1'); } catch (e) { /* 무시 */ } }
     /* 앱을 열 때: 웹사이트판을 브라우저로 열었으면 이번 방문에 한 번 */
+    const firstTime = () => !seenNotice() && !window.__inClaude && !(typeof InApp !== 'undefined' && InApp.is);      // 처음 여는 사람(설치한 앱으로 처음 열어도)
     function maybe() {
-      if (!need()) return;
+      if (!need() && !firstTime()) return;
       try { if (sessionStorage.getItem('ig-seen')) return; } catch (e) { /* 무시 */ }
-      setTimeout(() => { if (need() && !el && !document.querySelector('.ia-sheet')) open(); }, 1600);
+      setTimeout(() => { if ((need() || firstTime()) && !el && !document.querySelector('.ia-sheet')) open(); }, 1600);
     }
     return { need, open, close, maybe, isOpen: () => !!el };
   })();
@@ -16599,13 +16662,14 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const cur = MENU_OF[app.dataset.screen] || 'home', ic = { home: typeof BOOK_IC !== 'undefined' ? BOOK_IC : ICON_HOME, pet: IC.paw, stats: ICON_CAL, settings: IC.gear };
       const noPet = !(Pet.S && Pet.S.profile && Pet.S.dog);      // 125단계: 처음 입양하기 전에는 메뉴에도 Study·Statistics 없음
       const acc = typeof Cloud !== 'undefined' && Cloud.on() ? `<button class="mm-row mm-acc${Cloud.user ? ' in' : ''}" type="button" role="menuitem" data-k="account">${Cloud.G}<span>${esc(Cloud.label())}</span></button>` : '';      // 226단계: 구글 로그인
-      el = h('div', 'mm-wrap', `<div class="mm" role="menu" aria-label="Menu">${acc}${MENU.filter(([k]) => !noPet || k === 'pet' || k === 'settings').map(([k, l]) => `<button class="mm-row" type="button" role="menuitem" data-k="${k}"${k === cur ? ' aria-current="page"' : ''}>${ic[k]}<span>${l}</span></button>`).join('')}${InstallGuide.need() ? `<button class="mm-row" type="button" role="menuitem" data-k="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3"/></svg><span>Install app · 설치</span></button>` : ''}</div>`);
+      el = h('div', 'mm-wrap', `<div class="mm" role="menu" aria-label="Menu">${acc}${MENU.filter(([k]) => !noPet || k === 'pet' || k === 'settings').map(([k, l]) => `<button class="mm-row" type="button" role="menuitem" data-k="${k}"${k === cur ? ' aria-current="page"' : ''}>${ic[k]}<span>${l}</span></button>`).join('')}${InstallGuide.need() ? `<button class="mm-row" type="button" role="menuitem" data-k="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3"/></svg><span>Install app · 설치</span></button>` : ''}<button class="mm-row" type="button" role="menuitem" data-k="audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Improve audio</span></button></div>`);
       el.addEventListener('click', (e) => { if (e.target === el) close(); });
       el.querySelectorAll('.mm-row').forEach((b) => b.addEventListener('click', () => {
         close(); Sound.tap();
         const k = b.dataset.k;
         if (k === 'settings') { Sound.unlock(); Settings.open(); return; }
         if (k === 'install') { InstallGuide.open(); return; }
+        if (k === 'audio') { InstallGuide.open('audio'); return; }      // 230단계: 기기에 중국어·일본어 음성 받는 방법
         if (k === 'account') { Cloud.tap(); return; }
         if (k === 'move') { PetMove.open(); return; }      // 195단계      // 187단계      // 닫으면 보던 화면 그대로
         if (k === 'home') Shell.go(LangPick);      // 133단계: 공부 첫 화면 = Korean / Japanese
@@ -16883,12 +16947,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.23.8';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.23.9';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   const Start = {
     id: 'start',
     mount(v) {
-      Shell.title(APP_NAME);      // 230단계: 앱 안 시작 화면(LingoPet 글자 + 펫들) 없앰 — 휴대폰이 띄우는 로딩 하나만 Shell.back(null); InApp.check(); InstallGuide.maybe(); try { Cloud.start(); } catch (e) { /* 무시 */ }      /* 187단계: 웹사이트를 브라우저로 열었으면 '휴대폰에 설치하기' 그림 안내 */      // 82단계: 카카오톡 등 앱 안 브라우저면 크롬/사파리로 열기 안내
+      Shell.title(APP_NAME); Shell.back(null); InApp.check(); InstallGuide.maybe(); try { Cloud.start(); } catch (e) { /* 무시 */ }      /* 230단계: 앱 안 시작 화면(LingoPet 글자 + 펫들) 없앰 — 휴대폰이 띄우는 로딩 하나만 */      /* 187단계: 웹사이트를 브라우저로 열었으면 '휴대폰에 설치하기' 그림 안내 */      // 82단계: 카카오톡 등 앱 안 브라우저면 크롬/사파리로 열기 안내
       const go = () => { openMe(); StreakHello.maybe(600); };      // 162단계: 그날 처음 열면 Streak 알림 (시작 애니메이션이 끝난 뒤)
       if (Pet.ready) { go(); return; }
       v.innerHTML = '<div class="pet-wait"><span class="spin"></span></div>';
