@@ -1724,6 +1724,7 @@ button.pr-g:active{transform:translateY(1px)}
 .b3-tool:not(.held)>img{animation:bob 1.4s ease-in-out infinite}
 .b3-tool.rinse .b3-water{left:40.6%;top:62.6%;width:34px;margin-left:-17px}
 .b3-step .ic img{display:block;width:100%;height:100%;object-fit:contain}
+.pr-stage .pr-dust>svg{display:block;width:calc(30px * var(--k,1))}
 /* ── 시작 화면: 앱 이름 (MyKoreanTG) ── */
 .kd-splash{position:fixed;inset:0;z-index:400;display:grid;place-items:center;overflow:hidden}
 .kd-splash::before{content:"";position:absolute;inset:0;background:#fff;animation:kd-bg 1.6s linear both}
@@ -9197,6 +9198,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   const DEBRIS_TIERS = [['loose-hairs','fur-wisp','dust-streak','oat-flakes','biscuit-crumbs'],['dust-tuft','fur-wisp','blue-lint','frayed-yarn','loose-hairs','biscuit-crumbs','kibble-bits','oat-flakes'],['dust-tuft','blue-lint','dust-streak','biscuit-crumbs','kibble-bits','bread-crust','dry-leaf','seed-hulls','paper-scrap','wood-chip','tissue'],['dust-tuft','frayed-yarn','dust-streak','dry-leaf','seed-hulls','bread-crust','tissue','cardboard','wrapper','paper-scrap','wood-chip','fabric-scrap']];      // 방 청결도 80↑ / 60↑ / 30↑ / 30↓
   const WALL_DUST = ['dust-tuft','dust-streak','blue-lint'];
   const debrisSrc = (id) => `art/room-care/debris/${id}.png`;
+  window.addEventListener('error', (e) => { const t = e.target; if (!t || t.tagName !== 'IMG' || !t.classList.contains('dbr') || !t.parentNode) return; t.parentNode.innerHTML = dustSVG(+t.dataset.t || 0, +t.dataset.q || 0); }, true);      // 229단계: 그림을 못 받으면(미리보기 등) 예전 먼지 그림
   /* 새 먼지 하나의 그림: 그 먼지가 생길 때의 청결도 구간(쌓인 순서 = 가벼운 것부터)에서, 방에 적게 나온 그림 → 동률이면 펫 ID·seq 해시 */
   function debrisPick(D, d, all, i) {
     const pool = DEBRIS_TIERS[dustTier(100 - (i + 1) * 5)], n = (id) => all.reduce((m, x) => m + (x !== d && x[3] === id ? 1 : 0), 0);
@@ -9204,7 +9206,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     return cand[Math.min(cand.length - 1, Math.floor(hash(D.id + ':' + d[0]) * cand.length))];
   }
   const debrisImg = (D, d) => { const id = DEBRIS_W[d[3]] ? d[3] : 'dust-tuft', rot = (hash(D.id + ':' + d[0] + ':r') * 16 - 8).toFixed(1);
-    return `<img src="${debrisSrc(id)}" alt="" draggable="false" style="--w:${DEBRIS_W[id]}px;--d:${Math.max(0.9, Math.min(1.06, 0.95 + (d[2] / 100 - 0.64) * 0.3)).toFixed(3)};transform:rotate(${rot}deg)">`; };
+    return `<img class="dbr" data-t="${Math.max(0, DEBRIS_TIERS.findIndex((p) => p.includes(id)))}" data-q="${d[0]}" src="${debrisSrc(id)}" alt="" draggable="false" style="--w:${DEBRIS_W[id]}px;--d:${Math.max(0.9, Math.min(1.06, 0.95 + (d[2] / 100 - 0.64) * 0.3)).toFixed(3)};transform:rotate(${rot}deg)">`; };
   function dustSVG(tier, seq) {
     const v = seq % 3;
     if (tier === 0) return v === 1
@@ -10316,7 +10318,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const n = 3 + Math.round(Math.random());
       for (let k = 0; k < n; k++) {
         const x = 20 + (k + 0.25 + Math.random() * 0.5) * (58 / n), y = 26 + Math.random() * 20;
-        const w = h('span', 'pr-wdust', `<img src="${debrisSrc(WALL_DUST[(k + Math.floor(Math.random() * 3)) % WALL_DUST.length])}" alt="" draggable="false" style="transform:rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)">`);      // 229단계: 벽 먼지 = manifest wallDustPool 그림만
+        const w = h('span', 'pr-wdust', `<img class="dbr" data-t="1" data-q="${k}" src="${debrisSrc(WALL_DUST[(k + Math.floor(Math.random() * 3)) % WALL_DUST.length])}" alt="" draggable="false" style="transform:rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)">`);      // 229단계: 벽 먼지 = manifest wallDustPool 그림만
         w.style.left = x + '%'; w.style.top = y + '%'; E.stage.appendChild(w); CL.wall.push(w);
         w.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4)' }, { opacity: 1, transform: 'translate(-50%,-50%)' }], { duration: 320, delay: k * 90, fill: 'backwards' });
       }
