@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.23.7', pend = false, busy = false;
+  var APPV = '12.23.8', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -1752,22 +1752,6 @@ button.pr-g:active{transform:translateY(1px)}
 .b3-tool.rinse .b3-water{left:40.6%;top:62.6%;width:34px;margin-left:-17px}
 .b3-step .ic img{display:block;width:100%;height:100%;object-fit:contain}
 .pr-stage .pr-dust>svg{display:block;width:calc(30px * var(--k,1))}
-/* ── 시작 화면: 앱 이름 (MyKoreanTG) ── */
-.kd-splash{position:fixed;inset:0;z-index:400;display:grid;place-items:center;overflow:hidden}
-.kd-splash::before{content:"";position:absolute;inset:0;background:#fff;animation:kd-bg 1.6s linear both}
-.kd-t{position:relative;padding:0 20px;text-align:center;font:900 clamp(32px,9.5vw,50px)/1.1 var(--font-ui);letter-spacing:-.02em;color:var(--ink,#26303A);animation:kd-rocket 1.6s both;will-change:transform,opacity}
-/* 40단계(00:56): 글자·펫은 흰 바탕 위에서 다 사라진 뒤(78%) 흰 바탕만 짧게 걷힘 → 방 위에 첫 화면이 반투명하게 겹쳐 남지 않음 */
-@keyframes kd-rocket{
-  0%{transform:translateY(28px);opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}
-  18%{transform:translateY(0);opacity:1}
-  50%{transform:translateY(0);opacity:1;animation-timing-function:ease-in-out}
-  58%{transform:translateY(12px) scale(1.04,.93);opacity:1;animation-timing-function:cubic-bezier(.7,0,.95,.45)}
-  76%{transform:translateY(-60vh) scale(.95,1.08);opacity:0}
-  100%{transform:translateY(-60vh);opacity:0}}
-@keyframes kd-bg{0%,80%{opacity:1}100%{opacity:0}}
-@keyframes kd-fade{0%{opacity:0}25%,65%{opacity:1}100%{opacity:0}}
-@keyframes kd-fade-bg{0%,65%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.kd-t{animation:kd-fade .9s both}.kd-splash::before{animation:kd-fade-bg .9s both}}
 /* ── 가게: 벽지 · 바닥 ── */
 .dc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sh-deco{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;padding:6px;border-radius:16px;text-align:center}
@@ -3468,12 +3452,6 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 @media (max-width:359px){.hub-hero{height:120px}.hub-hero .hub-hi{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.hub-hero *{animation:none!important}}
 /* 시작 화면: 앱 이름 아래에 네 마리가 나란히 (흰 바탕, 테두리 없음) */
-.kd-splash{align-content:center;justify-items:center;row-gap:clamp(14px,3vh,26px)}
-.kd-pets{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,14px);height:clamp(92px,27vw,132px);animation:kd-pets 1.6s both}
-.kd-pets .kp{display:block;flex:none}
-.kd-pets .kp .pet-mini{height:100%}
-@keyframes kd-pets{0%{opacity:0;transform:translateY(14px)}18%{opacity:1;transform:none}54%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){.kd-pets{animation:kd-fade .9s both}}
 .hp-frm{position:absolute;display:block;background-repeat:no-repeat;pointer-events:none}
 /* 127단계: Conjugation Practice */
 .hub-card.conj .hb-big{background:#8E6BF2;font-size:22px}
@@ -3774,7 +3752,7 @@ svg.il.zv image{image-rendering:auto}
 
 /* 229단계: Learn Words = 카드 더미. 오른쪽 = 알아요(✓, 빠짐) · 왼쪽 = 다시(↺, 맨 뒤로) */
 .sw.deck .sw-track{inset:0;transform:none!important}
-.sw.deck .sw-card{top:0;background:#fff;border-radius:22px;will-change:transform}
+.sw.deck .sw-card{top:0;background:#fff;border-radius:22px;will-change:transform;transition:transform .32s cubic-bezier(.25,.9,.35,1),opacity .32s}      /* 230단계: 뒤 카드가 앞으로 올 때 툭 커지지 않고 부드럽게 */
 .sw.deck .sw-card[hidden]{display:none}
 .sw.deck .sw-card.on{z-index:3}
 .sw.deck .sw-card.next{z-index:2;transform:scale(.94) translateY(14px);opacity:.55;pointer-events:none}
@@ -11491,7 +11469,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function blocked() {
       const a = document.getElementById('app'), scr = a ? a.dataset.screen || '' : '';
       if (!OK.has(scr)) return true;
-      if (document.querySelector('.kd-splash, .sk-fx, .skh, #cheerLayer')) return true;
+      if (document.querySelector('.sk-fx, .skh, #cheerLayer')) return true;
       const tut = document.querySelector('.pr-tut'); if (tut && tut.offsetParent !== null) return true;
       try { if ((typeof MainMenu !== 'undefined' && MainMenu.isOpen()) || (typeof Settings !== 'undefined' && Settings.isOpen())) return true; } catch (e) { /* 무시 */ }
       return false;
@@ -12833,7 +12811,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const my = ++anim;
       settleT = setTimeout(() => {
         if (my !== anim || !L.alive) return;
-        c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.setProperty('--dx', 0);
+        c.style.transition = 'none'; c.style.transform = ''; c.style.opacity = ''; c.style.setProperty('--dx', 0); void c.offsetWidth; c.style.transition = '';      // 날아간 카드는 애니메이션 없이 제자리로
         queue.shift(); decided++; if (dir > 0) knownAll.add(i); else nextQ.push(i);
         moving = false;
         if (queue.length) showTop(); else roundEnd();
@@ -13991,7 +13969,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       else if (ss.get('hero-greeted') === '1') { st.run = true; idle(); }
       else {
         const go = () => {                                             // 세션 첫 진입: 2~3초 동안 조금씩 다른 박자로 인사
-          if (document.querySelector('.kd-splash') || !st.ready) { later(go, 120); return; }
+          if (!st.ready) { later(go, 120); return; }
           ss.set('hero-greeted', '1'); st.run = true; box.classList.add('greet'); window.__heroGreet = Date.now();
           st.pets.forEach((p, i) => { const d = [0, 260, 520, 380][i]; later(() => face(p, 'happy'), d + (p.sp === 'rabbit' ? 900 : p.sp === 'cat' ? 1300 : 350)); });
           later(idle, 3300);
@@ -14015,12 +13993,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       st.timers.forEach((t) => clearTimeout(t)); st.timers.clear(); st.pets.forEach((p) => { clearTimeout(p.bt); clearTimeout(p.tt); clearTimeout(p.gt); });
       if (st.io) st.io.disconnect(); if (st.ro) st.ro.disconnect(); st.off.forEach((f) => f());
     }
-    /* 시작 화면(앱 이름이 뜨는 화면)에 나란히 서 있는 네 마리 — 홈과 같은 구성·같은 순서, 움직이지 않는 웃는 얼굴 */
-    function lineup(own) {
-      const ids = cast(own), row = [ids[1], ids[0], ids[2], ids[3]];
-      return row.map((id, i) => { const sp = BREEDS[id].sp || 'dog'; return `<span class="kp${id === ids[0] ? ' main' : ''}" data-sp="${sp}" style="height:${(sp === 'hamster' ? 72 : 100) * (id === ids[0] ? 1 : 0.9)}%;transform:scaleX(${i > 1 ? -1 : 1})">${petMini(id, 'happy')}</span>`; }).join('');
-    }
-    return { mount, stop, cast, lineup, preload };
+    return { mount, stop, cast, preload };
   })();
   /* 응원 포즈 그림 크기 (make_cheer.py 가 만듦): 품종 → 포즈 → [w, h] */
   const CHEER_IMG = {"djungarian": {"muscle": [373, 378, 8, 8], "win": [252, 348, 389, 8], "pom": [327, 363, 649, 8], "jump": [270, 325, 984, 8], "_pack": "cheer/djungarian.webp", "_size": [1262, 394]}, "hamster": {"muscle": [359, 376, 8, 8], "win": [237, 345, 375, 8], "pom": [311, 359, 620, 8], "jump": [250, 323, 939, 8], "_pack": "cheer/hamster.webp", "_size": [1197, 392]}, "minirex": {"muscle": [301, 386, 8, 8], "win": [216, 345, 317, 8], "pom": [314, 363, 541, 8], "jump": [222, 348, 863, 8], "_pack": "cheer/minirex.webp", "_size": [1093, 402]}, "golden": {"muscle": [374, 384, 8, 8], "win": [248, 341, 390, 8], "pom": [321, 364, 646, 8], "jump": [272, 319, 975, 8], "_pack": "cheer/golden.webp", "_size": [1255, 400]}, "greyhound": {"muscle": [345, 389, 8, 8], "win": [208, 358, 361, 8], "pom": [324, 373, 577, 8], "jump": [213, 334, 909, 8], "_pack": "cheer/greyhound.webp", "_size": [1130, 405]}, "british": {"muscle": [368, 392, 8, 8], "win": [262, 346, 384, 8], "pom": [325, 368, 654, 8], "jump": [288, 363, 987, 8], "_pack": "cheer/british.webp", "_size": [1283, 408]}, "siamese": {"muscle": [324, 382, 8, 8], "win": [213, 360, 340, 8], "pom": [314, 366, 561, 8], "jump": [229, 348, 883, 8], "_pack": "cheer/siamese.webp", "_size": [1120, 398]}, "korshort": {"muscle": [356, 387, 8, 8], "win": [268, 342, 372, 8], "pom": [307, 371, 648, 8], "jump": [255, 338, 963, 8], "_pack": "cheer/korshort.webp", "_size": [1226, 403]}, "shihtzu": {"muscle": [391, 390, 8, 8], "win": [313, 332, 407, 8], "pom": [372, 331, 728, 8], "jump": [312, 370, 1108, 8], "_pack": "cheer/shihtzu.webp", "_size": [1428, 406]}, "lop": {"muscle": [377, 382, 8, 8], "win": [288, 332, 393, 8], "pom": [335, 347, 689, 8], "jump": [327, 351, 1032, 8], "_pack": "cheer/lop.webp", "_size": [1367, 398]}, "yorkie": {"muscle": [384, 402, 8, 8], "win": [316, 379, 400, 8], "pom": [352, 368, 724, 8], "jump": [277, 377, 1084, 8], "pom2": [363, 363, 1369, 8], "pom3": [375, 384, 8, 418], "cheer": [370, 368, 391, 418], "wink": [352, 382, 769, 418], "yay": [348, 370, 1129, 418], "_pack": "cheer/yorkie.webp", "_size": [2048, 810]}, "jrt": {"muscle": [361, 416, 8, 8], "win": [266, 398, 377, 8], "pom": [331, 398, 651, 8], "jump": [262, 364, 990, 8], "pom2": [359, 377, 1260, 8], "pom3": [359, 398, 1627, 8], "cheer": [286, 368, 8, 432], "wink": [333, 346, 302, 432], "yay": [325, 348, 643, 432], "_pack": "cheer/jrt.webp", "_size": [2048, 808]}, "maltese": {"muscle": [378, 405, 8, 8], "cheer": [448, 360, 394, 8], "_pack": "cheer/maltese.webp", "_size": [850, 421]}, "pom": {"muscle": [376, 381, 8, 8], "cheer": [408, 360, 392, 8], "_pack": "cheer/pom.webp", "_size": [808, 397]}, "ragdoll": {"muscle": [372, 365, 8, 8], "cheer": [428, 360, 388, 8], "_pack": "cheer/ragdoll.webp", "_size": [824, 381]}, "giraffe": {"muscle": [288, 387, 0, 0], "win": [295, 368, 292, 0], "pom": [267, 366, 591, 0], "pom2": [329, 378, 862, 0], "pom3": [308, 368, 1195, 0], "cheer": [286, 365, 1507, 0], "yay": [320, 344, 1797, 0], "jump": [305, 402, 2121, 0], "_pack": "cheer/giraffe.webp", "_size": [2426, 402]}, "sloth": {"muscle": [454, 414, 0, 0], "win": [380, 368, 458, 0], "pom": [376, 372, 842, 0], "pom2": [466, 380, 1222, 0], "pom3": [422, 370, 1692, 0], "cheer": [412, 378, 2118, 0], "yay": [334, 414, 2534, 0], "jump": [400, 424, 2872, 0], "_pack": "cheer/sloth.webp", "_size": [3272, 424]}, "chihuahua": {"muscle": [347, 390, 0, 0], "win": [340, 368, 351, 0], "pom": [302, 360, 695, 0], "pom2": [383, 372, 1001, 0], "pom3": [340, 368, 1388, 0], "cheer": [351, 370, 1732, 0], "yay": [372, 383, 2087, 0], "jump": [355, 379, 2463, 0], "_pack": "cheer/chihuahua.webp", "_size": [2818, 390]}};
@@ -16910,27 +16883,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.23.7';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
-  const Splash = {
-    once() {
-      let seen = Splash.done; Splash.done = true;
-      try { if (sessionStorage.getItem('kd-splash') === '1') seen = true; sessionStorage.setItem('kd-splash', '1'); } catch (e) { /* 저장을 못 쓰면 이번 실행에서만 한 번 */ }
-      if (seen) return;
-      let own = null; try { const k = localStorage.getItem('hero-own'); if (k && k !== '-') own = { breed: k }; } catch (e) { /* 무시 */ }
-      let pets = ''; try { pets = HomeHero.lineup(own); } catch (e) { pets = ''; }
-      const el = h('div', 'kd-splash', `<span class="kd-t">${APP_NAME}</span><span class="kd-pets" aria-hidden="true">${pets}</span>`); el.setAttribute('role', 'img'); el.setAttribute('aria-label', APP_NAME);
-      document.body.appendChild(el);
-      const end = () => el.remove();
-      el.querySelector('.kd-t').addEventListener('animationend', end);
-      el.addEventListener('pointerdown', end);
-      setTimeout(end, 1900);
-    },
-  };
+  const APP_VER = '12.23.8';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   const Start = {
     id: 'start',
     mount(v) {
-      Splash.once(); Shell.title(APP_NAME); Shell.back(null); InApp.check(); InstallGuide.maybe(); try { Cloud.start(); } catch (e) { /* 무시 */ }      /* 187단계: 웹사이트를 브라우저로 열었으면 '휴대폰에 설치하기' 그림 안내 */      // 82단계: 카카오톡 등 앱 안 브라우저면 크롬/사파리로 열기 안내
+      Shell.title(APP_NAME);      // 230단계: 앱 안 시작 화면(LingoPet 글자 + 펫들) 없앰 — 휴대폰이 띄우는 로딩 하나만 Shell.back(null); InApp.check(); InstallGuide.maybe(); try { Cloud.start(); } catch (e) { /* 무시 */ }      /* 187단계: 웹사이트를 브라우저로 열었으면 '휴대폰에 설치하기' 그림 안내 */      // 82단계: 카카오톡 등 앱 안 브라우저면 크롬/사파리로 열기 안내
       const go = () => { openMe(); StreakHello.maybe(600); };      // 162단계: 그날 처음 열면 Streak 알림 (시작 애니메이션이 끝난 뒤)
       if (Pet.ready) { go(); return; }
       v.innerHTML = '<div class="pet-wait"><span class="spin"></span></div>';
