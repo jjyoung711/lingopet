@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.23.9', pend = false, busy = false;
+  var APPV = '12.24.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -1752,6 +1752,20 @@ button.pr-g:active{transform:translateY(1px)}
 .b3-tool.rinse .b3-water{left:40.6%;top:62.6%;width:34px;margin-left:-17px}
 .b3-step .ic img{display:block;width:100%;height:100%;object-fit:contain}
 .pr-stage .pr-dust>svg{display:block;width:calc(30px * var(--k,1))}
+
+/* 230단계: 처음 둘러보기 — 크레파스 동그라미 · 화살표 · 한 줄 */
+.tour{position:fixed;inset:0;z-index:9000;opacity:0;transition:opacity .25s;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tour.on{opacity:1}
+.tour-hole{position:fixed;box-shadow:0 0 0 200vmax rgba(18,22,28,.62);transition:left .35s cubic-bezier(.3,.9,.3,1),top .35s cubic-bezier(.3,.9,.3,1),width .35s,height .35s,border-radius .35s;pointer-events:none}
+.tour-svg{position:fixed;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tc{fill:none;stroke:#FFD43B;stroke-linecap:round;stroke-linejoin:round}
+.tc.o{stroke-width:5.5}.tc.o2{stroke-width:2.6;opacity:.65}.tc.a,.tc.ah{stroke-width:4.6}
+.tour-cap{position:fixed;margin:0;white-space:nowrap;font:900 clamp(22px,6.6vw,28px)/1.2 var(--font-ui);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) rotate(-1.5deg);transition:opacity .25s .3s,transform .3s .3s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.tour-cap.on{opacity:1;transform:rotate(-1.5deg)}
+.tour-dots{position:fixed;left:50%;top:calc(24px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:6px;pointer-events:none}
+.tour-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}.tour-dots i.done{background:rgba(255,212,59,.55)}.tour-dots i.on{background:#FFD43B}
+.tour-skip{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;border:0;border-radius:99px;padding:9px 16px;background:rgba(255,255,255,.16);color:#fff;font:800 15px/1 var(--font-ui);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.tour-hole{transition:none}.tc{transition:none!important;stroke-dashoffset:0!important}}
 /* ── 가게: 벽지 · 바닥 ── */
 .dc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sh-deco{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;padding:6px;border-radius:16px;text-align:center}
@@ -9289,6 +9303,79 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   }
   const ICV = UIC('vac');      // 213단계: 청소기 아이콘 (첨부 그림)
 
+  /* ═════════ 230단계: 처음 한 번 둘러보기 — 크레파스 동그라미 + 화살표 + 한 줄 명령어. 아무 데나 누르면 다음 (1분 안에) ═════════ */
+  const Tour = (() => {
+    const KEY = 'lp-tour';
+    const STEPS = [
+      ['.it[data-k="food"]', 'Feed your pet'],
+      ['.it[data-k="water"]', 'Give water'],
+      ['.it[data-k="shampoo"]', 'Wash your pet'],
+      ['.it[data-k="clean"]', 'Clean your room'],
+      ['.rm-dog', 'Rub your pet ♥'],
+      ['.it[data-k="toys"]', 'Play with toys ♥'],
+      ['.pr-xp', 'Fill XP for a surprise'],
+      ['.pr-rank', 'Check your friends'],
+      ['.quest-cta', 'Complete quests'],
+      ['.album-cta', '7-day streak = photo card'],
+      ['.study-cta.in-room:not(.walk-cta):not(.quest-cta):not(.album-cta)', 'Study to earn coins'],
+      ['.pr-gift', 'Open your gift!'],
+    ];
+    let el = null, i = -1, list = [], after = null, waitT = 0;
+    const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return true; } };
+    const blocked = () => !!document.querySelector('.ig, .ia-sheet, .skh, .pm, .gift-fly, .pr-gift.opening');      // 설치 안내·Streak 알림·선물 열기 같은 다른 창이 있으면 기다림
+    const vis = (sel) => { const t = document.querySelector(sel); return t && t.offsetParent !== null && t.getBoundingClientRect().width > 0; };
+    function start(fn) {
+      if (el) return; after = fn; clearTimeout(waitT); const t0 = Date.now();
+      const go = () => { if (el || seen() || app.dataset.screen !== 'room') return; if (blocked() || !vis('.it[data-k="food"]')) { if (Date.now() - t0 < 180000) waitT = setTimeout(go, 700); return; } open(); };
+      waitT = setTimeout(go, 1200);
+    }
+    function open() {
+      el = h('div', 'tour', `<div class="tour-hole"></div><svg class="tour-svg" aria-hidden="true"><defs><filter id="tourCrayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4"/></filter></defs><g filter="url(#tourCrayon)"><path class="tc o"/><path class="tc o2"/><path class="tc a"/><path class="tc ah"/></g></svg><p class="tour-cap" role="status" aria-live="polite"></p><div class="tour-dots" aria-hidden="true"></div><button class="tour-skip" type="button">Skip</button>`);
+      el.addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('.tour-skip')) { finish(); return; } try { Sound.tap(); } catch (er) { /* 무시 */ } next(); });
+      document.body.appendChild(el); requestAnimationFrame(() => { if (el) el.classList.add('on'); });
+      window.addEventListener('resize', place);
+      list = STEPS.filter(([sel]) => vis(sel)); i = -1; next();
+    }
+    function next() { i++; if (!el) return; if (i >= list.length) { finish(); return; } if (!vis(list[i][0])) { next(); return; } place(); }
+    /* 손으로 두 번 그린 듯한 동그라미 (조금 삐뚤게, 끝이 겹치게) */
+    function oval(cx, cy, rx, ry, a0, turns, wob) {
+      const n = 56, pts = [];
+      for (let k = 0; k <= n; k++) { const f = k / n, t = a0 + f * turns * 2 * Math.PI, j = 1 + wob * Math.sin(k * 1.9) + f * 0.07; pts.push(`${(cx + Math.cos(t) * rx * j).toFixed(1)} ${(cy + Math.sin(t) * ry * j).toFixed(1)}`); }
+      return 'M' + pts.join(' L');
+    }
+    function draw(p, len, ms, delay) { p.style.transition = 'none'; p.style.strokeDasharray = len; p.style.strokeDashoffset = len; void p.getBoundingClientRect(); p.style.transition = `stroke-dashoffset ${ms}ms ease-out ${delay}ms`; p.style.strokeDashoffset = 0; }
+    function place() {
+      if (!el || i < 0 || i >= list.length) return;
+      const [sel, txt] = list[i], t = document.querySelector(sel); if (!t) return;
+      const r = t.getBoundingClientRect(), W = innerWidth, H = innerHeight, pad = 8;
+      const hole = el.querySelector('.tour-hole'), cap = el.querySelector('.tour-cap'), P = el.querySelectorAll('.tc');
+      Object.assign(hole.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px', borderRadius: Math.min(r.width, r.height) / 2 + pad + 'px' });
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2, rx = r.width / 2 + pad + 9, ry = r.height / 2 + pad + 9;
+      P[0].setAttribute('d', oval(cx, cy, rx, ry, -2.3, 1.12, 0.03)); P[1].setAttribute('d', oval(cx + 1.5, cy - 1, rx * 1.04, ry * 1.05, -2.0, 1.0, 0.025));
+      cap.classList.remove('on'); cap.textContent = txt;
+      const cw = cap.offsetWidth, ch = cap.offsetHeight, below = cy < H * 0.48, gap = 78;
+      const left = Math.max(16, Math.min(W - 16 - cw, cx - cw / 2)), top = below ? Math.min(H - ch - 40, cy + ry + gap) : Math.max(56, cy - ry - gap - ch);
+      cap.style.left = left + 'px'; cap.style.top = top + 'px';
+      /* 화살표: 글 → 동그라미 가장자리 (살짝 휘게) */
+      const sx = Math.max(left + 24, Math.min(left + cw - 24, cx)), sy = below ? top - 10 : top + ch + 10;
+      const th = Math.atan2(sy - cy, sx - cx), ex = cx + Math.cos(th) * (rx + 8), ey = cy + Math.sin(th) * (ry + 8);
+      const mx = (sx + ex) / 2, my = (sy + ey) / 2, dx = ex - sx, dy = ey - sy, dl = Math.hypot(dx, dy) || 1, bend = Math.min(34, dl * 0.28) * (cx < W / 2 ? 1 : -1);
+      const qx = mx - dy / dl * bend, qy = my + dx / dl * bend;
+      P[2].setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+      const ang = Math.atan2(ey - qy, ex - qx), L1 = 15, s1 = 0.5;
+      P[3].setAttribute('d', `M${(ex - L1 * Math.cos(ang - s1)).toFixed(1)} ${(ey - L1 * Math.sin(ang - s1)).toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${(ex - L1 * Math.cos(ang + s1)).toFixed(1)} ${(ey - L1 * Math.sin(ang + s1)).toFixed(1)}`);
+      draw(P[0], P[0].getTotalLength(), 480, 120); draw(P[1], P[1].getTotalLength(), 420, 300); draw(P[2], P[2].getTotalLength(), 300, 560); draw(P[3], P[3].getTotalLength(), 140, 840);
+      requestAnimationFrame(() => cap.classList.add('on'));
+      el.querySelector('.tour-dots').innerHTML = list.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('');
+    }
+    function finish() {
+      clearTimeout(waitT); try { localStorage.setItem(KEY, '1'); } catch (e) { /* 무시 */ }
+      window.removeEventListener('resize', place);
+      if (el) { const e0 = el; el = null; e0.classList.remove('on'); setTimeout(() => e0.remove(), 300); }
+      const f = after; after = null; if (f) f();
+    }
+    return { want: () => !seen(), start, finish };
+  })();
   const Room = (() => {
     let HY = HYGIENE.dog, homeKey = '';
     const PET_K = 0.8;      // 160단계: 방 안의 펫 크기 (가구와 어울리게 0.8배)
@@ -10944,6 +11031,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       L.later(idle, (Pet.view() && Pet.view().aff >= 50 ? 5000 : 9000) + Math.random() * 5000);
     }
     function intro() {   // 32단계: 복잡한 규칙 설명판은 없앰 → 방에 들어올 때마다 'Let's go study' 쪽으로 화살표가 콩콩 (4초쯤 뒤 사라짐)
+      if (Tour.want()) { Tour.start(() => { if (E && app.dataset.screen === 'room') studyHint(); }); return; }      // 230단계: 처음 한 번은 둘러보기
       studyHint(); return;
       // eslint-disable-next-line no-unreachable
       if (Pet.S.tutorialDone) return;
@@ -16947,7 +17035,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.23.9';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.24.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   const Start = {
     id: 'start',
