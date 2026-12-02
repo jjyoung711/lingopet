@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.25.3', pend = false, busy = false;
+  var APPV = '12.25.4', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -1085,14 +1085,15 @@ em.neg,b.neg{color:var(--red-deep);font-style:normal}
 /* 단원 화면 카드 그림 */
 .sw-mode{border-color:#CFE0FF;background:linear-gradient(135deg,#F2F7FF,#FFFFFF 70%)}
 .sw-mode .ic{display:grid;place-items:center;background:#E6F0FF}
-.sw-demo{position:relative;display:block;width:34px;height:50px}
-.sw-demo .ph{position:absolute;inset:0;border-radius:8px;background:#fff;box-shadow:0 0 0 2.5px #4C8DF6;overflow:hidden}
-.sw-demo .ph i{position:absolute;left:5px;right:5px;height:34px;border-radius:5px;background:#BFD7FF;animation:sw-card 2.8s cubic-bezier(.22,.8,.3,1) infinite}
-.sw-demo .ph i.c1{top:8px}
-.sw-demo .ph i.c2{top:52px;background:#FFD49A}
-@keyframes sw-card{0%,45%{translate:0 0}60%,100%{translate:0 -44px}}
-.sw-demo .ar{position:absolute;right:-9px;top:16px;width:9px;height:9px;border-left:2.5px solid #4C8DF6;border-top:2.5px solid #4C8DF6;transform:rotate(45deg)}
-@media (prefers-reduced-motion:reduce){.sw-demo .ph i,.sw-chev{animation:none}}
+/* 단원 화면 Learn Words 그림: 카드 더미 — 앞 카드가 오른쪽, 다음엔 왼쪽으로 넘어감 (화살표 없음) */
+.sw-demo{position:relative;display:block;width:38px;height:50px}
+.sw-demo i{position:absolute;inset:0;border-radius:9px}
+.sw-demo i.c2{background:#BFD7FF;transform:translate(6px,2px) rotate(9deg)}
+.sw-demo i.c1{background:#fff;box-shadow:0 0 0 2.5px #4C8DF6;transform-origin:50% 100%;transform:rotate(-4deg);animation:sw-lr 3.4s cubic-bezier(.4,0,.3,1) infinite}
+.sw-demo i.c1::before{content:"";position:absolute;left:6px;right:6px;top:7px;height:22px;border-radius:5px;background:#FFD49A}
+.sw-demo i.c1::after{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:4px;border-radius:2px;background:#BFD7FF}
+@keyframes sw-lr{0%,18%{transform:rotate(-4deg);opacity:1}32%{transform:translateX(24px) rotate(15deg);opacity:1}40%{transform:translateX(36px) rotate(22deg);opacity:0}41%{transform:translate(6px,2px) rotate(9deg);opacity:0}52%,68%{transform:rotate(-4deg);opacity:1}82%{transform:translateX(-24px) rotate(-17deg);opacity:1}90%{transform:translateX(-36px) rotate(-24deg);opacity:0}91%{transform:translate(6px,2px) rotate(9deg);opacity:0}100%{transform:rotate(-4deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sw-demo i.c1,.sw-chev{animation:none}}
 /* 25단계: 마지막 다음 → 처음으로 (Study again) */
 .sw-again{position:absolute;left:50%;top:38%;z-index:4;display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--ink,#26303A);color:#fff;box-shadow:0 10px 24px -10px rgba(38,48,58,.6);
   transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
@@ -13369,7 +13370,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       L.end();
     }
     function modeCard(tp) {
-      const demo = '<span class="sw-demo"><span class="ph"><i class="c1"></i><i class="c2"></i></span><span class="ar"></span></span>';
+      const demo = '<span class="sw-demo"><i class="c2"></i><i class="c1"></i></span>';      // 좌우로 넘기는 카드 더미 (손가락 같던 화살표 뺌)
       const card = h('button', 'tile-card mode sw-mode', `<span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Words</b></span><span class="go">${ICON.go}</span>`);
       card.type = 'button';
       card.addEventListener('click', () => Shell.go(Swipe, tp));
