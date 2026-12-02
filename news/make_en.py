@@ -10,6 +10,9 @@ An article:
   {"cat", "title", "date", "dateText", "place", "sources": [..], "url", "phrases": [..],
    "sentences": [5-6 sentences], "ko": [one Korean translation per sentence],
    "gloss": {"word": [base form ('' = same), part of speech, meaning in easy English, one easy example, text to speak ('' = same), Korean meaning]}}
+Levels: the article itself is Level 3 (TOEFL). Optional "levels": {"1": {...}, "2": {...}} holds the same story rewritten
+for Level 1 (middle school) and Level 2 (Korean CSAT / 수능): {"title" (optional), "phrases" (optional), "sentences", "ko", "gloss"}.
+They become their own articles (id + "-l1" / "-l2", "lv": 1 / 2); a level word missing from its own gloss may use the article's gloss.
 Word keys are lowercase with a straight apostrophe. "word#s2" = only in that article's 3rd sentence.
 A word needs no gloss here if news/dict_base.json (+ dict_base.ko.json) or an earlier day already has it.
 The app never invents meanings, so the build stops if any word has no entry or no Korean meaning.
@@ -52,7 +55,7 @@ def main():
     missing = {}
     for f in day_files():
         W = json.load(open(f, encoding='utf-8')); day = W.get('day') or os.path.basename(f)[:-5]
-        cats = []
+        cats = []; extra = []
         for a in W.get('articles', []):
             if a.get('cat') not in CATS: problems.append(f'{day}: unknown category {a.get("cat")}'); continue
             if a['cat'] in cats: problems.append(f'{day}: two {a["cat"]} articles')
@@ -76,8 +79,34 @@ def main():
                         else: problems.append(f'{a["id"]} s{si}: no entry (or no Korean meaning) for "{k}"')
             for k, e in a['gloss'].items():               # later days may reuse this day's words
                 if '#s' not in k and ok(e) and k not in shared: shared[k] = e
+            a['lv'] = 3
+            for L, lv in sorted((a.get('levels') or {}).items()):      # same story for Level 1 / Level 2
+                if L not in ('1', '2'): problems.append(f'{a["id"]}: unknown level {L}'); continue
+                v = {k: a.get(k) for k in ('cat', 'date', 'dateText', 'place', 'sources', 'url')}
+                v.update(id=a['id'] + '-l' + L, lv=int(L), title=lv.get('title') or a['title'], phrases=lv.get('phrases', a.get('phrases', [])),
+                         sentences=lv.get('sentences') or [], ko=lv.get('ko') or [], gloss={k: six(e) for k, e in (lv.get('gloss') or {}).items()})
+                if not (5 <= len(v['sentences']) <= 6): problems.append(f'{v["id"]}: {len(v["sentences"])} sentences (need 5-6)')
+                if len(v['ko']) != len(v['sentences']): problems.append(f'{v["id"]}: {len(v["ko"])} Korean sentences for {len(v["sentences"])}')
+                for si in range(len(v['sentences'])):
+                    for k in keys(v, si):
+                        own = v['gloss'].get(k + '#s' + str(si)) or v['gloss'].get(k)
+                        if ok(own): continue
+                        pa = a['gloss'].get(k)
+                        if ok(pa): v['gloss'][k] = pa; continue          # the article's own meaning (same story, same sense)
+                        e = base.get(k) or shared.get(k)
+                        if not ok(e) and k.endswith("'s"):
+                            e = v['gloss'].get(k[:-2]) or a['gloss'].get(k[:-2]) or base.get(k[:-2]) or shared.get(k[:-2])
+                            if ok(e) and not ok(v['gloss'].get(k[:-2])): v['gloss'][k[:-2]] = e
+                        if ok(e): continue
+                        if miss_day and day == miss_day: missing.setdefault(a['cat'] + '@L' + L, {})[k] = ['', '', '', '', '', '']
+                        else: problems.append(f'{v["id"]} s{si}: no entry (or no Korean meaning) for "{k}"')
+                for k, e in v['gloss'].items():
+                    if '#s' not in k and ok(e) and k not in shared: shared[k] = e
+                if v['id'] in seen: problems.append('duplicate id ' + v['id'])
+                seen.add(v['id']); extra.append(v)
         if len(cats) != len(CATS) and not (miss_day and day == miss_day): problems.append(f'{day}: {len(cats)} categories (need all {len(CATS)})')
-        days.append({'week': day, 'label': W.get('label', ''), 'articles': W.get('articles', [])})
+        arts = [{k: x for k, x in a.items() if k != 'levels'} for a in W.get('articles', [])] + extra
+        days.append({'week': day, 'label': W.get('label', ''), 'articles': arts})
     if miss_day:
         print(json.dumps(missing, ensure_ascii=False, indent=1)); print(sum(len(v) for v in missing.values()), 'words to fill', file=sys.stderr)
         return

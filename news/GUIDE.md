@@ -1,7 +1,9 @@
 # LingoPet English — daily "Today's Reading" news
 
 Every morning one new short news reading is added for each of the 10 categories of the app's English
-**Today's Reading** (10 articles a day). The app loads `en/news.json` straight from this GitHub repo
+**Today's Reading** (10 stories a day). Each story is written at **three levels**:
+Level 3 = TOEFL (the article itself, also used for **By Genre**), Level 2 = 수능 (Korean CSAT), Level 1 = Korean middle school.
+**By Level** shows 10 stories a day at each level. The app loads `en/news.json` straight from this GitHub repo
 (`raw.githubusercontent.com/jjyoung711/lingopet/main/en/news.json`), so a push to `main` is enough —
 **do not put `[deploy]` in the commit message** (Netlify deploys cost credits; the app does not need one for news).
 
@@ -17,12 +19,41 @@ Every morning one new short news reading is added for each of the 10 categories 
   day before, and keep its real date.
 * **Summarize in your own words. Never copy a sentence** or a distinctive phrase from a source (names, titles and
   numbers are fine). No direct quotations.
-* **Length: 5–6 sentences** per article.
-* **Level: TOEFL iBT Reading.** Clear academic English (B2–C1 vocabulary such as *significant, decline,
+* **Length: 5–6 sentences** per article (each level).
+* **Level 3 (the article itself): TOEFL iBT Reading.** Clear academic English (B2–C1 vocabulary such as *significant, decline,
   approximately, regulation, contribute*), but **keep each sentence short: about 12–24 words, at most one
   subordinate clause**. Explain background a TOEFL reader would need in one short clause.
 * **Title**: your own words, at most 8 words, Title Case.
 * Facts must match the sources (dates, numbers, places, who did what). If sources disagree, leave the detail out.
+
+## The three levels — write like a teacher with 30 years of experience
+
+The same story, the same facts, three different texts. Each level is a real reading lesson for that learner, not a
+shortened copy: a student should be able to read Level 1, then Level 2, then Level 3 of the same story and climb.
+Write each level **from the facts**, not by chopping the TOEFL text. Never copy sources at any level.
+
+| | Level 1 · 중학교 | Level 2 · 수능 | Level 3 · TOEFL |
+|---|---|---|---|
+| Reader | Korean middle-school student (CEFR A2) | Korean high-school senior (CEFR B1–B2) | university applicant (CEFR B2–C1) |
+| Sentences | exactly 5 | 5–6 | 5–6 |
+| Words per sentence | 6–12 | 12–22 | 12–24 |
+| Vocabulary | 중학교 기본 어휘 (about 1,200 most common words: *big, help, people, money, hurt*). No idioms, no phrasal-verb tricks. Hard topic words are replaced or explained with easy words (*asteroid* → *space rock*). | 수능 어휘 (about 3,000–5,000 words: *estimate, decline, species, proposal, consumer, impact*). Common phrasal verbs and collocations (*take advantage of, come into effect*). | Academic words (*significant, approximately, regulation, unprecedented, implement*), precise noun phrases. |
+| Grammar | present / past simple, *will*, *can*, *must*; *and, but, so, because, if, when*. No relative clauses, no passive except very common ones (*was born*). | relative clauses (*who, which, that*), passive, to-infinitive of purpose, participle phrases, connectors (*however, as a result, in contrast, according to*). One complex structure per sentence at most. | At most one subordinate clause per sentence, but denser information: cause → effect, comparison, numbers in context. |
+| Content | 5 key facts: who, what, where, one number, one human detail. Leave out minor names and numbers. | All main facts + one sentence of background or reason. | All main facts + background + one sentence on significance or what comes next. |
+| Title | ≤ 6 easy words | ≤ 8 words | ≤ 8 words |
+
+* Numbers stay correct at every level (round only with *about*). Names: Level 1 may drop hard personal names.
+* Each level has its own `ko` (literal Korean, one per sentence) and its own `gloss`.
+  A word that the TOEFL article already glosses with the same meaning needs no new entry.
+* Glossing (Korean meaning) matters most at Level 1: the Korean meaning must fit this sentence.
+
+```json
+"levels": {
+  "1": { "title": "…", "sentences": ["…" ×5], "ko": ["…" ×5], "gloss": { … } },
+  "2": { "title": "…", "sentences": ["…" ×5–6], "ko": ["…"], "gloss": { … } }
+}
+```
+(put `"levels"` inside each article object; the article's own `sentences` are Level 3.)
 
 ## Day file: `news/days/YYYY-MM-DD.json`
 
@@ -62,9 +93,9 @@ Every morning one new short news reading is added for each of the 10 categories 
 ## Steps
 
 1. Research the 10 stories (WebSearch / WebFetch). Note outlet names and the main URL.
-2. Write `news/days/DAY.json` with all 10 articles (`gloss` may start empty).
-3. `python3 news/make_en.py --missing DAY` → prints, per category, the words that still need entries. Fill them into
-   each article's `gloss` (with Korean meanings). Repeat until it prints `{}`.
+2. Write `news/days/DAY.json` with all 10 articles, each with `levels` 1 and 2 (`gloss` may start empty).
+3. `python3 news/make_en.py --missing DAY` → prints, per category (`science`, `science@L1`, `science@L2`, …), the words that
+   still need entries. Fill them into that article's (or that level's) `gloss` (with Korean meanings). Repeat until it prints `{}`.
 4. `python3 news/make_en.py` → must end with `en/news.json: … day(s), … articles`. It keeps the last 30 days.
 5. Commit **only** `news/days/DAY.json` and `en/news.json`, message `news: DAY` (no `[deploy]`), and push to `main`.
    Touch no other file.
