@@ -192,7 +192,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       const was = moved, vx = drag.vx; drag = null; R.classList.remove('drag');
       if (was) goTo(Math.round((R.scrollLeft - vx * 160) / W()));
     };
-    R.addEventListener('pointerup', end); R.addEventListener('pointercancel', end); R.addEventListener('lostpointercapture', end);
+    R.addEventListener('pointerup', end); R.addEventListener('pointercancel', end); R.addEventListener('lostpointercapture', e => { if (e.target === R) end(e); });      // LingoPet 247: the letter button under the finger gives up its touch capture when the ruler takes it — that is not the end of the drag
     R.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); e.stopPropagation(); return; } const b = e.target.closest('.pyc-ini'); if (b) goTo(posOf(+b.dataset.i)); }, true);
     R.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(posOf(rulerIni) + (e.key === 'ArrowRight' ? 1 : -1)); } });
     requestAnimationFrame(() => { R.scrollLeft = posOf(rulerIni) * W(); requestAnimationFrame(() => { ready = true; }); });      // back where it was, without ticking

@@ -21,7 +21,7 @@
 .py-cell,.py-row-play { border:2px solid #dce6e1; border-bottom-width:4px; border-radius:14px; background:white; min-width:0; min-height:44px; }
 .py-reference button:active,.py-reference button.py-active { border-color:#39a37c; background:#e0f7ea; color:#096b4c; }
 .py-reference button:focus-visible,.py-stage:focus-visible { outline:3px solid #086b54; outline-offset:2px; }
-.py-row-play { display:inline-flex; align-items:center; justify-content:center; padding:5px 9px; gap:3px; background:#eff6f2; }
+.py-row-play { display:inline-flex; align-items:center; justify-content:center; padding:5px 9px; gap:3px; background:white; }      /* 247단계: 모음 이름이 옆에 있으니 초록 바탕 없이 */
 .py-row-play svg { width:19px; height:19px; }
 .py-cell b,.py-base b { font:850 clamp(19px,5.2vw,26px)/1.22 var(--font-ui); }
 .py-reference .py-contour { width:35px; height:27px; fill:none; stroke:currentColor; stroke-width:3.2; stroke-linejoin:round; stroke-linecap:round; color:#177954; }
