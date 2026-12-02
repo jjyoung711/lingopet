@@ -4695,7 +4695,12 @@ svg.il.zv image{image-rendering:auto}
 .en-voc-btn:active{transform:scale(.92)}
 /* ═════════ 256단계: 중국어 HSK Reading (영어 읽기와 같은 모양 · 목록만 표처럼) ═════════ */
 /* 급수 카드: 어휘 급수 카드와 같은 모양 */
-.hk-levels .toc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 급수: 낮은 급수부터 세로 한 줄 — 작은 그림 + 급수 이름(굵지 않게) + 화살표 */
+.hk-levels{padding:4px 0 16px}
+.hk-lvs .hk-row{height:auto;min-height:68px;padding:8px 6px 8px 4px;gap:14px}
+.hk-lth{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--tint,#F3F4F6);overflow:hidden}
+.hk-lth svg{width:46px;height:46px;display:block}
+.hk-ll{flex:1;min-width:0;font:600 19px/1.2 var(--font-ui);color:var(--ink);letter-spacing:.01em;white-space:nowrap}
 /* 목록: 하얀 바탕에 제목 줄 10개 · 줄 사이 연한 회색 선(양 끝은 흐려짐) · 오른쪽 끝 체크(읽음) / 화살표(안 읽음) */
 .hk-list{display:flex;flex-direction:column;gap:10px;padding:6px 0 16px}
 .hk-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -4733,7 +4738,7 @@ svg.il.zv image{image-rendering:auto}
 .hub-card.zh-rd .hb-big{font-family:var(--font-zh)}
 /* 한자 줄바꿈: 낱말 사이(<wbr>)에서만 — keep-all이라 낱말 안에서는 끊기지 않음 */
 .hk-read .en-body,.hk-sh .en-sh-s{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
-.hk-lv[hidden]{display:none!important}
+.hk-lvs li[hidden]{display:none!important}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -18147,17 +18152,18 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       mount(v) {
         Shell.title('Reading'); Shell.back(() => Shell.go(C.back())); Sound.song('calm');
         v.classList.add('scroll');
-        const wrap = el('section', 'toc hk-levels', '<div class="toc-grid"></div>'), grid = wrap.querySelector('.toc-grid');
+        const wrap = el('section', 'hk-levels', '<ul class="hk-rows hk-lvs"></ul>'), grid = wrap.querySelector('.hk-lvs');      // 낮은 급수부터 세로 한 줄로
         const img = (src) => `<svg class="il wa zv" viewBox="0 0 160 120" aria-hidden="true"><image href="${X(src)}" x="23" y="3" width="114" height="114" preserveAspectRatio="xMidYMid meet"/></svg>`;
         const wordArt = (ko) => { const w = { ko }; try { WordArt.apply([[w]], ART, 'il'); } catch (e) { /* 무시 */ } return w.art ? artHTML(w.art) : ''; };
         LEVELS.forEach((l, i) => {
-          const c = el('button', 'tile-card toc-card zv-lv hk-lv', `<div class="toc-art"><div class="thumb">${C.art && C.art[i] ? wordArt(C.art[i]) : ''}</div></div><div class="toc-cap"><b>${X(l.label)}</b></div>`);
+          const li = el('li'), c = el('button', 'hk-row hk-lv', `<span class="hk-lth thumb">${C.art && C.art[i] ? wordArt(C.art[i]) : ''}</span><span class="hk-ll">${X(l.label)}</span><i class="hk-mk" aria-hidden="true">${IC.chev}</i>`);
           c.type = 'button'; c.style.setProperty('--tint', TINT[i % TINT.length]); c.style.setProperty('--i', i);
           c.addEventListener('click', () => { Sound.tap(); Shell.go(List, l.k); });
-          grid.appendChild(c);
+          li.appendChild(c); grid.appendChild(li);
         });
-        fetch(C.dir + '/index.json').then((r) => r.json()).then((j) => { const n = (j && j.levels) || {}; grid.querySelectorAll('.hk-lv').forEach((c, i) => { if (n[LEVELS[i].k] === 0) c.hidden = true; }); }).catch(() => {});      // 지문이 아직 없는 급수는 숨김
-        if (C.covers) C.covers().then((cs) => grid.querySelectorAll('.hk-lv').forEach((c, i) => { const t = c.querySelector('.thumb'); if (cs[i] && t && !t.firstChild) t.innerHTML = img(cs[i]); })).catch(() => {});
+        const rows = () => [...grid.querySelectorAll('.hk-lv')];
+        fetch(C.dir + '/index.json').then((r) => r.json()).then((j) => { const n = (j && j.levels) || {}; rows().forEach((c, i) => { if (n[LEVELS[i].k] === 0) c.parentElement.hidden = true; }); }).catch(() => {});      // 지문이 아직 없는 급수는 숨김
+        if (C.covers) C.covers().then((cs) => rows().forEach((c, i) => { const t = c.querySelector('.thumb'); if (cs[i] && t && !t.firstChild) t.innerHTML = img(cs[i]); })).catch(() => {});
         v.appendChild(wrap);
       },
     };
