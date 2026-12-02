@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.25.0', pend = false, busy = false;
+  var APPV = '12.25.1', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3268,6 +3268,15 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .pr-panel .hy-pick .b3>.b3-go{grid-column:2;min-height:50px;border-radius:14px;font-size:16px;box-shadow:0 3px 0 var(--mint-deep,#1F9E7D)}
 .pr-panel .hy-pick .b3>.b3-x{grid-column:3}
 .wc-stats .wc-time{display:none}      /* 231단계: 문제 풀 때 시간 표시 없음 */
+/* 242단계: 설정 = 흰 동그라미 안에 꽉 찬 회색 톱니 (방 그림 위에서도 잘 보이게) */
+#btnMenu{width:36px;height:36px;min-width:36px;padding:0;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px -3px rgba(38,48,58,.35),0 0 0 1px rgba(38,48,58,.06);display:grid;place-items:center;color:#6E7883}
+#btnMenu svg{width:22px;height:22px}
+#btnMenu:active{transform:scale(.94)}
+/* 243단계: 펫 말풍선 — 긴 말은 두 줄 · 방 안에 머물게 옆으로 (꼬리는 펫 위) */
+.bubble.wrap{white-space:normal;width:max-content;max-width:min(210px,62vw);text-align:center;line-height:1.3}
+.bubble{transform:translate(calc(-50% + var(--bx,0px)),6px) scale(.9)}
+.bubble.show{transform:translate(calc(-50% + var(--bx,0px)),0) scale(1)}
+.bubble::after{margin-left:calc(-8px - var(--bx,0px))}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -4516,7 +4525,7 @@ svg.il.zv image{image-rendering:auto}
       <h1 class="logo"><span class="t" id="titleText">LingoPet</span></h1>
       <div class="tools" id="tools"></div>
       <button id="btnMe" class="me-chip" type="button" aria-label="My Page"></button>
-      <button id="btnMenu" class="icon-btn" type="button" aria-label="Menu" title="Menu" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button id="btnMenu" class="icon-btn" type="button" aria-label="Menu" title="Menu" aria-haspopup="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="#6E7883"/><circle cx="12" cy="12" r="3.3" fill="#fff"/></svg></button>
       <button id="btnMusic" class="icon-btn" type="button" aria-pressed="true" aria-label="Music off" title="Music" hidden>
         <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>
         <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
@@ -9447,6 +9456,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       ['.pr-rank', 'Check your friends'],
       ['.quest-cta', 'Complete quests'],
       ['.album-cta', '7-day streak = photo card'],
+      ['#btnMenu', 'Pick your music in Settings'],      // 244단계
       ['.study-cta.in-room:not(.walk-cta):not(.quest-cta):not(.album-cta)', 'Study to earn coins'],
       ['.pr-gift', 'Open your gift!'],
     ];
@@ -9621,7 +9631,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       if (!document.hidden && !clipOn && !(E && E.nap) && (expr === 'normal' || expr === 'happy')) playClip('blink');      // 자는 동안·기운 없는 얼굴일 때는 깜빡이 동작(평소 얼굴)을 하지 않음 (65단계)
       L.later(blinkLoop, 3800 + Math.random() * 3600);
     }
-    function say(t, ms = 2600) { if (!t) return; E.bubble.textContent = t; E.bubble.classList.add('show'); clearTimeout(E.bt); E.bt = setTimeout(() => E.bubble.classList.remove('show'), ms); }
+    function say(t, ms = 2600) { if (!t) return; E.bubble.textContent = t; E.bubble.classList.toggle('wrap', String(t).length > 22); bubbleFit(); E.bubble.classList.add('show'); clearTimeout(E.bt); E.bt = setTimeout(() => E.bubble.classList.remove('show'), ms); }
+    function bubbleFit() {      // 243단계: 긴 말은 두 줄로, 방 밖으로 나가지 않게 옆으로 밀기 (꼬리는 펫 위 그대로)
+      try { const b = E.bubble; b.style.setProperty('--bx', '0px'); const sb = stageBox(), r = b.getBoundingClientRect(), sc = 1 / 0.9;
+        const w = r.width * sc, cx = r.left + r.width / 2, L0 = sb.left + 6, R0 = sb.left + sb.width - 6;
+        const dx = cx - w / 2 < L0 ? L0 - (cx - w / 2) : cx + w / 2 > R0 ? R0 - (cx + w / 2) : 0; b.style.setProperty('--bx', Math.round(dx) + 'px'); } catch (e) { /* 무시 */ }
+    }
     function note(html, ms = 3200, cls = '') { E.msg.className = 'pr-msg show ' + cls; E.msg.innerHTML = html; clearTimeout(E.mt); if (ms) E.mt = setTimeout(() => { E.msg.className = 'pr-msg'; E.msg.textContent = tip(); }, ms); }
     function warn(html, ms) { Sound.error(); note(html, ms || 3600, 'warn'); }
     const tip = () => '';   // 평소 안내 문장 없음 (낮은 게이지는 막대 색과 펫 표정으로 알 수 있음)
@@ -11203,6 +11218,13 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       'Visit at 9am, noon, 6pm, 9pm or midnight for 30 coins!',
       'Visit friends’ rooms from the Leaderboard!',
     ];
+    function roomTip(tries) {      // 241·243단계: 처음 만난 날에도 — 바쁘면(도착 연출·돌보기 중) 조금 뒤에 다시
+      if (!E || !L.alive || app.dataset.screen !== 'room' || E.nap || D().status !== 'home') return;
+      if ((busy || mode) && tries < 6) { L.later(() => roomTip(tries + 1), 1500); return; }
+      if (busy || mode) return;
+      let n = 0; try { n = +(Pet.kv.get('pr:tip') || 0) || 0; Pet.kv.set('pr:tip', String((n + 1) % ROOM_TIPS.length)); } catch (e) { /* 무시 */ }
+      say(ROOM_TIPS[n % ROOM_TIPS.length], 5600); window.__roomTip = ROOM_TIPS[n % ROOM_TIPS.length];
+    }
     function studyHint() {
       const cta = v && v.querySelector('.study-cta.in-room'); if (!cta || cta.parentNode.querySelector('.study-arrow')) return;
       const ar = h('span', 'study-arrow', '<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 14h24M19 5l10 9-10 9" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14h24M19 5l10 9-10 9" fill="none" stroke="#2FC09A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
@@ -11229,7 +11251,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       L.later(idle, (Pet.view() && Pet.view().aff >= 50 ? 5000 : 9000) + Math.random() * 5000);
     }
     function intro() {   // 32단계: 복잡한 규칙 설명판은 없앰 → 방에 들어올 때마다 'Let's go study' 쪽으로 화살표가 콩콩 (4초쯤 뒤 사라짐)
-      if (Tour.want()) { Tour.start(() => { if (E && app.dataset.screen === 'room') studyHint(); }); return; }      // 230단계: 처음 한 번은 둘러보기
+      if (Tour.want()) { Tour.start(() => { if (E && app.dataset.screen === 'room') { studyHint(); L.later(() => roomTip(0), 1800); } }); return; }      // 243단계: 둘러보기 뒤에 숨은 규칙 하나      // 230단계: 처음 한 번은 둘러보기
       studyHint(); return;
       // eslint-disable-next-line no-unreachable
       if (Pet.S.tutorialDone) return;
@@ -11342,11 +11364,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         if (D().status !== 'home') { ended(); return; }
         const touring = Tour.want();
         intro();
-        L.later(() => {      // 241단계: 방에 들어올 때마다 숨은 규칙 하나씩 (돌아가며) — 처음 둘러보기·낮잠 중에는 말하지 않음
-          if (touring || !E || E.nap || busy || mode || D().status !== 'home') return;
-          let n = 0; try { n = +(Pet.kv.get('pr:tip') || 0) || 0; Pet.kv.set('pr:tip', String((n + 1) % ROOM_TIPS.length)); } catch (e) { /* 무시 */ }
-          say(ROOM_TIPS[n % ROOM_TIPS.length], 5200); window.__roomTip = ROOM_TIPS[n % ROOM_TIPS.length];
-        }, 3000);
+        if (!touring) L.later(() => roomTip(0), 3000);      // 241단계: 방에 들어올 때마다 숨은 규칙 하나 (둘러보기가 있으면 끝난 뒤에)
         L.later(async () => {   // 돌아오면 반갑게
           if (E.nap) return;                                          // 63단계: 낮잠 중이면 인사하러 오지 않음
           const vw = Pet.view();
@@ -17438,7 +17456,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.25.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.25.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
