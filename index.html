@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.24.4', pend = false, busy = false;
+  var APPV = '12.24.5', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -1721,7 +1721,7 @@ button.pr-g:active{transform:translateY(1px)}
 .my-tabs.ic svg{width:27px;height:27px}
 /* 33단계(00:31): 방으로 돌아올 때 화면이 튀던 것 — 화면 바뀔 때의 밀려 들어오기(transform)가 방의 기준 상자를 잠깐 바꿔서
    첫 0.45초 동안 방이 머리줄 아래로 내려가 작게 그려졌다가 원래 자리로 튐. 방은 밀지 않고 제자리에서 부드럽게 나타남 */
-.app[data-screen="room"] .view.enter{animation:room-in .26s ease-out both}
+.app[data-screen="room"] .view.enter,.app[data-screen="visit"] .view.enter{animation:room-in .26s ease-out both}      /* 230단계: 친구 방도 밀려 들어오지 않고 제자리에서 나타남 (밀리는 동안 방이 테두리 안에 갇혀 보이던 것) */
 @keyframes room-in{from{opacity:0}to{opacity:1}}
 /* 228단계: 기본 벽의 구멍 — 바깥이 보이고 바람이 솔솔 (새 벽지를 사면 사라짐) */
 .pr-hole{display:none;position:absolute;left:22%;top:30%;width:30%;aspect-ratio:1.2;pointer-events:none;z-index:1}
@@ -3260,6 +3260,13 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .au-r b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .au-r .ig-t{margin-left:auto;flex:none}.au-r .ig-t .g{margin-left:0}
 
+/* 230단계: 목욕 물품 고르기 — 제목·물품·Start 모두 가운데 (Cancel은 오른쪽 끝, 왼쪽에 같은 폭 빈칸) */
+.hy-pick{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.hy-pick .pr-pick{justify-content:center}
+.pr-panel .hy-pick .b3{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;gap:8px;width:100%;align-items:center}
+.pr-panel .hy-pick .b3>.b3-go{grid-column:2;min-height:50px;border-radius:14px;font-size:16px;box-shadow:0 3px 0 var(--mint-deep,#1F9E7D)}
+.pr-panel .hy-pick .b3>.b3-x{grid-column:3}
+
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
 .fin-coins .fc-row{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:14px;background:#FFF8E1;border:2px solid #FBE3A3;font:800 15px/1.25 var(--font-ui,system-ui,sans-serif);color:var(--ink,#26303A)}
@@ -3751,8 +3758,6 @@ svg.il.zv image{image-rendering:auto}
 /* 228단계: 중국어 음절 상자 — 한국어·일본어 카드처럼 상자마다 그 음절 소리 */
 .zt.be-tiles{margin:6px 0 2px;align-items:flex-start;letter-spacing:0;white-space:normal}
 .zt .be-w{gap:6px;align-items:flex-start}
-.zt-c{display:flex;flex-direction:column;align-items:center;gap:3px}
-.zt-c>i{font:800 clamp(13px,3.6vw,16px)/1.1 var(--font-ui);font-style:normal;color:var(--muted)}
 .zt .be-t{font-weight:700}
 .zt-py .be-t{width:auto;min-width:var(--ts);padding:0 calc(var(--ts) * .2);font:800 calc(var(--ts) * .46)/1 var(--font-ui)}
 .zt-flat{font:900 clamp(32px,10vw,46px)/1.15 var(--font-ui);color:var(--ink)}
@@ -3835,6 +3840,15 @@ svg.il.zv image{image-rendering:auto}
 @keyframes lr-l{50%{translate:-9px 0}}
 @keyframes lr-r{50%{translate:9px 0}}
 @media (prefers-reduced-motion:reduce){.lr-hint .lr{animation:none}}
+
+/* 230단계: 중국어 한자 위에 그 글자 병음 (상자·타일 안에서 같이 움직임) · 문장 끝 。은 옆에 붙여 상자들이 가운데 */
+.zr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;pointer-events:none}
+.zr-p{font:800 max(10px,.34em)/1.15 var(--font-ui);color:#D8473E;letter-spacing:0;white-space:nowrap;margin-bottom:.1em}
+.zr-h{font-family:var(--font-zh);line-height:1}
+.be-t .zr-h{font-size:.9em}
+.zr-w{display:inline-flex;align-items:flex-end;gap:.06em}
+.be-w{position:relative}
+.be-w>.be-p{position:absolute;left:100%;bottom:0;margin-left:1px}
 /* 171단계: 졸업 — 생존 XP 바 · 학사모/한국 버튼 · 벽 사진 · 항공권 창 · 비행 · 강의실 (GRAD_ON일 때만 쓰임) */
 .gd-ic{display:block;width:100%;height:100%;background-repeat:no-repeat}
 .study-cta.grad-cta .sc-ic,.study-cta.korea-cta .sc-ic{padding:5px}
@@ -4339,6 +4353,10 @@ svg.il.zv image{image-rendering:auto}
 
 /* 229단계: 리더보드 단추 아래 작은 이름표 (오른쪽 단추들과 같은 글씨) */
 .pr-rank .rk-lb{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;font:900 9.5px/1.12 var(--font-ui);color:#2B3A36;text-align:center;padding:2px 4px;border-radius:6px;background:rgba(255,255,255,.82);letter-spacing:-.1px;pointer-events:none}
+
+/* 230단계: 내 XP는 게이지 막대 안에 '10 / 280 XP' */
+.rk-bar.in{position:relative;height:24px;border-radius:12px;margin-top:4px}.rk-bar.in i{border-radius:12px}
+.rk-bar.in em{position:absolute;inset:0;display:grid;place-items:center;font:900 13px/1 var(--font-ui);font-style:normal;color:#6B4A00;letter-spacing:.01em;white-space:nowrap}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -10281,10 +10299,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const c = Pet.canCare('clean'); if (!c.ok) return refuse(c, 'clean', SP.shampoo);
       if (HY.water) return bath3Start();
       lock(true); mode = 'bath'; foam = 0;
-      panel(`<b>${HY.title}</b><span class="pp">Use 1 ${esc(SP.shampoo)}. You have ${Pet.S.inv.shampoo}.</span>
+      panel(`<div class="hy-pick"><b>${HY.title}</b>
         <div class="pr-pick"><button type="button" class="pr-sh" aria-pressed="true">${CARE_IC[SP.id].shampoo}<span>${esc(SP.shampoo)}</span><small>×${Pet.S.inv.shampoo}</small></button></div>
-        <div class="b3"><button type="button" class="cta go">Start</button><button type="button" class="icon-btn b3-x" aria-label="Cancel"><span class="xx" aria-hidden="true">✕</span><small aria-hidden="true">Cancel</small></button></div>`);
-      E.panel.querySelector('.go').addEventListener('click', bathScrub);
+        <div class="b3"><button type="button" class="cta b3-go">Start</button><button type="button" class="icon-btn b3-x" aria-label="Cancel"><span class="xx" aria-hidden="true">✕</span><small aria-hidden="true">Cancel</small></button></div></div>`);
+      E.panel.querySelector('.b3-go').addEventListener('click', bathScrub);
       E.panel.querySelector('.b3-x').addEventListener('click', cancelBath);
     }
     function bathScrub() {
@@ -15316,9 +15334,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const FIC = typeof Friends !== 'undefined' ? Friends.IC : {};
         const wrap = h('section', 'rk', `<div class="rk-me">
             <div class="rk-mepaw">${paw(lv, 'big')}</div>
-            <div class="rk-meinfo"><b class="rk-tier">Lv.${lv} ${nameOf(lv)}</b><span class="rk-xp">${fmt(me.xp)} XP</span>
-              <span class="rk-bar" aria-hidden="true"><i style="width:${maxed ? 100 : (into / STEP * 100).toFixed(1)}%"></i></span>
-              ${maxed ? '' : `<small class="rk-next">${paw(lv + 1, 'xs')}${fmt(STEP - into)} XP</small>`}</div>
+            <div class="rk-meinfo"><b class="rk-tier">Lv.${lv} ${nameOf(lv)}</b>
+              <span class="rk-bar in" role="img" aria-label="${maxed ? fmt(me.xp) + ' XP' : fmt(into) + ' of ' + fmt(STEP) + ' XP'}"><i style="width:${maxed ? 100 : (into / STEP * 100).toFixed(1)}%"></i><em>${maxed ? fmt(me.xp) + ' XP' : fmt(into) + ' / ' + fmt(STEP) + ' XP'}</em></span></div>
             <div class="rk-myrank" aria-label="My rank"${online && !signed ? ' hidden' : ''}><span>#</span><b>–</b></div>
           </div>
           ${online && !signed ? `<button class="rk-join" type="button">${Cloud.G}<span>Sign in to join</span></button>` : ''}
@@ -16078,11 +16095,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const zhSyl = (key, ch, tag) => AudioHub.say({ text: ch, lang: 'zh', key: tag, noRec: true });      // 230단계: 휴대폰 내장 중국어 음성만
     const isHan = (ch) => /[\u3400-\u9fff]/.test(ch);
     const ZT = {
-      html(x) { const u = [...x.t].filter(isHan), tail = (String(x.t).match(/[。！？!?]+$/) || [''])[0]; return `<div class="be-tiles jt zh" lang="zh-CN"><span class="be-w">${u.map((s) => `<button type="button" class="be-t" data-s="${s}" aria-label="Listen: ${s}">${s}</button>`).join('')}${tail ? `<i class="be-p">${esc(tail)}</i>` : ''}</span></div>`; },
+      html(x) { const u = [...x.t].filter(isHan), tail = (String(x.t).match(/[。！？!?]+$/) || [''])[0], S = ZV.syllables(x.t, x.py) || []; return `<div class="be-tiles jt zh" lang="zh-CN"><span class="be-w">${u.map((s, i) => `<button type="button" class="be-t" data-s="${s}" aria-label="Listen: ${s}">${ZV.ruby(s, S[i] ? S[i].py : '')}</button>`).join('')}${tail ? `<i class="be-p">${esc(tail)}</i>` : ''}</span></div>`; },
     };
     const ZH_C = {
       lang: 'zh', ch: '表达', key: 'zbe', back: () => Shell.go(ZhBEMenu), match: () => ZhMatch,
-      list: () => ZB().map((x) => ({ t: x.zh, rd: '', ro: x.py, en: x.en, sit: x.sit, img: x.img, wh: x.wh, keys: x.keys })),
+      list: () => ZB().map((x) => ({ t: x.zh, rd: '', ro: '', py: x.py, en: x.en, sit: x.sit, img: x.img, wh: x.wh, keys: x.keys })),      // 230단계: 병음은 한자 위에 (아래 줄 없앰)
       tiles: (x) => ZT.html(x), fit: (box, x) => JT.fit(box, [...x.t].filter(isHan).length),
       tap: (x, k, s, idx) => zhSyl(x.keys[idx], s, 'zsyl:' + k + ':' + idx + ':' + Date.now().toString(36)),
       say: (t, key, on) => zhSay(t, key, on),
@@ -16516,12 +16533,21 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const chars = [...String(hz || '')].filter((c) => HAN.test(c)), y = chars.length ? sylls(py, chars.length) : null;
       return y ? chars.map((ch, k) => ({ ch, py: marked(y[k].b, y[k].t), key: keyOf(y[k]) })) : null;
     }
+    /* 230단계: 한자 위에 그 글자의 병음 (같이 움직임) */
+    const ruby = (ch, py) => `<span class="zr">${py ? `<span class="zr-p" lang="zh-Latn">${esc(py)}</span>` : ''}<span class="zr-h" lang="zh-Hans">${esc(ch)}</span></span>`;
+    const PY_FALLBACK = { 人: 'rén', 大: 'dà', 小: 'xiǎo', 中: 'zhōng', 上: 'shàng', 下: 'xià', 天: 'tiān', 日: 'rì', 月: 'yuè', 水: 'shuǐ', 火: 'huǒ', 山: 'shān', 口: 'kǒu', 心: 'xīn', 手: 'shǒu' };
+    function pyOf(ch, w) {      // 그 낱말 안의 읽기 먼저 (다음자), 없으면 받아 둔 단원 낱말들에서
+      if (w && w.zv) { const S = syllables(w.zv.hanzi, w.zv.pinyin); const x = S && S.find((y) => y.ch === ch); if (x) return x.py; }
+      for (const u of UNIT.values()) for (const x of (u.words || [])) { if (!x.hanzi || !x.hanzi.includes(ch)) continue; const S = syllables(x.hanzi, x.pinyin); const y = S && S.find((z) => z.ch === ch); if (y) return y.py; }
+      return PY_FALLBACK[ch] || '';
+    }
+    function rubyWord(hz, py) { const S = syllables(hz, py); return S ? `<span class="zr-w">${S.map((x) => ruby(x.ch, x.py)).join('')}</span>` : `<span class="zr-w">${ruby(hz, py)}</span>`; }
     /* 음절 상자: mode 'hz' = 한자 상자 + 그 아래 그 글자 병음 · 'py' = 병음 음절 상자. 상자를 누르면 그 음절 녹음 */
     function tiles(hz, py, mode) {
       const S = syllables(hz, py), two = String(py || '').includes('/');
       if (!S) return mode === 'py' ? `<span class="zt-flat" lang="zh-Latn">${esc(py)}</span>` : `<span class="zt-flat" lang="zh-Hans">${esc(hz)}</span><span class="zv-py" lang="zh-Latn">${esc(py)}</span>`;
-      const box = (x, k) => `<button type="button" class="be-t" data-k="${k}" aria-label="Listen: ${esc(x.py)}"><span lang="${mode === 'py' ? 'zh-Latn' : 'zh-Hans'}">${esc(mode === 'py' ? x.py : x.ch)}</span></button>`;
-      return `<span class="be-tiles zt zt-${mode}"><span class="be-w">${S.map((x, k) => (mode === 'hz' && !two ? `<span class="zt-c">${box(x, k)}<i lang="zh-Latn">${esc(x.py)}</i></span>` : box(x, k))).join('')}</span></span>${mode === 'hz' && two ? `<span class="zv-py" lang="zh-Latn">${esc(py)}</span>` : ''}`;
+      const box = (x, k) => `<button type="button" class="be-t" data-k="${k}" aria-label="Listen: ${esc(x.py)}">${mode === 'py' ? `<span lang="zh-Latn">${esc(x.py)}</span>` : ruby(x.ch, two ? '' : x.py)}</button>`;      // 230단계: 한자 상자 안 위쪽에 병음
+      return `<span class="be-tiles zt zt-${mode}"><span class="be-w">${S.map((x, k) => box(x, k)).join('')}</span></span>${mode === 'hz' && two ? `<span class="zv-py" lang="zh-Latn">${esc(py)}</span>` : ''}`;
     }
     function wireTiles(root, hz, py) {
       const S = syllables(hz, py); if (!S) return;
@@ -16562,9 +16588,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       UNIT.forEach((u, id) => { const d = deckOf(id); if (d && d.level === w.zv.level) u.words.forEach((x) => { if (x.id !== w.zv.id && core(x.en) === c) dup = true; }); });
       return dup ? w.zv.senseHintEn : '';
     }
-    const reveal = (w) => `<span class="zv-rv"><i lang="zh-Latn">${esc(w.zv.pinyin)}</i></span><span class="zv-en">${esc(w.en)}</span>`;      // 229단계: 한자는 위 상자에 이미 있음 → 병음·뜻만
+    const reveal = (w) => `<span class="zv-en">${esc(w.en)}</span>`;      // 230단계: 병음은 한자 위에 이미 있음 → 뜻만      // 229단계: 한자는 위 상자에 이미 있음 → 병음·뜻만
     const cardWord = (w) => `<div class="zv-w zv-card">${tiles(w.zv.hanzi, w.zv.pinyin, 'hz')}</div>`;      // 228단계: 한국어·일본어처럼 음절 상자
-    const faceWord = (w) => `<div class="zv-w"><span class="zv-hz" lang="zh-Hans">${esc(w.zv.hanzi)}</span><span class="zv-py" lang="zh-Latn">${esc(w.zv.pinyin)}</span></div>`;
+    const faceWord = (w) => `<div class="zv-w">${rubyWord(w.zv.hanzi, w.zv.pinyin)}</div>`;      // 230단계: 글자마다 위에 병음
     const sub = (w) => (w.zv && w.zv.depictedSenseEn ? 'pictured: ' + w.zv.depictedSenseEn : '');
     function sayWords(list) {
       return list.map((w) => ({ ko: w.ko, zh: w.zv.hanzi, pinyin: w.zv.pinyin, en: w.en, art: w.art, key: w.key, alts: (w.zv.spokenEquivalents || []).slice() }));
@@ -16664,7 +16690,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       },
     };
     window.__zv = { catalog, open, sylls, charKeys, decoys, get cur() { return cur; }, UNIT };      // 확인용
-    return { Levels, Decks, Modes, open, use, ensure, catalog, levelOf: (n) => levelOf(n), active, isZh, speak, tileSay, decoys, hint, reveal, cardWord, faceWord, tiles, wireTiles, syllables, sub, sayWords, beatMap, GAMES_ZH, abs, get cur() { return cur; } };
+    return { Levels, Decks, Modes, open, use, ensure, catalog, levelOf: (n) => levelOf(n), active, isZh, speak, tileSay, decoys, hint, reveal, cardWord, faceWord, tiles, wireTiles, syllables, ruby, rubyWord, pyOf, sub, sayWords, beatMap, GAMES_ZH, abs, get cur() { return cur; } };
   })();
   /* ═════════ 통합 앱: 공통 홈 · 메뉴 · 코인 판정 · 한글 앱 연결 ═════════ */
 
@@ -16763,7 +16789,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
      · 설정(소리·계정)은 메뉴 항목이 아니라 홈 화면 맨 아래의 작은 버튼, 활동 시작 시각은 펫 방 안에서 */
   /* 228단계: 테두리 없는 단추 — 누르면 톡 튀는 반응 (화면이 그대로일 때 보임) */
   document.addEventListener('click', (e) => { const el = e.target && e.target.closest && e.target.closest('.tile-card,.gcard,.ghost,.icon-btn,.it,.be-t'); if (!el) return; el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); setTimeout(() => el.classList.remove('tap'), 360); }, true);
-  const MENU = [['pet', 'My Pet'], ['stats', 'Statistics'], ['settings', 'Settings']];      // 151단계: Study는 서류 가방 단추로만 (메뉴에서 뺌)      // 26단계: 펫 방이 첫 화면, 공부 목차는 'Study'      // Settings = 음량·음악·저장 안내 (화면을 옮기지 않고 그 자리에서 열림)
+  const MENU = [['stats', 'Statistics'], ['settings', 'Settings']];      // 230단계: My Pet은 위쪽 펫 단추로만 (메뉴에서 뺌)      // 151단계: Study는 서류 가방 단추로만 (메뉴에서 뺌)      // 26단계: 펫 방이 첫 화면, 공부 목차는 'Study'      // Settings = 음량·음악·저장 안내 (화면을 옮기지 않고 그 자리에서 열림)
   const MENU_OF = { room: 'pet', shop: 'pet', join: 'pet', quest: 'pet', stats: 'stats', progress: 'stats' };      // 그 밖의 화면(목차·게임)은 Home
   const MainMenu = (() => {
     let el = null;
@@ -17058,7 +17084,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.24.4';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.24.5';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
@@ -23464,7 +23490,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       try { WordArt.preload(G.words); } catch (e) { /* 무시 */ }      // 단어 소개 카드가 박자에 맞춰 바로 보이게
       v.innerHTML = `<section class="bt" data-phase="intro">
         <div class="bt-intro"><p class="bt-how">${HOW}</p>
-          <ul class="bt-words">${G.words.map((w, i) => `<li><button type="button" class="bt-w" data-i="${i}" aria-label="Listen: ${esc(w.ko)}"><span class="pic">${picOf(w)}</span><b lang="${LG()}">${esc(w.ko)}</b>${w.en ? `<i>${esc(w.en)}</i>` : ''}</button></li>`).join('')}</ul>
+          <ul class="bt-words">${G.words.map((w, i) => `<li><button type="button" class="bt-w" data-i="${i}" aria-label="Listen: ${esc(w.ko)}"><span class="pic">${picOf(w)}</span><b lang="${LG()}">${tp && tp.zv && w.zv ? ZV.rubyWord(w.zv.hanzi, w.zv.pinyin) : esc(w.ko)}</b>${w.en ? `<i>${esc(w.en)}</i>` : ''}</button></li>`).join('')}</ul>
           <div class="bt-bonus" role="note" aria-label="Finish to earn ${BEAT_WIN.coins} coins. Get ${Math.round(BEAT_WIN.rate * 100)} percent right.">${BT_SACK}<p><b>Finish: ${BEAT_WIN.coins} coins</b><small>Get ${Math.round(BEAT_WIN.rate * 100)}% right</small></p></div>      <!-- 78단계 -->
           <div class="bt-spd" role="radiogroup" aria-label="Speed">${SPD_IC}${SPEEDS.map((x) => `<button type="button" role="radio" data-s="${x}" aria-checked="${x === spd}" aria-label="${SPD_NAME[x]}">${x}×</button>`).join('')}</div>
           <p class="bt-mic" role="status"></p>${InApp.chip()}
@@ -23783,7 +23809,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       const w = G.words[b.w], old = E.teach.querySelector('.bt-tc:not(.out)');
       if (old) { old.classList.add('out'); L.later(() => old.remove(), 320); }
       const el = document.createElement('div'); el.className = 'bt-tc'; el.dataset.w = b.w; el.dataset.k = b.k;
-      el.innerHTML = `<span class="pic">${picOf(w)}</span>${hasPic(w) ? `<b lang="${LG()}">${esc(w.ko)}</b>` : ''}${w.en ? `<i>${esc(w.en)}</i>` : ''}`;
+      el.innerHTML = `<span class="pic">${picOf(w)}</span>${hasPic(w) ? `<b lang="${LG()}">${tp && tp.zv && w.zv ? ZV.rubyWord(w.zv.hanzi, w.zv.pinyin) : esc(w.ko)}</b>` : ''}${w.en ? `<i>${esc(w.en)}</i>` : ''}`;
       E.teach.appendChild(el);
     }
     function clearTeach() { [...E.teach.children].forEach((el) => { if (!el.classList.contains('out')) { el.classList.add('out'); L.later(() => el.remove(), 320); } }); }
@@ -23875,7 +23901,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       if (!G.scored) return;
       earStop().then(() => { if (G !== me || !L.alive) return; L.later(() => { if (G === me) results(); }, 250); });
     }
-    const review = (ws) => (ws.length ? `<ul class="bt-review" aria-label="Words to review">${ws.map((w) => `<li><button type="button" class="bt-rv" data-ko="${esc(w.ko)}" aria-label="Listen: ${esc(w.ko)}"><span class="pic">${picOf(w)}</span><b lang="${LG()}">${esc(w.ko)}</b></button></li>`).join('')}</ul>` : '');
+    const review = (ws) => (ws.length ? `<ul class="bt-review" aria-label="Words to review">${ws.map((w) => `<li><button type="button" class="bt-rv" data-ko="${esc(w.ko)}" aria-label="Listen: ${esc(w.ko)}"><span class="pic">${picOf(w)}</span><b lang="${LG()}">${tp && tp.zv && w.zv ? ZV.rubyWord(w.zv.hanzi, w.zv.pinyin) : esc(w.ko)}</b></button></li>`).join('')}</ul>` : '');
     function bindReview() { v.querySelectorAll('.bt-rv').forEach((b) => b.addEventListener('click', () => { Sound.unlock(); sayWord(b.dataset.ko); })); }
     function results() {
       const { cards, res } = judgeAll(null), n = C.tally(res), total = cards.length, bad = n.wrong + n.unclear;
@@ -24773,7 +24799,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       const dec = decoysFor(S.word); (window.__sylDec = window.__sylDec || []).push([S.word.ko, dec.slice()]); if (window.__sylDec.length > 200) window.__sylDec.splice(0, 100);      // 확인용
       S.tiles = shuffle(ans.concat(dec)).map((ch, id) => {      // 23단계: Build the Word도 헷갈리는 음절 2개를 섞음
         const ghost = h('span', 'sd-ghost'); ghost.setAttribute('aria-hidden', 'true'); E.field.appendChild(ghost);
-        const el = h('button', 'sy-tile sd-tile', esc(ch));
+        const el = h('button', 'sy-tile sd-tile', S.word.zv ? ZV.ruby(ch, ZV.pyOf(ch, S.word)) : esc(ch));      // 230단계: 중국어 한자 타일 = 위에 병음 (같이 움직임)
         el.type = 'button'; el.lang = S.word.jv ? 'ja' : S.word.zv ? 'zh-Hans' : 'ko'; el.dataset.id = id; el.dataset.ch = ch; el.setAttribute('aria-label', `${S.word.zv ? 'Character' : 'Syllable'} ${ch}`);
         const r = Math.round((Math.random() * 2 - 1) * 60) / 10;
         el.style.setProperty('--r', r + 'deg'); el.style.setProperty('--d', (id * 45) + 'ms'); ghost.style.setProperty('--r', r + 'deg');
