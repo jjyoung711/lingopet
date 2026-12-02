@@ -7850,6 +7850,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         push(S.ledger, { t: now, d: -a.price, w: 'Bought ' + a.name }, 200);
         return { ok: true };
       },
+      outfitBuy(S, theme, price, name, now, op) {      // 274단계: 테마 옷 한 벌 = price 코인 — 한 번 사면 계정의 모든 펫이 입음
+        upgrade(S); if (!theme || !(price > 0)) return { ok: false, why: 'unknown' };
+        const own = S.outfits || (S.outfits = {});
+        if (own[theme]) return { ok: false, why: 'owned' };
+        if (S.coins.balance < price) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: price - S.coins.balance };
+        if (!once(S, op, now)) return { ok: false, why: 'dup' };
+        own[theme] = 1; S.coins.balance -= price; S.coins.spent += price;
+        push(S.purchases, { t: now, id: 'outfit:' + theme, price }, 100);
+        push(S.ledger, { t: now, d: -price, w: 'Bought ' + name }, 200);
+        return { ok: true };
+      },
       accWear(S, id, on) {
         upgrade(S); const D = S.dog; if (!D) return { ok: false, why: 'nopet' };
         const a = ACC[id]; if (!a || (on && a.retired)) return { ok: false, why: 'unknown' };
@@ -9519,6 +9530,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       rename(n) { if (PetCore.rename(S, n)) commit('dog'); },
       wear(on) { S.wear.collar = !!on; commit('dog'); },
       /* 156단계: 강아지 액세서리 — 사기(한 번) · 착용(지금 펫, 머리 1 + 목 1) · 지금 착용 */
+      outfitOwn(theme) {      // 274단계: 산 옷 · 무료일 때(12.38.0) 이미 입혀 둔 옷은 그대로 가짐
+        if (!theme) return true; const own = S.outfits || {}; if (own[theme]) return true;
+        const D = S.dog; if (ready && D && D.outfit === theme) { (S.outfits || (S.outfits = {}))[theme] = 1; commit('wardrobe'); return true; }
+        return false;
+      },
+      outfitBuy(theme, price, name, op) { const r = PetCore.outfitBuy(S, theme, price, name, now(), op); if (r.ok) commit('coins', 0); return r; },
       accBuy(id, op, toyAsAcc) { const r = PetCore.accBuy(S, id, now(), op, toyAsAcc); if (r.ok) commit('coins', 0); return r; },
       accWear(id, on) { const r = PetCore.accWear(S, id, on); if (r.ok) { commit('dog'); try { window.dispatchEvent(new CustomEvent('pet:acc')); } catch (e) { /* 없음 */ } } return r; },
       accOf(petId) { return PetCore.accOf(S, petId); },
@@ -9593,9 +9610,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     },
     on(callback) { return Pet.on(callback); },
     preview() { const d = Pet.S && Pet.S.dog; return d ? dogSVG(d.breed, 'happy') : ''; },
+    price: 300,      /* 274단계: 테마 옷 한 벌 300코인 (한 번 사면 모든 펫) */
+    owns(theme) { return Pet.outfitOwn(theme); },
+    buy(theme, name) { return Pet.outfitBuy(theme, 300, name, 'outfit:' + theme + ':' + Date.now()); },
+    coins() { return Pet.S && Pet.S.coins ? Pet.S.coins.balance : 0; },
+    coinIcon() { return coinIc(); },
+    fx(kind) { try { if (kind === 'cash') Sound.cash(); else if (kind === 'error') Sound.error(); else Sound.tap(); } catch (e) { /* 무시 */ } },
     set(expectedId, theme) {
       const pet = Pet.ready && Pet.S && Pet.S.dog;
       if (!pet || pet.id !== expectedId || !window.PetWardrobe.isTheme(theme)) return false;
+      if (theme && !Pet.outfitOwn(theme)) return false;
       if ((pet.outfit || '') !== theme) {
         if (theme) pet.outfit = theme; else delete pet.outfit;
         Pet.save('wardrobe');

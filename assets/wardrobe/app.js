@@ -279,13 +279,30 @@
         const pet = session.read(); if (!pet || !pet.id) return;
         const equip = theme => { if (!session.set(pet.id,theme)) return; refresh(true); draw(); };
         const clearButton = button('Take off',() => equip('')); clearButton.disabled = !pet.theme; preview.append(clearButton);
+        const price = session.price || 0;
         for (const t of themes) {
-          const b = button('',() => equip(t.id)); b.className = 'tile-card sh-item wardrobe-item';
-          b.setAttribute('aria-pressed',String(pet.theme === t.id)); b.setAttribute('aria-label','Wear ' + t.outfitEn);
+          const own = !price || !session.owns || session.owns(t.id);
           const pic = document.createElement('img'); pic.alt = ''; pic.loading = 'lazy'; pic.src = new URL(t.icon,assetRoot).href;
           const name = document.createElement('b'); name.textContent = t.outfitEn;
-          const line = document.createElement('small'); line.textContent = t.nameEn;
-          b.append(pic,name,line); cardList.append(b);
+          if (own) {
+            const b = button('',() => equip(t.id)); b.className = 'tile-card sh-item wardrobe-item';
+            b.setAttribute('aria-pressed',String(pet.theme === t.id)); b.setAttribute('aria-label','Wear ' + t.outfitEn);
+            const line = document.createElement('small'); line.textContent = t.nameEn;
+            b.append(pic,name,line); cardList.append(b);
+            continue;
+          }
+          /* LingoPet 274: 안 산 옷 — 코인 단추를 누르면 사서 바로 입음 */
+          const c = document.createElement('div'); c.className = 'tile-card sh-item wardrobe-item locked';
+          const buy = document.createElement('button'); buy.type = 'button';
+          buy.className = 'buy' + (session.coins() < price ? ' short' : '');
+          buy.setAttribute('aria-label','Buy ' + t.outfitEn + ' for ' + price + ' coins');
+          buy.innerHTML = session.coinIcon() + '<span>' + price + '</span>';
+          buy.addEventListener('click',() => {
+            const r = session.buy(t.id,t.outfitEn);
+            if (!r || !r.ok) { session.fx('error'); buy.classList.remove('nope'); void buy.offsetWidth; buy.classList.add('nope'); return; }
+            session.fx('cash'); equip(t.id);
+          });
+          c.append(pic,name,buy); cardList.append(c);
         }
       } catch {
         if (n !== version) return;
