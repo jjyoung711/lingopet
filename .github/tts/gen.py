@@ -47,6 +47,7 @@ def synth(item):
             msg = e.read()[:300].decode('utf-8', 'replace')
             if e.code in (429, 500, 503): time.sleep(2 ** tr); continue
             print('FAIL', e.code, lang, repr(text[:40]), msg, flush=True)
+            if e.code in (400, 401, 403) and not stats['ok']: print('::error::Google TTS ' + str(e.code) + ': ' + ' '.join(msg.split())[:240], flush=True)
             if e.code in (401, 403): os._exit(2)      # 키 문제 → 바로 멈춤
             break
         except Exception as e:
@@ -63,7 +64,8 @@ def write_index():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.txt'), 'w') as f: f.write(''.join(sorted(hs)))
 def main():
-    if not KEY: print('GOOGLE_TTS_KEY 없음'); sys.exit(1)
+    if not KEY: print('::error::GOOGLE_TTS_KEY secret is empty or missing (Settings → Secrets and variables → Actions → Repository secrets)'); sys.exit(1)
+    print(f'::notice::key ok ({len(KEY)} chars)', flush=True)
     items = collect('.')
     todo, chars = [], 0
     for it in items:
@@ -79,4 +81,10 @@ def main():
         print(f'{min(i + step, len(todo))}/{len(todo)} ok {stats["ok"]} fail {stats["fail"]} chars {stats["chars"]}', flush=True)
         if os.environ.get('TTS_COMMIT'): os.system('bash .github/tts/commit.sh "Voice files: %d/%d"' % (min(i + step, len(todo)), len(todo)))
     write_index()
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    try: main()
+    except SystemExit: raise
+    except Exception as e:
+        import traceback; tb = traceback.format_exc().strip().splitlines()
+        print('::error::' + ' | '.join(tb[-3:])[:400], flush=True); raise
+    print(f'::notice::voice files made {stats["ok"]} · failed {stats["fail"]} · chars {stats["chars"]}', flush=True)
