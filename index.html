@@ -1237,7 +1237,7 @@ button.pr-g:active{transform:translateY(1px)}
 .pr-vac.on{animation:vac-hum .09s linear infinite alternate}
 @keyframes vac-hum{from{margin-left:-.6px}to{margin-left:.6px}}
 .pr-stage.cleaning{cursor:grab}
-.pr-stage.away .rm-dog,.pr-stage.rest .rm-dog{display:none}
+.pr-stage.away .rm-dog:not(.fg-pet),.pr-stage.rest .rm-dog:not(.fg-pet){display:none}
 .pr-stage.rest{filter:saturate(.75)}
 .pr-stage .rm-card{z-index:10}
 .pr-tut{position:absolute;left:8px;right:8px;top:8px;z-index:11;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:rgba(38,48,58,.92);color:#fff;font:700 13px/1.4 var(--font-ui)}
@@ -4416,7 +4416,7 @@ svg.il.zv image{image-rendering:auto}
 .fs-chip.on{border-color:#2FC09A;background:#E9FBF5;color:#1E7A5F}
 .fs-go{display:flex;align-items:center;justify-content:center;gap:8px}.fs-go svg{width:28px;height:28px}
 /* 외출 중: 빈 방 */
-.pr-stage.out .rm-dog{display:none}
+.pr-stage.out .rm-dog:not(.fg-pet){display:none}
 .pet-out .pr-bar{opacity:.4;pointer-events:none}
 .pet-out .walk-cta,.pet-out .grad-cta{display:none}
 .fo-card{position:absolute;left:50%;top:50%;z-index:24;transform:translate(-50%,-50%);display:grid;grid-template-columns:auto 1fr;grid-template-areas:'pic tx' 'pic time' 'back back';align-items:center;column-gap:12px;row-gap:4px;width:min(78vw,300px);padding:14px 16px;border-radius:24px;background:rgba(255,255,255,.95);box-shadow:0 14px 34px -14px rgba(60,40,10,.55)}
@@ -4458,11 +4458,19 @@ svg.il.zv image{image-rendering:auto}
 .qs-it[data-c="enr"] .qs-cat{background:#7B5CE6}.qs-it[data-c="enw"] .qs-cat{background:#4FA3F2}.qs-it[data-c="ens"] .qs-cat{background:#F27BA8}
 .qs-it .qs-cat[lang="en"]{font-family:var(--font-ui)}
 /* 261단계: 외출 중 카드 — 작게 (왼쪽 Leaderboard·오른쪽 단추를 가리지 않게) · 데려오기 단추도 작게, 굵은 유턴 화살표 + Back */
-.fo-card{width:min(52vw,206px);padding:10px 12px 12px;column-gap:10px;row-gap:2px;border-radius:20px}
+.fo-card{width:min(60vw,228px);padding:10px 12px 12px;column-gap:10px;row-gap:2px;border-radius:20px}
 .fo-pic{width:58px;height:58px;border-radius:16px}.fo-pic svg{height:52px}
 .fo-tx b{font-size:16px}.fo-tx small{font-size:12.5px}
 .fo-time{font-size:13.5px}
 .fo-back{justify-self:center;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:38px;padding:0 18px 0 14px;border-radius:19px;font:900 15px/1 var(--font-ui);box-shadow:0 3px 0 #1E9C7B;transition:transform .12s}
+/* 262단계: Visit · Back 두 단추 — 양 끝으로 떨어뜨려 잘못 누르지 않게 */
+.fo-acts{grid-area:back;display:flex;justify-content:space-between;align-items:center;gap:22px;margin-top:8px}
+.fo-acts .fo-back{margin-top:0;padding:0 12px 0 9px}
+.fo-visit{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 12px 0 9px;border:0;border-radius:19px;background:#F2A93B;color:#fff;font:900 15px/1 var(--font-ui);box-shadow:0 3px 0 #D08A1E;cursor:pointer;transition:transform .12s}
+.fo-visit:active{transform:translateY(2px);box-shadow:0 1px 0 #D08A1E}
+.fo-visit:disabled{opacity:.6}
+.fo-visit svg{width:22px;height:22px;flex:none}
+.fo-acts .fo-back svg{width:22px;height:22px}
 .fo-back:active{transform:translateY(2px);box-shadow:0 1px 0 #1E9C7B}
 .fo-back svg{width:24px;height:24px;flex:none}
 /* 262단계: 구경 온 방의 손님 펫 (주인 펫 양옆) */
@@ -16088,7 +16096,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const breed = p ? breedOf(p.breed) : 'maltese';
         let sp = room.sp || 'dog'; try { if (!room.sp) sp = spOf(breed).id; } catch (e) { sp = 'dog'; }
         const RMv = roomOf(breed), feet = RMv && RMv.feet ? RMv.feet : 0.94;
-        Shell.title(''); Shell.back(() => Shell.go(Board, { tab: r.back || 'all' })); Sound.song('calm');
+        Shell.title(''); Shell.back(() => (r.home ? Shell.go(Room, {}) : Shell.go(Board, { tab: r.back || 'all' }))); Sound.song('calm');      // 262단계: 내 방 알림 카드의 Visit으로 왔으면 내 방으로
         v.classList.remove('scroll');
         const it = (id, kind) => (typeof DECO !== 'undefined' ? (DECO[id] || DECO[kind + '-default']) : null);
         const W0 = it(room.wall, 'wall'), F0 = it(room.floor, 'floor');
@@ -16130,8 +16138,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         fit(); requestAnimationFrame(fit); const t1 = setTimeout(fit, 350); window.addEventListener('resize', fit);
         let ro = null; try { ro = new ResizeObserver(() => fit()); ro.observe(sec.querySelector('.pr-room')); const tp = app.querySelector('.top'); if (tp) ro.observe(tp); } catch (e) { ro = null; }
         visitOff = () => { clearTimeout(t1); window.removeEventListener('resize', fit); if (ro) ro.disconnect(); };
-        const dog = sec.querySelector('.vs-dog');
-        dog.addEventListener('click', () => { try { if (p && typeof Voice !== 'undefined') { Sound.unlock && Sound.unlock(); Voice.bark(p.breed); } } catch (e) { /* 무시 */ } dog.classList.remove('bop'); void dog.offsetWidth; dog.classList.add('bop'); });
+        const bark = (el, breed) => el.addEventListener('click', (e) => { e.stopPropagation(); try { if (breed && typeof Voice !== 'undefined') { Sound.unlock && Sound.unlock(); Voice.bark(breed); } } catch (err) { /* 무시 */ } el.classList.remove('bop'); void el.offsetWidth; el.classList.add('bop'); });
+        const dog = sec.querySelector('.vs-dog:not(.vs-mine)'); if (dog) bark(dog, p && p.breed);
+        const mine = sec.querySelector('.vs-mine'); if (mine && Pet.S && Pet.S.dog) bark(mine, Pet.S.dog.breed);      // 262단계: 친구 방에 놀러 가 있는 내 펫도 누르면 짖음
         sec.querySelector('[data-k="album"]').addEventListener('click', () => {
           Sound.tap();
           Shell.go(Album.Screen, { S: { album: { v: 1, cards: cards.slice() }, dog: p ? { breed: p.breed, name: p.name || r.nick } : null }, back: () => Shell.go(Visit, r) });
@@ -16148,7 +16157,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             el.appendChild(h('span', 'fg-tag', `<b>${rEsc(g.pet.name || '')}</b><small>🏠 ${rEsc(g.owner_nick || '')}</small>`));
             stg.insertBefore(el, front);
             const ends = Date.parse(g.ends_at) || 0, gone = setInterval(() => { if (!el.isConnected) { clearInterval(gone); return; } if (Date.now() > ends) { clearInterval(gone); el.remove(); } }, 15000);
-            el.addEventListener('click', () => { try { if (typeof Voice !== 'undefined') { Sound.unlock && Sound.unlock(); Voice.bark(g.pet.breed); } } catch (e) { /* 무시 */ } el.classList.remove('bop'); void el.offsetWidth; el.classList.add('bop'); });
+            bark(el, g.pet.breed);
           });
           fit();
         }).catch(() => {});
@@ -16289,11 +16298,16 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       if (o) {
         E.stage.classList.add('out'); sec.classList.add('pet-out');
         const D = Pet.S.dog, p = myPet();
-        const card = h('div', 'fo-card', `<span class="fo-pic">${Rank.petFig(p, 'fo-fig')}</span><span class="fo-tx"><b>${fEsc(D.name)}</b><small>🏠 ${fEsc(o.hostNick || '')}</small></span><span class="fo-time">⏱ <b>${hms(o.to - Pet.now())}</b></span><button class="fo-back" type="button" aria-label="Call back"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10.5 6.5 4.5 12l6 5.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 12h11a6 6 0 0 1 0 12H12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>`);      // 261단계: 작은 단추 · 굵은 유턴 화살표 + Back
+        const card = h('div', 'fo-card', `<span class="fo-pic">${Rank.petFig(p, 'fo-fig')}</span><span class="fo-tx"><b>${fEsc(D.name)}</b><small>🏠 ${fEsc(o.hostNick || '')}</small></span><span class="fo-time">⏱ <b>${hms(o.to - Pet.now())}</b></span><span class="fo-acts"><button class="fo-visit" type="button" aria-label="Visit"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4.5 13 14 5l9.5 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 11.5V23h13V11.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M12 23v-6h4v6" fill="currentColor"/></svg><span>Visit</span></button><button class="fo-back" type="button" aria-label="Call back"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10.5 6.5 4.5 12l6 5.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 12h11a6 6 0 0 1 0 12H12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button></span>`);      // 261단계: 작은 단추 · 굵은 유턴 화살표 + Back
         (E.room || sec).appendChild(card);
         const tb = card.querySelector('.fo-time b');
         const tick = setInterval(() => { if (!card.isConnected) { clearInterval(tick); return; } const left = o.to - Pet.now(); tb.textContent = hms(left); if (left <= 0) { clearInterval(tick); finish(false); } }, 1000);
         card.querySelector('.fo-back').addEventListener('click', () => { Sound.tap(); clearInterval(tick); finish(true); });
+        card.querySelector('.fo-visit').addEventListener('click', async (ev) => {      // 262단계: 내 펫이 놀러 간 친구 방 구경 (Back과 떨어져 있어 잘못 누르기 어려움)
+          const b = ev.currentTarget; if (b.disabled) return; b.disabled = true; Sound.tap();
+          try { const rows = await Cloud.boardOf([o.host]); const r = rows && rows[0]; if (r) { Shell.go(Rank.Visit, Object.assign({ home: true }, r)); return; } } catch (e) { /* 무시 */ }
+          b.disabled = false; toast('🏠 ' + (o.hostNick || ''));
+        });
       }
       guestsIn(E, sec);
     }
@@ -16311,7 +16325,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         e.stopPropagation(); if (busy) return; busy = true;
         el.classList.remove('bop'); void el.offsetWidth; el.classList.add('bop');
         const hb = h('i', 'fg-heart', IC.heart); el.appendChild(hb); setTimeout(() => hb.remove(), 900);
-        try { if (typeof Voice !== 'undefined') Voice.bark(p.breed); } catch (err) { /* 무시 */ }
+        try { if (typeof Voice !== 'undefined') { Sound.unlock && Sound.unlock(); Voice.bark(p.breed); } } catch (err) { /* 무시 */ }
         try {
           const n = await Cloud.petGuest(g.id);
           if (n >= 0) { tag.querySelector('em').textContent = n; if (mine < 3) { mine++; try { Pet.judge('fg:' + g.id + ':' + mine, 'bonus', 'friend', 'Petted ' + (p.name || 'a friend\'s pet'), 1); } catch (err) { /* 무시 */ } } }
