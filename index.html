@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.26.5', pend = false, busy = false;
+  var APPV = '12.26.7', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3280,6 +3280,11 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .bubble::after{margin-left:calc(-8px - var(--bx,0px))}
 /* 245단계: 놀이 자세 (시트 3열×2행에서 한 칸) */
 .pet-play{position:absolute;display:none;background-repeat:no-repeat;background-size:300% 200%;pointer-events:none;z-index:2}
+/* 255단계: 팁 말풍선 = 연한 연두 + 왼쪽 위 'Tip 전구' 꼬리표 */
+.bubble.tip{background:#E8F7CF;color:#2F4A12;padding-top:11px}
+.bubble.tip::after{border-top-color:#E8F7CF}
+.bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;gap:2px;padding:2px 8px 2px 4px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
+.bubble .bub-tip svg{width:15px;height:15px;flex:none}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -4570,7 +4575,9 @@ svg.il.zv image{image-rendering:auto}
 .en-meta span:nth-child(2)::before{content:"·";margin-right:10px}
 .en-src{flex-basis:100%;color:var(--muted,#9AA4AE);text-decoration:none}
 .en-body{font:500 20px/1.7 var(--font-ui);letter-spacing:.003em;color:var(--ink);text-align:left;-webkit-hyphens:none;hyphens:none}
-.en-s{display:block;margin:0 -6px 12px;padding:2px 6px;border-radius:10px;transition:background-color .25s}
+/* 254단계: 문장 = 네모 상자 (빈 곳을 누르면 읽음) · 아이콘은 오른쪽 아래 끝 */
+.en-s{display:block;position:relative;margin:0 0 10px;padding:12px 14px 34px;border-radius:16px;background:#F6F7F9;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s,transform .12s}
+.en-s:active{background:#EFF1F4}
 .en-s.on{background:#F3EEFF}
 .en-w{border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s}
 .en-w.on{background:#FFE9A8;color:#3A2A00}
@@ -4666,8 +4673,9 @@ svg.il.zv image{image-rendering:auto}
 .en-ko{display:block;margin:4px 0 2px;font:600 16px/1.55 var(--font-ko);color:#6B7681;letter-spacing:0}
 .en-ko[hidden]{display:none}
 .en-pd.ko{font:700 18px/1.45 var(--font-ko)}
-.en-acts{display:inline-flex;align-items:center;gap:2px;margin-left:4px;white-space:nowrap;vertical-align:middle;position:relative;top:-2px}      /* 249단계: 스피커와 '가'를 한 줄에 같은 높이로 */
-.en-acts .en-sspk,.en-acts .en-tr{width:28px;height:28px;margin:0;vertical-align:top}
+.en-acts{position:absolute;right:6px;bottom:3px;display:flex;align-items:center;gap:0;white-space:nowrap}      /* 254단계: '가'(번역) + 스피커 = 상자 오른쪽 아래 끝 */
+.en-acts .en-sspk,.en-acts .en-tr{width:34px;height:32px;margin:0;border-radius:10px}
+.en-acts .en-sspk{pointer-events:none}
 .en-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
 .en-hrow .h-title{margin:0;min-width:0}
 .en-voc-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;height:48px;padding:0 14px;border:0;border-radius:16px;background:#EDE7FF;color:#5B3FD0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
@@ -9802,7 +9810,14 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       if (!document.hidden && !clipOn && !(E && E.nap) && (expr === 'normal' || expr === 'happy')) playClip('blink');      // 자는 동안·기운 없는 얼굴일 때는 깜빡이 동작(평소 얼굴)을 하지 않음 (65단계)
       L.later(blinkLoop, 3800 + Math.random() * 3600);
     }
-    function say(t, ms = 2600) { if (!t) return; E.bubble.textContent = t; E.bubble.classList.toggle('wrap', String(t).length > 22); bubbleFit(); E.bubble.classList.add('show'); clearTimeout(E.bt); E.bt = setTimeout(() => E.bubble.classList.remove('show'), ms); }
+    /* 255단계: 팁(숨은 규칙)은 연두 말풍선 + 왼쪽 위 'Tip 전구' — 평소 말과 다른 것임을 바로 알게 */
+    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg>Tip</span>';
+    function say(t, ms = 2600, tipMode) {
+      if (!t) return; const b = E.bubble;
+      b.classList.toggle('tip', !!tipMode); b.setAttribute('lang', tipMode ? 'en' : 'ko');
+      if (tipMode) { b.innerHTML = TIP_TAG; b.appendChild(document.createTextNode(t)); b.setAttribute('aria-label', 'Tip: ' + t); } else { b.textContent = t; b.removeAttribute('aria-label'); }
+      b.classList.toggle('wrap', String(t).length > 22); bubbleFit(); b.classList.add('show'); clearTimeout(E.bt); E.bt = setTimeout(() => b.classList.remove('show'), ms);
+    }
     function bubbleFit() {      // 243단계: 긴 말은 두 줄로, 방 밖으로 나가지 않게 옆으로 밀기 (꼬리는 펫 위 그대로)
       try { const b = E.bubble; b.style.setProperty('--bx', '0px'); const sb = stageBox(), r = b.getBoundingClientRect(), sc = 1 / 0.9;
         const w = r.width * sc, cx = r.left + r.width / 2, L0 = sb.left + 6, R0 = sb.left + sb.width - 6;
@@ -11428,7 +11443,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       if ((busy || mode) && tries < 6) { L.later(() => roomTip(tries + 1), 1500); return; }
       if (busy || mode) return;
       let n = 0; try { n = +(Pet.kv.get('pr:tip') || 0) || 0; Pet.kv.set('pr:tip', String((n + 1) % ROOM_TIPS.length)); } catch (e) { /* 무시 */ }
-      say(ROOM_TIPS[n % ROOM_TIPS.length], 5600); window.__roomTip = ROOM_TIPS[n % ROOM_TIPS.length];
+      say(ROOM_TIPS[n % ROOM_TIPS.length], 5600, true); window.__roomTip = ROOM_TIPS[n % ROOM_TIPS.length];
     }
     function studyHint() {
       const cta = v && v.querySelector('.study-cta.in-room'); if (!cta || cta.parentNode.querySelector('.study-arrow')) return;
@@ -17386,7 +17401,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       return { lem: e[0] || (poss ? k.slice(0, -2) : ''), pos: e[1], def: e[2] || '', ex: e[3] || '', say: e[4] || '', ko: e[5] || '' };
     }
     const speech = (a, si) => toks(a, si).map((x) => { if (!x.k) return x.t; const e = look(a, x.k, si); return e && e.say ? e.say : x.t; }).join('');
-    const bodyHTML = (a) => a.sentences.map((s, si) => `<span class="en-s" data-i="${si}">${toks(a, si).map((x, xi) => (x.k ? `<span class="en-w" data-s="${si}" data-x="${xi}">${X(x.t)}</span>` : X(x.t))).join('')}<span class="en-acts"><button class="en-sspk" type="button" data-i="${si}" aria-label="Listen to this sentence">${IC.spk}</button>${a.ko && a.ko[si] ? `<button class="en-tr" type="button" data-i="${si}" aria-label="Korean translation" aria-expanded="false"><span lang="ko">가</span></button>` : ''}</span>${a.ko && a.ko[si] ? `<span class="en-ko" lang="ko" hidden>${X(a.ko[si])}</span>` : ''}</span>`).join(' ');      // 248단계: 문장 끝 작은 스피커 = 그 문장만 듣기 · '가' = 그 문장의 한국어 번역 보기
+    /* 254단계: 문장 하나 = 네모 상자 하나 — 상자의 빈 곳을 누르면 그 문장을 읽음 (낱말은 낱말만) · 오른쪽 아래 끝에 '가'(번역) + 연한 스피커 */
+    const bodyHTML = (a) => a.sentences.map((s, si) => `<span class="en-s" data-i="${si}">${toks(a, si).map((x, xi) => (x.k ? `<span class="en-w" data-s="${si}" data-x="${xi}">${X(x.t)}</span>` : X(x.t))).join('')}${a.ko && a.ko[si] ? `<span class="en-ko" lang="ko" hidden>${X(a.ko[si])}</span>` : ''}<span class="en-acts">${a.ko && a.ko[si] ? `<button class="en-tr" type="button" data-i="${si}" aria-label="Korean translation" aria-expanded="false"><span lang="ko">가</span></button>` : ''}<button class="en-sspk" type="button" data-i="${si}" aria-label="Listen to this sentence">${IC.spk}</button></span></span>`).join(' ');      // 248단계: 문장 끝 작은 스피커 = 그 문장만 듣기 · '가' = 그 문장의 한국어 번역 보기
 
     /* ───────── 내 단어장 ───────── */
     const Voc = {
@@ -17476,7 +17492,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     /* 251단계: 단어장에서 기사로 들어가면 뒤로 가기 = 단어장 (보던 위치 그대로) */
     let readFrom = null, vocTop = 0, vocBack = false;
     const Read = (() => {
-      let v = null, A = null, play = null, pop = null, live = false, heard = new Set();
+      let v = null, A = null, play = null, pop = null, live = false, heard = new Set(), shut = 0;
       /* 248단계: 읽기 코인 = 모든 문장의 소리를 끝까지 들었을 때 (전체 듣기든 문장 스피커든, 끊기지 않고 끝난 문장만 셈) — 단추만 눌러서는 안 줌 */
       function heardOne(si) {
         heard.add(si); studyEv('right', 'en-sent', 'en-sent:' + A.id + ':' + si);
@@ -17501,9 +17517,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           v.appendChild(wrap);
           wrap.querySelector('.en-spk').addEventListener('click', () => { Sound.tap(); if (play) stopRead(); else readAll(); });
           wrap.querySelector('.en-body').addEventListener('click', (e) => {
-            const sp = e.target.closest('.en-sspk'); if (sp) { readOne(+sp.dataset.i); return; }
             const tr = e.target.closest('.en-tr'); if (tr) { Sound.tap(); const ko = tr.closest('.en-s').querySelector('.en-ko'), on = ko.hidden; ko.hidden = !on; tr.classList.toggle('on', on); tr.setAttribute('aria-expanded', String(on)); if (on) studyEv('right', 'en-tr', 'en-tr:' + A.id + ':' + tr.dataset.i); return; }
-            const w = e.target.closest('.en-w'); if (w) word(w);
+            const w = e.target.closest('.en-w'); if (w) { word(w); return; }
+            if (Date.now() - shut < 450) return;                      // 낱말 카드를 닫으려고 누른 것은 소리 내지 않음
+            const s = e.target.closest('.en-s'); if (s) readOne(+s.dataset.i);
           });
           wrap.querySelector('.en-go').addEventListener('click', () => { Sound.tap(); stopRead(); Shell.go(Shadow, A.id); });
         });
@@ -17570,7 +17587,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           if (!pop || pop.el !== p) return;
           const t = ev.target;
           if (p.contains(t) || (t.closest && (t.closest('.en-w') || t.closest('#btnBack')))) return;
-          closePop();
+          shut = Date.now(); closePop();
         };
         document.addEventListener('pointerdown', out, true);
         pop = { el: p, w, keep, out };
@@ -18288,7 +18305,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.26.5';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.26.7';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
