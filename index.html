@@ -4783,7 +4783,11 @@ svg.il.zv image{image-rendering:auto}
 .pk-dots{display:flex;justify-content:center;gap:8px;padding:8px 0 14px}
 .pk-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#D8DEDB;cursor:pointer;transition:width .2s,background .2s}
 .pk-dots button.on{width:22px;border-radius:5px;background:#2FC09A}
-/* 현장 */
+/* 현장 — 방처럼 화면 전체 (머리줄 아래까지 깔리고, 머리줄은 위에 떠 있음) */
+.app[data-screen="picnic"] .view{position:static;overflow:visible}
+.app[data-screen="picnic"] .view.enter{animation:room-in .26s ease-out both}
+.app[data-screen="picnic"] .top{position:relative;z-index:30}
+.pk-scene .pk-room>.pk-hud{top:var(--hud,70px);padding-top:0}
 .pk-scene .pk-room{background:#CFE7F2}
 .pk-stage{position:absolute;inset:0;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;isolation:isolate}
 .pk-bg{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none;z-index:0}
@@ -9843,13 +9847,17 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       ['.pr-xp', 'Fill XP for a surprise'],
       ['.pr-rank', 'Check your friends'],
       ['.quest-cta', 'Complete quests'],
+      ['.pr-hud > .pr-nav button[data-k="shop"]', 'Buy food, toys & furniture'],      // 둘러보기 2판: 상점
+      ['.picnic-cta', 'Go on a picnic'],      // 둘러보기 2판: 피크닉 (마당·바닷가·캠핑)
       ['.album-cta', '7-day streak = photo card'],
       ['#btnMenu', 'Pick your music in Settings'],      // 244단계
       ['.study-cta.in-room:not(.walk-cta):not(.quest-cta):not(.album-cta)', 'Study to earn coins'],
       ['.pr-gift', 'Open your gift!'],
     ];
+    const KEY2 = 'lp-tour2', NEW2 = ['.pr-hud > .pr-nav button[data-k="shop"]', '.picnic-cta'];      // 예전 둘러보기를 본 사람은 새로 생긴 상점·피크닉만 한 번 더
     let el = null, i = -1, list = [], after = null, waitT = 0;
-    const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return true; } };
+    const get = (k) => { try { return localStorage.getItem(k) === '1'; } catch (e) { return true; } };
+    const seen = () => get(KEY2), oldSeen = () => get(KEY);
     const blocked = () => !!document.querySelector('.ig, .ia-sheet, .skh, .pm, .gift-fly, .pr-gift.opening');      // 설치 안내·Streak 알림·선물 열기 같은 다른 창이 있으면 기다림
     const vis = (sel) => { const t = document.querySelector(sel); return t && t.offsetParent !== null && t.getBoundingClientRect().width > 0; };
     function start(fn) {
@@ -9862,7 +9870,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       el.addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('.tour-skip')) { finish(); return; } try { Sound.tap(); } catch (er) { /* 무시 */ } next(); });
       document.body.appendChild(el); requestAnimationFrame(() => { if (el) el.classList.add('on'); });
       window.addEventListener('resize', place);
-      list = STEPS.filter(([sel]) => vis(sel)); i = -1; next();
+      const only = oldSeen(); list = STEPS.filter(([sel]) => vis(sel) && (!only || NEW2.includes(sel))); i = -1; next();
     }
     function next() { i++; if (!el) return; if (i >= list.length) { finish(); return; } if (!vis(list[i][0])) { next(); return; } place(); }
     /* 손으로 두 번 그린 듯한 동그라미 (조금 삐뚤게, 끝이 겹치게) */
@@ -9897,7 +9905,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       el.querySelector('.tour-dots').innerHTML = list.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('');
     }
     function finish() {
-      clearTimeout(waitT); try { localStorage.setItem(KEY, '1'); } catch (e) { /* 무시 */ }
+      clearTimeout(waitT); try { localStorage.setItem(KEY, '1'); localStorage.setItem(KEY2, '1'); } catch (e) { /* 무시 */ }
       window.removeEventListener('resize', place);
       if (el) { const e0 = el; el = null; e0.classList.remove('on'); setTimeout(() => e0.remove(), 300); }
       const f = after; after = null; if (f) f();
@@ -12569,6 +12577,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       function geo() {
         const r = st.stage.getBoundingClientRect(), W = r.width || 1, H = r.height || 1, [bw, bh] = DATA.dest[st.dest].size || [1536, 1024];
         const s = Math.max(W / bw, H / bh), dw = bw * s, dh = bh * s, ox = (W - dw) / 2, oy = (H - dh) / 2;
+        { const tb = document.querySelector('.app .top'), hb = tb ? Math.max(0, tb.getBoundingClientRect().bottom - r.top) : 60; st.root.querySelector('.pk-room').style.setProperty('--hud', Math.round(hb + 6) + 'px'); }      // 떠 있는 시간·도구는 머리줄 바로 아래
         st.W = W; st.H = H; st.g = { s, dw, dh, ox, oy, top: Math.min(0.9, Math.max(0, (oy + 0.36 * dh) / H)) };
         st.U = Math.min(dw, Math.max(W, H * 0.8));      // 크기 기준 폭: 가로 무대(3:2)에 맞춘 크기 비율이 세로 폰에서 너무 작아지지 않게 (넓은 화면에서는 무대 폭 그대로)
         st.bgEl.style.cssText = `left:${ox}px;top:${oy}px;width:${dw}px;height:${dh}px`;
