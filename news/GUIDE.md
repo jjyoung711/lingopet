@@ -9,7 +9,7 @@ Level 3 = TOEFL (the article itself, also used for **By Genre**), Level 2 = 수�
 
 ## What to write
 
-* **Day** = the previous calendar day in America/New_York (the run happens in the morning).
+* **Day** = the previous calendar day in Korea time (Asia/Seoul; the run happens at about 7:15 AM Korea time).
 * **One article per category, all 10 every day**:
   `entertainment`, `nature`, `culture`, `science`, `sports`, `economy`, `society`, `health`, `politics`, `odd`
   (`odd` = quirky / unusual / feel-good world news).
@@ -73,12 +73,17 @@ Write each level **from the facts**, not by chopping the TOEFL text. Never copy 
       "phrases": ["united nations"],
       "sentences": ["…", "…", "…", "…", "…"],
       "ko": ["…", "…", "…", "…", "…"],
-      "gloss": { "word": ["", "noun", "easy English meaning", "An easy example.", "", "한국어 뜻"] }
+      "gloss": { "word": ["", "noun", "easy English meaning", "An easy example.", "", "한국어 뜻"] },
+      "warmup": "한국어 한두 문장: 읽기 전에 무슨 이야기인지 감을 잡게 하는 핵심 요지"
     }
   ]
 }
 ```
 
+* `warmup` (**required**): the **Warm-up** shown before reading — **1–2 natural Korean sentences** (about 40–90 characters in all)
+  that tell the student what the story is about and why it matters, so they read already warmed up. Write it like a teacher
+  handing out a reading sheet: the core gist (who/what + the key point or consequence), **not** a translation of any sentence,
+  no new facts beyond the article, no English. One warm-up per story; Level 1 and Level 2 use the same one.
 * `phrases`: lowercase multi-word names or expressions that should be tapped as one unit
   (e.g. `"world health organization"`, `"climate change"`). Optional.
 * `ko`: one Korean translation per sentence — **literal, following the English sentence closely**, natural Korean.

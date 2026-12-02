@@ -9,7 +9,8 @@ A day file = news/days/YYYY-MM-DD.json:
 An article:
   {"cat", "title", "date", "dateText", "place", "sources": [..], "url", "phrases": [..],
    "sentences": [5-6 sentences], "ko": [one Korean translation per sentence],
-   "gloss": {"word": [base form ('' = same), part of speech, meaning in easy English, one easy example, text to speak ('' = same), Korean meaning]}}
+   "gloss": {"word": [base form ('' = same), part of speech, meaning in easy English, one easy example, text to speak ('' = same), Korean meaning]},
+   "warmup": "1–2 Korean sentences: the gist of the story, read before reading (not a translation of a sentence)"}
 Levels: the article itself is Level 3 (TOEFL). Optional "levels": {"1": {...}, "2": {...}} holds the same story rewritten
 for Level 1 (middle school) and Level 2 (Korean CSAT / 수능): {"title" (optional), "phrases" (optional), "sentences", "ko", "gloss"}.
 They become their own articles (id + "-l1" / "-l2", "lv": 1 / 2); a level word missing from its own gloss may use the article's gloss.
@@ -63,7 +64,7 @@ def main():
             a.setdefault('id', day + '-' + a['cat'])
             if a['id'] in seen: problems.append('duplicate id ' + a['id'])
             seen.add(a['id'])
-            for k in ('title', 'date', 'sources', 'sentences'):
+            for k in ('title', 'date', 'sources', 'sentences', 'warmup'):
                 if not a.get(k): problems.append(f'{a["id"]}: missing {k}')
             if not (5 <= len(a.get('sentences', [])) <= 6): problems.append(f'{a["id"]}: {len(a.get("sentences", []))} sentences (need 5-6)')
             a['gloss'] = {k: six(v) for k, v in (a.get('gloss') or {}).items()}
@@ -82,7 +83,8 @@ def main():
             a['lv'] = 3
             for L, lv in sorted((a.get('levels') or {}).items()):      # same story for Level 1 / Level 2
                 if L not in ('1', '2'): problems.append(f'{a["id"]}: unknown level {L}'); continue
-                v = {k: a.get(k) for k in ('cat', 'date', 'dateText', 'place', 'sources', 'url')}
+                v = {k: a.get(k) for k in ('cat', 'date', 'dateText', 'place', 'sources', 'url', 'warmup')}
+                if lv.get('warmup'): v['warmup'] = lv['warmup']
                 v.update(id=a['id'] + '-l' + L, lv=int(L), title=lv.get('title') or a['title'], phrases=lv.get('phrases', a.get('phrases', [])),
                          sentences=lv.get('sentences') or [], ko=lv.get('ko') or [], gloss={k: six(e) for k, e in (lv.get('gloss') or {}).items()})
                 if not (5 <= len(v['sentences']) <= 6): problems.append(f'{v["id"]}: {len(v["sentences"])} sentences (need 5-6)')
