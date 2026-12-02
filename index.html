@@ -4652,6 +4652,13 @@ svg.il.zv image{image-rendering:auto}
 .view:has(> .en-sh){position:relative}
 @media (prefers-reduced-motion:reduce){.en-item,.en-vw,.en-fin-pet{animation:none}}
 @keyframes en-shake{20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.en-tr{display:inline-grid;place-items:center;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#C5CDD3;vertical-align:-5px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s,transform .12s}
+.en-tr span{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1.6px solid currentColor;font:800 11.5px/1 var(--font-ko);letter-spacing:0}
+.en-tr:active{transform:scale(.88)}
+.en-tr.on{color:#8C6CF2}
+.en-ko{display:block;margin:4px 0 2px;font:600 16px/1.55 var(--font-ko);color:#6B7681;letter-spacing:0}
+.en-ko[hidden]{display:none}
+.en-pd.ko{font:700 18px/1.45 var(--font-ko)}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -17339,10 +17346,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       let e = pick(k), poss = false;
       if (!e && /'s$/.test(k)) { e = pick(k.slice(0, -2)); poss = !!e; }
       if (!e || !e[1]) return null;
-      return { lem: e[0] || (poss ? k.slice(0, -2) : ''), pos: e[1], def: e[2] || '', ex: e[3] || '', say: e[4] || '' };
+      return { lem: e[0] || (poss ? k.slice(0, -2) : ''), pos: e[1], def: e[2] || '', ex: e[3] || '', say: e[4] || '', ko: e[5] || '' };
     }
     const speech = (a, si) => toks(a, si).map((x) => { if (!x.k) return x.t; const e = look(a, x.k, si); return e && e.say ? e.say : x.t; }).join('');
-    const bodyHTML = (a) => a.sentences.map((s, si) => `<span class="en-s" data-i="${si}">${toks(a, si).map((x, xi) => (x.k ? `<span class="en-w" data-s="${si}" data-x="${xi}">${X(x.t)}</span>` : X(x.t))).join('')}<button class="en-sspk" type="button" data-i="${si}" aria-label="Listen to this sentence">${IC.spk}</button></span>`).join(' ');      // 248단계: 문장 끝 작은 스피커 = 그 문장만 듣기
+    const bodyHTML = (a) => a.sentences.map((s, si) => `<span class="en-s" data-i="${si}">${toks(a, si).map((x, xi) => (x.k ? `<span class="en-w" data-s="${si}" data-x="${xi}">${X(x.t)}</span>` : X(x.t))).join('')}<button class="en-sspk" type="button" data-i="${si}" aria-label="Listen to this sentence">${IC.spk}</button>${a.ko && a.ko[si] ? `<button class="en-tr" type="button" data-i="${si}" aria-label="Korean translation" aria-expanded="false"><span lang="ko">가</span></button><span class="en-ko" lang="ko" hidden>${X(a.ko[si])}</span>` : ''}</span>`).join(' ');      // 248단계: 문장 끝 작은 스피커 = 그 문장만 듣기 · '가' = 그 문장의 한국어 번역 보기
 
     /* ───────── 내 단어장 ───────── */
     const Voc = {
@@ -17439,7 +17446,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             <footer class="en-foot"><button class="en-go" type="button">Go shadowing ${IC.arrow}</button></footer>`);
           v.appendChild(wrap);
           wrap.querySelector('.en-spk').addEventListener('click', () => { Sound.tap(); if (play) stopRead(); else readAll(); });
-          wrap.querySelector('.en-body').addEventListener('click', (e) => { const sp = e.target.closest('.en-sspk'); if (sp) { readOne(+sp.dataset.i); return; } const w = e.target.closest('.en-w'); if (w) word(w); });
+          wrap.querySelector('.en-body').addEventListener('click', (e) => {
+            const sp = e.target.closest('.en-sspk'); if (sp) { readOne(+sp.dataset.i); return; }
+            const tr = e.target.closest('.en-tr'); if (tr) { Sound.tap(); const ko = tr.nextElementSibling, on = ko.hidden; ko.hidden = !on; tr.classList.toggle('on', on); tr.setAttribute('aria-expanded', String(on)); return; }
+            const w = e.target.closest('.en-w'); if (w) word(w);
+          });
           wrap.querySelector('.en-go').addEventListener('click', () => { Sound.tap(); stopRead(); Shell.go(Shadow, A.id); });
         });
       }
@@ -17492,11 +17503,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       function openPop(w, surface, e, si) {
         closePop(true);
         const keep = v.scrollTop;
-        const it = e ? { w: surface, l: e.lem && norm(e.lem) !== norm(surface) ? e.lem : '', p: e.pos, d: e.def, e: e.ex, a: A.id, t: A.title, s: e.say || '' } : null;
+        const it = e ? { w: surface, l: e.lem && norm(e.lem) !== norm(surface) ? e.lem : '', p: e.pos, d: e.def, k: e.ko || '', e: e.ex, a: A.id, t: A.title, s: e.say || '' } : null;
         const saved = it && Voc.has(it), num = e && e.pos === 'number';
         const p = el('div', 'en-pop', `<div class="en-pop-in" role="dialog" aria-label="${X(surface)}">
             <div class="en-ph"><b class="en-pw" lang="en">${X(surface)}</b>${it && it.l ? `<span class="en-pl" lang="en">${X(it.l)}</span>` : ''}<button class="en-pspk" type="button" aria-label="Listen">${IC.spk}</button></div>
-            ${e ? `<p class="en-pp">${X(e.pos)}</p><p class="en-pd" lang="en">${X(e.def)}</p>${e.ex && !num ? `<p class="en-pe" lang="en">${X(e.ex)}</p>` : ''}` : ''}
+            ${e ? `<p class="en-pp">${X(e.pos)}</p>${e.ko ? `<p class="en-pd ko" lang="ko">${X(e.ko)}</p>` : `<p class="en-pd" lang="en">${X(e.def)}</p>`}${e.ex && !num ? `<p class="en-pe" lang="en">${X(e.ex)}</p>` : ''}` : ''}
             ${it ? `<button class="en-psave${saved ? ' on' : ''}" type="button" aria-pressed="${saved}"><span class="a">${IC.plus}Save</span><span class="b">${IC.check}Saved</span></button>` : ''}</div>`);
         const out = (ev) => {                                         // 카드 밖을 누르면 닫힘 (다른 낱말을 누르면 바로 그 낱말로 · 뒤로 단추는 닫기만)
           if (!pop || pop.el !== p) return;
@@ -17544,7 +17555,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         if (!L.length) wrap.innerHTML = `<div class="en-empty">${IC.mark}<p>No saved words</p></div>`;
         L.forEach((o, i) => {
           const c = el('div', 'en-vw', `<div class="en-vh"><b lang="en">${X(o.w)}</b>${o.l ? `<span class="en-pl" lang="en">${X(o.l)}</span>` : ''}<button class="en-pspk" type="button" aria-label="Listen">${IC.spk}</button><button class="en-vdel on" type="button" aria-label="Remove">${IC.markOn}</button></div>
-            <p class="en-pp">${X(o.p || '')}</p><p class="en-pd" lang="en">${X(o.d || '')}</p>${o.e ? `<p class="en-pe" lang="en">${X(o.e)}</p>` : ''}
+            <p class="en-pp">${X(o.p || '')}</p>${o.k ? `<p class="en-pd ko" lang="ko">${X(o.k)}</p>` : `<p class="en-pd" lang="en">${X(o.d || '')}</p>`}${o.e ? `<p class="en-pe" lang="en">${X(o.e)}</p>` : ''}
             <button class="en-vsrc" type="button">${X(o.t || '')}<small>${X(longDate(o.at))}</small></button>`);
           c.style.setProperty('--i', Math.min(i, 12));
           c.querySelector('.en-pspk').addEventListener('click', () => { try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ } sayWord(o.s || o.w); });
