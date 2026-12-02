@@ -4699,6 +4699,14 @@ svg.il.zv image{image-rendering:auto}
 .en-voc-btn svg{width:24px;height:24px}
 .en-voc-btn b{font:900 17px/1 var(--font-ui)}
 .en-voc-btn:active{transform:scale(.92)}
+/* 263단계: English 첫 화면 = By Level · By Genre / 레벨 1·2·3 (세로 한 줄) */
+.en-by{display:flex;flex-direction:column;gap:12px}
+.en-by .hb-big svg{width:34px;height:34px;display:block}
+.en-by .en-by-lv .hb-big{background:#7B5CE6}
+.en-by .en-by-cat .hb-big{background:#F2A93B}
+.en-by .go svg{width:22px;height:22px}
+.en-lvs .en-lvn{font:900 24px/1 var(--font-ui);color:#fff;background:var(--tint)}
+.en-lvs .hk-ll small{display:block;margin-top:4px;font:700 12.5px/1 var(--font-ui);color:#8A949C}
 /* ═════════ 256단계: 중국어 HSK Reading (영어 읽기와 같은 모양 · 목록만 표처럼) ═════════ */
 /* 급수 카드: 어휘 급수 카드와 같은 모양 */
 /* 급수: 낮은 급수부터 세로 한 줄 — 작은 그림 + 급수 이름(굵지 않게) + 화살표 */
@@ -17493,6 +17501,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4" fill="currentColor"/></svg>',
       mic: svg('<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
       check: svg('<path d="M5 12.5l4.2 4.2L19 7"/>', ' stroke-width="2.8"'),
+      chev: svg('<path d="M9 5l7 7-7 7"/>', ' stroke-width="2.6"'),
       arrow: svg('<path d="M5 12h13M13 6l6 6-6 6"/>'),
       again: svg('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>', ' stroke-width="2.4"'),
       next: svg('<path d="M5 5l7 7-7 7M13 5l7 7-7 7"/>', ' stroke-width="2.6"'),
@@ -17524,11 +17533,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     }
     function prep(j) {
       const list = [];
-      (j.weeks || []).forEach((w) => (w.articles || []).forEach((a) => { if (a && a.id && Array.isArray(a.sentences) && a.sentences.length) list.push(Object.assign({ week: w.week }, a)); }));
+      (j.weeks || []).forEach((w) => (w.articles || []).concat(w.levels || []).forEach((a) => { if (a && a.id && Array.isArray(a.sentences) && a.sentences.length) list.push(Object.assign({ week: w.week }, a, { lv: +a.lv || 3 })); }));      // 263단계: 같은 기사의 레벨 1·2 (w.levels)
       list.sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')) || String(y.week || '').localeCompare(String(x.week || '')) || String(x.id).localeCompare(String(y.id)));
       return { base: j.base || {}, list, byId: new Map(list.map((a) => [a.id, a])) };
     }
-    const inCat = (cat) => (D ? D.list.filter((a) => a.cat === cat) : []);
+    const inCat = (cat) => (D ? D.list.filter((a) => a.cat === cat && a.lv === 3) : []);      // By Genre = TOEFL(레벨 3)만
+    const inLv = (L) => (D ? D.list.filter((a) => a.lv === L) : []);
     const readOf = (a) => !!kvGet('r:' + a.id);
     const shadOf = (a) => kvJson('s:' + a.id, null);
 
@@ -17584,10 +17594,47 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const sayWord = (text) => { try { return AudioHub.say({ text, lang: 'en', key: 'en-word:' + text }); } catch (e) { return Promise.resolve(false); } };
 
     /* ───────── 화면: English (Today's Reading) ───────── */
+    /* ───────── 263단계: English 첫 화면 = By Level · By Genre ───────── */
+    const LEVELS = [[1, 'Level 1', 'Middle School', '#3FB68B'], [2, 'Level 2', 'CSAT', '#F2A93B'], [3, 'Level 3', 'TOEFL', '#7B5CE6']];
     const Home = {
       id: 'en-home',
       mount(v) {
         Shell.title('English'); Shell.back(() => Shell.go(LangPick)); Sound.song('calm');
+        v.classList.add('scroll');
+        const n = Voc.all().length;
+        const wrap = el('section', 'hub en-by', `<div class="en-hrow"><h2 class="h-title">Today’s Reading</h2><button class="en-voc-btn" type="button" aria-label="My Vocabulary${n ? ', ' + n + ' words' : ''}">${IC.markOn}${n ? `<b>${n}</b>` : ''}</button></div>
+          <button class="tile-card hub-card en-by-lv" type="button" style="--i:0"><span class="hb-big">${svg('<path d="M5 19v-5M12 19V10M19 19V5"/>', ' stroke-width="3.2"')}</span><span class="tx"><b>By Level</b></span><span class="go">${IC.arrow}</span></button>
+          <button class="tile-card hub-card en-by-cat" type="button" style="--i:1"><span class="hb-big">${svg('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', ' stroke-width="2.4"')}</span><span class="tx"><b>By Genre</b></span><span class="go">${IC.arrow}</span></button>`);
+        wrap.querySelector('.en-voc-btn').addEventListener('click', () => { Sound.tap(); Shell.go(Vocab); });
+        wrap.querySelector('.en-by-lv').addEventListener('click', () => { Sound.tap(); Shell.go(Levels); });
+        wrap.querySelector('.en-by-cat').addEventListener('click', () => { Sound.tap(); Shell.go(Genres); });
+        try { this.off = typeof hubFoot === 'function' ? hubFoot(wrap, true) : null; } catch (e) { this.off = null; }
+        v.appendChild(wrap);
+        load().catch(() => {});                                       // 미리 받아 둠
+      },
+      unmount() { if (this.off) this.off(); this.off = null; },
+    };
+    /* By Level: 레벨 1·2·3 (세로 한 줄 — 읽기 급수 화면과 같은 모양) */
+    const Levels = {
+      id: 'en-levels',
+      mount(v) {
+        Shell.title('By Level'); Shell.back(() => Shell.go(Home)); Sound.song('calm');
+        v.classList.add('scroll');
+        const wrap = el('section', 'hk-levels en-lvs', '<ul class="hk-rows hk-lvs"></ul>'), ul = wrap.querySelector('ul');
+        LEVELS.forEach(([L, name, sub, c], i) => {
+          const li = el('li'), b = el('button', 'hk-row hk-lv', `<span class="hk-lth en-lvn" style="--tint:${c}">${L}</span><span class="hk-ll">${name}<small>${sub}</small></span><i class="hk-mk" aria-hidden="true">${IC.chev}</i>`);
+          b.type = 'button'; b.style.setProperty('--i', i);
+          b.addEventListener('click', () => { Sound.tap(); Shell.go(LvList, L); });
+          li.appendChild(b); ul.appendChild(li);
+        });
+        v.appendChild(wrap);
+        load().catch(() => {});
+      },
+    };
+    const Genres = {
+      id: 'en-genres',
+      mount(v) {
+        Shell.title('By Genre'); Shell.back(() => Shell.go(Home)); Sound.song('calm');
         v.classList.add('scroll');
         const n = Voc.all().length;
         const wrap = el('section', 'toc en-home', `<div class="en-hrow"><h2 class="h-title">Today’s Reading</h2><button class="en-voc-btn" type="button" aria-label="My Vocabulary${n ? ', ' + n + ' words' : ''}">${IC.markOn}${n ? `<b>${n}</b>` : ''}</button></div><div class="toc-grid en-cats"></div>`), grid = wrap.querySelector('.en-cats');      // 249단계: My Vocabulary = 제목 줄 오른쪽 끝 (누르기 쉽게)
@@ -17598,7 +17645,6 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           c.addEventListener('click', () => { Sound.tap(); Shell.go(List, id); });
           grid.appendChild(c);
         });
-        try { this.off = typeof hubFoot === 'function' ? hubFoot(wrap, true) : null; } catch (e) { this.off = null; }
         v.appendChild(wrap);
         /* 252단계: 분야 10개(2줄 × 5칸)가 스크롤 없이 한 화면에 — 남은 높이를 5줄로 나눠 그림 높이를 정함 */
         const fit = () => {
@@ -17613,7 +17659,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         addEventListener('resize', fit); this.unfit = () => removeEventListener('resize', fit);
         load().catch(() => {});                                       // 미리 받아 둠 (목록을 열 때 바로)
       },
-      unmount() { if (this.off) this.off(); this.off = null; if (this.unfit) this.unfit(); this.unfit = null; },
+      unmount() { if (this.unfit) this.unfit(); this.unfit = null; },
     };
 
     /* 받는 중·실패 화면 (한 곳에서) */
@@ -17631,7 +17677,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       id: 'en-list',
       mount(v, cat) {
         const C = CAT.get(cat) || CATS[0];
-        Shell.title(C.name || 'Reading'); Shell.back(() => Shell.go(Home)); Sound.song('calm');
+        Shell.title(C.name || 'Reading'); Shell.back(() => Shell.go(Genres)); Sound.song('calm');
         v.classList.add('scroll');
         loading_(v, () => {
           const wrap = el('section', 'en-list');
@@ -17640,7 +17686,30 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             const b = el('button', 'en-item', `<span class="tx"><b>${X(a.title)}</b><small>${X(dateOf(a))}</small></span>
               <span class="en-marks"><i class="en-mk r${r ? ' on' : ''}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${IC.check}</i><i class="en-mk s${s ? ' on' : ''}" role="img" aria-label="${s ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
             b.type = 'button'; b.dataset.id = a.id; b.style.setProperty('--i', Math.min(i, 12));
-            b.addEventListener('click', () => { Sound.tap(); readFrom = null; Shell.go(Read, a.id); });
+            b.addEventListener('click', () => { Sound.tap(); readFrom = null; fromLv = 0; Shell.go(Read, a.id); });
+            wrap.appendChild(b);
+          });
+          v.appendChild(wrap);
+        });
+      },
+    };
+
+    /* 263단계: 한 레벨의 읽기 목록 — 분야 상관없이 최신이 위 */
+    let fromLv = 0;
+    const LvList = {
+      id: 'en-lvlist',
+      mount(v, L) {
+        L = +L || 1; const meta = LEVELS.find((x) => x[0] === L) || LEVELS[0];
+        Shell.title(meta[1]); Shell.back(() => Shell.go(Levels)); Sound.song('calm');
+        v.classList.add('scroll');
+        loading_(v, () => {
+          const wrap = el('section', 'en-list');
+          inLv(L).forEach((a, i) => {
+            const s = shadOf(a), r = readOf(a), C = CAT.get(a.cat);
+            const b = el('button', 'en-item', `<span class="tx"><b>${X(a.title)}</b><small>${C ? X(C.name) + ' · ' : ''}${X(dateOf(a))}</small></span>
+              <span class="en-marks"><i class="en-mk r${r ? ' on' : ''}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${IC.check}</i><i class="en-mk s${s ? ' on' : ''}" role="img" aria-label="${s ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
+            b.type = 'button'; b.dataset.id = a.id; b.style.setProperty('--i', Math.min(i, 12));
+            b.addEventListener('click', () => { Sound.tap(); readFrom = null; fromLv = L; Shell.go(Read, a.id); });
             wrap.appendChild(b);
           });
           v.appendChild(wrap);
@@ -17662,7 +17731,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       }
       function mount(view, id) {
         v = view; live = true; heard = new Set();
-        Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } const x = D && D.byId.get(id); if (x) Shell.go(List, x.cat); else Shell.go(Home); }); Sound.song('calm');
+        Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } const x = D && D.byId.get(id); if (x && (fromLv || x.lv !== 3)) Shell.go(LvList, fromLv || x.lv); else if (x) Shell.go(List, x.cat); else Shell.go(Home); }); Sound.song('calm');
         v.classList.add('scroll');
         loading_(v, () => {
           A = D.byId.get(id);
