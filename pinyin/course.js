@@ -120,7 +120,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       const page = h('section','hub ja-hub',`<button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="zh-CN">拼音</span><span class="tx"><b>Pinyin</b></span><span class="go">${goIcon}</span></button>
         ${basic ? `<button class="tile-card hub-card ja-be zh-be" type="button"><span class="hb-big" lang="zh-CN">表达</span><span class="tx"><b>Basic Expressions</b></span><span class="go">${goIcon}</span></button>` : ''}
         ${vocab ? `<button class="tile-card hub-card vocab zh-voc" type="button"><span class="hb-big" lang="zh-Hans">单词</span><span class="tx"><b>Vocabulary</b></span><span class="go">${goIcon}</span></button>` : ''}
-        ${reading ? `<button class="tile-card hub-card zh-rd" type="button"><span class="hb-big" lang="zh-Hans">阅读</span><span class="tx"><b>Reading</b></span><span class="go">${goIcon}</span></button>` : ''}`);
+        ${reading ? `<button class="tile-card hub-card rd zh-rd" type="button"><span class="hb-big" lang="zh-Hans">阅读</span><span class="tx"><b>Reading</b></span><span class="go">${goIcon}</span></button>` : ''}`);
       page.querySelector('.ja-let').onclick = () => { Sound.tap(); Shell.go(menu); };
       if (basic) page.querySelector('.zh-be').onclick = () => { Sound.tap(); Shell.go(basic); };      // LingoPet 226: Basic Expressions after Pinyin
       if (vocab) page.querySelector('.zh-voc').onclick = () => { Sound.tap(); Shell.go(vocab); };
