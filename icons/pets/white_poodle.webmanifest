@@ -1,0 +1,24 @@
+{
+  "name": "LingoPet",
+  "short_name": "LingoPet",
+  "id": "../../",
+  "start_url": "../../",
+  "scope": "../../",
+  "display": "standalone",
+  "orientation": "portrait",
+  "description": "Learn Korean and Japanese and take care of your pet.",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "white_poodle-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "white_poodle-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
