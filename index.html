@@ -3329,6 +3329,11 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 .tile-card.mi-card,.tile-card.mi-card.on{border:0;box-shadow:none;background:#FBF8F3}
 .tile-card.mi-card .mi-pic{background:#fff}
 
+/* 273단계: 설정 — Pet Alarm (켜기·끄기 한 줄 · 막혔을 때만 짧은 한 줄) */
+.ms-set.al .ms-row{min-height:46px}
+.ms-am{margin:0;font:700 12.5px/1.35 var(--font-ui);color:#C2410C}
+.ms-am:empty{display:none}
+
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
 .fin-coins .fc-row{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:14px;background:#FFF8E1;border:2px solid #FBE3A3;font:800 15px/1.25 var(--font-ui,system-ui,sans-serif);color:var(--ink,#26303A)}
@@ -9384,6 +9389,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       tryExit(reset) { try { if (reset) localStorage.removeItem(TRY_KEY); else sessionStorage.removeItem('grad-try'); } catch (e) { /* 무시 */ } window.__skipExitSave = true; location.replace(location.pathname + location.search); },
       now, pauses, view, settleIfEnded, judge, later, on(f) { subs.add(f); return () => subs.delete(f); },
+      /* 273단계: 돌봄 알림 — 화면에 보이는 게이지(밥·물·청결·애정) 가운데 하나라도 th% 아래(반올림 기준)가 되는 첫 시각 (진짜 시계, 정지·외출 구간 반영). 이미 아래면 지금 */
+      alarmPlan(th) {
+        const D = S.dog; if (!ready || !D || D.status !== 'home') return null;
+        const P = pauses(), t0 = now(), real = Date.now();
+        const low = (t) => { const v = PetCore.view(D, t, P); if (!v || v.status !== 'home') return null; return [['food', v.food], ['water', v.water], ['clean', v.clean], ['aff', v.aff]].reduce((a, b) => (b[1] < a[1] ? b : a)); };
+        let lo = t0, m = low(t0); if (!m) return null;
+        if (Math.round(m[1]) < th) return { at: real, k: m[0], now: true, name: D.name || '', breed: D.breed || '' };
+        for (let t = t0 + 15 * 60000; t <= t0 + 72 * HR; t += 15 * 60000) {
+          m = low(t); if (!m) return null;
+          if (Math.round(m[1]) < th) { let a = lo, b = t; while (b - a > 60000) { const c = (a + b) / 2, x = low(c); if (x && Math.round(x[1]) < th) b = c; else a = c; } const x = low(b) || m; return { at: real + (b - t0), k: x[0], now: false, name: D.name || '', breed: D.breed || '' }; }
+          lo = t;
+        }
+        return null;
+      },
       addStudy(game, ms) { studyBuf[game] = (studyBuf[game] || 0) + ms; },
       addUse(ms) { useBuf += ms; },
       day(k) { return PetCore.dayView(S, k); },
@@ -12132,7 +12151,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       close();
       const f = FURN[id], hm = Pet.S.home[f.sp];
       { const can = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl] && !(hm.items[id] && hm.items[id].slot === sl));      // 247단계: 놓을 자리가 하나뿐이면(밥그릇) 묻지 않고 바로 — 있던 것은 My Items로, 옮겨 둔 위치는 그대로
-        if (can.length === 1) { const r = Pet.placeFurn(id, can[0]); done(r, can[0]); return; } }
+        if (can.length === 1) { const r = Pet.placeFurn(id, can[0]); done(r, can[0]); return; }
+        /* 273단계: 묻지 않고 알아서 — 빈자리가 있으면 그중 첫 자리, 없으면 첫 자리에 (있던 것은 My Items로). 모든 가구 같음 */
+        if (can.length > 1) { const sl = can.find((x) => !HomeCore.conflicts(hm, f, x).length) || can[0]; const r = Pet.placeFurn(id, sl); done(r, sl); return; } }
       const opts = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl]).map((sl) => {
         const here = hm.items[id] && hm.items[id].slot === sl, cs = here ? [] : HomeCore.conflicts(hm, f, sl);
         return `<button type="button" class="slot-opt ${here ? '' : cs.length ? 'swap' : 'free'}" data-s="${sl}" ${here ? 'disabled' : ''}><b>${SLOT_LABEL[sl]}</b><small>${here ? 'It is here now' : cs.length ? `Swap: ${cs.map((o) => 'the ' + esc(FURN[o].name)).join(' and ')} will move to My Items` : 'Empty spot'}</small></button>`;
@@ -15526,6 +15547,95 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     };
   })();
   window.__audio = AudioHub;                                         // 확인용
+  /* ═════════ 273단계: 펫 돌봄 알림 (웹 푸시 · 무료) — 모든 동물 같음 ═════════
+     · 설정의 Pet Alarm을 켜면 알림 허락 → 이 기기를 서버(Supabase 함수 'push')에 등록
+     · 앱을 떠날 때: 게이지(밥·물·청결·애정) 하나라도 60% 아래가 되는 시각을 계산해 서버에 맡김
+       (아침 9시~밤 9시 안으로 맞춤 · 이미 60% 아래로 떠나면 1시간 뒤). 서버는 10분마다 확인해서 그 시각에 한 번 보냄
+     · 다시 들어오면 맡긴 시각을 지움 → 한 번 떠날 때 알림은 최대 한 번
+     · 아이폰·아이패드: 홈 화면에 추가한 앱에서만 됨 → 아니면 켤 때 설치 안내를 띄움 */
+  const PetAlarm = (() => {
+    const URL_ = 'https://adswurfrdfyvkktdxgoo.supabase.co/functions/v1/push', KEY = 'sb_publishable_IHh7-T02JcP-I2s1k5eP8w_FK9Oo_Zl';
+    const VAPID = 'BFx_p1AEz2aybPQnpjumArxIcpyHOQukSBkFKVZk-75Hwx_QdjKnxR-1K6FK-zCAcOkuvayUcJuDNwKFPj9V_c4';      // 공개키 (비밀키는 서버에만)
+    const TH = 60, FROM = 9, TO = 21, LATER = 60 * 60000;
+    const ICONS = ['british', 'chihuahua', 'djungarian', 'giraffe', 'golden', 'greyhound', 'hamster', 'jrt', 'korshort', 'lop', 'maltese', 'minirex', 'pom', 'ragdoll', 'shihtzu', 'siamese', 'sloth', 'yorkie', ['white', 'poodle'].join('_')];      // 흰 푸들 이름은 팩 등록기가 따로 찾으므로 글자 그대로 쓰지 않음
+    const MSG = { food: 'is hungry.', water: 'is thirsty.', clean: 'needs a bath.', aff: 'misses you.' };
+    const LS = { on: 'lp-alarm', sub: 'lp-alarm-sub', at: 'lp-alarm-at' };
+    const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const set = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* 무시 */ } };
+    const ua = navigator.userAgent || '';
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    const standalone = () => { try { return !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } };
+    const can = () => !!window.__SITE && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+    const needInstall = () => !!window.__SITE && ios && !standalone();
+    const shown = () => can() || needInstall();
+    const isOn = () => get(LS.on) === '1' && can() && Notification.permission === 'granted' && !!get(LS.sub);
+    const b64 = (s) => { const r = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, (c) => c.charCodeAt(0)); };
+    const wait = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+    /* 아침 9시~밤 9시 밖이면 다음 아침 9시로 (기기 현지 시각) */
+    function fit(ms) {
+      const d = new Date(ms), h = d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+      if (h >= FROM && h <= TO) return ms;
+      const n = new Date(ms); if (h > TO) n.setDate(n.getDate() + 1); n.setHours(FROM, 0, 0, 0); return n.getTime();
+    }
+    function send(o, keep) {
+      const sub = get(LS.sub); if (!sub) return Promise.resolve(null);
+      try { return fetch(URL_, { method: 'POST', keepalive: !!keep, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ k: KEY, sub: JSON.parse(sub) }, o)) }).then((r) => r.json()).catch(() => null); } catch (e) { return Promise.resolve(null); }
+    }
+    function plan() {      // 다음 알림 { at, body, icon } 또는 null
+      let p = null; try { p = Pet.alarmPlan(TH); } catch (e) { p = null; }
+      if (!p) return null;
+      const name = p.name || 'Your pet';
+      return { at: fit(p.now ? Date.now() + LATER : p.at), k: p.k, title: 'LingoPet', body: `${name} ${MSG[p.k] || MSG.aff}`, icon: ICONS.includes(p.breed) ? `icons/pets/${p.breed}-192.png` : 'icons/icon-192.png' };
+    }
+    function leave() {      // 앱을 떠날 때 (화면이 가려짐·닫힘)
+      if (!isOn()) return;
+      const p = plan();
+      if (!p) { if (get(LS.at)) { set(LS.at, null); send({ at: null }, true); } return; }
+      if (get(LS.at) === String(p.at)) return;
+      set(LS.at, String(p.at));
+      send({ at: p.at, title: p.title, body: p.body, icon: p.icon }, true);
+    }
+    function back() {      // 다시 들어옴 → 맡긴 알림 지움
+      if (!isOn() || !get(LS.at)) return;
+      set(LS.at, null); send({ at: null });
+    }
+    async function subscribe() {
+      const reg = await wait(navigator.serviceWorker.ready, 8000);
+      let s = await reg.pushManager.getSubscription();
+      if (!s) s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) });
+      const j = JSON.stringify(s.toJSON()); if (j !== get(LS.sub)) set(LS.sub, j);
+      return s;
+    }
+    async function enable() {
+      if (needInstall()) return 'install';
+      if (!can()) return 'no';
+      let perm = Notification.permission;
+      if (perm === 'default') { try { perm = await Notification.requestPermission(); } catch (e) { perm = 'denied'; } }
+      if (perm !== 'granted') return 'denied';
+      try { await subscribe(); } catch (e) { return 'fail'; }
+      set(LS.on, '1'); set(LS.at, null);
+      const r = await send({ at: null });
+      if (!r || !r.ok) { set(LS.on, '0'); return 'fail'; }
+      return 'on';
+    }
+    async function disable() {
+      if (get(LS.sub)) await send({ off: true });
+      set(LS.on, '0'); set(LS.at, null);
+      try { const reg = await wait(navigator.serviceWorker.ready, 4000); const s = await reg.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (e) { /* 무시 */ }
+      set(LS.sub, null);
+    }
+    async function ensure() {      // 켜 둔 기기: 구독이 바뀌었으면 새로 등록
+      if (get(LS.on) !== '1' || !can() || Notification.permission !== 'granted') return;
+      const old = get(LS.sub);
+      try { await subscribe(); } catch (e) { return; }
+      if (get(LS.sub) !== old) { set(LS.at, null); send({ at: null }); }
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); else back(); });
+    window.addEventListener('pagehide', leave);
+    setTimeout(() => { try { Pet.later(() => { ensure().then(() => { if (!document.hidden) back(); }); }); } catch (e) { /* 무시 */ } }, 0);
+    window.__alarm = { plan, fit, leave, back, isOn };      // 확인용
+    return { shown, isOn, enable, disable, needInstall };
+  })();
   /* ───────── Settings: 설정은 이 화면 하나 (홈 오른쪽 위 메뉴의 Settings · 홈 아래 톱니 모두 여기로) ─────────
      음량 네 줄(Master Volume · Background Music · Sound Effects · Word Audio) + 배경음악 고르기(미리 듣기) + 저장 위치 안내 (+ 선생님: 돌봄 시간 멈춤).
      저장·재생은 모두 AudioHub가 함. 마이크(받아쓰기)는 이 음량들과 무관 */
@@ -15569,6 +15679,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       el = h('div', 'ms-wrap', `<div class="ms" role="dialog" aria-modal="true" aria-label="Settings"><button type="button" class="ms-grip" aria-label="Close"></button>
         <div class="ms-head"><h3>Settings</h3><button type="button" class="ms-x" aria-label="Close">✕</button></div>
         <div class="ms-set vol" role="group" aria-label="Volume">${VOL.map(([k, n]) => `<label class="ms-row"><span>${n}</span><input type="range" min="0" max="100" step="1" data-k="${k}" aria-label="${n}"><output data-o="${k}" aria-hidden="true"></output></label>`).join('')}</div>
+        ${PetAlarm.shown() ? `<div class="ms-set al"><label class="ms-row"><span>Pet Alarm</span><input type="checkbox" class="sw al" aria-label="Pet Alarm"${PetAlarm.isOn() ? ' checked' : ''}></label><p class="ms-am" role="status" aria-live="polite"></p></div>` : ''}
         <h4 class="ms-h">Music</h4>
         <ul class="ms-list" role="radiogroup" aria-label="Music">${AudioHub.TRACKS.map((t) => `<li><button type="button" class="ms-tr" role="radio" data-id="${t.id}"><span class="ic">${ART[t.id]}</span><b>${t.name}</b><span class="ck">${CHECK}</span></button><button type="button" class="ms-pv" data-id="${t.id}" data-n="${t.name}">${PLAY}</button></li>`).join('')}</ul>
         <h4 class="ms-h">Reward Code</h4>
@@ -15641,6 +15752,18 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (k === 'voiceVol') AudioHub.say({ text: '안녕하세요', lang: 'ko', key: 'ms-voice' });
         });
       });
+      /* 273단계: 펫 돌봄 알림 켜기·끄기 (아이폰을 브라우저로 열었으면 홈 화면 설치 안내) */
+      { const al = el.querySelector('.sw.al'), am = el.querySelector('.ms-am');
+        if (al) al.addEventListener('change', async () => {
+          Sound.tap(); am.textContent = ''; const want = al.checked; al.disabled = true;
+          const r = want ? await PetAlarm.enable() : (await PetAlarm.disable(), 'off');
+          if (!el) return;
+          al.disabled = false; al.checked = PetAlarm.isOn();
+          if (r === 'install') { close(); try { InstallGuide.open(); } catch (e) { /* 무시 */ } return; }
+          if (r === 'on') { try { Sound.chime(); } catch (e) { /* 무시 */ } }
+          else if (r === 'denied') am.textContent = 'Notifications are blocked in your phone settings.';
+          else if (r === 'fail' || r === 'no') am.textContent = 'Please try again.';
+        }); }
       const pause = el.querySelector('.pause');
       if (pause) pause.addEventListener('change', async (e) => { const ok = await Pet.setPause(e.target.checked); if (!ok) e.target.checked = !e.target.checked; });
       off = AudioHub.on(paint);
