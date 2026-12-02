@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.26.8', pend = false, busy = false;
+  var APPV = '12.27.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -4682,6 +4682,45 @@ svg.il.zv image{image-rendering:auto}
 .en-voc-btn svg{width:24px;height:24px}
 .en-voc-btn b{font:900 17px/1 var(--font-ui)}
 .en-voc-btn:active{transform:scale(.92)}
+/* ═════════ 256단계: 중국어 HSK Reading (영어 읽기와 같은 모양 · 목록만 표처럼) ═════════ */
+/* 급수 카드: 어휘 급수 카드와 같은 모양 */
+.hk-levels .toc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 목록: 하얀 바탕에 제목 줄 10개 · 줄 사이 연한 회색 선(양 끝은 흐려짐) · 오른쪽 끝 체크(읽음) / 화살표(안 읽음) */
+.hk-list{display:flex;flex-direction:column;gap:10px;padding:6px 0 16px}
+.hk-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hk-rows li{position:relative}
+.hk-rows li+li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#E4E8EC 14%,#E4E8EC 86%,transparent);pointer-events:none}
+.hk-row{display:flex;align-items:center;gap:12px;width:100%;height:var(--hk-row,54px);padding:0 6px 0 4px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent;border-radius:12px;transition:background-color .15s,transform .12s;animation:hk-in .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+.hk-row:active{background:#F4F1FF;transform:scale(.985)}
+.hk-no{flex:none;width:26px;text-align:right;font:800 13px/1 var(--font-ui);color:#B5BDC5;font-variant-numeric:tabular-nums}
+.hk-tt{flex:1;min-width:0;font:800 19px/1.25 var(--font-zh);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.hk-mk{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#7B5CE6}
+.hk-mk svg{width:20px;height:20px}
+.hk-row.read .hk-mk{background:#E4F6EC;color:#21A266}
+.hk-row.read .hk-mk svg{width:17px;height:17px}
+.hk-row.read .hk-tt{color:#5C6770}
+.hk-rows[data-dir="l"] .hk-row{animation-name:hk-l}.hk-rows[data-dir="r"] .hk-row{animation-name:hk-r}
+@keyframes hk-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hk-l{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes hk-r{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+/* 쪽 번호 */
+.hk-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.hk-pager:empty{display:none}
+.hk-pg{min-width:36px;height:36px;padding:0 10px;border:0;border-radius:18px;background:none;font:800 15px/1 var(--font-ui);color:#8A949E;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s,transform .12s}
+.hk-pg:active{transform:scale(.9)}
+.hk-pg.on{background:#EDE7FF;color:#5B3FD0}
+/* 읽기: 한자는 조금 크게 */
+.hk-read .en-ttl{font-size:27px;letter-spacing:.02em}
+.hk-read .en-body{font-size:23px;line-height:1.75;letter-spacing:.03em}
+.hk-read .en-ko{letter-spacing:0}
+.hk-pop .en-pw,.hk-voc .en-vh b{letter-spacing:.03em}
+.en-pl.hk-py{font:700 17px/1 var(--font-ui);color:#7B5CE6}
+.en-pl.hk-py::before,.en-pl.hk-py::after{content:none}
+.hk-sh .en-sh-s{font-size:30px;letter-spacing:.04em}
+/* 중국어 첫 화면의 Reading 카드 (阅读) — 영어 표지와 같은 보라 */
+.hub-card.zh-rd .hb-big{background:linear-gradient(160deg,#8C6CF2,#6142D6);font-family:var(--font-zh)}
+/* 한자 줄바꿈: 낱말 사이(<wbr>)에서만 — keep-all이라 낱말 안에서는 끊기지 않음 */
+.hk-read .en-body,.hk-sh .en-sh-s{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -17067,7 +17106,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   function pinyinCourse() {
     if (!mandarinCourse) mandarinCourse = window.makePinyinCourse({
       Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon:Ja.speakIcon, goIcon:ICON.go,
-      picker:LangPick, listening:zhListening, speaking:zhSpeaking, basic:Ja.ZhBEMenu, vocab:ZV.Levels, tapCoin:(scope,key,why,mode)=>mode === 'word' ? paySoundTap('zh',scope,key,why,1,'zh-words') : paySoundTap('zh',scope,key,why)
+      picker:LangPick, listening:zhListening, speaking:zhSpeaking, basic:Ja.ZhBEMenu, vocab:ZV.Levels, reading:Hsk.Levels, tapCoin:(scope,key,why,mode)=>mode === 'word' ? paySoundTap('zh',scope,key,why,1,'zh-words') : paySoundTap('zh',scope,key,why)
     });
     return mandarinCourse;
   }
@@ -17916,6 +17955,451 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     window.__en = { load, get D() { return D; }, kv: kvGet, coins: () => (Pet.S && Pet.S.coins ? Pet.S.coins.balance : null), get mic() { return Mic.on; }, toks, look, speech, analyze, scoreOf, sylOf, Voc, Engine, wav16, to16k };      // 확인용
     return { Home, List, Read, Vocab, Shadow, CATS, load, Mic, to16k, analyze };      // 256단계: 녹음·분석은 HSK Reading도 같이 씀
   })();
+  /* ═════════ 256단계: 중국어 HSK Reading — 영어 Today's Reading과 같은 화면·구조·코인 (급수를 먼저 고름) ═════════
+     · 자료: hsk/<급>.json (build/hsk/make_hsk.py가 src/·gloss/에서 만듦) — 지문은 직접 쓴 글, 낱말은 미리 띄어 써서 나눔
+     · 화면: 급수(HSK 1~6) → 목록 (한 쪽에 10줄 · 읽었으면 체크, 안 읽었으면 → · 쪽 넘김) → 읽기 → Shadowing · 단어장(목록 제목 줄 오른쪽 끝)
+     · 기록(계정과 같이 저장): Pet.kv 'hsk:r:<id>' 읽음 · 'hsk:s:<id>' 섀도잉 · 'hsk:voc' 단어장
+     · 코인: 모든 문장의 소리를 끝까지 들음 +10 · 섀도잉의 모든 문장을 실제로 말함 +10 — 지문마다 처음 한 번만 (영어와 같음) */
+  const Hsk = (() => {
+    const LEVELS = [1, 2, 3, 4, 5, 6], PER = 10, COIN = 10, GAP_MS = 360;
+    const X = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const svg = (p, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra || ''}>${p}</svg>`;
+    const IC = {
+      spk: svg('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
+      stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4" fill="currentColor"/></svg>',
+      mic: svg('<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
+      check: svg('<path d="M5 12.5l4.2 4.2L19 7"/>', ' stroke-width="2.8"'),
+      arrow: svg('<path d="M5 12h13M13 6l6 6-6 6"/>'),
+      chev: svg('<path d="M9 5l7 7-7 7"/>', ' stroke-width="2.6"'),
+      again: svg('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>', ' stroke-width="2.4"'),
+      next: svg('<path d="M5 5l7 7-7 7M13 5l7 7-7 7"/>', ' stroke-width="2.6"'),
+      mark: svg('<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>'),
+      markOn: svg('<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="currentColor"/>'),
+      plus: svg('<path d="M12 5v14M5 12h14"/>', ' stroke-width="2.6"'),
+    };
+    const kvGet = (k) => { try { return Pet.kv.get('hsk:' + k); } catch (e) { return null; } };
+    const kvSet = (k, v) => { try { Pet.kv.set('hsk:' + k, v); } catch (e) { /* 무시 */ } };
+    const kvJson = (k, d) => { try { const v = kvGet(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+    const today = () => { const d = new Date(typeof Pet !== 'undefined' && Pet.now ? Pet.now() : Date.now()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const longDate = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ''); return m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}` : ''; };
+    const evSeen = new Set();
+    const studyEv = (k, game, key) => { const id = today() + '|' + key; if (evSeen.has(id)) return; evSeen.add(id); try { Pet.studyEv({ k, game, evt: key }); } catch (e) { /* 무시 */ } };
+
+    /* ───────── 자료 (급수마다 한 파일, 열 때 받음) ───────── */
+    const DATA = {}, LOADING = {}, byId = new Map();
+    const lvOf = (id) => { const m = /^h(\d)-/.exec(String(id || '')); return m ? +m[1] : 0; };
+    function load(L) {
+      if (DATA[L]) return Promise.resolve(DATA[L]);
+      if (!LOADING[L]) LOADING[L] = fetch('hsk/' + L + '.json').then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then((j) => { const d = { level: L, list: j.list || [], dict: j.dict || {} }; d.list.forEach((a) => { a.level = L; a.dict = d.dict; byId.set(a.id, a); }); DATA[L] = d; return d; })
+        .catch((e) => { LOADING[L] = null; throw e; });
+      return LOADING[L];
+    }
+    const readOf = (a) => !!kvGet('r:' + a.id);
+    const shadOf = (a) => kvJson('s:' + a.id, null);
+    const readCount = (L) => (DATA[L] ? DATA[L].list.filter(readOf).length : 0);
+
+    /* ───────── 낱말 (미리 띄어 쓴 낱말 그대로 · '长#2' = 같은 글자의 다른 뜻) ───────── */
+    const PUNCT = /^[^\p{L}\p{N}]+$/u;
+    const shown = (t) => String(t).split('#')[0];
+    function toks(a, si) {
+      if (!a._t) a._t = [];
+      return a._t[si] || (a._t[si] = a.s[si].map((t) => (PUNCT.test(t) ? { t } : { t: shown(t), k: t })));
+    }
+    const look = (a, k) => { const e = a.dict && a.dict[k]; return e ? { py: e[0] || '', ko: e[1] || '' } : null; };
+    const text = (a, si) => a.s[si].map(shown).join('');
+    const hanCount = (s) => (String(s).match(/[㐀-鿿]/g) || []).length;
+    /* 줄은 낱말 사이에서만 바뀜 (낱말 안에서 끊기지 않게 · 문장부호로 줄이 시작하지 않게) — <wbr> */
+    const brk = (arr, html) => arr.map((x, i) => (i && !PUNCT.test(x.t) ? '<wbr>' : '') + html(x, i)).join('');
+    const sentHTML = (a, si) => brk(toks(a, si), (x) => X(x.t));
+    const bodyHTML = (a) => a.s.map((_, si) => `<span class="en-s" data-i="${si}">${brk(toks(a, si), (x, xi) => (x.k ? `<span class="en-w" data-s="${si}" data-x="${xi}">${X(x.t)}</span>` : X(x.t)))}${a.ko && a.ko[si] ? `<span class="en-ko" lang="ko" hidden>${X(a.ko[si])}</span>` : ''}<span class="en-acts">${a.ko && a.ko[si] ? `<button class="en-tr" type="button" data-i="${si}" aria-label="Korean translation" aria-expanded="false"><span lang="ko">가</span></button>` : ''}<button class="en-sspk" type="button" data-i="${si}" aria-label="Listen to this sentence">${IC.spk}</button></span></span>`).join('');
+
+    /* ───────── 내 단어장 (급수 모두 한 곳) ───────── */
+    const Voc = {
+      all() { const v = kvJson('voc', []); return Array.isArray(v) ? v : []; },
+      key: (o) => o.w + '|' + (o.k || ''),
+      has(o) { const k = this.key(o); return this.all().some((x) => this.key(x) === k); },
+      add(o) { const L = this.all(); if (L.some((x) => this.key(x) === this.key(o))) return false; L.unshift(o); kvSet('voc', JSON.stringify(L.slice(0, 2000))); return true; },
+      del(o) { const k = this.key(o), L = this.all().filter((x) => this.key(x) !== k); kvSet('voc', JSON.stringify(L)); },
+    };
+
+    function markRead(a) {
+      if (readOf(a)) return false;
+      kvSet('r:' + a.id, today());
+      try { Pet.judge('hsk-read:' + a.id, 'bonus', 'hsk-read', 'Reading', COIN); } catch (e) { /* 무시 */ }
+      try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
+      return true;
+    }
+    const say = (t, key, onstart) => { try { return AudioHub.say({ text: t, lang: 'zh', key, onstart }); } catch (e) { return Promise.resolve(false); } };
+    const sayWord = (t) => say(t, 'hsk-word:' + t);
+
+    function loading_(v, L, then) {
+      const box = el('div', 'en-load', '<span class="en-dot"></span>');
+      v.appendChild(box);
+      load(L).then(() => { box.remove(); then(); }).catch(() => {
+        box.innerHTML = `<button class="ghost en-retry" type="button">${IC.again}Retry</button>`;
+        box.querySelector('button').addEventListener('click', () => { Sound.tap(); Shell.reload(); });
+      });
+    }
+
+    /* ───────── 화면: 급수 고르기 ───────── */
+    const TINT = ['#FFF1E6', '#EAF2FF', '#EEF7EC', '#F3EDFF', '#FFF4DB', '#E8F6F8'];
+    const Levels = {
+      id: 'hsk-levels',
+      mount(v) {
+        Shell.title('Reading'); Shell.back(() => Shell.go(pinyinCourse().hub)); Sound.song('calm');
+        v.classList.add('scroll');
+        const wrap = el('section', 'toc hk-levels', '<div class="toc-grid"></div>'), grid = wrap.querySelector('.toc-grid');
+        let covers = [];
+        try { ZV.catalog().then((c) => { covers = c.levels.map((L) => (L.decks[1] || L.decks[0] || {}).cover); paint(); }).catch(() => {}); } catch (e) { /* 무시 */ }
+        const paint = () => grid.querySelectorAll('.hk-lv').forEach((c, i) => { const src = covers[i]; const t = c.querySelector('.thumb'); if (src && t && !t.firstChild) t.innerHTML = `<svg class="il wa zv" viewBox="0 0 160 120" aria-hidden="true"><image href="${X(src)}" x="23" y="3" width="114" height="114" preserveAspectRatio="xMidYMid meet"/></svg>`; });
+        LEVELS.forEach((L, i) => {
+          const c = el('button', 'tile-card toc-card zv-lv hk-lv', `<div class="toc-art"><div class="thumb"></div></div><div class="toc-cap"><b>HSK ${L}</b></div>`);
+          c.type = 'button'; c.style.setProperty('--tint', TINT[i]); c.style.setProperty('--i', i);
+          c.addEventListener('click', () => { Sound.tap(); Shell.go(List, L); });
+          grid.appendChild(c);
+        });
+        v.appendChild(wrap);
+      },
+    };
+
+    /* ───────── 화면: 급수의 읽기 목록 — 한 쪽에 10줄 (표처럼 빽빽하게) ───────── */
+    const pageOf = {};
+    let vocFrom = 0;
+    const List = {
+      id: 'hsk-list',
+      mount(v, L) {
+        L = +L || 1;
+        Shell.title('Reading'); Shell.back(() => Shell.go(Levels)); Sound.song('calm');
+        v.classList.add('scroll');
+        const n = Voc.all().length;
+        const wrap = el('section', 'hk-list', `<div class="en-hrow"><h2 class="h-title">HSK ${L}</h2><button class="en-voc-btn" type="button" aria-label="My Vocabulary${n ? ', ' + n + ' words' : ''}">${IC.markOn}${n ? `<b>${n}</b>` : ''}</button></div><ol class="hk-rows" aria-live="polite"></ol><nav class="hk-pager" aria-label="Pages"></nav>`);
+        const rows = wrap.querySelector('.hk-rows'), pager = wrap.querySelector('.hk-pager');
+        wrap.querySelector('.en-voc-btn').addEventListener('click', () => { Sound.tap(); vocFrom = L; Shell.go(Vocab); });
+        v.appendChild(wrap);
+        loading_(rows, L, () => {
+          const list = DATA[L].list, pages = Math.max(1, Math.ceil(list.length / PER));
+          const show = (p, dir) => {
+            p = Math.max(0, Math.min(pages - 1, p)); pageOf[L] = p;
+            rows.innerHTML = ''; rows.dataset.dir = dir || '';
+            list.slice(p * PER, p * PER + PER).forEach((a, i) => {
+              const r = readOf(a), li = el('li');
+              const b = el('button', 'hk-row' + (r ? ' read' : ''), `<span class="hk-no">${a.n}</span><b class="hk-tt" lang="zh-CN">${X(a.title)}</b><i class="hk-mk" role="img" aria-label="${r ? 'Read' : 'Not read'}">${r ? IC.check : IC.chev}</i>`);
+              b.type = 'button'; b.style.setProperty('--i', i);
+              b.addEventListener('click', () => { Sound.tap(); readFrom = null; Shell.go(Read, a.id); });
+              li.appendChild(b); rows.appendChild(li);
+            });
+            pager.innerHTML = pages > 1 ? Array.from({ length: pages }, (_, k) => `<button type="button" class="hk-pg${k === p ? ' on' : ''}" data-p="${k}" aria-label="Page ${k + 1}"${k === p ? ' aria-current="page"' : ''}>${k + 1}</button>`).join('') : '';
+            fit();
+          };
+          pager.addEventListener('click', (e) => { const b = e.target.closest('.hk-pg'); if (!b) return; const p = +b.dataset.p; if (p === pageOf[L]) return; Sound.tap(); show(p, p > pageOf[L] ? 'l' : 'r'); });
+          let x0 = null, y0 = 0;      // 옆으로 밀어 쪽 넘김
+          rows.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+          rows.addEventListener('touchend', (e) => {
+            if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+            if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            const p = (pageOf[L] || 0) + (dx < 0 ? 1 : -1); if (p < 0 || p >= pages) return;
+            Sound.tap(); show(p, dx < 0 ? 'l' : 'r');
+          }, { passive: true });
+          /* 10줄 + 쪽 번호가 스크롤 없이 한 화면에 */
+          const fit = () => {
+            if (!rows.isConnected) return;
+            const top = rows.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop;
+            const ph = pager.offsetHeight ? pager.offsetHeight + 14 : 0;
+            const h = Math.floor((v.clientHeight - top - ph - 16) / PER);
+            rows.style.setProperty('--hk-row', Math.max(44, Math.min(64, h)) + 'px');
+          };
+          show(pageOf[L] || 0);
+          requestAnimationFrame(fit);
+          addEventListener('resize', fit); this.unfit = () => removeEventListener('resize', fit);
+        });
+      },
+      unmount() { if (this.unfit) this.unfit(); this.unfit = null; },
+    };
+
+    /* ───────── 화면: 읽기 (영어와 같음) ───────── */
+    let readFrom = null, vocTop = 0, vocBack = false;
+    const Read = (() => {
+      let v = null, A = null, play = null, pop = null, live = false, heard = new Set(), shut = 0;
+      function heardOne(si) {
+        heard.add(si); studyEv('right', 'hsk-sent', 'hsk-sent:' + A.id + ':' + si);
+        if (heard.size < A.s.length) return;
+        studyEv('done', 'hsk-read', 'hsk-read:' + A.id);
+        if (markRead(A)) { const t = v && v.querySelector('.en-ttl'); if (t) t.classList.add('en-got'); }
+      }
+      function mount(view, id) {
+        v = view; live = true; heard = new Set();
+        const L = lvOf(id);
+        Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } Shell.go(List, L || 1); }); Sound.song('calm');
+        Shell.title('HSK ' + L);
+        v.classList.add('scroll');
+        loading_(v, L, () => {
+          A = byId.get(id);
+          if (!A) { Shell.go(Levels); return; }
+          const wrap = el('article', 'en-read hk-read', `
+            <header class="en-head"><h1 class="en-ttl" lang="zh-CN">${X(A.title)}</h1><button class="en-spk" type="button" aria-label="Listen to the whole text" aria-pressed="false">${IC.spk}${IC.stop}</button></header>
+            <div class="en-body" lang="zh-CN">${bodyHTML(A)}</div>
+            <footer class="en-foot"><button class="en-go" type="button">Go shadowing ${IC.arrow}</button></footer>`);
+          v.appendChild(wrap);
+          wrap.querySelector('.en-spk').addEventListener('click', () => { Sound.tap(); if (play) stopRead(); else readAll(); });
+          wrap.querySelector('.en-body').addEventListener('click', (e) => {
+            const tr = e.target.closest('.en-tr'); if (tr) { Sound.tap(); const ko = tr.closest('.en-s').querySelector('.en-ko'), on = ko.hidden; ko.hidden = !on; tr.classList.toggle('on', on); tr.setAttribute('aria-expanded', String(on)); if (on) studyEv('right', 'hsk-tr', 'hsk-tr:' + A.id + ':' + tr.dataset.i); return; }
+            const w = e.target.closest('.en-w'); if (w) { word(w); return; }
+            if (Date.now() - shut < 450) return;
+            const s = e.target.closest('.en-s'); if (s) readOne(+s.dataset.i);
+          });
+          wrap.querySelector('.en-go').addEventListener('click', () => { Sound.tap(); stopRead(); Shell.go(Shadow, A.id); });
+        });
+      }
+      function readAll() {
+        closePop(); stopRead();
+        const me = play = { alive: true }, btn = v.querySelector('.en-spk');
+        btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+        (async () => {
+          let all = 0;
+          for (let si = 0; si < A.s.length; si++) {
+            if (!me.alive || !live) return;
+            const r = await say(text(A, si), 'hsk-read:' + A.id + ':' + si, () => { if (me.alive) mark(si); });
+            if (!me.alive || r === 'cut') return;
+            if (r === true) { heardOne(si); all++; }
+            if (r === false && si === 0) break;
+            if (si < A.s.length - 1) await wait(GAP_MS);
+          }
+          if (all === A.s.length) studyEv('done', 'hsk-listen', 'hsk-listen:' + A.id);
+          if (me.alive) stopRead();
+        })();
+      }
+      function readOne(si) {
+        closePop(); stopRead();
+        const me = play = { alive: true, one: true };
+        (async () => {
+          const r = await say(text(A, si), 'hsk-one:' + A.id + ':' + si + ':' + Date.now(), () => { if (me.alive) mark(si); });
+          if (!me.alive || r === 'cut') return;
+          if (r === true) heardOne(si);
+          if (me.alive) stopRead();
+        })();
+      }
+      function mark(si) { v.querySelectorAll('.en-s.on').forEach((s) => s.classList.remove('on')); const s = v.querySelector(`.en-s[data-i="${si}"]`); if (s) s.classList.add('on'); }
+      function stopRead() {
+        if (!play) return;
+        play.alive = false; play = null;
+        try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ }
+        if (!v) return;
+        v.querySelectorAll('.en-s.on').forEach((s) => s.classList.remove('on'));
+        const btn = v.querySelector('.en-spk'); if (btn) { btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); }
+      }
+      function word(w) {
+        const si = +w.dataset.s, t = toks(A, si)[+w.dataset.x]; if (!t) return;
+        stopRead();
+        v.querySelectorAll('.en-w.on').forEach((x) => x.classList.remove('on')); w.classList.add('on');
+        const e = look(A, t.k);
+        studyEv('right', 'hsk-word', 'hsk-word:' + t.k);
+        try { AudioHub.voiceReset(); } catch (er) { /* 무시 */ }
+        sayWord(t.t);
+        openPop(w, t.t, e);
+      }
+      function openPop(w, surface, e) {
+        closePop(true);
+        const keep = v.scrollTop;
+        const it = e ? { w: surface, p: e.py, k: e.ko, a: A.id, t: A.title } : null;
+        const saved = it && Voc.has(it);
+        const p = el('div', 'en-pop hk-pop', `<div class="en-pop-in" role="dialog" aria-label="${X(surface)}">
+            <div class="en-ph"><b class="en-pw" lang="zh-CN">${X(surface)}</b>${e && e.py ? `<span class="en-pl hk-py" lang="zh-Latn">${X(e.py)}</span>` : ''}<button class="en-pspk" type="button" aria-label="Listen">${IC.spk}</button></div>
+            ${e && e.ko ? `<p class="en-pd ko" lang="ko">${X(e.ko)}</p>` : ''}
+            ${it ? `<button class="en-psave${saved ? ' on' : ''}" type="button" aria-pressed="${saved}"><span class="a">${IC.plus}Save</span><span class="b">${IC.check}Saved</span></button>` : ''}</div>`);
+        const out = (ev) => {
+          if (!pop || pop.el !== p) return;
+          const t = ev.target;
+          if (p.contains(t) || (t.closest && (t.closest('.en-w') || t.closest('#btnBack')))) return;
+          shut = Date.now(); closePop();
+        };
+        document.addEventListener('pointerdown', out, true);
+        pop = { el: p, w, keep, out };
+        p.querySelector('.en-pspk').addEventListener('click', () => { try { AudioHub.voiceReset(); } catch (er) { /* 무시 */ } sayWord(surface); });
+        const sv = p.querySelector('.en-psave');
+        if (sv) sv.addEventListener('click', () => {
+          Sound.tap();
+          if (Voc.has(it)) { Voc.del(it); sv.classList.remove('on'); sv.setAttribute('aria-pressed', 'false'); return; }
+          if (Voc.add(Object.assign({}, it, { at: today() }))) studyEv('right', 'hsk-save', 'hsk-save:' + Voc.key(it)); sv.classList.add('on', 'pop'); sv.setAttribute('aria-pressed', 'true');
+        });
+        document.body.appendChild(p);
+        Shell.esc(() => { if (!pop) return false; closePop(); return true; });
+        requestAnimationFrame(() => {
+          if (!pop || pop.el !== p) return;
+          const card = p.querySelector('.en-pop-in').getBoundingClientRect(), r = w.getBoundingClientRect();
+          if (r.bottom > card.top - 12) v.scrollTop += r.bottom - card.top + 24;
+        });
+      }
+      function closePop(quick) {
+        if (!pop) return;
+        const P = pop; pop = null;
+        P.w.classList.remove('on'); document.removeEventListener('pointerdown', P.out, true);
+        if (v && v.scrollTop !== P.keep) v.scrollTop = P.keep;
+        Shell.esc(null);
+        if (quick) { P.el.remove(); return; }
+        P.el.classList.add('out'); setTimeout(() => P.el.remove(), 180);
+      }
+      function unmount() { live = false; stopRead(); closePop(true); v = null; }
+      return { id: 'hsk-read', mount, unmount };
+    })();
+
+    /* ───────── 화면: My Vocabulary (중국어) ───────── */
+    const Vocab = {
+      id: 'hsk-voc',
+      mount(v) {
+        Shell.title('My Vocabulary'); Shell.back(() => Shell.go(vocFrom ? List : Levels, vocFrom || undefined)); Sound.song('calm');
+        v.classList.add('scroll');
+        const L = Voc.all(), wrap = el('section', 'en-voc hk-voc');
+        if (!L.length) wrap.innerHTML = `<div class="en-empty">${IC.mark}<p>No saved words</p></div>`;
+        L.forEach((o, i) => {
+          const c = el('div', 'en-vw', `<div class="en-vh"><b lang="zh-CN">${X(o.w)}</b>${o.p ? `<span class="en-pl hk-py" lang="zh-Latn">${X(o.p)}</span>` : ''}<button class="en-pspk" type="button" aria-label="Listen">${IC.spk}</button><button class="en-vdel on" type="button" aria-label="Remove">${IC.markOn}</button></div>
+            ${o.k ? `<p class="en-pd ko" lang="ko">${X(o.k)}</p>` : ''}
+            <button class="en-vsrc" type="button"><span lang="zh-CN">${X(o.t || '')}</span><small>HSK ${lvOf(o.a)} · ${X(longDate(o.at))}</small></button>`);
+          c.style.setProperty('--i', Math.min(i, 12));
+          c.querySelector('.en-pspk').addEventListener('click', () => { try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ } sayWord(o.w); studyEv('right', 'hsk-voc', 'hsk-voc:' + Voc.key(o)); });
+          c.querySelector('.en-vdel').addEventListener('click', () => { Sound.tap(); Voc.del(o); c.classList.add('gone'); setTimeout(() => { c.remove(); if (!wrap.querySelector('.en-vw')) Shell.reload(); }, 220); });
+          c.querySelector('.en-vsrc').addEventListener('click', () => { Sound.tap(); readFrom = 'voc'; vocTop = v.scrollTop; Shell.go(Read, o.a); });
+          wrap.appendChild(c);
+        });
+        v.appendChild(wrap);
+        if (vocBack) { const y = vocTop; v.dataset.keepScroll = '1'; requestAnimationFrame(() => { v.scrollTop = y; requestAnimationFrame(() => { delete v.dataset.keepScroll; }); }); }
+        vocBack = false;
+      },
+    };
+
+    /* ───────── 화면: Shadowing (영어와 같음 · 기기 안에서 말했는지만 봄) ───────── */
+    const Shadow = (() => {
+      const MSG = { silence: 'No speech', noise: 'Only noise', short: 'Say the whole sentence', not_allowed: 'Allow the microphone', no_mic: 'No microphone' };
+      let v = null, G = null;
+      const M = () => En.Mic;
+      function mount(view, id) {
+        v = view; G = null;
+        Shell.back(() => Shell.go(Read, id)); Sound.song('calm');
+        loading_(v, lvOf(id), () => {
+          const a = byId.get(id); if (!a) { Shell.go(Levels); return; }
+          Shell.title('Shadowing');
+          G = { a, i: 0, tok: 0, ph: 'intro', ok: [], timer: 0 };
+          v.innerHTML = `<section class="en-sh hk-sh" data-ph="intro">
+            <div class="sw2-top"><div class="sw2-prog"><i></i></div><span class="sw2-n"></span></div>
+            <div class="en-sh-mid"><p class="en-sh-s" lang="zh-CN"></p><p class="en-sh-st" role="status" aria-live="polite"></p></div>
+            <div class="en-sh-ctl"><button class="icon-btn en-sh-again" type="button" aria-label="Listen again">${IC.spk}</button>
+              <button class="sw3-mic en-sh-mic" type="button" aria-label="Microphone"><span class="sw2-ring"></span><span class="sw3-mb">${IC.mic}</span></button>
+              <button class="icon-btn en-sh-skip" type="button" aria-label="Next sentence">${IC.next}</button></div>
+            <div class="en-sh-wave" aria-hidden="true"><span class="sw3-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="en-sh-intro"><p class="en-sh-t" lang="zh-CN">${X(a.title)}</p><button class="cta en-sh-start" type="button">Start</button></div>
+            <div class="en-sh-done" hidden></div></section>`;
+          const q = (s) => v.querySelector(s);
+          G.E = { root: q('.en-sh'), s: q('.en-sh-s'), st: q('.en-sh-st'), bar: q('.sw2-prog i'), n: q('.sw2-n'), mic: q('.en-sh-mic'), wave: q('.en-sh-wave'), done: q('.en-sh-done') };
+          try { AudioHub.solo(true); } catch (e) { /* 무시 */ }
+          q('.en-sh-start').addEventListener('click', () => { Sound.tap(); M().ready().catch(() => {}); sentence(); });
+          q('.en-sh-again').addEventListener('click', () => { Sound.tap(); if (G.ph === 'rec') abortRec(); sentence(true); });
+          q('.en-sh-skip').addEventListener('click', () => { Sound.tap(); if (G.ph === 'rec') abortRec(); next(); });
+          G.E.mic.addEventListener('click', () => {
+            if (G.ph === 'rec') { G.stopNow = true; return; }
+            if (G.ph === 'retry' || G.ph === 'result' || G.ph === 'ready') { Sound.tap(); clearTimeout(G.timer); turn(); }
+          });
+          paint();
+        });
+      }
+      const phase = (p) => { G.ph = p; G.E.root.dataset.ph = p; };
+      function paint() { const N = G.a.s.length; G.E.n.textContent = `${Math.min(G.i + 1, N)} / ${N}`; G.E.bar.style.width = (G.i / N * 100) + '%'; G.E.s.innerHTML = sentHTML(G.a, G.i); }
+      async function sentence(again) {
+        clearTimeout(G.timer); const me = ++G.tok;
+        try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ }
+        paint();
+        phase('listen'); G.E.st.innerHTML = IC.spk;
+        const r = await say(text(G.a, G.i), 'hsk-sh:' + G.a.id + ':' + G.i + ':' + me);
+        if (!G || me !== G.tok || r === 'cut') return;
+        await wait(again ? 200 : 260);
+        if (!G || me !== G.tok) return;
+        turn();
+      }
+      async function turn() {
+        const me = ++G.tok, s = text(G.a, G.i);
+        G.E.s.innerHTML = sentHTML(G.a, G.i);
+        phase('rec'); G.E.st.textContent = 'Your turn'; G.stopNow = false;
+        const syl = hanCount(s), maxSec = Math.min(20, 4 + syl * 0.45);
+        let heard = 0, quiet = 0, t = 0, floor = null;
+        try {
+          await M().start((rms, dt) => {
+            if (!G || me !== G.tok) return;
+            t += dt;
+            if (floor == null || (t < 0.35 && rms < floor)) floor = rms;
+            const on = rms > Math.max((floor || 0) * 3.2, 0.012);
+            G.E.wave.classList.toggle('voice', on);
+            if (on) { heard += dt; quiet = 0; } else quiet += dt;
+            if (G.stopNow || t > maxSec || (heard > 0.35 && quiet > 1.1) || (heard < 0.1 && t > 6)) { G.stopNow = false; finishRec(me); }
+          });
+        } catch (e) {
+          if (!G || me !== G.tok) return;
+          retry(e.code || 'no_mic');
+        }
+      }
+      function abortRec() { if (M().on) M().stop(); G.tok++; G.E.wave.classList.remove('voice'); }
+      async function finishRec(me) {
+        if (!M().on) return;
+        const { pcm, rate } = M().stop(); G.E.wave.classList.remove('voice');
+        phase('wait'); G.E.st.textContent = '…';
+        const x = En.to16k(pcm, rate);
+        await wait(30);
+        const m = En.analyze(x, hanCount(text(G.a, G.i))); window.__hskLast = m;
+        if (!G || me !== G.tok) return;
+        if (m.kind !== 'ok') { retry(m.kind); return; }
+        result();
+      }
+      function retry(kind) {
+        phase('retry'); Sound.pop ? Sound.pop() : Sound.tap();
+        G.E.st.textContent = MSG[kind] || MSG.silence;
+      }
+      function result() {
+        phase('result');
+        G.ok[G.i] = true;
+        G.E.st.innerHTML = `<i class="en-ok">${IC.check}</i>`;
+        studyEv('right', 'hsk-shadow-s', 'hsk-sh:' + G.a.id + ':' + G.i);
+        try { Cheer.hit({ game: 'hsk-shadow', app: 'zh' }); } catch (e) { /* 무시 */ }
+        (Sound.success || Sound.chime || (() => {})).call(Sound);
+        const me = G.tok; G.timer = setTimeout(() => { if (G && me === G.tok && G.ph === 'result') next(); }, 1300);
+      }
+      function next() {
+        clearTimeout(G.timer); G.tok++;
+        try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ }
+        if (G.i + 1 >= G.a.s.length) { finish(); return; }
+        G.i++; sentence();
+      }
+      function finish() {
+        phase('done'); G.E.bar.style.width = '100%';
+        const a = G.a, N = a.s.length, all = G.ok.filter(Boolean).length === N;
+        let paid = false;
+        if (all) {
+          studyEv('done', 'hsk-shadow', 'hsk-shd:' + a.id);
+          const had = shadOf(a);
+          kvSet('s:' + a.id, JSON.stringify({ d: today() }));
+          if (!had) { window.__coinQuiet = true; try { const r = Pet.judge('hsk-shadow:' + a.id, 'bonus', 'hsk-shadow', 'Shadowing', COIN); paid = !!(r && r.ok); } catch (e) { /* 무시 */ } window.__coinQuiet = false; }
+        }
+        let pet = '';
+        try { const id = Pet.S && Pet.S.dog && Pet.S.dog.breed; if (id && typeof dogSVG === 'function') pet = `<span class="en-fin-pet">${dogSVG(id, 'happy')}</span>`; } catch (e) { pet = ''; }
+        G.E.done.innerHTML = `${pet}<h2>Done!</h2>${all ? '' : `<p class="fin-sum">${G.ok.filter(Boolean).length} / ${N}</p>`}
+          <div class="btns"><button class="cta" type="button" data-a="again">Again</button><button class="ghost" type="button" data-a="back">Back</button></div>`;
+        G.E.done.hidden = false;
+        G.E.done.querySelector('[data-a="again"]').addEventListener('click', () => Shell.go(Shadow, a.id));
+        G.E.done.querySelector('[data-a="back"]').addEventListener('click', () => Shell.go(Read, a.id));
+        try { if (paid) CoinFx.attach(G.E.done, G.E.done.querySelector('.btns'), G.E.done); CoinFx.fanfare(); } catch (e) { /* 무시 */ }
+      }
+      function unmount() {
+        if (G) { G.tok++; clearTimeout(G.timer); }
+        if (M().on) M().stop();
+        M().close(); G = null; v = null;
+        try { AudioHub.solo(false); AudioHub.voiceReset(); } catch (e) { /* 무시 */ }
+      }
+      return { id: 'hsk-shadow', mount, unmount };
+    })();
+
+    window.__hsk = { load, get DATA() { return DATA; }, kv: kvGet, toks, look, text, Voc, readCount };      // 확인용
+    return { Levels, List, Read, Vocab, Shadow, load };
+  })();
   /* ═════════ 통합 앱: 공통 홈 · 메뉴 · 코인 판정 · 한글 앱 연결 ═════════ */
 
   const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>';
@@ -18310,7 +18794,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.26.8';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.27.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
@@ -18444,7 +18928,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* 114단계: 왼쪽으로 쓱 밀면 뒤로 (뒤로 단추를 누른 것과 같음). 단추는 따로 없음.
      끌기·그리기·옆으로 넘기는 게임 화면, 입력칸, 글자 조각 위에서는 쓰지 않음. 화면 가장자리(시스템 제스처)에서 시작한 것도 무시 */
   (() => {
-    const DENY = ['home', 'merge', 'syllable', 'hg-syllable', 'connect', 'hg-connect', 'rain', 'swipe', 'hg-swipe', 'quest', 'beat', 'hg-beat', 'say', 'hg-say', 'be-say', 'be-match', 'be-swipe', 'walk', 'swipe-test', 'ko-be-learn', 'ja-be-learn', 'zh-be-learn', 'ko-be-test', 'ja-be-test', 'zh-be-test', 'en-shadow'];      // 232단계: 카드 더미(Learn Expressions·Test Yourself)에서 왼쪽으로 밀어도 나가지 않게
+    const DENY = ['home', 'merge', 'syllable', 'hg-syllable', 'connect', 'hg-connect', 'rain', 'swipe', 'hg-swipe', 'quest', 'beat', 'hg-beat', 'say', 'hg-say', 'be-say', 'be-match', 'be-swipe', 'walk', 'swipe-test', 'ko-be-learn', 'ja-be-learn', 'zh-be-learn', 'ko-be-test', 'ja-be-test', 'zh-be-test', 'en-shadow', 'hsk-shadow'];      // 232단계: 카드 더미(Learn Expressions·Test Yourself)에서 왼쪽으로 밀어도 나가지 않게
     const HG_OK = ['units', 'acts', 'intro', 'intro-play', 'pron', 'pron-lesson', 'sounds', 'review', 'result', 'stats', 'f6-listen', 'f6-read', 'story'];
     const NO = 'input, textarea, select, canvas, [contenteditable], [data-noswipe], .pt, .wc-card, .jamo, .tile, [draggable="true"], .sw';
     let st = null;

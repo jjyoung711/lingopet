@@ -1,5 +1,5 @@
 'use strict';
-window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon, goIcon, picker, listening, speaking, tapCoin, basic, vocab}) {
+window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet, WordArt, ART, Life, h, shuffle, speakIcon, goIcon, picker, listening, speaking, tapCoin, basic, vocab, reading}) {
   const tones = ['1', '2', '3', '4'];
   const vowels = [['a','a'], ['o','o'], ['e','e'], ['i','yi'], ['u','wu'], ['ü','yu']];
   const finals = [['ai','ai'], ['ei','ei'], ['ao','ao'], ['ou','ou']];
@@ -119,10 +119,12 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       Shell.title('Chinese'); Shell.back(() => Shell.go(picker)); Sound.song('calm'); view.classList.add('scroll');
       const page = h('section','hub ja-hub',`<button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="zh-CN">拼音</span><span class="tx"><b>Pinyin</b></span><span class="go">${goIcon}</span></button>
         ${basic ? `<button class="tile-card hub-card ja-be zh-be" type="button"><span class="hb-big" lang="zh-CN">表达</span><span class="tx"><b>Basic Expressions</b></span><span class="go">${goIcon}</span></button>` : ''}
-        ${vocab ? `<button class="tile-card hub-card vocab zh-voc" type="button"><span class="hb-big" lang="zh-Hans">单词</span><span class="tx"><b>Vocabulary</b></span><span class="go">${goIcon}</span></button>` : ''}`);
+        ${vocab ? `<button class="tile-card hub-card vocab zh-voc" type="button"><span class="hb-big" lang="zh-Hans">单词</span><span class="tx"><b>Vocabulary</b></span><span class="go">${goIcon}</span></button>` : ''}
+        ${reading ? `<button class="tile-card hub-card zh-rd" type="button"><span class="hb-big" lang="zh-Hans">阅读</span><span class="tx"><b>Reading</b></span><span class="go">${goIcon}</span></button>` : ''}`);
       page.querySelector('.ja-let').onclick = () => { Sound.tap(); Shell.go(menu); };
       if (basic) page.querySelector('.zh-be').onclick = () => { Sound.tap(); Shell.go(basic); };      // LingoPet 226: Basic Expressions after Pinyin
-      if (vocab) page.querySelector('.zh-voc').onclick = () => { Sound.tap(); Shell.go(vocab); };      // LingoPet 227: HSK 1–6 Vocabulary
+      if (vocab) page.querySelector('.zh-voc').onclick = () => { Sound.tap(); Shell.go(vocab); };
+      if (reading) page.querySelector('.zh-rd').onclick = () => { Sound.tap(); Shell.go(reading); };      // LingoPet 256: HSK Reading      // LingoPet 227: HSK 1–6 Vocabulary
       this.off = typeof hubFoot === 'function' ? hubFoot(page) : null;      // LingoPet 229: same footer as Korean and Japanese (7-Day Streak · version)
       view.appendChild(page);
     },
