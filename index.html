@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.25.2', pend = false, busy = false;
+  var APPV = '12.25.3', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3910,14 +3910,12 @@ svg.il.zv image{image-rendering:auto}
 .ty .sw-card:not(.shown)>:not(.sw-art):not(.jt-pic):not(.sw-mark):not(.ty-flip){visibility:hidden}
 .ty .sw-card:not(.shown){cursor:pointer}
 .ty .sw-card:not(.shown) .jt-pic{pointer-events:none}
-.ty .sw-mark.no{display:none}
 .ty-flip{position:absolute;left:50%;bottom:30px;width:58px;height:58px;margin-left:-29px;border-radius:50%;display:grid;place-items:center;background:#EEF4FF;color:#4C8DF6;pointer-events:none;animation:ty-pulse 1.6s ease-in-out infinite}
 .ty-flip svg{width:30px;height:30px}
 .ty .sw-card.shown .ty-flip{display:none}
 @keyframes ty-pulse{50%{transform:scale(1.08)}}
 .ty .sw-card.flip{animation:ty-flip .33s ease-in-out}
 @keyframes ty-flip{0%{transform:perspective(900px) rotateY(0)}45%,55%{transform:perspective(900px) rotateY(90deg)}100%{transform:perspective(900px) rotateY(0)}}
-.ty .lr-hint{justify-content:flex-end}
 .ty-mode{border-color:#CFE0FF;background:linear-gradient(135deg,#F2F7FF,#FFFFFF 70%)}
 .ty-mode .ic{display:grid;place-items:center;background:#E6F0FF}
 .ty-mode .ic svg{width:34px;height:34px}
@@ -13177,7 +13175,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         c.setAttribute('aria-hidden', on ? 'false' : 'true'); c.querySelectorAll('button').forEach((b) => { b.tabIndex = on ? 0 : -1; });
         if (!on) { c.style.transform = ''; c.style.setProperty('--dx', 0); c.classList.remove('shown', 'flip'); }
       });
-      posEl.innerHTML = `${T ? '' : dots()}<b>${decided}</b> / ${roundN}`;
+      posEl.innerHTML = `${dots()}<b>${decided}</b> / ${roundN}`;      // 246단계: 시험도 라운드 점
     }
     function showTop() {
       const i = queue[0]; active = i; idx = i; stackPaint();
@@ -13193,7 +13191,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       pass = { n: pass.n + 1, seen: new Set(), heard: new Set(), paid: false };
     }
     function decide(dir) {
-      if (!started || moving || finished || !queue.length || (T && dir < 0)) return;
+      if (!started || moving || finished || !queue.length) return;
+      if (T && !cardEls[queue[0]].classList.contains('shown')) { const c0 = cardEls[queue[0]]; c0.style.transition = 'transform .25s cubic-bezier(.3,1.4,.5,1)'; c0.style.transform = ''; c0.style.setProperty('--dx', 0); flip(queue[0]); return; }      // 246단계: 시험은 뒤집어 확인한 뒤에 넘김 (안 뒤집고 밀면 뒤집기)
       const i = queue[0], c = cardEls[i]; moving = true; silence(); hintEl.classList.add('gone');
       if (pass.heard.has(i)) paySwipe(i);
       try { if (dir > 0) Sound.pop(); else Sound.tap(); } catch (e) { /* 무시 */ }
@@ -13263,7 +13262,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       if (!drag || e.pointerId !== drag.id) return;
       let dx = e.clientX - drag.sx;
       if (!drag.on) { if (Math.abs(dx) < C.dragStartPx || Math.abs(dx) < Math.abs(e.clientY - drag.sy)) return; drag.on = true; try { root.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ } }
-      const c = cardEls[queue[0]], W = root.clientWidth || 360; if (T && dx < 0) dx = dx * 0.2;      // 시험: 왼쪽은 살짝만 (넘어가지 않음)
+      const c = cardEls[queue[0]], W = root.clientWidth || 360;
       c.style.transition = 'none'; c.style.transform = `translateX(${dx}px) rotate(${(dx / W * 14).toFixed(2)}deg)`; c.style.setProperty('--dx', Math.max(-1, Math.min(1, dx / (W * 0.3))).toFixed(3));
       drag.pts.push({ t: e.timeStamp, x: e.clientX }); if (drag.pts.length > 8) drag.pts.shift();
     }
@@ -13272,7 +13271,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const d = drag; drag = null; if (!d.on) return;
       try { root.releasePointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
       const W = root.clientWidth || 360, dx = e.clientX - d.sx, a = d.pts.filter((p) => e.timeStamp - p.t < 110)[0] || d.pts[0], vel = (e.clientX - a.x) / Math.max(16, e.timeStamp - a.t);
-      if (!(T && dx < 0) && (Math.abs(dx) > W * 0.28 || (Math.abs(vel) > C.flickV && Math.sign(vel) === Math.sign(dx) && Math.abs(dx) > 24))) { decide(dx > 0 ? 1 : -1); return; }
+      if ((Math.abs(dx) > W * 0.28 || (Math.abs(vel) > C.flickV && Math.sign(vel) === Math.sign(dx) && Math.abs(dx) > 24))) { decide(dx > 0 ? 1 : -1); return; }
       const c = cardEls[queue[0]]; c.style.transition = 'transform .25s cubic-bezier(.3,1.4,.5,1)'; c.style.transform = ''; c.style.setProperty('--dx', 0);
     }
     function onKey(e) {
@@ -13306,7 +13305,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         <p class="sw-en${w.sub ? ' has-sub' : ''}" lang="en">${w.en}</p>${w.sub ? `<p class="sw-sub" lang="en">${esc(w.sub)}</p>` : ''}
         <button class="be-spk big sw-play" type="button" aria-label="Play the whole word: ${w.ko}">${ICON.speaker}</button>
         <button class="sw-tap" type="button" hidden>${ICON.speaker}<b>Tap to play</b></button>
-        <span class="sw-mark no" aria-hidden="true">${SW_AGAIN}</span><span class="sw-mark yes" aria-hidden="true">${T ? SW_ARR : SW_KNOW}</span>${T ? `<span class="ty-flip" aria-hidden="true">${TY_FLIP}</span>` : ''}`;
+        <span class="sw-mark no" aria-hidden="true">${SW_AGAIN}</span><span class="sw-mark yes" aria-hidden="true">${SW_KNOW}</span>${T ? `<span class="ty-flip" aria-hidden="true">${TY_FLIP}</span>` : ''}`;
       if (T) { c.setAttribute('aria-label', `${i + 1} of ${words.length}. Tap to see the answer.`); c.addEventListener('click', () => flip(i)); }      // 231단계: 그림을 누르면 뒤집혀 정답
       const replay = () => { SwipeVoice.unlock(); if (i === active && !moving) speak(i); };   // 지금 소리를 끊고 처음부터
       c.querySelector('.sw-play').addEventListener('click', replay);
@@ -13326,7 +13325,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       edgeDir = edgeSwipe(L);
       Shell.back(() => {
         const d = edgeDir();      // 232단계: 가장자리 스와이프가 뒤로 가기로 바뀐 것 → 나가지 않고 넘기기
-        if (d && started && !finished) { drag = null; if (d > 0 || !T) decide(d); return; }
+        if (d && started && !finished) { drag = null; decide(d); return; }
         if (tp.exit) tp.exit(); else Shell.go(Modes, tp);
       });      // 78단계: 한글 단원의 Learn Words도 이 화면
       Sound.duck(true);                                     // 배경 음악은 작게
@@ -13334,18 +13333,17 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       root.innerHTML = `<div class="sw-track"></div><div class="sw-pos" aria-live="polite"></div>
         <div class="sw-again" role="status"><span class="sw-spark" aria-hidden="true">✦</span><b>Start again</b></div>
         <div class="sw-fin" role="status" hidden><span class="sw-fin-ic" aria-hidden="true">${SW_KNOW}</span><b></b><button class="cta sw-re" type="button">${SW_AGAIN}<span>Again</span></button></div>
-        ${T ? `<button class="ty-next" type="button" aria-label="Next">${SW_ARR}</button>` : `<div class="sw-hint lr-hint" aria-hidden="true"><span class="lr l">${SW_AGAIN}</span><span class="lr r">${SW_KNOW}</span></div>`}
-        ${T ? '' : startHTML()}`;      // 230단계: 첫 화면에 왼쪽 = 몰라요 · 오른쪽 = 알아요      // 229단계: 설명 문장 없이 둥둥 뜨는 화살표 + Swipe (세 언어 같음)
+        <div class="sw-hint lr-hint" aria-hidden="true"><span class="lr l">${SW_AGAIN}</span><span class="lr r">${SW_KNOW}</span></div>
+        ${startHTML()}`;      // 246단계: Test Yourself도 Learn Words처럼 몰라요(왼쪽 · 다음 라운드에 다시) / 알아요(오른쪽) · 3라운드      // 230단계: 첫 화면에 왼쪽 = 몰라요 · 오른쪽 = 알아요      // 229단계: 설명 문장 없이 둥둥 뜨는 화살표 + Swipe (세 언어 같음)
       againEl = root.querySelector('.sw-again'); finEl = root.querySelector('.sw-fin');
       finEl.querySelector('.sw-re').addEventListener('click', restart);
       track = root.querySelector('.sw-track'); posEl = root.querySelector('.sw-pos'); hintEl = root.querySelector('.sw-hint') || h('div'); startEl = root.querySelector('.sw-start');
-      if (T) root.querySelector('.ty-next').addEventListener('click', () => decide(1));      // 232단계: 누르면 다음 카드 (스와이프 대신)
       cardEls = words.map(card); track.append(...cardEls);  // 그림은 앱 안에 들어 있어 모든 카드를 미리 그려 둠
       v.appendChild(root);
       measure();
       ro = new ResizeObserver(measure); ro.observe(root);
       active = 0; stackPaint();
-      if (T) { started = true; showTop(); } else startEl.querySelector('.sw-go').addEventListener('click', () => {
+      startEl.querySelector('.sw-go').addEventListener('click', () => {
         SwipeVoice.unlock();                              // 첫 터치 안에서 소리 허용
         started = true; startEl.classList.add('gone'); L.later(() => startEl.remove(), 300);
         showTop();
@@ -16474,15 +16472,15 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       function mount(v) {
         L = Life(); const X = c.list(), I = Swipe.IC, C = SWIPE_CONFIG;
         const edgeDir = edgeSwipe(L);
-        Shell.title(T ? 'Test Yourself' : 'Learn Expressions'); Shell.back(() => { const d = edgeDir(); if (d && started && !finished) { drag = null; if (d > 0 || !T) decide(d); return; } c.back(); }); Sound.song('calm');      // 232단계: 가장자리 스와이프가 뒤로 가기로 바뀐 것 → 나가지 않고 넘기기
+        Shell.title(T ? 'Test Yourself' : 'Learn Expressions'); Shell.back(() => { const d = edgeDir(); if (d && started && !finished) { drag = null; decide(d); return; } c.back(); }); Sound.song('calm');      // 232단계: 가장자리 스와이프가 뒤로 가기로 바뀐 것 → 나가지 않고 넘기기
         v.classList.remove('scroll');
         X.forEach((x) => { const im = new Image(); im.src = x.img; });
         const root = h('div', T ? 'sw deck be-deck ty' : 'sw deck be-deck');
         root.innerHTML = `<div class="sw-track"></div><div class="sw-pos" aria-live="polite"></div>
           <div class="sw-again" role="status"><span class="sw-spark" aria-hidden="true">✦</span><b></b></div>
           <div class="sw-fin" role="status" hidden><span class="sw-fin-ic" aria-hidden="true">${I.know}</span><b></b><button class="cta sw-re" type="button">${I.again}<span>Again</span></button></div>
-          ${T ? `<button class="ty-next" type="button" aria-label="Next">${I.arr}</button>` : `<div class="sw-hint lr-hint" aria-hidden="true"><span class="lr l">${I.again}</span><span class="lr r">${I.know}</span></div>`}
-          ${T ? '' : Swipe.startHTML()}`;
+          <div class="sw-hint lr-hint" aria-hidden="true"><span class="lr l">${I.again}</span><span class="lr r">${I.know}</span></div>
+          ${Swipe.startHTML()}`;      // 246단계: Test Yourself도 몰라요 / 알아요 · 3라운드
         v.appendChild(root);
         const track = root.querySelector('.sw-track'), posEl = root.querySelector('.sw-pos'), hintEl = root.querySelector('.sw-hint') || h('div'), againEl = root.querySelector('.sw-again'), finEl = root.querySelector('.sw-fin'), startEl = root.querySelector('.sw-start');
         let started = false, moving = false, finished = false, drag = null, lis = null, active = -1, anim = 0, H = 0;
@@ -16495,7 +16493,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const hush = () => { if (lis) lis.leave(); AudioHub.voiceReset(); };
         const cards = X.map((x, k) => {
           const el = h('section', 'sw-card be-sw jt-card');
-          el.innerHTML = `<button class="jt-pic" type="button" aria-label="Listen"><img src="${x.img}" alt="" draggable="false" style="aspect-ratio:${x.wh[0]}/${x.wh[1]}"></button>${c.tiles(x)}${x.rd ? `<span class="ja-rd" lang="${c.lang}">${esc(x.rd)}</span>` : ''}${x.ro ? `<span class="ja-ro">${esc(x.ro)}</span>` : ''}<span class="ja-be-en">${esc(x.en)}</span><span class="ja-be-sit">${esc(x.sit)}</span><button class="be-spk big sw-play" type="button" aria-label="Listen to the whole expression">${ICON.speaker}</button><span class="sw-mark no" aria-hidden="true">${I.again}</span><span class="sw-mark yes" aria-hidden="true">${T ? I.arr : I.know}</span>${T ? `<span class="ty-flip" aria-hidden="true">${Swipe.TY_FLIP}</span>` : ''}`;
+          el.innerHTML = `<button class="jt-pic" type="button" aria-label="Listen"><img src="${x.img}" alt="" draggable="false" style="aspect-ratio:${x.wh[0]}/${x.wh[1]}"></button>${c.tiles(x)}${x.rd ? `<span class="ja-rd" lang="${c.lang}">${esc(x.rd)}</span>` : ''}${x.ro ? `<span class="ja-ro">${esc(x.ro)}</span>` : ''}<span class="ja-be-en">${esc(x.en)}</span><span class="ja-be-sit">${esc(x.sit)}</span><button class="be-spk big sw-play" type="button" aria-label="Listen to the whole expression">${ICON.speaker}</button><span class="sw-mark no" aria-hidden="true">${I.again}</span><span class="sw-mark yes" aria-hidden="true">${I.know}</span>${T ? `<span class="ty-flip" aria-hidden="true">${Swipe.TY_FLIP}</span>` : ''}`;
           let p0 = null;
           const still = (e) => !p0 || Math.hypot(e.clientX - p0[0], e.clientY - p0[1]) <= 12;
           el.addEventListener('pointerdown', (e) => { p0 = [e.clientX, e.clientY]; });
@@ -16515,7 +16513,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             if (!on) { el.style.transform = ''; el.style.setProperty('--dx', 0); el.classList.remove('shown', 'flip'); }
             if ((on || second) && !fitted.has(k)) { fitted.add(k); const box = el.querySelector('.be-tiles'); requestAnimationFrame(() => c.fit(box, X[k])); }
           });
-          posEl.innerHTML = T ? `<b>${decided}</b> / ${roundN}` : `<span class="sw-rd" aria-label="Round ${round} of ${ROUNDS}">${[1, 2, 3].map((r) => `<i class="${r < round ? 'done' : r === round ? 'on' : ''}"></i>`).join('')}</span><b>${decided}</b> / ${roundN}`;
+          posEl.innerHTML = `<span class="sw-rd" aria-label="Round ${round} of ${ROUNDS}">${[1, 2, 3].map((r) => `<i class="${r < round ? 'done' : r === round ? 'on' : ''}"></i>`).join('')}</span><b>${decided}</b> / ${roundN}`;
         };
         const newPass = () => { pass = new Set(); R = { ok: new Set(), gone: new Set() }; };
         const startRounds = () => { queue = X.map((_, k) => k); if (T) shuffle(queue); nextQ = []; round = 1; roundN = queue.length; decided = 0; known = new Set(); finished = false; newPass(); };
@@ -16545,7 +16543,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           const my = anim; L.later(() => { if (my !== anim || finished) return; moving = false; showTop(); }, 1300);
         };
         const decide = (dir) => {
-          if (!started || moving || finished || !queue.length || (T && dir < 0)) return;
+          if (!started || moving || finished || !queue.length) return;
+          if (T && !cards[queue[0]].classList.contains('shown')) { const e0 = cards[queue[0]]; e0.style.transition = 'transform .25s cubic-bezier(.3,1.4,.5,1)'; e0.style.transform = ''; e0.style.setProperty('--dx', 0); flip(queue[0]); return; }      // 246단계: 뒤집어 확인한 뒤에 넘김
           const k = queue[0], el = cards[k]; moving = true; hintEl.classList.add('gone');
           R.gone.add(k); if (R.ok.has(k)) pay(k);
           hush();
@@ -16561,7 +16560,6 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             if (queue.length) showTop(); else roundEnd();
           }, 300);
         };
-        if (T) root.querySelector('.ty-next').addEventListener('click', () => decide(1));      // 232단계: 누르면 다음 카드
         finEl.querySelector('.sw-re').addEventListener('click', () => { Sound.tap(); finEl.classList.remove('on'); finEl.hidden = true; startRounds(); showTop(); });
         /* 손가락·마우스: 좌우로 끌기 (Learn Words와 같은 값) */
         L.on(root, 'pointerdown', (e) => { if (!started || moving || finished || (e.pointerType === 'mouse' && e.button !== 0) || !queue.length) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, on: false, pts: [{ t: e.timeStamp, x: e.clientX }] }; });
@@ -16569,7 +16567,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           if (!drag || e.pointerId !== drag.id) return;
           let dx = e.clientX - drag.sx;
           if (!drag.on) { if (Math.abs(dx) < C.dragStartPx || Math.abs(dx) < Math.abs(e.clientY - drag.sy)) return; drag.on = true; try { root.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ } }
-          const el = cards[queue[0]], W = root.clientWidth || 360; if (T && dx < 0) dx *= 0.2;      // 시험: 왼쪽은 살짝만
+          const el = cards[queue[0]], W = root.clientWidth || 360;
           el.style.transition = 'none'; el.style.transform = `translateX(${dx}px) rotate(${(dx / W * 14).toFixed(2)}deg)`; el.style.setProperty('--dx', Math.max(-1, Math.min(1, dx / (W * 0.3))).toFixed(3));
           drag.pts.push({ t: e.timeStamp, x: e.clientX }); if (drag.pts.length > 8) drag.pts.shift();
         });
@@ -16578,7 +16576,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           const d = drag; drag = null; if (!d.on) return;
           try { root.releasePointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
           const W = root.clientWidth || 360, dx = e.clientX - d.sx, a = d.pts.filter((p) => e.timeStamp - p.t < 110)[0] || d.pts[0], vel = (e.clientX - a.x) / Math.max(16, e.timeStamp - a.t);
-          if (!(T && dx < 0) && (Math.abs(dx) > W * 0.28 || (Math.abs(vel) > C.flickV && Math.sign(vel) === Math.sign(dx) && Math.abs(dx) > 24))) { decide(dx > 0 ? 1 : -1); return; }
+          if ((Math.abs(dx) > W * 0.28 || (Math.abs(vel) > C.flickV && Math.sign(vel) === Math.sign(dx) && Math.abs(dx) > 24))) { decide(dx > 0 ? 1 : -1); return; }
           const el = cards[queue[0]]; el.style.transition = 'transform .25s cubic-bezier(.3,1.4,.5,1)'; el.style.transform = ''; el.style.setProperty('--dx', 0);
         };
         L.on(root, 'pointerup', up); L.on(root, 'pointercancel', up);
@@ -16588,7 +16586,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const measure = () => { const nh = root.clientHeight; if (!nh || nh === H) return; H = nh; cards.forEach((el) => { el.style.top = '0px'; el.style.height = H + 'px'; }); root.style.setProperty('--sw-h', H + 'px'); };
         measure(); ro = new ResizeObserver(measure); ro.observe(root);
         startRounds(); active = queue[0]; paint();
-        if (T) { started = true; showTop(); } else startEl.querySelector('.sw-go').addEventListener('click', () => { SwipeVoice.unlock(); started = true; startEl.classList.add('gone'); L.later(() => startEl.remove(), 300); showTop(); });
+        startEl.querySelector('.sw-go').addEventListener('click', () => { SwipeVoice.unlock(); started = true; startEl.classList.add('gone'); L.later(() => startEl.remove(), 300); showTop(); });
         window.__beDeck = () => ({ queue: queue.slice(), next: nextQ.slice(), round, decided, known: known.size, finished, active, started, moving });      // 시험용
       }
       return { id: c.lang + (T ? '-be-test' : '-be-learn'), mount, unmount() { if (ro) ro.disconnect(); ro = null; if (L) L.end(); AudioHub.voiceReset(); } };
@@ -17497,7 +17495,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.25.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.25.3';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
