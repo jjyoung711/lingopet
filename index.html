@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.26.2', pend = false, busy = false;
+  var APPV = '12.26.3', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -4661,6 +4661,12 @@ svg.il.zv image{image-rendering:auto}
 .en-pd.ko{font:700 18px/1.45 var(--font-ko)}
 .en-acts{display:inline-flex;align-items:center;gap:2px;margin-left:4px;white-space:nowrap;vertical-align:middle;position:relative;top:-2px}      /* 249단계: 스피커와 '가'를 한 줄에 같은 높이로 */
 .en-acts .en-sspk,.en-acts .en-tr{width:28px;height:28px;margin:0;vertical-align:top}
+.en-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.en-hrow .h-title{margin:0;min-width:0}
+.en-voc-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;height:48px;padding:0 14px;border:0;border-radius:16px;background:#EDE7FF;color:#5B3FD0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.en-voc-btn svg{width:24px;height:24px}
+.en-voc-btn b{font:900 17px/1 var(--font-ui)}
+.en-voc-btn:active{transform:scale(.92)}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -17378,16 +17384,15 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       mount(v) {
         Shell.title('English'); Shell.back(() => Shell.go(LangPick)); Sound.song('calm');
         v.classList.add('scroll');
-        const wrap = el('section', 'toc en-home', `<h2 class="h-title">Today’s Reading</h2><div class="toc-grid en-cats"></div>`), grid = wrap.querySelector('.en-cats');
+        const n = Voc.all().length;
+        const wrap = el('section', 'toc en-home', `<div class="en-hrow"><h2 class="h-title">Today’s Reading</h2><button class="en-voc-btn" type="button" aria-label="My Vocabulary${n ? ', ' + n + ' words' : ''}">${IC.markOn}${n ? `<b>${n}</b>` : ''}</button></div><div class="toc-grid en-cats"></div>`), grid = wrap.querySelector('.en-cats');      // 249단계: My Vocabulary = 제목 줄 오른쪽 끝 (누르기 쉽게)
+        wrap.querySelector('.en-voc-btn').addEventListener('click', () => { Sound.tap(); Shell.go(Vocab); });
         CATS.forEach(([id, name, art, tint], i) => {
           const c = el('button', 'tile-card toc-card en-cat', `<div class="toc-art"><div class="thumb">${catArt(id)}</div></div><div class="toc-cap"><b>${name}</b></div>`);
           c.type = 'button'; c.dataset.cat = id; c.style.setProperty('--tint', tint); c.style.setProperty('--i', i);
           c.addEventListener('click', () => { Sound.tap(); Shell.go(List, id); });
           grid.appendChild(c);
         });
-        const n = Voc.all().length, vc = el('button', 'tile-card hub-card rv-card en-voc-card', `<span class="rv-ic">${IC.markOn}</span><span class="tx"><b>My Vocabulary</b></span>${n ? `<span class="en-vn">${n}</span>` : ''}<span class="go">${ICON.go}</span>`);
-        vc.type = 'button'; vc.addEventListener('click', () => { Sound.tap(); Shell.go(Vocab); });
-        wrap.appendChild(vc);
         try { this.off = typeof hubFoot === 'function' ? hubFoot(wrap) : null; } catch (e) { this.off = null; }
         v.appendChild(wrap);
         load().catch(() => {});                                       // 미리 받아 둠 (목록을 열 때 바로)
@@ -18229,7 +18234,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.26.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.26.3';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
