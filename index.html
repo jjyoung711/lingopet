@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.28.1', pend = false, busy = false;
+  var APPV = '12.28.2', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -4465,6 +4465,9 @@ svg.il.zv image{image-rendering:auto}
 .fo-back{justify-self:center;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:38px;padding:0 18px 0 14px;border-radius:19px;font:900 15px/1 var(--font-ui);box-shadow:0 3px 0 #1E9C7B;transition:transform .12s}
 .fo-back:active{transform:translateY(2px);box-shadow:0 1px 0 #1E9C7B}
 .fo-back svg{width:24px;height:24px;flex:none}
+/* 262단계: 구경 온 방의 손님 펫 (주인 펫 양옆) */
+.vs-room .vs-guest{z-index:4}
+.vs-room .vs-guest .fg-tag small{font:800 11px/1 var(--font-ui);color:#7A5A12}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -15845,7 +15848,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     return { on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits,
       request: (id) => rpc('request_friend', { target: id }), answer: (id, ok) => rpc('answer_friend', { other: id, ok: !!ok }), unfriend: (id) => rpc('unfriend', { other: id }),
       sendPet: (host, pet, minutes, nick) => rpc('send_pet', { host_id: host, pet_info: pet, minutes, nick }),
-      petGuest: (id) => rpc('pet_guest', { outing_id: id }), guestCount: (host) => rpc('guest_count', { host_id: host }),      // 260단계: 그 방에 와 있는 친구 펫 수 (방 하나에 주인 펫 포함 3마리까지)
+      petGuest: (id) => rpc('pet_guest', { outing_id: id }), guestCount: (host) => rpc('guest_count', { host_id: host }), roomGuests: (host) => rpc('room_guests', { host_id: host }),      // 262단계: 그 방에 놀러 와 있는 친구 펫 (누가 구경해도 보임)
+           // 260단계: 그 방에 와 있는 친구 펫 수 (방 하나에 주인 펫 포함 3마리까지)
       endOuting: (id) => rpc('end_outing', { outing_id: id }), get user() { return user; }, onChange(f) { subs.add(f); return () => subs.delete(f); } };
   })();
   /* ═════════ 226단계: 명예의 전당 (Hall of Fame) — 링고펫 사용자 전체의 누적 XP 순위 ═════════
@@ -16110,6 +16114,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           const size = (BREEDS[breed] && BREEDS[breed].size) || 1, petH = (RMv && RMv.petH) || 0.48, room2 = st + feet * Hs - hb - 100;
           dg.style.height = Math.round(Math.max(48, Math.min(petH * size * W * 0.9 * 0.8, room2))) + 'px';
           const mn = sec.querySelector('.vs-mine'); if (mn) { const D = Pet.S && Pet.S.dog, s2 = D && BREEDS[breedOf(D.breed)] ? BREEDS[breedOf(D.breed)].size || 1 : 1; mn.style.height = Math.round(Math.max(48, Math.min(petH * s2 * W * 0.9 * 0.8, room2))) + 'px'; }
+          sec.querySelectorAll('.vs-guest').forEach((g) => { const b = g.dataset.breed, s3 = BREEDS[breedOf(b)] ? BREEDS[breedOf(b)].size || 1 : 1; g.style.height = Math.round(Math.max(48, Math.min(petH * s3 * W * 0.9 * 0.8, room2))) + 'px'; });
         };
         fit(); requestAnimationFrame(fit); const t1 = setTimeout(fit, 350); window.addEventListener('resize', fit);
         let ro = null; try { ro = new ResizeObserver(() => fit()); ro.observe(sec.querySelector('.pr-room')); const tp = app.querySelector('.top'); if (tp) ro.observe(tp); } catch (e) { ro = null; }
@@ -16121,6 +16126,21 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           Shell.go(Album.Screen, { S: { album: { v: 1, cards: cards.slice() }, dog: p ? { breed: p.breed, name: p.name || r.nick } : null }, back: () => Shell.go(Visit, r) });
         });
         sec.querySelector('[data-k="col"]').addEventListener('click', () => { Sound.tap(); collection(r); });
+        /* 262단계: 이 방에 놀러 와 있는 친구 펫 — 주인·손님이 아닌 사람이 구경해도 보임 (방 하나에 주인 펫 포함 3마리) */
+        if (typeof Cloud !== 'undefined' && Cloud.roomGuests && r.user_id) Cloud.roomGuests(r.user_id).then((list) => {
+          if (!sec.isConnected || !Array.isArray(list)) return;
+          const me = Cloud.user && Cloud.user.id, stg = sec.querySelector('.pr-stage'), front = sec.querySelector('.pr-furnf');
+          const slots = sec.querySelector('.vs-mine') ? ['78%'] : ['24%', '78%'];
+          list.filter((g) => g && g.pet && g.pet.breed && g.owner !== me).slice(0, slots.length).forEach((g, i) => {
+            const box = document.createElement('div'); box.innerHTML = roomPet(g.pet, feet); const el = box.firstElementChild; if (!el) return;
+            el.classList.add('vs-guest'); el.style.left = slots[i]; el.dataset.breed = g.pet.breed;
+            el.appendChild(h('span', 'fg-tag', `<b>${rEsc(g.pet.name || '')}</b><small>🏠 ${rEsc(g.owner_nick || '')}</small>`));
+            stg.insertBefore(el, front);
+            const ends = Date.parse(g.ends_at) || 0, gone = setInterval(() => { if (!el.isConnected) { clearInterval(gone); return; } if (Date.now() > ends) { clearInterval(gone); el.remove(); } }, 15000);
+            el.addEventListener('click', () => { try { if (typeof Voice !== 'undefined') { Sound.unlock && Sound.unlock(); Voice.bark(g.pet.breed); } } catch (e) { /* 무시 */ } el.classList.remove('bop'); void el.offsetWidth; el.classList.add('bop'); });
+          });
+          fit();
+        }).catch(() => {});
         if (typeof Friends !== 'undefined') {      // 226단계: ＋ Friend · Accept · Send
           const slot = sec.querySelector('.vs-fr'), redraw = () => { slot.innerHTML = Friends.sideHTML(r); Friends.wireSide(sec, r, redraw); };
           Friends.wireSide(sec, r, redraw);
@@ -18885,7 +18905,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.28.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.28.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
