@@ -80,6 +80,8 @@ def write_index():
         with open(os.path.join(d, 'index.txt'), 'w') as f: f.write(''.join(sorted(hs)))
 def main():
     if not KEY: print('::error::GOOGLE_TTS_KEY secret is empty or missing (Settings → Secrets and variables → Actions → Repository secrets)'); sys.exit(1)
+    import shutil
+    if not shutil.which('ffmpeg') or not shutil.which('ffprobe'): print('::error::ffmpeg missing'); sys.exit(1)
     items = collect('.')
     kinds = {fid(l, t): k for l, t, k in items}
     old = [f for f in sorted(__import__('glob').glob('tts/*/*/*.mp3')) if big(f)]      # 예전 큰 파일 줄이기 (구글 요청 없음)
