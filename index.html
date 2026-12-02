@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.25.1', pend = false, busy = false;
+  var APPV = '12.25.2', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3277,6 +3277,8 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .bubble{transform:translate(calc(-50% + var(--bx,0px)),6px) scale(.9)}
 .bubble.show{transform:translate(calc(-50% + var(--bx,0px)),0) scale(1)}
 .bubble::after{margin-left:calc(-8px - var(--bx,0px))}
+/* 245단계: 놀이 자세 (시트 3열×2행에서 한 칸) */
+.pet-play{position:absolute;display:none;background-repeat:no-repeat;background-size:300% 200%;pointer-events:none;z-index:2}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -8646,6 +8648,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const of = (sp) => PET_CONFIG.items.filter((it) => it.premium && it.sp === sp);
     return { play, of, USE };
   })();
+  /* 245단계: 놀이 동작 시트 (packs/play21/make.py가 만듦) — 품종@단계 → 그림 · 칸 크기 · 자세 6개의 [가운데 x, 발 y, 위 y, 너비] (칸 좌표) · r = 크기 기준 자세
+     0 놀 준비 · 1 뛰어오름 · 2 웅크림·잡기 · 3 앞발·놀이 · 4 뒹굴기 · 5 기쁨
+     PLAY_CAL: 방에서 보이는 몸의 [가운데 x, 발 y, 키, 너비] (rm-dog 상자 비율) */
+  const PLAY_ART = {"british@y":{"f":"play/british-y.webp","c":384,"p":[[191.0,351,180,321],[190.5,317,61,350],[191.5,351,73,290],[191.0,351,90,287],[191.0,351,170,349],[190.5,351,85,236]],"r":5},"korshort@y":{"f":"play/korshort-y.webp","c":384,"p":[[192.5,351,181,288],[191.5,317,83,314],[191.0,351,90,257],[191.5,351,97,270],[191.5,353,173,350],[191.5,352,94,232]],"r":5},"ragdoll@y":{"f":"play/ragdoll-y.webp","c":384,"p":[[191.5,351,166,324],[191.5,317,94,350],[191.5,352,76,290],[191.5,351,76,306],[191.5,351,159,344],[191.0,351,82,261]],"r":5},"siamese@y":{"f":"play/siamese-y.webp","c":384,"p":[[191.0,353,191,297],[191.0,318,74,327],[191.5,352,80,262],[190.5,351,103,260],[191.0,351,175,351],[191.5,352,86,220]],"r":5},"golden@y":{"f":"play/golden-y.webp","c":384,"p":[[191.5,351,51,332],[191.5,317,91,348],[191.5,352,73,334],[192.0,352,74,331],[192.0,351,162,349],[191.5,352,51,280]],"r":5},"greyhound@y":{"f":"play/greyhound-y.webp","c":384,"p":[[191.0,351,62,325],[191.5,317,93,332],[191.0,350,158,321],[191.5,350,97,310],[191.5,352,208,350],[191.5,351,56,222]],"r":5},"jrt@y":{"f":"play/jrt-y.webp","c":384,"p":[[191.0,350,105,327],[191.5,317,54,330],[191.0,351,121,311],[191.5,351,62,328],[191.0,351,103,345],[191.5,351,31,214]],"r":5},"maltese@y":{"f":"play/maltese-y.webp","c":384,"p":[[191.5,351,111,304],[191.5,317,82,320],[191.0,351,132,313],[191.5,350,103,314],[192.0,350,216,349],[191.5,351,88,268]],"r":5},"pom@y":{"f":"play/pom-y.webp","c":384,"p":[[191.5,350,62,334],[191.5,317,78,340],[191.0,350,85,311],[191.5,350,90,320],[192.0,352,146,351],[191.5,351,67,304]],"r":5},"shihtzu@y":{"f":"play/shihtzu-y.webp","c":384,"p":[[191.0,351,90,315],[191.0,317,102,333],[192.0,351,112,317],[191.5,351,90,308],[191.5,351,149,350],[191.0,351,64,283]],"r":5},"yorkie@y":{"f":"play/yorkie-y.webp","c":384,"p":[[191.0,351,112,295],[191.5,317,29,276],[191.0,351,127,303],[191.0,352,94,295],[191.5,351,130,350],[191.5,351,44,216]],"r":5},"djungarian@y":{"f":"play/djungarian-y.webp","c":384,"p":[[192.0,350,31,273],[191.0,317,67,305],[191.5,351,74,292],[191.0,351,118,335],[191.0,350,81,275],[191.0,351,58,289]],"r":5},"hamster@y":{"f":"play/hamster-y.webp","c":384,"p":[[191.0,352,31,257],[191.5,318,58,316],[191.5,351,73,298],[191.5,350,115,346],[191.5,351,102,272],[191.0,351,52,279]],"r":5},"lop@y":{"f":"play/lop-y.webp","c":384,"p":[[191.0,317,52,297],[190.5,351,178,326],[191.5,350,79,250],[191.5,351,35,232],[191.0,351,188,349],[191.0,351,147,303]],"r":2},"minirex@y":{"f":"play/minirex-y.webp","c":384,"p":[[191.5,317,32,282],[191.5,351,133,298],[191.0,351,37,213],[191.0,351,31,187],[191.5,351,154,326],[191.5,351,124,266]],"r":5},"capybara@b":{"f":"play/capybara-b.webp","c":384,"p":[[192.5,324,11,264],[192.0,352,30,267],[191.5,351,37,262],[191.0,351,72,301],[191.5,352,131,346],[191.5,352,49,256]],"r":5},"panda@b":{"f":"play/panda-b.webp","c":384,"p":[[190.5,328,13,240],[191.0,351,31,267],[191.0,350,43,253],[191.5,352,82,280],[191.5,351,114,338],[191.5,351,52,252]],"r":5},"red_panda@b":{"f":"play/red_panda-b.webp","c":384,"p":[[191.5,317,24,272],[192.0,351,59,287],[191.0,352,56,267],[191.0,351,71,255],[191.5,351,149,350],[191.5,351,69,268]],"r":5},"capybara@y":{"f":"play/capybara-y.webp","c":384,"p":[[190.5,317,28,260],[191.5,350,31,260],[191.5,350,49,248],[192.0,351,76,261],[191.0,350,182,323],[191.5,352,61,262]],"r":5},"panda@y":{"f":"play/panda-y.webp","c":384,"p":[[191.0,320,13,229],[192.0,351,33,261],[191.5,351,46,224],[191.0,352,66,273],[191.5,351,157,350],[191.0,352,52,237]],"r":5},"red_panda@y":{"f":"play/red_panda-y.webp","c":384,"p":[[191.5,318,34,268],[191.5,353,67,296],[191.0,353,76,275],[190.5,351,86,266],[192.0,352,171,349],[191.0,352,73,269]],"r":5}};
+  const PLAY_CAL = {"y":[0.5,1.0,1.0,1.0],"b":[0.49,1.0,0.705,0.68]};
 
   /* ═════════ 펫 키우기 + 학습 기록: 저장소 · 세션 · 화면 (PATCHED-HUB) ═════════ */
   const HR = 3600000;
@@ -10901,6 +10908,37 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     /* 놀이 한 번: (던지기 / 바닥에 놓기 / 레이저 점 조작) → 그 장난감의 놀이
        128단계: 애정도는 놀이가 시작되는 순간 한 번 지급하고 바로 저장 (던지기·놓기 = 방에 떨어뜨린 순간, 레이저 = 점을 처음 움직인 순간).
        고르기만 하거나 끌다가 취소한 것은 여기까지 오지 않음. 도중에 나가거나 새로고침해도 오른 값은 그대로, 끝나도 다시 주지 않음 */
+    /* 245단계: 놀이 자세 — 장난감 놀이 앞(준비 → 뛰어오름)과 뒤(웅크림 → 앞발 → 뒹굴기 → 기쁨)에 시트의 자세를 보여 줌
+       그 품종·그 단계(아기 b / 청년 y)의 시트가 있을 때만. 기쁜 자세의 키 = 방에서 보이는 몸의 키(PLAY_CAL), 발은 같은 바닥선 */
+    const playImg = {};
+    function playPose(life) {
+      const stg = typeof Baby !== 'undefined' && Baby.stage() === 'baby' ? 'b' : 'y', key = PID + '@' + stg, A = typeof PLAY_ART !== 'undefined' && PLAY_ART[key], K = typeof PLAY_CAL !== 'undefined' && PLAY_CAL[stg];
+      if (!A || !K || !E || !E.hop) return null;
+      let el = E.hop.querySelector('.pet-play');
+      if (!el) { el = h('div', 'pet-play'); el.setAttribute('aria-hidden', 'true'); E.hop.appendChild(el); }
+      el.style.backgroundImage = `url("${A.f}")`;
+      let ready = playImg[A.f];
+      if (!ready) { const im = new Image(); im.src = A.f; ready = playImg[A.f] = (im.decode ? im.decode() : new Promise((r) => { im.onload = r; })).catch(() => {}); }
+      const ref = A.p[A.r != null ? A.r : 5];
+      let on = false, hop = null;
+      const place = (i) => {
+        const W = E.hop.clientWidth || 100, H = E.hop.clientHeight || 100, s = (K[2] * H) / Math.max(1, ref[1] - ref[2]), P = A.p[i], C = A.c * s;
+        el.style.width = C + 'px'; el.style.height = C + 'px'; el.style.left = (K[0] * W - P[0] * s) + 'px'; el.style.top = (K[1] * H - P[1] * s) + 'px';
+        el.style.backgroundPosition = `${(i % 3) * 50}% ${Math.floor(i / 3) * 100}%`;
+        return H;
+      };
+      const show = async (i, ms) => {
+        await Promise.race([ready, life.wait(700)]); if (!life.alive || !E) return;
+        if (!on) { stopClip(); E.body.style.visibility = 'hidden'; el.style.display = 'block'; on = true; }
+        place(i); window.__playPose = (window.__playPose || '') + i;
+        await life.wait(ms);
+      };
+      return {
+        show,
+        async leap(i, ms) { const H = (await Promise.race([ready, life.wait(700)]), place(i)); if (hop) hop.cancel(); hop = el.animate([{ transform: 'none' }, { transform: `translateY(${-H * 0.2}px)`, offset: 0.45, easing: 'ease-in' }, { transform: 'none' }], { duration: ms, easing: 'ease-out' }); await show(i, ms); },
+        hide() { if (hop) { hop.cancel(); hop = null; } if (!on || !E) return; on = false; el.style.display = 'none'; E.body.style.visibility = ''; },
+      };
+    }
     async function playToy(id, drop) {
       const it = PetCore.ITEM[id];
       if (busy || mode || D().status !== 'home' || !it || !(Pet.S.inv[id] > 0) || !usable(it) || !PToys.play[id]) return;
@@ -10953,6 +10991,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         },
       };
       let ok = true, played = true;
+      const PP = playPose(life);      // 245단계
       playExpr = 'normal'; setExpr();                                // 노는 동안은 눈을 뜬 보통 표정, 잡거나 찾은 순간(c.joy)부터 기쁜 표정
       window.__toyStart = { id, at: Date.now(), use: PToys.USE[id] };
       if (PToys.USE[id] !== 'aim') award();                          // 던지기·놓기: 방에 떨어뜨린 지금 지급
@@ -10975,6 +11014,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           }
           if (use === 'throw') g.remove();
         }
+        if (PP && life.alive) { await PP.show(0, 520); await PP.leap(1, 520); PP.hide(); }      // 245단계: 놀 준비 → 폴짝
         const poodleToy = PID === 'white_poodle' && BB && clipReady && E.clip && ({
           ball: 'toyBall', bone: 'toyBone', 'dog.duck': 'toyDuck', 'toy-rubber-duck': 'toyDuck',
           'toy-donut-squeaker': 'toyDonut', 'toy-bungeoppang': 'toyFish'
@@ -11022,11 +11062,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         } else {
           await PToys.play[id](c);
         }
-      } catch (err) { ok = false; played = !(err && err.message === 'cancel' && !err.played); if (!err || err.message !== 'cancel') console.error(err); }
+      } catch (err) { if (PP) PP.hide(); ok = false; played = !(err && err.message === 'cancel' && !err.played); if (!err || err.message !== 'cancel') console.error(err); }
       offs.forEach((f) => f()); made.forEach((e) => e.remove()); anims.forEach((a) => a.cancel()); E.dog.style.visibility = ''; playExpr = '';
       if (!life.alive) return;                                       // 방을 나갔으면 완료가 아님
       if (!ok) { if (!played) Pet.toyBack(id); setExpr(); feel([], 0); window.__toyCancel = (window.__toyCancel || 0) + 1; }      // 놀이가 이루어지지 않고 취소됨(레이저 점을 움직이지 않음) → 쓴 1개를 돌려줌
       if (ok) {                                                      // 끝까지 마침: 기쁨 표현만 (애정도는 시작할 때 이미 지급)
+        if (PP) { for (const [k, ms] of [[2, 440], [3, 480], [4, 760]]) { if (!life.alive) return; await PP.show(k, ms); } if (!life.alive) return; PP.show(5, 0); life.later(() => PP.hide(), 1500); }      // 245단계: 웅크림 → 앞발 → 뒹굴기 → 기쁨
         if (!paid) award();                                          // (안전장치) 시작 때 못 줬으면 지금 한 번
         feel(['happy', 'wag'], 1800); Voice.bark(D().breed); beHappy(); hearts(3); say(pick(LINES.toy), 2400);      // 26단계: 신난다! / 더 놀아줘!
       }
@@ -17456,7 +17497,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.25.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.25.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
