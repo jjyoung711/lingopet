@@ -2,7 +2,7 @@
    · 앱이 읽어 주는 글(읽기 문장 · 낱말 · 매일 뉴스)을 tts/<언어>/<앞 2자>/<지문>.mp3 로
    · 이미 있는 파일은 다시 만들지 않음 → 매일 새 뉴스만 만들어짐 (무료 범위: 월 400만 자)
    · 지문 = cyrb53(언어 + '\\n' + 글) 아래 40비트 (앱 audio_hub.js와 같은 계산)"""
-import base64, json, os, sys, time, threading, urllib.request, urllib.error
+import base64, json, os, subprocess, sys, tempfile, time, threading, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from extract import collect
@@ -23,6 +23,21 @@ def cyrb53(s, seed=0):
     return 4294967296 * (2097151 & h2) + (h1 & M)
 def fid(lang, text): return '%010x' % (cyrb53(lang + '\n' + text) % (1 << 40))
 def path(lang, h): return os.path.join('tts', lang, h[:2], h + '.mp3')
+KBPS = {'s': '32k', 'w': '24k'}      # 구글 MP3(64kbps)를 한 채널 32k(문장)·24k(낱말)로 줄임 — 목소리는 그대로, 크기는 반 이하
+def shrink(raw, dst, kind):
+    with tempfile.NamedTemporaryFile(suffix='.mp3', delete=False) as t: t.write(raw); src = t.name
+    try:
+        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-ac', '1', '-ar', '24000', '-b:a', KBPS.get(kind, '32k'), '-map_metadata', '-1', dst + '.tmp.mp3'], capture_output=True)
+        if r.returncode == 0 and os.path.getsize(dst + '.tmp.mp3') > 500: os.replace(dst + '.tmp.mp3', dst); return True
+        with open(dst, 'wb') as f: f.write(raw)
+        return False
+    finally:
+        for x in (src, dst + '.tmp.mp3'):
+            if os.path.exists(x): os.remove(x)
+def big(f):      # 예전에 만든 64kbps 파일인지 (1초에 5KB 넘음)
+    try: d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip() or 0)
+    except Exception: return False
+    return d > 0 and os.path.getsize(f) / d > 5000
 lock = threading.Lock(); stats = {'ok': 0, 'fail': 0, 'chars': 0}; last = [0.0]
 def pace():      # 분당 1000건 한도 아래로 (초당 12건)
     with lock:
@@ -40,7 +55,7 @@ def synth(item):
             req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', data=body, headers={'Content-Type': 'application/json', 'X-Goog-Api-Key': KEY})
             with urllib.request.urlopen(req, timeout=60) as r: audio = base64.b64decode(json.load(r)['audioContent'])
             os.makedirs(os.path.dirname(p), exist_ok=True)
-            with open(p, 'wb') as f: f.write(audio)
+            shrink(audio, p, kind)
             with lock: stats['ok'] += 1; stats['chars'] += len(text)
             return True
         except urllib.error.HTTPError as e:
@@ -65,8 +80,15 @@ def write_index():
         with open(os.path.join(d, 'index.txt'), 'w') as f: f.write(''.join(sorted(hs)))
 def main():
     if not KEY: print('::error::GOOGLE_TTS_KEY secret is empty or missing (Settings → Secrets and variables → Actions → Repository secrets)'); sys.exit(1)
-    print(f'::notice::key ok ({len(KEY)} chars)', flush=True)
     items = collect('.')
+    kinds = {fid(l, t): k for l, t, k in items}
+    old = [f for f in sorted(__import__('glob').glob('tts/*/*/*.mp3')) if big(f)]      # 예전 큰 파일 줄이기 (구글 요청 없음)
+    if old:
+        def redo(f):
+            raw = open(f, 'rb').read(); shrink(raw, f, kinds.get(os.path.basename(f)[:-4], 's'))
+        with ThreadPoolExecutor(4) as ex: list(ex.map(redo, old))
+        print(f'::notice::shrank {len(old)} older files', flush=True); write_index()
+        if os.environ.get('TTS_COMMIT'): os.system('bash .github/tts/commit.sh "Voice files: smaller (%d)"' % len(old))
     todo, chars = [], 0
     for it in items:
         if os.path.exists(path(it[0], fid(it[0], it[1]))): continue
