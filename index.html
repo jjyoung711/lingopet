@@ -12716,7 +12716,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         if (opt && opt.flip) e.style.transform = 'scaleX(-1)';
         st.layer.appendChild(e);
         let k = 0; const step = () => {
-          if (!st || !e.isConnected) return;
+          if (!st || !e.isConnected || e.dataset.stop) return;      // 멈춘 효과(앉은 참새)는 그 칸 그대로
           const fi = c.frames[k % c.frames.length], col = fi % F.cols, row = Math.floor(fi / F.cols);
           e.style.backgroundPosition = `${F.cols > 1 ? col / (F.cols - 1) * 100 : 0}% ${(F.rows || 1) > 1 ? row / (F.rows - 1) * 100 : 0}%`;
           const ms = Array.isArray(c.frameMs) ? c.frameMs[k % c.frameMs.length] : (c.frameMs || 120); k++;
@@ -12724,9 +12724,40 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         };
         step(); return e;
       }
+      /* 새집 방문: 참새 한 마리가 날아와 실제 입구에 앉음 → 안으로 들어가 가려짐 → 잠시 뒤 같은 입구에서 나와 → 날아감
+         (한 번에 한 마리 · 새집을 치우거나 바꾸면 그 자리에서 정리 · 장면을 떠나면 타이머와 함께 정리) */
+      function birdVisit(id, done) {
+        if (!st || st.bird) return false;
+        const bx = st.boxes[id]; if (!bx) return false;
+        const F = DATA.fx.sparrow, [ex, ey] = bx.pt(bx.v.entrance || [0.5, 0.4]), w = bx.sz * 0.3, hgt = w * F.frame[1] / F.frame[0], z = bx.z + 2;
+        const fromR = Math.random() < 0.5, sx = fromR ? st.W + w : -w, sy = Math.max(10, ey - st.H * 0.25);
+        const bird = fx('sparrow', 'fly', sx, sy, w, z, { keep: true }); if (!bird) return false;
+        st.bird = bird; bird.classList.add('pk-bird'); const flip = fromR ? 'scaleX(-1)' : 'none';      // 그림은 오른쪽을 봄 → 오른쪽에서 오면 왼쪽을 보게
+        bird.style.transform = flip; bird.style.transformOrigin = '50% 58%';
+        const gone = () => !st || !bird.isConnected || !st.boxes[id] || st.boxes[id].v !== bx.v || st.boxes[id].gx !== bx.gx || st.boxes[id].gy !== bx.gy;      // 새집을 치우거나 옮기면 그만
+        const end = () => { if (bird.isConnected) bird.remove(); if (st && st.bird === bird) st.bird = null; if (done) done(); };
+        const pose = (clip) => { const fi = F.clips[clip].frames[0]; bird.style.backgroundPosition = `${fi / (F.cols - 1) * 100}% 0%`; };
+        const at = (x, y) => { bird.style.left = (x - F.anchor[0] * w) + 'px'; bird.style.top = (y - F.anchor[1] * hgt) + 'px'; };
+        bird.style.transition = RM_() ? 'none' : 'left 1.1s ease-out, top 1.1s ease-out';
+        requestAnimationFrame(() => at(ex, ey));
+        const step = (f, ms) => later(() => { if (gone()) { end(); return; } f(); }, ms);
+        step(() => { bird.dataset.stop = '1'; pose('perched'); }, 1150);                                                  // 입구에 앉음
+        step(() => { bird.style.transition = 'opacity .35s, transform .35s'; bird.style.transform = flip + ' scale(.55)'; bird.style.opacity = '0'; }, 2300);      // 안으로
+        step(() => { bird.style.transform = flip + ' scale(.55)'; }, 2700);
+        step(() => { pose('perched'); bird.style.transform = flip; bird.style.opacity = '1'; }, 2700 + 2600 + Math.random() * 1500 | 0);      // 같은 입구에서 나옴
+        step(() => { delete bird.dataset.stop; const fi = F.clips.fly.frames; let k = 0; const flap = () => { if (!bird.isConnected) return; bird.style.backgroundPosition = `${fi[k++ % fi.length] / (F.cols - 1) * 100}% 0%`; later(flap, 90); }; flap();
+          bird.style.transform = fromR ? 'none' : 'scaleX(-1)'; bird.style.transition = 'left 1.2s ease-in, top 1.2s ease-in'; at(fromR ? -w : st.W + w, Math.max(-hgt, ey - st.H * 0.45)); }, 2700 + 2600 + 1500 + 700);      // 날아감 (온 쪽의 반대로)
+        later(() => end(), 2700 + 2600 + 1500 + 700 + 1300);
+        return true;
+      }
+      /* 새집이 놓여 있으면 가끔 참새가 들름 (마당이 보일 때만 · 꾸미는 중에는 쉼) */
+      function birdLoop(first) {
+        later(() => { if (!st) return; if (!st.edit && !st.bird) { const id = Object.keys(st.boxes).find((k) => { const v = st.boxes[k].v; return !v.prop && C.famOf(v).kind === 'birdVisit'; }); if (id) birdVisit(id); } birdLoop(false); }, first ? 5000 + Math.random() * 4000 : 22000 + Math.random() * 18000);
+      }
       /* 가구를 짧게 누름 → 펫이 입구·접근점까지 걸어가서 그 가구의 동작 */
       async function act(id, isBall) {
         const bx = st.boxes[id]; if (!bx) return;
+        st.lastAct = Date.now() + 15000;      // 놀이 중에는 저절로 돌아다니지 않음 (돌아다니기가 놀이를 끊지 않게)
         const tok = ++st.token, ok = () => st && st.token === tok, v = bx.v, kind = v.prop ? v.kind : C.famOf(v).kind, A = v.prop ? v.act : (C.famOf(v).act || {});
         const fitH = (m) => (m ? Math.min(m[1] * bx.sz, m[0] * bx.sz / st.pet.ar) : Math.min(baseH(), bx.sz * 0.42));
         const near = () => { const [gx, gy] = [bx.gx + bx.sz * 0.36 * (st.pet.x < bx.gx ? -1 : 1), Math.min(st.H * 0.985, bx.gy + 4)]; return [Math.min(st.W - 20, Math.max(20, gx)), gy]; };
@@ -12734,13 +12765,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         if (kind === 'display') { try { Sound.tap(); } catch (e) { /* 무시 */ } const it = st.layer.querySelector(`.pk-it[data-id="${id}"]`); if (it) { it.classList.remove('pk-bop'); void it.offsetWidth; it.classList.add('pk-bop'); } return; }
         if (kind === 'birdVisit') {
           const [nx, ny] = near(); await walkTo(nx, ny); if (!ok()) return; face(bx.gx > st.pet.x ? 1 : -1); expr('happy');
-          const [ex, ey] = bx.pt(v.entrance || [0.5, 0.4]), w = bx.sz * 0.3, z = bx.z + 2, F = DATA.fx.sparrow;
-          const bird = fx('sparrow', 'fly', st.W + w, Math.max(10, ey - st.H * 0.25), w, z, { keep: true }); if (!bird) return;
-          bird.style.transition = RM_() ? 'none' : 'left 1.1s ease-out, top 1.1s ease-out';
-          requestAnimationFrame(() => { bird.style.left = (ex - F.anchor[0] * w) + 'px'; bird.style.top = (ey - F.anchor[1] * w * F.frame[1] / F.frame[0]) + 'px'; });
-          later(() => { const fi = F.clips.perched.frames[0]; bird.style.backgroundPosition = `${fi / (F.cols - 1) * 100}% 0%`; }, 1150);
-          later(() => { bird.style.transition = 'opacity .35s, transform .35s'; bird.style.transformOrigin = '50% 60%'; bird.style.transform = 'scale(.55)'; bird.style.opacity = '0'; }, 2300);      // 입구로 들어감
-          later(() => { bird.remove(); if (ok()) expr('normal'); }, 2800);
+          const back = () => { if (ok()) expr('normal'); }; if (!birdVisit(id, back)) later(back, 2400);      // 이미 다른 참새가 와 있으면 그 참새를 같이 봄
           return;
         }
         if (kind === 'rest_or_volley' && isBall && bx.ball) {
@@ -12882,7 +12907,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           const onR = () => { if (!st) return; const P = st.pet, fx0 = P.x / st.W, fy0 = P.y / st.H; st.token++; geo(); drawItems(); setPet(fx0 * st.W, fy0 * st.H); };
           st.onR = onR; addEventListener('resize', onR);
           try { st.ro = new ResizeObserver(() => onR()); st.ro.observe(st.stage); } catch (e) { st.ro = null; }
-          idle();
+          idle(); birdLoop(true);
         },
         unmount() {
           if (!st) return; st.timers.forEach(clearTimeout); removeEventListener('resize', st.onR); if (st.ro) st.ro.disconnect(); st = null;      // 애니메이션만 정리 (체류는 그대로)
