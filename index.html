@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.24.1', pend = false, busy = false;
+  var APPV = '12.24.2', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -9710,10 +9710,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     async function goBed() {
       const el = bedEl(); if (!el || !E.nap || E.onBed || E.bedGo) return false; E.bedWait = false;
       E.bedGo = true; sleepFrame(false);
-      const sc = Math.max(0.55, Math.min(1, (el.getBoundingClientRect().width * 0.9) / dogW()));      // 침대보다 너무 크지 않게 · 160단계: 침대 안에 쏙 들어가 보이게 (테두리가 둘레로 보임)
+      const sc = Math.max(0.5, Math.min(1, (el.getBoundingClientRect().width * (BB ? 0.8 : 0.9)) / dogW()));      // 230단계: 아기는 조금 더 작게      // 침대보다 너무 크지 않게 · 160단계: 침대 안에 쏙 들어가 보이게 (테두리가 둘레로 보임)
       { const b = stageBox(), r = el.getBoundingClientRect(); await moveTo(r.left - b.left + r.width / 2, false, dogW() * sc * 0.5 + 4); }      // 누운 몸이 화면 밖으로 잘리지 않는 데까지
       if (!E || !E.nap || busy || mode) { if (E) E.bedGo = false; return false; }
-      const b = stageBox(), r = el.getBoundingClientRect(), feet = b.height * RM.feet, top = r.bottom - b.top - r.height * 0.22, dy = top - feet;
+      const b = stageBox(), r = el.getBoundingClientRect(), feet = b.height * RM.feet, top = r.bottom - b.top - r.height * (BB ? 0.4 : 0.22), dy = top - feet;      // 230단계: 아기는 방석 안쪽 깊이 (가장자리에 걸쳐 보이지 않게)
       E.onBed = el.dataset.id; E.bedDy = dy; E.bedSc = sc; window.__onBed = E.onBed; E.useId = el.dataset.id; const dy0 = E.dy || 0; E.dy = dy; depthSort();      // 160단계: 침대는 펫 뒤 (앞뒤 순서)
       try { E.dog.animate([{ translate: `0 ${dy0.toFixed(1)}px` }, { translate: `0 ${(Math.min(dy, dy0) - 26).toFixed(1)}px`, offset: 0.55 }, { translate: `0 ${dy.toFixed(1)}px` }], { duration: 460, easing: 'ease-out' }); E.hop.animate([{ scale: '1' }, { scale: String(sc) }], { duration: 460, easing: 'ease-out' }); } catch (e) { /* 무시 */ }
       E.dog.style.translate = `0 ${dy.toFixed(1)}px`; E.hop.style.scale = String(sc); E.dog.classList.add('on-bed');
@@ -16073,16 +16073,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         v.appendChild(wrap); GameArt.watch(wrap.querySelector('.ggrid'));
       },
     };
-    /* 중국어 소리: 문장 = 기기 중국어 음성 (없으면 글자마다 병음 녹음을 이어서) · 글자 칸 = 병음 녹음 */
-    const zhSay = (t, key, on) => { let st = false;
-      return Promise.resolve(AudioHub.say({ text: t, lang: 'zh', key, onstart: (d) => { st = true; if (on) on(d); } })).then((r) => {
-        if (r === true || r === 'cut' || st) return r;
-        const x = ZB().find((e) => e.zh === t), ks = x ? x.keys.filter(Boolean) : [];
-        if (!ks.length) return r;
-        if (on) on(0.5 * ks.length + 0.2);
-        return pinyinCourse().play(ks);
-      }); };
-    const zhSyl = (key, ch, tag) => ((typeof Speech !== 'undefined' && Speech.voice && Speech.voice('zh')) || !key ? AudioHub.say({ text: ch, lang: 'zh', key: tag, noRec: true }) : pinyinCourse().play([key]));      // 229단계: 기기 중국어 음성 (없을 때만 병음 녹음)
+    /* 230단계: 중국어 소리 = 휴대폰 내장 음성만 (삼성·애플). 병음 녹음은 병음 페이지에서만 */
+    const zhSay = (t, key, on) => AudioHub.say({ text: t, lang: 'zh', key, noRec: true, onstart: (d) => { if (on) on(d); } });
+    const zhSyl = (key, ch, tag) => AudioHub.say({ text: ch, lang: 'zh', key: tag, noRec: true });      // 230단계: 휴대폰 내장 중국어 음성만
     const isHan = (ch) => /[\u3400-\u9fff]/.test(ch);
     const ZT = {
       html(x) { const u = [...x.t].filter(isHan), tail = (String(x.t).match(/[。！？!?]+$/) || [''])[0]; return `<div class="be-tiles jt zh" lang="zh-CN"><span class="be-w">${u.map((s) => `<button type="button" class="be-t" data-s="${s}" aria-label="Listen: ${s}">${s}</button>`).join('')}${tail ? `<i class="be-p">${esc(tail)}</i>` : ''}</span></div>`; },
@@ -16490,7 +16483,6 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       await catalog(); const deck = deckOf(deckId); if (!deck) throw new Error('deck');
       await unit(deck); const tp = topicOf(deck);
       await Promise.all(tp.words.map((w) => new Promise((ok) => { const im = new Image(); im.onload = im.onerror = () => ok(); im.src = abs(w.zv.image); if (im.decode) im.decode().then(ok, ok); })));
-      warmAudio(tp);
       return tp;
     }
     /* ── 지금 단원 (소리·채점에 씀) ── */
@@ -16535,7 +16527,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const S = syllables(hz, py); if (!S) return;
       root.querySelectorAll('.zt .be-t').forEach((t) => t.addEventListener('click', (e) => {
         e.stopPropagation(); Sound.unlock && Sound.unlock(); t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit');
-        const x = S[+t.dataset.k], c = C(); if (!x) return; if (zhVoice()) { AudioHub.voiceReset(); AudioHub.say({ text: x.ch, lang: 'zh', key: 'zt:' + x.ch + ':' + Date.now(), noRec: true }); } else if (x.key && c) c.play([x.key]);      // 229단계: 기기 중국어 음성
+        const x = S[+t.dataset.k]; if (!x) return; AudioHub.voiceReset(); AudioHub.say({ text: x.ch, lang: 'zh', key: 'zt:' + x.ch + ':' + Date.now(), noRec: true });      // 230단계: 휴대폰 내장 중국어 음성만
       }));
       const n = S.length, box = root.querySelector('.zt'), W = Math.min(root.clientWidth || (innerWidth - 64), 420);
       if (box) box.style.setProperty('--ts', Math.max(34, Math.min(box.classList.contains('zt-py') ? 58 : 66, Math.floor((W - n * 6 - 10) / n))) + 'px');
@@ -16543,43 +16535,16 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function charKeys(w) { const hz = [...w.zv.hanzi], y = sylls(w.zv.pinyin, hz.length); return hz.map((c, i) => (y ? keyOf(y[i]) : null)); }
     /* ── 소리 ── */
     const C = () => { try { return pinyinCourse(); } catch (e) { return null; } };
-    function warmAudio(tp) { const c = C(); if (!c || !c.warm) return; const ks = []; tp.words.forEach((w) => { ks.push(w.ko); const y = sylls(w.zv.pinyin, [...w.zv.hanzi].length); (y || []).forEach((x) => { if (x.t) ks.push(x.b + x.t); else ks.push(x.b + '4', x.b + '1'); }); }); try { c.warm(ks); } catch (e) { /* 무시 */ } }
-    function recOf(w) {      // 이미 받아 둔 녹음만 (기다리지 않음 — 없으면 기기 음성)
-      const c = C(); if (!c || !c.clipNow) return null;
-      if ([...w.zv.hanzi].length === 1) { const k = charKeys(w)[0]; if (k && c.clipNow(k)) return c.clipNow(k); }
-      return c.clipNow(w.zv.hanzi) || null;
-    }
     /* 229단계: 글자마다 병음 녹음 [{ k, rec, g }] — 성조 변화(3성+3성 → 2성 · 不·一)를 적용. 경성은 같은 음절의 4·1·2·3성 녹음을 작게. 하나라도 없으면 null */
-    function seqOf(w) {
-      const c = C(); if (!c || !c.clipNow) return null;
-      const hz = [...w.zv.hanzi], y = sylls(w.zv.pinyin, hz.length); if (!y) return null;
-      const T = y.map((x) => x.t || 0);
-      for (let i = 0; i < T.length - 1; i++) if (T[i] === 3 && T[i + 1] === 3) T[i] = 2;
-      y.forEach((x, i) => { const nx = T[i + 1]; if (!nx) return;
-        if (hz[i] === '不' && x.b === 'bu' && T[i] === 4 && nx === 4) T[i] = 2;
-        if (hz[i] === '一' && x.b === 'yi' && T[i] === 1 && !(i > 0 && hz[i - 1] === '第')) T[i] = nx === 4 ? 2 : 4; });
-      const out = [];
-      for (let i = 0; i < y.length; i++) {
-        const b = y[i].b, ks = T[i] ? [b + T[i], b + (y[i].t || T[i])] : ['4', '1', '2', '3'].map((t) => b + t), k = ks.find((q) => c.clipNow(q));
-        if (!k) return null; out.push({ k, rec: c.clipNow(k), g: T[i] ? 1 : 0.7 });
-      }
-      return out.length ? out : null;
-    }
     /* AudioHub가 부름: 지금 단원의 낱말이면 중국어로 */
     function speak(req) {
       const w = cur && cur.get(String(req.text || '').trim());
       if (!w) return null;
-      const dv = zhVoice();
-      return Object.assign({}, req, { text: w.zv.hanzi, lang: 'zh', rec: dv ? null : recOf(w), noRec: dv, recs: dv ? null : seqOf(w) });      // 229단계: 게임 소리 = 기기 중국어 음성 (낱말 한 번에). 기기에 중국어 음성이 없을 때만 병음 녹음      // 229단계: 낱말 녹음이 없고 기기에 중국어 음성도 없으면 → 글자마다 병음 녹음을 이어서 (한국어 음성으로 읽지 않음)
+      return Object.assign({}, req, { text: w.zv.hanzi, lang: 'zh', rec: null, noRec: true, recs: null });      // 230단계: 휴대폰 내장 중국어 음성만 (녹음은 병음 페이지에서만)      // 229단계: 게임 소리 = 기기 중국어 음성 (낱말 한 번에). 기기에 중국어 음성이 없을 때만 병음 녹음      // 229단계: 낱말 녹음이 없고 기기에 중국어 음성도 없으면 → 글자마다 병음 녹음을 이어서 (한국어 음성으로 읽지 않음)
     }
-    const zhVoice = () => { try { return !!(typeof Speech !== 'undefined' && Speech.voice && Speech.voice('zh')); } catch (e) { return false; } };
-    /* 타일 한 장의 소리: 기기 중국어 음성으로 그 글자 (덤 글자도). 기기에 중국어 음성이 없으면 정답 글자만 병음 녹음 */
-    function tileSay(word, k, key, ch) {
+    function tileSay(word, k, key, ch) {      // 230단계: 타일 한 장 = 휴대폰 내장 중국어 음성으로 그 글자
       const c0 = ch || (k != null ? [...word.zv.hanzi][k] : null);
-      if (c0 && zhVoice()) return AudioHub.say({ text: c0, lang: 'zh', key, noRec: true });
-      const ks = charKeys(word), sk = k != null ? ks[k] : null, c = C(); if (!sk || !c || !c.clipNow) return Promise.resolve(false);
-      const clip = c.clipNow(sk); if (!clip) return Promise.resolve(false);
-      return AudioHub.say({ text: sk, lang: 'zh', rec: clip, recordedOnly: true, key });
+      return c0 ? AudioHub.say({ text: c0, lang: 'zh', key, noRec: true }) : Promise.resolve(false);
     }
     /* ── 게임 도움 ── */
     function decoys(word, list, n) {
@@ -16696,7 +16661,6 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         grid.querySelectorAll('.gcard').forEach((cd) => cd.addEventListener('click', () => { Sound.tap(); use(tp); Shell.go(SCREEN()[cd.dataset.game], tp); }));
         wrap.appendChild(grid); GameArt.watch(grid);
         v.appendChild(wrap);
-        warmAudio(tp);
       },
     };
     window.__zv = { catalog, open, sylls, charKeys, decoys, get cur() { return cur; }, UNIT };      // 확인용
@@ -16724,7 +16688,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
      · 같은 판정이 두 번 불려도(중복 콜백·연타) 거래 ID가 같아 한 번만 반영: <문제 ID>:r (보상) · <문제 ID>:p (차감)
        문제 ID = 앱:게임:내용:세션:일련번호 → 같은 단어라도 다음 문제·다음 판에서는 새 ID
      · 타이머는 문제 준비가 끝나고 먼저 듣는 소리가 끝난 뒤 시작, 화면이 백그라운드면 멈춤, 소리 오류면 시간 초과 없음 */
-  const COIN_RULES = { choiceSec: 10, buildSec: 10, pay: PET_CONFIG.coins.pay || [2, 1, 0] };      // 10초 안에 못 하면 '늦음' = 한 번 틀린 것과 같음
+  const COIN_RULES = { timer: false, choiceSec: 10, buildSec: 10, pay: PET_CONFIG.coins.pay || [2, 1, 0] };      // 230단계: 시간 제한 없음 (모든 게임 — 원하는 만큼 생각하고 풂)      // 10초 안에 못 하면 '늦음' = 한 번 틀린 것과 같음
   const Attempt = (() => {
     const sess = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     let seq = 0;
@@ -16739,7 +16703,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         id, get decided() { return rewarded ? 'right' : penalty; }, get rewarded() { return rewarded; }, get penalty() { return penalty; },
         /* 먼저 들어야 할 소리(Promise)가 끝나면 시간 재기 시작. 소리가 막혔으면 시간 초과 없음 */
         start(p, audioBroken) {
-          if (closed || rewarded || penalty || running || o.timer === false) return;
+          if (closed || rewarded || penalty || running || o.timer === false || !COIN_RULES.timer) return;
           Promise.resolve(p).then((r) => {
             if (closed || rewarded || penalty || running) return;
             if (r === false && audioBroken && audioBroken()) return;
@@ -17094,7 +17058,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.24.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.24.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   const Start = {
     id: 'start',
