@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.35.0', pend = false, busy = false;
+  var APPV = '12.36.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -4801,6 +4801,19 @@ svg.il.zv image{image-rendering:auto}
 /* 269단계: English 홈의 단어장 카드 (다른 언어 홈과 같은 모양) */
 .en-vcard .hb-big{background:#7B5CE6}.en-vcard .hb-big svg{width:30px;height:30px;color:#fff}
 .en-voc-n{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:15px;display:grid;place-items:center;background:#EDE7FF;color:#5B3FD0;font:900 15px/1 var(--font-ui);margin-right:4px}
+/* 271단계: Journal */
+.en-by .en-by-jr .hb-big{background:#2E6FD6}
+.en-jchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 4px;scrollbar-width:none}.en-jchips::-webkit-scrollbar{display:none}
+.en-jchip{flex:none;padding:8px 14px;border:0;border-radius:999px;background:#F2F4F7;color:#4B5563;font:800 14px/1 var(--font-ui);cursor:pointer;white-space:nowrap}
+.en-jchip[aria-pressed="true"]{background:var(--c,#26303A);color:#fff}
+.en-jitem .tx b{font:800 16px/1.3 var(--font-ui);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.en-jitem small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px}
+.en-jf{font-style:normal;font-weight:900;color:var(--c)}
+.en-jn{font-style:italic;color:#4B5563}
+.en-jempty{margin:30px 0;text-align:center;font:800 16px var(--font-ui);color:#9AA6B2}
+.en-jmeta .en-jau{flex-basis:100%;order:3;font-size:12px;color:#6B7280}
+.en-jmeta .en-src i{font-style:italic}
+.en-jmeta .en-jau::before,.en-jmeta .en-jau::after{display:none!important;content:none!important}
 /* ═════════ 256단계: 중국어 HSK Reading (영어 읽기와 같은 모양 · 목록만 표처럼) ═════════ */
 /* 급수 카드: 어휘 급수 카드와 같은 모양 */
 /* 급수: 낮은 급수부터 세로 한 줄 — 작은 그림 + 급수 이름(굵지 않게) + 화살표 */
@@ -18665,6 +18678,27 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       economy: { ko: '원' }, society: { ko: '우리' }, health: { ko: '병원', en: 'hospital' }, politics: { ko: '나라' }, odd: { ko: '왜요?' } };
     function catArt(id) { const w = Object.assign({}, ARTW[id]); try { WordArt.apply([[w]], ART, 'il'); } catch (e) { /* 무시 */ } return w.art ? artHTML(w.art) : ''; }
     const COIN = 10, GAP_MS = 320;
+    /* 271단계: Daily Journal — 분야별 세계 최고 학술지의 최신 논문을 원문 난이도 그대로 15문장으로 요약 (매일 아침 GitHub news/journal → en/journal.json)
+       다 들으면 30코인 · 섀도잉도 30코인 · 읽기 화면·낱말 카드·번역·섀도잉은 Daily News와 같음 */
+    const COIN_J = 30, J_LIVE = 'https://raw.githubusercontent.com/jjyoung711/lingopet/main/en/journal.json', J_DATA = 'en/journal.json';
+    const FIELDS = [['politics', 'Politics', '#5B6CF0'], ['economics', 'Economics', '#E0A21B'], ['society', 'Society', '#E0607E'], ['science', 'Science', '#2E9BDB'],
+      ['health', 'Health', '#2FB37E'], ['humanities', 'Humanities', '#8B5CF6'], ['arts', 'Arts', '#F06A3C'], ['language', 'Language', '#14A3A3']];
+    const FIELD = new Map(FIELDS.map((f) => [f[0], { id: f[0], name: f[1], c: f[2] }]));
+    const isJ = (id) => /^j-/.test(String(id || ''));
+    const coinOf = (a) => (a && a.kind === 'journal' ? COIN_J : COIN);
+    let JD = null, jLoading = null;
+    function loadJ() {
+      if (JD) return Promise.resolve(JD);
+      const get = (u, ms) => { const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, t = ac ? setTimeout(() => ac.abort(), ms) : 0;
+        return fetch(u, Object.assign({ cache: 'no-cache' }, ac ? { signal: ac.signal } : {})).then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).finally(() => clearTimeout(t)); };
+      const good = (j) => { if (!j || !Array.isArray(j.days)) throw new Error('empty'); return j; };
+      if (!jLoading) jLoading = get(J_LIVE, 6000).then(good).catch(() => get(J_DATA, 15000).then(good))
+        .then((j) => { const list = []; j.days.forEach((d) => (d.articles || []).forEach((a) => { if (a && a.id && Array.isArray(a.sentences) && a.sentences.length) list.push(Object.assign({ kind: 'journal', day: d.day }, a)); }));
+          list.sort((x, y) => String(y.day || '').localeCompare(String(x.day || '')) || FIELDS.findIndex((f) => f[0] === x.field) - FIELDS.findIndex((f) => f[0] === y.field));
+          JD = { list, byId: new Map(list.map((a) => [a.id, a])) }; return JD; }).catch((e) => { jLoading = null; throw e; });
+      return jLoading;
+    }
+    const getA = (id) => (isJ(id) ? JD && JD.byId.get(id) : D && D.byId.get(id));
     const DATA_URL = 'en/news.json';
     /* 257단계: 매일 아침 새 기사 10개가 GitHub 저장소(news/days → en/news.json)에 올라감 — 앱은 그 최신 파일을 먼저 받고, 안 되면 앱에 든 파일 */
     const LIVE_URL = 'https://raw.githubusercontent.com/jjyoung711/lingopet/main/en/news.json';
@@ -18765,7 +18799,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function markRead(a) {
       if (readOf(a)) return false;
       kvSet('r:' + a.id, today());
-      try { Pet.judge('en-read:' + a.id, 'bonus', 'en-read', 'Reading', COIN); } catch (e) { /* 무시 */ }
+      try { Pet.judge('en-read:' + a.id, 'bonus', 'en-read', a.kind === 'journal' ? 'Journal' : 'Reading', coinOf(a)); } catch (e) { /* 무시 */ }
       try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
       return true;
     }
@@ -18783,8 +18817,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         /* 269단계: 한·일·중 공부 홈과 같은 모양 (제목 줄 없이 카드 세 장 · 같은 › 표시) — 단어장은 세 번째 카드 */
         const wrap = el('section', 'hub en-by', `<button class="tile-card hub-card en-by-lv" type="button" style="--i:0"><span class="hb-big">${svg('<path d="M5 19v-5M12 19V10M19 19V5"/>', ' stroke-width="3.2"')}</span><span class="tx"><b>By Level</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card hub-card en-by-cat" type="button" style="--i:1"><span class="hb-big">${svg('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', ' stroke-width="2.4"')}</span><span class="tx"><b>By Genre</b></span><span class="go">${ICON.go}</span></button>
-          <button class="tile-card hub-card en-vcard" type="button" style="--i:2" aria-label="My Vocabulary${n ? ', ' + n + ' words' : ''}"><span class="hb-big en-voc-ic">${IC.markOn}</span><span class="tx"><b>My Vocabulary</b></span>${n ? `<span class="en-voc-n">${n}</span>` : ''}<span class="go">${ICON.go}</span></button>`);
+          <button class="tile-card hub-card en-by-jr" type="button" style="--i:2"><span class="hb-big">${svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.8 1.8 0 0 0-1.8-1.8H5.5A1.5 1.5 0 0 1 4 16.7z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.8 1.8 0 0 1 1.8-1.8h4.7a1.5 1.5 0 0 0 1.5-1.5z"/>', ' stroke-width="2.2"')}</span><span class="tx"><b>Journal</b></span><span class="go">${ICON.go}</span></button>
+          <button class="tile-card hub-card en-vcard" type="button" style="--i:3" aria-label="My Vocabulary${n ? ', ' + n + ' words' : ''}"><span class="hb-big en-voc-ic">${IC.markOn}</span><span class="tx"><b>My Vocabulary</b></span>${n ? `<span class="en-voc-n">${n}</span>` : ''}<span class="go">${ICON.go}</span></button>`);
         wrap.querySelector(".en-vcard").addEventListener('click', () => { Sound.tap(); Shell.go(Vocab); });
+        wrap.querySelector('.en-by-jr').addEventListener('click', () => { Sound.tap(); Shell.go(JList, null); });
+        loadJ().catch(() => {});
         wrap.querySelector('.en-by-lv').addEventListener('click', () => { Sound.tap(); Shell.go(Levels); });
         wrap.querySelector('.en-by-cat').addEventListener('click', () => { Sound.tap(); Shell.go(Genres); });
         try { this.off = typeof hubFoot === 'function' ? hubFoot(wrap, true) : null; } catch (e) { this.off = null; }
@@ -18841,10 +18878,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     };
 
     /* 받는 중·실패 화면 (한 곳에서) */
-    function loading_(v, then) {
+    const loadingJ_ = (v, then) => loading_(v, then, true);
+    function loading_(v, then, j) {
       const box = el('div', 'en-load', '<span class="en-dot"></span>');
       v.appendChild(box);
-      load().then(() => { box.remove(); then(); }).catch(() => {
+      (j ? loadJ() : load()).then(() => { box.remove(); then(); }).catch(() => {
         box.innerHTML = `<button class="ghost en-retry" type="button">${IC.again}Retry</button>`;
         box.querySelector('button').addEventListener('click', () => { Sound.tap(); Shell.reload(); });
       });
@@ -18895,6 +18933,38 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
     };
 
+    /* 271단계: Journal 목록 — 위에 분야 칩(All · 8분야), 아래 최신 논문이 위 (제목 = 논문 원제목 · 분야 · 학술지 · 날짜) */
+    let jField = '';
+    const JList = {
+      id: 'en-jlist',
+      mount(v, f) {
+        if (f != null) jField = f;
+        Shell.title('Journal'); Shell.back(() => Shell.go(Home)); Sound.song('calm');
+        v.classList.add('scroll');
+        loadingJ_(v, () => {
+          const chips = [['', 'All']].concat(FIELDS.map((x) => [x[0], x[1]]));
+          const wrap = el('section', 'en-jl', `<div class="en-jchips" role="group" aria-label="Field">${chips.map(([k, n]) => `<button type="button" class="en-jchip" data-f="${k}" aria-pressed="false"${k ? ` style="--c:${FIELD.get(k).c}"` : ''}>${n}</button>`).join('')}</div><div class="en-list en-jlist"></div>`);
+          const list = wrap.querySelector('.en-jlist');
+          const paint = () => {
+            wrap.querySelectorAll('.en-jchip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === jField)));
+            list.innerHTML = '';
+            const L = JD.list.filter((a) => !jField || a.field === jField);
+            if (!L.length) { list.appendChild(el('p', 'en-jempty', 'Coming soon')); return; }
+            L.forEach((a, i) => {
+              const s2 = shadOf(a), r = readOf(a), F = FIELD.get(a.field) || { name: '', c: '#888' };
+              const b = el('button', 'en-item en-jitem', `<span class="tx"><b lang="en">${X(a.title)}</b><small><i class="en-jf" style="--c:${F.c}">${X(F.name)}</i><i class="en-jn">${X(a.journal || '')}</i><span>${X(longDate(a.published || a.date))}</span></small></span>
+                <span class="en-marks"><i class="en-mk r${r ? ' on' : ''}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${IC.check}</i><i class="en-mk s${s2 ? ' on' : ''}" role="img" aria-label="${s2 ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
+              b.type = 'button'; b.dataset.id = a.id; b.style.setProperty('--i', Math.min(i, 12));
+              b.addEventListener('click', () => { Sound.tap(); readFrom = null; fromLv = 0; Shell.go(Read, a.id); });
+              list.appendChild(b);
+            });
+          };
+          wrap.querySelectorAll('.en-jchip').forEach((c) => c.addEventListener('click', () => { Sound.tap(); jField = c.dataset.f; paint(); }));
+          v.appendChild(wrap); paint();
+        });
+      },
+    };
+
     /* ───────── 화면: 읽기 ───────── */
     /* 251단계: 단어장에서 기사로 들어가면 뒤로 가기 = 단어장 (보던 위치 그대로) */
     let readFrom = null, vocTop = 0, vocBack = false;
@@ -18909,17 +18979,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       }
       function mount(view, id) {
         v = view; live = true; heard = new Set();
-        Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } const x = D && D.byId.get(id); if (x && (fromLv || x.lv !== 3)) Shell.go(LvList, fromLv || x.lv); else if (x) Shell.go(List, x.cat); else Shell.go(Home); }); Sound.song('calm');
+        Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } if (isJ(id)) { Shell.go(JList, jField); return; } const x = D && D.byId.get(id); if (x && (fromLv || x.lv !== 3)) Shell.go(LvList, fromLv || x.lv); else if (x) Shell.go(List, x.cat); else Shell.go(Home); }); Sound.song('calm');
         v.classList.add('scroll');
-        loading_(v, () => {
-          A = D.byId.get(id);
+        (isJ(id) ? loadingJ_ : loading_)(v, () => {
+          A = getA(id);
           if (!A) { Shell.go(Home); return; }
           try { AudioHub.prefetch('en', A.sentences.slice(0, 3).map((_, j) => speech(A, j))); } catch (e) { /* 무시 */ }      // 268단계
-          Shell.title((CAT.get(A.cat) || {}).name || 'Reading');
+          Shell.title(A.kind === 'journal' ? (FIELD.get(A.field) || {}).name || 'Journal' : (CAT.get(A.cat) || {}).name || 'Reading');
           const src = (A.sources || []).join(' · ');
           const wrap = el('article', 'en-read', `
             <header class="en-head"><h1 class="en-ttl" lang="en">${X(A.title)}</h1><button class="en-spk" type="button" aria-label="Listen to the whole story" aria-pressed="false">${IC.spk}${IC.stop}</button></header>
-            <p class="en-meta"><span>${X(dateOf(A))}</span><span>${X(A.place || '')}</span><span class="en-srow">${A.url ? `<a class="en-src" href="${X(A.url)}" target="_blank" rel="noopener">${X(src)}</a>` : `<span class="en-src">${X(src)}</span>`}${A.warmup ? `<button class="en-wu" type="button" aria-expanded="false">${IC.bulb}Warm-up</button>` : ''}</span></p>
+            ${A.kind === 'journal' ? `<p class="en-meta en-jmeta"><span>${X(longDate(A.published || A.date))}</span><span class="en-jau">${X(A.authors || '')}</span><span class="en-srow"><a class="en-src" href="${X(A.url || (A.doi ? 'https://doi.org/' + A.doi : '#'))}" target="_blank" rel="noopener"><i>${X(A.journal || '')}</i></a>` : `<p class="en-meta"><span>${X(dateOf(A))}</span><span>${X(A.place || '')}</span><span class="en-srow">${A.url ? `<a class="en-src" href="${X(A.url)}" target="_blank" rel="noopener">${X(src)}</a>` : `<span class="en-src">${X(src)}</span>`}`}${A.warmup ? `<button class="en-wu" type="button" aria-expanded="false">${IC.bulb}Warm-up</button>` : ''}</span></p>
             ${A.warmup ? `<p class="en-wub" lang="ko" hidden>${X(A.warmup)}</p>` : ''}
             <div class="en-body" lang="en">${bodyHTML(A)}</div>
             <footer class="en-foot"><button class="en-go" type="button">Go shadowing ${IC.arrow}</button></footer>`);
@@ -19257,8 +19327,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       function mount(view, id) {
         v = view; G = null;
         Shell.back(() => Shell.go(Read, id)); Sound.song('calm');
-        loading_(v, () => {
-          const a = D.byId.get(id); if (!a) { Shell.go(Home); return; }
+        (isJ(id) ? loadingJ_ : loading_)(v, () => {
+          const a = getA(id); if (!a) { Shell.go(Home); return; }
           Shell.title('Shadowing');
           G = { a, i: 0, tok: 0, ph: 'intro', got: [], ok: [], timer: 0, alive: true };
           v.innerHTML = `<section class="en-sh" data-ph="intro">
@@ -19392,7 +19462,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           studyEv('done', 'en-shadow', 'en-shd:' + a.id);
           const had = shadOf(a);
           kvSet('s:' + a.id, JSON.stringify({ d: today(), p: P, f: F }));
-          if (!had) { window.__coinQuiet = true; try { const r = Pet.judge('en-shadow:' + a.id, 'bonus', 'en-shadow', 'Shadowing', COIN); paid = !!(r && r.ok); } catch (e) { /* 무시 */ } window.__coinQuiet = false; }
+          if (!had) { window.__coinQuiet = true; try { const r = Pet.judge('en-shadow:' + a.id, 'bonus', 'en-shadow', 'Shadowing', coinOf(a)); paid = !!(r && r.ok); } catch (e) { /* 무시 */ } window.__coinQuiet = false; }
         }
         let pet = '';
         try { const id = Pet.S && Pet.S.dog && Pet.S.dog.breed; if (id && typeof dogSVG === 'function') pet = `<span class="en-fin-pet">${dogSVG(id, 'happy')}</span>`; } catch (e) { pet = ''; }
@@ -19413,7 +19483,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     })();
 
     window.__en = { load, get D() { return D; }, kv: kvGet, coins: () => (Pet.S && Pet.S.coins ? Pet.S.coins.balance : null), get mic() { return Mic.on; }, toks, look, speech, analyze, scoreOf, sylOf, Voc, Engine, wav16, to16k, Hear };      // 확인용
-    return { Home, List, Read, Vocab, Shadow, CATS, catArt, load, Mic, to16k, analyze, Hear };      // 256단계: 녹음·분석은 HSK Reading도 같이 씀
+    window.__enj = { loadJ, get JD() { return JD; }, JList };      // 확인용
+    return { Home, List, Read, Vocab, Shadow, JList, CATS, catArt, load, Mic, to16k, analyze, Hear };      // 256단계: 녹음·분석은 HSK Reading도 같이 씀
   })();
   /* ═════════ 256·258단계: 급수별 읽기 (중국어 HSK · 한국어 TOPIK · 일본어 JLPT) — 영어 Today's Reading과 같은 화면·구조·코인 (급수를 먼저 고름) ═════════
      · 세 언어가 같은 코드 ReadKit(설정)을 씀 — 고치면 셋 다 같이 바뀜
@@ -20431,7 +20502,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.35.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.36.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
