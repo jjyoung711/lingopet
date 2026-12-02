@@ -3673,6 +3673,10 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .cj-last.k-c{color:#D9771F}.cj-last.k-v{color:#0F9B6C}
 .cj-box.swap{animation:cj-swap .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes cj-swap{0%{transform:scale(.85)}100%{transform:none}}
+/* 248단계: 이에요·아니에요·있어요 예시 — 합쳐진 말은 처음부터 둘째 줄 자리를 잡아 둠 (어미가 붙는 동안 줄이 바뀌며 툭 끊기던 것) */
+.cj-ex.cp .cj-ln{flex-wrap:wrap;row-gap:8px}
+.cj-ex.cp .cj-out{flex:1 1 calc(100% - 46px);min-width:0}
+.cj-ex.cp .cj-spk{margin-left:6px}
 /* 133단계: 일본어 */
 .ja-lang{display:flex;flex-direction:column;gap:14px;padding-top:6px}
 .ja-lc{display:flex;align-items:center;gap:16px;padding:18px 18px;min-height:96px}
@@ -7897,6 +7901,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       h.items[id] = { sp: f.sp, slot, at: now };
       push(S.purchases, { t: now, id, price: f.price }, 100);
       push(S.ledger, { t: now, d: -f.price, w: 'Bought ' + f.name }, 200);
+      const one = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl]);
+      if (!slot && one.length === 1) { const r = place(S, id, one[0]); if (r.ok) return { ok: true, slot: one[0], moved: r.moved }; }      // 247단계: 자리가 하나뿐인 물건(밥그릇)은 산 즉시 그 자리로 — 있던 것은 My Items로, 위치는 그대로
       return { ok: true, slot };
     }
     function place(S, id, slot) {
@@ -7905,8 +7911,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       if (!f.slots.includes(slot) || !HOME_SLOTS[f.sp][slot]) return { ok: false, why: 'slot' };
       if (h.items[id].slot === slot) { delete h.items[id].pos; return { ok: true, slot, moved: [] }; }      // 160단계: 자리를 다시 고르면 그 자리의 기본 위치로
       const moved = conflicts(h, f, slot);
+      const was = moved.map((o) => h.items[o]).find((x) => x.slot === slot && x.pos), keep = was ? was.pos.slice() : null;      // 247단계: 같은 자리의 물건과 바꾸면 그 물건이 옮겨 둔 위치 그대로 (밥그릇 바꿔도 같은 곳)
       moved.forEach((o) => { h.items[o].slot = null; delete h.items[o].pos; });   // 겹치는 물건은 보관함으로 (소유는 그대로)
-      h.items[id].slot = slot; delete h.items[id].pos;
+      h.items[id].slot = slot; if (keep) h.items[id].pos = keep; else delete h.items[id].pos;
       return { ok: true, slot, moved };
     }
     function store(S, id) {
@@ -11445,6 +11452,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     function open(id, done) {
       close();
       const f = FURN[id], hm = Pet.S.home[f.sp];
+      { const can = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl] && !(hm.items[id] && hm.items[id].slot === sl));      // 247단계: 놓을 자리가 하나뿐이면(밥그릇) 묻지 않고 바로 — 있던 것은 My Items로, 옮겨 둔 위치는 그대로
+        if (can.length === 1) { const r = Pet.placeFurn(id, can[0]); done(r, can[0]); return; } }
       const opts = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl]).map((sl) => {
         const here = hm.items[id] && hm.items[id].slot === sl, cs = here ? [] : HomeCore.conflicts(hm, f, sl);
         return `<button type="button" class="slot-opt ${here ? '' : cs.length ? 'swap' : 'free'}" data-s="${sl}" ${here ? 'disabled' : ''}><b>${SLOT_LABEL[sl]}</b><small>${here ? 'It is here now' : cs.length ? `Swap: ${cs.map((o) => 'the ' + esc(FURN[o].name)).join(' and ')} will move to My Items` : 'Empty spot'}</small></button>`;
