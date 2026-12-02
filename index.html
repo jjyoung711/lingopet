@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.36.0', pend = false, busy = false;
+  var APPV = '12.37.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -4977,6 +4977,10 @@ svg.il.zv image{image-rendering:auto}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
+<!-- LingoPet wardrobe integration v1 -->
+<link rel="stylesheet" href="assets/wardrobe/app.css">
+<script src="assets/wardrobe/renderer.js"></script>
+<script src="assets/wardrobe/app.js"></script>
 <script src="enrichment/action-player.js"></script>
 </head>
 <body><div id="bootLoad" aria-live="polite" style="position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .25s"><style>@keyframes bootDot{0%,20%{opacity:.15}50%{opacity:1}100%{opacity:.15}}#bootLoad b{font:800 20px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#8C97A3;letter-spacing:.02em}#bootLoad i{font-style:normal;animation:bootDot 1.2s infinite}#bootLoad i:nth-child(2){animation-delay:.2s}#bootLoad i:nth-child(3){animation-delay:.4s}</style><b>Loading<i>.</i><i>.</i><i>.</i></b></div>
@@ -8016,7 +8020,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         push(S.purchases, { t: now, id: 'ticket:' + D.id, price: GC.price }, 100);
         push(S.ledger, { t: now, d: -GC.price, w: 'Flight ticket to Seoul (' + D.name + ')' }, 200);
         G.tix[D.id] = gid; G.cur = gid;
-        G.list.push({ gid, pid: D.id, breed: D.breed, name: D.name, color: col, born: D.born, t: now, done: 0, seat });
+        G.list.push({ gid, outfit: D.outfit || '', pid: D.id, breed: D.breed, name: D.name, color: col, born: D.born, t: now, done: 0, seat });
         D.status = 'departing'; D.gid = gid; D.depart = now;
         push(S.careLog, { t: now, a: 'left for Seoul' }, 120);
         return { ok: true, gid, seat, price: GC.price };
@@ -9547,6 +9551,25 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     };
   })();
 
+  window.PetWardrobe.connect({
+    read() {
+      const pet = Pet.ready && Pet.S && Pet.S.dog;
+      if (!pet) return null;
+      const growth = Pet.xp();
+      return {id:pet.id, breed:breedOf(pet.breed), stage:growth && growth.stage === 'baby' ? 'baby' : 'young', theme:pet.outfit || ''};
+    },
+    on(callback) { return Pet.on(callback); },
+    preview() { const d = Pet.S && Pet.S.dog; return d ? dogSVG(d.breed, 'happy') : ''; },
+    set(expectedId, theme) {
+      const pet = Pet.ready && Pet.S && Pet.S.dog;
+      if (!pet || pet.id !== expectedId || !window.PetWardrobe.isTheme(theme)) return false;
+      if ((pet.outfit || '') !== theme) {
+        if (theme) pet.outfit = theme; else delete pet.outfit;
+        Pet.save('wardrobe');
+      }
+      return true;
+    }
+  });
   window.__petSkip = (h) => Pet.skip(h); window.__petView = () => { const v = Pet.view(); return v ? { status: v.status, food: v.food, water: v.water, clean: v.clean, aff: v.aff, deathAt: v.deathAt, mess: v.mess, now: Pet.now() } : null; };      // 확인용 (31단계)
   /* 학습 시간: 게임 화면 + 탭이 보임 + 60초 안에 입력이 있을 때만 */
   let lastInput = Date.now();
@@ -11559,7 +11582,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         strands.style.left = strands.style.top = '0'; strands.hidden = true;
       }
       prop.dataset.actionProp = id;
-      const done = await window.LingoPetActions.play(host, data, key, {
+      const done = await window.PetWardrobe.playAction(window.LingoPetActions,host,data,key,{
         alive:c.alive, dir:() => dir, fixedFace:NO_FLIP.has(PID), wear:actionWear(id),
         onTick({phase, frame, anchor, i, dir: facing}) {
           const touching = phase === 'play' && (frame.site === 'mouth' || frame.site === 'paw');
@@ -12384,7 +12407,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             // 158단계: 목줄·똥봉투는 산책하기 화면에서만 보이고 삼 (가게에는 없음)
             if (Shop.focus === 'bible') { Shop.focus = null; bc.classList.add('flash'); requestAnimationFrame(() => { try { bc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { bc.scrollIntoView(); } }); }
           }
-          else if (Shop.tab === 'wear') { body.appendChild(wearTab()); return; }
+          else if (Shop.tab === 'wear') { window.PetWardrobe.mount(body, wearTab); return; }
           else if (Shop.tab === 'toys') PET_CONFIG.items.filter((it) => it.kind === 'toy' && canPlayToy(it, sp)).map((it, k) => [it, k]).sort((a, b) => a[0].price - b[0].price || a[1] - b[1]).forEach(([it], i) => grid.appendChild(toyCard(it, i)));      // 228단계: 싼 것부터
           else if (Shop.tab === 'furniture') {
             if (Shop.focus === 'bowl') Shop.place = 'room';      // 방 그릇으로 가는 길은 Room
@@ -13020,7 +13043,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             if (!ok()) return;
             st.endAction = restore; face(direction);
             try {
-              await player.play(host, data, key, {
+              await window.PetWardrobe.playAction(player,host,data,key,{
                 alive:() => ok() && !scene.edit, dir:() => direction, fixedFace:NO_FLIP.has(pet.pid), wear:actionWear(),
                 move({phase, phaseProgress:u, reduced}) {
                   let p = 0, hop = 0;
@@ -13302,7 +13325,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const g = fin[fin.length - 1], key = g.gid + '|' + fin.length;
       if (el.dataset.k !== key) {
         el.dataset.k = key;
-        el.innerHTML = `<span class="gp-pic" style="${framed(g.breed)}"></span><span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
+        el.innerHTML = `<span class="gp-pic" ${window.PetWardrobe.snapshotAttrs(g,"young")} style="${framed(g.breed)}"></span><span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
         el.setAttribute('aria-label', `Graduation photo of ${g.name}${fin.length > 1 ? `, ${fin.length} photos` : ''}. Open the photo gallery`);
       }
       el.hidden = false; place(E, el);
@@ -13336,7 +13359,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function gallery() {
       const fin = done(); if (!fin.length) return;
       const O = overlay('gd-gal', `<div class="gd-card" role="dialog" aria-modal="true" aria-label="Graduation photos"><button class="gd-x" type="button" aria-label="Close">×</button><h2>Graduation Photos</h2>
-        <div class="gd-grid">${fin.slice().reverse().map((g) => `<figure class="gd-fig"><span class="gp-pic" style="${framed(g.breed)}"><span class="gp-nm">${nameOf(g)}</span></span><figcaption><b>${nameOf(g)}</b><small>${esc(breedName(g.breed))} · ${dateOf(g.done)}</small></figcaption></figure>`).join('')}</div>
+        <div class="gd-grid">${fin.slice().reverse().map((g) => `<figure class="gd-fig"><span class="gp-pic" ${window.PetWardrobe.snapshotAttrs(g,"young")} style="${framed(g.breed)}"><span class="gp-nm">${nameOf(g)}</span></span><figcaption><b>${nameOf(g)}</b><small>${esc(breedName(g.breed))} · ${dateOf(g.done)}</small></figcaption></figure>`).join('')}</div>
         <button class="cta gd-go" type="button">${ICON(1)}Visit the classroom</button></div>`);
       O.el.querySelector('.gd-x').addEventListener('click', () => { Sound.tap(); O.close(); });
       O.el.querySelector('.gd-go').addEventListener('click', () => { Sound.tap(); O.close(); openKorea(); });
@@ -13390,7 +13413,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const b = g.breed, rm = reduce(), timers = [];
       const later = (f, ms) => timers.push(setTimeout(f, ms));
       const FL = M.sheets.flightcab.flight, BG = (k) => { const r = M.backdrops[k], q = FL[2] / 2048; return sheetCss('flightcab', [FL[0] + r[0] * q, FL[1] + r[1] * q, r[2] * q, r[3] * q]); };      // 비행 배경 4장 + 기내 창문 = flightcab.webp 한 장
-      const el = h('div', 'gf' + (rm ? ' rm' : ''), `<div class="gf-blur"></div><div class="gf-st" role="img" aria-label="${esc(g.name)} flies to Seoul, Korea">
+      const el = h('div', 'gf' + (rm ? ' rm' : ''), `<div class="gf-blur"></div><div class="gf-st" ${window.PetWardrobe.snapshotAttrs(g,"young")} role="img" aria-label="${esc(g.name)} flies to Seoul, Korea">
           <div class="gf-sc dep on"><i class="gf-bg" style="${BG('depart')}"></i><i class="gf-pl pb" style="${packCss('kit', 'planeBoard')}"></i><i class="gf-pet gf-walk" style="${tcell(b, 'walkA')}"></i><i class="gf-pet gf-climb" style="${tcell(b, 'boardStep')}" hidden></i></div>
           <div class="gf-sc sky"><i class="gf-bg gf-pan" style="${BG('sky')}"></i><i class="gf-bg gf-cl2" style="${BG('sky')}"></i><i class="gf-pl pc" style="${packCss('kit', 'planeCruise')}"></i></div>
           <div class="gf-sc cab"><div class="gf-cz"><i class="gf-bg" style="${sheetCss('flightcab', M.sheets.flightcab.cabin)}"></i><div class="gf-glass"><i class="gf-face" style="${tcell(b, 'peek')}"></i><i class="gf-sheen"></i></div></div></div>
@@ -13482,7 +13505,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const here = fin.filter((g) => Math.floor(g.seat / GC.seats) === cls), bySeat = new Map(here.map((g) => [g.seat % GC.seats, g]));
           sec.innerHTML = `<div class="gc-sc"><div class="gc-room"><i class="gc-bg"></i><i class="gc-owl" aria-hidden="true"></i>
               ${RM.seats.map((s, i) => { const g = bySeat.get(i); if (!g) return ''; const L0 = s.centerX - s.petSize / 2;
-                return `<button class="gc-seat" type="button" data-i="${i}" aria-label="${nameOf(g)}, ${esc(breedName(g.breed))}, seat ${i + 1}" style="left:${(L0 / RW) * 100}%;top:${(s.petTop / RH) * 100}%;width:${(s.petSize / RW) * 100}%;height:${((s.clipY - s.petTop) / RH) * 100}%"><i class="gc-pet" style="height:${(s.petSize / (s.clipY - s.petTop)) * 100}%;${ccell(g.breed, 0, g.color)};animation-delay:-${(hash(g.gid) % 3000) / 1000}s"></i></button>
+                return `<button class="gc-seat" ${window.PetWardrobe.snapshotAttrs(g,"young")} type="button" data-i="${i}" aria-label="${nameOf(g)}, ${esc(breedName(g.breed))}, seat ${i + 1}" style="left:${(L0 / RW) * 100}%;top:${(s.petTop / RH) * 100}%;width:${(s.petSize / RW) * 100}%;height:${((s.clipY - s.petTop) / RH) * 100}%"><i class="gc-pet" style="height:${(s.petSize / (s.clipY - s.petTop)) * 100}%;${ccell(g.breed, 0, g.color)};animation-delay:-${(hash(g.gid) % 3000) / 1000}s"></i></button>
                   <span class="gc-nm" style="left:${(s.centerX / RW) * 100}%;top:${((s.desk[1] + s.desk[3] * 0.62) / RH) * 100}%">${nameOf(g)}</span>`; }).join('')}</div></div><div class="gc-head"><button class="icon-btn gc-prev" type="button" aria-label="Previous class" ${cls <= 0 ? 'disabled' : ''}>‹</button><b class="gc-cls" aria-live="polite">Class ${cls + 1} · ${here.length}/${GC.seats}</b><button class="icon-btn gc-next" type="button" aria-label="Next class" ${cls >= classes - 1 ? 'disabled' : ''}>›</button></div>`;
           sec.querySelector('.gc-prev').addEventListener('click', () => { if (cls > 0) { Sound.tap(); cls--; draw(); } });
           sec.querySelector('.gc-next').addEventListener('click', () => { if (cls < classes - 1) { Sound.tap(); cls++; draw(); } });
@@ -13614,7 +13637,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const A = data(S), D = S.dog, n = A.cards.length + 1, mo = PC_MOMENTS[(n - 1) % SET];
       let k = '', st = 'adult';
       try { k = D && typeof Baby !== 'undefined' ? Baby.key(D.breed) : ''; const x = Pet.xp(); st = x && x.stage === 'baby' ? 'baby' : 'adult'; } catch (e) { /* 무시 */ }
-      const c = { n, m: mo.id, breed: D ? D.breed : 'maltese', k, st, name: D ? D.name : '', t: now };
+      const c = { n, outfit: D && D.outfit || '', m: mo.id, breed: D ? D.breed : 'maltese', k, st, name: D ? D.name : '', t: now };
       A.cards.push(c); return c;
     }
     /* 카드 그림 (펫 동작 칸을 잘라서) */
@@ -13655,7 +13678,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const dateTx = (t) => { try { return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
     function cardHTML(c, big) {
       const mo = moOf(c.m), shiny = c.n > SET;
-      return `<div class="pc${shiny ? ' shiny' : ''}${big ? ' big' : ''}" data-n="${c.n}" style="--g1:${mo.bg[0]};--g2:${mo.bg[1]};--dot:${mo.dot}">
+      return `<div class="pc${shiny ? ' shiny' : ''}${big ? ' big' : ''}" data-n="${c.n}" ${window.PetWardrobe.snapshotAttrs(c,c.st)} ${c.m === "muscle" ? "data-outfit-off" : ""} style="--g1:${mo.bg[0]};--g2:${mo.bg[1]};--dot:${mo.dot}">
         <div class="pc-pic"><span class="pc-no">No.${String(((c.n - 1) % SET) + 1).padStart(2, '0')}</span>${shiny ? '<span class="pc-star" aria-label="Shiny">★</span>' : ''}${art(c)}<i class="pc-holo" aria-hidden="true"></i></div>
         <div class="pc-cap"><b>${esc(mo.t)}</b><small>${esc(c.name || '')}${c.st === 'baby' ? ' · baby' : ''}</small></div></div>`;
     }
@@ -14893,7 +14916,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* ── 새 시트 산책 (15마리) ── */
     function walkNew(E, W2, img, lsh, col, id, my) {
       const cv = E.root.querySelector('.wk-cv'), g = cv.getContext('2d'), B = BREEDS[id] || {};
-      const sheet = W2.baby ? img : WalkTint.get(W2.img, img, col), CELL = W2.cell, M = W2.m;      // 아기 그림엔 그려진 줄이 없어 색 바꾸기 안 함
+      const originalSheet = W2.baby ? img : WalkTint.get(W2.img, img, col), CELL = W2.cell, M = W2.m;
+      let sheet = originalSheet;
+      window.PetWardrobe.watchWalk(cv, W2.img, originalSheet, dressed => { sheet = dressed; });      // 아기 그림엔 그려진 줄이 없어 색 바꾸기 안 함
       const kit = id === 'white_poodle' && W2.baby ? PetAcc.walkKit(Baby.accKey(id), Pet.accOf()) : !W2.baby && typeof PetAcc !== 'undefined' ? PetAcc.walkKit(id, Pet.accOf()) : null;
       const order = S.pend && S.pend.order ? S.pend.order : ['sniff', 'hop', 'spin'].map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);      // 풍부화 행동: 셋 다 한 번씩, 순서는 매번 다르게 (이어 하기는 같은 순서)
       S.order = order;
@@ -15881,6 +15906,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         pic.style.cssText = `width:${sz}px;height:${sz}px;background:url(${PET_MANIFEST.pets[w.id].file}) ${PET_MANIFEST.position.happy}/${PET_MANIFEST.backgroundSize} no-repeat`;
       }
       pic.className = 'ch-pet';
+      if (pose === 'muscle') pic.dataset.outfitOff = '';
       layer.innerHTML = '<div class="ch-go"><div class="ch-hop"><div class="ch-say" lang="ko"></div></div></div>';
       layer.querySelector('.ch-say').textContent = word; layer.querySelector('.ch-hop').appendChild(pic);
       document.body.appendChild(layer); me.el = layer;
@@ -15964,6 +15990,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       }
       const ready = !img || (img.complete && img.naturalWidth > 0) ? Promise.resolve() : Promise.race([img.decode ? img.decode().catch(() => {}) : Promise.resolve(), new Promise((ok) => setTimeout(ok, 900))]);
       const say = (text) => { try { sound({ word: text }, w); } catch (e) { /* 무시 */ } };      // 응원과 같은 소리 (강아지 멍멍·고양이 야옹…)
+      if (pose === 'muscle') el.dataset.outfitOff = '';
       return { el, pose, breed: w.id, sp: w.sp, ready, say };
     }
     return { hit, gate, settle: gate, screen, pom, busy: () => !!(pend || pass), passing: () => !!pass, state: () => ({ n, pending: !!pend, passing: !!pass, pose: lastPose, word: lastWord }) };
@@ -17100,8 +17127,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function petFig(p, cls) {
       if (!p || !p.breed) return '';
       try {
-        if (p.k && typeof Baby !== 'undefined' && Baby.has(breedOf(p.breed))) return Baby.svg(p.breed, 'happy', cls, '', p.k);
-        return dogSVG(p.breed, 'happy ' + cls, '', true);
+        if (p.k && typeof Baby !== 'undefined' && Baby.has(breedOf(p.breed))) return Baby.svg(p.breed, 'happy', cls, '', p.k).replace("<svg ", "<svg " + window.PetWardrobe.snapshotAttrs(p,p.k && !String(p.k).endsWith("@y") ? "baby" : "young") + " ");
+        return dogSVG(p.breed, 'happy ' + cls, '', true).replace("<svg ", "<svg " + window.PetWardrobe.snapshotAttrs(p,p.k && !String(p.k).endsWith("@y") ? "baby" : "young") + " ");
       } catch (e) { return ''; }
     }
     /* 내 기록 (서버 board 표에 올라가는 한 줄) */
@@ -17109,13 +17136,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const S = Pet.S || {}, D = S.dog, xp = Pet.xpTotal ? Pet.xpTotal() : 0;
       let k = ''; try { k = D && typeof Baby !== 'undefined' ? Baby.key(D.breed) : ''; } catch (e) { k = ''; }
       const GL = S.grad && Array.isArray(S.grad.list) ? S.grad.list.filter((g) => g && g.done) : [];
-      const cards = (S.album && Array.isArray(S.album.cards) ? S.album.cards : []).slice(0, 72).map((c) => ({ n: c.n, m: c.m, breed: c.breed, k: c.k, st: c.st, name: c.name }));
+      const cards = (S.album && Array.isArray(S.album.cards) ? S.album.cards : []).slice(0, 72).map((c) => ({ n: c.n, m: c.m, breed: c.breed, k: c.k, st: c.st, name: c.name, outfit: c.outfit || '' }));
       let sp = 'dog'; try { sp = D ? spOf(D.breed).id : 'dog'; } catch (e) { sp = 'dog'; }
       const items = {}; try { const hm = S.home && S.home[sp]; Object.entries((hm && hm.items) || {}).forEach(([id, r]) => { if (r && r.slot) items[id] = Object.assign({ slot: r.slot }, r.pos ? { pos: r.pos } : {}, r.on ? { on: 1 } : {}); }); } catch (e) { /* 무시 */ }
       return { nick: String((S.profile && S.profile.nick) || 'Player').slice(0, 20), xp: Math.max(0, Math.round(xp)), grads: GL.length,
-        pet: D ? { breed: D.breed, name: D.name, k: k || '', st: D.status || 'home' } : null,
+        pet: D ? { outfit: D.outfit || '', breed: D.breed, name: D.name, k: k || '', st: D.status || 'home' } : null,
         room: Object.assign({ sp, items }, S.deco ? { wall: S.deco.wall, floor: S.deco.floor } : {}),
-        album: { cards, grads: GL.slice(-40).map((g) => ({ breed: g.breed, name: g.name, color: g.color, t: g.done || g.t })) } };
+        album: { cards, grads: GL.slice(-40).map((g) => ({ breed: g.breed, name: g.name, color: g.color, outfit: g.outfit || '', t: g.done || g.t })) } };
     }
     /* ── 방의 단추 (XP 게이지 바로 아래): 내 발자국 + Lv ── */
     const btnHTML = () => `<button class="pr-rank" type="button" aria-label="Leaderboard">${paw(1)}<b>Lv.1</b><span class="rk-lb" aria-hidden="true">Leaderboard</span></button>`;      // 229단계: 아래에 작게 'Leaderboard'
@@ -17266,7 +17293,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const gl = (r.album && Array.isArray(r.album.grads)) ? r.album.grads : [];
       const el = h('div', 'pm vs-col'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Collection');
       el.innerHTML = `<div class="pm-card"><button class="pm-x" type="button" aria-label="Close">×</button><div class="vs-colh">${Grad.icon(0)}<b>${gl.length}</b></div>
-        ${gl.length ? `<div class="vs-grid">${gl.map((g) => `<div class="vs-gp"><span class="vs-gpic" style="${capPic(breedOf(g.breed))}"></span><b>${rEsc(g.name || '')}</b></div>`).join('')}</div>` : `<p class="vs-none">🎓 0</p>`}</div>`;
+        ${gl.length ? `<div class="vs-grid">${gl.map((g) => `<div class="vs-gp"><span class="vs-gpic" ${window.PetWardrobe.snapshotAttrs(g,"young")} style="${capPic(breedOf(g.breed))}"></span><b>${rEsc(g.name || '')}</b></div>`).join('')}</div>` : `<p class="vs-none">🎓 0</p>`}</div>`;
       const bye = () => el.remove();
       el.addEventListener('click', (e) => { if (e.target === el) bye(); });
       el.querySelector('.pm-x').addEventListener('click', () => { Sound.tap(); bye(); });
@@ -17278,11 +17305,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const bottom = `bottom:${((1 - feet) * 100).toFixed(2)}%`;
       try {
         const id = petId(p.breed), FR = frameOf(id, true); PetSheet.ensureCSS();
-        if (p.k && /@y$/.test(p.k)) return `<div class="vs-dog svg" style="${bottom}">${petFig(p, 'vs-fig')}</div>`;      // 기타 동물 청년 그림
+        if (p.k && /@y$/.test(p.k)) return `<div class="vs-dog svg" ${window.PetWardrobe.snapshotAttrs(p,p.k && !String(p.k).endsWith("@y") ? "baby" : "young")} style="${bottom}">${petFig(p, 'vs-fig')}</div>`;      // 기타 동물 청년 그림
         const baby = !!p.k && typeof Baby !== 'undefined' && Baby.has(breedOf(p.breed));
         const inner = baby ? `<span class="pet-spr big baby" style="${Baby.roomStyle(id, FR, 0)}"></span>` : `<span class="pet-spr big" data-sheet="${id}" style="${sprStyle(id, 'happy', FR)}"></span>`;
-        return `<div class="rm-dog vs-dog${baby ? ' baby' : ''}" style="${bottom};aspect-ratio:${FR[2]}/${FR[3]}"><div class="pet-body">${inner}</div></div>`;
-      } catch (e) { return `<div class="vs-dog svg" style="${bottom}">${petFig(p, 'vs-fig')}</div>`; }
+        return `<div class="rm-dog vs-dog${baby ? ' baby' : ''}" ${window.PetWardrobe.snapshotAttrs(p,p.k && !String(p.k).endsWith("@y") ? "baby" : "young")} style="${bottom};aspect-ratio:${FR[2]}/${FR[3]}"><div class="pet-body">${inner}</div></div>`;
+      } catch (e) { return `<div class="vs-dog svg" ${window.PetWardrobe.snapshotAttrs(p,p.k && !String(p.k).endsWith("@y") ? "baby" : "young")} style="${bottom}">${petFig(p, 'vs-fig')}</div>`; }
     }
     let visitOff = null;
     const Visit = {
@@ -17303,7 +17330,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             <div class="pr-wall${W0 && W0.sheet ? ' tiled' : ''}"${W0 ? ` style="background-image:url(${decoImg(W0, sp)})"` : ''}>${W0 && W0.id === 'wall-default' ? DRAFT_HOLE : ''}</div><div class="pr-floorl${F0 && F0.sheet ? ' tiled' : ''}"${F0 ? ` style="background-image:url(${decoImg(F0, sp)})"` : ''}></div>
             <div class="rm-stage pr-stage" data-room="${sp}">${sp === 'cat' ? `<div class="pr-win">${WIN_SVG}</div>` : ''}
               <div class="pr-rug">${F.rug}</div><div class="pr-furn">${F.back}</div>
-              ${roomPet(p, feet)}${(() => { const o = Pet.outNow && Pet.outNow(); if (!o || o.host !== r.user_id || !Pet.S.dog) return ''; const D = Pet.S.dog; let k = ''; try { k = Baby.key(D.breed); } catch (e) { k = ''; } const mp = roomPet({ breed: D.breed, name: D.name, k }, feet); return mp.replace('class="rm-dog vs-dog', 'class="rm-dog vs-dog vs-mine').replace('class="vs-dog svg', 'class="vs-dog svg vs-mine'); })()}
+              ${roomPet(p, feet)}${(() => { const o = Pet.outNow && Pet.outNow(); if (!o || o.host !== r.user_id || !Pet.S.dog) return ''; const D = Pet.S.dog; let k = ''; try { k = Baby.key(D.breed); } catch (e) { k = ''; } const mp = roomPet({ outfit:D.outfit || '', breed: D.breed, name: D.name, k }, feet); return mp.replace('class="rm-dog vs-dog', 'class="rm-dog vs-dog vs-mine').replace('class="vs-dog svg', 'class="vs-dog svg vs-mine'); })()}
               <div class="pr-furn pr-furnf">${F.front}</div>
             </div>
             <div class="vs-tag">${paw(lv, 'md')}<span><b>${rEsc(r.nick || 'Player')}</b><small>Lv.${lv} ${nameOf(lv)} · ${fmt(r.xp)} XP</small></span></div>
@@ -17400,7 +17427,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const t = h('div', 'fr-toast', html); t.setAttribute('role', 'status'); document.body.appendChild(t);
       setTimeout(() => t.classList.add('out'), ms || 2800); setTimeout(() => t.remove(), (ms || 2800) + 450);
     }
-    const myPet = () => { const D = Pet.S && Pet.S.dog; if (!D) return null; let k = ''; try { k = typeof Baby !== 'undefined' ? Baby.key(D.breed) : ''; } catch (e) { k = ''; } return { breed: D.breed, name: D.name, k: k || '' }; };
+    const myPet = () => { const D = Pet.S && Pet.S.dog; if (!D) return null; let k = ''; try { k = typeof Baby !== 'undefined' ? Baby.key(D.breed) : ''; } catch (e) { k = ''; } return { outfit:D.outfit || '', breed: D.breed, name: D.name, k: k || '' }; };
     const MAX_GUESTS = 2;      // 260단계: 방 하나에 펫은 3마리까지 (주인 펫 + 놀러 온 펫 2)
     const full = () => { try { Sound.error ? Sound.error() : Sound.pop(); } catch (e) { /* 무시 */ } toast(`🏠<b>Full · 3 / 3</b>`, 2800); };
     const canSend = () => !!(Pet.ready && Pet.S && Pet.S.dog && Pet.S.dog.status === 'home' && !Pet.outNow() && (() => { const v = Pet.view(); return v && v.status === 'home'; })());
@@ -20299,7 +20326,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     mount(v, where) {
       v.classList.add('hg-view');
       Shell.title('Hangul'); Shell.back(() => Shell.go(Hub));
-      waitReady(v, () => { HG.ensure(); v.replaceChildren(HG.host); HG.api.enter(where); });   // where = 'resume' → 마지막 한글 화면으로
+      waitReady(v, () => { HG.ensure(); v.replaceChildren(HG.host); window.PetWardrobe.observe(HG.host.shadowRoot); HG.api.enter(where); });   // where = 'resume' → 마지막 한글 화면으로
     },
     unmount() { if (HG.api) HG.api.leave(); app.dataset.hg = ''; Shell.tools(); },
   };
@@ -20502,7 +20529,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.36.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.37.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

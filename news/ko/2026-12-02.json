@@ -1,0 +1,1687 @@
+{
+ "day": "2026-12-02",
+ "articles": [
+  {
+   "cat": "entertainment",
+   "title": "배드 버니, 스포티파이 5번째 정상",
+   "warmup": "Spotify has announced its 2026 Wrapped rankings, and Bad Bunny is the world’s most-streamed artist once again. Read who else made the top five and which older song surprised everyone.",
+   "s": [
+    "스포티파이·가 수요일 연례 결산 순위·인 랩드·를 발표하고, 배드 버니·를 2026년 세계·에서 가장 많이 스트리밍된 가수·로 꼽았다.",
+    "푸에르토리코 출신·인 그·는 195억 회·가 넘는 스트리밍·을 기록하며, 세계 1위·에 다섯 번 오른 최초·의 가수·가 되었다.",
+    "2위·는 드레이크·가 차지했고, 테일러 스위프트·와 위켄드, 한국 그룹 방탄소년단·이 5위 안·에 이름·을 올렸다.",
+    "가장 많이 재생된 앨범·도 배드 버니·의 앨범·이었으며, 방탄소년단·은 〈아리랑〉 앨범·으로 2위·를 차지했다.",
+    "의외·로 올해 가장 많이 재생된 곡·은 2022년·에 처음 발표된 엔드 오브 비기닝·이라는 곡·이었다.",
+    "현재 이용자·가 약 7억 8,800만 명·에 이르는 스포티파이·는 취향·이 비슷한 이용자·를 서로 연결해 주는 기능·도 새로 선보였다."
+   ],
+   "tr": [
+    "On Wednesday Spotify announced Wrapped, its annual year-end ranking, and named Bad Bunny the most-streamed singer in the world in 2026.",
+    "The singer from Puerto Rico recorded more than 19.5 billion streams, becoming the first singer to reach No. 1 in the world five times.",
+    "Drake took second place, and Taylor Swift, The Weeknd and the Korean group BTS made it into the top five.",
+    "The most-played album was also Bad Bunny’s, and BTS took second place with the album ARIRANG.",
+    "Surprisingly, the most-played song this year was a track called End of Beginning, first released in 2022.",
+    "Spotify, whose users now number about 788 million, also launched a new feature that connects users with similar tastes."
+   ],
+   "gloss": {
+    "스포티파이": [
+     "",
+     "Spotify"
+    ],
+    "연례": [
+     "",
+     "annual, yearly"
+    ],
+    "결산": [
+     "",
+     "year-end summing up, settlement of accounts"
+    ],
+    "순위": [
+     "",
+     "ranking"
+    ],
+    "랩드": [
+     "",
+     "Wrapped (Spotify’s year-end ranking)"
+    ],
+    "발표하고": [
+     "발표하다",
+     "announced and"
+    ],
+    "배드": [
+     "",
+     "Bad (배드 버니: Bad Bunny)"
+    ],
+    "버니": [
+     "",
+     "Bunny (배드 버니: Bad Bunny)"
+    ],
+    "스트리밍된": [
+     "스트리밍되다",
+     "streamed"
+    ],
+    "가수": [
+     "",
+     "singer"
+    ],
+    "꼽았다": [
+     "꼽다",
+     "named, picked (as)"
+    ],
+    "푸에르토리코": [
+     "",
+     "Puerto Rico"
+    ],
+    "출신": [
+     "",
+     "origin; (person) from"
+    ],
+    "195억": [
+     "",
+     "19.5 billion"
+    ],
+    "회": [
+     "",
+     "times (counter)"
+    ],
+    "스트리밍": [
+     "",
+     "streaming, streams"
+    ],
+    "기록하며": [
+     "기록하다",
+     "recording, while recording"
+    ],
+    "1위": [
+     "",
+     "first place, No. 1"
+    ],
+    "최초": [
+     "",
+     "the first (ever)"
+    ],
+    "2위": [
+     "",
+     "second place"
+    ],
+    "드레이크": [
+     "",
+     "Drake (singer)"
+    ],
+    "차지했고": [
+     "차지하다",
+     "took (a place) and"
+    ],
+    "테일러": [
+     "",
+     "Taylor (테일러 스위프트: Taylor Swift)"
+    ],
+    "스위프트": [
+     "",
+     "Swift (테일러 스위프트: Taylor Swift)"
+    ],
+    "위켄드": [
+     "",
+     "The Weeknd (singer)"
+    ],
+    "그룹": [
+     "",
+     "group (band)"
+    ],
+    "방탄소년단": [
+     "",
+     "BTS (Korean group)"
+    ],
+    "5위": [
+     "",
+     "fifth place (5위 안: top five)"
+    ],
+    "올렸다": [
+     "올리다",
+     "put up, raised (이름을 올리다: be listed)"
+    ],
+    "재생된": [
+     "재생되다",
+     "played (music)"
+    ],
+    "앨범": [
+     "",
+     "album"
+    ],
+    "이었으며": [
+     "이다",
+     "was, and"
+    ],
+    "아리랑": [
+     "",
+     "ARIRANG (album title)"
+    ],
+    "차지했다": [
+     "차지하다",
+     "took, won (a place)"
+    ],
+    "의외": [
+     "",
+     "unexpectedness (의외로: surprisingly)"
+    ],
+    "곡": [
+     "",
+     "song, piece of music"
+    ],
+    "2022년": [
+     "",
+     "2022"
+    ],
+    "발표된": [
+     "발표되다",
+     "released, announced"
+    ],
+    "엔드": [
+     "",
+     "End (song title: End of Beginning)"
+    ],
+    "오브": [
+     "",
+     "of (song title: End of Beginning)"
+    ],
+    "비기닝": [
+     "",
+     "Beginning (song title: End of Beginning)"
+    ],
+    "7억": [
+     "",
+     "700 million"
+    ],
+    "8,800만": [
+     "",
+     "88 million (7억 8,800만: 788 million)"
+    ],
+    "이르는": [
+     "이르다",
+     "reaching, amounting to"
+    ],
+    "연결해": [
+     "연결하다",
+     "connecting"
+    ],
+    "선보였다": [
+     "선보이다",
+     "introduced, launched"
+    ],
+    "약": [
+     "",
+     "about, approximately; (also) medicine"
+    ],
+    "그": [
+     "",
+     "he, him (그는: he); that"
+    ]
+   }
+  },
+  {
+   "cat": "nature",
+   "title": "보츠와나 코끼리 41마리 집단 폐사",
+   "warmup": "At least 41 elephants have been found dead in a huge nature reserve in Botswana. Officials think the animals went too long without water after a water supply system broke down.",
+   "s": [
+    "보츠와나 정부·는 중앙 칼라하리 동물 보호 구역·에서 코끼리 최소 41마리·가 죽은 채 발견되었다고 발표했다.",
+    "야생 동물 당국·은 주요 급수 시설·이 파손된 뒤 코끼리들·이 오랫동안 물·을 마시지 못해 죽은 것·으로 보고 있다.",
+    "현재 해당 지역·의 물 공급·은 복구되었으며, 정확한 사망 원인·을 확인하기 위해 부검·이 진행되고 있다.",
+    "당국·은 광활한 보호 구역 안·에 사체·가 더 있는지 확인하기 위해 항공 수색·도 벌이고 있다.",
+    "보츠와나·에·는 13만 마리·가 넘는 코끼리·가 사는데, 아프리카 전체·의 약 3분의 1·에 해당하는 세계 최대 규모·이다.",
+    "이번 일·은 2020년 보츠와나·에서 자연 발생 독소·로 인해 300마리·가 넘는 코끼리·가 죽은 사건·을 떠올리게 한다."
+   ],
+   "tr": [
+    "The government of Botswana announced that at least 41 elephants had been found dead in the Central Kalahari Game Reserve.",
+    "Wildlife authorities believe the elephants died because they could not drink water for a long time after key water facilities were damaged.",
+    "Water supply to the area has now been restored, and post-mortem examinations are under way to confirm the exact cause of death.",
+    "Authorities are also carrying out aerial searches to check whether there are more carcasses inside the vast reserve.",
+    "More than 130,000 elephants live in Botswana, the largest population in the world, equal to about one-third of Africa’s total.",
+    "This incident recalls the case in 2020, when more than 300 elephants in Botswana died from naturally occurring toxins."
+   ],
+   "gloss": {
+    "보츠와나": [
+     "",
+     "Botswana"
+    ],
+    "중앙": [
+     "",
+     "central (중앙 칼라하리: Central Kalahari)"
+    ],
+    "칼라하리": [
+     "",
+     "Kalahari"
+    ],
+    "구역": [
+     "",
+     "zone, area (보호 구역: reserve)"
+    ],
+    "최소": [
+     "",
+     "at least, minimum"
+    ],
+    "41마리": [
+     "",
+     "41 (animals)"
+    ],
+    "발견되었다고": [
+     "발견되다",
+     "(said that they) were found"
+    ],
+    "급수": [
+     "",
+     "water supply"
+    ],
+    "파손된": [
+     "파손되다",
+     "damaged, broken"
+    ],
+    "코끼리들": [
+     "",
+     "elephants"
+    ],
+    "해당": [
+     "",
+     "the (area) concerned, relevant"
+    ],
+    "공급": [
+     "",
+     "supply"
+    ],
+    "복구되었으며": [
+     "복구되다",
+     "has been restored, and"
+    ],
+    "사망": [
+     "",
+     "death (사망 원인: cause of death)"
+    ],
+    "원인": [
+     "",
+     "cause"
+    ],
+    "부검": [
+     "",
+     "autopsy, post-mortem examination"
+    ],
+    "광활한": [
+     "광활하다",
+     "vast, wide"
+    ],
+    "사체": [
+     "",
+     "carcass, dead body"
+    ],
+    "항공": [
+     "",
+     "air, aerial"
+    ],
+    "수색": [
+     "",
+     "search"
+    ],
+    "벌이고": [
+     "벌이다",
+     "carrying out"
+    ],
+    "13만": [
+     "",
+     "130,000"
+    ],
+    "사는데": [
+     "살다",
+     "live, and"
+    ],
+    "아프리카": [
+     "",
+     "Africa"
+    ],
+    "3분의": [
+     "",
+     "of three parts (3분의 1: one-third)"
+    ],
+    "1": [
+     "",
+     "one"
+    ],
+    "해당하는": [
+     "해당하다",
+     "corresponding to, equal to"
+    ],
+    "최대": [
+     "",
+     "largest, maximum; up to"
+    ],
+    "규모": [
+     "",
+     "scale, size"
+    ],
+    "발생": [
+     "",
+     "occurrence (자연 발생: naturally occurring)"
+    ],
+    "독소": [
+     "",
+     "toxin"
+    ],
+    "300마리": [
+     "",
+     "300 (animals)"
+    ],
+    "일": [
+     "",
+     "matter, incident; work"
+    ],
+    "보고": [
+     "보다",
+     "see; (~으로 보다) regard as, believe"
+    ]
+   }
+  },
+  {
+   "cat": "culture",
+   "title": "한지 제작, 유네스코 인류무형문화유산 등재",
+   "warmup": "The traditional skill of making hanji, Korea’s handmade paper, has been added to UNESCO’s intangible heritage list. Learn how the paper is made and how it is used today.",
+   "s": [
+    "유네스코·는 수요일 한국·의 전통 수제 종이·인 한지·를 만드는 기술·을 인류무형문화유산·으로 등재했다.",
+    "이번 결정·은 중국 샤먼·에서 열린 유네스코 위원회·의 제21차 회의·에서 이루어졌다.",
+    "한지·는 닥나무 껍질·을 원료·로 하며, 오직 천연 재료·만·을 사용해 만든다.",
+    "종이·는 물·에 담가 둔 섬유·를 대나무 발·로 건져 올리는 방식·으로 한 장·씩 뜬다.",
+    "오늘날 한지·는 공예품·과 생활용품·뿐 아니라 문화재 복원·에·도 널리 쓰이고 있다.",
+    "이로써 한지 제작·은 판소리·와 김장 등·에 이어 한국·의 24번째 인류무형문화유산·이 되었다."
+   ],
+   "tr": [
+    "On Wednesday UNESCO inscribed the skill of making hanji, Korea’s traditional handmade paper, as intangible cultural heritage of humanity.",
+    "The decision was made at the 21st session of a UNESCO committee held in Xiamen, China.",
+    "Hanji uses the bark of the paper mulberry tree as its raw material and is made using only natural materials.",
+    "Each sheet of paper is formed one at a time by lifting out fibers that have been soaked in water with a bamboo screen.",
+    "Today hanji is widely used not only in crafts and household goods but also in the restoration of cultural treasures.",
+    "With this, hanji making has become Korea’s 24th item of intangible cultural heritage, following pansori, kimjang and others."
+   ],
+   "gloss": {
+    "수제": [
+     "",
+     "handmade"
+    ],
+    "한지": [
+     "",
+     "hanji (traditional Korean paper)"
+    ],
+    "등재했다": [
+     "등재하다",
+     "inscribed, listed"
+    ],
+    "샤먼": [
+     "",
+     "Xiamen (city in China)"
+    ],
+    "위원회": [
+     "",
+     "committee"
+    ],
+    "제21차": [
+     "",
+     "21st (session)"
+    ],
+    "이루어졌다": [
+     "이루어지다",
+     "was made, took place"
+    ],
+    "닥나무": [
+     "",
+     "paper mulberry tree"
+    ],
+    "원료": [
+     "",
+     "raw material"
+    ],
+    "천연": [
+     "",
+     "natural"
+    ],
+    "사용해": [
+     "사용하다",
+     "using"
+    ],
+    "담가": [
+     "담그다",
+     "soaking (in water)"
+    ],
+    "둔": [
+     "두다",
+     "left, kept (담가 둔: soaked)"
+    ],
+    "대나무": [
+     "",
+     "bamboo"
+    ],
+    "올리는": [
+     "올리다",
+     "lifting up (건져 올리다: lift out of water)"
+    ],
+    "뜬다": [
+     "뜨다",
+     "scoops up (종이를 뜨다: make a sheet of paper)"
+    ],
+    "공예품": [
+     "",
+     "craft, handicraft"
+    ],
+    "문화재": [
+     "",
+     "cultural property, cultural treasure"
+    ],
+    "복원": [
+     "",
+     "restoration"
+    ],
+    "쓰이고": [
+     "쓰이다",
+     "being used"
+    ],
+    "이로써": [
+     "",
+     "with this, thereby"
+    ],
+    "제작": [
+     "",
+     "making, production"
+    ],
+    "판소리": [
+     "",
+     "pansori (Korean narrative singing)"
+    ],
+    "24번째": [
+     "",
+     "24th"
+    ],
+    "발": [
+     "",
+     "foot; (대나무 발) bamboo screen, blind"
+    ],
+    "장": [
+     "",
+     "sheet (counter for paper); market"
+    ],
+    "섬유": [
+     "",
+     "fiber; textile"
+    ],
+    "열린": [
+     "열리다",
+     "held (of a meeting/event); opened"
+    ]
+   }
+  },
+  {
+   "cat": "science",
+   "title": "가이아 망원경, 천체 28억 개 자료 공개",
+   "warmup": "The European Space Agency has released a giant new catalog of stars and other objects from its Gaia space telescope. Read how big the data set is and what scientists have already found in it.",
+   "s": [
+    "유럽우주국·은 수요일 가이아 우주 망원경·이 수집한 네 번째 대규모 데이터·를 공개했다.",
+    "이번 목록·에·는 약 28억 개·의 천체·가 담겼으며, 2014년·부터 2020년·까지 66개월 동안·의 관측 자료·가 바탕·이 되었다.",
+    "용량·은 약 400테라바이트·로, 2022년·에 나온 이전 자료·보다 40배·가량 크다.",
+    "초기 분석·에서·만 이미 휴면 블랙홀·의 후보 23개·가 새로 확인되었다.",
+    "2013년·에 발사된 가이아·는 연료·가 바닥나 2025년 1월·에 과학 관측·을 멈췄다.",
+    "천문학자들·은 이번 자료·가 앞으로 수년간 우리 은하·의 구조·와 역사·를 연구하는 데 밑거름·이 될 것·으로 기대하고 있다."
+   ],
+   "tr": [
+    "On Wednesday the European Space Agency released the fourth large-scale data set collected by the Gaia space telescope.",
+    "This catalog contains about 2.8 billion celestial objects and is based on 66 months of observation data from 2014 to 2020.",
+    "Its size is about 400 terabytes, roughly 40 times larger than the previous data released in 2022.",
+    "Early analyses alone have already identified 23 new candidates for dormant black holes.",
+    "Launched in 2013, Gaia ran out of fuel and stopped its scientific observations in January 2025.",
+    "Astronomers expect the data to serve as a foundation for research on the structure and history of the Milky Way for years to come."
+   ],
+   "gloss": {
+    "유럽우주국": [
+     "",
+     "European Space Agency (ESA)"
+    ],
+    "가이아": [
+     "",
+     "Gaia (space telescope)"
+    ],
+    "우주": [
+     "",
+     "space, universe"
+    ],
+    "망원경": [
+     "",
+     "telescope"
+    ],
+    "수집한": [
+     "수집하다",
+     "collected"
+    ],
+    "대규모": [
+     "",
+     "large-scale"
+    ],
+    "공개했다": [
+     "공개하다",
+     "released, made public"
+    ],
+    "28억": [
+     "",
+     "2.8 billion"
+    ],
+    "천체": [
+     "",
+     "celestial object, heavenly body"
+    ],
+    "담겼으며": [
+     "담기다",
+     "was contained, and"
+    ],
+    "2014년": [
+     "",
+     "2014"
+    ],
+    "66개월": [
+     "",
+     "66 months"
+    ],
+    "관측": [
+     "",
+     "observation"
+    ],
+    "용량": [
+     "",
+     "capacity, (data) size"
+    ],
+    "400테라바이트": [
+     "",
+     "400 terabytes"
+    ],
+    "2022년": [
+     "",
+     "2022"
+    ],
+    "이전": [
+     "",
+     "previous, before"
+    ],
+    "40배": [
+     "",
+     "40 times"
+    ],
+    "가량": [
+     "",
+     "about, approximately"
+    ],
+    "초기": [
+     "",
+     "early, initial"
+    ],
+    "분석": [
+     "",
+     "analysis"
+    ],
+    "휴면": [
+     "",
+     "dormant"
+    ],
+    "블랙홀": [
+     "",
+     "black hole"
+    ],
+    "후보": [
+     "",
+     "candidate"
+    ],
+    "23개": [
+     "",
+     "23 (things)"
+    ],
+    "확인되었다": [
+     "확인되다",
+     "was identified, confirmed"
+    ],
+    "2013년": [
+     "",
+     "2013"
+    ],
+    "발사된": [
+     "발사되다",
+     "launched"
+    ],
+    "연료": [
+     "",
+     "fuel"
+    ],
+    "바닥나": [
+     "바닥나다",
+     "running out"
+    ],
+    "1월": [
+     "",
+     "January"
+    ],
+    "멈췄다": [
+     "멈추다",
+     "stopped"
+    ],
+    "천문학자들": [
+     "",
+     "astronomers"
+    ],
+    "수년간": [
+     "",
+     "for several years"
+    ],
+    "은하": [
+     "",
+     "galaxy (우리 은하: the Milky Way)"
+    ],
+    "연구하는": [
+     "연구하다",
+     "researching"
+    ],
+    "기대하고": [
+     "기대하다",
+     "expecting, hoping"
+    ],
+    "구조": [
+     "",
+     "structure; (also) rescue"
+    ]
+   }
+  },
+  {
+   "cat": "sports",
+   "title": "하키미, 2년 연속 아프리카 올해의 선수",
+   "warmup": "Morocco’s Achraf Hakimi has been named Africa’s best male footballer for the second year in a row. The awards night in Lagos was a big success for Moroccan football.",
+   "s": [
+    "모로코·의 수비수 아슈라프 하키미·가 수요일 2년 연속·으로 남자 부문 아프리카 올해·의 선수·에 선정되었다.",
+    "시상식·은 아프리카 축구 연맹·이 주최했으며, 나이지리아 라고스·에서 열렸다.",
+    "라고스·가 연례 시상식·을 개최한 것·은 2014년 이후 처음·이다.",
+    "파리 생제르맹·에서 뛰고 있는 하키미·는 세네갈·의 사디오 마네 등 최종 후보들·을 제치고 영예·를 안았다.",
+    "이날 모로코·는 올해·의 국가 대표팀상·과 모하메드 우아비 감독·의 올해·의 감독상·까지 휩쓸었다.",
+    "한편 마네·는 탁월한 활약·을 인정받아 연맹 회장·으로부터 특별상·을 받았다."
+   ],
+   "tr": [
+    "On Wednesday Moroccan defender Achraf Hakimi was named the men’s African Player of the Year for the second year in a row.",
+    "The awards ceremony was organized by the Confederation of African Football and held in Lagos, Nigeria.",
+    "It is the first time since 2014 that Lagos has hosted the annual awards ceremony.",
+    "Hakimi, who plays for Paris Saint-Germain, won the honor ahead of finalists including Senegal’s Sadio Mané.",
+    "That day Morocco also swept the national team of the year award and the coach of the year award for coach Mohamed Ouahbi.",
+    "Meanwhile, Mané was recognized for his outstanding performance and received a special award from the confederation’s president."
+   ],
+   "gloss": {
+    "모로코": [
+     "",
+     "Morocco"
+    ],
+    "수비수": [
+     "",
+     "defender"
+    ],
+    "아슈라프": [
+     "",
+     "Achraf (first name)"
+    ],
+    "하키미": [
+     "",
+     "Hakimi (name)"
+    ],
+    "2년": [
+     "",
+     "two years"
+    ],
+    "연속": [
+     "",
+     "in a row, consecutive"
+    ],
+    "남자": [
+     "",
+     "man, men’s"
+    ],
+    "부문": [
+     "",
+     "category, division"
+    ],
+    "아프리카": [
+     "",
+     "Africa"
+    ],
+    "선정되었다": [
+     "선정되다",
+     "was selected, was named"
+    ],
+    "시상식": [
+     "",
+     "awards ceremony"
+    ],
+    "연맹": [
+     "",
+     "confederation, federation"
+    ],
+    "주최했으며": [
+     "주최하다",
+     "organized, hosted, and"
+    ],
+    "나이지리아": [
+     "",
+     "Nigeria"
+    ],
+    "라고스": [
+     "",
+     "Lagos"
+    ],
+    "연례": [
+     "",
+     "annual, yearly"
+    ],
+    "개최한": [
+     "개최하다",
+     "hosted, held"
+    ],
+    "2014년": [
+     "",
+     "2014"
+    ],
+    "파리": [
+     "",
+     "Paris (파리 생제르맹: Paris Saint-Germain)"
+    ],
+    "생제르맹": [
+     "",
+     "Saint-Germain (football club)"
+    ],
+    "뛰고": [
+     "뛰다",
+     "playing (for a team); running"
+    ],
+    "세네갈": [
+     "",
+     "Senegal"
+    ],
+    "사디오": [
+     "",
+     "Sadio (first name)"
+    ],
+    "마네": [
+     "",
+     "Mané (name)"
+    ],
+    "최종": [
+     "",
+     "final"
+    ],
+    "후보들": [
+     "",
+     "candidates, finalists"
+    ],
+    "제치고": [
+     "제치다",
+     "beating, getting ahead of"
+    ],
+    "영예": [
+     "",
+     "honor, glory"
+    ],
+    "안았다": [
+     "안다",
+     "embraced (영예를 안다: win the honor)"
+    ],
+    "이날": [
+     "",
+     "that day"
+    ],
+    "대표팀상": [
+     "",
+     "national team award"
+    ],
+    "모하메드": [
+     "",
+     "Mohamed (first name)"
+    ],
+    "우아비": [
+     "",
+     "Ouahbi (name)"
+    ],
+    "감독상": [
+     "",
+     "coach of the year award, best coach award"
+    ],
+    "휩쓸었다": [
+     "휩쓸다",
+     "swept (all the awards)"
+    ],
+    "탁월한": [
+     "탁월하다",
+     "outstanding, excellent"
+    ],
+    "활약": [
+     "",
+     "performance, active role"
+    ],
+    "회장": [
+     "",
+     "president, chairman"
+    ],
+    "으로부터": [
+     "",
+     "from (a person or source)"
+    ],
+    "특별상": [
+     "",
+     "special award"
+    ],
+    "감독": [
+     "",
+     "coach, manager (sports); director (film)"
+    ],
+    "열렸다": [
+     "열리다",
+     "was held (of an event); opened"
+    ]
+   }
+  },
+  {
+   "cat": "economy",
+   "title": "11월 물가 2.7% 상승, 석 달 연속 둔화",
+   "warmup": "Price growth in South Korea slowed again in November, partly because vegetables and fruit became much cheaper. But other numbers suggest that pressure on prices has not gone away.",
+   "s": [
+    "정부·가 수요일 발표한 통계·에 따르면 11월 소비자 물가·는 1년 전·보다 2.7% 올랐다.",
+    "이번 상승률·은 10월·의 2.8%·보다 소폭 낮은 것·으로, 물가 상승세·가 석 달 연속 둔화되었다.",
+    "풍작·과 할인 행사·로 채소·와 과일 값·이 내리면서 농산물 가격·은 8.3% 하락했다.",
+    "특히 토마토·와 상추, 배추·는 모두 1년 전·보다 27% 넘게 싸졌다.",
+    "반면 석유류 가격·은 에너지 비용 상승·이 반영되면서 11.1% 뛰었다.",
+    "다만 식품·과 에너지·를 제외한 근원 물가·는 2.9%·로 소폭 올라, 기조적인 물가 압력·이 여전함·을 시사했다."
+   ],
+   "tr": [
+    "According to statistics the government released on Wednesday, consumer prices in November rose 2.7 percent from a year earlier.",
+    "This rate is slightly lower than October’s 2.8 percent, and the rise in prices has slowed for three months in a row.",
+    "As good harvests and discount events lowered the prices of vegetables and fruit, prices of farm products fell 8.3 percent.",
+    "In particular, tomatoes, lettuce and napa cabbage all became more than 27 percent cheaper than a year before.",
+    "In contrast, prices of petroleum products jumped 11.1 percent, reflecting higher energy costs.",
+    "However, core inflation, which excludes food and energy, edged up to 2.9 percent, suggesting that underlying price pressure remains."
+   ],
+   "gloss": {
+    "발표한": [
+     "발표하다",
+     "announced, released"
+    ],
+    "통계": [
+     "",
+     "statistics"
+    ],
+    "물가": [
+     "",
+     "prices, cost of living"
+    ],
+    "2.7": [
+     "",
+     "2.7 (2.7%: 2.7 percent)"
+    ],
+    "올랐다": [
+     "오르다",
+     "rose, went up"
+    ],
+    "상승률": [
+     "",
+     "rate of increase"
+    ],
+    "10월": [
+     "",
+     "October"
+    ],
+    "2.8%": [
+     "",
+     "2.8 percent"
+    ],
+    "소폭": [
+     "",
+     "slightly, by a small margin"
+    ],
+    "상승세": [
+     "",
+     "upward trend"
+    ],
+    "연속": [
+     "",
+     "in a row, consecutive"
+    ],
+    "둔화되었다": [
+     "둔화되다",
+     "slowed down"
+    ],
+    "풍작": [
+     "",
+     "good harvest"
+    ],
+    "8.3": [
+     "",
+     "8.3 (8.3%: 8.3 percent)"
+    ],
+    "하락했다": [
+     "하락하다",
+     "fell, dropped"
+    ],
+    "토마토": [
+     "",
+     "tomato"
+    ],
+    "상추": [
+     "",
+     "lettuce"
+    ],
+    "27": [
+     "",
+     "27 (27%: 27 percent)"
+    ],
+    "싸졌다": [
+     "싸지다",
+     "became cheaper"
+    ],
+    "석유류": [
+     "",
+     "petroleum products"
+    ],
+    "반영되면서": [
+     "반영되다",
+     "as (it) was reflected"
+    ],
+    "11.1": [
+     "",
+     "11.1 (11.1%: 11.1 percent)"
+    ],
+    "뛰었다": [
+     "뛰다",
+     "jumped (of prices); ran"
+    ],
+    "제외한": [
+     "제외하다",
+     "excluding"
+    ],
+    "근원": [
+     "",
+     "core, root (근원 물가: core inflation)"
+    ],
+    "2.9%": [
+     "",
+     "2.9 percent"
+    ],
+    "기조적인": [
+     "기조적이다",
+     "underlying, basic"
+    ],
+    "압력": [
+     "",
+     "pressure"
+    ],
+    "여전함": [
+     "여전하다",
+     "still being the case, remaining"
+    ],
+    "시사했다": [
+     "시사하다",
+     "suggested, implied"
+    ],
+    "내리면서": [
+     "내리다",
+     "as (prices) fell; (also) get off, go down"
+    ]
+   }
+  },
+  {
+   "cat": "society",
+   "title": "유럽연합, 인공 지능 나체 합성 앱 금지",
+   "warmup": "A new EU rule now bans AI apps that make fake nude pictures of real people. Read what the rule covers, how large the fines can be and who will enforce it.",
+   "s": [
+    "실존 인물·의 가짜 나체 이미지·를 만드는 인공 지능 앱·에 대한 유럽연합·의 금지 조치·가 수요일·부터 시행되었다.",
+    "인공지능법·에 따라 이러한 시스템·은 실효성 있는 안전장치·가 없으면 유럽연합·에서 판매하거나 사용할 수 없다.",
+    "규제 대상·은 신원·을 알아볼 수 있는 사람·을 동의 없이 성적인 내용·에 등장시키는 사실적인 이미지·와 영상, 음성·이다.",
+    "금지 조치·를 위반한 기업·은 최대 3,500만 유로 또는 전 세계 매출·의 7%·에 이르는 과징금·을 부과받을 수 있다.",
+    "집행위원회·는 이러한 콘텐츠·가 주로 여성·에게 피해·를 주고 아동·에게·도 위협·이 될 수 있는 성폭력·의 한 형태·라고 규정했다.",
+    "단속·은 각 회원국·의 담당 기관·이 맡게 되지만, 일부 회원국·은 아직 담당 기관·을 지정하지 않았다."
+   ],
+   "tr": [
+    "A European Union ban on artificial intelligence apps that create fake nude images of real people took effect on Wednesday.",
+    "Under the AI Act, such systems can no longer be sold or used in the EU without effective safeguards.",
+    "The rule covers realistic images, videos and audio that put an identifiable person into sexual content without consent.",
+    "Companies that break the ban can face fines of up to 35 million euros or 7 percent of their global turnover.",
+    "The Commission defined such content as a form of sexual violence that mainly harms women and can also be a threat to children.",
+    "Enforcement will be handled by an authority in each member state, but some member states have not yet appointed one."
+   ],
+   "gloss": {
+    "실존": [
+     "",
+     "actual existence (실존 인물: real person)"
+    ],
+    "나체": [
+     "",
+     "nudity, naked body"
+    ],
+    "유럽연합": [
+     "",
+     "European Union (EU)"
+    ],
+    "인공지능법": [
+     "",
+     "AI Act (artificial intelligence law)"
+    ],
+    "시스템": [
+     "",
+     "system"
+    ],
+    "실효성": [
+     "",
+     "effectiveness (실효성 있는: effective)"
+    ],
+    "안전장치": [
+     "",
+     "safeguard, safety device"
+    ],
+    "판매하거나": [
+     "판매하다",
+     "sell or"
+    ],
+    "신원": [
+     "",
+     "identity"
+    ],
+    "알아볼": [
+     "알아보다",
+     "recognize, identify"
+    ],
+    "성적인": [
+     "성적이다",
+     "sexual"
+    ],
+    "등장시키는": [
+     "등장시키다",
+     "making (someone) appear"
+    ],
+    "사실적인": [
+     "사실적이다",
+     "realistic"
+    ],
+    "위반한": [
+     "위반하다",
+     "violated, broke"
+    ],
+    "최대": [
+     "",
+     "largest, maximum; up to"
+    ],
+    "3,500만": [
+     "",
+     "35 million"
+    ],
+    "유로": [
+     "",
+     "euro(s)"
+    ],
+    "7%": [
+     "",
+     "7 percent"
+    ],
+    "이르는": [
+     "이르다",
+     "reaching, amounting to"
+    ],
+    "과징금": [
+     "",
+     "penalty fine"
+    ],
+    "부과받을": [
+     "부과받다",
+     "be imposed (a fine, tax)"
+    ],
+    "집행위원회": [
+     "",
+     "(European) Commission"
+    ],
+    "여성": [
+     "",
+     "woman, women"
+    ],
+    "성폭력": [
+     "",
+     "sexual violence"
+    ],
+    "규정했다": [
+     "규정하다",
+     "defined"
+    ],
+    "단속": [
+     "",
+     "enforcement, crackdown"
+    ],
+    "회원국": [
+     "",
+     "member state"
+    ],
+    "담당": [
+     "",
+     "in charge (담당 기관: responsible authority)"
+    ],
+    "맡게": [
+     "맡다",
+     "take charge (맡게 되다: will be in charge)"
+    ],
+    "되지만": [
+     "되다",
+     "becomes, but"
+    ],
+    "지정하지": [
+     "지정하다",
+     "appoint, designate (with 않다: not appoint)"
+    ]
+   }
+  },
+  {
+   "cat": "health",
+   "title": "잉글랜드, 심장마비 예측 AI 도구 승인",
+   "warmup": "England’s health service will use an AI tool that reads heart scans to predict heart attacks up to ten years in advance. It can spot hidden danger signs in patients whose arteries look normal.",
+   "s": [
+    "잉글랜드·의 국민보건서비스·가 최대 10년 앞·까지 환자·의 심장마비 위험·을 예측하는 인공 지능 도구·를 승인했다.",
+    "카리하트·라는 이름·의 도구·는 심장 CT 영상·을 분석해 관상동맥 주변 지방·에 숨은 염증·을 찾아낸다.",
+    "해당 기술·은 옥스퍼드 대학교 연구진·이 개발했으며, 카리스토 다이애그노스틱스·라는 기업·이 상용화하고 있다.",
+    "도구·는 흉통·으로 심장 CT 검사·를 받게 된 환자들·에게 제공될 예정·이다.",
+    "이러한 검사·의 약 80%·에서·는 동맥·이 크게 좁아지지 않은 것·으로 나오지만, 그중 일부·는 심각한 심장 질환·을 겪는다.",
+    "의사들·은 카리하트·를 통해 심장마비·가 일어나기 전·에 스타틴 같은 예방 치료·를 시작할 수 있기·를 기대하고 있다."
+   ],
+   "tr": [
+    "England’s National Health Service has approved an artificial intelligence tool that predicts a patient’s risk of a heart attack up to 10 years ahead.",
+    "Called CaRi-Heart, the tool analyzes heart CT images to find inflammation hidden in the fat around the coronary arteries.",
+    "The technology was developed by researchers at the University of Oxford and is being commercialized by a company called Caristo Diagnostics.",
+    "The tool will be offered to patients who are having a cardiac CT scan because of chest pain.",
+    "About 80 percent of these scans show that the arteries are not significantly narrowed, yet some of those patients suffer serious heart disease.",
+    "Doctors hope that with CaRi-Heart they can start preventive treatment, such as statins, before a heart attack occurs."
+   ],
+   "gloss": {
+    "잉글랜드": [
+     "",
+     "England"
+    ],
+    "국민보건서비스": [
+     "",
+     "National Health Service (NHS)"
+    ],
+    "최대": [
+     "",
+     "largest, maximum; up to"
+    ],
+    "10년": [
+     "",
+     "10 years"
+    ],
+    "심장마비": [
+     "",
+     "heart attack"
+    ],
+    "예측하는": [
+     "예측하다",
+     "predicting"
+    ],
+    "승인했다": [
+     "승인하다",
+     "approved"
+    ],
+    "카리하트": [
+     "",
+     "CaRi-Heart (AI tool)"
+    ],
+    "CT": [
+     "",
+     "CT (computed tomography) scan"
+    ],
+    "분석해": [
+     "분석하다",
+     "analyzing"
+    ],
+    "관상동맥": [
+     "",
+     "coronary artery"
+    ],
+    "숨은": [
+     "숨다",
+     "hidden"
+    ],
+    "염증": [
+     "",
+     "inflammation"
+    ],
+    "찾아낸다": [
+     "찾아내다",
+     "finds, detects"
+    ],
+    "해당": [
+     "",
+     "the (thing) concerned, relevant"
+    ],
+    "개발했으며": [
+     "개발하다",
+     "developed, and"
+    ],
+    "카리스토": [
+     "",
+     "Caristo (company name)"
+    ],
+    "다이애그노스틱스": [
+     "",
+     "Diagnostics (Caristo Diagnostics, company name)"
+    ],
+    "상용화하고": [
+     "상용화하다",
+     "commercializing"
+    ],
+    "흉통": [
+     "",
+     "chest pain"
+    ],
+    "검사": [
+     "",
+     "test, examination, scan"
+    ],
+    "받게": [
+     "받다",
+     "receive (받게 되다: come to receive)"
+    ],
+    "환자들": [
+     "",
+     "patients"
+    ],
+    "제공될": [
+     "제공되다",
+     "will be provided"
+    ],
+    "80%": [
+     "",
+     "80 percent"
+    ],
+    "동맥": [
+     "",
+     "artery"
+    ],
+    "좁아지지": [
+     "좁아지다",
+     "become narrow (with 않다: not narrowed)"
+    ],
+    "나오지만": [
+     "나오다",
+     "come out (as a result), but"
+    ],
+    "그중": [
+     "",
+     "among them"
+    ],
+    "심각한": [
+     "심각하다",
+     "serious"
+    ],
+    "의사들": [
+     "",
+     "doctors"
+    ],
+    "일어나기": [
+     "일어나다",
+     "occurring, happening"
+    ],
+    "스타틴": [
+     "",
+     "statin (cholesterol drug)"
+    ],
+    "치료": [
+     "",
+     "treatment"
+    ],
+    "기대하고": [
+     "기대하다",
+     "expecting, hoping"
+    ],
+    "지방": [
+     "",
+     "fat; (also) province, region"
+    ]
+   }
+  },
+  {
+   "cat": "politics",
+   "title": "러시아 미사일 요격 놓고 나토 분열",
+   "warmup": "NATO foreign ministers argued over whether to shoot down Russian missiles while they are still over Ukraine. The meeting showed that the allies still disagree about how to deal with the war.",
+   "s": [
+    "나토 외교장관들·이 수요일 브뤼셀·에서 회의·를 열었으나, 우크라이나 상공·의 러시아 미사일·에 대한 대응 방안·에 합의하지 못했다.",
+    "폴란드·는 나토 영토·로 향하는 미사일·과 드론·을 우크라이나 상공·에 있을 때 요격할지 논의하자고 제안했다.",
+    "그러나 독일·은 동맹·이 회원국 영토·의 방어·에 집중해야 한다며 이러한 구상·에 반대했다.",
+    "반면 마코 루비오 미국 국무장관·은 각국·에·는 자국·을 겨냥한 미사일·을 격추할 권리·가 있다며 비교적 열린 태도·를 보였다.",
+    "마르크 뤼터 나토 사무총장·은 합의·가 없었음·을 확인하며, 동맹국들·에 우크라이나·로 방공 체계·를 더 보내 달라고 촉구했다.",
+    "회의·는 새로운 결정 없이 끝나, 전쟁·을 둘러싼 동맹 내부·의 분열·이 여전함·을 드러냈다."
+   ],
+   "tr": [
+    "NATO foreign ministers held a meeting in Brussels on Wednesday but failed to agree on how to respond to Russian missiles over Ukraine.",
+    "Poland proposed discussing whether to intercept missiles and drones heading toward NATO territory while they are over Ukraine.",
+    "However, Germany opposed the idea, arguing that the alliance should concentrate on defending its members’ territory.",
+    "In contrast, US Secretary of State Marco Rubio showed a relatively open attitude, saying that each country has the right to shoot down missiles aimed at it.",
+    "NATO Secretary General Mark Rutte confirmed that there was no consensus and urged allies to send more air defense systems to Ukraine.",
+    "The meeting ended without new decisions, revealing that divisions within the alliance over the war continue."
+   ],
+   "gloss": {
+    "나토": [
+     "",
+     "NATO"
+    ],
+    "외교장관들": [
+     "",
+     "foreign ministers"
+    ],
+    "브뤼셀": [
+     "",
+     "Brussels"
+    ],
+    "열었으나": [
+     "열다",
+     "held (a meeting), but"
+    ],
+    "우크라이나": [
+     "",
+     "Ukraine"
+    ],
+    "상공": [
+     "",
+     "the sky above, airspace"
+    ],
+    "미사일": [
+     "",
+     "missile"
+    ],
+    "합의하지": [
+     "합의하다",
+     "agree (with 못하다: fail to agree)"
+    ],
+    "못했다": [
+     "못하다",
+     "could not, failed to"
+    ],
+    "폴란드": [
+     "",
+     "Poland"
+    ],
+    "영토": [
+     "",
+     "territory"
+    ],
+    "향하는": [
+     "향하다",
+     "heading toward"
+    ],
+    "요격할지": [
+     "요격하다",
+     "whether to intercept"
+    ],
+    "논의하자고": [
+     "논의하다",
+     "(proposing) to discuss"
+    ],
+    "제안했다": [
+     "제안하다",
+     "proposed"
+    ],
+    "독일": [
+     "",
+     "Germany"
+    ],
+    "동맹": [
+     "",
+     "alliance"
+    ],
+    "회원국": [
+     "",
+     "member state"
+    ],
+    "방어": [
+     "",
+     "defense"
+    ],
+    "집중해야": [
+     "집중하다",
+     "should concentrate (on)"
+    ],
+    "한다며": [
+     "하다",
+     "saying that (one) must"
+    ],
+    "구상": [
+     "",
+     "idea, plan, proposal"
+    ],
+    "반대했다": [
+     "반대하다",
+     "opposed"
+    ],
+    "마코": [
+     "",
+     "Marco (first name)"
+    ],
+    "루비오": [
+     "",
+     "Rubio (name)"
+    ],
+    "국무장관": [
+     "",
+     "Secretary of State (US)"
+    ],
+    "각국": [
+     "",
+     "each country"
+    ],
+    "겨냥한": [
+     "겨냥하다",
+     "aimed at"
+    ],
+    "격추할": [
+     "격추하다",
+     "shoot down"
+    ],
+    "마르크": [
+     "",
+     "Mark (first name)"
+    ],
+    "뤼터": [
+     "",
+     "Rutte (name)"
+    ],
+    "사무총장": [
+     "",
+     "secretary general"
+    ],
+    "없었음": [
+     "없다",
+     "(the fact) that there was not"
+    ],
+    "확인하며": [
+     "확인하다",
+     "confirming, while confirming"
+    ],
+    "동맹국들": [
+     "",
+     "allies, allied countries"
+    ],
+    "방공": [
+     "",
+     "air defense"
+    ],
+    "보내": [
+     "보내다",
+     "send"
+    ],
+    "끝나": [
+     "끝나다",
+     "ending, ended and"
+    ],
+    "둘러싼": [
+     "둘러싸다",
+     "surrounding, over (an issue)"
+    ],
+    "분열": [
+     "",
+     "division, split"
+    ],
+    "열린": [
+     "열리다",
+     "open (열린 태도: open attitude)"
+    ],
+    "여전함": [
+     "여전하다",
+     "still being the case, remaining"
+    ]
+   }
+  },
+  {
+   "cat": "odd",
+   "title": "폭우에 붉게 물든 호르무즈섬 앞바다",
+   "warmup": "After heavy rain, the sea around an Iranian island turned bright red. Find out what gives the water its color and why the island is called Rainbow Island.",
+   "s": [
+    "폭우·가 쏟아진 뒤 이란 호르무즈섬 주변·의 바다·가 핏빛·으로 붉게 물들었다.",
+    "이란 국영 방송·이 공개한 영상·에·는 붉은 물줄기·가 해안·에서 바다·로 흘러드는 모습·이 담겼다.",
+    "바다·를 물들인 붉은색·은 섬·의 흙·에 풍부하게 함유된 산화철 광물·인 적철석·에서 비롯된다.",
+    "큰비·가 내리면 빗물·이 붉은 흙·을 쓸어 주변 바다·로 흘려보내는 것·이다.",
+    "호르무즈섬·은 암석·과 소금, 점토·가 층층이 쌓여 여러 가지 색·을 띠기 때문·에 흔히 무지개 섬·으로 불린다.",
+    "현지 주민들·은 겔라크·라고 불리는 붉은 흙·을 요리·에 양념·으로 사용하기·도 한다."
+   ],
+   "tr": [
+    "After heavy rain poured down, the sea around Iran’s Hormuz Island turned a blood-red color.",
+    "Footage released by Iranian state television showed red streams flowing from the shore into the sea.",
+    "The red color that tinted the sea comes from hematite, an iron oxide mineral abundantly contained in the island’s soil.",
+    "When heavy rain falls, the rainwater sweeps the red soil away and carries it into the surrounding sea.",
+    "The island is often called Rainbow Island because its layers of rock, salt and clay display many different colors.",
+    "Local residents even use the red soil, called gelak, as a seasoning in cooking."
+   ],
+   "gloss": {
+    "호르무즈섬": [
+     "",
+     "Hormuz Island"
+    ],
+    "핏빛": [
+     "",
+     "blood-red color"
+    ],
+    "물들었다": [
+     "물들다",
+     "was dyed, turned (a color)"
+    ],
+    "국영": [
+     "",
+     "state-run"
+    ],
+    "공개한": [
+     "공개하다",
+     "released, made public"
+    ],
+    "붉은": [
+     "붉다",
+     "red"
+    ],
+    "물줄기": [
+     "",
+     "stream (of water)"
+    ],
+    "흘러드는": [
+     "흘러들다",
+     "flowing into"
+    ],
+    "담겼다": [
+     "담기다",
+     "was contained, was captured (on film)"
+    ],
+    "물들인": [
+     "물들이다",
+     "dyed, tinted"
+    ],
+    "붉은색": [
+     "",
+     "red color"
+    ],
+    "풍부하게": [
+     "풍부하다",
+     "abundantly, richly"
+    ],
+    "함유된": [
+     "함유되다",
+     "contained"
+    ],
+    "산화철": [
+     "",
+     "iron oxide"
+    ],
+    "광물": [
+     "",
+     "mineral"
+    ],
+    "적철석": [
+     "",
+     "hematite"
+    ],
+    "비롯된다": [
+     "비롯되다",
+     "comes from, originates"
+    ],
+    "내리면": [
+     "내리다",
+     "when (rain) falls"
+    ],
+    "빗물": [
+     "",
+     "rainwater"
+    ],
+    "쓸어": [
+     "쓸다",
+     "sweeping (away)"
+    ],
+    "흘려보내는": [
+     "흘려보내다",
+     "carrying off, letting flow away"
+    ],
+    "암석": [
+     "",
+     "rock"
+    ],
+    "점토": [
+     "",
+     "clay"
+    ],
+    "층층이": [
+     "",
+     "in layers, layer upon layer"
+    ],
+    "쌓여": [
+     "쌓이다",
+     "being piled up"
+    ],
+    "띠기": [
+     "띠다",
+     "having (a color) (띠기 때문에: because it has)"
+    ],
+    "무지개": [
+     "",
+     "rainbow"
+    ],
+    "불린다": [
+     "불리다",
+     "is called"
+    ],
+    "현지": [
+     "",
+     "local, on-site"
+    ],
+    "겔라크": [
+     "",
+     "gelak (red soil used as a seasoning)"
+    ],
+    "사용하기": [
+     "사용하다",
+     "using (-기도 하다: also do)"
+    ],
+    "이란": [
+     "",
+     "Iran (country); (particle ~이란) what is called"
+    ],
+    "섬": [
+     "",
+     "island"
+    ]
+   }
+  }
+ ]
+}
