@@ -4755,6 +4755,90 @@ svg.il.zv image{image-rendering:auto}
 /* 한자 줄바꿈: 낱말 사이(<wbr>)에서만 — keep-all이라 낱말 안에서는 끊기지 않음 */
 .hk-read .en-body,.hk-sh .en-sh-s{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 .hk-lvs li[hidden]{display:none!important}
+/* ═════════ 265단계: 피크닉 ═════════ */
+/* 방 오른쪽 줄의 바구니 단추 */
+.study-cta.picnic-cta .sc-ic img.pk-ic{width:78%;height:78%;object-fit:contain;display:block;pointer-events:none}
+.study-cta.picnic-cta.on .sc-ic{box-shadow:0 0 0 2.5px #F2A93B,0 3px 8px -3px rgba(40,30,20,.5)}
+.pk-away-card .fo-tx small{display:flex;align-items:center;gap:4px}
+.pk-ic-s{width:16px;height:16px;object-fit:contain;flex:none}
+.pr-stage.pk-away .rm-dog:not(.fg-pet){display:none}
+/* 장소 고르기: 화면 가운데 카드 한 장 (테두리 없음 · 둥근 모서리) */
+.pk-pick{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.pk-pick .pk-shade{position:absolute;inset:0;background:rgba(20,24,28,.42);opacity:0;transition:opacity .18s}
+.pk-pick.in .pk-shade{opacity:1}
+.pk-card{position:relative;width:min(88vw,360px);border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.45);transform:translateY(10px) scale(.97);opacity:0;transition:transform .18s ease,opacity .18s ease;outline:none}
+.pk-pick.in .pk-card{transform:none;opacity:1}
+.pk-view-w{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;touch-action:pan-y;cursor:grab}
+.pk-track{display:flex;width:100%;height:100%;transition:transform .32s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.pk-slide{flex:0 0 100%;height:100%}
+.pk-bgprev{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.pk-x{position:absolute;right:10px;top:10px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#33403C;display:grid;place-items:center;cursor:pointer}
+.pk-x svg{width:18px;height:18px}
+.pk-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 12px 6px}
+.pk-name{flex:1;text-align:center;font:900 21px/1.2 var(--font-ui);color:#22302B}
+.pk-nav{width:42px;height:42px;border:0;border-radius:50%;background:#F3F5F4;color:#4A5753;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.pk-nav:active{transform:scale(.92)}.pk-nav svg{width:22px;height:22px}
+.pk-go{display:block;width:calc(100% - 28px);margin:8px auto 4px;min-height:48px;border-radius:16px;font:900 18px/1 var(--font-ui)}
+.pk-go.wait{opacity:.7}
+.pk-dots{display:flex;justify-content:center;gap:8px;padding:8px 0 14px}
+.pk-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#D8DEDB;cursor:pointer;transition:width .2s,background .2s}
+.pk-dots button.on{width:22px;border-radius:5px;background:#2FC09A}
+/* 현장 */
+.pk-scene .pk-room{background:#CFE7F2}
+.pk-stage{position:absolute;inset:0;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;isolation:isolate}
+.pk-bg{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none;z-index:0}
+.pk-layer{position:absolute;inset:0;z-index:1}
+.pk-it{position:absolute;pointer-events:none}
+.pk-it>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;user-select:none}
+.pk-hit{position:absolute;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.pk-front .pk-hit{display:none}
+.pk-ball{transition:transform .8s}
+.pk-it.pk-bop{animation:vsBop .4s}
+.pk-pet{position:absolute;z-index:5;pointer-events:none;will-change:left,top}
+.pk-pet .pk-zz{position:absolute;right:-6%;top:-8%;font:900 15px/1 var(--font-ui);color:#6B7BB8;animation:pkZ 2.2s ease-in-out infinite}
+.pk-pet .pk-zz b{font-size:11px;margin-left:2px}
+@keyframes pkZ{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-6px);opacity:1}}
+.pk-pet .rm-hop.pk-sit{animation:pkSit .5s ease-out}
+@keyframes pkSit{0%{transform:translateY(-16%)}60%{transform:translateY(3%)}100%{transform:none}}
+.pk-pet .pet-body.pk-bliss{animation:pb-bliss 1.6s ease-in-out infinite alternate}
+.pk-fx{position:absolute;pointer-events:none;background-repeat:no-repeat}
+.pk-hud{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:10px 12px;pointer-events:none}
+.pk-hud>*{pointer-events:auto}
+.pk-time{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.92);font:900 15px/1 var(--font-ui);color:#33403C;font-variant-numeric:tabular-nums;box-shadow:0 3px 8px -4px rgba(0,0,0,.35)}
+.pk-tools{display:flex;gap:8px;margin-left:auto}
+.pk-tool{width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#4A5753;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 8px -4px rgba(0,0,0,.35);transition:transform .12s}
+.pk-tool:active{transform:scale(.92)}.pk-tool svg{width:22px;height:22px}
+.pk-tool[aria-pressed="true"]{background:#2FC09A;color:#fff}
+.pk-hud .pk-home{position:absolute;left:50%;bottom:auto;top:auto;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px 0 12px;border:0;border-radius:20px;background:#2FC09A;color:#fff;font:900 15px/1 var(--font-ui);box-shadow:0 3px 0 #1E9C7B;cursor:pointer}
+.pk-scene .pk-hud .pk-home{top:auto}
+.pk-scene .pk-room>.pk-hud{bottom:auto}
+.pk-home svg{width:22px;height:22px}
+.pk-scene .pk-home{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30}
+.pk-scene .pk-home:active{transform:translateX(-50%) translateY(2px);box-shadow:0 1px 0 #1E9C7B}
+.pk-editing .pk-hit{outline:2px dashed rgba(255,255,255,.85);outline-offset:-2px;cursor:grab}
+.pk-editing .pk-ballhit{display:none}
+.pk-it.pk-drag{filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.pk-store{position:absolute;z-index:40;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px 0 9px;border:0;border-radius:17px;background:#fff;color:#33403C;font:900 13.5px/1 var(--font-ui);box-shadow:0 4px 12px -4px rgba(0,0,0,.4);cursor:pointer}
+.pk-store svg{width:18px;height:18px}
+/* 보관함 */
+.pk-sheet{position:absolute;inset:0;z-index:50;display:flex;align-items:flex-end;background:rgba(20,24,28,.28)}
+.pk-sh-in{width:100%;max-height:60%;overflow:auto;border-radius:22px 22px 0 0;background:#fff;padding:12px 14px calc(16px + env(safe-area-inset-bottom))}
+.pk-sh-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.pk-sh-top b{flex:1;font:900 18px/1.2 var(--font-ui);color:#22302B}
+.pk-sh-top .pk-x{position:static;background:#F3F5F4}
+.pk-sh-shop{width:36px;height:36px;border:0;border-radius:50%;background:#FFF4DB;color:#C27B12;display:grid;place-items:center;cursor:pointer}
+.pk-sh-shop svg{width:20px;height:20px}
+.pk-sh-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pk-sh-it{aspect-ratio:1;border:0;border-radius:14px;background:#F4F6F5;padding:4px;cursor:pointer;transition:transform .12s}
+.pk-sh-it:active{transform:scale(.94)}
+.pk-sh-it img{width:100%;height:100%;object-fit:contain;display:block}
+.pk-sh-none{grid-column:1/-1;display:grid;place-items:center;color:#B8C0BC;padding:18px 0}
+.pk-sh-none svg{width:40px;height:40px}
+/* 상점: Room · Yard · Beach · Camp */
+.pk-places{margin-bottom:6px}
+.pk-tier .tier-art img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.pk-tier .st-in[disabled]{opacity:1}
+@media (prefers-reduced-motion:reduce){.pk-track,.pk-card,.pk-pick .pk-shade,.pk-ball{transition:none!important}}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -9172,12 +9256,21 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       outNow() { const o = S.out; return o && o.to > now() ? o : null; },
       outStale() { const o = S.out; return o && o.to <= now() ? o : null; },
       goOut(o) {
-        if (!ready || !S.dog || S.dog.status !== 'home' || this.outNow()) return false;
+        if (!ready || !S.dog || S.dog.status !== 'home' || this.outNow() || PicnicCore.visitNow(S, now())) return false;      // 265단계: 피크닉 중에는 못 보냄
         const t = now(); PetCore.settle(S, t, pauses());
         S.out = { id: o.id, host: o.host, hostNick: String(o.hostNick || '').slice(0, 20), from: t, to: o.to };
         S.outs = (Array.isArray(S.outs) ? S.outs : []).concat([{ from: t, to: o.to }]).slice(-20);
         commit('out'); return true;
       },
+      /* 265단계: 피크닉 (마당·바닷가·캠핑장) — 체류 60분 · 그동안 애정도 감소 × 0.80 (PicnicCore) */
+      picnicNow() { return ready && S.dog ? PicnicCore.visitNow(S, now()) : null; },
+      picnicTick() { if (ready && S.picnic && S.picnic.visit && PicnicCore.expire(S, now())) commit('picnic', 'home'); },
+      picnicStart(dest) { if (!ready) return { ok: false, why: 'ready' }; const r = PicnicCore.start(S, dest, now(), pauses()); if (r.ok) commit('picnic', dest); return r; },
+      picnicEnd(vid) { if (!ready) return { ok: false }; const r = PicnicCore.end(S, vid, now(), pauses()); if (r.ok) commit('picnic', 'home'); return r; },
+      picnicBuy(id, op) { if (!ready) return { ok: false, why: 'ready' }; const r = PicnicCore.buy(S, id, now(), op); if (r.ok) commit('coins', 0); return r; },
+      picnicPlace(id) { const r = PicnicCore.place(S, id); if (r.ok) commit('picnic'); return r; },
+      picnicMove(id, x, y) { const r = PicnicCore.move(S, id, x, y); if (r.ok) commit('picnic'); return r; },
+      picnicStore(id) { const r = PicnicCore.store(S, id); if (r.ok) commit('picnic'); return r; },
       sentToday() { const d = StreakCore.today(now()); return (Array.isArray(S.outs) ? S.outs : []).some((o) => o && o.from && StreakCore.today(o.from) === d); },      // 259단계: 친구 집에 보내기는 하루에 한 번
       buddy(list) { if (!ready || !S.dog) return null; const r = PetCore.buddySet(S, list, now(), pauses()); if (r && r.changed) commit('care', 'buddy'); return r; },      // 259단계: 내 방에 온 친구 펫 → 애정도 20% 느리게
       comeBack(pets) {
@@ -11627,7 +11720,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             <div class="rm-card" hidden></div>
           </div>
           <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 'button')}${g('aff', UIC('aff'), 'Affection')}</div>${Grad.xpHTML()}${typeof Rank !== 'undefined' ? Rank.btnHTML() : ''}
-            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${StudyCTA.html('in-room')}${WalkCTA.html()}${DailyQuest.btnHTML()}${Album.btnHTML()}<button class="study-cta move-cta in-room" type="button" aria-label="Move furniture" aria-pressed="false" hidden><span class="sc-ic">${MOVE_IC}</span><span class="sc-tx" aria-hidden="true"><b>Move</b></span></button>${Grad.btnHTML()}
+            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${StudyCTA.html('in-room')}${WalkCTA.html()}${Picnic.btnHTML()}${DailyQuest.btnHTML()}${Album.btnHTML()}<button class="study-cta move-cta in-room" type="button" aria-label="Move furniture" aria-pressed="false" hidden><span class="sc-ic">${MOVE_IC}</span><span class="sc-tx" aria-hidden="true"><b>Move</b></span></button>${Grad.btnHTML()}
             <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav></div>
           <div class="pr-pop" role="dialog" aria-label="Cleanliness" hidden></div>
           <div class="pr-ckp" role="dialog" aria-label="Active time" hidden></div>
@@ -11686,7 +11779,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         sec.querySelector('.study-cta').addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
         { const wb = sec.querySelector('.walk-cta'); if (wb) wb.addEventListener('click', () => { Sound.tap(); Shell.go(WalkScreen, {}); }); }
         Grad.wire(E);      // 171단계: 졸업 버튼·한국 버튼·벽 사진
-        if (typeof Friends !== 'undefined') { try { Friends.room(E, sec); } catch (e) { console.warn('friends room', e); } }      // 226단계: 외출 중 빈 방 · 친구 펫 손님
+        if (typeof Friends !== 'undefined') { try { Friends.room(E, sec); } catch (e) { console.warn('friends room', e); } }
+        try { Picnic.room(E, sec); } catch (e) { console.warn('picnic room', e); }      // 265단계: 피크닉 단추 · 피크닉 중이면 빈 방      // 226단계: 외출 중 빈 방 · 친구 펫 손님
         { const qb = sec.querySelector('.quest-cta'), ab = sec.querySelector('.album-cta');      // 207·208단계: 오늘의 퀘스트 · 포토카드 앨범
           if (qb) qb.addEventListener('click', () => { Sound.tap(); DailyQuest.open(); });
           if (ab) ab.addEventListener('click', () => { Sound.tap(); Shell.go(Album.Screen); });
@@ -12014,6 +12108,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           else if (Shop.tab === 'wear') { body.appendChild(wearTab()); return; }
           else if (Shop.tab === 'toys') PET_CONFIG.items.filter((it) => it.kind === 'toy' && (!it.sp || it.sp === sp)).map((it, k) => [it, k]).sort((a, b) => a[0].price - b[0].price || a[1] - b[1]).forEach(([it], i) => grid.appendChild(toyCard(it, i)));      // 228단계: 싼 것부터
           else if (Shop.tab === 'furniture') {
+            if (Shop.focus === 'bowl') Shop.place = 'room';      // 방 그릇으로 가는 길은 Room
+            body.appendChild(Picnic.placeChips(Shop.place || 'room', (k) => { Shop.place = k; render(); }));      // 265단계: Room · Yard · Beach · Camp
+            if ((Shop.place || 'room') !== 'room') { Picnic.shopBody(body, Shop.place, { coinIc, CHECK_IC, PLACE_IC, once, refuse, opId, render }); return; }
             body.appendChild(styleChips());
             const wrap = h('div', 'sh-lines'), st = Shop.style || 'all';
             /* 24단계: 스타일 하나를 고르면 종류마다 한 줄(세로로 한 장씩) 대신 한 판에 가로로 (카드마다 종류 이름) */
@@ -12240,6 +12337,522 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
 
   /* ───────── 설정: 화면은 하나(music_sheet.js의 Settings 시트). 예전의 소리 파일 바꾸기·초안 시험 도구는 사용자 화면에서 뺌 ───────── */
   const Settings = { open: () => MusicSheet.open(), close: () => MusicSheet.close(), isOpen: () => MusicSheet.isOpen() };
+  /* 265단계: 피크닉 자료 (build/picnic_data.py가 assets/picnic/manifest.json에서 만듦 — 고치지 말고 다시 만들기) */
+  const PICNIC_DATA = {"icon":"assets/picnic/icons/picnic.png","order":["yard","beach","camp"],"visit":{"maxMinutes":60,"affectionNaturalLossMultiplier":0.8},"colors":{"red":{"ko":"빨강","en":"Red"},"blue":{"ko":"파랑","en":"Blue"},"green":{"ko":"초록","en":"Green"},"black":{"ko":"검정","en":"Black"}},"dest":{"yard":{"name":{"ko":"마당","en":"Yard"},"bg":"assets/yard/background.png","size":[1536,1024],"fam":{"pool":{"name":{"ko":"튜브 풀장","en":"Inflatable Pool"},"kind":"splash","ground":[0.25,0.845],"w":0.34,"price":["dog","bed"]},"sandbox":{"name":{"ko":"모래놀이터","en":"Sandbox"},"kind":"dig","ground":[0.73,0.8],"w":0.29,"price":["hamster","sandbath"]},"statue":{"name":{"ko":"조각상","en":"Garden Statue"},"kind":"display","ground":[0.38,0.54],"w":0.17,"price":["dog","lamp"]},"birdhouse":{"name":{"ko":"새집","en":"Birdhouse"},"kind":"birdVisit","ground":[0.785,0.545],"w":0.2,"price":["dog","house"]}},"items":[{"id":"yard.basic.pool","fam":"pool","theme":"basic","themeName":{"ko":"베이직","en":"Basic"},"tier":1,"img":"assets/yard/items/basic/pool.png","ground":[0.499,0.793],"bounds":[0.043,0.2012,0.957,0.7949],"front":"assets/yard/items/basic/pool-front.png","petFoot":[0.499,0.5583],"effectOrigin":[0.499,0.4752]},{"id":"yard.basic.sandbox","fam":"sandbox","theme":"basic","themeName":{"ko":"베이직","en":"Basic"},"tier":1,"img":"assets/yard/items/basic/sandbox.png","ground":[0.498,0.75],"bounds":[0.043,0.2441,0.9551,0.752],"front":"assets/yard/items/basic/sandbox-front.png","petFoot":[0.498,0.5744],"effectOrigin":[0.498,0.5033]},{"id":"yard.basic.statue","fam":"statue","theme":"basic","themeName":{"ko":"베이직","en":"Basic"},"tier":1,"img":"assets/yard/items/basic/statue.png","ground":[0.498,0.9531],"bounds":[0.0684,0.0449,0.9297,0.9551]},{"id":"yard.basic.birdhouse","fam":"birdhouse","theme":"basic","themeName":{"ko":"베이직","en":"Basic"},"tier":1,"img":"assets/yard/items/basic/birdhouse.png","ground":[0.499,0.9531],"bounds":[0.1836,0.043,0.8164,0.9551],"entrance":[0.4973,0.3828]},{"id":"yard.modern.pool","fam":"pool","theme":"modern","themeName":{"ko":"모던 시티","en":"Modern City"},"tier":2,"img":"assets/yard/items/modern/pool.png","ground":[0.5,0.7988],"bounds":[0.0449,0.1973,0.957,0.8008],"front":"assets/yard/items/modern/pool-front.png","petFoot":[0.5,0.5552],"effectOrigin":[0.5,0.4707]},{"id":"yard.modern.sandbox","fam":"sandbox","theme":"modern","themeName":{"ko":"모던 시티","en":"Modern City"},"tier":2,"img":"assets/yard/items/modern/sandbox.png","ground":[0.498,0.7422],"bounds":[0.043,0.2559,0.9551,0.7441],"front":"assets/yard/items/modern/sandbox-front.png","petFoot":[0.498,0.5376],"effectOrigin":[0.498,0.4692]},{"id":"yard.modern.statue","fam":"statue","theme":"modern","themeName":{"ko":"모던 시티","en":"Modern City"},"tier":2,"img":"assets/yard/items/modern/statue.png","ground":[0.499,0.957],"bounds":[0.084,0.041,0.916,0.959]},{"id":"yard.modern.birdhouse","fam":"birdhouse","theme":"modern","themeName":{"ko":"모던 시티","en":"Modern City"},"tier":2,"img":"assets/yard/items/modern/birdhouse.png","ground":[0.501,0.9551],"bounds":[0.2246,0.0449,0.7793,0.957],"entrance":[0.5046,0.3782]},{"id":"yard.gothic.pool","fam":"pool","theme":"gothic","themeName":{"ko":"고딕","en":"Gothic"},"tier":3,"img":"assets/yard/items/gothic/pool.png","ground":[0.5,0.7754],"bounds":[0.0449,0.2148,0.957,0.7773],"front":"assets/yard/items/gothic/pool-front.png","petFoot":[0.5,0.5517],"effectOrigin":[0.5,0.473]},{"id":"yard.gothic.sandbox","fam":"sandbox","theme":"gothic","themeName":{"ko":"고딕","en":"Gothic"},"tier":3,"img":"assets/yard/items/gothic/sandbox.png","ground":[0.499,0.7383],"bounds":[0.043,0.2559,0.957,0.7402],"front":"assets/yard/items/gothic/sandbox-front.png","petFoot":[0.499,0.547],"effectOrigin":[0.499,0.4792]},{"id":"yard.gothic.statue","fam":"statue","theme":"gothic","themeName":{"ko":"고딕","en":"Gothic"},"tier":3,"img":"assets/yard/items/gothic/statue.png","ground":[0.498,0.9551],"bounds":[0.127,0.041,0.8711,0.957]},{"id":"yard.gothic.birdhouse","fam":"birdhouse","theme":"gothic","themeName":{"ko":"고딕","en":"Gothic"},"tier":3,"img":"assets/yard/items/gothic/birdhouse.png","ground":[0.499,0.9551],"bounds":[0.2383,0.041,0.7617,0.957],"entrance":[0.4993,0.5172]},{"id":"yard.baroque.pool","fam":"pool","theme":"baroque","themeName":{"ko":"바로크","en":"Baroque"},"tier":4,"img":"assets/yard/items/baroque/pool.png","ground":[0.498,0.7773],"bounds":[0.043,0.2227,0.9551,0.7793],"front":"assets/yard/items/baroque/pool-front.png","petFoot":[0.498,0.5649],"effectOrigin":[0.498,0.487]},{"id":"yard.baroque.sandbox","fam":"sandbox","theme":"baroque","themeName":{"ko":"바로크","en":"Baroque"},"tier":4,"img":"assets/yard/items/baroque/sandbox.png","ground":[0.499,0.7402],"bounds":[0.043,0.2539,0.957,0.7422],"front":"assets/yard/items/baroque/sandbox-front.png","petFoot":[0.499,0.5485],"effectOrigin":[0.499,0.4801]},{"id":"yard.baroque.statue","fam":"statue","theme":"baroque","themeName":{"ko":"바로크","en":"Baroque"},"tier":4,"img":"assets/yard/items/baroque/statue.png","ground":[0.498,0.9531],"bounds":[0.0859,0.0449,0.9121,0.9551]},{"id":"yard.baroque.birdhouse","fam":"birdhouse","theme":"baroque","themeName":{"ko":"바로크","en":"Baroque"},"tier":4,"img":"assets/yard/items/baroque/birdhouse.png","ground":[0.498,0.9551],"bounds":[0.1934,0.043,0.8047,0.957],"entrance":[0.4998,0.4932]},{"id":"yard.dancheong.pool","fam":"pool","theme":"dancheong","themeName":{"ko":"단청 한옥","en":"Hanok Palace"},"tier":3,"img":"assets/yard/items/dancheong/pool.png","ground":[0.499,0.7793],"bounds":[0.0449,0.2148,0.9551,0.7812],"front":"assets/yard/items/dancheong/pool-front.png","petFoot":[0.499,0.554],"effectOrigin":[0.499,0.4747]},{"id":"yard.dancheong.sandbox","fam":"sandbox","theme":"dancheong","themeName":{"ko":"단청 한옥","en":"Hanok Palace"},"tier":3,"img":"assets/yard/items/dancheong/sandbox.png","ground":[0.499,0.7285],"bounds":[0.043,0.2617,0.957,0.7305],"front":"assets/yard/items/dancheong/sandbox-front.png","petFoot":[0.499,0.5691],"effectOrigin":[0.499,0.5035]},{"id":"yard.dancheong.statue","fam":"statue","theme":"dancheong","themeName":{"ko":"단청 한옥","en":"Hanok Palace"},"tier":3,"img":"assets/yard/items/dancheong/statue.png","ground":[0.4971,0.9551],"bounds":[0.2305,0.043,0.7656,0.957]},{"id":"yard.dancheong.birdhouse","fam":"birdhouse","theme":"dancheong","themeName":{"ko":"단청 한옥","en":"Hanok Palace"},"tier":3,"img":"assets/yard/items/dancheong/birdhouse.png","ground":[0.498,0.9551],"bounds":[0.1523,0.043,0.8457,0.957],"entrance":[0.4984,0.542]},{"id":"yard.royal.pool","fam":"pool","theme":"royal","themeName":{"ko":"클래식 로열","en":"Classic Royal"},"tier":2,"img":"assets/yard/items/royal/pool.png","ground":[0.499,0.793],"bounds":[0.0449,0.2051,0.9551,0.7949],"front":"assets/yard/items/royal/pool-front.png","petFoot":[0.499,0.5736],"effectOrigin":[0.499,0.491]},{"id":"yard.royal.sandbox","fam":"sandbox","theme":"royal","themeName":{"ko":"클래식 로열","en":"Classic Royal"},"tier":2,"img":"assets/yard/items/royal/sandbox.png","ground":[0.498,0.7363],"bounds":[0.043,0.2559,0.9551,0.7383],"front":"assets/yard/items/royal/sandbox-front.png","petFoot":[0.498,0.5879],"effectOrigin":[0.498,0.5203]},{"id":"yard.royal.statue","fam":"statue","theme":"royal","themeName":{"ko":"클래식 로열","en":"Classic Royal"},"tier":2,"img":"assets/yard/items/royal/statue.png","ground":[0.5,0.9512],"bounds":[0.207,0.041,0.7949,0.9531]},{"id":"yard.royal.birdhouse","fam":"birdhouse","theme":"royal","themeName":{"ko":"클래식 로열","en":"Classic Royal"},"tier":2,"img":"assets/yard/items/royal/birdhouse.png","ground":[0.498,0.9551],"bounds":[0.2305,0.043,0.7676,0.957],"entrance":[0.5006,0.4782]},{"id":"yard.princess.pool","fam":"pool","theme":"princess","themeName":{"ko":"공주","en":"Princess"},"tier":3,"img":"assets/yard/items/princess/pool.png","ground":[0.499,0.7871],"bounds":[0.043,0.207,0.957,0.7891],"front":"assets/yard/items/princess/pool-front.png","petFoot":[0.499,0.5338],"effectOrigin":[0.499,0.4524]},{"id":"yard.princess.sandbox","fam":"sandbox","theme":"princess","themeName":{"ko":"공주","en":"Princess"},"tier":3,"img":"assets/yard/items/princess/sandbox.png","ground":[0.499,0.7539],"bounds":[0.043,0.2422,0.957,0.7559],"front":"assets/yard/items/princess/sandbox-front.png","petFoot":[0.499,0.5319],"effectOrigin":[0.499,0.46]},{"id":"yard.princess.statue","fam":"statue","theme":"princess","themeName":{"ko":"공주","en":"Princess"},"tier":3,"img":"assets/yard/items/princess/statue.png","ground":[0.5,0.9512],"bounds":[0.0645,0.0449,0.9375,0.9531]},{"id":"yard.princess.birdhouse","fam":"birdhouse","theme":"princess","themeName":{"ko":"공주","en":"Princess"},"tier":3,"img":"assets/yard/items/princess/birdhouse.png","ground":[0.498,0.9551],"bounds":[0.2422,0.043,0.7559,0.957],"entrance":[0.4923,0.5462]},{"id":"yard.space.pool","fam":"pool","theme":"space","themeName":{"ko":"우주","en":"Space"},"tier":4,"img":"assets/yard/items/space/pool.png","ground":[0.5,0.7773],"bounds":[0.0449,0.2168,0.957,0.7793],"front":"assets/yard/items/space/pool-front.png","petFoot":[0.5,0.5439],"effectOrigin":[0.5,0.4652]},{"id":"yard.space.sandbox","fam":"sandbox","theme":"space","themeName":{"ko":"우주","en":"Space"},"tier":4,"img":"assets/yard/items/space/sandbox.png","ground":[0.499,0.748],"bounds":[0.043,0.252,0.957,0.75],"front":"assets/yard/items/space/sandbox-front.png","petFoot":[0.499,0.556],"effectOrigin":[0.499,0.4863]},{"id":"yard.space.statue","fam":"statue","theme":"space","themeName":{"ko":"우주","en":"Space"},"tier":4,"img":"assets/yard/items/space/statue.png","ground":[0.499,0.9551],"bounds":[0.1914,0.0449,0.8086,0.957]},{"id":"yard.space.birdhouse","fam":"birdhouse","theme":"space","themeName":{"ko":"우주","en":"Space"},"tier":4,"img":"assets/yard/items/space/birdhouse.png","ground":[0.499,0.9531],"bounds":[0.1465,0.043,0.8535,0.9551],"entrance":[0.5004,0.4389]},{"id":"yard.brick_pop.pool","fam":"pool","theme":"brick_pop","themeName":{"ko":"블록 팝","en":"Brick Pop"},"tier":3,"img":"assets/yard/items/brick_pop/pool.png","ground":[0.499,0.7949],"bounds":[0.0449,0.2012,0.9551,0.7969],"front":"assets/yard/items/brick_pop/pool-front.png","petFoot":[0.499,0.5682],"effectOrigin":[0.499,0.4848]},{"id":"yard.brick_pop.sandbox","fam":"sandbox","theme":"brick_pop","themeName":{"ko":"블록 팝","en":"Brick Pop"},"tier":3,"img":"assets/yard/items/brick_pop/sandbox.png","ground":[0.498,0.7383],"bounds":[0.043,0.2598,0.9551,0.7402],"front":"assets/yard/items/brick_pop/sandbox-front.png","petFoot":[0.498,0.5994],"effectOrigin":[0.498,0.5322]},{"id":"yard.brick_pop.statue","fam":"statue","theme":"brick_pop","themeName":{"ko":"블록 팝","en":"Brick Pop"},"tier":3,"img":"assets/yard/items/brick_pop/statue.png","ground":[0.498,0.9531],"bounds":[0.1367,0.043,0.8613,0.9551]},{"id":"yard.brick_pop.birdhouse","fam":"birdhouse","theme":"brick_pop","themeName":{"ko":"블록 팝","en":"Brick Pop"},"tier":3,"img":"assets/yard/items/brick_pop/birdhouse.png","ground":[0.498,0.9531],"bounds":[0.1855,0.043,0.8125,0.9551],"entrance":[0.4951,0.3883]},{"id":"yard.cozy_cabin.pool","fam":"pool","theme":"cozy_cabin","themeName":{"ko":"숲속 오두막","en":"Cozy Cabin"},"tier":2,"img":"assets/yard/items/cozy_cabin/pool.png","ground":[0.499,0.7832],"bounds":[0.043,0.2129,0.957,0.7852],"front":"assets/yard/items/cozy_cabin/pool-front.png","petFoot":[0.499,0.5565],"effectOrigin":[0.499,0.4763]},{"id":"yard.cozy_cabin.sandbox","fam":"sandbox","theme":"cozy_cabin","themeName":{"ko":"숲속 오두막","en":"Cozy Cabin"},"tier":2,"img":"assets/yard/items/cozy_cabin/sandbox.png","ground":[0.499,0.748],"bounds":[0.043,0.2461,0.957,0.75],"front":"assets/yard/items/cozy_cabin/sandbox-front.png","petFoot":[0.499,0.5448],"effectOrigin":[0.499,0.4742]},{"id":"yard.cozy_cabin.statue","fam":"statue","theme":"cozy_cabin","themeName":{"ko":"숲속 오두막","en":"Cozy Cabin"},"tier":2,"img":"assets/yard/items/cozy_cabin/statue.png","ground":[0.498,0.9551],"bounds":[0.2168,0.043,0.7812,0.957]},{"id":"yard.cozy_cabin.birdhouse","fam":"birdhouse","theme":"cozy_cabin","themeName":{"ko":"숲속 오두막","en":"Cozy Cabin"},"tier":2,"img":"assets/yard/items/cozy_cabin/birdhouse.png","ground":[0.498,0.9551],"bounds":[0.1641,0.043,0.834,0.957],"entrance":[0.4948,0.463]},{"id":"yard.pure_white.pool","fam":"pool","theme":"pure_white","themeName":{"ko":"퓨어 화이트","en":"Pure White"},"tier":2,"img":"assets/yard/items/pure_white/pool.png","ground":[0.499,0.791],"bounds":[0.0449,0.207,0.9551,0.793],"front":"assets/yard/items/pure_white/pool-front.png","petFoot":[0.499,0.5439],"effectOrigin":[0.499,0.4619]},{"id":"yard.pure_white.sandbox","fam":"sandbox","theme":"pure_white","themeName":{"ko":"퓨어 화이트","en":"Pure White"},"tier":2,"img":"assets/yard/items/pure_white/sandbox.png","ground":[0.5,0.7461],"bounds":[0.0449,0.25,0.957,0.748],"front":"assets/yard/items/pure_white/sandbox-front.png","petFoot":[0.5,0.5404],"effectOrigin":[0.5,0.4707]},{"id":"yard.pure_white.statue","fam":"statue","theme":"pure_white","themeName":{"ko":"퓨어 화이트","en":"Pure White"},"tier":2,"img":"assets/yard/items/pure_white/statue.png","ground":[0.499,0.9512],"bounds":[0.1973,0.0449,0.8027,0.9531]},{"id":"yard.pure_white.birdhouse","fam":"birdhouse","theme":"pure_white","themeName":{"ko":"퓨어 화이트","en":"Pure White"},"tier":2,"img":"assets/yard/items/pure_white/birdhouse.png","ground":[0.499,0.9531],"bounds":[0.1602,0.043,0.8398,0.9551],"entrance":[0.4925,0.4292]},{"id":"yard.jungle_haven.pool","fam":"pool","theme":"jungle_haven","themeName":{"ko":"정글","en":"Jungle Haven"},"tier":4,"img":"assets/yard/items/jungle_haven/pool.png","ground":[0.499,0.791],"bounds":[0.043,0.207,0.957,0.793],"front":"assets/yard/items/jungle_haven/pool-front.png","petFoot":[0.499,0.5537],"effectOrigin":[0.499,0.4717]},{"id":"yard.jungle_haven.sandbox","fam":"sandbox","theme":"jungle_haven","themeName":{"ko":"정글","en":"Jungle Haven"},"tier":4,"img":"assets/yard/items/jungle_haven/sandbox.png","ground":[0.498,0.7578],"bounds":[0.043,0.2402,0.9551,0.7598],"front":"assets/yard/items/jungle_haven/sandbox-front.png","petFoot":[0.498,0.5461],"effectOrigin":[0.498,0.4734]},{"id":"yard.jungle_haven.statue","fam":"statue","theme":"jungle_haven","themeName":{"ko":"정글","en":"Jungle Haven"},"tier":4,"img":"assets/yard/items/jungle_haven/statue.png","ground":[0.498,0.9551],"bounds":[0.1562,0.043,0.8418,0.957]},{"id":"yard.jungle_haven.birdhouse","fam":"birdhouse","theme":"jungle_haven","themeName":{"ko":"정글","en":"Jungle Haven"},"tier":4,"img":"assets/yard/items/jungle_haven/birdhouse.png","ground":[0.499,0.9551],"bounds":[0.1816,0.043,0.8184,0.957],"entrance":[0.5088,0.4414]},{"id":"yard.default.pool","fam":"pool","theme":"default","themeName":{"ko":"낡은 방","en":"Old Room"},"tier":1,"img":"assets/yard/items/default/pool.png","ground":[0.499,0.7852],"bounds":[0.043,0.2129,0.957,0.7871],"front":"assets/yard/items/default/pool-front.png","petFoot":[0.499,0.5508],"effectOrigin":[0.499,0.4704]},{"id":"yard.default.sandbox","fam":"sandbox","theme":"default","themeName":{"ko":"낡은 방","en":"Old Room"},"tier":1,"img":"assets/yard/items/default/sandbox.png","ground":[0.499,0.7188],"bounds":[0.043,0.2734,0.957,0.7207],"front":"assets/yard/items/default/sandbox-front.png","petFoot":[0.499,0.5439],"effectOrigin":[0.499,0.4813]},{"id":"yard.default.statue","fam":"statue","theme":"default","themeName":{"ko":"낡은 방","en":"Old Room"},"tier":1,"img":"assets/yard/items/default/statue.png","ground":[0.499,0.9531],"bounds":[0.166,0.043,0.834,0.9551]},{"id":"yard.default.birdhouse","fam":"birdhouse","theme":"default","themeName":{"ko":"낡은 방","en":"Old Room"},"tier":1,"img":"assets/yard/items/default/birdhouse.png","ground":[0.498,0.9551],"bounds":[0.1621,0.043,0.8359,0.957],"entrance":[0.4901,0.4198]},{"id":"yard.oak.pool","fam":"pool","theme":"oak","themeName":{"ko":"오크","en":"Cozy Oak"},"tier":1,"img":"assets/yard/items/oak/pool.png","ground":[0.5,0.7852],"bounds":[0.0449,0.2148,0.957,0.7871],"front":"assets/yard/items/oak/pool-front.png","petFoot":[0.5,0.5408],"effectOrigin":[0.5,0.4607]},{"id":"yard.oak.sandbox","fam":"sandbox","theme":"oak","themeName":{"ko":"오크","en":"Cozy Oak"},"tier":1,"img":"assets/yard/items/oak/sandbox.png","ground":[0.499,0.7539],"bounds":[0.043,0.2402,0.957,0.7559],"front":"assets/yard/items/oak/sandbox-front.png","petFoot":[0.499,0.5518],"effectOrigin":[0.499,0.4796]},{"id":"yard.oak.statue","fam":"statue","theme":"oak","themeName":{"ko":"오크","en":"Cozy Oak"},"tier":1,"img":"assets/yard/items/oak/statue.png","ground":[0.499,0.9551],"bounds":[0.207,0.0449,0.793,0.957]},{"id":"yard.oak.birdhouse","fam":"birdhouse","theme":"oak","themeName":{"ko":"오크","en":"Cozy Oak"},"tier":1,"img":"assets/yard/items/oak/birdhouse.png","ground":[0.502,0.9551],"bounds":[0.1777,0.043,0.8281,0.957],"entrance":[0.4995,0.3798]},{"id":"yard.ribbon.pool","fam":"pool","theme":"ribbon","themeName":{"ko":"리본 궁전","en":"Ribbon Palace"},"tier":3,"img":"assets/yard/items/ribbon/pool.png","ground":[0.499,0.7852],"bounds":[0.043,0.2109,0.957,0.7871],"front":"assets/yard/items/ribbon/pool-front.png","petFoot":[0.499,0.5373],"effectOrigin":[0.499,0.4566]},{"id":"yard.ribbon.sandbox","fam":"sandbox","theme":"ribbon","themeName":{"ko":"리본 궁전","en":"Ribbon Palace"},"tier":3,"img":"assets/yard/items/ribbon/sandbox.png","ground":[0.499,0.7246],"bounds":[0.043,0.2734,0.957,0.7266],"front":"assets/yard/items/ribbon/sandbox-front.png","petFoot":[0.499,0.5385],"effectOrigin":[0.499,0.4751]},{"id":"yard.ribbon.statue","fam":"statue","theme":"ribbon","themeName":{"ko":"리본 궁전","en":"Ribbon Palace"},"tier":3,"img":"assets/yard/items/ribbon/statue.png","ground":[0.498,0.9551],"bounds":[0.0762,0.0449,0.9219,0.957]},{"id":"yard.ribbon.birdhouse","fam":"birdhouse","theme":"ribbon","themeName":{"ko":"리본 궁전","en":"Ribbon Palace"},"tier":3,"img":"assets/yard/items/ribbon/birdhouse.png","ground":[0.498,0.9551],"bounds":[0.1797,0.043,0.8184,0.957],"entrance":[0.4948,0.4596]},{"id":"yard.lavender.pool","fam":"pool","theme":"lavender","themeName":{"ko":"라벤더 드림","en":"Lavender Dream"},"tier":3,"img":"assets/yard/items/lavender/pool.png","ground":[0.499,0.7852],"bounds":[0.0527,0.2109,0.9473,0.7871],"front":"assets/yard/items/lavender/pool-front.png","petFoot":[0.499,0.549],"effectOrigin":[0.499,0.4683]},{"id":"yard.lavender.sandbox","fam":"sandbox","theme":"lavender","themeName":{"ko":"라벤더 드림","en":"Lavender Dream"},"tier":3,"img":"assets/yard/items/lavender/sandbox.png","ground":[0.499,0.7266],"bounds":[0.0508,0.2676,0.9492,0.7285],"front":"assets/yard/items/lavender/sandbox-front.png","petFoot":[0.499,0.506],"effectOrigin":[0.499,0.4414]},{"id":"yard.lavender.statue","fam":"statue","theme":"lavender","themeName":{"ko":"라벤더 드림","en":"Lavender Dream"},"tier":3,"img":"assets/yard/items/lavender/statue.png","ground":[0.498,0.9434],"bounds":[0.1348,0.0527,0.8633,0.9453]},{"id":"yard.lavender.birdhouse","fam":"birdhouse","theme":"lavender","themeName":{"ko":"라벤더 드림","en":"Lavender Dream"},"tier":3,"img":"assets/yard/items/lavender/birdhouse.png","ground":[0.499,0.9453],"bounds":[0.2129,0.0527,0.7871,0.9473],"entrance":[0.4974,0.4411]},{"id":"yard.forest.pool","fam":"pool","theme":"forest","themeName":{"ko":"숲속 코티지","en":"Forest Cottage"},"tier":1,"img":"assets/yard/items/forest/pool.png","ground":[0.499,0.7754],"bounds":[0.043,0.2207,0.957,0.7773],"front":"assets/yard/items/forest/pool-front.png","petFoot":[0.499,0.5571],"effectOrigin":[0.499,0.4792]},{"id":"yard.forest.sandbox","fam":"sandbox","theme":"forest","themeName":{"ko":"숲속 코티지","en":"Forest Cottage"},"tier":1,"img":"assets/yard/items/forest/sandbox.png","ground":[0.499,0.7305],"bounds":[0.043,0.2637,0.957,0.7324],"front":"assets/yard/items/forest/sandbox-front.png","petFoot":[0.499,0.5477],"effectOrigin":[0.499,0.482]},{"id":"yard.forest.statue","fam":"statue","theme":"forest","themeName":{"ko":"숲속 코티지","en":"Forest Cottage"},"tier":1,"img":"assets/yard/items/forest/statue.png","ground":[0.498,0.9531],"bounds":[0.1094,0.043,0.8887,0.9551]},{"id":"yard.forest.birdhouse","fam":"birdhouse","theme":"forest","themeName":{"ko":"숲속 코티지","en":"Forest Cottage"},"tier":1,"img":"assets/yard/items/forest/birdhouse.png","ground":[0.499,0.9551],"bounds":[0.168,0.043,0.832,0.957],"entrance":[0.4956,0.4729]},{"id":"yard.moon.pool","fam":"pool","theme":"moon","themeName":{"ko":"달 기지","en":"Moon Station"},"tier":4,"img":"assets/yard/items/moon/pool.png","ground":[0.499,0.7852],"bounds":[0.0527,0.2109,0.9473,0.7871],"front":"assets/yard/items/moon/pool-front.png","petFoot":[0.499,0.549],"effectOrigin":[0.499,0.4683]},{"id":"yard.moon.sandbox","fam":"sandbox","theme":"moon","themeName":{"ko":"달 기지","en":"Moon Station"},"tier":4,"img":"assets/yard/items/moon/sandbox.png","ground":[0.499,0.7559],"bounds":[0.0527,0.2402,0.9473,0.7578],"front":"assets/yard/items/moon/sandbox-front.png","petFoot":[0.499,0.5889],"effectOrigin":[0.499,0.5165]},{"id":"yard.moon.statue","fam":"statue","theme":"moon","themeName":{"ko":"달 기지","en":"Moon Station"},"tier":4,"img":"assets/yard/items/moon/statue.png","ground":[0.498,0.9453],"bounds":[0.1523,0.0527,0.8457,0.9473]},{"id":"yard.moon.birdhouse","fam":"birdhouse","theme":"moon","themeName":{"ko":"달 기지","en":"Moon Station"},"tier":4,"img":"assets/yard/items/moon/birdhouse.png","ground":[0.499,0.9512],"bounds":[0.2109,0.0508,0.7891,0.9531],"entrance":[0.4963,0.4558]}]},"beach":{"name":{"ko":"바닷가","en":"Beach"},"bg":"assets/picnic/beach/background.png","size":[1536,1024],"fam":{"parasol":{"name":{"ko":"비치 파라솔","en":"Beach Parasol"},"kind":"shade_rest","ground":[0.24,0.59],"w":0.3,"price":["dog","house"],"style":"basic","act":{"kind":"shade_rest","petFoot":[0.7,0.916],"maxVisiblePetSize":[0.26,0.32],"drawOrder":["sprite","pet"]}},"mat":{"name":{"ko":"비치발리볼과 돗자리","en":"Beach Volleyball & Mat"},"kind":"rest_or_volley","ground":[0.34,0.86],"w":0.3,"price":["dog","bed"],"style":"basic","act":{"kind":"rest_or_volley","petFoot":[0.43,0.562],"maxVisiblePetSize":[0.34,0.39],"drawOrder":["sprite","pet","ball"],"ball":{"startOnMat":[0.8,0.56],"anchorOnBall":[0.5,0.95],"canvasWidth":0.2,"contactOnMat":[0.6,0.5],"idleRule":"Draw exactly one ball. Move the same layer during play, then return it to startOnMat. The composite storeSprite is for the shop and inventory only."}}},"chair":{"name":{"ko":"천 접이식 비치 의자","en":"Folding Beach Chair"},"kind":"sit","ground":[0.71,0.69],"w":0.23,"price":["dog","bed"],"style":"basic","act":{"kind":"sit","petFoot":[0.45,0.605],"maxVisiblePetSize":[0.45,0.43],"drawOrder":["sprite","pet"]}},"sandcastle":{"name":{"ko":"모래성 세트","en":"Sandcastle Set"},"kind":"dig","ground":[0.76,0.9],"w":0.21,"price":["hamster","sandbath"],"style":"basic","act":{"kind":"dig","petFoot":[0.235,0.928],"maxVisiblePetSize":[0.33,0.36],"drawOrder":["sprite","pet","sand-effect"],"effectOrigin":[0.39,0.911],"fx":"sand-kick","clip":"burst"}}},"items":[{"id":"beach.red.parasol","fam":"parasol","color":"red","tier":1,"img":"assets/picnic/beach/red/parasol.png","shop":"assets/picnic/beach/red/parasol.png","ground":[0.5,0.9492],"bounds":[0.0508,0.0508,0.9492,0.9492]},{"id":"beach.blue.parasol","fam":"parasol","color":"blue","tier":1,"img":"assets/picnic/beach/blue/parasol.png","shop":"assets/picnic/beach/blue/parasol.png","ground":[0.5,0.9492],"bounds":[0.0527,0.0508,0.9453,0.9492]},{"id":"beach.green.parasol","fam":"parasol","color":"green","tier":1,"img":"assets/picnic/beach/green/parasol.png","shop":"assets/picnic/beach/green/parasol.png","ground":[0.5,0.9492],"bounds":[0.0527,0.0508,0.9473,0.9492]},{"id":"beach.black.parasol","fam":"parasol","color":"black","tier":1,"img":"assets/picnic/beach/black/parasol.png","shop":"assets/picnic/beach/black/parasol.png","ground":[0.5,0.9492],"bounds":[0.0527,0.0508,0.9473,0.9492]},{"id":"beach.red.mat","fam":"mat","color":"red","tier":1,"img":"assets/picnic/beach/red/mat.png","shop":"assets/picnic/beach/red/mat-set.png","ground":[0.5,0.6426],"bounds":[0.0508,0.3555,0.9492,0.6426],"ball":"assets/picnic/beach/red/volleyball.png","ballBounds":[0.0605,0.0508,0.9395,0.9473]},{"id":"beach.blue.mat","fam":"mat","color":"blue","tier":1,"img":"assets/picnic/beach/blue/mat.png","shop":"assets/picnic/beach/blue/mat-set.png","ground":[0.5,0.6406],"bounds":[0.0508,0.3574,0.9492,0.6406],"ball":"assets/picnic/beach/blue/volleyball.png","ballBounds":[0.0605,0.0508,0.9395,0.9492]},{"id":"beach.green.mat","fam":"mat","color":"green","tier":1,"img":"assets/picnic/beach/green/mat.png","shop":"assets/picnic/beach/green/mat-set.png","ground":[0.5,0.6465],"bounds":[0.0508,0.3516,0.9492,0.6465],"ball":"assets/picnic/beach/green/volleyball.png","ballBounds":[0.0664,0.0508,0.9336,0.9492]},{"id":"beach.black.mat","fam":"mat","color":"black","tier":1,"img":"assets/picnic/beach/black/mat.png","shop":"assets/picnic/beach/black/mat-set.png","ground":[0.5,0.6465],"bounds":[0.0508,0.3535,0.9492,0.6465],"ball":"assets/picnic/beach/black/volleyball.png","ballBounds":[0.0645,0.0508,0.9355,0.9492]},{"id":"beach.red.chair","fam":"chair","color":"red","tier":1,"img":"assets/picnic/beach/red/chair.png","shop":"assets/picnic/beach/red/chair.png","ground":[0.5,0.9492],"bounds":[0.082,0.0508,0.916,0.9492]},{"id":"beach.blue.chair","fam":"chair","color":"blue","tier":1,"img":"assets/picnic/beach/blue/chair.png","shop":"assets/picnic/beach/blue/chair.png","ground":[0.5,0.9492],"bounds":[0.0664,0.0508,0.9316,0.9492]},{"id":"beach.green.chair","fam":"chair","color":"green","tier":1,"img":"assets/picnic/beach/green/chair.png","shop":"assets/picnic/beach/green/chair.png","ground":[0.5,0.9492],"bounds":[0.0859,0.0508,0.9141,0.9492]},{"id":"beach.black.chair","fam":"chair","color":"black","tier":1,"img":"assets/picnic/beach/black/chair.png","shop":"assets/picnic/beach/black/chair.png","ground":[0.5,0.9492],"bounds":[0.0781,0.0508,0.9219,0.9492]},{"id":"beach.red.sandcastle","fam":"sandcastle","color":"red","tier":1,"img":"assets/picnic/beach/red/sandcastle.png","shop":"assets/picnic/beach/red/sandcastle.png","ground":[0.5,0.9492],"bounds":[0.0703,0.0508,0.9277,0.9492]},{"id":"beach.blue.sandcastle","fam":"sandcastle","color":"blue","tier":1,"img":"assets/picnic/beach/blue/sandcastle.png","shop":"assets/picnic/beach/blue/sandcastle.png","ground":[0.5,0.9492],"bounds":[0.0703,0.0508,0.9277,0.9492]},{"id":"beach.green.sandcastle","fam":"sandcastle","color":"green","tier":1,"img":"assets/picnic/beach/green/sandcastle.png","shop":"assets/picnic/beach/green/sandcastle.png","ground":[0.5,0.9492],"bounds":[0.0703,0.0508,0.9277,0.9492]},{"id":"beach.black.sandcastle","fam":"sandcastle","color":"black","tier":1,"img":"assets/picnic/beach/black/sandcastle.png","shop":"assets/picnic/beach/black/sandcastle.png","ground":[0.5,0.9492],"bounds":[0.0742,0.0508,0.9238,0.9492]}],"props":[]},"camp":{"name":{"ko":"캠핑장","en":"Campground"},"bg":"assets/picnic/camp/background.png","size":[1536,1024],"fam":{"chair":{"name":{"ko":"캠핑 의자","en":"Camp Chair"},"kind":"sit","ground":[0.23,0.83],"w":0.24,"price":["dog","bed"],"style":"basic","act":{"kind":"sit","petFoot":[0.4982,0.5641],"maxVisiblePetSize":[0.54,0.48],"pose":"seated","drawOrder":["sprite","pet","front"],"seatSurface":[[0.2103,0.4448],[0.7915,0.6076]]}},"rack":{"name":{"ko":"X자 조리도구 걸이","en":"Camp Kitchen Rack"},"kind":"inspect","ground":[0.76,0.61],"w":0.28,"price":["dog","lamp"],"style":"basic","act":{"kind":"inspect","petFoot":[0.946,0.7652],"maxVisiblePetSize":[0.34,0.46],"pose":"standing-facing-item","drawOrder":["sprite","pet"],"lookAt":[0.3628,0.5199]}},"tent":{"name":{"ko":"낮잠 텐트","en":"Nap Tent"},"kind":"nap","ground":[0.25,0.56],"w":0.32,"price":["dog","house"],"style":"basic","act":{"kind":"nap","petFoot":[0.5,0.7642],"maxVisiblePetSize":[0.46,0.25],"pose":"sleeping","drawOrder":["sprite","pet","front"],"floorSurface":[[0.2742,0.6767],[0.7274,0.7945]]}}},"items":[{"id":"camp.red.chair","fam":"chair","color":"red","tier":1,"img":"assets/picnic/camp/red/chair.png","shop":"assets/picnic/camp/red/chair.png","ground":[0.4982,0.897],"bounds":[0.043,0.084,0.9551,0.9141],"front":"assets/picnic/camp/red/chair-front.png"},{"id":"camp.blue.chair","fam":"chair","color":"blue","tier":1,"img":"assets/picnic/camp/blue/chair.png","shop":"assets/picnic/camp/blue/chair.png","ground":[0.4982,0.897],"bounds":[0.043,0.084,0.9551,0.9141],"front":"assets/picnic/camp/blue/chair-front.png"},{"id":"camp.green.chair","fam":"chair","color":"green","tier":1,"img":"assets/picnic/camp/green/chair.png","shop":"assets/picnic/camp/green/chair.png","ground":[0.4982,0.897],"bounds":[0.043,0.084,0.9551,0.916],"front":"assets/picnic/camp/green/chair-front.png"},{"id":"camp.black.chair","fam":"chair","color":"black","tier":1,"img":"assets/picnic/camp/black/chair.png","shop":"assets/picnic/camp/black/chair.png","ground":[0.4982,0.897],"bounds":[0.043,0.084,0.9551,0.916],"front":"assets/picnic/camp/black/chair-front.png"},{"id":"camp.red.rack","fam":"rack","color":"red","tier":1,"img":"assets/picnic/camp/red/rack.png","shop":"assets/picnic/camp/red/rack.png","ground":[0.5,0.7693],"bounds":[0.041,0.2246,0.957,0.7734]},{"id":"camp.blue.rack","fam":"rack","color":"blue","tier":1,"img":"assets/picnic/camp/blue/rack.png","shop":"assets/picnic/camp/blue/rack.png","ground":[0.5,0.7693],"bounds":[0.041,0.2246,0.957,0.7734]},{"id":"camp.green.rack","fam":"rack","color":"green","tier":1,"img":"assets/picnic/camp/green/rack.png","shop":"assets/picnic/camp/green/rack.png","ground":[0.5,0.7693],"bounds":[0.0391,0.2246,0.957,0.7734]},{"id":"camp.black.rack","fam":"rack","color":"black","tier":1,"img":"assets/picnic/camp/black/rack.png","shop":"assets/picnic/camp/black/rack.png","ground":[0.5,0.7693],"bounds":[0.041,0.2246,0.957,0.7734]},{"id":"camp.red.tent","fam":"tent","color":"red","tier":1,"img":"assets/picnic/camp/red/tent.png","shop":"assets/picnic/camp/red/tent.png","ground":[0.5,0.8438],"bounds":[0.043,0.1523,0.9551,0.8496],"front":"assets/picnic/camp/red/tent-front.png"},{"id":"camp.blue.tent","fam":"tent","color":"blue","tier":1,"img":"assets/picnic/camp/blue/tent.png","shop":"assets/picnic/camp/blue/tent.png","ground":[0.5,0.8438],"bounds":[0.043,0.1523,0.9551,0.8477],"front":"assets/picnic/camp/blue/tent-front.png"},{"id":"camp.green.tent","fam":"tent","color":"green","tier":1,"img":"assets/picnic/camp/green/tent.png","shop":"assets/picnic/camp/green/tent.png","ground":[0.5,0.8438],"bounds":[0.043,0.1504,0.9551,0.8477],"front":"assets/picnic/camp/green/tent-front.png"},{"id":"camp.black.tent","fam":"tent","color":"black","tier":1,"img":"assets/picnic/camp/black/tent.png","shop":"assets/picnic/camp/black/tent.png","ground":[0.5,0.8438],"bounds":[0.043,0.1504,0.9551,0.8477],"front":"assets/picnic/camp/black/tent-front.png"}],"props":[{"id":"camp.default.campfire","name":{"ko":"모닥불","en":"Campfire"},"img":"assets/picnic/camp/campfire.png","ground":[0.5,0.95],"kind":"watch_fire","act":{"kind":"watch_fire","pose":"rest_facing_fire","besideRing":{"choose":["left","right"],"footY":0.9,"gapFromVisibleRing":0.12,"addHalfPetVisibleWidth":true},"drawOrder":["sprite","pet"]},"place":[0.56,0.84],"w":0.18,"movable":true,"bounds":[0.0254,0.043,0.9766,0.9551]}]}},"fx":{"sparrow":{"img":"assets/yard/effects/sparrow.png","frame":[256,208],"cols":4,"anchor":[0.5,0.58],"clips":{"fly":{"frames":[0,1,2,1],"frameMs":[110,70,110,70],"loop":true},"perched":{"frames":[3],"loop":false},"enter":{"frames":[3],"loop":false,"useEntranceOcclusion":true}},"facing":"right"},"water-splash":{"img":"assets/yard/effects/water-splash.png","frame":[256,176],"cols":4,"anchor":[0.5,0.93],"clips":{"burst":{"frames":[0,1,2,3],"frameMs":[80,100,100,120],"loop":false}},"facing":null},"sand-kick":{"img":"assets/yard/effects/sand-kick.png","frame":[256,176],"cols":4,"anchor":[0.5,0.93],"clips":{"burst":{"frames":[0,1,2,3],"frameMs":[80,100,100,120],"loop":false}},"facing":null}}};
+  /* ═════════ 265단계: 피크닉 — 마당 · 바닷가 · 캠핑장 ═════════
+     · 자료: PICNIC_DATA (build/picnic_data.py가 assets/picnic/manifest.json과 마당 원본 manifest·anchors·effects에서 만듦)
+     · 저장(S.picnic): own{id: 산 시각} · scene{yard|beach|camp: {items{id: {x, y}}, fire}} · visit{id, pet, dest, from, to} · log[]
+       좌표 x, y = 가구 바닥점의 '보이는 무대' 비율(0~1). 그림 안의 점(ground·petFoot·…)은 512×512 캔버스 비율 그대로
+     · 체류: 1회 최대 60분 (시작 + 3,600,000ms, 늘어나지 않음). 실제 체류 구간만 애정도 자연 감소 × 0.80
+       → 친구 방문과 같은 PetCore.buddySet 구간 목록에 'pk:<체류 id>'로 넣음 (겹치면 합집합에 한 번만)
+     · 가격: 방 가구가 실제로 파는 값(FURN[...].price)을 그대로 읽음 — 금액을 따로 적지 않음 */
+  const PicnicCore = (() => {
+    const D = PICNIC_DATA, MAX = D.visit.maxMinutes * 60000, ORDER = D.order;
+    const ITEM = {};
+    Object.entries(D.dest).forEach(([dk, d]) => {
+      d.items.forEach((v) => { ITEM[v.id] = Object.assign({ dest: dk }, v); });
+      (d.props || []).forEach((p) => { ITEM[p.id] = Object.assign({ dest: dk, fam: 'prop:' + p.id, prop: true }, p); });
+    });
+    const famOf = (v) => (v.prop ? null : D.dest[v.dest].fam[v.fam]);
+    /* 실제 판매가: 방 가구의 같은 줄·같은 등급 값 (Basic = 1등급, 그 밖 = 4등급 — home_items.js의 판매식과 같은 항목) */
+    function price(id) {
+      const v = ITEM[id]; if (!v || v.prop) return 0;
+      const [sp, line] = famOf(v).price, pre = FURN_PRE[sp] || sp, f = FURN[`${pre}.${line}.${v.tier === 1 ? 1 : 4}`];
+      return f ? f.price : 0;
+    }
+    function ensure(S) {
+      if (!S.picnic || typeof S.picnic !== 'object') S.picnic = { v: 1, own: {}, scene: {}, visit: null, log: [] };
+      const P = S.picnic;
+      if (!P.own || typeof P.own !== 'object') P.own = {};
+      if (!P.scene || typeof P.scene !== 'object') P.scene = {};
+      if (!Array.isArray(P.log)) P.log = [];
+      ORDER.forEach((dk) => {
+        const s = P.scene[dk] || (P.scene[dk] = { items: {} }); if (!s.items || typeof s.items !== 'object') s.items = {};
+        if (!s.init) { s.init = 1; (D.dest[dk].props || []).forEach((p) => { if (!s.items[p.id]) s.items[p.id] = { x: p.place[0], y: p.place[1] }; }); }      // 모닥불: 처음 한 번만 (다시 들어와도 늘지 않음)
+      });
+      return P;
+    }
+    const owns = (S, id) => { const v = ITEM[id]; return !!v && (v.prop || !!ensure(S).own[id]); };
+    const placedAt = (S, id) => { const v = ITEM[id]; return v ? ensure(S).scene[v.dest].items[id] || null : null; };
+    /* 같은 종류는 한 장면에 하나 — 새로 놓으면 같은 종류의 다른 색·테마는 보관함으로 (다른 가구는 그대로) */
+    function place(S, id, x, y) {
+      const v = ITEM[id]; if (!v || !owns(S, id)) return { ok: false, why: 'own' };
+      const items = ensure(S).scene[v.dest].items; let at = null;
+      Object.keys(items).forEach((k) => { const o = ITEM[k]; if (k !== id && o && o.fam === v.fam) { at = at || items[k]; delete items[k]; } });
+      const f = famOf(v), g = v.prop ? v.place : f.ground;
+      const p = x != null ? { x, y } : items[id] || at || { x: g[0], y: g[1] };
+      items[id] = { x: +(+p.x).toFixed(4), y: +(+p.y).toFixed(4) };
+      return { ok: true, dest: v.dest };
+    }
+    function move(S, id, x, y) { const v = ITEM[id], it = v && ensure(S).scene[v.dest].items[id]; if (!it) return { ok: false }; it.x = +(+x).toFixed(4); it.y = +(+y).toFixed(4); return { ok: true }; }
+    function store(S, id) { const v = ITEM[id], items = v && ensure(S).scene[v.dest].items; if (!items || !items[id]) return { ok: false }; delete items[id]; return { ok: true }; }
+    /* 사기: 기존 상점과 같은 한 번의 작업 (잔액 확인 → 차감 → 구매 기록 → 소유). 같은 요청(op)은 한 번만 */
+    function buy(S, id, now, op) {
+      const v = ITEM[id]; if (!v || v.prop) return { ok: false, why: 'unknown' };
+      const P = ensure(S); if (P.own[id]) return { ok: false, why: 'owned' };
+      const cost = price(id); if (!(cost > 0)) return { ok: false, why: 'unknown' };
+      if (S.coins.balance < cost) return { ok: false, why: 'coins', need: cost - S.coins.balance, zero: S.coins.balance <= 0 };
+      if (op) { S.seen = S.seen || {}; if (S.seen[op]) return { ok: false, why: 'dup' }; S.seen[op] = now; }
+      S.coins.balance -= cost; S.coins.spent += cost; P.own[id] = now;
+      const name = itemName(v);
+      (S.purchases = S.purchases || []).unshift({ t: now, id, price: cost }); if (S.purchases.length > 100) S.purchases.length = 100;
+      (S.ledger = S.ledger || []).unshift({ t: now, d: -cost, w: 'Bought ' + name }); if (S.ledger.length > 200) S.ledger.length = 200;
+      place(S, id);
+      return { ok: true, price: cost, dest: v.dest };
+    }
+    const itemName = (v) => (v.prop ? v.name.en : v.dest === 'yard' ? `${v.themeName.en} ${famOf(v).name.en}` : `${D.colors[v.color].en} ${famOf(v).name.en}`);
+    /* 체류 */
+    function visitNow(S, t) { const v = ensure(S).visit; if (!v || !(v.to > t) || !S.dog || v.pet !== S.dog.id) return null; return v; }
+    function start(S, dest, t, pauses) {
+      if (!D.dest[dest]) return { ok: false, why: 'dest' };
+      const Dg = S.dog; if (!Dg || Dg.status !== 'home') return { ok: false, why: 'away' };
+      if (S.out && S.out.to > t) return { ok: false, why: 'out' };
+      const P = ensure(S); expire(S, t);
+      if (P.visit) return { ok: false, why: 'busy', visit: P.visit };
+      const id = 'pk' + t.toString(36) + Math.random().toString(36).slice(2, 5);
+      const r = PetCore.buddySet(S, [{ id: 'pk:' + id, from: t, to: t + MAX }], t, pauses);      // 지금까지 먼저 정산 → 이 구간부터 애정도 감소 × 0.80
+      if (!r || !r.ok) return { ok: false, why: 'away' };
+      P.visit = { id, pet: Dg.id, dest, from: t, to: t + MAX };
+      P.log.unshift({ id, pet: Dg.id, dest, from: t, to: t + MAX }); if (P.log.length > 40) P.log.length = 40;
+      return { ok: true, visit: P.visit };
+    }
+    /* 집으로: 그 체류(id)만, 한 번만. 실제 끝 = 지금과 예정 종료 중 이른 때 */
+    function end(S, vid, t, pauses) {
+      const P = ensure(S), v = P.visit; if (!v || v.id !== vid) return { ok: false, why: 'stale' };
+      const stop = Math.max(v.from + 1, Math.min(t, v.to));
+      if (S.dog && S.dog.id === v.pet && S.dog.status === 'home') PetCore.buddySet(S, [{ id: 'pk:' + v.id, from: v.from, to: stop }], t, pauses);
+      const lg = P.log.find((x) => x.id === v.id); if (lg) lg.to = stop;
+      P.visit = null; return { ok: true, at: stop };
+    }
+    function expire(S, t) {
+      const P = ensure(S), v = P.visit; if (!v) return false;
+      if (v.to > t && S.dog && v.pet === S.dog.id) return false;
+      if (S.dog && v.pet !== S.dog.id) { const lg = P.log.find((x) => x.id === v.id); if (lg) lg.to = Math.min(lg.to, t); }      // 다른 펫이 되면 끝
+      P.visit = null; return true;
+    }
+    return { ITEM, MAX, ORDER, famOf, price, ensure, owns, placedAt, place, move, store, buy, itemName, visitNow, start, end, expire };
+  })();
+
+  const Picnic = (() => {
+    const DATA = PICNIC_DATA, C = PicnicCore, ORDER = DATA.order;
+    const NAME = { yard: 'Yard', beach: 'Beach', camp: 'Campground' };
+    const X = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+    const RM_ = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hms = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const SV = (p, sw) => `<svg viewBox="0 0 28 28" aria-hidden="true">${p.replace(/<path /g, `<path fill="none" stroke="currentColor" stroke-width="${sw || 3}" stroke-linecap="round" stroke-linejoin="round" `)}</svg>`;
+    const IC = {
+      back: SV('<path d="M10.5 6.5 4.5 12l6 5.5"/><path d="M5.5 12h11a6 6 0 0 1 0 12H12"/>', 3.4),
+      eye: SV('<path d="M3 14s4-7 11-7 11 7 11 7-4 7-11 7S3 14 3 14z"/><path d="M14 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>', 2.6),
+      move: SV('<path d="M14 3v22M3 14h22M14 3l-3.5 3.5M14 3l3.5 3.5M14 25l-3.5-3.5M14 25l3.5-3.5M3 14l3.5-3.5M3 14l3.5 3.5M25 14l-3.5-3.5M25 14l-3.5 3.5"/>', 2.4),
+      box: SV('<path d="M4 9.5 14 5l10 4.5v10L14 24 4 19.5z"/><path d="M4 9.5 14 14l10-4.5M14 14v10"/>', 2.4),
+      x: SV('<path d="M7 7l14 14M21 7 7 21"/>', 3),
+      prev: SV('<path d="M17 6l-8 8 8 8"/>', 3.2), next: SV('<path d="M11 6l8 8-8 8"/>', 3.2),
+      shop: SV('<path d="M5 11h18l-1.5 12h-15z"/><path d="M10 11V8a4 4 0 0 1 8 0v3"/>', 2.6),
+      done: SV('<path d="M6 14.5l5 5L22 8"/>', 3.2),
+    };
+    const img = (src, cls) => `<img class="${cls || ''}" src="${X(src)}" alt="" draggable="false" decoding="async">`;
+    const decode = (src) => new Promise((ok, no) => { const im = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => ok(im)); im.onerror = no; im.src = src; });
+    const toast = (html, ms) => { try { if (typeof Friends !== 'undefined' && Friends.toast) { Friends.toast(html, ms); return; } } catch (e) { /* 아래로 */ } };
+    const destName = (dk) => NAME[dk] || dk;
+
+    /* ───────── 방 오른쪽 줄의 단추 (Work · Walk 다음) ───────── */
+    const btnHTML = () => `<button class="study-cta picnic-cta in-room" type="button" aria-label="Picnic"><span class="sc-ic">${img(DATA.icon, 'pk-ic')}</span><span class="sc-tx" aria-hidden="true"><b>Picnic</b></span></button>`;
+    let roomTick = 0;
+    function room(E, sec) {
+      clearInterval(roomTick);
+      const b = sec.querySelector('.picnic-cta'); if (!b) return;
+      let v = null; try { Pet.picnicTick(); v = Pet.picnicNow(); } catch (e) { v = null; }
+      b.setAttribute('aria-label', v ? 'View Picnic' : 'Picnic'); b.classList.toggle('on', !!v);
+      b.addEventListener('click', () => {
+        Sound.tap(); const w = Pet.picnicNow();
+        if (w) { Shell.go(Scene, { dest: w.dest }); return; }
+        Picker.open(b);
+      });
+      if (!v) return;
+      E.stage.classList.add('out', 'pk-away'); sec.classList.add('pet-out');      // 피크닉 중에는 방에 같은 펫을 그리지 않음
+      const D0 = Pet.S.dog, p = { breed: D0.breed, name: D0.name };
+      let fig = ''; try { fig = Rank.petFig(Object.assign({ k: Baby.key(D0.breed) }, p), 'fo-fig'); } catch (e) { fig = ''; }
+      const card = mk('div', 'fo-card pk-away-card', `<span class="fo-pic">${fig}</span><span class="fo-tx"><b>${X(D0.name)}</b><small>${img(DATA.icon, 'pk-ic-s')} ${X(destName(v.dest))}</small></span><span class="fo-time">⏱ <b>${hms(v.to - Pet.now())}</b></span>
+        <span class="fo-acts"><button class="fo-visit pk-view" type="button" aria-label="View Picnic">${IC.eye}<span>View</span></button><button class="fo-back" type="button" aria-label="Bring Home">${IC.back}<span>Back</span></button></span>`);
+      (E.room || sec).appendChild(card);
+      const tb = card.querySelector('.fo-time b');
+      roomTick = setInterval(() => {
+        if (!card.isConnected) { clearInterval(roomTick); return; }
+        const left = v.to - Pet.now(); tb.textContent = hms(left);
+        if (left <= 0) { clearInterval(roomTick); Pet.picnicTick(); Shell.reload(); }
+      }, 1000);
+      card.querySelector('.pk-view').addEventListener('click', () => { Sound.tap(); Shell.go(Scene, { dest: v.dest }); });
+      card.querySelector('.fo-back').addEventListener('click', () => { Sound.tap(); clearInterval(roomTick); Pet.picnicEnd(v.id); Shell.reload(); });
+    }
+
+    /* ───────── 장소 고르기: 가운데 카드 한 장 (마당 → 바닷가 → 캠핑장) ───────── */
+    const Picker = (() => {
+      let root = null, opener = null, i = 0, busy = false;
+      function open(from) {
+        close(true); opener = from || document.activeElement; i = 0; busy = false;
+        root = mk('div', 'pk-pick', `<div class="pk-shade"></div>
+          <div class="pk-card" role="dialog" aria-modal="true" aria-label="Picnic" tabindex="-1">
+            <button class="pk-x" type="button" aria-label="Close">${IC.x}</button>
+            <div class="pk-view-w"><div class="pk-track"></div></div>
+            <div class="pk-foot"><button class="pk-nav pk-prev" type="button" aria-label="Previous place">${IC.prev}</button><b class="pk-name" aria-live="polite"></b><button class="pk-nav pk-next" type="button" aria-label="Next place">${IC.next}</button></div>
+            <button class="cta pk-go" type="button">Go here</button>
+            <div class="pk-dots" role="tablist" aria-label="Places">${ORDER.map((dk, k) => `<button type="button" role="tab" data-k="${k}" aria-label="${destName(dk)}"></button>`).join('')}</div>
+          </div>`);
+        const track = root.querySelector('.pk-track');
+        ORDER.forEach((dk) => { const s = mk('div', 'pk-slide', img(DATA.dest[dk].bg, 'pk-bgprev')); s.dataset.k = dk; track.appendChild(s); });
+        document.body.appendChild(root);
+        const card = root.querySelector('.pk-card'), view = root.querySelector('.pk-view-w');
+        const show = (k, anim) => {
+          i = (k + ORDER.length) % ORDER.length; const dk = ORDER[i];
+          track.style.transition = anim && !RM_() ? '' : 'none'; track.style.transform = `translateX(${-i * 100}%)`;
+          root.querySelector('.pk-name').textContent = destName(dk);
+          root.querySelectorAll('.pk-dots button').forEach((d, j) => { d.classList.toggle('on', j === i); d.setAttribute('aria-selected', String(j === i)); });
+        };
+        show(0, false);
+        root.querySelector('.pk-prev').addEventListener('click', () => { Sound.tap(); show(i - 1, true); });
+        root.querySelector('.pk-next').addEventListener('click', () => { Sound.tap(); show(i + 1, true); });
+        root.querySelectorAll('.pk-dots button').forEach((d) => d.addEventListener('click', () => { Sound.tap(); show(+d.dataset.k, true); }));
+        root.querySelector('.pk-x').addEventListener('click', () => { Sound.tap(); close(); });
+        root.querySelector('.pk-shade').addEventListener('click', () => close());
+        /* 넘기기: 손가락을 끈 거리로 판단 — 끈 뒤 손을 뗀 곳의 단추는 눌리지 않음 */
+        let sx = null, sy = 0, dx = 0, moved = false, lastDrag = 0;
+        view.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; dx = 0; moved = false; try { view.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ } });
+        view.addEventListener('pointermove', (e) => {
+          if (sx == null) return; dx = e.clientX - sx;
+          if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - sy)) moved = true;
+          if (moved) { track.style.transition = 'none'; track.style.transform = `translateX(calc(${-i * 100}% + ${dx}px))`; }
+        });
+        const up = () => { if (sx == null) return; sx = null; if (moved) { lastDrag = Date.now(); const w = view.clientWidth || 1; show(Math.abs(dx) > w * 0.18 ? i + (dx < 0 ? 1 : -1) : i, true); } };
+        view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+        root.addEventListener('click', (e) => { if (Date.now() - lastDrag < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
+        root.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1, true); } else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1, true); }
+          else if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); go(); }
+          else if (e.key === 'Tab') { const f = [...card.querySelectorAll('button')]; const a = f.indexOf(document.activeElement); if (e.shiftKey && a <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+        });
+        root.querySelector('.pk-go').addEventListener('click', () => go());
+        requestAnimationFrame(() => { root && root.classList.add('in'); const g = root && root.querySelector('.pk-go'); if (g) g.focus(); });
+      }
+      /* '여기로 가기'를 확정할 때만 출발 — 그림을 먼저 준비(디코딩)하고 한 번에 넘어감 */
+      async function go() {
+        if (busy || !root) return; busy = true;
+        const dk = ORDER[i], btn = root.querySelector('.pk-go'); btn.disabled = true; btn.classList.add('wait');
+        try {
+          const S = Pet.S, P = C.ensure(S), list = [DATA.dest[dk].bg].concat(Object.keys(P.scene[dk].items).map((id) => C.ITEM[id] && C.ITEM[id].img).filter(Boolean));
+          await Promise.all(list.map((u) => decode(u)));
+        } catch (e) {
+          if (root) { btn.disabled = false; btn.classList.remove('wait'); btn.textContent = 'Try again'; } busy = false; return;
+        }
+        if (!root) { busy = false; return; }      // 준비 중에 닫음 → 체류를 만들지 않음
+        const r = Pet.picnicStart(dk); busy = false;
+        if (!r || !r.ok) {
+          btn.disabled = false; btn.classList.remove('wait');
+          if (r && r.why === 'busy' && r.visit) { close(true); Shell.go(Scene, { dest: r.visit.dest }); return; }
+          toast(r && r.why === 'out' ? '🏠 Away at a friend’s' : '🐾', 2200); return;
+        }
+        try { Sound.fanfare ? Sound.fanfare() : Sound.tap(); } catch (e) { /* 무시 */ }
+        close(true); Shell.go(Scene, { dest: dk });
+      }
+      function close(silent) {
+        if (!root) return; const r = root; root = null; busy = false;
+        r.classList.remove('in'); setTimeout(() => r.remove(), RM_() ? 0 : 180);
+        if (!silent && opener && opener.isConnected) try { opener.focus(); } catch (e) { /* 무시 */ }
+      }
+      return { open, close, get open_() { return !!root; } };
+    })();
+
+    /* ───────── 현장 (Scene) ───────── */
+    const Scene = (() => {
+      let st = null;      // { v, dest, stage, bgEl, W, H, tf, token, edit, pet, timers[] }
+      const later = (f, ms) => { const t = setTimeout(() => { if (st) f(); }, ms); if (st) st.timers.push(t); return t; };
+      function geo() {
+        const r = st.stage.getBoundingClientRect(), W = r.width || 1, H = r.height || 1, [bw, bh] = DATA.dest[st.dest].size || [1536, 1024];
+        const s = Math.max(W / bw, H / bh), dw = bw * s, dh = bh * s, ox = (W - dw) / 2, oy = (H - dh) / 2;
+        st.W = W; st.H = H; st.g = { s, dw, dh, ox, oy, top: Math.min(0.9, Math.max(0, (oy + 0.36 * dh) / H)) };
+        st.U = Math.min(dw, Math.max(W, H * 0.8));      // 크기 기준 폭: 가로 무대(3:2)에 맞춘 크기 비율이 세로 폰에서 너무 작아지지 않게 (넓은 화면에서는 무대 폭 그대로)
+        st.bgEl.style.cssText = `left:${ox}px;top:${oy}px;width:${dw}px;height:${dh}px`;
+      }
+      const sizeOf = (v) => (v.prop ? v.w : C.famOf(v).w) * st.U;
+      const clampPos = (v, x, y) => { const sz = sizeOf(v), b = v.bounds || [0, 0, 1, 1], hw = Math.max(0.02, ((v.ground[0] - b[0]) * sz) / st.W), hw2 = Math.max(0.02, ((b[2] - v.ground[0]) * sz) / st.W);
+        return [Math.min(1 - hw2, Math.max(hw, x)), Math.min(0.985, Math.max(st.g.top + 0.02, y))]; };
+      /* 가구 한 개: 캔버스(512×512 정사각) 하나 = 본체 · 앞면(펫 위) · 누르는 영역(실제 외곽) */
+      function itemBox(id) {
+        const v = C.ITEM[id], at = Pet.S.picnic.scene[st.dest].items[id]; if (!v || !at) return null;
+        const sz = sizeOf(v), gx = at.x * st.W, gy = at.y * st.H;
+        return { v, sz, gx, gy, L: gx - v.ground[0] * sz, T: gy - v.ground[1] * sz, z: 10 + Math.round(at.y * 1000) * 3, pt: (p) => [gx + (p[0] - v.ground[0]) * sz, gy + (p[1] - v.ground[1]) * sz] };
+      }
+      function drawItems() {
+        st.layer.replaceChildren(); st.boxes = {};
+        Object.keys(Pet.S.picnic.scene[st.dest].items).forEach((id) => {
+          const bx = itemBox(id); if (!bx) return; st.boxes[id] = bx; const { v, sz, L, T, z } = bx, b = v.bounds || [0, 0, 1, 1];
+          const base = mk('div', 'pk-it', img(v.img)); base.style.cssText = `left:${L}px;top:${T}px;width:${sz}px;height:${sz}px;z-index:${z}`; base.dataset.id = id;
+          const hit = mk('button', 'pk-hit'); hit.type = 'button'; hit.dataset.id = id; hit.setAttribute('aria-label', C.itemName(v));
+          hit.style.cssText = `left:${b[0] * 100}%;top:${b[1] * 100}%;width:${(b[2] - b[0]) * 100}%;height:${(b[3] - b[1]) * 100}%`;
+          base.appendChild(hit); st.layer.appendChild(base);
+          if (v.front) { const fr = mk('div', 'pk-it pk-front', img(v.front)); fr.style.cssText = `left:${L}px;top:${T}px;width:${sz}px;height:${sz}px;z-index:${z + 2}`; fr.dataset.of = id; st.layer.appendChild(fr); }
+          if (v.ball) {      // 돗자리 세트의 공: 한 개만 (놀이가 끝나면 돗자리의 제자리로)
+            const act = C.famOf(v).act.ball, bs = act.canvasWidth * sz, [px, py] = bx.pt(act.startOnMat), bb = v.ballBounds || [0, 0, 1, 1];
+            const ball = mk('div', 'pk-it pk-ball', img(v.ball)); ball.style.cssText = `left:${px - act.anchorOnBall[0] * bs}px;top:${py - act.anchorOnBall[1] * bs}px;width:${bs}px;height:${bs}px;z-index:${z + 2}`;
+            const bh = mk('button', 'pk-hit pk-ballhit'); bh.type = 'button'; bh.dataset.id = id; bh.dataset.ball = '1'; bh.setAttribute('aria-label', 'Volleyball');
+            bh.style.cssText = `left:${bb[0] * 100 - 15}%;top:${bb[1] * 100 - 15}%;width:${(bb[2] - bb[0]) * 100 + 30}%;height:${(bb[3] - bb[1]) * 100 + 30}%`;
+            ball.appendChild(bh); ball.dataset.of = id; st.layer.appendChild(ball); bx.ball = ball;
+          }
+        });
+      }
+      /* 펫: 방에서 쓰는 그림(품종·성장 단계·액세서리 그대로) */
+      function petEl() {
+        const d = Pet.S.dog, pid = petId(breedOf(d.breed)), fr = frameOf(pid, true), bb = typeof Baby !== 'undefined' ? Baby.key(pid) : '';
+        PetSheet.ensureCSS();
+        const inner = bb ? `<span class="pet-spr big baby" style="${Baby.roomStyle(pid, fr, 0)}"></span><style>${Baby.hideCss(pid)}</style><span class="bb-acc" style="${Baby.accStyle(pid, fr)}">${PetAcc.layer(Baby.accKey(pid), fr, Pet.accOf())}</span>`
+          : `<span class="pet-spr big" data-sheet="${pid}" style="${sprStyle(pid, 'normal', fr)}"></span>${petAccSVG(pid, fr)}${PetAcc.layer(pid, fr, Pet.accOf())}`;
+        const e = mk('div', 'rm-dog pk-pet' + (bb ? ' baby' : ''), `<div class="rm-flip"><div class="rm-hop"><div class="pet-body">${inner}</div></div></div><i class="pk-zz" aria-hidden="true" hidden>z<b>z</b></i>`);
+        e.dataset.expr = 'normal'; e.style.setProperty('--face', 1);
+        return { el: e, pid, fr, bb, ar: fr[2] / fr[3], size: ((BREEDS[breedOf(d.breed)] || {}).size || 1) * ((roomOf(d.breed) || {}).petH || 0.48) / 0.48 };
+      }
+      const baseH = () => Math.max(40, Math.min(st.H * 0.3, st.U * 0.15 * st.pet.size));
+      function setPet(x, y, hgt, z, ms) {
+        const P = st.pet, h0 = hgt || baseH(), w0 = h0 * P.ar;
+        P.x = x; P.y = y; P.h = h0;
+        const s = P.el.style; s.setProperty('transition', ms && !RM_() ? `left ${ms}ms linear, top ${ms}ms linear, width ${Math.min(ms, 300)}ms ease, height ${Math.min(ms, 300)}ms ease` : 'none', 'important');      // .rm-dog의 transition:none!important를 이김
+        s.left = (x - w0 / 2) + 'px'; s.top = (y - h0) + 'px'; s.width = w0 + 'px'; s.height = h0 + 'px'; s.zIndex = z != null ? z : 10 + Math.round(y / st.H * 1000) * 3 + 1;
+      }
+      function expr(e) { const P = st.pet; if (P.bb) return; const sp = P.el.querySelector('.pet-spr'); if (sp) try { PetSheet.apply(sp, P.pid, e); } catch (er) { /* 무시 */ } }
+      function face(dir) { if (NO_FLIP.has(st.pet.pid)) return; st.pet.el.style.setProperty('--face', dir); }
+      function walkTo(x, y, hgt, z) {
+        return new Promise((done) => {
+          const P = st.pet, dist = Math.hypot(x - P.x, y - P.y), ms = dist < 3 ? 0 : Math.max(220, dist / 150 * 1000);
+          if (Math.abs(x - P.x) > 2) face(x > P.x ? 1 : -1);
+          const body = P.el.querySelector('.pet-body'); if (ms) body.classList.add('walk');
+          setPet(x, y, hgt, z, ms); P.el.querySelector('.pk-zz').hidden = true;
+          later(() => { body.classList.remove('walk'); done(); }, RM_() ? 0 : ms);
+        });
+      }
+      /* 효과(물보라·모래·참새): 원본 시트의 칸과 시간 그대로 */
+      function fx(key, clip, x, y, w, z, opt) {
+        const F = DATA.fx[key]; if (!F) return null; const [fw, fh] = F.frame, hgt = w * fh / fw, c = F.clips[clip];
+        const e = mk('div', 'pk-fx'); e.style.cssText = `left:${x - F.anchor[0] * w}px;top:${y - F.anchor[1] * hgt}px;width:${w}px;height:${hgt}px;z-index:${z};background-image:url("${F.img}");background-size:${F.cols * 100}% ${(F.rows || 1) * 100}%`;
+        if (opt && opt.flip) e.style.transform = 'scaleX(-1)';
+        st.layer.appendChild(e);
+        let k = 0; const step = () => {
+          if (!st || !e.isConnected) return;
+          const fi = c.frames[k % c.frames.length], col = fi % F.cols, row = Math.floor(fi / F.cols);
+          e.style.backgroundPosition = `${F.cols > 1 ? col / (F.cols - 1) * 100 : 0}% ${(F.rows || 1) > 1 ? row / (F.rows - 1) * 100 : 0}%`;
+          const ms = Array.isArray(c.frameMs) ? c.frameMs[k % c.frameMs.length] : (c.frameMs || 120); k++;
+          if (c.loop || k < c.frames.length) later(step, ms); else if (!(opt && opt.keep)) later(() => e.remove(), ms);
+        };
+        step(); return e;
+      }
+      /* 가구를 짧게 누름 → 펫이 입구·접근점까지 걸어가서 그 가구의 동작 */
+      async function act(id, isBall) {
+        const bx = st.boxes[id]; if (!bx) return;
+        const tok = ++st.token, ok = () => st && st.token === tok, v = bx.v, kind = v.prop ? v.kind : C.famOf(v).kind, A = v.prop ? v.act : (C.famOf(v).act || {});
+        const fitH = (m) => (m ? Math.min(m[1] * bx.sz, m[0] * bx.sz / st.pet.ar) : Math.min(baseH(), bx.sz * 0.42));
+        const near = () => { const [gx, gy] = [bx.gx + bx.sz * 0.36 * (st.pet.x < bx.gx ? -1 : 1), Math.min(st.H * 0.985, bx.gy + 4)]; return [Math.min(st.W - 20, Math.max(20, gx)), gy]; };
+        expr('normal');
+        if (kind === 'display') { try { Sound.tap(); } catch (e) { /* 무시 */ } const it = st.layer.querySelector(`.pk-it[data-id="${id}"]`); if (it) { it.classList.remove('pk-bop'); void it.offsetWidth; it.classList.add('pk-bop'); } return; }
+        if (kind === 'birdVisit') {
+          const [nx, ny] = near(); await walkTo(nx, ny); if (!ok()) return; face(bx.gx > st.pet.x ? 1 : -1); expr('happy');
+          const [ex, ey] = bx.pt(v.entrance || [0.5, 0.4]), w = bx.sz * 0.3, z = bx.z + 2, F = DATA.fx.sparrow;
+          const bird = fx('sparrow', 'fly', st.W + w, Math.max(10, ey - st.H * 0.25), w, z, { keep: true }); if (!bird) return;
+          bird.style.transition = RM_() ? 'none' : 'left 1.1s ease-out, top 1.1s ease-out';
+          requestAnimationFrame(() => { bird.style.left = (ex - F.anchor[0] * w) + 'px'; bird.style.top = (ey - F.anchor[1] * w * F.frame[1] / F.frame[0]) + 'px'; });
+          later(() => { const fi = F.clips.perched.frames[0]; bird.style.backgroundPosition = `${fi / (F.cols - 1) * 100}% 0%`; }, 1150);
+          later(() => { bird.style.transition = 'opacity .35s, transform .35s'; bird.style.transformOrigin = '50% 60%'; bird.style.transform = 'scale(.55)'; bird.style.opacity = '0'; }, 2300);      // 입구로 들어감
+          later(() => { bird.remove(); if (ok()) expr('normal'); }, 2800);
+          return;
+        }
+        if (kind === 'rest_or_volley' && isBall && bx.ball) {
+          const B = A.ball, [cx, cy] = bx.pt(B.contactOnMat); await walkTo(cx, cy, fitH(A.maxVisiblePetSize), bx.z + 1); if (!ok()) return;
+          const [bx0] = bx.pt(B.startOnMat); face(bx0 > st.pet.x ? 1 : -1); expr('happy');
+          const ball = bx.ball, dir = bx.gx < st.W / 2 ? 1 : -1, d = Math.min(st.W * 0.25, dir > 0 ? st.W - bx.gx - bx.sz * 0.3 : bx.gx - bx.sz * 0.3);
+          ball.style.transition = RM_() ? 'none' : 'transform .8s cubic-bezier(.2,.7,.3,1)'; ball.style.transform = `translateX(${dir * Math.max(20, d)}px) rotate(${dir * 540}deg)`;
+          later(() => { if (!ball.isConnected) return; ball.style.transition = RM_() ? 'none' : 'transform 1s ease-in-out'; ball.style.transform = ''; }, 1600);
+          later(() => { if (ok()) expr('normal'); }, 2700);
+          return;
+        }
+        if (kind === 'watch_fire') {
+          const b = v.bounds || [0, 0, 1, 1], H0 = baseH(), W0 = H0 * st.pet.ar, gap = (A.besideRing && A.besideRing.gapFromVisibleRing || 0.12) * bx.sz;
+          const left = bx.L + b[0] * bx.sz - gap - W0 / 2, right = bx.L + b[2] * bx.sz + gap + W0 / 2, fy = bx.T + (A.besideRing && A.besideRing.footY || 0.9) * bx.sz;
+          const okL = left - W0 / 2 > 4, okR = right + W0 / 2 < st.W - 4;
+          const side = okL && okR ? (st.pet.x < bx.gx ? 'left' : 'right') : okL ? 'left' : 'right';
+          await walkTo(side === 'left' ? left : right, Math.min(st.H * 0.99, fy)); if (!ok()) return;
+          face(side === 'left' ? 1 : -1); expr('happy'); st.pet.el.querySelector('.pet-body').classList.add('pk-bliss');
+          later(() => { if (ok()) { st.pet.el.querySelector('.pet-body').classList.remove('pk-bliss'); expr('normal'); } }, 4200);
+          return;
+        }
+        const foot = A.petFoot || v.petFoot; if (!foot) return;
+        let [fx0, fy0] = bx.pt(foot);
+        if (kind === 'inspect') {      // 걸이 옆: 화면 밖이면 반대쪽 빈자리
+          const H1 = fitH(A.maxVisiblePetSize), W1 = H1 * st.pet.ar;
+          if (fx0 + W1 / 2 > st.W - 4) fx0 = bx.pt([1 - foot[0], foot[1]])[0];
+          if (fx0 - W1 / 2 < 4) fx0 = W1 / 2 + 4;
+          await walkTo(fx0, fy0, H1, bx.z + 1); if (!ok()) return;
+          const look = bx.pt(A.lookAt || [0.5, 0.5]); face(look[0] > fx0 ? 1 : -1); expr('happy');
+          later(() => { if (ok()) expr('normal'); }, 2600);
+          return;
+        }
+        const inside = kind === 'sit' || kind === 'nap' || kind === 'splash' || kind === 'dig' && !!v.front;
+        const H2 = kind === 'splash' || (kind === 'dig' && v.front) ? Math.min(baseH(), bx.sz * 0.42) : fitH(A.maxVisiblePetSize);
+        if (inside) { const [nx, ny] = near(); await walkTo(nx, ny); if (!ok()) return; }      // 옆까지 걸어간 뒤 올라앉기·들어가기
+        await walkTo(fx0, fy0, H2, bx.z + 1); if (!ok()) return;
+        if (kind === 'sit') {
+          expr('happy'); st.pet.el.querySelector('.rm-hop').classList.add('pk-sit');
+          later(() => { if (!ok()) return; st.pet.el.querySelector('.rm-hop').classList.remove('pk-sit'); const [nx, ny] = near(); expr('normal'); walkTo(nx, ny); }, 3200);
+        } else if (kind === 'nap') {
+          expr('normal'); const z = st.pet.el.querySelector('.pk-zz'); z.hidden = false;
+        } else if (kind === 'shade_rest' || kind === 'rest_or_volley') {
+          expr('normal'); st.pet.el.querySelector('.pet-body').classList.add('pk-bliss');
+          later(() => { if (ok()) st.pet.el.querySelector('.pet-body').classList.remove('pk-bliss'); }, 5000);
+        } else if (kind === 'dig' || kind === 'splash') {
+          const o = A.effectOrigin || v.effectOrigin || foot, [ox, oy] = bx.pt(o), key = kind === 'splash' ? 'water-splash' : (A.fx || 'sand-kick'), clip = A.clip || 'burst';
+          face(ox > st.pet.x ? 1 : -1); expr('happy');
+          const w = bx.sz * (kind === 'splash' ? 0.7 : 0.5);
+          for (let k = 0; k < 3; k++) later(() => { if (ok()) { fx(key, clip, ox, oy, w, bx.z + 3); try { (kind === 'splash' ? Sound.splash || Sound.pop : Sound.pop)(); } catch (e) { /* 무시 */ } } }, 250 + k * 700);
+          later(() => { if (!ok()) return; expr('normal'); if (inside) { const [nx, ny] = near(); walkTo(nx, ny); } }, 2700);
+        }
+      }
+      /* 편집: 끌어서 놓으면 그 자리 저장 · 짧게 누르면 보관 단추 */
+      function wire() {
+        let drag = null;
+        st.layer.addEventListener('pointerdown', (e) => {
+          const h = e.target.closest('.pk-hit'); if (!h || !st.edit || h.dataset.ball) return;
+          const id = h.dataset.id, bx = st.boxes[id]; if (!bx) return;
+          e.preventDefault(); drag = { id, sx: e.clientX, sy: e.clientY, x0: bx.gx, y0: bx.gy, moved: false, pid: e.pointerId };
+          try { h.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
+        });
+        st.layer.addEventListener('pointermove', (e) => {
+          if (!drag || e.pointerId !== drag.pid) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+          if (!drag.moved && Math.hypot(dx, dy) < 6) return; drag.moved = true; st.tag && st.tag.remove();
+          const v = C.ITEM[drag.id], [x, y] = clampPos(v, (drag.x0 + dx) / st.W, (drag.y0 + dy) / st.H);
+          Pet.S.picnic.scene[st.dest].items[drag.id] = { x, y }; drawItems(); st.layer.querySelector(`.pk-it[data-id="${drag.id}"]`).classList.add('pk-drag');
+        });
+        const up = (e) => {
+          if (!drag || e.pointerId !== drag.pid) return; const d = drag; drag = null;
+          if (d.moved) { const at = Pet.S.picnic.scene[st.dest].items[d.id]; Pet.picnicMove(d.id, at.x, at.y); drawItems(); return; }
+          storeTag(d.id);
+        };
+        st.layer.addEventListener('pointerup', up); st.layer.addEventListener('pointercancel', up);
+        st.layer.addEventListener('click', (e) => {
+          const h = e.target.closest('.pk-hit'); if (!h || st.edit) return;
+          act(h.dataset.id, !!h.dataset.ball);
+        });
+      }
+      function storeTag(id) {
+        if (st.tag) st.tag.remove(); const bx = st.boxes[id]; if (!bx) return;
+        const t = mk('button', 'pk-store', `${IC.box}<span>Store</span>`); t.type = 'button';
+        const b = bx.v.bounds || [0, 0, 1, 1]; t.style.left = Math.min(st.W - 60, Math.max(60, bx.gx)) + 'px'; t.style.top = Math.max(8, bx.T + b[1] * bx.sz - 40) + 'px';
+        t.addEventListener('click', () => { Sound.tap(); Pet.picnicStore(id); t.remove(); st.tag = null; drawItems(); });
+        st.stage.appendChild(t); st.tag = t;
+      }
+      function setEdit(on) {
+        st.edit = on; st.token++; st.root.classList.toggle('pk-editing', on);
+        const b = st.root.querySelector('.pk-edit'); b.setAttribute('aria-pressed', String(on)); b.innerHTML = on ? IC.done : IC.move;
+        if (!on && st.tag) { st.tag.remove(); st.tag = null; }
+        if (on) { const P = st.pet; setPet(P.x, P.y, baseH()); P.el.querySelector('.pk-zz').hidden = true; P.el.querySelector('.pet-body').classList.remove('walk', 'pk-bliss'); P.el.querySelector('.rm-hop').classList.remove('pk-sit'); expr('normal'); }
+      }
+      function sheet() {
+        const S = Pet.S, P = C.ensure(S), items = P.scene[st.dest].items;
+        const list = Object.values(C.ITEM).filter((v) => v.dest === st.dest && C.owns(S, v.id) && !items[v.id]);
+        const sh = mk('div', 'pk-sheet', `<div class="pk-sh-in"><div class="pk-sh-top"><b>${destName(st.dest)}</b><button class="pk-sh-shop" type="button" aria-label="Shop">${IC.shop}</button><button class="pk-x" type="button" aria-label="Close">${IC.x}</button></div><div class="pk-sh-grid"></div></div>`);
+        const g = sh.querySelector('.pk-sh-grid');
+        list.forEach((v) => { const c = mk('button', 'pk-sh-it', img(v.shop || v.img)); c.type = 'button'; c.setAttribute('aria-label', 'Place ' + C.itemName(v));
+          c.addEventListener('click', () => { Sound.tap(); Pet.picnicPlace(v.id); sh.remove(); drawItems(); }); g.appendChild(c); });
+        if (!list.length) g.appendChild(mk('p', 'pk-sh-none', `${IC.box}`));
+        sh.querySelector('.pk-x').addEventListener('click', () => { Sound.tap(); sh.remove(); });
+        sh.addEventListener('click', (e) => { if (e.target === sh) sh.remove(); });
+        sh.querySelector('.pk-sh-shop').addEventListener('click', () => { Sound.tap(); sh.remove(); openShop(st.dest); });
+        st.root.appendChild(sh);
+      }
+      function idle() {      // 가끔 빈 땅으로 몇 걸음 (놀이 중이 아닐 때만)
+        if (!st) return;
+        later(() => {
+          if (!st || st.edit || document.hidden) { idle(); return; }
+          if (Date.now() - st.lastAct > 7000) { const tok = ++st.token, x = st.W * (0.15 + Math.random() * 0.7), y = st.H * (st.g.top + 0.12 + Math.random() * (0.95 - st.g.top - 0.12)); expr('normal'); walkTo(x, y).then(() => { if (st && st.token === tok) st.lastAct = Date.now(); }); st.lastAct = Date.now(); }
+          idle();
+        }, 6000 + Math.random() * 4000);
+      }
+      const screen = {
+        id: 'picnic',
+        mount(v, arg) {
+          let w = null; try { Pet.picnicTick(); w = Pet.picnicNow(); } catch (e) { w = null; }
+          if (!w) { Shell.go(Room, {}); return; }
+          const dest = w.dest;
+          Shell.title(destName(dest)); Shell.back(() => Shell.go(Room, {})); Sound.song('calm');      // 뒤로 = 보기만 닫음 (체류는 그대로)
+          v.classList.remove('scroll');
+          const sec = mk('section', 'room pr full pk-scene', `<div class="pr-room pk-room"><div class="pk-stage" data-dest="${dest}">${img(DATA.dest[dest].bg, 'pk-bg')}<div class="pk-layer"></div></div>
+            <div class="pk-hud"><span class="pk-time" role="timer" aria-label="Time left">⏱ <b></b></span><span class="pk-tools"><button class="pk-tool pk-box" type="button" aria-label="My items">${IC.box}</button><button class="pk-tool pk-edit" type="button" aria-pressed="false" aria-label="Move furniture">${IC.move}</button></span>
+            <button class="fo-back pk-home" type="button" aria-label="Bring Home">${IC.back}<span>Bring Home</span></button></div></div>`);
+          v.appendChild(sec);
+          st = { v: w, dest, root: sec, stage: sec.querySelector('.pk-stage'), bgEl: sec.querySelector('.pk-bg'), layer: sec.querySelector('.pk-layer'), token: 0, edit: false, timers: [], boxes: {}, lastAct: Date.now() };
+          st.pet = petEl(); st.layer.parentNode.appendChild(st.pet.el); st.pet.el.style.position = 'absolute';
+          geo(); drawItems();
+          const start = () => { if (!st) return; geo(); drawItems(); setPet(st.W * 0.5, st.H * Math.min(0.92, st.g.top + 0.42)); };
+          start();
+          st.layer.parentNode.appendChild(st.pet.el);
+          wire();
+          sec.querySelector('.pk-edit').addEventListener('click', () => { Sound.tap(); setEdit(!st.edit); });
+          sec.querySelector('.pk-box').addEventListener('click', () => { Sound.tap(); sheet(); });
+          sec.querySelector('.pk-home').addEventListener('click', () => { Sound.tap(); const id = st.v.id; Pet.picnicEnd(id); Shell.go(Room, {}); });
+          st.stage.addEventListener('click', (e) => { if (st.edit || e.target.closest('.pk-hit, .pk-store')) return; const r = st.stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (y / st.H < st.g.top) return; st.token++; st.lastAct = Date.now(); expr('normal'); walkTo(x, y); });
+          const tb = sec.querySelector('.pk-time b');
+          const tick = () => { if (!st) return; const left = st.v.to - Pet.now(); tb.textContent = hms(left); if (left <= 0) { Pet.picnicTick(); Shell.go(Room, {}); return; } st.timers.push(setTimeout(tick, 1000 - (Date.now() % 1000) + 5)); };
+          tick();
+          const onR = () => { if (!st) return; const P = st.pet, fx0 = P.x / st.W, fy0 = P.y / st.H; st.token++; geo(); drawItems(); setPet(fx0 * st.W, fy0 * st.H); };
+          st.onR = onR; addEventListener('resize', onR);
+          try { st.ro = new ResizeObserver(() => onR()); st.ro.observe(st.stage); } catch (e) { st.ro = null; }
+          idle();
+        },
+        unmount() {
+          if (!st) return; st.timers.forEach(clearTimeout); removeEventListener('resize', st.onR); if (st.ro) st.ro.disconnect(); st = null;      // 애니메이션만 정리 (체류는 그대로)
+        },
+      };
+      return screen;
+    })();
+
+    /* ───────── 상점: Furniture 안에서 Room · Yard · Beach · Camp ───────── */
+    const PLACES = [['room', 'Room'], ['yard', 'Yard'], ['beach', 'Beach'], ['camp', 'Camp']];
+    function placeChips(cur, pick) {
+      const row = mk('div', 'sty-chips pk-places'); row.setAttribute('role', 'tablist');
+      PLACES.forEach(([k, n]) => { const b = mk('button', 'sty-chip' + (k === cur ? ' on' : ''), X(n)); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === cur));
+        b.addEventListener('click', () => { if (k === cur) return; Sound.tap(); pick(k); }); row.appendChild(b); });
+      return row;
+    }
+    function shopBody(body, dest, K) {
+      const S = Pet.S, P = C.ensure(S), d = DATA.dest[dest], wrap = mk('div', 'sh-lines pk-shop');
+      Object.entries(d.fam).forEach(([fk, f], li) => {
+        const vs = d.items.filter((v) => v.fam === fk).map((v, k) => [C.ITEM[v.id], k]).sort((a, b) => C.price(a[0].id) - C.price(b[0].id) || a[1] - b[1]).map((x) => x[0]);
+        const row = mk('section', 'sh-line', `<h4>${X(f.name.en)}</h4><div class="sh-tiers"></div>`), g = row.querySelector('.sh-tiers');
+        vs.forEach((v, t) => {
+          const own = !!P.own[v.id], at = P.scene[dest].items[v.id], cost = C.price(v.id), nm = C.itemName(v);
+          const c = mk('div', `tile-card sh-tier pk-tier${own ? ' owned' : ''}${at ? ' placed' : ''}`); c.style.setProperty('--i', li * 2 + t); c.title = `${nm} · ${cost} coins`; c.dataset.pk = v.id;
+          c.innerHTML = `<span class="tier-art">${img(v.shop || v.img)}</span>${!own ? `<button class="buy${S.coins.balance < cost ? ' short' : ''}" type="button" aria-label="Buy ${X(nm)} for ${cost} coins">${K.coinIc()}<span>${cost}</span></button>`
+            : at ? `<button class="st-in" type="button" aria-label="${X(nm)} is out at your ${destName(dest)}" disabled>${K.CHECK_IC}</button>` : `<button class="pl" type="button" aria-label="Place ${X(nm)}">${K.PLACE_IC}</button>`}`;
+          const buy = c.querySelector('.buy');
+          if (buy) buy.addEventListener('click', () => {
+            if (!K.once()) return;
+            const r = Pet.picnicBuy(v.id, K.opId('pk:' + v.id)); if (!r.ok) return K.refuse(buy, r);
+            Sound.cash(); K.render(); const n = document.querySelector(`[data-pk="${v.id}"]`); if (n) n.classList.add('pop');
+          });
+          const pl = c.querySelector('.pl'); if (pl) pl.addEventListener('click', () => { Sound.tap(); Pet.picnicPlace(v.id); K.render(); });
+          g.appendChild(c);
+        });
+        wrap.appendChild(row);
+      });
+      body.appendChild(wrap);
+    }
+    function openShop(dest) { try { Shop.tab = 'furniture'; Shop.place = dest; } catch (e) { /* 무시 */ } Shell.go(Shop, {}); }
+    /* 앱 어디서든 만료되면 펫 위치만 집으로 (보던 화면은 그대로) */
+    let inited = false;
+    function init() {
+      if (inited) return; inited = true;
+      setInterval(() => { try { Pet.picnicTick(); } catch (e) { /* 무시 */ } }, 15000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) try { Pet.picnicTick(); } catch (e) { /* 무시 */ } });
+    }
+    window.__picnic = { Picker, open: () => Picker.open(), go: (d) => { const r = Pet.picnicStart(d); if (r.ok) Shell.go(Scene, { dest: d }); return r; }, scene: () => Scene };      // 확인용
+    return { btnHTML, room, Scene, placeChips, shopBody, openShop, init, NAME };
+  })();
+  Picnic.init();
   /* 171단계: 졸업(서울 유학) 좌표 — 원본 2048 기준 (build/make_grad.py · grad_kit.py · make_campus2.py가 만듦) */
   const GRAD_META = {"canvas":2048,"petAtlas":{"size":2048,"inset":24,"cell":400,"columns":5,"rows":5,"travelRow":["boardWalk","boardStep","peek","wave","graduationPortrait"],"classRows":["listen","actionStart","actionPeak","actionEnd"],"classColumns":["navy","pink","black","whiteNavy","whitePink"]},"objectsFile":"Campus_Objects_2048.png","objects":{"planeBoard":[12,114,488,283],"planeCruise":[524,133,488,246],"planeLand":[1036,119,488,273],"windowGlass":[1602,12,379,488],"owlIdle":[97,524,318,488],"owlPoint":[555,524,426,488],"owlRead":[1105,524,349,488],"lectern":[1584,524,416,488],"chair":[111,1036,289,488],"desk":[524,1143,488,274],"photoFrame":[1038,1036,484,488],"capButton":[1548,1091,488,378],"koreaButton":[89,1548,334,488],"ticket":[524,1617,488,350],"suitcase":[1127,1548,306,488],"windowRim":[1602,1548,379,488]},"roomFile":"Campus_20_Seats_2048.png","cabin":{"file":"Seoul_Cabin_Window_2048.png","windowGlassPolygon":[[1494,1000],[1494,1040],[1493,1083],[1491,1127],[1488,1171],[1481,1217],[1471,1262],[1455,1308],[1432,1351],[1406,1391],[1372,1426],[1333,1455],[1290,1476],[1244,1491],[1195,1499],[1148,1503],[1102,1504],[1058,1504],[1014,1504],[970,1504],[924,1504],[879,1503],[833,1498],[786,1489],[740,1473],[697,1452],[658,1422],[624,1390],[596,1349],[573,1307],[557,1262],[545,1217],[539,1171],[534,1127],[531,1084],[529,1042],[529,1000],[529,957],[531,915],[532,870],[537,825],[544,779],[555,735],[570,688],[593,645],[619,604],[653,568],[692,541],[737,519],[784,508],[833,503],[882,503],[926,503],[970,503],[1014,503],[1057,503],[1101,503],[1146,503],[1194,503],[1244,506],[1292,518],[1338,537],[1377,567],[1411,601],[1437,643],[1458,688],[1473,733],[1483,781],[1488,826],[1493,870],[1494,915],[1494,957]],"windowFaceRect":[534,603,957,957]},"lecture":{"owlBox":[850,248,385,380],"lecternInBackground":[1166,437,160,188]},"seats":[{"seat":1,"centerX":358,"petTop":604,"petSize":236,"clipY":808,"desk":[244,762,227,128]},{"seat":2,"centerX":691,"petTop":604,"petSize":236,"clipY":808,"desk":[578,762,227,128]},{"seat":3,"centerX":1024,"petTop":604,"petSize":236,"clipY":808,"desk":[910,762,227,128]},{"seat":4,"centerX":1357,"petTop":604,"petSize":236,"clipY":808,"desk":[1244,762,227,128]},{"seat":5,"centerX":1690,"petTop":604,"petSize":236,"clipY":808,"desk":[1576,762,227,128]},{"seat":6,"centerX":324,"petTop":925,"petSize":261,"clipY":1151,"desk":[200,1101,247,139]},{"seat":7,"centerX":674,"petTop":925,"petSize":261,"clipY":1151,"desk":[550,1101,247,139]},{"seat":8,"centerX":1024,"petTop":925,"petSize":261,"clipY":1151,"desk":[900,1101,247,139]},{"seat":9,"centerX":1374,"petTop":925,"petSize":261,"clipY":1151,"desk":[1250,1101,247,139]},{"seat":10,"centerX":1724,"petTop":925,"petSize":261,"clipY":1151,"desk":[1600,1101,247,139]},{"seat":11,"centerX":284,"petTop":1253,"petSize":284,"clipY":1499,"desk":[148,1444,273,154]},{"seat":12,"centerX":654,"petTop":1253,"petSize":284,"clipY":1499,"desk":[518,1444,273,154]},{"seat":13,"centerX":1024,"petTop":1253,"petSize":284,"clipY":1499,"desk":[888,1444,273,154]},{"seat":14,"centerX":1394,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1258,1444,273,154]},{"seat":15,"centerX":1764,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1628,1444,273,154]},{"seat":16,"centerX":252,"petTop":1584,"petSize":310,"clipY":1852,"desk":[102,1791,301,169]},{"seat":17,"centerX":638,"petTop":1584,"petSize":310,"clipY":1852,"desk":[488,1791,301,169]},{"seat":18,"centerX":1024,"petTop":1584,"petSize":310,"clipY":1852,"desk":[874,1791,301,169]},{"seat":19,"centerX":1410,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1260,1791,301,169]},{"seat":20,"centerX":1796,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1646,1791,301,169]}],"backdropsFile":"Seoul_Flight_Backgrounds_2048.png","backdrops":{"depart":[0,0,1024,1024],"sky":[1024,0,1024,1024],"approach":[0,1024,1024,1024],"land":[1024,1024,1024,1024]},"groupSheets":{"files":["Seoul_Boarding_18_2048.png","Seoul_Window_18_2048.png","Graduation_Portraits_18_2048.png"],"colCount":5,"rowCount":4,"left":24,"top":224,"cell":400,"speciesOrder":["maltese","italian_greyhound","shih_tzu","pomeranian","golden_retriever","yorkshire_terrier","jack_russell","chihuahua","orange_tabby","blue_cat","siamese","ragdoll","white_rabbit","lop_rabbit","golden_hamster","dwarf_hamster","giraffe","sloth"]},"suitcaseWalk":{"file":"Seoul_Suitcase_Walk_18_2048.png","size":2048,"columns":6,"rows":6,"inset":16,"cell":336,"framesPerPet":2,"phaseOrder":["stride","passing"],"baselineInCell":324,"speciesOrder":["maltese","italian_greyhound","shih_tzu","pomeranian","golden_retriever","yorkshire_terrier","jack_russell","chihuahua","orange_tabby","blue_cat","siamese","ragdoll","white_rabbit","lop_rabbit","golden_hamster","dwarf_hamster","giraffe","sloth"],"frameDurationMs":200,"packedWithSuitcase":true},"app":["maltese","greyhound","shihtzu","pom","golden","yorkie","jrt","chihuahua","korshort","british","siamese","ragdoll","minirex","lop","hamster","djungarian","giraffe","sloth"],"pack":{"kit":{"size":[1024,808],"r":{"capButton":[0,0,192,192],"koreaButton":[196,0,192,192],"ticket":[392,0,192,192],"owlIdle":[588,0,159,244],"owlPoint":[751,0,213,244],"owlRead":[0,248,174,244],"planeBoard":[178,248,488,283],"planeCruise":[0,535,488,246],"planeLand":[492,535,488,273]}}},"frameHole":[74,78,336,328,484,488],"files":{"flight":1800,"cabin":1600,"campus":1800},"acts":["Typing on a laptop","Raising a paw to ask a question","Reading a book","Taking notes with a pencil","Passing a handout to a friend","Looking out the window, ears up","Nodding along with headphones","Eating a piece of gimbap","Following the chalk on the board","Studying a chart with a magnifier","Practicing a presentation","Organizing notes with sticky tabs","Writing with a carrot pen","Lifting a floppy ear and nodding","Snacking on sunflower seeds","Reviewing seed word cards","Checking the horns in a hand mirror","Dozing off, then waking up"],"sheets":{"flightcab":{"size":[1800,3404],"flight":[0,0,1800,1800],"cabin":[0,1804,1600,1600]}},"room2":{"size":[1518,2408],"seats":[{"seat":1,"centerX":278,"petTop":604,"petSize":236,"clipY":808,"desk":[164,762,227,128]},{"seat":2,"centerX":611,"petTop":604,"petSize":236,"clipY":808,"desk":[498,762,227,128]},{"seat":3,"centerX":907,"petTop":604,"petSize":236,"clipY":808,"desk":[794,762,227,128]},{"seat":4,"centerX":1240,"petTop":604,"petSize":236,"clipY":808,"desk":[1126,762,227,128]},{"seat":5,"centerX":244,"petTop":925,"petSize":261,"clipY":1151,"desk":[120,1101,247,139]},{"seat":6,"centerX":594,"petTop":925,"petSize":261,"clipY":1151,"desk":[470,1101,247,139]},{"seat":7,"centerX":924,"petTop":925,"petSize":261,"clipY":1151,"desk":[800,1101,247,139]},{"seat":8,"centerX":1274,"petTop":925,"petSize":261,"clipY":1151,"desk":[1150,1101,247,139]},{"seat":9,"centerX":204,"petTop":1253,"petSize":284,"clipY":1499,"desk":[68,1444,273,154]},{"seat":10,"centerX":574,"petTop":1253,"petSize":284,"clipY":1499,"desk":[438,1444,273,154]},{"seat":11,"centerX":944,"petTop":1253,"petSize":284,"clipY":1499,"desk":[808,1444,273,154]},{"seat":12,"centerX":1314,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1178,1444,273,154]},{"seat":13,"centerX":172,"petTop":1584,"petSize":310,"clipY":1852,"desk":[22,1791,301,169]},{"seat":14,"centerX":558,"petTop":1584,"petSize":310,"clipY":1852,"desk":[408,1791,301,169]},{"seat":15,"centerX":960,"petTop":1584,"petSize":310,"clipY":1852,"desk":[810,1791,301,169]},{"seat":16,"centerX":1346,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1196,1791,301,169]},{"seat":17,"centerX":172,"petTop":1944,"petSize":310,"clipY":2212,"desk":[22,2151,301,169]},{"seat":18,"centerX":558,"petTop":1944,"petSize":310,"clipY":2212,"desk":[408,2151,301,169]},{"seat":19,"centerX":960,"petTop":1944,"petSize":310,"clipY":2212,"desk":[810,2151,301,169]},{"seat":20,"centerX":1346,"petTop":1944,"petSize":310,"clipY":2212,"desk":[1196,2151,301,169]}],"owl":[529,248,385,380],"window":[1,5,9,13,17]}};
   /* ═════════ 171단계: 졸업 — 14일 생존 성장 · 서울 유학 · 부엉이 교수님의 20석 강의실 ═════════
