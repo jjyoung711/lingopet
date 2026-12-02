@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.26.0', pend = false, busy = false;
+  var APPV = '12.26.1', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -4567,11 +4567,11 @@ svg.il.zv image{image-rendering:auto}
 .en-s.on{background:#F3EEFF}
 .en-w{border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s}
 .en-w.on{background:#FFE9A8;color:#3A2A00}
-.en-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-.en-done{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--soft,#F4F6F7);color:#B4BEC5;cursor:pointer;transition:background-color .2s,color .2s,transform .12s}
-.en-done svg{width:20px;height:20px}
-.en-done.on{background:#2FC09A;color:#fff;cursor:default}
-.en-done.pop{animation:flat-tap .4s ease-out}
+.en-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:14px}
+.en-sspk{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 0 0 2px;padding:0;border:0;border-radius:50%;background:none;color:#C5CDD3;vertical-align:-5px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s,transform .12s}
+.en-sspk svg{width:17px;height:17px}
+.en-sspk:active{transform:scale(.88)}
+.en-s.on .en-sspk{color:#8C6CF2}
 .en-go{display:inline-flex;align-items:center;gap:6px;padding:10px 4px 10px 10px;border:0;background:none;font:800 15px/1 var(--font-ui);color:#6142D6;cursor:pointer}
 .en-go svg{width:17px;height:17px;transition:transform .2s}
 .en-go:active svg{transform:translateX(4px)}
@@ -17342,7 +17342,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       return { lem: e[0] || (poss ? k.slice(0, -2) : ''), pos: e[1], def: e[2] || '', ex: e[3] || '', say: e[4] || '' };
     }
     const speech = (a, si) => toks(a, si).map((x) => { if (!x.k) return x.t; const e = look(a, x.k, si); return e && e.say ? e.say : x.t; }).join('');
-    const bodyHTML = (a) => a.sentences.map((s, si) => `<span class="en-s" data-i="${si}">${toks(a, si).map((x, xi) => (x.k ? `<span class="en-w" data-s="${si}" data-x="${xi}">${X(x.t)}</span>` : X(x.t))).join('')}</span>`).join(' ');
+    const bodyHTML = (a) => a.sentences.map((s, si) => `<span class="en-s" data-i="${si}">${toks(a, si).map((x, xi) => (x.k ? `<span class="en-w" data-s="${si}" data-x="${xi}">${X(x.t)}</span>` : X(x.t))).join('')}<button class="en-sspk" type="button" data-i="${si}" aria-label="Listen to this sentence">${IC.spk}</button></span>`).join(' ');      // 248단계: 문장 끝 작은 스피커 = 그 문장만 듣기
 
     /* ───────── 내 단어장 ───────── */
     const Voc = {
@@ -17420,9 +17420,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
 
     /* ───────── 화면: 읽기 ───────── */
     const Read = (() => {
-      let v = null, A = null, play = null, pop = null, live = false;
+      let v = null, A = null, play = null, pop = null, live = false, heard = new Set();
+      /* 248단계: 읽기 코인 = 모든 문장의 소리를 끝까지 들었을 때 (전체 듣기든 문장 스피커든, 끊기지 않고 끝난 문장만 셈) — 단추만 눌러서는 안 줌 */
+      function heardOne(si) { heard.add(si); if (heard.size >= A.sentences.length && markRead(A)) { const t = v && v.querySelector('.en-ttl'); if (t) t.classList.add('en-got'); } }
       function mount(view, id) {
-        v = view; live = true;
+        v = view; live = true; heard = new Set();
         Shell.back(() => { const x = D && D.byId.get(id); if (x) Shell.go(List, x.cat); else Shell.go(Home); }); Sound.song('calm');
         v.classList.add('scroll');
         loading_(v, () => {
@@ -17434,12 +17436,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             <header class="en-head"><h1 class="en-ttl" lang="en">${X(A.title)}</h1><button class="en-spk" type="button" aria-label="Listen to the whole story" aria-pressed="false">${IC.spk}${IC.stop}</button></header>
             <p class="en-meta"><span>${X(dateOf(A))}</span><span>${X(A.place || '')}</span>${A.url ? `<a class="en-src" href="${X(A.url)}" target="_blank" rel="noopener">${X(src)}</a>` : `<span class="en-src">${X(src)}</span>`}</p>
             <div class="en-body" lang="en">${bodyHTML(A)}</div>
-            <footer class="en-foot"><button class="en-done${readOf(A) ? ' on' : ''}" type="button" aria-label="Mark as read" aria-pressed="${readOf(A)}">${IC.check}</button><button class="en-go" type="button">Go shadowing ${IC.arrow}</button></footer>`);
+            <footer class="en-foot"><button class="en-go" type="button">Go shadowing ${IC.arrow}</button></footer>`);
           v.appendChild(wrap);
           wrap.querySelector('.en-spk').addEventListener('click', () => { Sound.tap(); if (play) stopRead(); else readAll(); });
-          wrap.querySelector('.en-body').addEventListener('click', (e) => { const w = e.target.closest('.en-w'); if (w) word(w); });
-          wrap.querySelector('.en-done').addEventListener('click', (e) => { const b = e.currentTarget; if (b.classList.contains('on')) return; if (markRead(A)) { b.classList.add('on', 'pop'); b.setAttribute('aria-pressed', 'true'); } });
-          wrap.querySelector('.en-go').addEventListener('click', () => { Sound.tap(); stopRead(); markRead(A); Shell.go(Shadow, A.id); });
+          wrap.querySelector('.en-body').addEventListener('click', (e) => { const sp = e.target.closest('.en-sspk'); if (sp) { readOne(+sp.dataset.i); return; } const w = e.target.closest('.en-w'); if (w) word(w); });
+          wrap.querySelector('.en-go').addEventListener('click', () => { Sound.tap(); stopRead(); Shell.go(Shadow, A.id); });
         });
       }
       /* 전체 듣기: 문장마다 차례로 (사이에 짧은 쉼) · 읽는 문장은 은은하게 칠함 · 같은 단추로 멈춤 */
@@ -17452,9 +17453,20 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             if (!me.alive || !live) return;
             const r = await AudioHub.say({ text: speech(A, si), lang: 'en', key: 'en-read:' + A.id + ':' + si, onstart: () => { if (me.alive) mark(si); } });
             if (!me.alive || r === 'cut') return;
+            if (r === true) heardOne(si);
             if (r === false && si === 0) break;                       // 기기에 영어 음성이 없음 → 멈춤
             if (si < A.sentences.length - 1) await wait(GAP_MS);
           }
+          if (me.alive) stopRead();
+        })();
+      }
+      function readOne(si) {                                          // 문장 하나만 (전체 듣기 중이면 그것은 멈춤)
+        closePop(); stopRead();
+        const me = play = { alive: true, one: true };
+        (async () => {
+          const r = await AudioHub.say({ text: speech(A, si), lang: 'en', key: 'en-one:' + A.id + ':' + si + ':' + Date.now(), onstart: () => { if (me.alive) mark(si); } });
+          if (!me.alive || r === 'cut') return;
+          if (r === true) heardOne(si);
           if (me.alive) stopRead();
         })();
       }
@@ -17633,7 +17645,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     }
     /* 평가 엔진 (바꿔 끼울 수 있게 한 곳에): 녹음 wav + 원문 → { ok, status, pa{Accuracy, Fluency, Completeness, Prosody}, words[{w, a, e}] } */
     const Engine = (() => {
-      let off = false;
+      let off = true;                                                 // 248단계: 점수 평가는 나중에 (지금은 녹음을 서버로 보내지 않음 · 기기 안에서 말했는지만 봄)
       async function assess(wav, text) {
         if (off) return { ok: false, code: 'unconfigured' };
         if (navigator.onLine === false) return { ok: false, code: 'offline' };
@@ -18204,7 +18216,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.26.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.26.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
