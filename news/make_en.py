@@ -105,8 +105,8 @@ def main():
                 if v['id'] in seen: problems.append('duplicate id ' + v['id'])
                 seen.add(v['id']); extra.append(v)
         if len(cats) != len(CATS) and not (miss_day and day == miss_day): problems.append(f'{day}: {len(cats)} categories (need all {len(CATS)})')
-        arts = [{k: x for k, x in a.items() if k != 'levels'} for a in W.get('articles', [])] + extra
-        days.append({'week': day, 'label': W.get('label', ''), 'articles': arts})
+        arts = [{k: x for k, x in a.items() if k != 'levels'} for a in W.get('articles', [])]
+        days.append({'week': day, 'label': W.get('label', ''), 'articles': arts, 'levels': extra})      # Level 1·2 apart from 'articles' (older app versions read only 'articles')
     if miss_day:
         print(json.dumps(missing, ensure_ascii=False, indent=1)); print(sum(len(v) for v in missing.values()), 'words to fill', file=sys.stderr)
         return
@@ -115,7 +115,7 @@ def main():
     keep = days[-KEEP:]
     used = {}                                            # earlier days' words that the kept days need → ship them as base
     for d in keep:
-        for a in d['articles']:
+        for a in d['articles'] + d['levels']:
             for si in range(len(a['sentences'])):
                 for k in keys(a, si):
                     if not (a['gloss'].get(k + '#s' + str(si)) or a['gloss'].get(k) or base.get(k)):
@@ -124,6 +124,6 @@ def main():
     out = {'v': 1, 'base': dict(base, **used), 'weeks': keep}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
-    print(f'en/news.json: {len(keep)} day(s), {sum(len(d["articles"]) for d in keep)} articles, {os.path.getsize(OUT)} bytes')
+    print(f'en/news.json: {len(keep)} day(s), {sum(len(d["articles"]) for d in keep)} articles + {sum(len(d["levels"]) for d in keep)} level versions, {os.path.getsize(OUT)} bytes')
 
 if __name__ == '__main__': main()
