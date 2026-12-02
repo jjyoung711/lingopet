@@ -3283,6 +3283,8 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .bubble.tip::after{border-top-color:#E8F7CF}
 .bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;gap:2px;padding:2px 8px 2px 4px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
 .bubble .bub-tip svg{width:15px;height:15px;flex:none}
+/* 264단계: 방 오른쪽 아이콘 줄(Shop · Work for · Walk · Quests · Album · Move)은 이름표 없이 아이콘만 — 누르면 무엇인지 알 수 있음. 간격은 stackSide가 실제 높이로 맞춤 */
+.pr-hud > .pr-nav .nav-tx,.pr-hud > .study-cta.in-room .sc-tx{display:none}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -16445,12 +16447,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const wrap = h('section', 'hub ja-hub', `<button class="tile-card hub-card ja-let" type="button"><span class="hb-big" lang="ja">かな</span><span class="tx"><b>Japanese Letters</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card hub-card ja-be" type="button"><span class="hb-big" lang="ja">表現</span><span class="tx"><b>Basic Expressions</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card hub-card vocab ja-voc" type="button"><span class="hb-big" lang="ja">単語</span><span class="tx"><b>Vocabulary</b></span><span class="go">${ICON.go}</span></button>
-          <button class="tile-card hub-card rd ja-rd" type="button"><span class="hb-big" lang="ja">読解</span><span class="tx"><b>Reading</b></span><span class="go">${ICON.go}</span></button>`);      // 170단계: 한국어 홈의 Vocabulary와 같은 버튼
+          <button class="tile-card hub-card rd ja-read" type="button"><span class="hb-big" lang="ja">読解</span><span class="tx"><b>Reading</b></span><span class="go">${ICON.go}</span></button>`);      // 170단계: 한국어 홈의 Vocabulary와 같은 버튼
         voiceNote(wrap);
         wrap.querySelector('.ja-be').addEventListener('click', () => { Sound.tap(); Shell.go(JaBEMenu); });
         wrap.querySelector('.ja-let').addEventListener('click', () => { Sound.tap(); Shell.go(JaLetters); });
         wrap.querySelector('.ja-voc').addEventListener('click', () => { Sound.tap(); Shell.go(JV.Topics); });
-        wrap.querySelector('.ja-rd').addEventListener('click', () => { Sound.tap(); Shell.go(Jlpt.Levels); });      // 258단계: JLPT N5~N1 읽기
+        wrap.querySelector('.ja-read').addEventListener('click', () => { Sound.tap(); Shell.go(Jlpt.Levels); });      // 258단계: JLPT N5~N1 읽기
         this.off = hubFoot(wrap, true);      // 229단계: 세 언어 같은 아래쪽 (7-Day Streak · 버전)
         v.appendChild(wrap);
       },
@@ -17652,7 +17654,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           const c = grid.querySelector('.en-cat'), cap = c && c.querySelector('.toc-cap'); if (!cap) return;
           const top = grid.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop;
           const gap = parseFloat(getComputedStyle(grid).rowGap) || 10, rows = Math.ceil(CATS.length / 2);
-          const art = Math.floor((v.clientHeight - top - 12 - gap * (rows - 1)) / rows - cap.offsetHeight);
+          const pb = (parseFloat(getComputedStyle(wrap).paddingBottom) || 0) + 2;      // 263단계: 아래 여백까지 넣어 계산 (위아래로 끌리지 않게)
+          const art = Math.floor((v.clientHeight - top - pb - gap * (rows - 1)) / rows - cap.offsetHeight);
           grid.style.setProperty('--en-art', Math.max(52, Math.min(c.offsetWidth, art)) + 'px');
         };
         fit(); requestAnimationFrame(fit);
