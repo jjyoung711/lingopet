@@ -20,13 +20,15 @@ def kit_items(path, lang, out):
             else:
                 for x in toks:
                     if 'k' in x: out.add((lang, x['t'].strip(), 'w'))
-WORD = re.compile(r"[A-Za-z0-9]+(?:[’'\-][A-Za-z0-9]+)*")
-def norm(w): return w.lower().replace('’', "'")
+L_ = 'A-Za-zÀ-ÖØ-öø-ÿ'
+WORD = re.compile(r"[$€£]?[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?(?:[–-][0-9]+)?(?:st|nd|rd|th)?|[" + L_ + r"]+(?:[’'][" + L_ + r"]+)*(?:-[" + L_ + r"]+)*")
+def norm(w): return w.lower().replace('’', "'").replace('‘', "'")
 def en_items(path, base, out):
     try: d = json.load(open(path, encoding='utf-8'))
     except Exception: return
     for wk in d.get('weeks', []):
-        for a in wk.get('articles', []):
+        for a in (wk.get('articles') or []) + (wk.get('levels') or []):
+            if not isinstance(a, dict) or not a.get('id'): continue
             G = a.get('gloss') or {}
             def look(k, si):
                 pick = lambda x: G.get(x + '#s' + str(si)) or G.get(x) or base.get(x + '#s' + str(si)) or base.get(x)
