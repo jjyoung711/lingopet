@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.26.4', pend = false, busy = false;
+  var APPV = '12.26.5', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -4448,6 +4448,10 @@ svg.il.zv image{image-rendering:auto}
 /* 230단계: 내 XP는 게이지 막대 안에 '10 / 280 XP' */
 .rk-bar.in{position:relative;height:24px;border-radius:12px;margin-top:4px}.rk-bar.in i{border-radius:12px}
 .rk-bar.in em{position:absolute;inset:0;display:grid;place-items:center;font:900 13px/1 var(--font-ui);font-style:normal;color:#6B4A00;letter-spacing:.01em;white-space:nowrap}
+/* 253단계: 영어 퀘스트 (보라) */
+.qs-lang[data-l="en"] .ql-ic,.qs-head .ql-ic[lang="en"]{background:#7B5CE6;font-family:var(--font-ui)}
+.qs-it[data-c="enr"] .qs-cat{background:#7B5CE6}.qs-it[data-c="enw"] .qs-cat{background:#4FA3F2}.qs-it[data-c="ens"] .qs-cat{background:#F27BA8}
+.qs-it .qs-cat[lang="en"]{font-family:var(--font-ui)}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -4522,13 +4526,16 @@ svg.il.zv image{image-rendering:auto}
 /* 첫 화면: 분야 10개 (Vocabulary 분야 단추와 같은 카드, 정사각형) */
 .en-home{display:flex;flex-direction:column;gap:14px;padding:6px 0 28px}
 .en-home .h-title{margin:4px 0 0}
-.en-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.en-cats .toc-card{aspect-ratio:1;display:flex;flex-direction:column;min-width:0}
-.en-cats .toc-art{flex:1;min-height:0;display:block}
+/* 252단계: 10개가 한 화면에 다 들어오게 — 그림 높이(--en-art)는 화면 높이에 맞춰 JS가 정함 */
+.en-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.en-cats .toc-card{aspect-ratio:auto;display:flex;flex-direction:column;min-width:0}
+.en-cats .toc-art{flex:none;height:var(--en-art,96px);min-height:0;display:block}
 .en-cats .toc-art .thumb{aspect-ratio:auto!important;width:100%;height:100%;display:grid;place-items:center}
-.en-cats .toc-art .thumb .emo svg.il{width:96%;height:96%}
-.en-cats .toc-cap{flex:none;padding:10px 12px 12px}
-.en-cats .toc-cap b{font:900 19px/1.1 var(--font-ui);letter-spacing:-.01em;white-space:nowrap}
+.en-cats .toc-art .thumb{overflow:hidden}
+.en-cats .toc-art .thumb .emo{width:100%;height:var(--en-art,96px);display:block}
+.en-cats .toc-art .thumb .emo>svg.il{display:block;width:100%;height:100%}
+.en-cats .toc-cap{flex:none;padding:7px 12px 9px}
+.en-cats .toc-cap b{font:900 17px/1.1 var(--font-ui);letter-spacing:-.01em;white-space:nowrap}
 .en-voc-card{display:flex;align-items:center;gap:16px;padding:16px 18px;margin-top:4px}
 .en-voc-card .rv-ic{background:linear-gradient(135deg,#DCD2FF,#B9A6FA);color:#5B3FD0}
 .en-voc-card .rv-ic svg{width:30px;height:30px}
@@ -12650,7 +12657,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   })();
   window.__album = Album;      // 확인용
   /* ═════════ 207단계 → 210단계: 오늘의 퀘스트 (Today's Quests) — 언어별 ═════════
-     · 퀘스트 창을 열면 먼저 언어 고르기: Korean · Japanese · Chinese → 고른 언어의 오늘 퀘스트 8개 중 4개를 골라서 함 (226단계)
+     · 퀘스트 창을 열면 먼저 언어 고르기: Korean · Japanese · Chinese · English → 고른 언어의 오늘 퀘스트 8개(영어 10개) 중 4개를 골라서 함 (226·253단계)
      · 한 개 끝낼 때마다 +1 XP → 한 언어를 다 하면 +10 XP, 세 언어를 다 하면 +30 XP (하루)
      · 매일(기기 현지 날짜) 새로 — 날짜·학생마다 정해진 순서라 새로고침해도 같음
      · 교사 관점: 한 가지만 반복하지 않게 여러 갈래에서 고루
@@ -12658,10 +12665,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
      · 진행은 공부 신호(study-ev: right·done·lesson)로 셈 — 앱 어디서 공부해도 바로 반영 */
   const DailyQuest = (() => {
     const N = 8, PICK = 4;      // 226단계: 언어마다 8개가 올라오고 그중 4개를 골라서 함
+    const N_OF = { en: 10 };    // 253단계: 영어는 10개 중 4개
     const LANGS = [
       { id: 'ko', name: 'Korean', native: '한국어', ic: '한', lang: 'ko' },
       { id: 'ja', name: 'Japanese', native: '日本語', ic: 'あ', lang: 'ja' },
       { id: 'zh', name: 'Chinese', native: '中文', ic: '中', lang: 'zh-CN' },
+      { id: 'en', name: 'English', native: 'English', ic: 'A', lang: 'en' },
     ];
     const dayKey = () => { const d = new Date(typeof Pet.now === 'function' ? Pet.now() : Date.now()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
     const VOC = ['merge', 'syllable', 'build', 'rain', 'connect', 'beat', 'match', 'swipe', 'say'];
@@ -12701,6 +12710,17 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       'zh-practice': { L: 'zh', cat: 'zhp', t: 'Get 5 right in Pinyin practice', sub: 'Pinyin · Practice', n: 5, m: (e) => e.k === 'right' && /^zh-(tones|vowels|finals|syllables)$/.test(e.game || ''), go: 'zh' },
       'zh-l-any': { L: 'zh', cat: 'zhp', t: 'Listen to 3 Pinyin sounds', sub: 'Pinyin · tap the sounds', n: 1, m: zhTap('[a-z]+'), go: 'zh' },
       'zh-finish': { L: 'zh', cat: 'zhp', t: 'Finish a Pinyin practice', sub: 'Any Pinyin step, to the end', n: 1, m: (e) => e.k === 'done' && /^zh-/.test(e.game || ''), go: 'zh' },
+      /* 253단계: 영어 (Today's Reading) — 10개 · 기사·분야는 정하지 않음 */
+      'en-read': { L: 'en', cat: 'enr', t: 'Read a story to the end', sub: "Today's Reading · hear every sentence", n: 1, m: (e) => e.k === 'done' && e.game === 'en-read', go: 'en' },
+      'en-read2': { L: 'en', cat: 'enr', t: 'Read 2 stories to the end', sub: "Today's Reading · hear every sentence", n: 2, m: (e) => e.k === 'done' && e.game === 'en-read', go: 'en' },
+      'en-listen': { L: 'en', cat: 'enr', t: 'Listen to a whole story', sub: "Today's Reading · Listen", n: 1, m: (e) => e.k === 'done' && e.game === 'en-listen', go: 'en' },
+      'en-sent': { L: 'en', cat: 'enr', t: 'Listen to 5 sentences', sub: "Today's Reading · Listen", n: 5, m: (e) => e.k === 'right' && e.game === 'en-sent', go: 'en' },
+      'en-tr': { L: 'en', cat: 'enr', t: 'Check 3 Korean translations', sub: "Today's Reading · 가", n: 3, m: (e) => e.k === 'right' && e.game === 'en-tr', go: 'en' },
+      'en-word': { L: 'en', cat: 'enw', t: 'Look up 5 words', sub: "Today's Reading · tap a word", n: 5, m: (e) => e.k === 'right' && e.game === 'en-word', go: 'en' },
+      'en-save': { L: 'en', cat: 'enw', t: 'Save 3 words', sub: 'My Vocabulary', n: 3, m: (e) => e.k === 'right' && e.game === 'en-save', go: 'en' },
+      'en-voc': { L: 'en', cat: 'enw', t: 'Listen to 3 saved words', sub: 'My Vocabulary', n: 3, m: (e) => e.k === 'right' && e.game === 'en-voc', go: 'en-voc' },
+      'en-shadow-s': { L: 'en', cat: 'ens', t: 'Shadow 5 sentences', sub: 'Shadowing', n: 5, m: (e) => e.k === 'right' && e.game === 'en-shadow-s', go: 'en' },
+      'en-shadow': { L: 'en', cat: 'ens', t: 'Finish a Shadowing', sub: 'Shadowing · every sentence', n: 1, m: (e) => e.k === 'done' && e.game === 'en-shadow', go: 'en' },
     };
     /* 한국어 단원 퀘스트 'u:4-2:rain' · 일본어 어휘 주제 퀘스트 'j:countries:rain' */
     const VG = [
@@ -12764,9 +12784,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const games = VG.map((x) => x[0]);
       if (L === 'ko') { add(ofL('ko', 'voc').filter((id) => /^kg-/.test(id)), 5); add(ofL('ko', 'be'), 1); add(ofL('ko', 'conj'), 1); }
       else if (L === 'ja') { add(ofL('ja', 'jal'), 3); add(ofL('ja', 'jab'), 2); add(ofL('ja', 'jav').filter((id) => /^jg-/.test(id)), 3); }
-      else { add(ofL('zh', 'zhp'), 2); add(ofL('zh', 'zhb'), 2); add(ofL('zh', 'zhv'), 4); }
-      add(ofL(L), N - out.length);      // 모자라면 같은 언어에서
-      return out.slice(0, N);
+      else if (L === 'zh') { add(ofL('zh', 'zhp'), 2); add(ofL('zh', 'zhb'), 2); add(ofL('zh', 'zhv'), 4); }
+      const n = N_OF[L] || N;
+      add(ofL(L), n - out.length);      // 모자라면 같은 언어에서 (영어는 10개 모두, 순서만 섞음)
+      return out.slice(0, n);
     }
     /* 저장: S.quests = { v: 3, d, sets: { ko, ja, zh }, p: {id: 수}, ok: {id: 1}, xp, last } — 날이 바뀌면 새로 */
     function state() {
@@ -12778,6 +12799,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         LANGS.forEach((x) => { const set = make(S, d, x.id); S.quests.sets[x.id] = set; const got = set.filter((id) => S.quests.ok[id]).slice(0, PICK); if (got.length) S.quests.pick[x.id] = got; });      // 이미 끝낸 퀘스트는 고른 것으로
         try { Pet.save('quests'); } catch (e) { /* 무시 */ }
       }
+      const q = S.quests; let add = false;      // 253단계: 오늘 이미 만든 퀘스트에 새 언어(영어)만 더함 — 고른 것·진행은 그대로
+      LANGS.forEach((x) => { if (!q.sets[x.id]) { q.sets[x.id] = make(S, d, x.id); add = true; } });
+      if (add) { try { Pet.save('quests'); } catch (e) { /* 무시 */ } }
       return S.quests;
     }
     const picksOf = (q, L) => ((q.pick || (q.pick = {}))[L] || []).filter((id) => (q.sets[L] || []).includes(id));
@@ -12831,6 +12855,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         if (where === 'ja-voc') return Shell.go(JV.Topics);
         if (where === 'zh-be') return Shell.go(Ja.ZhBEMenu);
         if (where === 'zh-voc') return Shell.go(ZV.Levels);
+        if (where === 'en') return Shell.go(En.Home);
+        if (where === 'en-voc') return Shell.go(En.Vocab);
         const C = () => pinyinCourse();
         if (where === 'zh') return Shell.go(C().menu || C().hub);
         if (where === 'zh-charts') return Shell.go(C().charts || C().menu || C().hub);
@@ -12860,8 +12886,8 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       bd.textContent = n ? String(n) : '✓'; bd.classList.toggle('all', !n);
       b.setAttribute('aria-label', `Today's quests: ${langOf(L).name}, ${n} left`);
     }
-    const CAT_IC = { hg: '한', voc: '단', be: '표', conj: '활', jal: 'あ', jab: '表', jav: '語', zhp: '拼', zhl: '音', zhb: '表', zhv: '词' };
-    const CAT_L = { jal: 'ja', jab: 'ja', jav: 'ja', zhp: 'zh-CN', zhl: 'zh-CN', zhb: 'zh-CN', zhv: 'zh-CN' };
+    const CAT_IC = { hg: '한', voc: '단', be: '표', conj: '활', jal: 'あ', jab: '表', jav: '語', zhp: '拼', zhl: '音', zhb: '表', zhv: '词', enr: 'R', enw: 'W', ens: 'S' };
+    const CAT_L = { jal: 'ja', jab: 'ja', jav: 'ja', zhp: 'zh-CN', zhl: 'zh-CN', zhb: 'zh-CN', zhv: 'zh-CN', enr: 'en', enw: 'en', ens: 'en' };
     function sheet(html) {
       const el = h('div', 'qs-sheet', `<div class="qs-shade"></div><section class="qs-box" role="dialog" aria-modal="true" aria-label="Today's quests">${html}</section>`);
       document.body.appendChild(el);
@@ -12938,7 +12964,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       el.querySelector('.qs-bk').addEventListener('click', () => { Sound.tap(); el.remove(); open(); });
       const f = el.querySelector('.qs-go, .qs-pi') || el.querySelector('.qs-x'); if (f) f.focus({ preventScroll: true });
     }
-    return { state, list, left, ready, tick, open, openList, go, btnHTML, paintBtn, defOf, make, LANGS, N, PICK };
+    return { state, list, left, ready, tick, open, openList, go, btnHTML, paintBtn, defOf, make, LANGS, N, N_OF, PICK };
   })();
   window.__quest = DailyQuest;      // 확인용
   /* ═════════ 218단계: 화면 자판 (휴대폰 자판 대신) ═════════
@@ -17306,6 +17332,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const kvSet = (k, v) => { try { Pet.kv.set('en:' + k, v); } catch (e) { /* 무시 */ } };
     const kvJson = (k, d) => { try { const v = kvGet(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
     const today = () => { const d = new Date(typeof Pet !== 'undefined' && Pet.now ? Pet.now() : Date.now()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    /* 253단계: 영어 퀘스트가 듣는 공부 신호 — 같은 날 같은 것(같은 문장·낱말)은 한 번만 셈 */
+    const evSeen = new Set();
+    const studyEv = (k, game, key) => { const id = today() + '|' + key; if (evSeen.has(id)) return; evSeen.add(id); try { Pet.studyEv({ k, game, evt: key }); } catch (e) { /* 무시 */ } };
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const longDate = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ''); return m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}` : ''; };
     const dateOf = (a) => (a.dateText ? a.dateText + ', ' + String(a.date || '').slice(0, 4) : longDate(a.date));
@@ -17395,9 +17424,20 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         });
         try { this.off = typeof hubFoot === 'function' ? hubFoot(wrap) : null; } catch (e) { this.off = null; }
         v.appendChild(wrap);
+        /* 252단계: 분야 10개(2줄 × 5칸)가 스크롤 없이 한 화면에 — 남은 높이를 5줄로 나눠 그림 높이를 정함 */
+        const fit = () => {
+          if (!grid.isConnected) return;
+          const c = grid.querySelector('.en-cat'), cap = c && c.querySelector('.toc-cap'); if (!cap) return;
+          const top = grid.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop;
+          const gap = parseFloat(getComputedStyle(grid).rowGap) || 10, rows = Math.ceil(CATS.length / 2);
+          const art = Math.floor((v.clientHeight - top - 12 - gap * (rows - 1)) / rows - cap.offsetHeight);
+          grid.style.setProperty('--en-art', Math.max(52, Math.min(c.offsetWidth, art)) + 'px');
+        };
+        fit(); requestAnimationFrame(fit);
+        addEventListener('resize', fit); this.unfit = () => removeEventListener('resize', fit);
         load().catch(() => {});                                       // 미리 받아 둠 (목록을 열 때 바로)
       },
-      unmount() { if (this.off) this.off(); this.off = null; },
+      unmount() { if (this.off) this.off(); this.off = null; if (this.unfit) this.unfit(); this.unfit = null; },
     };
 
     /* 받는 중·실패 화면 (한 곳에서) */
@@ -17438,7 +17478,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const Read = (() => {
       let v = null, A = null, play = null, pop = null, live = false, heard = new Set();
       /* 248단계: 읽기 코인 = 모든 문장의 소리를 끝까지 들었을 때 (전체 듣기든 문장 스피커든, 끊기지 않고 끝난 문장만 셈) — 단추만 눌러서는 안 줌 */
-      function heardOne(si) { heard.add(si); if (heard.size >= A.sentences.length && markRead(A)) { const t = v && v.querySelector('.en-ttl'); if (t) t.classList.add('en-got'); } }
+      function heardOne(si) {
+        heard.add(si); studyEv('right', 'en-sent', 'en-sent:' + A.id + ':' + si);
+        if (heard.size < A.sentences.length) return;
+        studyEv('done', 'en-read', 'en-read:' + A.id);
+        if (markRead(A)) { const t = v && v.querySelector('.en-ttl'); if (t) t.classList.add('en-got'); }
+      }
       function mount(view, id) {
         v = view; live = true; heard = new Set();
         Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } const x = D && D.byId.get(id); if (x) Shell.go(List, x.cat); else Shell.go(Home); }); Sound.song('calm');
@@ -17457,7 +17502,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           wrap.querySelector('.en-spk').addEventListener('click', () => { Sound.tap(); if (play) stopRead(); else readAll(); });
           wrap.querySelector('.en-body').addEventListener('click', (e) => {
             const sp = e.target.closest('.en-sspk'); if (sp) { readOne(+sp.dataset.i); return; }
-            const tr = e.target.closest('.en-tr'); if (tr) { Sound.tap(); const ko = tr.closest('.en-s').querySelector('.en-ko'), on = ko.hidden; ko.hidden = !on; tr.classList.toggle('on', on); tr.setAttribute('aria-expanded', String(on)); return; }
+            const tr = e.target.closest('.en-tr'); if (tr) { Sound.tap(); const ko = tr.closest('.en-s').querySelector('.en-ko'), on = ko.hidden; ko.hidden = !on; tr.classList.toggle('on', on); tr.setAttribute('aria-expanded', String(on)); if (on) studyEv('right', 'en-tr', 'en-tr:' + A.id + ':' + tr.dataset.i); return; }
             const w = e.target.closest('.en-w'); if (w) word(w);
           });
           wrap.querySelector('.en-go').addEventListener('click', () => { Sound.tap(); stopRead(); Shell.go(Shadow, A.id); });
@@ -17469,14 +17514,16 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const me = play = { alive: true }, btn = v.querySelector('.en-spk');
         btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
         (async () => {
+          let all = 0;
           for (let si = 0; si < A.sentences.length; si++) {
             if (!me.alive || !live) return;
             const r = await AudioHub.say({ text: speech(A, si), lang: 'en', key: 'en-read:' + A.id + ':' + si, onstart: () => { if (me.alive) mark(si); } });
             if (!me.alive || r === 'cut') return;
-            if (r === true) heardOne(si);
+            if (r === true) { heardOne(si); all++; }
             if (r === false && si === 0) break;                       // 기기에 영어 음성이 없음 → 멈춤
             if (si < A.sentences.length - 1) await wait(GAP_MS);
           }
+          if (all === A.sentences.length) studyEv('done', 'en-listen', 'en-listen:' + A.id);      // 처음부터 끝까지 한 번에 들음
           if (me.alive) stopRead();
         })();
       }
@@ -17505,6 +17552,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         stopRead();
         v.querySelectorAll('.en-w.on').forEach((x) => x.classList.remove('on')); w.classList.add('on');
         const e = look(A, t.k, si);
+        studyEv('right', 'en-word', 'en-word:' + norm((e && e.lem) || t.t));
         try { AudioHub.voiceReset(); } catch (er) { /* 무시 */ }
         sayWord(e && e.say ? e.say : t.t);
         openPop(w, t.t, e, si);
@@ -17531,7 +17579,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         if (sv) sv.addEventListener('click', () => {
           Sound.tap();
           if (Voc.has(it)) { Voc.del(it); sv.classList.remove('on'); sv.setAttribute('aria-pressed', 'false'); return; }
-          Voc.add(Object.assign({}, it, { at: today() })); sv.classList.add('on', 'pop'); sv.setAttribute('aria-pressed', 'true');
+          if (Voc.add(Object.assign({}, it, { at: today() }))) studyEv('right', 'en-save', 'en-save:' + Voc.key(it)); sv.classList.add('on', 'pop'); sv.setAttribute('aria-pressed', 'true');
         });
         document.body.appendChild(p);
         Shell.esc(() => { if (!pop) return false; closePop(); return true; });
@@ -17567,7 +17615,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             <p class="en-pp">${X(o.p || '')}</p>${o.k ? `<p class="en-pd ko" lang="ko">${X(o.k)}</p>` : `<p class="en-pd" lang="en">${X(o.d || '')}</p>`}${o.e ? `<p class="en-pe" lang="en">${X(o.e)}</p>` : ''}
             <button class="en-vsrc" type="button">${X(o.t || '')}<small>${X(longDate(o.at))}</small></button>`);
           c.style.setProperty('--i', Math.min(i, 12));
-          c.querySelector('.en-pspk').addEventListener('click', () => { try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ } sayWord(o.s || o.w); });
+          c.querySelector('.en-pspk').addEventListener('click', () => { try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ } sayWord(o.s || o.w); studyEv('right', 'en-voc', 'en-voc:' + Voc.key(o)); });
           c.querySelector('.en-vdel').addEventListener('click', (e) => { Sound.tap(); Voc.del(o); c.classList.add('gone'); setTimeout(() => { c.remove(); if (!wrap.querySelector('.en-vw')) Shell.reload(); }, 220); });
           c.querySelector('.en-vsrc').addEventListener('click', () => { Sound.tap(); readFrom = 'voc'; vocTop = v.scrollTop; Shell.go(Read, o.a); });
           wrap.appendChild(c);
@@ -17802,6 +17850,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           G.E.res.innerHTML = `<div class="en-sc lv-${lv(sc.p)}"><span>Pronunciation</span><b>${sc.p}</b></div><div class="en-sc lv-${lv(sc.f)}"><span>Fluency</span><b>${sc.f}</b></div>`;
           G.E.res.hidden = false;
         } else { G.E.st.innerHTML = `<i class="en-ok">${IC.check}</i>`; }
+        if (valid) studyEv('right', 'en-shadow-s', 'en-sh:' + G.a.id + ':' + G.i);
         if (valid) { try { Cheer.hit({ game: 'en-shadow', app: 'en' }); } catch (e) { /* 무시 */ } (Sound.success || Sound.chime || (() => {})).call(Sound); }
         else (Sound.pop || Sound.tap).call(Sound);
         if (valid) { const me = G.tok; G.timer = setTimeout(() => { if (G && me === G.tok && G.ph === 'result') next(); }, sc ? 2200 : 1300); }
@@ -17819,6 +17868,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const P = sc.length ? avg('p') : null, F = sc.length ? avg('f') : null;
         let paid = false;
         if (all) {
+          studyEv('done', 'en-shadow', 'en-shd:' + a.id);
           const had = shadOf(a);
           kvSet('s:' + a.id, JSON.stringify({ d: today(), p: P, f: F }));
           if (!had) { window.__coinQuiet = true; try { const r = Pet.judge('en-shadow:' + a.id, 'bonus', 'en-shadow', 'Shadowing', COIN); paid = !!(r && r.ok); } catch (e) { /* 무시 */ } window.__coinQuiet = false; }
@@ -18238,7 +18288,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.26.4';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.26.5';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
