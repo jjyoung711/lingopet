@@ -4987,6 +4987,7 @@ svg.il.zv image{image-rendering:auto}
 <script src="assets/wardrobe/renderer.js"></script>
 <script src="assets/wardrobe/app.js"></script>
 <script src="enrichment/action-player.js"></script>
+<link rel="stylesheet" href="yut/host.css">
 </head>
 <body><div id="bootLoad" aria-live="polite" style="position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .25s"><style>@keyframes bootDot{0%,20%{opacity:.15}50%{opacity:1}100%{opacity:.15}}#bootLoad b{font:800 20px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#8C97A3;letter-spacing:.02em}#bootLoad i{font-style:normal;animation:bootDot 1.2s infinite}#bootLoad i:nth-child(2){animation-delay:.2s}#bootLoad i:nth-child(3){animation-delay:.4s}</style><b>Loading<i>.</i><i>.</i><i>.</i></b></div>
 <div class="app" id="app" data-screen="home">
@@ -9388,6 +9389,19 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         emit('change', 'import'); return true;
       },
       tryExit(reset) { try { if (reset) localStorage.removeItem(TRY_KEY); else sessionStorage.removeItem('grad-try'); } catch (e) { /* 무시 */ } window.__skipExitSave = true; location.replace(location.pathname + location.search); },
+      yutWallet(uid, total) {
+        if (!ready || !S.dog || !S.profile || !uid || !Number.isSafeInteger(total) || total < 0) return;
+        const credits = S.yutCredits || (S.yutCredits = {});
+        const delta = total - Number(credits[uid] || 0);
+        if (delta <= 0) return;
+        const t = now();
+        PetCore.coinDay(S, delta, t);
+        S.coins.balance += delta; S.coins.earned = (S.coins.earned || 0) + delta;
+        S.ledger.unshift({ t, d: delta, w: '윷놀이 승리' });
+        S.ledger.length = Math.min(S.ledger.length, 200);
+        credits[uid] = total;
+        commit('coins', delta); emit('coin-fx', delta);
+      },
       now, pauses, view, settleIfEnded, judge, later, on(f) { subs.add(f); return () => subs.delete(f); },
       /* 273단계: 돌봄 알림 — 화면에 보이는 게이지(밥·물·청결·애정) 가운데 하나라도 th% 아래(반올림 기준)가 되는 첫 시각 (진짜 시계, 정지·외출 구간 반영). 이미 아래면 지금 */
       alarmPlan(th) {
@@ -17210,7 +17224,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     const label = () => (user ? (user.email || 'Google account') : 'Sign in with Google');
     window.__cloud = { get user() { return user; }, get status() { return status; }, push, pull: () => (user ? pull() : null) };      // 확인용
-    return { on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits,
+    async function yutToken() {
+      if (!user) return null;
+      const c = await client(), {data, error} = await c.auth.getSession();
+      if (error || data?.session?.user?.id !== user?.id) return null;
+      return data.session.access_token;
+    }
+    const yutTotal = () => rpc('yut_my_total', {});
+    return { yutToken, yutTotal, on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits,
       request: (id) => rpc('request_friend', { target: id }), answer: (id, ok) => rpc('answer_friend', { other: id, ok: !!ok }), unfriend: (id) => rpc('unfriend', { other: id }),
       sendPet: (host, pet, minutes, nick) => rpc('send_pet', { host_id: host, pet_info: pet, minutes, nick }),
       petGuest: (id) => rpc('pet_guest', { outing_id: id }), guestCount: (host) => rpc('guest_count', { host_id: host }), roomGuests: (host) => rpc('room_guests', { host_id: host }),      // 262단계: 그 방에 놀러 와 있는 친구 펫 (누가 구경해도 보임)
@@ -20769,6 +20790,31 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   }
   window.LevelWheel = LevelWheel;
   /* 한국어 첫 화면 — 일본어·중국어와 같은 순서·모양: 글자 → 표현 → 단어 (→ 활용) */
+  /* LingoPet Yut integration */
+  const YutGames = {
+    id: 'ko-play-games',
+    mount(v) {
+      Shell.title('Play Games'); Shell.back(() => Shell.go(Hub)); v.classList.add('scroll');
+      const wrap = h('section','hub');
+      wrap.innerHTML = `<button class="tile-card hub-card yut-card" type="button"><span class="yut-card-art"><img src="yut/game/assets/pets/maltese.webp" alt=""></span><span class="tx"><b>윷놀이</b><small>2–4명 · 펫 윷놀이</small></span><span class="go">${ICON.go}</span></button>`;
+      wrap.querySelector('button').addEventListener('click', async () => { Sound.tap(); (await setupYut()).open(); });
+      v.appendChild(wrap);
+    },
+  };
+  let yutReady;
+  function setupYut() {
+    if (!yutReady) yutReady = import('./yut/host.mjs').then(({attachHost}) => attachHost({
+      apiBase: null,
+      accountId: () => Cloud.user?.id || null,
+      getToken: () => Cloud.yutToken(),
+      onAccount: f => Cloud.onChange(f),
+      getProfile: () => ({ name: Rank.mine().nick || Pet.S.dog?.name || '친구', pet: Pet.S.dog?.breed || 'maltese' }),
+      rewardTotal: () => Cloud.yutTotal(),
+      applyWallet: (id, total) => { if (Cloud.user?.id === id) Pet.yutWallet(id, total); },
+      soundOn: () => Sound.fxOn,
+    })).catch(e => { yutReady = null; throw e; });
+    return yutReady;
+  }
   const Hub = {
     id: 'hub',
     mount(v) {
@@ -20780,12 +20826,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         <button class="tile-card hub-card vocab" type="button"><span class="hb-big" lang="ko">단어</span><span class="tx"><b>Vocabulary</b></span><span class="go">${ICON.go}</span></button>
         <button class="tile-card hub-card conj" type="button"><span class="hb-big" lang="ko">활용</span><span class="tx"><b>Conjugation Practice</b></span><span class="go">${ICON.go}</span></button>
         <button class="tile-card hub-card rd ko-rd" type="button"><span class="hb-big" lang="ko">읽기</span><span class="tx"><b>Reading</b></span><span class="go">${ICON.go}</span></button>
+        <button class="tile-card hub-card yut-menu" type="button"><span class="hb-big" lang="ko">놀이</span><span class="tx"><b>Play Games</b></span><span class="go">${ICON.go}</span></button>
         <button class="hub-shop" type="button" hidden></button><p class="hub-mode"></p>`;
       wrap.querySelector('.basic').addEventListener('click', () => { Sound.tap(); Shell.go(BasicMenu); });
       { const n = BasicExp.count(), pg = wrap.querySelector('.basic .hb-prog'); pg.textContent = n ? `${n} / ${BASIC_EXP.length}` : ''; }
       wrap.querySelector('.hangul').addEventListener('click', () => { Sound.tap(); Shell.go(HangulScreen); });
       wrap.querySelector('.vocab').addEventListener('click', () => { Sound.tap(); Shell.go(VocabBooks); });
       wrap.querySelector('.conj').addEventListener('click', () => { Sound.tap(); Shell.go(ConjBooks); });      // 127단계: 동사 활용 연습
+      wrap.querySelector('.yut-menu').addEventListener('click', () => { Sound.tap(); Shell.go(YutGames); });
       wrap.querySelector('.ko-rd').addEventListener('click', () => { Sound.tap(); Shell.go(Topik.Levels); });      // 258단계: TOPIK 1~6 읽기
       const shop = wrap.querySelector('.hub-shop'), md = wrap.querySelector('.hub-mode');
       const paint = () => {
