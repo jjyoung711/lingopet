@@ -4776,6 +4776,25 @@ svg.il.zv image{image-rendering:auto}
 .hk-newsl .hk-rows{--hk-row:60px}
 .hk-newsl .hk-tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:17px}
 .hk-empty{display:grid;place-items:center;padding:30px 0;list-style:none}
+/* 전래동화 (토픽 1급 앞) — 그림 카드 20장 · 위의 TOPIK 3 | TOPIK 6 */
+.hk-folk .hk-lth img{width:100%;height:100%;object-fit:cover;display:block}
+.hk-folkl{display:flex;flex-direction:column;gap:14px;padding:4px 0 18px}
+.hk-fseg{align-self:center;display:flex;gap:2px;padding:4px;border-radius:999px;background:#F3F0FA}
+.hk-fseg button{border:0;background:none;padding:9px 18px;border-radius:999px;font:800 15px/1 var(--font-ui);color:#8A849C;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s,transform .12s}
+.hk-fseg button:active{transform:scale(.94)}
+.hk-fseg button[aria-selected="true"]{background:#fff;color:#5B3FD0;box-shadow:0 1px 4px rgba(60,40,120,.12)}
+.hk-fgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.hk-fgrid>.en-load{grid-column:1/-1}
+.hk-fcard{position:relative;display:flex;flex-direction:column;gap:7px;width:100%;padding:0;border:0;background:none;text-align:center;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent;animation:hk-in .32s ease-out both;animation-delay:calc(var(--i,0) * 22ms);transition:transform .12s}
+.hk-fcard:active{transform:scale(.96)}
+.hk-fpic{display:block;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#FFF4E6}
+.hk-fpic img{width:100%;height:100%;object-fit:cover;display:block}
+.hk-ft{font:700 16px/1.3 var(--font-ui);word-break:keep-all}
+.hk-fcard.read .hk-ft{color:#5C6770}
+.hk-fmk{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E4F6EC;color:#21A266}
+.hk-fmk svg{width:16px;height:16px}
+.hk-fig{margin:0 0 18px;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#FFF4E6}
+.hk-fig img{width:100%;height:100%;object-fit:cover;display:block}
 /* ═════════ 265단계: 피크닉 ═════════ */
 /* 방 오른쪽 줄의 바구니 단추 */
 .study-cta.picnic-cta .sc-ic img.pk-ic{width:78%;height:78%;object-fit:contain;display:block;pointer-events:none}
@@ -7058,6 +7077,14 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const bowl = (f) => { const ink = m.ink[f]; return [Math.min(S - 8, ink[2] + 6) / S * 512, m.floor / S * 512]; };
       return { baby: true, key: kk, img: m.src, cols: m.cols, rows: m.rows, noZ: true, seq: m.seq, ms: m.ms, bowlIn: { eat: false, drink: false }, bowlAt: { eat: bowl(m.eatF), drink: bowl(m.drinkF) } };
     }
+    /* 입 자리 (평소 칸 좌표: 아기는 공갈젖꼭지 가운데) → 방 틀(FR, 512) 좌표. 장난감을 무는 곳 */
+    const MOUTH = { maltese: [109, 160], greyhound: [110, 164], shihtzu: [97, 161], pom: [97, 157], golden: [110, 158], yorkie: [110, 176], jrt: [105, 174], chihuahua: [114, 178], korshort: [81, 168], british: [101, 166], siamese: [101, 174], ragdoll: [101, 168], minirex: [112, 181], lop: [103, 156], hamster: [110, 160], djungarian: [112, 163], giraffe: [107, 170], sloth: [105, 170],
+      capybara: [153, 153], 'capybara@y': [170, 133], panda: [138, 151], 'panda@y': [145, 118], red_panda: [161, 159], 'red_panda@y': [175, 126] };
+    function mouthPt(id, FR) {
+      const kk = K(id), p = place(id, FR); if (!p.m) return null;
+      const S = p.m.cell, h = headPt(p.m), mo = MOUTH[kk] || [h[0] + h[2] * 0.3, h[1] + h[2] * 0.45];
+      return [p.left + mo[0] / S * p.s, p.top + mo[1] / S * p.s];
+    }
     /* 방 그릇 앞에 설 때 입 위치 (틀 너비 대비) */
     function mouthX(id, FR, food) {
       const p = place(id, FR), S = p.m.cell, f = food ? p.m.eatF : p.m.drinkF, mo = p.m.mouth && p.m.mouth[food ? 'eat' : 'drink'];
@@ -7090,7 +7117,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const fr = f != null ? f : (ex.happy != null ? ex.happy : 0), S = m.cell, ink = m.ink && m.ink[fr];
       return { img: m.src, sw: m.cols * S, sh: m.rows * S, x: (fr % m.cols) * S, y: Math.floor(fr / m.cols) * S, w: S, h: S, ink: ink ? [ink[0], ink[1], ink[2], ink[3]] : null };
     }
-    return { key, is, has, isOther, svg, svgExpr, mini, head, roomStyle, accStyle, accKey, hideCss, cardCell, clip, mouthX, pos, frameOf, src, stage, walk, cheer, djPos, djSize, ride, water, cols: B.cols, rows: B.rows };
+    return { key, is, has, isOther, svg, svgExpr, mini, head, roomStyle, accStyle, accKey, hideCss, cardCell, clip, mouthX, mouthPt, pos, frameOf, src, stage, walk, cheer, djPos, djSize, ride, water, cols: B.cols, rows: B.rows };
   })();
   window.__baby = Baby;
   /* ───────── 효과음 파일 (실제 녹음, CC0 1.0 — 출처는 SOUND_CREDITS) ─────────
@@ -10222,6 +10249,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     }
     const faceFrac = () => (PM.head[0] - FR[0]) / FR[2];
     const mouthFrac = () => (PM.head[0] + PM.head[2] * 0.45 - FR[0]) / FR[2];
+    /* 입 자리 (청년기 평소 칸, 512 좌표) — 장난감(터그 줄·뼈·오리)을 무는 곳. 아기·기타 동물은 Baby.mouthPt */
+    const PET_MOUTH = { maltese: [356, 214], greyhound: [370, 164], shihtzu: [339, 220], pom: [371, 212], golden: [361, 202], yorkie: [347, 260], jrt: [370, 268], chihuahua: [358, 262], korshort: [338, 226], british: [332, 213], siamese: [330, 212], ragdoll: [360, 200], minirex: [336, 254], lop: [358, 200], hamster: [346, 200], djungarian: [340, 234], giraffe: [356, 210], sloth: [348, 262] };
+    function mouthCss() {
+      const p = (BB && Baby.mouthPt(PID, FR)) || PET_MOUTH[PID] || [PM.head[0] + PM.head[2] * 0.45, PM.head[1] + PM.head[2] * 0.2];
+      return `left:${((p[0] - FR[0]) / FR[2] * 100).toFixed(2)}%;top:${((p[1] - FR[1]) / FR[3] * 100).toFixed(2)}%`;
+    }
     function headXY() { const b = stageBox(), d = E.dog.getBoundingClientRect(), f = faceFrac(), fy = Math.max(0.06, (PM.head[1] - PM.head[2] * 0.3 - FR[1]) / FR[3]); return { x: d.left - b.left + d.width * (face > 0 ? f : 1 - f), y: d.top - b.top + d.height * fy }; }
     function hearts(n = 3) { const p = headXY(); for (let i = 0; i < n; i++) setTimeout(() => particle(p.x + (Math.random() - 0.5) * 50, p.y, IC.love, 'heart', (Math.random() - 0.5) * 40, -60 - Math.random() * 30), i * 110); }
     function plus(text, cls) { const p = headXY(); particle(p.x, p.y - 10, `<b>${text}</b>`, 'txt ' + (cls || ''), 0, -46, 1500); }
@@ -11742,7 +11775,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           <div class="rm-stage pr-stage" data-room="${SP.id}">
             ${SP.id === 'cat' ? `<div class="pr-win">${WIN_SVG}</div>` : ''}
             ${Grad.wallHTML()}<div class="pr-rug"></div><div class="pr-dustl"></div><div class="pr-glowl" aria-hidden="true"></div><div class="pr-messl"></div><div class="pr-furn"></div><div class="pr-items"></div><div class="pr-toyb"></div>
-            <div class="rm-dog${BB ? ' baby' : ''}" data-expr="normal" style="bottom:${((1 - RM.feet) * 100).toFixed(2)}%;aspect-ratio:${FR[2]}/${FR[3]}"><div class="rm-flip"><div class="rm-hop"><div class="pet-body">${BB ? `<span class="pet-spr big baby" style="${Baby.roomStyle(PID, FR, 0)}"></span><span class="pet-clip baby" style="${Baby.roomStyle(PID, FR, 0)}" hidden></span><style>${Baby.hideCss(PID)}</style><span class="bb-acc" style="${Baby.accStyle(PID, FR)}">${PetAcc.layer(Baby.accKey(PID), FR, Pet.accOf())}</span>` : `<span class="pet-spr big" data-sheet="${PID}" style="${sprStyle(PID, 'normal', FR)}"></span>${CLIP ? `<span class="pet-clip" style="${sprStyle(PID, 'normal', FR)};background-image:url(${CLIP.img});background-size:${CLIP.cols * 100}% ${CLIP.rows * 100}%" hidden></span>` : ''}${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}`}</div><div class="rm-foam"></div><i class="pt-mouth" style="left:${((PM.head[0] + PM.head[2] * 0.45 - FR[0]) / FR[2] * 100).toFixed(2)}%;top:${((PM.head[1] + PM.head[2] * 0.2 - FR[1]) / FR[3] * 100).toFixed(2)}%"></i></div></div><div class="bubble" lang="ko"></div><button type="button" class="tg-bub" hidden aria-label="Visit bonus: 30 coins. Tap to collect.">${coinIc()}<b>30</b></button></div>
+            <div class="rm-dog${BB ? ' baby' : ''}" data-expr="normal" style="bottom:${((1 - RM.feet) * 100).toFixed(2)}%;aspect-ratio:${FR[2]}/${FR[3]}"><div class="rm-flip"><div class="rm-hop"><div class="pet-body">${BB ? `<span class="pet-spr big baby" style="${Baby.roomStyle(PID, FR, 0)}"></span><span class="pet-clip baby" style="${Baby.roomStyle(PID, FR, 0)}" hidden></span><style>${Baby.hideCss(PID)}</style><span class="bb-acc" style="${Baby.accStyle(PID, FR)}">${PetAcc.layer(Baby.accKey(PID), FR, Pet.accOf())}</span>` : `<span class="pet-spr big" data-sheet="${PID}" style="${sprStyle(PID, 'normal', FR)}"></span>${CLIP ? `<span class="pet-clip" style="${sprStyle(PID, 'normal', FR)};background-image:url(${CLIP.img});background-size:${CLIP.cols * 100}% ${CLIP.rows * 100}%" hidden></span>` : ''}${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}`}</div><div class="rm-foam"></div><i class="pt-mouth" style="${mouthCss()}"></i></div></div><div class="bubble" lang="ko"></div><button type="button" class="tg-bub" hidden aria-label="Visit bonus: 30 coins. Tap to collect.">${coinIc()}<b>30</b></button></div>
             <div class="pr-furn pr-furnf"></div><div class="rm-shower"></div><div class="rm-fx"></div><span class="pr-palm" aria-hidden="true">${IC.pet}<i class="ph">${IC.love}</i></span>
             <button class="sponge" type="button" aria-label="Drag over your pet" hidden>${HY.tool === 'sponge' ? IC.sponge : TOOL_IC[HY.tool]}</button>
             <div class="pr-vac" hidden>${actPic(actId(PID), 1, 2, true)}</div>
@@ -18924,8 +18957,11 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const DATA = {}, LOADING = {}, byId = new Map();
     /* Daily News: 그날의 영어 뉴스 10개를 이 언어의 가장 높은 급수로 다시 쓴 글 (매일 아침 GitHub news/kits/<키트>.json — 앱은 최신 파일을 먼저 받고, 안 되면 앱에 든 파일) */
     const NEWS = 'news', NEWS_LIVE = 'https://raw.githubusercontent.com/jjyoung711/lingopet/main/news/kits/' + K + '.json', NEWS_LOCAL = 'news/kits/' + K + '.json';
-    const lvOf = (id) => { const p = String(id || '').split('-')[0]; if (p === NEWS) return NEWS; const x = LEVELS.find((l) => l.pre === p); return x ? x.k : ''; };
-    const labelOf = (L) => (String(L) === NEWS ? 'Daily News' : (LEVELS.find((l) => l.k === String(L)) || {}).label || '');
+    /* 전래동화 (토픽만): 이야기 20개 × 두 급수(3급·6급) — 같은 번호 = 같은 이야기 · 그림은 <키트>/folk/NN.svg 한 장 */
+    const FOLK = C.folk ? C.folk.levels : [], isFolk = (L) => FOLK.some((f) => f.k === String(L));
+    const folkImg = (n) => `${C.dir}/folk/${String(n).padStart(2, '0')}.svg`;
+    const lvOf = (id) => { const p = String(id || '').split('-')[0]; if (p === NEWS) return NEWS; const x = LEVELS.find((l) => l.pre === p) || FOLK.find((l) => l.pre === p); return x ? x.k : ''; };
+    const labelOf = (L) => (String(L) === NEWS ? 'Daily News' : isFolk(L) ? 'Folktales' : (LEVELS.find((l) => l.k === String(L)) || {}).label || '');
     const getJson = (u, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); fetch(u, { cache: 'no-cache' }).then((r) => { clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(ok, no); });
     function load(L) {
       if (DATA[L]) return Promise.resolve(DATA[L]);
@@ -19000,17 +19036,22 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const wrap = el('section', 'hk-levels', '<ul class="hk-rows hk-lvs"></ul>'), grid = wrap.querySelector('.hk-lvs');      // 낮은 급수부터 세로 한 줄로
         const img = (src) => `<svg class="il wa zv" viewBox="0 0 160 120" aria-hidden="true"><image href="${X(src)}" x="23" y="3" width="114" height="114" preserveAspectRatio="xMidYMid meet"/></svg>`;
         const wordArt = (ko) => { const w = { ko }; try { WordArt.apply([[w]], ART, 'il'); } catch (e) { /* 무시 */ } return w.art ? artHTML(w.art) : ''; };
+        const o = FOLK.length ? 1 : 0;
+        if (o) { const li = el('li'), c = el('button', 'hk-row hk-lv hk-folk', `<span class="hk-lth thumb"><img src="${folkImg(C.folk.cover)}" alt="" draggable="false"></span><span class="hk-ll">Folktales</span><i class="hk-mk" aria-hidden="true">${IC.chev}</i>`);      // 가장 낮은 급수 앞: 전래동화
+          c.type = 'button'; c.style.setProperty('--tint', '#FFF0E0'); c.style.setProperty('--i', 0);
+          c.addEventListener('click', () => { Sound.tap(); Shell.go(Folk); });
+          li.appendChild(c); grid.appendChild(li); }
         LEVELS.forEach((l, i) => {
           const li = el('li'), c = el('button', 'hk-row hk-lv', `<span class="hk-lth thumb">${C.art && C.art[i] ? wordArt(C.art[i]) : ''}</span><span class="hk-ll">${X(l.label)}</span><i class="hk-mk" aria-hidden="true">${IC.chev}</i>`);
-          c.type = 'button'; c.style.setProperty('--tint', TINT[i % TINT.length]); c.style.setProperty('--i', i);
+          c.type = 'button'; c.style.setProperty('--tint', TINT[i % TINT.length]); c.style.setProperty('--i', i + o);
           c.addEventListener('click', () => { Sound.tap(); Shell.go(List, l.k); });
           li.appendChild(c); grid.appendChild(li);
         });
         { const li = el('li'), c = el('button', 'hk-row hk-lv hk-news', `<span class="hk-lth thumb">${IC.paper}</span><span class="hk-ll">Daily News</span><i class="hk-mk" aria-hidden="true">${IC.chev}</i>`);      // 가장 높은 급수 다음: 그날의 뉴스
-          c.type = 'button'; c.style.setProperty('--tint', '#EEF2F6'); c.style.setProperty('--i', LEVELS.length);
+          c.type = 'button'; c.style.setProperty('--tint', '#EEF2F6'); c.style.setProperty('--i', LEVELS.length + o);
           c.addEventListener('click', () => { Sound.tap(); Shell.go(NewsCats); });
           li.appendChild(c); grid.appendChild(li); }
-        const rows = () => [...grid.querySelectorAll('.hk-lv:not(.hk-news)')];
+        const rows = () => [...grid.querySelectorAll('.hk-lv:not(.hk-news):not(.hk-folk)')];
         fetch(C.dir + '/index.json').then((r) => r.json()).then((j) => { const n = (j && j.levels) || {}; rows().forEach((c, i) => { if (n[LEVELS[i].k] === 0) c.parentElement.hidden = true; }); }).catch(() => {});      // 지문이 아직 없는 급수는 숨김
         if (C.covers) C.covers().then((cs) => rows().forEach((c, i) => { const t = c.querySelector('.thumb'); if (cs[i] && t && !t.firstChild) t.innerHTML = img(cs[i]); })).catch(() => {});
         v.appendChild(wrap);
@@ -19069,6 +19110,35 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           });
           if (!list.length) rows.appendChild(el('li', 'hk-empty', '<span class="en-dot"></span>'));
         });
+      },
+    };
+
+    /* ───────── 화면: 전래동화 — 그림 카드 20장 (같은 모양) · 위의 3 | 6 으로 급수를 바꿈 (고른 급수는 기억) ───────── */
+    const folkLv = () => { const k = kvGet('folkLv'); return FOLK.some((f) => f.k === k) ? k : FOLK[0].k; };
+    const Folk = {
+      id: K + '-folk',
+      mount(v) {
+        Shell.title('Folktales'); Shell.back(() => Shell.go(Levels)); Sound.song('calm');
+        v.classList.add('scroll');
+        let L = folkLv();
+        const wrap = el('section', 'hk-folkl', `<div class="hk-fseg" role="tablist">${FOLK.map((f) => `<button type="button" role="tab" data-k="${f.k}" aria-selected="${f.k === L}">${X(f.label)}</button>`).join('')}</div><ol class="hk-fgrid"></ol>`);
+        const grid = wrap.querySelector('.hk-fgrid'), seg = wrap.querySelector('.hk-fseg');
+        v.appendChild(wrap);
+        const show = () => {
+          seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.k === L)));
+          grid.innerHTML = '';
+          loading_(grid, L, () => {
+            grid.innerHTML = '';
+            DATA[L].list.forEach((a, i) => {
+              const r = readOf(a), li = el('li'), b = el('button', 'hk-fcard' + (r ? ' read' : ''), `<span class="hk-fpic"><img src="${folkImg(a.n)}" alt="" loading="lazy" draggable="false"></span><b class="hk-ft" lang="${C.textLang}">${X(a.title)}</b>${r ? `<i class="hk-fmk" role="img" aria-label="Read">${IC.check}</i>` : ''}`);
+              b.type = 'button'; b.style.setProperty('--i', Math.min(i, 12));
+              b.addEventListener('click', () => { Sound.tap(); readFrom = null; Shell.go(Read, a.id); });
+              li.appendChild(b); grid.appendChild(li);
+            });
+          });
+        };
+        seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.dataset.k === L) return; Sound.tap(); L = b.dataset.k; kvSet('folkLv', L); show(); });
+        show();
       },
     };
 
@@ -19139,7 +19209,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       function mount(view, id) {
         v = view; live = true; heard = new Set();
         const L = lvOf(id);
-        Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } if (L === NEWS) { const a = byId.get(id); Shell.go(NewsList, a ? a.cat : ''); return; } Shell.go(List, L || LEVELS[0].k); }); Sound.song('calm');
+        Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } if (L === NEWS) { const a = byId.get(id); Shell.go(NewsList, a ? a.cat : ''); return; } if (isFolk(L)) { Shell.go(Folk); return; } Shell.go(List, L || LEVELS[0].k); }); Sound.song('calm');
         Shell.title(labelOf(L));
         v.classList.add('scroll');
         loading_(v, L, () => {
@@ -19148,6 +19218,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           const wrap = el('article', 'en-read hk-read', `
             <header class="en-head"><h1 class="en-ttl" lang="${C.textLang}">${X(A.title)}</h1><button class="en-spk" type="button" aria-label="Listen to the whole text" aria-pressed="false">${IC.spk}${IC.stop}</button></header>
             ${A.sources && A.sources.length ? newsMeta(A) : wuHTML(A)}
+            ${isFolk(L) ? `<figure class="hk-fig"><img src="${folkImg(A.n)}" alt="" draggable="false"></figure>` : ''}
             <div class="en-body" lang="${C.textLang}">${bodyHTML(A)}</div>
             <footer class="en-foot"><button class="en-go" type="button">Go shadowing ${IC.arrow}</button></footer>`);
           v.appendChild(wrap);
@@ -19272,7 +19343,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     const Vocab = {
       id: K + '-voc',
       mount(v) {
-        Shell.title('My Vocabulary'); Shell.back(() => Shell.go(vocFrom ? List : Levels, vocFrom || undefined)); Sound.song('calm');
+        Shell.title('My Vocabulary'); Shell.back(() => Shell.go(vocFrom ? (isFolk(vocFrom) ? Folk : List) : Levels, vocFrom || undefined)); Sound.song('calm');
         v.classList.add('scroll');
         const L = Voc.all(), wrap = el('section', 'en-voc hk-voc');
         if (!L.length) wrap.innerHTML = `<div class="en-empty">${IC.mark}<p>No saved words</p></div>`;
@@ -19449,7 +19520,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     })();
 
     window['__' + K] = { load, get DATA() { return DATA; }, kv: kvGet, toks, look, text, Voc, readCount };      // 확인용
-    return { Levels, List, Read, Vocab, Shadow, NewsCats, NewsList, load };
+    return { Levels, List, Read, Vocab, Shadow, NewsCats, NewsList, Folk, load };
   }
   /* 세 언어 — 같은 화면 코드, 설정만 다름 */
   const Hsk = ReadKit({ key: 'hsk', dir: 'hsk', levels: [1, 2, 3, 4, 5, 6].map((n) => ({ k: String(n), pre: 'h' + n, label: 'HSK ' + n })),
@@ -19458,7 +19529,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* 258단계: 한국어 TOPIK 1~6 — 한국어를 배우는 학생용이라 번역·뜻은 영어 */
   const Topik = ReadKit({ key: 'topik', dir: 'topik', levels: [1, 2, 3, 4, 5, 6].map((n) => ({ k: String(n), pre: 't' + n, label: 'TOPIK ' + n })),
     voice: 'ko', textLang: 'ko', trLang: 'en', trIcon: 'A', trName: 'English', readLang: 'ko', wbr: false, eojeol: true, back: () => Hub,
-    art: ['책', '교실', '컴퓨터', '회사', '은행', '카메라'] });
+    art: ['책', '교실', '컴퓨터', '회사', '은행', '카메라'], folk: { levels: [{ k: 'f3', pre: 'f3', label: 'TOPIK 3' }, { k: 'f6', pre: 'f6', label: 'TOPIK 6' }], cover: 10 } });
   /* 258단계: 일본어 JLPT N5~N1 — 번역·뜻은 한국어, 한자는 읽는 법(히라가나)도 */
   const Jlpt = ReadKit({ key: 'jlpt', dir: 'jlpt', levels: [5, 4, 3, 2, 1].map((n) => ({ k: 'n' + n, pre: 'n' + n, label: 'JLPT N' + n })),
     voice: 'ja', textLang: 'ja', trLang: 'ko', trIcon: '가', trName: 'Korean', readLang: 'ja', wbr: true, back: () => Ja.JaHub,
