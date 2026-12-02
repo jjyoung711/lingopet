@@ -1,0 +1,26 @@
+name: Voice files
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['topik/**', 'jlpt/**', 'hsk/**', 'news/kits/**', 'en/news.json', '.github/tts/**', '.github/workflows/tts.yml']
+  schedule:
+    - cron: '40 22 * * *'
+concurrency:
+  group: tts
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make voice files
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          TTS_COMMIT: '1'
+        run: python3 .github/tts/gen.py
+      - name: Save
+        run: bash .github/tts/commit.sh "Voice files"
