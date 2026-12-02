@@ -9854,10 +9854,10 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       ['.study-cta.in-room:not(.walk-cta):not(.quest-cta):not(.album-cta)', 'Study to earn coins'],
       ['.pr-gift', 'Open your gift!'],
     ];
-    const KEY2 = 'lp-tour2', NEW2 = ['.pr-hud > .pr-nav button[data-k="shop"]', '.picnic-cta'];      // 예전 둘러보기를 본 사람은 새로 생긴 상점·피크닉만 한 번 더
+    const KEY2 = 'lp-tour2';      // 둘러보기 2판(상점·피크닉 추가): 예전 둘러보기를 본 사람도 처음 들어올 때 전체를 한 번 더
     let el = null, i = -1, list = [], after = null, waitT = 0;
     const get = (k) => { try { return localStorage.getItem(k) === '1'; } catch (e) { return true; } };
-    const seen = () => get(KEY2), oldSeen = () => get(KEY);
+    const seen = () => get(KEY2);
     const blocked = () => !!document.querySelector('.ig, .ia-sheet, .skh, .pm, .gift-fly, .pr-gift.opening');      // 설치 안내·Streak 알림·선물 열기 같은 다른 창이 있으면 기다림
     const vis = (sel) => { const t = document.querySelector(sel); return t && t.offsetParent !== null && t.getBoundingClientRect().width > 0; };
     function start(fn) {
@@ -9870,7 +9870,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       el.addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('.tour-skip')) { finish(); return; } try { Sound.tap(); } catch (er) { /* 무시 */ } next(); });
       document.body.appendChild(el); requestAnimationFrame(() => { if (el) el.classList.add('on'); });
       window.addEventListener('resize', place);
-      const only = oldSeen(); list = STEPS.filter(([sel]) => vis(sel) && (!only || NEW2.includes(sel))); i = -1; next();
+      list = STEPS.filter(([sel]) => vis(sel)); i = -1; next();
     }
     function next() { i++; if (!el) return; if (i >= list.length) { finish(); return; } if (!vis(list[i][0])) { next(); return; } place(); }
     /* 손으로 두 번 그린 듯한 동그라미 (조금 삐뚤게, 끝이 겹치게) */
