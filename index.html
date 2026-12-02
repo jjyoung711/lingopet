@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.24.7', pend = false, busy = false;
+  var APPV = '12.24.8', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3874,6 +3874,11 @@ svg.il.zv image{image-rendering:auto}
 .ty-mode .ic{display:grid;place-items:center;background:#E6F0FF}
 .ty-mode .ic svg{width:34px;height:34px}
 @media (prefers-reduced-motion:reduce){.ty-flip,.ty .sw-card.flip{animation:none}}
+/* 232단계: Test Yourself 오른쪽 아래 → 단추 (누르면 다음 카드) */
+.ty-next{position:absolute;right:14px;bottom:14px;z-index:4;width:54px;height:54px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#2FC09A;color:#fff;box-shadow:0 4px 0 #1F9E7D;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ty-next svg{width:28px;height:28px}
+.ty-next:active{transform:translateY(3px);box-shadow:0 1px 0 #1F9E7D}
+.sw-fin:not([hidden])~.ty-next{display:none}
 /* 171단계: 졸업 — 생존 XP 바 · 학사모/한국 버튼 · 벽 사진 · 항공권 창 · 비행 · 강의실 (GRAD_ON일 때만 쓰임) */
 .gd-ic{display:block;width:100%;height:100%;background-repeat:no-repeat}
 .study-cta.grad-cta .sc-ic,.study-cta.korea-cta .sc-ic{padding:5px}
@@ -10149,17 +10154,21 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         const spot0 = (!food && BB && Baby.water(PID) === 'nozzle' && bottleSpot()) || dishSpot(food), bk0 = food ? 'eat' : 'drink', drawn = !(CLIP.bowlIn && CLIP.bowlIn[bk0] === false);      // 197단계: 아기 햄스터는 물병 꼭지에서
         const nozzle = !food && BB && Baby.water(PID) === 'nozzle'; let pf0 = null;
         /* 230단계: 그릇 옆(먹는 자리)으로 바로 걸어가고, 걷는 동안 사료·물을 부음 → 닿자마자 먹기 (한 걸음 물러나 멈칫·앉았다 다시 일어나는 동작 없음) */
-        let want = null;
+        let want = null, free = false;
+        if (spot0 && !spot0.bottle) {      // 233단계: 그릇을 앞뒤로 옮겼으면 그 줄까지 먼저 걸어감 (아기·그림 펫도 · 허공에서 먹지 않게)
+          const sb0 = stageBox(), dyD = spot0.el.getBoundingClientRect().bottom - sb0.top - sb0.height * 0.005 - homeFeet();
+          if (Math.abs(dyD - (E.dy || 0)) > 6) { await goDepth(dyD); if (!life.alive) return; }
+        }
         if (spot0) {                                                  // 155단계: 그릇 왼쪽에 서서 (오른쪽을 보고) 먹음
           const d0 = E.dog.getBoundingClientRect(), sb0 = stageBox(), mouth = d0.left - sb0.left + d0.width * (BB ? Baby.mouthX(PID, FR, food) : 0.74), w0 = x + (spot0.x - mouth);
-          if (Math.abs(clampX(w0) - w0) < 8) want = w0;
+          if (Math.abs(clampX(w0) - w0) < 8) want = w0; else { want = clampW(w0); free = true; }      // 233단계: 그릇을 방 끝으로 옮겼어도 그 앞까지 (화면 끝까지)
         }
         if (spot0 && got && !nozzle && ACT_META[aid] && ACT_META[aid][food ? 'pourF' : 'pourW']) {      // 229단계: 아기도 먼저 사료·물을 그릇에 부음
           step('pour');
           const pp = pourInto(spot0, food, life, made, 1).catch(() => null);
-          if (want != null) { await life.wait(Math.max(0, POUR_MS - moveMs(want, false) + 30)); if (!life.alive) return; await moveTo(want, false); if (!life.alive) return; turn(1); }      // 붓기가 끝난 직후에 닿음 → 서 있는 그림 없이 바로 먹는 칸
+          if (want != null) { await life.wait(Math.max(0, POUR_MS - moveMs(want, false, free) + 30)); if (!life.alive) return; await moveTo(want, false, free); if (!life.alive) return; turn(1); }      // 붓기가 끝난 직후에 닿음 → 서 있는 그림 없이 바로 먹는 칸
           pf0 = await pp; if (!life.alive) return;
-        } else if (want != null) { await moveTo(want, false); turn(1); await life.wait(60); if (!life.alive) return; }
+        } else if (want != null) { await moveTo(want, false, free); turn(1); await life.wait(60); if (!life.alive) return; }
         if (want != null) { E.dishUse = spot0; if (drawn) { spot0.el.style.visibility = 'hidden'; if (pf0) pf0.style.visibility = 'hidden'; } window.__feed.dish = 1; }
         const near = E.dog.getBoundingClientRect(), sb = stageBox(), poured = !!pf0 && q.length > 1;
         show(poured ? q[1] : q[0]); E.clip.hidden = false; E.spr.style.visibility = 'hidden';      // 부었으면 앉는 첫 칸 없이 바로 숙여 먹는 칸으로
@@ -10193,7 +10202,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         if (E.dishUse) { E.dishUse.el.style.visibility = ''; E.dishUse = null; }
         E.clip.hidden = true; E.spr.style.visibility = '';
         playExpr = 'happy'; setExpr(); life.later(() => { playExpr = ''; if (life.alive) setExpr(); }, 1100);
-        const r = finish(); step('done'); window.__feed.ok = !!r.ok; lock(false); return;
+        const r = finish(); step('done'); window.__feed.ok = !!r.ok;
+        if (E && Math.abs(E.dy || 0) > 1) { await life.wait(350); if (!life.alive) return; await goDepth(0); if (!life.alive) return; }      // 233단계: 다 먹으면 원래 줄로
+        lock(false); return;
       }
       if (!got) {                                                     // 그림을 받지 못했을 때: 소리와 숙이는 동작만
         step('plain'); if (food) Sound.kibble(); else Sound.clip('pour_water', { gain: 0.8 });
@@ -12904,10 +12915,20 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     return { play, stop, unlock, log, get req() { return req; }, get speaking() { return live; } };
   })();
 
+  /* 232단계: 폰 화면 가장자리에서 시작한 스와이프를 안드로이드(삼성 제스처)가 '뒤로 가기'로 가져가면 게임에서 나가 버림
+     → 가장자리(40px 안)에 손가락을 댔는데 떼기 전에 시스템이 가져갔고(취소) 1.2초 안에 뒤로 가기가 오면 = 카드 넘기기 (왼쪽 끝 = 오른쪽으로 넘김)
+     뒤로 단추를 누른 것은 손가락을 뗐으므로 그대로 뒤로 */
+  function edgeSwipe(L) {
+    let g = null;
+    L.on(document, 'pointerdown', (e) => { if (e.pointerType === 'mouse') { g = null; return; } const x = e.clientX, W = innerWidth; g = x < 40 || x > W - 40 ? { t: performance.now(), dir: x < 40 ? 1 : -1, up: false } : null; }, true);
+    L.on(document, 'pointerup', () => { if (g) g.up = true; }, true);
+    return () => { const x = g; g = null; return x && !x.up && performance.now() - x.t < 1200 ? x.dir : 0; };
+  }
+
   const Swipe = (() => {
     const C = SWIPE_CONFIG;
     let L, v, tp, words, root, track, cardEls = [], posEl, hintEl, startEl, againEl, finEl, againT = 0, H = 0, idx = 0, active = -1, started = false, pass = { n: 0, seen: new Set(), heard: new Set(), paid: false };
-    let anim = 0, settleT = 0, moving = false, drag = null, ro = null, saveT = 0, dirty = false, T = false;      // 231단계: T = Test Yourself (앞은 그림만 · 누르면 정답 · 오른쪽으로만)
+    let anim = 0, settleT = 0, moving = false, drag = null, ro = null, saveT = 0, dirty = false, T = false, edgeDir = () => 0;      // 231단계: T = Test Yourself (앞은 그림만 · 누르면 정답 · 오른쪽으로만)
     const idOf = (w) => tp.id + ':' + w.ko;
 
     /* ── 노출·청취 기록 (퀴즈 정답·코인과 따로) ── */
@@ -13121,17 +13142,23 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       idx = 0; active = -1; started = false; moving = false; drag = null; H = 0; anim = 0; dirty = false; cur = null; pass = { n: 0, seen: new Set(), heard: new Set(), paid: false };
       startRounds();
       Shell.title(T ? 'Test Yourself' : tp.app === 'hangul' && tp.title ? tp.title : 'Learn Words');      // 229단계: 게임 이름만
-      Shell.back(() => (tp.exit ? tp.exit() : Shell.go(Modes, tp)));      // 78단계: 한글 단원의 Learn Words도 이 화면
+      edgeDir = edgeSwipe(L);
+      Shell.back(() => {
+        const d = edgeDir();      // 232단계: 가장자리 스와이프가 뒤로 가기로 바뀐 것 → 나가지 않고 넘기기
+        if (d && started && !finished) { drag = null; if (d > 0 || !T) decide(d); return; }
+        if (tp.exit) tp.exit(); else Shell.go(Modes, tp);
+      });      // 78단계: 한글 단원의 Learn Words도 이 화면
       Sound.duck(true);                                     // 배경 음악은 작게
       root = h('div', T ? 'sw deck ty' : 'sw deck');
       root.innerHTML = `<div class="sw-track"></div><div class="sw-pos" aria-live="polite"></div>
         <div class="sw-again" role="status"><span class="sw-spark" aria-hidden="true">✦</span><b>Start again</b></div>
         <div class="sw-fin" role="status" hidden><span class="sw-fin-ic" aria-hidden="true">${SW_KNOW}</span><b></b><button class="cta sw-re" type="button">${SW_AGAIN}<span>Again</span></button></div>
-        <div class="sw-hint lr-hint" aria-hidden="true">${T ? `<span class="lr r">${SW_ARR}</span>` : `<span class="lr l">${SW_AGAIN}</span><span class="lr r">${SW_KNOW}</span>`}</div>
+        ${T ? `<button class="ty-next" type="button" aria-label="Next">${SW_ARR}</button>` : `<div class="sw-hint lr-hint" aria-hidden="true"><span class="lr l">${SW_AGAIN}</span><span class="lr r">${SW_KNOW}</span></div>`}
         ${T ? '' : startHTML()}`;      // 230단계: 첫 화면에 왼쪽 = 몰라요 · 오른쪽 = 알아요      // 229단계: 설명 문장 없이 둥둥 뜨는 화살표 + Swipe (세 언어 같음)
       againEl = root.querySelector('.sw-again'); finEl = root.querySelector('.sw-fin');
       finEl.querySelector('.sw-re').addEventListener('click', restart);
-      track = root.querySelector('.sw-track'); posEl = root.querySelector('.sw-pos'); hintEl = root.querySelector('.sw-hint'); startEl = root.querySelector('.sw-start');
+      track = root.querySelector('.sw-track'); posEl = root.querySelector('.sw-pos'); hintEl = root.querySelector('.sw-hint') || h('div'); startEl = root.querySelector('.sw-start');
+      if (T) root.querySelector('.ty-next').addEventListener('click', () => decide(1));      // 232단계: 누르면 다음 카드 (스와이프 대신)
       cardEls = words.map(card); track.append(...cardEls);  // 그림은 앱 안에 들어 있어 모든 카드를 미리 그려 둠
       v.appendChild(root);
       measure();
@@ -16209,17 +16236,18 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
       const ROUNDS = 3;
       function mount(v) {
         L = Life(); const X = c.list(), I = Swipe.IC, C = SWIPE_CONFIG;
-        Shell.title(T ? 'Test Yourself' : 'Learn Expressions'); Shell.back(c.back); Sound.song('calm');
+        const edgeDir = edgeSwipe(L);
+        Shell.title(T ? 'Test Yourself' : 'Learn Expressions'); Shell.back(() => { const d = edgeDir(); if (d && started && !finished) { drag = null; if (d > 0 || !T) decide(d); return; } c.back(); }); Sound.song('calm');      // 232단계: 가장자리 스와이프가 뒤로 가기로 바뀐 것 → 나가지 않고 넘기기
         v.classList.remove('scroll');
         X.forEach((x) => { const im = new Image(); im.src = x.img; });
         const root = h('div', T ? 'sw deck be-deck ty' : 'sw deck be-deck');
         root.innerHTML = `<div class="sw-track"></div><div class="sw-pos" aria-live="polite"></div>
           <div class="sw-again" role="status"><span class="sw-spark" aria-hidden="true">✦</span><b></b></div>
           <div class="sw-fin" role="status" hidden><span class="sw-fin-ic" aria-hidden="true">${I.know}</span><b></b><button class="cta sw-re" type="button">${I.again}<span>Again</span></button></div>
-          <div class="sw-hint lr-hint" aria-hidden="true">${T ? `<span class="lr r">${I.arr}</span>` : `<span class="lr l">${I.again}</span><span class="lr r">${I.know}</span>`}</div>
+          ${T ? `<button class="ty-next" type="button" aria-label="Next">${I.arr}</button>` : `<div class="sw-hint lr-hint" aria-hidden="true"><span class="lr l">${I.again}</span><span class="lr r">${I.know}</span></div>`}
           ${T ? '' : Swipe.startHTML()}`;
         v.appendChild(root);
-        const track = root.querySelector('.sw-track'), posEl = root.querySelector('.sw-pos'), hintEl = root.querySelector('.sw-hint'), againEl = root.querySelector('.sw-again'), finEl = root.querySelector('.sw-fin'), startEl = root.querySelector('.sw-start');
+        const track = root.querySelector('.sw-track'), posEl = root.querySelector('.sw-pos'), hintEl = root.querySelector('.sw-hint') || h('div'), againEl = root.querySelector('.sw-again'), finEl = root.querySelector('.sw-fin'), startEl = root.querySelector('.sw-start');
         let started = false, moving = false, finished = false, drag = null, lis = null, active = -1, anim = 0, H = 0;
         let queue = [], nextQ = [], round = 1, roundN = 0, decided = 0, known = new Set(), pass = new Set(), R = { ok: new Set(), gone: new Set() };
         const pay = (k) => { if (!L.alive) return; if (T) payCard(c.key + '-test', k, pass, { app: c.att.app, game: c.lang + '-be-test', why: c.att.why.replace('Picture Match', 'Test Yourself') }, 3, 3); else if (c.played) c.played(k, pass); };
@@ -16296,6 +16324,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             if (queue.length) showTop(); else roundEnd();
           }, 300);
         };
+        if (T) root.querySelector('.ty-next').addEventListener('click', () => decide(1));      // 232단계: 누르면 다음 카드
         finEl.querySelector('.sw-re').addEventListener('click', () => { Sound.tap(); finEl.classList.remove('on'); finEl.hidden = true; startRounds(); showTop(); });
         /* 손가락·마우스: 좌우로 끌기 (Learn Words와 같은 값) */
         L.on(root, 'pointerdown', (e) => { if (!started || moving || finished || (e.pointerType === 'mouse' && e.button !== 0) || !queue.length) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, on: false, pts: [{ t: e.timeStamp, x: e.clientX }] }; });
@@ -17230,7 +17259,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.24.7';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.24.8';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
@@ -17364,9 +17393,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* 114단계: 왼쪽으로 쓱 밀면 뒤로 (뒤로 단추를 누른 것과 같음). 단추는 따로 없음.
      끌기·그리기·옆으로 넘기는 게임 화면, 입력칸, 글자 조각 위에서는 쓰지 않음. 화면 가장자리(시스템 제스처)에서 시작한 것도 무시 */
   (() => {
-    const DENY = ['home', 'merge', 'syllable', 'hg-syllable', 'connect', 'hg-connect', 'rain', 'swipe', 'hg-swipe', 'quest', 'beat', 'hg-beat', 'say', 'hg-say', 'be-say', 'be-match', 'be-swipe', 'walk'];
+    const DENY = ['home', 'merge', 'syllable', 'hg-syllable', 'connect', 'hg-connect', 'rain', 'swipe', 'hg-swipe', 'quest', 'beat', 'hg-beat', 'say', 'hg-say', 'be-say', 'be-match', 'be-swipe', 'walk', 'swipe-test', 'ko-be-learn', 'ja-be-learn', 'zh-be-learn', 'ko-be-test', 'ja-be-test', 'zh-be-test'];      // 232단계: 카드 더미(Learn Expressions·Test Yourself)에서 왼쪽으로 밀어도 나가지 않게
     const HG_OK = ['units', 'acts', 'intro', 'intro-play', 'pron', 'pron-lesson', 'sounds', 'review', 'result', 'stats', 'f6-listen', 'f6-read', 'story'];
-    const NO = 'input, textarea, select, canvas, [contenteditable], [data-noswipe], .pt, .wc-card, .jamo, .tile, [draggable="true"]';
+    const NO = 'input, textarea, select, canvas, [contenteditable], [data-noswipe], .pt, .wc-card, .jamo, .tile, [draggable="true"], .sw';
     let st = null;
     const allowed = () => {
       const b = document.getElementById('btnBack'); if (!b || b.hidden || b.offsetParent === null) return false;
