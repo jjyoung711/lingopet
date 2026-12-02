@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.26.3', pend = false, busy = false;
+  var APPV = '12.26.4', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -17424,7 +17424,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
             const b = el('button', 'en-item', `<span class="tx"><b>${X(a.title)}</b><small>${X(dateOf(a))}</small></span>
               <span class="en-marks"><i class="en-mk r${r ? ' on' : ''}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${IC.check}</i><i class="en-mk s${s ? ' on' : ''}" role="img" aria-label="${s ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
             b.type = 'button'; b.dataset.id = a.id; b.style.setProperty('--i', Math.min(i, 12));
-            b.addEventListener('click', () => { Sound.tap(); Shell.go(Read, a.id); });
+            b.addEventListener('click', () => { Sound.tap(); readFrom = null; Shell.go(Read, a.id); });
             wrap.appendChild(b);
           });
           v.appendChild(wrap);
@@ -17433,13 +17433,15 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     };
 
     /* ───────── 화면: 읽기 ───────── */
+    /* 251단계: 단어장에서 기사로 들어가면 뒤로 가기 = 단어장 (보던 위치 그대로) */
+    let readFrom = null, vocTop = 0, vocBack = false;
     const Read = (() => {
       let v = null, A = null, play = null, pop = null, live = false, heard = new Set();
       /* 248단계: 읽기 코인 = 모든 문장의 소리를 끝까지 들었을 때 (전체 듣기든 문장 스피커든, 끊기지 않고 끝난 문장만 셈) — 단추만 눌러서는 안 줌 */
       function heardOne(si) { heard.add(si); if (heard.size >= A.sentences.length && markRead(A)) { const t = v && v.querySelector('.en-ttl'); if (t) t.classList.add('en-got'); } }
       function mount(view, id) {
         v = view; live = true; heard = new Set();
-        Shell.back(() => { const x = D && D.byId.get(id); if (x) Shell.go(List, x.cat); else Shell.go(Home); }); Sound.song('calm');
+        Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } const x = D && D.byId.get(id); if (x) Shell.go(List, x.cat); else Shell.go(Home); }); Sound.song('calm');
         v.classList.add('scroll');
         loading_(v, () => {
           A = D.byId.get(id);
@@ -17567,10 +17569,12 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           c.style.setProperty('--i', Math.min(i, 12));
           c.querySelector('.en-pspk').addEventListener('click', () => { try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ } sayWord(o.s || o.w); });
           c.querySelector('.en-vdel').addEventListener('click', (e) => { Sound.tap(); Voc.del(o); c.classList.add('gone'); setTimeout(() => { c.remove(); if (!wrap.querySelector('.en-vw')) Shell.reload(); }, 220); });
-          c.querySelector('.en-vsrc').addEventListener('click', () => { Sound.tap(); Shell.go(Read, o.a); });
+          c.querySelector('.en-vsrc').addEventListener('click', () => { Sound.tap(); readFrom = 'voc'; vocTop = v.scrollTop; Shell.go(Read, o.a); });
           wrap.appendChild(c);
         });
         v.appendChild(wrap);
+        if (vocBack) { const y = vocTop; v.dataset.keepScroll = '1'; requestAnimationFrame(() => { v.scrollTop = y; requestAnimationFrame(() => { delete v.dataset.keepScroll; }); }); }
+        vocBack = false;
         load().catch(() => {});
       },
     };
@@ -18234,7 +18238,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.26.3';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.26.4';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
