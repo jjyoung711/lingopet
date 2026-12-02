@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.34.1', pend = false, busy = false;
+  var APPV = '12.35.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3304,6 +3304,30 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 @keyframes gpPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
 @keyframes gpHop{0%,100%{transform:none}30%{transform:translateY(-10px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.gift-pop,.gp-card,.gp-box{animation:none}}
+/* 270단계: 가구 두 번 톡톡 → Store 단추 */
+.f-ask{position:absolute;z-index:140;transform:translate(-50%,-100%);animation:fAsk .3s cubic-bezier(.3,1.6,.5,1) both;pointer-events:auto}
+.f-store{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border:0;border-radius:999px;background:#fff;box-shadow:0 6px 16px -6px rgba(60,40,20,.4),0 3px 0 #E8D9C3;font:900 16px/1 var(--font-ui);color:#7A4A12;cursor:pointer;white-space:nowrap}
+.f-store svg{width:24px;height:24px}
+.f-store:active{transform:translateY(2px);box-shadow:0 3px 8px -4px rgba(60,40,20,.4),0 1px 0 #E8D9C3}
+@keyframes fAsk{from{opacity:0;transform:translate(-50%,-80%) scale(.6)}}
+/* 270단계: My Items — In Room · Storage · Wallpaper·Floor 묶음, 같은 모양 네모 카드 */
+.mi-sec{margin:4px 0 14px}
+.mi-sec h3{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font:900 15px var(--font-ui);color:var(--ink-2,#6B7873);letter-spacing:.02em}
+.mi-sec h3 span{min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;background:#F1ECE4;color:#7A5A2C;font:900 13px/1 var(--font-ui)}
+.mi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mi-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px 10px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px var(--line,#E9E3DA) inset;text-align:center}
+.mi-card.on{box-shadow:0 0 0 2px #BFE8D8 inset;background:#F4FBF8}
+.mi-card .mi-pic{width:100%;aspect-ratio:1;display:grid;place-items:center;padding:0;border:0;border-radius:14px;background:#F6F3EE;cursor:pointer}
+.mi-card .mi-art{width:82%;height:82%;display:grid;place-items:center;flex:none;margin:0}
+.mi-card.dc .mi-art{width:100%;height:100%;border-radius:14px}
+.mi-card b{font:800 13px/1.2 var(--font-ui);color:var(--ink,#26303A);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.mi-card .cta.slim,.mi-card .dc-eq{width:100%;min-height:34px;padding:0 6px;font-size:14px}
+.mi-st{width:100%;min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:0;border-radius:12px;background:#FFF4E3;color:#7A4A12;font:900 14px var(--font-ui);cursor:pointer}
+.mi-st svg{width:18px;height:18px}
+.mi-st:active,.mi-card .mi-pic:active{transform:scale(.96)}
+@media (max-width:350px){.mi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile-card.mi-card,.tile-card.mi-card.on{border:0;box-shadow:none;background:#FBF8F3}
+.tile-card.mi-card .mi-pic{background:#fff}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -10521,7 +10545,37 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       try { Sound.bounce(0.5); } catch (e) { /* 무시 */ }
       const n = furnEls().find((x) => x.dataset.id === f0.id); if (n) n.animate([{ transform: n.dataset.k === 'wall' ? 'translate(-50%,-50%) scale(1.04,.94)' : 'translate(-50%,-100%) scale(1.05,.92)' }, { transform: n.dataset.k === 'wall' ? 'translate(-50%,-50%)' : 'translate(-50%,-100%)' }], { duration: 260, easing: 'cubic-bezier(.3,1.6,.5,1)' });
     }
+    /* 270단계: 가구를 두 번 톡톡 → 그 가구 위에 'Store' 단추 하나 → 누르면 보관함으로 (소유는 그대로, 가게 My Items에서 다시 놓기)
+       한 번 누르기 동작(램프·집·침대·장난감 상자)은 0.3초 기다렸다가 — 두 번째 톡이 오면 보관 단추만 */
+    let tapPend = null;
     function tapFurn(el) {
+      const id = el.dataset.id, now = performance.now();
+      if (tapPend && tapPend.id === id && now - tapPend.t < 330) { clearTimeout(tapPend.timer); tapPend = null; storeAsk(el); return; }
+      if (tapPend) { clearTimeout(tapPend.timer); const p0 = tapPend; tapPend = null; p0.run(); }
+      const run = () => { if (el.isConnected && E) tapFurn1(el); };
+      tapPend = { id, t: now, run, timer: setTimeout(() => { tapPend = null; run(); }, 300) };
+    }
+    function storeAsk(el) {
+      if (!E || !el.isConnected || busy || mode || drag || D().status !== 'home') return;
+      E.stage.querySelectorAll('.f-ask').forEach((x) => x.remove());
+      const sb = stageBox(), r = el.getBoundingClientRect(), id = el.dataset.id;
+      const ask = h('div', 'f-ask', `<button type="button" class="f-store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#F7C873"/><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3z" fill="#E59A3C"/><path d="M9.5 12h5" stroke="#8A5A1C" stroke-width="2" stroke-linecap="round"/></svg><b>Store</b></button>`);
+      ask.style.left = ((r.left + r.width / 2 - sb.left) / sb.width * 100).toFixed(2) + '%'; ask.style.top = Math.max(8, r.top - sb.top - 8) + 'px';
+      E.stage.appendChild(ask);
+      try { Sound.pop ? Sound.pop() : Sound.tap(); } catch (e) { /* 무시 */ }
+      const close = () => { ask.remove(); document.removeEventListener('pointerdown', away, true); clearTimeout(t); };
+      const away = (e) => { if (!ask.contains(e.target)) close(); };
+      const t = setTimeout(close, 4000);
+      setTimeout(() => document.addEventListener('pointerdown', away, true), 0);
+      ask.querySelector('.f-store').addEventListener('click', (e) => {
+        e.stopPropagation(); close();
+        if (busy || mode || !el.isConnected) return;
+        try { Sound.swish ? Sound.swish() : Sound.tap(); } catch (er) { /* 무시 */ }
+        const go = () => { Pet.storeFurn(id); homeKey = ''; renderHome(); window.__furnStored = id; };
+        try { const pic = el.firstElementChild || el; pic.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.2) translateY(30%)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).finished.then(go, go); } catch (er) { go(); }
+      });
+    }
+    function tapFurn1(el) {
       const ln = lineOf(el);
       if (ln === 'lamp') return lampTap(el);
       if (ln === 'house') { if (E.inHouse) leaveHouse(false, true); else goHouse(false); return; }
@@ -11976,7 +12030,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           homeKey = ''; renderHome(); return out; };
         window.__furnMove = (line, fx, fy) => { const el = furnEls().find((e) => lineOf(e) === line); if (!el) return null; const r = Pet.moveFurn(el.dataset.id, fx, fy); homeKey = ''; renderHome(); return r; };
         window.__houseIds = () => FURN_LIST.filter((f) => f.sp === SP.id && f.line === 'house' && !f.retired).map((f) => f.id); window.__placeHouse = (id) => { Pet.S.coins.balance += 500; if (!HomeCore.owned(Pet.S, id)) Pet.buyFurn(id, 't:' + id + Date.now()); Pet.placeFurn(id, 'backL'); homeKey = ''; renderHome(); return true; };
-        window.__goHouse = (auto) => goHouse(!!auto); window.__leaveHouse = () => leaveHouse(false, true); window.__lampTap = () => { const el = furnEls().find((e) => lineOf(e) === 'lamp'); if (el) lampTap(el); return !!el; };
+        window.__storeAsk = (line) => { const el = furnEls().find((e) => lineOf(e) === line); if (el) storeAsk(el); return !!el; }; window.__goHouse = (auto) => goHouse(!!auto); window.__leaveHouse = () => leaveHouse(false, true); window.__lampTap = () => { const el = furnEls().find((e) => lineOf(e) === 'lamp'); if (el) lampTap(el); return !!el; };
         window.__furnState = () => ({ inHouse: E.inHouse || null, houseGo: !!E.houseGo, dy: E.dy || 0, useId: E.useId || null, front: [...E.furnF.querySelectorAll('.f-item')].map((e) => e.dataset.id), lit: furnEls().filter((e) => e.classList.contains('lit')).map((e) => e.dataset.id), glows: E.glow.children.length, peek: !!document.querySelector('.f-peek') });
         window.__dishSpot = (food) => { const d = dishSpot(food); return d && { x: Math.round(d.x), y: Math.round(d.y), w: Math.round(d.w) }; };
         sec.querySelector('.study-cta').addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
@@ -12264,30 +12318,37 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             render();
           });
         }
-        /* My Items: 이 동물의 집에 있는 가구 (놓기·옮기기·보관). 보관해도 소유는 그대로, 환불 없음 */
+        /* My Items: 이 동물의 집에 있는 가구 — 270단계: 'In Room'·'Storage' 두 묶음의 같은 모양 네모 카드 (방에서 두 번 톡톡 → Store 로 넣은 것도 여기)
+           방에 있는 것: 카드를 누르면 자리 바꾸기 · 작은 Store 단추 / 보관함: 카드를 누르면 놓기. 보관해도 소유는 그대로 */
         function mine() {
           const box = h('div', 'mi-list'), hm = S.home[sp];
-          const list = Object.keys(hm.items).filter((id) => FURN[id]).sort((a, b) => (hm.items[a].slot ? 0 : 1) - (hm.items[b].slot ? 0 : 1) || hm.items[a].at - hm.items[b].at);
-          if (!list.length) box.appendChild(h('p', 'mi-empty', 'No items yet.'));
-          list.forEach((id) => {
-            const f = FURN[id], r = hm.items[id];
-            const row = h('div', 'mi-row', `<span class="mi-art">${furnSVG(f)}</span><span class="tx"><b>${f.name}</b><small class="${r.slot ? 'on' : ''}">${r.slot ? 'Placed · ' + SLOT_LABEL[r.slot] : 'In storage'}</small></span>
-              <span class="mi-b">${r.slot ? '<button type="button" class="ghost slim mv">Move</button><button type="button" class="ghost slim stb">Store</button>' : '<button type="button" class="cta slim pl">Place</button>'}</span>`);
-            const pl = row.querySelector('.pl, .mv'); pl.addEventListener('click', () => { Sound.tap(); placeIt(id); });
-            const stb = row.querySelector('.stb'); if (stb) stb.addEventListener('click', () => { Pet.storeFurn(id); Sound.tap(); say(`The ${esc(f.name)} is in storage. You still own it.`); render(); });
-            box.appendChild(row);
+          const all = Object.keys(hm.items).filter((id) => FURN[id]).sort((a, b) => hm.items[a].at - hm.items[b].at);
+          const placed = all.filter((id) => hm.items[id].slot), stored = all.filter((id) => !hm.items[id].slot);
+          if (!all.length) box.appendChild(h('p', 'mi-empty', 'No items yet.'));
+          const card = (id, on) => {
+            const f = FURN[id], c = h('div', 'tile-card mi-card' + (on ? ' on' : ''), `<button type="button" class="mi-pic" aria-label="${on ? 'Move' : 'Place'} ${esc(f.name)}"><span class="mi-art">${furnSVG(f)}</span></button><b>${esc(f.name)}</b>${on ? '<button type="button" class="mi-st" aria-label="Store ' + esc(f.name) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#F7C873"/><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3z" fill="#E59A3C"/><path d="M9.5 12h5" stroke="#8A5A1C" stroke-width="2" stroke-linecap="round"/></svg>Store</button>' : '<button type="button" class="cta slim mi-pl">Place</button>'}`);
+            c.dataset.id = id;
+            c.querySelector('.mi-pic').addEventListener('click', () => { Sound.tap(); placeIt(id); });
+            const pl = c.querySelector('.mi-pl'); if (pl) pl.addEventListener('click', () => { Sound.tap(); placeIt(id); });
+            const st = c.querySelector('.mi-st'); if (st) st.addEventListener('click', () => { Pet.storeFurn(id); try { Sound.swish ? Sound.swish() : Sound.tap(); } catch (e) { /* 무시 */ } render(); });
+            return c;
+          };
+          [['In Room', placed, true], ['Storage', stored, false]].forEach(([t, L, on]) => {
+            if (!L.length) return;
+            const sec = h('section', 'mi-sec', `<h3>${t}<span>${L.length}</span></h3><div class="mi-grid"></div>`), g = sec.querySelector('.mi-grid');
+            L.forEach((id) => g.appendChild(card(id, on))); box.appendChild(sec);
           });
-          { const dc = Pet.deco(), paid = Object.keys(dc.owned).length;
-            DECO_LIST.filter((x) => (x.price ? dc.owned[x.id] : paid)).forEach((it) => {
-              const on = dc[it.kind] === it.id;
-              const row = h('div', 'mi-row', `<span class="mi-art dc ${it.kind}${it.sheet ? ' tiled' : ''}" style="background-image:url(${decoPic(it)})"></span><span class="tx"><b>${it.full}</b></span>
-                <span class="mi-b">${on ? '<span class="dc-eq">Equipped</span>' : '<button type="button" class="cta slim ap">Apply</button>'}</span>`);
-              row.dataset.d = it.id;
-              const ap = row.querySelector('.ap'); if (ap) ap.addEventListener('click', () => decoAct(it));
-              box.appendChild(row);
-            }); }
-          const others = Object.keys(S.home || {}).filter((k) => k !== sp && Object.keys(S.home[k].items).length);   // 다른 동물의 집도 그대로 보존
-          if (others.length) box.appendChild(h('p', 'mi-other', others.map((k) => `Your ${SPECIES[k].label.toLowerCase()} home is saved too (${Object.keys(S.home[k].items).length} item${Object.keys(S.home[k].items).length > 1 ? 's' : ''}).`).join(' ')));
+          { const dc = Pet.deco(), paid = Object.keys(dc.owned).length, L = DECO_LIST.filter((x) => (x.price ? dc.owned[x.id] : paid));      // 270단계: 벽지·바닥도 같은 네모 카드
+            if (L.length) {
+              const sec = h('section', 'mi-sec', `<h3>Wallpaper · Floor<span>${L.length}</span></h3><div class="mi-grid"></div>`), g = sec.querySelector('.mi-grid');
+              L.forEach((it) => {
+                const on = dc[it.kind] === it.id, c = h('div', 'tile-card mi-card dc' + (on ? ' on' : ''), `<span class="mi-pic"><span class="mi-art dc ${it.kind}${it.sheet ? ' tiled' : ''}" style="background-image:url(${decoPic(it)})"></span></span><b>${it.full}</b>${on ? '<span class="dc-eq">Equipped</span>' : '<button type="button" class="cta slim ap">Apply</button>'}`);
+                c.dataset.d = it.id;
+                const ap = c.querySelector('.ap'); if (ap) ap.addEventListener('click', () => decoAct(it));
+                g.appendChild(c);
+              });
+              box.appendChild(sec);
+            } }
           return box;
         }
         /* 스타일 고르기 (Furniture·Decor 공통, 탭을 오가도 선택 유지). 고르는 것만으로는 사거나 놓지 않음 */
@@ -20370,7 +20431,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.34.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.35.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
