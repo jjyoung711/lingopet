@@ -62,6 +62,9 @@ def collect(root):
     try: en_base = json.load(open(os.path.join(root, 'en', 'news.json'), encoding='utf-8')).get('base') or {}
     except Exception: en_base = {}
     en_items(os.path.join(root, 'en', 'news.json'), en_base or base, out)
+    try:      # 활용 연습 (conj/say.json · 사이트를 만들 때 생김)
+        for t in json.load(open(os.path.join(root, 'conj', 'say.json'), encoding='utf-8')).get('ko', []): out.add(('ko', t.strip(), 'w'))
+    except Exception: pass
     return sorted(x for x in out if x[1])
 if __name__ == '__main__':
     items = collect(ROOT)
