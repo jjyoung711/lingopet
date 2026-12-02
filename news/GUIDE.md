@@ -152,3 +152,60 @@ File `news/<lang>/DAY.json` (same DAY as `news/days/DAY.json`, layout indent 1, 
   3. `python3 news/make_kits.py --only <lang>` → must print `news/kits/<kit>.json: … day(s), … articles …`.
   4. Commit **only** `news/<lang>/DAY.json` and `news/kits/<kit>.json`, message `news <lang>: DAY` (no `[deploy]`), push to `main`
      (if rejected: `git pull --no-rebase origin main`, rebuild with step 3 if `news/kits/<kit>.json` conflicted, push again; never force-push).
+
+## Daily Journal (`news/journal`) — research summaries at the original level
+
+**Journal** under English (next to By Level / By Genre) is for advanced readers (university professors, researchers).
+Every morning add **one new summary for each of 8 fields** — the newest peer-reviewed research article (or a substantial
+review / perspective / essay) from a top journal of that field. Readers want the **real academic register**: write at the
+level of the journal itself (native, discipline-specific vocabulary, complex but clear sentences). Do **not** simplify.
+
+| field | journals to use (most authoritative first; any of them) |
+|---|---|
+| `politics` | American Political Science Review · American Journal of Political Science · The Journal of Politics · International Organization · World Politics |
+| `economics` | American Economic Review · The Quarterly Journal of Economics · Econometrica · Journal of Political Economy · The Review of Economic Studies |
+| `society` | American Sociological Review · American Journal of Sociology · Nature Human Behaviour · Annual Review of Sociology · Social Forces |
+| `science` | Nature · Science · Cell · PNAS |
+| `health` | The New England Journal of Medicine · The Lancet · JAMA · The BMJ · Nature Medicine |
+| `humanities` | PMLA · Critical Inquiry · The American Historical Review · Journal of the History of Ideas · The Philosophical Review · Mind · New Literary History |
+| `arts` | The Art Bulletin · October · Leonardo · The Journal of Aesthetics and Art Criticism · The Burlington Magazine · Journal of the American Musicological Society |
+| `language` | Foreign Language Annals (ACTFL) · The Modern Language Journal · Language (Linguistic Society of America) · Applied Linguistics · Studies in Second Language Acquisition · TESOL Quarterly |
+
+**Choosing the article**
+* The most recently published article (online-first counts) in one of these journals that is **not already used** in an earlier
+  `news/journal/*.json` (the build rejects a repeated DOI). Science, health, economics and politics: normally within the last 7 days.
+  Humanities, arts and language publish less often: within the last 60 days is fine.
+* Prefer open-access articles. Otherwise work from the official abstract, the publisher's own summary / press release, and
+  reputable coverage. **Read the article page itself** (WebFetch) — never summarize from a headline.
+* A research article, review, perspective or substantial essay — not an editorial note, erratum, letter or book-review list.
+
+**Writing the summary — exactly 15 sentences**
+* Your own words: a faithful, complete summary of the article (question, context, data/sources and method, main findings with
+  their numbers, interpretation, limitations, implications) at **the same level of difficulty as the journal** — native academic
+  English with the field's terminology. Do not simplify, do not add opinions, do not add facts that are not in the article.
+* **Never copy** a sentence or a distinctive phrase from the abstract or the article (no copying the abstract "as is"); no
+  quotations. Technical terms, names, numbers, units and statistics stay exactly as in the article (e.g. *hazard ratio 0.78, 95% CI 0.66–0.92*).
+* Facts must match the article exactly. If something is unclear from what you can read, leave it out — never guess.
+* `title` = the article's own title, exactly. `authors` = as in the article for 1–3 authors, otherwise "First Author et al.".
+  `published` = the article's publication date (online first). `journal` = the journal's full name. `doi` (if any) and `url` (the article page).
+* `warmup` (required): 1–2 natural Korean sentences giving the gist — what the study asked and the key finding — before reading.
+* `ko`: one Korean translation per sentence, literal but natural (academic Korean).
+* `gloss`: as for Daily News (`[base, part of speech, meaning in English, example, text to speak, Korean meaning]`); the Korean meaning
+  must fit this sentence (academic sense). Numbers, symbols and abbreviations need entries too (`"ci": ["", "abbreviation", "confidence interval", …, "C. I.", "신뢰구간"]`).
+  `phrases` for multi-word terms tapped as one unit (`"randomized controlled trial"`, `"difference-in-differences"`).
+
+File `news/journal/DAY.json` (DAY = the day of the run in Korea time; indent 1, UTF-8 not ASCII-escaped):
+```json
+{"day": "2026-12-03", "label": "December 3, 2026", "articles": [
+ {"field": "science", "type": "Article", "title": "…", "journal": "Nature", "authors": "A. Author et al.",
+  "published": "2026-12-01", "doi": "10.1038/…", "url": "https://www.nature.com/articles/…",
+  "warmup": "…", "phrases": ["…"], "sentences": ["…" ×15], "ko": ["…" ×15], "gloss": { … }}
+]}
+```
+Steps (from the repo root):
+1. Research the 8 articles (WebSearch + WebFetch of the journal pages). Write `news/journal/DAY.json` (8 articles, one per field).
+2. `python3 news/make_journal.py --missing DAY` → fill every listed word into that article's `gloss`. Repeat until it prints `{}`.
+3. `python3 news/make_journal.py` → must print `en/journal.json: … day(s), … articles …`.
+4. Commit **only** `news/journal/DAY.json` and `en/journal.json`, message `journal: DAY` (no `[deploy]`), push to `main`
+   (if rejected: `git pull --no-rebase origin main`, run step 3 again, push again; never force-push).
+The app reads `en/journal.json` straight from GitHub. Reading the whole summary (listening to every sentence) gives 30 coins; shadowing too.

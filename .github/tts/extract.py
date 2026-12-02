@@ -23,8 +23,8 @@ def kit_items(path, lang, out):
 L_ = 'A-Za-zÀ-ÖØ-öø-ÿ'
 WORD = re.compile(r"[$€£]?[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?(?:[–-][0-9]+)?(?:st|nd|rd|th)?|[" + L_ + r"]+(?:[’'][" + L_ + r"]+)*(?:-[" + L_ + r"]+)*")
 def norm(w): return w.lower().replace('’', "'").replace('‘', "'")
-def en_items(path, base, out):
-    try: d = json.load(open(path, encoding='utf-8'))
+def en_items(path, base, out, data=None):
+    try: d = data or json.load(open(path, encoding='utf-8'))
     except Exception: return
     for wk in d.get('weeks', []):
         for a in (wk.get('articles') or []) + (wk.get('levels') or []):
@@ -62,6 +62,10 @@ def collect(root):
     try: en_base = json.load(open(os.path.join(root, 'en', 'news.json'), encoding='utf-8')).get('base') or {}
     except Exception: en_base = {}
     en_items(os.path.join(root, 'en', 'news.json'), en_base or base, out)
+    try:      # Daily Journal (en/journal.json · 낱말 뜻은 글마다 gloss에 다 들어 있음)
+        J = json.load(open(os.path.join(root, 'en', 'journal.json'), encoding='utf-8'))
+        en_items(None, {}, out, {'weeks': [{'articles': d.get('articles', [])} for d in J.get('days', [])]})
+    except Exception: pass
     try:      # 활용 연습 (conj/say.json · 사이트를 만들 때 생김)
         for t in json.load(open(os.path.join(root, 'conj', 'say.json'), encoding='utf-8')).get('ko', []): out.add(('ko', t.strip(), 'w'))
     except Exception: pass
