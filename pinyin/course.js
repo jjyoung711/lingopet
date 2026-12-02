@@ -125,7 +125,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
       if (basic) page.querySelector('.zh-be').onclick = () => { Sound.tap(); Shell.go(basic); };      // LingoPet 226: Basic Expressions after Pinyin
       if (vocab) page.querySelector('.zh-voc').onclick = () => { Sound.tap(); Shell.go(vocab); };
       if (reading) page.querySelector('.zh-rd').onclick = () => { Sound.tap(); Shell.go(reading); };      // LingoPet 256: HSK Reading      // LingoPet 227: HSK 1–6 Vocabulary
-      this.off = typeof hubFoot === 'function' ? hubFoot(page) : null;      // LingoPet 229: same footer as Korean and Japanese (7-Day Streak · version)
+      this.off = typeof hubFoot === 'function' ? hubFoot(page, true) : null;      // LingoPet 229: same footer as Korean and Japanese (7-Day Streak · version)
       view.appendChild(page);
     },
     unmount() { if (this.off) this.off(); this.off = null; }

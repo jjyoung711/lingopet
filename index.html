@@ -1603,8 +1603,6 @@ button.pr-g:active{transform:translateY(1px)}
 .sh-tier .tier-art{display:flex;align-items:flex-end;justify-content:center;width:100%;height:74px;padding:4px;box-sizing:border-box;border-radius:12px;background:#F3F5EE}
 .sh-tier.t2 .tier-art{background:#F6EEE3}.sh-tier.t3 .tier-art{background:#FDEDF2}.sh-tier.t4 .tier-art{background:#EFEDFA}
 .sh-tier .tier-art img{display:block;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(80,60,30,.15))}
-.sh-tier .stars{display:flex;gap:2px;height:10px}
-.sh-tier .stars i{width:10px;height:10px;background:#F5B82E;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,80% 100%,50% 78%,20% 100%,29% 61%,0 38%,37% 35%)}
 .sh-tier .buy{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:38px;padding:0 2px;border:0;border-radius:12px;background:#FFC94D;box-shadow:0 3px 0 #E3A12A;color:#5A3B00;font:900 15px/1 var(--font-ui);cursor:pointer}
 .sh-tier .buy .coin{width:15px;height:15px}.sh-tier .buy .coin svg{width:100%;height:100%;display:block}
 .sh-tier .buy:active{transform:translateY(2px);box-shadow:0 1px 0 #E3A12A}
@@ -8213,7 +8211,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place, store, placed, move, lamp, posOf, isOn };
   })();
   /* ───────── 벽지·바닥 (방 꾸미기) + 7일 연속 학습 ─────────
-     S.deco   = { wall, floor, owned: { 'wall-oak': 구입 시각, … } }   기본(낡은 벽지·바닥)은 무료, 나머지는 스타일 등급에 따라 150·250·350·450코인·영구 소유 (262단계)
+     S.deco   = { wall, floor, owned: { 'wall-oak': 구입 시각, … } }   기본(낡은 벽지·바닥)은 무료, Basic 스타일은 150코인, 나머지는 450코인·영구 소유 (262단계)
      S.streak = { n: 이번 도전의 연속 일수(1~7), last: 마지막으로 학습을 마친 날(현지 날짜), days: [달성한 날…], rewards: [보상받은 날…] } */
   const DECO_THEMES = [['default', 'Old Room'], ['oak', 'Cozy Oak'], ['ribbon', 'Ribbon Palace'], ['lavender', 'Lavender Dream'], ['forest', 'Forest Cottage'], ['moon', 'Moon Station']];
   /* 스타일: 기존 벽지·바닥도 분류 (Old Room·Cozy Oak·Forest Cottage = Basic, Ribbon Palace·Lavender Dream = Princess, Moon Station = Space).
@@ -8221,10 +8219,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
   const DECO_STYLE = { default: 'basic', oak: 'basic', forest: 'basic', ribbon: 'princess', lavender: 'princess', moon: 'space' };
   const DECO_SHEET = { ribbon: 'princess', moon: 'space' };
   const DECO_NEW = [['modern', 'Modern City'], ['gothic', 'Gothic'], ['baroque', 'Baroque'], ['dancheong', 'Hanok Palace'], ['royal', 'Classic Royal'], ['brick_pop', 'Brick Pop'], ['cozy_cabin', 'Cozy Cabin'], ['pure_white', 'Pure White'], ['jungle_haven', 'Jungle Haven']];
-  /* 262단계: 코인 경제 조정 — 벽지·바닥도 가구처럼 스타일 등급별 가격 (Basic 150 · Classic 250 · Lovely 350 · Galaxy 450) */
+  /* 262단계: 코인 경제 조정 — 벽지·바닥도 가구처럼 Basic만 싸게(150), 나머지 스타일은 취향 차이라 모두 450 */
   const DECO_TIER = { basic: 1, royal: 2, modern: 2, cozy_cabin: 2, pure_white: 2, princess: 3, gothic: 3, dancheong: 3, brick_pop: 3, space: 4, baroque: 4, jungle_haven: 4 };
-  const DECO_PRICES = [150, 250, 350, 450];
-  const decoPrice = (style) => DECO_PRICES[(DECO_TIER[style] || 1) - 1];
+  const decoPrice = (style) => ((DECO_TIER[style] || 1) === 1 ? 150 : 450);
   const DECO_NEW_FLOOR = ['brick_pop', 'cozy_cabin', 'pure_white', 'jungle_haven'];      // 바닥 그림까지 있는 테마 (벽지·바닥은 따로 사고 따로 깖)
   const DECO_LIST = ['wall', 'floor'].flatMap((kind) => DECO_THEMES.map(([t, name]) => ({ id: `${kind}-${t}`, kind, theme: t, style: DECO_STYLE[t], sheet: kind === 'wall' ? DECO_SHEET[t] : undefined, name, full: `${name} ${kind === 'wall' ? 'Wallpaper' : 'Floor'}`, price: t === 'default' ? 0 : decoPrice(DECO_STYLE[t]), img: `deco/${kind}-${t}.webp` })))
     .concat(DECO_NEW.map(([t, name]) => ({ id: `wall-${t}`, kind: 'wall', theme: t, style: t, sheet: t, name, full: `${name} Wallpaper`, price: decoPrice(t), img: `deco2/wall-${t}-dog.webp` })))
@@ -11914,7 +11911,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         function tierCard(f, i) {
           const rec = S.home[sp].items[f.id], own = !!rec, c = h('div', `tile-card sh-tier t${f.tier}${own ? ' owned' : ''}${rec && rec.slot ? ' placed' : ''}`);
           c.style.setProperty('--i', i); c.title = `${f.name} · ${f.price} coins`; c.dataset.f = f.id;
-          c.innerHTML = `<span class="tier-art">${furnSVG(f)}</span>${f.free ? '<span class="sh-free">Free</span>' : `<span class="stars" role="img" aria-label="${f.tier} of 4 stars">${'<i></i>'.repeat(f.tier)}</span>`}
+          c.innerHTML = `<span class="tier-art">${furnSVG(f)}</span>${f.free ? '<span class="sh-free">Free</span>' : ''}
             ${!own ? (f.free ? `<button class="buy free" type="button" aria-label="Get ${f.name} for free">Get</button>` : `<button class="buy${S.coins.balance < f.price ? ' short' : ''}" type="button" aria-label="Buy ${f.name} for ${f.price} coins">${coinIc()}<span>${f.price}</span></button>`)
               : rec.slot ? `<button class="st-in" type="button" aria-label="${f.name} is in your room. Move it">${CHECK_IC}</button>` : `<button class="pl" type="button" aria-label="Place ${f.name} in your room">${PLACE_IC}</button>`}`;
           const buy = c.querySelector('.buy');
@@ -16428,7 +16425,9 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           <button class="tile-card ja-lc en${last === 'en' ? ' last' : ''}" type="button" data-l="en"><span class="ja-flag" lang="en">A</span><span class="tx"><b>English</b></span><span class="go">${ICON.go}</span></button>`);      // 247단계: English (Today's Reading)
         wrap.querySelectorAll('.ja-lc').forEach((b) => b.addEventListener('click', () => { Sound.tap(); kv.set('lang', b.dataset.l); Shell.go(b.dataset.l === 'en' ? En.Home : b.dataset.l === 'zh' ? pinyinCourse().hub : b.dataset.l === 'ja' ? JaHub : Hub); }));
         v.appendChild(wrap);
+        this.off = typeof hubFoot === 'function' ? hubFoot(wrap) : null;      // 262단계: 7-Day Streak은 언어 고르기 아래에만
       },
+      unmount() { if (this.off) this.off(); this.off = null; },
     };
     const JaHub = {
       id: 'ja-hub',
@@ -16444,7 +16443,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         wrap.querySelector('.ja-let').addEventListener('click', () => { Sound.tap(); Shell.go(JaLetters); });
         wrap.querySelector('.ja-voc').addEventListener('click', () => { Sound.tap(); Shell.go(JV.Topics); });
         wrap.querySelector('.ja-rd').addEventListener('click', () => { Sound.tap(); Shell.go(Jlpt.Levels); });      // 258단계: JLPT N5~N1 읽기
-        this.off = hubFoot(wrap);      // 229단계: 세 언어 같은 아래쪽 (7-Day Streak · 버전)
+        this.off = hubFoot(wrap, true);      // 229단계: 세 언어 같은 아래쪽 (7-Day Streak · 버전)
         v.appendChild(wrap);
       },
       unmount() { if (this.off) this.off(); this.off = null; },
@@ -17599,7 +17598,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
           c.addEventListener('click', () => { Sound.tap(); Shell.go(List, id); });
           grid.appendChild(c);
         });
-        try { this.off = typeof hubFoot === 'function' ? hubFoot(wrap) : null; } catch (e) { this.off = null; }
+        try { this.off = typeof hubFoot === 'function' ? hubFoot(wrap, true) : null; } catch (e) { this.off = null; }
         v.appendChild(wrap);
         /* 252단계: 분야 10개(2줄 × 5칸)가 스크롤 없이 한 화면에 — 남은 높이를 5줄로 나눠 그림 높이를 정함 */
         const fit = () => {
@@ -18949,16 +18948,17 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
     unmount() { if (this.off) this.off(); this.off = null; },
   };
   /* 229단계: 세 언어 첫 화면의 아래쪽 (같은 모양) — 7-Day Streak · 버전. wrap에 붙이고, 끄는 함수를 돌려줌 */
-  function hubFoot(wrap) {
+  function hubFoot(wrap, noStreak) {      // 262단계: 7-Day Streak은 언어 고르기 화면에만 — 언어 첫 화면들은 버전만 (noStreak)
     const sk = h('button', 'hub-streak'); sk.type = 'button'; sk.hidden = true;
     const ver = h('p', 'hub-ver', 'v' + APP_VER); ver.setAttribute('aria-label', 'Version');
-    wrap.append(sk, ver);
+    if (noStreak) wrap.append(ver); else wrap.append(sk, ver);
     sk.addEventListener('click', () => { Sound.tap(); Shell.go(Progress, {}); });
     { let n = 0, t0 = 0; ver.addEventListener('click', () => {      // 190단계: 숨은 졸업 연습 — 버전 글자 5번 탭
       const t = Date.now(); n = t - t0 < 1500 ? n + 1 : 1; t0 = t;
       if (n >= 5 && typeof GradTry !== 'undefined') { n = 0; GradTry.ask(); }
     }); }
     const paint = () => {
+      if (noStreak) return;
       sk.hidden = !Pet.ready; if (!Pet.ready) return;
       const st = Pet.streak();
       sk.setAttribute('aria-label', `7-Day Streak: ${st.done} of 7 days${st.todayDone ? ', done for today' : ''}. 7 days in a row = a new photocard`);
@@ -19059,7 +19059,7 @@ const REC_READY = (() => { try { return fetch('voice/rec.json').then((r) => (r.o
         md.textContent = Pet.mode === 'guest' && !window.__SITE ? 'Guest demo: progress is saved only in this browser on this device.' : '';      // 89단계: 웹사이트판은 기기 저장이 보통 방식이라 안내 안 함
       };
       shop.addEventListener('click', () => enterShop(shop, openMe));
-      paint(); this.offs = [Pet.on(paint), hubFoot(wrap)];
+      paint(); this.offs = [Pet.on(paint), hubFoot(wrap, true)];
       v.appendChild(wrap);
     },
     unmount() { (this.offs || []).forEach((f) => { if (typeof f === 'function') f(); }); this.offs = null; },
@@ -25866,7 +25866,6 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         const firstKey = Object.keys(Pet.S.days || {}).sort()[0] || todayKey, minYM = firstKey.slice(0, 7), maxYM = todayKey.slice(0, 7);
         const ym = () => `${y}-${String(m + 1).padStart(2, '0')}`;
         const sec = h('section', 'stats', `
-          <button class="hub-streak st-streak" type="button"></button>
           <div class="st-nav"><button class="icon-btn st-prev" type="button" aria-label="Previous month">${CH_L}</button><h2 class="st-month" aria-live="polite"></h2><button class="icon-btn st-next" type="button" aria-label="Next month">${CH_R}</button></div>
           <div class="st-sum"></div>
           <div class="st-cal" role="grid" aria-label="Calendar"><div class="st-wd" role="row">${WD.map((d) => `<span role="columnheader" aria-label="${d}">${d[0]}</span>`).join('')}</div><div class="st-grid"></div></div>
@@ -25883,11 +25882,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
                <li><span class="ic done">${CHECK_IC}</span><span>Games finished</span><b>${c.done}</b></li></ul>`
             : `<p class="st-empty">${c.future ? 'Not yet.' : 'No study on this day.'}</p>`);
         }
-        q('.st-streak').addEventListener('click', () => { Sound.tap(); Shell.go(Progress, {}); });
         function render() {
-          { const sk = Pet.streak(), b = q('.st-streak');          // 7-Day Streak (기록의 일부): 누르면 자세한 화면
-            b.setAttribute('aria-label', `7-Day Streak: ${sk.done} of 7 days. 7 days in a row = a new photocard`);
-            b.innerHTML = `<span class="hs-top"><span class="hs-ic">${TAB_IC.progress}</span><b>7-Day Streak</b></span>${streakDays(sk)}`; }
           const M = StatsCore.month((k) => Pet.day(k), y, m, PetCore.dayKey(Pet.now()));
           q('.st-month').textContent = `${MONTHS[m]} ${y}`;
           q('.st-prev').disabled = ym() <= minYM; q('.st-next').disabled = ym() >= maxYM;
