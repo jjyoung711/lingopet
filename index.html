@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.34.0', pend = false, busy = false;
+  var APPV = '12.34.1', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3294,6 +3294,16 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 @media (prefers-reduced-motion: reduce){.rot-hint svg{animation:none}}
 /* 269단계: 일본어는 일본어 글꼴로 — 중국어 간체 웹글꼴(Noto Sans SC)·한국어 글꼴이 한자를 먼저 잡아 모양(直·骨·角 등)이 중국식·한국식으로 보이던 것 */
 :lang(ja){font-family:"Nunito","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif!important}
+/* 269단계: 선물 도착 알림 (설정의 이름 6번 누르기) — 가운데 선물 상자 + 한 줄 */
+.gift-pop{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;background:rgba(40,30,20,.18);animation:gpFade .25s ease-out both}
+.gift-pop.out{animation:gpFade .25s ease-in reverse both}
+.gp-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 28px 20px;border-radius:26px;background:#fff;box-shadow:0 18px 40px -12px rgba(60,40,20,.35);animation:gpPop .5s cubic-bezier(.3,1.6,.5,1) both}
+.gp-box{width:96px;height:96px;display:block;animation:gpHop 1.1s .45s ease-in-out infinite}.gp-box svg{width:100%;height:100%;display:block}
+.gp-card b{font:900 20px/1.2 var(--font-ui);color:var(--ink,#26303A);white-space:nowrap}
+@keyframes gpFade{from{opacity:0}}
+@keyframes gpPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+@keyframes gpHop{0%,100%{transform:none}30%{transform:translateY(-10px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.gift-pop,.gp-card,.gp-box{animation:none}}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -8255,7 +8265,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   Object.entries(FURN_PRE).forEach(([sp, pre]) => FURN_LIST.push(Object.assign({ id: `${pre}.bowls.free`, sp, line: sp === 'hamster' ? 'bowl' : 'bowls', tier: 1, style: 'basic', name: 'Plain Bowls', cat: 'Furniture', price: 0, free: true, slots: ['dish'], w: sp === 'hamster' ? 0.2 : 0.22, dish: true }, PLAIN_BOWLS)));      // 158단계: 공짜 그릇
   /* 선물 가구 (상점에 없음 · 무료): 설정의 Special Thanks에서 이름을 6번 누르면 받음 → 모든 동물의 집에 하나씩. 크기는 서 있는 램프 키의 1/3 */
   const FURN_GIFTS = { friends: { name: 'Friends Statue', img: 'gift/friends.webp', vb: [520, 491], from: 'Choi Mee Hee' }, puppies: { name: 'Puppy Pals Statue', img: 'gift/puppies.webp', vb: [520, 504], from: 'Ji You Whang' } };
-  Object.entries(FURN_PRE).forEach(([sp, pre]) => Object.entries(FURN_GIFTS).forEach(([k, G]) => FURN_LIST.push({ id: `${pre}.gift.${k}`, sp, name: G.name, cat: 'Decor', price: 0, gift: k, slots: ['deco', 'deco2', 'floorL', 'floorR'], w: +(0.46 / 3 * 0.75 * G.vb[0] / G.vb[1]).toFixed(3), vb: G.vb.slice(), img: G.img })));
+  Object.entries(FURN_PRE).forEach(([sp, pre]) => Object.entries(FURN_GIFTS).forEach(([k, G]) => FURN_LIST.push({ id: `${pre}.gift.${k}`, sp, name: G.name, cat: 'Decor', price: 0, gift: k, slots: ['deco', 'deco2', 'floorL', 'floorR'], w: +(0.46 / 3 * 0.75 * 1.3 * G.vb[0] / G.vb[1]).toFixed(3), vb: G.vb.slice(), img: G.img })));
   /* 예전 그림 가구 → 같은 종류의 새 가구로 (산 물건은 그대로 내 것) */
   const FURN_RETIRED = {"dog.rug": "dog.rug.1", "dog.toybasket": "dog.toybox.1", "dog.dishset": "dog.bowls.1", "dog.bed": "dog.bed.1", "dog.house": "dog.house.2", "cat.toy": "cat.toy.1", "cat.scratcher": "cat.scratcher.1", "cat.bed": "cat.bed.1", "cat.tower": "cat.tower.2", "ham.tunnel": "ham.tunnel.1", "ham.hideout": "ham.house.1", "ham.bowl": "ham.bowl.1", "ham.sandbath": "ham.sandbath.1", "ham.wheel": "ham.wheel.1", "rab.hay": "rab.hay.1", "rab.tunnel": "rab.tunnel.1", "rab.hideout": "rab.house.1", "rab.litter": "rab.litter.1", "rab.cushion": "rab.bed.1"};
   /* 160단계: 식기·급수기 그림을 빈 그릇(empty_pet_bowls_all_styles)으로 — ID·자리·크기는 그대로, 그림·비율만. 급수기는 키(h 0.3)에 맞춰 폭을 다시 계산 */
@@ -15478,6 +15488,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (r.ok) { Sound.cash && Sound.cash(); msg.textContent = `+${r.gain} coins! You have ${r.balance} coins now.`; inp.value = ''; inp.blur(); }
           else { Sound.error && Sound.error(); msg.textContent = r.why === 'used' ? 'You already used this code.' : r.why === 'empty' ? 'Type a code first.' : r.why === 'bad' ? 'That code does not work.' : 'Please try again.'; }
         }); }
+      /* 269단계: 선물 알림 — 화면 가운데 선물 상자가 통통 튀며 나오고 한 줄 (누르거나 2.6초 뒤 사라짐) */
+      const GIFT_POP_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="95" rx="34" ry="4.5" fill="rgba(70,45,20,.2)"/><g class="gb-body"><rect x="17" y="46" width="66" height="47" rx="7" fill="#FF8DA6"/><rect x="17" y="46" width="66" height="9" fill="#E86F8C" opacity=".45"/><rect x="44" y="46" width="12" height="47" fill="#FFD95E"/><path d="M24 58v26" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><g class="gb-lid"><rect x="12" y="33" width="76" height="16" rx="6" fill="#FFA0B6"/><rect x="43" y="33" width="14" height="16" fill="#FFE07A"/><path d="M50 34C40 16 22 18 27 29c3 6 14 6 23 5z" fill="#FFD24D" stroke="#F2B630" stroke-width="2" stroke-linejoin="round"/><path d="M50 34c10-18 28-16 23-5-3 6-14 6-23 5z" fill="#FFD24D" stroke="#F2B630" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="32" r="5.5" fill="#F7B92B"/></g></svg>';
+      function giftPop(text) {
+        document.querySelectorAll('.gift-pop').forEach((x) => x.remove());
+        const o = document.createElement('div'); o.className = 'gift-pop'; o.setAttribute('role', 'status'); o.setAttribute('aria-live', 'polite');
+        o.innerHTML = `<div class="gp-card"><span class="gp-box">${GIFT_POP_SVG}</span><b>${text}</b></div>`;
+        const close = () => { if (!o.isConnected) return; o.classList.add('out'); setTimeout(() => o.remove(), 260); };
+        o.addEventListener('click', close); document.body.appendChild(o); setTimeout(close, 2600);
+      }
       /* 선물: Special Thanks의 이름을 빠르게 6번 누르면 그 사람의 조각상(방 장식)을 선물로 받음 — 계정에 한 번만, 모든 동물의 집에
          Choi Mee Hee → Friends Statue · Ji You Whang → Puppy Pals Statue */
       el.querySelectorAll('.ms-mh').forEach((n) => { const msg = el.querySelector('.ms-cm'), g = n.dataset.g, G = (typeof FURN_GIFTS !== 'undefined' && FURN_GIFTS[g]) || { name: 'gift', from: n.textContent }; let k = 0, t0 = 0;
@@ -15485,8 +15504,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const t = Date.now(); k = t - t0 < 1500 ? k + 1 : 1; t0 = t; if (k < 6) return; k = 0;
           let r; try { r = Pet.giftFurn(g); } catch (err) { r = { ok: false }; }
           msg.className = 'ms-cm ' + (r.ok ? 'ok' : 'warn');
-          if (r.ok) { try { Sound.cash ? Sound.cash() : Sound.chime(); } catch (err) { /* 무시 */ } msg.textContent = `A gift from ${G.from}! Find the ${G.name} in your room.`; }
-          else if (r.why === 'have') msg.textContent = `You already have the ${G.name}.`;
+          if (r.ok) { try { Sound.cash ? Sound.cash() : Sound.chime(); } catch (err) { /* 무시 */ } msg.textContent = ''; giftPop('A gift has arrived!'); }      // 269단계: 가운데 선물 상자 + 한 줄
+          else if (r.why === 'have') { msg.textContent = ''; giftPop('Already in your room'); }
         }); });
       /* 28단계: 초기화 — 빨간 Reset all → 한 번 더 묻고(Cancel / Reset) → 모두 지운 뒤 처음 화면부터 다시 */
       const rs = el.querySelector('.ms-rs'), ask = el.querySelector('.ms-rs-ask');
@@ -20351,7 +20370,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.34.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.34.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
