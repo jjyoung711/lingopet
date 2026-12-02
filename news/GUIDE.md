@@ -104,3 +104,51 @@ Write each level **from the facts**, not by chopping the TOEFL text. Never copy 
 4. `python3 news/make_en.py` → must end with `en/news.json: … day(s), … articles`. It keeps the last 30 days.
 5. Commit **only** `news/days/DAY.json` and `en/news.json`, message `news: DAY` (no `[deploy]`), and push to `main`.
    Touch no other file.
+
+## Daily News in Chinese, Japanese and Korean (`news/zh`, `news/ja`, `news/ko`)
+
+Every day the same 10 English stories are rewritten for the Chinese, Japanese and Korean reading apps
+("Daily News" under HSK 6 / JLPT N1 / TOPIK 6). Each is a **new text written from the Level 3 English story and its facts** —
+not a word-for-word translation — at the top level of that exam:
+
+| lang | kit | level | sentences | translation (`tr`) and dictionary meanings | `warmup` |
+|---|---|---|---|---|---|
+| `zh` | `hsk` | **HSK 6** (书面语, 新闻 vocabulary: 宣布 / 据…报道 / 引发 / 呼吁 / 措施 …) | 5–6, about 20–45 characters each | Korean | Korean, 1–2 sentences |
+| `ja` | `jlpt` | **JLPT N1** (newspaper style, だ・である体, kanji words such as 発表 / 懸念 / 措置 …) | 5–6, about 30–70 characters each | Korean | Korean, 1–2 sentences |
+| `ko` | `topik` | **TOPIK 6** (신문 문체 -다, 한자어 such as 발표하다 / 우려 / 조치 …) | 5–6, about 30–70 characters each | English | **English**, 1–2 sentences |
+
+Write like a 30-year teacher of that language making a reading sheet for advanced learners: natural, accurate, the key facts and
+numbers of the English story (keep numbers correct), one sentence of background or significance. Titles in the target language
+(≤ 20 characters zh/ja, ≤ 25 characters ko). The warm-up gives the gist so the student reads already warmed up (not a translation of a sentence).
+
+File `news/<lang>/DAY.json` (same DAY as `news/days/DAY.json`, layout indent 1, UTF-8 not ASCII-escaped):
+```json
+{"day": "2026-12-01", "articles": [
+ {"cat": "science", "title": "…", "warmup": "…",
+  "s": ["…", "…", "…", "…", "…"], "tr": ["…", "…", "…", "…", "…"],
+  "gloss": {"token": ["reading", "meaning"]}}
+]}
+```
+* One article per category (all 10, same `cat` values as the English day). Date, place, sources and link come from the English file.
+* **Tokens — exactly like the app's level readings** (look at `hsk/6.json`, `jlpt/n1.json`, `topik/6.json` `list[].s` for examples):
+  * `zh`: every word separated by one space, punctuation its own token: `"科学家 宣布 ， 这 两 只 狼 于 周二 出生 。"`. Names stay one token
+    (`迈克尔·凯恩`), book titles in `《 》` as separate tokens. Numbers as tokens (`93`, `1933年`, `13%`). Different sense of the same
+    characters (already in the dictionary): `还#2` huán 돌려주다, `了#2` liǎo, `着#2` zháo, `得#2` děi ~해야 한다, `得#3` dé 얻다,
+    `只#2` zhī (measure word for animals; plain `只` = zhǐ only), `重#2` chóng 다시, `种#2` zhòng 심다, `好#2`, `把#2`, `张#2` (surname),
+    `比#2` (score 3比2). For any other second reading make a new key (`长#2` zhǎng, `行#2` háng, `为#2` wèi …) with its own gloss entry.
+  * `ja`: words separated by spaces; particles and auxiliaries are their own tokens (`は が を に で と も の`, `ます まし た て ない
+    です でし だ れる られ`), verb stems as written (`発表 し た`), counters with their number (`一つ`, `3人`, `2027年`).
+    Kanji tokens need a hiragana reading in the gloss.
+  * `ko`: the sentence written normally with spaces; inside an eojeol split tappable pieces with `·`: noun + particle
+    (`정부·는`, `회담·을`), noun + 이다 (`과제·이다`); verb/adjective endings stay attached (`발표했다`, `밝혔다`). Plurals stay
+    together (`관계자들·은`). No quotation marks.
+* `gloss`: every token the build reports as missing — `[reading, meaning]`.
+  * `zh`: `["pīnyīn with tone marks", "한국어 뜻"]` (reading always required).
+  * `ja`: `["ひらがな", "한국어 뜻"]` (reading required when the token has kanji, '' otherwise).
+  * `ko`: `["base form ('' if same)", "English meaning in this sentence"]`.
+* Steps for one language (run from the repo root):
+  1. Read `news/days/DAY.json` (the 10 Level 3 stories). Write `news/<lang>/DAY.json`.
+  2. `python3 news/make_kits.py --missing <lang> DAY` → fill every listed token into that article's `gloss`. Repeat until it prints `{}`.
+  3. `python3 news/make_kits.py --only <lang>` → must print `news/kits/<kit>.json: … day(s), … articles …`.
+  4. Commit **only** `news/<lang>/DAY.json` and `news/kits/<kit>.json`, message `news <lang>: DAY` (no `[deploy]`), push to `main`
+     (if rejected: `git pull --no-rebase origin main`, rebuild with step 3 if `news/kits/<kit>.json` conflicted, push again; never force-push).
