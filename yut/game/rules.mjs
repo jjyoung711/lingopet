@@ -211,3 +211,56 @@ export function move(state, moveId) {
   }
   return readyForThrow(next);
 }
+
+// 297: 자동 두기 — 나갔거나 연결이 끊긴 사람 대신 서버가 둠. 잡기 > 들어가기 > 앞으로 많이 · 지름길 · 위험한 칸은 피하고, 잡힐 뻔한 말은 피신
+const THROW_P = { do: 3 / 16, gae: 6 / 16, geol: 4 / 16, yut: 1 / 16, mo: 1 / 16, backdo: 1 / 16 };
+function stepsHome(pos, history) {
+  if (pos === 'finished') return 0;
+  const hist = pos === 'reserve' ? [HOME] : history;
+  let previous = hist.at(-2), current = hist.at(-1), n = 0;
+  const route = routeChoices(current, previous)[0];
+  while (n < 40) {
+    const following = nextSite(current, previous, n === 0 ? route : 'straight');
+    previous = current; current = following; n++;
+    if (current === HOME) return n;
+  }
+  return 40;
+}
+function threatAt(state, playerId, site) {      // 다른 사람 말이 다음 한 번에 그 칸에 올 확률 (대충)
+  if (!site || site === HOME) return 0;
+  let p = 0;
+  for (const other of state.players) {
+    if (other.id === playerId || (state.ranks || []).includes(other.id)) continue;
+    const seenPos = new Set();
+    let hit = 0;
+    for (const t of other.tokens) {
+      if (t.pos === 'finished' || seenPos.has(t.pos)) continue; seenPos.add(t.pos);
+      for (const [kind, k] of Object.entries(STEPS)) if (pathsFor(t, k).some(x => x.path.at(-1) === site)) hit += THROW_P[kind];
+    }
+    p = 1 - (1 - p) * (1 - Math.min(1, hit));
+  }
+  return p;
+}
+export function bestMove(state) {
+  const moves = legalMoves(state);
+  if (!moves.length) return null;
+  const me = state.players[state.turn];
+  let best = null, bestScore = -Infinity;
+  for (const m of moves) {
+    const lead = me.tokens.find(t => t.id === m.tokenIds[0]);
+    const group = new Set([...m.tokenIds, ...m.stacked]).size;
+    const before = stepsHome(lead.pos, lead.history);
+    const hist = m.kind === 'backdo' ? (lead.pos === 'reserve' ? [HOME] : lead.history).slice(0, -1) : [...(lead.pos === 'reserve' ? [HOME] : lead.history), ...m.path];
+    const after = m.finished ? 0 : stepsHome(m.to, hist);
+    let s = (before - after) * 2 * m.tokenIds.length;
+    if (m.captured.length) s += 45 + 14 * m.captured.reduce((a, c) => a + c.tokenIds.length, 0);
+    if (m.finished) s += 28 + 8 * m.tokenIds.length;
+    if (m.stacked.length) s += 5;
+    if (!m.finished) s -= threatAt(state, me.id, m.to) * 34 * group;
+    if (lead.pos !== 'reserve') s += threatAt(state, me.id, lead.pos) * 22 * m.tokenIds.length;      // 잡힐 뻔한 자리에서 도망
+    if (lead.pos === 'reserve' && me.tokens.filter(t => t.pos !== 'reserve' && t.pos !== 'finished').length === 0) s += 3;
+    s += m.tokenIds.length * 0.01 * (20 - after);      // 같으면 앞선 말
+    if (s > bestScore) { bestScore = s; best = m; }
+  }
+  return best.id;
+}

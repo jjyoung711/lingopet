@@ -1,5 +1,5 @@
 // LingoPet 275: 한 화면 윷놀이 — 위 윷판(기다리는 말은 X자로 나뉜 세모 네 칸), 아래 방석. 던지면 방석에 '도·개·걸…'이 뜨고, 말을 끌어서 판에 올림.
-import {createGame, roll, move, legalMoves, throwFromStrength, NODES, EDGES, RESULT_NAMES, NAKBANG_STRENGTH} from './rules.mjs';
+import {createGame, roll, move, legalMoves, throwFromStrength, NODES, EDGES, RESULT_NAMES, NAKBANG_STRENGTH, bestMove} from './rules.mjs';
 import {createNetwork} from './net.mjs';
 
 const $ = selector => document.querySelector(selector);
@@ -229,6 +229,7 @@ function drawMat() {
   mat.style.setProperty('--team', i >= 0 ? COLORS[i] : '#d9cba8');
   mat.classList.toggle('live', !!live); mat.setAttribute('aria-disabled', String(!live)); mat.tabIndex = live ? 0 : -1;
   const who = $('#mat-who'); if (p) { who.src = pet(petAt(shown.players, i)).src; who.hidden = false; } else who.hidden = true;
+  mat.classList.toggle('auto', !!(p && (shown.auto || []).includes(p.id)));      // 297: 자동 두기 중인 사람 차례 = 로봇 표시
   const extra = !shown || shown.phase === 'over' ? 0 : shown.phase === 'move' ? shown.remainingThrows : shown.remainingThrows - 1;
   $('#mat-pips').innerHTML = extra > 0 ? '<i></i>'.repeat(Math.min(extra, 6)) : '';
   if (!live && hold) { hold = null; hideHand(); }
@@ -487,7 +488,9 @@ async function animateMove(next, serial) {
 /* ── 제한 시간 20초 (LingoPet 282): 던지기·말 놓기 각각. 시간이 다 되면 알아서 던지거나 말을 옮김 ── */
 const TURN_MS = 20000, RING = 113.1;
 const clock = { key: '', end: 0, iv: 0, tick: 0 };
-/* 288: 친구 차례가 45초 넘게 그대로면(앱을 닫았거나 가렸음) 서버에 '대신 두기'를 부탁 — 서버는 40초가 지났을 때만 한 번 둠 */
+/* 288: 친구 차례가 그대로면 서버에 '대신 두기'를 부탁 (297: 자동 두기)
+   · 나갔거나 연결이 끊긴 사람(10초 넘게 접속 없음)은 서버가 자동 두기로 바꿈 → 그 뒤로는 1초 남짓마다 똑똑하게 대신 둠
+   · 접속은 돼 있는데 가만있는 사람은 40초가 지났을 때만 한 번 · 돌아오면(앱을 다시 보면) 자동 두기가 풀림 */
 const idle = { key: '', at: 0, iv: 0, asking: false };
 function waitSync() {
   const s = shown, key = mode === 'online' && s && s.phase !== 'over' && snapshot?.self?.id && s.players[s.turn]?.id !== snapshot.self.id ? roomKey + ':' + s.revision : '';
@@ -496,8 +499,9 @@ function waitSync() {
   if (!key) return;
   idle.iv = setInterval(() => {
     if (idle.key !== key) { clearInterval(idle.iv); return; }
-    if (document.hidden || !snapshot?.connected || busy || requesting || idle.asking || !net?.nudge || performance.now() - idle.at < 45000) return;
-    idle.asking = true; idle.at = performance.now() - 45000 + 8000;      // 안 되면 8초 뒤 다시
+    const auto = (s.auto || []).includes(s.players[s.turn]?.id), wait = auto ? 1300 : 11000;
+    if (document.hidden || !snapshot?.connected || busy || requesting || idle.asking || !net?.nudge || performance.now() - idle.at < wait) return;
+    idle.asking = true; idle.at = performance.now() - wait + (auto ? 1500 : 4000);      // 안 되면 조금 뒤 다시
     net.nudge().catch(() => {}).finally(() => { idle.asking = false; });
   }, 1000);
 }
@@ -527,7 +531,7 @@ function timeUp(key) {
   if (drag) endDrag(null, true);
   selOrigin = null;
   if (shown.phase === 'roll') { if (hold) { hold = null; hideHand(); } throwFrom = null; doThrow(.3 + Math.random() * .35); }
-  else if (shown.phase === 'move') { const ms = activeMoves(); if (ms.length) doMove(ms[Math.floor(Math.random() * ms.length)].id, false); }
+  else if (shown.phase === 'move') { const ms = activeMoves(); if (ms.length) { const b = bestMove(shown); doMove(ms.some(m => m.id === b) ? b : ms[0].id, false); } }      // 297: 시간이 다 되면 가장 좋은 수로
 }
 
 /* ── 그리기 ── */
@@ -683,6 +687,7 @@ function doMove(id, dropped) {
   }).then(() => { if (failed) { dropMove = null; clearDrop(); render(); } });
 }
 /* ── 온라인 ── */
+let resuming = false;
 function incoming(next) {
   const previous = snapshot; snapshot = next;
   if (mode !== 'online') { drawInvite(); return; }
@@ -690,6 +695,7 @@ function incoming(next) {
   const invites = (next.invites || []).map(inv => inv.id).join(',');
   if (invites && invites !== lastInviteKey) cue('invite'); lastInviteKey = invites;
   const room = next.room;
+  if (room?.state && (room.state.auto || []).includes(next.self?.id) && !document.hidden && !resuming && net?.resume) { resuming = true; net.resume().catch(() => {}).finally(() => { setTimeout(() => { resuming = false; }, 3000); }); }      // 297: 돌아왔으면 자동 두기를 풀고 내가 둠
   if (room?.state) { enqueueState(room.state, room.id, room.lastThrow?.strength ?? .52, room.lastThrow); if (previous && !previous.connected && !busy) render(); else drawInvite(); return; }      // 288: 다시 이어지면 방석·시계를 다시 켬
   const ended = !!shown;
   if (ended) resetScene();

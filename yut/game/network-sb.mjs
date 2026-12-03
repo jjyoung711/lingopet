@@ -93,6 +93,7 @@ export function createNetwork(options = {}) {
     move: moveId => command('move', { moveId }),
     leave: () => command('leave'),
     nudge: () => command('nudge'),      // 288: 차례인 친구가 오래 안 오면 서버가 대신 한 번 둠
+    resume: () => command('resume'),      // 297: 자동 두기에서 돌아옴
     async disconnect() {
       if (!wanted) return;
       wanted = false; clearTimeout(timer);
