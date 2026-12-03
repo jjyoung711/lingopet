@@ -18895,7 +18895,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const ARTW = { entertainment: { ko: '가수' }, nature: { ko: '나무' }, culture: { ko: '구경하다', en: 'to look around or sightsee' }, science: { ko: '달' }, sports: { ko: '공' },
       economy: { ko: '원' }, society: { ko: '우리' }, health: { ko: '병원', en: 'hospital' }, politics: { ko: '나라' }, odd: { ko: '왜요?' } };
     function catArt(id) { const w = Object.assign({}, ARTW[id]); try { WordArt.apply([[w]], ART, 'il'); } catch (e) { /* 무시 */ } return w.art ? artHTML(w.art) : ''; }
-    const COIN = 10, GAP_MS = 320;
+    const COIN = 10, COIN_READ = 30, GAP_MS = 320;      // 277단계: 다 듣기 = 30코인 (모든 리딩) · 섀도잉은 그대로
     /* 271단계: Daily Journal — 분야별 세계 최고 학술지의 최신 논문을 원문 난이도 그대로 15문장으로 요약 (매일 아침 GitHub news/journal → en/journal.json)
        다 들으면 30코인 · 섀도잉도 30코인 · 읽기 화면·낱말 카드·번역·섀도잉은 Daily News와 같음 */
     const COIN_J = 30, J_LIVE = 'https://raw.githubusercontent.com/jjyoung711/lingopet/main/en/journal.json', J_DATA = 'en/journal.json';
@@ -19017,7 +19017,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function markRead(a) {
       if (readOf(a)) return false;
       kvSet('r:' + a.id, today());
-      try { Pet.judge('en-read:' + a.id, 'bonus', 'en-read', a.kind === 'journal' ? 'Journal' : 'Reading', coinOf(a)); } catch (e) { /* 무시 */ }
+      try { Pet.judge('en-read:' + a.id, 'bonus', 'en-read', a.kind === 'journal' ? 'Journal' : 'Reading', COIN_READ); } catch (e) { /* 무시 */ }      // 277단계: 모든 문장을 다 들으면 30코인 (글마다 한 번)
       try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
       return true;
     }
@@ -19713,11 +19713,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      · 자료: <키트>/<급>.json (build/reading.py가 <키트>/src·gloss에서 만듦) — 지문은 직접 쓴 글, 낱말은 미리 나눔
      · 화면: 급수(HSK 1~6) → 목록 (한 쪽에 10줄 · 읽었으면 체크, 안 읽었으면 → · 쪽 넘김) → 읽기 → Shadowing · 단어장(목록 제목 줄 오른쪽 끝)
      · 기록(계정과 같이 저장): Pet.kv '<키트>:r:<id>' 읽음 · '<키트>:s:<id>' 섀도잉 · '<키트>:voc' 단어장 (키트 = hsk·topik·jlpt)
-     · 코인: 모든 문장의 소리를 끝까지 들음 +10 · 섀도잉의 모든 문장을 실제로 말함 +10 — 지문마다 처음 한 번만 (영어와 같음) */
+     · 코인: 모든 문장의 소리를 끝까지 들음 +30 (277단계) · 섀도잉의 모든 문장을 실제로 말함 +10 — 지문마다 처음 한 번만 (영어와 같음) */
   function ReadKit(C) {
     /* C = { key: 'hsk', dir: 'hsk', levels: [{ k: '1', pre: 'h1', label: 'HSK 1' }…], voice: 'zh', textLang: 'zh-CN', trLang: 'ko', trIcon: '가', trName: 'Korean',
              readLang: 'zh-Latn', wbr: true, back: () => 화면, covers: () => Promise<[그림 주소…]> | null, art: [낱말…] } */
-    const LEVELS = C.levels, PER = 10, COIN = 10, GAP_MS = 360, K = C.key;
+    const LEVELS = C.levels, PER = 10, COIN = 10, COIN_READ = 30, GAP_MS = 360, K = C.key;      // 277단계: 다 듣기 = 30코인 (한·일·중) · 섀도잉은 그대로
     const X = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -19803,7 +19803,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function markRead(a) {
       if (readOf(a)) return false;
       kvSet('r:' + a.id, today());
-      try { Pet.judge(K + '-read:' + a.id, 'bonus', K + '-read', 'Reading', COIN); } catch (e) { /* 무시 */ }
+      try { Pet.judge(K + '-read:' + a.id, 'bonus', K + '-read', 'Reading', COIN_READ); } catch (e) { /* 무시 */ }      // 277단계: 모든 문장을 다 들으면 30코인 (글마다 한 번)
       try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
       return true;
     }
@@ -20871,7 +20871,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       getProfile: () => ({ name: Rank.mine().nick || Pet.S.dog?.name || '친구', pet: Pet.S.dog?.breed || 'maltese' }),
       rewardTotal: () => Cloud.yutTotal(),
       applyWallet: (id, total) => { if (Cloud.user?.id === id) Pet.yutWallet(id, total); },
-      soundOn: () => Sound.fxOn,
+      soundOn: () => Sound.sfxOn,
     })).catch(e => { yutReady = null; throw e; });
     return yutReady;
   }

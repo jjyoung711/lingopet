@@ -33,6 +33,7 @@ const IC = {
   no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   again: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>',
   friends: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.7.1 4.4 1.6 5 4.8"/></svg>',
+  team: '<svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="11" r="3.4"/><path d="M3 22.5c.7-3.6 3.2-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><circle cx="17.5" cy="12" r="2.8"/><path d="M17.2 17.3c2.8.2 4.6 1.9 5.3 4.9"/></g><circle cx="21.5" cy="6.5" r="5" fill="#E0785C"/><path d="M21.5 4v5M19 6.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',      // 275: 친구 초대 = 팀 모양 + 플러스
   invite: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
 };
@@ -56,17 +57,23 @@ function unlockAudio() {
       audioCtx = new AC();
       for (const name of soundNames) cueBuffers.set(name, fetch('./assets/audio/' + name + '.wav').then(r => r.ok ? r.arrayBuffer() : null).then(buf => buf ? audioCtx.decodeAudioData(buf) : null).catch(() => null));
     }
-    if (audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
+    if (audioCtx.state !== 'running') {
+      audioCtx.resume().catch(() => {});
+      try { const b = audioCtx.createBuffer(1, 1, 22050), src = audioCtx.createBufferSource(); src.buffer = b; src.connect(audioCtx.destination); src.start(0); } catch { /* 무시 */ }      // 아이폰: 조용한 소리 한 번으로 풀기
+    }
   } catch { /* 소리 없음 */ }
 }
 async function cue(name, gain = .78) {
-  if (!volumeOn || !audioCtx) return;
+  if (!volumeOn) return;
+  if (!audioCtx) unlockAudio();
+  if (!audioCtx) return;
   const buffer = await cueBuffers.get(name);
+  if (buffer && audioCtx.state !== 'running') { try { await Promise.race([audioCtx.resume(), wait(400)]); } catch { /* 무시 */ } }      // 방금 손가락을 뗀 그 순간에도 소리가 나게
   if (!buffer || !volumeOn || audioCtx.state !== 'running') return;
   const player = audioCtx.createBufferSource(), level = audioCtx.createGain(); player.buffer = buffer;
   level.gain.value = gain; player.connect(level); level.connect(audioCtx.destination); player.start();
 }
-document.addEventListener('pointerdown', unlockAudio, { passive: true });
+for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click']) document.addEventListener(ev, unlockAudio, { passive: true, capture: true });      // 터치 화면은 손가락을 뗄 때(pointerup·touchend)라야 소리를 켤 수 있음
 document.addEventListener('keydown', unlockAudio);
 $('#sound').onclick = () => { volumeOn = !volumeOn; saveSetting('sound', volumeOn ? 'on' : 'off'); paintSound(); if (volumeOn) { unlockAudio(); cue('move', .5); } };
 paintSound();
@@ -300,7 +307,8 @@ function drawSheet() {
   const ps = localPlayers();
   sheet('<div class="row">' + [2, 3, 4].map(n => '<button class="count" type="button" data-count="' + n + '" aria-pressed="' + (n === playerCount) + '" aria-label="' + n + '명">' + n + '</button>').join('') + '</div>'
     + '<div class="row">' + ps.map((p, i) => '<button class="pick" type="button" data-pick="' + i + '" style="--team:' + COLORS[i] + '" aria-label="말 바꾸기">' + img(p.pet) + '</button>').join('') + '</div>'
-    + '<div class="row"><button class="go" type="button" id="start-local" aria-label="시작">' + IC.play + '</button>' + (onlineReady() ? '<button class="small" type="button" id="to-online" aria-label="온라인 친구">' + IC.friends + '</button>' : '') + '</div>');
+    + '<div class="row"><button class="go" type="button" id="start-local" aria-label="시작">' + IC.play + '</button></div>'
+    + (onlineReady() ? '<button class="corner" type="button" id="to-online" aria-label="친구 초대">' + IC.team + '</button>' : ''));      // 친구 초대 단추 = 아래 오른쪽 구석
 }
 function pickSheet(slot) {
   sheetView = 'pick'; pickSlot = slot;
@@ -476,5 +484,5 @@ function startLocal() { resetScene(); const state = createGame(localPlayers()); 
 if (hostMode) {
   try { const profile = await host?.getProfile?.(); if (profile?.pet && pets.has(profile.pet)) chosen[0] = profile.pet; } catch { /* 무시 */ }
 }
-window.__yut = { get shown() { return shown; }, activeMoves, doMove, doThrow, startLocal, get busy() { return busy; } };      // 확인용
+window.__yut = { get shown() { return shown; }, activeMoves, doMove, doThrow, startLocal, get busy() { return busy; }, get audio() { return audioCtx ? audioCtx.state : 'none'; } };      // 확인용
 if (hostQuery.get('online') === '1' && onlineReady()) { mode = 'online'; render(); action(connectOnline); } else render();

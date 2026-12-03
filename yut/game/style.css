@@ -11,16 +11,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-offset:3px}
 [hidden]{display:none!important}
 
-.yt{height:100dvh;display:grid;grid-template-rows:1fr 1fr;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
-.yt-top{position:relative;min-height:0;display:grid;place-items:center}
-.board{position:relative;width:min(100%,calc(50dvh - 18px));aspect-ratio:1;max-height:100%;isolation:isolate;background:transparent url("./assets/board.webp") center/100% 100% no-repeat;border-radius:13%;container-type:inline-size}
+/* 윷판과 방석은 같은 방석 그림 · 같은 크기(정사각형)로 위아래 */
+.yt{--sz:min(calc(100vw - 20px),calc(50dvh - 16px));height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.yt-top{position:relative;width:var(--sz);height:var(--sz);flex:none}
+.board{position:relative;width:100%;height:100%;isolation:isolate;background:transparent url("./assets/board.webp") center/100% 100% no-repeat;border-radius:13%;container-type:inline-size}
 .board>svg,.node-layer,.piece-layer,.target-layer{position:absolute;inset:0;width:100%;height:100%}
 .node-layer,.target-layer{pointer-events:none}
 #routes .route{stroke:#a18057;stroke-opacity:.73;stroke-width:.59;stroke-linecap:round;stroke-dasharray:1.05 1.07}
 #routes .zone{fill:var(--team);fill-opacity:.13;transition:fill-opacity .3s}
 #routes .zone.on{fill-opacity:.32;animation:zone 1.3s ease-in-out infinite alternate}
 @keyframes zone{from{fill-opacity:.2}to{fill-opacity:.42}}
-.dot{position:absolute;transform:translate(-50%,-50%);width:3.65%;aspect-ratio:1;border-radius:50%;background:#f4e3ba;box-shadow:inset 0 -2px 2px #a9834a32,0 1px 3px #6a4a2820}
+.dot{position:absolute;transform:translate(-50%,-50%);width:3.9%;aspect-ratio:1;border-radius:50%;background:#EACB92;box-shadow:0 0 0 1.5px #B4864Fb3,inset 0 -2px 2px #a9834a40,0 1px 3px #6a4a2830}      /* 칸이 바탕과 구별되게 조금 진하게 + 얇은 테두리 */
 .dot.major{width:6.25%;background:#cf9570;box-shadow:inset 0 -3px 3px #87553733,0 1px 3px #6a4a2820}
 .dot.center{background:#87a38a}.dot.home{background:#da987d}
 .dot.major:after{content:"";position:absolute;inset:32%;background:#fff0ce;border-radius:50%}
@@ -58,8 +59,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .yt-ic:active{transform:scale(.92)}
 
 /* 방석 (던지는 곳) */
-.mat{position:relative;min-height:0;border-radius:26px;background:radial-gradient(ellipse at 53% 50%,#ede3c9,#ded0b0 92%);overflow:hidden;isolation:isolate;touch-action:none;box-shadow:inset 0 0 0 4px var(--team,#d9cba8),0 4px 14px #67542a18;transition:box-shadow .3s}
-.mat:before{content:"";position:absolute;inset:4.5% 4%;border-radius:18px;background:repeating-linear-gradient(0deg,transparent 0 3px,#b4a17c13 3px 4px),repeating-linear-gradient(90deg,transparent 0 3px,#bba77c19 3px 4px);box-shadow:0 0 0 1px #bda77b3b;pointer-events:none}
+.mat{position:relative;flex:none;width:var(--sz);height:var(--sz);border-radius:13%;background:transparent url("./assets/board.webp") center/100% 100% no-repeat;overflow:hidden;isolation:isolate;touch-action:none;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--team,#d9cba8) 55%,transparent));transition:filter .3s}
 .mat.live{cursor:grab}
 .throw-scene{position:absolute;inset:0}
 .palm{position:absolute;z-index:1;height:64%;left:50%;top:36%;transform:translateX(-50%);object-fit:contain;pointer-events:none;transition:opacity .13s,transform .13s}
@@ -121,3 +121,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .feedback{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;margin:0;padding:8px 14px;border-radius:14px;background:#3d3b34e6;color:#fff;font-size:13px;max-width:90vw;text-align:center;pointer-events:none}
 .feedback:empty{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+/* 친구 초대 단추: 시작 판의 아래 오른쪽 구석 (팀 모양 + 플러스) */
+.sheet{position:fixed}
+.corner{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#f1eee3;color:#4d5a46;display:grid;place-items:center;box-shadow:0 3px 0 #ddd6c4}
+.corner svg{width:32px;height:32px}
+.corner:active{transform:translateY(2px);box-shadow:0 1px 0 #ddd6c4}
