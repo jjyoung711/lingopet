@@ -17311,6 +17311,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const cleanUrl = () => { try { if (location.search) history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) { /* 무시 */ } };
     const hasPet = (S) => !!(S && S.profile && S.dog);
     const stamp = (S) => (S && S.savedAt) || 0;
+    /* 282단계: 이 기기가 마지막으로 계정과 맞춘 저장 시각(base). 앱은 켜기만 해도(1분마다·다시 열 때) 저장 시각이 새로 찍혀서
+       '더 새로운 쪽'으로 고르면 오래된 폰 기록이 PC 기록을 덮어씀 → 계정이 base 이후에 바뀌었으면(다른 기기에서 저장) 계정 것을 가져오고,
+       계정에 쓸 때도 base 이후에 다른 기기가 쓴 게 있으면 덮어쓰지 않음 */
+    const baseKey = () => 'lp-cloud-base:' + (user ? user.id : '');
+    const getBase = () => +(LS.get(baseKey()) || 0);
+    const setBase = (t) => LS.set(baseKey(), t ? String(t) : null);
+    const remoteNewer = (R, L) => { const b = getBase(); return b ? stamp(R) > b + 1000 : (R.rev || 0) > (L.rev || 0); };
     async function start() {
       if (!on() || started) return;
       if (!(LS.get('lp-cloud') === '1' || returning())) return;
@@ -17337,8 +17344,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       pushing = (async () => {
         try {
           const d = Pet.snapshot(); if (!hasPet(d.S)) return false;
-          const { error } = await sb.from('saves').upsert({ user_id: user.id, data: d, rev: d.S.rev || 0, updated_at: new Date().toISOString() });
-          if (error) throw error;
+          const row = { user_id: user.id, data: d, rev: d.S.rev || 0, updated_at: new Date().toISOString() }, base = getBase();
+          if (base) {      // base 이후에 다른 기기가 저장했으면 덮어쓰지 않음 (저장 시각은 모두 13자리 밀리초라 글자 비교 = 숫자 비교)
+            const u = await sb.from('saves').update(row).eq('user_id', user.id).lte('data->S->>savedAt', String(base + 1000)).select('user_id');
+            if (u.error) throw u.error;
+            if (!u.data || !u.data.length) {
+              const r = await pull();
+              if (r && hasPet(r.data && r.data.S)) { if (!document.hidden) recheck(true); return false; }      // 다른 기기 기록 → 가져오기
+              const { error } = await sb.from('saves').upsert(row); if (error) throw error;
+            }
+          } else { const { error } = await sb.from('saves').upsert(row); if (error) throw error; }
+          setBase(stamp(d.S));
           if (typeof Rank !== 'undefined') { const b = await sb.from('board').upsert(Object.assign({ user_id: user.id, updated_at: new Date().toISOString() }, Rank.mine())); if (b.error) console.warn('board', b.error); }      // 226단계: 명예의 전당
           LS.set('lp-cloud-at', String(Date.now())); status = 'in'; tell(); return true;
         } catch (e) { console.warn('cloud push', e); status = 'err'; tell(); return false; }
@@ -17353,11 +17369,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       document.addEventListener('visibilitychange', () => {
         if (!user) return;
         if (document.hidden) { clearTimeout(timer); push(); }
-        else if (Date.now() - lastPull > 60000) recheck();
+        else if (Date.now() - lastPull > 15000) recheck();
       });
       window.addEventListener('pagehide', () => { if (user) push(); });
     }
     async function bring(d) {      // 계정의 펫을 이 기기로
+      setBase(stamp(d && d.S));
       const ok = await Pet.importData(d);
       if (ok) { window.__skipExitSave = true; location.reload(); }
       return ok;
@@ -17368,16 +17385,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!hasPet(R)) { if (hasPet(L)) await push(); watch(); if (back) note('Signed in. Your pet is saved.'); return; }
       if (!hasPet(L)) { await bring(r.data); return; }
       if (R.dog.id === L.dog.id) {
-        if (stamp(R) > stamp(L) + 1000) { await bring(r.data); return; }
+        if (remoteNewer(R, L)) { await bring(r.data); return; }
         await push(); watch(); if (back) note('Signed in. Your pet is saved.'); return;
       }
       choose(r.data);      // 서로 다른 펫 → 고르기
     }
-    async function recheck() {      // 다른 기기에서 더 새로 저장했으면 가져옴 (같은 펫일 때만)
+    async function recheck() {      // 다른 기기에서 저장했으면 가져옴 (같은 펫일 때만)
       lastPull = Date.now();
       let r; try { r = await pull(); } catch (e) { return; }
       const L = Pet.S, R = r && r.data && r.data.S;
-      if (hasPet(R) && hasPet(L) && R.dog.id === L.dog.id && stamp(R) > stamp(L) + 1000) await bring(r.data);
+      if (hasPet(R) && hasPet(L) && R.dog.id === L.dog.id && remoteNewer(R, L)) await bring(r.data);
     }
     /* ── 화면 ── */
     function close() { if (el) { el.remove(); el = null; } }
@@ -17400,7 +17417,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         <button class="cl-pet" type="button" data-w="dev">${petCard(Pet.S, 'This phone', '📱')}</button></div>`);
       el.querySelector('.pm-x').remove();      // 꼭 하나를 골라야 함
       q('[data-w="acc"]').addEventListener('click', async () => { Sound.tap(); q('.cl-two').classList.add('busy'); await bring(d); });
-      q('[data-w="dev"]').addEventListener('click', async () => { Sound.tap(); q('.cl-two').classList.add('busy'); await push(); watch(); close(); note('Saved to your account.'); });
+      q('[data-w="dev"]').addEventListener('click', async () => { Sound.tap(); q('.cl-two').classList.add('busy'); setBase(0); await push(); watch(); close(); note('Saved to your account.'); });
     }
     function note(t) {
       const n = document.createElement('div'); n.className = 'cl-note'; n.setAttribute('role', 'status'); n.innerHTML = `${G}<span>${esc(t)}</span>`;
