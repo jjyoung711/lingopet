@@ -5191,6 +5191,9 @@ svg.il.zv image{image-rendering:auto}
 <script src="assets/wardrobe/app.js"></script>
 <script src="enrichment/action-player.js"></script>
 <link rel="stylesheet" href="yut/host.css">
+<!-- LingoPet paw jewel box v1 -->
+<link rel="stylesheet" href="assets/paw-jewel-box/viewer.css">
+<script src="assets/paw-jewel-box/viewer.js"></script>
 </head>
 <body><div id="bootLoad" aria-live="polite" style="position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .25s"><style>@keyframes bootDot{0%,20%{opacity:.15}50%{opacity:1}100%{opacity:.15}}#bootLoad b{font:800 20px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#8C97A3;letter-spacing:.02em}#bootLoad i{font-style:normal;animation:bootDot 1.2s infinite}#bootLoad i:nth-child(2){animation-delay:.2s}#bootLoad i:nth-child(3){animation-delay:.4s}</style><b>Loading<i>.</i><i>.</i><i>.</i></b></div>
 <div class="app" id="app" data-screen="home">
@@ -6266,7 +6269,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     let pos = posOf(history.state), unwinding = false, fresh = false, safeT = 0;
     if (pos > 0) { unwinding = true; try { history.go(-pos); } catch (e) { unwinding = false; } }      // 새로 고침 전에 넣어 둔 칸이 남아 있으면 처음 칸으로 (한 번만)
     const menuOpen = () => (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) || (typeof Settings !== 'undefined' && Settings.isOpen());
-    const canBack = () => menuOpen() || !$('btnBack').hidden;
+    const jewelsOpen = () => !!window.LingoPetPawBox?.isOpen();
+    const canBack = () => jewelsOpen() || menuOpen() || !$('btnBack').hidden;
     function topUp() {
       if (unwinding || !fresh || !canBack()) return;
       try { while (pos < GUARD) { history.pushState({ kb: pos + 1 }, ''); pos++; } } catch (e) { /* 기록을 못 쓰는 곳 */ }
@@ -6277,6 +6281,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       try { history.go(-pos); } catch (e) { unwinding = false; }
     }
     function step() {
+      if (jewelsOpen()) { window.LingoPetPawBox.close(); return true; }
       try { const Y = window.LingoPetYut; if (Y && Y.isOpen && Y.isOpen()) { Y.back(); return true; } } catch (e) { /* 무시 */ }      // 279단계: 윷놀이 중 뒤로 = 게임 종료 단추
       if (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) { MainMenu.close(); return true; }
       if (typeof Settings !== 'undefined' && Settings.isOpen()) { Settings.close(); return true; }
@@ -6296,6 +6301,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     document.addEventListener('click', touched, true);
     document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') touched(e); }, true);
     try { const bb = $('btnBack'); if (bb) new MutationObserver(() => { topUp(); unwind(); }).observe(bb, { attributes: true, attributeFilter: ['hidden'] }); } catch (e) { /* 무시 */ }
+    window.addEventListener('pawbox:toggle', () => { topUp(); unwind(); });
     return { get pos() { return pos; } };
   })();
 
@@ -8544,6 +8550,24 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   const FURN_RETIRED = {"dog.rug": "dog.rug.1", "dog.toybasket": "dog.toybox.1", "dog.dishset": "dog.bowls.1", "dog.bed": "dog.bed.1", "dog.house": "dog.house.2", "cat.toy": "cat.toy.1", "cat.scratcher": "cat.scratcher.1", "cat.bed": "cat.bed.1", "cat.tower": "cat.tower.2", "ham.tunnel": "ham.tunnel.1", "ham.hideout": "ham.house.1", "ham.bowl": "ham.bowl.1", "ham.sandbath": "ham.sandbath.1", "ham.wheel": "ham.wheel.1", "rab.hay": "rab.hay.1", "rab.tunnel": "rab.tunnel.1", "rab.hideout": "rab.house.1", "rab.litter": "rab.litter.1", "rab.cushion": "rab.bed.1"};
   /* 160단계: 식기·급수기 그림을 빈 그릇(empty_pet_bowls_all_styles)으로 — ID·자리·크기는 그대로, 그림·비율만. 급수기는 키(h 0.3)에 맞춰 폭을 다시 계산 */
   if (typeof BOWL2_OF !== 'undefined') FURN_LIST.forEach((f) => { const k = BOWL2_OF[f.id], B = k && BOWL2[k]; if (!B) return; f.img = B.img; f.vb = B.vb.slice(); f.bowl2 = k; if (f.bottle) f.w = +(0.3 * 0.75 * B.vb[0] / B.vb[1]).toFixed(3); });
+  const jewelArtworkSizes = {"baroque":[472,385],"basic":[472,362],"brick_pop":[472,380],"cozy_cabin":[472,370],"dancheong":[472,367],"default":[472,371],"forest":[472,398],"gothic":[472,384],"jungle_haven":[472,372],"lavender":[472,368],"modern":[472,366],"moon":[472,393],"oak":[472,395],"princess":[472,368],"pure_white":[472,349],"ribbon":[472,379],"royal":[472,371],"space":[472,362]};
+  // The six room editions share the matching furniture-shop filter.
+  const jewelEditions = [
+    ['default', 'Old Room', 'basic'], ['oak', 'Cozy Oak', 'basic'], ['forest', 'Forest Cottage', 'basic'],
+    ['ribbon', 'Ribbon Palace', 'princess'], ['lavender', 'Lavender Dream', 'princess'], ['moon', 'Moon Station', 'space']
+  ];
+  const jewelThemes = FURN_STYLES.filter(([id]) => id !== 'all').map(([id, name]) => [id, name, id]).concat(jewelEditions);
+  for (const [sp, prefix] of Object.entries(FURN_PRE)) {
+    const line = { line: 'jewelbox', name: 'Paw Jewel Box', price: 120, slots: ['deco', 'deco2', 'floorL', 'floorR'], w: 0.235 };
+    FURN_LINES[sp].push(line);
+    for (const [theme, label, style] of jewelThemes) {
+      const basic = theme === 'basic';
+      FURN_LIST.push({ ...line, id: prefix + '.jewelbox.' + theme, sp, style, jewelTheme: theme, jewelLabel: label,
+        tier: STYLE_TIER[style] || (1 + STYLE_OF_TIER.indexOf(style)), name: label + ' Jewel Box',
+        price: basic ? 0 : line.price, free: basic, cat: 'Furniture', vb: jewelArtworkSizes[theme],
+        img: 'assets/paw-jewel-box/art/' + theme + '-closed.webp' });
+    }
+  }
   const FURN = Object.fromEntries(FURN_LIST.map((x) => [x.id, x]));
   /* 81단계: 그림 가구는 동물별 스프라이트 시트에서 그 자리만 잘라 보여 줌 (viewBox로 자름 → 크기·비율은 낱장 그림과 같음, 아래쪽 맞춤) */
   const furnPic = (src) => {
@@ -8624,11 +8648,18 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       S.gifts = Object.assign({}, S.gifts, { [k]: now });
       return { ok: true };
     }
+    function syncJewelStarter(h, sp, now) {
+      const item = FURN[FURN_PRE[sp] + '.jewelbox.basic'];
+      if (!item || h.items[item.id]) return false;
+      h.items[item.id] = { sp, at: now, slot: freeSlot(h, item) };
+      return true;
+    }
     function home(S, sp, now) {
       if (!S.home) S.home = {};
-      if (S.home[sp]) { const up = upgrade(S.home[sp]), gv = syncGifts(S, S.home[sp], sp); return { h: S.home[sp], created: false, upgraded: up || gv }; }
-      S.home[sp] = { created: now, items: {} }; syncGifts(S, S.home[sp], sp);
-      return { h: S.home[sp], created: true };
+      const created = !S.home[sp];
+      const h = S.home[sp] || (S.home[sp] = { created: now, items: {} });
+      const upgraded = upgrade(h), gifts = syncGifts(S, h, sp), starter = syncJewelStarter(h, sp, now);
+      return { h, created, upgraded: upgraded || gifts, starter };
     }
     const occupant = (h, slot) => { for (const id in h.items) if (h.items[id].slot === slot) return id; return null; };
     /* 그 자리에 놓으면 겹치는 물건들: 같은 자리 + 키 큰 가구가 가리는 위쪽 벽 자리 */
@@ -9506,10 +9537,23 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const emit = (type, data) => subs.forEach((f) => { try { f(type, data); } catch (e) { console.error(e); } });
     function commit(type, data) {
       if (!ready) return;
+      if (!S.pawJewelLevel || type === 'xp' || type === 'dog' || type === 'grad') syncPawJewelLevel();
       S.rev = (S.rev || 0) + 1; S.savedAt = now();
       st.save(S); emit(type || 'change', data);
     }
-    function adoptRemote(o) { if (o && o.v === 3 && (o.rev || 0) > (S.rev || 0)) { S = PetCore.upgrade(o); emit('change', 'remote'); } }
+    function adoptRemote(o) {
+      if (!o || o.v !== 3) return;
+      if ((o.rev || 0) > (S.rev || 0)) {
+        const next = PetCore.upgrade(o);
+        const merged = mergePawJewelRecord(next, S);
+        S = next;
+        if (merged) commit('paw-jewel-merge');
+        emit('change', 'remote');
+      } else if (mergePawJewelRecord(S, o)) {
+        commit('paw-jewel-merge');
+        emit('change', 'remote');
+      }
+    }
     function startGuest(msg) {
       if (unsub) unsub();
       st = GuestStore(GRAD_TRY ? TRY_KEY : REAL_KEY); mode = 'guest'; notice = msg || '';
@@ -9610,7 +9654,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       async importData(o) {
         if (!ready || !o || !o.S) return false;
-        const N = PetCore.upgrade(JSON.parse(JSON.stringify(o.S))); N.mode = mode; N.rev = Math.max(S.rev || 0, N.rev || 0) + 1; N.savedAt = now();
+        const N = PetCore.upgrade(JSON.parse(JSON.stringify(o.S))); mergePawJewelRecord(N, S); N.mode = mode; N.rev = Math.max(S.rev || 0, N.rev || 0) + 1; N.savedAt = now();
         const ok = await st.saveNow(N); if (!ok) return false;
         S = N; try { for (const k in o.ls || {}) localStorage.setItem(k, o.ls[k]); } catch (e) { /* 무시 */ }
         emit('change', 'import'); return true;
@@ -9721,7 +9765,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (gradBusy) return { ok: false, why: 'busy' };
         gradBusy = true;
         const run = async () => {
-          try { const o = await withTimeout(Promise.resolve(st.load()), 5000); if (o && o.v === 3 && (o.rev || 0) > (S.rev || 0)) { S = PetCore.upgrade(o); emit('change', 'remote'); } } catch (e) { /* 지금 값으로 */ }
+          try { const o = await withTimeout(Promise.resolve(st.load()), 5000); adoptRemote(o); } catch (e) { /* 지금 값으로 */ }
           const keep = JSON.stringify(S), r = PetCore.graduate(S, now(), pauses(), color);
           if (!r.ok || r.dup) return r;
           S.rev = (S.rev || 0) + 1; S.savedAt = now();
@@ -9735,7 +9779,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       gradColor(gid, c) { const r = PetCore.gradColor(S, gid, c); if (r.ok) commit('grad', gid); return r; },
       revive(deathId) { const r = PetCore.revive(S, now(), pauses(), deathId); if (r.ok) commit('revive', 0); return r; },      // 61단계: 코인 차감과 부활을 한 번에 저장
       /* 집·가구 (동물 종류별) */
-      home(sp) { const r = HomeCore.home(S, sp, now()), m = HomeCore.migrate(S, sp, now()); if (r.created || r.upgraded || m) commit('home'); return S.home[sp]; },
+      home(sp) { const r = HomeCore.home(S, sp, now()), m = HomeCore.migrate(S, sp, now()); if (r.created || r.upgraded || m) commit('home'); else if (r.starter && ready) st.save(S); return S.home[sp]; },
       buyFurn(id, op) { const r = HomeCore.buy(S, id, now(), op); if (r.ok) commit('coins', 0); return r; },
       placeFurn(id, slot) { const r = HomeCore.place(S, id, slot); if (r.ok) commit('home'); return r; },
       moveFurn(id, x, y) { const r = HomeCore.move(S, id, x, y); if (r.ok) commit('home'); return r; },      // 160단계: 가구를 들어서 옮김
@@ -10560,6 +10604,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const lit = it.line === 'lamp' && HomeCore.isOn(Pet.S, id);
         const el = h('div', `f-item f-${g.k}${slot === 'dish' ? ' f-dish' : ''}${slot === 'bottle' ? ' f-bottle' : ''}${it.img ? ' img' : ''}${lit ? ' lit' : ''}${id && !was.has(id) ? ' new' : ''}`, furnSVG(it));
         el.style.cssText = `left:${(gx * 100).toFixed(2)}%;top:${(gy * 100).toFixed(2)}%;width:${(w * 100).toFixed(2)}%;z-index:${g.k === 'wall' || g.k === 'sill' ? 1 : Math.round(gy * 100)}`;
+        if (it.jewelTheme) {
+          el.tabIndex = 0;
+          el.setAttribute('role', 'button');
+          el.setAttribute('aria-label', 'Open ' + it.name);
+          el.setAttribute('aria-haspopup', 'dialog');
+          el.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            event.stopPropagation();
+            if (!event.repeat) tapFurn1(el);
+          });
+          // Assistive technology can synthesize a click without any pointer events.
+          el.addEventListener('click', (event) => { if (event.detail === 0 && !event.pointerType) tapFurn1(el); });
+        }
         el.dataset.slot = slot; el.dataset.k = g.k; el.dataset.y = gy; el.dataset.w0 = it.w; el.dataset.w = w; if (id) el.dataset.id = id; if (it.line) el.dataset.line = it.line;
         if (it.line === 'lamp') { const Lp = (it.img && typeof LAMP_LIGHT !== 'undefined' && LAMP_LIGHT[it.img]) || [0.5, 0.2, 0.42]; el.style.setProperty('--lx', (Lp[0] * 100) + '%'); el.style.setProperty('--ly', (Lp[1] * 100) + '%'); el.style.setProperty('--lr', Lp[2]); }
         (g.k === 'rug' ? E.rug : E.furn).appendChild(el);
@@ -10888,6 +10946,24 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     function tapFurn1(el) {
       const ln = lineOf(el);
+      if (ln === 'jewelbox') {
+        if (!furnOK() || E.arr || window.LingoPetPawBox.isOpen()) return;
+        const item = FURN[el.dataset.id], state = Pet.S;
+        window.LingoPetPawBox.open({
+          theme: item.jewelTheme, tiers: RANK_TIERS, level: syncPawJewelLevel(), trigger: el,
+          click: (opening) => Sound.click(opening),
+          previousLevel: boundedPawLevel(state.pawJewelViewed) || undefined,
+          onViewed(level) {
+            if (Pet.S !== state) return;
+            const viewed = Math.min(state.pawJewelLevel, boundedPawLevel(level));
+            if (viewed > boundedPawLevel(state.pawJewelViewed)) {
+              state.pawJewelViewed = viewed;
+              Pet.save('paw-jewel-viewed');
+            }
+          }
+        });
+        return;
+      }
       if (ln === 'lamp') return lampTap(el);
       if (ln === 'house') { if (E.inHouse) leaveHouse(false, true); else goHouse(false); return; }
       if (isBed(el)) { if (E.nap) { if (E.onBed === el.dataset.id || E.bedGo) { wake(); try { Sound.tap(); } catch (e) { /* 무시 */ } return; } wake(); } napStart(false, el); if (E.nap) return; }      // 178단계: 방석·침대를 누르면 (돌봄 게이지와 상관없이) 그 침대로 가서 잠 · 자는 중에 다시 누르면 깸
@@ -12391,7 +12467,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         this.off = () => { off(); offG(); };
       });
     }
-    function unmount() { stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
+    function unmount() { window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
     return { id: 'room', mount, unmount };
   })();
 
@@ -12696,7 +12772,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             if (st !== 'all') {
               const g = h('div', 'sh-tiers sh-one'); let n = 0;
               (FURN_LINES[sp] || []).flatMap((L) => FURN_LIST.filter((f) => f.sp === sp && f.line === L.line && f.tier && !f.retired && f.style === st).map((f) => [f, L])).sort((a, b) => a[0].price - b[0].price)      // 277단계: 가격 순
-                .forEach(([f, L]) => { const c = tierCard(f, n++); c.insertAdjacentHTML('afterbegin', `<b class="sh-nm">${esc(L.name)}</b>`); g.appendChild(c); });
+                .forEach(([f, L]) => { const c = tierCard(f, n++); c.insertAdjacentHTML('afterbegin', `<b class="sh-nm">${esc(f.jewelTheme ? f.name : L.name)}</b>`); g.appendChild(c); });
               wrap.appendChild(g.children.length ? g : h('p', 'mi-empty sty-none', `No ${STYLE_NAME[st]} furniture for your ${esc(spOf(D.breed).pet)} yet.`));
               body.appendChild(wrap); return;
             }
@@ -12705,7 +12781,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
                 .sort((a, b) => a.tier - b.tier || STYLE_ORDER.indexOf(a.style) - STYLE_ORDER.indexOf(b.style) || a.price - b.price);
               if (!fs.length) return;
               const row = h('section', 'sh-line', `<h4>${L.name}</h4><div class="sh-tiers"></div>`), g = row.querySelector('.sh-tiers');
-              fs.forEach((f, t) => g.appendChild(tierCard(f, li * 2 + t)));
+              fs.forEach((f, t) => {
+                const card = tierCard(f, li * 2 + t);
+                if (f.jewelTheme) card.insertAdjacentHTML('afterbegin', `<b class="sh-nm">${esc(f.jewelLabel)}</b>`);
+                g.appendChild(card);
+              });
               wrap.appendChild(row);
             });
             if (!wrap.children.length) wrap.appendChild(h('p', 'mi-empty sty-none', `No ${STYLE_NAME[st]} furniture for your ${esc(spOf(D.breed).pet)} yet.`));
@@ -17839,6 +17919,33 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     window.__rank = { lvOf, nameOf, mine, STEP };      // 확인용
     return { lvOf, nameOf, paw, laurel, mine, btnHTML, paintBtn, Board, Visit, STEP, MAX, petFig, roomPet };
   })();
+  function boundedPawLevel(value) {
+    return Number.isFinite(value) ? Math.max(0, Math.min(Rank.MAX, Math.floor(value))) : 0;
+  }
+  // A transferred/remote copy of the same save keeps its earned stones. An unrelated save starts its own collection.
+  function mergePawJewelRecord(target, source) {
+    if (!target.created || target.created !== source.created) return false;
+    let changed = false;
+    for (const key of ['pawJewelLevel', 'pawJewelViewed']) {
+      const previous = boundedPawLevel(source[key]);
+      if (previous > boundedPawLevel(target[key])) { target[key] = previous; changed = true; }
+    }
+    return changed;
+  }
+  function syncPawJewelLevel() {
+    const state = Pet.S;
+    const level = Math.max(boundedPawLevel(state.pawJewelLevel), boundedPawLevel(state.pawJewelViewed), Rank.lvOf(Pet.xpTotal()));
+    state.pawJewelLevel = level;
+    return level;
+  }
+  Pet.on((type) => {
+    if (!Pet.ready) return;
+    if (type === 'change' || type === 'mode' || type === 'xp' || type === 'grad' || type === 'dog') {
+      const level = syncPawJewelLevel();
+      if (window.LingoPetPawBox?.isOpen()) window.LingoPetPawBox.update(level);
+    }
+  });
+
   /* ═════════ 226단계: 친구 + 펫 외출 (진짜 외출) ═════════
      · 친구: 방문한 방에서 ＋ Friend → 상대가 명예의 전당 Friends 탭에서 ✓ 수락
      · 외출: 친구 방에서 Send → 30분·1시간·3시간. 그동안 내 방은 비고 게이지가 멈춤 (Pet.outs = 멈춤 구간) — 보내기는 하루에 한 번 (259단계)
@@ -20590,7 +20697,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      · 문제은행: toeic/p5.json · toeic/rc.json (build/make_toeic.py — 이 앱을 위해 새로 쓴 문제, 시중 문제를 옮기지 않음). 화면을 열 때만 받음
      · 다음 판에는 아직 안 푼 문제부터 (다 풀면 처음부터 다시 섞음). 푼 기록 = Pet.kv 'en:toeic:seen5' · 'en:toeic:seenR' (계정과 함께 저장)
      · 틀린 문제 → 오답 노트 (Pet.kv 'en:toeic:wrong', 최근 400개). 오답 노트에서 다시 풀어 맞히면 노트에서 빠짐
-     · 코인: 맞히면 +2 (다시 풀기에서 맞히면 +1) — Pet.judge (퀘스트·통계·끝 화면 코인 연출과 같은 길)
+     · 코인: 맞히면 +1 (다시 풀기도 +1) — Pet.judge (퀘스트·통계·끝 화면 코인 연출과 같은 길)
      · 퀴즈 리듬: 맞으면 Correct! → 0.85초 뒤 다음 · 틀리면 정답과 짧은 해설 → 2.6초 뒤 다음 (화면을 누르면 바로) */
   const Toeic = (() => {
     const N5 = 30, NRC = 10, WRONG_MAX = 400;
@@ -20670,7 +20777,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function pay(part, ok, retry) {
       const id = `toeic:${GAME[part]}:${sess}:${++seq}`;
       try {
-        if (ok) { try { Cheer.hit({ game: GAME[part], app: 'en' }); } catch (e) { /* 무시 */ } return Pet.judge(id + ':r', 'right', GAME[part], GNAME[part], retry ? 1 : 2); }
+        if (ok) { try { Cheer.hit({ game: GAME[part], app: 'en' }); } catch (e) { /* 무시 */ } return Pet.judge(id + ':r', 'right', GAME[part], GNAME[part], 1); }
         return Pet.judge(id + ':p', 'wrong', GAME[part], GNAME[part]);
       } catch (e) { return null; }
     }
