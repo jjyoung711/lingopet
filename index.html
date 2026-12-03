@@ -5257,7 +5257,7 @@ svg.il.zv image{image-rendering:auto}
 /* 298단계: 친구 피크닉 구경 — 장소 칩은 위 가운데 */
 .pk-fv .pk-fvd{position:absolute;left:50%;top:var(--hud,70px);transform:translateX(-50%);z-index:20;margin:0}
 /* ───────── 293단계: 한글 우박 — 글자 없는 화면 · 돌 · 하트 · 내 펫 ───────── */
-.hl-lobby{position:relative;flex:1;min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#fff}
+.hl-lobby{position:relative;flex:1;min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#E3F1FA}      /* 298: 연한 소라색 (하얀 펫도 잘 보이게) */
 .hl-sky{position:absolute;inset:0;pointer-events:none}
 .hl-cl{position:absolute;width:120px;height:44px;border-radius:30px;background:#fff;opacity:.9;filter:drop-shadow(0 6px 0 rgba(170,200,230,.35));animation:hl-drift 22s linear infinite}
 .hl-cl::before,.hl-cl::after{content:"";position:absolute;background:#fff;border-radius:50%}
@@ -5269,7 +5269,7 @@ svg.il.zv image{image-rendering:auto}
 @keyframes hl-fall{to{top:72%;transform:rotate(320deg)}}
 .hl-friends{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:28px 16px 0;max-width:520px}
 .hl-fr{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer;font:800 13px/1.2 var(--font-ui,system-ui);color:#4a5a66;-webkit-tap-highlight-color:transparent}
-.hl-fr .hl-fig,.hl-card .hl-fig{width:78px;height:78px;border-radius:50%;background:#F5F7F9;box-shadow:none;display:grid;place-items:center;overflow:hidden;transition:transform .15s}
+.hl-fr .hl-fig,.hl-card .hl-fig{width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:none;display:grid;place-items:center;overflow:hidden;transition:transform .15s}
 .hl-fr:active .hl-fig{transform:scale(.92)}
 .hl-fr.wait .hl-fig{animation:hl-ring 1s ease-in-out infinite}
 @keyframes hl-ring{0%,100%{box-shadow:0 5px 0 #d6e6f3,0 0 0 0 rgba(47,192,154,.55)}50%{box-shadow:0 5px 0 #d6e6f3,0 0 0 10px rgba(47,192,154,0)}}
@@ -5319,14 +5319,14 @@ svg.il.zv image{image-rendering:auto}
 @keyframes hl-in{from{opacity:0}}
 @keyframes hl-pop{from{transform:scale(.6);opacity:0}}
 /* ── 게임 (297단계: 하얀 바탕 · 두 칸 같은 크기 · 펫 둘이 오른쪽 아래에서 서로 응원) ── */
-.hl-game{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:250;display:flex;flex-direction:column;background:#fff;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.hl-game{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:250;display:flex;flex-direction:column;background:#E3F1FA;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .hl-top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px}
-.hl-x{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#F3F5F7;color:#8A96A3;display:grid;place-items:center;cursor:pointer}
+.hl-x{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#fff;color:#8A96A3;display:grid;place-items:center;cursor:pointer}
 .hl-x svg{width:18px;height:18px}
 .hl-hearts{display:flex;gap:3px}
 .hl-hearts.op{margin-left:auto}
 /* 298단계: 단계 (15초마다 하나씩 올라감) */
-.hl-lv{display:flex;align-items:center;gap:2px;margin-left:auto;padding:4px 10px 4px 6px;border-radius:14px;background:#F3F5F7;color:#5A46D6;font:900 15px/1 var(--font-ui,system-ui)}
+.hl-lv{display:flex;align-items:center;gap:2px;margin-left:auto;padding:4px 10px 4px 6px;border-radius:14px;background:#fff;color:#5A46D6;font:900 15px/1 var(--font-ui,system-ui)}
 .hl-lv svg{width:16px;height:16px}
 .hl-lv.up{animation:hl-lvup .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes hl-lvup{0%{transform:scale(1)}35%{transform:scale(1.55);background:#5A46D6;color:#fff}100%{transform:scale(1)}}
@@ -5338,7 +5338,7 @@ svg.il.zv image{image-rendering:auto}
 .hl-h.pop{animation:hl-break .6s ease}
 @keyframes hl-break{0%{transform:scale(1)}25%{transform:scale(1.5) rotate(-12deg);color:#FF5A6E}55%{transform:scale(.7) rotate(10deg)}100%{transform:scale(1)}}
 .hl-fields{flex:1;min-height:0;display:flex;gap:0;padding:0 6px}
-.hl-f{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#fff}
+.hl-f{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#E3F1FA}
 .hl-f.me{border-right:1.5px solid #EEF0F3}
 .hl-stones{position:absolute;inset:0}
 .hl-ground{position:absolute;left:8px;right:8px;bottom:0;height:2px;border-radius:2px;background:#E3E6EA}
@@ -5376,8 +5376,8 @@ svg.il.zv image{image-rendering:auto}
 .shk-big{animation:hl-shk2 .45s ease}
 @keyframes hl-shk{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
 @keyframes hl-shk2{10%{transform:translate(-9px,4px)}30%{transform:translate(8px,-5px)}50%{transform:translate(-6px,3px)}70%{transform:translate(5px,-2px)}90%{transform:translate(-2px,1px)}}
-.hl-bar{position:relative;flex:none;height:92px;display:flex;align-items:center;gap:10px;padding:6px 10px calc(6px + env(safe-area-inset-bottom)) 14px;background:#fff;border-top:1.5px solid #EEF0F3}
-.hl-type{flex:1;min-width:0;display:flex;border-radius:24px;background:#F3F5F7;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s,background-color .15s}
+.hl-bar{position:relative;flex:none;height:92px;display:flex;align-items:center;gap:10px;padding:6px 10px calc(6px + env(safe-area-inset-bottom)) 14px;background:#E3F1FA;border-top:1.5px solid #EEF0F3}
+.hl-type{flex:1;min-width:0;display:flex;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s,background-color .15s}
 .hl-type:focus-within{background:#fff;box-shadow:inset 0 0 0 2px #2FC09A}
 .hl-type.off{box-shadow:inset 0 0 0 2px #F2A3AE}
 .hl-in{width:100%;min-width:0;height:48px;border:0;background:none;outline:none;text-align:center;font:900 22px/1 var(--font-ko,system-ui);color:#2B3440;caret-color:#2FC09A}
@@ -5438,6 +5438,79 @@ svg.il.zv image{image-rendering:auto}
 .hl-game.kb2 .hl-st{font-size:14px;padding:5px 8px 6px}
 .hl-game.kb2 .hl-bar{height:54px}
 .hl-game.kb2 .hl-pets{transform:scale(.58)}
+/* ═════════ 298단계: 친구 대전 (2~4명) ═════════ */
+/* 게임 카드 오른쪽 위 친구 단추 (윷놀이 구석 단추와 같은 색) */
+.gcard .du-vs{position:absolute;top:6px;right:6px;z-index:2;width:34px;height:34px;border-radius:50%;background:#f1eee3;color:#4d5a46;display:grid;place-items:center;box-shadow:0 2px 0 #ddd6c4;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gcard .du-vs svg{width:22px;height:22px}.gcard .du-vs:active{transform:translateY(2px);box-shadow:none}
+/* 대기실 */
+.du-room{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 14px 28px;min-height:calc(100dvh - 120px);background:#E3F1FA}
+.du-seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:440px}
+.du-seat{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;border:0;background:none;padding:0;font:800 12.5px/1.2 var(--font-ui,system-ui);color:#3a4a58}
+.du-seat b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-seat .du-fig{position:relative;width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 #cfe1ee;animation:du-in .4s cubic-bezier(.2,1.6,.4,1)}
+.du-seat.me .du-fig{box-shadow:0 0 0 3px #2FC09A,0 3px 0 #cfe1ee}
+.du-seat.empty{width:70px;height:70px;justify-self:center;border-radius:50%;border:2.5px dashed #9fc0d6;color:#6a8ea8;display:grid;place-items:center;cursor:pointer}
+.du-seat.empty svg{width:26px;height:26px}.du-seat.empty:disabled{opacity:.5;cursor:default}
+.du-host{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:24px;height:24px}.du-host svg{width:100%;height:100%}
+.du-pf{width:86%;height:86%}
+.du-go{width:82px;height:82px;border:0;border-radius:50%;background:#2FC09A;color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #1E9C7B;cursor:pointer}
+.du-go svg{width:40px;height:40px;margin-left:4px}.du-go:disabled{background:#b9cdd8;box-shadow:0 5px 0 #9fb3be;cursor:default}
+.du-go:not(:disabled){animation:du-pulse 1.4s ease-in-out infinite}.du-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #1E9C7B}
+.du-frs{display:grid;gap:6px;width:100%;max-width:440px}
+.du-frs.pulse{animation:du-shake .45s ease}
+.du-fr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:16px;background:#f4f1e7}
+.du-fr .du-fig{width:40px;height:40px;flex:none;display:grid;place-items:center;overflow:hidden}
+.du-fr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 15px/1.2 var(--font-ui,system-ui);color:#3a4434}
+.du-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#b8b4a6}.du-dot.on{background:#3f9a63}.du-dot.busy{background:#E0A21B}
+.du-plus{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:#485e48;color:#fff;display:grid;place-items:center;cursor:pointer}
+.du-plus svg{width:20px;height:20px}.du-plus:disabled{background:#cfccc0;cursor:default}
+.du-fr.in .du-plus{background:#2FC09A}.du-fr.wait .du-plus{animation:du-pulse 1s ease-in-out infinite}
+.du-none{display:grid;place-items:center;padding:18px 0;color:#9fb3be}.du-none svg{width:44px;height:44px}
+/* 초대 받음 */
+.du-ask{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:rgba(30,40,55,.32);animation:du-fade .2s ease}
+.du-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 24px 16px;border-radius:28px;background:#fff;box-shadow:0 14px 40px rgba(20,40,60,.25);font:800 15px/1.2 var(--font-ui,system-ui);color:#405060;animation:du-in .35s cubic-bezier(.2,1.6,.4,1)}
+.du-who{display:flex;align-items:center;gap:10px}
+.du-who .du-fig{width:72px;height:72px;border-radius:50%;background:#E3F1FA;display:grid;place-items:center;overflow:hidden}
+.du-game{width:64px;height:64px;display:grid;place-items:center}.du-game .ga{width:100%}
+.du-row{display:flex;gap:16px;margin-top:4px}
+.du-yes,.du-no,.du-exit{width:56px;height:56px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.du-yes{background:#2FC09A;color:#fff;box-shadow:0 4px 0 #1E9C7B}.du-no,.du-exit{background:#F3F5F7;color:#8A96A3;box-shadow:0 4px 0 #DCE2E7}
+.du-yes svg,.du-no svg,.du-exit svg{width:26px;height:26px}
+/* 3 · 2 · 1 */
+.du-count{position:fixed;inset:0;z-index:380;display:grid;place-items:center;background:rgba(227,241,250,.94)}
+.du-count b{font:900 120px/1 var(--font-ui,system-ui);color:#2B3440;animation:du-cnt .8s ease forwards}
+/* 위: 서로의 펫 (진행만큼 둥근 띠) */
+.du-bar{position:fixed;top:calc(env(safe-area-inset-top) + 62px);right:8px;z-index:90;display:flex;gap:6px;pointer-events:none}
+.du-b{position:relative;width:40px;height:40px;border-radius:50%;background:conic-gradient(#2FC09A var(--f,0deg),#dfe7ec 0);display:grid;place-items:center}
+.du-b .du-fig{width:33px;height:33px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
+.du-b.me{box-shadow:0 0 0 2px #fff,0 0 0 4px #2FC09A}.du-b.gone{opacity:.35}
+.du-b.done{background:#FFC93C}
+.du-fin{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#2FC09A;color:#fff;display:grid;place-items:center}.du-fin svg{width:12px;height:12px}
+.du-first{position:fixed;left:50%;top:22%;z-index:395;transform:translateX(-50%);display:grid;place-items:center;pointer-events:none;animation:du-first 2.6s ease forwards}
+.du-first .du-fig{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.du-first i{position:absolute;top:-30px;width:48px;height:48px}.du-first i svg{width:100%;height:100%}
+/* 결과 */
+.du-end{position:fixed;inset:0;z-index:390;display:grid;place-items:center;background:rgba(227,241,250,.9);animation:du-fade .25s ease}
+.du-endc{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(92vw,360px);animation:du-in .45s cubic-bezier(.2,1.6,.4,1)}
+.du-res{width:min(62vw,240px);height:auto}
+.du-end.win .du-res{animation:du-in .5s cubic-bezier(.2,1.6,.4,1),du-spin 1.2s ease .5s}
+.du-rank{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:6px}
+.du-rank li{display:grid;grid-template-columns:26px 42px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:16px;background:#fff;font:800 14px/1.2 var(--font-ui,system-ui);color:#34424f}
+.du-rank li.me{box-shadow:0 0 0 2px #2FC09A}
+.du-rank li>b{text-align:center;font-size:16px;color:#E0A21B}
+.du-rank .du-fig{width:40px;height:40px;display:grid;place-items:center}
+.du-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-rank em{font-style:normal;font-variant-numeric:tabular-nums;color:#5a6b78}.du-rank em svg{width:18px;height:18px;color:#9fb3be}
+.du-coin{display:flex;align-items:center;gap:6px;margin:0;font:900 26px/1 var(--font-ui,system-ui);color:#B07A0A}
+.du-coin i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe68a,#f5b81c 60%,#d98f0a);box-shadow:inset 0 -2px #b9770a}
+@keyframes du-in{from{transform:scale(.6);opacity:0}}
+@keyframes du-fade{from{opacity:0}}
+@keyframes du-pulse{50%{transform:scale(1.06)}}
+@keyframes du-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes du-cnt{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.15)}60%{transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+@keyframes du-first{0%{opacity:0;transform:translateX(-50%) scale(.4)}15%{opacity:1;transform:translateX(-50%) scale(1.1)}25%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
+@keyframes du-spin{30%{transform:scale(1.2) rotate(-8deg)}60%{transform:scale(1) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.du-go,.du-fr.wait .du-plus,.du-first,.du-count b{animation:none!important}}
 /* 295단계: 진열장 — 방에서는 일반 가구보다 뒤 (벽지·바닥 위 · 러그 위 · 가구 층 아래), 전시품은 진열장과 한 상자 */
 .pr-cabl{position:absolute;inset:0;z-index:2;pointer-events:none}
 .f-item.f-cab{aspect-ratio:512/640}
@@ -6688,7 +6761,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       { const KIND = { merge: 'jamo', syllable: 'syllable', build: 'build', connect: 'connect', rain: 'rain', beat: 'beat', say: 'say' };       // 한글과 같은 카드·아이콘 (GAME_CARD)
         const grid = h('div', 'ggrid', GAMES.filter((g) => !g.off).map((g) => GameArt.card(KIND[g.id], { attrs: `data-game="${g.id}"` })).join(''));
         grid.querySelectorAll('.gcard').forEach((c) => c.addEventListener('click', () => Shell.go({ merge: MergeGame, syllable: SylDrag, build: BuildWord, connect: ConnectGame, rain: RainGame, beat: BeatGame, say: VocabSay }[c.dataset.game], tp)));
-        wrap.appendChild(grid); GameArt.watch(grid); }
+        Duel.decorate(grid, tp); wrap.appendChild(grid); GameArt.watch(grid); }
       v.appendChild(wrap);
     },
   };
@@ -15502,7 +15575,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const byId = new Map(list.map((w) => [idOf(tp, w), w]));
       let s = null;
       function fresh() {
-        const D = data(), now = Pet.now(), ids = [...byId.keys()], deck = DeckCore.make(ids, tp.cap);      // tp.cap: 한 판에 쓰는 서로 다른 단어 수 (Total Review 12)
+        const D = data(), now = Pet.now(), ids = [...byId.keys()], dd = tp.duel && tp.duel.seed ? DeckCore.make(ids, tp.duel.cap || 8, ((a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; })(tp.duel.seed)).slice(0, tp.duel.max || 10) : null, deck = dd && dd.length ? dd : DeckCore.make(ids, tp.cap);      // tp.cap: 한 판에 쓰는 서로 다른 단어 수 (Total Review 12) · 298: 친구 대전 = 모두 같은 문제 순서
         if (D.sessions && Object.keys(D.sessions).length) D.sessions = {};        // 예전 방식(정답 3번)의 진행 기록은 지움
         s = { id: 's' + now.toString(36) + Math.floor(Math.random() * 1296).toString(36), unit: tp.id, deck, total: deck.length, t: 0, done: 0, open: {}, order: ids, items: {}, due: {}, right: 0, wrong: 0, finished: 0 };
         ids.forEach((id) => { s.items[id] = { right: 0, wrong: 0, asked: 0 }; s.due[id] = !!(D.words[id] && D.words[id].stage && D.words[id].next <= now); });
@@ -15540,6 +15613,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             Pet.gameDone(`${s.unit ? s.unit + ':' : ''}${s.id}:done`, game);      // 228단계: 어느 단원(언어)의 판인지 (퀘스트가 언어를 가림)
           }
           Pet.save('srs');
+          if (tp.duel && tp.duel.tick) { try { tp.duel.tick(s.done, s.total, !!s.finished); } catch (e) { /* 무시 */ } }      // 298: 친구 대전 진행
           return { ok, done: true, finished: !!s.finished, justFinished: fin, id: c.id, fill: false, right: it.right };
         },
         drop(t) { if (t && s.open[t.n]) { delete s.open[t.n]; s.deck.unshift(t.id); } },   // 자리가 없어 못 낸 문제는 다시 맨 앞으로
@@ -19660,6 +19734,259 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     window.__hailGame = Game;      // 확인용
     return { Lobby, Game, WORDS };
   })();
+  /* ═════════ 298단계: 친구 대전 (2~4명) — Jamo Game · Picture Game · Check the Meaning (한국어 3개 · 일본어·중국어는 Picture·Meaning) ═════════
+     · 게임 카드 오른쪽 위 친구 단추(윷놀이와 같은 그림) → 대기실: 내 자리 + 친구 3자리 · ＋ = 앱을 켜 둔 친구 목록에서 초대
+     · 초대는 앱 어디에 있든 받음 (Supabase Realtime 'lp-hub' Presence · Broadcast — 데이터베이스를 거치지 않음)
+     · 방장이 시작 → 모두 같은 문제 같은 순서(Study.session에 tp.duel.deck) → 3·2·1 → 각자 풀기 · 위에 서로의 펫이 진행만큼 차오름
+     · 한 라운드를 가장 빨리 끝낸 사람 +30코인 (15초 넘게 · 둘 이상 · 하루 10번까지) · 시험: window.__duelFake (BroadcastChannel) */
+  const Duel = (() => {
+    const GAMES3 = ['merge', 'syllable', 'build'], MAXP = 4, ROUND = 10, PRIZE = 30, DAY_CAP = 10, MIN_MS = 15000;
+    const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+    const X = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const IC = {
+      team: '<svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="11" r="3.4"/><path d="M3 22.5c.7-3.6 3.2-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><circle cx="17.5" cy="12" r="2.8"/><path d="M17.2 17.3c2.8.2 4.6 1.9 5.3 4.9"/></g><circle cx="21.5" cy="6.5" r="5" fill="#E0785C"/><path d="M21.5 4v5M19 6.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+      x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+      ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+      play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+      wait: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="18" cy="12" r="2" fill="currentColor"/></svg>',
+      crown: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#FFC93C" stroke="#E0A21B" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    };
+    const meId = () => { try { return (Cloud.user && Cloud.user.id) || window.__duelMe || null; } catch (e) { return window.__duelMe || null; } };
+    const myNick = () => { try { return (Rank.mine().nick || Pet.S.dog.name || '').slice(0, 20); } catch (e) { return ''; } };
+    const myPet = () => { try { const D = Pet.S.dog; if (!D) return null; let k = ''; try { k = typeof Baby !== 'undefined' ? Baby.key(D.breed) : ''; } catch (e) { k = ''; } return { breed: D.breed, k }; } catch (e) { return null; } };
+    const petFig = (p, cls) => { try { return Rank.petFig(p, cls || ''); } catch (e) { return ''; } };
+    const gameName = (g, tp) => { try { return gameTitle(g, tp); } catch (e) { return { merge: 'Jamo Game', syllable: 'Picture Game', build: 'Check the Meaning' }[g] || g; } };
+    const langOf = (tp) => (tp && tp.jv ? 'ja' : tp && (tp.zv || /^zv-/.test(String(tp.id || ''))) ? 'zh' : 'ko');
+    const SCREEN = () => ({ merge: MergeGame, syllable: SylDrag, build: BuildWord });
+    const backTo = (tp) => { try { const l = langOf(tp); if (l === 'ja') return Shell.go(JV.Modes, tp); if (l === 'zh') return Shell.go(ZV.Modes, tp); return Shell.go(Modes, tp); } catch (e) { Shell.go(Hub); } };
+
+    /* ── 연결: 진짜(Supabase Realtime) · 시험(BroadcastChannel, window.__duelFake) — 한글 우박과 같은 방식 ── */
+    async function chan(name, key) {
+      const ls = {}, pres = [];
+      const fire = (ev, p) => (ls[ev] || []).forEach((f) => { try { f(p); } catch (e) { console.warn('duel', e); } });
+      if (window.__duelFake) {
+        const bc = new BroadcastChannel('duel:' + name), here = {}; let meta = null, iv = 0;
+        const sync = () => { const now = Date.now(); for (const k in here) if (now - here[k].at > 4000) delete here[k]; pres.forEach((f) => f(Object.values(here).map((x) => x.meta))); };
+        bc.onmessage = (e) => { const m = e.data; if (m.kind === 'here') { here[m.key] = { meta: m.meta, at: Date.now() }; sync(); } else if (m.kind === 'gone') { delete here[m.key]; sync(); } else fire(m.ev, m.p); };
+        return { on(ev, f) { (ls[ev] ||= []).push(f); return this; }, onPresence(f) { pres.push(f); },
+          send(ev, p) { setTimeout(() => bc.postMessage({ ev, p }), window.__duelLag || 0); },
+          track(m) { meta = Object.assign({ key }, m); const beat = () => bc.postMessage({ kind: 'here', key, meta }); beat(); clearInterval(iv); iv = setInterval(() => { beat(); sync(); }, 1200); },
+          close() { clearInterval(iv); try { bc.postMessage({ kind: 'gone', key }); bc.close(); } catch (e) { /* 무시 */ } } };
+      }
+      const ch = await Cloud.channel(name, { config: { broadcast: { self: false }, presence: { key } } });
+      let meta = null, joined = false;
+      const api = {
+        on(ev, f) { (ls[ev] ||= []).push(f); return api; }, onPresence(f) { pres.push(f); },
+        send(ev, p) { if (joined) ch.send({ type: 'broadcast', event: 'm', payload: { ev, p } }).catch(() => {}); },
+        track(m) { meta = Object.assign({ key }, m); if (joined) ch.track(meta).catch(() => {}); },
+        close() { Cloud.dropChannel(ch); },
+      };
+      ch.on('broadcast', { event: 'm' }, ({ payload }) => { if (payload && payload.ev) fire(payload.ev, payload.p); });
+      ch.on('presence', { event: 'sync' }, () => { const st = ch.presenceState(), list = []; for (const k in st) if (st[k] && st[k][0]) list.push(st[k][0]); pres.forEach((f) => f(list)); });
+      await new Promise((ok) => { let done = false; const t = setTimeout(() => { if (!done) { done = true; ok(); } }, 6000); ch.subscribe((s) => { if (s === 'SUBSCRIBED' && !done) { done = true; joined = true; clearTimeout(t); if (meta) ch.track(meta).catch(() => {}); ok(); } }); });
+      return api;
+    }
+
+    /* ── 앱 전체 접속 표 (친구가 어디에 있든 초대를 받음) ── */
+    let hub = null, hubBusy = false;
+    async function hubOn() {
+      const uid = meId(); if (!uid || hub || hubBusy) return; hubBusy = true;
+      try {
+        const ch = await chan('lp-hub', uid); hub = { ch, online: new Map(), uid };
+        ch.onPresence((list) => { if (!hub) return; hub.online = new Map(list.filter((m) => m && m.key && m.key !== uid).map((m) => [m.key, m])); if (room) room.drawFriends(); });
+        ch.on('invite', (p) => { if (p && p.to === meId() && !(room && room.match === p.match)) ask(p); });
+        ch.on('answer', (p) => { if (p && p.to === meId() && room && room.match === p.match) room.answered(p); });
+        hubTrack();
+      } catch (e) { console.warn('duel hub', e); } finally { hubBusy = false; }
+    }
+    const hubTrack = () => { if (hub) hub.ch.track({ nick: myNick(), pet: myPet(), busy: !!(room && room.phase !== 'lobby') }); };
+    function boot() { if (meId()) hubOn(); try { Cloud.onChange((st) => { if (st === 'in') hubOn(); }); } catch (e) { /* 무시 */ } }
+
+    /* ── 초대 받음: 펫 · 이름 · 게임 그림 ✓ ✕ (20초) ── */
+    function ask(p) {
+      document.querySelectorAll('.du-ask').forEach((x) => x.remove());
+      const kind = { merge: p.lang === 'ja' ? 'jjamo' : 'jamo', syllable: p.lang === 'ja' ? 'jsyl' : p.lang === 'zh' ? 'zsyl' : 'syllable', build: p.lang === 'ja' ? 'jbuild' : p.lang === 'zh' ? 'zbuild' : 'build' }[p.game];
+      let art = ''; try { const g = GameArt.of(kind) || GameArt.of(p.game === 'merge' ? 'jamo' : p.game); art = g ? g.art : ''; } catch (e) { art = ''; }
+      const a = mk('div', 'du-ask', `<div class="du-card"><div class="du-who"><span class="du-fig">${petFig(p.pet, 'du-pf')}</span><span class="du-game">${art}</span></div><b>${X(p.nick)}</b><div class="du-row"><button class="du-no" type="button" aria-label="No">${IC.x}</button><button class="du-yes" type="button" aria-label="Yes">${IC.ok}</button></div></div>`);
+      document.body.appendChild(a); try { Sound.tick ? Sound.tick() : Sound.tap(); } catch (e) { /* 무시 */ }
+      const reply = (ok) => { a.remove(); if (hub) hub.ch.send('answer', { from: meId(), to: p.from, ok, match: p.match, nick: myNick(), pet: myPet() }); if (ok) join(p); };
+      a.querySelector('.du-yes').addEventListener('click', () => { Sound.tap(); reply(true); });
+      a.querySelector('.du-no').addEventListener('click', () => { Sound.tap(); reply(false); });
+      setTimeout(() => { if (a.isConnected) a.remove(); }, 20000);
+    }
+    async function topicOf(lang, unit) {
+      if (lang === 'ja') return JV.topic(unit);
+      if (lang === 'zh') return ZV.open(unit);
+      const all = []; try { TEXTBOOKS.forEach((b) => all.push(...b.topics())); } catch (e) { /* 무시 */ }
+      return all.find((t) => t.id === unit) || TOPICS.find((t) => t.id === unit) || null;
+    }
+    async function join(p) {
+      try { const tp = await topicOf(p.lang, p.unit); if (!tp) return; if (p.lang === 'ja') JV.use(tp); if (p.lang === 'zh') ZV.use(tp); Shell.go(Room, { game: p.game, tp, match: p.match, host: false, hostId: p.from }); } catch (e) { console.warn('duel join', e); }
+    }
+
+    /* ── 대기실 + 경기 ── */
+    let room = null;      // { match, host, game, tp, ch, members: Map, phase: lobby|count|play|end, deck, t0, res: Map(uid → ms), prog: Map(uid → [done, total]) }
+    const unitOf = (tp) => (langOf(tp) === 'ja' ? tp.deck : langOf(tp) === 'zh' ? (tp.deck || String(tp.id).replace(/^zv-/, '')) : tp.id);
+    const Room = {
+      id: 'duel',
+      mount(v, o) {
+        const uid = meId(); if (!uid || !o || !o.tp) { setTimeout(() => (o && o.tp ? backTo(o.tp) : Shell.go(Hub)), 0); return; }
+        const tp = o.tp, host = o.host !== false, match = o.match || Math.random().toString(36).slice(2, 10);
+        Shell.title(gameName(o.game, tp)); Shell.back(() => { leave(); backTo(tp); }); Sound.song('calm'); v.classList.remove('scroll');
+        const sec = mk('section', 'du-room', `<div class="du-seats"></div><button class="du-go" type="button" aria-label="Start"${host ? '' : ' hidden'} disabled>${IC.play}</button><div class="du-frs" role="list"></div>`);
+        v.appendChild(sec);
+        room = { match, host, hostId: host ? uid : o.hostId, game: o.game, tp, sec, ch: null, members: new Map(), asked: new Map(), phase: 'lobby', res: new Map(), prog: new Map(), left: new Set(),
+          drawFriends, answered(p) { room.asked.set(p.from, p.ok ? 'in' : 'no'); drawFriends(); if (!p.ok) { try { Sound.error(); } catch (e) { /* 무시 */ } } } };
+        const R = room; window.__duel = R;      // 확인용
+        sec.querySelector('.du-go').addEventListener('click', () => { if (R.members.size < 2) return; Sound.tap(); start(R); });
+        drawSeats(); drawFriends(); hubOn(); hubTrack();
+        (async () => {
+          try {
+            const ch = R.ch = await chan('duel:' + match, uid); if (room !== R) { ch.close(); return; }
+            ch.onPresence((list) => { if (room !== R) return; R.members = new Map(list.filter((m) => m && m.key).slice(0, MAXP).map((m) => [m.key, m])); if (!R.members.has(uid)) R.members.set(uid, { key: uid, nick: myNick(), pet: myPet(), host: host ? 1 : 0, at: 0 }); /* 나도 늘 자리에 */ list.forEach((m) => { if (R.asked.get(m.key) && m.key !== uid) R.asked.set(m.key, 'in'); }); drawSeats(); drawFriends(); if (R.phase === 'play') bar(R); });
+            ch.on('start', (p) => { if (room === R && R.phase === 'lobby' && p && p.seed) go(R, p.seed, p.ids || []); });
+            ch.on('prog', (p) => { if (room === R && p && p.uid) { R.prog.set(p.uid, [p.done, p.total]); bar(R); } });
+            ch.on('done', (p) => { if (room === R && p && p.uid && isFinite(p.ms)) { R.res.set(p.uid, p.ms); R.prog.set(p.uid, [1, 1]); bar(R); banner(R); results(R); } });
+            ch.on('bye', (p) => { if (room === R && p && p.uid) { R.left.add(p.uid); bar(R); results(R); } });
+            ch.track({ nick: myNick(), pet: myPet(), host: host ? 1 : 0, at: Date.now() });
+          } catch (e) { console.warn('duel room', e); }
+        })();
+      },
+      unmount() { if (room && room.phase === 'lobby') leave(); },      // 대기실에서 다른 화면으로 가면 정리 (경기로 넘어갈 때는 phase가 이미 count)
+    };
+    function drawSeats() {
+      const R = room; if (!R) return; const box = R.sec && R.sec.querySelector('.du-seats'); if (!box || !box.isConnected) return;
+      const list = [...R.members.values()].sort((a, b) => (b.host || 0) - (a.host || 0) || (a.at || 0) - (b.at || 0)), uid = meId();
+      if (!list.some((m) => m.key === uid)) list.unshift({ key: uid, nick: myNick(), pet: myPet(), host: R.host ? 1 : 0 });
+      let html = '';
+      for (let i = 0; i < MAXP; i++) {
+        const m = list[i];
+        html += m ? `<div class="du-seat on${m.key === uid ? ' me' : ''}"><span class="du-fig">${petFig(m.pet, 'du-pf')}${m.host ? `<i class="du-host">${IC.crown}</i>` : ''}</span><b>${X(m.nick || '')}</b></div>`
+          : `<button class="du-seat empty" type="button" aria-label="Invite"${R.host ? '' : ' disabled'}>${R.host ? IC.plus : ''}</button>`;
+      }
+      box.innerHTML = html;
+      box.querySelectorAll('.du-seat.empty').forEach((b) => b.addEventListener('click', () => { Sound.tap(); const f = R.sec.querySelector('.du-frs'); f.classList.remove('pulse'); void f.offsetWidth; f.classList.add('pulse'); }));
+      const go = R.sec.querySelector('.du-go'); if (go) go.disabled = R.members.size < 2;
+    }
+    /* 친구 목록: 앱을 켜 둔 친구만 ＋ (다른 게임 중이면 흐리게) · 이미 들어온 친구는 ✓ · 초대 중은 ··· */
+    async function drawFriends() {
+      const R = room; if (!R || !R.host || R.phase !== 'lobby') { if (R && R.sec) { const b = R.sec.querySelector('.du-frs'); if (b && !R.host) b.innerHTML = ''; } return; }
+      const box = R.sec.querySelector('.du-frs'); if (!box || !box.isConnected) return;
+      if (!R.rel) { R.rel = new Map(); try { if (window.__duelRel) R.rel = new Map(Object.entries(window.__duelRel)); else { const l = await Friends.load(); R.rel = new Map(l.map((f) => [f.other, f.rel])); } } catch (e) { /* 무시 */ } if (room !== R) return; }
+      const on = hub ? hub.online : new Map(), ids = [...new Set([...R.rel].filter(([, r]) => r === 'friend').map(([id]) => id))];
+      const rows = ids.map((id) => { const m = on.get(id) || {}; return { id, nick: m.nick || (R.board && R.board.get(id) && R.board.get(id).nick) || '', pet: m.pet || (R.board && R.board.get(id) && R.board.get(id).pet) || null, on: on.has(id), busy: !!m.busy }; })
+        .sort((a, b) => Number(b.on && !b.busy) - Number(a.on && !a.busy) || Number(b.on) - Number(a.on));
+      if (!R.board && ids.length && !window.__duelRel) { R.board = new Map(); try { (await Cloud.boardOf(ids)).forEach((r) => R.board.set(r.user_id, { nick: r.nick, pet: r.pet })); } catch (e) { /* 무시 */ } if (room === R) drawFriends(); return; }
+      const full = R.members.size + [...R.asked.values()].filter((s) => s === 'wait').length >= MAXP;
+      box.innerHTML = rows.length ? '' : `<div class="du-none">${IC.team}</div>`;
+      rows.forEach((f) => {
+        const st = R.members.has(f.id) ? 'in' : R.asked.get(f.id) || '', can = f.on && !f.busy && !st && !full;
+        const row = mk('div', 'du-fr' + (st ? ' ' + st : ''), `<span class="du-fig">${petFig(f.pet, 'du-pf')}</span><b>${X(f.nick)}</b><i class="du-dot${f.on ? ' on' : ''}${f.busy ? ' busy' : ''}"></i><button type="button" class="du-plus" aria-label="Invite"${can || st === 'wait' ? '' : ' disabled'}>${st === 'in' ? IC.ok : st === 'wait' ? IC.wait : IC.plus}</button>`);
+        row.setAttribute('role', 'listitem');
+        row.querySelector('.du-plus').addEventListener('click', () => {
+          if (!can || !hub) return; Sound.tap(); R.asked.set(f.id, 'wait'); drawFriends();
+          hub.ch.send('invite', { from: meId(), to: f.id, match: R.match, game: R.game, lang: langOf(R.tp), unit: unitOf(R.tp), nick: myNick(), pet: myPet() });
+          setTimeout(() => { if (room === R && R.asked.get(f.id) === 'wait') { R.asked.delete(f.id); drawFriends(); } }, 20000);
+        });
+        box.appendChild(row);
+      });
+    }
+    /* 시작: 방장이 문제 순서를 정해 모두에게 (같은 단원 · 같은 순서) */
+    function start(R) {
+      if (R.phase !== 'lobby' || !R.ch) return;
+      const seed = (Math.random() * 2 ** 31) | 0 || 7, who = [...R.members.keys()];      // 같은 씨앗 → 모두의 게임이 같은 낱말 목록에서 같은 순서 (게임마다 자기 낱말 목록으로)
+      R.ch.send('start', { seed, ids: who }); go(R, seed, who);
+    }
+    function go(R, seed, ids) {
+      R.phase = 'count'; R.seed = seed; R.players = new Set(ids.length ? ids : [...R.members.keys()]); R.players.add(meId()); hubTrack();
+      const tp = Object.assign({}, R.tp, { duel: { seed, cap: 8, max: ROUND, tick: (done, total, fin) => tick(R, done, total, fin) }, exit: () => { leave(); backTo(R.tp); } });
+      Shell.go(SCREEN()[R.game], tp);
+      count(R);
+    }
+    function count(R) {      // 3·2·1 (그동안 문제는 가려 둠)
+      const c = mk('div', 'du-count'); document.body.appendChild(c); R.cover = c;
+      let n = 3; const step = () => {
+        if (room !== R) { c.remove(); return; }
+        if (n === 0) { c.remove(); R.cover = null; R.phase = 'play'; R.t0 = performance.now(); bar(R); return; }
+        c.innerHTML = `<b>${n}</b>`; try { Sound.tick ? Sound.tick() : Sound.tap(); } catch (e) { /* 무시 */ } n--; setTimeout(step, 800);
+      };
+      step();
+    }
+    function tick(R, done, total, fin) {
+      if (room !== R || R.phase === 'lobby') return; const uid = meId();
+      R.prog.set(uid, [done, total]); if (R.ch) R.ch.send('prog', { uid, done, total });
+      if (fin && !R.res.has(uid)) {
+        const ms = Math.round(performance.now() - (R.t0 || performance.now())); R.res.set(uid, ms); R.mineAt = Date.now();
+        if (R.ch) R.ch.send('done', { uid, ms }); banner(R); setTimeout(() => results(R), 700);
+      }
+      bar(R);
+    }
+    /* 위: 서로의 펫 (진행만큼 둥근 띠가 참 · 다 끝내면 깃발) */
+    function bar(R) {
+      if (room !== R || R.phase === 'lobby') return;
+      let el = document.querySelector('.du-bar'); if (!el) { el = mk('div', 'du-bar'); el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+      const list = [...R.players].map((id) => [id, R.members.get(id) || (id === meId() ? { nick: myNick(), pet: myPet() } : {})]);
+      el.innerHTML = list.map(([id, m]) => { const p = R.prog.get(id) || [0, 1], f = Math.max(0, Math.min(1, p[0] / Math.max(1, p[1]))), done = R.res.has(id), gone = R.left.has(id);
+        return `<span class="du-b${id === meId() ? ' me' : ''}${done ? ' done' : ''}${gone ? ' gone' : ''}" style="--f:${(f * 360).toFixed(0)}deg"><span class="du-fig">${petFig(m.pet, 'du-pf')}</span>${done ? `<i class="du-fin">${IC.ok}</i>` : ''}</span>`; }).join('');
+    }
+    const winner = (R) => { let w = null; R.res.forEach((ms, id) => { if (w == null || ms < R.res.get(w) || (ms === R.res.get(w) && id < w)) w = id; }); return w; };
+    function banner(R) {      // 누가 먼저 끝냈는지 위에 잠깐 (왕관)
+      const w = winner(R); if (!w || R.bannerFor === w) return; R.bannerFor = w;
+      const m = R.members.get(w) || (w === meId() ? { pet: myPet() } : {}), b = mk('div', 'du-first', `<span class="du-fig">${petFig(m.pet, 'du-pf')}</span><i>${IC.crown}</i>`);
+      document.body.appendChild(b); setTimeout(() => b.remove(), 2600);
+    }
+    /* 결과: 내가 끝냈으면 순위 (펫 · 걸린 시간) — 다른 사람이 끝내면 그 자리에 채워짐 · 1등 +30 (2초 기다려 늦게 온 기록까지 보고 한 번만) */
+    function results(R) {
+      if (room !== R || !R.res.has(meId())) return;
+      const uid = meId(), list = [...R.players].filter((id) => !R.left.has(id) || R.res.has(id)), sorted = list.slice().sort((a, b) => (R.res.has(a) ? R.res.get(a) : 1e12) - (R.res.has(b) ? R.res.get(b) : 1e12));
+      let el = document.querySelector('.du-end');
+      if (!el) {
+        el = mk('div', 'du-end', `<div class="du-endc"><img class="du-res" alt="" src=""><ol class="du-rank"></ol><p class="du-coin" hidden><i></i>+${PRIZE}</p><div class="du-row"><button class="du-exit" type="button" aria-label="Exit">${IC.x}</button></div></div>`);
+        document.body.appendChild(el);
+        el.querySelector('.du-exit').addEventListener('click', () => { Sound.tap(); const tp = R.tp; leave(); backTo(tp); });
+        setTimeout(() => award(R), 2000);
+      }
+      const w = winner(R), win = w === uid;
+      const img = el.querySelector('.du-res'), want = `yut/game/assets/${win ? 'victory' : 'defeat'}.webp`; if (img.getAttribute('src') !== want) { img.setAttribute('src', want); img.alt = win ? '승리' : '패배'; }
+      el.classList.toggle('win', win);
+      el.querySelector('.du-rank').innerHTML = sorted.map((id, i) => { const m = R.members.get(id) || (id === uid ? { nick: myNick(), pet: myPet() } : {}), ms = R.res.get(id);
+        return `<li class="${id === uid ? 'me' : ''}"><b>${ms != null ? i + 1 : ''}</b><span class="du-fig">${petFig(m.pet, 'du-pf')}</span><span class="du-nm">${X(m.nick || '')}</span><em>${ms != null ? (ms / 1000).toFixed(1) + 's' : R.left.has(id) ? '' : IC.wait}</em></li>`; }).join('');
+    }
+    function award(R) {
+      if (room !== R || R.paid) return; R.paid = true;
+      const uid = meId(), ms = R.res.get(uid); if (winner(R) !== uid || ms == null || ms < (window.__duelMinMs != null ? window.__duelMinMs : MIN_MS) || R.players.size < 2) return;
+      try {
+        const day = new Date().toISOString().slice(0, 10), k = 'duel:wins:' + day, n = +(Pet.kv.get(k) || 0);
+        if (n >= DAY_CAP) return;
+        const r = Pet.judge('duel:' + R.match + ':' + uid, 'bonus', 'duel', 'Friend Battle', PRIZE);
+        if (r && r.ok) { Pet.kv.set(k, n + 1); const c = document.querySelector('.du-end .du-coin'); if (c) c.hidden = false; try { Sound.fanfare(); } catch (e) { /* 무시 */ } }
+      } catch (e) { /* 무시 */ }
+      window.__duelPaid = true;      // 확인용
+    }
+    function leave() {
+      const R = room; if (!R) return; room = null;
+      try { if (R.ch) { R.ch.send('bye', { uid: meId() }); const ch = R.ch; setTimeout(() => ch.close(), 300); } } catch (e) { /* 무시 */ }
+      document.querySelectorAll('.du-bar,.du-end,.du-count,.du-first').forEach((x) => x.remove());
+      hubTrack();
+    }
+    /* 게임 카드 오른쪽 위의 친구 단추 (로그인했을 때만) */
+    function decorate(grid, tp) {
+      if (!meId()) return;
+      grid.querySelectorAll('.gcard[data-game]').forEach((c) => {
+        if (!GAMES3.includes(c.dataset.game) || c.querySelector('.du-vs')) return;
+        const b = mk('span', 'du-vs', IC.team); b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-label', 'Friend battle');
+        const open = (e) => { e.stopPropagation(); e.preventDefault(); Sound.tap(); if (langOf(tp) === 'ja') JV.use(tp); if (langOf(tp) === 'zh') ZV.use(tp); Shell.go(Room, { game: c.dataset.game, tp, host: true }); };
+        b.addEventListener('click', open); b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+        c.appendChild(b);
+      });
+    }
+    /* 경기 중 머리줄 아이콘 등으로 게임 밖 화면에 가면 정리 */
+    setInterval(() => { if (room && room.phase !== 'lobby') { const id = (document.getElementById('app') || {}).dataset ? document.getElementById('app').dataset.screen : ''; if (id && !['syllable', 'build', 'merge', 'duel'].includes(id)) leave(); } }, 1000);
+    window.__duelT = { get room() { return room; }, hubOn, ask, leave, winner: () => room && winner(room), modes: async (lang, unit) => backTo(await topicOf(lang, unit)), tick: (d, t, f) => room && tick(room, d, t, f), get hub() { return hub; } };      // 확인용
+    return { boot, decorate, Room, leave, get room() { return room; } };
+  })();
+  try { Duel.boot(); } catch (e) { /* 무시 */ }
   /* ═════════ 133단계: 일본어 (Japanese) — 공부를 시작할 때 Korean / Japanese 고르기
      · Japanese = Basic Expressions(한국어 11표현을 일본어로 · 같은 그림) + Japanese Letters(위: ひらがな, 아래: カタカナ)
      · 글자마다: 위로 넘기며 배우는 카드(누르면 소리) · 듣고 고르기 · 쓰기(획순 = KanjiVG, CC BY-SA 3.0)
@@ -20534,7 +20861,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         wrap.prepend(h('h2', 'h-title', 'Learn'), Swipe.modeCard(tp), Swipe.testCard(tp));      // 231단계: Test Yourself
         const grid = h('div', 'ggrid', GAMES.filter((g) => !g.off && g.id !== 'merge' && g.id !== 'rain').map((g) => GameArt.card(KIND[g.id], { attrs: `data-game="${g.id}"` })).join(''));
         grid.querySelectorAll('.gcard').forEach((cd) => cd.addEventListener('click', () => { Sound.tap(); use(tp); Shell.go({ merge: MergeGame, syllable: SylDrag, build: BuildWord, connect: ConnectGame, rain: RainGame, beat: BeatGame, say: VocabSay }[cd.dataset.game], tp); }));
-        wrap.appendChild(grid); GameArt.watch(grid);
+        Duel.decorate(grid, tp); wrap.appendChild(grid); GameArt.watch(grid);      // 298단계: 친구 대전
         v.appendChild(wrap);
       },
     };
@@ -20778,7 +21105,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         wrap.prepend(h('h2', 'h-title', 'Learn'), Swipe.modeCard(tp), Swipe.testCard(tp));      // 231단계: Test Yourself
         const grid = h('div', 'ggrid', GAMES.filter((g) => !g.off && GAMES_ZH.includes(g.id)).map((g) => GameArt.card(KIND[g.id], { attrs: `data-game="${g.id}"` })).join(''));
         grid.querySelectorAll('.gcard').forEach((cd) => cd.addEventListener('click', () => { Sound.tap(); use(tp); Shell.go(SCREEN()[cd.dataset.game], tp); }));
-        wrap.appendChild(grid); GameArt.watch(grid);
+        Duel.decorate(grid, tp); wrap.appendChild(grid); GameArt.watch(grid);      // 298단계: 친구 대전
         v.appendChild(wrap);
       },
     };
