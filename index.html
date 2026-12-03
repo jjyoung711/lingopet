@@ -4231,6 +4231,9 @@ svg.il.zv image{image-rendering:auto}
 .qs-head p{margin:3px 0 0;font:700 12.5px/1.3 var(--font-ui);color:#5D6B66}
 .qs-head p b{color:#1E9C7B}
 .qs-x{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#F0ECE0;color:#4A5753;font:900 15px/1 var(--font-ui)}
+.qs-reset{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;color:#8A7A5C;font:900 13.5px/1 var(--font-ui);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qs-reset svg{width:16px;height:16px;display:block}
+.qs-reset+.qs-x{margin-left:4px}
 .qs-prog{height:8px;margin:12px 2px 12px;border-radius:4px;background:#EDE7D6;overflow:hidden}
 .qs-prog i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#5BD6B0,#2FC09A);transition:width .5s}
 .qs-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -6876,7 +6879,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!val) return;
       const c = S.cards.find((o) => o.state === 'fall' && (o.word.jv ? JV.typedOk(o.word, val) : o.word.ko === val));
       if (c) { solve(c); E.input.value = ''; feedback('right', 260); }
-      else { feedback('wrong', 360); wrongTyped(val); }
+      else { feedback('wrong', 360); wrongTyped(val); E.input.value = ''; }
     }
     function wireInput() {
       let composing = false, pending = false, pendingAt = 0, lastFire = -1e9;
@@ -8287,41 +8290,42 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      그림은 furn/<동물>/<종류>-<등급>.webp. 한 종류 = 방의 한 자리. w = 방 너비에 대한 폭, h = 방 높이에 대한 키(키 큰 물건) */
   const FURN_TIERS = ['Basic', 'Classic', 'Lovely', 'Galaxy'];
   const FURN_IMG = {"cat/bed-1":[224,146],"cat/bed-2":[253,193],"cat/bed-3":[253,187],"cat/bed-4":[223,218],"cat/bowls-1":[233,107],"cat/bowls-2":[240,139],"cat/bowls-3":[250,144],"cat/bowls-4":[246,184],"cat/house-1":[224,198],"cat/house-2":[235,234],"cat/house-3":[244,231],"cat/house-4":[249,237],"cat/scratcher-1":[210,175],"cat/scratcher-2":[249,187],"cat/scratcher-3":[250,170],"cat/scratcher-4":[233,199],"cat/tower-1":[187,244],"cat/tower-2":[235,270],"cat/tower-3":[250,282],"cat/tower-4":[215,273],"cat/toy-1":[166,211],"cat/toy-2":[223,225],"cat/toy-3":[230,238],"cat/toy-4":[227,231],"dog/bed-1":[222,163],"dog/bed-2":[259,226],"dog/bed-3":[244,200],"dog/bed-4":[222,218],"dog/bowls-1":[241,105],"dog/bowls-2":[241,152],"dog/bowls-3":[239,180],"dog/bowls-4":[245,196],"dog/house-1":[221,235],"dog/house-2":[230,267],"dog/house-3":[242,251],"dog/house-4":[235,259],"dog/lamp-1":[131,255],"dog/lamp-2":[212,260],"dog/lamp-3":[184,259],"dog/lamp-4":[177,267],"dog/rug-1":[232,151],"dog/rug-2":[253,170],"dog/rug-3":[245,188],"dog/rug-4":[245,165],"dog/toybox-1":[208,175],"dog/toybox-2":[231,217],"dog/toybox-3":[246,184],"dog/toybox-4":[230,224],"hamster/bottle-1":[165,255],"hamster/bottle-2":[190,280],"hamster/bottle-3":[183,280],"hamster/bottle-4":[198,272],"hamster/bowl-1":[214,157],"hamster/bowl-2":[214,168],"hamster/bowl-3":[234,183],"hamster/bowl-4":[227,176],"hamster/house-1":[233,196],"hamster/house-2":[239,248],"hamster/house-3":[245,233],"hamster/house-4":[240,238],"hamster/sandbath-1":[235,152],"hamster/sandbath-2":[245,214],"hamster/sandbath-3":[243,186],"hamster/sandbath-4":[243,214],"hamster/tunnel-1":[233,179],"hamster/tunnel-2":[252,192],"hamster/tunnel-3":[250,183],"hamster/tunnel-4":[248,174],"hamster/wheel-1":[225,254],"hamster/wheel-2":[237,261],"hamster/wheel-3":[238,261],"hamster/wheel-4":[243,260],"rabbit/bed-1":[225,158],"rabbit/bed-2":[261,204],"rabbit/bed-3":[249,206],"rabbit/bed-4":[234,218],"rabbit/bowls-1":[233,116],"rabbit/bowls-2":[247,149],"rabbit/bowls-3":[248,148],"rabbit/bowls-4":[247,165],"rabbit/hay-1":[210,174],"rabbit/hay-2":[232,213],"rabbit/hay-3":[238,208],"rabbit/hay-4":[234,221],"rabbit/house-1":[228,211],"rabbit/house-2":[247,250],"rabbit/house-3":[242,239],"rabbit/house-4":[250,251],"rabbit/litter-1":[231,144],"rabbit/litter-2":[249,192],"rabbit/litter-3":[254,180],"rabbit/litter-4":[250,182],"rabbit/tunnel-1":[233,153],"rabbit/tunnel-2":[250,196],"rabbit/tunnel-3":[260,173],"rabbit/tunnel-4":[243,169]};
-  /* 262단계: 코인 경제 조정 — 하루 30분(1주 약 2,000코인) 기준 방 한 세트(가구 6 + 벽지·바닥)가 약 10일 (build/econ/sim.py)
-     가격: Basic만 싸게(price[0]), 나머지 스타일은 취향 차이라 모두 우주(Galaxy) 가격(price[3])으로 같게 — 가운데 두 값은 쓰지 않음 */
+  /* 277단계: 코인 경제 다시 — 하루 20분(아침 10분 + 밤 10분) 학생의 1주 순수입 약 1,040코인 (build/econ/sim20.py)
+     → 테마 한 세트(가구 6 + 벽지 + 바닥) = 1,010코인 = 약 일주일 (하루에 하나씩 모임). 동물마다 가구 합계 690으로 같게
+     가격: 테마(스타일)는 모두 같은 값(price) · Basic만 그 50% */
   const FURN_LINES = {
     dog: [
-      { line: 'house', name: 'Dog House', price: [30, 100, 220, 420], slots: ['backL', 'backR'], w: 0.35 },      // 160단계: 크기 맞춤 (펫 0.8배 · 가구 1.4배) — 펫 얼굴이 문 안에 들어가는 크기
-      { line: 'bed', name: 'Bed', price: [20, 80, 180, 330], slots: ['backR', 'backL', 'floorL', 'floorR'], w: 0.35 },      // 160단계: 처음 크기(0.25)로 돌린 뒤 다른 가구와 같이 1.4배
-      { line: 'bowls', name: 'Bowl Set', price: [15, 50, 110, 220], slots: ['dish'], w: 0.18, dish: true },
-      { line: 'toybox', name: 'Toy Box', price: [15, 50, 110, 210], slots: ['floorR', 'floorL'], w: 0.21 },
-      { line: 'rug', name: 'Rug', price: [15, 60, 120, 240], slots: ['rug'], w: 0.56 },
-      { line: 'lamp', name: 'Lamp', price: [20, 70, 150, 280], slots: ['lamp', 'floorL', 'floorR'], h: 0.46 },      // 160단계: 서 있는 램프는 펫보다 조금 크게
+      { line: 'house', name: 'Dog House', price: 170, slots: ['backL', 'backR'], w: 0.35 },      // 160단계: 크기 맞춤 (펫 0.8배 · 가구 1.4배) — 펫 얼굴이 문 안에 들어가는 크기
+      { line: 'bed', name: 'Bed', price: 130, slots: ['backR', 'backL', 'floorL', 'floorR'], w: 0.35 },      // 160단계: 처음 크기(0.25)로 돌린 뒤 다른 가구와 같이 1.4배
+      { line: 'bowls', name: 'Bowl Set', price: 90, slots: ['dish'], w: 0.18, dish: true },
+      { line: 'toybox', name: 'Toy Box', price: 90, slots: ['floorR', 'floorL'], w: 0.21 },
+      { line: 'rug', name: 'Rug', price: 100, slots: ['rug'], w: 0.56 },
+      { line: 'lamp', name: 'Lamp', price: 110, slots: ['lamp', 'floorL', 'floorR'], h: 0.46 },      // 160단계: 서 있는 램프는 펫보다 조금 크게
     ],
     cat: [
-      { line: 'house', name: 'Cat House', price: [30, 100, 220, 420], slots: ['backL', 'backR', 'floorL', 'floorR'], w: 0.31 },
-      { line: 'bed', name: 'Bed', price: [20, 80, 180, 330], slots: ['floorL', 'floorR', 'backL', 'backR'], w: 0.31 },
-      { line: 'tower', name: 'Cat Tower', price: [40, 120, 250, 450], slots: ['backR', 'backL'], h: 0.62, blocks: { backL: 'wallL', backR: 'wallR' } },
-      { line: 'scratcher', name: 'Scratcher', price: [15, 60, 120, 240], slots: ['floorR', 'floorL', 'backL', 'backR'], w: 0.24 },
-      { line: 'bowls', name: 'Bowl Set', price: [15, 50, 110, 220], slots: ['dish'], w: 0.18, dish: true },
-      { line: 'toy', name: 'Toy', price: [15, 50, 110, 210], slots: ['toy', 'floorL', 'floorR'], h: 0.26 },
+      { line: 'house', name: 'Cat House', price: 170, slots: ['backL', 'backR', 'floorL', 'floorR'], w: 0.31 },
+      { line: 'bed', name: 'Bed', price: 130, slots: ['floorL', 'floorR', 'backL', 'backR'], w: 0.31 },
+      { line: 'tower', name: 'Cat Tower', price: 110, slots: ['backR', 'backL'], h: 0.62, blocks: { backL: 'wallL', backR: 'wallR' } },
+      { line: 'scratcher', name: 'Scratcher', price: 100, slots: ['floorR', 'floorL', 'backL', 'backR'], w: 0.24 },
+      { line: 'bowls', name: 'Bowl Set', price: 90, slots: ['dish'], w: 0.18, dish: true },
+      { line: 'toy', name: 'Toy', price: 90, slots: ['toy', 'floorL', 'floorR'], h: 0.26 },
     ],
     hamster: [
-      { line: 'house', name: 'House', price: [30, 100, 220, 420], slots: ['backL', 'backR'], w: 0.31 },
-      { line: 'wheel', name: 'Wheel', price: [20, 80, 180, 330], slots: ['backR', 'backC', 'backL'], h: 0.47 },
-      { line: 'bottle', name: 'Water Bottle', price: [15, 50, 110, 210], slots: ['bottle'], h: 0.34, bottle: true },
-      { line: 'bowl', name: 'Food Bowl', price: [15, 50, 100, 200], slots: ['dish'], w: 0.16, dish: true },
-      { line: 'tunnel', name: 'Tunnel', price: [15, 60, 120, 240], slots: ['floorR', 'floorL', 'backC'], w: 0.28 },
-      { line: 'sandbath', name: 'Sand Bath', price: [15, 60, 120, 240], slots: ['floorL', 'floorR', 'backC'], w: 0.26 },
-      { line: 'bed', name: 'Bed', price: [20, 80, 180, 330], slots: ['floorL', 'floorR', 'backC'], w: 0.27 },      // 스타일 시트에 있는 햄스터 침대 (Basic 그림은 없음)
+      { line: 'house', name: 'House', price: 150, slots: ['backL', 'backR'], w: 0.31 },
+      { line: 'wheel', name: 'Wheel', price: 100, slots: ['backR', 'backC', 'backL'], h: 0.47 },
+      { line: 'bottle', name: 'Water Bottle', price: 80, slots: ['bottle'], h: 0.34, bottle: true },
+      { line: 'bowl', name: 'Food Bowl', price: 80, slots: ['dish'], w: 0.16, dish: true },
+      { line: 'tunnel', name: 'Tunnel', price: 90, slots: ['floorR', 'floorL', 'backC'], w: 0.28 },
+      { line: 'sandbath', name: 'Sand Bath', price: 80, slots: ['floorL', 'floorR', 'backC'], w: 0.26 },
+      { line: 'bed', name: 'Bed', price: 110, slots: ['floorL', 'floorR', 'backC'], w: 0.27 },      // 스타일 시트에 있는 햄스터 침대 (Basic 그림은 없음)
     ],
     rabbit: [
-      { line: 'house', name: 'House', price: [30, 100, 220, 420], slots: ['backL', 'backR'], w: 0.34 },
-      { line: 'bed', name: 'Bed', price: [20, 80, 180, 330], slots: ['backR', 'backL', 'floorL', 'floorR'], w: 0.32 },
-      { line: 'hay', name: 'Hay Feeder', price: [15, 60, 120, 240], slots: ['backC', 'floorL', 'floorR'], w: 0.22 },
-      { line: 'tunnel', name: 'Tunnel', price: [20, 70, 150, 280], slots: ['floorR', 'floorL'], w: 0.31 },
-      { line: 'bowls', name: 'Bowl Set', price: [15, 50, 110, 220], slots: ['dish'], w: 0.17, dish: true },
-      { line: 'litter', name: 'Litter Box', price: [15, 50, 100, 200], slots: ['floorL', 'floorR', 'backC'], w: 0.24 },
+      { line: 'house', name: 'House', price: 170, slots: ['backL', 'backR'], w: 0.34 },
+      { line: 'bed', name: 'Bed', price: 130, slots: ['backR', 'backL', 'floorL', 'floorR'], w: 0.32 },
+      { line: 'hay', name: 'Hay Feeder', price: 100, slots: ['backC', 'floorL', 'floorR'], w: 0.22 },
+      { line: 'tunnel', name: 'Tunnel', price: 110, slots: ['floorR', 'floorL'], w: 0.31 },
+      { line: 'bowls', name: 'Bowl Set', price: 90, slots: ['dish'], w: 0.17, dish: true },
+      { line: 'litter', name: 'Litter Box', price: 90, slots: ['floorL', 'floorR', 'backC'], w: 0.24 },
     ],
   };
   const FURN_PRE = { dog: 'dog', cat: 'cat', hamster: 'ham', rabbit: 'rab' };
@@ -8339,7 +8343,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const k3 = `${sp}/${sheetLine(sp, L.line)}-${style}`, d3 = FURN3_IMG[k3], d2 = /^\d+$/.test(String(id).split('.').pop()) ? FURN_IMG[`${sp}/${L.line}-${tier}`] : null, dim = d3 || d2;
       if (!dim) return;                                                               // 그림이 없는 조합은 상품을 만들지 않음 (다른 그림으로 대신하지 않음)
       const [iw, ih] = dim, w = L.h ? +(L.h * 0.75 * iw / ih).toFixed(3) : L.w;
-      FURN_LIST.push({ id, sp, line: L.line, tier, style, name, cat: 'Furniture', price: tier === 1 ? L.price[0] : L.price[3], slots: L.slots, w,
+      FURN_LIST.push({ id, sp, line: L.line, tier, style, name, cat: 'Furniture', price: tier === 1 ? L.price / 2 : L.price, slots: L.slots, w,
         vb: [iw, ih], img: d3 ? `furn3/${k3}.webp` : `furn2/${sp}/${L.line}-${tier}.webp`, ...(L.dish ? { dish: true } : {}), ...(L.bottle ? { bottle: true } : {}), ...(L.blocks ? { blocks: L.blocks } : {}) });
     };
     FURN_TIERS.forEach((tn, i) => add(`${FURN_PRE[sp]}.${L.line}.${i + 1}`, i + 1, STYLE_OF_TIER[i], `${STYLE_NAME[STYLE_OF_TIER[i]]} ${L.name}`));      // 기존 상품: ID·가격 그대로
@@ -8510,7 +8514,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place, store, placed, move, lamp, posOf, isOn, gift };
   })();
   /* ───────── 벽지·바닥 (방 꾸미기) + 7일 연속 학습 ─────────
-     S.deco   = { wall, floor, owned: { 'wall-oak': 구입 시각, … } }   기본(낡은 벽지·바닥)은 무료, Basic 스타일은 150코인, 나머지는 450코인·영구 소유 (262단계)
+     S.deco   = { wall, floor, owned: { 'wall-oak': 구입 시각, … } }   기본(낡은 벽지·바닥)은 무료, Basic 스타일은 80코인, 나머지는 160코인·영구 소유 (277단계)
      S.streak = { n: 이번 도전의 연속 일수(1~7), last: 마지막으로 학습을 마친 날(현지 날짜), days: [달성한 날…], rewards: [보상받은 날…] } */
   const DECO_THEMES = [['default', 'Old Room'], ['oak', 'Cozy Oak'], ['ribbon', 'Ribbon Palace'], ['lavender', 'Lavender Dream'], ['forest', 'Forest Cottage'], ['moon', 'Moon Station']];
   /* 스타일: 기존 벽지·바닥도 분류 (Old Room·Cozy Oak·Forest Cottage = Basic, Ribbon Palace·Lavender Dream = Princess, Moon Station = Space).
@@ -8518,9 +8522,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   const DECO_STYLE = { default: 'basic', oak: 'basic', forest: 'basic', ribbon: 'princess', lavender: 'princess', moon: 'space' };
   const DECO_SHEET = { ribbon: 'princess', moon: 'space' };
   const DECO_NEW = [['modern', 'Modern City'], ['gothic', 'Gothic'], ['baroque', 'Baroque'], ['dancheong', 'Hanok Palace'], ['royal', 'Classic Royal'], ['brick_pop', 'Brick Pop'], ['cozy_cabin', 'Cozy Cabin'], ['pure_white', 'Pure White'], ['jungle_haven', 'Jungle Haven']];
-  /* 262단계: 코인 경제 조정 — 벽지·바닥도 가구처럼 Basic만 싸게(150), 나머지 스타일은 취향 차이라 모두 450 */
+  /* 277단계: 벽지·바닥도 가구처럼 테마는 모두 160, Basic만 그 50%(80) — 테마 한 세트(가구 6 + 벽지 + 바닥) 1,010코인 ≈ 하루 20분 일주일 */
   const DECO_TIER = { basic: 1, royal: 2, modern: 2, cozy_cabin: 2, pure_white: 2, princess: 3, gothic: 3, dancheong: 3, brick_pop: 3, space: 4, baroque: 4, jungle_haven: 4 };
-  const decoPrice = (style) => ((DECO_TIER[style] || 1) === 1 ? 150 : 450);
+  const decoPrice = (style) => ((DECO_TIER[style] || 1) === 1 ? 80 : 160);
   const DECO_NEW_FLOOR = ['brick_pop', 'cozy_cabin', 'pure_white', 'jungle_haven'];      // 바닥 그림까지 있는 테마 (벽지·바닥은 따로 사고 따로 깖)
   const DECO_LIST = ['wall', 'floor'].flatMap((kind) => DECO_THEMES.map(([t, name]) => ({ id: `${kind}-${t}`, kind, theme: t, style: DECO_STYLE[t], sheet: kind === 'wall' ? DECO_SHEET[t] : undefined, name, full: `${name} ${kind === 'wall' ? 'Wallpaper' : 'Floor'}`, price: t === 'default' ? 0 : decoPrice(DECO_STYLE[t]), img: `deco/${kind}-${t}.webp` })))
     .concat(DECO_NEW.map(([t, name]) => ({ id: `wall-${t}`, kind: 'wall', theme: t, style: t, sheet: t, name, full: `${name} Wallpaper`, price: decoPrice(t), img: `deco2/wall-${t}-dog.webp` })))
@@ -12502,8 +12506,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             /* 24단계: 스타일 하나를 고르면 종류마다 한 줄(세로로 한 장씩) 대신 한 판에 가로로 (카드마다 종류 이름) */
             if (st !== 'all') {
               const g = h('div', 'sh-tiers sh-one'); let n = 0;
-              (FURN_LINES[sp] || []).forEach((L) => FURN_LIST.filter((f) => f.sp === sp && f.line === L.line && f.tier && !f.retired && f.style === st).sort((a, b) => a.tier - b.tier)
-                .forEach((f) => { const c = tierCard(f, n++); c.insertAdjacentHTML('afterbegin', `<b class="sh-nm">${esc(L.name)}</b>`); g.appendChild(c); }));
+              (FURN_LINES[sp] || []).flatMap((L) => FURN_LIST.filter((f) => f.sp === sp && f.line === L.line && f.tier && !f.retired && f.style === st).map((f) => [f, L])).sort((a, b) => a[0].price - b[0].price)      // 277단계: 가격 순
+                .forEach(([f, L]) => { const c = tierCard(f, n++); c.insertAdjacentHTML('afterbegin', `<b class="sh-nm">${esc(L.name)}</b>`); g.appendChild(c); });
               wrap.appendChild(g.children.length ? g : h('p', 'mi-empty sty-none', `No ${STYLE_NAME[st]} furniture for your ${esc(spOf(D.breed).pet)} yet.`));
               body.appendChild(wrap); return;
             }
@@ -12731,7 +12735,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
        좌표 x, y = 가구 바닥점의 '보이는 무대' 비율(0~1). 그림 안의 점(ground·petFoot·…)은 512×512 캔버스 비율 그대로
      · 체류: 1회 최대 60분 (시작 + 3,600,000ms, 늘어나지 않음). 실제 체류 구간만 애정도 자연 감소 × 0.80
        → 친구 방문과 같은 PetCore.buddySet 구간 목록에 'pk:<체류 id>'로 넣음 (겹치면 합집합에 한 번만)
-     · 가격: 방 가구가 실제로 파는 값(FURN[...].price)을 그대로 읽음 — 금액을 따로 적지 않음 */
+     · 가격: 장소마다 한 세트 1,010코인 (PRICE · 277단계) */
   const PicnicCore = (() => {
     const D = PICNIC_DATA, MAX = D.visit.maxMinutes * 60000, ORDER = D.order;
     const ITEM = {};
@@ -12740,11 +12744,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       (d.props || []).forEach((p) => { ITEM[p.id] = Object.assign({ dest: dk, fam: 'prop:' + p.id, prop: true }, p); });
     });
     const famOf = (v) => (v.prop ? null : D.dest[v.dest].fam[v.fam]);
-    /* 실제 판매가: 방 가구의 같은 줄·같은 등급 값 (Basic = 1등급, 그 밖 = 4등급 — home_items.js의 판매식과 같은 항목) */
+    /* 277단계: 장소마다 한 세트 = 1,010코인 ≈ 하루 20분 일주일 (방 테마 한 세트와 같음, build/econ/sim20.py). 테마·색은 모두 같은 값 · 마당 Basic만 50% */
+    const PRICE = { beach: { parasol: 300, chair: 250, mat: 230, sandcastle: 230 }, camp: { tent: 400, chair: 320, rack: 290 }, yard: { birdhouse: 300, pool: 270, statue: 230, sandbox: 210 } };
     function price(id) {
       const v = ITEM[id]; if (!v || v.prop) return 0;
-      const [sp, line] = famOf(v).price, pre = FURN_PRE[sp] || sp, f = FURN[`${pre}.${line}.${v.tier === 1 ? 1 : 4}`];
-      return f ? f.price : 0;
+      const p = (PRICE[v.dest] || {})[v.fam] || 0;
+      return v.tier === 1 ? p / 2 : p;
     }
     function ensure(S) {
       if (!S.picnic || typeof S.picnic !== 'object') S.picnic = { v: 1, own: {}, scene: {}, visit: null, log: [] };
@@ -14096,8 +14101,24 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     const CAT_IC = { hg: '한', voc: '단', be: '표', conj: '활', jal: 'あ', jab: '表', jav: '語', zhp: '拼', zhl: '音', zhb: '表', zhv: '词', enr: 'R', enw: 'W', ens: 'S' };
     const CAT_L = { jal: 'ja', jab: 'ja', jav: 'ja', zhp: 'zh-CN', zhl: 'zh-CN', zhb: 'zh-CN', zhv: 'zh-CN', enr: 'en', enw: 'en', ens: 'en' };
+    /* 다음 퀘스트까지 남은 시간 (기기 현지 자정에 새로) */
+    const nowMs = () => (typeof Pet.now === 'function' ? Pet.now() : Date.now());
+    function resetLeft() { const n = nowMs(), d = new Date(n); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime() - n; }
+    function resetTxt() { const m = Math.max(1, Math.ceil(resetLeft() / 60000)), hh = Math.floor(m / 60); return hh ? `${hh}h ${String(m % 60).padStart(2, '0')}m` : `${m}m`; }
+    const RESET_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5.2l3.4 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     function sheet(html) {
       const el = h('div', 'qs-sheet', `<div class="qs-shade"></div><section class="qs-box" role="dialog" aria-modal="true" aria-label="Today's quests">${html}</section>`);
+      const x0 = el.querySelector('.qs-x');
+      if (x0) {
+        const t0 = resetTxt(); x0.insertAdjacentHTML('beforebegin', `<span class="qs-reset" role="timer" aria-label="New quests in ${t0}">${RESET_IC}<b>${t0}</b></span>`);
+        const rs = el.querySelector('.qs-reset'), day = dayKey();
+        const paintReset = () => {
+          if (!el.isConnected) return void clearInterval(tm);
+          if (dayKey() !== day) { clearInterval(tm); close(el); return; }      // 자정이 지나면 닫음 (다시 열면 새 퀘스트)
+          const t = resetTxt(); rs.querySelector('b').textContent = t; rs.setAttribute('aria-label', 'New quests in ' + t);
+        };
+        const tm = setInterval(paintReset, 15000);
+      }
       document.body.appendChild(el);
       el.querySelector('.qs-shade').addEventListener('click', () => close(el));
       requestAnimationFrame(() => el.classList.add('on'));
@@ -14172,7 +14193,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       el.querySelector('.qs-bk').addEventListener('click', () => { Sound.tap(); el.remove(); open(); });
       const f = el.querySelector('.qs-go, .qs-pi') || el.querySelector('.qs-x'); if (f) f.focus({ preventScroll: true });
     }
-    return { state, list, left, ready, tick, open, openList, go, btnHTML, paintBtn, defOf, make, LANGS, N, N_OF, PICK };
+    return { state, list, left, ready, tick, open, openList, go, btnHTML, paintBtn, defOf, make, resetTxt, LANGS, N, N_OF, PICK };
   })();
   window.__quest = DailyQuest;      // 확인용
   /* ═════════ 218단계: 화면 자판 (휴대폰 자판 대신) ═════════
@@ -26038,7 +26059,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         if (!val) return;
         const c = S.cards.find((o) => o.state === 'fall' && o.word.key === val);
         if (c) { solve(c); E.input.value = ''; feedback('right', 260); }
-        else { feedback('wrong', 360); wrongTyped(val); }
+        else { feedback('wrong', 360); wrongTyped(val); E.input.value = ''; }
       }
       function wireInput() {
         let composing = false, pending = false, pendingAt = 0, lastFire = -1e9;
