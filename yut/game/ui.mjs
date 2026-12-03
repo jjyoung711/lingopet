@@ -114,6 +114,7 @@ function drawPieces() {
     for (const [node, ids] of groups) html += pieceHTML(p, i, node, NODES[node].x, NODES[node].y, p.id === cur && origins.has(node) ? 'can' : '', ids.length, null);
   });
   $('#piece-layer').innerHTML = html;
+  if (dropLand) $('#piece-layer').querySelector(dropLand.sel)?.classList.add('lift');      // 놓은 말이 내려앉는 동안 원래 자리는 흐리게
 }
 function targetsFor(origin) {
   const seen = new Set();
@@ -126,46 +127,76 @@ function drawTargets(origin) {
   for (const b of $('#target-layer').children) b.style.pointerEvents = origin && !drag ? 'auto' : 'none';
 }
 
-/* ── 끌어서 옮기기 (누르고 놓을 자리 누르기도 됨) ── */
-function nearestTarget(x, y) {
+/* ── 끌어서 옮기기 (LingoPet 282): 누르면 말이 들리고 · 손가락을 따라오다 · 갈 자리 가까이 가면 자석처럼 붙고(착) · 놓으면 내려앉음 ──
+   눌렀다 바로 떼면 갈 자리가 보이고, 자리를 누르면 이동 */
+let dropLand = null;      // 놓은 말이 자리에 내려앉는 중 { el, done }
+function nearestTarget(x, y, lim) {
   let best = null, bd = Infinity;
-  const r = $('#board').getBoundingClientRect(), lim = r.width * .11;
   for (const b of $('#target-layer').children) {
     const q = b.getBoundingClientRect(), d = Math.hypot(q.left + q.width / 2 - x, q.top + q.height / 2 - y);
     if (d < bd) { bd = d; best = b; }
   }
   return bd <= lim ? best : null;
 }
+const centerOf = b => { const q = b.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; };
+function follow() {
+  const d = drag; if (!d) return;
+  const [tx, ty] = d.hot ? centerOf(d.hot) : [d.fx + d.ox, d.fy + d.oy];
+  const k = reduce() ? 1 : d.hot ? .4 : .5;
+  d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
+  d.ghost.style.left = d.x.toFixed(1) + 'px'; d.ghost.style.top = d.y.toFixed(1) + 'px';
+  d.raf = requestAnimationFrame(follow);
+}
+function dropGhost(g) { g.classList.add('back'); g.classList.remove('up', 'snap'); }
 $('#piece-layer').addEventListener('pointerdown', e => {
-  const el = e.target.closest('.pc.can'); if (!el || busy || requesting || !e.isPrimary) return;
+  const el = e.target.closest('.pc.can'); if (!el || busy || requesting || drag || dropLand || !e.isPrimary) return;
   e.preventDefault(); unlockAudio();
-  const origin = el.dataset.origin;
-  const ghost = el.cloneNode(true); ghost.classList.remove('can', 'zone'); ghost.classList.add('ghost');
-  ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; ghost.style.width = el.getBoundingClientRect().width + 'px';
+  const origin = el.dataset.origin, r = el.getBoundingClientRect(), bw = $('#board').getBoundingClientRect().width;
+  const ax = r.left + r.width / 2, ay = r.top + r.height * .58;
+  const ghost = el.cloneNode(true); ghost.classList.remove('can', 'zone', 'lift'); ghost.classList.add('ghost');
+  ghost.style.left = ax + 'px'; ghost.style.top = ay + 'px'; ghost.style.width = r.width + 'px';
   document.body.appendChild(ghost); el.classList.add('lift');
-  drag = { el, origin, ghost, id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false };
+  drag = { el, origin, ghost, id: e.pointerId, sx: e.clientX, sy: e.clientY, fx: e.clientX, fy: e.clientY, ox: ax - e.clientX, oy: ay - e.clientY, x: ax, y: ay, ax, ay, hot: null, moved: false, lim: bw * .12, raf: 0 };
+  void ghost.offsetWidth; ghost.classList.add('up'); ghost.style.width = (bw * .094) + 'px';      // 쑥 들림
   try { el.setPointerCapture(e.pointerId); } catch { /* 무시 */ }
-  drawTargets(origin); cue('move', .3);
+  drawTargets(origin); tickWood();
+  drag.raf = requestAnimationFrame(follow);
 });
 $('#piece-layer').addEventListener('pointermove', e => {
-  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; if (!d || e.pointerId !== d.id) return;
   e.preventDefault();
-  if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true;
-  drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
-  const hot = nearestTarget(e.clientX, e.clientY);
+  d.fx = e.clientX; d.fy = e.clientY;
+  if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 6) d.moved = true;
+  const px = d.fx + d.ox, py = d.fy + d.oy;
+  let hot = d.hot;
+  if (hot) { const [hx, hy] = centerOf(hot); if (Math.hypot(hx - px, hy - py) > d.lim * 1.45) hot = null; }      // 붙은 뒤엔 조금 더 멀어져야 떨어짐
+  if (!hot && d.moved) hot = nearestTarget(px, py, d.lim);
+  if (hot === d.hot) return;
+  d.hot = hot;
   for (const b of $('#target-layer').children) b.classList.toggle('hot', b === hot);
+  if (hot) { d.ghost.classList.remove('snap'); void d.ghost.offsetWidth; d.ghost.classList.add('snap'); tickWood(); try { navigator.vibrate?.(8); } catch { /* 무시 */ } }      // 착
 });
 function endDrag(e, cancel) {
   if (!drag || (e && e.pointerId !== drag.id)) return;
-  const d = drag; drag = null; d.ghost.remove(); d.el.classList.remove('lift');
-  const hot = !cancel && e ? nearestTarget(e.clientX, e.clientY) : null;
-  if (hot) { selOrigin = null; doMove(hot.dataset.move, true); return; }
+  const d = drag; drag = null; cancelAnimationFrame(d.raf);
+  for (const b of $('#target-layer').children) b.classList.remove('hot');
+  const hot = cancel ? null : d.hot;
+  if (hot && activeMoves().some(m => m.id === hot.dataset.move)) {
+    const [x, y] = centerOf(hot), g = d.ghost;
+    g.classList.add('land'); g.classList.remove('up', 'snap'); g.style.left = x + 'px'; g.style.top = y + 'px';      // 내려앉음
+    const o = d.el.dataset, sel = '.pc[data-owner="' + CSS.escape(o.owner) + '"][data-origin="' + CSS.escape(o.origin) + '"]' + (o.tok != null ? '[data-tok="' + o.tok + '"]' : '');
+    dropLand = { el: g, sel, done: wait(reduce() ? 0 : 160) };
+    setTimeout(() => { if (dropLand?.el === g) { dropLand = null; g.remove(); render(); } }, 8000);
+    selOrigin = null; doMove(hot.dataset.move, true); return;
+  }
+  dropGhost(d.ghost); d.ghost.style.left = d.ax + 'px'; d.ghost.style.top = d.ay + 'px';      // 제자리로 돌아감
+  setTimeout(() => { d.ghost.remove(); if (drag?.el !== d.el) d.el.classList.remove('lift'); }, reduce() ? 0 : 200);
   if (!d.moved && !cancel) { selOrigin = d.origin; drawTargets(d.origin); return; }      // 눌렀다 떼기 → 갈 자리 보이고, 자리를 누르면 이동
   selOrigin = null; drawTargets(null);
 }
 $('#piece-layer').addEventListener('pointerup', e => endDrag(e, false));
 $('#piece-layer').addEventListener('pointercancel', e => endDrag(e, true));
-$('#target-layer').addEventListener('click', e => { const b = e.target.closest('[data-move]'); if (b) { selOrigin = null; doMove(b.dataset.move, true); } });
+$('#target-layer').addEventListener('click', e => { const b = e.target.closest('[data-move]'); if (b) { selOrigin = null; doMove(b.dataset.move, false); } });
 $('#board').addEventListener('click', e => { if (selOrigin && !e.target.closest('.pc,.tg')) { selOrigin = null; drawTargets(null); } });
 
 /* ── 방석 ── */
@@ -399,6 +430,7 @@ function burst(node, color) {
   const b = document.createElement('i'); b.className = 'burst'; b.setAttribute('style', at(node) + ';--c:' + color);
   $('#board').appendChild(b); setTimeout(() => b.remove(), 600);
 }
+function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 async function animateMove(next, serial) {
   const m = next.last.move; if (!m) return;
   const i = next.players.findIndex(p => p.id === m.playerId), p = next.players[i];
@@ -406,24 +438,65 @@ async function animateMove(next, serial) {
   const src = layer.querySelector(sel);
   const start = src ? [src.style.left, src.style.top] : [NODES.home.x + '%', NODES.home.y + '%'];
   if (src) src.classList.add('gone');
-  layer.insertAdjacentHTML('beforeend', '<div class="pc moving" style="left:' + start[0] + ';top:' + start[1] + ';--team:' + COLORS[i] + '"><i class="base"></i>' + img(p.pet) + (m.tokenIds.length > 1 ? '<span class="n">' + m.tokenIds.length + '</span>' : '') + '</div>');
-  const actor = layer.lastElementChild;
-  const dropped = dropMove === m.id; dropMove = null;
-  await wait(24);
-  for (const node of (dropped || reduce() ? [m.to] : m.path)) {
+  const landing = dropMove === m.id ? dropLand : null; dropMove = null;
+  const actorHTML = at => '<div class="pc moving" style="left:' + at[0] + ';top:' + at[1] + ';--team:' + COLORS[i] + '"><i class="base"></i>' + img(p.pet) + (m.tokenIds.length > 1 ? '<span class="n">' + m.tokenIds.length + '</span>' : '') + '</div>';
+  let actor;
+  if (landing) {      // 끌어 놓은 말: 내려앉는 모습 그대로 판 위의 말로 바뀜
+    await landing.done;
+    if (dropLand === landing) dropLand = null;
+    landing.el.remove();
     if (serial !== epoch) return;
-    actor.style.left = NODES[node].x + '%'; actor.style.top = NODES[node].y + '%'; cue('move', .34); await wait(dropped ? 120 : 190);
+    layer.insertAdjacentHTML('beforeend', actorHTML([NODES[m.to].x + '%', NODES[m.to].y + '%'])); actor = layer.lastElementChild;
+    cue('move', .42);
+  } else {
+    layer.insertAdjacentHTML('beforeend', actorHTML(start)); actor = layer.lastElementChild;
+    await wait(24);
+    for (const node of (reduce() ? [m.to] : m.path)) {      // 한 칸씩 콩콩
+      if (serial !== epoch) return;
+      actor.style.left = NODES[node].x + '%'; actor.style.top = NODES[node].y + '%'; replay(actor, 'hop'); cue('move', .34); await wait(200);
+    }
   }
   if (serial !== epoch) return;
+  replay(actor, 'settle');      // 착
   if (m.finished) { cue('finish'); burst('home', '#F5B81C'); }
   else if (m.captured.length) { cue('capture'); burst(m.to, '#e0785c'); }
   else if (m.stacked.length) { cue('stack'); burst(m.to, COLORS[i]); }
-  await wait(140);
+  await wait(200);
+}
+
+/* ── 제한 시간 20초 (LingoPet 282): 던지기·말 놓기 각각. 시간이 다 되면 알아서 던지거나 말을 옮김 ── */
+const TURN_MS = 20000, RING = 113.1;
+const clock = { key: '', end: 0, iv: 0, tick: 0 };
+function clockSync() {
+  const live = shown && myTurn() && !busy && !requesting && (shown.phase === 'roll' || shown.phase === 'move');
+  const key = live ? roomKey + ':' + shown.revision + ':' + shown.phase : '';
+  if (key === clock.key) return;
+  clock.key = key; clearInterval(clock.iv);
+  const el = $('#turn-clock');
+  if (!key) { el.toggleAttribute('hidden', true); el.classList.remove('hurry'); return; }
+  clock.end = performance.now() + TURN_MS; clock.tick = 6; el.toggleAttribute('hidden', false); paintClock();
+  clock.iv = setInterval(paintClock, 100);
+}
+function paintClock() {
+  const left = clock.end - performance.now(), el = $('#turn-clock');
+  el.querySelector('.run').style.strokeDashoffset = (RING * Math.min(1, Math.max(0, 1 - left / TURN_MS))).toFixed(2);
+  el.classList.toggle('hurry', left <= 5000);
+  const sec = Math.ceil(left / 1000);
+  if (left > 0 && sec <= 5 && sec < clock.tick) { clock.tick = sec; try { wood(2600, .16, .03); } catch { /* 무시 */ } }      // 마지막 5초 똑딱
+  if (left <= 0) { clearInterval(clock.iv); timeUp(clock.key); }
+}
+function timeUp(key) {
+  if (key !== clock.key || !shown || !myTurn()) return;
+  if (busy || requesting || dropLand) { setTimeout(() => timeUp(key), 300); return; }
+  if (drag) endDrag(null, true);
+  selOrigin = null;
+  if (shown.phase === 'roll') { if (hold) { hold = null; hideHand(); } throwFrom = null; doThrow(.3 + Math.random() * .35); }
+  else if (shown.phase === 'move') { const ms = activeMoves(); if (ms.length) doMove(ms[Math.floor(Math.random() * ms.length)].id, false); }
 }
 
 /* ── 그리기 ── */
 function render() {
-  drawBoard(); drawPieces(); drawTargets(selOrigin && activeMoves().some(m => m.from === selOrigin) ? selOrigin : null); drawMat(); drawSheet(); drawInvite();
+  drawBoard(); drawPieces(); drawTargets(selOrigin && activeMoves().some(m => m.from === selOrigin) ? selOrigin : null); drawMat(); drawSheet(); drawInvite(); clockSync();
 }
 function sheet(html, cls = '') { const s = $('#sheet'); s.className = 'sheet' + (cls ? ' ' + cls : ''); s.innerHTML = html; s.hidden = !html; }
 function drawSheet() {
@@ -492,7 +565,7 @@ $('#sheet').addEventListener('click', e => {
 });
 
 /* ── 상태 흐름 (던지기 애니메이션 → 이동 애니메이션 → 다음 상태) ── */
-function resetScene() { epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; hold = null; rest = null; setWord(''); }
+function resetScene() { clearDrop(); clock.key = ''; clearInterval(clock.iv); epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; hold = null; rest = null; setWord(''); }
 function enqueueState(next, key, strength = 0.52, persistentThrow = null) {
   if (!next) return;
   if (roomKey !== key) {
@@ -539,14 +612,18 @@ function doThrow(power) {
     const next = roll(localState, throwFromStrength(strength)); localState = next; enqueueState(next, 'local', strength); await transition;
   });
 }
+function clearDrop() { if (dropLand) { dropLand.el.remove(); dropLand = null; } }
 function doMove(id, dropped) {
-  if (!activeMoves().some(m => m.id === id)) return;
+  if (!activeMoves().some(m => m.id === id)) { clearDrop(); render(); return; }
   if (dropped) dropMove = id;
   drawTargets(null);
+  let failed = false;
   action(async () => {
-    if (mode === 'online') { await net.move(id); return; }
-    const next = move(localState, id); localState = next; enqueueState(next, 'local'); await transition;
-  });
+    try {
+      if (mode === 'online') { await net.move(id); return; }
+      const next = move(localState, id); localState = next; enqueueState(next, 'local'); await transition;
+    } catch (e) { failed = true; throw e; }
+  }).then(() => { if (failed) { dropMove = null; clearDrop(); render(); } });
 }
 /* ── 온라인 ── */
 function incoming(next) {

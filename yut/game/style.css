@@ -41,13 +41,23 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .pc.can:before{content:"";position:absolute;inset:-14% -10% -4%;border-radius:50%;background:radial-gradient(circle,#ffe58a 0 45%,#ffe58a00 70%);z-index:-1;animation:breathe 1s ease-in-out infinite alternate}
 .pc.lift{opacity:.25}
 .pc.moving{z-index:8;pointer-events:none}
-.pc.ghost{position:fixed;z-index:50;transform:translate(-50%,-62%) scale(1.25);transition:none;pointer-events:none;width:auto}
+.pc.ghost{position:fixed;z-index:50;transform:translate(-50%,-58%);transition:transform .2s cubic-bezier(.3,1.5,.55,1),width .2s,filter .2s;pointer-events:none}
+/* 282: 들리고 · 자석처럼 붙고 · 내려앉음 */
+.pc.ghost.up{transform:translate(-50%,-58%) translateY(-18%) scale(1.24);filter:drop-shadow(0 12px 8px #4836254d)}
+.pc.ghost.snap img{animation:snap .22s ease-out}
+@keyframes snap{40%{transform:scale(1.12,.9)}75%{transform:scale(.96,1.04)}}
+.pc.ghost.land{transition:left .1s ease-out,top .1s ease-out,transform .16s cubic-bezier(.55,0,.9,.55),filter .16s}
+.pc.ghost.back{transition:left .2s cubic-bezier(.2,.8,.3,1),top .2s cubic-bezier(.2,.8,.3,1),transform .2s ease,filter .2s}
+.pc.moving.hop img{animation:hop .2s ease-out}
+@keyframes hop{45%{transform:translateY(-24%)}}
+.pc.settle img,.pc.settle .base{transform-origin:50% 100%;animation:settle .26s ease-out}
+@keyframes settle{0%{transform:scale(1.14,.82)}55%{transform:scale(.96,1.05)}100%{transform:none}}
 @keyframes breathe{from{opacity:.35;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
 
 /* 놓을 수 있는 자리 */
 .target-layer{z-index:4}
 .tg{position:absolute;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;border-radius:50%;background:#5e705944;box-shadow:0 0 0 3px #fff8,0 0 0 6px #5e705966;animation:tg .9s ease-in-out infinite alternate}
-.tg.hot{background:#3f8a5fcc;box-shadow:0 0 0 4px #fff,0 0 0 8px #3f8a5f88}
+.tg.hot{background:#3f8a5fcc;box-shadow:0 0 0 4px #fff,0 0 0 8px #3f8a5f88;animation:none;transform:translate(-50%,-50%) scale(1.18);transition:transform .15s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tg{from{transform:translate(-50%,-50%) scale(.85)}to{transform:translate(-50%,-50%) scale(1.08)}}
 .burst{position:absolute;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--c,#f2b544);animation:burst .55s ease-out forwards;pointer-events:none;z-index:9}
 @keyframes burst{from{opacity:1;transform:translate(-50%,-50%) scale(.3)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
@@ -67,6 +77,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .stick{width:5.6%;height:34%;object-fit:fill;z-index:3}
 .stick-shadow{z-index:0;width:3.6%;height:24%;border-radius:50%;background:#69563455;filter:blur(2px)}
 .mat-who{position:absolute;left:12px;top:10px;width:46px;height:46px;object-fit:contain;z-index:4;pointer-events:none;filter:drop-shadow(0 2px 2px #0002)}
+.turn-clock{position:absolute;left:5px;top:3px;width:60px;height:60px;z-index:4;pointer-events:none;transform:rotate(-90deg)}
+.turn-clock circle{fill:none;stroke:#fff9;stroke-width:3.2}
+.turn-clock .run{stroke:var(--team,#a58c5e);stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:0}
+.turn-clock.hurry .run{stroke:#e0785c}
+.turn-clock.hurry{animation:hurry .5s ease-in-out infinite alternate}
+@keyframes hurry{to{transform:rotate(-90deg) scale(1.08)}}
 .mat-pips{position:absolute;right:16px;top:16px;display:flex;gap:5px;z-index:4;pointer-events:none}
 .mat-pips i{width:11px;height:11px;border-radius:50%;background:var(--team,#a58c5e);box-shadow:0 0 0 2px #fff9}
 .mat-word{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);z-index:5;font:900 clamp(40px,13vw,64px)/1 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff;-webkit-text-stroke:3px var(--team,#8b6a3c);paint-order:stroke fill;text-shadow:0 4px 0 #0002;pointer-events:none;white-space:nowrap}
