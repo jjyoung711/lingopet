@@ -3781,6 +3781,8 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 @media (max-width:350px){.cja-c,.cja-ghost{font-size:18px;padding:5px 8px}.cja-out{font-size:21px}.cja.big .cja-c,.cja.big .cja-ghost{font-size:28px}}
 @media (prefers-reduced-motion:reduce){.cja-out,.cja-eq{opacity:1}}
 .cja .cja-c.e{opacity:0}.cja .cja-c.e.on{opacity:1}
+
+.cj-card h3 .cj-sl{display:inline-block;margin:0 .7em;font-style:normal;font-weight:700;color:#AAB4BE;transform:skewX(-8deg)}      /* 297단계: 두 규칙 사이 비스듬한 작대기 */
 /* 133단계: 일본어 */
 .ja-lang{display:flex;flex-direction:column;gap:14px;padding-top:6px}
 .ja-lc{display:flex;align-items:center;gap:16px;padding:18px 18px;min-height:96px}
@@ -17108,7 +17110,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const X2 = (w) => ({ w, P: CONJ.planOf(E.anim, w) });
       const SETS = {
         present: adj ? [['하다 → 해요', 'hae', ['친절하다']], ['ㅏ ㅗ → 아요', 'a', ['많다', '좋다']], ['ㅓ ㅜ ㅣ … → 어요', 'eo', ['맛있다', '재미없다']], ['ㅏ + ㅏ = ㅏ', 'merge', ['비싸다', '싸다']]]
-          : [['하다 → 해요', 'hae', ['공부하다']], ['ㅏ ㅗ → 아요', 'a', ['앉다', '놀다']], ['ㅓ ㅜ ㅣ … → 어요', 'eo', ['먹다', '읽다']], ['ㅗ + ㅏ = ㅘ · ㅜ + ㅓ = ㅝ', 'merge', ['가다', '보다', '배우다', '마시다']]],
+          : [['하다 → 해요', 'hae', ['공부하다']], ['ㅏ ㅗ → 아요', 'a', ['앉다', '놀다']], ['ㅓ ㅜ ㅣ … → 어요', 'eo', ['먹다', '읽다']], ['ㅗ + ㅏ = ㅘ<i class="cj-sl" aria-hidden="true">/</i>ㅜ + ㅓ = ㅝ', 'merge', ['가다', '보다', '배우다', '마시다']]],
         birr: [['ㅂ → 우 + 어요', 'eo', ['춥다', '덥다', '어렵다', '귀엽다']]],
         future: [['After Consonant + 을 거예요', 'eul', ['먹다', '읽다']], ['After Vowel + ㄹ 거예요', 'l', ['보다', '공부하다', '만나다']]],
         past: adj ? [['하다 → 했어요', 'hae', ['친절하다']], ['ㅏ ㅗ → 았어요', 'a', ['많다', '좋다']], ['ㅓ ㅜ ㅣ … → 었어요', 'eo', ['맛있다', '재미없다']], ['ㅏ + ㅏ = ㅏ', 'merge', ['비싸다', '싸다']]]
