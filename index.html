@@ -3370,6 +3370,7 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 /* 279단계: 가구를 꾹 누르는 동안 초록빛이 차오름 → 1초에 들림 */
 .pr-stage .f-item.hold{animation:f-hold .45s ease-in forwards}
 @keyframes f-hold{from{filter:drop-shadow(0 0 0 rgba(47,192,154,0))}to{filter:drop-shadow(0 0 8px rgba(47,192,154,.95)) brightness(1.06)}}
+.tier:empty{display:none}      /* 298: 퍼센트가 없는 장난감은 표시 없음 */
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -8282,7 +8283,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (keys.length < 1500) return;
       for (const k of keys) if (now - S.seen[k] > 3 * DAY) delete S.seen[k];
     }
-    const tierOf = (it) => { const t = C.toyTiers.find((x) => it.price < x.under) || C.toyTiers[C.toyTiers.length - 1]; const b = t.bonus || 0; return Object.assign({}, t, { gain: Math.round(it.price * (1 + b)), tag: t.label + (b ? ' +' + Math.round(b * 100) + '%' : '') }); };     // 가격대 → 등급 이름 · 58단계: 애정도는 가격과 같게 (24코인 공 → +24, 80코인 → +80)
+    const tierOf = (it) => { const t = C.toyTiers.find((x) => it.price < x.under) || C.toyTiers[C.toyTiers.length - 1]; const b = t.bonus || 0; return Object.assign({}, t, { gain: Math.round(it.price * (1 + b)), tag: b ? '+' + Math.round(b * 100) + '%' : '' }); };      // 298단계: 등급 이름(Basic·Mid·Premium) 없이 퍼센트만     // 가격대 → 등급 이름 · 58단계: 애정도는 가격과 같게 (24코인 공 → +24, 80코인 → +80)
     const once = (S, op, now) => { if (!op) return true; if (S.seen[op]) return false; S.seen[op] = now; pruneSeen(S, now); return true; };
 
     return {
