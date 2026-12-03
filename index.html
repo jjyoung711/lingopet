@@ -17321,7 +17321,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const baseKey = () => 'lp-cloud-base:' + (user ? user.id : '');
     const getBase = () => +(LS.get(baseKey()) || 0);
     const setBase = (t) => LS.set(baseKey(), t ? String(t) : null);
-    const remoteNewer = (R, L) => { const b = getBase(); return b ? stamp(R) > b + 1000 : (R.rev || 0) > (L.rev || 0); };
+    /* 282단계(2): 두 기기가 동시에 켜져 있으면 '켜 두기만 한 기기'의 사소한 저장이 '실제로 공부한 기기'의 기록을 이기는 문제가 있었음
+       → 계정이 base 이후에 바뀌었으면 '진행량'(모은 코인 + 쓴 코인 — 공부하거나 사야 늘고 켜 두기만 해서는 안 늚)이 많은 쪽을 남김
+       decide: 'push' 계정이 그대로 → 이 기기 기록을 올림 · 'force' 이 기기 진행이 더 많음 → 계정을 덮어씀 · 'bring' 계정 기록을 가져옴 */
+    const prog = (S) => { const c = (S && S.coins) || {}; return (+c.earned || 0) + (+c.spent || 0); };
+    function decide(R, L) {
+      const b = getBase(), changed = b ? stamp(R) > b + 1000 : stamp(R) !== stamp(L);
+      if (!changed) return 'push';
+      if (prog(L) !== prog(R)) return prog(L) > prog(R) ? 'force' : 'bring';
+      return b ? 'bring' : ((R.rev || 0) > (L.rev || 0) ? 'bring' : 'force');
+    }
     async function start() {
       if (!on() || started) return;
       if (!(LS.get('lp-cloud') === '1' || returning())) return;
@@ -17352,10 +17361,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (base) {      // base 이후에 다른 기기가 저장했으면 덮어쓰지 않음 (저장 시각은 모두 13자리 밀리초라 글자 비교 = 숫자 비교)
             const u = await sb.from('saves').update(row).eq('user_id', user.id).lte('data->S->>savedAt', String(base + 1000)).select('user_id');
             if (u.error) throw u.error;
-            if (!u.data || !u.data.length) {
-              const r = await pull();
-              if (r && hasPet(r.data && r.data.S)) { if (!document.hidden) recheck(true); return false; }      // 다른 기기 기록 → 가져오기
-              const { error } = await sb.from('saves').upsert(row); if (error) throw error;
+            if (!u.data || !u.data.length) {      // base 이후에 다른 기기가 저장함
+              const r = await pull(), R = r && r.data && r.data.S;
+              if (hasPet(R)) {
+                if (R.dog.id !== d.S.dog.id) return false;
+                if (prog(d.S) <= prog(R)) { if (!document.hidden) bring(r.data); return false; }      // 다른 기기가 더 많이 함 → 가져오기
+                const u2 = await sb.from('saves').update(row).eq('user_id', user.id).lte('data->S->>savedAt', String(stamp(R) + 1000)).select('user_id');      // 이 기기가 더 많이 함 → 덮어씀
+                if (u2.error) throw u2.error;
+                if (!u2.data || !u2.data.length) { again = true; return false; }      // 그사이 또 바뀜 → 잠시 뒤 다시
+              } else { const { error } = await sb.from('saves').upsert(row); if (error) throw error; }
             }
           } else { const { error } = await sb.from('saves').upsert(row); if (error) throw error; }
           setBase(stamp(d.S));
@@ -17389,9 +17403,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!hasPet(R)) { if (hasPet(L)) await push(); watch(); if (back) note('Signed in. Your pet is saved.'); return; }
       if (!hasPet(L)) { await bring(r.data); return; }
       if (R.dog.id === L.dog.id) {
-        const earned = (S) => (S.coins && S.coins.earned) || 0;
-        if (!getBase() && Math.abs(stamp(R) - stamp(L)) > 1000 && earned(R) !== earned(L)) { choose(r.data); return; }      // 282단계: 이 기기에서 처음 맞출 때 기록이 서로 다르면 직접 고르게 함 (덮어써진 기록 살리기)
-        if (remoteNewer(R, L)) { await bring(r.data); return; }
+        const k = decide(R, L);
+        if (k === 'bring') { await bring(r.data); return; }
+        if (k === 'force') setBase(stamp(R));
         await push(); watch(); if (back) note('Signed in. Your pet is saved.'); return;
       }
       choose(r.data);      // 서로 다른 펫 → 고르기
@@ -17400,7 +17414,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       lastPull = Date.now();
       let r; try { r = await pull(); } catch (e) { return; }
       const L = Pet.S, R = r && r.data && r.data.S;
-      if (hasPet(R) && hasPet(L) && R.dog.id === L.dog.id && remoteNewer(R, L)) await bring(r.data);
+      if (!hasPet(R) || !hasPet(L) || R.dog.id !== L.dog.id) return;
+      const k = decide(R, L);
+      if (k === 'bring') await bring(r.data);
+      else if (k === 'force') { setBase(stamp(R)); push(); }
     }
     /* ── 화면 ── */
     function close() { if (el) { el.remove(); el = null; } }
