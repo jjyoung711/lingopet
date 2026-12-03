@@ -486,7 +486,22 @@ async function animateMove(next, serial) {
 /* ── 제한 시간 20초 (LingoPet 282): 던지기·말 놓기 각각. 시간이 다 되면 알아서 던지거나 말을 옮김 ── */
 const TURN_MS = 20000, RING = 113.1;
 const clock = { key: '', end: 0, iv: 0, tick: 0 };
+/* 288: 친구 차례가 45초 넘게 그대로면(앱을 닫았거나 가렸음) 서버에 '대신 두기'를 부탁 — 서버는 40초가 지났을 때만 한 번 둠 */
+const idle = { key: '', at: 0, iv: 0, asking: false };
+function waitSync() {
+  const s = shown, key = mode === 'online' && s && s.phase !== 'over' && snapshot?.self?.id && s.players[s.turn]?.id !== snapshot.self.id ? roomKey + ':' + s.revision : '';
+  if (key === idle.key) return;
+  idle.key = key; idle.at = performance.now(); clearInterval(idle.iv);
+  if (!key) return;
+  idle.iv = setInterval(() => {
+    if (idle.key !== key) { clearInterval(idle.iv); return; }
+    if (document.hidden || !snapshot?.connected || busy || requesting || idle.asking || !net?.nudge || performance.now() - idle.at < 45000) return;
+    idle.asking = true; idle.at = performance.now() - 45000 + 8000;      // 안 되면 8초 뒤 다시
+    net.nudge().catch(() => {}).finally(() => { idle.asking = false; });
+  }, 1000);
+}
 function clockSync() {
+  waitSync();
   const live = shown && myTurn() && !busy && !requesting && (shown.phase === 'roll' || shown.phase === 'move');
   const key = live ? roomKey + ':' + shown.revision + ':' + shown.phase : '';
   if (key === clock.key) return;
@@ -585,7 +600,7 @@ $('#sheet').addEventListener('click', e => {
 });
 
 /* ── 상태 흐름 (던지기 애니메이션 → 이동 애니메이션 → 다음 상태) ── */
-function resetScene() { clearDrop(); clock.key = ''; clearInterval(clock.iv); epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; hold = null; rest = null; setWord(''); }
+function resetScene() { clearDrop(); clock.key = ''; clearInterval(clock.iv); idle.key = ''; clearInterval(idle.iv); epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; hold = null; rest = null; setWord(''); }
 function enqueueState(next, key, strength = 0.52, persistentThrow = null) {
   if (!next) return;
   if (roomKey !== key) {
@@ -649,11 +664,11 @@ function doMove(id, dropped) {
 function incoming(next) {
   const previous = snapshot; snapshot = next;
   if (mode !== 'online') { drawInvite(); return; }
-  if (previous?.connected && !next.connected && shown) { flash('연결 중…'); return; }
+  if (previous?.connected && !next.connected && shown) { flash('연결 중…'); if (!busy) render(); return; }      // 288: 끊기면 방석·시계를 멈추고
   const invites = (next.invites || []).map(inv => inv.id).join(',');
   if (invites && invites !== lastInviteKey) cue('invite'); lastInviteKey = invites;
   const room = next.room;
-  if (room?.state) { enqueueState(room.state, room.id, room.lastThrow?.strength ?? .52, room.lastThrow); drawInvite(); return; }
+  if (room?.state) { enqueueState(room.state, room.id, room.lastThrow?.strength ?? .52, room.lastThrow); if (previous && !previous.connected && !busy) render(); else drawInvite(); return; }      // 288: 다시 이어지면 방석·시계를 다시 켬
   const ended = !!shown;
   if (ended) resetScene();
   if (ended || !previous || JSON.stringify([next.self, next.friends, next.invites, next.room, next.connected]) !== JSON.stringify([previous.self, previous.friends, previous.invites, previous.room, previous.connected])) render();

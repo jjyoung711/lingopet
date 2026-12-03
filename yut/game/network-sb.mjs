@@ -46,7 +46,7 @@ export function createNetwork(options = {}) {
     if (!wanted || !visible()) return;
     timer = setTimeout(async () => {
       try { await poll(); }
-      catch (e) { if (wanted && snapshot.connected) { notify({ ...snapshot, connected: false }); options.onError?.(e); } }
+      catch (e) { known = null; if (wanted && snapshot.connected) { notify({ ...snapshot, connected: false }); options.onError?.(e); } }      // 288: 다음 확인 때 전체를 받아 '연결됨'으로 돌아옴 (지문만 오면 영영 끊긴 채)
       finally { schedule(); }
     }, snapshot.room ? fast : slow);
   }
@@ -63,7 +63,7 @@ export function createNetwork(options = {}) {
   async function command(action, values = {}) {
     if (!wanted) throw err(409, '먼저 연결해 주세요.');
     const body = { action, ...values, commandId: nonce(), roomId: snapshot.room?.id ?? null };
-    if (action === 'move' || action === 'roll') body.revision = snapshot.room?.state?.revision;
+    if (action === 'move' || action === 'roll' || action === 'nudge') body.revision = snapshot.room?.state?.revision;
     const n = ++seq;
     let d;
     try { d = await post(origin + '/functions/v1/yut', body); }
@@ -74,7 +74,7 @@ export function createNetwork(options = {}) {
   function onVisibility() {
     if (!wanted) return;
     if (!visible()) { clearTimeout(timer); post(origin + '/rest/v1/rpc/yut_offline', {}, true).catch(() => {}); if (snapshot.connected) notify({ ...snapshot, connected: false }); }
-    else open().catch(e => options.onError?.(e));
+    else open().catch(e => { options.onError?.(e); known = null; schedule(); });      // 288: 다시 접속이 실패해도 확인은 계속 (확인이 '접속됨'을 되살림)
   }
   return {
     async connect(value = {}) {
@@ -90,6 +90,7 @@ export function createNetwork(options = {}) {
     roll: strength => command('roll', { strength }),
     move: moveId => command('move', { moveId }),
     leave: () => command('leave'),
+    nudge: () => command('nudge'),      // 288: 차례인 친구가 오래 안 오면 서버가 대신 한 번 둠
     async disconnect() {
       if (!wanted) return;
       wanted = false; clearTimeout(timer);
