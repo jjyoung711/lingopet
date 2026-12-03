@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.51.1', pend = false, busy = false;
+  var APPV = '12.51.2', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -15196,8 +15196,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function ask() {      // 일반 모드에서: 연습을 시작할까?
       if (!GRAD_ON) return;
       if (Pet.gradTry) { menu(); return; }
-      open(`<h3>Graduation practice</h3><p>Try graduating with a practice copy of your pet. Your real pet and coins will not change.</p>
-        <button type="button" class="cta gy-go">Start practice</button><button type="button" class="gy-no">Cancel</button>`, (c) => {
+      open(`<h3>Developer Mode</h3>
+        <button type="button" class="cta gy-go">Start</button><button type="button" class="gy-no">Cancel</button>`, (c) => {
         c.querySelector('.gy-go').addEventListener('click', () => { Sound.tap(); try { sessionStorage.setItem('grad-try', '1'); sessionStorage.removeItem('grad-try-intro'); } catch (e) { /* 무시 */ } window.__skipExitSave = false; location.reload(); });
         c.querySelector('.gy-no').addEventListener('click', () => { Sound.tap(); close(); });
       });
@@ -15205,12 +15205,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function menu() {      // 연습 모드에서
       const D = Pet.S.dog, home = D && D.status === 'home';
       const pets = (typeof BREED_IDS !== 'undefined' ? BREED_IDS : Object.keys(BREEDS)).filter((b) => BREEDS[b]);
-      open(`<h3>Practice mode</h3><p>This is a practice copy. Your real pet and coins do not change.</p>
+      open(`<h3>Developer Mode</h3>
         <div class="gy-dev"><button type="button" class="gy-coin">${typeof coinIc === 'function' ? coinIc() : ''}<b>10,000</b></button><button type="button" class="gy-st" data-st="baby">Baby</button><button type="button" class="gy-st" data-st="young">Young</button></div>
         <div class="gy-pets">${pets.map((b) => `<button type="button" class="gy-pet${D && breedOf(D.breed) === b ? ' on' : ''}" data-b="${b}" aria-label="${esc((BREEDS[b] || {}).name || b)}">${(() => { try { return Rank.petFig({ breed: b }, 'gy-pf'); } catch (e) { return esc(b); } })()}</button>`).join('')}</div>
         <button type="button" class="cta gy-ready"${home ? '' : ' disabled'}>Ready to graduate</button>
         ${home ? '<small>140 XP and 200 coins, right now</small>' : '<small>Adopt a pet first.</small>'}
-        <button type="button" class="gy-again">Start over</button><button type="button" class="gy-out">Exit practice</button>`, (c) => {
+        <button type="button" class="gy-again">Start over</button><button type="button" class="gy-out">Exit</button>`, (c) => {
         c.querySelector('.gy-ready').addEventListener('click', () => {
           Sound.tap(); close();
           if (Pet.tryReady() && typeof Room !== 'undefined' && document.getElementById('app').dataset.screen !== 'room') Shell.go(Room);
@@ -15226,8 +15226,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     function badge() {
       if (!GRAD_ON || !Pet.gradTry || document.querySelector('.gy-badge')) return;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'gy-badge'; b.innerHTML = `${Grad.icon(0, 'gy-bi')}<span>Practice</span>`;
-      b.setAttribute('aria-label', 'Graduation practice mode: options');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gy-badge'; b.innerHTML = `${Grad.icon(0, 'gy-bi')}<span>Developer Mode</span>`;
+      b.setAttribute('aria-label', 'Developer Mode: options');
       b.addEventListener('click', () => { Sound.tap(); menu(); });
       document.body.appendChild(b);
       let intro = false; try { intro = sessionStorage.getItem('grad-try-intro') === '1'; sessionStorage.setItem('grad-try-intro', '1'); } catch (e) { /* 무시 */ }
@@ -23786,7 +23786,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.51.1';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.51.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
@@ -23825,7 +23825,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     sk.addEventListener('click', () => { Sound.tap(); Shell.go(Progress, {}); });
     { let n = 0, t0 = 0; ver.addEventListener('click', () => {      // 190단계: 숨은 졸업 연습 — 버전 글자 3번 탭 (298단계)
       const t = Date.now(); n = t - t0 < 1500 ? n + 1 : 1; t0 = t;
-      if (n >= 3 && typeof GradTry !== 'undefined') { n = 0; GradTry.ask(); }      // 298단계: 3번 탭 = 개발자(연습) 모드
+      if (n >= 6 && typeof GradTry !== 'undefined') { n = 0; GradTry.ask(); }      // 300단계: 6번 연타 = Developer Mode
     }); }
     const paint = () => {
       if (noStreak) return;
