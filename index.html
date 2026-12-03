@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.48.0', pend = false, busy = false;
+  var APPV = '12.49.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -141,16 +141,15 @@
   function adopted() { try { var o = JSON.parse(localStorage.getItem('korean-study-guest-v1') || 'null'), b = o && o.dog && o.dog.breed; return PETS.indexOf(b) >= 0 ? b : ''; } catch (e) { return ''; } }
   function picked() { try { var c = localStorage.getItem('site-icon-pet'); return PETS.indexOf(c) >= 0 ? c : ''; } catch (e) { return ''; } }
   var iconPet = adopted() || picked() || 'maltese';
-  function iconSrc(id, n) { return 'icons/pets/' + id + '-' + n + '.png'; }
+  function iconSrc(id, n) { return n === 180 ? 'icons/apple-touch-icon.png' : 'icons/icon-192.png'; }      // 300단계: 앱 아이콘은 모두 같은 그림 (펫별 아이콘 없음)
   function setIcon(id) {
     iconPet = id;
     var m = document.getElementById('siteManifest'), t = document.getElementById('siteTouch'), f = document.getElementById('siteIcon');
-    if (m) m.setAttribute('href', 'icons/pets/' + id + '.webmanifest');
+    if (m) m.setAttribute('href', 'manifest.webmanifest');
     if (t) t.setAttribute('href', iconSrc(id, 180));
     if (f) f.setAttribute('href', iconSrc(id, 192));
   }
   setIcon(iconPet);
-  setInterval(function () { var b = adopted(); if (b && b !== iconPet) setIcon(b); }, 5000);      // 브라우저에서 입양하면 그 펫으로
   function later() { try { localStorage.setItem('site-install-later', String(Date.now())); } catch (e) { /* 무시 */ } }
   function snoozed() { try { var t = +localStorage.getItem('site-install-later') || 0; return Date.now() - t < 3 * 864e5; } catch (e) { return false; } }
   function close() { if (root && root.parentNode) root.parentNode.removeChild(root); root = null; }
@@ -204,10 +203,10 @@
   function welcome() {
     if (shown || standalone || inapp || window.__inClaude || window.__install || !(ios || android) || snoozed()) return; shown = true;      // 226단계: 앱 안의 그림 안내(InstallGuide)가 있으면 이 옛 안내는 띄우지 않음 (두 번 겹쳐 뜨던 것)
     root = document.createElement('div'); root.className = 'si-wrap'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Add to Home Screen');
-    var pick = adopted() ? '' : '<div class="si-pets" aria-label="Choose your app icon">' +
+    var pick = true ? '' : '<div class="si-pets" aria-label="Choose your app icon">' +
       PETS.map(function (id) { return '<button type="button" class="si-pet' + (id === iconPet ? ' on' : '') + '" data-id="' + id + '" aria-label="' + id + '"><img src="' + iconSrc(id, 192) + '" alt="" width="52" height="52" loading="lazy"></button>'; }).join('') + '</div>';
     root.innerHTML = '<div class="si-card">' + home() + '<b class="si-name">LingoPet</b>' + pick +
-      '<button type="button" class="si-go">' + ic('plus') + '<span>Add to Home Screen<small lang="ko">홈 화면에 추가하기</small></span></button>' + note() +
+      '<button type="button" class="si-go">' + ic('plus') + '<span>Add to Home Screen<small lang="ko">홈 화면에 추가하기</small></span></button>' +
       '<button type="button" class="si-no">Not now · <span lang="ko">나중에</span></button></div>';
     document.body.appendChild(root);
     root.querySelector('.si-go').addEventListener('click', go);
@@ -237,7 +236,7 @@
     var P = plan(); if (!root) { root = document.createElement('div'); document.body.appendChild(root); }
     root.className = 'si-wrap guide at-' + P.at;
     root.innerHTML = '<div class="si-arrow" aria-hidden="true">' + SVG.down + '</div><div class="si-card"><b class="si-t">Add to Home Screen<small lang="ko">홈 화면에 추가하기</small></b><ol class="si-steps n' + P.steps.length + '">' +
-      P.steps.map(function (st, i) { return '<li><i class="si-n">' + (i + 1) + '</i>' + st[0] + '<b class="si-cap">' + st[1] + '<small lang="ko">' + st[2] + '</small></b></li>'; }).join('') + '</ol>' + note() +
+      P.steps.map(function (st, i) { return '<li><i class="si-n">' + (i + 1) + '</i>' + st[0] + '<b class="si-cap">' + st[1] + '<small lang="ko">' + st[2] + '</small></b></li>'; }).join('') + '</ol>' +
       '<button type="button" class="si-no">Close · <span lang="ko">닫기</span></button></div>';
     root.querySelector('.si-no').addEventListener('click', function () { later(); close(); });
   }
@@ -5273,6 +5272,16 @@ svg.il.zv image{image-rendering:auto}
 .pk-aff{position:absolute;z-index:5000;display:flex;align-items:center;gap:2px;pointer-events:none;transform:translateX(-50%);animation:pk-aff 1.4s ease-out forwards}
 .pk-aff svg{width:22px;height:22px}.pk-aff b{font:900 15px/1 var(--font-ui);color:#FF4F7B;text-shadow:0 1px 0 #fff}
 @keyframes pk-aff{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-34px)}}
+
+/* 300단계: 클럽 — 어두운 장면 위 제목·뒤로 단추는 흰색 · 친구 클럽 보기(엔진 그림, 화면 안에 맞춘 무대) */
+body:has(.pk-club) .top #titleText,body:has(.pk-club) .top #btnBack{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pk-fv .pk-stage[data-dest=club]{background:#262b4d;overflow:hidden}
+.pk-fv .pk-fvb{position:absolute;inset:-16px;background:center/cover no-repeat url("assets/club/background.webp");filter:blur(15px) brightness(.6) saturate(.85);pointer-events:none}
+.pk-fv .pk-fvc{position:absolute;display:block}
+.pk-club .club-center:has(.club-shop){background:none;padding:0}
+.pk-club .club-shop{display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:50%;background:#FFF4DB;color:#C27B12;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.pk-club .club-shop svg{width:34px;height:34px}
+.pk-club .club-shop:active{transform:translateY(2px)}
 /* ───────── 293단계: 한글 우박 — 글자 없는 화면 · 돌 · 하트 · 내 펫 ───────── */
 .hl-lobby{position:relative;flex:1;min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#E3F1FA}      /* 298: 연한 소라색 (하얀 펫도 잘 보이게) */
 .hl-sky{position:absolute;inset:0;pointer-events:none}
@@ -5584,6 +5593,11 @@ svg.il.zv image{image-rendering:auto}
 <script src="enrichment/action-player.js"></script>
 <script src="assets/pet-pickup/pickup.js"></script>
 <link rel="stylesheet" href="yut/host.css">
+<!-- LingoPet Club -->
+<link rel="stylesheet" href="assets/club/picnic-club.css">
+<script src="assets/club/reward.js"></script>
+<script src="assets/club/club.js"></script>
+<script src="assets/club/picnic-club.js"></script>
 <!-- LingoPet paw jewel box v1 -->
 <link rel="stylesheet" href="assets/paw-jewel-box/viewer.css">
 <script src="assets/paw-jewel-box/viewer.js"></script>
@@ -10241,6 +10255,21 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       tryStage(st2) { if (!GRAD_TRY || !ready || !S.dog) return false; const t = now(); S.dog.xp = { v: st2 === 'baby' ? 0 : Math.max(PET_CONFIG.grad.adultAt || 70, 70), seg: t, nx: t + 864e5, at: t, src: 'born', told: 1 }; commit('xp'); return true; },
       tryCoins() { if (!GRAD_TRY || !ready) return false; S.coins.balance = Math.max(S.coins.balance || 0, 10000); commit('coins'); return true; },
       tryExit(reset) { try { if (reset) localStorage.removeItem(TRY_KEY); else sessionStorage.removeItem('grad-try'); } catch (e) { /* 무시 */ } window.__skipExitSave = true; location.replace(location.pathname + location.search); },
+
+      clubWalletSync(report) {
+        const user=GRAD_TRY?'local:practice':(Cloud.user?.id || (mode==='guest'?'local:device':null));
+        if (!ready || !S.profile || !S.dog || !user || report.uid!==user) throw Error('Club account changed');
+        const delta=window.LingoPetClubReward.project(S,report,PetCore);
+        if (delta) commit('coins',delta);
+        return S.coins.balance;
+      },
+      clubMirror(id,on) {
+        const item=PicnicCore.ITEM[id];
+        if (!ready || item?.dest!=='club' || item.fam!=='mirrorball' || !PicnicCore.placedAt(S,id)) return;
+        const scene=PicnicCore.ensure(S).scene.club;
+        (scene.mirrors || (scene.mirrors={}))[id]=!!on;
+        commit('picnic');
+      },
       yutWallet(uid, total) {
         if (!ready || !S.dog || !S.profile || !uid || !Number.isSafeInteger(total) || total < 0) return;
         const credits = S.yutCredits || (S.yutCredits = {});
@@ -13965,6 +13994,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      · 체류: 1회 최대 60분 (시작 + 3,600,000ms, 늘어나지 않음). 실제 체류 구간만 애정도 자연 감소 × 0.80
        → 친구 방문과 같은 PetCore.buddySet 구간 목록에 'pk:<체류 id>'로 넣음 (겹치면 합집합에 한 번만)
      · 가격: 장소마다 한 세트 1,010코인 (PRICE · 277단계) · 298단계: 마당 놀이기구 3종(트램폴린·그네·미끄럼틀) 840코인 더 */
+  /* LingoPet Club destination v1 */
+  if (!PICNIC_DATA.order.includes('club')) PICNIC_DATA.order.push('club');
+  PICNIC_DATA.dest.club={"name":{"ko":"클럽","en":"Club"},"bg":"assets/club/background.webp","size":[1536,1024],"fam":{"mirrorball":{"name":{"ko":"미러볼","en":"Mirror Ball"},"kind":"play","ground":[0.49,0.004],"w":0.165},"stage":{"name":{"ko":"댄스 무대","en":"Dance Stage"},"kind":"play","ground":[0.28,0.805],"w":0.44},"machine":{"name":{"ko":"카지노 머신","en":"Slot Machine"},"kind":"play","ground":[0.851,0.738],"w":0.192},"pole":{"name":{"ko":"폴대","en":"Dance Pole"},"kind":"play","ground":[0.626,0.885],"w":0.156}},"items":[{"id":"club.basic.mirrorball","fam":"mirrorball","theme":"basic","themeName":{"ko":"베이직","en":"Basic"},"tier":1,"img":"assets/club/art/basic/mirrorball.webp","bounds":[0.22461,0.04297,0.77539,0.87305],"ground":[0.5,0.04297]},{"id":"club.basic.stage","fam":"stage","theme":"basic","themeName":{"ko":"베이직","en":"Basic"},"tier":1,"img":"assets/club/art/basic/stage.webp","bounds":[0.03711,0.46094,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.basic.machine","fam":"machine","theme":"basic","themeName":{"ko":"베이직","en":"Basic"},"tier":1,"img":"assets/club/art/basic/machine.webp","bounds":[0.10742,0.05469,0.89062,0.93164],"ground":[0.49902,0.93164]},{"id":"club.basic.pole","fam":"pole","theme":"basic","themeName":{"ko":"베이직","en":"Basic"},"tier":1,"img":"assets/club/art/basic/pole.webp","bounds":[0.33203,0.05859,0.66602,0.93164],"ground":[0.49902,0.93164]},{"id":"club.modern.mirrorball","fam":"mirrorball","theme":"modern","themeName":{"ko":"모던 시티","en":"Modern City"},"tier":2,"img":"assets/club/art/modern/mirrorball.webp","bounds":[0.23633,0.04297,0.76172,0.87305],"ground":[0.499025,0.04297]},{"id":"club.modern.stage","fam":"stage","theme":"modern","themeName":{"ko":"모던 시티","en":"Modern City"},"tier":2,"img":"assets/club/art/modern/stage.webp","bounds":[0.03711,0.45312,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.modern.machine","fam":"machine","theme":"modern","themeName":{"ko":"모던 시티","en":"Modern City"},"tier":2,"img":"assets/club/art/modern/machine.webp","bounds":[0.125,0.05469,0.87305,0.93164],"ground":[0.49902,0.93164]},{"id":"club.modern.pole","fam":"pole","theme":"modern","themeName":{"ko":"모던 시티","en":"Modern City"},"tier":2,"img":"assets/club/art/modern/pole.webp","bounds":[0.33789,0.05859,0.66211,0.93164],"ground":[0.5,0.93164]},{"id":"club.gothic.mirrorball","fam":"mirrorball","theme":"gothic","themeName":{"ko":"고딕","en":"Gothic"},"tier":3,"img":"assets/club/art/gothic/mirrorball.webp","bounds":[0.22852,0.04297,0.77148,0.87305],"ground":[0.5,0.04297]},{"id":"club.gothic.stage","fam":"stage","theme":"gothic","themeName":{"ko":"고딕","en":"Gothic"},"tier":3,"img":"assets/club/art/gothic/stage.webp","bounds":[0.03711,0.45508,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.gothic.machine","fam":"machine","theme":"gothic","themeName":{"ko":"고딕","en":"Gothic"},"tier":3,"img":"assets/club/art/gothic/machine.webp","bounds":[0.14844,0.05469,0.85156,0.93164],"ground":[0.5,0.93164]},{"id":"club.gothic.pole","fam":"pole","theme":"gothic","themeName":{"ko":"고딕","en":"Gothic"},"tier":3,"img":"assets/club/art/gothic/pole.webp","bounds":[0.33594,0.05859,0.66211,0.93164],"ground":[0.49902,0.93164]},{"id":"club.baroque.mirrorball","fam":"mirrorball","theme":"baroque","themeName":{"ko":"바로크","en":"Baroque"},"tier":4,"img":"assets/club/art/baroque/mirrorball.webp","bounds":[0.24805,0.04297,0.75,0.87305],"ground":[0.499025,0.04297]},{"id":"club.baroque.stage","fam":"stage","theme":"baroque","themeName":{"ko":"바로크","en":"Baroque"},"tier":4,"img":"assets/club/art/baroque/stage.webp","bounds":[0.03711,0.46875,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.baroque.machine","fam":"machine","theme":"baroque","themeName":{"ko":"바로크","en":"Baroque"},"tier":4,"img":"assets/club/art/baroque/machine.webp","bounds":[0.13477,0.05469,0.86523,0.93164],"ground":[0.5,0.93164]},{"id":"club.baroque.pole","fam":"pole","theme":"baroque","themeName":{"ko":"바로크","en":"Baroque"},"tier":4,"img":"assets/club/art/baroque/pole.webp","bounds":[0.33594,0.05859,0.66406,0.93164],"ground":[0.5,0.93164]},{"id":"club.dancheong.mirrorball","fam":"mirrorball","theme":"dancheong","themeName":{"ko":"단청 한옥","en":"Hanok Palace"},"tier":3,"img":"assets/club/art/dancheong/mirrorball.webp","bounds":[0.24023,0.04297,0.75781,0.87305],"ground":[0.49902,0.04297]},{"id":"club.dancheong.stage","fam":"stage","theme":"dancheong","themeName":{"ko":"단청 한옥","en":"Hanok Palace"},"tier":3,"img":"assets/club/art/dancheong/stage.webp","bounds":[0.03711,0.45508,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.dancheong.machine","fam":"machine","theme":"dancheong","themeName":{"ko":"단청 한옥","en":"Hanok Palace"},"tier":3,"img":"assets/club/art/dancheong/machine.webp","bounds":[0.12109,0.05469,0.87891,0.93164],"ground":[0.5,0.93164]},{"id":"club.dancheong.pole","fam":"pole","theme":"dancheong","themeName":{"ko":"단청 한옥","en":"Hanok Palace"},"tier":3,"img":"assets/club/art/dancheong/pole.webp","bounds":[0.34375,0.05859,0.65625,0.93164],"ground":[0.5,0.93164]},{"id":"club.royal.mirrorball","fam":"mirrorball","theme":"royal","themeName":{"ko":"클래식 로열","en":"Classic Royal"},"tier":2,"img":"assets/club/art/royal/mirrorball.webp","bounds":[0.24609,0.04297,0.75391,0.87305],"ground":[0.5,0.04297]},{"id":"club.royal.stage","fam":"stage","theme":"royal","themeName":{"ko":"클래식 로열","en":"Classic Royal"},"tier":2,"img":"assets/club/art/royal/stage.webp","bounds":[0.03711,0.44336,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.royal.machine","fam":"machine","theme":"royal","themeName":{"ko":"클래식 로열","en":"Classic Royal"},"tier":2,"img":"assets/club/art/royal/machine.webp","bounds":[0.14258,0.05469,0.85547,0.93164],"ground":[0.49902,0.93164]},{"id":"club.royal.pole","fam":"pole","theme":"royal","themeName":{"ko":"클래식 로열","en":"Classic Royal"},"tier":2,"img":"assets/club/art/royal/pole.webp","bounds":[0.33203,0.05859,0.66797,0.93164],"ground":[0.5,0.93164]},{"id":"club.princess.mirrorball","fam":"mirrorball","theme":"princess","themeName":{"ko":"공주","en":"Princess"},"tier":3,"img":"assets/club/art/princess/mirrorball.webp","bounds":[0.22266,0.04297,0.77539,0.87305],"ground":[0.499025,0.04297]},{"id":"club.princess.stage","fam":"stage","theme":"princess","themeName":{"ko":"공주","en":"Princess"},"tier":3,"img":"assets/club/art/princess/stage.webp","bounds":[0.03711,0.42969,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.princess.machine","fam":"machine","theme":"princess","themeName":{"ko":"공주","en":"Princess"},"tier":3,"img":"assets/club/art/princess/machine.webp","bounds":[0.09766,0.05469,0.90039,0.93164],"ground":[0.49902,0.93164]},{"id":"club.princess.pole","fam":"pole","theme":"princess","themeName":{"ko":"공주","en":"Princess"},"tier":3,"img":"assets/club/art/princess/pole.webp","bounds":[0.33594,0.05859,0.66406,0.93164],"ground":[0.5,0.93164]},{"id":"club.space.mirrorball","fam":"mirrorball","theme":"space","themeName":{"ko":"우주","en":"Space"},"tier":4,"img":"assets/club/art/space/mirrorball.webp","bounds":[0.22266,0.04297,0.77734,0.87305],"ground":[0.5,0.04297]},{"id":"club.space.stage","fam":"stage","theme":"space","themeName":{"ko":"우주","en":"Space"},"tier":4,"img":"assets/club/art/space/stage.webp","bounds":[0.03711,0.45117,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.space.machine","fam":"machine","theme":"space","themeName":{"ko":"우주","en":"Space"},"tier":4,"img":"assets/club/art/space/machine.webp","bounds":[0.14062,0.05469,0.85742,0.93164],"ground":[0.49902,0.93164]},{"id":"club.space.pole","fam":"pole","theme":"space","themeName":{"ko":"우주","en":"Space"},"tier":4,"img":"assets/club/art/space/pole.webp","bounds":[0.30078,0.05859,0.69922,0.93164],"ground":[0.5,0.93164]},{"id":"club.brick_pop.mirrorball","fam":"mirrorball","theme":"brick_pop","themeName":{"ko":"블록 팝","en":"Brick Pop"},"tier":3,"img":"assets/club/art/brick_pop/mirrorball.webp","bounds":[0.23438,0.04297,0.76367,0.87305],"ground":[0.499025,0.04297]},{"id":"club.brick_pop.stage","fam":"stage","theme":"brick_pop","themeName":{"ko":"블록 팝","en":"Brick Pop"},"tier":3,"img":"assets/club/art/brick_pop/stage.webp","bounds":[0.03711,0.35938,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.brick_pop.machine","fam":"machine","theme":"brick_pop","themeName":{"ko":"블록 팝","en":"Brick Pop"},"tier":3,"img":"assets/club/art/brick_pop/machine.webp","bounds":[0.10742,0.05469,0.89258,0.93164],"ground":[0.5,0.93164]},{"id":"club.brick_pop.pole","fam":"pole","theme":"brick_pop","themeName":{"ko":"블록 팝","en":"Brick Pop"},"tier":3,"img":"assets/club/art/brick_pop/pole.webp","bounds":[0.31445,0.05859,0.68359,0.93164],"ground":[0.49902,0.93164]},{"id":"club.cozy_cabin.mirrorball","fam":"mirrorball","theme":"cozy_cabin","themeName":{"ko":"숲속 오두막","en":"Cozy Cabin"},"tier":2,"img":"assets/club/art/cozy_cabin/mirrorball.webp","bounds":[0.23633,0.04297,0.76172,0.87305],"ground":[0.499025,0.04297]},{"id":"club.cozy_cabin.stage","fam":"stage","theme":"cozy_cabin","themeName":{"ko":"숲속 오두막","en":"Cozy Cabin"},"tier":2,"img":"assets/club/art/cozy_cabin/stage.webp","bounds":[0.03711,0.47266,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.cozy_cabin.machine","fam":"machine","theme":"cozy_cabin","themeName":{"ko":"숲속 오두막","en":"Cozy Cabin"},"tier":2,"img":"assets/club/art/cozy_cabin/machine.webp","bounds":[0.0957,0.10352,0.9043,0.93164],"ground":[0.5,0.93164]},{"id":"club.cozy_cabin.pole","fam":"pole","theme":"cozy_cabin","themeName":{"ko":"숲속 오두막","en":"Cozy Cabin"},"tier":2,"img":"assets/club/art/cozy_cabin/pole.webp","bounds":[0.34766,0.05859,0.65039,0.93164],"ground":[0.49902,0.93164]},{"id":"club.pure_white.mirrorball","fam":"mirrorball","theme":"pure_white","themeName":{"ko":"퓨어 화이트","en":"Pure White"},"tier":2,"img":"assets/club/art/pure_white/mirrorball.webp","bounds":[0.2207,0.04297,0.77734,0.87305],"ground":[0.49902,0.04297]},{"id":"club.pure_white.stage","fam":"stage","theme":"pure_white","themeName":{"ko":"퓨어 화이트","en":"Pure White"},"tier":2,"img":"assets/club/art/pure_white/stage.webp","bounds":[0.03711,0.44141,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.pure_white.machine","fam":"machine","theme":"pure_white","themeName":{"ko":"퓨어 화이트","en":"Pure White"},"tier":2,"img":"assets/club/art/pure_white/machine.webp","bounds":[0.0957,0.08203,0.9043,0.93164],"ground":[0.5,0.93164]},{"id":"club.pure_white.pole","fam":"pole","theme":"pure_white","themeName":{"ko":"퓨어 화이트","en":"Pure White"},"tier":2,"img":"assets/club/art/pure_white/pole.webp","bounds":[0.32812,0.05859,0.67188,0.93164],"ground":[0.5,0.93164]},{"id":"club.jungle_haven.mirrorball","fam":"mirrorball","theme":"jungle_haven","themeName":{"ko":"정글","en":"Jungle Haven"},"tier":4,"img":"assets/club/art/jungle_haven/mirrorball.webp","bounds":[0.24414,0.04297,0.75586,0.87305],"ground":[0.5,0.04297]},{"id":"club.jungle_haven.stage","fam":"stage","theme":"jungle_haven","themeName":{"ko":"정글","en":"Jungle Haven"},"tier":4,"img":"assets/club/art/jungle_haven/stage.webp","bounds":[0.03711,0.45703,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.jungle_haven.machine","fam":"machine","theme":"jungle_haven","themeName":{"ko":"정글","en":"Jungle Haven"},"tier":4,"img":"assets/club/art/jungle_haven/machine.webp","bounds":[0.11523,0.05469,0.88281,0.93164],"ground":[0.49902,0.93164]},{"id":"club.jungle_haven.pole","fam":"pole","theme":"jungle_haven","themeName":{"ko":"정글","en":"Jungle Haven"},"tier":4,"img":"assets/club/art/jungle_haven/pole.webp","bounds":[0.35352,0.05859,0.64648,0.93164],"ground":[0.5,0.93164]},{"id":"club.default.mirrorball","fam":"mirrorball","theme":"default","themeName":{"ko":"낡은 방","en":"Old Room"},"tier":2,"img":"assets/club/art/default/mirrorball.webp","bounds":[0.23633,0.04297,0.76367,0.87305],"ground":[0.5,0.04297]},{"id":"club.default.stage","fam":"stage","theme":"default","themeName":{"ko":"낡은 방","en":"Old Room"},"tier":2,"img":"assets/club/art/default/stage.webp","bounds":[0.03711,0.45508,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.default.machine","fam":"machine","theme":"default","themeName":{"ko":"낡은 방","en":"Old Room"},"tier":2,"img":"assets/club/art/default/machine.webp","bounds":[0.14062,0.05469,0.85742,0.93164],"ground":[0.49902,0.93164]},{"id":"club.default.pole","fam":"pole","theme":"default","themeName":{"ko":"낡은 방","en":"Old Room"},"tier":2,"img":"assets/club/art/default/pole.webp","bounds":[0.32812,0.05859,0.67188,0.93164],"ground":[0.5,0.93164]},{"id":"club.oak.mirrorball","fam":"mirrorball","theme":"oak","themeName":{"ko":"오크","en":"Cozy Oak"},"tier":2,"img":"assets/club/art/oak/mirrorball.webp","bounds":[0.21484,0.04297,0.7832,0.87305],"ground":[0.49902,0.04297]},{"id":"club.oak.stage","fam":"stage","theme":"oak","themeName":{"ko":"오크","en":"Cozy Oak"},"tier":2,"img":"assets/club/art/oak/stage.webp","bounds":[0.03711,0.45312,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.oak.machine","fam":"machine","theme":"oak","themeName":{"ko":"오크","en":"Cozy Oak"},"tier":2,"img":"assets/club/art/oak/machine.webp","bounds":[0.11914,0.05469,0.88086,0.93164],"ground":[0.5,0.93164]},{"id":"club.oak.pole","fam":"pole","theme":"oak","themeName":{"ko":"오크","en":"Cozy Oak"},"tier":2,"img":"assets/club/art/oak/pole.webp","bounds":[0.31641,0.05859,0.68359,0.93164],"ground":[0.5,0.93164]},{"id":"club.ribbon.mirrorball","fam":"mirrorball","theme":"ribbon","themeName":{"ko":"리본 궁전","en":"Ribbon Palace"},"tier":3,"img":"assets/club/art/ribbon/mirrorball.webp","bounds":[0.23633,0.04297,0.76367,0.87305],"ground":[0.5,0.04297]},{"id":"club.ribbon.stage","fam":"stage","theme":"ribbon","themeName":{"ko":"리본 궁전","en":"Ribbon Palace"},"tier":3,"img":"assets/club/art/ribbon/stage.webp","bounds":[0.03711,0.44922,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.ribbon.machine","fam":"machine","theme":"ribbon","themeName":{"ko":"리본 궁전","en":"Ribbon Palace"},"tier":3,"img":"assets/club/art/ribbon/machine.webp","bounds":[0.10352,0.05469,0.89648,0.93164],"ground":[0.5,0.93164]},{"id":"club.ribbon.pole","fam":"pole","theme":"ribbon","themeName":{"ko":"리본 궁전","en":"Ribbon Palace"},"tier":3,"img":"assets/club/art/ribbon/pole.webp","bounds":[0.33008,0.05859,0.66992,0.93164],"ground":[0.5,0.93164]},{"id":"club.lavender.mirrorball","fam":"mirrorball","theme":"lavender","themeName":{"ko":"라벤더 드림","en":"Lavender Dream"},"tier":3,"img":"assets/club/art/lavender/mirrorball.webp","bounds":[0.23242,0.04297,0.76758,0.87305],"ground":[0.5,0.04297]},{"id":"club.lavender.stage","fam":"stage","theme":"lavender","themeName":{"ko":"라벤더 드림","en":"Lavender Dream"},"tier":3,"img":"assets/club/art/lavender/stage.webp","bounds":[0.03711,0.46094,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.lavender.machine","fam":"machine","theme":"lavender","themeName":{"ko":"라벤더 드림","en":"Lavender Dream"},"tier":3,"img":"assets/club/art/lavender/machine.webp","bounds":[0.13477,0.05469,0.86523,0.93164],"ground":[0.5,0.93164]},{"id":"club.lavender.pole","fam":"pole","theme":"lavender","themeName":{"ko":"라벤더 드림","en":"Lavender Dream"},"tier":3,"img":"assets/club/art/lavender/pole.webp","bounds":[0.33008,0.05859,0.66797,0.93164],"ground":[0.49902,0.93164]},{"id":"club.forest.mirrorball","fam":"mirrorball","theme":"forest","themeName":{"ko":"숲속 코티지","en":"Forest Cottage"},"tier":2,"img":"assets/club/art/forest/mirrorball.webp","bounds":[0.24023,0.04297,0.75781,0.87305],"ground":[0.49902,0.04297]},{"id":"club.forest.stage","fam":"stage","theme":"forest","themeName":{"ko":"숲속 코티지","en":"Forest Cottage"},"tier":2,"img":"assets/club/art/forest/stage.webp","bounds":[0.03711,0.41406,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.forest.machine","fam":"machine","theme":"forest","themeName":{"ko":"숲속 코티지","en":"Forest Cottage"},"tier":2,"img":"assets/club/art/forest/machine.webp","bounds":[0.14648,0.05469,0.85156,0.93164],"ground":[0.49902,0.93164]},{"id":"club.forest.pole","fam":"pole","theme":"forest","themeName":{"ko":"숲속 코티지","en":"Forest Cottage"},"tier":2,"img":"assets/club/art/forest/pole.webp","bounds":[0.32422,0.05859,0.67578,0.93164],"ground":[0.5,0.93164]},{"id":"club.moon.mirrorball","fam":"mirrorball","theme":"moon","themeName":{"ko":"달 기지","en":"Moon Station"},"tier":4,"img":"assets/club/art/moon/mirrorball.webp","bounds":[0.24219,0.04297,0.75586,0.87305],"ground":[0.499025,0.04297]},{"id":"club.moon.stage","fam":"stage","theme":"moon","themeName":{"ko":"달 기지","en":"Moon Station"},"tier":4,"img":"assets/club/art/moon/stage.webp","bounds":[0.03711,0.47852,0.96094,0.86914],"ground":[0.49902,0.86914]},{"id":"club.moon.machine","fam":"machine","theme":"moon","themeName":{"ko":"달 기지","en":"Moon Station"},"tier":4,"img":"assets/club/art/moon/machine.webp","bounds":[0.11719,0.05469,0.88281,0.93164],"ground":[0.5,0.93164]},{"id":"club.moon.pole","fam":"pole","theme":"moon","themeName":{"ko":"달 기지","en":"Moon Station"},"tier":4,"img":"assets/club/art/moon/pole.webp","bounds":[0.33203,0.05859,0.66797,0.93164],"ground":[0.5,0.93164]}],"props":[]};
+  /* End LingoPet Club destination */
   const PicnicCore = (() => {
     const D = PICNIC_DATA, MAX = D.visit.maxMinutes * 60000, ORDER = D.order;
     const ITEM = {};
@@ -13975,6 +14008,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const famOf = (v) => (v.prop ? null : D.dest[v.dest].fam[v.fam]);
     /* 277단계: 장소마다 한 세트 = 1,010코인 ≈ 하루 20분 일주일 (방 테마 한 세트와 같음, build/econ/sim20.py). 테마·색은 모두 같은 값 · 마당 Basic만 50% */
     const PRICE = { beach: { parasol: 300, chair: 250, mat: 230, sandcastle: 230 }, camp: { tent: 400, chair: 320, rack: 290 }, yard: { birdhouse: 300, pool: 270, statue: 230, sandbox: 210, slide: 300, swing: 280, trampoline: 260 } };      // 298: 놀이기구 3종 (마당 Basic은 반값)
+    PRICE.club = { mirrorball: PRICE.beach.mat, stage: PRICE.beach.parasol, machine: PRICE.beach.chair, pole: PRICE.beach.sandcastle };
     function price(id) {
       const v = ITEM[id]; if (!v || v.prop) return 0;
       const p = (PRICE[v.dest] || {})[v.fam] || 0;
@@ -14020,7 +14054,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       place(S, id);
       return { ok: true, price: cost, dest: v.dest };
     }
-    const itemName = (v) => (v.prop ? v.name.en : v.dest === 'yard' ? `${v.themeName.en} ${famOf(v).name.en}` : `${D.colors[v.color].en} ${famOf(v).name.en}`);
+    const itemName = (v) => (v.prop ? v.name.en : v.themeName ? `${v.themeName.en} ${famOf(v).name.en}` : `${D.colors[v.color].en} ${famOf(v).name.en}`);
     /* 체류 */
     function visitNow(S, t) { const v = ensure(S).visit; if (!v || !(v.to > t) || !S.dog || v.pet !== S.dog.id) return null; return v; }
     function start(S, dest, t, pauses) {
@@ -14055,7 +14089,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
 
   const Picnic = (() => {
     const DATA = PICNIC_DATA, C = PicnicCore, ORDER = DATA.order;
-    const NAME = { yard: 'Yard', beach: 'Beach', camp: 'Campground' };
+    const NAME = { yard: 'Yard', beach: 'Beach', camp: 'Campground', club: 'Club' };
     const X = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
     const RM_ = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14184,6 +14218,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
 
     /* ───────── 현장 (Scene) ───────── */
     const Scene = (() => {
+      let clubHost=null;
       let st = null;      // { v, dest, stage, bgEl, W, H, tf, token, edit, pet, timers[] }
       const later = (f, ms) => { const t = setTimeout(() => { if (st) f(); }, ms); if (st) st.timers.push(t); return t; };
       function geo() {
@@ -14663,6 +14698,22 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           let w = null; try { Pet.picnicTick(); w = Pet.picnicNow(); } catch (e) { w = null; }
           if (!w) { Shell.go(Room, {}); return; }
           const dest = w.dest;
+          if (dest === 'club') {
+            clubHost = window.LingoPetClubHost.mount({
+              view:v, visit:w, Pet, C, Shell, Room, Baby, Sound, AudioHub, breedOf, icons:IC,
+              openShop:()=>openShop('club'),
+              makeWallet:()=>{
+                const rewards=window.LingoPetClubReward;
+                if (Pet.gradTry) return rewards.guest(Pet,'practice');
+                if (Cloud.user) return rewards.live(Pet,Cloud);
+                if (Pet.mode==='guest') return rewards.guest(Pet,'device');
+                return {read:async()=>({balance:Pet.S.coins.balance}),
+                        claim:async()=>{throw Error('Sign in again to collect your daily coins.');}};
+              }
+            });
+            return;
+          }
+
           Shell.title(destName(dest)); Shell.back(() => Shell.go(Room, {})); Sound.song('calm');      // 뒤로 = 보기만 닫음 (체류는 그대로)
           v.classList.remove('scroll');
           const sec = mk('section', 'room pr full pk-scene', `<div class="pr-room pk-room"><div class="pk-stage" data-dest="${dest}">${img(DATA.dest[dest].bg, 'pk-bg')}<div class="pk-layer"></div></div>
@@ -14689,6 +14740,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           idle(); birdLoop(true);
         },
         unmount() {
+          if (clubHost) { clubHost.destroy(); clubHost=null; return; }
           if (!st) return; if (st.pick) { st.pick.destroy(); st.pick = null; } stopYardAction(); if (st.offDoc) st.offDoc(); st.timers.forEach(clearTimeout); removeEventListener('resize', st.onR); if (st.ro) st.ro.disconnect(); st = null;      // 애니메이션만 정리 (체류는 그대로)
         },
       };
@@ -14699,7 +14751,30 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
        자료: 친구 board.room.pk = { yard|beach|camp: { 가구 id: [x, y] } } (x, y = 보이는 무대 비율 · 내 장면과 같은 셈) */
     const FView = (() => {
       let fv = null;
+      /* 300단계: 친구 클럽 — 클럽 그림 엔진(window.LingoPetClub)으로 주인이 보는 것과 같은 자리·같은 비율 (900×660 무대를 화면 안에 맞춤 · 펫 없이 · 켜 둔 미러볼은 켜진 채) */
+      const CJ = {}, CI = {};
+      const cj = (n) => CJ[n] || (CJ[n] = fetch('assets/club/' + n).then((r) => { if (!r.ok) throw Error(n); return r.json(); }).catch((e) => { delete CJ[n]; throw e; }));
+      const ci = (p) => CI[p] || (CI[p] = new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { delete CI[p]; no(Error(p)); }; im.src = 'assets/club/' + p; }));
+      async function drawClub() {
+        const me = fv, api = window.LingoPetClub; if (!me || !api) return;
+        const r = me.stage.getBoundingClientRect(), W = r.width || 1, H = r.height || 1, w = Math.min(W, H * api.width / api.height), h = w * api.height / api.width;
+        let cv = me.stage.querySelector('.pk-fvc');
+        if (!cv) { me.bg.style.display = 'none'; me.stage.insertAdjacentHTML('afterbegin', '<div class="pk-fvb" aria-hidden="true"></div>'); cv = mk('canvas', 'pk-fvc'); cv.width = api.width; cv.height = api.height; me.stage.appendChild(cv); }
+        cv.style.cssText = `left:${(W - w) / 2}px;top:${(H - h) / 2}px;width:${w}px;height:${h}px`;
+        if (me.clubDone) return; me.clubDone = true;
+        try {
+          const [furniture, pets] = await Promise.all([cj('furniture.json'), cj('pets.json')]); if (fv !== me) return;
+          const known = new Set(furniture.items.map((i) => i.id)), at = me.pk.club || {};
+          const list = Object.entries(at).filter(([id, a]) => known.has(id) && Array.isArray(a) && isFinite(a[0]) && isFinite(a[1])).map(([id, a]) => ({ id, x: +a[0], y: +a[1] }));
+          const paths = [...new Set(furniture.items.filter((i) => list.some((q) => q.id === i.id)).map((i) => i.art.base))];
+          const [bg, ...arts] = await Promise.all([ci('background.webp'), ...paths.map(ci)]); if (fv !== me) return;
+          const room = api.bind({ breed: 'maltese', age: 'adult', pets, furniture, theme: 'basic', placements: list, background: bg, petImage: null, art: Object.fromEntries(paths.map((q, k) => [q, arts[k]])) });
+          const s0 = api.sample(room, null, 0, { mirrors: Object.fromEntries(list.filter((q) => at[q.id][2]).map((q) => [q.id, true])), reduced: true }); s0.hidePet = true;
+          api.draw(cv.getContext('2d'), room, s0); if (window.__pkFriend) window.__pkFriend.n = list.length;
+        } catch (e) { me.clubDone = false; console.warn('friend club', e); }
+      }
       function draw() {
+        if (fv && fv.dest === 'club') { drawClub(); return; }
         if (!fv) return; const r = fv.stage.getBoundingClientRect(), W = r.width || 1, H = r.height || 1, [bw, bh] = DATA.dest[fv.dest].size || [1536, 1024];
         const s0 = Math.max(W / bw, H / bh), dw = bw * s0, dh = bh * s0, ox = (W - dw) / 2, oy = (H - dh) / 2, U = Math.min(dw, Math.max(W, H * 0.8));
         fv.bg.style.cssText = `left:${ox}px;top:${oy}px;width:${dw}px;height:${dh}px`;
@@ -14733,7 +14808,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const viewFriend = (pk, back) => Shell.go(FView, { pk, back });
 
     /* ───────── 상점: Furniture 안에서 Room · Yard · Beach · Camp ───────── */
-    const PLACES = [['room', 'Room'], ['yard', 'Yard'], ['beach', 'Beach'], ['camp', 'Camp']];
+    const PLACES = [['room', 'Room'], ['yard', 'Yard'], ['beach', 'Beach'], ['camp', 'Camp'], ['club','Club']];
     function placeChips(cur, pick) {
       const row = mk('div', 'sty-chips pk-places'); row.setAttribute('role', 'tablist');
       PLACES.forEach(([k, n]) => { const b = mk('button', 'sty-chip' + (k === cur ? ' on' : ''), X(n)); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === cur));
@@ -14771,7 +14846,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       setInterval(() => { try { Pet.picnicTick(); } catch (e) { /* 무시 */ } }, 15000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) try { Pet.picnicTick(); } catch (e) { /* 무시 */ } });
     }
-    window.__picnic = { Picker, open: () => Picker.open(), go: (d) => { const r = Pet.picnicStart(d); if (r.ok) Shell.go(Scene, { dest: d }); return r; }, scene: () => Scene, view: () => { const w = Pet.picnicNow(); if (w) Shell.go(Scene, { dest: w.dest }); return !!w; } };      // 확인용
+    window.__picnic = { Picker, open: () => Picker.open(), go: (d) => { const r = Pet.picnicStart(d); if (r.ok) Shell.go(Scene, { dest: d }); return r; }, scene: () => Scene, friend: (pk, dest) => Shell.go(FView, { pk, dest, back: () => Shell.go(Room, {}) }), shop: (d) => openShop(d), view: () => { const w = Pet.picnicNow(); if (w) Shell.go(Scene, { dest: w.dest }); return !!w; } };      // 확인용
     return { btnHTML, room, Scene, placeChips, shopBody, openShop, init, NAME, iconHTML, viewFriend, FView };
   })();
   Picnic.init();
@@ -18308,7 +18383,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      · 안드로이드에서 설치 창을 바로 띄울 수 있으면(beforeinstallprompt) '지금 설치하기' 단추 하나로
      · 카카오톡 같은 앱 안 브라우저에서는 먼저 InApp 안내(사파리/크롬에서 열기)가 뜸 → 이 안내는 그다음에 */
   const InstallGuide = (() => {
-    const ICO = 'data:image/webp;base64,UklGRmwEAABXRUJQVlA4IGAEAAAQGACdASpgAGAAPlEmj0YjoiEhIOxQcAoJYwDTzGV5hRNucBtgPMBuQHUAc+17KL9Dqa399qD4ZuUNN3WZt/fuX7gn8e/pf+74B0s21cO7w/J7TXhV2slJDkc+m7dDdDy+QEhroTHPU+GEP/8qCWbLD1fzzOxG+OsCkneaC9NevhrG2csVsZFGMrNbDxAdR4WS11wgGrumTDZYvjtYyJ4YizdnJOOYn1xynJ2OrBSzbmkN7Msdv4am5dL/6j648YAKb6iPxrn1oAAA/vuqVkSH/+CClyphx1mqy5tKm9TFOhd81pEE++c4BZR4OHGU3yzpIUB1YU+5Umh60v/wXIvYCt1dVrUpBSTQdGeEj0UgEcXxArP7C1T291RBTdg6VHf+LF+VjYgDUulThjBqAivGFLHLkA2gE0G/k62rUO1jPaqXZFzlPOUPDTaFqZcRO1hE57W6mUHJS/5P46IU94i6w67WquVVDo9rCKfBlhpn3+XrP5ggD6CKbEiI/R9B0an8X+OnGlgipG1jO/LmwuqVZaDKQ0c5TfudFWOrgFmd0lwSH8UwZLVGekJnKGNE3QuJtWV+cWTaH7FPmnePgf2cNT8Z98x5L6fGL0wOQl35kNEV6cCEcKG6yP457422/v+gimKAx073pLkfUf/IX3Suqtrl3e3XuiuQdt9T5ATym2MnDbl909v9nN3X0rsRjSlv/yeKytW3c3h+5qsKzK2Rwz9cj2qSY217GsgOdtAdMFAA1L5VH0mt5JiDUsAZ1CmmaHUid94bDeRadTIj9Kuw505RH+t8r20H6ON2TgktvsxKk5Lm6WRttE41sGlQ75jtO/wFa4/wv/6HRonmP8iaMHiz+Cc0UcnbB4gZoRn/E37f7/zvH8H8d42w8f/Pr35F+PkIQ0bmwi6nw5z5eD3IjXDX/IIr5duwAdH9SzGzQUOSgSQ9pU0zSbdf/iCxV2yNF+eR6OWBL7Sp4yLarbKDNMItWc5ViceJf62MEhs2f7uhv5qmstn9zEG/6IfXuHgfCWMRwq92eH4XSMFx5BPUBjxe2f4+yv1F9Qyc9Z2Cf73E74Bitpf8wemSpIdWqfl4FCHymBVnjIA49I279MIVUAkMrsMF4HiSTzI+uZzIiDicCGiKUSG1JNUF2EfxXOAd6/T9cLysvZgKhE2Nel7vLemo/eXvfzk/LS3wfDtCa+QkMclV24MYK+XtyNZAiRphMJjkH+OpT1Gg5iiF8tktLZ3dz11aO/UnJTB0ZOL5c0pzhraKDdzG3Z/pQ7ezP6luiu5I8cQ2rNk1tQSMiDMee0HCEXpfH4OcD3B6MkC2rCmll3wdnh38F78wWZnvuU84gt3akQVccvqXcUTPfeV45jSIj/f9za/qOYzWlLIDSlT9P4PChpoBa7PpTbFQ3W58siUCQpP+RSExAh0jdZ8BGdnbgB4oYZwVCzV/dYmVQdre+lhSomPL/J1iO4/zZ01x6JieXup9zDwRwvvk6AAA';      // 앱 아이콘 (작게, 파일 없이)
+    const ICO = 'data:image/webp;base64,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';      // 앱 아이콘 (작게, 파일 없이)
     const ua = navigator.userAgent || '';
     const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
     const android = /Android/i.test(ua), samsung = /SamsungBrowser/i.test(ua);
@@ -18831,7 +18906,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return data.session.access_token;
     }
     const yutTotal = () => rpc('yut_my_total', {});
-    return { yutToken, yutTotal, on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits, outingPets,
+    return { yutToken, yutTotal, clubDaily: (claim,zone,id,uid) => rpc('lingopet_club_wallet',{p_claim:claim,p_zone:zone,p_request:id,p_expected:uid}), on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits, outingPets,
       request: (id) => rpc('request_friend', { target: id }), answer: (id, ok) => rpc('answer_friend', { other: id, ok: !!ok }), unfriend: (id) => rpc('unfriend', { other: id }),
       sendPet: (host, pet, minutes, nick) => rpc('send_pet', { host_id: host, pet_info: pet, minutes, nick }),
       patPet: (host) => rpc('pat_pet', { host_id: host }), takePats: () => rpc('take_pats', {}),      // 298단계: 친구 펫 쓰다듬기 (+5 · 하루 4번) · 내 펫이 받은 쓰다듬기 가져오기
@@ -18891,7 +18966,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const cards = (S.album && Array.isArray(S.album.cards) ? S.album.cards : []).slice(0, 72).map((c) => ({ n: c.n, m: c.m, breed: c.breed, k: c.k, st: c.st, name: c.name, outfit: c.outfit || '' }));
       let sp = 'dog'; try { sp = D ? spOf(D.breed).id : 'dog'; } catch (e) { sp = 'dog'; }
       const items = {}; try { const hm = S.home && S.home[sp]; Object.entries((hm && hm.items) || {}).forEach(([id, r]) => { if (r && r.slot) items[id] = Object.assign({ slot: r.slot }, r.pos ? { pos: r.pos } : {}, r.on ? { on: 1 } : {}, Array.isArray(r.shelf) && r.shelf.some(Boolean) ? { shelf: r.shelf.slice(0, 6) } : {}); }); } catch (e) { /* 무시 */ }      // 298: 진열장 선반도 (친구가 볼 수 있게)
-      const pk = {}; try { const P = S.picnic && S.picnic.scene; ['yard', 'beach', 'camp'].forEach((dk) => { const it = P && P[dk] && P[dk].items; if (!it) return; const o = {}; Object.entries(it).slice(0, 40).forEach(([id, a]) => { if (a && isFinite(a.x) && isFinite(a.y)) o[id] = [+(+a.x).toFixed(3), +(+a.y).toFixed(3)]; }); if (Object.keys(o).length) pk[dk] = o; }); } catch (e) { /* 무시 */ }      // 298: 꾸민 마당·바닷가·캠핑장 (친구 방에서 구경)
+      const pk = {}; try { const P = S.picnic && S.picnic.scene; ['yard', 'beach', 'camp', 'club'].forEach((dk) => { const it = P && P[dk] && P[dk].items; if (!it) return; const o = {}; Object.entries(it).slice(0, 40).forEach(([id, a]) => { if (a && isFinite(a.x) && isFinite(a.y)) o[id] = dk === 'club' && P[dk].mirrors && P[dk].mirrors[id] ? [+(+a.x).toFixed(3), +(+a.y).toFixed(3), 1] : [+(+a.x).toFixed(3), +(+a.y).toFixed(3)]; }); /* 300: 클럽은 켜 둔 미러볼 표시(셋째 칸) */ if (Object.keys(o).length) pk[dk] = o; }); } catch (e) { /* 무시 */ }      // 298: 꾸민 마당·바닷가·캠핑장 (친구 방에서 구경)
       const coins = Math.max(0, Math.round((S.coins && (S.coins.earned || S.coins.balance)) || 0));      // 298: 지금까지 모은 코인
       return { nick: String((S.profile && S.profile.nick) || 'Player').slice(0, 20), xp: Math.max(0, Math.round(xp)), grads: GL.length,
         pet: D ? { outfit: D.outfit || '', breed: D.breed, name: D.name, k: k || '', st: D.status || 'home' } : null,
@@ -23686,7 +23761,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.48.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.49.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
