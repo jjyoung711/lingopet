@@ -8110,12 +8110,18 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       pooPick(S, walkId, now) {
         upgrade(S); S.pooDone = S.pooDone || {}; const W = C.walk, P = S.walkPend;
         if (!walkId || S.pooDone[walkId] || !P || P.walkId !== walkId) return { ok: false, why: 'done' };
-        if (S.bags < 1) return { ok: false, why: 'bags' };
-        S.bags -= 1; S.coins.balance += W.poo; S.coins.earned += W.poo;
+        let gain = W.poo;
+        if (S.bags < 1) {      // 282단계: 봉투가 없고 코인도 모자라면 줍는 그 자리에서 봉투값을 빼고 줌(갇히지 않게)
+          if (S.coins.balance >= W.bag) return { ok: false, why: 'bags' };
+          gain = W.poo - W.bag; S.coins.spent += W.bag;
+          push(S.purchases, { t: now, id: 'bag', price: W.bag }, 100);
+          push(S.ledger, { t: now, d: -W.bag, w: 'Bought a poop bag' }, 200);
+        } else S.bags -= 1;
+        S.coins.balance += gain; S.coins.earned += W.poo;
         S.pooDone[walkId] = now; const ks = Object.keys(S.pooDone); if (ks.length > 60) ks.sort((a, b) => S.pooDone[a] - S.pooDone[b]).slice(0, ks.length - 60).forEach((k) => delete S.pooDone[k]);
         P.picked = true;                                                // 산책은 이어서 (끝나면 지움)
         push(S.ledger, { t: now, d: W.poo, w: 'Picked up poop on a walk' }, 200);
-        return { ok: true, gain: W.poo, bags: S.bags, coins: S.coins.balance };
+        return { ok: true, gain, bags: S.bags, coins: S.coins.balance };
       },
       pendClear(S) { S.walkPend = null; return { ok: true }; },
       /* 산책 끝 (하나의 작업): 같은 산책(walkId)은 한 번만 · 그 펫이 지금 키우는 펫이고 살아 있을 때 · 공용 목줄 · 그 펫 애정도 +20 */
@@ -15118,9 +15124,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const paint = (msg) => {
           if (!S || S.my !== my) return;
           const bags = Pet.bags(), bal = Pet.S.coins.balance, W = PET_CONFIG.walk;
-          ui.innerHTML = bags > 0 ? `<button class="wk-pick-b" type="button">${BAG_IC}<span>Pick up</span></button>`
-            : bal >= W.bag ? `<button class="wk-buybag" type="button">${BAG_IC}<span>Buy a bag · ${coinIc()}${W.bag}</span></button>`
-            : `<p class="wk-pick-m">${msg || 'Not enough coins for a bag.'}</p><button class="wk-later" type="button">Continue later</button>`;
+          ui.innerHTML = bags > 0 || bal < W.bag ? `<button class="wk-pick-b" type="button">${BAG_IC}<span>Pick up</span></button>`      // 282: 코인이 모자라면 줍고 나서 봉투값을 뺌
+            : `<button class="wk-buybag" type="button">${BAG_IC}<span>Buy a bag · ${coinIc()}${W.bag}</span></button>`;
           place();
           const pk = ui.querySelector('.wk-pick-b'), bb = ui.querySelector('.wk-buybag'), lt = ui.querySelector('.wk-later');
           if (pk) pk.addEventListener('click', pick);
