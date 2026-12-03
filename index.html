@@ -3613,6 +3613,9 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 .hub-card.conj .hb-big{background:#8E6BF2;font-size:22px}
 .cj-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:110px}
 .cj-col h3{margin:0 2px 8px;font:900 14px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2,#6B7873)}
+.cj-col h3 .hl{display:inline-block;padding:3px 8px 2px;border-radius:6px;color:#2E3A36;background:linear-gradient(100deg,transparent 2%,var(--hl) 4%,var(--hl) 96%,transparent 98%)}      /* 287단계: 형광펜 */
+.cj-col h3 .hl.w{--hl:#FFE27A}
+.cj-col h3 .hl.e{--hl:#DCD2FF}
 .cj-list{display:flex;flex-direction:column;gap:10px}
 .cj-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 12px 12px;border-radius:20px;border:3px solid var(--line,#E3E8EE);background:#fff;cursor:pointer;font:700 14px/1.25 var(--font-ui);color:var(--ink,#26303A);transition:border-color .15s,background .15s,transform .15s}
 .cj-opt:active{transform:scale(.98)}
@@ -16765,12 +16768,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       boxes: [{ k: 'a', label: '-아요' }, { k: 'eo', label: '-어요' }, { k: 'hae', label: '-해요' }],
     }, {
       id: 'b-irr', name: 'ㅂ Irregular', ko: 'ㅂ → 우 + 어요', short: 'ㅂ → 워요', form: formOf('birr'), kinds: ['badj'], anim: 'birr',
-      boxes: [{ k: 'a', label: '-아요' }, { k: 'eo', label: '-어요' }, { k: 'hae', label: '-해요' }],
+      boxes: [{ k: 'eo', label: '-어요' }],      // 285단계: ㅂ 불규칙은 -어요 하나만
     }, {
       id: 'future', name: 'Future', ko: '-을 / ㄹ 거예요', short: '을/ㄹ 거예요', form: formOf('future'), kinds: ['verb'], anim: 'future',
       boxes: [{ k: 'eul', label: '-을 거예요' }, { k: 'l', label: '-ㄹ 거예요' }],
     }, {
-      id: 'past', name: 'Past', ko: '-았어요 / -었어요 / -했어요', short: '았/었/했어요', form: formOf('past'), kinds: ['verb'], anim: 'past',
+      id: 'past', name: 'Past', ko: '-았어요 / -었어요 / -했어요', short: '았/었/했어요', form: formOf('past'), kinds: ['verb', 'adj'], anim: 'past',      // 286단계: 형용사도 과거
       boxes: [{ k: 'a', label: '-았어요' }, { k: 'eo', label: '-었어요' }, { k: 'hae', label: '-했어요' }],
     }];
     ENDINGS.forEach((x) => { if (!x.kinds) x.kinds = x.noun ? ['noun'] : ['verb']; });
@@ -16890,7 +16893,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       let g = o.group || null, e = o.ending || null;
       const fits = (G0, E0) => !!G0 && !!E0 && E0.kinds.includes(G0.kind);      // 269단계: 동사·형용사·ㅂ 형용사·명사마다 맞는 어미만
       const wrap = h('section', 'cj-pick', `<h2 class="h-title">Choose Words + Ending</h2>
-        <div class="cj-cols"><div class="cj-col"><h3>Words</h3><div class="cj-list" data-side="g"></div></div><div class="cj-col"><h3>Endings</h3><div class="cj-list" data-side="e"></div></div></div>
+        <div class="cj-cols"><div class="cj-col"><h3><span class="hl w">Words</span></h3><div class="cj-list" data-side="g"></div></div><div class="cj-col"><h3><span class="hl e">Endings</span></h3><div class="cj-list" data-side="e"></div></div></div>
         <div class="rv-foot"><div class="rv-sum" aria-live="polite"></div><button type="button" class="cta rv-go">Start</button></div>`);
       const gl = wrap.querySelector('[data-side="g"]'), el = wrap.querySelector('[data-side="e"]'), sum = wrap.querySelector('.rv-sum'), go = wrap.querySelector('.rv-go');
       lv.groups.forEach((x) => {
@@ -16943,7 +16946,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           : [['하다 → 해요', 'hae', ['공부하다']], ['ㅏ ㅗ → 아요', 'a', ['앉다', '놀다']], ['ㅓ ㅜ ㅣ … → 어요', 'eo', ['먹다', '읽다']], ['ㅗ + ㅏ = ㅘ · ㅜ + ㅓ = ㅝ', 'merge', ['가다', '보다', '배우다', '마시다']]],
         birr: [['ㅂ → 우 + 어요', 'eo', ['춥다', '덥다', '어렵다', '귀엽다']]],
         future: [['After Consonant + 을 거예요', 'eul', ['먹다', '읽다']], ['After Vowel + ㄹ 거예요', 'l', ['보다', '공부하다', '만나다']]],
-        past: [['하다 → 했어요', 'hae', ['공부하다']], ['ㅏ ㅗ → 았어요', 'a', ['앉다', '가다', '보다']], ['ㅓ ㅜ ㅣ … → 었어요', 'eo', ['먹다', '배우다', '마시다']]],
+        past: adj ? [['하다 → 했어요', 'hae', ['친절하다']], ['ㅏ ㅗ → 았어요', 'a', ['많다', '좋다']], ['ㅓ ㅜ ㅣ … → 었어요', 'eo', ['맛있다', '재미없다']], ['ㅏ + ㅏ = ㅏ', 'merge', ['비싸다', '싸다']]]
+          : [['하다 → 했어요', 'hae', ['공부하다']], ['ㅏ ㅗ → 았어요', 'a', ['앉다', '가다', '보다']], ['ㅓ ㅜ ㅣ … → 었어요', 'eo', ['먹다', '배우다', '마시다']]],
       };
       const cards = SETS[E.anim] || SETS.present;
       const wrap = h('section', 'cj-rules', cards.map(([head, k, ws]) => `<div class="cj-card rule ${k === 'merge' ? 'merge' : k} k-${k}"><h3 lang="ko">${head}</h3>${ws.map((w) => { const x = X2(w); return `<button type="button" class="cj-ex cja-ex" data-w="${w}" data-say="${x.P.out}"><span class="cja">${CJA.html(x.P)}</span><span class="cj-spk">${CJ_SPK}</span></button>`; }).join('')}</div>`).join('')
@@ -16976,7 +16980,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       G = { E, words, i: 0, right: 0, first: 0, A: null, tries: 0, sess: 'cj' + Date.now().toString(36), done: [] };
       v.replaceChildren(h('section', 'cj-game', `<div class="cj-top"><div class="cj-bar"><i></i></div><span class="cj-cnt"></span></div>
         <div class="cj-stage"><div class="cj-pic"></div><p class="cj-mean"></p><div class="cj-hint" aria-live="polite"></div><div class="cj-card-slot"></div><div class="cj-pop" aria-live="polite"></div></div>
-        <div class="cj-boxes" style="grid-template-columns:repeat(${E.boxes.length},1fr)">${E.boxes.map((bx) => `<button type="button" class="cj-box${bx.label.length > 4 ? ' lg' : ''}" data-k="${bx.k}" lang="ko"><span>${bx.label}</span></button>`).join('')}</div>`));
+        <div class="cj-boxes" style="grid-template-columns:${E.boxes.length > 1 ? `repeat(${E.boxes.length},1fr)` : `min(100%,200px);justify-content:center`}">${E.boxes.map((bx) => `<button type="button" class="cj-box${bx.label.length > 4 ? ' lg' : ''}" data-k="${bx.k}" lang="ko"><span>${bx.label}</span></button>`).join('')}</div>`));
       v.querySelectorAll('.cj-box').forEach((bx) => bx.addEventListener('click', () => { if (!G.busy && !G.dragged) choose(bx.dataset.k, bx); }));
       show();
     }
