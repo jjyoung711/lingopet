@@ -42,13 +42,21 @@ export function attachHost(app) {
     })();
     try { await walletJob; } finally { walletJob = null; }
   }
-  function close() {
+  function close(byUser) {
     if (!overlay) return;
     const restored = focusReturn;
     const current = overlay; overlay = null; openAccount = null; focusReturn = null;
     current.close(); current.remove();
     if (restored?.isConnected) restored.focus();
     drawInvites(); syncCoins(true);
+    if (byUser === true) try { app.onClosed?.(); } catch { /* 무시 */ }      // 링고펫 279: 게임 종료 → Play Games 목록
+  }
+  /* 휴대폰 뒤로: 게임 안의 '게임 종료' 단추를 보여 줌 (한 번 누름이 두 길로 와도 한 번만) */
+  let lastBack = 0;
+  function back() {
+    const t = Date.now(); if (t - lastBack < 400) return; lastBack = t;
+    try { const w = overlay?.querySelector('iframe')?.contentWindow; if (w && typeof w.__yutBack === 'function') { w.__yutBack(); return; } } catch { /* 무시 */ }
+    close(true);
   }
   function open(online = false) {
     if (overlay) return;
@@ -58,7 +66,7 @@ export function attachHost(app) {
     overlay.setAttribute('aria-label', '윷놀이');
     const frame = document.createElement('iframe'); frame.title = '링고펫 윷놀이';
     frame.src = 'yut/game/index.html?host=1' + (online ? '&online=1' : '');
-    overlay.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    overlay.addEventListener('cancel', e => { e.preventDefault(); back(); });
     overlay.append(frame); document.body.append(overlay); overlay.showModal(); frame.focus();
   }
   async function runInvite(action) {
@@ -132,7 +140,7 @@ export function attachHost(app) {
     syncCoins();
   }
   const bridge = { apiBase, getToken:app.getToken, getProfile:app.getProfile,
-    authenticated:() => Boolean(app.accountId()), open, close, syncCoins, soundOn:app.soundOn };
+    authenticated:() => Boolean(app.accountId()), open, close: () => close(true), back, isOpen: () => Boolean(overlay), syncCoins, soundOn:app.soundOn };
   window.LingoPetYut = bridge;
   if (!apiBase) return bridge;      // 링고펫 273단계: 게임 서버가 생기기 전에는 한 기기에서만 (요청 없음)
   app.onAccount(refresh);

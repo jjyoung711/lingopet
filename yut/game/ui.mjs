@@ -578,13 +578,23 @@ async function leaveAll() {
   if (net) await Promise.resolve(net.disconnect()).catch(() => {});
   if (host?.close) host.close(); else history.back();
 }
-$('#exit').onclick = () => {
+/* 링고펫 279: 뒤로 = '게임 종료' 단추 → 누르면 게임을 끝내고 Play Games 목록으로 (바깥을 누르면 계속) */
+const playTap = () => { try { tickWood(); } catch { /* 무시 */ } };
+function quitAsk() {
+  if (document.querySelector('.ask')) return;
+  const el = document.createElement('div'); el.className = 'ask quit';
+  el.innerHTML = '<div><button class="quit-go" type="button" data-yes>게임 종료</button><button class="small" type="button" data-no aria-label="계속">' + IC.no + '</button></div>';
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-no]')) { el.remove(); playTap(); } else if (e.target.closest('[data-yes]')) { el.remove(); playTap(); action(leaveAll); } });
+  document.body.appendChild(el); el.querySelector('[data-yes]').focus();
+}
+function goBack() {
+  const open = document.querySelector('.ask'); if (open) { open.remove(); return; }
   if (sheetView === 'pick') { sheetView = ''; render(); return; }
-  if (shown && shown.phase !== 'over') { ask(() => action(async () => { if (mode === 'online') await leaveAll(); else { resetScene(); render(); } })); return; }
-  if (shown) { resetScene(); render(); return; }
-  if (mode === 'online' && !snapshot?.room) { mode = 'local'; render(); return; }
-  action(leaveAll);
-};
+  quitAsk();
+}
+$('#exit').onclick = () => { playTap(); goBack(); };
+window.__yutBack = goBack;      // 휴대폰 뒤로 (바깥 앱이 부름)
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); if (host?.back) host.back(); else goBack(); } });      // 컴퓨터 Esc = 뒤로
 function startLocal() { resetScene(); const state = createGame(localPlayers()); enqueueState(state, 'local'); localState = state; render(); }      // enqueueState가 처음에 장면을 비우므로 그 뒤에 localState
 if (hostMode) {
   try { const profile = await host?.getProfile?.(); if (profile?.pet && pets.has(profile.pet)) chosen[0] = profile.pet; } catch { /* 무시 */ }
