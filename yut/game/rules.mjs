@@ -63,9 +63,10 @@ export function throwFromStrength(strength, rng = Math.random) {
   return strength >= NAKBANG_STRENGTH ? { kind: 'nakbang' } : throwSticks(rng);
 }
 
+// 282: 지름길 칸(모 자리·뒷모·방)에 멈춘 말은 지름길로만 간다.
 function routeChoices(from, previous) {
-  if (from === 'o5' || from === 'o10') return ['outer', 'shortcut'];
-  if (from === CENTER && previous === 'a2') return ['straight', 'shortcut'];
+  if (from === 'o5' || from === 'o10') return ['shortcut'];
+  if (from === CENTER && previous === 'a2') return ['shortcut'];
   return ['straight'];
 }
 
