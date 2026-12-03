@@ -5231,8 +5231,36 @@ svg.il.zv image{image-rendering:auto}
 .hl-floor{position:absolute;left:0;right:0;bottom:0;height:42%;display:flex;align-items:flex-end;justify-content:center;background:none}
 .hl-me{margin-bottom:14%;animation:hl-bob 1.4s ease-in-out infinite}
 @keyframes hl-bob{50%{transform:translateY(-8px)}}
-.hl-bot{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border:0;border-radius:22px;background:#F3F5F7;color:#7c8fa0;box-shadow:none;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
-.hl-bot svg{width:36px;height:36px}.hl-bot:active{transform:scale(.94)}
+/* 298단계: AI 상대 단추 (오른쪽 아래) — 보라빛 로봇, 눈이 깜박이고 안테나가 반짝, 'AI' */
+.hl-bot{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:2;width:78px;height:86px;border:0;border-radius:26px;padding:6px 0 0;background:linear-gradient(160deg,#7B6CF6,#5A46D6);color:#fff;box-shadow:0 5px 0 #4331AE,0 10px 22px rgba(90,70,214,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.hl-bot:active{transform:translateY(4px);box-shadow:0 1px 0 #4331AE,0 4px 12px rgba(90,70,214,.25)}
+.hl-bot .hl-ai{display:block;width:50px;height:50px}.hl-bot .hl-ai svg{width:100%;height:100%;overflow:visible}
+.hl-bot b{font:900 15px/1 var(--font-ui,system-ui);letter-spacing:.06em}
+.hl-bot::after{content:"";position:absolute;inset:-6px;border-radius:30px;border:2px solid rgba(123,108,246,.45);animation:hl-aip 2.2s ease-out infinite;pointer-events:none}
+@keyframes hl-aip{0%{opacity:.9;transform:scale(.94)}100%{opacity:0;transform:scale(1.12)}}
+.hl-eyes{transform-box:fill-box;transform-origin:center;animation:hl-blink 3.6s infinite}
+@keyframes hl-blink{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+.hl-ant{animation:hl-ant 1.2s ease-in-out infinite}
+@keyframes hl-ant{50%{fill:#fff;opacity:.6}}
+/* 298단계: 친구 초대 단추 = 윷놀이 구석 단추와 같은 모양 (왼쪽 아래) */
+.hl-inv{position:absolute;left:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:2;width:56px;height:56px;border:0;border-radius:50%;background:#f1eee3;color:#4d5a46;display:grid;place-items:center;box-shadow:0 3px 0 #ddd6c4;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hl-inv svg{width:32px;height:32px}
+.hl-inv:active{transform:translateY(2px);box-shadow:0 1px 0 #ddd6c4}
+/* 친구 목록 (아래에서 올라옴) — 줄 모양은 윷놀이 친구 줄과 같음 */
+.hl-sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,36,48,.28);animation:hl-in .2s ease}
+.hl-sheet.out{opacity:0;transition:opacity .2s}
+.hl-sheetc{width:100%;max-width:520px;max-height:72dvh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:8px 14px calc(18px + env(safe-area-inset-bottom));animation:hl-sup .26s cubic-bezier(.2,1,.3,1)}
+@keyframes hl-sup{from{transform:translateY(100%)}}
+.hl-grip{display:block;width:40px;height:5px;border-radius:3px;background:#dde3e9;margin:2px auto 12px}
+.hl-frs{display:grid;gap:6px}
+.hl-frs0{display:grid;place-items:center;padding:22px 0;color:#c3cbd3}.hl-frs0 svg{width:44px;height:44px}
+.hl-frow{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:16px;background:#f4f1e7}
+.hl-frow .hl-fig{width:40px;height:40px;flex:none;display:grid;place-items:center;overflow:hidden}
+.hl-frow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 15px/1.2 var(--font-ui,system-ui);color:#3a4434}
+.hl-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#b8b4a6}.hl-dot.on{background:#3f9a63}.hl-dot.busy{background:#E0A21B}
+.hl-plus{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:#485e48;color:#fff;display:grid;place-items:center;cursor:pointer}
+.hl-plus:disabled{background:#cfccc0}.hl-plus svg{width:20px;height:20px}.hl-plus:active:not(:disabled){transform:scale(.92)}
+.hl-frow.wait .hl-plus{animation:hl-ring 1s ease-in-out infinite}
 /* 초대 카드 */
 .hl-ask{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(30,44,60,.28);animation:hl-in .18s ease}
 .hl-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 26px 18px;border-radius:28px;background:#fff;box-shadow:0 14px 40px rgba(20,40,60,.25);font:800 15px/1.2 var(--font-ui,system-ui);color:#405060;animation:hl-pop .35s cubic-bezier(.2,1.6,.4,1)}
@@ -5251,6 +5279,13 @@ svg.il.zv image{image-rendering:auto}
 .hl-x svg{width:18px;height:18px}
 .hl-hearts{display:flex;gap:3px}
 .hl-hearts.op{margin-left:auto}
+/* 298단계: 단계 (15초마다 하나씩 올라감) */
+.hl-lv{display:flex;align-items:center;gap:2px;margin-left:auto;padding:4px 10px 4px 6px;border-radius:14px;background:#F3F5F7;color:#5A46D6;font:900 15px/1 var(--font-ui,system-ui)}
+.hl-lv svg{width:16px;height:16px}
+.hl-lv.up{animation:hl-lvup .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hl-lvup{0%{transform:scale(1)}35%{transform:scale(1.55);background:#5A46D6;color:#fff}100%{transform:scale(1)}}
+.hl-f.lvup::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(123,108,246,.16),rgba(123,108,246,0) 60%);animation:hl-lvf .8s ease forwards}
+@keyframes hl-lvf{from{opacity:1}to{opacity:0}}
 .hl-h{width:24px;height:24px;display:block;color:#FF5A6E}
 .hl-h svg{width:100%;height:100%;fill:currentColor}
 .hl-h.gone{color:#E3E6EA}
@@ -5305,8 +5340,8 @@ svg.il.zv image{image-rendering:auto}
 .hl-pet.op .hl-hop{transform:scaleX(-1)}
 .hl-pet.op .hl-hop.op{width:64px;height:64px;display:grid;place-items:end center}
 .hl-pet.op .hl-pf{width:64px;height:64px}
-.hl-robo{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:#F3F5F7;color:#8A9AA8}
-.hl-robo svg{width:34px;height:34px}
+.hl-robo{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:linear-gradient(160deg,#7B6CF6,#5A46D6);box-shadow:0 3px 0 #4331AE}      /* 298: 로비의 AI 단추와 같은 로봇 */
+.hl-robo svg{width:38px;height:38px;overflow:visible}
 .hl-hop.hop{animation:hl-hop .45s ease}
 .hl-hop.big{animation:hl-jump .6s cubic-bezier(.2,1.5,.4,1)}
 .hl-hop.ouch{animation:hl-ouch .5s ease}
@@ -5322,13 +5357,13 @@ svg.il.zv image{image-rendering:auto}
 @keyframes hl-cnt{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}60%{transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
 .hl-end{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,255,255,.86);animation:hl-in .25s ease}
 .hl-endc{display:flex;flex-direction:column;align-items:center;gap:6px;animation:hl-pop .45s cubic-bezier(.2,1.6,.4,1)}
-.hl-badge svg{width:84px;height:84px}
-.hl-end.win .hl-badge{animation:hl-spin 1.2s ease}
+.hl-res{width:min(64vw,260px);height:auto;display:block;animation:hl-pop .55s cubic-bezier(.2,1.6,.4,1)}      /* 298: 윷놀이와 같은 '승리/패배' 글씨 */
+.hl-end.win .hl-res{animation:hl-pop .55s cubic-bezier(.2,1.6,.4,1),hl-spin 1.2s ease .5s}
 @keyframes hl-spin{30%{transform:scale(1.3) rotate(-10deg)}60%{transform:scale(1) rotate(8deg)}}
 .hl-end.lose .hl-endpet{filter:grayscale(.45)}
 .hl-coin{display:flex;align-items:center;gap:6px;margin:0;font:900 26px/1 var(--font-ui,system-ui);color:#B07A0A}
 .hl-coin i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe68a,#f5b81c 60%,#d98f0a);box-shadow:inset 0 -2px #b9770a}
-@media (prefers-reduced-motion:reduce){.hl-hail,.hl-cl,.hl-me,.hl-st.low{animation:none}}
+@media (prefers-reduced-motion:reduce){.hl-hail,.hl-cl,.hl-me,.hl-st.low,.hl-bot::after,.hl-eyes,.hl-ant{animation:none}}
 /* Play Games 목록의 카드 그림: 떨어지는 돌 셋 */
 .hail-art{position:relative;width:3.25em;height:3.25em;flex:none;border-radius:16px;background:linear-gradient(#cfe8ff,#eef7ff 70%,#a6d48a 70%);overflow:hidden}
 .hail-art i{position:absolute;width:15px;height:12px;border-radius:46% 54% 42% 58%/55% 48% 52% 45%;background:radial-gradient(circle at 35% 30%,#d5c7b1,#8e7f6a 65%);animation:hl-fall2 1.8s linear infinite}
@@ -18632,15 +18667,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 293단계: 한글 우박 — 판 규칙 (화면 없이 계산만 · 시뮬레이션에서도 그대로 씀) ─────────
      · 하늘에서 단어 돌이 떨어짐. 그 단어를 치면 '와장창' 깨지고 상대 칸으로 날아감(상대 칸에서 다시 떨어짐) · 상대가 보낸 돌은 깨면 그냥 없어짐
      · 돌이 땅에 닿으면 '쿵' 하트 하나 (하트 4개) · 하트가 다 없어지면 짐
-     · 시간이 갈수록 조금씩 빨라짐 (처음엔 천천히: 배우는 사람도 칠 수 있게) */
+     · 15초마다 한 단계씩 빨라짐 (처음엔 천천히: 배우는 사람도 칠 수 있게 · 끝없이 가지 않음) */
   const HailEngine = (() => {
     const HEARTS = 4;
-    const PACE = { gap0: 5.5, gapMin: 2.4, gapK: 0.03, fall0: 13, fallMin: 6, fallK: 0.05, sent: 1.3, cap: 6 };      // 297: 받은 돌은 깨면 그냥 없어짐(되돌려 보내지 않음) → 500타 둘이 평균 2분 (150판 · test/hail_human.mjs grid5)      // 아래 296단계 시뮬레이션으로 맞춤
-    const spawnGap = (t, P = PACE) => Math.max(P.gapMin, P.gap0 - t * P.gapK);      // 초: 새 돌 사이
-    const fallTime = (t, P = PACE) => Math.max(P.fallMin, P.fall0 - t * P.fallK);   // 초: 꼭대기 → 땅 (화면 높이와 상관없이 시간으로 — 자판이 올라와도 빨라지지 않음)
+    /* 298단계: 15초마다 한 단계씩 빨라짐 (단계마다 떨어지는 시간·돌 사이가 k배) — 끝없이 가지 않게 바닥을 아주 낮게 둠 */
+    const PACE = { gap0: 5.5, fall0: 13, k: 0.88, step: 15, gapMin: 0.7, fallMin: 2.2, sent: 1.3, cap: 6 };      // test/hail_human.mjs grid6
+    const levelAt = (t, P = PACE) => Math.max(0, Math.floor(t / P.step));      // 0부터
+    const spawnGap = (t, P = PACE) => Math.max(P.gapMin, P.gap0 * Math.pow(P.k, levelAt(t, P)));      // 초: 새 돌 사이
+    const fallTime = (t, P = PACE) => Math.max(P.fallMin, P.fall0 * Math.pow(P.k, levelAt(t, P)));    // 초: 꼭대기 → 땅 (화면 높이와 상관없이 시간으로 — 자판이 올라와도 빨라지지 않음)
     function create(o) {
       const rnd = o.rnd || Math.random, words = o.words, P = Object.assign({}, PACE, o.pace || {}), SENT_FAST = P.sent;
-      const S = { t: 0, hearts: HEARTS, stones: [], next: 1.2, seq: 0, over: false, deadAt: null, cleared: 0, sent: 0, got: 0, hits: 0 };
+      const S = { t: 0, hearts: HEARTS, stones: [], next: 1.2, seq: 0, over: false, deadAt: null, cleared: 0, sent: 0, got: 0, hits: 0, lv: 0 };
       const out = [];                                                // 밖으로 알릴 일 (화면·상대에게)
       const emit = (e) => out.push(e);
       const pickWord = () => {
@@ -18660,6 +18697,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       function step(dt) {
         if (S.over) return;
         dt = Math.min(dt, 0.25); S.t += dt;
+        { const lv = levelAt(S.t, P); if (lv !== S.lv) { S.lv = lv; for (const s of S.stones) s.v = (s.kind === 'sent' ? SENT_FAST : 1) / fallTime(S.t, P); emit({ type: 'level', lv }); } }      // 298: 단계가 오르면 떨어지던 돌도 같이 빨라짐
         if ((S.next -= dt) <= 0) { if (S.stones.length < P.cap) { add(pickWord(), 'own'); S.next = spawnGap(S.t, P) * (0.85 + rnd() * 0.3); } else S.next = 0.8; }      // 칸이 붐비면 새 돌은 잠깐 쉼
         for (const s of S.stones.slice()) {
           s.y += s.v * dt;
@@ -18700,7 +18738,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     /* 둘 다 하트가 없어졌을 때: 나중에 진 사람이 이김 (같으면 아이디 순) */
     const winnerOf = (a, b) => (a.deadAt == null ? a.id : b.deadAt == null ? b.id : a.deadAt > b.deadAt ? a.id : b.deadAt > a.deadAt ? b.id : (a.id < b.id ? a.id : b.id));
-    return { create, bot, keys, winnerOf, HEARTS, spawnGap, fallTime, PACE };
+    return { create, bot, keys, winnerOf, HEARTS, spawnGap, fallTime, levelAt, PACE };
   })();
   if (typeof module !== 'undefined' && module.exports) module.exports = HailEngine;
   /* ───────── 293단계: 한글 우박 (둘이 하는 타자 게임) ─────────
@@ -18713,6 +18751,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
     const X = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const IC = {
+      team: '<svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="11" r="3.4"/><path d="M3 22.5c.7-3.6 3.2-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><circle cx="17.5" cy="12" r="2.8"/><path d="M17.2 17.3c2.8.2 4.6 1.9 5.3 4.9"/></g><circle cx="21.5" cy="6.5" r="5" fill="#E0785C"/><path d="M21.5 4v5M19 6.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',      // 298: 윷놀이 친구 초대 단추와 같은 그림
+      ai: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9V5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle class="hl-ant" cx="24" cy="4.4" r="2.8" fill="#7CF2D6"/><rect x="8" y="10" width="32" height="25" rx="10" fill="#fff"/><rect x="12.5" y="15" width="23" height="14" rx="7" fill="#26304A"/><g class="hl-eyes"><rect x="16.2" y="19" width="4.6" height="6" rx="2.3" fill="#7CF2D6"/><rect x="27.2" y="19" width="4.6" height="6" rx="2.3" fill="#7CF2D6"/></g><rect x="4" y="17.5" width="4" height="9" rx="2" fill="#fff" opacity=".85"/><rect x="40" y="17.5" width="4" height="9" rx="2" fill="#fff" opacity=".85"/><path d="M17 40.5h14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>',      // 298: AI 상대 (눈이 깜박이고 안테나가 반짝)
+      speed: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13l6-6 6 6M6 19l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
       heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.7 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>',
       bot: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="7.5" width="15" height="11" rx="4" fill="currentColor"/><circle cx="9.5" cy="13" r="1.7" fill="#fff"/><circle cx="14.5" cy="13" r="1.7" fill="#fff"/><path d="M12 7.5V4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.6" r="1.6" fill="currentColor"/></svg>',
@@ -18753,6 +18794,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const n = noise(c, 0.22), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1400; n.connect(f); env(c, f, 0.7, 0.002, 0.2); n.start(); },
       miss() { const c = ac(); if (!c || !sfxOn()) return; const o = c.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(260, c.currentTime); o.frequency.exponentialRampToValueAtTime(150, c.currentTime + 0.12); env(c, o, 0.25, 0.004, 0.12); o.start(); o.stop(c.currentTime + 0.15); },
       tick() { try { Sound.tick ? Sound.tick() : Sound.tap(); } catch (e) { /* 무시 */ } },
+      up() { const c = ac(); if (!c || !sfxOn()) return; const t = c.currentTime; [523, 659, 784].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + i * 0.07); g.gain.exponentialRampToValueAtTime(0.22, t + i * 0.07 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.07 + 0.16); o.connect(g); g.connect(c.destination); o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.2); }); },      // 298: 단계가 오를 때
       win() { try { Sound.fanfare(); } catch (e) { /* 무시 */ } },
       lose() { try { Sound.fail ? Sound.fail() : Sound.error(); } catch (e) { /* 무시 */ } },
     };
@@ -18793,10 +18835,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         v.classList.remove('scroll');
         const sec = mk('section', 'hl-lobby', `<div class="hl-sky">${[0, 1, 2, 3, 4].map((k) => `<i class="hl-hail h${k}"></i>`).join('')}</div>
           <div class="hl-friends" role="list"></div>
-          <div class="hl-floor"><div class="hl-me"></div><button class="hl-bot" type="button" aria-label="Practice">${IC.bot}</button></div>`);
+          <div class="hl-floor"><div class="hl-me"></div></div>
+          ${meId() ? `<button class="hl-inv" type="button" aria-label="Invite">${IC.team}</button>` : ''}<button class="hl-bot" type="button" aria-label="AI"><span class="hl-ai">${IC.ai}</span><b>AI</b></button>`);
         v.appendChild(sec);
         const me = sec.querySelector('.hl-me'), fig = Cheer.poseEl((Cheer.posesOf()[0]) || 'pom', 120); if (fig) me.appendChild(fig);
         sec.querySelector('.hl-bot').addEventListener('click', () => { Sound.tap(); Game.start({ bot: true }); });
+        { const iv = sec.querySelector('.hl-inv'); if (iv) iv.addEventListener('click', () => { Sound.tap(); openInv(); }); }      // 298: 윷놀이와 같은 친구 초대 단추
         lobby = { el: sec, people: new Map(), rel: new Map(), online: [], ch: null, inviteTo: null, asked: new Set() };
         const uid = meId(); if (!uid) return;
         try {
@@ -18804,14 +18848,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (!lobby || lobby.el !== sec) return;
           const ch = lobby.ch = await chan('hail-lobby', uid);
           if (!lobby || lobby.el !== sec) { ch.close(); return; }
-          ch.onPresence((list) => { if (!lobby) return; lobby.online = list.filter((m) => m && m.key && m.key !== uid); lobby.online.forEach((m) => lobby.people.set(m.key, { nick: m.nick || '', pet: m.pet || null, busy: !!m.busy })); drawFriends(); });
+          ch.onPresence((list) => { if (!lobby) return; lobby.online = list.filter((m) => m && m.key && m.key !== uid); lobby.online.forEach((m) => lobby.people.set(m.key, { nick: m.nick || '', pet: m.pet || null, busy: !!m.busy })); drawFriends(); drawInv(); });
           ch.on('friend', (p) => { if (p && p.to === uid) loadRel().then(drawFriends); });      // 친구 신청·수락이 오면 바로 다시 그림
           ch.on('invite', (p) => { if (p && p.to === uid && lobby && !Game.on()) askInvite(p); });
-          ch.on('answer', (p) => { if (!p || p.to !== uid || !lobby || lobby.inviteTo !== p.from) return; lobby.inviteTo = null; drawFriends(); if (p.ok) Game.start({ match: p.match, host: true, op: p.from, opNick: p.nick, opPet: p.pet }); else SFX.miss(); });
+          ch.on('answer', (p) => { if (!p || p.to !== uid || !lobby || lobby.inviteTo !== p.from) return; lobby.inviteTo = null; drawFriends(); drawInv(); if (p.ok) { closeInv(); } if (p.ok) Game.start({ match: p.match, host: true, op: p.from, opNick: p.nick, opPet: p.pet }); else SFX.miss(); });
           ch.track({ nick: myNick(), pet: myPet(), busy: false });
         } catch (e) { console.warn('hail lobby', e); }
       },
-      unmount() { if (lobby) { clearTimeout(lobby.inviteT); if (lobby.ch) lobby.ch.close(); } lobby = null; document.querySelectorAll('.hl-ask').forEach((x) => x.remove()); },
+      unmount() { if (lobby) { clearTimeout(lobby.inviteT); if (lobby.ch) lobby.ch.close(); } lobby = null; document.querySelectorAll('.hl-ask,.hl-sheet').forEach((x) => x.remove()); },
     };
     async function loadRel() {      // 친구 관계: friend · in(나에게 신청) · out(내가 신청)
       if (!lobby) return; if (window.__hailRel) { lobby.rel = new Map(Object.entries(window.__hailRel)); return; }      // 시험용
@@ -18826,12 +18870,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const badge = r === 'friend' ? '' : r === 'in' ? `<i class="hl-badge2 ok">${IC.ok}</i>` : r === 'out' || lobby.asked.has(id) ? `<i class="hl-badge2 wait">${IC.wait}</i>` : `<i class="hl-badge2 add">${IC.plus}</i>`;
         const b = mk('button', 'hl-fr' + (lobby.inviteTo === id ? ' wait' : '') + (r === 'friend' ? ' fr' : ' stranger') + (f.busy ? ' busy' : ''), `<span class="hl-fig">${petFig(f.pet, 'hl-pf')}${badge}</span><b>${X(f.nick)}</b>`); b.type = 'button'; b.setAttribute('role', 'listitem');
         b.addEventListener('click', async () => {
-          if (r === 'friend') {
-            if (lobby.inviteTo || f.busy) return; Sound.tap(); lobby.inviteTo = id; drawFriends();
-            lobby.ch.send('invite', { from: meId(), to: id, match: Math.random().toString(36).slice(2, 10), nick: myNick(), pet: myPet() });
-            clearTimeout(lobby.inviteT); lobby.inviteT = setTimeout(() => { if (lobby && lobby.inviteTo === id) { lobby.inviteTo = null; drawFriends(); } }, 20000);
-            return;
-          }
+          if (r === 'friend') { invite(id); return; }
           if (r === 'out' || lobby.asked.has(id)) return;
           Sound.tap();
           try {
@@ -18841,6 +18880,42 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           } catch (e) { SFX.miss(); }
         });
         box.appendChild(b);
+      }
+    }
+    function invite(id) {
+      if (!lobby || !lobby.ch || lobby.inviteTo) return; const f = lobby.people.get(id) || {};
+      if (f.busy || !lobby.online.some((m) => m.key === id)) return;
+      Sound.tap(); lobby.inviteTo = id; drawFriends(); drawInv();
+      lobby.ch.send('invite', { from: meId(), to: id, match: Math.random().toString(36).slice(2, 10), nick: myNick(), pet: myPet() });
+      clearTimeout(lobby.inviteT); lobby.inviteT = setTimeout(() => { if (lobby && lobby.inviteTo === id) { lobby.inviteTo = null; drawFriends(); drawInv(); } }, 20000);
+    }
+    /* 298단계: 친구 초대 단추 → 친구 목록 (윷놀이와 같은 줄: 펫 · 이름 · 접속 점 · ＋) — 한글 우박에 들어와 있는 친구만 초대할 수 있음 */
+    async function openInv() {
+      if (!lobby) return; document.querySelectorAll('.hl-sheet').forEach((x) => x.remove());
+      const sh = mk('div', 'hl-sheet', `<div class="hl-sheetc"><i class="hl-grip"></i><div class="hl-frs"></div></div>`);
+      document.body.appendChild(sh); lobby.sheet = sh;
+      sh.addEventListener('click', (e) => { if (e.target === sh) closeInv(); });
+      let gy = null; const grip = sh.querySelector('.hl-sheetc');
+      grip.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) gy = e.clientY; }); grip.addEventListener('pointermove', (e) => { if (gy != null && e.clientY - gy > 40) { gy = null; closeInv(); } }); grip.addEventListener('pointerup', () => { gy = null; });
+      drawInv();
+      try {
+        if (window.__hailBoard) lobby.board = new Map(Object.entries(window.__hailBoard));      // 시험용
+        else { await loadRel(); const ids = [...lobby.rel].filter(([, r]) => r === 'friend').map(([id]) => id); const rows = ids.length ? await Cloud.boardOf(ids) : []; lobby.board = new Map(rows.map((r) => [r.user_id, { nick: r.nick || '', pet: r.pet || null }])); }
+      } catch (e) { lobby.board = lobby.board || new Map(); }
+      drawInv();
+    }
+    function closeInv() { if (lobby && lobby.sheet) { const sh = lobby.sheet; lobby.sheet = null; sh.classList.add('out'); setTimeout(() => sh.remove(), 220); } }
+    function drawInv() {
+      if (!lobby || !lobby.sheet) return; const box = lobby.sheet.querySelector('.hl-frs');
+      const on = new Set(lobby.online.map((m) => m.key)), ids = new Set([...(lobby.board || new Map()).keys(), ...[...lobby.rel].filter(([, r]) => r === 'friend').map(([id]) => id)]);
+      const list = [...ids].filter((id) => lobby.rel.get(id) === 'friend').map((id) => { const b = (lobby.board && lobby.board.get(id)) || {}, p = lobby.people.get(id) || {}; return { id, nick: p.nick || b.nick || '', pet: p.pet || b.pet || null, on: on.has(id), busy: !!p.busy }; })
+        .sort((a, b) => Number(b.on && !b.busy) - Number(a.on && !a.busy) || Number(b.on) - Number(a.on) || a.nick.localeCompare(b.nick));
+      box.innerHTML = list.length ? '' : `<div class="hl-frs0">${IC.team}</div>`;
+      for (const f of list) {
+        const asked = lobby.inviteTo === f.id, can = f.on && !f.busy && !lobby.inviteTo;
+        const row = mk('div', 'hl-frow' + (asked ? ' wait' : ''), `<span class="hl-fig">${petFig(f.pet, 'hl-pf')}</span><b>${X(f.nick)}</b><i class="hl-dot${f.on ? ' on' : ''}${f.busy ? ' busy' : ''}"></i><button type="button" class="hl-plus" aria-label="Invite"${can || asked ? '' : ' disabled'}>${asked ? IC.wait : IC.plus}</button>`);
+        row.querySelector('.hl-plus').addEventListener('click', () => invite(f.id));
+        box.appendChild(row);
       }
     }
     function askInvite(p) {
@@ -18864,8 +18939,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       }
       function start(o) {
         if (G) stop(true);
+        document.querySelectorAll('.hl-sheet,.hl-ask').forEach((x) => x.remove());
+        if (o.bot && !o.match) o = Object.assign({}, o, { match: 'bot-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) });      // 298: AI를 이겨도 30코인 (한 판에 한 번)
         /* 297단계: 하얀 바탕 · 두 칸 같은 크기 · 오른쪽 아래에 두 펫이 마주 보고 응원 */
-        const el = mk('div', 'hl-game', `<div class="hl-top"><button class="hl-x" type="button" aria-label="Exit">${IC.x}</button><div class="hl-hearts me"></div><div class="hl-hearts op"></div></div>
+        const el = mk('div', 'hl-game', `<div class="hl-top"><button class="hl-x" type="button" aria-label="Exit">${IC.x}</button><div class="hl-hearts me"></div><div class="hl-lv" aria-label="Level">${IC.speed}<b>1</b></div><div class="hl-hearts op"></div></div>
           <div class="hl-fields"><div class="hl-f me"><div class="hl-stones"></div><div class="hl-ground"></div></div><div class="hl-f op"><div class="hl-stones"></div><div class="hl-ground"></div></div></div>
           <div class="hl-bar"><label class="hl-type"><input class="hl-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" lang="ko" aria-label="Type"></label><div class="hl-pets"><div class="hl-pet me"><div class="hl-hop"></div></div><div class="hl-pet op"><div class="hl-hop op"></div></div></div></div>
           <div class="hl-count" aria-hidden="true"></div>`);
@@ -18914,7 +18991,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       function onNet(ev, p) {
         G.lastHeard = Date.now();
         if (ev === 'sp') { G.op.stones.set(p.id, { id: p.id, w: p.w, x: p.x, y0: p.y, v: p.v, kind: p.kind, t0: performance.now(), el: null }); }
-        else if (ev === 'hb' && Array.isArray(p.st)) { const now = performance.now(); for (const [id, y] of p.st) { const s = G.op.stones.get(id); if (s && typeof y === 'number') { s.y0 = y; s.t0 = now; } } }
+        else if (ev === 'hb' && Array.isArray(p.st)) { const now = performance.now(); for (const [id, y, v] of p.st) { const s = G.op.stones.get(id); if (s && typeof y === 'number') { s.y0 = y; s.t0 = now; if (typeof v === 'number' && v > 0) s.v = v; } } }      // 298: 속도도 같이 (단계가 오르면 빨라짐)
         else if (ev === 'rm') { const s = G.op.stones.get(p.id); if (s) { burst(s, p.hit ? 'ground' : 'crack', 'op'); G.op.stones.delete(p.id); if (!p.hit) opCheer(); } if (p.hearts != null) { G.op.hearts = p.hearts; hearts(); } }
         else if (ev === 'atk') { incoming(p.w); }
         else if (ev === 'dead') { G.opDeadAt = p.at; decide({ t: 'dead', at: p.at }); }
@@ -18938,7 +19015,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const now = performance.now(), dt = Math.min(0.25, (now - G.last) / 1000); G.last = now;
         G.me.step(dt);
         if (G.bot) { if (!G.bot.be.S.over) { G.bot.be.step(dt); G.bot.think(dt); } botEvents(); }
-        else if ((G.hb -= dt) <= 0) { G.hb = 1.5; G.send('hb', { st: G.me.S.stones.map((x) => [x.id, +x.y.toFixed(3)]) }); }      // 297: 내 돌 자리도 같이 (상대 화면이 실시간으로 맞게)
+        else if ((G.hb -= dt) <= 0) { G.hb = 1.5; G.send('hb', { st: G.me.S.stones.map((x) => [x.id, +x.y.toFixed(3), +x.v.toFixed(4)]) }); }      // 297: 내 돌 자리도 같이 (상대 화면이 실시간으로 맞게)
         myEvents();
         if (!G) return;
         if (!G.bot && G.phase === 'play' && Date.now() - G.lastHeard > SILENT) decide({ t: 'left' });
@@ -18956,6 +19033,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           }
           else if (e.type === 'hit') { burst(e.stone, 'ground', 'me'); G.send('rm', { id: e.stone.id, hit: 1, hearts: e.hearts }); hearts(true); SFX.boom(); shake(G.el.querySelector('.hl-f.me'), 'big'); petOuch(); }
           else if (e.type === 'dead') { G.send('dead', { at: e.t }); decide({ t: 'self-dead' }); }
+          else if (e.type === 'level') { G.hb = 0; levelUp(e.lv); }      // 298: 15초마다 한 단계 빨라짐 → 바로 상대에게 새 속도
         }
       }
       function botEvents() {      // 로봇 칸도 내 칸과 같은 모양으로 그리고, 로봇이 깬 돌은 내게 옴
@@ -19061,7 +19139,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         paint(G.el.querySelector('.hl-hearts.me'), G.me.S.hearts, hit);
         paint(G.el.querySelector('.hl-hearts.op'), G.op.hearts, true);
       }
-      function opFig() { const box = G.el.querySelector('.hl-hop.op'); box.innerHTML = G.o.bot ? `<span class="hl-robo">${IC.bot}</span>` : petFig(G.o.opPet, 'hl-pf'); }      // 297: 상대 펫(로봇)도 내 펫 옆에서 마주 보고 응원
+      function opFig() { const box = G.el.querySelector('.hl-hop.op'); box.innerHTML = G.o.bot ? `<span class="hl-robo">${IC.ai}</span>` : petFig(G.o.opPet, 'hl-pf'); }      // 297: 상대 펫(로봇)도 내 펫 옆에서 마주 보고 응원
       /* ── 내 펫: 바닥에서 응원 (포즈를 번갈아) ── */
       function petPose(pose) {
         if (!G) return; const hop = G.el.querySelector('.hl-hop'); const e = Cheer.poseEl(pose, 70); hop.innerHTML = ''; if (e) hop.appendChild(e); G.pose = pose;
@@ -19076,6 +19154,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       function petOuch() { const hop = G.el.querySelector('.hl-hop'); hop.classList.remove('big', 'ouch'); void hop.offsetWidth; hop.classList.add('ouch'); }
       function opCheer() { if (!G) return; const hop = G.el.querySelector('.hl-hop.op'); hop.classList.remove('big', 'ouch', 'hop'); void hop.offsetWidth; hop.classList.add('big'); }
       function opOuch() { if (!G) return; const hop = G.el.querySelector('.hl-hop.op'); hop.classList.remove('big', 'ouch', 'hop'); void hop.offsetWidth; hop.classList.add('ouch'); }
+      /* 298단계: 15초마다 한 단계 빨라짐 — 위 가운데 숫자가 톡 튀고, 두 칸 바닥이 한 번 번쩍 · 올라가는 소리 */
+      function levelUp(lv) {
+        if (!G) return; const c = G.el.querySelector('.hl-lv'); if (!c) return;
+        c.querySelector('b').textContent = lv + 1; c.classList.remove('up'); void c.offsetWidth; c.classList.add('up');
+        G.el.querySelectorAll('.hl-f').forEach((f) => { f.classList.remove('lvup'); void f.offsetWidth; f.classList.add('lvup'); });
+        SFX.up();
+      }
       function shake(el, k) { if (!el) return; el.classList.remove('shk', 'shk-big'); void el.offsetWidth; el.classList.add(k === 'big' ? 'shk-big' : 'shk'); }
       /* ── 끝: 살아 있는데 상대 'dead' → 이김 + 'over' · 내가 죽으면 기다렸다가 둘의 시각으로 · 20초 조용 → 상대가 나감 ── */
       function decide(m) {
@@ -19093,17 +19178,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!G || G.result) return; G.result = res; G.phase = 'end'; cancelAnimationFrame(G.raf); clearTimeout(G.deadWait);
         G.inp.blur();
         let coins = 0;
-        if (res === 'win' && !G.bot && G.me.S.t >= MIN_SEC) {
+        if (res === 'win' && G.me.S.t >= MIN_SEC) {      // 298: AI를 이겨도 +30 (친구전과 같이 하루 10번까지)
           try {
             const day = new Date().toISOString().slice(0, 10), k = 'hail:wins:' + day, n = +(Pet.kv.get(k) || 0);
             if (n < DAY_CAP) { const r = Pet.judge('hail:' + G.o.match + ':' + (meId() || ''), 'bonus', 'hail', 'Hangul Hail', PRIZE); if (r && r.ok) { coins = PRIZE; Pet.kv.set(k, n + 1); } }
           } catch (e) { /* 무시 */ }
         }
-        const end = mk('div', 'hl-end ' + res, `<div class="hl-endc"><div class="hl-badge">${res === 'win' ? IC.crown : IC.broken}</div><div class="hl-endpet"></div>${coins ? `<p class="hl-coin"><i></i>+${coins}</p>` : ''}
+        const end = mk('div', 'hl-end ' + res, `<div class="hl-endc"><img class="hl-res" src="yut/game/assets/${res === 'win' ? 'victory' : 'defeat'}.webp" alt="${res === 'win' ? '승리' : '패배'}"><div class="hl-endpet"></div>${coins ? `<p class="hl-coin"><i></i>+${coins}</p>` : ''}
           <div class="hl-row"><button class="hl-exit" type="button" aria-label="Exit">${IC.x}</button><button class="hl-again" type="button" aria-label="Again">${IC.again}</button></div></div>`);
         const pe = Cheer.poseEl(res === 'win' ? (Cheer.posesOf().includes('win') ? 'win' : 'jump') : 'pom', 130); if (pe) end.querySelector('.hl-endpet').appendChild(pe);
-        G.el.appendChild(end);
-        (res === 'win' ? SFX.win : SFX.lose)();
+        const g0 = G; setTimeout(() => { if (G !== g0) return; G.el.appendChild(end); (res === 'win' ? SFX.win : SFX.lose)(); }, 650);      // 298: 마지막 돌이 깨지는 걸 보고 나서 '승리/패배'
         end.querySelector('.hl-exit').addEventListener('click', () => { Sound.tap(); leave(); });
         end.querySelector('.hl-again').addEventListener('click', () => { Sound.tap(); const bot = G.o.bot; stop(); if (bot) start({ bot: true }); });
         window.__hailResult = { res, coins, t: G.me.S.t };      // 확인용
