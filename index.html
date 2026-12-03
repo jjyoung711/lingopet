@@ -20938,7 +20938,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         g.seen.add(q.id);
         if (ok) {
           g.right++; Sound.success ? Sound.success() : Sound.chime();
-          fb.innerHTML = '<b class="tc-ok">Correct!</b>';
+          fb.innerHTML = '<b class="tc-ok">Correct!</b>' + (q.why ? `<div class="tc-why">${whyHTML(q.why, false, q.tag)}</div>` : '');      // 283단계: 맞혀도 해설
           Wrong.del({ p: '5', id: q.id });                          // 맞히면 오답 노트에서 빠짐
           pay('5', true, g.retry);
         } else {
@@ -20948,7 +20948,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           Wrong.add({ p: '5', id: q.id, you: o.o[i] });
           pay('5', false, g.retry);
         }
-        g.nx = ok ? later(next, NEXT_OK, g.v) : waitNext(fb, next);
+        g.nx = ok && !q.why ? later(next, NEXT_OK, g.v) : waitNext(fb, next);
       }
       function next() {
         const g = G; if (!g) return;
@@ -21032,7 +21032,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!g.retry) g.seen.add(s.p.id);
         if (ok) {
           g.right++; Sound.success ? Sound.success() : Sound.chime();
-          fb.innerHTML = '<b class="tc-ok">Correct!</b>';
+          fb.innerHTML = '<b class="tc-ok">Correct!</b>' + (q.why ? `<div class="tc-why">${whyHTML(q.why, s.p.part === 7)}</div>` : '');      // 283단계: 맞혀도 해설
+          if (q.why) g.v.querySelector('.tc-rc').classList.add('why');
           Wrong.del({ p: 'r', id: s.p.id, q: qi });
           pay('r', true, g.retry);
         } else {
@@ -21042,7 +21043,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           Wrong.add({ p: 'r', id: s.p.id, q: qi, you: o.o[i] });
           pay('r', false, g.retry);
         }
-        g.nx = ok ? later(next, NEXT_OK, g.v.querySelector('.tc-qp')) : waitNext(fb, next);
+        g.nx = ok && !q.why ? later(next, NEXT_OK, g.v.querySelector('.tc-qp')) : waitNext(fb, next);
       }
       function next() {
         const g = G; if (!g) return;
