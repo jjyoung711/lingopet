@@ -21435,7 +21435,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     mount(v) {
       Shell.title('Play Games'); Shell.back(() => Shell.go(Hub)); v.classList.add('scroll');
       const wrap = h('section','hub');
-      wrap.innerHTML = `<button class="tile-card hub-card yut-card" type="button"><span class="yut-card-art"><img src="yut/game/assets/pets/maltese.webp" alt=""></span><span class="tx"><b>윷놀이</b><small>2–4명 · 펫 윷놀이</small></span><span class="go">${ICON.go}</span></button>`;
+      wrap.innerHTML = `<button class="tile-card hub-card yut-card" type="button"><span class="yut-card-art"><img src="yut/game/assets/pets/maltese.webp" alt=""></span><span class="tx"><b>윷놀이</b></span><span class="go">${ICON.go}</span></button>`;
       wrap.querySelector('button').addEventListener('click', async () => { Sound.tap(); (await setupYut()).open(); });
       v.appendChild(wrap);
     },
