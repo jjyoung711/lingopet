@@ -44,7 +44,8 @@
     const storage=button('Storage','pk-tool pk-box',icons.box),editBtn=button('Move furniture','pk-tool pk-edit',icons.move);
     const music=button('Club music','pk-tool club-play',mediaIcon);
     const home=button('Bring Home','fo-back pk-home',icons.back,true);
-    editBtn.setAttribute('aria-pressed','false');tools.append(music,storage,editBtn);hud.append(clock,tools,home);
+    const shopBtn=button('Shop','pk-tool pk-shop',icons.shop);shopBtn.addEventListener('click',()=>{try{Sound.tap();}catch(e){}openShop();});
+    editBtn.setAttribute('aria-pressed','false');tools.append(music,storage,editBtn,shopBtn);hud.append(clock,tools,home);
     room.append(back,safe,hud);sec.append(room);view.classList.remove('scroll');view.append(sec);
     Shell.title('Club');Shell.back(()=>Shell.go(Room,{}));
     const live=()=>{const v=Pet.picnicNow();return !!v&&v.id===visit.id&&v.dest==='club'&&v.pet===Pet.S.dog?.id;};
@@ -212,7 +213,7 @@
         ]);
         if(dead||revision!==token||!ready)return;
         wirePickup(actor);boxes();if(list.length)center.hidden=true;
-        else{center.replaceChildren();const b=button('Shop','club-shop',icons.shop);b.onclick=openShop;center.append(b);center.hidden=false;}
+        else center.hidden=true;
       }finally{
         if(!dead&&revision===token){loading=false;hits.inert=false;hits.style.pointerEvents='';}
       }

@@ -5285,6 +5285,8 @@ body:has(.pk-club) .top #titleText,body:has(.pk-club) .top #btnBack{color:#fff;t
 .pk-club .club-shop{display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:50%;background:#FFF4DB;color:#C27B12;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
 .pk-club .club-shop svg{width:34px;height:34px}
 .pk-club .club-shop:active{transform:translateY(2px)}
+
+.pk-tool.pk-shop{color:#C27B12}      /* 300단계: 마당·바닷가·캠핑장·클럽 오른쪽 위 상점 단추 */
 /* ───────── 293단계: 한글 우박 — 글자 없는 화면 · 돌 · 하트 · 내 펫 ───────── */
 .hl-lobby{position:relative;flex:1;min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#E3F1FA}      /* 298: 연한 소라색 (하얀 펫도 잘 보이게) */
 .hl-sky{position:absolute;inset:0;pointer-events:none}
@@ -14720,7 +14722,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           Shell.title(destName(dest)); Shell.back(() => Shell.go(Room, {})); Sound.song('calm');      // 뒤로 = 보기만 닫음 (체류는 그대로)
           v.classList.remove('scroll');
           const sec = mk('section', 'room pr full pk-scene', `<div class="pr-room pk-room"><div class="pk-stage" data-dest="${dest}">${img(DATA.dest[dest].bg, 'pk-bg')}<div class="pk-layer"></div></div>
-            <div class="pk-hud"><span class="pk-time" role="timer" aria-label="Time left">⏱ <b></b></span><span class="pk-tools"><button class="pk-tool pk-box" type="button" aria-label="Storage">${IC.box}</button><button class="pk-tool pk-edit" type="button" aria-pressed="false" aria-label="Move furniture">${IC.move}</button></span>
+            <div class="pk-hud"><span class="pk-time" role="timer" aria-label="Time left">⏱ <b></b></span><span class="pk-tools"><button class="pk-tool pk-box" type="button" aria-label="Storage">${IC.box}</button><button class="pk-tool pk-edit" type="button" aria-pressed="false" aria-label="Move furniture">${IC.move}</button><button class="pk-tool pk-shop" type="button" aria-label="Shop">${IC.shop}</button></span>
             <button class="fo-back pk-home" type="button" aria-label="Bring Home">${IC.back}<span>Bring Home</span></button></div></div>`);
           v.appendChild(sec);
           st = { v: w, dest, root: sec, stage: sec.querySelector('.pk-stage'), bgEl: sec.querySelector('.pk-bg'), layer: sec.querySelector('.pk-layer'), token: 0, edit: false, timers: [], boxes: {}, lastAct: Date.now() };
@@ -14730,6 +14732,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           start();
           st.layer.parentNode.appendChild(st.pet.el);
           wire(); pickWire();
+          sec.querySelector('.pk-shop').addEventListener('click', () => { Sound.tap(); openShop(dest); });      // 300단계: 오른쪽 위 상점
           sec.querySelector('.pk-edit').addEventListener('click', () => { Sound.tap(); setEdit(!st.edit); });
           sec.querySelector('.pk-box').addEventListener('click', () => { Sound.tap(); sheet(); });
           sec.querySelector('.pk-home').addEventListener('click', () => { Sound.tap(); const id = st.v.id; Pet.picnicEnd(id); Shell.go(Room, {}); });
