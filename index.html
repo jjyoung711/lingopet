@@ -4435,10 +4435,9 @@ svg.il.zv image{image-rendering:auto}
 .rk-who b{font:900 15.5px/1.15 var(--font-ui);color:#22302B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk-who small{font:800 11.5px/1.25 var(--font-ui);color:#7A8781}.rk-who small i{font-style:normal;white-space:nowrap}
 .rk-row.me .rk-who b{color:#1E9C7B}
-.rk-pet{display:flex;align-items:flex-end;justify-content:center;height:46px}
-.rk-pet svg,.rk-fig{height:46px;width:auto;max-width:52px}
-.rk-pet.wp{width:52px;height:52px;align-self:center;align-items:center;border-radius:50%;background:#8297AB;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
-.rk-pet.wp svg,.rk-pet.wp .rk-fig{height:44px;max-width:48px}
+.rk-pet{flex:none;width:52px;height:52px;align-self:center;display:flex;align-items:center;justify-content:center;border-radius:50%;background:color-mix(in srgb,var(--tint,#FFF4E2) 55%,#D8C8B2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.rk-pet svg,.rk-fig{height:44px;width:auto;max-width:48px}
+.rk-pet.wp{background:#8297AB}
 .rk-visit{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:14px;background:#2FC09A;color:#fff;box-shadow:0 3px 0 #1E9C7B;cursor:pointer}
 .rk-visit svg{width:21px;height:21px}.rk-visit:active{transform:translateY(2px);box-shadow:0 1px 0 #1E9C7B}
 .rk-wait,.rk-err,.rk-empty{display:grid;place-items:center;min-height:120px;font-size:40px}
@@ -17543,6 +17542,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* 279단계: 하얀 개(몰티즈·흰 푸들)는 밝은 바탕에서 안 보여서 진한 동그라미 위에 */
     const WHITE_PETS = new Set(['maltese', ['white', 'poodle'].join('_')]);
     const whitePet = (p) => { try { return !!(p && p.breed && WHITE_PETS.has(breedOf(p.breed))); } catch (e) { return false; } };
+    /* 282단계: 모든 펫을 동그라미 안에 (펫마다 제 색 · 하얀 개는 진한 색) */
+    const tintOf = (p) => { try { const B = p && p.breed && BREEDS[breedOf(p.breed)]; return (B && B.tint) || '#FFF4E2'; } catch (e) { return '#FFF4E2'; } };
     /* 펫 그림 (남의 펫: 아기면 아기 그림, 아니면 늘 청년 그림) */
     function petFig(p, cls) {
       if (!p || !p.breed) return '';
@@ -17620,7 +17621,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             <span class="rk-no">${!n ? '' : n <= 3 ? laurel(n) : `<b>${n}</b>`}</span>
             ${paw(lvR, 'sm')}
             <span class="rk-who"><b>${rEsc(r.nick || 'Player')}</b><small><i>${nameOf(lvR)}</i> · <i>${fmt(r.xp)} XP</i></small>${!isMe && r.rel === 'friend' ? `<span class="yut-friend-state" data-yut-friend="${rEsc(r.user_id)}"><small>상태 확인 중</small><button type="button" hidden>윷놀이</button></span>` : ''}</span>
-            <span class="rk-pet${whitePet(r.pet) ? ' wp' : ''}">${petFig(r.pet, 'rk-fig')}</span>
+            <span class="rk-pet${whitePet(r.pet) ? ' wp' : ''}" style="--tint:${tintOf(r.pet)}">${petFig(r.pet, 'rk-fig')}</span>
             ${wait ? `<span class="rk-waitic" aria-label="Request sent">${FIC.wait || '⏳'}</span>` : `<button class="rk-visit" type="button" data-id="${rEsc(r.user_id || '')}" aria-label="Visit ${rEsc(r.nick || 'Player')}">${HOUSE}</button>`}</li>`;
         };
         const reqRow = (r) => { const lvR = lvOf(r.xp); return `<li class="rk-row req" data-id="${rEsc(r.user_id)}"><span class="rk-no"><b>👋</b></span>${paw(lvR, 'sm')}
