@@ -4706,7 +4706,7 @@ svg.il.zv image{image-rendering:auto}
 .en-marks{flex:none;display:flex;gap:6px}
 .en-mk{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E6EAED;color:#B4BEC5}
 .en-mk svg{width:15px;height:15px}
-.en-mk.r.on{background:#2FC09A;color:#fff}.en-mk.s.on{background:#F07B5E;color:#fff}
+.en-mk.r.on{background:#2FC09A;color:#fff}.en-mk.r.todo{background:#DDF5EE;color:#1E9C7B}.en-mk.next{animation:hk-nudge 1.5s ease-in-out .6s 3}.en-mk.s.on{background:#F07B5E;color:#fff}
 /* 읽기 */
 .en-read{display:flex;flex-direction:column;gap:6px;padding:6px 6px 26px}
 .en-head{display:flex;align-items:flex-start;gap:12px}
@@ -5042,6 +5042,9 @@ svg.il.zv image{image-rendering:auto}
 .hk-mk{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#7B5CE6}
 .hk-mk svg{width:20px;height:20px}
 .hk-row.read .hk-mk{background:#E4F6EC;color:#21A266}
+.hk-mk.todo{background:#F1ECFF}.hk-mk.todo svg{width:17px;height:17px}
+.hk-row.next .hk-mk,.hk-fcard.next .hk-fmk{animation:hk-nudge 1.5s ease-in-out .6s 3}
+@keyframes hk-nudge{0%,55%,100%{transform:none}25%{transform:translateX(4px)}}
 .hk-row.read .hk-mk svg{width:17px;height:17px}
 .hk-row.read .hk-tt{color:#5C6770}
 .hk-rows[data-dir="l"] .hk-row{animation-name:hk-l}.hk-rows[data-dir="r"] .hk-row{animation-name:hk-r}
@@ -5092,6 +5095,7 @@ svg.il.zv image{image-rendering:auto}
 .hk-fcard.read .hk-ft{color:#5C6770}
 .hk-fmk{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E4F6EC;color:#21A266}
 .hk-fmk svg{width:16px;height:16px}
+.hk-fmk.todo{background:rgba(255,255,255,.92);color:#7B5CE6;box-shadow:0 1px 4px rgba(60,40,120,.18)}
 .hk-fig{margin:0 0 18px;border-radius:20px;overflow:hidden;aspect-ratio:3/2;background:#FFF4E6}
 .hk-fig img{width:100%;height:100%;object-fit:cover;display:block}
 /* ═════════ 265단계: 피크닉 ═════════ */
@@ -8713,7 +8717,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   ];
   const jewelThemes = FURN_STYLES.filter(([id]) => id !== 'all').map(([id, name]) => [id, name, id]).concat(jewelEditions);
   for (const [sp, prefix] of Object.entries(FURN_PRE)) {
-    const line = { line: 'jewelbox', name: 'Paw Jewel Box', price: 120, slots: ['deco', 'deco2', 'floorL', 'floorR'], w: 0.235 };
+    const line = { line: 'jewelbox', name: 'Paw Jewel Box', price: 120, slots: ['deco', 'deco2', 'floorL', 'floorR'], w: 0.235, solo: 1 };
     FURN_LINES[sp].push(line);
     for (const [theme, label, style] of jewelThemes) {
       const basic = theme === 'basic';
@@ -8805,8 +8809,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     function syncJewelStarter(h, sp, now) {
       const item = FURN[FURN_PRE[sp] + '.jewelbox.basic'];
-      if (!item || h.items[item.id]) return false;
-      h.items[item.id] = { sp, at: now, slot: freeSlot(h, item) };
+      if (!item) return false;
+      const boxes = Object.keys(h.items).filter((id) => FURN[id] && FURN[id].line === 'jewelbox');
+      if (!boxes.length) { h.items[item.id] = { sp, at: now, slot: freeSlot(h, item) }; return true; }
+      if (boxes.length < 2) return false;
+      // One jewel box per home: keep the newest bought one where a box already stood.
+      boxes.sort((a, b) => (FURN[a].free ? 1 : 0) - (FURN[b].free ? 1 : 0) || (h.items[b].at || 0) - (h.items[a].at || 0));
+      const keep = h.items[boxes[0]], spot = boxes.map((id) => h.items[id]).find((r) => r.slot);
+      boxes.slice(1).forEach((id) => { delete h.items[id]; });
+      if (!keep.slot && spot) { keep.slot = spot.slot; if (spot.pos) keep.pos = spot.pos.slice(); }
       return true;
     }
     function home(S, sp, now) {
@@ -8842,8 +8853,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (S.coins.balance < f.price) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: f.price - S.coins.balance };
       if (op) { if (S.seen[op]) return { ok: false, why: 'dup' }; S.seen[op] = now; }
       S.coins.balance -= f.price; S.coins.spent += f.price;
-      const slot = freeSlot(h, f);                       // 비어 있는 추천 자리에 바로 놓음 (없으면 보관함)
+      /* 294단계: 하나만 두는 물건(보석함)은 새로 사면 있던 것이 없어지고, 새 것이 그 자리·위치에 놓임 */
+      const olds = f.solo ? Object.keys(h.items).filter((o) => o !== id && FURN[o] && FURN[o].line === f.line) : [];
+      const was = olds.map((o) => h.items[o]).find((r) => r.slot) || null;
+      olds.forEach((o) => { delete h.items[o]; });
+      const slot = was && f.slots.includes(was.slot) && HOME_SLOTS[f.sp][was.slot] && !conflicts(h, f, was.slot).length ? was.slot : freeSlot(h, f);                       // 비어 있는 추천 자리에 바로 놓음 (없으면 보관함)
       h.items[id] = { sp: f.sp, slot, at: now };
+      if (was && slot === was.slot && was.pos) h.items[id].pos = was.pos.slice();
       push(S.purchases, { t: now, id, price: f.price }, 100);
       push(S.ledger, { t: now, d: -f.price, w: 'Bought ' + f.name }, 200);
       const one = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl]);
@@ -12573,6 +12589,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         E.clock.hidden = true;      // 60단계: 활동 시간(수면 시간) 설정 단추 없앰
         { const v0 = Pet.view(); if (Math.random() < (PET_CONFIG.napChance || 0) && D().status === 'home' && v0 && Math.round(v0.low) >= 50) napStart(true); }      // 63단계: 들어오자마자 정함 · 71단계: 돌봄이 필요하면(게이지 하나라도 50% 미만) 낮잠 대신 깨어서 배고픔·목마름 얼굴을 보여 줌
         window.__petNap = (on) => (on ? napStart() : wake());      // 확인용
+        window.__homeT = () => ({ HomeCore, FURN, FURN_LIST, FURN_PRE });      // 확인용: 가구 규칙 시뮬레이션
         window.__shopDump = () => ({ furn: FURN_LIST.filter((f) => !f.retired && !f.free).map((f) => [f.id, f.sp, f.line || '', f.tier || 0, f.style || '', f.price]), deco: DECO_LIST.map((d) => [d.id, d.price]) });      // 확인용: 상점 가격 목록 (가격 조정 계산)
         window.__furnTry = (line) => { const sp = SP.id, f = FURN_LIST.find((x) => x.sp === sp && x.line === line && !x.retired); if (!f) return null; Pet.S.coins.balance += 500; Pet.buyFurn(f.id, 'test:' + Date.now()); const r = Pet.placeFurn(f.id, f.slots[0]); renderHome(); return { id: f.id, slot: f.slots[0], ok: r.ok }; };      // 확인용: 그 동물의 가구 하나를 사서 놓아 봄
         window.__furnSet = (style) => { const sp = SP.id, out = []; Pet.S.coins.balance += 5000;      // 확인용: 그 스타일 가구를 종류마다 하나씩 사서 놓음
@@ -20034,6 +20051,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const inLv = (L) => (D ? D.list.filter((a) => a.lv === L) : []);
     const readOf = (a) => !!kvGet('r:' + a.id);
     const shadOf = (a) => kvJson('s:' + a.id, null);
+    /* 295단계: 목록의 체크 = 끝까지 읽음(마지막 문장이 보이고 15초) · 다 들음 · 섀도잉 중 하나 — 코인(다 들음)과는 따로. 안 읽은 글은 → (첫 글은 살짝 움직임) */
+    const seenOf = (a) => readOf(a) || !!kvGet('v:' + a.id) || !!shadOf(a);
+    const nudge = (box, sel) => { const n = box.querySelector(sel); if (n) n.classList.add('next'); };
+    const SEEN_MS = 15000;
+    function seenWatch(view, a) {
+      const t0 = Date.now(); let end = false, done = seenOf(a), tm = 0;
+      const check = () => {
+        if (done || !view.isConnected) return;
+        if (!end) { const ss = view.querySelectorAll('.en-body .en-s'), l = ss[ss.length - 1]; if (l) { const r = l.getBoundingClientRect(), vr = view.getBoundingClientRect(); end = r.height > 0 && r.top + Math.min(r.height, 40) <= vr.bottom; } }
+        if (end && Date.now() - t0 >= SEEN_MS) { done = true; kvSet('v:' + a.id, today()); }
+      };
+      if (!done) { view.addEventListener('scroll', check, { passive: true }); tm = setInterval(check, 1000); }
+      return () => { check(); clearInterval(tm); view.removeEventListener('scroll', check); };
+    }
 
     /* ───────── 낱말 나누기 · 사전 찾기 (make_en.py가 같은 규칙으로 빠진 말이 없는지 확인함) ───────── */
     const WORD = /[$€£]?\d+(?:,\d{3})*(?:\.\d+)?(?:[–-]\d+)?(?:st|nd|rd|th)?|[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[’'][A-Za-zÀ-ÖØ-öø-ÿ]+)*(?:-[A-Za-zÀ-ÖØ-öø-ÿ]+)*/g;
@@ -20185,13 +20216,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         loading_(v, () => {
           const wrap = el('section', 'en-list');
           inCat(cat).forEach((a, i) => {
-            const s = shadOf(a), r = readOf(a);
+            const s = shadOf(a), r = seenOf(a);
             const b = el('button', 'en-item', `<span class="tx"><b>${X(a.title)}</b><small>${X(dateOf(a))}</small></span>
-              <span class="en-marks"><i class="en-mk r${r ? ' on' : ''}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${IC.check}</i><i class="en-mk s${s ? ' on' : ''}" role="img" aria-label="${s ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
+              <span class="en-marks"><i class="en-mk r${r ? ' on' : ' todo'}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${r ? IC.check : IC.arrow}</i><i class="en-mk s${s ? ' on' : ''}" role="img" aria-label="${s ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
             b.type = 'button'; b.dataset.id = a.id; b.style.setProperty('--i', Math.min(i, 12));
             b.addEventListener('click', () => { Sound.tap(); readFrom = null; fromLv = 0; Shell.go(Read, a.id); });
             wrap.appendChild(b);
           });
+          nudge(wrap, '.en-mk.r.todo');
           v.appendChild(wrap);
         });
       },
@@ -20208,13 +20240,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         loading_(v, () => {
           const wrap = el('section', 'en-list');
           inLv(L).forEach((a, i) => {
-            const s = shadOf(a), r = readOf(a), C = CAT.get(a.cat);
+            const s = shadOf(a), r = seenOf(a), C = CAT.get(a.cat);
             const b = el('button', 'en-item', `<span class="tx"><b>${X(a.title)}</b><small>${C ? X(C.name) + ' · ' : ''}${X(dateOf(a))}</small></span>
-              <span class="en-marks"><i class="en-mk r${r ? ' on' : ''}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${IC.check}</i><i class="en-mk s${s ? ' on' : ''}" role="img" aria-label="${s ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
+              <span class="en-marks"><i class="en-mk r${r ? ' on' : ' todo'}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${r ? IC.check : IC.arrow}</i><i class="en-mk s${s ? ' on' : ''}" role="img" aria-label="${s ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
             b.type = 'button'; b.dataset.id = a.id; b.style.setProperty('--i', Math.min(i, 12));
             b.addEventListener('click', () => { Sound.tap(); readFrom = null; fromLv = L; Shell.go(Read, a.id); });
             wrap.appendChild(b);
           });
+          nudge(wrap, '.en-mk.r.todo');
           v.appendChild(wrap);
         });
       },
@@ -20238,13 +20271,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const L = JD.list.filter((a) => !jField || a.field === jField);
             if (!L.length) { list.appendChild(el('p', 'en-jempty', 'Coming soon')); return; }
             L.forEach((a, i) => {
-              const s2 = shadOf(a), r = readOf(a), F = FIELD.get(a.field) || { name: '', c: '#888' };
+              const s2 = shadOf(a), r = seenOf(a), F = FIELD.get(a.field) || { name: '', c: '#888' };
               const b = el('button', 'en-item en-jitem', `<span class="tx"><b lang="en">${X(a.title)}</b><small><i class="en-jf" style="--c:${F.c}">${X(F.name)}</i><i class="en-jn">${X(a.journal || '')}</i><span>${X(longDate(a.published || a.date))}</span></small></span>
-                <span class="en-marks"><i class="en-mk r${r ? ' on' : ''}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${IC.check}</i><i class="en-mk s${s2 ? ' on' : ''}" role="img" aria-label="${s2 ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
+                <span class="en-marks"><i class="en-mk r${r ? ' on' : ' todo'}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${r ? IC.check : IC.arrow}</i><i class="en-mk s${s2 ? ' on' : ''}" role="img" aria-label="${s2 ? 'Shadowing done' : 'Shadowing not done'}">${IC.mic}</i></span>`);
               b.type = 'button'; b.dataset.id = a.id; b.style.setProperty('--i', Math.min(i, 12));
               b.addEventListener('click', () => { Sound.tap(); readFrom = null; fromLv = 0; Shell.go(Read, a.id); });
               list.appendChild(b);
             });
+            nudge(list, '.en-mk.r.todo');
           };
           wrap.querySelectorAll('.en-jchip').forEach((c) => c.addEventListener('click', () => { Sound.tap(); jField = c.dataset.f; paint(); }));
           v.appendChild(wrap); paint();
@@ -20256,7 +20290,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* 251단계: 단어장에서 기사로 들어가면 뒤로 가기 = 단어장 (보던 위치 그대로) */
     let readFrom = null, vocTop = 0, vocBack = false;
     const Read = (() => {
-      let v = null, A = null, play = null, pop = null, live = false, heard = new Set(), shut = 0;
+      let v = null, A = null, play = null, pop = null, live = false, heard = new Set(), shut = 0, unseen = null;
       /* 248단계: 읽기 코인 = 모든 문장의 소리를 끝까지 들었을 때 (전체 듣기든 문장 스피커든, 끊기지 않고 끝난 문장만 셈) — 단추만 눌러서는 안 줌 */
       function heardOne(si) {
         heard.add(si); studyEv('right', 'en-sent', 'en-sent:' + A.id + ':' + si);
@@ -20281,6 +20315,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             <div class="en-body" lang="en">${bodyHTML(A)}</div>
             <footer class="en-foot"><button class="en-go" type="button">Go shadowing ${IC.arrow}</button></footer>`);
           v.appendChild(wrap);
+          if (unseen) unseen(); unseen = seenWatch(v, A);
           wrap.querySelector('.en-spk').addEventListener('click', () => { Sound.tap(); if (play) stopRead(); else readAll(); });
           { const b = wrap.querySelector('.en-wu'), box = wrap.querySelector('.en-wub');      // 웜업: 읽기 전에 한국어로 한두 줄 요지
             if (b && box) b.addEventListener('click', () => { Sound.tap(); const on = box.hidden; box.hidden = !on; b.classList.toggle('on', on); b.setAttribute('aria-expanded', String(on)); if (on) studyEv('right', 'en-wu', 'en-wu:' + A.id); }); }
@@ -20395,7 +20430,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (quick) { P.el.remove(); return; }
         P.el.classList.add('out'); setTimeout(() => P.el.remove(), 180);
       }
-      function unmount() { live = false; stopRead(); closePop(true); v = null; }
+      function unmount() { if (unseen) unseen(); unseen = null; live = false; stopRead(); closePop(true); v = null; }
       return { id: 'en-read', mount, unmount };
     })();
 
@@ -20830,8 +20865,23 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return LOADING[L];
     }
     const readOf = (a) => !!kvGet('r:' + a.id);
+    /* 295단계: 목록의 체크 = 끝까지 읽음(마지막 문장이 보이고 15초) · 다 들음 · 섀도잉 중 하나 — 코인(다 들음)과는 따로. 안 읽은 글은 → (첫 글은 살짝 움직임) */
+    const seenOf = (a) => readOf(a) || !!kvGet('v:' + a.id) || !!kvGet('s:' + a.id);
+    const markHTML = (r, cls) => `<i class="${cls}${r ? '' : ' todo'}" role="img" aria-label="${r ? 'Read' : 'Not read'}">${r ? IC.check : IC.arrow}</i>`;
+    const nudge = (box, sel) => { const n = box.querySelector(sel); if (n) n.classList.add('next'); };
+    const SEEN_MS = 15000;
+    function seenWatch(view, a) {
+      const t0 = Date.now(); let end = false, done = seenOf(a), tm = 0;
+      const check = () => {
+        if (done || !view.isConnected) return;
+        if (!end) { const ss = view.querySelectorAll('.en-body .en-s'), l = ss[ss.length - 1]; if (l) { const r = l.getBoundingClientRect(), vr = view.getBoundingClientRect(); end = r.height > 0 && r.top + Math.min(r.height, 40) <= vr.bottom; } }
+        if (end && Date.now() - t0 >= SEEN_MS) { done = true; kvSet('v:' + a.id, today()); }
+      };
+      if (!done) { view.addEventListener('scroll', check, { passive: true }); tm = setInterval(check, 1000); }
+      return () => { check(); clearInterval(tm); view.removeEventListener('scroll', check); };
+    }
     const shadOf = (a) => kvJson('s:' + a.id, null);
-    const readCount = (L) => (DATA[L] ? DATA[L].list.filter(readOf).length : 0);
+    const readCount = (L) => (DATA[L] ? DATA[L].list.filter(seenOf).length : 0);
 
     /* ───────── 낱말 (미리 띄어 쓴 낱말 그대로 · '长#2' = 같은 글자의 다른 뜻) ───────── */
     const PUNCT = /^[^\p{L}\p{N}]+$/u;
@@ -20874,6 +20924,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     const say = (t, key, onstart) => { try { return AudioHub.say({ text: t, lang: C.voice, key, onstart }); } catch (e) { return Promise.resolve(false); } };
     const sayWord = (t) => say(t, K + '-word:' + t);
+    /* 295단계: 일본어 낱말 소리 = 그 자리의 읽기(사전의 가나) — 한자만 주면 기기·TTS가 음독·훈독을 잘못 고름 (主な → しゅ) */
+    const HAN = /[\u3400-\u9fff々]/;
+    const kanaOf = (surface, rd) => (C.sayKana && rd && HAN.test(surface) ? rd : surface);
 
     function loading_(v, L, then) {
       const box = el('div', 'en-load', '<span class="en-dot"></span>');
@@ -20960,13 +21013,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         loading_(rows, NEWS, () => {
           const list = DATA[NEWS].list.filter((a) => a.cat === cc[0]);
           list.forEach((a, i) => {
-            const r = readOf(a), li = el('li');
-            const b = el('button', 'hk-row' + (r ? ' read' : ''), `<span class="hk-no hk-dt">${X(shortDate(a.date))}</span><b class="hk-tt" lang="${C.textLang}">${X(a.title)}</b><i class="hk-mk" role="img" aria-label="${r ? 'Read' : 'Not read'}">${r ? IC.check : IC.chev}</i>`);
+            const r = seenOf(a), li = el('li');
+            const b = el('button', 'hk-row' + (r ? ' read' : ''), `<span class="hk-no hk-dt">${X(shortDate(a.date))}</span><b class="hk-tt" lang="${C.textLang}">${X(a.title)}</b>${markHTML(r, 'hk-mk')}`);
             b.type = 'button'; b.style.setProperty('--i', Math.min(i, 12));
             b.addEventListener('click', () => { Sound.tap(); readFrom = null; Shell.go(Read, a.id); });
             li.appendChild(b); rows.appendChild(li);
           });
           if (!list.length) rows.appendChild(el('li', 'hk-empty', '<span class="en-dot"></span>'));
+          nudge(rows, '.hk-row:not(.read)');
         });
       },
     };
@@ -20988,11 +21042,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           loading_(grid, L, () => {
             grid.innerHTML = '';
             DATA[L].list.forEach((a, i) => {
-              const r = readOf(a), li = el('li'), b = el('button', 'hk-fcard' + (r ? ' read' : ''), `<span class="hk-fpic"><img src="${folkImg(a.n, 1)}" alt="" loading="lazy" draggable="false"></span><b class="hk-ft" lang="${C.textLang}">${X(a.title)}</b>${r ? `<i class="hk-fmk" role="img" aria-label="Read">${IC.check}</i>` : ''}`);
+              const r = seenOf(a), li = el('li'), b = el('button', 'hk-fcard' + (r ? ' read' : ''), `<span class="hk-fpic"><img src="${folkImg(a.n, 1)}" alt="" loading="lazy" draggable="false"></span><b class="hk-ft" lang="${C.textLang}">${X(a.title)}</b>${markHTML(r, 'hk-fmk')}`);
               b.type = 'button'; b.style.setProperty('--i', Math.min(i, 12));
               b.addEventListener('click', () => { Sound.tap(); readFrom = null; Shell.go(Read, a.id); });
               li.appendChild(b); grid.appendChild(li);
             });
+            nudge(grid, '.hk-fcard:not(.read)');
           });
         };
         seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.dataset.k === L) return; Sound.tap(); L = b.dataset.k; kvSet('folkLv', L); show(); });
@@ -21020,12 +21075,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             p = Math.max(0, Math.min(pages - 1, p)); pageOf[L] = p;
             rows.innerHTML = ''; rows.dataset.dir = dir || '';
             list.slice(p * PER, p * PER + PER).forEach((a, i) => {
-              const r = readOf(a), li = el('li');
-              const b = el('button', 'hk-row' + (r ? ' read' : ''), `<span class="hk-no">${a.n}</span><b class="hk-tt" lang="${C.textLang}">${X(a.title)}</b><i class="hk-mk" role="img" aria-label="${r ? 'Read' : 'Not read'}">${r ? IC.check : IC.chev}</i>`);
+              const r = seenOf(a), li = el('li');
+              const b = el('button', 'hk-row' + (r ? ' read' : ''), `<span class="hk-no">${a.n}</span><b class="hk-tt" lang="${C.textLang}">${X(a.title)}</b>${markHTML(r, 'hk-mk')}`);
               b.type = 'button'; b.style.setProperty('--i', i);
               b.addEventListener('click', () => { Sound.tap(); readFrom = null; Shell.go(Read, a.id); });
               li.appendChild(b); rows.appendChild(li);
             });
+            nudge(rows, '.hk-row:not(.read)');
             pager.innerHTML = pages > 1 ? Array.from({ length: pages }, (_, k) => `<button type="button" class="hk-pg${k === p ? ' on' : ''}" data-p="${k}" aria-label="Page ${k + 1}"${k === p ? ' aria-current="page"' : ''}>${k + 1}</button>`).join('') : '';
             fit();
           };
@@ -21057,7 +21113,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* ───────── 화면: 읽기 (영어와 같음) ───────── */
     let readFrom = null, vocTop = 0, vocBack = false;
     const Read = (() => {
-      let v = null, A = null, play = null, pop = null, live = false, heard = new Set(), shut = 0;
+      let v = null, A = null, play = null, pop = null, live = false, heard = new Set(), shut = 0, unseen = null;
       function heardOne(si) {
         heard.add(si); studyEv('right', K + '-sent', K + '-sent:' + A.id + ':' + si);
         if (heard.size < A.s.length) return;
@@ -21081,6 +21137,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             <div class="en-body" lang="${C.textLang}">${bodyHTML(A)}</div>
             <footer class="en-foot"><button class="en-go" type="button">Go shadowing ${IC.arrow}</button></footer>`);
           v.appendChild(wrap);
+          if (unseen) unseen(); unseen = seenWatch(v, A);
           wrap.querySelector('.en-spk').addEventListener('click', () => { Sound.tap(); if (play) stopRead(); else readAll(); });
           wuBind(wrap, () => studyEv('right', K + '-wu', K + '-wu:' + A.id));
           wrap.querySelector('.en-body').addEventListener('click', (e) => {
@@ -21148,7 +21205,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const e = look(A, t.k);
         const xi = +w.dataset.x, T = toks(A, si); let i0 = xi, i1 = xi;      // 한국어: 조사·어미만 누르면 소리가 어색하니 그 어절 전체를 읽음
         if (C.eojeol) { while (i0 > 0 && T[i0 - 1].k) i0--; while (i1 < T.length - 1 && T[i1 + 1].k) i1++; }
-        const spoken = T.slice(i0, i1 + 1).map((x) => x.t).join('');
+        const spoken = kanaOf(T.slice(i0, i1 + 1).map((x) => x.t).join(''), e && e.rd);
         studyEv('right', K + '-word', K + '-word:' + t.k);
         try { AudioHub.voiceReset(); } catch (er) { /* 무시 */ }
         sayWord(spoken);
@@ -21195,7 +21252,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (quick) { P.el.remove(); return; }
         P.el.classList.add('out'); setTimeout(() => P.el.remove(), 180);
       }
-      function unmount() { live = false; stopRead(); closePop(true); v = null; }
+      function unmount() { if (unseen) unseen(); unseen = null; live = false; stopRead(); closePop(true); v = null; }
       return { id: K + '-read', mount, unmount };
     })();
 
@@ -21212,7 +21269,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             ${o.k ? `<p class="en-pd${C.trLang === 'ko' ? ' ko' : ''}" lang="${C.trLang}">${X(o.k)}</p>` : ''}
             <button class="en-vsrc" type="button"><span lang="${C.textLang}">${X(o.t || '')}</span><small>${X(labelOf(lvOf(o.a)))} · ${X(longDate(o.at))}</small></button>`);
           c.style.setProperty('--i', Math.min(i, 12));
-          c.querySelector('.en-pspk').addEventListener('click', () => { try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ } sayWord(o.w); studyEv('right', K + '-voc', K + '-voc:' + Voc.key(o)); });
+          c.querySelector('.en-pspk').addEventListener('click', () => { try { AudioHub.voiceReset(); } catch (e) { /* 무시 */ } sayWord(kanaOf(o.w, o.p)); studyEv('right', K + '-voc', K + '-voc:' + Voc.key(o)); });
           c.querySelector('.en-vdel').addEventListener('click', () => { Sound.tap(); Voc.del(o); c.classList.add('gone'); setTimeout(() => { c.remove(); if (!wrap.querySelector('.en-vw')) Shell.reload(); }, 220); });
           c.querySelector('.en-vsrc').addEventListener('click', () => { Sound.tap(); readFrom = 'voc'; vocTop = v.scrollTop; Shell.go(Read, o.a); });
           wrap.appendChild(c);
@@ -21391,7 +21448,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     voice: 'ko', textLang: 'ko', trLang: 'en', trIcon: 'A', trName: 'English', readLang: 'ko', wbr: false, eojeol: true, back: () => Hub,
     art: ['책', '교실', '컴퓨터', '회사', '은행', '카메라'], folk: { levels: [{ k: 'f3', pre: 'f3', label: 'TOPIK 3' }, { k: 'f6', pre: 'f6', label: 'TOPIK 6' }], cover: 10 } });
   /* 258단계: 일본어 JLPT N5~N1 — 번역·뜻은 한국어, 한자는 읽는 법(히라가나)도 */
-  const Jlpt = ReadKit({ key: 'jlpt', dir: 'jlpt', levels: [5, 4, 3, 2, 1].map((n) => ({ k: 'n' + n, pre: 'n' + n, label: 'JLPT N' + n })),
+  const Jlpt = ReadKit({ key: 'jlpt', dir: 'jlpt', sayKana: true, levels: [5, 4, 3, 2, 1].map((n) => ({ k: 'n' + n, pre: 'n' + n, label: 'JLPT N' + n })),
     voice: 'ja', textLang: 'ja', trLang: 'ko', trIcon: '가', trName: 'Korean', readLang: 'ja', wbr: true, back: () => Ja.JaHub,
     art: ['기차', '우산', '바다', '시계', '가방'] });
   window.__kits = { Hsk, Topik, Jlpt, go: (k, scr, arg) => Shell.go(({ Hsk, Topik, Jlpt, En })[k][scr], arg) };      // 확인용

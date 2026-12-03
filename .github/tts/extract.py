@@ -1,12 +1,14 @@
 """LingoPet: 소리로 만들 글 목록 — 앱이 AudioHub.say에 넘기는 글과 똑같이 (읽기 문장 · 낱말 · 영어 뉴스)"""
 import json, glob, os, re, sys, unicodedata
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
+HAN = re.compile(r'[\u3400-\u9fff\u3005]')
 def punct(t): return all(unicodedata.category(c)[0] not in 'LN' for c in t)
 shown = lambda t: str(t).split('#')[0]
 VOICE = {'topik': 'ko', 'jlpt': 'ja', 'hsk': 'zh'}
 def kit_items(path, lang, out):
     try: d = json.load(open(path, encoding='utf-8'))
     except Exception: return
+    D = d.get('dict') or {}
     for a in d.get('list', []):
         for s in a.get('s', []):
             if not isinstance(s, list): continue
@@ -19,7 +21,12 @@ def kit_items(path, lang, out):
                     elif run: out.add((lang, ''.join(run).strip(), 'w')); run = []
             else:
                 for x in toks:
-                    if 'k' in x: out.add((lang, x['t'].strip(), 'w'))
+                    if 'k' not in x: continue
+                    w = x['t'].strip()
+                    if lang == 'ja':      # 일본어 낱말 = 그 자리의 읽기(사전의 가나) — 앱(reading.js kanaOf)과 같게
+                        rd = (D.get(x['k']) or [''])[0]
+                        if rd and HAN.search(w): w = rd
+                    out.add((lang, w, 'w'))
 L_ = 'A-Za-zÀ-ÖØ-öø-ÿ'
 WORD = re.compile(r"[$€£]?[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?(?:[–-][0-9]+)?(?:st|nd|rd|th)?|[" + L_ + r"]+(?:[’'][" + L_ + r"]+)*(?:-[" + L_ + r"]+)*")
 def norm(w): return w.lower().replace('’', "'").replace('‘', "'")
