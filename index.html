@@ -11307,7 +11307,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const B2 = f && f.bowl2 && typeof BOWL2 !== 'undefined' ? BOWL2[f.bowl2] : null;
       const O = B2 ? { f: ell(B2.f), w: ell(B2.w) } : (f && f.img && BO[f.img]) || BO.plain || { f: [0.27, 0.48, 0.15, 0.08], w: [0.73, 0.48, 0.15, 0.08] };
       const o = (food ? O.f : O.w) || O.f, cx = r.left - b.left + r.width * o[0], cy = r.top - b.top + r.height * o[1], rx = r.width * o[2], ry = r.height * o[3];      // 158단계: 그림 속 밥·물 입구
-      return { el, x: cx, y: r.bottom - b.top - r.height * 0.1, rim: cy - ry, cx, cy, rx, ry, w: rx * 2 };
+      return { el, x: cx, y: r.bottom - b.top - r.height * 0.1, rim: cy - ry, cx, cy, rx, ry, w: rx * 2, outer: !!B2 };      // outer = 그릇 바깥 테두리 (빈 그릇 시트) · 아니면 입구
     }
     /* 158단계: 그릇에 담기는 사료(수북이 쌓임)·물(차오름) — 가구 층(펫 뒤)에서 그릇 그림 바로 위. lvl(0~1)로 먹을수록 줄어듦 */
     const PILE = { dog: ['#B5753A', '#9C6230', '#C98B4E'], cat: ['#C07A45', '#A8643A', '#D59A62'], hamster: ['#D9B27A', '#3E3A36', '#E8D2A6'], rabbit: ['#9DBB5A', '#C8B65A', '#7FA048'] };
@@ -11321,9 +11321,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const hh = w * 0.46; el.style.cssText = `left:${(sp.cx - w / 2).toFixed(1)}px;top:${(sp.cy + sp.ry * 0.55 - hh * (40 / 46)).toFixed(1)}px;width:${w.toFixed(1)}px;height:${hh.toFixed(1)}px;transform-origin:50% 87%`;
         el.lvl = (f) => { el.style.transform = `scale(${(0.55 + 0.45 * f).toFixed(3)},${Math.max(0.05, f).toFixed(3)})`; el.style.opacity = f <= 0.02 ? '0' : '1'; };
       } else {
-        el.innerHTML = '<svg viewBox="0 0 100 30" aria-hidden="true"><defs><radialGradient id="wfg" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#BFE9FB"/><stop offset="1" stop-color="#69BFEA"/></radialGradient></defs><ellipse cx="50" cy="15" rx="49" ry="14" fill="url(#wfg)"/><ellipse cx="50" cy="15" rx="49" ry="14" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><ellipse cx="36" cy="10" rx="15" ry="3.2" fill="#fff" opacity=".7"/><ellipse class="wr1" cx="58" cy="17" rx="14" ry="3.6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/></svg>';
-        const hh = w * 0.3; el.style.cssText = `left:${(sp.cx - w / 2).toFixed(1)}px;top:${(sp.cy - hh / 2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${hh.toFixed(1)}px;transform-origin:50% 50%`;
-        el.lvl = (f) => { el.style.transform = `translateY(${((1 - f) * sp.ry * 0.9 - sp.ry * 0.35).toFixed(2)}px) scale(${(0.82 + 0.18 * f).toFixed(3)})`; el.style.opacity = f <= 0.02 ? '0' : (0.55 + 0.45 * f).toFixed(2); };
+        el.innerHTML = '<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="wfg" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#BFE9FB"/><stop offset="1" stop-color="#69BFEA"/></radialGradient></defs><ellipse cx="50" cy="15" rx="49" ry="14" fill="url(#wfg)"/><ellipse cx="50" cy="15" rx="49" ry="14" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><ellipse cx="36" cy="10" rx="15" ry="3.2" fill="#fff" opacity=".7"/><ellipse class="wr1" cx="58" cy="17" rx="14" ry="3.6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/></svg>';
+        /* 295단계: 물은 그릇 입구 안쪽에 — 테두리만큼 좁게, 입구 높이 비율로, 가운데보다 살짝 아래 (예전: 테두리보다 넓고 위로 올라가 그릇 위에 떠 보였음) */
+        const ew = sp.rx * 2 * (sp.outer ? 0.72 : 0.9), eh = ew * Math.max(0.22, Math.min(0.42, (sp.ry / Math.max(1, sp.rx)) * 0.62));
+        el.style.cssText = `left:${(sp.cx - ew / 2).toFixed(1)}px;top:${(sp.cy - eh / 2).toFixed(1)}px;width:${ew.toFixed(1)}px;height:${eh.toFixed(1)}px;transform-origin:50% 50%`;
+        el.lvl = (f) => { el.style.transform = `translateY(${(sp.ry * (0.06 + 0.16 * (1 - f))).toFixed(2)}px) scale(${(0.86 + 0.14 * f).toFixed(3)})`; el.style.opacity = f <= 0.02 ? '0' : (0.55 + 0.45 * f).toFixed(2); };
       }
       el.style.position = 'absolute'; el.style.zIndex = '999'; el.lvl(0); E.furn.appendChild(el);
       return el;
