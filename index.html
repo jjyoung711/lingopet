@@ -5075,11 +5075,11 @@ svg.il.zv image{image-rendering:auto}
 .pk-bgprev{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .pk-x{position:absolute;right:10px;top:10px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#33403C;display:grid;place-items:center;cursor:pointer}
 .pk-x svg{width:18px;height:18px}
-.pk-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 12px 6px}
-.pk-name{flex:1;text-align:center;font:900 21px/1.2 var(--font-ui);color:#22302B}
-.pk-nav{width:42px;height:42px;border:0;border-radius:50%;background:#F3F5F4;color:#4A5753;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+/* 279단계: 장소 이름 줄은 없애고 ‹ › 를 그림 양옆에 */
+.pk-foot{position:absolute;left:0;top:0;z-index:2;width:100%;aspect-ratio:3/2;display:flex;align-items:center;justify-content:space-between;padding:0 10px;pointer-events:none}
+.pk-nav{width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#4A5753;display:grid;place-items:center;cursor:pointer;transition:transform .12s;pointer-events:auto;box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
 .pk-nav:active{transform:scale(.92)}.pk-nav svg{width:22px;height:22px}
-.pk-go{display:block;width:calc(100% - 28px);margin:8px auto 4px;min-height:48px;border-radius:16px;font:900 18px/1 var(--font-ui)}
+.pk-go{display:block;width:calc(100% - 28px);margin:14px auto 4px;min-height:48px;border-radius:16px;font:900 18px/1 var(--font-ui)}
 .pk-go.wait{opacity:.7}
 .pk-dots{display:flex;justify-content:center;gap:8px;padding:8px 0 14px}
 .pk-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#D8DEDB;cursor:pointer;transition:width .2s,background .2s}
@@ -13024,8 +13024,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           <div class="pk-card" role="dialog" aria-modal="true" aria-label="Picnic" tabindex="-1">
             <button class="pk-x" type="button" aria-label="Close">${IC.x}</button>
             <div class="pk-view-w"><div class="pk-track"></div></div>
-            <div class="pk-foot"><button class="pk-nav pk-prev" type="button" aria-label="Previous place">${IC.prev}</button><b class="pk-name" aria-live="polite"></b><button class="pk-nav pk-next" type="button" aria-label="Next place">${IC.next}</button></div>
-            <button class="cta pk-go" type="button">Go here</button>
+            <div class="pk-foot"><button class="pk-nav pk-prev" type="button" aria-label="Previous place">${IC.prev}</button><button class="pk-nav pk-next" type="button" aria-label="Next place">${IC.next}</button></div>
+            <button class="cta pk-go" type="button">Go</button>
             <div class="pk-dots" role="tablist" aria-label="Places">${ORDER.map((dk, k) => `<button type="button" role="tab" data-k="${k}" aria-label="${destName(dk)}"></button>`).join('')}</div>
           </div>`);
         const track = root.querySelector('.pk-track');
@@ -13035,7 +13035,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const show = (k, anim) => {
           i = (k + ORDER.length) % ORDER.length; const dk = ORDER[i];
           track.style.transition = anim && !RM_() ? '' : 'none'; track.style.transform = `translateX(${-i * 100}%)`;
-          root.querySelector('.pk-name').textContent = destName(dk);
+          root.querySelector('.pk-go').setAttribute('aria-label', 'Go: ' + destName(dk));      // 279단계: 장소 이름 글자는 빼고 (그림으로) · 읽어 주기에만
           root.querySelectorAll('.pk-dots button').forEach((d, j) => { d.classList.toggle('on', j === i); d.setAttribute('aria-selected', String(j === i)); });
         };
         show(0, false);
