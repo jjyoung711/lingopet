@@ -21696,7 +21696,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       rewardTotal: () => Cloud.yutTotal(),
       applyWallet: (id, total) => { if (Cloud.user?.id === id) Pet.yutWallet(id, total); },
       soundOn: () => Sound.sfxOn,
-      onClosed: () => { if (app.dataset.screen !== YutGames.id) Shell.go(YutGames); },      // 링고펫 279: 게임 종료 → Play Games 목록
+      onClosed: () => { if (app.dataset.screen !== 'room') Shell.go(Room, {}); },      // 링고펫 292: 게임 종료 → 펫 방(다마고치 홈)
     })).catch(e => { yutReady = null; throw e; });
     return yutReady;
   }

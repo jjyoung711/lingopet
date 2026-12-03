@@ -339,8 +339,9 @@ function flickSpeed() {      // 손을 떼기 직전 0.1초 동안 위로 움직
   const a = recent[0], b = recent[recent.length - 1], dt = Math.max(.016, (b.t - a.t) / 1000);
   return (a.y - b.y) / dt;
 }
+const NAK_V = 16;
 function throwNow(v) {
-  const strength = Math.min(1, Math.max(.05, (v - 1.5) / 11));      // 빠를수록 세게 · 아주 빠르면(0.9 이상) 낙방
+  const strength = v >= NAK_V ? 1 : Math.min(.85, Math.max(.05, (v - 1.5) / 12));      // 291: 빠를수록 세게 · 정말 세게(방석 16배/초 이상) 튕겨야만 낙방
   throwFrom = { x: hold.x, y: hold.y }; hold = null; $('#swipe-cue').hidden = true;
   const hd = scene().hand; hd.classList.add('fly');
   doThrow(strength);
@@ -565,13 +566,29 @@ function lobbySheet() {
     + '<div class="friends">' + rows + '</div>'
     + '<div class="row"><button class="small" type="button" id="' + (room ? 'leave-room' : 'to-local') + '" aria-label="나가기">' + IC.back + '</button>' + (room && isHost ? '<button class="go" type="button" id="start-net" ' + (members.length < 2 ? 'disabled' : '') + ' aria-label="시작">' + IC.play + '</button>' : '') + '</div>');
 }
+const PRIZE = (r, n) => (r === 0 ? 100 : r === 1 && n >= 3 ? 50 : 0);      // 291: 1등 100 · 2등 50(셋 이상)
+function rankPop(i, r, c) {      // 291: 등수가 정해지면 잠깐 (게임은 계속)
+  const el = document.createElement('div'); el.className = 'rank-pop'; el.style.setProperty('--c', COLORS[i]);
+  el.innerHTML = '<b>' + (r + 1) + '</b>' + img(petAt(shown.players, i)) + (c ? '<em class="coin"><i></i>+' + c + '</em>' : '');
+  document.body.appendChild(el); setTimeout(() => el.remove(), 2400);
+}
 function resultSheet() {
   sheetView = 'result';
-  const winner = shown.players.find(p => p.id === shown.winner), wi = shown.players.indexOf(winner), won = mode === 'local' || winner.id === snapshot?.self?.id;
-  sheet('<div><img class="result-art" src="./assets/' + (won ? 'victory' : 'defeat') + '.webp" alt="' + (won ? '승리' : '패배') + '">'
+  const winner = shown.players.find(p => p.id === shown.winner), wi = shown.players.indexOf(winner), me = snapshot?.self?.id;
+  const ranks = shown.ranks?.length ? shown.ranks : [shown.winner], n = shown.players.length, mine = ranks.indexOf(me);
+  const won = mode === 'local' || winner.id === me, art = '<img class="result-art" src="./assets/' + (won || mine === 1 && n >= 3 ? 'victory' : 'defeat') + '.webp" alt="">';
+  const again = '<div class="row"><button class="go" type="button" id="new-game" aria-label="다시">' + IC.again + '</button></div>';
+  if (n >= 3 && ranks.length === n) {      // 291: 등수 (1·2·3·4) — 내 줄은 표시, 받은 코인
+    sheet('<div>' + art + '<ol class="ranks">' + ranks.map((id, r) => {
+      const i = shown.players.findIndex(p => p.id === id), c = mode === 'online' ? PRIZE(r, n) : 0;
+      return '<li class="' + (id === me ? 'me' : '') + '" style="--c:' + COLORS[i] + '"><b>' + (r + 1) + '</b><img src="' + esc(pet(petAt(shown.players, i)).src) + '" alt=""><span>' + esc(shown.players[i].name || '') + '</span>' + (c ? '<em class="coin"><i></i>+' + c + '</em>' : '') + '</li>';
+    }).join('') + '</ol>' + again + '</div>', 'center');
+    return;
+  }
+  sheet('<div>' + art
     + '<img class="result-pet" src="' + esc(pet(petAt(shown.players, wi)).src) + '" alt="" style="filter:drop-shadow(0 0 0 ' + COLORS[wi] + ')">'
     + (mode === 'online' ? '<p class="coin">' + (won ? '<i></i>+100' : esc(winner.name)) + '</p>' : '')
-    + '<div class="row"><button class="go" type="button" id="new-game" aria-label="다시">' + IC.again + '</button></div></div>', 'center');
+    + again + '</div>', 'center');
 }
 function drawInvite() {
   const item = snapshot?.invites?.[0], old = $('.invite');
@@ -631,6 +648,11 @@ function enqueueState(next, key, strength = 0.52, persistentThrow = null) {
     if (serial !== epoch) return;
     shown = next; busy = false; if (next.phase !== 'move') setWord(''); render();
     if (next.phase === 'over') cue(mode === 'local' || next.winner === snapshot?.self?.id ? 'victory' : 'defeat');
+    else if ((next.ranks?.length || 0) > (prev?.ranks?.length || 0)) {      // 291: 누가 다 들어옴 → 등수 알림, 나머지는 계속
+      const r = next.ranks.length - 1, id = next.ranks[r], i = next.players.findIndex(p => p.id === id), c = mode === 'online' ? PRIZE(r, next.players.length) : 0;
+      cue(mode === 'online' && id === snapshot?.self?.id ? 'victory' : 'finish');
+      rankPop(i, r, c);
+    }
   }).catch(err => { if (serial === epoch) { busy = false; shown = next; render(); } console.error(err); });
 }
 async function action(work) {
@@ -686,7 +708,7 @@ function ask(onYes) {
   document.body.appendChild(el);
 }
 async function leaveAll() {
-  if (net && snapshot?.room?.status === 'playing') await net.leave().catch(() => {});
+  if (net && (snapshot?.room?.status === 'playing' || snapshot?.room?.status === 'finished')) await net.leave().catch(() => {});      // 292: 끝난 판에서도 나감 (다시 열 때 지난 판이 뜨지 않게)
   if (net) await Promise.resolve(net.disconnect()).catch(() => {});
   if (host?.close) host.close(); else history.back();
 }

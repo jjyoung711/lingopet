@@ -39,7 +39,7 @@ export function createGame(players) {
       ...player,
       tokens: Array.from({ length: 4 }, (_, id) => ({ id, pos: 'reserve', history: [] })),
     })),
-    turn: 0, phase: 'roll', remainingThrows: 1, pending: null, winner: null,
+    turn: 0, phase: 'roll', remainingThrows: 1, pending: null, winner: null, ranks: [],
     last: { type: 'start', playerId: players[0].id }, revision: 0,
   };
 }
@@ -142,11 +142,18 @@ export function legalMoves(state) {
   return moves;
 }
 
+// 291: 다 들어온 사람(ranks)은 건너뜀 — 셋 이상이면 1등이 나와도 나머지끼리 2·3등을 가림
+function nextActive(state, from) {
+  const done = new Set(state.ranks || []), n = state.players.length;
+  for (let k = 1; k <= n; k++) { const j = (from + k) % n; if (!done.has(state.players[j].id)) return j; }
+  return from;
+}
+
 function readyForThrow(state) {
   if (state.remainingThrows > 0) return { ...state, phase: 'roll', pending: null };
   return {
     ...state, phase: 'roll', pending: null, remainingThrows: 1,
-    turn: (state.turn + 1) % state.players.length,
+    turn: nextActive(state, state.turn),
   };
 }
 
@@ -196,7 +203,11 @@ export function move(state, moveId) {
     last: { type: 'move', playerId: selected.playerId, result: state.pending, move: selected, bonus },
     revision: state.revision + 1,
   };
-  if (players[state.turn].tokens.every(t => t.pos === 'finished'))
-    return { ...next, phase: 'over', winner: selected.playerId, remainingThrows: 0 };
+  if (players[state.turn].tokens.every(t => t.pos === 'finished')) {
+    const ranks = [...(state.ranks || []), selected.playerId];
+    const left = players.filter(p => !ranks.includes(p.id)).map(p => p.id);
+    if (left.length <= 1) return { ...next, ranks: [...ranks, ...left], phase: 'over', winner: ranks[0], remainingThrows: 0 };
+    return readyForThrow({ ...next, ranks, winner: ranks[0], remainingThrows: 0 });      // 남은 던지기는 버리고 다음 사람
+  }
   return readyForThrow(next);
 }
