@@ -7455,7 +7455,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ═════════ 펫 키우기 설정 — 값은 여기서만 고치면 됩니다 (통합 명세 기준)
      ※ 가상 게임의 돌봄 주기입니다. 실제 동물의 급식·목욕 지침이 아닙니다. ═════════ */
   const PET_CONFIG = {
-    coins: { right: 2, wrong: 0, pay: [2, 1, 0] },      // 205단계: 첫 시도에 맞히면 +2, 한 번 틀린 뒤 맞히면 +1, 두 번 이상 틀리면 0. 틀려도 깎지 않음 (예전: +1 / −1)                 // 정답·짝 맞추기 성공 +1 (맞힐 때마다), 오답·시간 초과 −1 (문제당 한 번, 0 아래로 안 내려감)
+    coins: { right: 1, wrong: 0, pay: [1, 0] },      // 284단계: 모든 게임 — 첫 시도에 맞히면 +1, 틀린 문제는 0 (깎지 않음)      // 205단계: 첫 시도에 맞히면 +2, 한 번 틀린 뒤 맞히면 +1, 두 번 이상 틀리면 0. 틀려도 깎지 않음 (예전: +1 / −1)                 // 정답·짝 맞추기 성공 +1 (맞힐 때마다), 오답·시간 초과 −1 (문제당 한 번, 0 아래로 안 내려감)
     gift: { coins: 20, food: 3, water: 3, shampoo: 3 },   // 계정마다 한 번만
     items: [
       { id: 'food', name: 'Pet Food', price: 2, kind: 'use', care: 'food', effect: 'Food +35' },
@@ -21140,12 +21140,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   })();
 
   /* ───────── 문제 하나의 코인 판정 (한글·어휘 공통) ─────────
-     · 205단계: 보상만 있음 — 첫 시도에 맞히면 +2, 한 번 틀리거나 늦은 뒤 맞히면 +1, 두 번 이상 틀린 뒤면 0. 틀려도 깎지 않음
+     · 284단계: 첫 시도에 맞히면 +1, 틀리거나 시간이 다 지난 문제는 0. 틀려도 깎지 않음
        (짝 맞추기·듣기 횟수처럼 시도가 없는 보상은 flat: true → 늘 +1)
      · 같은 판정이 두 번 불려도(중복 콜백·연타) 거래 ID가 같아 한 번만 반영: <문제 ID>:r (보상) · <문제 ID>:p (차감)
        문제 ID = 앱:게임:내용:세션:일련번호 → 같은 단어라도 다음 문제·다음 판에서는 새 ID
      · 타이머는 문제 준비가 끝나고 먼저 듣는 소리가 끝난 뒤 시작, 화면이 백그라운드면 멈춤, 소리 오류면 시간 초과 없음 */
-  const COIN_RULES = { timer: true, choiceSec: 10, buildSec: 14, pay: PET_CONFIG.coins.pay || [2, 1, 0] };      // 276단계: 시간 막대 다시 — 앞 절반(파랑) 2코인 · 뒤 절반(파랑→빨강) 1코인 · 다 지나면 0코인 (막대가 있는 단어 게임만, 시간이 지나도 계속 풀 수 있음)      // 230단계: 시간 제한 없음 (모든 게임 — 원하는 만큼 생각하고 풂)      // 10초 안에 못 하면 '늦음' = 한 번 틀린 것과 같음
+  const COIN_RULES = { timer: true, choiceSec: 10, buildSec: 14, pay: PET_CONFIG.coins.pay || [1, 0] };      // 276단계: 시간 막대 다시 — 앞 절반(파랑) 2코인 · 뒤 절반(파랑→빨강) 1코인 · 다 지나면 0코인 (막대가 있는 단어 게임만, 시간이 지나도 계속 풀 수 있음)      // 230단계: 시간 제한 없음 (모든 게임 — 원하는 만큼 생각하고 풂)      // 10초 안에 못 하면 '늦음' = 한 번 틀린 것과 같음
   const Attempt = (() => {
     const sess = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     let seq = 0;
@@ -21155,8 +21155,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       Review.fresh();                                                  // 끝 화면을 본 뒤 새 문제 = 새 판 → 지난 오답 기록은 비움
       const id = `${o.app}:${o.game}:${o.cid}:${sess}:${++seq}`;
       const limit = (o.limitMs != null ? o.limitMs : (o.kind === 'build' ? COIN_RULES.buildSec : COIN_RULES.choiceSec) * 1000);
-      let penalty = null, rewarded = false, running = false, used = 0, last = 0, raf = 0, closed = false, bar = null, misses = 0, timed = false, tierAt = 2, coinEl = null;
-      const tierOf = () => (used < limit / 2 ? 2 : used < limit ? 1 : 0);      // 276단계: 시간 단계 → 받을 코인
+      let penalty = null, rewarded = false, running = false, used = 0, last = 0, raf = 0, closed = false, bar = null, misses = 0, timed = false, tierAt = 1, coinEl = null;
+      const tierOf = () => (used < limit ? 1 : 0);      // 284단계: 시간 안 = 1코인 · 다 지나면 0      // 276단계: 시간 단계 → 받을 코인
       const a = {
         id, get decided() { return rewarded ? 'right' : penalty; }, get rewarded() { return rewarded; }, get penalty() { return penalty; },
         /* 먼저 들어야 할 소리(Promise)가 끝나면 시간 재기 시작. 소리가 막혔으면 시간 초과 없음 */
@@ -21166,7 +21166,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             if (closed || rewarded || penalty || running) return;
             if (r === false && audioBroken && audioBroken()) return;
             running = true; timed = true; last = performance.now();
-            if (o.bar) { o.bar.querySelectorAll(':scope > .q-timer-w, :scope > .q-timer').forEach((x) => x.remove()); bar = h('div', 'q-timer-w', '<div class="q-timer"><i></i></div><b class="q-coin" data-n="2">2</b>'); bar.setAttribute('aria-hidden', 'true'); coinEl = bar.querySelector('.q-coin'); o.bar.appendChild(bar); }
+            if (o.bar) { o.bar.querySelectorAll(':scope > .q-timer-w, :scope > .q-timer').forEach((x) => x.remove()); bar = h('div', 'q-timer-w', '<div class="q-timer"><i></i></div><b class="q-coin" data-n="1">1</b>'); bar.setAttribute('aria-hidden', 'true'); coinEl = bar.querySelector('.q-coin'); o.bar.appendChild(bar); }
             raf = requestAnimationFrame(tick);
           });
         },
@@ -21205,7 +21205,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (rewarded) return null;
           if (running) tierAt = Math.min(tierAt, tierOf()); rewarded = true; stop();
           Cheer.hit(o);                                                // 누적 정답 5·10·15·20 → 응원 (문제당 한 번)
-          const n = o.flat ? 1 : Math.min(COIN_RULES.pay[Math.min(misses, COIN_RULES.pay.length - 1)], timed ? tierAt : 2);      // 205단계: 틀린 수 2 → 1 → 0 · 276단계: 시간 단계와 둘 중 적은 쪽
+          const n = o.flat ? 1 : Math.min(COIN_RULES.pay[Math.min(misses, COIN_RULES.pay.length - 1)], timed ? tierAt : 1);      // 205단계: 틀린 수 2 → 1 → 0 · 276단계: 시간 단계와 둘 중 적은 쪽
           return Pet.judge(id + ':r', 'right', o.game, why, n);
         }
         if (rewarded || (kind === 'slow' && penalty)) return null;     // 늦음은 문제당 한 번, 맞힌 뒤에는 세지 않음
