@@ -40,7 +40,7 @@ const IC = {
 let mode = 'local', playerCount = 2, chosen = [...defaultPets], localState = null, shown = null;
 let net = null, snapshot = null;
 let busy = false, requesting = false, epoch = 0, lastRev = -1, roomKey = '', transition = Promise.resolve();
-let lastRoll = null, lastInviteKey = '', playingGesture = null, sheetView = '', pickSlot = null, dropMove = null, word = '', drag = null, selOrigin = null;
+let lastRoll = null, lastInviteKey = '', sheetView = '', pickSlot = null, dropMove = null, word = '', drag = null, selOrigin = null;
 let volumeOn = readSetting('sound', host?.soundOn?.() === false ? 'off' : 'on') === 'on', audioCtx = null;
 const cueBuffers = new Map(), soundNames = ['throw', 'clack', 'landing', 'move', 'no-move', 'stack', 'capture', 'nakbang', 'backdo', 'finish', 'victory', 'defeat', 'invite'];
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -181,37 +181,159 @@ function drawMat() {
   const who = $('#mat-who'); if (p) { who.src = pet(p.pet).src; who.hidden = false; } else who.hidden = true;
   const extra = !shown || shown.phase === 'over' ? 0 : shown.phase === 'move' ? shown.remainingThrows : shown.remainingThrows - 1;
   $('#mat-pips').innerHTML = extra > 0 ? '<i></i>'.repeat(Math.min(extra, 6)) : '';
-  $('#swipe-cue').hidden = !live;
+  if (!live && hold) { hold = null; hideHand(); }
+  $('#swipe-cue').hidden = !(live && hold && hold.all);
   if (!busy) {
     if (shown && shown.phase === 'move') setWord(RESULT_NAMES[shown.pending.kind], false);
-    else if (live || !lastRoll || !shown) { setWord(''); idleScene(); }
-    else if (lastRoll) settledScene(lastRoll);
+    else setWord('');
+    if (!hold) { if (!rest) rest = lastRoll ? fromLayout(lastRoll) : scatter(); drawRest(); }
   }
 }
-const stickFiles = { flat: './assets/stick-flat.webp', round: './assets/stick-round.webp', back: './assets/stick-back.webp' };
-const faceFile = (flat, i) => flat ? (i === 0 ? 'back' : 'flat') : 'round';
-function buildScene(palm) {
-  const scene = $('#throw-scene');
-  scene.innerHTML = (palm ? '<img class="palm" src="./assets/hand.webp" alt="">' : '') + Array.from({ length: 4 }, (_, i) => '<i class="stick-shadow" data-shadow="' + i + '"></i><img class="stick" data-stick="' + i + '" src="' + stickFiles[i === 0 ? 'back' : 'flat'] + '" alt="">').join('');
-  return { sticks: [...scene.querySelectorAll('.stick')], shadows: [...scene.querySelectorAll('.stick-shadow')], palm: scene.querySelector('.palm') };
+
+/* ── 방석: 3D 윷가락 · 손으로 쓸어 모아 쥐고 튕겨 던짐 (LingoPet 278) ──
+   · 내 차례 = 방석에 흩어진 윷가락. 손가락을 대면 손이 나오고, 지나가는 윷가락을 쓸어 모음(딱) · 다 모이면 쥠(다그닥)
+   · 쥔 채 위로 튕기면 던짐 (빠를수록 세게, 너무 세면 낙방) · 그냥 떼면 계속 쥐고 있음 · 한 번 톡 = 그 자리로 다 모음
+   · 날아가는 윷가락은 긴 축으로 구르고(앞=납작한 면, 뒤=둥근 면) 높이만큼 커지고 그림자는 작아짐 · 떨어질 때 둔탁한 나무 소리, 튈 때 딱 */
+const STICK = { flat: './assets/stick-flat.webp', round: './assets/stick-round.webp', back: './assets/stick-back.webp' };
+let rest = null, hold = null, throwFrom = null, SC = null, rattleAt = 0;
+function rnd(seed) { let s = seed >>> 0 || 1; return () => { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; }; }
+function scatter(seed = (Date.now() & 0xffffff) + 7) {
+  const r = rnd(seed), lanes = [.2, .4, .6, .8].sort(() => r() - .5);
+  return lanes.map(x => ({ x: x + (r() - .5) * .06, y: .38 + r() * .34, a: (r() - .5) * 70, flat: r() < .5 }));
 }
-function placeStick(el, shadow, x, ground, z, angle, spin, face) {
-  const s = Math.max(.2, Math.abs(Math.cos(spin)));
-  const transform = 'translate(-50%, -50%) rotate(' + angle + 'deg)';
-  el.style.left = (x * 100) + '%'; el.style.top = ((ground - z) * 100) + '%';
-  el.style.transform = transform + ' scaleX(' + s + ')'; if (el.dataset.face !== face) { el.dataset.face = face; el.src = stickFiles[face]; }
-  shadow.style.left = (x * 100) + '%'; shadow.style.top = (ground * 100) + '%'; shadow.style.transform = transform + ' scale(' + (1 + .5 * z) + ')'; shadow.style.opacity = String(Math.max(.08, .59 - z * 1.55));
+const fromLayout = result => restingLayout(result).map((p, i) => ({ x: p.x, y: result.kind === 'nakbang' ? .4 + i * .08 : p.y, a: p.angle, flat: !!result.faces?.[i] }));
+function scene() {
+  if (SC && SC.root.isConnected && SC.root.firstChild) return SC;
+  const root = $('#throw-scene');
+  root.innerHTML = [0, 1, 2, 3].map(i => '<i class="shd"></i><div class="stk"><img class="f" src="' + (i === 0 ? STICK.back : STICK.flat) + '" alt="" draggable="false"><img class="b" src="' + STICK.round + '" alt="" draggable="false"></div>').join('')
+    + '<img class="hand" src="./assets/hand.webp" alt="" draggable="false" hidden>';
+  SC = { root, st: [...root.querySelectorAll('.stk')], sh: [...root.querySelectorAll('.shd')], hand: root.querySelector('.hand') };
+  return SC;
 }
-function idleScene() {
-  const scene = buildScene(true); $('#power').hidden = true;
-  scene.sticks.forEach((el, i) => { placeStick(el, scene.shadows[i], .472 + i * .023, .62 - (i % 2) * .012, .018, -15 + i * 8, 0, i === 0 ? 'back' : 'flat'); scene.shadows[i].style.opacity = '0'; });
+const matH = () => $('#tray').getBoundingClientRect().height || 300;
+/* x·y = 방석 위 자리(0~1) · z = 높이(방석 크기 비율) · a = 놓인 방향 · spin = 긴 축 회전(0이면 납작한 면이 위) · tilt = 앞뒤로 기울기 */
+function put(i, x, y, z, a, spin, tilt = 0, show = true) {
+  const s = scene(), el = s.st[i], sh = s.sh[i], h = matH();
+  el.style.visibility = sh.style.visibility = show ? '' : 'hidden';
+  el.style.left = (x * 100) + '%'; el.style.top = ((y - z * .22) * 100) + '%';
+  el.style.transform = 'translate(-50%,-50%) translateZ(' + (z * h * .9).toFixed(1) + 'px) rotateZ(' + a.toFixed(1) + 'deg) rotateX(' + tilt.toFixed(1) + 'deg) rotateY(' + spin.toFixed(1) + 'deg)';
+  sh.style.left = (x * 100) + '%'; sh.style.top = (y * 100) + '%';
+  sh.style.transform = 'translate(-50%,-50%) rotateZ(' + a.toFixed(1) + 'deg) scale(' + (1 + z * .9).toFixed(3) + ')';
+  sh.style.opacity = String(Math.max(.05, .42 - z * 1.1));
 }
-function grip(power = 0) {
-  const palm = $('#throw-scene .palm'); if (!palm) return; palm.src = './assets/hand-grip.webp';
-  palm.style.transform = 'translateX(-50%) translateY(' + (-power * 10) + '%) rotate(' + (-power * 4) + 'deg)';
-  $('#throw-scene').querySelectorAll('.stick,.stick-shadow').forEach(el => { el.style.visibility = 'hidden'; });
-  $('#swipe-cue').hidden = true; $('#power').hidden = false; $('#power i').style.left = (power * 100) + '%';
+function drawRest() {
+  scene(); if (!rest) return;
+  rest.forEach((r, i) => { SC.st[i].classList.remove('glide'); put(i, r.x, r.y, 0, r.a, r.flat ? 0 : 180); });
 }
+function showHand(x, y, grip) {
+  const hd = scene().hand, src = grip ? './assets/hand-grip.webp' : './assets/hand.webp';
+  if (!hd.src.endsWith(src.slice(1))) hd.src = src;
+  hd.classList.remove('fly'); hd.hidden = false; hd.style.left = (x * 100) + '%'; hd.style.top = (y * 100) + '%';
+}
+function hideHand() { if (SC?.hand) { SC.hand.hidden = true; SC.hand.classList.remove('fly'); } }
+
+/* 나무 소리 (만들어 내는 소리 · 파일 없이) */
+let noiseBuf = null;
+function wood(freq = 2000, gain = .4, dur = .06, delay = 0) {
+  if (!volumeOn) return;
+  if (!audioCtx) unlockAudio();
+  const c = audioCtx; if (!c) return;
+  if (c.state !== 'running') c.resume().catch(() => {});
+  try {
+    if (!noiseBuf) { noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * .3), c.sampleRate); const d = noiseBuf.getChannelData(0); for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1; }
+    const t = c.currentTime + .005 + delay;
+    const n = c.createBufferSource(); n.buffer = noiseBuf;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = 6;
+    const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .002); g.gain.exponentialRampToValueAtTime(.0006, t + dur);
+    n.connect(bp); bp.connect(g); g.connect(c.destination); n.start(t, Math.random() * .2, dur + .03);
+    const o = c.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(freq * .42, t); o.frequency.exponentialRampToValueAtTime(freq * .3, t + dur);
+    const og = c.createGain(); og.gain.setValueAtTime(gain * .55, t); og.gain.exponentialRampToValueAtTime(.0006, t + dur * .9);
+    o.connect(og); og.connect(c.destination); o.start(t); o.stop(t + dur + .03);
+  } catch { /* 무시 */ }
+}
+const tickWood = () => wood(2100 + Math.random() * 700, .3, .045);                                   // 하나 집을 때 '딱'
+const clatter = (n = 3, g = .34) => { for (let k = 0; k < n; k++) wood(1500 + Math.random() * 1100, g, .055, k * .048 + Math.random() * .018); };   // 다그닥
+const thud = () => wood(780 + Math.random() * 260, .62, .13);                                        // 방석에 떨어짐
+
+/* 손가락 → 방석 위 자리 */
+function rel(e) { const r = $('#tray').getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; }
+function sweep(x, y) {
+  if (!hold || hold.all || !rest) return;
+  rest.forEach((r, i) => {
+    if (hold.got[i] || Math.hypot(r.x - x, r.y - y) > .17) return;
+    hold.got[i] = true; tickWood();
+    const el = SC.st[i]; el.classList.add('glide'); put(i, x + (i - 1.5) * .02, y + .03, .02, r.a * .3, r.flat ? 0 : 180);
+    setTimeout(() => { if (hold && hold.got[i]) { el.classList.remove('glide'); put(i, x, y, 0, 0, 0, 0, false); } }, 130);
+  });
+  if (hold.got.every(Boolean)) { hold.all = true; setTimeout(() => clatter(3), 90); showHand(hold.x, hold.y, true); $('#swipe-cue').hidden = false; }
+}
+function gatherAll(x, y) {      // 톡 한 번 → 그 자리로 하나씩 모음
+  if (!hold || !rest) return;
+  const order = rest.map((r, i) => i).filter(i => !hold.got[i]).sort((a, b) => Math.hypot(rest[a].x - x, rest[a].y - y) - Math.hypot(rest[b].x - x, rest[b].y - y));
+  order.forEach((i, k) => setTimeout(() => {
+    if (!hold) return; hold.got[i] = true; tickWood();
+    const el = SC.st[i]; el.classList.add('glide'); put(i, x, y + .03, .02, 0, rest[i].flat ? 0 : 180);
+    setTimeout(() => { el.classList.remove('glide'); put(i, x, y, 0, 0, 0, 0, false); }, 130);
+    if (k === order.length - 1) setTimeout(() => { if (!hold) return; hold.all = true; clatter(3); showHand(hold.x, hold.y, true); $('#swipe-cue').hidden = false; }, 160);
+  }, k * 85));
+}
+function dropSome() {      // 다 못 모으고 손을 떼면 모은 것만 그 자리에 떨어뜨림
+  const x = hold.x, y = hold.y, r = rnd(Date.now());
+  hold.got.forEach((g, i) => { if (g) { rest[i] = { x: Math.min(.9, Math.max(.1, x + (r() - .5) * .16)), y: Math.min(.88, Math.max(.2, y + (r() - .5) * .1)), a: (r() - .5) * 80, flat: rest[i].flat }; } });
+  if (hold.got.some(Boolean)) clatter(2, .3);
+  hold = null; hideHand(); drawRest();
+}
+function flickSpeed() {      // 손을 떼기 직전 0.1초 동안 위로 움직인 빠르기 (방석 높이/초) · 멈춰 있다 떼면 0
+  const s = hold.samples, now = performance.now(), recent = s.filter(p => now - p.t < 100);
+  if (recent.length < 2) return 0;
+  const a = recent[0], b = recent[recent.length - 1], dt = Math.max(.016, (b.t - a.t) / 1000);
+  return (a.y - b.y) / dt;
+}
+function throwNow(v) {
+  const strength = Math.min(1, Math.max(.05, (v - 1.5) / 11));      // 빠를수록 세게 · 아주 빠르면(0.9 이상) 낙방
+  throwFrom = { x: hold.x, y: hold.y }; hold = null; $('#swipe-cue').hidden = true;
+  const hd = scene().hand; hd.classList.add('fly');
+  doThrow(strength);
+}
+const tray = $('#tray');
+tray.addEventListener('pointerdown', e => {
+  if (!e.isPrimary || !tray.classList.contains('live') || busy || requesting || e.button > 0) return;
+  e.preventDefault(); unlockAudio(); scene();
+  const p = rel(e), now = performance.now();
+  if (!hold) hold = { got: [false, false, false, false], all: false };
+  Object.assign(hold, { id: e.pointerId, x: p.x, y: p.y, sx: p.x, sy: p.y, moved: false, samples: [{ x: p.x, y: p.y, t: now }] });
+  try { tray.setPointerCapture(e.pointerId); } catch { /* 무시 */ }
+  showHand(p.x, p.y, hold.all); sweep(p.x, p.y);
+});
+tray.addEventListener('pointermove', e => {
+  if (!hold || hold.id !== e.pointerId) return;
+  e.preventDefault();
+  const p = rel(e), now = performance.now();
+  hold.x = Math.min(.97, Math.max(.03, p.x)); hold.y = Math.min(1.05, Math.max(-.3, p.y));
+  if (Math.hypot(p.x - hold.sx, p.y - hold.sy) > .025) hold.moved = true;
+  hold.samples.push({ x: p.x, y: p.y, t: now }); if (hold.samples.length > 10) hold.samples.shift();
+  showHand(hold.x, hold.y, hold.all); sweep(hold.x, hold.y);
+  if (hold.all && hold.samples.length > 2) {      // 쥐고 흔들면 다그닥
+    const a = hold.samples[hold.samples.length - 3], sp = Math.hypot(p.x - a.x, p.y - a.y) / Math.max(.016, (now - a.t) / 1000);
+    if (sp > 2.2 && now - rattleAt > 150) { rattleAt = now; clatter(2, .22); }
+  }
+});
+tray.addEventListener('pointerup', e => {
+  if (!hold || hold.id !== e.pointerId) return;
+  hold.id = null; try { tray.releasePointerCapture(e.pointerId); } catch { /* 무시 */ }
+  { const p = rel(e); hold.samples.push({ x: p.x, y: p.y, t: performance.now() }); }
+  if (hold.all) { const v = flickSpeed(); if (v > 1.6) throwNow(v); return; }      // 튕기지 않고 떼면 계속 쥐고 있음
+  if (!hold.moved && !hold.got.some(Boolean)) { gatherAll(hold.x, hold.y); return; }
+  dropSome();
+});
+tray.addEventListener('pointercancel', e => { if (hold && hold.id === e.pointerId) { hold.id = null; if (!hold.all) dropSome(); } });
+tray.addEventListener('keydown', e => {
+  if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat || !tray.classList.contains('live')) return;
+  e.preventDefault(); unlockAudio(); scene();
+  hold = { got: [false, false, false, false], all: false, x: .5, y: .78, samples: [] }; gatherAll(.5, .78);
+  setTimeout(() => { if (hold && hold.all) { hold.samples = [{ y: .9, t: performance.now() - 80 }, { y: .5, t: performance.now() }]; throwNow(5.5); } }, 600);
+});
+
 function visualThrow(result, revision, owner) {
   if (!result) return null;
   const key = [revision, owner, result.kind, ...(result.faces || []).map(Number)].join('/');
@@ -222,49 +344,55 @@ function visualThrow(result, revision, owner) {
 function restingLayout(result) {      // 어느 화면에서나(다시 접속해도) 같은 자리에 떨어짐
   let state = result.visualSeed ?? 1;
   const random = () => { state = (Math.imul(1664525, state) + 1013904223) >>> 0; return state / 4294967296; };
-  const lanes = [.185, .395, .605, .815];
+  const lanes = [.2, .4, .6, .8];
   for (let i = 3; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [lanes[i], lanes[j]] = [lanes[j], lanes[i]]; }
-  return lanes.map(x => ({ x: x + (random() - .5) * .022, y: .42 + random() * .32, angle: (random() - .5) * 46, turns: (random() < .5 ? -1 : 1) * (random() < .68 ? 1 : 2), spin: 2 + Math.floor(random() * 3), velocity: .95 + random() * .1, offset: random() * .045 }));
+  return lanes.map(x => ({ x: x + (random() - .5) * .03, y: .34 + random() * .36, angle: (random() - .5) * 60, turns: (random() < .5 ? -1 : 1) * (random() < .68 ? 1 : 2), spin: 2 + Math.floor(random() * 3), velocity: .92 + random() * .14, offset: random() * .05 }));
 }
-function settledScene(result) {
-  const s = buildScene(false), out = result.kind === 'nakbang', layout = restingLayout(result);
-  $('#power').hidden = true; $('#swipe-cue').hidden = true;
-  s.sticks.forEach((el, i) => { const p = layout[i]; placeStick(el, s.shadows[i], p.x, out ? -1 : p.y, 0, p.angle, 0, faceFile(result.faces?.[i], i)); });
-}
+function settledScene(result) { rest = fromLayout(result); hideHand(); drawRest(); }
 async function animateThrow(result, strength, serial) {
-  const s = buildScene(true), out = result.kind === 'nakbang'; $('#swipe-cue').hidden = true; $('#power').hidden = true; setWord('');
-  $('#tray').classList.remove('live');
-  s.palm.style.opacity = '0.55'; s.palm.style.transform = 'translateX(-50%) translateY(12%)';
-  cue('throw');
-  if (reduce()) { await wait(120); if (serial === epoch) { settledScene(result); cue(out ? 'nakbang' : 'landing'); } return; }
-  // 높이 z = v·t − g·t²/2 로 날고, 작게 두 번 튐. 너무 세면 방석 밖으로(낙방)
-  const gravity = 9.81, velocity = 2.7 + strength * 1.15, flight = 2 * velocity / gravity, drift = out ? -.58 : 0;
-  const throws = restingLayout(result).map(p => ({ ...p, y: out ? (p.y - 1.02 + drift * .16) : p.y, vel: velocity * p.velocity }));
-  const start = performance.now(); let clacked = false, landed = false;
+  const s = scene(), out = result.kind === 'nakbang', end = restingLayout(result), from = throwFrom || { x: .5, y: .86 };
+  throwFrom = null; hold = null; $('#swipe-cue').hidden = true; setWord(''); $('#tray').classList.remove('live');
+  s.st.forEach(el => el.classList.remove('glide'));
+  setTimeout(hideHand, 170);
+  cue('throw', .7);
+  if (reduce()) { await wait(120); if (serial === epoch) { settledScene(result); if (out) cue('nakbang'); else { thud(); cue('landing', .5); } } return; }
+  const g = 9.81, v0 = 2.5 + strength * 1.4;
+  const P = end.map((p, i) => {
+    const vel = v0 * p.velocity, dur = 2 * vel / g, face = result.faces?.[i] ? 0 : 180, dir = p.turns > 0 ? 1 : -1;
+    return { ...p, vel, dur, sx: from.x + (i - 1.5) * .025, sy: from.y + (i % 2) * .012, ex: out ? .5 + (p.x - .5) * 1.8 : p.x, ey: out ? -.45 - p.offset * 3 : p.y,
+      spinEnd: face + dir * 360 * (1 + p.spin), aStart: -10 + i * 6, aEnd: p.angle + 180 * p.turns, landed: false, bounced: false };
+  });
+  const last = Math.max(...P.map(p => p.offset + p.dur)) * 1.5 + .25;
+  const start = performance.now(); let clacked = false, landedAny = false;
+  const ease = t => 1 - Math.pow(1 - t, 3);
   await new Promise(resolve => {
     function frame(now) {
       if (serial !== epoch) { resolve(); return; }
       const t = (now - start) / 1000;
-      if (!clacked && t > flight * .34) { cue('clack', .62); clacked = true; }
-      if (!landed && t > flight) { cue(out ? 'nakbang' : 'landing', .75); landed = true; }
-      s.palm.style.opacity = String(Math.max(0, .55 - t * 3));
-      throws.forEach((p, i) => {
-        const time = Math.max(0, t - p.offset), duration = 2 * p.vel / gravity;
-        const progress = Math.min(1, time / duration), rem = Math.max(0, time - duration);
-        const restitution = .29, firstBounce = duration * restitution;
-        const bounceTime = rem <= firstBounce ? rem : rem - firstBounce;
-        const bounceVelocity = rem <= firstBounce ? p.vel * restitution : p.vel * restitution ** 2;
-        const z = time <= duration ? Math.max(0, p.vel * time - gravity * time * time / 2) : Math.max(0, bounceVelocity * bounceTime - gravity * bounceTime * bounceTime / 2);
-        const slide = Math.min(1, rem / .15) * .015;
-        const x = (.475 + i * .02) * (1 - progress) + p.x * progress + (slide - .015) * (i - 1.5);
-        const y = .66 * (1 - progress) + p.y * progress;
-        const angle = (-12 + i * 7) * (1 - progress) + (p.angle + 360 * p.turns) * progress;
-        const spin = progress * Math.PI * 2 * p.spin;
-        const trueFace = !!result.faces?.[i], flat = Math.cos(spin) >= 0 ? trueFace : !trueFace;
-        placeStick(s.sticks[i], s.shadows[i], x, y, z * .48, angle, spin, faceFile(flat, i));
+      if (!clacked && t > P[0].dur * .45) { clacked = true; cue('clack', .55); }
+      P.forEach((p, i) => {
+        const time = Math.max(0, t - p.offset), k = Math.min(1, time / p.dur), rem = Math.max(0, time - p.dur);
+        let z, spin, tilt, x, y, a;
+        if (time <= p.dur) {      // 날아감: 높이 = v·t − g·t²/2 · 긴 축으로 구르고 앞뒤로 흔들림
+          z = Math.max(0, p.vel * time - g * time * time / 2) * .5;
+          spin = p.spinEnd * ease(k); tilt = Math.sin(k * Math.PI) * 38 * (i % 2 ? 1 : -1);
+          x = p.sx + (p.ex - p.sx) * k; y = p.sy + (p.ey - p.sy) * k; a = p.aStart + (p.aEnd - p.aStart) * ease(k);
+        } else {                  // 튐: 두 번 작게 · 조금 미끄러지며 자리를 잡음
+          const b1 = p.dur * .26, b2 = p.dur * .1;
+          if (!p.landed) { p.landed = true; if (!out) { thud(); if (!landedAny) { landedAny = true; cue('landing', .45); } } }
+          let bz = 0, wob = 0;
+          if (rem < b1) { const u = rem; bz = Math.max(0, (p.vel * .26) * u - g * u * u / 2); wob = Math.sin(rem / b1 * Math.PI) * 26 * (i % 2 ? 1 : -1); }
+          else if (rem < b1 + b2) { if (!p.bounced) { p.bounced = true; if (!out) wood(1900 + i * 120, .28, .05); } const u = rem - b1; bz = Math.max(0, (p.vel * .1) * u - g * u * u / 2); wob = Math.sin(u / b2 * Math.PI) * 9; }
+          z = bz * .5; spin = p.spinEnd + wob; tilt = wob * .4;
+          const slide = Math.min(1, rem / .25);
+          x = p.ex + (out ? 0 : (1 - slide) * .012 * (i - 1.5)); y = p.ey; a = p.aEnd + (1 - slide) * 6 * (i % 2 ? 1 : -1);
+        }
+        put(i, x, y, z, a, spin, tilt, true);
       });
-      if (t < flight * 1.55 + .1) requestAnimationFrame(frame); else { settledScene(result); resolve(); }
-    } requestAnimationFrame(frame);
+      if (t < last) requestAnimationFrame(frame);
+      else { if (out) cue('nakbang'); settledScene(result); resolve(); }
+    }
+    requestAnimationFrame(frame);
   });
 }
 function burst(node, color) {
@@ -364,7 +492,7 @@ $('#sheet').addEventListener('click', e => {
 });
 
 /* ── 상태 흐름 (던지기 애니메이션 → 이동 애니메이션 → 다음 상태) ── */
-function resetScene() { epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; setWord(''); }
+function resetScene() { epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; hold = null; rest = null; setWord(''); }
 function enqueueState(next, key, strength = 0.52, persistentThrow = null) {
   if (!next) return;
   if (roomKey !== key) {
@@ -420,29 +548,6 @@ function doMove(id, dropped) {
     const next = move(localState, id); localState = next; enqueueState(next, 'local'); await transition;
   });
 }
-const tray = $('#tray');
-function powerFor(event) {
-  if (!playingGesture) return 0;
-  const distance = Math.max(0, playingGesture.startY - event.clientY), seconds = Math.max(.08, (performance.now() - playingGesture.time) / 1000);
-  const fraction = distance / Math.max(100, tray.getBoundingClientRect().height);
-  return Math.min(1, Math.max(0, .95 * fraction + Math.min(.44, .16 * fraction / seconds)));
-}
-tray.addEventListener('pointerdown', e => {
-  if (!e.isPrimary || !tray.classList.contains('live') || busy || requesting || e.button !== 0) return;
-  e.preventDefault(); unlockAudio(); playingGesture = { id: e.pointerId, startY: e.clientY, time: performance.now() };
-  tray.setPointerCapture(e.pointerId); grip(0);
-});
-tray.addEventListener('pointermove', e => { if (playingGesture?.id === e.pointerId) { e.preventDefault(); grip(powerFor(e)); } });
-tray.addEventListener('pointerup', e => {
-  if (playingGesture?.id !== e.pointerId) return;
-  const power = powerFor(e), distance = playingGesture.startY - e.clientY; playingGesture = null;
-  if (tray.hasPointerCapture(e.pointerId)) tray.releasePointerCapture(e.pointerId);
-  if (distance < 9) { drawMat(); return; } doThrow(power);
-});
-function cancelGesture() { if (playingGesture) { playingGesture = null; drawMat(); } }
-tray.addEventListener('pointercancel', cancelGesture); tray.addEventListener('lostpointercapture', cancelGesture);
-tray.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); doThrow(.52); } });
-
 /* ── 온라인 ── */
 function incoming(next) {
   const previous = snapshot; snapshot = next;

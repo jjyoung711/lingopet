@@ -127,3 +127,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .corner{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#f1eee3;color:#4d5a46;display:grid;place-items:center;box-shadow:0 3px 0 #ddd6c4}
 .corner svg{width:32px;height:32px}
 .corner:active{transform:translateY(2px);box-shadow:0 1px 0 #ddd6c4}
+
+/* LingoPet 278: 3D 윷가락 · 쓸어 모으는 손 */
+.throw-scene{perspective:900px;perspective-origin:50% 118%;transform-style:preserve-3d}
+.stk{position:absolute;left:0;top:0;width:5.8%;height:33%;transform-style:preserve-3d;will-change:transform;pointer-events:none;z-index:3}
+.stk img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none}
+.stk .b{transform:rotateY(180deg)}
+.stk.glide{transition:left .12s ease-out,top .12s ease-out,transform .12s ease-out}
+.shd{position:absolute;left:0;top:0;width:4.2%;height:27%;border-radius:50%;background:#5a4526;opacity:.4;filter:blur(2.5px);transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+.hand{position:absolute;z-index:6;width:31%;height:auto;transform:translate(-50%,-16%);pointer-events:none;filter:drop-shadow(0 8px 10px #0003);transition:opacity .15s}
+.hand.fly{transition:transform .17s ease-in,opacity .17s ease-in;transform:translate(-50%,-90%) rotate(-10deg) scale(.92);opacity:0}
+.mat.live .stk img{animation:stkglow 1.1s ease-in-out infinite alternate}
+@keyframes stkglow{from{filter:drop-shadow(0 0 0 #ffe58a00)}to{filter:drop-shadow(0 0 5px #ffd24a)}}
+.swipe-cue{bottom:auto;top:12%}
