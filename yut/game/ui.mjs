@@ -85,6 +85,24 @@ function localPlayers() { return chosen.slice(0, playerCount).map((id, i) => ({ 
 function roster4() { return shown?.players ?? (mode === 'online' && snapshot?.room?.members?.length ? snapshot.room.members : mode === 'online' ? [] : localPlayers()); }
 function myTurn() { return !!shown && shown.phase !== 'over' && (mode === 'local' || (snapshot?.connected && snapshot?.self?.id === shown.players[shown.turn].id)); }
 function activeMoves() { return shown && shown.phase === 'move' && myTurn() && !busy && !requesting ? legalMoves(shown) : []; }
+/* 링고펫 282: 같은 펫을 키우는 사람이 둘 이상이면 뒤 사람의 말은 다른 펫으로 (어느 화면에서나 같게: 사람 id로 정함) */
+const dispCache = new Map();
+function petsOf(ps) {
+  const key = ps.map(p => p.id + ':' + p.pet).join('|') + '#' + roster.length;
+  if (dispCache.has(key)) return dispCache.get(key);
+  const all = roster.map(r => r.id), used = new Set(), out = [];
+  for (const p of ps) {
+    let id = p.pet;
+    if (!id || used.has(id)) {
+      const free = all.filter(x => !used.has(x) && !ps.some(q => q.pet === x)), pool = free.length ? free : all.filter(x => !used.has(x));
+      let h = 2166136261; for (const c of String(p.id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+      if (pool.length) id = pool[h % pool.length];
+    }
+    used.add(id); out.push(id);
+  }
+  dispCache.set(key, out); return out;
+}
+const petAt = (ps, i) => petsOf(ps)[i] ?? ps[i]?.pet;
 const pos = (x, y) => 'left:' + x + '%;top:' + y + '%';
 const at = node => pos(NODES[node].x, NODES[node].y);
 
@@ -102,7 +120,8 @@ function pieceHTML(p, i, origin, x, y, cls, n, tok) {
 function drawPieces() {
   const ps = roster4(), choices = activeMoves(), origins = new Set(choices.map(m => m.from)), cur = shown && shown.players[shown.turn]?.id;
   let html = '';
-  ps.forEach((p, i) => {
+  ps.forEach((p0, i) => {
+    const p = { ...p0, pet: petAt(ps, i) };
     const slots = SLOTS[ZONE[i]], tokens = p.tokens || [0, 1, 2, 3].map(id => ({ id, pos: 'reserve' }));
     const groups = new Map();
     for (const t of tokens) {
@@ -209,7 +228,7 @@ function drawMat() {
   const i = shown && shown.phase !== 'over' ? shown.turn : -1, p = i >= 0 ? shown.players[i] : null;
   mat.style.setProperty('--team', i >= 0 ? COLORS[i] : '#d9cba8');
   mat.classList.toggle('live', !!live); mat.setAttribute('aria-disabled', String(!live)); mat.tabIndex = live ? 0 : -1;
-  const who = $('#mat-who'); if (p) { who.src = pet(p.pet).src; who.hidden = false; } else who.hidden = true;
+  const who = $('#mat-who'); if (p) { who.src = pet(petAt(shown.players, i)).src; who.hidden = false; } else who.hidden = true;
   const extra = !shown || shown.phase === 'over' ? 0 : shown.phase === 'move' ? shown.remainingThrows : shown.remainingThrows - 1;
   $('#mat-pips').innerHTML = extra > 0 ? '<i></i>'.repeat(Math.min(extra, 6)) : '';
   if (!live && hold) { hold = null; hideHand(); }
@@ -439,7 +458,7 @@ async function animateMove(next, serial) {
   const start = src ? [src.style.left, src.style.top] : [NODES.home.x + '%', NODES.home.y + '%'];
   if (src) src.classList.add('gone');
   const landing = dropMove === m.id ? dropLand : null; dropMove = null;
-  const actorHTML = at => '<div class="pc moving" style="left:' + at[0] + ';top:' + at[1] + ';--team:' + COLORS[i] + '"><i class="base"></i>' + img(p.pet) + (m.tokenIds.length > 1 ? '<span class="n">' + m.tokenIds.length + '</span>' : '') + '</div>';
+  const actorHTML = at => '<div class="pc moving" style="left:' + at[0] + ';top:' + at[1] + ';--team:' + COLORS[i] + '"><i class="base"></i>' + img(petAt(next.players, i)) + (m.tokenIds.length > 1 ? '<span class="n">' + m.tokenIds.length + '</span>' : '') + '</div>';
   let actor;
   if (landing) {      // 끌어 놓은 말: 내려앉는 모습 그대로 판 위의 말로 바뀜
     await landing.done;
@@ -508,7 +527,7 @@ function drawSheet() {
   sheetView = 'setup';
   const ps = localPlayers();
   sheet('<div class="row">' + [2, 3, 4].map(n => '<button class="count" type="button" data-count="' + n + '" aria-pressed="' + (n === playerCount) + '" aria-label="' + n + '명">' + n + '</button>').join('') + '</div>'
-    + '<div class="row">' + ps.map((p, i) => '<button class="pick" type="button" data-pick="' + i + '" style="--team:' + COLORS[i] + '" aria-label="말 바꾸기">' + img(p.pet) + '</button>').join('') + '</div>'
+    + '<div class="row">' + ps.map((p, i) => '<button class="pick" type="button" data-pick="' + i + '" style="--team:' + COLORS[i] + '" aria-label="말 바꾸기">' + img(petAt(ps, i)) + '</button>').join('') + '</div>'
     + '<div class="row"><button class="go" type="button" id="start-local" aria-label="시작">' + IC.play + '</button></div>'
     + (onlineReady() ? '<button class="corner" type="button" id="to-online" aria-label="친구 초대">' + IC.team + '</button>' : ''));      // 친구 초대 단추 = 아래 오른쪽 구석
 }
@@ -527,7 +546,7 @@ function lobbySheet() {
     const isMember = members.some(p => p.id === f.id), invited = pending.includes(f.id), can = isHost && !isMember && f.online && !invited && members.length + pending.length < 4;
     return '<div class="fr">' + img(f.pet) + '<b>' + esc(f.name) + '</b><i class="' + (f.online ? 'on' : '') + '"></i><button type="button" class="inv" data-id="' + esc(f.id) + '" ' + (can ? '' : 'disabled') + ' aria-label="초대">' + (isMember || invited ? IC.ok : IC.invite) + '</button></div>';
   }).join('');
-  sheet('<div class="row">' + members.map((p, i) => '<span class="pick" style="--team:' + COLORS[i] + '">' + img(p.pet) + (room && p.id === room.hostId ? '<i class="host"></i>' : '') + '</span>').join('') + '</div>'
+  sheet('<div class="row">' + members.map((p, i) => '<span class="pick" style="--team:' + COLORS[i] + '">' + img(petAt(members, i)) + (room && p.id === room.hostId ? '<i class="host"></i>' : '') + '</span>').join('') + '</div>'
     + '<div class="friends">' + rows + '</div>'
     + '<div class="row"><button class="small" type="button" id="' + (room ? 'leave-room' : 'to-local') + '" aria-label="나가기">' + IC.back + '</button>' + (room && isHost ? '<button class="go" type="button" id="start-net" ' + (members.length < 2 ? 'disabled' : '') + ' aria-label="시작">' + IC.play + '</button>' : '') + '</div>');
 }
@@ -535,7 +554,7 @@ function resultSheet() {
   sheetView = 'result';
   const winner = shown.players.find(p => p.id === shown.winner), wi = shown.players.indexOf(winner), won = mode === 'local' || winner.id === snapshot?.self?.id;
   sheet('<div><img class="result-art" src="./assets/' + (won ? 'victory' : 'defeat') + '.webp" alt="' + (won ? '승리' : '패배') + '">'
-    + '<img class="result-pet" src="' + esc(pet(winner.pet).src) + '" alt="" style="filter:drop-shadow(0 0 0 ' + COLORS[wi] + ')">'
+    + '<img class="result-pet" src="' + esc(pet(petAt(shown.players, wi)).src) + '" alt="" style="filter:drop-shadow(0 0 0 ' + COLORS[wi] + ')">'
     + (mode === 'online' ? '<p class="coin">' + (won ? '<i></i>+100' : esc(winner.name)) + '</p>' : '')
     + '<div class="row"><button class="go" type="button" id="new-game" aria-label="다시">' + IC.again + '</button></div></div>', 'center');
 }
