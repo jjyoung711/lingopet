@@ -4847,6 +4847,143 @@ svg.il.zv image{image-rendering:auto}
 .icon-btn.en-voc-tool{position:relative;color:#5B3FD0}
 .icon-btn.en-voc-tool svg{width:22px;height:22px}
 .icon-btn.en-voc-tool .en-voc-n{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 5px;margin:0;border-radius:9px;font-size:10.5px;background:#5B3FD0;color:#fff}
+/* ═════════ 278단계: TOEIC Reading ═════════ */
+.en-by .en-by-ex .hb-big{background:#14A38B}
+.tc-exam .tc-lth{--tint:#14A38B}
+/* TOEIC 첫 화면: 카드 두 장 */
+.tc-menu .tc-card .tx{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tc-menu .tc-card .tx b{font-size:21px;line-height:1.15}
+.tc-menu .tc-card .tx small{font:800 13px/1 var(--font-ui);color:var(--muted,#9AA4AE);letter-spacing:.02em}
+.tc-menu .tc-5 .hb-big{background:#4C8DF6}.tc-menu .tc-r .hb-big{background:#14A38B}
+.tc-pg{display:block;height:6px;max-width:190px;margin-top:5px;border-radius:3px;background:#E4E9EC;overflow:hidden}
+.tc-pg i{display:block;width:0;height:100%;border-radius:3px;background:currentColor;transition:width .7s cubic-bezier(.2,.8,.3,1)}
+.tc-5 .tc-pg{color:#4C8DF6}.tc-r .tc-pg{color:#14A38B}
+/* 오답 노트 단추 (제목 줄 오른쪽 — My Vocabulary와 같은 자리·모양) */
+.icon-btn.tc-note-tool{position:relative;color:#F07B5E}
+.icon-btn.tc-note-tool svg{width:23px;height:23px}
+.tc-nn{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;background:#F07B5E;color:#fff;font:900 10.5px/1 var(--font-ui)}
+
+/* ── 퀴즈 공통: 보기 ── */
+.tc-slide{display:flex;flex-direction:column;gap:14px;animation:tc-in .28s cubic-bezier(.2,.8,.3,1) both}
+.tc-slide.out{pointer-events:none;animation:tc-out .24s ease-in both}
+@keyframes tc-in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes tc-out{to{opacity:0;transform:translateX(-26px)}}
+.tc-opts{display:flex;flex-direction:column;gap:9px}
+.tc-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 14px 10px 10px;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 0 #E6EAED,0 4px 14px -9px rgba(30,45,60,.35);color:var(--ink,#22303A);text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s,background-color .18s,box-shadow .18s,color .18s;animation:tc-op .3s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i) * 40ms)}
+@keyframes tc-op{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tc-opt:active{transform:scale(.98)}
+.tc-l{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#F1F4F6;color:#7A8791;font:900 14px/1 var(--font-ui);transition:background-color .18s,color .18s}
+.tc-ot{flex:1;min-width:0;font:750 16.5px/1.35 var(--font-ui);letter-spacing:-.005em}
+.tc-slide.done .tc-opt{pointer-events:none}
+.tc-slide.done .tc-opt:not(.right):not(.wrong){opacity:.45}
+.tc-opt.right{background:#E3F8F0;box-shadow:0 0 0 2px #2FC09A inset;animation:tc-pop .32s cubic-bezier(.2,.9,.3,1.3)}
+.tc-opt.right .tc-l{background:#2FC09A;color:#fff}
+.tc-opt.wrong{background:#FDECE8;box-shadow:0 0 0 2px #F07B5E inset;animation:tc-shake .34s}
+.tc-opt.wrong .tc-l{background:#F07B5E;color:#fff}
+@keyframes tc-pop{40%{transform:scale(1.025)}}
+@keyframes tc-shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.tc-fb{min-height:30px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tc-ok{font:900 19px/1 var(--font-ui);color:#1E9C7B;animation:tc-pop .3s}
+.tc-why{width:100%;padding:11px 14px;border-radius:14px;background:#FFF6E9;color:#5A4630;font:700 15px/1.45 var(--font-ko,var(--font-ui));animation:tc-op .25s both}
+.tc-tag{display:inline-block;margin-right:8px;padding:3px 8px;border-radius:7px;background:#F6DDB6;color:#8A5A17;font:900 12px/1.2 var(--font-ko,var(--font-ui));vertical-align:1px}
+.tc-cd{display:block;width:100%;height:3px;border-radius:2px;background:#F2C98F;transform-origin:left;animation:tc-cd linear both}
+@keyframes tc-cd{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* ── Part 5 ── */
+.tc-q5{width:100%;max-width:560px;margin:0 auto;padding:12px 2px 24px;min-height:100%;display:grid;align-content:center}
+.tc-q5>.tc-slide,.tc-qp>.tc-slide{grid-area:1/1;min-width:0}
+.tc-q5 .tc-slide{gap:22px}
+.tc-sent{margin:0;padding:6px 4px;font:800 21px/1.55 var(--font-ui);letter-spacing:-.01em;color:var(--ink,#22303A)}
+.tc-blank{display:inline-block;min-width:74px;padding:0 6px;margin:0 2px;border-bottom:3px solid #4C8DF6;border-radius:3px;text-align:center;color:transparent;line-height:1.25;transition:background-color .2s,color .2s,border-color .2s}
+.tc-blank.ok,.tc-blank.fix{color:#1E9C7B;border-color:#2FC09A;background:#E3F8F0;animation:tc-pop .3s}
+.tc-blank.fix{color:#C2552F;border-color:#F07B5E;background:#FDECE8}
+
+/* ── Part 6·7: 위 = 지문(스크롤), 아래 = 질문 ── */
+.tc-rc{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:4px 0 10px}
+.tc-doc{flex:1 1 52%;min-height:120px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:20px;background:var(--soft,#F4F6F7);padding:14px 15px 18px;outline:0}
+.tc-doc.in .tc-pp{animation:tc-in .32s cubic-bezier(.2,.8,.3,1) both}
+.tc-qp{position:relative;display:grid;align-content:start;flex:0 1 auto;max-height:56%;overflow:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 4px}
+.tc-qp .tc-slide{gap:10px}
+.tc-qp .tc-opt{min-height:48px;padding:8px 12px 8px 8px}
+.tc-qp .tc-ot{font-size:15.5px}
+.tc-stem{display:flex;align-items:flex-start;gap:10px}
+.tc-stem p{margin:2px 0 0;font:800 16.5px/1.4 var(--font-ui);color:var(--ink,#22303A)}
+.tc-qn{flex:none;min-width:28px;height:28px;padding:0 6px;border-radius:9px;display:grid;place-items:center;background:#26303A;color:#fff;font:900 14px/1 var(--font-ui)}
+.tc-qn.b{background:#4C8DF6}
+/* 지문 */
+.tc-pp{display:flex;flex-direction:column;gap:16px}
+.tc-text{display:flex;flex-direction:column;gap:9px;font:600 15.5px/1.6 var(--font-ui);color:#2B3741}
+.tc-text+.tc-text{padding-top:16px;border-top:2px dashed #DCE2E6}
+.tc-kind{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#fff;color:#14866F;font:900 12px/1.2 var(--font-ui);letter-spacing:.04em;text-transform:uppercase}
+.tc-kind i{font-style:normal;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:#14A38B;color:#fff;font-size:11px}
+.tc-kind:empty{display:none}
+.tc-text p{margin:0}
+.tc-dh{margin:2px 0 0;font:900 18px/1.3 var(--font-ui);color:var(--ink,#22303A)}
+.tc-meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;padding:8px 10px;border-radius:12px;background:#fff;font-size:14px;line-height:1.45}
+.tc-meta dt{font-weight:900;color:#7A8791}.tc-meta dd{margin:0;font-weight:700}
+.tc-ul{margin:0;padding-left:20px}.tc-ul li{margin:2px 0}
+.tc-tbw{overflow-x:auto;border-radius:12px;background:#fff}
+.tc-tb{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.35}
+.tc-tb th,.tc-tb td{padding:7px 9px;text-align:left;border-bottom:1px solid #EEF1F3;vertical-align:top}
+.tc-tb th{font-weight:900;color:#5A6873;background:#F8FAFB;white-space:nowrap}
+.tc-tb tr:last-child td{border-bottom:0}
+.tc-chat{display:flex;flex-direction:column;gap:3px;max-width:92%;padding:8px 12px 9px;border-radius:14px 14px 14px 4px;background:#fff}
+.tc-chat b{font:900 13px/1.2 var(--font-ui);color:#14866F}
+.tc-chat b small{margin-left:6px;font-weight:700;color:#A0AAB3}
+.tc-chat span{font-size:15px;line-height:1.45}
+.tc-text .tc-blank{min-width:44px;padding:0 4px;color:#4C8DF6;border-bottom-color:#B9CFF5;font-weight:900}
+.tc-text .tc-blank i{font-style:normal;font-size:12px;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#E5EEFD;color:#3B74E0;vertical-align:1px}
+.tc-text .tc-blank.now{background:#E5EEFD;border-bottom-color:#4C8DF6;animation:tc-glow 1.2s ease-in-out infinite}
+.tc-text .tc-blank.now i{background:#4C8DF6;color:#fff}
+@keyframes tc-glow{50%{box-shadow:0 0 0 4px rgba(76,141,246,.18)}}
+.tc-text .tc-blank.ok,.tc-text .tc-blank.fix{min-width:0;margin:0 1px;color:#1E9C7B;border-bottom-color:#2FC09A;background:#E3F8F0}
+.tc-text .tc-blank.fix{color:#C2552F}
+.tc-text .tc-blank.long{display:inline;text-align:left;border-bottom-width:2px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tc-mark{display:inline-block;padding:0 3px;border-radius:5px;color:#8C99A3;font-weight:900;font-size:13px;transition:background-color .2s,color .2s}
+.tc-mark.now{background:#26303A;color:#fff;animation:tc-glow 1.2s ease-in-out infinite}
+.tc-mark.put{display:inline;padding:1px 3px;font-size:inherit;font-weight:700;background:#E3F8F0;color:#1E9C7B;animation:tc-pop .3s}
+.tc-mark.put.fix{background:#FDECE8;color:#C2552F}
+
+/* ── 끝 화면 ── */
+.tc-fin{padding-top:14px}
+.tc-score{margin:-6px 0 0;display:flex;align-items:baseline;gap:6px;font:900 46px/1 var(--font-ui);color:var(--ink,#22303A)}
+.tc-score span{font-size:22px;color:var(--muted,#9AA4AE)}
+.tc-ml,.tc-nl{width:100%;max-width:560px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.tc-ml li,.tc-ni{position:relative;padding:13px 14px;border-radius:16px;background:var(--soft,#F4F6F7);text-align:left;animation:tc-op .35s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i) * 45ms)}
+.tc-mq{font:800 15.5px/1.5 var(--font-ui);color:var(--ink,#22303A)}
+.tc-mq .tc-blank{min-width:0;color:#1E9C7B;border-bottom-width:2px}
+.tc-mk{display:block;margin-bottom:3px;font:900 11.5px/1.3 var(--font-ui);color:#14866F;letter-spacing:.03em;text-transform:uppercase}
+.tc-my{margin-top:7px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:700 14px/1.4 var(--font-ui)}
+.tc-my s{color:#C2552F;text-decoration-thickness:2px}
+.tc-my .tc-a{color:#1E9C7B}
+.tc-wy{flex-basis:100%;color:#6B5A45;font-family:var(--font-ko,var(--font-ui))}
+.tc-fin .btns .ghost svg{width:18px;height:18px;margin-right:6px;vertical-align:-3px;color:#F07B5E}
+
+/* ── 오답 노트 ── */
+.tc-note{display:flex;flex-direction:column;gap:8px;padding:4px 0 96px}
+.tc-chips .en-jchip[aria-pressed="true"]{background:#F07B5E}
+.tc-cn{margin-left:6px;font-weight:900;opacity:.75}.tc-cn:empty{display:none}
+.tc-ni{padding-right:46px}
+.tc-ni.gone{animation:tc-gone .22s ease-in both}
+@keyframes tc-gone{to{opacity:0;transform:translateX(30px)}}
+.tc-del,.tc-open{position:absolute;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#A9B3BB;display:grid;place-items:center;cursor:pointer}
+.tc-del{top:8px}.tc-open{bottom:8px;color:#14A38B}
+.tc-del svg{width:16px;height:16px}.tc-open svg{width:19px;height:19px}
+.tc-empty{display:grid;place-items:center;padding:60px 0}
+.tc-empty span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#E3F8F0;color:#2FC09A}
+.tc-empty svg{width:32px;height:32px}
+.tc-nbar{position:sticky;bottom:0;display:flex;justify-content:center;padding:14px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 40%)}
+.tc-nbar[hidden]{display:none}
+.tc-retry svg{width:19px;height:19px;margin-right:6px;vertical-align:-3px}
+/* 지문 보기 판 */
+.tc-sheet{position:fixed;inset:0;z-index:95}
+.tc-shade{position:absolute;inset:0;background:rgba(20,28,26,.42);opacity:0;transition:opacity .22s}
+.tc-sbox{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:84vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--soft,#F4F6F7);border-radius:22px 22px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+.tc-sheet.on .tc-shade{opacity:1}.tc-sheet.on .tc-sbox{transform:none}
+.tc-sx{position:sticky;top:0;float:right;margin:-4px -4px 0 8px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#4A5753;display:grid;place-items:center;z-index:1}
+.tc-sx svg{width:16px;height:16px}
+@media (prefers-reduced-motion: reduce){.tc-slide,.tc-opt,.tc-doc.in .tc-pp,.tc-ml li,.tc-ni{animation:none!important}}
 /* ═════════ 256단계: 중국어 HSK Reading (영어 읽기와 같은 모양 · 목록만 표처럼) ═════════ */
 /* 급수 카드: 어휘 급수 카드와 같은 모양 */
 /* 급수: 낮은 급수부터 세로 한 줄 — 작은 그림 + 급수 이름(굵지 않게) + 화살표 */
@@ -9245,7 +9382,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   const HR = 3600000;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cleanName = (s, n) => String(s || '').replace(/[<>&"'`\\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
-  const GAME_NAMES = { 'zh-tones':'Chinese · Four tones', 'zh-vowels':'Chinese · Vowels', 'zh-initials':'Chinese · Initials', 'zh-finals':'Chinese · More finals', 'zh-syllables':'Chinese · Build syllables', 'zh-words':'Chinese · Try with words', 'zh-word-listen':'Chinese · Listen & Choose', 'zh-sounds':'Chinese · Learn sounds', 'zh-be-learn':'Chinese · Basic Expressions', 'zh-match':'Chinese · Picture Match', 'zh-say':'Chinese · Say the Word', 'ja-listen': 'Japanese · Listen & Choose', 'ja-write': 'Japanese · Write', 'ja-match': 'Japanese · Picture Match', 'ja-say': 'Japanese · Say the Word', conj: 'SNU Korean+ · Conjugation', merge: 'SNU Korean+ · Jamo Game', syllable: 'SNU Korean+ · Picture Game', build: 'SNU Korean+ · Check the Meaning', rain: 'SNU Korean+ · Word Rain', connect: 'SNU Korean+ · Word Connect', beat: 'SNU Korean+ · Say It on the Beat', 'hg-beat': 'Hangul · Say It on the Beat', 'hg-connect': 'Hangul · Word Connect', 'hg-syllable': 'Hangul · Picture Game', match: 'SNU Korean+ · Word Match', swipe: 'SNU Korean+ · Word Swipe', 'hg-swipe': 'Hangul · Learn Words', quest: 'Find my pet',
+  const GAME_NAMES = { 'toeic-p5': 'English · TOEIC Part 5', 'toeic-rc': 'English · TOEIC Part 6–7', 'zh-tones':'Chinese · Four tones', 'zh-vowels':'Chinese · Vowels', 'zh-initials':'Chinese · Initials', 'zh-finals':'Chinese · More finals', 'zh-syllables':'Chinese · Build syllables', 'zh-words':'Chinese · Try with words', 'zh-word-listen':'Chinese · Listen & Choose', 'zh-sounds':'Chinese · Learn sounds', 'zh-be-learn':'Chinese · Basic Expressions', 'zh-match':'Chinese · Picture Match', 'zh-say':'Chinese · Say the Word', 'ja-listen': 'Japanese · Listen & Choose', 'ja-write': 'Japanese · Write', 'ja-match': 'Japanese · Picture Match', 'ja-say': 'Japanese · Say the Word', conj: 'SNU Korean+ · Conjugation', merge: 'SNU Korean+ · Jamo Game', syllable: 'SNU Korean+ · Picture Game', build: 'SNU Korean+ · Check the Meaning', rain: 'SNU Korean+ · Word Rain', connect: 'SNU Korean+ · Word Connect', beat: 'SNU Korean+ · Say It on the Beat', 'hg-beat': 'Hangul · Say It on the Beat', 'hg-connect': 'Hangul · Word Connect', 'hg-syllable': 'Hangul · Picture Game', match: 'SNU Korean+ · Word Match', swipe: 'SNU Korean+ · Word Swipe', 'hg-swipe': 'Hangul · Learn Words', quest: 'Find my pet',
     'hg-letter': 'Hangul · Letter Game', 'hg-word': 'Hangul · Picture Game', 'hg-meaning': 'Hangul · Total Review · Check the Meaning', 'hg-build': 'Hangul · Jamo Game', 'hg-rv-build': 'Hangul · Total Review · Jamo Game', 'hg-syl': 'Hangul · Total Review · Picture Game', 'hg-rain': 'Hangul · Total Review · Word Rain',
     'hg-f6-sort': 'Hangul · Final Consonants · Sort', 'hg-f6-listen': 'Hangul · Final Consonants · Listen', 'hg-f6-read': 'Hangul · Final Consonants · Build & Read',
     'hg-sounds': 'Hangul · Learn Sounds', say: 'SNU Korean+ · Say the Word', 'hg-say': 'Hangul · Say the Word', 'be-say': 'Basic Expressions · Say the Word', 'be-match': 'Basic Expressions · Picture Match', 'hg-cards': 'Hangul · Word Cards', 'hg-write': 'Hangul · Write Letters', 'hg-intro-play': 'Hangul · Introduction', 'hg-finals': 'Hangul · Final Consonants', 'hg-f6-learn': 'Hangul · Final Consonants · Learn' };
@@ -9660,7 +9797,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* 학습 시간: 게임 화면 + 탭이 보임 + 60초 안에 입력이 있을 때만 */
   let lastInput = Date.now();
   for (const ev of ['pointerdown', 'keydown', 'touchstart', 'input']) document.addEventListener(ev, () => { lastInput = Date.now(); }, true);
-  const STUDY_SCREENS = ['merge', 'syllable', 'hg-syllable', 'connect', 'hg-connect', 'rain', 'swipe', 'hg-swipe', 'quest', 'beat', 'hg-beat', 'say', 'hg-say', 'be-say', 'basic', 'be-learn', 'be-match'];
+  const STUDY_SCREENS = ['toeic-p5', 'toeic-rc', 'merge', 'syllable', 'hg-syllable', 'connect', 'hg-connect', 'rain', 'swipe', 'hg-swipe', 'quest', 'beat', 'hg-beat', 'say', 'hg-say', 'be-say', 'basic', 'be-learn', 'be-match'];
   const HG_STUDY = ['sounds', 'cards', 'letter', 'word', 'build', 'write', 'intro-play', 'finals', 'syl', 'rain', 'f6-learn', 'f6-sort', 'f6-listen', 'f6-read'];
   setInterval(() => {
     const active = !document.hidden && Date.now() - lastInput <= PET_CONFIG.studyIdleMs;
@@ -19056,13 +19193,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         /* 269단계: 한·일·중 공부 홈과 같은 모양 (제목 줄 없이 카드 세 장 · 같은 › 표시) — 단어장은 세 번째 카드 */
         const wrap = el('section', 'hub en-by', `<button class="tile-card hub-card en-by-lv" type="button" style="--i:0"><span class="hb-big">${svg('<path d="M5 19v-5M12 19V10M19 19V5"/>', ' stroke-width="3.2"')}</span><span class="tx"><b>By Level</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card hub-card en-by-cat" type="button" style="--i:1"><span class="hb-big">${svg('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', ' stroke-width="2.4"')}</span><span class="tx"><b>By Genre</b></span><span class="go">${ICON.go}</span></button>
+          <button class="tile-card hub-card en-by-ex" type="button" style="--i:2"><span class="hb-big">${Toeic.IC.exam}</span><span class="tx"><b>By Exam</b></span><span class="go">${ICON.go}</span></button>
 `);
-        /* 275단계: 첫 화면은 By Level · By Genre 두 장만 — Journal은 By Level의 Level 4, My Vocabulary는 제목 줄 오른쪽 아이콘 */
+        /* 275단계: Journal은 By Level의 Level 4, My Vocabulary는 제목 줄 오른쪽 아이콘 · 278단계: 세 번째 카드 By Exam (TOEIC) */
         { const vb = el('button', 'icon-btn en-voc-tool', `${IC.markOn}${n ? `<span class="en-voc-n">${n}</span>` : ''}`); vb.type = 'button'; vb.setAttribute('aria-label', 'My Vocabulary' + (n ? ', ' + n + ' words' : '')); vb.title = 'My Vocabulary';
           vb.addEventListener('click', () => { Sound.tap(); Shell.go(Vocab); }); Shell.tools(vb); }
         loadJ().catch(() => {});
         wrap.querySelector('.en-by-lv').addEventListener('click', () => { Sound.tap(); Shell.go(Levels); });
         wrap.querySelector('.en-by-cat').addEventListener('click', () => { Sound.tap(); Shell.go(Genres); });
+        wrap.querySelector('.en-by-ex').addEventListener('click', () => { Sound.tap(); Shell.go(Toeic.Exams); });      // 278단계: By Exam → TOEIC
         try { this.off = typeof hubFoot === 'function' ? hubFoot(wrap, true) : null; } catch (e) { this.off = null; }
         v.appendChild(wrap);
         load().catch(() => {});                                       // 미리 받아 둠
@@ -20351,6 +20490,425 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     voice: 'ja', textLang: 'ja', trLang: 'ko', trIcon: '가', trName: 'Korean', readLang: 'ja', wbr: true, back: () => Ja.JaHub,
     art: ['기차', '우산', '바다', '시계', '가방'] });
   window.__kits = { Hsk, Topik, Jlpt, go: (k, scr, arg) => Shell.go(({ Hsk, Topik, Jlpt, En })[k][scr], arg) };      // 확인용
+  /* ═════════ 278단계: TOEIC Reading — English › By Exam › TOEIC ═════════
+     · 두 갈래: Incomplete Sentences (Part 5, 한 판 30문제) · Reading Comprehension (Part 6 Text Completion + Part 7, 한 판 10지문)
+     · 문제은행: toeic/p5.json · toeic/rc.json (build/make_toeic.py — 이 앱을 위해 새로 쓴 문제, 시중 문제를 옮기지 않음). 화면을 열 때만 받음
+     · 다음 판에는 아직 안 푼 문제부터 (다 풀면 처음부터 다시 섞음). 푼 기록 = Pet.kv 'en:toeic:seen5' · 'en:toeic:seenR' (계정과 함께 저장)
+     · 틀린 문제 → 오답 노트 (Pet.kv 'en:toeic:wrong', 최근 400개). 오답 노트에서 다시 풀어 맞히면 노트에서 빠짐
+     · 코인: 맞히면 +2 (다시 풀기에서 맞히면 +1) — Pet.judge (퀘스트·통계·끝 화면 코인 연출과 같은 길)
+     · 퀴즈 리듬: 맞으면 Correct! → 0.85초 뒤 다음 · 틀리면 정답과 짧은 해설 → 2.6초 뒤 다음 (화면을 누르면 바로) */
+  const Toeic = (() => {
+    const N5 = 30, NRC = 10, WRONG_MAX = 400;
+    const NEXT_OK = 850, NEXT_BAD = 2600;
+    const X = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+    const svg = (p, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra || ''}>${p}</svg>`;
+    const IC = {
+      exam: svg('<path d="M3 9l9-4.5L21 9l-9 4.5z" fill="currentColor" stroke="none"/><path d="M6.5 11v4.6c1.4 1.5 3.3 2.3 5.5 2.3s4.1-.8 5.5-2.3V11"/><path d="M21 9v5.5"/>', ' stroke-width="2.3"'),
+      p5: svg('<path d="M4 7h16M4 12h4M16 12h4M4 17h11"/><rect x="9.5" y="9.6" width="5" height="4.8" rx="1.2" fill="currentColor" stroke="none"/>', ' stroke-width="2.4"'),
+      rc: svg('<path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9 12h7M9 15.5h7M9 19h4"/>', ' stroke-width="2.2"'),
+      note: svg('<rect x="5" y="3" width="14.5" height="18" rx="2.6" fill="currentColor" stroke="none"/><path d="M3.4 7.5h3.2M3.4 12h3.2M3.4 16.5h3.2" stroke-width="2"/><path d="M10 8.2h6M10 12h6M10 15.8h3.4" stroke="#fff" stroke-width="2"/>'),
+      chev: svg('<path d="M9 5l7 7-7 7"/>', ' stroke-width="2.6"'),
+      go: svg('<path d="M9 5l7 7-7 7"/>', ' stroke-width="2.6"'),
+      x: svg('<path d="M6 6l12 12M18 6L6 18"/>', ' stroke-width="2.6"'),
+      check: svg('<path d="M5 12.5l4.2 4.2L19 7"/>', ' stroke-width="3"'),
+      again: svg('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>', ' stroke-width="2.4"'),
+      doc: svg('<path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/>'),
+    };
+    const KIND = { 5: 'p5', r: 'rc' };
+    const GAME = { 5: 'toeic-p5', r: 'toeic-rc' };
+    const GNAME = { 5: 'English · TOEIC Part 5', r: 'English · TOEIC Part 6–7' };
+
+    /* ───────── 자료 (열 때만 받음) ───────── */
+    const DATA = { 5: null, r: null }, loading = {};
+    function load(part) {
+      if (DATA[part]) return Promise.resolve(DATA[part]);
+      if (loading[part]) return loading[part];
+      const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, t = ac ? setTimeout(() => ac.abort(), 15000) : 0;
+      loading[part] = fetch(`toeic/${KIND[part]}.json`, ac ? { signal: ac.signal } : undefined).then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then((j) => {
+          const items = (j && j.items) || []; if (!items.length) throw new Error('empty');
+          DATA[part] = part === '5' ? { list: items.map(([id, s, o, tag, why]) => ({ id, s, o, tag, why })), byId: null } : { list: items, byId: null };
+          DATA[part].byId = new Map(DATA[part].list.map((x) => [x.id, x]));
+          return DATA[part];
+        }).finally(() => clearTimeout(t)).catch((e) => { loading[part] = null; throw e; });
+      return loading[part];
+    }
+    function loadingBox(v, parts, then) {
+      const box = el('div', 'en-load', '<span class="en-dot"></span>'); v.appendChild(box);
+      Promise.all(parts.map(load)).then(() => { box.remove(); then(); }).catch(() => {
+        box.innerHTML = `<button class="ghost en-retry" type="button">${IC.again}Retry</button>`;
+        box.querySelector('button').addEventListener('click', () => { Sound.tap(); Shell.reload(); });
+      });
+    }
+
+    /* ───────── 기록: 푼 문제 · 오답 노트 ───────── */
+    const kvGet = (k) => { try { return Pet.kv.get('en:toeic:' + k); } catch (e) { return null; } };
+    const kvSet = (k, v) => { try { Pet.kv.set('en:toeic:' + k, v); } catch (e) { /* 무시 */ } };
+    const Seen = {
+      of(part) { const s = kvGet('seen' + part); return new Set(s ? s.split(',').filter(Boolean) : []); },
+      save(part, set) { kvSet('seen' + part, [...set].join(',')); },
+    };
+    const Wrong = {
+      all() { try { const v = JSON.parse(kvGet('wrong') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } },
+      put(L) { kvSet('wrong', JSON.stringify(L.slice(0, WRONG_MAX))); },
+      key: (r) => r.p + ':' + r.id + (r.p === 'r' ? ':' + r.q : ''),
+      add(r) { const k = this.key(r), L = this.all().filter((x) => this.key(x) !== k); L.unshift(Object.assign({ t: Date.now() }, r)); this.put(L); },
+      del(r) { const k = this.key(r), L = this.all(), M = L.filter((x) => this.key(x) !== k); if (M.length !== L.length) { this.put(M); return true; } return false; },
+      count(p) { return this.all().filter((x) => !p || x.p === p).length; },
+    };
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    /* 아직 안 푼 것부터 n개 — 모자라면 새 바퀴(푼 기록을 비우고 이번 판에 나온 것만 남김) */
+    function pick(part, n) {
+      const list = DATA[part].list, seen = Seen.of(part);
+      let fresh = shuffle(list.filter((x) => !seen.has(x.id)));
+      if (fresh.length < n) {
+        const rest = shuffle(list.filter((x) => seen.has(x.id)));
+        fresh = fresh.concat(rest.slice(0, n - fresh.length));
+        Seen.save(part, new Set());                               // 새 바퀴
+      }
+      return fresh.slice(0, n);
+    }
+
+    /* ───────── 코인 ───────── */
+    const sess = Date.now().toString(36) + Math.random().toString(36).slice(2, 5); let seq = 0;
+    function pay(part, ok, retry) {
+      const id = `toeic:${GAME[part]}:${sess}:${++seq}`;
+      try {
+        if (ok) { try { Cheer.hit({ game: GAME[part], app: 'en' }); } catch (e) { /* 무시 */ } return Pet.judge(id + ':r', 'right', GAME[part], GNAME[part], retry ? 1 : 2); }
+        return Pet.judge(id + ':p', 'wrong', GAME[part], GNAME[part]);
+      } catch (e) { return null; }
+    }
+
+    /* ───────── 그리기 도우미 ───────── */
+    const L4 = ['A', 'B', 'C', 'D'];
+    let CUR = -1;                                                  // 확인용: 지금 문제의 정답 자리
+    const sentHTML = (s, fill, cls) => X(s).replace('___', `<span class="tc-blank${cls ? ' ' + cls : ''}">${fill ? X(fill) : ''}</span>`);
+    const isMeta = (t) => /^(To|From|Date|Subject|Re|Cc|Sent|Attachment|Order number|Invoice|Customer):\s/i.test(t);
+    const CHAT = /^(.+?) \((\d{1,2}:\d{2} [AP]\.M\.)\):\s*(.*)$/;
+    function inline(t) {                                         // 빈칸 {n} · 문장 넣기 자리 [n]
+      return X(t).replace(/\{(\d)\}/g, '<span class="tc-blank" data-b="$1"><i>$1</i></span>').replace(/\[(\d)\]/g, '<span class="tc-mark" data-m="$1">[$1]</span>');
+    }
+    function textHTML(t, k, many) {
+      const rows = t.b, out = []; let para = [], table = [], list = [], meta = [];
+      const flushP = () => { if (para.length) { const one = para.length === 1 && para[0].length < 70 && !/[.?:,)"]$/.test(para[0]) && !out.length && !meta.length; out.push(one ? `<h4 class="tc-dh">${inline(para[0])}</h4>` : `<p>${para.map(inline).join('<br>')}</p>`); para = []; } };
+      const flushT = () => { if (table.length) { out.push(`<div class="tc-tbw"><table class="tc-tb">${table.map((r, i) => `<tr>${r.map((c) => (i ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`)).join('')}</tr>`).join('')}</table></div>`); table = []; } };
+      const flushL = () => { if (list.length) { out.push(`<ul class="tc-ul">${list.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`); list = []; } };
+      const flushM = () => { if (meta.length) { out.push(`<dl class="tc-meta">${meta.map(([a, b]) => `<dt>${X(a)}</dt><dd>${inline(b)}</dd>`).join('')}</dl>`); meta = []; } };
+      const flush = () => { flushP(); flushT(); flushL(); flushM(); };
+      rows.forEach((r) => {
+        const s = r.trim();
+        if (!s) { flush(); return; }
+        if (s.startsWith('|')) { flushP(); flushL(); flushM(); table.push(s.replace(/^\||\|$/g, '').split('|').map((c) => c.trim())); return; }
+        if (/^- /.test(s)) { flushP(); flushT(); flushM(); list.push(s.slice(2)); return; }
+        const c = CHAT.exec(s);
+        if (c) { flush(); out.push(`<div class="tc-chat"><b>${X(c[1])}<small>${X(c[2])}</small></b><span>${inline(c[3])}</span></div>`); return; }
+        if (isMeta(s) && !para.length) { flushT(); flushL(); const i = s.indexOf(':'); meta.push([s.slice(0, i), s.slice(i + 1).trim()]); return; }
+        flushT(); flushL(); flushM(); para.push(s);
+      });
+      flush();
+      return `<article class="tc-text"><span class="tc-kind">${many ? `<i>${k + 1}</i>` : ''}${X(t.h || '')}</span>${out.join('')}</article>`;
+    }
+    const docHTML = (p) => p.texts.map((t, k) => textHTML(t, k, p.texts.length > 1)).join('');
+    function optsHTML(opts) {
+      return opts.map((o, i) => `<button type="button" class="tc-opt" data-i="${i}" style="--i:${i}"><span class="tc-l">${L4[i]}</span><span class="tc-ot">${X(o)}</span></button>`).join('');
+    }
+    /* 보기 섞기: 정답 위치를 고르게 (문장 넣기 [1]~[4]는 그대로) */
+    function order(q) {
+      const idx = q.o.map((_, i) => i);
+      if (!q.fix) shuffle(idx);
+      return { o: idx.map((i) => q.o[i]), a: idx.indexOf(q.a || 0) };
+    }
+
+    /* 끝까지 리듬: 다음으로 넘어가는 타이머 (누르면 바로) */
+    function later(fn, ms, host) {
+      let done = false; const go = () => { if (done) return; done = true; clearTimeout(t); host.removeEventListener('pointerup', tap, true); fn(); };
+      const tap = (e) => { if (e.target.closest && e.target.closest('.tc-opt,.tc-why')) return; go(); };
+      const t = setTimeout(go, ms); setTimeout(() => host.addEventListener('pointerup', tap, true), 250);
+      return { go, stop() { done = true; clearTimeout(t); host.removeEventListener('pointerup', tap, true); } };
+    }
+    function countdown(box, ms) { const b = el('i', 'tc-cd'); b.style.animationDuration = ms + 'ms'; box.appendChild(b); }
+
+    /* ───────── 화면: By Exam ───────── */
+    const Exams = {
+      id: 'en-exams',
+      mount(v) {
+        Shell.title('By Exam'); Shell.back(() => Shell.go(En.Home)); Sound.song('calm');
+        v.classList.add('scroll');
+        const wrap = el('section', 'hk-levels en-lvs', '<ul class="hk-rows hk-lvs"></ul>'), ul = wrap.querySelector('ul');
+        const li = el('li'), b = el('button', 'hk-row hk-lv tc-exam', `<span class="hk-lth en-lvn tc-lth">T</span><span class="hk-ll">TOEIC<small>Reading</small></span><i class="hk-mk" aria-hidden="true">${IC.chev}</i>`);
+        b.type = 'button'; b.style.setProperty('--i', 0);
+        b.addEventListener('click', () => { Sound.tap(); Shell.go(Menu); });
+        li.appendChild(b); ul.appendChild(li); v.appendChild(wrap);
+        load('5').catch(() => {});                                    // 미리 받아 둠
+      },
+    };
+
+    /* ───────── 화면: TOEIC — 두 갈래 + 오답 노트(제목 줄 오른쪽) ───────── */
+    function noteTool(back) {
+      const n = Wrong.count(), b = el('button', 'icon-btn tc-note-tool', `${IC.note}${n ? `<span class="tc-nn">${n > 99 ? '99+' : n}</span>` : ''}`);
+      b.type = 'button'; b.setAttribute('aria-label', 'Wrong answers' + (n ? ', ' + n : '')); b.title = 'Wrong answers';
+      b.addEventListener('click', () => { Sound.tap(); Shell.go(Note, { back }); });
+      Shell.tools(b);
+    }
+    const Menu = {
+      id: 'en-toeic',
+      mount(v) {
+        Shell.title('TOEIC'); Shell.back(() => Shell.go(Exams)); Sound.song('calm');
+        v.classList.add('scroll'); noteTool('menu');
+        const card = (k, ic, name, part, i) => `<button class="tile-card hub-card tc-card tc-${k}" type="button" style="--i:${i}" data-k="${k}"><span class="hb-big">${ic}</span><span class="tx"><b>${name}</b><small>${part}</small><span class="tc-pg" aria-hidden="true"><i></i></span></span><span class="go">${IC.go}</span></button>`;
+        const wrap = el('section', 'hub en-by tc-menu', card('5', IC.p5, 'Incomplete Sentences', 'Part 5', 0) + card('r', IC.rc, 'Reading Comprehension', 'Part 6 · 7', 1));
+        wrap.querySelectorAll('.tc-card').forEach((c) => c.addEventListener('click', () => { Sound.tap(); Shell.go(c.dataset.k === '5' ? Quiz5 : QuizR, {}); }));
+        v.appendChild(wrap);
+        const paint = () => ['5', 'r'].forEach((p) => {
+          if (!DATA[p] || !wrap.isConnected) return;
+          const tot = DATA[p].list.length, s = Seen.of(p), n = DATA[p].list.filter((x) => s.has(x.id)).length;
+          const c = wrap.querySelector(`.tc-card[data-k="${p}"]`); c.querySelector('.tc-pg i').style.width = (n / tot * 100).toFixed(1) + '%';
+          c.setAttribute('aria-label', `${c.querySelector('b').textContent}, ${c.querySelector('small').textContent}`);
+        });
+        load('5').then(paint).catch(() => {}); load('r').then(paint).catch(() => {});
+      },
+    };
+
+    /* ───────── 화면: Part 5 퀴즈 (30문제) ───────── */
+    function finish(v, o) {
+      v.classList.add('scroll'); Shell.sub();
+      const { right, total, misses, part, retry, again } = o;
+      const fin = el('section', 'fin tc-fin', `<h2>Done!</h2><p class="tc-score"><b>${right}</b><span>/ ${total}</span></p>
+        ${misses.length ? `<ol class="tc-ml">${misses.map((m, i) => `<li style="--i:${Math.min(i, 10)}">${m}</li>`).join('')}</ol>` : ''}
+        <div class="btns"><button class="cta" type="button" data-a="again">${retry ? 'Retry' : part === '5' ? 'Next 30' : 'Next 10'}</button>${Wrong.count(part) ? `<button class="ghost" type="button" data-a="note">${IC.note}Wrong Answers</button>` : ''}</div>`);
+      fin.querySelector('[data-a="again"]').addEventListener('click', () => { Sound.tap(); again(); });
+      const nb = fin.querySelector('[data-a="note"]'); if (nb) nb.addEventListener('click', () => { Sound.tap(); Shell.go(Note, { p: part, back: 'menu' }); });
+      if (retry && !Wrong.count(part)) fin.querySelector('[data-a="again"]').remove();
+      v.replaceChildren(fin);
+      try { CoinFx.attach(fin, fin.querySelector('.tc-score').nextSibling, fin); CoinFx.fanfare(); } catch (e) { try { Sound.fanfare(); } catch (e2) { /* 무시 */ } }
+    }
+    const missP5 = (q, you) => `<div class="tc-mq">${sentHTML(q.s, q.o[0], 'ok')}</div><div class="tc-my"><s>${X(you)}</s><span class="tc-tag">${X(q.tag)}</span><span class="tc-wy">${X(q.why)}</span></div>`;
+
+    const Quiz5 = (() => {
+      let G = null;
+      function mount(v, arg) {
+        arg = arg || {};
+        const retry = !!arg.retry;
+        Shell.title(retry ? 'Wrong Answers' : 'Incomplete Sentences'); Shell.back(() => Shell.go(retry ? Note : Menu, retry ? { p: '5', back: 'menu' } : undefined)); Sound.song('calm');
+        loadingBox(v, ['5'], () => start(v, arg));
+      }
+      function start(v, arg) {
+        const retry = !!arg.retry;
+        const items = retry ? Wrong.all().filter((x) => x.p === '5').slice(0, N5).map((w) => DATA['5'].byId.get(w.id)).filter(Boolean) : pick('5', N5);
+        if (!items.length) { Shell.go(Menu); return; }
+        try { CoinFx.restart(); } catch (e) { /* 무시 */ }
+        const prog = progressBar(); Shell.sub(prog.el);
+        G = { v, items, i: 0, right: 0, misses: [], retry, seen: Seen.of('5'), prog, nx: null, lock: false };
+        v.classList.add('scroll'); v.replaceChildren(el('section', 'tc-q5'));
+        show();
+      }
+      function show() {
+        const g = G, q = g.items[g.i], o = order({ o: q.o, a: 0 }), box = g.v.querySelector('.tc-q5');
+        g.cur = { q, o }; g.lock = false; CUR = o.a;
+        g.prog.set(g.i + 1, g.items.length, g.i);
+        const card = el('div', 'tc-slide', `<p class="tc-sent" lang="en">${sentHTML(q.s)}</p><div class="tc-opts">${optsHTML(o.o)}</div><div class="tc-fb" aria-live="polite"></div>`);
+        const old = box.querySelector('.tc-slide');
+        if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 260); }
+        box.appendChild(card);
+        card.querySelectorAll('.tc-opt').forEach((b) => b.addEventListener('click', () => answer(+b.dataset.i)));
+      }
+      function answer(i) {
+        const g = G; if (!g || g.lock) return; g.lock = true;
+        const { q, o } = g.cur, card = g.v.querySelector('.tc-slide:not(.out)'), ok = i === o.a;
+        const bs = card.querySelectorAll('.tc-opt'); card.classList.add('done');
+        bs[o.a].classList.add('right'); if (!ok) bs[i].classList.add('wrong');
+        const blank = card.querySelector('.tc-blank'); blank.textContent = q.o[0]; blank.classList.add('ok');      // 빈칸에는 늘 정답 (초록)
+        const fb = card.querySelector('.tc-fb');
+        g.seen.add(q.id);
+        if (ok) {
+          g.right++; Sound.success ? Sound.success() : Sound.chime();
+          fb.innerHTML = '<b class="tc-ok">Correct!</b>';
+          Wrong.del({ p: '5', id: q.id });                          // 맞히면 오답 노트에서 빠짐
+          pay('5', true, g.retry);
+        } else {
+          try { Sound.fail ? Sound.fail() : Sound.error(); } catch (e) { /* 무시 */ }
+          fb.innerHTML = `<div class="tc-why"><span class="tc-tag">${X(q.tag)}</span>${X(q.why)}</div>`;
+          g.misses.push(missP5(q, o.o[i]));
+          Wrong.add({ p: '5', id: q.id, you: o.o[i] });
+          pay('5', false, g.retry);
+        }
+        const ms = ok ? NEXT_OK : NEXT_BAD; if (!ok) countdown(fb, ms);
+        g.nx = later(next, ms, g.v);
+      }
+      function next() {
+        const g = G; if (!g) return;
+        g.i++;
+        if (g.i < g.items.length) { show(); return; }
+        if (!g.retry) Seen.save('5', g.seen);
+        const misses = g.misses.slice(), right = g.right, total = g.items.length, retry = g.retry;
+        G = null;
+        finish(g.v, { right, total, misses, part: '5', retry, again: () => Shell.go(Quiz5, retry ? { retry: true } : {}) });
+      }
+      function key(e) {
+        if (!G || e.metaKey || e.ctrlKey || e.altKey) return;
+        const k = e.key.toLowerCase(), i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
+        if (i >= 0 && !G.lock) { e.preventDefault(); answer(i); } else if ((k === 'enter' || k === ' ') && G.lock && G.nx) { e.preventDefault(); G.nx.go(); }
+      }
+      return {
+        id: 'toeic-p5',
+        mount(v, arg) { document.addEventListener('keydown', key); mount(v, arg); },
+        unmount() { document.removeEventListener('keydown', key); if (G) { if (G.nx) G.nx.stop(); if (!G.retry) Seen.save('5', G.seen); } G = null; },
+      };
+    })();
+
+    /* ───────── 화면: Part 6·7 (지문 10개) ───────── */
+    const QuizR = (() => {
+      let G = null;
+      function mount(v, arg) {
+        arg = arg || {};
+        Shell.title(arg.retry ? 'Wrong Answers' : 'Reading Comprehension'); Shell.back(() => Shell.go(arg.retry ? Note : Menu, arg.retry ? { p: 'r', back: 'menu' } : undefined)); Sound.song('calm');
+        loadingBox(v, ['r'], () => start(v, arg));
+      }
+      function start(v, arg) {
+        const retry = !!arg.retry;
+        let sets;
+        if (retry) {                                                  // 오답 노트: 지문마다 틀린 질문만 (지문 10개까지)
+          const by = new Map();
+          Wrong.all().filter((x) => x.p === 'r').forEach((w) => { const p = DATA.r.byId.get(w.id); if (!p || !p.qs[w.q]) return; if (!by.has(w.id)) { if (by.size >= NRC) return; by.set(w.id, { p, qi: [] }); } by.get(w.id).qi.push(w.q); });
+          sets = [...by.values()].map((x) => ({ p: x.p, qi: x.qi.sort((a, b) => a - b) }));
+        } else sets = pick('r', NRC).map((p) => ({ p, qi: p.qs.map((_, i) => i) }));
+        if (!sets.length) { Shell.go(Menu); return; }
+        try { CoinFx.restart(); } catch (e) { /* 무시 */ }
+        const total = sets.reduce((n, s) => n + s.qi.length, 0);
+        const prog = progressBar(); Shell.sub(prog.el);
+        G = { v, sets, si: 0, qk: 0, n: 0, total, right: 0, misses: [], retry, seen: Seen.of('r'), prog, nx: null, lock: false };
+        v.classList.remove('scroll'); v.replaceChildren(el('section', 'tc-rc', '<div class="tc-doc" tabindex="-1"></div><div class="tc-qp"></div>'));
+        passage();
+      }
+      function passage() {
+        const g = G, s = g.sets[g.si], doc = g.v.querySelector('.tc-doc');
+        doc.classList.remove('in'); void doc.offsetWidth;
+        doc.innerHTML = `<div class="tc-pp">${docHTML(s.p)}</div>`; doc.scrollTop = 0; doc.classList.add('in');
+        doc.dataset.part = s.p.part;
+        g.qk = 0; question();
+      }
+      function question() {
+        const g = G, s = g.sets[g.si], qi = s.qi[g.qk], q = s.p.qs[qi], o = order(q), qp = g.v.querySelector('.tc-qp'), doc = g.v.querySelector('.tc-doc');
+        g.cur = { s, qi, q, o }; g.lock = false; CUR = o.a;
+        g.prog.set(g.n + 1, g.total, g.n);
+        doc.querySelectorAll('.tc-blank.now,.tc-mark.now').forEach((x) => x.classList.remove('now'));
+        let lab = String(g.qk + 1);
+        if (s.p.part === 6) {                                         // 지금 풀 빈칸을 빛나게 하고 보이는 곳으로
+          const b = doc.querySelector(`.tc-blank[data-b="${qi + 1}"]`); lab = String(qi + 1);
+          if (b) { b.classList.add('now'); scrollTo(doc, b); }
+        } else if (q.fix) doc.querySelectorAll('.tc-mark').forEach((m) => m.classList.add('now'));
+        const card = el('div', 'tc-slide', `<div class="tc-stem"><span class="tc-qn${s.p.part === 6 ? ' b' : ''}">${X(lab)}</span>${q.s ? `<p lang="en">${X(q.s)}</p>` : ''}</div><div class="tc-opts">${optsHTML(o.o)}</div><div class="tc-fb" aria-live="polite"></div>`);
+        const old = qp.querySelector('.tc-slide'); if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 260); }
+        qp.appendChild(card); qp.scrollTop = 0;
+        card.querySelectorAll('.tc-opt').forEach((b) => b.addEventListener('click', () => answer(+b.dataset.i)));
+      }
+      function scrollTo(doc, x) {
+        const r = x.getBoundingClientRect(), d = doc.getBoundingClientRect();
+        if (r.top < d.top + 30 || r.bottom > d.bottom - 30) doc.scrollTo({ top: doc.scrollTop + r.top - d.top - d.height * 0.35, behavior: 'smooth' });
+      }
+      function answer(i) {
+        const g = G; if (!g || g.lock) return; g.lock = true;
+        const { s, qi, q, o } = g.cur, ok = i === o.a, card = g.v.querySelector('.tc-qp .tc-slide:not(.out)'), doc = g.v.querySelector('.tc-doc');
+        const bs = card.querySelectorAll('.tc-opt'); card.classList.add('done');
+        bs[o.a].classList.add('right'); if (!ok) bs[i].classList.add('wrong');
+        const fb = card.querySelector('.tc-fb'), corr = q.o[q.a || 0];
+        if (s.p.part === 6) { const b = doc.querySelector(`.tc-blank[data-b="${qi + 1}"]`); if (b) { b.classList.remove('now'); b.classList.add('ok', /\s\S+\s\S+\s/.test(corr) ? 'long' : 'w'); b.textContent = corr; } }
+        if (q.fix) { doc.querySelectorAll('.tc-mark').forEach((m) => m.classList.remove('now')); const m = doc.querySelector(`.tc-mark[data-m="${(q.a || 0) + 1}"]`), ins = /"([^"]+)"\s*$/.exec(q.s); if (m && ins) { m.classList.add('put', 'ok'); m.textContent = ins[1]; } }
+        if (!g.retry) g.seen.add(s.p.id);
+        if (ok) {
+          g.right++; Sound.success ? Sound.success() : Sound.chime();
+          fb.innerHTML = '<b class="tc-ok">Correct!</b>';
+          Wrong.del({ p: 'r', id: s.p.id, q: qi });
+          pay('r', true, g.retry);
+        } else {
+          try { Sound.fail ? Sound.fail() : Sound.error(); } catch (e) { /* 무시 */ }
+          fb.innerHTML = `<div class="tc-why">${X(q.why)}</div>`;
+          g.misses.push(missR(s.p, q, o.o[i]));
+          Wrong.add({ p: 'r', id: s.p.id, q: qi, you: o.o[i] });
+          pay('r', false, g.retry);
+        }
+        const ms = ok ? NEXT_OK : NEXT_BAD; if (!ok) countdown(fb, ms);
+        g.nx = later(next, ms, g.v.querySelector('.tc-qp'));
+      }
+      function next() {
+        const g = G; if (!g) return;
+        g.n++; g.qk++;
+        if (g.qk < g.sets[g.si].qi.length) { question(); return; }
+        g.si++;
+        if (g.si < g.sets.length) { passage(); return; }
+        if (!g.retry) Seen.save('r', g.seen);
+        const misses = g.misses.slice(), right = g.right, total = g.total, retry = g.retry;
+        G = null;
+        finish(g.v, { right, total, misses, part: 'r', retry, again: () => Shell.go(QuizR, retry ? { retry: true } : {}) });
+      }
+      function key(e) {
+        if (!G || e.metaKey || e.ctrlKey || e.altKey) return;
+        const k = e.key.toLowerCase(), i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
+        if (i >= 0 && !G.lock) { e.preventDefault(); answer(i); } else if ((k === 'enter' || k === ' ') && G.lock && G.nx) { e.preventDefault(); G.nx.go(); }
+      }
+      return {
+        id: 'toeic-rc',
+        mount(v, arg) { document.addEventListener('keydown', key); mount(v, arg); },
+        unmount() { document.removeEventListener('keydown', key); if (G) { if (G.nx) G.nx.stop(); if (!G.retry) Seen.save('r', G.seen); } G = null; },
+      };
+    })();
+    const KIND_NAME = (p) => (p.part === 6 ? 'Part 6' : 'Part 7') + ' · ' + (p.texts.map((t) => t.h).filter(Boolean).join(' + ') || p.kind);
+    function missR(p, q, you) {
+      const corr = q.o[q.a || 0];
+      return `<div class="tc-mq"><span class="tc-mk">${X(KIND_NAME(p))}</span>${q.s ? X(q.s) : `Blank ${p.qs.indexOf(q) + 1}`}</div><div class="tc-my"><b class="tc-a">${X(corr)}</b><s>${X(you)}</s><span class="tc-wy">${X(q.why)}</span></div>`;
+    }
+
+    /* ───────── 화면: 오답 노트 ───────── */
+    let notePart = '5';
+    const Note = {
+      id: 'toeic-note',
+      mount(v, arg) {
+        arg = arg || {}; if (arg.p) notePart = arg.p;
+        Shell.title('Wrong Answers'); Shell.back(() => Shell.go(Menu)); Sound.song('calm');
+        v.classList.add('scroll');
+        loadingBox(v, ['5', 'r'], () => {
+          if (!Wrong.count(notePart) && Wrong.count(notePart === '5' ? 'r' : '5')) notePart = notePart === '5' ? 'r' : '5';
+          const wrap = el('section', 'tc-note', `<div class="en-jchips tc-chips" role="tablist">${[['5', 'Part 5'], ['r', 'Part 6 · 7']].map(([k, n]) => `<button type="button" class="en-jchip" role="tab" data-p="${k}">${n}<span class="tc-cn"></span></button>`).join('')}</div><ol class="tc-nl"></ol><div class="tc-nbar"><button type="button" class="cta tc-retry">${IC.again}Retry</button></div>`);
+          const ol = wrap.querySelector('.tc-nl');
+          const paint = () => {
+            const all = Wrong.all();
+            wrap.querySelectorAll('.en-jchip').forEach((c) => { const n = all.filter((x) => x.p === c.dataset.p).length; c.setAttribute('aria-selected', String(c.dataset.p === notePart)); c.setAttribute('aria-pressed', String(c.dataset.p === notePart)); c.querySelector('.tc-cn').textContent = n ? n : ''; });
+            const L = all.filter((x) => x.p === notePart);
+            ol.innerHTML = '';
+            wrap.querySelector('.tc-nbar').hidden = !L.length;
+            if (!L.length) { ol.appendChild(el('li', 'tc-empty', `<span>${IC.check}</span>`)); return; }
+            L.forEach((w, i) => {
+              let html = '';
+              if (w.p === '5') { const q = DATA['5'].byId.get(w.id); if (!q) return; html = missP5(q, w.you); }
+              else { const p = DATA.r.byId.get(w.id), q = p && p.qs[w.q]; if (!q) return; html = missR(p, q, w.you) + `<button type="button" class="tc-open" aria-label="Show passage">${IC.doc}</button>`; }
+              const li = el('li', 'tc-ni', html + `<button type="button" class="tc-del" aria-label="Remove">${IC.x}</button>`); li.style.setProperty('--i', Math.min(i, 10));
+              li.querySelector('.tc-del').addEventListener('click', () => { Sound.tap(); li.classList.add('gone'); setTimeout(() => { Wrong.del(w); paint(); noteTool('menu'); }, 220); });
+              const op = li.querySelector('.tc-open'); if (op) op.addEventListener('click', () => { Sound.tap(); sheet(DATA.r.byId.get(w.id), w.q); });
+              ol.appendChild(li);
+            });
+          };
+          wrap.querySelectorAll('.en-jchip').forEach((c) => c.addEventListener('click', () => { if (notePart === c.dataset.p) return; Sound.tap(); notePart = c.dataset.p; paint(); }));
+          wrap.querySelector('.tc-retry').addEventListener('click', () => { Sound.tap(); Shell.go(notePart === '5' ? Quiz5 : QuizR, { retry: true }); });
+          v.appendChild(wrap); paint();
+        });
+      },
+    };
+    /* 오답 노트에서 지문 보기 (아래에서 올라오는 판) */
+    function sheet(p, qi) {
+      if (!p) return;
+      const q = p.qs[qi], corr = q.o[q.a || 0];
+      const s = el('div', 'tc-sheet', `<div class="tc-shade"></div><section class="tc-sbox" role="dialog" aria-modal="true" aria-label="Passage"><button type="button" class="tc-sx" aria-label="Close">${IC.x}</button><div class="tc-pp">${docHTML(p)}</div></section>`);
+      if (p.part === 6) { const b = s.querySelector(`.tc-blank[data-b="${qi + 1}"]`); if (b) { b.classList.add('ok', /\s\S+\s\S+\s/.test(corr) ? 'long' : 'w'); b.textContent = corr; } }
+      document.body.appendChild(s); requestAnimationFrame(() => s.classList.add('on'));
+      const close = () => { s.classList.remove('on'); setTimeout(() => s.remove(), 240); };
+      s.querySelector('.tc-shade').addEventListener('click', close); s.querySelector('.tc-sx').addEventListener('click', () => { Sound.tap(); close(); });
+      const b = s.querySelector('.tc-blank.ok'); if (b) setTimeout(() => b.scrollIntoView({ block: 'center' }), 260);
+    }
+
+    window.__toeic = { load, get D() { return DATA; }, get ans() { return CUR; }, Wrong, Seen, pick };      // 확인용
+    return { Exams, Menu, Quiz5, QuizR, Note, IC };
+  })();
   /* ═════════ 통합 앱: 공통 홈 · 메뉴 · 코인 판정 · 한글 앱 연결 ═════════ */
 
   const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>';
@@ -20933,7 +21491,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* 114단계: 왼쪽으로 쓱 밀면 뒤로 (뒤로 단추를 누른 것과 같음). 단추는 따로 없음.
      끌기·그리기·옆으로 넘기는 게임 화면, 입력칸, 글자 조각 위에서는 쓰지 않음. 화면 가장자리(시스템 제스처)에서 시작한 것도 무시 */
   (() => {
-    const DENY = ['home', 'merge', 'syllable', 'hg-syllable', 'connect', 'hg-connect', 'rain', 'swipe', 'hg-swipe', 'quest', 'beat', 'hg-beat', 'say', 'hg-say', 'be-say', 'be-match', 'be-swipe', 'walk', 'swipe-test', 'ko-be-learn', 'ja-be-learn', 'zh-be-learn', 'ko-be-test', 'ja-be-test', 'zh-be-test', 'en-shadow', 'hsk-shadow', 'topik-shadow', 'jlpt-shadow'];      // 232단계: 카드 더미(Learn Expressions·Test Yourself)에서 왼쪽으로 밀어도 나가지 않게
+    const DENY = ['toeic-p5', 'toeic-rc', 'home', 'merge', 'syllable', 'hg-syllable', 'connect', 'hg-connect', 'rain', 'swipe', 'hg-swipe', 'quest', 'beat', 'hg-beat', 'say', 'hg-say', 'be-say', 'be-match', 'be-swipe', 'walk', 'swipe-test', 'ko-be-learn', 'ja-be-learn', 'zh-be-learn', 'ko-be-test', 'ja-be-test', 'zh-be-test', 'en-shadow', 'hsk-shadow', 'topik-shadow', 'jlpt-shadow'];      // 232단계: 카드 더미(Learn Expressions·Test Yourself)에서 왼쪽으로 밀어도 나가지 않게
     const HG_OK = ['units', 'acts', 'intro', 'intro-play', 'pron', 'pron-lesson', 'sounds', 'review', 'result', 'stats', 'f6-listen', 'f6-read', 'story'];
     const NO = 'input, textarea, select, canvas, [contenteditable], [data-noswipe], .pt, .wc-card, .jamo, .tile, [draggable="true"], .sw';
     let st = null;
