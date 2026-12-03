@@ -15,3 +15,8 @@
 .hub .hub-card.yut-menu .hb-big { background:linear-gradient(160deg,#F5B942,#E08A1E); }      /* 링고펫: 다른 메뉴 카드와 같은 모양 (아이콘 색만) */
 .yut-card-art { width:3.25em; height:3.25em; flex:none; display:grid; place-items:center; background:center/contain no-repeat url(game/assets/board.webp); }
 .yut-card-art img { width:63%; height:63%; object-fit:contain; }
+
+/* 링고펫 275: 친구 줄 — 상태 글자 없이 점만 (온라인 초록) · 단추는 '윷놀이' */
+.yut-friend-state small{font-size:0}
+.yut-friend-state small::before{width:8px;height:8px;margin:0}
+.yut-friend-state button{font-size:11px;padding:4px 9px;border-radius:12px}

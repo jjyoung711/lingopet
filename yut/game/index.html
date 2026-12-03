@@ -8,43 +8,29 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>LingoPet</div>
-    <nav aria-label="현재 위치" class="crumbs"><span>Korean</span><span aria-hidden="true">/</span><span>Play Games</span></nav>
-    <div class="top-actions">
-      <button class="quiet-button sound-button" id="sound" aria-pressed="true" aria-label="효과음 끄기" title="효과음 끄기"></button>
-      <button class="quiet-button" id="rules-button"><span class="book-icon" aria-hidden="true">?</span>놀이 방법</button>
-    </div>
-  </header>
-  <main class="page">
-    <div class="page-heading"><h1>윷놀이</h1><p id="subtitle" hidden></p></div>
-    <div class="play-layout">
-      <section class="board-panel" aria-label="방석 윷판">
-        <div class="board" id="board">
-          <svg id="routes" viewBox="0 0 100 100" aria-hidden="true"></svg>
-          <div class="node-layer" id="node-layer"></div>
-          <div class="piece-layer" id="piece-layer"></div>
-          <div class="target-layer" id="target-layer"></div>
-        </div>
-        <div id="racks" class="racks" aria-label="각 참가자의 출발할 말과 완주한 말"></div>
-      </section>
-      <aside class="controls" aria-label="게임 조작">
-        <div id="control-panel"></div>
-        <div class="toss-wrap" id="toss-wrap" hidden>
-          <div class="tray" id="tray" role="button" aria-label="윷을 잡고 위로 밀어 던지기. 키보드는 Enter로 던지기" tabindex="0">
-            <span id="tray-label" class="tray-label"></span>
-            <div id="throw-scene" class="throw-scene" aria-hidden="true"></div>
-            <div id="swipe-cue" class="swipe-cue" aria-hidden="true">↑</div>
-            <div class="power" aria-label="던지는 세기" id="power" hidden><i></i><b></b></div>
-          </div>
-          <div class="throw-help"><span id="throw-help"></span><button id="auto-throw" class="text-button">버튼으로 던지기</button></div>
-        </div>
-        <div id="move-panel"></div>
-        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
-      </aside>
-    </div>
+  <!-- LingoPet 275: 위 절반 = 윷판(기다리는 말은 X자로 나뉜 세모 네 칸) · 아래 절반 = 방석. 설명 글 없음 -->
+  <main class="yt" id="yt">
+    <section class="yt-top">
+      <div class="board" id="board">
+        <svg id="routes" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <div class="node-layer" id="node-layer"></div>
+        <div class="piece-layer" id="piece-layer"></div>
+        <div class="target-layer" id="target-layer"></div>
+      </div>
+      <button class="yt-ic yt-exit" id="exit" type="button" aria-label="나가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="yt-ic yt-sound" id="sound" type="button"></button>
+    </section>
+    <section class="mat" id="tray" role="button" tabindex="0" aria-label="윷 던지기">
+      <div id="throw-scene" class="throw-scene" aria-hidden="true"></div>
+      <img class="mat-who" id="mat-who" alt="" hidden>
+      <span class="mat-pips" id="mat-pips" aria-hidden="true"></span>
+      <b class="mat-word" id="mat-word" aria-live="polite"></b>
+      <div id="swipe-cue" class="swipe-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg></div>
+      <div class="power" id="power" hidden><i></i></div>
+    </section>
   </main>
-  <dialog id="dialog"><div id="dialog-body"></div></dialog>
+  <div class="sheet" id="sheet" hidden></div>
+  <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
   <script type="module" src="./ui.mjs"></script>
 </body>
 </html>

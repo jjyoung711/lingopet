@@ -17379,7 +17379,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           return `<li class="rk-row${isMe ? ' me' : ''}${n && n <= 3 ? ' t' + n : ''}${wait ? ' wait' : ''}">
             <span class="rk-no">${!n ? '' : n <= 3 ? laurel(n) : `<b>${n}</b>`}</span>
             ${paw(lvR, 'sm')}
-            <span class="rk-who"><b>${rEsc(r.nick || 'Player')}</b><small><i>${nameOf(lvR)}</i> · <i>${fmt(r.xp)} XP</i></small></span>
+            <span class="rk-who"><b>${rEsc(r.nick || 'Player')}</b><small><i>${nameOf(lvR)}</i> · <i>${fmt(r.xp)} XP</i></small>${!isMe && r.rel === 'friend' ? `<span class="yut-friend-state" data-yut-friend="${rEsc(r.user_id)}"><small>상태 확인 중</small><button type="button" hidden>윷놀이</button></span>` : ''}</span>
             <span class="rk-pet">${petFig(r.pet, 'rk-fig')}</span>
             ${wait ? `<span class="rk-waitic" aria-label="Request sent">${FIC.wait || '⏳'}</span>` : `<button class="rk-visit" type="button" data-id="${rEsc(r.user_id || '')}" aria-label="Visit ${rEsc(r.nick || 'Player')}">${HOUSE}</button>`}</li>`;
         };
@@ -20844,7 +20844,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   let yutReady;
   function setupYut() {
     if (!yutReady) yutReady = import('./yut/host.mjs').then(({attachHost}) => attachHost({
-      apiBase: null,
+      apiBase: "https://adswurfrdfyvkktdxgoo.supabase.co",
       accountId: () => Cloud.user?.id || null,
       getToken: () => Cloud.yutToken(),
       onAccount: f => Cloud.onChange(f),
@@ -28791,6 +28791,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     Sound.setMusic(saved);
     syncMusicBtn();
     syncViewport();
+    setupYut().catch(e => console.warn('윷놀이 연결', e));
     Shell.go(Start);      // 26단계: 시작 화면 → 펫 방
     const hot = window.claude && window.claude.hot;
     if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ music: Sound.musicOn }));

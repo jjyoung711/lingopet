@@ -1,4 +1,4 @@
-import { createNetwork } from './game/network.mjs';
+import { createNetwork } from './game/net.mjs';
 
 // Booted once by the existing Korean app. The game frame reuses its Google session.
 export function attachHost(app) {
@@ -116,7 +116,7 @@ export function attachHost(app) {
     if (!id || document.hidden) return;
     if (!net && !connecting && Date.now() >= retryAt) {
       connecting = true;
-      const candidate = createNetwork({ base:apiBase, getToken:app.getToken, pollMs:3500,
+      const candidate = createNetwork({ base:apiBase, getToken:app.getToken, pollMs:12000, fastMs:12000,      // 링고펫 275: 게임 밖에서는 12초마다 (접속 표시·초대만)
         onChange: state => {
           if (id !== account || candidate !== net) return;
           snapshot = state; drawInvites(); paintFriends();
