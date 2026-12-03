@@ -20585,8 +20585,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const L4 = ['A', 'B', 'C', 'D'];
     let CUR = -1;                                                  // 확인용: 지금 문제의 정답 자리
     const sentHTML = (s, fill, cls) => X(s).replace('___', `<span class="tc-blank${cls ? ' ' + cls : ''}">${fill ? X(fill) : ''}</span>`);
-    const isMeta = (t) => /^(To|From|Date|Subject|Re|Cc|Sent|Attachment|Order number|Invoice|Customer):\s/i.test(t);
-    const CHAT = /^(.+?) \((\d{1,2}:\d{2} [AP]\.M\.)\):\s*(.*)$/;
+    const isMeta = (t) => /^(To|From|Date|Subject|Re|Cc|Sent|Attachment|Order number|Invoice number|Invoice|Customer|Name|Apartment|Signature|Phone|E-mail|Position|Department|Location|Account number|Reference):\s/i.test(t);
+    const CHAT = /^(.+?) [([](\d{1,2}:\d{2} [AP]\.M\.)[)\]]:\s*(.*)$/;      // 문자 대화 (시각) · 온라인 채팅 [시각]
     function inline(t) {                                         // 빈칸 {n} · 문장 넣기 자리 [n]
       return X(t).replace(/\{(\d)\}/g, '<span class="tc-blank" data-b="$1"><i>$1</i></span>').replace(/\[(\d)\]/g, '<span class="tc-mark" data-m="$1">[$1]</span>');
     }
@@ -20604,7 +20604,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (/^- /.test(s)) { flushP(); flushT(); flushM(); list.push(s.slice(2)); return; }
         const c = CHAT.exec(s);
         if (c) { flush(); out.push(`<div class="tc-chat"><b>${X(c[1])}<small>${X(c[2])}</small></b><span>${inline(c[3])}</span></div>`); return; }
-        if (isMeta(s) && !para.length) { flushT(); flushL(); const i = s.indexOf(':'); meta.push([s.slice(0, i), s.slice(i + 1).trim()]); return; }
+        if (isMeta(s)) { flushP(); flushT(); flushL(); const i = s.indexOf(':'); meta.push([s.slice(0, i), s.slice(i + 1).trim()]); return; }
         flushT(); flushL(); flushM(); para.push(s);
       });
       flush();
