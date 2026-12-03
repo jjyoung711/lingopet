@@ -3346,7 +3346,7 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 .ms-am:empty{display:none}
 
 /* 279단계: 가구를 꾹 누르는 동안 초록빛이 차오름 → 1초에 들림 */
-.pr-stage .f-item.hold{animation:f-hold .75s ease-in forwards}
+.pr-stage .f-item.hold{animation:f-hold .45s ease-in forwards}
 @keyframes f-hold{from{filter:drop-shadow(0 0 0 rgba(47,192,154,0))}to{filter:drop-shadow(0 0 8px rgba(47,192,154,.95)) brightness(1.06)}}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
@@ -5146,6 +5146,8 @@ svg.il.zv image{image-rendering:auto}
 .pk-editing .pk-hit{outline:2px dashed rgba(255,255,255,.85);outline-offset:-2px;cursor:grab}
 .pk-editing .pk-ballhit{display:none}
 .pk-it.pk-drag{filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.pk-hit{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}      /* 290: 꾹 누르기 */
+.pk-it.pk-hold{animation:f-hold .45s ease-in forwards}
 .pk-store{position:absolute;z-index:40;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px 0 9px;border:0;border-radius:17px;background:#fff;color:#33403C;font:900 13.5px/1 var(--font-ui);box-shadow:0 4px 12px -4px rgba(0,0,0,.4);cursor:pointer}
 .pk-store svg{width:18px;height:18px}
 /* 보관함 */
@@ -6271,7 +6273,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const posOf = (st) => (st && st.kb > 0 ? st.kb | 0 : 0);
     let pos = posOf(history.state), unwinding = false, fresh = false, safeT = 0;
     if (pos > 0) { unwinding = true; try { history.go(-pos); } catch (e) { unwinding = false; } }      // 새로 고침 전에 넣어 둔 칸이 남아 있으면 처음 칸으로 (한 번만)
-    const menuOpen = () => (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) || (typeof Settings !== 'undefined' && Settings.isOpen());
+    const OVERLAYS = [['.pk-pick', '.pk-x'], ['.qs-sheet', '.qs-x, .qs-shade'], ['.pr-inv:not([hidden])', '.iv-grip']];      // 289단계: 펫 방 위에 뜨는 창(피크닉 고르기·퀘스트·장난감) — 뒤로 = 창 닫기
+    const overlay = () => { for (const [s, x] of OVERLAYS) { const el = document.querySelector(s), b = el && el.querySelector(x); if (b) return b; } return null; };
+    const menuOpen = () => !!overlay() || (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) || (typeof Settings !== 'undefined' && Settings.isOpen());
     const jewelsOpen = () => !!window.LingoPetPawBox?.isOpen();
     const canBack = () => jewelsOpen() || menuOpen() || !$('btnBack').hidden;
     function topUp() {
@@ -6286,6 +6290,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function step() {
       if (jewelsOpen()) { window.LingoPetPawBox.close(); return true; }
       try { const Y = window.LingoPetYut; if (Y && Y.isOpen && Y.isOpen()) { Y.back(); return true; } } catch (e) { /* 무시 */ }      // 279단계: 윷놀이 중 뒤로 = 게임 종료 단추
+      { const ob = overlay(); if (ob) { ob.click(); return true; } }
       if (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) { MainMenu.close(); return true; }
       if (typeof Settings !== 'undefined' && Settings.isOpen()) { Settings.close(); return true; }
       if (!$('btnBack').hidden) { $('btnBack').click(); return true; }
@@ -10836,8 +10841,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return { x: [w / 2 + 0.005, 1 - w / 2 - 0.005], y: [0.6, Math.max(0.62, yMax)] };
     }
     const clamp2 = (v, [a, b]) => Math.max(a, Math.min(b, v));
-    /* ── 꾹 누르기(0.42초) = 들기 → 끌기 → 놓기 · 톡 누르기 = 그 가구로 놀기 (램프 켜기, 집에 들어가기, 침대에서 자기) ── */
-    let fp = null; const HOLD_MS = 1000;
+    /* ── 꾹 누르기(0.6초) = 들기 → 끌기 → 놓기 · 톡 누르기 = 그 가구로 놀기 (램프 켜기, 집에 들어가기, 침대에서 자기) ── */
+    let fp = null; const HOLD_MS = 600;      // 290단계: 0.6초
     const furnOK = () => !!(E && !busy && !mode && !drag && !pd && D().status === 'home' && !E.bedGo && !E.houseGo);
     /* 164단계: 가구 옮기기 모드 — 오른쪽 Move 버튼. 켜면 가구가 살짝 흔들리고 점선 테두리 → 손가락으로 바로 끌어 옮김 → Done.
        (켜지 않아도 가구를 꾹 누르면 옮길 수 있음) */
@@ -10868,8 +10873,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         try { el.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
         e.preventDefault();
         if (E.arr) { liftFurn(); return; }                              // 164단계: Move를 켠 동안은 누르자마자 들림
-        /* 279단계: 1초 꾹 = 들기 (0.25초부터 초록빛이 차오르며 곧 들린다는 걸 보여 줌) */
-        fp.hold = setTimeout(() => { if (fp && !fp.cancel && !fp.lift) fp.el.classList.add('hold'); }, 250);
+        /* 290단계: 0.6초 꾹 = 들기 (0.15초부터 초록빛이 차오르며 곧 들린다는 걸 보여 줌) */
+        fp.hold = setTimeout(() => { if (fp && !fp.cancel && !fp.lift) fp.el.classList.add('hold'); }, 150);
         fp.timer = setTimeout(() => { if (fp && !fp.cancel) liftFurn(); }, HOLD_MS);
       });
       L.on(document, 'pointermove', (e) => {      // 문서 전체에서 받음: 가구를 끌다가 손가락이 방 밖(게이지 위 등)으로 나가도 놓을 수 있게
@@ -13448,29 +13453,51 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           later(() => { if (!ok()) return; expr('normal'); if (inside) { const [nx, ny] = near(); walkTo(nx, ny); } }, 2700);
         }
       }
-      /* 편집: 끌어서 놓으면 그 자리 저장 · 짧게 누르면 보관 단추 */
+      /* 편집: 끌어서 놓으면 그 자리 저장 · 짧게 누르면 보관 단추
+         290단계: 편집 단추를 켜지 않아도 0.6초 꾹 누르면 들림 → 끌어서 놓기 (펫 방 가구와 같게) · 톡 누르기 = 그대로 놀기 */
       function wire() {
-        let drag = null;
-        st.layer.addEventListener('pointerdown', (e) => {
-          const h = e.target.closest('.pk-hit'); if (!h || !st.edit || h.dataset.ball) return;
-          const id = h.dataset.id, bx = st.boxes[id]; if (!bx) return;
-          e.preventDefault(); drag = { id, sx: e.clientX, sy: e.clientY, x0: bx.gx, y0: bx.gy, moved: false, pid: e.pointerId };
-          try { h.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
-        });
-        st.layer.addEventListener('pointermove', (e) => {
-          if (!drag || e.pointerId !== drag.pid) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-          if (!drag.moved && Math.hypot(dx, dy) < 6) return; drag.moved = true; st.tag && st.tag.remove();
-          const v = C.ITEM[drag.id], [x, y] = clampPos(v, (drag.x0 + dx) / st.W, (drag.y0 + dy) / st.H);
-          Pet.S.picnic.scene[st.dest].items[drag.id] = { x, y }; drawItems(); st.layer.querySelector(`.pk-it[data-id="${drag.id}"]`).classList.add('pk-drag');
-        });
-        const up = (e) => {
-          if (!drag || e.pointerId !== drag.pid) return; const d = drag; drag = null;
-          if (d.moved) { const at = Pet.S.picnic.scene[st.dest].items[d.id]; Pet.picnicMove(d.id, at.x, at.y); drawItems(); return; }
-          storeTag(d.id);
+        let drag = null; const HOLD = 600;
+        const itEl = (id) => st && st.layer.querySelector(`.pk-it[data-id="${id}"]`);
+        const lift = () => {
+          if (!drag || !st || drag.cancel || drag.lift) return;
+          drag.lift = true; stopYardAction(); if (st.tag) { st.tag.remove(); st.tag = null; }
+          const el = itEl(drag.id); if (el) { el.classList.remove('pk-hold'); el.classList.add('pk-drag'); }
+          try { if (navigator.vibrate) navigator.vibrate(14); } catch (er) { /* 무시 */ }
+          try { Sound.lift ? Sound.lift() : Sound.tap(); } catch (er) { /* 무시 */ }
+          window.__pkLift = drag.id;      // 확인용
         };
-        st.layer.addEventListener('pointerup', up); st.layer.addEventListener('pointercancel', up);
+        st.layer.addEventListener('contextmenu', (e) => { if (e.target.closest('.pk-hit')) e.preventDefault(); });
+        st.layer.addEventListener('pointerdown', (e) => {
+          const h = e.target.closest('.pk-hit'); if (!h || h.dataset.ball || drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          const id = h.dataset.id, bx = st.boxes[id]; if (!bx) return;
+          e.preventDefault(); drag = { id, sx: e.clientX, sy: e.clientY, x0: bx.gx, y0: bx.gy, moved: false, pid: e.pointerId, lift: st.edit, slop: e.pointerType === 'touch' ? 14 : 8 };
+          try { h.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
+          if (!st.edit) {
+            const d = drag;
+            d.hold = setTimeout(() => { const el = drag === d && !d.cancel && !d.lift && itEl(d.id); if (el) el.classList.add('pk-hold'); }, 150);      // 곧 들린다는 표시
+            d.timer = setTimeout(() => { if (drag === d) lift(); }, HOLD);
+          }
+        });
+        const onMove = (e) => {      // 문서 전체에서 받음: 끄는 동안 그림이 다시 그려져도(잡은 단추가 바뀌어도) 놓치지 않게
+          if (!drag || !st || e.pointerId !== drag.pid) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+          if (!drag.lift) { if (!drag.cancel && Math.hypot(dx, dy) > drag.slop) { drag.cancel = true; clearTimeout(drag.timer); clearTimeout(drag.hold); const el = itEl(drag.id); if (el) el.classList.remove('pk-hold'); } return; }
+          if (!drag.moved && Math.hypot(dx, dy) < 6) return; drag.moved = true; if (st.tag) { st.tag.remove(); st.tag = null; }
+          const v = C.ITEM[drag.id], [x, y] = clampPos(v, (drag.x0 + dx) / st.W, (drag.y0 + dy) / st.H);
+          Pet.S.picnic.scene[st.dest].items[drag.id] = { x, y }; drawItems(); const el = itEl(drag.id); if (el) el.classList.add('pk-drag');
+        };
+        const up = (e) => {
+          if (!drag || !st || e.pointerId !== drag.pid) return; const d = drag; drag = null;
+          clearTimeout(d.timer); clearTimeout(d.hold); { const el = itEl(d.id); if (el) el.classList.remove('pk-hold'); }
+          if (!d.lift) return;                                              // 톡 누르기 → click에서 놀기
+          if (!st.edit) { st.noClick = true; setTimeout(() => { if (st) st.noClick = false; }, 450); }      // 꾹 누른 뒤에는 놀기를 하지 않음
+          if (d.moved) { const at = Pet.S.picnic.scene[st.dest].items[d.id]; Pet.picnicMove(d.id, at.x, at.y); drawItems(); try { Sound.bounce ? Sound.bounce(0.5) : Sound.tap(); } catch (er) { /* 무시 */ } return; }
+          if (st.edit) storeTag(d.id); else drawItems();
+        };
+        document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+        st.offDoc = () => { document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); };
         st.layer.addEventListener('click', (e) => {
           const h = e.target.closest('.pk-hit'); if (!h || st.edit) return;
+          if (st.noClick) { st.noClick = false; return; }
           act(h.dataset.id, !!h.dataset.ball);
         });
       }
@@ -13546,7 +13573,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           idle(); birdLoop(true);
         },
         unmount() {
-          if (!st) return; stopYardAction(); st.timers.forEach(clearTimeout); removeEventListener('resize', st.onR); if (st.ro) st.ro.disconnect(); st = null;      // 애니메이션만 정리 (체류는 그대로)
+          if (!st) return; stopYardAction(); if (st.offDoc) st.offDoc(); st.timers.forEach(clearTimeout); removeEventListener('resize', st.onR); if (st.ro) st.ro.disconnect(); st = null;      // 애니메이션만 정리 (체류는 그대로)
         },
       };
       return screen;
