@@ -4990,6 +4990,21 @@ svg.il.zv image{image-rendering:auto}
 .tc-sx{position:sticky;top:0;float:right;margin:-4px -4px 0 8px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#4A5753;display:grid;place-items:center;z-index:1}
 .tc-sx svg{width:16px;height:16px}
 @media (prefers-reduced-motion: reduce){.tc-slide,.tc-opt,.tc-doc.in .tc-pp,.tc-ml li,.tc-ni{animation:none!important}}
+
+/* 280단계: 자세한 오답 해설 (해석·정답·오답) + Next */
+.tc-why{padding:12px 14px 13px}
+.tc-ex{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:baseline;text-align:left}
+.tc-ex .tc-exh{grid-column:1/-1;margin-bottom:1px}
+.tc-ex dt{font:900 12.5px/1.5 var(--font-ko,var(--font-ui));color:#B4722A;white-space:nowrap}
+.tc-ex dd{margin:0;font:700 14.5px/1.55 var(--font-ko,var(--font-ui));color:#4A3B2A;word-break:keep-all;overflow-wrap:anywhere}
+.tc-ex dt:nth-of-type(2){color:#1E9C7B}.tc-ex dt:nth-of-type(3){color:#C2552F}
+.tc-ex.one{font:700 14.5px/1.5 var(--font-ko,var(--font-ui));color:#5A4630}
+.tc-next{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;margin-top:2px;animation:tc-op .25s .15s both}
+.tc-next svg{width:20px;height:20px}
+.tc-ml .tc-ex,.tc-ni .tc-ex{margin-top:9px;padding:10px 12px;border-radius:12px;background:#FFF6E9}
+.tc-ml .tc-ex.one,.tc-ni .tc-ex.one{margin-top:8px;padding:9px 12px;border-radius:12px;background:#FFF6E9}
+.tc-rc.why .tc-doc{flex-basis:34%}
+.tc-rc.why .tc-qp{max-height:72%}
 /* ═════════ 256단계: 중국어 HSK Reading (영어 읽기와 같은 모양 · 목록만 표처럼) ═════════ */
 /* 급수 카드: 어휘 급수 카드와 같은 모양 */
 /* 급수: 낮은 급수부터 세로 한 줄 — 작은 그림 + 급수 이름(굵지 않게) + 화살표 */
@@ -5150,6 +5165,24 @@ svg.il.zv image{image-rendering:auto}
 .pk-tier .tier-art img{display:block;max-width:100%;max-height:100%;object-fit:contain}
 .pk-tier .st-in[disabled]{opacity:1}
 @media (prefers-reduced-motion:reduce){.pk-track,.pk-card,.pk-pick .pk-shade,.pk-ball{transition:none!important}}
+
+/* 281단계: 장소 고르기 = 장소 그림을 화면 가득 · 아래 가운데 동그란 Go! · ‹ › 는 양옆 · 점은 Go! 위 */
+.pk-pick{padding:0}
+.pk-pick .pk-card{position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:#000;box-shadow:none;transform:scale(1.02)}
+.pk-pick.in .pk-card{transform:none}
+.pk-pick .pk-view-w{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.pk-pick .pk-foot{position:absolute;inset:0;width:auto;aspect-ratio:auto;padding:0 max(12px,env(safe-area-inset-left)) 0 max(12px,env(safe-area-inset-right))}
+.pk-pick .pk-nav{width:48px;height:48px}
+.pk-pick .pk-x{top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:44px;height:44px}
+.pk-pick .pk-go{position:absolute;z-index:3;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));width:96px;height:96px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;transform:translateX(-50%);
+  background:#2FC09A;color:#fff;font:900 26px/1 var(--font-ui);letter-spacing:.01em;box-shadow:0 6px 0 #1E9C7B,0 14px 26px -8px rgba(0,0,0,.45);cursor:pointer;transition:transform .12s,box-shadow .12s;animation:pk-go-in .32s .1s cubic-bezier(.2,.9,.3,1.3) both}
+.pk-pick .pk-go:active{transform:translateX(-50%) translateY(4px);box-shadow:0 2px 0 #1E9C7B,0 8px 16px -8px rgba(0,0,0,.45)}
+@keyframes pk-go-in{from{opacity:0;transform:translateX(-50%) scale(.6)}}
+.pk-pick .pk-dots{position:absolute;z-index:3;left:0;right:0;bottom:calc(146px + env(safe-area-inset-bottom));padding:0}
+.pk-pick .pk-dots button{background:rgba(255,255,255,.7);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.pk-pick .pk-dots button.on{background:#fff}
+.pk-pick .pk-go:focus{outline:none}
+.pk-pick .pk-go:focus-visible{box-shadow:0 0 0 4px #fff,0 6px 0 #1E9C7B,0 14px 26px -8px rgba(0,0,0,.45)}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -13033,7 +13066,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             <button class="pk-x" type="button" aria-label="Close">${IC.x}</button>
             <div class="pk-view-w"><div class="pk-track"></div></div>
             <div class="pk-foot"><button class="pk-nav pk-prev" type="button" aria-label="Previous place">${IC.prev}</button><button class="pk-nav pk-next" type="button" aria-label="Next place">${IC.next}</button></div>
-            <button class="cta pk-go" type="button">Go</button>
+            <button class="pk-go" type="button">Go!</button>
             <div class="pk-dots" role="tablist" aria-label="Places">${ORDER.map((dk, k) => `<button type="button" role="tab" data-k="${k}" aria-label="${destName(dk)}"></button>`).join('')}</div>
           </div>`);
         const track = root.querySelector('.pk-track');
@@ -20511,7 +20544,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      · 퀴즈 리듬: 맞으면 Correct! → 0.85초 뒤 다음 · 틀리면 정답과 짧은 해설 → 2.6초 뒤 다음 (화면을 누르면 바로) */
   const Toeic = (() => {
     const N5 = 30, NRC = 10, WRONG_MAX = 400;
-    const NEXT_OK = 850, NEXT_BAD = 2600;
+    const NEXT_OK = 850;      // 280단계: 틀리면 자동으로 넘어가지 않음 (Next)
     const X = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
     const svg = (p, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra || ''}>${p}</svg>`;
@@ -20639,7 +20672,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const t = setTimeout(go, ms); setTimeout(() => host.addEventListener('pointerup', tap, true), 250);
       return { go, stop() { done = true; clearTimeout(t); host.removeEventListener('pointerup', tap, true); } };
     }
-    function countdown(box, ms) { const b = el('i', 'tc-cd'); b.style.animationDuration = ms + 'ms'; box.appendChild(b); }
+    /* 280단계: 오답 해설 = 해석(Part 7은 근거) · 정답 · 오답 세 줄 (make_toeic.py가 x5_*·xr_* 해설 파일에서 붙임). 예전 한 줄 해설도 그대로 보임 */
+    function whyHTML(why, p7, tag) {
+      const tg = tag ? `<span class="tc-tag">${X(tag)}</span>` : '';
+      if (!Array.isArray(why)) return `<div class="tc-ex one">${tg}${X(why)}</div>`;
+      return `<dl class="tc-ex">${tg ? `<div class="tc-exh">${tg}</div>` : ''}<dt>${p7 ? '근거' : '해석'}</dt><dd>${X(why[0])}</dd><dt>정답</dt><dd>${X(why[1])}</dd><dt>오답</dt><dd>${X(why[2])}</dd></dl>`;
+    }
+    /* 틀리면 기다림: 해설을 다 읽고 Next를 누르면 다음 (맞으면 그대로 0.85초 뒤 자동) */
+    function waitNext(box, fn) {
+      const b = el('button', 'cta tc-next', `Next${IC.go}`); b.type = 'button';
+      let done = false; const go = () => { if (done) return; done = true; Sound.tap(); fn(); };
+      b.addEventListener('click', go); box.appendChild(b);
+      setTimeout(() => { if (!done && b.isConnected) b.focus({ preventScroll: true }); }, 60);
+      return { go, stop() { done = true; } };
+    }
 
     /* ───────── 화면: By Exam ───────── */
     const Exams = {
@@ -20695,7 +20741,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       v.replaceChildren(fin);
       try { CoinFx.attach(fin, fin.querySelector('.tc-score').nextSibling, fin); CoinFx.fanfare(); } catch (e) { try { Sound.fanfare(); } catch (e2) { /* 무시 */ } }
     }
-    const missP5 = (q, you) => `<div class="tc-mq">${sentHTML(q.s, q.o[0], 'ok')}</div><div class="tc-my"><s>${X(you)}</s><span class="tc-tag">${X(q.tag)}</span><span class="tc-wy">${X(q.why)}</span></div>`;
+    const missP5 = (q, you) => `<div class="tc-mq">${sentHTML(q.s, q.o[0], 'ok')}</div><div class="tc-my"><s>${X(you)}</s></div>${whyHTML(q.why, false, q.tag)}`;
 
     const Quiz5 = (() => {
       let G = null;
@@ -20740,13 +20786,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           pay('5', true, g.retry);
         } else {
           try { Sound.fail ? Sound.fail() : Sound.error(); } catch (e) { /* 무시 */ }
-          fb.innerHTML = `<div class="tc-why"><span class="tc-tag">${X(q.tag)}</span>${X(q.why)}</div>`;
+          fb.innerHTML = `<div class="tc-why">${whyHTML(q.why, false, q.tag)}</div>`;
           g.misses.push(missP5(q, o.o[i]));
           Wrong.add({ p: '5', id: q.id, you: o.o[i] });
           pay('5', false, g.retry);
         }
-        const ms = ok ? NEXT_OK : NEXT_BAD; if (!ok) countdown(fb, ms);
-        g.nx = later(next, ms, g.v);
+        g.nx = ok ? later(next, NEXT_OK, g.v) : waitNext(fb, next);
       }
       function next() {
         const g = G; if (!g) return;
@@ -20835,17 +20880,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           pay('r', true, g.retry);
         } else {
           try { Sound.fail ? Sound.fail() : Sound.error(); } catch (e) { /* 무시 */ }
-          fb.innerHTML = `<div class="tc-why">${X(q.why)}</div>`;
+          fb.innerHTML = `<div class="tc-why">${whyHTML(q.why, s.p.part === 7)}</div>`; g.v.querySelector('.tc-rc').classList.add('why');
           g.misses.push(missR(s.p, q, o.o[i]));
           Wrong.add({ p: 'r', id: s.p.id, q: qi, you: o.o[i] });
           pay('r', false, g.retry);
         }
-        const ms = ok ? NEXT_OK : NEXT_BAD; if (!ok) countdown(fb, ms);
-        g.nx = later(next, ms, g.v.querySelector('.tc-qp'));
+        g.nx = ok ? later(next, NEXT_OK, g.v.querySelector('.tc-qp')) : waitNext(fb, next);
       }
       function next() {
         const g = G; if (!g) return;
-        g.n++; g.qk++;
+        g.n++; g.qk++; g.v.querySelector('.tc-rc').classList.remove('why');
         if (g.qk < g.sets[g.si].qi.length) { question(); return; }
         g.si++;
         if (g.si < g.sets.length) { passage(); return; }
@@ -20868,7 +20912,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const KIND_NAME = (p) => (p.part === 6 ? 'Part 6' : 'Part 7') + ' · ' + (p.texts.map((t) => t.h).filter(Boolean).join(' + ') || p.kind);
     function missR(p, q, you) {
       const corr = q.o[q.a || 0];
-      return `<div class="tc-mq"><span class="tc-mk">${X(KIND_NAME(p))}</span>${q.s ? X(q.s) : `Blank ${p.qs.indexOf(q) + 1}`}</div><div class="tc-my"><b class="tc-a">${X(corr)}</b><s>${X(you)}</s><span class="tc-wy">${X(q.why)}</span></div>`;
+      return `<div class="tc-mq"><span class="tc-mk">${X(KIND_NAME(p))}</span>${q.s ? X(q.s) : `Blank ${p.qs.indexOf(q) + 1}`}</div><div class="tc-my"><b class="tc-a">${X(corr)}</b><s>${X(you)}</s></div>${whyHTML(q.why, p.part === 7)}`;
     }
 
     /* ───────── 화면: 오답 노트 ───────── */
