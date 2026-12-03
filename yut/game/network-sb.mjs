@@ -21,7 +21,9 @@ export function createNetwork(options = {}) {
   async function post(url, body, keep) {
     const t = await token();
     let r;
-    try { r = await fetch(url, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}), cache: 'no-store', keepalive: !!keep }); }
+    const headers = { apikey: KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' };
+    if (url.includes('/functions/v1/')) headers['x-region'] = 'us-east-1';      // 294: 심판(Edge Function)을 데이터베이스가 있는 미국 동부에서 — 한 수마다 바다를 여러 번 건너지 않게
+    try { r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body || {}), cache: 'no-store', keepalive: !!keep }); }
     catch { throw err(0, '인터넷 연결을 확인해 주세요.'); }
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw err(r.status, data.error || data.message || '잠시 뒤에 다시 해 주세요.');

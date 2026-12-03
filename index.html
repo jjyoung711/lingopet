@@ -4588,6 +4588,10 @@ svg.il.zv image{image-rendering:auto}
 @keyframes rk-twinkle{0%,60%,100%{opacity:0;transform:scale(.4)}75%{opacity:1;transform:scale(1.1)}}
 @keyframes rk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
 @media (prefers-reduced-motion:reduce){.pr-rank .rk-trophy,.pr-rank .rk-trophy::after,.pr-rank .rk-spark{animation:none}}
+/* 295단계: 친구가 쓰다듬음 → 애정도 +N 하트가 떠오름 */
+.fo-love{position:absolute;right:14px;top:-6px;display:flex;align-items:center;gap:3px;font:900 18px/1 var(--font-ui,system-ui);color:#FF4F7B;pointer-events:none;animation:fo-love 1.6s ease forwards}
+.fo-love svg{width:22px;height:22px}
+@keyframes fo-love{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(-40px) scale(1)}}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -5187,6 +5191,108 @@ svg.il.zv image{image-rendering:auto}
 .pk-pick .pk-dots button.on{background:#fff}
 .pk-pick .pk-go:focus{outline:none}
 .pk-pick .pk-go:focus-visible{box-shadow:0 0 0 4px #fff,0 6px 0 #1E9C7B,0 14px 26px -8px rgba(0,0,0,.45)}
+/* ───────── 293단계: 한글 우박 — 글자 없는 화면 · 돌 · 하트 · 내 펫 ───────── */
+.hl-lobby{position:relative;flex:1;min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:linear-gradient(#cfe8ff,#eef7ff 60%,#f7fbf2)}
+.hl-sky{position:absolute;inset:0;pointer-events:none}
+.hl-cl{position:absolute;width:120px;height:44px;border-radius:30px;background:#fff;opacity:.9;filter:drop-shadow(0 6px 0 rgba(170,200,230,.35));animation:hl-drift 22s linear infinite}
+.hl-cl::before,.hl-cl::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.hl-cl::before{width:56px;height:56px;left:16px;top:-26px}.hl-cl::after{width:44px;height:44px;left:58px;top:-16px}
+.hl-cl.c1{top:8%;left:-20%}.hl-cl.c2{top:22%;left:-40%;transform:scale(.7);animation-duration:30s;animation-delay:-12s}
+@keyframes hl-drift{to{left:120%}}
+.hl-hail{position:absolute;top:-30px;width:22px;height:18px;border-radius:46% 54% 50% 50%/55% 50% 50% 45%;background:radial-gradient(circle at 35% 30%,#c9bba6,#8e7f6a 65%,#6f6252);animation:hl-fall 4.2s linear infinite}
+.hl-hail.h0{left:14%}.hl-hail.h1{left:34%;animation-delay:-1.4s;transform:scale(.8)}.hl-hail.h2{left:58%;animation-delay:-2.6s}.hl-hail.h3{left:76%;animation-delay:-.7s;transform:scale(.7)}.hl-hail.h4{left:90%;animation-delay:-3.3s}
+@keyframes hl-fall{to{top:72%;transform:rotate(320deg)}}
+.hl-friends{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:28px 16px 0;max-width:520px}
+.hl-fr{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer;font:800 13px/1.2 var(--font-ui,system-ui);color:#4a5a66;-webkit-tap-highlight-color:transparent}
+.hl-fr .hl-fig,.hl-card .hl-fig{width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:0 5px 0 #d6e6f3;display:grid;place-items:center;overflow:hidden;transition:transform .15s}
+.hl-fr:active .hl-fig{transform:scale(.92)}
+.hl-fr.wait .hl-fig{animation:hl-ring 1s ease-in-out infinite}
+@keyframes hl-ring{0%,100%{box-shadow:0 5px 0 #d6e6f3,0 0 0 0 rgba(47,192,154,.55)}50%{box-shadow:0 5px 0 #d6e6f3,0 0 0 10px rgba(47,192,154,0)}}
+.hl-pf{width:92%;height:92%}
+.hl-floor{position:absolute;left:0;right:0;bottom:0;height:42%;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(transparent,transparent 34%,#bfe3a3 34%,#a6d48a 100%)}
+.hl-me{margin-bottom:14%;animation:hl-bob 1.4s ease-in-out infinite}
+@keyframes hl-bob{50%{transform:translateY(-8px)}}
+.hl-bot{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border:0;border-radius:22px;background:#fff;color:#7c8fa0;box-shadow:0 5px 0 #cfdde8;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.hl-bot svg{width:36px;height:36px}.hl-bot:active{transform:translateY(3px);box-shadow:0 2px 0 #cfdde8}
+/* 초대 카드 */
+.hl-ask{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(30,44,60,.28);animation:hl-in .18s ease}
+.hl-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 26px 18px;border-radius:28px;background:#fff;box-shadow:0 14px 40px rgba(20,40,60,.25);font:800 15px/1.2 var(--font-ui,system-ui);color:#405060;animation:hl-pop .35s cubic-bezier(.2,1.6,.4,1)}
+.hl-row{display:flex;gap:14px;margin-top:6px}
+.hl-row button{width:58px;height:58px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.hl-row button svg{width:28px;height:28px}
+.hl-no,.hl-exit{background:#EEF1F4;color:#8A96A3;box-shadow:0 4px 0 #D3DAE1}
+.hl-yes,.hl-again{background:#2FC09A;color:#fff;box-shadow:0 4px 0 #1E9C7B}
+.hl-row button:active{transform:translateY(3px)}
+@keyframes hl-in{from{opacity:0}}
+@keyframes hl-pop{from{transform:scale(.6);opacity:0}}
+/* ── 게임 ── */
+.hl{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:250;display:flex;flex-direction:column;background:linear-gradient(#bfe0ff,#e8f4ff 70%);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.hl-top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 10px 6px}
+.hl-x{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#7a8794;display:grid;place-items:center;cursor:pointer}
+.hl-x svg{width:20px;height:20px}
+.hl-hearts{display:flex;gap:3px}
+.hl-h{width:26px;height:26px;display:block;color:#FF5A6E;filter:drop-shadow(0 2px 0 #D9324A)}
+.hl-h svg{width:100%;height:100%;fill:currentColor}
+.hl-h.gone{color:#D5D9DE;filter:drop-shadow(0 2px 0 #BFC5CC)}
+.hl-h.pop{animation:hl-break .6s ease}
+@keyframes hl-break{0%{transform:scale(1)}25%{transform:scale(1.5) rotate(-12deg);color:#FF5A6E}55%{transform:scale(.7) rotate(10deg)}100%{transform:scale(1)}}
+.hl-op{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hl-opfig{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;color:#7c8fa0}
+.hl-opfig svg{width:80%;height:80%}
+.hl-hearts.op .hl-h{width:16px;height:16px}
+.hl-fields{flex:1;min-height:0;display:flex;gap:8px;padding:0 8px}
+.hl-f{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(#d9eeff,#f4faff);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.hl-f.me{flex:63 1 0}
+.hl-f.op{flex:37 1 0;opacity:.92}
+.hl-stones{position:absolute;inset:0}
+.hl-ground{position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#a6d48a,#8cc274);border-top:3px solid #c5e8ad}
+.hl-f.op .hl-ground{height:10px}
+.hl-st{position:absolute;left:0;top:0;will-change:transform;padding:9px 14px 10px;border-radius:46% 54% 42% 58%/55% 48% 52% 45%;background:radial-gradient(circle at 32% 28%,#d5c7b1,#a69680 52%,#7d6e5b 100%);box-shadow:inset -4px -5px 0 rgba(70,55,40,.28),inset 3px 3px 0 rgba(255,255,255,.35),0 4px 0 rgba(80,65,50,.35);font:900 20px/1 var(--font-ko,system-ui);color:#fff;text-shadow:0 2px 0 rgba(60,45,30,.55);white-space:nowrap}
+.hl-st span{display:block;transform:rotate(calc(var(--r) * -1))}
+.hl-st.sent{background:radial-gradient(circle at 32% 28%,#e8b7a6,#c27d68 52%,#94513f 100%);box-shadow:inset -4px -5px 0 rgba(90,35,25,.3),inset 3px 3px 0 rgba(255,255,255,.35),0 4px 0 rgba(110,45,30,.4)}
+.hl-st.low{animation:hl-warn .5s ease-in-out infinite alternate}
+@keyframes hl-warn{to{filter:brightness(1.15) drop-shadow(0 0 6px rgba(255,90,110,.7))}}
+.hl-st.sm{padding:5px 8px 6px;font-size:12px;box-shadow:inset -2px -3px 0 rgba(70,55,40,.28),0 2px 0 rgba(80,65,50,.35)}
+.hl-burst{position:absolute;width:0;height:0;pointer-events:none}
+.hl-burst i{position:absolute;left:-7px;top:-7px;width:14px;height:12px;border-radius:40% 60% 50% 50%;background:#9a8a74;animation:hl-shard .6s cubic-bezier(.2,.7,.4,1) forwards}
+.hl-burst i:nth-child(1){--dx:-40px;--dy:-34px}.hl-burst i:nth-child(2){--dx:38px;--dy:-30px}.hl-burst i:nth-child(3){--dx:-22px;--dy:16px}.hl-burst i:nth-child(4){--dx:26px;--dy:20px}.hl-burst i:nth-child(5){--dx:2px;--dy:-46px;width:10px;height:10px}
+.hl-burst.ground i{background:#8cc274}
+.hl-burst.ground i:nth-child(odd){background:#a69680}
+@keyframes hl-shard{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.4);opacity:0}}
+.hl-proj{position:absolute;left:0;top:0;width:26px;height:22px;margin:-11px 0 0 -13px;z-index:5;border-radius:46% 54% 42% 58%/55% 48% 52% 45%;background:radial-gradient(circle at 32% 28%,#d5c7b1,#8e7f6a 60%);box-shadow:0 0 0 3px rgba(255,255,255,.5),0 6px 14px rgba(60,45,30,.35);pointer-events:none}
+.hl-proj.in{background:radial-gradient(circle at 32% 28%,#e8b7a6,#a85f4b 60%)}
+.shk{animation:hl-shk .28s ease}
+.shk-big{animation:hl-shk2 .45s ease}
+@keyframes hl-shk{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+@keyframes hl-shk2{10%{transform:translate(-9px,4px)}30%{transform:translate(8px,-5px)}50%{transform:translate(-6px,3px)}70%{transform:translate(5px,-2px)}90%{transform:translate(-2px,1px)}}
+.hl-bar{position:relative;flex:none;height:96px;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:0 12px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent 40%,#bfe3a3 40%,#a6d48a)}
+.hl-pet{position:absolute;left:14px;bottom:8px}
+.hl-hop.hop{animation:hl-hop .45s ease}
+.hl-hop.big{animation:hl-jump .6s cubic-bezier(.2,1.5,.4,1)}
+.hl-hop.ouch{animation:hl-ouch .5s ease}
+@keyframes hl-hop{40%{transform:translateY(-10px)}}
+@keyframes hl-jump{35%{transform:translateY(-30px) scale(1.08)}70%{transform:translateY(0) scale(1.05,.92)}}
+@keyframes hl-ouch{20%{transform:translateX(-6px) rotate(-8deg)}50%{transform:translateX(6px) rotate(6deg)}}
+.hl-type{display:flex;margin-bottom:10px;margin-left:60px;border-radius:24px 26px 22px 28px;background:#fff;box-shadow:0 5px 0 #8cc274;transition:box-shadow .15s,transform .15s}
+.hl-type.off{box-shadow:0 5px 0 #F2A3AE}
+.hl-in{width:min(52vw,220px);height:48px;border:0;background:none;outline:none;text-align:center;font:900 22px/1 var(--font-ko,system-ui);color:#3a4450;caret-color:#2FC09A}
+.hl-count{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 96px/1 var(--font-ui,system-ui);color:#fff;text-shadow:0 6px 0 #6fb0e8;pointer-events:none;opacity:0}
+.hl-count.on{animation:hl-cnt .8s ease forwards}
+@keyframes hl-cnt{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}60%{transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+.hl-end{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(240,248,255,.72);animation:hl-in .25s ease}
+.hl-endc{display:flex;flex-direction:column;align-items:center;gap:6px;animation:hl-pop .45s cubic-bezier(.2,1.6,.4,1)}
+.hl-badge svg{width:84px;height:84px}
+.hl-end.win .hl-badge{animation:hl-spin 1.2s ease}
+@keyframes hl-spin{30%{transform:scale(1.3) rotate(-10deg)}60%{transform:scale(1) rotate(8deg)}}
+.hl-end.lose .hl-endpet{filter:grayscale(.45)}
+.hl-coin{display:flex;align-items:center;gap:6px;margin:0;font:900 26px/1 var(--font-ui,system-ui);color:#B07A0A}
+.hl-coin i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe68a,#f5b81c 60%,#d98f0a);box-shadow:inset 0 -2px #b9770a}
+@media (prefers-reduced-motion:reduce){.hl-hail,.hl-cl,.hl-me,.hl-st.low{animation:none}}
+/* Play Games 목록의 카드 그림: 떨어지는 돌 셋 */
+.hail-art{position:relative;width:3.25em;height:3.25em;flex:none;border-radius:16px;background:linear-gradient(#cfe8ff,#eef7ff 70%,#a6d48a 70%);overflow:hidden}
+.hail-art i{position:absolute;width:15px;height:12px;border-radius:46% 54% 42% 58%/55% 48% 52% 45%;background:radial-gradient(circle at 35% 30%,#d5c7b1,#8e7f6a 65%);animation:hl-fall2 1.8s linear infinite}
+.hail-art i:nth-child(1){left:16%;animation-delay:-.2s}.hail-art i:nth-child(2){left:44%;animation-delay:-1s;background:radial-gradient(circle at 35% 30%,#e8b7a6,#a85f4b 65%)}.hail-art i:nth-child(3){left:70%;animation-delay:-1.5s}
+@keyframes hl-fall2{from{top:-14px}to{top:62%}}
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -6185,9 +6291,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!best) ok = false; else pts.push(best);
       }
       if (ok) return { pts, t };
-      t = Math.max(40, t * 0.92);
+      t = Math.max(34, t * 0.9);
     }
-    return { pts: Array.from({ length: count }, (_, i) => ({ x: (i + 0.5) * W / count, y: H / 2 })), t };
+    /* 296단계: 그래도 안 되면 한 줄로 늘어놓지 않고, 칸을 나눠 칸마다 살짝 흔들어 흩뜨림 */
+    const cols = Math.max(1, Math.min(count, Math.round(Math.sqrt(count * W / Math.max(1, H))))), rows = Math.ceil(count / cols), cw = W / cols, ch = H / rows, cells = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push([c, r]);
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    t = Math.max(30, Math.min(t, cw * 0.86, ch * 0.86));
+    return { pts: cells.slice(0, count).map(([c, r]) => ({ x: (c + 0.5) * cw + (Math.random() - 0.5) * Math.max(0, cw - t) * 0.7, y: (r + 0.5) * ch + (Math.random() - 0.5) * Math.max(0, ch - t) * 0.7 })), t };
   }
 
   function confetti(anchorEl) {
@@ -6273,7 +6384,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const posOf = (st) => (st && st.kb > 0 ? st.kb | 0 : 0);
     let pos = posOf(history.state), unwinding = false, fresh = false, safeT = 0;
     if (pos > 0) { unwinding = true; try { history.go(-pos); } catch (e) { unwinding = false; } }      // 새로 고침 전에 넣어 둔 칸이 남아 있으면 처음 칸으로 (한 번만)
-    const OVERLAYS = [['.pk-pick', '.pk-x'], ['.qs-sheet', '.qs-x, .qs-shade'], ['.pr-inv:not([hidden])', '.iv-grip']];      // 289단계: 펫 방 위에 뜨는 창(피크닉 고르기·퀘스트·장난감) — 뒤로 = 창 닫기
+    const OVERLAYS = [['.hl-ask', '.hl-no'], ['.hl-end', '.hl-exit'], ['.hl', '.hl-x'], ['.pk-pick', '.pk-x'], ['.qs-sheet', '.qs-x, .qs-shade'], ['.pr-inv:not([hidden])', '.iv-grip']];      // 293: 한글 우박      // 289단계: 펫 방 위에 뜨는 창(피크닉 고르기·퀘스트·장난감) — 뒤로 = 창 닫기
     const overlay = () => { for (const [s, x] of OVERLAYS) { const el = document.querySelector(s), b = el && el.querySelector(x); if (b) return b; } return null; };
     const menuOpen = () => !!overlay() || (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) || (typeof Settings !== 'undefined' && Settings.isOpen());
     const jewelsOpen = () => !!window.LingoPetPawBox?.isOpen();
@@ -9540,6 +9651,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const queue = [], subs = new Set();
     const now = () => Date.now() + offset + skew * HR;
     const localPause = () => { try { return JSON.parse(store.get('korean-study-demo-pause') || '[]'); } catch (e) { return []; } };
+    const OUT_LOVE = 5;      // 295단계: 친구가 한 번 쓰다듬을 때 애정도
     const outP = () => (Array.isArray(S.outs) ? S.outs : []).filter((o) => o && o.from && o.to).map((o) => ({ from: o.from, to: o.to }));      // 226단계: 친구 집에 외출한 동안은 게이지가 멈춤
     const pauses = () => PET_CONFIG.pauses.concat(shared.pauses || [], mode === 'guest' ? localPause() : [], outP());
     const emit = (type, data) => subs.forEach((f) => { try { f(type, data); } catch (e) { console.error(e); } });
@@ -9756,13 +9868,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       picnicStore(id) { const r = PicnicCore.store(S, id); if (r.ok) commit('picnic'); return r; },
       sentToday() { const d = StreakCore.today(now()); return (Array.isArray(S.outs) ? S.outs : []).some((o) => o && o.from && StreakCore.today(o.from) === d); },      // 259단계: 친구 집에 보내기는 하루에 한 번
       buddy(list) { if (!ready || !S.dog) return null; const r = PetCore.buddySet(S, list, now(), pauses()); if (r && r.changed) commit('care', 'buddy'); return r; },      // 259단계: 내 방에 온 친구 펫 → 애정도 20% 느리게
+      /* 295단계: 친구가 내 펫을 쓰다듬을 때마다 애정도 +5 (외출 중에도 바로 · 돌아올 때 남은 만큼) — 100까지 */
+      outLove(pets) {
+        const o = S.out; if (!ready || !o || !S.dog || S.dog.status !== 'home') return 0;
+        const n = Math.max(0, Math.round(pets || 0)), add = (n - (o.loved || 0)) * OUT_LOVE; if (add <= 0) return 0;
+        PetCore.settle(S, now(), pauses()); const before = S.dog.aff || 0; S.dog.aff = Math.min(100, before + add); o.loved = n;
+        commit('care', 'outlove'); return S.dog.aff - before;
+      },
       comeBack(pets) {
         const o = S.out; if (!ready || !o) return null;
         const t = now(), last = (S.outs || []).find((x) => x.from === o.from); if (last) last.to = Math.min(last.to, t);
         S.out = null;
-        const bonus = Math.min(20, Math.max(0, Math.round(pets || 0)) * 2);
-        if (S.dog && S.dog.status === 'home') { PetCore.settle(S, t, pauses()); if (bonus) S.dog.aff = Math.min(100, (S.dog.aff || 0) + bonus); }
-        commit('out'); return { bonus, host: o.hostNick };
+        const n = Math.max(0, Math.round(pets || 0)), bonus = Math.max(0, n - (o.loved || 0)) * OUT_LOVE;
+        let got = 0; if (S.dog && S.dog.status === 'home') { PetCore.settle(S, t, pauses()); const b0 = S.dog.aff || 0; if (bonus) S.dog.aff = Math.min(100, b0 + bonus); got = (S.dog.aff || 0) - b0; }
+        commit('out'); return { bonus: got, pets: n, host: o.hostNick };
       },
       xpSync() { if (!ready || !S.dog) return null; const r = PetCore.xpSync(S, now(), pauses()); if (r && r.changed) commit('xp', r); return r; },
       grad() { return S.grad || { v: 1, list: [], tix: {}, cur: null }; },
@@ -16496,7 +16615,26 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (pose === 'muscle') el.dataset.outfitOff = '';
       return { el, pose, breed: w.id, sp: w.sp, ready, say };
     }
-    return { hit, gate, settle: gate, screen, pom, busy: () => !!(pend || pass), passing: () => !!pass, state: () => ({ n, pending: !!pend, passing: !!pass, pose: lastPose, word: lastWord }) };
+    /* 293단계: 한글 우박 — 내 펫 응원 그림 한 장 (포즈를 골라서) · 응원 그림이 없는 품종은 '기쁨' 표정 */
+    function poseEl(pose, ref) {
+      const w = who(); if (!w) return null;
+      const ok = w.sheet && w.sheet[pose] ? pose : null;
+      let el;
+      if (ok && w.sheet._pack) {
+        const [iw, ih, px, py] = w.sheet[ok], [SW, SH] = w.sheet._size, k = ref / ih; packImg(w);
+        el = document.createElement('div');
+        el.style.cssText = `width:${Math.round(iw * k)}px;height:${Math.round(ih * k)}px;background:url(${w.sheet._pack}) ${-Math.round(px * k)}px ${-Math.round(py * k)}px/${Math.round(SW * k)}px ${Math.round(SH * k)}px no-repeat`;
+      } else if (ok) {
+        const [iw, ih] = w.sheet[ok], k = ref / ih;
+        el = new Image(); el.alt = ''; el.width = Math.round(iw * k); el.height = Math.round(ih * k); el.src = `cheer/${w.id}-${ok}.webp`;
+      } else {
+        el = document.createElement('div'); const sz = Math.round(ref * 1.06);
+        el.style.cssText = `width:${sz}px;height:${sz}px;background:url(${PET_MANIFEST.pets[w.id].file}) ${PET_MANIFEST.position.happy}/${PET_MANIFEST.backgroundSize} no-repeat`;
+      }
+      return el;
+    }
+    const posesOf = () => { const w = who(); return w && w.sheet ? POSES.filter((p) => w.sheet[p]) : []; };
+    return { hit, gate, settle: gate, screen, pom, poseEl, posesOf, who, busy: () => !!(pend || pass), passing: () => !!pass, state: () => ({ n, pending: !!pend, passing: !!pass, pose: lastPose, word: lastWord }) };
   })();
   window.__cheer = Cheer;                                                    // 확인용
   /* ═════════ 20단계: 끝 화면의 "Review your mistakes" (한글·어휘 모든 게임 공통) ═════════
@@ -17611,6 +17749,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const c = await client(); const { data, error } = await c.from('outings').select('id,owner,owner_nick,pet,ends_at,pets').eq('host', user.id).eq('status', 'out').gt('ends_at', new Date().toISOString());
       if (error) throw error; return data || [];
     }
+    async function outingPets(id) {      // 295단계: 내 펫이 놀러 가 있는 동안 친구가 쓰다듬은 수
+      if (!user || !id) return null;
+      const c = await client(); const { data, error } = await c.from('outings').select('pets,status').eq('id', id).maybeSingle(); if (error) throw error;
+      return data ? data.pets || 0 : null;
+    }
     async function visits() {      // 259단계: 최근 2주 동안 내 방에 놀러 온(또는 와 있는) 친구 펫 구간 → 내 펫 애정도 20% 느리게
       if (!user) return [];
       const c = await client(); const since = new Date(Date.now() - 14 * 864e5).toISOString();
@@ -17637,12 +17780,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return data.session.access_token;
     }
     const yutTotal = () => rpc('yut_my_total', {});
-    return { yutToken, yutTotal, on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits,
+    return { yutToken, yutTotal, on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits, outingPets,
       request: (id) => rpc('request_friend', { target: id }), answer: (id, ok) => rpc('answer_friend', { other: id, ok: !!ok }), unfriend: (id) => rpc('unfriend', { other: id }),
       sendPet: (host, pet, minutes, nick) => rpc('send_pet', { host_id: host, pet_info: pet, minutes, nick }),
       petGuest: (id) => rpc('pet_guest', { outing_id: id }), guestCount: (host) => rpc('guest_count', { host_id: host }), roomGuests: (host) => rpc('room_guests', { host_id: host }),      // 262단계: 그 방에 놀러 와 있는 친구 펫 (누가 구경해도 보임)
            // 260단계: 그 방에 와 있는 친구 펫 수 (방 하나에 주인 펫 포함 3마리까지)
-      endOuting: (id) => rpc('end_outing', { outing_id: id }), get user() { return user; }, onChange(f) { subs.add(f); return () => subs.delete(f); } };
+      endOuting: (id) => rpc('end_outing', { outing_id: id }), get user() { return user; },
+      /* 293단계: 한글 우박 실시간 (Realtime Broadcast · Presence) */ async channel(name, opts) { const c = await client(); return c.channel(name, opts); }, async dropChannel(ch) { try { const c = await client(); await c.removeChannel(ch); } catch (e) { /* 무시 */ } },
+      onChange(f) { subs.add(f); return () => subs.delete(f); } };
   })();
   /* ═════════ 226단계: 명예의 전당 (Hall of Fame) — 링고펫 사용자 전체의 누적 XP 순위 ═════════
      · 등급: 누적 XP 280마다 한 단계 (Lv.1 Pebble … Lv.20 Diamond) — 발자국 그림 20장 (rank/paws.webp 한 장에 5×4)
@@ -17982,7 +18127,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      · 외출: 친구 방에서 Send → 30분·1시간·3시간. 그동안 내 방은 비고 게이지가 멈춤 (Pet.outs = 멈춤 구간) — 보내기는 하루에 한 번 (259단계)
      · 친구 펫이 내 방에 와 있는 동안 내 펫의 애정도는 20% 느리게 줄어듦 (다른 게이지는 그대로 · 259단계 Pet.buddy)
      · 방 하나에는 주인 펫 포함 3마리까지 — 이미 2마리가 와 있으면 Send 때 'Full' (260단계 · 서버 send_pet도 막음)
-     · 친구 방에는 손님 펫으로 나옴 — 쓰다듬으면 ♥ (주인 펫 애정 +2씩, 최대 +20) · 쓰다듬은 친구도 처음 3번은 +1코인
+     · 친구 방에는 손님 펫으로 나옴 — 쓰다듬으면 ♥ (295단계: 주인 펫 애정 +5씩, 100까지 · 외출 중에도 몇 초 안에 바로 반영) · 쓰다듬은 친구도 처음 3번은 +1코인
      · 서버: friends · outings 표 + 함수(request_friend · answer_friend · send_pet · pet_guest · end_outing) */
   const Friends = (() => {
     const REL = new Map();      // 상대 id → 'friend' | 'in'(나에게 신청) | 'out'(내가 신청)
@@ -18107,6 +18252,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         (E.room || sec).appendChild(card);
         const tb = card.querySelector('.fo-time b');
         const tick = setInterval(() => { if (!card.isConnected) { clearInterval(tick); return; } const left = o.to - Pet.now(); tb.textContent = hms(left); if (left <= 0) { clearInterval(tick); finish(false); } }, 1000);
+        /* 295단계: 친구가 쓰다듬으면 내 펫 애정도가 바로 참 (8초마다 확인 · 화면이 보일 때만) */
+        const love = async () => {
+          if (!card.isConnected) return;
+          if (!document.hidden && signed()) { try { const n = await Cloud.outingPets(o.id); const add = n != null ? Pet.outLove(n) : 0; if (add > 0 && card.isConnected) { const fx = h('span', 'fo-love', `${IC.heart}+${add}`); card.appendChild(fx); setTimeout(() => fx.remove(), 1600); try { Sound.pop ? Sound.pop() : Sound.tap(); } catch (e) { /* 무시 */ } } } catch (e) { /* 무시 */ } }
+          setTimeout(love, 8000);
+        };
+        love();
         card.querySelector('.fo-back').addEventListener('click', () => { Sound.tap(); clearInterval(tick); finish(true); });
         card.querySelector('.fo-visit').addEventListener('click', async (ev) => {      // 262단계: 내 펫이 놀러 간 친구 방 구경 (Back과 떨어져 있어 잘못 누르기 어려움)
           const b = ev.currentTarget; if (b.disabled) return; b.disabled = true; Sound.tap();
@@ -18140,6 +18292,453 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     window.__friends = { REL, load, finish };      // 확인용
     return { IC, load, rel, sideHTML, wireSide, sendSheet, room, finish, toast, signed };
+  })();
+  /* 293단계: 한글 우박 단어 — 자주 쓰는 말 (두~네 글자, 띄어쓰기 없음) */
+  const HAIL_WORDS = ['사람', '시간', '친구', '학교', '학생', '공부', '선생님', '가족', '엄마', '아빠', '동생', '언니', '누나', '오빠', '형', '아기', '아이', '남자', '여자', '이름',
+    '나라', '한국', '미국', '중국', '일본', '서울', '도시', '시골', '바다', '하늘', '구름', '바람', '비', '눈', '햇빛', '나무', '꽃', '산', '강', '길',
+    '집', '방', '문', '창문', '침대', '의자', '책상', '책', '공책', '연필', '가방', '시계', '전화', '컴퓨터', '사진', '그림', '음악', '노래', '영화', '게임',
+    '음식', '밥', '빵', '물', '우유', '커피', '차', '주스', '사과', '바나나', '딸기', '포도', '수박', '김치', '라면', '고기', '생선', '과일', '채소', '계란',
+    '아침', '점심', '저녁', '오늘', '내일', '어제', '주말', '지금', '나중', '처음', '마지막', '봄', '여름', '가을', '겨울', '날씨', '생일', '선물', '편지', '여행',
+    '회사', '일', '돈', '가게', '시장', '식당', '카페', '병원', '은행', '우체국', '공원', '도서관', '극장', '교실', '운동장', '버스', '지하철', '택시', '기차', '비행기',
+    '자동차', '자전거', '신발', '모자', '옷', '바지', '치마', '안경', '우산', '열쇠', '얼굴', '머리', '눈물', '마음', '사랑', '행복', '웃음', '꿈', '생각', '이야기',
+    '말', '글', '한글', '단어', '문장', '숙제', '시험', '질문', '대답', '연습', '운동', '축구', '야구', '농구', '수영', '산책', '청소', '요리', '빨래', '쇼핑',
+    '강아지', '고양이', '토끼', '곰', '호랑이', '사자', '코끼리', '원숭이', '새', '물고기', '닭', '돼지', '소', '말', '오리', '거북이', '나비', '개구리', '병아리', '다람쥐',
+    '가다', '오다', '먹다', '마시다', '보다', '듣다', '읽다', '쓰다', '말하다', '자다', '일어나다', '앉다', '서다', '걷다', '뛰다', '놀다', '웃다', '울다', '사다', '팔다',
+    '주다', '받다', '만나다', '좋다', '싫다', '크다', '작다', '많다', '적다', '덥다', '춥다', '맛있다', '재미있다', '예쁘다', '바쁘다', '아프다', '배고프다', '졸리다', '기쁘다', '슬프다',
+    '빨강', '파랑', '노랑', '초록', '하양', '검정', '하나', '둘', '셋', '넷', '다섯', '열', '백', '천', '만', '처음', '오른쪽', '왼쪽', '위', '아래',
+    '안녕', '감사', '미안', '축하', '괜찮아', '최고', '파이팅', '조심', '천천히', '빨리', '함께', '혼자', '정말', '아주', '조금', '많이', '항상', '가끔', '다시', '벌써',
+    '하루', '일주일', '한달', '일년', '시작', '끝', '약속', '계획', '문제', '정답', '이유', '방법', '소리', '냄새', '맛', '색깔', '모양', '크기', '무게', '온도',
+    '경찰', '의사', '간호사', '요리사', '가수', '배우', '화가', '작가', '농부', '기자', '군인', '소방관', '운전사', '학자', '대통령', '왕', '공주', '왕자', '마법사', '로봇',
+    '케이크', '사탕', '초콜릿', '아이스크림', '피자', '햄버거', '치킨', '떡볶이', '김밥', '비빔밥', '불고기', '만두', '국수', '냉면', '삼겹살', '된장', '고추', '마늘', '양파', '감자'];
+  /* ───────── 293단계: 한글 우박 — 판 규칙 (화면 없이 계산만 · 시뮬레이션에서도 그대로 씀) ─────────
+     · 하늘에서 단어 돌이 떨어짐. 그 단어를 치면 '빡' 깨지고 상대 칸으로 날아감(상대 칸에서 다시 떨어짐)
+     · 돌이 땅에 닿으면 '쿵' 하트 하나 (하트 4개) · 하트가 다 없어지면 짐
+     · 시간이 갈수록 조금씩 빨라짐 (처음엔 천천히: 배우는 사람도 칠 수 있게) */
+  const HailEngine = (() => {
+    const HEARTS = 4;
+    const spawnGap = (t) => Math.max(3.2, 8 - t * 0.02);          // 초: 새 돌 사이 (4분쯤 가장 빠름)
+    const fallTime = (t) => Math.max(8, 16 - t * 0.03);           // 초: 꼭대기 → 땅
+    const SENT_FAST = 1.05;                                          // 상대가 보낸 돌은 아주 조금 더 빠름
+    function create(o) {
+      const rnd = o.rnd || Math.random, words = o.words;
+      const S = { t: 0, hearts: HEARTS, stones: [], next: 1.2, seq: 0, over: false, deadAt: null, cleared: 0, sent: 0, got: 0, hits: 0 };
+      const out = [];                                                // 밖으로 알릴 일 (화면·상대에게)
+      const emit = (e) => out.push(e);
+      const pickWord = () => {
+        const near = new Set(S.stones.map((s) => s.w));
+        for (let k = 0; k < 12; k++) { const w = words[Math.floor(rnd() * words.length)]; if (!near.has(w)) return w; }
+        return words[Math.floor(rnd() * words.length)];
+      };
+      const freeX = () => {      // 다른 돌과 너무 겹치지 않는 가로 자리 (0.12~0.88)
+        let best = 0.5, bestD = -1;
+        for (let k = 0; k < 8; k++) { const x = 0.12 + rnd() * 0.76, d = Math.min(1, ...S.stones.filter((s) => s.y < 0.35).map((s) => Math.abs(s.x - x))); if (d > bestD) { bestD = d; best = x; } }
+        return best;
+      };
+      function add(w, kind) {
+        const s = { id: o.prefix + (++S.seq), w, x: freeX(), y: kind === 'sent' ? -0.02 : -0.08, v: (kind === 'sent' ? SENT_FAST : 1) / fallTime(S.t), kind, born: S.t };
+        S.stones.push(s); emit({ type: 'spawn', stone: s }); return s;
+      }
+      function step(dt) {
+        if (S.over) return;
+        dt = Math.min(dt, 0.25); S.t += dt;
+        if ((S.next -= dt) <= 0) { add(pickWord(), 'own'); S.next = spawnGap(S.t) * (0.85 + rnd() * 0.3); }
+        for (const s of S.stones.slice()) {
+          s.y += s.v * dt;
+          if (s.y >= 1) {
+            S.stones.splice(S.stones.indexOf(s), 1); S.hearts = Math.max(0, S.hearts - 1); S.hits++;
+            emit({ type: 'hit', stone: s, hearts: S.hearts });
+            if (S.hearts === 0) { S.over = true; S.deadAt = S.t; emit({ type: 'dead', t: S.t }); return; }
+          }
+        }
+      }
+      const norm = (x) => String(x || '').normalize('NFC').replace(/\s+/g, '');
+      function type(text) {      // 친 말이 떨어지는 돌과 같으면 → 가장 아래 돌을 깸
+        if (S.over) return null;
+        const t = norm(text); if (!t) return null;
+        const hit = S.stones.filter((s) => s.w === t).sort((a, b) => b.y - a.y)[0];
+        if (!hit) return null;
+        S.stones.splice(S.stones.indexOf(hit), 1); S.cleared++; S.sent++;
+        emit({ type: 'clear', stone: hit });
+        return hit;
+      }
+      function receive(w) { if (S.over) return null; S.got++; return add(norm(w), 'sent'); }      // 상대가 깬 단어가 내 칸으로
+      function stop() { S.over = true; }
+      return { S, step, type, receive, stop, drain: () => out.splice(0), HEARTS };
+    }
+    /* 연습 상대(로봇): 보이는 돌 중 하나를 골라 몇 초 뒤에 침 (가끔 늦음) */
+    function bot(engine, o) {
+      const rnd = o.rnd || Math.random, skill = o.skill == null ? 1 : o.skill;
+      let wait = 2.4 + rnd() * 1.6, target = null;
+      return function think(dt) {
+        if (engine.S.over) return null;
+        if (target && !engine.S.stones.includes(target)) target = null;
+        if (!target) { const vis = engine.S.stones.filter((s) => s.y > 0.05); if (vis.length) target = vis.sort((a, b) => b.y - a.y)[rnd() < 0.7 ? 0 : Math.floor(rnd() * vis.length)]; }
+        if ((wait -= dt) > 0 || !target) return null;
+        wait = (2.2 + rnd() * 2.2 + target.w.length * 0.35) / skill;
+        if (rnd() < 0.08) return null;                              // 오타 (다시 침)
+        const w = target.w; target = null; return engine.type(w);
+      };
+    }
+    /* 둘 다 하트가 없어졌을 때: 나중에 진 사람이 이김 (같으면 아이디 순) */
+    const winnerOf = (a, b) => (a.deadAt == null ? a.id : b.deadAt == null ? b.id : a.deadAt > b.deadAt ? a.id : b.deadAt > a.deadAt ? b.id : (a.id < b.id ? a.id : b.id));
+    return { create, bot, winnerOf, HEARTS, spawnGap, fallTime };
+  })();
+  if (typeof module !== 'undefined' && module.exports) module.exports = HailEngine;
+  /* ───────── 293단계: 한글 우박 (둘이 하는 타자 게임) ─────────
+     · 글자 없는 화면: 하늘에서 단어 돌이 떨어지고, 치면 '빡' 깨져서 상대 칸으로 '슝' → '팍' 박힘. 땅에 닿으면 '쿵' 하트 하나
+     · 하트 4개 · 먼저 다 잃으면 짐 · 친구와 이기면 +30코인 (30초 넘게 한 판, 하루 10번까지)
+     · 연결: Supabase Realtime (Broadcast·Presence) — 데이터베이스를 거치지 않고 중계만 해서 빠름
+     · 로봇 연습(코인 없음) · 규칙 계산은 HailEngine (test/hail_sim.mjs로 500판 시험) */
+  const Hail = (() => {
+    const WORDS = [...new Set(HAIL_WORDS)].filter((w) => w.length >= 2 && w.length <= 5);
+    const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+    const X = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const IC = {
+      x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+      heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.7 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>',
+      bot: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="7.5" width="15" height="11" rx="4" fill="currentColor"/><circle cx="9.5" cy="13" r="1.7" fill="#fff"/><circle cx="14.5" cy="13" r="1.7" fill="#fff"/><path d="M12 7.5V4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.6" r="1.6" fill="currentColor"/></svg>',
+      again: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      crown: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#FFC93C" stroke="#E39B16" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+      broken: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2l-1.4 3.4 2.6 2-1.6 3.6 2.2-3.8-2.4-2 1.6-3.2c1.7-1.8 3.1-3.2 5.2-3.2 3.7 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#C9C2BA"/></svg>',
+    };
+    const PRIZE = 30, MIN_SEC = 30, DAY_CAP = 10, SILENT = 20000, FLY = 460;
+    const meId = () => { try { return (Cloud.user && Cloud.user.id) || window.__hailMe || null; } catch (e) { return window.__hailMe || null; } };      // __hailMe: 시험용
+    const myPet = () => { try { return Pet.S.dog ? { breed: Pet.S.dog.breed, k: Pet.S.dog.k } : null; } catch (e) { return null; } };
+    const myNick = () => { try { return (Rank.mine().nick || Pet.S.dog.name || '').slice(0, 20); } catch (e) { return ''; } };
+    const petFig = (p, cls) => { try { return Rank.petFig(p, cls || ''); } catch (e) { return ''; } };
+    const sfxOn = () => { try { return Sound.sfxOn !== false; } catch (e) { return true; } };
+
+    /* ── 소리: 빡(깨짐) · 슝(날아감) · 팍(박힘) · 쿵(땅) — 웹오디오로 짧게 ── */
+    function ac() { try { return Sound.ensureCtx ? Sound.ensureCtx() : null; } catch (e) { return null; } }
+    function noise(c, dur) { const b = c.createBuffer(1, Math.max(1, Math.floor(c.sampleRate * dur)), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = c.createBufferSource(); s.buffer = b; return s; }
+    function env(c, node, peak, a, d) { const g = c.createGain(), t = c.currentTime; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); node.connect(g); g.connect(c.destination); return g; }
+    const SFX = {
+      crack() { const c = ac(); if (!c || !sfxOn()) return; const n = noise(c, 0.12), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = 0.9; n.connect(f); env(c, f, 0.9, 0.004, 0.11); n.start();
+        const o = c.createOscillator(); o.type = 'square'; o.frequency.setValueAtTime(900, c.currentTime); o.frequency.exponentialRampToValueAtTime(240, c.currentTime + 0.07); env(c, o, 0.18, 0.003, 0.07); o.start(); o.stop(c.currentTime + 0.1); },
+      whoosh() { const c = ac(); if (!c || !sfxOn()) return; const n = noise(c, 0.42), f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(500, c.currentTime); f.frequency.exponentialRampToValueAtTime(3400, c.currentTime + 0.36); n.connect(f); env(c, f, 0.45, 0.09, 0.32); n.start(); },
+      smack() { const c = ac(); if (!c || !sfxOn()) return; const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(220, c.currentTime); o.frequency.exponentialRampToValueAtTime(70, c.currentTime + 0.14); env(c, o, 0.8, 0.004, 0.16); o.start(); o.stop(c.currentTime + 0.2);
+        const n = noise(c, 0.08), f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1500; n.connect(f); env(c, f, 0.5, 0.002, 0.07); n.start(); },
+      boom() { const c = ac(); if (!c || !sfxOn()) return; const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(130, c.currentTime); o.frequency.exponentialRampToValueAtTime(38, c.currentTime + 0.42); env(c, o, 1, 0.006, 0.5); o.start(); o.stop(c.currentTime + 0.55);
+        const n = noise(c, 0.3), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; n.connect(f); env(c, f, 0.7, 0.005, 0.28); n.start(); },
+      miss() { const c = ac(); if (!c || !sfxOn()) return; const o = c.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(260, c.currentTime); o.frequency.exponentialRampToValueAtTime(150, c.currentTime + 0.12); env(c, o, 0.25, 0.004, 0.12); o.start(); o.stop(c.currentTime + 0.15); },
+      tick() { try { Sound.tick ? Sound.tick() : Sound.tap(); } catch (e) { /* 무시 */ } },
+      win() { try { Sound.fanfare(); } catch (e) { /* 무시 */ } },
+      lose() { try { Sound.fail ? Sound.fail() : Sound.error(); } catch (e) { /* 무시 */ } },
+    };
+
+    /* ── 연결: 진짜(Supabase Realtime) · 시험(BroadcastChannel, window.__hailFake) ── */
+    async function chan(name, key) {
+      const ls = {}, pres = [];
+      const fire = (ev, p) => (ls[ev] || []).forEach((f) => { try { f(p); } catch (e) { console.warn('hail', e); } });
+      if (window.__hailFake) {      // 같은 브라우저의 두 탭끼리 (Playwright 시험)
+        const bc = new BroadcastChannel('hail:' + name), here = {}; let meta = null, iv = 0;
+        const sync = () => { const now = Date.now(); for (const k in here) if (now - here[k].at > 4000) delete here[k]; pres.forEach((f) => f(Object.values(here).map((x) => x.meta))); };
+        bc.onmessage = (e) => { const m = e.data; if (m.kind === 'here') { here[m.key] = { meta: m.meta, at: Date.now() }; sync(); } else if (m.kind === 'gone') { delete here[m.key]; sync(); } else fire(m.ev, m.p); };
+        return { on(ev, f) { (ls[ev] ||= []).push(f); return this; }, onPresence(f) { pres.push(f); },
+          send(ev, p) { setTimeout(() => bc.postMessage({ ev, p }), window.__hailLag || 0); },
+          track(m) { meta = Object.assign({ key }, m); const beat = () => bc.postMessage({ kind: 'here', key, meta }); beat(); clearInterval(iv); iv = setInterval(() => { beat(); sync(); }, 1500); },
+          close() { clearInterval(iv); try { bc.postMessage({ kind: 'gone', key }); bc.close(); } catch (e) { /* 무시 */ } } };
+      }
+      const ch = await Cloud.channel(name, { config: { broadcast: { self: false }, presence: { key } } });
+      let meta = null, joined = false;
+      const api = {
+        on(ev, f) { (ls[ev] ||= []).push(f); return api; }, onPresence(f) { pres.push(f); },
+        send(ev, p) { if (joined) ch.send({ type: 'broadcast', event: 'm', payload: { ev, p } }).catch(() => {}); },
+        track(m) { meta = Object.assign({ key }, m); if (joined) ch.track(meta).catch(() => {}); },
+        close() { Cloud.dropChannel(ch); },
+      };
+      ch.on('broadcast', { event: 'm' }, ({ payload }) => { if (payload && payload.ev) fire(payload.ev, payload.p); });
+      ch.on('presence', { event: 'sync' }, () => { const st = ch.presenceState(), list = []; for (const k in st) if (st[k] && st[k][0]) list.push(st[k][0]); pres.forEach((f) => f(list)); });
+      await new Promise((ok) => { let done = false; const t = setTimeout(() => { if (!done) { done = true; ok(); } }, 6000); ch.subscribe((s) => { if (s === 'SUBSCRIBED' && !done) { done = true; joined = true; clearTimeout(t); if (meta) ch.track(meta).catch(() => {}); ok(); } }); });
+      return api;
+    }
+
+    /* ───────── 대기실: 친구 펫을 누르면 초대 · 로봇 = 연습 ───────── */
+    let lobby = null;      // { ch, friends: Map(id → {nick, pet}), online: Set, inviteTo, inviteT, el }
+    const Lobby = {
+      id: 'hail',
+      async mount(v) {
+        Shell.title(''); Shell.back(() => { try { Shell.go(YutGames); } catch (e) { Shell.go(Hub); } }); try { Sound.song('calm'); } catch (e) { /* 무시 */ }
+        v.classList.remove('scroll');
+        const sec = mk('section', 'hl-lobby', `<div class="hl-sky"><i class="hl-cl c1"></i><i class="hl-cl c2"></i>${[0, 1, 2, 3, 4].map((k) => `<i class="hl-hail h${k}"></i>`).join('')}</div>
+          <div class="hl-friends" role="list"></div>
+          <div class="hl-floor"><div class="hl-me"></div><button class="hl-bot" type="button" aria-label="Practice">${IC.bot}</button></div>`);
+        v.appendChild(sec);
+        const me = sec.querySelector('.hl-me'), fig = Cheer.poseEl((Cheer.posesOf()[0]) || 'pom', 120); if (fig) me.appendChild(fig);
+        sec.querySelector('.hl-bot').addEventListener('click', () => { Sound.tap(); Game.start({ bot: true }); });
+        lobby = { el: sec, friends: new Map(), online: new Set(), ch: null, inviteTo: null };
+        const uid = meId(); if (!uid) return;
+        try {
+          const fr = (await Cloud.friends()).filter((f) => f.status === 'accepted').map((f) => f.other);
+          if (fr.length) for (const b of await Cloud.boardOf(fr)) lobby.friends.set(b.user_id, { nick: b.nick || '', pet: b.pet || null });
+          if (!lobby || lobby.el !== sec) return;
+          const ch = lobby.ch = await chan('hail-lobby', uid);
+          if (!lobby || lobby.el !== sec) { ch.close(); return; }
+          ch.onPresence((list) => { if (!lobby) return; lobby.online = new Set(list.filter((m) => m && m.key !== uid && !m.busy).map((m) => m.key)); drawFriends(); });
+          ch.on('invite', (p) => { if (p && p.to === uid && lobby && !Game.on()) askInvite(p); });
+          ch.on('answer', (p) => { if (!p || p.to !== uid || !lobby || lobby.inviteTo !== p.from) return; lobby.inviteTo = null; drawFriends(); if (p.ok) Game.start({ match: p.match, host: true, op: p.from, opNick: p.nick, opPet: p.pet }); else SFX.miss(); });
+          ch.track({ nick: myNick(), pet: myPet(), busy: false });
+        } catch (e) { console.warn('hail lobby', e); }
+      },
+      unmount() { if (lobby) { clearTimeout(lobby.inviteT); if (lobby.ch) lobby.ch.close(); } lobby = null; document.querySelectorAll('.hl-ask').forEach((x) => x.remove()); },
+    };
+    function drawFriends() {
+      if (!lobby) return; const box = lobby.el.querySelector('.hl-friends'); box.innerHTML = '';
+      for (const id of lobby.online) {
+        const f = lobby.friends.get(id); if (!f) continue;
+        const b = mk('button', 'hl-fr' + (lobby.inviteTo === id ? ' wait' : ''), `<span class="hl-fig">${petFig(f.pet, 'hl-pf')}</span><b>${X(f.nick)}</b>`); b.type = 'button'; b.setAttribute('role', 'listitem');
+        b.addEventListener('click', () => {
+          if (lobby.inviteTo) return; Sound.tap(); lobby.inviteTo = id; drawFriends();
+          lobby.ch.send('invite', { from: meId(), to: id, match: Math.random().toString(36).slice(2, 10), nick: myNick(), pet: myPet() });
+          clearTimeout(lobby.inviteT); lobby.inviteT = setTimeout(() => { if (lobby && lobby.inviteTo === id) { lobby.inviteTo = null; drawFriends(); } }, 20000);
+        });
+        box.appendChild(b);
+      }
+    }
+    function askInvite(p) {
+      document.querySelectorAll('.hl-ask').forEach((x) => x.remove());
+      const a = mk('div', 'hl-ask', `<div class="hl-card"><span class="hl-fig">${petFig(p.pet, 'hl-pf')}</span><b>${X(p.nick)}</b><div class="hl-row"><button class="hl-no" type="button" aria-label="No">${IC.x}</button><button class="hl-yes" type="button" aria-label="Yes">${IC.ok}</button></div></div>`);
+      document.body.appendChild(a); SFX.tick();
+      const answer = (ok) => { a.remove(); if (!lobby || !lobby.ch) return; lobby.ch.send('answer', { from: meId(), to: p.from, ok, match: p.match, nick: myNick(), pet: myPet() }); if (ok) Game.start({ match: p.match, host: false, op: p.from, opNick: p.nick, opPet: p.pet }); };
+      a.querySelector('.hl-yes').addEventListener('click', () => { Sound.tap(); answer(true); });
+      a.querySelector('.hl-no').addEventListener('click', () => { Sound.tap(); answer(false); });
+      setTimeout(() => { if (a.isConnected) a.remove(); }, 20000);
+    }
+
+    /* ───────── 게임 화면 (전체 화면 위에 덮음) ───────── */
+    const Game = (() => {
+      let G = null;
+      const on = () => !!G;
+      function layout() {      // 자판이 올라오면 보이는 높이에 맞춤
+        if (!G) return; const vv = window.visualViewport, H = vv ? vv.height : innerHeight, T = vv ? vv.offsetTop : 0;
+        G.el.style.height = H + 'px'; G.el.style.top = T + 'px';
+      }
+      function start(o) {
+        if (G) stop(true);
+        const el = mk('div', 'hl', `<div class="hl-top"><button class="hl-x" type="button" aria-label="Exit">${IC.x}</button><div class="hl-hearts me"></div><div class="hl-op"><span class="hl-opfig"></span><div class="hl-hearts op"></div></div></div>
+          <div class="hl-fields"><div class="hl-f me"><div class="hl-stones"></div><div class="hl-ground"></div></div><div class="hl-f op"><div class="hl-stones"></div><div class="hl-ground"></div></div></div>
+          <div class="hl-bar"><div class="hl-pet"><div class="hl-hop"></div></div><label class="hl-type"><input class="hl-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" lang="ko" aria-label="Type"></label></div>
+          <div class="hl-count" aria-hidden="true"></div>`);
+        document.body.appendChild(el);
+        const me = HailEngine.create({ words: WORDS, prefix: 'm' });
+        G = { o, el, me, op: { stones: new Map(), hearts: HailEngine.HEARTS }, raf: 0, last: 0, phase: 'wait', result: null, lastHeard: Date.now(), hb: 0, opDeadAt: null, startAt: 0, mine: new Map(), bot: null, ch: null, poseI: 0, poseT: 0, pend: null };
+        G.inp = el.querySelector('.hl-in');
+        hearts(); petPose('pom'); opFig();
+        el.querySelector('.hl-x').addEventListener('click', () => { Sound.tap(); stop(); });
+        el.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) setTimeout(() => G && G.inp.focus({ preventScroll: true }), 0); });
+        G.inp.addEventListener('input', onType); G.inp.addEventListener('compositionend', onType);
+        G.inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (G.inp.value.trim() && !tryWord(G.inp.value)) { wrong(); } } });
+        if (window.visualViewport) { G.vv = () => layout(); visualViewport.addEventListener('resize', G.vv); visualViewport.addEventListener('scroll', G.vv); }
+        layout(); G.inp.focus({ preventScroll: true });
+        if (lobby && lobby.ch) lobby.ch.track({ nick: myNick(), pet: myPet(), busy: true });
+        if (o.bot) { setupBot(); countdown(); }
+        else connect();
+        window.__hail = G;      // 확인용
+      }
+      /* ── 상대: 로봇 ── */
+      function setupBot() {
+        const be = HailEngine.create({ words: WORDS, prefix: 'b' }), think = HailEngine.bot(be, { skill: 0.75 });
+        G.bot = { be, think };
+        G.send = (ev, p) => setTimeout(() => G && G.bot && fromBot(ev, p), 0);      // 내가 보낸 것 → 로봇
+        G.op.fig = { breed: 'robot' };
+      }
+      function fromBot(ev, p) {
+        if (ev === 'atk') G.bot.be.receive(p.w);
+        if (ev === 'dead' && !G.bot.be.S.over) { G.bot.be.stop(); }
+      }
+      /* ── 상대: 친구 (실시간) ── */
+      async function connect() {
+        const me0 = G;
+        try {
+          const ch = await chan('hail:' + G.o.match, meId());
+          if (G !== me0) { ch.close(); return; }
+          G.ch = ch; G.send = (ev, p) => ch.send(ev, p);
+          ch.on('hi', () => { G.lastHeard = Date.now(); if (G.o.host && G.phase === 'wait') { G.send('go', {}); countdown(); } });
+          ch.on('go', () => { G.lastHeard = Date.now(); if (G.phase === 'wait') countdown(); });
+          ['hb', 'sp', 'rm', 'atk', 'dead', 'over', 'bye'].forEach((ev) => ch.on(ev, (p) => { if (G === me0) onNet(ev, p || {}); }));
+          const hello = () => { if (G === me0 && G.phase === 'wait') { G.send('hi', {}); setTimeout(hello, 900); } };
+          hello();
+          setTimeout(() => { if (G === me0 && G.phase === 'wait') stop(); }, 25000);      // 상대가 안 들어옴
+        } catch (e) { console.warn('hail connect', e); stop(); }
+      }
+      function onNet(ev, p) {
+        G.lastHeard = Date.now();
+        if (ev === 'sp') { G.op.stones.set(p.id, { id: p.id, w: p.w, x: p.x, y0: p.y, v: p.v, kind: p.kind, t0: performance.now(), el: null }); }
+        else if (ev === 'rm') { const s = G.op.stones.get(p.id); if (s) { burst(s, p.hit ? 'ground' : 'crack', 'op'); G.op.stones.delete(p.id); } if (p.hearts != null) { G.op.hearts = p.hearts; hearts(); } }
+        else if (ev === 'atk') { incoming(p.w); }
+        else if (ev === 'dead') { G.opDeadAt = p.at; decide({ t: 'dead', at: p.at }); }
+        else if (ev === 'over') { decide({ t: 'over' }); }
+        else if (ev === 'bye') { if (G.phase === 'play') decide({ t: 'left' }); else if (G.phase === 'wait') stop(); }
+      }
+      /* ── 시작: 3·2·1 ── */
+      function countdown() {
+        if (!G || G.phase !== 'wait') return; G.phase = 'count';
+        const c = G.el.querySelector('.hl-count'); let n = 3;
+        const tick = () => {
+          if (!G) return;
+          if (n === 0) { c.textContent = ''; c.classList.remove('on'); G.phase = 'play'; G.startAt = Date.now(); G.lastHeard = Date.now(); G.last = performance.now(); loop(); return; }
+          c.textContent = n; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); SFX.tick(); n--; setTimeout(tick, 800);
+        };
+        tick();
+      }
+      /* ── 한 장면 ── */
+      function loop() {
+        if (!G || G.phase !== 'play') return;
+        const now = performance.now(), dt = Math.min(0.25, (now - G.last) / 1000); G.last = now;
+        G.me.step(dt);
+        if (G.bot) { if (!G.bot.be.S.over) { G.bot.be.step(dt); G.bot.think(dt); } botEvents(); }
+        else if ((G.hb -= dt) <= 0) { G.hb = 2; G.send('hb', {}); }
+        myEvents();
+        if (!G) return;
+        if (!G.bot && G.phase === 'play' && Date.now() - G.lastHeard > SILENT) decide({ t: 'left' });
+        if (!G) return;
+        draw(now);
+        petTick(dt);
+        G.raf = requestAnimationFrame(loop);
+      }
+      function myEvents() {
+        for (const e of G.me.drain()) {
+          if (e.type === 'spawn') { G.send('sp', { id: e.stone.id, w: e.stone.w, x: e.stone.x, y: e.stone.y, v: e.stone.v, kind: e.stone.kind }); }
+          else if (e.type === 'clear') { const s = e.stone; burst(s, 'crack', 'me'); fly(s, 'me'); G.send('rm', { id: s.id }); setTimeout(() => G && G.phase === 'play' && G.send('atk', { w: s.w }), FLY - 60); petCheer(); }
+          else if (e.type === 'hit') { burst(e.stone, 'ground', 'me'); G.send('rm', { id: e.stone.id, hit: 1, hearts: e.hearts }); hearts(true); SFX.boom(); shake(G.el.querySelector('.hl-f.me'), 'big'); petOuch(); }
+          else if (e.type === 'dead') { G.send('dead', { at: e.t }); decide({ t: 'self-dead' }); }
+        }
+      }
+      function botEvents() {      // 로봇 칸도 내 칸과 같은 모양으로 그리고, 로봇이 깬 돌은 내게 옴
+        const B = G.bot.be;
+        for (const e of B.drain()) {
+          if (e.type === 'spawn') G.op.stones.set(e.stone.id, Object.assign({ el: null }, e.stone));
+          else if (e.type === 'clear') { const s = G.op.stones.get(e.stone.id); if (s) { burst(s, 'crack', 'op'); G.op.stones.delete(e.stone.id); } setTimeout(() => G && G.phase === 'play' && incoming(e.stone.w), 120); }
+          else if (e.type === 'hit') { const s = G.op.stones.get(e.stone.id); if (s) { burst(s, 'ground', 'op'); G.op.stones.delete(e.stone.id); } G.op.hearts = e.hearts; hearts(); }
+          else if (e.type === 'dead') { G.opDeadAt = e.t; decide({ t: 'dead', at: e.t }); }
+        }
+      }
+      /* ── 치기 ── */
+      const norm = (x) => String(x || '').normalize('NFC').replace(/\s+/g, '');
+      function tryWord(v) { if (!G || G.phase !== 'play') return false; return !!G.me.type(v); }
+      function onType(e) {
+        if (!G) return; const v = norm(G.inp.value);
+        if (!v || G.phase !== 'play') return;
+        if (G.me.S.stones.some((s) => s.w === v) && tryWord(v)) {
+          G.inp.value = ''; G.clearAfter = v;
+          requestAnimationFrame(() => { if (G && norm(G.inp.value) === G.clearAfter) G.inp.value = ''; });      // 자판이 마지막 글자를 다시 넣는 경우
+          setTimeout(() => { if (G) G.clearAfter = null; }, 300);
+          return;
+        }
+        if (e && e.type === 'compositionend' && G.clearAfter && norm(G.inp.value) === G.clearAfter) G.inp.value = '';
+        const pre = G.me.S.stones.some((s) => s.w.startsWith(v.slice(0, -1)) || s.w.startsWith(v));
+        G.el.querySelector('.hl-type').classList.toggle('off', !pre && v.length > 0);
+      }
+      function wrong() { SFX.miss(); const t = G.el.querySelector('.hl-type'); shake(t, 'small'); G.inp.value = ''; t.classList.remove('off'); }
+      /* ── 상대가 보낸 돌: 상대 칸에서 내 칸으로 날아와 꼭대기에 박힘 ── */
+      function incoming(w) {
+        if (!G || G.phase !== 'play') return;
+        const fo = G.el.querySelector('.hl-f.op').getBoundingClientRect(), fm = G.el.querySelector('.hl-f.me').getBoundingClientRect();
+        const r = mk('div', 'hl-proj in', ''); G.el.appendChild(r);
+        const x0 = fo.left + fo.width * 0.5, y0 = fo.top + 30, x1 = fm.left + fm.width * (0.25 + Math.random() * 0.5), y1 = fm.top + 20;
+        r.animate([{ transform: `translate(${x0}px,${y0}px) scale(.6) rotate(0deg)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 60}px) scale(1.1) rotate(200deg)`, offset: 0.5 }, { transform: `translate(${x1}px,${y1}px) scale(1) rotate(360deg)` }], { duration: FLY, easing: 'ease-in', fill: 'forwards' });
+        SFX.whoosh();
+        setTimeout(() => { r.remove(); if (!G || G.phase !== 'play') return; G.me.receive(w); SFX.smack(); shake(G.el.querySelector('.hl-f.me'), 'small'); }, FLY);
+      }
+      /* ── 내가 깬 돌: 내 칸에서 상대 칸으로 '슝' ── */
+      function fly(s, side) {
+        const fo = G.el.querySelector('.hl-f.op').getBoundingClientRect(), fm = G.el.querySelector('.hl-f.me').getBoundingClientRect();
+        const x0 = fm.left + fm.width * s.x, y0 = fm.top + fm.height * Math.max(0, s.y), x1 = fo.left + fo.width * 0.5, y1 = fo.top + 18;
+        const r = mk('div', 'hl-proj', ''); G.el.appendChild(r);
+        r.animate([{ transform: `translate(${x0}px,${y0}px) scale(1)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 80}px) scale(.9) rotate(-180deg)`, offset: 0.5 }, { transform: `translate(${x1}px,${y1}px) scale(.55) rotate(-360deg)` }], { duration: FLY, easing: 'cubic-bezier(.3,.1,.5,1)', fill: 'forwards' });
+        SFX.crack(); setTimeout(() => SFX.whoosh(), 40);
+        setTimeout(() => { r.remove(); if (G) shake(G.el.querySelector('.hl-f.op'), 'small'); }, FLY);
+      }
+      /* ── 깨짐·쿵 조각 ── */
+      function burst(s, how, side) {
+        if (!G) return; const f = G.el.querySelector('.hl-f.' + side), r = f.getBoundingClientRect(), x = r.width * s.x, y = how === 'ground' ? r.height - 14 : r.height * Math.max(0.02, side === 'op' ? opY(s, performance.now()) : s.y);
+        const b = mk('div', 'hl-burst ' + how, '<i></i><i></i><i></i><i></i><i></i>'); b.style.left = x + 'px'; b.style.top = y + 'px'; f.appendChild(b);
+        setTimeout(() => b.remove(), 700);
+        if (s.el) { s.el.remove(); s.el = null; }
+        if (side === 'me') { const el = G.mine.get(s.id); if (el) { el.remove(); G.mine.delete(s.id); } }
+      }
+      const opY = (s, now) => (s.y0 != null ? Math.min(1, s.y0 + s.v * (now - s.t0) / 1000) : s.y);
+      function stoneEl(s, small) { const e = mk('div', 'hl-st' + (s.kind === 'sent' ? ' sent' : '') + (small ? ' sm' : ''), `<span lang="ko">${X(s.w)}</span>`); e.style.setProperty('--r', ((s.id.length * 37 + s.w.charCodeAt(0)) % 9 - 4) + 'deg'); return e; }
+      function draw(now) {
+        const fm = G.el.querySelector('.hl-f.me'), fo = G.el.querySelector('.hl-f.op'), Hm = fm.clientHeight - 14, Ho = fo.clientHeight - 10;
+        const live = new Set();
+        for (const s of G.me.S.stones) {
+          live.add(s.id); let e = G.mine.get(s.id);
+          if (!e) { e = stoneEl(s, false); fm.querySelector('.hl-stones').appendChild(e); G.mine.set(s.id, e); }
+          e.style.transform = `translate(-50%,-100%) translate(${(s.x * fm.clientWidth).toFixed(1)}px,${(Math.max(0, s.y) * Hm).toFixed(1)}px) rotate(var(--r))`;
+          e.classList.toggle('low', s.y > 0.78);
+        }
+        for (const [id, e] of G.mine) if (!live.has(id)) { e.remove(); G.mine.delete(id); }
+        for (const s of G.op.stones.values()) {
+          if (!s.el) { s.el = stoneEl(s, true); fo.querySelector('.hl-stones').appendChild(s.el); }
+          const y = G.bot ? s.y : opY(s, now);
+          s.el.style.transform = `translate(-50%,-100%) translate(${(s.x * fo.clientWidth).toFixed(1)}px,${(Math.max(0, y) * Ho).toFixed(1)}px) rotate(var(--r))`;
+        }
+      }
+      function hearts(hit) {
+        if (!G) return;
+        const paint = (box, n, flash) => { const k = box.children.length; if (k !== HailEngine.HEARTS) { box.innerHTML = Array.from({ length: HailEngine.HEARTS }, () => `<i class="hl-h">${IC.heart}</i>`).join(''); }
+          [...box.children].forEach((h, i) => { const on = i < n; if (!on && !h.classList.contains('gone')) { h.classList.add('gone'); if (flash) { h.classList.add('pop'); setTimeout(() => h.classList.remove('pop'), 600); } } else if (on) h.classList.remove('gone'); }); };
+        paint(G.el.querySelector('.hl-hearts.me'), G.me.S.hearts, hit);
+        paint(G.el.querySelector('.hl-hearts.op'), G.op.hearts, true);
+      }
+      function opFig() { const box = G.el.querySelector('.hl-opfig'); box.innerHTML = G.o.bot ? IC.bot : petFig(G.o.opPet, 'hl-pf'); }
+      /* ── 내 펫: 바닥에서 응원 (포즈를 번갈아) ── */
+      function petPose(pose) {
+        if (!G) return; const hop = G.el.querySelector('.hl-hop'); const e = Cheer.poseEl(pose, 86); hop.innerHTML = ''; if (e) hop.appendChild(e); G.pose = pose;
+      }
+      function petTick(dt) {
+        if ((G.poseT -= dt) > 0) return; G.poseT = 1.3;
+        const ps = Cheer.posesOf(); if (!ps.length) return; G.poseI = (G.poseI + 1) % ps.length; petPose(ps[G.poseI]);
+        const hop = G.el.querySelector('.hl-hop'); hop.classList.remove('hop'); void hop.offsetWidth; hop.classList.add('hop');
+      }
+      function petCheer() { const hop = G.el.querySelector('.hl-hop'); const ps = Cheer.posesOf(); if (ps.includes('jump')) petPose('jump'); G.poseT = 0.9; hop.classList.remove('big', 'ouch'); void hop.offsetWidth; hop.classList.add('big'); }
+      function petOuch() { const hop = G.el.querySelector('.hl-hop'); hop.classList.remove('big', 'ouch'); void hop.offsetWidth; hop.classList.add('ouch'); }
+      function shake(el, k) { if (!el) return; el.classList.remove('shk', 'shk-big'); void el.offsetWidth; el.classList.add(k === 'big' ? 'shk-big' : 'shk'); }
+      /* ── 끝: 살아 있는데 상대 'dead' → 이김 + 'over' · 내가 죽으면 기다렸다가 둘의 시각으로 · 20초 조용 → 상대가 나감 ── */
+      function decide(m) {
+        if (!G || G.result) return;
+        let res = null;
+        if (m.t === 'dead') {
+          if (!G.me.S.over) { res = 'win'; G.me.stop(); if (!G.bot) G.send('over', {}); }
+          else res = HailEngine.winnerOf({ id: meId() || 'me', deadAt: G.me.S.deadAt }, { id: G.o.op || 'bot', deadAt: m.at }) === (meId() || 'me') ? 'win' : 'lose';
+        } else if (m.t === 'over') { res = 'lose'; G.me.stop(); }
+        else if (m.t === 'left') { res = 'win'; G.me.stop(); }
+        else if (m.t === 'self-dead') { if (G.bot) { res = 'lose'; } else { G.deadWait = setTimeout(() => { if (G && !G.result) finish('lose'); }, SILENT); return; } }
+        if (res) finish(res);
+      }
+      function finish(res) {
+        if (!G || G.result) return; G.result = res; G.phase = 'end'; cancelAnimationFrame(G.raf); clearTimeout(G.deadWait);
+        G.inp.blur();
+        let coins = 0;
+        if (res === 'win' && !G.bot && G.me.S.t >= MIN_SEC) {
+          try {
+            const day = new Date().toISOString().slice(0, 10), k = 'hail:wins:' + day, n = +(Pet.kv.get(k) || 0);
+            if (n < DAY_CAP) { const r = Pet.judge('hail:' + G.o.match + ':' + (meId() || ''), 'bonus', 'hail', 'Hangul Hail', PRIZE); if (r && r.ok) { coins = PRIZE; Pet.kv.set(k, n + 1); } }
+          } catch (e) { /* 무시 */ }
+        }
+        const end = mk('div', 'hl-end ' + res, `<div class="hl-endc"><div class="hl-badge">${res === 'win' ? IC.crown : IC.broken}</div><div class="hl-endpet"></div>${coins ? `<p class="hl-coin"><i></i>+${coins}</p>` : ''}
+          <div class="hl-row"><button class="hl-exit" type="button" aria-label="Exit">${IC.x}</button><button class="hl-again" type="button" aria-label="Again">${IC.again}</button></div></div>`);
+        const pe = Cheer.poseEl(res === 'win' ? (Cheer.posesOf().includes('win') ? 'win' : 'jump') : 'pom', 130); if (pe) end.querySelector('.hl-endpet').appendChild(pe);
+        G.el.appendChild(end);
+        (res === 'win' ? SFX.win : SFX.lose)();
+        end.querySelector('.hl-exit').addEventListener('click', () => { Sound.tap(); stop(); });
+        end.querySelector('.hl-again').addEventListener('click', () => { Sound.tap(); const bot = G.o.bot; stop(); if (bot) start({ bot: true }); });
+        window.__hailResult = { res, coins, t: G.me.S.t };      // 확인용
+      }
+      function stop(silent) {
+        if (!G) return; const g = G; G = null;
+        cancelAnimationFrame(g.raf); clearTimeout(g.deadWait);
+        if (g.ch) { try { g.ch.send('bye', {}); } catch (e) { /* 무시 */ } setTimeout(() => g.ch.close(), 300); }
+        if (g.vv && window.visualViewport) { visualViewport.removeEventListener('resize', g.vv); visualViewport.removeEventListener('scroll', g.vv); }
+        g.el.remove();
+        if (lobby && lobby.ch) lobby.ch.track({ nick: myNick(), pet: myPet(), busy: false });
+      }
+      return { start, stop, on, get G() { return G; } };
+    })();
+    window.__hailGame = Game;      // 확인용
+    return { Lobby, Game, WORDS };
   })();
   /* ═════════ 133단계: 일본어 (Japanese) — 공부를 시작할 때 Korean / Japanese 고르기
      · Japanese = Basic Expressions(한국어 11표현을 일본어로 · 같은 그림) + Japanese Letters(위: ひらがな, 아래: カタカナ)
@@ -21681,7 +22280,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       Shell.title('Play Games'); Shell.back(() => Shell.go(Hub)); v.classList.add('scroll');
       const wrap = h('section','hub');
       wrap.innerHTML = `<button class="tile-card hub-card yut-card" type="button"><span class="yut-card-art"><img src="yut/game/assets/pets/maltese.webp" alt=""></span><span class="tx"><b>윷놀이</b></span><span class="go">${ICON.go}</span></button>`;
-      wrap.querySelector('button').addEventListener('click', async () => { Sound.tap(); (await setupYut()).open(); });
+      wrap.querySelector('.yut-card').addEventListener('click', async () => { Sound.tap(); (await setupYut()).open(); });
+      { const hc = h('button', 'tile-card hub-card hail-card', `<span class="hail-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>한글 우박</b></span><span class="go">${ICON.go}</span>`); hc.type = 'button'; hc.addEventListener('click', () => { Sound.tap(); Shell.go(Hail.Lobby); }); wrap.appendChild(hc); }      // 293단계
       v.appendChild(wrap);
     },
   };
@@ -25961,10 +26561,15 @@ function bootHangul(HROOT, HOSTEL, HUB) {
           if (!best) ok = false; else pts.push(best);
         }
         if (ok) return { pts, t };
-        t = Math.max(40, t * 0.92);
-      }
-      return { pts: Array.from({ length: count }, (_, i) => ({ x: (i + 0.5) * W / count, y: H / 2 })), t };
+      t = Math.max(34, t * 0.9);
     }
+    /* 296단계: 그래도 안 되면 한 줄로 늘어놓지 않고, 칸을 나눠 칸마다 살짝 흔들어 흩뜨림 */
+    const cols = Math.max(1, Math.min(count, Math.round(Math.sqrt(count * W / Math.max(1, H))))), rows = Math.ceil(count / cols), cw = W / cols, ch = H / rows, cells = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push([c, r]);
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    t = Math.max(30, Math.min(t, cw * 0.86, ch * 0.86));
+    return { pts: cells.slice(0, count).map(([c, r]) => ({ x: (c + 0.5) * cw + (Math.random() - 0.5) * Math.max(0, cw - t) * 0.7, y: (r + 0.5) * ch + (Math.random() - 0.5) * Math.max(0, ch - t) * 0.7 })), t };
+  }
     /* each letter is drawn in its own shape, like a cut-out wooden piece (strokes from Write Letters) */
     const WOOD_DEFS = `<svg class="bw-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
       <linearGradient id="bwWood" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="90" y2="96"><stop offset="0" stop-color="#F8E0AE"/><stop offset=".5" stop-color="#EBC584"/><stop offset="1" stop-color="#DBA965"/></linearGradient>
