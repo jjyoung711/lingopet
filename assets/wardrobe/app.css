@@ -12,3 +12,8 @@
 .wardrobe-item.locked img{opacity:.92}
 .wardrobe-item .buy.short{background:#F1EDE4;box-shadow:0 3px 0 #DDD5C6;color:#9A8F7E}
 .wardrobe-item .buy.nope{animation:bw-nope .4s}
+
+/* LingoPet 298: 안 산 옷 입어 보기 */
+.wardrobe-item.locked .wr-try{display:grid;place-items:center;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wardrobe-item.locked .wr-try:active img{transform:scale(.94)}
+.wardrobe-item.locked.trying{box-shadow:0 0 0 3px #2FC09A}

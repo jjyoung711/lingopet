@@ -280,6 +280,15 @@
         const equip = theme => { if (!session.set(pet.id,theme)) return; refresh(true); draw(); };
         const clearButton = button('Take off',() => equip('')); clearButton.disabled = !pet.theme; preview.append(clearButton);
         const price = session.price || 0;
+        /* LingoPet 298: 안 산 옷도 그림을 누르면 위 펫이 입어 봄 (액세서리처럼) — 다시 누르면 벗음 · 사기 전엔 저장하지 않음 */
+        let trying = '';
+        const tryOn = (id) => {
+          trying = trying === id ? '' : id;
+          if (trying) { preview.dataset.outfitSnapshot = trying; preview.dataset.outfitBreed = pet.breed; preview.dataset.outfitStage = pet.stage; }
+          else { delete preview.dataset.outfitSnapshot; delete preview.dataset.outfitBreed; delete preview.dataset.outfitStage; }
+          cardList.querySelectorAll('.wardrobe-item.locked').forEach((c) => { const on = c.dataset.theme === trying; c.classList.toggle('trying', on); const tb = c.querySelector('.wr-try'); if (tb) tb.setAttribute('aria-pressed', String(on)); });
+          session.fx('tap');
+        };
         for (const t of themes) {
           const own = !price || !session.owns || session.owns(t.id);
           const pic = document.createElement('img'); pic.alt = ''; pic.loading = 'lazy'; pic.src = new URL(t.icon,assetRoot).href;
@@ -292,7 +301,9 @@
             continue;
           }
           /* LingoPet 274: 안 산 옷 — 코인 단추를 누르면 사서 바로 입음 */
-          const c = document.createElement('div'); c.className = 'tile-card sh-item wardrobe-item locked';
+          const c = document.createElement('div'); c.className = 'tile-card sh-item wardrobe-item locked'; c.dataset.theme = t.id;
+          const tryB = document.createElement('button'); tryB.type = 'button'; tryB.className = 'wr-try'; tryB.setAttribute('aria-label','Try on ' + t.outfitEn); tryB.setAttribute('aria-pressed','false');
+          tryB.addEventListener('click',() => tryOn(t.id));
           const buy = document.createElement('button'); buy.type = 'button';
           buy.className = 'buy' + (session.coins() < price ? ' short' : '');
           buy.setAttribute('aria-label','Buy ' + t.outfitEn + ' for ' + price + ' coins');
@@ -302,7 +313,7 @@
             if (!r || !r.ok) { session.fx('error'); buy.classList.remove('nope'); void buy.offsetWidth; buy.classList.add('nope'); return; }
             session.fx('cash'); equip(t.id);
           });
-          c.append(pic,name,buy); cardList.append(c);
+          tryB.append(pic); c.append(tryB,name,buy); cardList.append(c);
         }
       } catch {
         if (n !== version) return;
