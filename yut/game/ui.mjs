@@ -478,6 +478,7 @@ function clockSync() {
   clock.iv = setInterval(paintClock, 100);
 }
 function paintClock() {
+  if (rulesOpen) clock.end += 100;      // 규칙을 보는 동안은 시간이 멈춤
   const left = clock.end - performance.now(), el = $('#turn-clock');
   el.querySelector('.run').style.strokeDashoffset = (RING * Math.min(1, Math.max(0, 1 - left / TURN_MS))).toFixed(2);
   el.classList.toggle('hurry', left <= 5000);
@@ -664,6 +665,40 @@ function quitAsk() {
   el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-no]')) { el.remove(); playTap(); } else if (e.target.closest('[data-yes]')) { el.remove(); playTap(); action(leaveAll); } });
   document.body.appendChild(el); el.querySelector('[data-yes]').focus();
 }
+/* 링고펫 282: 규칙 — ? 단추 → 그림과 한 줄씩 (닫기: 바깥 · × · 뒤로) */
+const STK = { F: './assets/stick-flat.webp', R: './assets/stick-round.webp', B: './assets/stick-back.webp' };
+const sticks = faces => '<span class="rl-pic">' + [...faces].map(f => '<img src="' + STK[f] + '" alt="" draggable="false">').join('') + '</span>';
+const miniBoard = inner => '<span class="rl-pic"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="8" width="44" height="44" rx="5" fill="#f6ecd6" stroke="#d6c29b" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M8 8 52 52M52 8 8 52" stroke="#dccaa5" stroke-width="1.4" stroke-dasharray="3 3"/>'
+  + [[8, 8], [52, 8], [8, 52], [52, 52], [30, 30]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#c98b5d"/>').join('') + inner + '</svg></span>';
+const PIECE = (x, y, c = '#e0785c') => '<circle cx="' + x + '" cy="' + y + '" r="5.6" fill="' + c + '" stroke="#fff" stroke-width="1.6"/>';
+const ARROW = (d, c = '#3f8a5f') => '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rlA)"/>';
+const DEFS = '<defs><marker id="rlA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#3f8a5f"/></marker></defs>';
+const STAR = (x, y) => '<path transform="translate(' + x + ' ' + y + ') scale(.55)" d="M0-10 3 -3 10-3 4.5 1.5 6.5 9 0 4.5-6.5 9-4.5 1.5-10-3-3-3z" fill="#F5B81C" stroke="#d49a12" stroke-width="1"/>';
+const RULES = [
+  [sticks('FRRR'), '도', '1 step'],
+  [sticks('FFRR'), '개', '2 steps'],
+  [sticks('FFFR'), '걸', '3 steps'],
+  [sticks('FFFF'), '윷', '4 steps <em>+ one more throw</em>'],
+  [sticks('RRRR'), '모', '5 steps <em>+ one more throw</em>'],
+  [sticks('BRRR'), '빽도', '1 step back'],
+  ['<span class="rl-pic"><svg viewBox="0 0 60 60" aria-hidden="true">' + DEFS + PIECE(42, 40, '#6d8fc9') + ARROW('M12 40Q24 18 36 34') + PIECE(12, 40) + '<path d="M42 22l3-6M48 28l6-2M36 20l-2-6" stroke="#F5B81C" stroke-width="2.2" stroke-linecap="round"/></svg></span>', 'Catch', '<em>one more throw</em>'],
+  [miniBoard(DEFS + STAR(52, 52) + PIECE(52, 38) + ARROW('M57 40Q60 48 55 50')), '도 → 빽도', 'Finish right away'],
+  [miniBoard(DEFS + PIECE(52, 8) + ARROW('M48 12 35 25')), 'Corner', 'Take the shortcut'],
+  [miniBoard(DEFS + STAR(52, 52) + PIECE(52, 30) + ARROW('M57 33V46')), 'Finish', 'Land exactly'],
+];
+let rulesOpen = false;
+function showRules() {
+  if (document.querySelector('.ask')) return;
+  const el = document.createElement('div'); el.className = 'ask rules';
+  el.innerHTML = '<div role="dialog" aria-label="윷놀이 규칙"><button class="rl-x" type="button" data-no aria-label="닫기">' + IC.no + '</button>'
+    + RULES.map(([pic, name, txt], i) => '<p class="rl-row" style="--i:' + i + '">' + pic + '<b>' + name + '</b><span>' + txt + '</span></p>').join('') + '</div>';
+  rulesOpen = true;
+  const close = () => { el.remove(); rulesOpen = false; playTap(); };
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-no]')) close(); });
+  new MutationObserver((m, o) => { if (!el.isConnected) { rulesOpen = false; o.disconnect(); } }).observe(document.body, { childList: true });
+  document.body.appendChild(el);
+}
+$('#help').onclick = () => { playTap(); showRules(); };
 function goBack() {
   const open = document.querySelector('.ask'); if (open) { open.remove(); return; }
   if (sheetView === 'pick') { sheetView = ''; render(); return; }
