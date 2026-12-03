@@ -14760,11 +14760,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const ci = (p) => CI[p] || (CI[p] = new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { delete CI[p]; no(Error(p)); }; im.src = 'assets/club/' + p; }));
       async function drawClub() {
         const me = fv, api = window.LingoPetClub; if (!me || !api) return;
-        const r = me.stage.getBoundingClientRect(), W = r.width || 1, H = r.height || 1, w = Math.min(W, H * api.width / api.height), h = w * api.height / api.width;
+        const r = me.stage.getBoundingClientRect(), W = r.width || 1, H = r.height || 1, wasH = api.height;
+        if (api.setHeight) api.setHeight(api.width * H / W);      // 세로 화면이면 화면 가득 (주인 화면과 같은 방식)
+        const w = Math.min(W, H * api.width / api.height), h = w * api.height / api.width;
         let cv = me.stage.querySelector('.pk-fvc');
-        if (!cv) { me.bg.style.display = 'none'; me.stage.insertAdjacentHTML('afterbegin', '<div class="pk-fvb" aria-hidden="true"></div>'); cv = mk('canvas', 'pk-fvc'); cv.width = api.width; cv.height = api.height; me.stage.appendChild(cv); }
+        if (!cv) { me.bg.style.display = 'none'; me.stage.insertAdjacentHTML('afterbegin', '<div class="pk-fvb" aria-hidden="true"></div>'); cv = mk('canvas', 'pk-fvc'); me.stage.appendChild(cv); }
         cv.style.cssText = `left:${(W - w) / 2}px;top:${(H - h) / 2}px;width:${w}px;height:${h}px`;
-        if (me.clubDone) return; me.clubDone = true;
+        if (me.clubDone && api.height === wasH && cv.height === api.height) return; me.clubDone = true; cv.width = api.width; cv.height = api.height;
         try {
           const [furniture, pets] = await Promise.all([cj('furniture.json'), cj('pets.json')]); if (fv !== me) return;
           const known = new Set(furniture.items.map((i) => i.id)), at = me.pk.club || {};

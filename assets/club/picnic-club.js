@@ -154,7 +154,7 @@
       pickup=lift.attach({stage:field,handle:petHandle,actor,position:ctrl.snapshot().foot,
         getPosition:()=>ctrl.snapshot().foot,
         canStart:()=>!dead&&!loading&&!edit&&!box&&live()&&ctrl.snapshot().phase==='idle',
-        constrain:p=>{const q=landing(p);return {x:bounded(q.x,.045,.955),y:bounded(q.y,.38,.975)};},
+        constrain:p=>{const q=landing(p);return {x:bounded(q.x,.045,.955),y:bounded(q.y,(api.fy?api.fy(.38):.38),.975)};},
         mouseDrag:true,get holdMs(){return lastPointerKind==='mouse'?285:0;},reduced,
         onStart(){pickupActive=true;ctrl.cancel();ctrl.setPetHidden(true);liftCanvas.hidden=false;
           sec.classList.add('club-carrying');},
@@ -207,7 +207,7 @@
       lastPlacements=JSON.stringify(list);lastProfile=p.breed+'/'+p.age;
       try{
         const [ready,actor]=await Promise.all([
-          ctrl.select({...p,theme:'basic',placements:list,rest:oldFoot?{x:bounded(oldFoot.x,.045,.955),y:bounded(oldFoot.y,.38,.975)}:undefined}),
+          ctrl.select({...p,theme:'basic',placements:list,rest:oldFoot?{x:bounded(oldFoot.x,.045,.955),y:bounded(oldFoot.y,(api.fy?api.fy(.38):.38),.975)}:undefined}),
           window.LingoPetPickup.load(p.breed,p.age)
         ]);
         if(dead||revision!==token||!ready)return;
@@ -249,7 +249,7 @@
       const [l,t,r,b]=i.bounds,ax=i.anchor.x,ay=i.anchor.y,W=api.width,H=api.height;
       const minX=ax-l/W+.004,maxX=ax+1-r/W-.004;
       if(i.fam==='mirrorball')return {x:bounded(x,minX,maxX),y:.004};
-      return {x:bounded(x,minX,maxX),y:bounded(y,Math.max(.54,ay-t/H+.004),Math.min(.98,ay+1-b/H-.004))};
+      return {x:bounded(x,minX,maxX),y:bounded(y,Math.max(api.fy?api.fy(.54):.54,ay-t/H+.004),Math.min(.98,ay+1-b/H-.004))};
     }
     function records(){return ctrl?.room?.items||[];}
     function press(e){
@@ -301,8 +301,11 @@
       if(dead)return;const rect=room.getBoundingClientRect(),header=document.querySelector('.app .top');
       const hudHeight=(header?Math.max(0,header.getBoundingClientRect().bottom-rect.top):54)+6;
       room.style.setProperty('--hud',hudHeight+'px');
-      const playableHeight=Math.max(80,rect.height-hudHeight-72);field.style.maxWidth=(playableHeight*900/660)+'px';
-      cancelDrag();pickup?.cancel();ctrl?.cancel();boxes();
+      const playableHeight=Math.max(80,rect.height-hudHeight-72),sr=safe.getBoundingClientRect(),tall=!!api.setHeight&&sr.width>0&&sr.height/sr.width>660/900+.02;
+      sec.classList.toggle('club-tall',tall);field.style.maxWidth=tall?'':(playableHeight*900/660)+'px';
+      const was=api.height;if(api.setHeight)api.setHeight(tall?900*sr.height/sr.width:660);
+      cancelDrag();pickup?.cancel();ctrl?.cancel();
+      if(api.height!==was&&ctrl)refresh();else boxes();
     }
     function check(){
       if(dead)return;

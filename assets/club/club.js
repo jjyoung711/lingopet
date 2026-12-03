@@ -1,7 +1,9 @@
 /* LingoPet Club. Ground positions use 0–1 scene coordinates, sprite anchors use the visible frame. */
 (() => {
   'use strict';
-  const W=900,H=660;
+  const W=900,H0=660,FL0=.459;let H=H0,FL=FL0,K=1;
+  const fy=v=>v<=FL0?v*FL/FL0:FL+(v-FL0)*(1-FL)/(1-FL0);      // 원래(660) 무대의 높이 비율 → 지금 무대 (벽·바닥 경계 FL 기준)
+  function setHeight(h){H=Math.round(Math.max(H0,Math.min(2400,Number(h)||H0)));const hb=Math.max(H0,H*.72);FL=FL0*hb/H;K=1+.32*Math.min(1,(H-H0)/440);return H;}
   const families=['mirrorball','stage','machine','pole'];
   const defaults={
     mirrorball:{x:.49,y:.004,w:.165,h:.252},
@@ -28,9 +30,9 @@
       if(!d)throw new RangeError('Unknown club item '+p.id);
       const def=defaults[d.fam],[l,t,r,b]=d.bounds;
       const wanted=Number.isFinite(p.width)?p.width:null;
-      const side=wanted===null?Math.min(W*def.w/Math.max(.01,r-l),H*def.h/Math.max(.01,b-t)):W*wanted/Math.max(.01,r-l);
+      const side=wanted===null?K*Math.min(W*def.w/Math.max(.01,r-l),H0*def.h/Math.max(.01,b-t)):W*wanted/Math.max(.01,r-l);
       const gx=(Number.isFinite(p.x)?p.x:def.x)*W;
-      const gy=(Number.isFinite(p.y)?p.y:def.y)*H;
+      const gy=(Number.isFinite(p.y)?p.y:(d.fam==='mirrorball'?def.y:fy(def.y)))*H;
       const anchor=d.fam==='mirrorball'?[(l+r)/2,t]:d.ground;
       const x=gx-anchor[0]*side,y=gy-anchor[1]*side;
       const point=uv=>({x:(x+uv[0]*side)/W,y:(y+uv[1]*side)/H});
@@ -44,15 +46,26 @@
     if(!breed||!breed.stages[age])throw new RangeError('Unknown club pet '+o.breed+'/'+o.age);
     const items=placed(o.furniture,o.theme,o.placements);
     const frames=breed.stages[age].frames;
-    const group=breed.group,base=group==='hamster'?81:group==='rabbit'?108:group==='cat'?113:122;
-    const h=(o.breed==='giraffe'?151:base)*(age==='baby'?.80:1);
-    const idle=frames.idle.rect;
-    const scale=Math.min(h/idle[3],h*1.62/idle[2]);
+    const scale=petScale(o.breed,breed,age,frames);
     const room={items,breed:o.breed,age,theme:o.theme,pet:breed,frames,scale,background:o.background,art:o.art,
-      petImage:o.petImage,rest:validPos(o.rest)?copy(o.rest):{x:.47,y:.93}};
+      petImage:o.petImage,rest:validPos(o.rest)?copy(o.rest):{x:.47,y:fy(.93)}};
     return room;
   }
 
+  function petScale(name,breed,age,frames){
+    const group=breed.group,base=group==='hamster'?81:group==='rabbit'?108:group==='cat'?113:122;
+    const h=(name==='giraffe'?151:base)*(age==='baby'?.80:1)*K,idle=frames.idle.rect;
+    return Math.min(h/idle[3],h*1.62/idle[2]);
+  }
+  function floorColor(bg){
+    if(bg.__fc)return bg.__fc;let c='#7666B9';
+    try{const cv=document.createElement('canvas');cv.width=cv.height=1;const g=cv.getContext('2d');g.drawImage(bg,(bg.naturalWidth||bg.width)/2,(bg.naturalHeight||bg.height)-8,1,1,0,0,1,1);const d=g.getImageData(0,0,1,1).data;c='rgb('+d[0]+','+d[1]+','+d[2]+')';}catch(e){}
+    try{bg.__fc=c;}catch(e){}return c;
+  }
+  function drawBg(ctx,bg){
+    if(H<=H0+1){ctx.drawImage(bg,0,0,W,H);return;}
+    const hb=FL*H/FL0,wb=hb*W/H0;ctx.fillStyle=floorColor(bg);ctx.fillRect(0,hb-4,W,H-hb+4);ctx.drawImage(bg,(W-wb)/2,0,wb,hb);
+  }
   function findItem(room,key){return room.items.find(i=>i.id===key)||room.items.find(i=>i.fam===key);}
   function gripFeet(room,pose,point,sx=1){
     const f=room.frames[pose],w=f.rect[2]*room.scale,h=f.rect[3]*room.scale;
@@ -213,7 +226,7 @@
   }
   function artOf(room,i){return room.art[i.id]||room.art[i.item.art.base]||room.art[i.fam];}
   function draw(ctx,room,s){
-    ctx.clearRect(0,0,W,H);ctx.drawImage(room.background,0,0,W,H);
+    ctx.clearRect(0,0,W,H);drawBg(ctx,room.background);
     const isLit=i=>Object.prototype.hasOwnProperty.call(s.mirrors,i.id)?!!s.mirrors[i.id]:s.mirrorOn;
     const lit=room.items.filter(i=>i.fam==='mirrorball'&&isLit(i));
     lit.forEach(i=>light(ctx,i,s,false));
@@ -280,7 +293,7 @@
     }
     async function select(o){
       if(destroyed)return false;
-      const ticket=++revision;ready=false;stop();selected=null;latest=null;reward=null;rewardPending=false;rewardError=false;petHidden=false;notify();
+      const ticket=++revision;ready=false;stop();if(canvas.height!==H)canvas.height=H;selected=null;latest=null;reward=null;rewardPending=false;rewardError=false;petHidden=false;notify();
       const age=ageKey(o.age),record=options.pets.pets[o.breed]?.stages[age];
       if(!record)throw new RangeError('Missing club pet '+o.breed+'/'+o.age);
       const list=placed(options.furniture,o.theme,o.placements);
@@ -302,7 +315,7 @@
       if(!ready||destroyed)return false;
       const item=findItem(room,key);if(!item)return false;
       let origin=latest?.foot||pos;
-      if(active)origin={x:clamp(origin.x,.075,.935),y:clamp(origin.y,.49,.966)};
+      if(active)origin={x:clamp(origin.x,.075,.935),y:clamp(origin.y,fy(.49),.966)};
       active={item,origin:copy(origin),start:clock()};selected=item.id;reward=null;rewardPending=false;rewardError=false;actionCount++;noticeSeq++;
       if(item.fam==='mirrorball'){
         const on=!mirrors[item.id];mirrors[item.id]=on;mirrorCache[item.id]=on;
@@ -329,7 +342,7 @@
     }
     function cancel(){
       if(!ready||!active)return;
-      pos={x:clamp(latest.foot.x,.07,.94),y:clamp(latest.foot.y,.52,.96)};
+      pos={x:clamp(latest.foot.x,.07,.94),y:clamp(latest.foot.y,fy(.52),.96)};
       stop();redraw();
     }
     function platformAt(p){
@@ -345,7 +358,7 @@
     }
     function landAt(p){
       if(!ready||destroyed||!validPos(p))return null;
-      stop();petHidden=false;pos={x:clamp(p.x,.04,.96),y:clamp(p.y,.38,.975)};
+      stop();petHidden=false;pos={x:clamp(p.x,.04,.96),y:clamp(p.y,fy(.38),.975)};
       const platform=findItem(room,platformAt(pos));
       selected=platform?.id||null;reward=null;rewardError=false;rewardPending=false;noticeSeq++;
       if(platform)active={item:platform,origin:copy(pos),start:clock()-1.27};
@@ -363,7 +376,7 @@
     function setPetHidden(value){petHidden=!!value;redraw();}
     return {select,activate,hit,snapshot,redraw,cancel,landAt,platformAt,setPetHidden,setPositions,get room(){return room;},destroy(){destroyed=true;ready=false;revision++;stop();}};
   }
-  const api={width:W,height:H,durations,ageKey,bind,sample,draw,create};
+  const api={width:W,get height(){return H;},get floor(){return FL;},fy,setHeight,durations,ageKey,bind,sample,draw,create};
   if(typeof window!=='undefined')window.LingoPetClub=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();
