@@ -1,0 +1,1739 @@
+{
+ "day": "2026-12-06",
+ "articles": [
+  {
+   "cat": "entertainment",
+   "title": "헝거게임 프리퀄, 3주 연속 북미 1위",
+   "warmup": "A Hunger Games prequel stayed No. 1 at the North American box office for a third weekend, yet overall ticket sales fell sharply after Thanksgiving. Read the numbers behind a quiet weekend at the cinema.",
+   "s": [
+    "영화 헝거게임·의 프리퀄 신작·이 개봉 3주째·에·도 북미 박스오피스 정상·을 지켰다.",
+    "일요일 발표된 영화사 추정치·에 따르면, 라이온스게이트·의 이 작품·은 금요일·부터 일요일·까지 약 2,180만 달러·를 벌어들였다.",
+    "이로써 북미 누적 수입·은 2억 6,780만 달러·로 늘었으며, 해외·에서·도 2억 3,450만 달러·의 수입·을 올렸다.",
+    "2위·는 910만 달러·를 벌어들인 포커 인로·가 차지했으며, 새로 개봉한 바이올런트 나이트 2·는 750만 달러·로 3위·에 올랐다.",
+    "전체 관람권 판매액·은 직전 주말·에 비해 절반 가까이 줄어, 추수감사절 연휴 이후·의 둔화·를 반영했다.",
+    "업계 분석가들·은 이번 주말 신작들·이 관객·을 크게 끌어모으지 못했고, 연휴 기간·의 흥행작들·도 빠르게 관객·을 잃었다고 평가했다."
+   ],
+   "tr": [
+    "A new prequel to the Hunger Games films kept the top spot at the North American box office in its third week of release.",
+    "According to studio estimates released on Sunday, the Lionsgate film earned about 21.8 million dollars from Friday to Sunday.",
+    "With this, its North American total rose to 267.8 million dollars, and it also earned 234.5 million dollars abroad.",
+    "Second place went to Focker In-Law, which took in 9.1 million dollars, while the newly released Violent Night 2 came third with 7.5 million dollars.",
+    "Total ticket sales fell by nearly half compared with the previous weekend, reflecting a slowdown after the Thanksgiving holiday.",
+    "Industry analysts said this weekend’s new films failed to draw large audiences, while the holiday-season hits also lost viewers quickly."
+   ],
+   "gloss": {
+    "이": [
+     "",
+     "(subject particle); this (before a noun)"
+    ],
+    "헝거게임": [
+     "",
+     "The Hunger Games (film series)"
+    ],
+    "프리퀄": [
+     "",
+     "prequel"
+    ],
+    "신작": [
+     "",
+     "new work, new release"
+    ],
+    "개봉": [
+     "",
+     "release (of a film)"
+    ],
+    "3주째": [
+     "",
+     "third week (in a row)"
+    ],
+    "북미": [
+     "",
+     "North America"
+    ],
+    "박스오피스": [
+     "",
+     "box office"
+    ],
+    "지켰다": [
+     "지키다",
+     "kept, held on to"
+    ],
+    "일요일": [
+     "",
+     "Sunday"
+    ],
+    "추정치": [
+     "",
+     "estimate(s)"
+    ],
+    "라이온스게이트": [
+     "",
+     "Lionsgate (film studio)"
+    ],
+    "2,180만": [
+     "",
+     "21.8 million"
+    ],
+    "달러": [
+     "",
+     "dollar(s)"
+    ],
+    "벌어들였다": [
+     "벌어들이다",
+     "earned, took in"
+    ],
+    "누적": [
+     "",
+     "cumulative (누적 수입: total earnings)"
+    ],
+    "2억": [
+     "",
+     "200 million"
+    ],
+    "6,780만": [
+     "",
+     "67.8 million (2억 6,780만: 267.8 million)"
+    ],
+    "늘었으며": [
+     "늘다",
+     "increased, and"
+    ],
+    "3,450만": [
+     "",
+     "34.5 million (2억 3,450만: 234.5 million)"
+    ],
+    "910만": [
+     "",
+     "9.1 million"
+    ],
+    "벌어들인": [
+     "벌어들이다",
+     "that earned, which took in"
+    ],
+    "포커": [
+     "",
+     "Focker (film title: Focker In-Law)"
+    ],
+    "인로": [
+     "",
+     "In-Law (film title: Focker In-Law)"
+    ],
+    "차지했으며": [
+     "차지하다",
+     "took (a place), and"
+    ],
+    "개봉한": [
+     "개봉하다",
+     "released (in cinemas)"
+    ],
+    "바이올런트": [
+     "",
+     "Violent (film title: Violent Night 2)"
+    ],
+    "나이트": [
+     "",
+     "Night (film title: Violent Night 2)"
+    ],
+    "2": [
+     "",
+     "2 (sequel number in a title)"
+    ],
+    "750만": [
+     "",
+     "7.5 million"
+    ],
+    "3위": [
+     "",
+     "third place"
+    ],
+    "관람권": [
+     "",
+     "(admission) ticket"
+    ],
+    "판매액": [
+     "",
+     "sales (amount)"
+    ],
+    "직전": [
+     "",
+     "just before, previous"
+    ],
+    "절반": [
+     "",
+     "half"
+    ],
+    "가까이": [
+     "",
+     "nearly, almost"
+    ],
+    "추수감사절": [
+     "",
+     "Thanksgiving"
+    ],
+    "연휴": [
+     "",
+     "holidays, holiday period"
+    ],
+    "둔화": [
+     "",
+     "slowdown"
+    ],
+    "반영했다": [
+     "반영하다",
+     "reflected"
+    ],
+    "분석가들": [
+     "분석가",
+     "analysts"
+    ],
+    "신작들": [
+     "신작",
+     "new releases"
+    ],
+    "관객": [
+     "",
+     "audience, viewers"
+    ],
+    "끌어모으지": [
+     "끌어모으다",
+     "draw in, attract (+ 못하다: fail to)"
+    ],
+    "못했고": [
+     "못하다",
+     "could not, failed (to), and"
+    ],
+    "흥행작들": [
+     "흥행작",
+     "box-office hits"
+    ],
+    "잃었다고": [
+     "잃다",
+     "(that they) lost"
+    ],
+    "평가했다": [
+     "평가하다",
+     "assessed, judged"
+    ],
+    "영화사": [
+     "",
+     "film studio, film company; (also) film history"
+    ],
+    "수입": [
+     "",
+     "income, earnings; (also) imports"
+    ],
+    "올렸다": [
+     "올리다",
+     "raised; earned (수입을 올리다); listed (이름을 올리다)"
+    ]
+   }
+  },
+  {
+   "cat": "nature",
+   "title": "이례적 겨울 폭우, 12월 강수 기록 경신",
+   "warmup": "Heavy rain instead of snow fell across South Korea on Saturday, setting new December records in several cities. Read how much rain fell and why it came down as rain rather than snow.",
+   "s": [
+    "토요일 전국·에 이례적인 겨울비·가 쏟아지면서 여러 도시·에서 12월 강수량 기록·이 깨졌다.",
+    "서울·에·는 42.5mm·의 비·가 내렸는데, 이는 12월 하루 강수량·으로·는 관측 이래 세 번째·로 많은 양·이다.",
+    "서울 남쪽·의 수원·에·는 49.9mm·가 내려, 2016년·에 세워진 종전 12월 최고 기록 32.6mm·를 크게 웃돌았다.",
+    "기상 당국·은 강한 남서풍·이 따뜻하고 습한 공기·를 몰고 와 눈·이 아닌 비·가 내렸다고 설명했다.",
+    "청도군·의 한 캠핑장·에서·는 불어난 하천·이 넘치면서 캠핑카·가 고립돼 3명·이 구조되었다.",
+    "예보·에 따르면 이번 주 후반·에·는 찬 공기·가 내려오면서 강원도 산간 지역·에 많은 눈·이 내릴 전망·이다."
+   ],
+   "tr": [
+    "Unusual winter rain poured down across the country on Saturday, breaking December rainfall records in several cities.",
+    "Seoul received 42.5 mm of rain, the third-largest amount ever recorded there for a single December day.",
+    "In Suwon, south of Seoul, 49.9 mm fell, far exceeding the previous December record of 32.6 mm set in 2016.",
+    "Weather authorities explained that strong southwesterly winds brought in warm, moist air, so rain fell instead of snow.",
+    "At a campsite in Cheongdo County, a swollen river overflowed and stranded camper vans, and three people were rescued.",
+    "According to forecasts, colder air will move down later this week, and heavy snow is expected in the mountain areas of Gangwon Province."
+   ],
+   "gloss": {
+    "이례적인": [
+     "이례적이다",
+     "unusual, exceptional"
+    ],
+    "겨울비": [
+     "",
+     "winter rain"
+    ],
+    "쏟아지면서": [
+     "쏟아지다",
+     "as (it) poured down"
+    ],
+    "12월": [
+     "",
+     "December"
+    ],
+    "강수량": [
+     "",
+     "amount of rainfall, precipitation"
+    ],
+    "42.5mm": [
+     "",
+     "42.5 millimeters"
+    ],
+    "내렸는데": [
+     "내리다",
+     "fell (rain), and"
+    ],
+    "이래": [
+     "",
+     "since (관측 이래: since records began)"
+    ],
+    "수원": [
+     "",
+     "Suwon (city)"
+    ],
+    "49.9mm": [
+     "",
+     "49.9 millimeters"
+    ],
+    "2016년": [
+     "",
+     "2016"
+    ],
+    "세워진": [
+     "세워지다",
+     "set, established (of a record)"
+    ],
+    "종전": [
+     "",
+     "previous, former"
+    ],
+    "32.6mm": [
+     "",
+     "32.6 millimeters"
+    ],
+    "웃돌았다": [
+     "웃돌다",
+     "exceeded, surpassed"
+    ],
+    "남서풍": [
+     "",
+     "southwesterly wind"
+    ],
+    "따뜻하고": [
+     "따뜻하다",
+     "warm and"
+    ],
+    "습한": [
+     "습하다",
+     "humid, moist"
+    ],
+    "몰고": [
+     "몰다",
+     "driving, bringing (몰고 오다: bring in)"
+    ],
+    "내렸다고": [
+     "내리다",
+     "(that it) fell (rain, snow)"
+    ],
+    "청도군": [
+     "",
+     "Cheongdo County"
+    ],
+    "넘치면서": [
+     "넘치다",
+     "as (it) overflowed"
+    ],
+    "캠핑카": [
+     "",
+     "camper van"
+    ],
+    "고립돼": [
+     "고립되다",
+     "being stranded, cut off"
+    ],
+    "3명": [
+     "",
+     "three people"
+    ],
+    "구조되었다": [
+     "구조되다",
+     "were rescued"
+    ],
+    "예보": [
+     "",
+     "(weather) forecast"
+    ],
+    "후반": [
+     "",
+     "latter part, later half"
+    ],
+    "찬": [
+     "차다",
+     "cold"
+    ],
+    "내려오면서": [
+     "내려오다",
+     "as (it) comes down"
+    ],
+    "산간": [
+     "",
+     "mountainous (area)"
+    ],
+    "내려": [
+     "내리다",
+     "fall (rain, snow), and; lower"
+    ],
+    "눈": [
+     "",
+     "snow; (also) eye"
+    ],
+    "내릴": [
+     "내리다",
+     "(will) fall (rain, snow); get off"
+    ],
+    "한": [
+     "",
+     "one, a (certain) (before a noun or counter)"
+    ]
+   }
+  },
+  {
+   "cat": "culture",
+   "title": "유네스코, 전통문화 60건 무형유산 등재",
+   "warmup": "A UNESCO meeting in China has added 60 living traditions, from food to music and dance, to its heritage lists. Read which traditions were chosen and what intangible heritage means.",
+   "s": [
+    "중국 샤먼·에서 열린 유네스코 무형유산 위원회·가 60건·의 문화 전통·을 유산 목록·에 새로 등재하고 토요일 막·을 내렸다.",
+    "중국·에서 처음 열린 이번 회의·는 엿새 동안 이어졌으며, 위원회 사상 최다·인 2,000여 명·이 참가했다.",
+    "무형유산·이란 음악·이나 공예, 축제·처럼 공동체·가 대대로 전승해 온 살아 있는 관습·을 가리킨다.",
+    "48개국·이 신청한 새 등재 항목·에·는 중국 요리, 바베이도스·의 로드 테니스, 스페인·의 음악·과 춤·인 호타 등·이 포함되었다.",
+    "새 항목 가운데 12건·은 아프리카·에서 나왔으며, 아프리카 4개국·은 처음·으로 목록·에 이름·을 올렸다.",
+    "이로써 유네스코 무형유산 목록·에·는 전 세계 161개국·의 903건·이 등재되었다."
+   ],
+   "tr": [
+    "A UNESCO intangible heritage committee meeting in Xiamen, China, added 60 cultural traditions to its heritage lists and closed on Saturday.",
+    "This meeting, held in China for the first time, lasted six days and drew more than 2,000 participants, the most in the committee’s history.",
+    "Intangible heritage refers to living practices, such as music, crafts and festivals, that communities have passed down from generation to generation.",
+    "The new entries, submitted by 48 countries, included Chinese cuisine, road tennis from Barbados, and jota, Spain’s music and dance.",
+    "Twelve of the new elements came from Africa, and four African countries were listed for the first time.",
+    "With this, UNESCO’s intangible heritage lists now contain 903 elements from 161 countries around the world."
+   ],
+   "gloss": {
+    "무형유산": [
+     "",
+     "intangible heritage"
+    ],
+    "60건": [
+     "",
+     "60 (items)"
+    ],
+    "유산": [
+     "",
+     "heritage"
+    ],
+    "등재하고": [
+     "등재하다",
+     "listed, inscribed (on a list), and"
+    ],
+    "엿새": [
+     "",
+     "six days"
+    ],
+    "이어졌으며": [
+     "이어지다",
+     "continued, lasted, and"
+    ],
+    "사상": [
+     "",
+     "in history (위원회 사상: in the committee’s history); (also) thought, ideology"
+    ],
+    "최다": [
+     "",
+     "the largest number, most"
+    ],
+    "2,000여": [
+     "",
+     "more than 2,000, some 2,000"
+    ],
+    "참가했다": [
+     "참가하다",
+     "participated, took part"
+    ],
+    "공예": [
+     "",
+     "crafts"
+    ],
+    "대대로": [
+     "",
+     "from generation to generation"
+    ],
+    "전승해": [
+     "전승하다",
+     "passing down, handing down"
+    ],
+    "관습": [
+     "",
+     "custom, practice"
+    ],
+    "가리킨다": [
+     "가리키다",
+     "refers to"
+    ],
+    "48개국": [
+     "",
+     "48 countries"
+    ],
+    "신청한": [
+     "신청하다",
+     "applied for, submitted"
+    ],
+    "등재": [
+     "",
+     "listing, inscription (on a list)"
+    ],
+    "항목": [
+     "",
+     "item, entry"
+    ],
+    "바베이도스": [
+     "",
+     "Barbados"
+    ],
+    "로드": [
+     "",
+     "road (로드 테니스: road tennis)"
+    ],
+    "테니스": [
+     "",
+     "tennis"
+    ],
+    "스페인": [
+     "",
+     "Spain"
+    ],
+    "춤": [
+     "",
+     "dance"
+    ],
+    "호타": [
+     "",
+     "jota (Spanish music and dance)"
+    ],
+    "포함되었다": [
+     "포함되다",
+     "were included"
+    ],
+    "12건": [
+     "",
+     "12 (items)"
+    ],
+    "나왔으며": [
+     "나오다",
+     "came (from), and"
+    ],
+    "4개국": [
+     "",
+     "four countries"
+    ],
+    "161개국": [
+     "",
+     "161 countries"
+    ],
+    "903건": [
+     "",
+     "903 (items, elements)"
+    ],
+    "막": [
+     "",
+     "curtain (막을 내리다: come to an end); (also) just now"
+    ],
+    "내렸다": [
+     "내리다",
+     "lowered (막을 내리다: closed, came to an end)"
+    ],
+    "이나": [
+     "",
+     "or; (also) as many as"
+    ],
+    "온": [
+     "오다",
+     "have been (doing) (-아/어 오다: continuing up to now); came"
+    ],
+    "전": [
+     "",
+     "all, whole (전 세계: the whole world); before"
+    ],
+    "가운데": [
+     "",
+     "among; middle"
+    ]
+   }
+  },
+  {
+   "cat": "science",
+   "title": "오픈AI와 앤트로픽, 암호 기술 약점 발견",
+   "warmup": "Two leading AI companies say their researchers found hidden weaknesses in some of the cryptography that protects the internet. Read why they say there is no immediate danger and what they plan to do next.",
+   "s": [
+    "오픈AI·와 앤트로픽·은 토요일 공동 성명·을 내고, 자사 연구진·이 일부 인터넷 암호 기술·에서 약점·을 발견했다고 밝혔다.",
+    "암호 기술·은 온라인 뱅킹·이나 메시지 등 민감한 데이터·를 보호하는 데 쓰이는 수학적 기법·이다.",
+    "이 결함들·은 미공개 AI 모델·을 시험하던 중·에 발견되었으며, 바탕·이 되는 수학·에 원래·부터 존재하던 것·이다.",
+    "두 회사·는 이번 발견·이 당장 일반인·에게 위협·이 되지·는 않는다며, 미국 정부·에 이미 보고했다고 전했다.",
+    "영향·을 받는 시스템·은 공개하지 않았지만, NIST·의 새로운 양자 내성 암호 표준·은 다른 수학·에 기반한다고 덧붙였다.",
+    "두 회사·는 자사 시스템·을 2027년 상반기·까지 양자 내성 암호·로 전환할 계획·인데, 이는 당초 계획·보다 몇 년 앞당긴 것·이다."
+   ],
+   "tr": [
+    "OpenAI and Anthropic issued a joint statement on Saturday saying that their researchers had found weaknesses in some internet cryptography.",
+    "Cryptography is a mathematical technique used to protect sensitive data such as online banking and messages.",
+    "These flaws were found while unreleased AI models were being tested, and they had existed in the underlying mathematics from the start.",
+    "The two companies said the findings pose no immediate threat to the public and that they had already reported them to the US government.",
+    "They did not reveal the affected systems, but added that NIST’s new post-quantum cryptography standards are based on different mathematics.",
+    "The two companies plan to move their own systems to post-quantum cryptography by the first half of 2027, several years earlier than originally planned."
+   ],
+   "gloss": {
+    "오픈AI": [
+     "",
+     "OpenAI (company)"
+    ],
+    "앤트로픽": [
+     "",
+     "Anthropic (company)"
+    ],
+    "성명": [
+     "",
+     "statement (공동 성명: joint statement)"
+    ],
+    "자사": [
+     "",
+     "(the company’s) own"
+    ],
+    "암호": [
+     "",
+     "code, cipher (암호 기술: cryptography)"
+    ],
+    "약점": [
+     "",
+     "weakness"
+    ],
+    "발견했다고": [
+     "발견하다",
+     "(that they) found, discovered"
+    ],
+    "뱅킹": [
+     "",
+     "banking (온라인 뱅킹: online banking)"
+    ],
+    "민감한": [
+     "민감하다",
+     "sensitive"
+    ],
+    "수학적": [
+     "",
+     "mathematical"
+    ],
+    "기법": [
+     "",
+     "technique, method"
+    ],
+    "결함들": [
+     "결함",
+     "flaws, defects"
+    ],
+    "미공개": [
+     "",
+     "unreleased, not made public"
+    ],
+    "AI": [
+     "",
+     "AI, artificial intelligence"
+    ],
+    "시험하던": [
+     "시험하다",
+     "(were) testing"
+    ],
+    "발견되었으며": [
+     "발견되다",
+     "were found, and"
+    ],
+    "수학": [
+     "",
+     "mathematics"
+    ],
+    "존재하던": [
+     "존재하다",
+     "(that) existed"
+    ],
+    "않는다며": [
+     "않다",
+     "saying (it) does not"
+    ],
+    "보고했다고": [
+     "보고하다",
+     "(that they) reported"
+    ],
+    "전했다": [
+     "전하다",
+     "said, conveyed"
+    ],
+    "공개하지": [
+     "공개하다",
+     "reveal, make public (+ 않다: not)"
+    ],
+    "않았지만": [
+     "않다",
+     "did not, but"
+    ],
+    "NIST": [
+     "",
+     "NIST (US National Institute of Standards and Technology)"
+    ],
+    "양자": [
+     "",
+     "quantum"
+    ],
+    "내성": [
+     "",
+     "resistance (양자 내성 암호: post-quantum cryptography)"
+    ],
+    "기반한다고": [
+     "기반하다",
+     "(that it) is based on"
+    ],
+    "덧붙였다": [
+     "덧붙이다",
+     "added"
+    ],
+    "전환할": [
+     "전환하다",
+     "to switch, convert"
+    ],
+    "당초": [
+     "",
+     "originally, initially"
+    ],
+    "앞당긴": [
+     "앞당기다",
+     "brought forward, moved earlier"
+    ],
+    "데이터": [
+     "",
+     "data"
+    ]
+   }
+  },
+  {
+   "cat": "sports",
+   "title": "페르스타펜, F1 시즌 최종전 극적 우승",
+   "warmup": "Max Verstappen won the last race of the 2026 Formula 1 season with late overtakes, while the new world champion finished third. Read about the race and why it was an emotional day for Verstappen.",
+   "s": [
+    "막스 페르스타펜·이 일요일 열린 아부다비 그랑프리·에서 우승하며 2026 F1 시즌·을 극적으로 마무리했다.",
+    "4위·로 출발한 레드불·의 페르스타펜·은 경기 막판 랜도 노리스·와 오스카 피아스트리·를 차례로 추월했다.",
+    "맥라렌·의 피아스트리·가 2위·를, 이미 세계 챔피언·을 확정한 메르세데스·의 키미 안토넬리·가 3위·를 차지했다.",
+    "올해 10승·을 거둔 20세·의 이탈리아 출신 안토넬리·는 F1 역사상 최연소 챔피언·이다.",
+    "이번 우승·은 페르스타펜·의 통산 75번째 승리·로, 그·는 이 승리·를 이번 주 초 세상·을 떠난 삼촌·에게 바쳤다.",
+    "이 경기·는 또한 맥라렌·으로 자리·를 옮기는 엔지니어 잔피에로 람비아세·와 오랫동안 이어 온 협력·의 마지막 무대·였다."
+   ],
+   "tr": [
+    "Max Verstappen won the Abu Dhabi Grand Prix held on Sunday, dramatically wrapping up the 2026 Formula 1 season.",
+    "Starting fourth, Red Bull’s Verstappen overtook Lando Norris and then Oscar Piastri in the closing stages of the race.",
+    "McLaren’s Piastri took second place, and Mercedes’ Kimi Antonelli, who had already secured the world championship, took third.",
+    "Antonelli, a 20-year-old Italian who won 10 races this year, is the youngest champion in F1 history.",
+    "This was Verstappen’s 75th career win, and he dedicated it to his uncle, who passed away earlier in the week.",
+    "The race was also the final stage of his long partnership with engineer Gianpiero Lambiase, who is moving to McLaren."
+   ],
+   "gloss": {
+    "막스": [
+     "",
+     "Max (막스 페르스타펜: Max Verstappen)"
+    ],
+    "페르스타펜": [
+     "",
+     "Verstappen (F1 driver Max Verstappen)"
+    ],
+    "아부다비": [
+     "",
+     "Abu Dhabi"
+    ],
+    "그랑프리": [
+     "",
+     "Grand Prix"
+    ],
+    "우승하며": [
+     "우승하다",
+     "winning, while winning"
+    ],
+    "2026": [
+     "",
+     "2026"
+    ],
+    "F1": [
+     "",
+     "F1, Formula 1"
+    ],
+    "극적으로": [
+     "",
+     "dramatically"
+    ],
+    "마무리했다": [
+     "마무리하다",
+     "wrapped up, finished"
+    ],
+    "4위": [
+     "",
+     "fourth place"
+    ],
+    "출발한": [
+     "출발하다",
+     "(who) started"
+    ],
+    "레드불": [
+     "",
+     "Red Bull (F1 team)"
+    ],
+    "경기": [
+     "",
+     "race, game, match"
+    ],
+    "막판": [
+     "",
+     "final stage (경기 막판: closing laps)"
+    ],
+    "랜도": [
+     "",
+     "Lando (랜도 노리스: Lando Norris)"
+    ],
+    "노리스": [
+     "",
+     "Norris (F1 driver Lando Norris)"
+    ],
+    "오스카": [
+     "",
+     "Oscar (오스카 피아스트리: Oscar Piastri)"
+    ],
+    "피아스트리": [
+     "",
+     "Piastri (F1 driver Oscar Piastri)"
+    ],
+    "추월했다": [
+     "추월하다",
+     "overtook, passed"
+    ],
+    "맥라렌": [
+     "",
+     "McLaren (F1 team)"
+    ],
+    "챔피언": [
+     "",
+     "champion"
+    ],
+    "확정한": [
+     "확정하다",
+     "(who) secured, clinched"
+    ],
+    "메르세데스": [
+     "",
+     "Mercedes (F1 team)"
+    ],
+    "키미": [
+     "",
+     "Kimi (키미 안토넬리: Kimi Antonelli)"
+    ],
+    "안토넬리": [
+     "",
+     "Antonelli (F1 driver Kimi Antonelli)"
+    ],
+    "10승": [
+     "",
+     "10 wins"
+    ],
+    "거둔": [
+     "거두다",
+     "(who) achieved, won"
+    ],
+    "20세": [
+     "",
+     "20 years old"
+    ],
+    "이탈리아": [
+     "",
+     "Italy"
+    ],
+    "역사상": [
+     "",
+     "in history"
+    ],
+    "최연소": [
+     "",
+     "youngest (ever)"
+    ],
+    "우승": [
+     "",
+     "victory, win (a title or race)"
+    ],
+    "통산": [
+     "",
+     "career total, in total"
+    ],
+    "75번째": [
+     "",
+     "75th"
+    ],
+    "승리": [
+     "",
+     "victory, win"
+    ],
+    "떠난": [
+     "떠나다",
+     "(who) left (세상을 떠나다: pass away)"
+    ],
+    "삼촌": [
+     "",
+     "uncle"
+    ],
+    "바쳤다": [
+     "바치다",
+     "dedicated"
+    ],
+    "옮기는": [
+     "옮기다",
+     "(who is) moving"
+    ],
+    "엔지니어": [
+     "",
+     "engineer"
+    ],
+    "잔피에로": [
+     "",
+     "Gianpiero (잔피에로 람비아세: Gianpiero Lambiase)"
+    ],
+    "람비아세": [
+     "",
+     "Lambiase (race engineer Gianpiero Lambiase)"
+    ],
+    "초": [
+     "",
+     "beginning, early part (주 초, 2027년 초); (also) second(s)"
+    ],
+    "자리": [
+     "",
+     "seat, place, position (자리를 옮기다: move to a new job)"
+    ]
+   }
+  },
+  {
+   "cat": "economy",
+   "title": "호르무즈 해협 차질, 카타르 가스 증산 지연",
+   "warmup": "Qatar says problems in the Strait of Hormuz will delay parts of its huge gas expansion project. Read which sections are affected and how earlier missile strikes have already hurt its exports.",
+   "s": [
+    "카타르 에너지 장관·은 토요일 호르무즈 해협·의 통행 차질·로 대규모 가스 증산 사업·의 일부·가 지연될 것·이라고 밝혔다.",
+    "사드 알카비 장관·은 도하 포럼·에서 이 사업·에 필수적인 장비·를 해협·을 통해 운송할 수 없다고 설명했다.",
+    "이에 따라 노스필드 확장 사업 가운데 남부·와 서부 구역·의 건설·은 미뤄지게 되었다.",
+    "이 사업·은 카타르·의 액화천연가스 생산 능력·을 연간 7,700만 톤·에서 1억 4,200만 톤·으로 늘리기 위해 추진되고 있다.",
+    "앞서 3월·에·는 이란·의 미사일 공격·으로 생산 시설 두 곳·이 피해·를 입어 수출 능력·의 약 17%·가 사라졌다.",
+    "복구 작업·은 2029년 중반·이나 후반·까지 계속될 것·으로 예상되지만, 동부 구역·은 계획대로 2027년·에 생산·을 시작할 예정·이다."
+   ],
+   "tr": [
+    "Qatar’s energy minister said on Saturday that disruption in the Strait of Hormuz will delay part of the country’s large gas expansion project.",
+    "Speaking at the Doha Forum, Minister Saad al-Kaabi explained that equipment essential to the project cannot be transported through the strait.",
+    "As a result, construction of the southern and western sections of the North Field expansion project will be postponed.",
+    "The project is being carried out to raise Qatar’s liquefied natural gas production capacity from 77 million tonnes to 142 million tonnes a year.",
+    "Earlier, in March, Iranian missile strikes damaged two production facilities, wiping out about 17 percent of the country’s export capacity.",
+    "Repair work is expected to continue until the middle or later part of 2029, but the eastern section is scheduled to start production in 2027 as planned."
+   ],
+   "gloss": {
+    "카타르": [
+     "",
+     "Qatar"
+    ],
+    "장관": [
+     "",
+     "minister"
+    ],
+    "호르무즈": [
+     "",
+     "Hormuz (호르무즈 해협: Strait of Hormuz)"
+    ],
+    "해협": [
+     "",
+     "strait"
+    ],
+    "차질": [
+     "",
+     "disruption, setback"
+    ],
+    "가스": [
+     "",
+     "gas"
+    ],
+    "증산": [
+     "",
+     "increase in production, expansion"
+    ],
+    "지연될": [
+     "지연되다",
+     "will be delayed"
+    ],
+    "사드": [
+     "",
+     "Saad (사드 알카비: Saad al-Kaabi)"
+    ],
+    "알카비": [
+     "",
+     "al-Kaabi (Qatar’s energy minister)"
+    ],
+    "도하": [
+     "",
+     "Doha (capital of Qatar)"
+    ],
+    "포럼": [
+     "",
+     "forum"
+    ],
+    "필수적인": [
+     "필수적이다",
+     "essential"
+    ],
+    "운송할": [
+     "운송하다",
+     "transport, ship"
+    ],
+    "노스필드": [
+     "",
+     "North Field (Qatar’s gas field)"
+    ],
+    "확장": [
+     "",
+     "expansion"
+    ],
+    "서부": [
+     "",
+     "west, western part"
+    ],
+    "미뤄지게": [
+     "미뤄지다",
+     "be postponed (미뤄지게 되다: end up postponed)"
+    ],
+    "액화천연가스": [
+     "",
+     "liquefied natural gas (LNG)"
+    ],
+    "생산": [
+     "",
+     "production"
+    ],
+    "연간": [
+     "",
+     "annual, a year"
+    ],
+    "7,700만": [
+     "",
+     "77 million"
+    ],
+    "톤": [
+     "",
+     "ton(s), tonne(s)"
+    ],
+    "1억": [
+     "",
+     "100 million"
+    ],
+    "4,200만": [
+     "",
+     "42 million (1억 4,200만: 142 million)"
+    ],
+    "늘리기": [
+     "늘리다",
+     "to increase, raise"
+    ],
+    "추진되고": [
+     "추진되다",
+     "being carried out, pushed forward"
+    ],
+    "입어": [
+     "입다",
+     "suffering (피해를 입다: be damaged)"
+    ],
+    "수출": [
+     "",
+     "export(s)"
+    ],
+    "17%": [
+     "",
+     "17 percent"
+    ],
+    "복구": [
+     "",
+     "repair, restoration"
+    ],
+    "2029년": [
+     "",
+     "2029"
+    ],
+    "중반": [
+     "",
+     "middle (part)"
+    ],
+    "계속될": [
+     "계속되다",
+     "will continue"
+    ],
+    "예상되지만": [
+     "예상되다",
+     "is expected, but"
+    ],
+    "동부": [
+     "",
+     "east, eastern part"
+    ],
+    "계획대로": [
+     "",
+     "as planned"
+    ]
+   }
+  },
+  {
+   "cat": "society",
+   "title": "대학생에 생성형 AI 무료 구독 지원",
+   "warmup": "South Korea will pay for university students to use generative AI services for free, starting with the new school year. Read who is covered, who pays and why smaller universities get extra help.",
+   "s": [
+    "교육부·는 일요일 내년 3월·부터 대학생들·에게 생성형 AI 서비스 구독·을 무료·로 지원한다고 발표했다.",
+    "이 사업·은 새 학년도·부터 참여 대학·의 학부생·은 물론 석사·와 박사 과정생·까지 대상·으로 한다.",
+    "교육부·는 이를 위해 약 200억 원, 미화 약 1,520만 달러·를 편성했으며, 나머지 비용·은 각 대학·이 나누어 부담한다.",
+    "당국·은 가정·의 소득·이나 학교·의 여건·에 따라 AI 도구·를 이용할 기회·가 불평등해질 수 있다고 지적했다.",
+    "이에 따라 수도권 밖·의 소규모 사립 대학·은 더 많은 지원·을 받고 비용 부담·도 줄어든다.",
+    "지난달 교육부 조사·에서 167개 대학·이 참여 의사·를 밝혔으며, AI 업체들·과·의 계약·은 2027년 초·에 체결될 전망·이다."
+   ],
+   "tr": [
+    "The Ministry of Education announced on Sunday that it will provide university students with free subscriptions to generative AI services from March next year.",
+    "Starting with the new academic year, the program will cover not only undergraduates but also master’s and doctoral students at participating universities.",
+    "For this, the ministry has set aside about 20 billion won, or about 15.2 million US dollars, and each university will share the remaining costs.",
+    "Officials pointed out that access to AI tools could become unequal depending on family income or school conditions.",
+    "For this reason, small private universities outside the capital region will receive more support and bear a smaller share of the cost.",
+    "In a ministry survey last month, 167 universities expressed interest in taking part, and contracts with AI companies are expected to be signed in early 2027."
+   ],
+   "gloss": {
+    "교육부": [
+     "",
+     "Ministry of Education"
+    ],
+    "생성형": [
+     "",
+     "generative (생성형 AI: generative AI)"
+    ],
+    "지원한다고": [
+     "지원하다",
+     "(that it) will support, provide"
+    ],
+    "학년도": [
+     "",
+     "academic year"
+    ],
+    "학부생": [
+     "",
+     "undergraduate (student)"
+    ],
+    "석사": [
+     "",
+     "master’s (degree)"
+    ],
+    "박사": [
+     "",
+     "doctorate, PhD"
+    ],
+    "과정생": [
+     "",
+     "(graduate) program student"
+    ],
+    "200억": [
+     "",
+     "20 billion"
+    ],
+    "미화": [
+     "",
+     "US currency (미화 … 달러: US dollars)"
+    ],
+    "1,520만": [
+     "",
+     "15.2 million"
+    ],
+    "편성했으며": [
+     "편성하다",
+     "allocated (in a budget), and"
+    ],
+    "불평등해질": [
+     "불평등해지다",
+     "become unequal"
+    ],
+    "지적했다": [
+     "지적하다",
+     "pointed out"
+    ],
+    "수도권": [
+     "",
+     "the capital region (Seoul area)"
+    ],
+    "소규모": [
+     "",
+     "small-scale"
+    ],
+    "사립": [
+     "",
+     "private (school)"
+    ],
+    "167개": [
+     "",
+     "167 (counter for things)"
+    ],
+    "밝혔으며": [
+     "밝히다",
+     "stated, expressed, and"
+    ],
+    "업체들": [
+     "업체",
+     "companies, businesses"
+    ],
+    "체결될": [
+     "체결되다",
+     "be signed, concluded (contract)"
+    ],
+    "의사": [
+     "",
+     "intention (참여 의사: interest in taking part); (also) doctor"
+    ]
+   }
+  },
+  {
+   "cat": "health",
+   "title": "미국 홍역 급증, CDC 1년여 만에 경보",
+   "warmup": "Measles cases in the United States have more than doubled this year, and health officials have issued a new warning. Read who is most at risk and what status the country has lost.",
+   "s": [
+    "미국 질병통제예방센터·가 금요일 밤 1년여 만·에 처음·으로 홍역 관련 보건 경보·를 발령했다.",
+    "올해 들어 미국·에서 확인된 홍역 환자·는 6,943명·으로, 2025년 한 해·의 2,289명·보다 두 배 이상 많다.",
+    "확진자·의 97%·는 백신·을 맞지 않았거나 접종 여부·가 확인되지 않은 사람들·이었다.",
+    "펜실베이니아·와 위스콘신·에서 150명 가까운 여성·이 임신 중 홍역·에 걸리자, 경보·는 임신부·와 신생아·의 위험·도 함께 경고했다.",
+    "앞서 지난달·에·는 범미보건기구·가 미국·이 홍역 퇴치 국가 지위·를 잃었다고 밝혔다.",
+    "연방 보건 당국자들·은 퇴치 지위·를 되찾는 것·을 최우선 과제·로 꼽으며 MMR 백신·에 대한 지지·를 표명했다."
+   ],
+   "tr": [
+    "The US Centers for Disease Control and Prevention issued a measles health alert late on Friday, its first in more than a year.",
+    "Measles cases confirmed in the United States so far this year number 6,943, more than double the 2,289 recorded in the whole of 2025.",
+    "Ninety-seven percent of confirmed patients had not been vaccinated or had an unconfirmed vaccination status.",
+    "As nearly 150 women caught measles during pregnancy in Pennsylvania and Wisconsin, the alert also warned of risks to pregnant women and newborns.",
+    "Earlier, last month, the Pan American Health Organization said the United States had lost its measles elimination status.",
+    "Federal health officials named regaining elimination status as their top priority and expressed support for the MMR vaccine."
+   ],
+   "gloss": {
+    "질병통제예방센터": [
+     "",
+     "Centers for Disease Control and Prevention (CDC)"
+    ],
+    "1년여": [
+     "",
+     "more than a year"
+    ],
+    "홍역": [
+     "",
+     "measles"
+    ],
+    "보건": [
+     "",
+     "(public) health"
+    ],
+    "경보": [
+     "",
+     "alert, warning"
+    ],
+    "확인된": [
+     "확인되다",
+     "confirmed"
+    ],
+    "6,943명": [
+     "",
+     "6,943 people"
+    ],
+    "2,289명": [
+     "",
+     "2,289 people"
+    ],
+    "확진자": [
+     "",
+     "confirmed patient (case)"
+    ],
+    "97%": [
+     "",
+     "97 percent"
+    ],
+    "백신": [
+     "",
+     "vaccine"
+    ],
+    "않았거나": [
+     "않다",
+     "did not, or"
+    ],
+    "접종": [
+     "",
+     "vaccination (접종 여부: whether vaccinated)"
+    ],
+    "확인되지": [
+     "확인되다",
+     "be confirmed (+ 않다: not)"
+    ],
+    "펜실베이니아": [
+     "",
+     "Pennsylvania"
+    ],
+    "위스콘신": [
+     "",
+     "Wisconsin"
+    ],
+    "150명": [
+     "",
+     "150 people"
+    ],
+    "임신": [
+     "",
+     "pregnancy"
+    ],
+    "걸리자": [
+     "걸리다",
+     "when (they) caught (a disease)"
+    ],
+    "임신부": [
+     "",
+     "pregnant woman"
+    ],
+    "신생아": [
+     "",
+     "newborn baby"
+    ],
+    "경고했다": [
+     "경고하다",
+     "warned"
+    ],
+    "범미보건기구": [
+     "",
+     "Pan American Health Organization (PAHO)"
+    ],
+    "퇴치": [
+     "",
+     "elimination, eradication"
+    ],
+    "연방": [
+     "",
+     "federal"
+    ],
+    "당국자들": [
+     "당국자",
+     "officials"
+    ],
+    "최우선": [
+     "",
+     "top priority, first and foremost"
+    ],
+    "꼽으며": [
+     "꼽다",
+     "naming (as), while naming"
+    ],
+    "MMR": [
+     "",
+     "MMR (measles, mumps, rubella)"
+    ],
+    "지지": [
+     "",
+     "support"
+    ],
+    "표명했다": [
+     "표명하다",
+     "expressed"
+    ],
+    "들어": [
+     "들다",
+     "entering (올해 들어: so far this year); (also) listening (듣다)"
+    ],
+    "해": [
+     "",
+     "year (한 해: a whole year); (also) doing (하다)"
+    ],
+    "만": [
+     "",
+     "after (a period) (1년여 만에: for the first time in over a year); only"
+    ],
+    "맞지": [
+     "맞다",
+     "get (a shot) (+ 않다: not); (also) fit, be right"
+    ],
+    "가까운": [
+     "가깝다",
+     "close (to), nearly (150명 가까운: nearly 150)"
+    ]
+   }
+  },
+  {
+   "cat": "politics",
+   "title": "아이젠코트 연정 구성, 네타냐후 시대 끝나나",
+   "warmup": "Israel’s opposition leader says he has put together a new government just before his deadline ran out. Read what still has to happen and why this could end Benjamin Netanyahu’s long rule.",
+   "s": [
+    "이스라엘 야당 지도자 가디 아이젠코트·가 일요일 이츠하크 헤르초그 대통령·에게 새 정부 구성·에 성공했다고 알렸다.",
+    "이 발표·는 연립 정부 협상·을 위해 부여된 공식 권한·이 만료되기 불과 몇 시간 전·에 나왔다.",
+    "새 정부·는 아직 120석 규모·의 크네세트·에서 신임 투표·를 통과해야 하며, 표결·은 며칠 안·에 치러질 것·으로 예상된다.",
+    "2023년 10월 하마스 공격 이후 처음 치러진 지난 10월 총선·에서·는 어느 주요 진영·도 과반 의석·을 얻지 못했다.",
+    "군 참모총장 출신·인 66세·의 아이젠코트·는 27석·을 가진 야샤르당·을 이끌고 있다.",
+    "의회·가 새 내각·을 승인하면 이스라엘 최장수 지도자·인 베냐민 네타냐후·의 집권·은 막·을 내리게 된다."
+   ],
+   "tr": [
+    "Israeli opposition leader Gadi Eisenkot informed President Isaac Herzog on Sunday that he had succeeded in forming a new government.",
+    "The announcement came just a few hours before his official mandate to negotiate a coalition government was due to expire.",
+    "The new government must still pass a confidence vote in the 120-seat Knesset, and the vote is expected within a few days.",
+    "In October’s general election, the first held since the Hamas attacks of October 2023, neither major bloc won a majority of seats.",
+    "Eisenkot, a 66-year-old former military chief of staff, leads the Yashar party, which holds 27 seats.",
+    "If parliament approves the new cabinet, the rule of Benjamin Netanyahu, Israel’s longest-serving leader, will come to an end."
+   ],
+   "gloss": {
+    "이스라엘": [
+     "",
+     "Israel"
+    ],
+    "야당": [
+     "",
+     "opposition party"
+    ],
+    "가디": [
+     "",
+     "Gadi (가디 아이젠코트: Gadi Eisenkot)"
+    ],
+    "아이젠코트": [
+     "",
+     "Eisenkot (Israeli politician Gadi Eisenkot)"
+    ],
+    "이츠하크": [
+     "",
+     "Isaac (이츠하크 헤르초그: Isaac Herzog)"
+    ],
+    "헤르초그": [
+     "",
+     "Herzog (Israel’s president Isaac Herzog)"
+    ],
+    "대통령": [
+     "",
+     "president"
+    ],
+    "구성": [
+     "",
+     "formation, forming"
+    ],
+    "성공했다고": [
+     "성공하다",
+     "(that he) succeeded"
+    ],
+    "알렸다": [
+     "알리다",
+     "informed, told"
+    ],
+    "발표": [
+     "",
+     "announcement"
+    ],
+    "연립": [
+     "",
+     "coalition (연립 정부: coalition government)"
+    ],
+    "부여된": [
+     "부여되다",
+     "given, granted"
+    ],
+    "공식": [
+     "",
+     "official"
+    ],
+    "권한": [
+     "",
+     "authority, mandate"
+    ],
+    "만료되기": [
+     "만료되다",
+     "to expire"
+    ],
+    "120석": [
+     "",
+     "120 seats"
+    ],
+    "크네세트": [
+     "",
+     "the Knesset (Israel’s parliament)"
+    ],
+    "신임": [
+     "",
+     "confidence, trust (신임 투표: confidence vote)"
+    ],
+    "투표": [
+     "",
+     "vote"
+    ],
+    "통과해야": [
+     "통과하다",
+     "must pass"
+    ],
+    "표결": [
+     "",
+     "vote (in parliament)"
+    ],
+    "치러질": [
+     "치러지다",
+     "be held"
+    ],
+    "예상된다": [
+     "예상되다",
+     "is expected"
+    ],
+    "하마스": [
+     "",
+     "Hamas"
+    ],
+    "치러진": [
+     "치러지다",
+     "(that was) held"
+    ],
+    "총선": [
+     "",
+     "general election"
+    ],
+    "진영": [
+     "",
+     "camp, bloc"
+    ],
+    "과반": [
+     "",
+     "majority, more than half"
+    ],
+    "의석": [
+     "",
+     "seat (in parliament)"
+    ],
+    "얻지": [
+     "얻다",
+     "win, gain (+ 못하다: fail to)"
+    ],
+    "참모총장": [
+     "",
+     "chief of staff (of the military)"
+    ],
+    "66세": [
+     "",
+     "66 years old"
+    ],
+    "27석": [
+     "",
+     "27 seats"
+    ],
+    "야샤르당": [
+     "",
+     "Yashar party"
+    ],
+    "의회": [
+     "",
+     "parliament"
+    ],
+    "내각": [
+     "",
+     "cabinet"
+    ],
+    "승인하면": [
+     "승인하다",
+     "if (it) approves"
+    ],
+    "최장수": [
+     "",
+     "longest-serving"
+    ],
+    "베냐민": [
+     "",
+     "Benjamin (베냐민 네타냐후: Benjamin Netanyahu)"
+    ],
+    "네타냐후": [
+     "",
+     "Netanyahu (Israeli leader Benjamin Netanyahu)"
+    ],
+    "집권": [
+     "",
+     "rule, being in power"
+    ],
+    "내리게": [
+     "내리다",
+     "lower (막을 내리게 되다: come to an end); make (a decision)"
+    ]
+   }
+  },
+  {
+   "cat": "odd",
+   "title": "산타 복장 피아니스트, 144시간 연주 도전",
+   "warmup": "A 64-year-old British piano teacher dressed as Santa is trying to set a new world record for the longest piano marathon. Read the rules he must follow and who he is raising money for.",
+   "s": [
+    "산타클로스·로 분장한 64세·의 영국 음악가·가 맨체스터 인근·의 한 쇼핑센터·에서 144시간 피아노 연주·에 도전하고 있다.",
+    "앨런 그레고리·는 2022년 루마니아 피아니스트·가 세운 130시간·의 기네스 세계 기록·을 깨려고 월요일·에 연주·를 시작했다.",
+    "규정·에 따라 그·는 한 시간·을 연주할 때마다 5분씩 쉴 수 있다.",
+    "연주 곡목·에·는 1,000곡·이 넘는 찬송가·와 크리스마스 노래, 후원자들·의 신청곡·이 포함되어 있다.",
+    "레슨비·를 낼 형편·이 안 되는 아이들·을 가르치는 피아노 교사·인 그레고리·는 위건·의 지역 단체 세 곳·을 위해 모금·을 하고 있다.",
+    "도중·에 몸·이 아파 오래 쉬어야 했던 그·는 이제 월요일·에 도전·을 마칠 것·으로 예상하고 있다."
+   ],
+   "tr": [
+    "A 64-year-old British musician dressed as Santa Claus is attempting to play the piano for 144 hours at a shopping center near Manchester.",
+    "Alan Gregory started playing on Monday to break the Guinness World Record of 130 hours set by a Romanian pianist in 2022.",
+    "Under the rules, he can rest for five minutes for every hour he plays.",
+    "His program includes more than 1,000 hymns, Christmas songs and requests from supporters.",
+    "Gregory, a piano teacher for children who cannot afford lessons, is raising money for three community groups in Wigan.",
+    "Having fallen ill along the way and needed a longer rest, he now expects to finish the challenge on Monday."
+   ],
+   "gloss": {
+    "산타클로스": [
+     "",
+     "Santa Claus"
+    ],
+    "분장한": [
+     "분장하다",
+     "dressed up (as)"
+    ],
+    "64세": [
+     "",
+     "64 years old"
+    ],
+    "음악가": [
+     "",
+     "musician"
+    ],
+    "맨체스터": [
+     "",
+     "Manchester"
+    ],
+    "인근": [
+     "",
+     "vicinity, near"
+    ],
+    "쇼핑센터": [
+     "",
+     "shopping center"
+    ],
+    "144시간": [
+     "",
+     "144 hours"
+    ],
+    "연주": [
+     "",
+     "(musical) performance, playing"
+    ],
+    "도전하고": [
+     "도전하다",
+     "attempting, taking on a challenge"
+    ],
+    "앨런": [
+     "",
+     "Alan (앨런 그레고리: Alan Gregory)"
+    ],
+    "그레고리": [
+     "",
+     "Gregory (pianist Alan Gregory)"
+    ],
+    "루마니아": [
+     "",
+     "Romania"
+    ],
+    "피아니스트": [
+     "",
+     "pianist"
+    ],
+    "세운": [
+     "세우다",
+     "(that was) set (a record)"
+    ],
+    "130시간": [
+     "",
+     "130 hours"
+    ],
+    "기네스": [
+     "",
+     "Guinness (기네스 세계 기록: Guinness World Record)"
+    ],
+    "깨려고": [
+     "깨다",
+     "in order to break"
+    ],
+    "연주할": [
+     "연주하다",
+     "play (an instrument)"
+    ],
+    "5분씩": [
+     "",
+     "five minutes each time"
+    ],
+    "쉴": [
+     "쉬다",
+     "rest (쉴 수 있다: can rest)"
+    ],
+    "곡목": [
+     "",
+     "program, list of pieces"
+    ],
+    "1,000곡": [
+     "",
+     "1,000 pieces (of music)"
+    ],
+    "찬송가": [
+     "",
+     "hymn"
+    ],
+    "크리스마스": [
+     "",
+     "Christmas"
+    ],
+    "후원자들": [
+     "후원자",
+     "supporters"
+    ],
+    "신청곡": [
+     "",
+     "requested song"
+    ],
+    "포함되어": [
+     "포함되다",
+     "included (포함되어 있다: be included)"
+    ],
+    "레슨비": [
+     "",
+     "lesson fee"
+    ],
+    "가르치는": [
+     "가르치다",
+     "(who) teaches"
+    ],
+    "위건": [
+     "",
+     "Wigan (town in England)"
+    ],
+    "도중": [
+     "",
+     "midway, along the way"
+    ],
+    "쉬어야": [
+     "쉬다",
+     "have to rest (-어야 하다: must)"
+    ],
+    "마칠": [
+     "마치다",
+     "will finish"
+    ],
+    "예상하고": [
+     "예상하다",
+     "expecting"
+    ],
+    "낼": [
+     "내다",
+     "pay (a fee); put out"
+    ],
+    "모금": [
+     "",
+     "fundraising; (also) a sip"
+    ],
+    "하고": [
+     "하다",
+     "doing (-고 있다: be ~ing); (also) and, with"
+    ],
+    "했던": [
+     "하다",
+     "(that) had to (-어야 했던)"
+    ]
+   }
+  }
+ ]
+}
