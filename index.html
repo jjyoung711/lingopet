@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.52.0', pend = false, busy = false;
+  var APPV = '12.53.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -14806,7 +14806,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const Zr = Math.max(0.6, Math.min(2.4, baseH() * 0.86 / (YP_BOX.walk[1] * bx.sz * k)));      // 302: 놀이기구에서도 펫 몸집이 땅에서와 같게
         const boxPx = (pose) => { const b = YP_BOX[pose] || YP_BOX.walk; return [b[0] * bx.sz * k * Zr, b[1] * bx.sz * k * Zr]; };
         const bodyH = (pose) => boxPx(pose)[1] / 0.86;      // 방에서 쓰는 몸: 그림이 상자 높이의 약 86%
-        const s0 = eng.sample(v, 0, reduced), [ex, ey] = bx.pt([s0.x, s0.y]);
+        const cxw = (x, w) => Math.min(st.W - 4 - w / 2, Math.max(4 + w / 2, x)), petW = () => baseH() * (P.ar || 1);      // 303: 기구가 화면 가장자리에 걸려도 펫은 화면 밖으로 나가지 않게
+        const s0 = eng.sample(v, 0, reduced), [ex0, ey] = bx.pt([s0.x, s0.y]), ex = cxw(ex0, petW());
         await walkTo(ex, ey, bodyH('walk'), bx.z + 1); if (!ok()) return;
         /* 캔버스 두 장 (기구 칸과 같은 자리 · itemBox 그대로) */
         const dpr = Math.min(2.5, window.devicePixelRatio || 1), cv = (z) => { const c = mk('canvas', 'pk-ycv'); c.width = c.height = Math.max(64, Math.round(bx.sz * dpr)); c.style.cssText = `left:${bx.L}px;top:${bx.T}px;width:${bx.sz}px;height:${bx.sz}px;z-index:${z}`; st.layer.appendChild(c); const g = c.getContext('2d'); g.setTransform(c.width / eng.size, 0, 0, c.width / eng.size, 0, 0); return { c, g }; };
@@ -14822,7 +14823,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         let last = s0, shown = '', run = null;
         const body = P.el.querySelector('.pet-body');
         function pose(s) {
-          const [px, py] = bx.pt([s.x, s.y]), fr = sheet && PD.fr[s.pose];
+          const [px0, py] = bx.pt([s.x, s.y]), fr = sheet && PD.fr[s.pose], px = cxw(px0, Math.min(boxPx(s.pose)[0], petW()));
           if (fr) {
             const [bw, bh] = boxPx(s.pose), D = Math.min(bw / fr.bb[2], bh / fr.bb[3]), ax = fr.bb[0] + (YP_AX[s.pose] || 0.5) * fr.bb[2], ay = fr.bb[1] + fr.bb[3], fx = fr.face < 0 ? -1 : 1;
             sp.style.cssText = `z-index:${bx.z + 1};left:${(px - ax * D).toFixed(1)}px;top:${(py - ay * D).toFixed(1)}px;width:${D.toFixed(1)}px;height:${D.toFixed(1)}px;transform-origin:${(ax * 100).toFixed(2)}% ${(ay * 100).toFixed(2)}%;transform:rotate(${(s.angle || 0).toFixed(4)}rad) scale(${((s.sx || 1) * fx).toFixed(4)},${(s.sy || 1).toFixed(4)})`;
@@ -14861,7 +14862,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           back.c.remove(); front.c.remove(); sp.remove(); if (baseImg) baseImg.style.opacity = '';
           P.el.classList.remove('pk-yride'); P.el.style.visibility = ''; ['--yr', '--ysx', '--ysy', '--yo'].forEach((n) => P.el.style.removeProperty(n)); body.classList.remove('walk');
           scene.ypState = null;
-          if (st === scene) { const gy = v.rig.bounds[3] - 0.006, [gx, gyy] = bx.pt([Math.min(0.95, Math.max(0.05, last.x)), Math.max(last.y, gy)]); setPet(gx, Math.min(st.H * 0.99, gyy), baseH()); }      // 펫은 그 자리 땅 위로
+          if (st === scene) { const gy = v.rig.bounds[3] - 0.006, [gx0, gyy] = bx.pt([Math.min(0.95, Math.max(0.05, last.x)), Math.max(last.y, gy)]); setPet(cxw(gx0, petW()), Math.min(st.H * 0.99, gyy), baseH()); }      // 펫은 그 자리 땅 위로
         };
         st.endAction = restore; scene.ypOn = v.id;
         try {
@@ -22716,10 +22717,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const ARTW = { entertainment: { ko: '가수' }, nature: { ko: '나무' }, culture: { ko: '구경하다', en: 'to look around or sightsee' }, science: { ko: '달' }, sports: { ko: '공' },
       economy: { ko: '원' }, society: { ko: '우리' }, health: { ko: '병원', en: 'hospital' }, politics: { ko: '나라' }, odd: { ko: '왜요?' } };
     function catArt(id) { const w = Object.assign({}, ARTW[id]); try { WordArt.apply([[w]], ART, 'il'); } catch (e) { /* 무시 */ } return w.art ? artHTML(w.art) : ''; }
-    const COIN = 10, COIN_READ = 30, GAP_MS = 320;      // 277단계: 다 듣기 = 30코인 (모든 리딩) · 섀도잉은 그대로
+    const COIN = 10, COIN_READ = 10, GAP_MS = 320;      // 303단계: 다 듣기 = 10코인 · 섀도잉 = 10코인 (읽기·섀도잉 각각)
     /* 271단계: Daily Journal — 분야별 세계 최고 학술지의 최신 논문을 원문 난이도 그대로 15문장으로 요약 (매일 아침 GitHub news/journal → en/journal.json)
-       다 들으면 30코인 · 섀도잉도 30코인 · 읽기 화면·낱말 카드·번역·섀도잉은 Daily News와 같음 */
-    const COIN_J = 30, J_LIVE = 'https://raw.githubusercontent.com/jjyoung711/lingopet/main/en/journal.json', J_DATA = 'en/journal.json';
+       다 들으면 10코인 · 섀도잉도 10코인 · 읽기 화면·낱말 카드·번역·섀도잉은 Daily News와 같음 */
+    const COIN_J = 10, J_LIVE = 'https://raw.githubusercontent.com/jjyoung711/lingopet/main/en/journal.json', J_DATA = 'en/journal.json';
     const FIELDS = [['politics', 'Politics', '#5B6CF0'], ['economics', 'Economics', '#E0A21B'], ['society', 'Society', '#E0607E'], ['science', 'Science', '#2E9BDB'],
       ['health', 'Health', '#2FB37E'], ['humanities', 'Humanities', '#8B5CF6'], ['arts', 'Arts', '#F06A3C'], ['language', 'Language', '#14A3A3']];
     const FIELD = new Map(FIELDS.map((f) => [f[0], { id: f[0], name: f[1], c: f[2] }]));
@@ -22797,7 +22798,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const nudge = (box, sel) => { const n = box.querySelector(sel); if (n) n.classList.add('next'); };
     /* 295단계: 표시 하나 — → 안 읽음 · ✓ 읽음 · 🎤 섀도잉까지 (한·중·일 읽기와 같음) */
     const markEn = (a) => { const sh = !!shadOf(a), r = sh || seenOf(a); return `<i class="en-mk ${sh ? 's on' : r ? 'r on' : 'r todo'}" role="img" aria-label="${sh ? 'Shadowing done' : r ? 'Read' : 'Not read'}">${sh ? IC.mic : r ? IC.check : IC.arrow}</i>`; };
-    /* 300단계: 다 들으면 받을 30코인이 남은 글 (글마다 한 번 · 이미 받은 글은 안 보임) */
+    /* 300단계: 다 들으면 받을 10코인이 남은 글 (글마다 한 번 · 이미 받은 글은 안 보임) */
     const coinTag = (a) => (readOf(a) ? '' : `<i class="rd-coin" role="img" aria-label="${COIN_READ} coins"><i></i>${COIN_READ}</i>`);
     const SEEN_MS = 15000;
     function seenWatch(view, a) {
@@ -22856,7 +22857,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function markRead(a) {
       if (readOf(a)) return false;
       kvSet('r:' + a.id, today());
-      try { Pet.judge('en-read:' + a.id, 'bonus', 'en-read', a.kind === 'journal' ? 'Journal' : 'Reading', COIN_READ); } catch (e) { /* 무시 */ }      // 277단계: 모든 문장을 다 들으면 30코인 (글마다 한 번)
+      try { Pet.judge('en-read:' + a.id, 'bonus', 'en-read', a.kind === 'journal' ? 'Journal' : 'Reading', COIN_READ); } catch (e) { /* 무시 */ }      // 모든 문장을 다 들으면 10코인 (글마다 한 번)
       try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
       return true;
     }
@@ -23564,7 +23565,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   function ReadKit(C) {
     /* C = { key: 'hsk', dir: 'hsk', levels: [{ k: '1', pre: 'h1', label: 'HSK 1' }…], voice: 'zh', textLang: 'zh-CN', trLang: 'ko', trIcon: '가', trName: 'Korean',
              readLang: 'zh-Latn', wbr: true, back: () => 화면, covers: () => Promise<[그림 주소…]> | null, art: [낱말…] } */
-    const LEVELS = C.levels, PER = 10, COIN = 10, COIN_READ = 30, GAP_MS = 360, K = C.key;      // 277단계: 다 듣기 = 30코인 (한·일·중) · 섀도잉은 그대로
+    const LEVELS = C.levels, PER = 10, COIN = 10, COIN_READ = 10, GAP_MS = 360, K = C.key;      // 303단계: 다 듣기 = 10코인 · 섀도잉 = 10코인 (한·일·중 읽기·섀도잉 각각)
     const X = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -23616,7 +23617,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const seenOf = (a) => readOf(a) || !!kvGet('v:' + a.id) || !!kvGet('s:' + a.id);
     /* 295단계: 표시 셋 — → 안 읽음 · ✓ 읽음 · 🎤 섀도잉까지 (모든 언어 같음) */
     const markHTML = (a, cls) => { const sh = !!shadOf(a), r = sh || seenOf(a); return `<i class="${cls}${sh ? ' shad' : r ? '' : ' todo'}" role="img" aria-label="${sh ? 'Shadowing done' : r ? 'Read' : 'Not read'}">${sh ? IC.mic : r ? IC.check : IC.arrow}</i>`; };
-    const coinTag = (a) => (readOf(a) ? '' : `<i class="rd-coin" role="img" aria-label="${COIN_READ} coins"><i></i>${COIN_READ}</i>`);      // 300단계: 다 들으면 받을 30코인
+    const coinTag = (a) => (readOf(a) ? '' : `<i class="rd-coin" role="img" aria-label="${COIN_READ} coins"><i></i>${COIN_READ}</i>`);      // 300단계: 다 들으면 받을 10코인
     const nudge = (box, sel) => { const n = box.querySelector(sel); if (n) n.classList.add('next'); };
     const SEEN_MS = 15000;
     function seenWatch(view, a) {
@@ -23667,7 +23668,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function markRead(a) {
       if (readOf(a)) return false;
       kvSet('r:' + a.id, today());
-      try { Pet.judge(K + '-read:' + a.id, 'bonus', K + '-read', 'Reading', COIN_READ); } catch (e) { /* 무시 */ }      // 277단계: 모든 문장을 다 들으면 30코인 (글마다 한 번)
+      try { Pet.judge(K + '-read:' + a.id, 'bonus', K + '-read', 'Reading', COIN_READ); } catch (e) { /* 무시 */ }      // 모든 문장을 다 들으면 10코인 (글마다 한 번)
       try { Sound.coinDing ? Sound.coinDing(0) : Sound.chime(); } catch (e) { /* 무시 */ }
       return true;
     }
@@ -25090,7 +25091,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.52.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.53.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
