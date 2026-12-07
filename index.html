@@ -20433,6 +20433,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     try { Pet.on((type) => { if (type === 'xp' || type === 'boot' || type === 'change') setTimeout(checkUp, 600); }); } catch (e) { /* 무시 */ }
     /* ── 명예의 전당 ── */
     let Lf = null, chatOff = null;
+    const HOF = { key: '', v: null };      // 309단계: 지난번 명예의 전당 목록 (앱을 켜 둔 동안)
     let tabNow = 'all';
     const Board = {
       id: 'rank',
@@ -20462,7 +20463,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const list = wrap.querySelector('.rk-list'), myNo = wrap.querySelector('.rk-myrank b');
         const j = wrap.querySelector('.rk-join'); if (j) j.addEventListener('click', () => { Sound.tap(); Cloud.signIn(); });
         /* 298단계: All 목록에서 친구 표시 — 친구면 펫 옆에 작은 친구 아이콘 · 아니면 ＋친구 단추 · 신청 중이면 모래시계 · 나에게 신청했으면 ✓(수락) (글씨 없음) */
-        const relOf = (r) => (signed && !r.me && r.user_id && typeof Friends !== 'undefined' ? Friends.rel(r.user_id) || 'none' : '');
+        const relOf = (r) => (signed && !r.me && r.user_id && typeof Friends !== 'undefined' ? Friends.rel(r.user_id) || ((FR && FR.rows.find((x) => x.user_id === r.user_id)) || {}).rel || 'none' : '');      // 309단계: 친구 목록을 받기 전에는 지난번 기록
         const frTag = (r) => { const st = relOf(r); if (!st) return '';
           if (st === 'friend') return `<i class="rk-isfr" role="img" aria-label="Friend">${FIC.friends || ''}</i>`;
           if (st === 'out') return `<i class="rk-isfr wait" role="img" aria-label="Request sent">${FIC.wait || ''}</i>`;
@@ -20572,6 +20573,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         wrap.querySelectorAll('.rk-tab').forEach((b) => b.addEventListener('click', () => { if (tabNow === b.dataset.t) return; Sound.tap(); tabNow = b.dataset.t; paint(); }));
         if (CHAT) { Chat.paintBadges(); Chat.refreshUnread(); const off = Chat.onNew(() => { if (tabNow === 'chat' && list.isConnected) paint(); }); Lf.on(window, 'pagehide', off); chatOff = off; }
         if (!online) { ALL = { rows: [meRow] }; rank = 1; myNo.textContent = '1'; paint(); return; }      // Claude 미리보기: 나만
+        /* 309단계: 들어올 때마다 로딩이 뜨지 않게 — 지난번 목록(이 기기에 저장)을 바로 그리고, 새 목록이 오면 달라졌을 때만 다시 그림 */
+        const hofKey = 'lp-hof:' + (signed ? Cloud.user.id : 'guest'), sigOf = () => JSON.stringify([ALL, FR && FR.rows, rank]);
+        let shownSig = '';
+        try {
+          const c = HOF.key === hofKey ? HOF.v : JSON.parse(localStorage.getItem(hofKey) || 'null');
+          if (c && c.all && Array.isArray(c.all.rows)) {
+            ALL = c.all; FR = signed && c.fr ? { rows: c.fr } : FR; rank = c.rank || 0;
+            ALL.rows.forEach((r) => { if (r.me) Object.assign(r, me); });      // 내 줄은 지금 XP로
+            myNo.textContent = rank ? String(rank) : '–';
+            if (FR) { const nIn = FR.rows.filter((r) => r.rel === 'in').length, cb = wrap.querySelector('.rk-tab[data-t="chat"] .ch-un'); if (cb) { cb.dataset.plus = String(nIn); try { Chat.paintBadges(); } catch (e) { /* 무시 */ } } }
+            shownSig = sigOf();
+          }
+        } catch (e) { /* 저장된 목록이 없음 */ }
+        const saveHof = () => { const v = { all: ALL, fr: FR ? FR.rows : null, rank }; HOF.key = hofKey; HOF.v = JSON.parse(JSON.stringify(v)); try { localStorage.setItem(hofKey, JSON.stringify(v)); } catch (e) { /* 무시 */ } };
         paint();
         (async () => {
           try {
@@ -20585,9 +20600,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             if (signed && !rank) { rank = await Cloud.rankOf(me.xp); extra = true; }
             ALL = { rows, extra };
             myNo.textContent = rank ? String(rank) : '–';
-            paint();
+            saveHof();
+            if (sigOf() !== shownSig || tabNow === 'chat') paint();      // 같으면 다시 그리지 않음 (깜빡임 없음 · 채팅 탭은 목록이 알아서 비교)
           } catch (e) {
             console.warn('rank', e); if (!Lf || !Lf.alive) return;
+            if (shownSig) return;      // 지난번 목록을 보여 주는 중이면 그대로
             list.innerHTML = '<li class="rk-err"><button type="button" class="rk-retry" aria-label="Try again">↻</button></li>';
             list.querySelector('.rk-retry').addEventListener('click', () => { Sound.tap(); Shell.go(Board); });
           }
@@ -21138,11 +21155,24 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* 307단계: ext = 명예의 전당 Chats 탭이 넘겨주는 친구 줄 (1:1은 친구 줄에서 · 여기서는 단톡방만) — { top, friends(rooms) → html, wire(rooms) } */
     async function paintList(list, back, ext) {
       const A = api(); if (!A || !signed()) { list.innerHTML = ''; return; }
-      if (!list.querySelector('.ch-li, .ch-tools, .rk-row')) list.innerHTML = '<li class="rk-wait"><span class="spin"></span></li>';
+      /* 309단계: 지난번 목록을 바로 그리고(로딩 없음) → 서버 것이 오면 달라졌을 때만 다시 그림 */
+      draw.list = list; draw.back = back; draw.ext = ext;
+      const me = myId(), ck = 'lp-chat-rooms:' + me;
+      let cached = RC.me === me ? RC.rooms : null;
+      if (!cached) { try { const j = JSON.parse(localStorage.getItem(ck) || 'null'); if (Array.isArray(j)) cached = j; } catch (e) { cached = null; } }
+      let sig = '';
+      if (cached || ext) { sig = JSON.stringify(cached || []); draw(cached || []); }
       let r = null; try { r = await (A.rooms ? A.rooms() : A.list()); } catch (e) { r = null; }
       if (!list.isConnected || list.dataset.tab !== 'chat') return;
-      const rooms = (r && r.ok && r.rooms) || [], me = myId();
-      UN = rooms.reduce((a, x) => a + (x.unread || 0), 0); unAt = Date.now(); paintBadges();
+      if (!r || !r.ok) { if (!sig) draw([]); return; }
+      const fresh = r.rooms || []; RC.me = me; RC.rooms = fresh; try { localStorage.setItem(ck, JSON.stringify(fresh)); } catch (e) { /* 무시 */ }
+      UN = fresh.reduce((a, x) => a + (x.unread || 0), 0); unAt = Date.now(); paintBadges();
+      if (JSON.stringify(fresh) !== sig) draw(fresh);
+    }
+    const RC = { me: '', rooms: null };
+    function draw(rooms) {
+      const A = api(), me = myId(), list = draw.list, back = draw.back, ext = draw.ext;
+      if (!list || !list.isConnected || list.dataset.tab !== 'chat') return;
       const tools = A.groupCreate ? `<li class="ch-tools"><button class="ch-newg" type="button" aria-label="New group chat">${IC.addp}<b>Group</b></button></li>` : '';      // 306단계: 단톡방 만들기
       const shown = ext ? rooms.filter((x) => x.kind === 'group') : rooms, more = ext ? ext.friends(rooms) : '';
       list.innerHTML = (ext && ext.top || '') + tools + (shown.length || more ? shown.map((x, k) => {
