@@ -91,7 +91,7 @@
     const start={x:clamp(top.x+.07,.10,.91),y:clamp(ground.y+.032,.40,.96)};
     const end={x:start.x+.04,y:start.y+.012};
     if(t<.81)return walk(room,opt.origin,start,t/.81,opt.reduced);
-    if(t<1.27)return jumpTo(room,start,top,(t-.81)/.46,opt.reduced);
+    if(t<1.27)return jumpTo(room,start,top,(t-.81)/.46,opt.reduced,Math.max(36,Math.abs(start.y-top.y)*H*.5+20));      /* 300: 무대 앞판을 타고 오르지 않게 높이 뛰어올라 위에서 내려앉음 */
     if(t<5.35){
       const beat=Number.isFinite(opt.beatTime)?opt.beatTime*2:(t-1.27)*2;
       const index=Math.floor(beat),u=unit(beat),seq=['danceLeft','danceRight','danceHop','danceRight'];
@@ -100,7 +100,7 @@
       const p={x:top.x+Math.sin(phase)*.017*amplitude,y:top.y-(step==='danceHop'?Math.sin(u*Math.PI)*.042:Math.abs(Math.sin(phase))*.008)*amplitude};
       return state(room,step,p,{phase:'dance',layer:i.z+.001,angle:Math.sin(phase)*.048*amplitude});
     }
-    return jumpTo(room,top,end,clamp((t-5.35)/.65),opt.reduced,30);
+    return jumpTo(room,top,end,clamp((t-5.35)/.65),opt.reduced,Math.max(30,Math.abs(end.y-top.y)*H*.5+20));
   }
   function spinning(room,i,t,opt){
     const rig=i.item.rig,top=i.point(rig.top),bottom=i.point(rig.bottom);
