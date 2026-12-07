@@ -1,0 +1,980 @@
+{
+ "version": 1,
+ "imageBase": "./",
+ "starter": {
+  "wall": "basic",
+  "floor": "basic",
+  "toilet": "basic",
+  "sink": "basic",
+  "tub": "basic",
+  "head": "basic"
+ },
+ "slots": {
+  "wall": [
+   "벽지",
+   "Wallpaper"
+  ],
+  "floor": [
+   "바닥",
+   "Floor"
+  ],
+  "toilet": [
+   "변기",
+   "Toilet"
+  ],
+  "sink": [
+   "세면대",
+   "Sink"
+  ],
+  "tub": [
+   "욕조",
+   "Bathtub"
+  ],
+  "head": [
+   "샤워기 헤드",
+   "Shower head"
+  ]
+ },
+ "themes": [
+  {
+   "id": "basic",
+   "name": {
+    "ko": "베이직",
+    "en": "Basic"
+   },
+   "tier": 1
+  },
+  {
+   "id": "modern",
+   "name": {
+    "ko": "모던 시티",
+    "en": "Modern City"
+   },
+   "tier": 2
+  },
+  {
+   "id": "gothic",
+   "name": {
+    "ko": "고딕",
+    "en": "Gothic"
+   },
+   "tier": 3
+  },
+  {
+   "id": "baroque",
+   "name": {
+    "ko": "바로크",
+    "en": "Baroque"
+   },
+   "tier": 4
+  },
+  {
+   "id": "dancheong",
+   "name": {
+    "ko": "단청 한옥",
+    "en": "Hanok Palace"
+   },
+   "tier": 3
+  },
+  {
+   "id": "royal",
+   "name": {
+    "ko": "클래식 로열",
+    "en": "Classic Royal"
+   },
+   "tier": 2
+  },
+  {
+   "id": "princess",
+   "name": {
+    "ko": "공주",
+    "en": "Princess"
+   },
+   "tier": 3
+  },
+  {
+   "id": "space",
+   "name": {
+    "ko": "우주",
+    "en": "Space"
+   },
+   "tier": 4
+  },
+  {
+   "id": "brick_pop",
+   "name": {
+    "ko": "블록 팝",
+    "en": "Brick Pop"
+   },
+   "tier": 3
+  },
+  {
+   "id": "cozy_cabin",
+   "name": {
+    "ko": "숲속 오두막",
+    "en": "Cozy Cabin"
+   },
+   "tier": 2
+  },
+  {
+   "id": "pure_white",
+   "name": {
+    "ko": "퓨어 화이트",
+    "en": "Pure White"
+   },
+   "tier": 2
+  },
+  {
+   "id": "jungle_haven",
+   "name": {
+    "ko": "정글",
+    "en": "Jungle Haven"
+   },
+   "tier": 4
+  },
+  {
+   "id": "default",
+   "name": {
+    "ko": "낡은 방",
+    "en": "Old Room"
+   },
+   "tier": 2
+  },
+  {
+   "id": "oak",
+   "name": {
+    "ko": "오크",
+    "en": "Cozy Oak"
+   },
+   "tier": 2
+  },
+  {
+   "id": "ribbon",
+   "name": {
+    "ko": "리본 궁전",
+    "en": "Ribbon Palace"
+   },
+   "tier": 3
+  },
+  {
+   "id": "lavender",
+   "name": {
+    "ko": "라벤더 드림",
+    "en": "Lavender Dream"
+   },
+   "tier": 3
+  },
+  {
+   "id": "forest",
+   "name": {
+    "ko": "숲속 코티지",
+    "en": "Forest Cottage"
+   },
+   "tier": 2
+  },
+  {
+   "id": "moon",
+   "name": {
+    "ko": "달 기지",
+    "en": "Moon Station"
+   },
+   "tier": 4
+  }
+ ],
+ "items": [
+  {
+   "id": "bathroom.basic.wall",
+   "theme": "basic",
+   "slot": "wall",
+   "image": "art/basic/wall.png",
+   "starter": true
+  },
+  {
+   "id": "bathroom.basic.floor",
+   "theme": "basic",
+   "slot": "floor",
+   "image": "art/basic/floor.png",
+   "starter": true
+  },
+  {
+   "id": "bathroom.basic.toilet",
+   "theme": "basic",
+   "slot": "toilet",
+   "image": "art/basic/toilet.png",
+   "starter": true
+  },
+  {
+   "id": "bathroom.basic.sink",
+   "theme": "basic",
+   "slot": "sink",
+   "image": "art/basic/sink.png",
+   "starter": true
+  },
+  {
+   "id": "bathroom.basic.tub",
+   "theme": "basic",
+   "slot": "tub",
+   "image": "art/basic/tub.png",
+   "starter": true,
+   "water": "art/basic/water.png",
+   "front": "art/basic/tub-front.png"
+  },
+  {
+   "id": "bathroom.basic.head",
+   "theme": "basic",
+   "slot": "head",
+   "image": "art/basic/head.png",
+   "starter": true
+  },
+  {
+   "id": "bathroom.modern.wall",
+   "theme": "modern",
+   "slot": "wall",
+   "image": "art/modern/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.modern.floor",
+   "theme": "modern",
+   "slot": "floor",
+   "image": "art/modern/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.modern.toilet",
+   "theme": "modern",
+   "slot": "toilet",
+   "image": "art/modern/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.modern.sink",
+   "theme": "modern",
+   "slot": "sink",
+   "image": "art/modern/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.modern.tub",
+   "theme": "modern",
+   "slot": "tub",
+   "image": "art/modern/tub.png",
+   "starter": false,
+   "water": "art/modern/water.png",
+   "front": "art/modern/tub-front.png"
+  },
+  {
+   "id": "bathroom.modern.head",
+   "theme": "modern",
+   "slot": "head",
+   "image": "art/modern/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.gothic.wall",
+   "theme": "gothic",
+   "slot": "wall",
+   "image": "art/gothic/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.gothic.floor",
+   "theme": "gothic",
+   "slot": "floor",
+   "image": "art/gothic/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.gothic.toilet",
+   "theme": "gothic",
+   "slot": "toilet",
+   "image": "art/gothic/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.gothic.sink",
+   "theme": "gothic",
+   "slot": "sink",
+   "image": "art/gothic/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.gothic.tub",
+   "theme": "gothic",
+   "slot": "tub",
+   "image": "art/gothic/tub.png",
+   "starter": false,
+   "water": "art/gothic/water.png",
+   "front": "art/gothic/tub-front.png"
+  },
+  {
+   "id": "bathroom.gothic.head",
+   "theme": "gothic",
+   "slot": "head",
+   "image": "art/gothic/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.baroque.wall",
+   "theme": "baroque",
+   "slot": "wall",
+   "image": "art/baroque/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.baroque.floor",
+   "theme": "baroque",
+   "slot": "floor",
+   "image": "art/baroque/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.baroque.toilet",
+   "theme": "baroque",
+   "slot": "toilet",
+   "image": "art/baroque/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.baroque.sink",
+   "theme": "baroque",
+   "slot": "sink",
+   "image": "art/baroque/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.baroque.tub",
+   "theme": "baroque",
+   "slot": "tub",
+   "image": "art/baroque/tub.png",
+   "starter": false,
+   "water": "art/baroque/water.png",
+   "front": "art/baroque/tub-front.png"
+  },
+  {
+   "id": "bathroom.baroque.head",
+   "theme": "baroque",
+   "slot": "head",
+   "image": "art/baroque/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.dancheong.wall",
+   "theme": "dancheong",
+   "slot": "wall",
+   "image": "art/dancheong/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.dancheong.floor",
+   "theme": "dancheong",
+   "slot": "floor",
+   "image": "art/dancheong/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.dancheong.toilet",
+   "theme": "dancheong",
+   "slot": "toilet",
+   "image": "art/dancheong/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.dancheong.sink",
+   "theme": "dancheong",
+   "slot": "sink",
+   "image": "art/dancheong/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.dancheong.tub",
+   "theme": "dancheong",
+   "slot": "tub",
+   "image": "art/dancheong/tub.png",
+   "starter": false,
+   "water": "art/dancheong/water.png",
+   "front": "art/dancheong/tub-front.png"
+  },
+  {
+   "id": "bathroom.dancheong.head",
+   "theme": "dancheong",
+   "slot": "head",
+   "image": "art/dancheong/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.royal.wall",
+   "theme": "royal",
+   "slot": "wall",
+   "image": "art/royal/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.royal.floor",
+   "theme": "royal",
+   "slot": "floor",
+   "image": "art/royal/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.royal.toilet",
+   "theme": "royal",
+   "slot": "toilet",
+   "image": "art/royal/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.royal.sink",
+   "theme": "royal",
+   "slot": "sink",
+   "image": "art/royal/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.royal.tub",
+   "theme": "royal",
+   "slot": "tub",
+   "image": "art/royal/tub.png",
+   "starter": false,
+   "water": "art/royal/water.png",
+   "front": "art/royal/tub-front.png"
+  },
+  {
+   "id": "bathroom.royal.head",
+   "theme": "royal",
+   "slot": "head",
+   "image": "art/royal/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.princess.wall",
+   "theme": "princess",
+   "slot": "wall",
+   "image": "art/princess/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.princess.floor",
+   "theme": "princess",
+   "slot": "floor",
+   "image": "art/princess/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.princess.toilet",
+   "theme": "princess",
+   "slot": "toilet",
+   "image": "art/princess/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.princess.sink",
+   "theme": "princess",
+   "slot": "sink",
+   "image": "art/princess/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.princess.tub",
+   "theme": "princess",
+   "slot": "tub",
+   "image": "art/princess/tub.png",
+   "starter": false,
+   "water": "art/princess/water.png",
+   "front": "art/princess/tub-front.png"
+  },
+  {
+   "id": "bathroom.princess.head",
+   "theme": "princess",
+   "slot": "head",
+   "image": "art/princess/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.space.wall",
+   "theme": "space",
+   "slot": "wall",
+   "image": "art/space/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.space.floor",
+   "theme": "space",
+   "slot": "floor",
+   "image": "art/space/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.space.toilet",
+   "theme": "space",
+   "slot": "toilet",
+   "image": "art/space/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.space.sink",
+   "theme": "space",
+   "slot": "sink",
+   "image": "art/space/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.space.tub",
+   "theme": "space",
+   "slot": "tub",
+   "image": "art/space/tub.png",
+   "starter": false,
+   "water": "art/space/water.png",
+   "front": "art/space/tub-front.png"
+  },
+  {
+   "id": "bathroom.space.head",
+   "theme": "space",
+   "slot": "head",
+   "image": "art/space/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.brick_pop.wall",
+   "theme": "brick_pop",
+   "slot": "wall",
+   "image": "art/brick_pop/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.brick_pop.floor",
+   "theme": "brick_pop",
+   "slot": "floor",
+   "image": "art/brick_pop/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.brick_pop.toilet",
+   "theme": "brick_pop",
+   "slot": "toilet",
+   "image": "art/brick_pop/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.brick_pop.sink",
+   "theme": "brick_pop",
+   "slot": "sink",
+   "image": "art/brick_pop/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.brick_pop.tub",
+   "theme": "brick_pop",
+   "slot": "tub",
+   "image": "art/brick_pop/tub.png",
+   "starter": false,
+   "water": "art/brick_pop/water.png",
+   "front": "art/brick_pop/tub-front.png"
+  },
+  {
+   "id": "bathroom.brick_pop.head",
+   "theme": "brick_pop",
+   "slot": "head",
+   "image": "art/brick_pop/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.cozy_cabin.wall",
+   "theme": "cozy_cabin",
+   "slot": "wall",
+   "image": "art/cozy_cabin/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.cozy_cabin.floor",
+   "theme": "cozy_cabin",
+   "slot": "floor",
+   "image": "art/cozy_cabin/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.cozy_cabin.toilet",
+   "theme": "cozy_cabin",
+   "slot": "toilet",
+   "image": "art/cozy_cabin/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.cozy_cabin.sink",
+   "theme": "cozy_cabin",
+   "slot": "sink",
+   "image": "art/cozy_cabin/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.cozy_cabin.tub",
+   "theme": "cozy_cabin",
+   "slot": "tub",
+   "image": "art/cozy_cabin/tub.png",
+   "starter": false,
+   "water": "art/cozy_cabin/water.png",
+   "front": "art/cozy_cabin/tub-front.png"
+  },
+  {
+   "id": "bathroom.cozy_cabin.head",
+   "theme": "cozy_cabin",
+   "slot": "head",
+   "image": "art/cozy_cabin/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.pure_white.wall",
+   "theme": "pure_white",
+   "slot": "wall",
+   "image": "art/pure_white/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.pure_white.floor",
+   "theme": "pure_white",
+   "slot": "floor",
+   "image": "art/pure_white/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.pure_white.toilet",
+   "theme": "pure_white",
+   "slot": "toilet",
+   "image": "art/pure_white/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.pure_white.sink",
+   "theme": "pure_white",
+   "slot": "sink",
+   "image": "art/pure_white/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.pure_white.tub",
+   "theme": "pure_white",
+   "slot": "tub",
+   "image": "art/pure_white/tub.png",
+   "starter": false,
+   "water": "art/pure_white/water.png",
+   "front": "art/pure_white/tub-front.png"
+  },
+  {
+   "id": "bathroom.pure_white.head",
+   "theme": "pure_white",
+   "slot": "head",
+   "image": "art/pure_white/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.jungle_haven.wall",
+   "theme": "jungle_haven",
+   "slot": "wall",
+   "image": "art/jungle_haven/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.jungle_haven.floor",
+   "theme": "jungle_haven",
+   "slot": "floor",
+   "image": "art/jungle_haven/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.jungle_haven.toilet",
+   "theme": "jungle_haven",
+   "slot": "toilet",
+   "image": "art/jungle_haven/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.jungle_haven.sink",
+   "theme": "jungle_haven",
+   "slot": "sink",
+   "image": "art/jungle_haven/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.jungle_haven.tub",
+   "theme": "jungle_haven",
+   "slot": "tub",
+   "image": "art/jungle_haven/tub.png",
+   "starter": false,
+   "water": "art/jungle_haven/water.png",
+   "front": "art/jungle_haven/tub-front.png"
+  },
+  {
+   "id": "bathroom.jungle_haven.head",
+   "theme": "jungle_haven",
+   "slot": "head",
+   "image": "art/jungle_haven/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.default.wall",
+   "theme": "default",
+   "slot": "wall",
+   "image": "art/default/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.default.floor",
+   "theme": "default",
+   "slot": "floor",
+   "image": "art/default/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.default.toilet",
+   "theme": "default",
+   "slot": "toilet",
+   "image": "art/default/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.default.sink",
+   "theme": "default",
+   "slot": "sink",
+   "image": "art/default/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.default.tub",
+   "theme": "default",
+   "slot": "tub",
+   "image": "art/default/tub.png",
+   "starter": false,
+   "water": "art/default/water.png",
+   "front": "art/default/tub-front.png"
+  },
+  {
+   "id": "bathroom.default.head",
+   "theme": "default",
+   "slot": "head",
+   "image": "art/default/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.oak.wall",
+   "theme": "oak",
+   "slot": "wall",
+   "image": "art/oak/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.oak.floor",
+   "theme": "oak",
+   "slot": "floor",
+   "image": "art/oak/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.oak.toilet",
+   "theme": "oak",
+   "slot": "toilet",
+   "image": "art/oak/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.oak.sink",
+   "theme": "oak",
+   "slot": "sink",
+   "image": "art/oak/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.oak.tub",
+   "theme": "oak",
+   "slot": "tub",
+   "image": "art/oak/tub.png",
+   "starter": false,
+   "water": "art/oak/water.png",
+   "front": "art/oak/tub-front.png"
+  },
+  {
+   "id": "bathroom.oak.head",
+   "theme": "oak",
+   "slot": "head",
+   "image": "art/oak/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.ribbon.wall",
+   "theme": "ribbon",
+   "slot": "wall",
+   "image": "art/ribbon/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.ribbon.floor",
+   "theme": "ribbon",
+   "slot": "floor",
+   "image": "art/ribbon/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.ribbon.toilet",
+   "theme": "ribbon",
+   "slot": "toilet",
+   "image": "art/ribbon/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.ribbon.sink",
+   "theme": "ribbon",
+   "slot": "sink",
+   "image": "art/ribbon/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.ribbon.tub",
+   "theme": "ribbon",
+   "slot": "tub",
+   "image": "art/ribbon/tub.png",
+   "starter": false,
+   "water": "art/ribbon/water.png",
+   "front": "art/ribbon/tub-front.png"
+  },
+  {
+   "id": "bathroom.ribbon.head",
+   "theme": "ribbon",
+   "slot": "head",
+   "image": "art/ribbon/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.lavender.wall",
+   "theme": "lavender",
+   "slot": "wall",
+   "image": "art/lavender/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.lavender.floor",
+   "theme": "lavender",
+   "slot": "floor",
+   "image": "art/lavender/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.lavender.toilet",
+   "theme": "lavender",
+   "slot": "toilet",
+   "image": "art/lavender/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.lavender.sink",
+   "theme": "lavender",
+   "slot": "sink",
+   "image": "art/lavender/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.lavender.tub",
+   "theme": "lavender",
+   "slot": "tub",
+   "image": "art/lavender/tub.png",
+   "starter": false,
+   "water": "art/lavender/water.png",
+   "front": "art/lavender/tub-front.png"
+  },
+  {
+   "id": "bathroom.lavender.head",
+   "theme": "lavender",
+   "slot": "head",
+   "image": "art/lavender/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.forest.wall",
+   "theme": "forest",
+   "slot": "wall",
+   "image": "art/forest/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.forest.floor",
+   "theme": "forest",
+   "slot": "floor",
+   "image": "art/forest/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.forest.toilet",
+   "theme": "forest",
+   "slot": "toilet",
+   "image": "art/forest/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.forest.sink",
+   "theme": "forest",
+   "slot": "sink",
+   "image": "art/forest/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.forest.tub",
+   "theme": "forest",
+   "slot": "tub",
+   "image": "art/forest/tub.png",
+   "starter": false,
+   "water": "art/forest/water.png",
+   "front": "art/forest/tub-front.png"
+  },
+  {
+   "id": "bathroom.forest.head",
+   "theme": "forest",
+   "slot": "head",
+   "image": "art/forest/head.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.moon.wall",
+   "theme": "moon",
+   "slot": "wall",
+   "image": "art/moon/wall.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.moon.floor",
+   "theme": "moon",
+   "slot": "floor",
+   "image": "art/moon/floor.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.moon.toilet",
+   "theme": "moon",
+   "slot": "toilet",
+   "image": "art/moon/toilet.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.moon.sink",
+   "theme": "moon",
+   "slot": "sink",
+   "image": "art/moon/sink.png",
+   "starter": false
+  },
+  {
+   "id": "bathroom.moon.tub",
+   "theme": "moon",
+   "slot": "tub",
+   "image": "art/moon/tub.png",
+   "starter": false,
+   "water": "art/moon/water.png",
+   "front": "art/moon/tub-front.png"
+  },
+  {
+   "id": "bathroom.moon.head",
+   "theme": "moon",
+   "slot": "head",
+   "image": "art/moon/head.png",
+   "starter": false
+  }
+ ],
+ "rig": "art/geometry.json",
+ "actors": "pets/index.json"
+}
