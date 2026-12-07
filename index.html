@@ -14928,13 +14928,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         }
         const inside = kind === 'sit' || kind === 'nap' || kind === 'splash' || kind === 'dig' && !!v.front;
         const H2 = baseH();
-        if (st.dest === 'yard' && (kind === 'splash' || kind === 'dig') && window.LingoPetActions) {
+        if ((st.dest === 'yard' && (kind === 'splash' || kind === 'dig') || st.dest === 'beach' && kind === 'dig') && window.LingoPetActions) {      // 302: 바다 모래성도 마당 모래놀이통과 같은 땅 파는 동작
           const player = window.LingoPetActions, pet = st.pet, host = pet.el.querySelector('.rm-hop');
           const key = kind === 'splash' ? 'pool' : 'sandbox';
           const data = await player.prepare(pet.pid, Baby.stage() === 'baby' ? 'baby' : 'young');
           if (!ok()) return;
           if (data?.clips[key]) {
-            const [nx, ny] = near(), direction = bx.gx >= nx ? 1 : -1, edge = key === 'pool' && data.poolMode === 'edge';
+            const flat = st.dest === 'beach', [nx, ny] = flat ? [fx0, fy0] : near(), direction = bx.gx >= nx ? 1 : -1, edge = key === 'pool' && data.poolMode === 'edge';
             const H0 = baseH(), H1 = H2;
             const tx = edge ? bx.gx - direction*bx.sz*.29 : fx0;
             const ty = edge ? Math.min(st.H*.985, bx.gy - bx.sz*.06) : fy0;
@@ -14967,7 +14967,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
                   if (phase === 'enter' || phase === 'approach') p = u;
                   if (phase === 'exit') p = 1-u;
                   let sk = sinkable && !reduced ? p : 0, zin = p >= 0.5;
-                  if (!edge && !reduced && (phase === 'enter' || phase === 'approach' || phase === 'exit')) {      // 300단계: 풀장·모래놀이통 테두리를 뛰어넘음 — 꼭대기에서 발이 테두리(물 높이)보다 위, 그때 안쪽으로 · 물에 잠기기는 내려앉으면서
+                  if (!edge && !flat && !reduced && (phase === 'enter' || phase === 'approach' || phase === 'exit')) {      // 300단계: 풀장·모래놀이통 테두리를 뛰어넘음 — 꼭대기에서 발이 테두리(물 높이)보다 위, 그때 안쪽으로 · 물에 잠기기는 내려앉으면서
                     const top = Math.min(ty, key === 'pool' ? wl : ty) - bx.sz * 0.07, A = Math.max(Math.min(H0*.46, bx.sz*.17), (ny + ty) / 2 - top);
                     hop = 4*u*(1-u) * A; zin = phase !== 'exit' ? u >= 0.5 : u < 0.5;
                     sk = sinkable ? (phase !== 'exit' ? Math.max(0, u * 2 - 1) : Math.max(0, 1 - u * 2)) : 0;
