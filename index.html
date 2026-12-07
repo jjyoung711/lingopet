@@ -23551,6 +23551,19 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       del(r) { const k = this.key(r), L = this.all(), M = L.filter((x) => this.key(x) !== k); if (M.length !== L.length) { this.put(M); return true; } return false; },
       count(p) { return this.all().filter((x) => !p || x.p === p).length; },
     };
+    /* 300단계: 풀던 판 — 30문제(지문 10개)를 다 풀기 전에 나가면 다음에 그 자리부터 (계정과 같이 저장) */
+    const Run = {
+      get(p) { try { const v = JSON.parse(kvGet('run' + p) || 'null'); return v && typeof v === 'object' && Array.isArray(v.ids) ? v : null; } catch (e) { return null; } },
+      put(p, v) { kvSet('run' + p, v ? JSON.stringify(v) : ''); },
+    };
+    function askResume(v, at, total, label, go, fresh) {
+      v.classList.add('scroll');
+      const s = el('section', 'fin tc-fin tc-resume', `<h2>Resume?</h2><p class="tc-score"><b>${at}</b><span>/ ${total}</span></p><div class="btns"><button class="cta" type="button" data-a="go">Resume</button><button class="ghost" type="button" data-a="new">${label}</button></div>`);
+      s.querySelector('[data-a="go"]').addEventListener('click', () => { Sound.tap(); go(); });
+      s.querySelector('[data-a="new"]').addEventListener('click', () => { Sound.tap(); fresh(); });
+      v.appendChild(s);
+      setTimeout(() => { const b = s.querySelector('[data-a="go"]'); if (b.isConnected) b.focus({ preventScroll: true }); }, 60);
+    }
     const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     /* 아직 안 푼 것부터 n개 — 모자라면 새 바퀴(푼 기록을 비우고 이번 판에 나온 것만 남김) */
     function pick(part, n) {
@@ -23701,14 +23714,27 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         loadingBox(v, ['5'], () => start(v, arg));
       }
       function start(v, arg) {
-        const retry = !!arg.retry;
-        const items = retry ? Wrong.all().filter((x) => x.p === '5').slice(0, N5).map((w) => DATA['5'].byId.get(w.id)).filter(Boolean) : pick('5', N5);
+        const retry = !!arg.retry, B = DATA['5'].byId;
+        let run = retry ? null : Run.get('5');
+        if (run && !(run.ids.length && run.ids.every((id) => B.has(id)) && run.i >= 0 && run.i < run.ids.length)) { Run.put('5', null); run = null; }
+        if (run && run.i > 0) { askResume(v, run.i, run.ids.length, 'New ' + N5, () => go(v, retry, run), () => { Run.put('5', null); go(v, retry, null); }); return; }
+        go(v, retry, run);
+      }
+      function go(v, retry, run) {
+        const B = DATA['5'].byId;
+        const items = retry ? Wrong.all().filter((x) => x.p === '5').slice(0, N5).map((w) => B.get(w.id)).filter(Boolean) : run ? run.ids.map((id) => B.get(id)) : pick('5', N5);
         if (!items.length) { Shell.go(Menu); return; }
         try { CoinFx.restart(); } catch (e) { /* 무시 */ }
         const prog = progressBar(); Shell.sub(prog.el);
-        G = { v, items, i: 0, right: 0, misses: [], retry, seen: Seen.of('5'), prog, nx: null, lock: false };
+        const miss = run && Array.isArray(run.miss) ? run.miss.filter((m) => m && B.has(m.id)) : [];
+        G = { v, items, i: run ? run.i : 0, right: run ? +run.right || 0 : 0, misses: miss.map((m) => missP5(B.get(m.id), m.you)), miss, retry, seen: Seen.of('5'), prog, nx: null, lock: false };
+        if (!retry) keep(G.i);
         v.classList.add('scroll'); v.replaceChildren(el('section', 'tc-q5'));
         show();
+      }
+      function keep(at) {                                            // 300: 다음에 이어 풀 자리 (다 풀면 지움)
+        const g = G; if (!g || g.retry) return;
+        Run.put('5', at < g.items.length ? { ids: g.items.map((x) => x.id), i: at, right: g.right, miss: g.miss } : null);
       }
       function show() {
         const g = G, q = g.items[g.i], o = order({ o: q.o, a: 0 }), box = g.v.querySelector('.tc-q5');
@@ -23736,10 +23762,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         } else {
           try { Sound.fail ? Sound.fail() : Sound.error(); } catch (e) { /* 무시 */ }
           fb.innerHTML = `<div class="tc-why">${whyHTML(q.why, false, q.tag)}</div>`;
-          g.misses.push(missP5(q, o.o[i]));
+          g.misses.push(missP5(q, o.o[i])); g.miss.push({ id: q.id, you: o.o[i] });
           Wrong.add({ p: '5', id: q.id, you: o.o[i] });
           pay('5', false, g.retry);
         }
+        keep(g.i + 1);
         g.nx = ok && !q.why ? later(next, NEXT_OK, g.v) : waitNext(fb, next);
       }
       function next() {
@@ -23778,21 +23805,45 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const by = new Map();
           Wrong.all().filter((x) => x.p === 'r').forEach((w) => { const p = DATA.r.byId.get(w.id); if (!p || !p.qs[w.q]) return; if (!by.has(w.id)) { if (by.size >= NRC) return; by.set(w.id, { p, qi: [] }); } by.get(w.id).qi.push(w.q); });
           sets = [...by.values()].map((x) => ({ p: x.p, qi: x.qi.sort((a, b) => a - b) }));
-        } else sets = pick('r', NRC).map((p) => ({ p, qi: p.qs.map((_, i) => i) }));
+        } else {
+          let run = Run.get('r');
+          const B = DATA.r.byId, ok = (r) => r.ids.length && r.ids.every((id) => B.has(id)) && r.si >= 0 && r.si < r.ids.length && r.qk >= 0 && r.qk < B.get(r.ids[r.si]).qs.length;
+          if (run && !ok(run)) { Run.put('r', null); run = null; }
+          if (run && run.n > 0 && !arg.run) {
+            const tot = run.ids.reduce((n, id) => n + B.get(id).qs.length, 0);
+            askResume(v, run.n, tot, 'New ' + NRC, () => start(v, { run }), () => { Run.put('r', null); start(v, { run: false }); }); return;
+          }
+          if (arg.run === false) run = null;
+          sets = run ? run.ids.map((id) => ({ p: B.get(id), qi: B.get(id).qs.map((_, i) => i) })) : pick('r', NRC).map((p) => ({ p, qi: p.qs.map((_, i) => i) }));
+          arg = { run };
+        }
         if (!sets.length) { Shell.go(Menu); return; }
         try { CoinFx.restart(); } catch (e) { /* 무시 */ }
         const total = sets.reduce((n, s) => n + s.qi.length, 0);
         const prog = progressBar(); Shell.sub(prog.el);
-        G = { v, sets, si: 0, qk: 0, n: 0, total, right: 0, misses: [], retry, seen: Seen.of('r'), prog, nx: null, lock: false };
+        const run = arg.run, miss = run && Array.isArray(run.miss) ? run.miss.filter((m) => m && DATA.r.byId.has(m.id) && DATA.r.byId.get(m.id).qs[m.q]) : [];
+        G = { v, sets, si: run ? run.si : 0, qk: run ? run.qk : 0, n: run ? +run.n || 0 : 0, total, right: run ? +run.right || 0 : 0, miss, retry, seen: Seen.of('r'), prog, nx: null, lock: false };
+        G.misses = miss.map((m) => { const p = DATA.r.byId.get(m.id); return missR(p, p.qs[m.q], m.you); });
+        if (!retry) keep(G.si, G.qk, G.n);
         v.classList.remove('scroll'); v.replaceChildren(el('section', 'tc-rc', '<div class="tc-doc" tabindex="-1"></div><div class="tc-qp"></div>'));
-        passage();
+        passage(!!run);
       }
-      function passage() {
+      function keep(si, qk, n) {                                      // 300: 다음에 이어 풀 자리 (다 풀면 지움)
+        const g = G; if (!g || g.retry) return;
+        Run.put('r', si < g.sets.length ? { ids: g.sets.map((s) => s.p.id), si, qk, n, right: g.right, miss: g.miss } : null);
+      }
+      function reveal(doc, s, qi, q) {                                // 푼 빈칸·문장 자리에 정답
+        const corr = q.o[q.a || 0];
+        if (s.p.part === 6) { const b = doc.querySelector(`.tc-blank[data-b="${qi + 1}"]`); if (b) { b.classList.remove('now'); b.classList.add('ok', /\s\S+\s\S+\s/.test(corr) ? 'long' : 'w'); b.textContent = corr; } }
+        if (q.fix) { doc.querySelectorAll('.tc-mark').forEach((m) => m.classList.remove('now')); const m = doc.querySelector(`.tc-mark[data-m="${(q.a || 0) + 1}"]`), ins = /"([^"]+)"\s*$/.exec(q.s); if (m && ins) { m.classList.add('put', 'ok'); m.textContent = ins[1]; } }
+      }
+      function passage(resume) {
         const g = G, s = g.sets[g.si], doc = g.v.querySelector('.tc-doc');
         doc.classList.remove('in'); void doc.offsetWidth;
         doc.innerHTML = `<div class="tc-pp">${docHTML(s.p)}</div>`; doc.scrollTop = 0; doc.classList.add('in');
         doc.dataset.part = s.p.part;
-        g.qk = 0; question();
+        if (resume) { for (let k = 0; k < g.qk; k++) { const qi = s.qi[k]; reveal(doc, s, qi, s.p.qs[qi]); } } else g.qk = 0;
+        question();
       }
       function question() {
         const g = G, s = g.sets[g.si], qi = s.qi[g.qk], q = s.p.qs[qi], o = order(q), qp = g.v.querySelector('.tc-qp'), doc = g.v.querySelector('.tc-doc');
@@ -23818,9 +23869,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const { s, qi, q, o } = g.cur, ok = i === o.a, card = g.v.querySelector('.tc-qp .tc-slide:not(.out)'), doc = g.v.querySelector('.tc-doc');
         const bs = card.querySelectorAll('.tc-opt'); card.classList.add('done');
         bs[o.a].classList.add('right'); if (!ok) bs[i].classList.add('wrong');
-        const fb = card.querySelector('.tc-fb'), corr = q.o[q.a || 0];
-        if (s.p.part === 6) { const b = doc.querySelector(`.tc-blank[data-b="${qi + 1}"]`); if (b) { b.classList.remove('now'); b.classList.add('ok', /\s\S+\s\S+\s/.test(corr) ? 'long' : 'w'); b.textContent = corr; } }
-        if (q.fix) { doc.querySelectorAll('.tc-mark').forEach((m) => m.classList.remove('now')); const m = doc.querySelector(`.tc-mark[data-m="${(q.a || 0) + 1}"]`), ins = /"([^"]+)"\s*$/.exec(q.s); if (m && ins) { m.classList.add('put', 'ok'); m.textContent = ins[1]; } }
+        const fb = card.querySelector('.tc-fb');
+        reveal(doc, s, qi, q);
         if (!g.retry) g.seen.add(s.p.id);
         if (ok) {
           g.right++; Sound.success ? Sound.success() : Sound.chime();
@@ -23831,10 +23881,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         } else {
           try { Sound.fail ? Sound.fail() : Sound.error(); } catch (e) { /* 무시 */ }
           fb.innerHTML = `<div class="tc-why">${whyHTML(q.why, s.p.part === 7)}</div>`; g.v.querySelector('.tc-rc').classList.add('why');
-          g.misses.push(missR(s.p, q, o.o[i]));
+          g.misses.push(missR(s.p, q, o.o[i])); g.miss.push({ id: s.p.id, q: qi, you: o.o[i] });
           Wrong.add({ p: 'r', id: s.p.id, q: qi, you: o.o[i] });
           pay('r', false, g.retry);
         }
+        if (g.qk + 1 < s.qi.length) keep(g.si, g.qk + 1, g.n + 1); else keep(g.si + 1, 0, g.n + 1);
         g.nx = ok && !q.why ? later(next, NEXT_OK, g.v.querySelector('.tc-qp')) : waitNext(fb, next);
       }
       function next() {
@@ -23912,7 +23963,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const b = s.querySelector('.tc-blank.ok'); if (b) setTimeout(() => b.scrollIntoView({ block: 'center' }), 260);
     }
 
-    window.__toeic = { load, get D() { return DATA; }, get ans() { return CUR; }, Wrong, Seen, pick, p5: () => Shell.go(Quiz5, {}) };      // 확인용
+    window.__toeic = { load, get D() { return DATA; }, get ans() { return CUR; }, Wrong, Seen, Run, pick, p5: () => Shell.go(Quiz5, {}) };      // 확인용
     return { Exams, Menu, Quiz5, QuizR, Note, IC };
   })();
   /* ═════════ 통합 앱: 공통 홈 · 메뉴 · 코인 판정 · 한글 앱 연결 ═════════ */
