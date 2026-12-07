@@ -16,6 +16,7 @@
   const bounded=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   function mount({view,visit,Pet,C,Shell,Room,Baby,Sound,AudioHub,breedOf,icons={},openShop,makeWallet}){
     let dead=false,revision=0,buildSeq=0,ctrl=null,edit=false,drag=null,selected=null,loading=false,box=null;
+    let roulette=null,rouletteLoad=0,rouletteManifest=null;
     let noticeTimer=0,timer=0,ro=null,musicOff=null,seenReward=null,previewSuppression=null;
     let lastProfile='',lastPlacements='',pickup=null,pickupActive=false,quietDropUntil=0,lastPointerKind='',petPointer=null;
     const assets=new Map(),hitButtons=new Map(),listeners=[];
@@ -124,6 +125,18 @@
     on(sec,'pointerdown',e=>{if(!music.contains(e.target))syncMusic(true);},true);
     on(sec,'keydown',e=>{if(!music.contains(e.target))syncMusic(true);},true);
     syncMusic();
+    async function openRoulette(item){
+      const ticket=++rouletteLoad,p=profile();
+      try{
+        const manifest=rouletteManifest||(rouletteManifest=await json('roulette/manifest.json'));
+        if(dead||ticket!==rouletteLoad||!live()||edit||!scene().items[item.id])return;
+        roulette?.close();
+        roulette=window.LingoPetRoulette.open({theme:item.item.theme,breed:p.breed,age:p.age,
+          manifest,host:sec,resolve:path=>idOf('roulette/'+path),sound:()=>Sound.sfxOn!==false && Sound.on!==false,
+          onClose:()=>{roulette=null;}});
+        await roulette.ready;
+      }catch(err){if(!dead)showAssetError(err);}
+    }
     function boxes(){
       if(!ctrl?.room)return;
       const items=ctrl.room.items,current=new Set(items.map(i=>i.id));const {width:W,height:H}=api;
@@ -204,6 +217,7 @@
     }
     async function refresh(){
       if(dead||!ctrl||!live())return;
+      ++rouletteLoad;roulette?.close();
       const token=++revision,list=entries(),p=profile();
       cancelDrag();clearPickup();loading=true;selected=null;controls.replaceChildren();hits.style.pointerEvents='none';hits.inert=true;
       const oldFoot=ctrl.snapshot().foot;
@@ -352,7 +366,7 @@
         if(dead||buildSeq!==local||!live())return;
         const wallet=makeWallet();
         if(!wallet||typeof wallet.claim!=='function'||typeof wallet.read!=='function')throw Error('A club wallet is required');
-        ctrl=api.create(canvas,{furniture,pets,image:picture,wallet,settings:{getMirror:id=>!!scene().mirrors?.[id],
+        ctrl=api.create(canvas,{furniture,pets,image:picture,wallet,onRoulette:openRoulette,settings:{getMirror:id=>!!scene().mirrors?.[id],
           setMirror:(value,id)=>{const r=Pet.clubMirror(id,value);if(r?.ok===false)throw Error('Mirror setting not saved');}},
           beatTime:()=>!audio.paused?audio.currentTime:null,onChange:status,
           onError:()=>{if(!dead)notify('Could not sync the club. Try again when connected.');}});
@@ -361,7 +375,7 @@
     }
     geometry();timer=setInterval(check,1000);Promise.resolve().then(()=>{if(!dead){check();if(!dead)boot();}});
     return {destroy(){
-      if(dead)return;dead=true;++revision;++buildSeq;clearInterval(timer);clearTimeout(noticeTimer);cancelDrag();clearPickup();ro?.disconnect();
+      if(dead)return;dead=true;++rouletteLoad;roulette?.close();++revision;++buildSeq;clearInterval(timer);clearTimeout(noticeTimer);cancelDrag();clearPickup();ro?.disconnect();
       for(const off of listeners)off();musicOff?.();ctrl?.destroy();audio.pause();audio.removeAttribute('src');audio.load();
       if(AudioHub?.solo){AudioHub.solo(wasSolo);}else Sound.hold(wasHeld);
       assets.clear();sec.remove();

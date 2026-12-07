@@ -4,8 +4,9 @@
   const W=900,H0=660,FL0=.459;let H=H0,FL=FL0,K=1;
   const fy=v=>v<=FL0?v*FL/FL0:FL+(v-FL0)*(1-FL)/(1-FL0);      // 원래(660) 무대의 높이 비율 → 지금 무대 (벽·바닥 경계 FL 기준)
   function setHeight(h){H=Math.round(Math.max(H0,Math.min(2400,Number(h)||H0)));const hb=Math.max(H0,H*.72);FL=FL0*hb/H;K=1+.32*Math.min(1,(H-H0)/440);return H;}
-  const families=['mirrorball','stage','machine','pole'];
+  const families=['mirrorball','stage','machine','pole','roulette'];
   const defaults={
+    roulette:{x:.13,y:.62,w:.175,h:.31},
     mirrorball:{x:.49,y:.004,w:.165,h:.252},
     stage:{x:.28,y:.805,w:.44,h:.282},
     machine:{x:.851,y:.738,w:.192,h:.356},
@@ -245,6 +246,10 @@
       const art=artOf(room,i);if(art)ctx.drawImage(art,i.x,i.y,i.side,i.side);
       if(i.fam==='mirrorball'&&isLit(i))light(ctx,i,s,true);
       if(i.fam==='machine')reelPanel(ctx,i,s);
+      if(i.fam==='roulette'){
+        const p=i.point(i.item.rig.center);
+        window.LingoPetRoulette.drawDial(ctx,p.x*W,p.y*H,i.item.rig.radius*i.side,s.reduced?0:-s.clock*.85,[],{hub:true});
+      }
     }
   }
 
@@ -283,7 +288,7 @@
       latest=sample(room,active?.item.id,elapsed,opts);
       if(active&&elapsed>=durations[active.item.fam]){pos=copy(latest.foot);active=null;latest=sample(room,null,0,{...opts,origin:pos});}
       latest.hidePet=petHidden;draw(ctx,room,latest);notify();
-      if(active||Object.values(mirrors).some(Boolean)&&!opts.reduced)raf=requestAnimationFrame(frame);
+      if(active||(!opts.reduced&&(Object.values(mirrors).some(Boolean)||room.items.some(i=>i.fam==='roulette'))))raf=requestAnimationFrame(frame);
     }
     function redraw(){if(raf)cancelAnimationFrame(raf);raf=0;if(ready&&!destroyed)frame(clock()*1000);}
     function stop(){if(raf)cancelAnimationFrame(raf);raf=0;active=null;}
@@ -314,6 +319,7 @@
     function activate(key){
       if(!ready||destroyed)return false;
       const item=findItem(room,key);if(!item)return false;
+      if(item.fam==='roulette'){cancel();options.onRoulette?.(item,room);return true;}
       let origin=latest?.foot||pos;
       if(active)origin={x:clamp(origin.x,.075,.935),y:clamp(origin.y,fy(.49),.966)};
       active={item,origin:copy(origin),start:clock()};selected=item.id;reward=null;rewardPending=false;rewardError=false;actionCount++;noticeSeq++;
