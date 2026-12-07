@@ -381,6 +381,37 @@ async function botTurn(my) {
 /* 지킴이: 연습 상대 차례인데 아무도 진행하지 않으면(연출 오류·탭 전환 등) 이어서 두게 함 */
 setInterval(() => { if (!ONLINE && typeof S !== 'undefined' && S && S.phase === 'play' && S.turn === BOT && !busy && !botWait && !document.querySelector('.entry')) botTurn(gen); }, 1800);
 let cupDone = null;
+/* ───── 내 차례 제한시간 20초 (패 내기 · 가져올 패 고르기 · 국진 정하기) — 얇은 바가 줄어들고, 끝나면 AI 기준으로 대신 둠 ───── */
+const TURN_MS = 20000;
+let tKey = '', tSince = 0, tBar = null;
+function tPending() {
+  if (!S || S.turn !== ME || busy || S.phase === 'over' || document.querySelector('.entry')) return '';
+  if (ONLINE && !room) return '';
+  if (S.phase === 'play') return 'play';
+  if (S.phase === 'drawTarget' && (mode === 'target' || mode === 'draw') && pickDone) return 'draw';
+  if (S.phase === 'cup' && mode === 'cup' && cupDone) return 'cup';
+  return '';
+}
+function tShow(on) {
+  if (!tBar) { tBar = document.createElement('i'); tBar.className = 'tmr'; tBar.setAttribute('aria-hidden', 'true'); tBar.innerHTML = '<b></b>'; $('#gs').appendChild(tBar); }
+  tBar.classList.remove('on');
+  if (!on) return;
+  tBar.style.top = Math.max(0, M.handTop - 8) + 'px'; void tBar.offsetWidth; tBar.classList.add('on');
+}
+function tAuto(k) {
+  try {
+    if (k === 'play') {
+      clearSel(); document.querySelectorAll('.acts').forEach((x) => x.remove());
+      const act = G.botPlay(S, ME); if (act) submit(act);
+    } else if (k === 'draw') { const f = pickDone; if (f) { endPick(); f(G.botDraw(S)); } }
+    else if (k === 'cup') { const f = cupDone; if (f) f(G.botCup(S, ME)); }
+  } catch (e) { console.warn('gostop turn timer', e); }
+}
+setInterval(() => {
+  const k = tPending();
+  if (k !== tKey) { tKey = k; tSince = Date.now(); tShow(!!k); return; }
+  if (k && Date.now() - tSince >= TURN_MS) { tSince = Date.now(); tAuto(k); }
+}, 250);
 function onGroup(p, g) {
   if (mode === 'cup' && p === ME && (g === 1 || g === 3) && cupDone) { const f = cupDone; cupDone = null; f(g === 1 ? 'A' : 'D'); return; }
   zoomGroup(p, g);

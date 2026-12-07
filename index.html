@@ -14862,7 +14862,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           back.c.remove(); front.c.remove(); sp.remove(); if (baseImg) baseImg.style.opacity = '';
           P.el.classList.remove('pk-yride'); P.el.style.visibility = ''; ['--yr', '--ysx', '--ysy', '--yo'].forEach((n) => P.el.style.removeProperty(n)); body.classList.remove('walk');
           scene.ypState = null;
-          if (st === scene) { const gy = v.rig.bounds[3] - 0.006, [gx0, gyy] = bx.pt([Math.min(0.95, Math.max(0.05, last.x)), Math.max(last.y, gy)]); setPet(cxw(gx0, petW()), Math.min(st.H * 0.99, gyy), baseH()); }      // 펫은 그 자리 땅 위로
+          if (st === scene) { const gy = v.rig.bounds[3] - 0.006, [gx0, gyy] = bx.pt([Math.min(0.95, Math.max(0.05, last.x)), Math.max(last.y, gy)]); setPet(cxw(gx0, petW()), Math.min(st.H * 0.99, gyy), baseH(), bx.z + 1); }      // 펫은 그 자리 땅 위로
         };
         st.endAction = restore; scene.ypOn = v.id;
         try {
