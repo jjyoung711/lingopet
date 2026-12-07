@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8f0">
+  <title>고스톱 · LingoPet</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- LingoPet 300: 맞고 — 위 상대 · 가운데 바닥과 더미 · 아래 내가 딴 패와 손패. 설명 글 없음 -->
+  <main class="gs" id="gs">
+    <div class="gs-table" id="table" aria-label="고스톱 판"><div class="zone-floor" id="felt" aria-hidden="true"></div></div>
+    <button class="yt-ic yt-exit" id="exit" type="button" aria-label="나가기"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></button>
+    <button class="yt-ic yt-help" id="help" type="button" aria-label="규칙"><span>?</span></button>
+    <button class="yt-ic yt-sound" id="sound" type="button"><span></span></button>
+  </main>
+  <p id="live" class="sr" role="status" aria-live="polite"></p>
+  <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+  <script type="module" src="./ui.mjs"></script>
+</body>
+</html>

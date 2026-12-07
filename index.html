@@ -5694,6 +5694,12 @@ body.du-on #subbar .pnum{display:none}
 <script src="assets/club/roulette/roulette.js"></script>
 <script src="assets/club/club.js"></script>
 <script src="assets/club/picnic-club.js"></script>
+<style>
+.gostop-art{width:3.25em;height:3.25em;flex:none;position:relative}
+.gostop-art img{position:absolute;top:6%;width:52%;height:auto;border-radius:4px;box-shadow:0 1px 3px #3d322040}
+.gostop-art img:first-child{left:4%;transform:rotate(-9deg)}
+.gostop-art img:last-child{right:4%;transform:rotate(8deg)}
+</style>
 <!-- LingoPet paw jewel box v1 -->
 <link rel="stylesheet" href="assets/paw-jewel-box/viewer.css">
 <script src="assets/paw-jewel-box/viewer.js"></script>
@@ -6793,6 +6799,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function step() {
       if (jewelsOpen()) { window.LingoPetPawBox.close(); return true; }
       try { const Y = window.LingoPetYut; if (Y && Y.isOpen && Y.isOpen()) { Y.back(); return true; } } catch (e) { /* 무시 */ }      // 279단계: 윷놀이 중 뒤로 = 게임 종료 단추
+      try { const GS = window.LingoPetGoStop; if (GS && GS.isOpen && GS.isOpen()) { GS.back(); return true; } } catch (e) { /* 무시 */ }      // 300단계: 고스톱 중 뒤로 = 게임 안의 뒤로
       { const ob = overlay(); if (ob) { ob.click(); return true; } }
       if (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) { MainMenu.close(); return true; }
       if (typeof Settings !== 'undefined' && Settings.isOpen()) { Settings.close(); return true; }
@@ -24805,10 +24812,29 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const wrap = h('section','hub');
       wrap.innerHTML = `<button class="tile-card hub-card yut-card" type="button"><span class="yut-card-art"><img src="yut/game/assets/pets/maltese.webp" alt=""></span><span class="tx"><b>윷놀이</b></span><span class="go">${ICON.go}</span></button>`;
       wrap.querySelector('.yut-card').addEventListener('click', async () => { Sound.tap(); (await setupYut()).open(); });
+      { const gc = h('button', 'tile-card hub-card gostop-card', `<span class="gostop-art" aria-hidden="true"><img src="gostop/game/cards/08-1.webp" alt=""><img src="gostop/game/cards/03-1.webp" alt=""></span><span class="tx"><b>고스톱</b></span><span class="go">${ICON.go}</span>`); gc.type = 'button';
+        gc.addEventListener('click', () => { Sound.tap(); GoStopHost.open(); }); wrap.appendChild(gc); }      // 300단계: 고스톱 (맞고) — 윷놀이와 같은 목록·카드
       { const hc = h('button', 'tile-card hub-card hail-card', `<span class="hail-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>한글 우박</b></span><span class="go">${ICON.go}</span>`); hc.type = 'button'; hc.addEventListener('click', () => { Sound.tap(); Shell.go(Hail.Lobby); }); wrap.appendChild(hc); }      // 293단계
       v.appendChild(wrap);
     },
   };
+  /* 300단계: 고스톱 게임 창 — 윷놀이와 같은 전체 화면 dialog + iframe. 휴대폰 뒤로 = 게임 안의 뒤로 · 끝나면 펫 방 */
+  const GoStopHost = (() => {
+    let ov = null, back0 = 0;
+    const bridge = { getProfile: () => ({ name: (typeof Rank !== 'undefined' && Rank.mine().nick) || Pet.S.dog?.name || '친구', pet: Pet.S.dog?.breed || 'maltese' }),
+      soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov };
+    window.LingoPetGoStop = bridge;
+    function close(byUser) { if (!ov) return; const d = ov; ov = null; try { d.close(); } catch (e) { /* 무시 */ } d.remove(); if (byUser && app.dataset.screen !== 'room') Shell.go(Room, {}); }
+    function back() { const t = Date.now(); if (t - back0 < 400) return; back0 = t; try { const w = ov?.querySelector('iframe')?.contentWindow; if (w && typeof w.__gsBack === 'function') { w.__gsBack(); return; } } catch (e) { /* 무시 */ } close(true); }
+    function open() {
+      if (ov) return;
+      ov = document.createElement('dialog'); ov.className = 'yut-host-game gostop-host'; ov.setAttribute('aria-label', '고스톱');
+      const f = document.createElement('iframe'); f.title = '링고펫 고스톱'; f.src = 'gostop/game/index.html?host=1';
+      ov.addEventListener('cancel', (e) => { e.preventDefault(); back(); });
+      ov.append(f); document.body.append(ov); ov.showModal(); f.focus();
+    }
+    return { open, close, back, get isOpen() { return !!ov; } };
+  })();
   let yutReady;
   function setupYut() {
     if (!yutReady) yutReady = import('./yut/host.mjs').then(({attachHost}) => attachHost({
