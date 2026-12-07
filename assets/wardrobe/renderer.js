@@ -229,7 +229,11 @@
     }
     signal?.addEventListener('abort', release, {once: true});
     await entry.promise;
-    if (!entry.url || released) { release(); return original; }
+    if (released) return original;
+    if (!entry.url) {
+      release();
+      return {...original, retryable:true};
+    }
     return {url: entry.url, release};
   }
 

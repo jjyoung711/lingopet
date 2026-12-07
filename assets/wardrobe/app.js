@@ -9,16 +9,23 @@
   const roots = new Map();
   const bindings = new Map();
   const canvasBindings = new Set();
+  const retryDelays = [2000, 5000];
+  const setupRetry = {count:0, timer:null, failed:false};
   const empty = {id:'', breed:'', stage:'young', theme:''};
   let current = empty;
   let session;
   let ready = false;
   let warming = false;
-  let retryAt = 0;
   let catalog;
   let catalogPending;
   const token = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(value) ? value : '';
   const stageId = value => value === 'baby' ? 'baby' : 'young';
+  const canRetry = () => navigator.onLine !== false && !document.hidden;
+  function retryLater(attempt, retry) {
+    const delay = retryDelays[attempt];
+    if (delay === undefined || !canRetry()) return null;
+    return setTimeout(() => { if (canRetry()) retry(); }, delay);
+  }
   const urlIn = text => {
     const match = /^url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)$/.exec((text || '').trim());
     return match && (match[1] || match[2] || match[3]);
@@ -93,6 +100,7 @@
     const old = bindings.get(el);
     if (!old) return;
     bindings.delete(el);
+    clearTimeout(old.retryTimer);
     const {attr,original} = old.source;
     if (attr) {
       if (old.applied && el.getAttribute(attr) === old.applied) el.setAttribute(attr,original);
@@ -103,7 +111,12 @@
     if (old.load) old.load.abort();
     if (old.lease) old.lease.release();
   }
-  function update(el) {
+  function retrySprite(el, state, attempt) {
+    if (bindings.get(el) !== state) return;
+    clear(el);
+    update(el, attempt);
+  }
+  function update(el, attempt = 0) {
     const old = bindings.get(el);
     const ctx = ready && el.isConnected && contextFor(el);
     const source = ctx && sourceOf(el,old);
@@ -111,20 +124,29 @@
     const identity = [ctx.theme,ctx.breed,ctx.stage,source.url].join('|');
     if (old && old.identity === identity) { apply(el,old); return; }
     clear(el);
-    const state = {identity,source,applied:null,lease:null,load:new AbortController()};
+    const state = {identity,source,applied:null,lease:null,load:new AbortController(),failed:false,retryTimer:null};
     bindings.set(el,state);
+    const failed = () => {
+      if (bindings.get(el) !== state || !el.isConnected) return;
+      state.failed = true;
+      state.retryTimer = retryLater(attempt, () => retrySprite(el, state, attempt + 1));
+    };
     Art.acquire(source.url,ctx.theme,{...ctx,signal:state.load.signal}).then(lease => {
       if (bindings.get(el) !== state || !el.isConnected) { lease.release(); return; }
+      if (lease.url === source.url) {
+        lease.release();
+        if (lease.retryable) failed();
+        return;
+      }
       state.lease = lease;
-      if (lease.url === source.url) return;
       state.applied = lease.url;
       apply(el,state);
-    }).catch(() => { if (bindings.get(el) === state) bindings.delete(el); });
+    }).catch(failed);
   }
   function scan(node) {
     if (!node.querySelectorAll) return;
     if (node.matches && node.matches(candidates)) update(node);
-    node.querySelectorAll(candidates).forEach(update);
+    node.querySelectorAll(candidates).forEach(el => update(el));
   }
   function observe(root) {
     if (!root || roots.has(root)) return;
@@ -173,12 +195,31 @@
     }
   }
   function ensureReady() {
-    if (ready || warming || Date.now() < retryAt) return;
+    if (ready || warming || setupRetry.failed) return;
     warming = true;
-    Art.ready().then(ok => {
+    Art.ready().catch(() => false).then(ok => {
+      warming = false;
       if (ok) { ready = true; refresh(true); }
-      else retryAt = Date.now()+2000;
-    }).catch(() => { retryAt = Date.now()+2000; }).finally(() => { warming = false; });
+      else {
+        setupRetry.failed = true;
+        setupRetry.timer = retryLater(setupRetry.count++, () => {
+          setupRetry.failed = false;
+          ensureReady();
+        });
+      }
+    });
+  }
+  function resumeOutfits() {
+    if (!canRetry()) return;
+    if (setupRetry.failed) {
+      clearTimeout(setupRetry.timer);
+      setupRetry.count = 0;
+      setupRetry.failed = false;
+      ensureReady();
+    }
+    for (const [el, state] of bindings) {
+      if (state.failed) retrySprite(el, state, 0);
+    }
   }
   function connect(api) {
     session = api;
@@ -187,7 +228,8 @@
       if (['boot','mode','change','dog','wardrobe','grad','graduate','xp','xp-add','revive'].includes(type)) refresh(false);
     });
     queueMicrotask(() => refresh(true));
-    window.addEventListener('online',() => { retryAt = 0; ensureReady(); });
+    window.addEventListener('online', resumeOutfits);
+    document.addEventListener('visibilitychange', resumeOutfits);
   }
   // Enrichment hides the idle body as it starts. Prepare its dressed bitmap before that swap.
   async function playAction(player,host,data,key,options) {
