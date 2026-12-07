@@ -769,7 +769,7 @@ function goBack() {
 $('#exit').onclick = () => { playTap(); goBack(); };
 window.__yutBack = goBack;      // 휴대폰 뒤로 (바깥 앱이 부름)
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); if (host?.back) host.back(); else goBack(); } });      // 컴퓨터 Esc = 뒤로
-function startLocal() { resetScene(); const state = createGame(localPlayers()); enqueueState(state, 'local'); localState = state; render(); }      // enqueueState가 처음에 장면을 비우므로 그 뒤에 localState
+function startLocal() { resetScene(); const ps = localPlayers(), state = createGame(ps, Math.floor(Math.random() * ps.length)); enqueueState(state, 'local'); localState = state; render(); }      // enqueueState가 처음에 장면을 비우므로 그 뒤에 localState
 if (hostMode) {
   try { const profile = await host?.getProfile?.(); if (profile?.pet && pets.has(profile.pet)) chosen[0] = profile.pet; } catch { /* 무시 */ }
 }

@@ -28,9 +28,10 @@ addLine(fromLeft, 14, 14, 86, 86);
 export const NODES = Object.freeze(sites);
 export const EDGES = Object.freeze(links);
 
-export function createGame(players) {
+export function createGame(players, first = 0) {      // first: 먼저 시작하는 사람 순번 (기본 0) — 시작 순서는 부르는 쪽에서 무작위로 정함
   if (!Array.isArray(players) || players.length < 2 || players.length > 4)
     throw new RangeError('2–4 players required');
+  if (!Number.isInteger(first) || first < 0 || first >= players.length) throw new RangeError('first must be a player index');
   if (players.some(p => !p || (typeof p.id !== 'string' && typeof p.id !== 'number') || p.id === '')
       || new Set(players.map(p => p.id)).size !== players.length)
     throw new Error('Each player needs a unique ID');
@@ -39,8 +40,8 @@ export function createGame(players) {
       ...player,
       tokens: Array.from({ length: 4 }, (_, id) => ({ id, pos: 'reserve', history: [] })),
     })),
-    turn: 0, phase: 'roll', remainingThrows: 1, pending: null, winner: null, ranks: [],
-    last: { type: 'start', playerId: players[0].id }, revision: 0,
+    turn: first, phase: 'roll', remainingThrows: 1, pending: null, winner: null, ranks: [],
+    last: { type: 'start', playerId: players[first].id }, revision: 0,
   };
 }
 
