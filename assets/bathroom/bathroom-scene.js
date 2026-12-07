@@ -53,7 +53,8 @@
     move(p){const q=this.pointer;if(!q)return;q.distance+=Math.hypot(q.x-p.x,q.y-p.y)/W;q.x=p.x;q.y=p.y;}
     up(){this.pointer=null;}
     bounds(){const b=this.petBounds;return b?{...b}:null;}
-    hit(p){const b=this.petBounds;if(!b)return false;return ((p.x-b.cx)/(b.w*.57+5))**2+((p.y-b.cy)/(b.h*.55+5))**2<=1;}
+    hit(p){const b=this.petBounds;if(!b)return false;const m=38/(this.fit().s||1);      // LingoPet: 펫에서 1cm(약 38px) 안쪽이면 다 문지르는 걸로 (조준 쉽게)
+      return ((p.x-b.cx)/(b.w*.57+5+m))**2+((p.y-b.cy)/(b.h*.55+5+m))**2<=1;}
     tick(dt){
       if(!this.ready)return;
       this.time+=dt;this.flow.tick(dt);
