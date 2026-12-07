@@ -780,8 +780,10 @@ function startLocal(ai = false) {
   resetScene();
   const ps = localPlayers().map((p, i) => (ai && i > 0 ? Object.assign({}, p, { name: 'AI' }) : p));
   let state = createGame(ps, Math.floor(Math.random() * ps.length));
-  if (ai) { state = Object.assign({}, state, { auto: ps.slice(1).map(p => p.id) }); aiMode = true; aiAt = performance.now() + 500; clearInterval(aiIv); aiIv = setInterval(aiTick, 450); }      // AI와 하기: 1번 = 나, 나머지 = AI (로봇 표시)
-  enqueueState(state, 'local'); localState = state; render();
+  if (ai) state = Object.assign({}, state, { auto: ps.slice(1).map(p => p.id) });      // AI와 하기: 1번 = 나, 나머지 = AI (로봇 표시)
+  enqueueState(state, 'local'); localState = state;      // (enqueueState가 장면을 비우므로 AI 표시는 그 뒤에)
+  if (ai) { aiMode = true; aiAt = performance.now() + 500; clearInterval(aiIv); aiIv = setInterval(aiTick, 450); }
+  render();
 }
 function aiTick() {      // AI 차례가 되면 잠깐 뒤 던지고, 가장 좋은 수로 말을 옮김
   if (!aiMode || mode !== 'local' || !shown || shown.phase === 'over' || busy || requesting || document.hidden || rulesOpen || !aiTurn()) return;
@@ -792,5 +794,5 @@ function aiTick() {      // AI 차례가 되면 잠깐 뒤 던지고, 가장 좋
 if (hostMode) {
   try { const profile = await host?.getProfile?.(); if (profile?.pet && pets.has(profile.pet)) chosen[0] = profile.pet; } catch { /* 무시 */ }
 }
-window.__yut = { get shown() { return shown; }, activeMoves, doMove, doThrow, startLocal, get busy() { return busy; }, get audio() { return audioCtx ? audioCtx.state : 'none'; } };      // 확인용
+window.__yut = { get shown() { return shown; }, activeMoves, doMove, doThrow, startLocal, loadAI(state) { resetScene(); enqueueState(state, 'local'); localState = state; aiMode = true; aiAt = performance.now() + 500; clearInterval(aiIv); aiIv = setInterval(aiTick, 450); render(); }, get busy() { return busy; }, get audio() { return audioCtx ? audioCtx.state : 'none'; } };      // 확인용
 if (hostQuery.get('online') === '1' && onlineReady()) { mode = 'online'; render(); action(connectOnline); } else render();
