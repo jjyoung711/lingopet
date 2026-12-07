@@ -11022,9 +11022,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   const PET_IDEAS = ['유니', '페퍼', '콩이', '팝콘'];
   const petName = () => { try { return (Pet.S && Pet.S.dog && Pet.S.dog.name) || 'your pet'; } catch (e) { return 'your pet'; } };      // 42단계: 이름 고르기 칸은 이 셋만 (입력 칸에는 예시 글자 없음)
   const StudyCTA = {
-    html(cls) { const n = esc(petName()), room = /\bin-room\b/.test(cls || ''); return `<button class="study-cta${cls ? ' ' + cls : ''}" type="button" aria-label="Work for ${n}"><span class="sc-ic">${room ? WORK_IC : STUDY_IC}</span><span class="sc-tx" aria-hidden="true">Work for<br><b>${n}</b></span></button>`; },      // 43단계: 펫을 위해 코인 벌러 가기
+    html(cls) { const n = esc(petName()), room = /\bin-room\b/.test(cls || ''); return `<button class="study-cta study-main${cls ? ' ' + cls : ''}" type="button" aria-label="Work for ${n}"><span class="sc-ic">${room ? WORK_IC : STUDY_IC}</span><span class="sc-tx" aria-hidden="true">Work for<br><b>${n}</b></span></button>`; },      // 43단계: 펫을 위해 코인 벌러 가기
     nudge(root) {
-      const b = (root || document).querySelector('.study-cta') || document.querySelector('.study-cta');
+      const b = (root || document).querySelector('.study-main') || document.querySelector('.study-main');
       if (b) { b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); }
       this.pop(); window.__studyNudge = (window.__studyNudge || 0) + 1;
     },
@@ -11329,7 +11329,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       ['.picnic-cta', 'Go on a picnic'],      // 둘러보기 2판: 피크닉 (마당·바닷가·캠핑)
       ['.album-cta', '7-day streak = photo card'],
       ['#btnMenu', 'Pick your music in Settings'],      // 244단계
-      ['.study-cta.in-room:not(.walk-cta):not(.quest-cta):not(.album-cta)', 'Study to earn coins'],
+      ['.study-main.in-room', 'Study to earn coins'],
       ['.pr-gift', 'Open your gift!'],
     ];
     const KEY2 = 'lp-tour2';      // 둘러보기 2판(상점·피크닉 추가): 예전 둘러보기를 본 사람도 처음 들어올 때 전체를 한 번 더
@@ -13409,7 +13409,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       say(ROOM_TIPS[n % ROOM_TIPS.length], 5600, true); window.__roomTip = ROOM_TIPS[n % ROOM_TIPS.length];
     }
     function studyHint() {
-      const cta = v && v.querySelector('.study-cta.in-room'); if (!cta || cta.parentNode.querySelector('.study-arrow')) return;
+      const cta = v && v.querySelector('.study-main.in-room'); if (!cta || cta.parentNode.querySelector('.study-arrow')) return;
       const ar = h('span', 'study-arrow', '<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 14h24M19 5l10 9-10 9" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14h24M19 5l10 9-10 9" fill="none" stroke="#2FC09A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       ar.style.top = (cta.offsetTop + 22 - 14) + 'px'; cta.parentNode.appendChild(ar); window.__studyHint = (window.__studyHint || 0) + 1;
       L.later(() => { ar.classList.add('out'); L.later(() => ar.remove(), 450); }, 4200);
@@ -13534,7 +13534,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         window.__storeAsk = (line) => { const el = furnEls().find((e) => lineOf(e) === line); if (el) storeAsk(el); return !!el; }; window.__goHouse = (auto) => goHouse(!!auto); window.__leaveHouse = () => leaveHouse(false, true); window.__lampTap = () => { const el = furnEls().find((e) => lineOf(e) === 'lamp'); if (el) lampTap(el); return !!el; };
         window.__furnState = () => ({ inHouse: E.inHouse || null, houseGo: !!E.houseGo, dy: E.dy || 0, useId: E.useId || null, front: [...E.furnF.querySelectorAll('.f-item')].map((e) => e.dataset.id), lit: furnEls().filter((e) => e.classList.contains('lit')).map((e) => e.dataset.id), glows: E.glow.children.length, peek: !!document.querySelector('.f-peek') });
         window.__dishSpot = (food) => { const d = dishSpot(food); return d && { x: Math.round(d.x), y: Math.round(d.y), w: Math.round(d.w) }; };
-        sec.querySelector('.study-cta').addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
+        sec.querySelector('.study-main').addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
         { const wb = sec.querySelector('.walk-cta'); if (wb) wb.addEventListener('click', () => { Sound.tap(); Shell.go(WalkScreen, {}); }); }
         Grad.wire(E);      // 171단계: 졸업 버튼·한국 버튼·벽 사진
         if (typeof Friends !== 'undefined') { try { Friends.room(E, sec); } catch (e) { console.warn('friends room', e); } }
