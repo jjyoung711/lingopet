@@ -14798,7 +14798,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (PD) sheet = await ypImg(PD.sheet).catch(() => null);
         if (!ok()) return;
         const reduced = RM_(), k = Math.max(0.72, Math.min(1, P.size / 0.82)) * (age === 'baby' ? 0.79 : 1);      // 큰 종도 상자 안 · 아주 작은 종(햄스터)은 너무 작아지지 않게
-        const boxPx = (pose) => { const b = YP_BOX[pose] || YP_BOX.walk; return [b[0] * bx.sz * k, b[1] * bx.sz * k]; };
+        const Zr = Math.max(0.6, Math.min(2.4, baseH() * 0.86 / (YP_BOX.walk[1] * bx.sz * k)));      // 302: 놀이기구에서도 펫 몸집이 땅에서와 같게
+        const boxPx = (pose) => { const b = YP_BOX[pose] || YP_BOX.walk; return [b[0] * bx.sz * k * Zr, b[1] * bx.sz * k * Zr]; };
         const bodyH = (pose) => boxPx(pose)[1] / 0.86;      // 방에서 쓰는 몸: 그림이 상자 높이의 약 86%
         const s0 = eng.sample(v, 0, reduced), [ex, ey] = bx.pt([s0.x, s0.y]);
         await walkTo(ex, ey, bodyH('walk'), bx.z + 1); if (!ok()) return;
@@ -14836,11 +14837,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           } else {      // 이 자세 그림이 없는 품종: 방에서 쓰는 몸 그대로 (앉기·미끄럼)
             if (shown !== 'body:' + s.pose) { shown = 'body:' + s.pose; sp.hidden = true; P.el.style.visibility = ''; body.classList.toggle('walk', s.pose === 'walk' || s.pose === 'step'); }
             if (BODY) {      // 몸 그림이 상자(가로·세로) 안에 들어가게 · 발밑(엉덩이) 가운데가 놀이 위치에
-              const [bw, bh] = boxPx(s.pose), h = Math.min(bh / BODY.ch, bw / BODY.cw), es = P.el.style;
+              const [bw, bh] = boxPx(s.pose), h = Math.min(bh / BODY.ch, bw / BODY.cw, baseH()), es = P.el.style;
               P.x = px; P.y = py; P.h = h; es.setProperty('transition', 'none', 'important');
               es.left = (px - BODY.ox * h).toFixed(1) + 'px'; es.top = (py - BODY.oy * h).toFixed(1) + 'px'; es.width = (h * P.ar).toFixed(1) + 'px'; es.height = h.toFixed(1) + 'px'; es.zIndex = bx.z + 1;
               es.setProperty('--yo', `${(BODY.ox * h).toFixed(1)}px ${(BODY.oy * h).toFixed(1)}px`);
-            } else setPet(px, py, bodyH(s.pose), bx.z + 1);
+            } else setPet(px, py, Math.min(bodyH(s.pose), baseH()), bx.z + 1);
             P.el.style.setProperty('--yr', (s.angle || 0).toFixed(4) + 'rad'); P.el.style.setProperty('--ysx', (s.sx || 1).toFixed(4)); P.el.style.setProperty('--ysy', (s.sy || 1).toFixed(4));
           }
         }
@@ -14880,7 +14881,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         stopYardAction();
         const scene = st;
         const tok = ++st.token, ok = () => st === scene && st.token === tok, v = bx.v, kind = v.prop ? v.kind : C.famOf(v).kind, A = v.prop ? v.act : (C.famOf(v).act || {});
-        const fitH = (m) => (m ? Math.min(m[1] * bx.sz, m[0] * bx.sz / st.pet.ar) : Math.min(baseH(), bx.sz * 0.42));
+        const fitH = () => baseH();      // 302: 놀이 중에도 펫 몸집은 땅에서와 같게 (기구 크기에 맞춰 줄이지 않음)
         const near = () => { const [gx, gy] = [bx.gx + bx.sz * 0.36 * (st.pet.x < bx.gx ? -1 : 1), Math.min(st.H * 0.985, bx.gy + 4)]; return [Math.min(st.W - 20, Math.max(20, gx)), gy]; };
         expr('normal');
         if (kind !== 'display') { let r = null; try { r = Pet.picnicAff(); } catch (e) { r = null; } if (r && r.ok && r.gain > 0) affPop(); }      // 298단계: 가구와 놀면 애정도 +1 (하루 3번)
@@ -14922,7 +14923,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           return;
         }
         const inside = kind === 'sit' || kind === 'nap' || kind === 'splash' || kind === 'dig' && !!v.front;
-        const H2 = kind === 'splash' || (kind === 'dig' && v.front) ? Math.min(baseH(), bx.sz * 0.42) : fitH(A.maxVisiblePetSize);
+        const H2 = baseH();
         if (st.dest === 'yard' && (kind === 'splash' || kind === 'dig') && window.LingoPetActions) {
           const player = window.LingoPetActions, pet = st.pet, host = pet.el.querySelector('.rm-hop');
           const key = kind === 'splash' ? 'pool' : 'sandbox';
@@ -14930,7 +14931,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (!ok()) return;
           if (data?.clips[key]) {
             const [nx, ny] = near(), direction = bx.gx >= nx ? 1 : -1, edge = key === 'pool' && data.poolMode === 'edge';
-            const H0 = baseH(), H1 = edge ? Math.min(H0, bx.sz*.38) : H2;
+            const H0 = baseH(), H1 = H2;
             const tx = edge ? bx.gx - direction*bx.sz*.29 : fx0;
             const ty = edge ? Math.min(st.H*.985, bx.gy - bx.sz*.06) : fy0;
             const effects = new Set();
