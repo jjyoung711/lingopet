@@ -237,7 +237,8 @@ export function botGo(s, p, rnd = Math.random) {
 
 /* 확인: 모든 구역을 합치면 늘 서로 다른 48장 */
 export function audit(s) {
-  const all = [...s.hands[0], ...s.hands[1], ...s.floor, ...s.stock, ...s.cap[0], ...s.cap[1]].sort((a, b) => a - b);
+  const held = s.phase === 'drawTarget' && s.pend ? [...s.pend.T.taken, s.pend.draw] : [];      // 고르는 중: 낸 패·먹을 패·뒤집은 패는 아직 떠 있음
+  const all = [...s.hands[0], ...s.hands[1], ...s.floor, ...s.stock, ...s.cap[0], ...s.cap[1], ...held].sort((a, b) => a - b);
   if (all.length !== 48 || all.some((c, i) => c !== i)) throw new Error('card set broken');
   if (s.blanks.some((n) => n < 0)) throw new Error('blanks');
   if (s.phase === 'play' && s.hands[0].length + s.hands[1].length + s.blanks[0] + s.blanks[1] !== s.stock.length) throw new Error('hand/stock');
@@ -248,6 +249,6 @@ export function viewFor(s, me) {
   const o = 1 - me;
   return { v: s.v, me, starter: s.starter, hand: s.hands[me].slice(), oppHand: s.hands[o].length, floor: s.floor.slice(), stock: s.stock.length, cap: [s.cap[0].slice(), s.cap[1].slice()],
     blanks: s.blanks.slice(), shown: [s.shown[0].slice(), s.shown[1].slice()], goes: s.goes.slice(), cup: s.cup, turn: s.turn, phase: s.phase, seq: s.seq, slots: Object.assign({}, s.slots),
-    stuck: Object.assign({}, s.stuck), pend: s.phase === 'drawTarget' && s.turn === me ? { options: s.pend.options.slice(), draw: s.pend.draw } : s.phase === 'drawTarget' ? { draw: s.pend.draw } : s.phase === 'gostop' ? { base: s.pend.base } : null,
+    stuck: Object.assign({}, s.stuck), pend: s.phase === 'drawTarget' ? Object.assign({ draw: s.pend.draw, held: s.pend.T.taken.slice() }, s.turn === me ? { options: s.pend.options.slice() } : {}) : s.phase === 'gostop' ? { base: s.pend.base } : null,
     result: s.result };
 }

@@ -116,4 +116,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .start .vs img{width:84px;height:84px;object-fit:contain}
 .feedback{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;margin:0;padding:8px 14px;border-radius:14px;background:#3d3b34e6;color:#fff;font-size:13px;max-width:90vw;text-align:center;pointer-events:none}
 .feedback:empty{display:none}
-@media (prefers-reduced-motion:reduce){.word,.gostop,.sheet,.ask>div{animation:none}.cd>i{transition:none}.mine-turn .cd.hand>i{animation:none}.grp.choose{animation:none}}
+/* 친구 대전: 접속이 끊긴 친구는 흐리게 · 대기(초대한 친구 얼굴 + 점 세 개) */
+.who.away .face{opacity:.45;filter:grayscale(.6)}
+.face.gone{opacity:.45;filter:grayscale(.7)}
+.lobby{display:grid;justify-items:center;gap:8px;text-align:center}
+.lobby .face{width:110px;height:110px;object-fit:contain}
+.lobby b{font:900 22px/1.2 system-ui,sans-serif}
+.lobby .row{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.dots{display:flex;gap:7px;height:14px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:#b8b19c;animation:dot 1.1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes dot{40%{background:#485e48;transform:translateY(-4px)}}
+.again:disabled{opacity:.6}
+@media (prefers-reduced-motion:reduce){.word,.gostop,.sheet,.ask>div{animation:none}.cd>i{transition:none}.mine-turn .cd.hand>i{animation:none}.grp.choose{animation:none}.dots i{animation:none}}

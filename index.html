@@ -19968,7 +19968,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           return `<li class="rk-row${isMe ? ' me' : ''}${n && n <= 3 ? ' t' + n : ''}${wait ? ' wait' : ''}">
             <span class="rk-no">${!n ? '' : n <= 3 ? laurel(n) : `<b>${n}</b>`}</span>
             ${paw(lvR, 'sm')}
-            <span class="rk-who"><b>${rEsc(r.nick || 'Player')}</b><small><i>${nameOf(lvR)}</i> · <i>${fmt(r.xp)} XP</i></small>${!isMe && r.rel === 'friend' ? `<span class="yut-friend-state" data-yut-friend="${rEsc(r.user_id)}"><small>상태 확인 중</small><button type="button" hidden>윷놀이</button></span>` : ''}</span>
+            <span class="rk-who"><b>${rEsc(r.nick || 'Player')}</b><small><i>${nameOf(lvR)}</i> · <i>${fmt(r.xp)} XP</i></small>${!isMe && r.rel === 'friend' ? `<span class="yut-friend-state" data-yut-friend="${rEsc(r.user_id)}"><small>상태 확인 중</small><button type="button" hidden>윷놀이</button><button type="button" class="gs-inv" data-gs-friend="${rEsc(r.user_id)}" hidden>고스톱</button></span>` : ''}</span>
             <span class="rk-pet${whitePet(r.pet) ? ' wp' : ''}" style="--tint:${tintOf(r.pet)}">${petFig(r.pet, 'rk-fig')}${all ? frTag(r) : ''}</span>
             ${wait ? `<span class="rk-waitic" aria-label="Request sent">${FIC.wait || '⏳'}</span>` : `<button class="rk-visit" type="button" data-id="${rEsc(r.user_id || '')}" aria-label="Visit ${rEsc(r.nick || 'Player')}">${HOUSE}</button>`}</li>`;
         };
@@ -25081,27 +25081,89 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       wrap.innerHTML = `<button class="tile-card hub-card yut-card" type="button"><span class="yut-card-art"><img src="yut/game/assets/pets/maltese.webp" alt=""></span><span class="tx"><b>윷놀이</b></span><span class="go">${ICON.go}</span></button>`;
       wrap.querySelector('.yut-card').addEventListener('click', async () => { Sound.tap(); (await setupYut()).open(); });
       { const gc = h('button', 'tile-card hub-card gostop-card', `<span class="gostop-art" aria-hidden="true"><img src="gostop/game/cards/08-1.webp" alt=""><img src="gostop/game/cards/03-1.webp" alt=""></span><span class="tx"><b>고스톱</b></span><span class="go">${ICON.go}</span>`); gc.type = 'button';
-        gc.addEventListener('click', () => { Sound.tap(); GoStopHost.open(); }); wrap.appendChild(gc); }      // 300단계: 고스톱 (맞고) — 윷놀이와 같은 목록·카드
+        gc.addEventListener('click', () => { Sound.tap(); GoStopHost.open(GoStopHost.live()); }); wrap.appendChild(gc); }      // 친구와 하던 판이 있으면 그 판으로      // 300단계: 고스톱 (맞고) — 윷놀이와 같은 목록·카드
       { const hc = h('button', 'tile-card hub-card hail-card', `<span class="hail-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>한글 우박</b></span><span class="go">${ICON.go}</span>`); hc.type = 'button'; hc.addEventListener('click', () => { Sound.tap(); Shell.go(Hail.Lobby); }); wrap.appendChild(hc); }      // 293단계
       v.appendChild(wrap);
     },
   };
-  /* 300단계: 고스톱 게임 창 — 윷놀이와 같은 전체 화면 dialog + iframe. 휴대폰 뒤로 = 게임 안의 뒤로 · 끝나면 펫 방 */
+  /* 300단계: 고스톱 게임 창 — 윷놀이와 같은 전체 화면 dialog + iframe. 휴대폰 뒤로 = 게임 안의 뒤로 · 끝나면 펫 방
+     친구 대전: 친구 목록의 '고스톱' 단추로 초대 · 받은 초대는 위쪽 카드(수락·거절) · 확인은 12초마다 무료 PostgREST 함수 gostop_state */
   const GoStopHost = (() => {
-    let ov = null, back0 = 0;
-    const bridge = { getProfile: () => ({ name: (typeof Rank !== 'undefined' && Rank.mine().nick) || Pet.S.dog?.name || '친구', pet: Pet.S.dog?.breed || 'maltese' }),
+    const API = "https://adswurfrdfyvkktdxgoo.supabase.co";
+    let ov = null, back0 = 0, net = null, acct = null, snap = null, card = null, joining = false, retryAt = 0, rang = null;
+    const profile = () => ({ name: (typeof Rank !== 'undefined' && Rank.mine().nick) || Pet.S.dog?.name || '친구', pet: Pet.S.dog?.breed || 'maltese' });
+    const bridge = { apiBase: API, getToken: () => Cloud.yutToken(), authenticated: () => !!(Cloud.user && Cloud.user.id), getProfile: profile,
       soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov };
     window.LingoPetGoStop = bridge;
-    function close(byUser) { if (!ov) return; const d = ov; ov = null; try { d.close(); } catch (e) { /* 무시 */ } d.remove(); if (byUser && app.dataset.screen !== 'room') Shell.go(Room, {}); }
+    function toast(m) {
+      let t = document.querySelector('.yut-host-status');
+      if (!t) { t = document.createElement('div'); t.className = 'yut-host-status'; t.setAttribute('role', 'status'); document.body.append(t); }
+      t.textContent = m; clearTimeout(t._timer); t._timer = setTimeout(() => t.remove(), 3400);
+    }
+    function close(byUser) { if (!ov) return; const d = ov; ov = null; try { d.close(); } catch (e) { /* 무시 */ } d.remove(); drawInvite(); if (net) net.refresh().catch(() => {}); if (byUser && app.dataset.screen !== 'room') Shell.go(Room, {}); }
     function back() { const t = Date.now(); if (t - back0 < 400) return; back0 = t; try { const w = ov?.querySelector('iframe')?.contentWindow; if (w && typeof w.__gsBack === 'function') { w.__gsBack(); return; } } catch (e) { /* 무시 */ } close(true); }
-    function open() {
+    function open(online, friend) {
       if (ov) return;
+      card?.remove(); card = null;
       ov = document.createElement('dialog'); ov.className = 'yut-host-game gostop-host'; ov.setAttribute('aria-label', '고스톱');
-      const f = document.createElement('iframe'); f.title = '링고펫 고스톱'; f.src = 'gostop/game/index.html?host=1';
+      const f = document.createElement('iframe'); f.title = '링고펫 고스톱'; f.src = 'gostop/game/index.html?host=1' + (online ? '&online=1' : '') + (friend ? '&friend=' + encodeURIComponent(friend) : '');
       ov.addEventListener('cancel', (e) => { e.preventDefault(); back(); });
       ov.append(f); document.body.append(ov); ov.showModal(); f.focus();
     }
-    return { open, close, back, get isOpen() { return !!ov; } };
+    /* 친구와 하던 판(또는 기다리는 초대)이 있는지 */
+    function live() {
+      const r = snap && snap.connected && snap.room; if (!r) return false;
+      if (Date.now() - Date.parse(r.updated) > 20 * 60000) return false;
+      return r.status === 'playing' || (r.status === 'lobby' && (r.waiting || []).length > 0);
+    }
+    async function invite(fid) {
+      if (!net || joining) return; joining = true;
+      try { await net.invite(fid); open(true, fid); } catch (e) { toast(e.message || '잠시 뒤에 다시 해 주세요.'); } finally { joining = false; }
+    }
+    function drawInvite() {
+      const it = snap && snap.connected && snap.invites && snap.invites[0];
+      if (ov || !it) { card?.remove(); card = null; return; }
+      if (card && card.dataset.id === it.id) return;
+      card?.remove();
+      const c = document.createElement('aside'); c.className = 'yut-host-invite'; c.dataset.id = it.id; c.setAttribute('aria-label', '고스톱 초대'); c.setAttribute('aria-live', 'polite');
+      const tx = document.createElement('strong'); tx.textContent = `${it.fromName}님의 고스톱 초대`;
+      const yes = document.createElement('button'); yes.type = 'button'; yes.textContent = '수락';
+      const no = document.createElement('button'); no.type = 'button'; no.textContent = '거절';
+      yes.addEventListener('click', async () => { if (joining) return; joining = true; try { await net.respond(it.id, true); open(true, it.fromId); } catch (e) { toast(e.message || '초대를 다시 확인해 주세요.'); net.refresh().catch(() => {}); } finally { joining = false; } });
+      no.addEventListener('click', async () => { try { await net.respond(it.id, false); } catch (e) { net.refresh().catch(() => {}); } });      // 이미 끝난 초대면 카드만 사라짐
+      c.append(tx, yes, no); document.body.append(c); card = c;
+      if (rang !== it.id && Sound.sfxOn !== false) { rang = it.id; const a = new Audio('yut/game/assets/audio/invite.wav'); a.volume = .5; a.play().catch(() => {}); }
+    }
+    function paintFriends() {
+      const fs = new Map(((snap && snap.friends) || []).map((x) => [x.id, x]));
+      for (const b of document.querySelectorAll('[data-gs-friend]')) {
+        const f = fs.get(b.dataset.gsFriend); b.hidden = !(snap && snap.connected && f && f.online);
+        if (b.dataset.wired) continue; b.dataset.wired = '1';
+        b.addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); invite(b.dataset.gsFriend); });
+      }
+    }
+    let queued = false;
+    new MutationObserver((rs) => {
+      if (queued || !rs.some((r) => [...r.addedNodes].some((n) => n.nodeType === 1 && (n.matches('[data-gs-friend]') || n.querySelector('[data-gs-friend]'))))) return;
+      queued = true; queueMicrotask(() => { queued = false; paintFriends(); });
+    }).observe(document.body, { subtree: true, childList: true });
+    async function refresh() {
+      const id = (Cloud.user && Cloud.user.id) || null;
+      if (id !== acct) { const old = net; net = null; snap = null; acct = id; retryAt = 0; old?.disconnect(); drawInvite(); paintFriends(); }
+      if (!id || document.hidden || net || Date.now() < retryAt) return;
+      try {
+        const { createNetwork } = await import('./gostop/game/net.mjs');
+        if (acct !== id || net) return;
+        const n = createNetwork({ base: API, getToken: () => Cloud.yutToken(), pollMs: 12000, fastMs: 12000, onChange: (x) => { if (n !== net) return; snap = x; drawInvite(); paintFriends(); }, onError: () => {} });
+        net = n; await n.connect(profile());
+      } catch (e) { net?.disconnect(); net = null; snap = null; retryAt = Date.now() + 10000; paintFriends(); }
+    }
+    function boot() {
+      if (!API) return;
+      Cloud.onChange(refresh); window.addEventListener('focus', refresh); document.addEventListener('visibilitychange', refresh);
+      setInterval(refresh, 4000); refresh();
+    }
+    return { open, close, back, live, boot, get isOpen() { return !!ov; } };
   })();
   let yutReady;
   function setupYut() {
@@ -33062,6 +33124,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     syncMusicBtn();
     syncViewport();
     setupYut().catch(e => console.warn('윷놀이 연결', e));
+    GoStopHost.boot();      // 300단계: 고스톱 초대 받기
     Shell.go(Start);      // 26단계: 시작 화면 → 펫 방
     const hot = window.claude && window.claude.hot;
     if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ music: Sound.musicOn }));

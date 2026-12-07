@@ -1,9 +1,11 @@
 // LingoPet 300: 고스톱(맞고) 화면 — 규칙은 engine.mjs가 정하고, 여기서는 엔진이 돌려준 사건을 순서대로 보여 줌
 import * as G from './engine.mjs';
+import { createNetwork } from './net.mjs';
 
 const Q = new URLSearchParams(location.search);
 let host = null;
 try { if (window.parent !== window && Q.has('host')) host = window.parent.LingoPetGoStop; } catch { /* cross-origin */ }
+const ONLINE = Q.has('online') && !!host?.apiBase && host.authenticated?.() !== false;      // 친구 대전: 서버가 판을 가짐
 const $ = (s, r = document) => r.querySelector(s);
 const ME = 0, BOT = 1;
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -191,10 +193,11 @@ function paintWho() {
     whoEls = [ME, BOT].map((p) => { const w = document.createElement('div'); w.className = 'who'; w.innerHTML = `<span class="face"><img alt="" src="${petImg(p === ME ? myPet : oppPet)}"><i class="lamp"></i></span><b class="pts"></b><span class="gos"></span><span class="shk"></span>`; $('#gs').appendChild(w); return w; });
   }
   [ME, BOT].forEach((p) => {
-    const w = whoEls[p], sc = G.score(V.cap[p], V.cup).base;
+    const w = whoEls[p], sc = G.score(V.cap[p], V.cup).base; w.hidden = false;
     w.style.left = (p === ME ? 10 : 52) + 'px'; w.style.top = (p === ME ? M.myCapTop + M.capH / 2 - 19 : M.barTop + 1) + 'px';
     w.querySelector('img').src = petImg(p === ME ? myPet : oppPet);
     w.classList.toggle('on', V.turn === p && V.phase !== 'over');
+    w.classList.toggle('away', p === BOT && ONLINE && oppAway);      // 친구가 접속을 끊음 (흐리게)
     w.querySelector('.pts').textContent = sc;
     w.querySelector('.gos').textContent = V.goes[p] ? V.goes[p] + '고' : '';
     w.querySelector('.shk').textContent = V.shown[p].length ? '×' + 2 ** V.shown[p].length : '';
@@ -328,6 +331,7 @@ let gen = 0;
 async function submit(act) {
   if (busy) return;
   document.querySelectorAll('.acts').forEach((x) => x.remove());
+  if (ONLINE) { await send(Object.assign({ kind: 'play' }, act)); return; }      // 서버가 받아 줄 때까지 든 채로
   const r = G.play(S, ME, act);
   if (!r.ok) { clearSel(); return; }
   sel = null; await flow(r, ME);
@@ -491,6 +495,7 @@ $('#help').onclick = () => {
   sheet(`<h3>점수</h3><table class="rules"><tr><td>광</td><td>3장 3점 (비광 포함 2점) · 4장 4점 · 5장 15점</td></tr><tr><td>열끗</td><td>5장 1점, 한 장마다 +1 · 고도리(2·4·8월 새) +5</td></tr><tr><td>띠</td><td>5장 1점, 한 장마다 +1 · 홍단·초단·청단 각 +3</td></tr><tr><td>피</td><td>10장 1점, 한 장마다 +1 · 쌍피는 2장</td></tr><tr><td>고·스톱</td><td>7점부터 · 스톱 = (점수 + 고 횟수) × 배수</td></tr><tr><td>배수</td><td>3고부터 ×2씩 · 흔들기·폭탄 · 광박 · 피박 · 열끗 7장 · 고박 각 ×2</td></tr></table>`);
 };
 function endSheet() {
+  if (ONLINE) { endSheetNet(); return; }
   const res = S.result, me = res.winner === ME, nag = res.ending === 'nagari';
   const pw = res.powers || {}, PN = { shake_bomb: '흔들기·폭탄', three_plus_go: '3고 이상', gwang_bak: '광박', pi_bak: '피박', seven_animals: '열끗 7장', go_bak: '고박' };
   const tags = Object.entries(pw).filter(([, n]) => n).map(([k, n]) => `<span>${PN[k]}${n > 1 ? ' ×' + 2 ** n : ' ×2'}</span>`).join('');
@@ -506,11 +511,12 @@ function quitAsk() {
   if (document.querySelector('.ask')) return;
   const el = document.createElement('div'); el.className = 'ask';
   el.innerHTML = `<div><button class="quit-go" type="button" data-yes>게임 종료</button><button class="small" type="button" data-no aria-label="계속">${IC.no}</button></div>`;
-  el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-no]')) el.remove(); else if (e.target.closest('[data-yes]')) { el.remove(); gen++; leave(); } });
+  el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-no]')) el.remove(); else if (e.target.closest('[data-yes]')) { el.remove(); gen++; if (ONLINE) leaveNet(); else leave(); } });
   document.body.appendChild(el); el.querySelector('[data-yes]').focus();
 }
 function goBack() {
   const a = document.querySelector('.ask'); if (a) { a.remove(); return; }
+  if (document.querySelector('.lobby-sheet')) { if (lobbyKey.startsWith('wait')) net.leave().catch(() => {}); else leaveNet(); return; }      // 기다리기 취소 / 나가기
   if (document.querySelector('.sheet:not(.center)') || (document.querySelector('.sheet.center') && S && S.phase !== 'over')) { closeSheet(); return; }
   if (sel || mode === 'target') { if (mode === 'target' && !sel) return; clearSel(); return; }
   quitAsk();
@@ -519,20 +525,154 @@ $('#exit').onclick = goBack;
 window.__gsBack = goBack;
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); goBack(); } });
 
+/* ───── 친구 대전: 서버가 셔플·손패·더미·점수·차례를 가짐 · 나는 내 손패와 공개 패만 받음 · 기록(log)의 새 사건만 한 번씩 연출 ─────
+   · 내 자리는 늘 아래 (서버 자리 0/1 → 화면 ME/BOT) · 낸 패는 서버가 받아 줄 때까지 든 채로 · 같은 명령은 서버가 한 번만 적용 */
+let net = null, snapNow = null, room = null, mySeat = 0, gid = null, seen = -1, lastRev = -1, asked = -1, changedAt = Date.now(), nudgeAt = 0;
+let oppMember = null, oppAway = false, invited = Q.get('friend') || null, lobbyKey = '', chain = Promise.resolve();
+const Lp = (p) => (typeof p === 'number' ? (p === mySeat ? ME : BOT) : p);
+const sw = (a) => (mySeat === 0 ? [a[0], a[1]] : [a[1], a[0]]);
+function orient(v) {
+  const st = {}; for (const [m, p] of Object.entries(v.stuck || {})) st[m] = Lp(p);
+  return { v: v.v, starter: Lp(v.starter), hands: [v.hand.slice(), Array(v.oppHand).fill(-1)], floor: v.floor.slice(), stock: Array(v.stock).fill(-1),
+    cap: sw(v.cap).map((x) => x.slice()), blanks: sw(v.blanks), shown: sw(v.shown).map((x) => x.slice()), goes: sw(v.goes), lastGo: [-1, -1], cup: v.cup,
+    turn: Lp(v.turn), phase: v.phase, pend: v.pend ? clone(v.pend) : null, seq: v.seq, slots: Object.assign({}, v.slots), stuck: st,
+    result: v.result ? Object.assign({}, v.result, { winner: Lp(v.result.winner) }) : null };
+}
+const orientEv = (e) => { const o = Object.assign({}, e); for (const k of ['p', 'from', 'to', 'winner', 'starter']) if (typeof o[k] === 'number') o[k] = Lp(o[k]); return o; };
+/* 화면 모습: 뒤집은 패가 바닥 두 장과 맞아 고르는 중이면 낸 패·먹을 패·뒤집은 패를 바닥에 둔 채로 */
+function visNet(s, keep) {
+  const v = visOf(s);
+  if (s.phase === 'drawTarget' && s.pend) {
+    const want = new Set([...v.floor, ...(s.pend.held || []), s.pend.draw].filter((c) => c != null));
+    if (keep && V && V.floor.length === want.size && V.floor.every((c) => want.has(c))) { v.floor = V.floor.slice(); v.slots = Object.assign({}, V.slots); }
+    else for (const c of want) if (!v.floor.includes(c)) { v.floor.push(c); place(v, c); }
+  }
+  return v;
+}
+const lastN = (v) => Math.max(v.seq, ...v.log.map((e) => e.n));
+let flashT = 0;
+function flash(t) { const f = $('#feedback'); f.textContent = t || ''; clearTimeout(flashT); flashT = setTimeout(() => { f.textContent = ''; }, 2600); }
+function onSnap(snap) { snapNow = snap; chain = chain.then(() => applyRoom(snap)).catch((e) => console.warn('gostop', e)); }
+async function applyRoom(snap) {
+  $('#gs').classList.toggle('offline', !snap.connected);
+  if (!snap.connected) return;
+  const r = snap.room, age = r ? Date.now() - Date.parse(r.updated) : 0;
+  room = r && (r.status !== 'finished' || gid || age < 120000) && age < 20 * 60000 ? r : null;      // 오래된 방·지난 판은 보이지 않음
+  if (!room) { if (!S || S.phase !== 'over') showLobby(false); return; }
+  mySeat = room.seat;
+  oppMember = room.members.find((m, i) => i !== room.seat) || null;
+  if (oppMember) { oppPet = PETS.includes(oppMember.pet) ? oppMember.pet : 'maltese'; invited = oppMember.id; }
+  oppAway = !!oppMember && !oppMember.online;
+  if (room.status === 'lobby') { showLobby(room.waiting && room.waiting.length > 0); return; }
+  document.querySelectorAll('.lobby-sheet').forEach((x) => { x.remove(); document.querySelectorAll('.shade').forEach((y) => y.remove()); }); lobbyKey = '';
+  const v = room.view; if (!v) return;
+  const g = (v.log.find((e) => e.t === 'deal') || {}).gid || 'x';
+  if (g !== gid || !V) { gid = g; lastRev = room.rev; changedAt = Date.now(); startNet(v, v.seq === 0); decide(); return; }
+  if (room.rev === lastRev) { if (whoEls) paintWho(); return; }      // 접속 표시만 바뀜
+  lastRev = room.rev; changedAt = Date.now();
+  const evs = v.log.filter((e) => e.n > seen && e.t !== 'deal').map(orientEv), contiguous = evs.length > 0 && evs[0].n === seen + 1;
+  if (sel) { EL.get(sel.c)?.classList.remove('up'); sel = null; }
+  if (mode === 'target' || mode === 'draw') endPick();
+  document.querySelectorAll('.acts,.gostop').forEach((x) => x.remove());
+  S = orient(v);
+  const my = gen;
+  if (contiguous) { busy = true; paintHand(); try { await run(evs, my); } finally { if (my === gen) busy = false; } if (my !== gen) return; }
+  seen = lastN(v);
+  V = visNet(S, contiguous && !document.hidden); paint(reduce() ? 0 : 120);
+  decide();
+}
+/* 내 차례에 할 일 (한 번만 묻기) */
+function decide() {
+  if (!S || !room) return;
+  paintHand();
+  if (S.phase === 'over') { const my = gen; setTimeout(() => { if (my === gen && S && S.phase === 'over') endSheet(); }, 650); return; }
+  if (S.turn !== ME) return;
+  if (asked === room.rev) return; asked = room.rev;
+  if (S.phase === 'play') live('내 차례');
+  else if (S.phase === 'drawTarget' && S.pend && S.pend.options) { pickTarget(S.pend.options, (t) => send({ kind: 'draw', card: t })); mode = 'draw'; }
+  else if (S.phase === 'cup') { mode = 'cup'; paintGroups(); live('국진을 열끗 또는 쌍피로 정해요'); cupDone = (m) => { mode = null; paintGroups(); send({ kind: 'cup', mode: m }); }; }
+  else if (S.phase === 'gostop') askGoStop().then((go) => send({ kind: 'gostop', go }));
+}
+async function send(values) {
+  busy = true; paintHand();
+  let ok = true;
+  try { await net.act(values); await chain; } catch (e) { ok = false; flash(e.message); }
+  busy = false;
+  if (!ok) { if (sel) clearSel(); asked = -1; try { await net.refresh(); await chain; } catch { /* 다음 확인 때 */ } decide(); }
+  paintHand();
+}
+function startNet(v, fresh) {
+  gen++; busy = false; mode = null; sel = null; asked = -1; closeSheet(); document.querySelectorAll('.acts,.gostop,.word,.lobby-sheet').forEach((x) => x.remove()); lobbyKey = '';
+  for (const el of EL.values()) el.remove(); EL.clear();
+  S = orient(v); seen = lastN(v); V = visNet(S, false); metrics(); paint(0);
+  if (fresh) { dealIn(); live(S.turn === ME ? '내가 먼저 시작해요' : '상대가 먼저 시작해요'); }
+  hook();
+}
+/* 방이 없거나 대기 중: 초대한 친구 얼굴 · 기다리는 점 · 다시 초대 · 나가기 */
+function showLobby(waiting) {
+  const fs = (snapNow && snapNow.friends) || [], wid = waiting && room ? room.waiting[0] : invited, f = fs.find((x) => x.id === wid) || null;
+  if (waiting) invited = wid;
+  const key = (waiting ? 'wait:' : 'idle:') + (f ? f.id + ':' + f.online : '');
+  if (key === lobbyKey && document.querySelector('.lobby-sheet')) return;
+  lobbyKey = key; gen++; busy = false; closeSheet();
+  for (const el of EL.values()) el.remove(); EL.clear(); S = null; gid = null;
+  document.querySelectorAll('.who,.grp,.cd,.stock-n').forEach((x) => { x.hidden = true; });
+  const s = sheet(`<div class="lobby">${f ? `<img class="face${waiting ? '' : ' gone'}" src="${petImg(f.pet)}" alt=""><b>${f.name.replace(/[<>&"]/g, '')}</b>` : ''}${waiting ? '<span class="dots" aria-label="기다리는 중"><i></i><i></i><i></i></span>' : ''}
+    <div class="row">${!waiting && f && f.online ? `<button class="again" type="button" data-a="invite">초대</button>` : ''}<button class="small" type="button" data-a="${waiting ? 'cancel' : 'exit'}" aria-label="${waiting ? '취소' : '나가기'}">${IC.no}</button></div></div>`, 'center lobby-sheet');
+  document.querySelectorAll('.shade').forEach((y) => y.remove());
+  s.querySelector('[data-a="invite"]')?.addEventListener('click', async (e) => { e.currentTarget.disabled = true; try { await net.invite(f.id); } catch (err) { flash(err.message); e.currentTarget.disabled = false; } });
+  s.querySelector('[data-a="cancel"]')?.addEventListener('click', () => net.leave().catch(() => {}));
+  s.querySelector('[data-a="exit"]')?.addEventListener('click', () => leaveNet());
+}
+function endSheetNet() {
+  const res = S.result; if (!res) return;
+  const me = res.winner === ME, nag = res.ending === 'nagari', gone = res.ending === 'left' || !oppMember, two = !!room && room.members.length === 2;
+  const pw = res.powers || {}, PN = { shake_bomb: '흔들기·폭탄', three_plus_go: '3고 이상', gwang_bak: '광박', pi_bak: '피박', seven_animals: '열끗 7장', go_bak: '고박' };
+  const tags = Object.entries(pw).filter(([, n]) => n).map(([k, n]) => `<span>${PN[k]}${n > 1 ? ' ×' + 2 ** n : ' ×2'}</span>`).join('');
+  const head = res.ending === 'left' ? `<img class="face gone" src="${petImg(oppPet)}" alt=""><b>나갔어요</b>`
+    : `<img class="face" src="${petImg(nag ? myPet : me ? myPet : oppPet)}" alt=""><b>${nag ? '나가리' : me ? '이겼어요' : '졌어요'}</b>${nag ? '' : `<p class="pt">${res.score}점</p>`}${res.ending === 'chongtong' ? '<div class="pw"><span>총통</span></div>' : tags ? `<div class="pw">${tags}</div>` : ''}`;
+  const s = sheet(`<div class="end">${head}
+    <div class="row">${two && !gone ? '<button class="again" type="button" data-a="again">한 판 더</button>' : ''}<button class="small" type="button" data-a="exit" aria-label="나가기">${IC.no}</button></div></div>`, 'center');
+  const ag = s.querySelector('[data-a="again"]');
+  if (ag) { ag.onclick = async () => { ag.disabled = true; try { await net.again(); } catch (e) { flash(e.message); ag.disabled = false; } }; ag.focus(); }
+  s.querySelector('[data-a="exit"]').onclick = () => { closeSheet(); leaveNet(); };
+  live(res.ending === 'left' ? '상대가 나갔어요' : nag ? '나가리' : `${me ? '이겼어요' : '졌어요'}, ${res.score}점`);
+}
+/* 나가기: 방에서 빠진 뒤 창을 닫음 (창이 먼저 닫히면 요청이 끊김) */
+async function leaveNet() {
+  gen++;
+  try { await Promise.race([net ? net.leave() : null, wait(2500)]); } catch { /* 서버가 오래된 방을 정리함 */ }
+  net?.disconnect(); leave();
+}
+/* 친구가 접속을 끊었거나 1분 반 넘게 두지 않으면 서버가 대신 한 번 둠 */
+setInterval(() => {
+  if (!ONLINE || !net || !room || !S || S.phase === 'over' || S.turn !== BOT || busy || document.hidden || !oppMember) return;
+  if ((!oppAway && Date.now() - changedAt < 92000) || Date.now() - nudgeAt < 6000) return;
+  nudgeAt = Date.now(); net.nudge().catch(() => {});
+}, 3000);
+async function startOnline() {
+  metrics(); $('#gs').classList.add('net'); hook();
+  net = createNetwork({ base: host.apiBase, getToken: host.getToken, onChange: onSnap, onError: () => {} });
+  try { await net.connect(prof); } catch (e) { flash(e.message); showLobby(false); }
+}
+function hook() { window.__gs = { get S() { return S; }, get V() { return V; }, G, submit, get busy() { return busy; }, get mode() { return mode; }, get room() { return room; }, get net() { return net; }, ONLINE }; }      // 확인용
+function dealIn() {
+  sfx('shuffle');
+  if (!reduce()) [...EL.values()].forEach((el, i) => el.animate([{ opacity: 0, transform: tf(Object.assign({}, el._box, stockXY())) }, { opacity: 1, transform: tf(el._box) }], { duration: 260, delay: Math.min(i * 18, 360), easing: 'ease-out', fill: 'backwards' }));
+}
+
 /* ───── 시작 ───── */
 function newRound() {
   gen++; busy = false; mode = null; sel = null; closeSheet(); document.querySelectorAll('.acts,.gostop,.word').forEach((x) => x.remove());
   for (const el of EL.values()) el.remove(); EL.clear();
   S = G.newGame({ starter: starterNext, shuffle });
   V = visOf(S); metrics(); paint(0);
-  sfx('shuffle');
-  if (!reduce()) [...EL.values()].forEach((el, i) => el.animate([{ opacity: 0, transform: tf(Object.assign({}, el._box, stockXY())) }, { opacity: 1, transform: tf(el._box) }], { duration: 260, delay: Math.min(i * 18, 360), easing: 'ease-out', fill: 'backwards' }));
-  window.__gs = { get S() { return S; }, get V() { return V; }, G, submit, get busy() { return busy; }, get mode() { return mode; } };      // 확인용
+  dealIn(); hook();
   if (S.phase === 'over') { setTimeout(endSheet, 900); return; }
   live(S.turn === ME ? '내가 먼저 시작해요' : '상대가 먼저 시작해요');
   const my = gen; if (S.turn === BOT) setTimeout(() => botTurn(my), 500); else paintHand();
 }
 let rz = 0;
 addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!V) return; metrics(); paint(0); }); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S && V && !busy) { V = visOf(S); paint(0); } });
-metrics(); newRound();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S && V && !busy) { V = ONLINE ? visNet(S, true) : visOf(S); paint(0); } });
+if (ONLINE) startOnline(); else { metrics(); newRound(); }
