@@ -12428,13 +12428,22 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       };
       E.stage.addEventListener('pointerdown', (e) => {
         if (!CL || mode !== 'clean' || e.target.closest('.cl-x, .pr-panel')) return;
+        CL.hov = false; clearTimeout(CL.ht);
         CL.ptr = e.pointerId; try { E.stage.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
         E.stage.querySelectorAll('.cl-hint').forEach((x) => x.remove());
         if (CL.step === 'vac') { vacOn(true); E.vac.style.transition = 'none'; }
         e.preventDefault(); move(e);
       }, true);
-      E.stage.addEventListener('pointermove', move, true);
-      const up = (e) => { if (!CL || e.pointerId !== CL.ptr) return; CL.ptr = null; CL.lx = null; CL.lp = null; if (CL.step === 'vac') vacOn(false); };
+      /* 300단계: PC(마우스)는 누르지 않고 움직이기만 해도 도구가 따라옴 (멈추면 0.4초 뒤 꺼짐) — 누르고 끌기도 그대로 */
+      E.stage.addEventListener('pointermove', (e) => {
+        if (CL && mode === 'clean' && !CL.ptr && e.pointerType === 'mouse' && !e.buttons && !e.target.closest('.cl-x, .pr-panel')) {
+          CL.ptr = e.pointerId; CL.hov = true; E.stage.querySelectorAll('.cl-hint').forEach((x) => x.remove());
+          if (CL.step === 'vac') { vacOn(true); E.vac.style.transition = 'none'; }
+        }
+        move(e);
+        if (CL && CL.hov) { clearTimeout(CL.ht); const cl = CL; CL.ht = setTimeout(() => { if (CL === cl && cl.hov) { cl.hov = false; cl.ptr = null; cl.lx = null; cl.lp = null; if (cl.step === 'vac') vacOn(false); } }, 400); }
+      }, true);
+      const up = (e) => { if (!CL || e.pointerId !== CL.ptr) return; CL.hov = false; clearTimeout(CL.ht); CL.ptr = null; CL.lx = null; CL.lp = null; if (CL.step === 'vac') vacOn(false); };
       E.stage.addEventListener('pointerup', up, true); E.stage.addEventListener('pointercancel', up, true);
     }
     function cleanPaint() { const vw = Pet.view(); if (!vw || !E.panel.querySelector('.pp-bar.rc')) return; E.panel.querySelector('.pp-bar.rc i').style.width = Math.round(vw.roomClean) + '%'; E.panel.querySelector('.msg').textContent = vw.dust ? `Room ${Math.round(vw.roomClean)} · Drag the vacuum over the dust.` : 'All clean! Tap Done.'; }
