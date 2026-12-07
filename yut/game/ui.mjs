@@ -507,7 +507,8 @@ function waitSync() {
 }
 function clockSync() {
   waitSync();
-  const live = shown && myTurn() && !busy && !requesting && (shown.phase === 'roll' || shown.phase === 'move');
+  const cur = shown && shown.players[shown.turn], theirs = !!cur && mode === 'online' && !!snapshot?.self?.id && cur.id !== snapshot.self.id && !(shown.auto || []).includes(cur.id);      // 친구 차례에도 같은 시계 (서버가 대신 두는 사람은 제외)
+  const live = shown && (myTurn() || theirs) && !busy && !requesting && (shown.phase === 'roll' || shown.phase === 'move');
   const key = live ? roomKey + ':' + shown.revision + ':' + shown.phase : '';
   if (key === clock.key) return;
   clock.key = key; clearInterval(clock.iv);
@@ -517,12 +518,12 @@ function clockSync() {
   clock.iv = setInterval(paintClock, 100);
 }
 function paintClock() {
-  if (rulesOpen) clock.end += 100;      // 규칙을 보는 동안은 시간이 멈춤
+  if (rulesOpen && myTurn()) clock.end += 100;      // 규칙을 보는 동안은 시간이 멈춤 (내 차례만)
   const left = clock.end - performance.now(), el = $('#turn-clock');
   el.querySelector('.run').style.strokeDashoffset = (RING * Math.min(1, Math.max(0, 1 - left / TURN_MS))).toFixed(2);
   el.classList.toggle('hurry', left <= 5000);
   const sec = Math.ceil(left / 1000);
-  if (left > 0 && sec <= 5 && sec < clock.tick) { clock.tick = sec; try { wood(2600, .16, .03); } catch { /* 무시 */ } }      // 마지막 5초 똑딱
+  if (left > 0 && sec <= 5 && sec < clock.tick) { clock.tick = sec; if (myTurn()) try { wood(2600, .16, .03); } catch { /* 무시 */ } }      // 마지막 5초 똑딱 (내 차례만)
   if (left <= 0) { clearInterval(clock.iv); timeUp(clock.key); }
 }
 function timeUp(key) {
