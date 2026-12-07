@@ -2034,7 +2034,7 @@ button.pr-g:active{transform:translateY(1px)}
 .sh-aff svg{width:14px;height:14px}
 
 /* ───────── 장난감 인벤토리 (아이콘 하나 → 아래에서 올라오는 패널) · 쓰다듬기 손바닥 ───────── */
-.pr-room .pr-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pr-room .pr-bar{grid-template-columns:repeat(4,minmax(0,1fr))}      /* 샴푸가 욕실로 가서 4칸 — 같은 간격 */
 .pr-room .pr-bar .it>svg{width:34px;height:32px}
 .pr-shade{position:absolute;inset:0;z-index:26;background:rgba(38,48,58,0);transition:background .2s}
 .pr-shade.open{background:rgba(38,48,58,.12)}
@@ -3849,8 +3849,20 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 .pl-intro .pl-say b{font-size:22px;color:#127A5E}
 .pl-intro .pl-say svg{width:22px;height:22px;color:#8E6BF2;margin-top:2px}
 .pl-intro .pl-card.mini{cursor:default;box-shadow:0 6px 0 #E0D6FF}
+.pl-how{margin:0 0 2px;text-align:center;font:900 18px/1.3 var(--font-ui);color:var(--ink,#26303A)}
+.pl-demo{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:340px;margin:0 auto;box-sizing:border-box;pointer-events:none}
+.pl-demo .pl-dcard{cursor:default;padding:10px 18px 12px}
+.pl-demo .pl-dcard b{font-size:24px}
+.pl-demo .pl-card .pl-art,.pl-demo .pl-card .pl-art .wa,.pl-demo .pl-card .pl-art img,.pl-demo .pl-card .pl-art svg{width:92px;height:92px;max-width:92px;max-height:92px}
+.pl-dboxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;box-sizing:border-box}
+.pl-dboxes .pl-box{display:grid;place-items:center;text-align:center;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.pl-demo .pl-box{min-height:64px;font-size:19px;cursor:default;transition:background .2s,color .2s,box-shadow .2s}
+.pl-demo .pl-box.lg{font-size:16px}
+.pl-hand{position:absolute;left:0;top:0;width:34px;height:34px;opacity:0;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.pl-hand svg{width:100%;height:100%;display:block}
+.pl-intro .pl-say.on b{animation:cj-boom .5s cubic-bezier(.3,1.6,.5,1) both}
 @media (max-height:700px){.pl-card img{width:min(70vw,280px)}.pl-card b{font-size:24px}.pl-box{min-height:70px}}
-@media (prefers-reduced-motion:reduce){.pl-pop.done .cj-res{animation:none}}
+@media (prefers-reduced-motion:reduce){.pl-pop.done .cj-res{animation:none}.pl-intro .pl-say.on b{animation:none}}
 /* 133단계: 일본어 */
 .ja-lang{display:flex;flex-direction:column;gap:14px;padding-top:6px}
 .ja-lc{display:flex;align-items:center;gap:16px;padding:18px 18px;min-height:96px}
@@ -5389,6 +5401,19 @@ body:has(.pk-club) .top #titleText,body:has(.pk-club) .top #btnBack{color:#fff;t
 .bth-deco svg{width:24px;height:24px}
 .bth-shop .tier-art img{width:100%;height:100%;object-fit:contain}
 .bth-shop .bth-wall .tier-art img,.bth-shop .bth-floor .tier-art img{object-fit:cover;border-radius:10px}
+/* 화장실: 화면 전체 · 테두리 없음 (펫 방처럼 위 머리줄과 아래 단추만 떠 있음) */
+.app[data-screen="bathroom"] .view,.app[data-screen="bathroom"] .view.scroll{position:static;overflow:visible}
+.app[data-screen="bathroom"] .top{position:relative;z-index:30}
+.app[data-screen="bathroom"] .logo{flex:0 1 auto;margin-right:auto;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px -3px rgba(40,30,20,.4)}
+.bth{position:static;flex:1;min-height:0;padding:0;gap:0}
+.bth .bth-stage{position:absolute;inset:0;z-index:1;width:auto;max-width:none;margin:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.bth .bth-bar{position:absolute;left:0;right:0;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 26px);z-index:5;height:112px;min-height:0;justify-content:flex-end;pointer-events:none}
+.bth .bth-bar>*{pointer-events:auto}
+.bth .bth-ph:not(:empty){padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.9);box-shadow:0 2px 6px -3px rgba(30,45,60,.35)}
+.bth .bth-pg{box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.bth .bth-msg{position:absolute;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));z-index:5;pointer-events:none}
+.bth .bth-msg>*{pointer-events:auto}
+.bth .bth-msg:not(:empty){margin:0 auto;width:max-content;max-width:90%;padding:2px 12px;border-radius:99px;background:rgba(255,255,255,.88)}
 /* ───────── 293단계: 한글 우박 — 글자 없는 화면 · 돌 · 하트 · 내 펫 ───────── */
 .hl-lobby{position:relative;flex:1;min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#E3F1FA}      /* 298: 연한 소라색 (하얀 펫도 잘 보이게) */
 .hl-sky{position:absolute;inset:0;pointer-events:none}
@@ -5453,7 +5478,7 @@ body:has(.pk-club) .top #titleText,body:has(.pk-club) .top #btnBack{color:#fff;t
 @keyframes hl-pop{from{transform:scale(.6);opacity:0}}
 /* ── 게임 (297단계: 하얀 바탕 · 두 칸 같은 크기 · 펫 둘이 오른쪽 아래에서 서로 응원) ── */
 .hl-game{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:250;display:flex;flex-direction:column;background:#fff;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.hl-top{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 4px}
+.hl-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 4px}
 .hl-race{flex:1;min-width:0}      /* 300: 경주 게이지 */
 .hl-x{background:#F1F3F5!important}
 .hl-x{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#fff;color:#8A96A3;display:grid;place-items:center;cursor:pointer}
@@ -15431,6 +15456,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       g.scene.equip(eq, breed, g.stage).then((done) => { if (G !== g || me !== g.rev) return; if (done) { g.sec.classList.remove('loading'); ui(g.flow.phase); } })
         .catch(() => { if (G !== g || me !== g.rev) return; g.sec.classList.remove('loading'); msg(retryBtn(), 'need'); });
     }
+    /* 화면 전체 장면: 위 머리줄과 아래 단추 자리를 알려 줌 (욕실은 그 사이에 · 벽지·바닥은 화면 끝까지) */
+    function lay(g) {
+      if (!g || !g.scene) return;
+      const st = g.stg.getBoundingClientRect(), top = document.querySelector('#app .top');
+      g.scene.top = Math.max(0, Math.round((top ? top.getBoundingClientRect().bottom : st.top) - st.top));
+      g.scene.foot = Math.max(0, Math.round(st.bottom - g.bar.getBoundingClientRect().top));
+      g.scene.fit(); if (g.scene.ready) g.scene.draw();
+    }
     function retryBtn() { const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost bth-retry'; b.textContent = 'Retry'; b.addEventListener('click', () => { Sound.tap(); Shell.reload(); }); return b; }
     function wire(g) {
       const cv = g.cv, sc = () => g.scene;
@@ -15468,7 +15501,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           <p class="bth-msg" role="status" aria-live="polite"></p>`;
         v.appendChild(sec);
         const q = (s) => sec.querySelector(s);
-        const g = G = { sec, cv: q('.bth-cv'), ph: q('.bth-ph'), pg: q('.bth-pg'), pgI: q('.bth-pg i'), go: q('.bth-go'), goT: q('.bth-t'), n: q('.bth-n'), x: q('.bth-x'), msg: q('.bth-msg'),
+        const g = G = { sec, stg: q('.bth-stage'), bar: q('.bth-bar'), cv: q('.bth-cv'), ph: q('.bth-ph'), pg: q('.bth-pg'), pgI: q('.bth-pg i'), go: q('.bth-go'), goT: q('.bth-t'), n: q('.bth-n'), x: q('.bth-x'), msg: q('.bth-msg'),
           scene: null, flow: null, data: null, pid: null, key: false, last: 0, raf: 0, rev: 0, op: '', stage: stageOf(), wear: (() => { try { return Pet.accOf(); } catch (e) { return null; } })(), accImg: {}, loopK: '', loopS: null };
         paintN(); wire(g);
         Promise.all([libs(), data()]).then(([, d]) => {
@@ -15476,6 +15509,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           g.data = d;
           g.flow = new window.LingoPetBathFlow({ onPhase: (ph) => { if (G === g) ui(ph); }, onComplete: complete });
           g.scene = new window.LingoPetBathroomScene(g.cv, d, BATH_DIR, g.flow);
+          lay(g); if (window.ResizeObserver) { g.ro = new ResizeObserver(() => lay(g)); g.ro.observe(g.stg); }
           try { g.scene.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* 무시 */ }
           equip(); g.raf = requestAnimationFrame(frame);
         }).catch(() => { if (G !== g) return; sec.classList.remove('loading'); msg(retryBtn(), 'need'); });
@@ -15483,7 +15517,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       unmount() {
         const g = G; G = null; if (!g) return;
-        cancelAnimationFrame(g.raf); clearTimeout(g.splashT);
+        cancelAnimationFrame(g.raf); clearTimeout(g.splashT); if (g.ro) g.ro.disconnect();
         if (g.loopS) { try { g.loopS.stop(); } catch (e) { /* 무시 */ } }
         document.removeEventListener('visibilitychange', g.vis);
         if (g.flow) g.flow.cancel();      // 저장 중(saving)이면 그대로 마무리됨 · 그 밖에는 아무것도 쓰지 않음
@@ -19199,15 +19233,39 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (E.place === 'motion') {
           const go = d.cards.find((c) => c.id === 'library_go'), come = d.cards.find((c) => c.id === 'library_come');
           sec.innerHTML = `<div class="cj-card rule pl-ex"><img src="${DIR}place-motion/${go.file}" alt="${X(go.alt)}"><button type="button" class="pl-say" data-say="도서관에 가요" lang="ko"><b>도서관에 가요</b>${CJ_SPK}</button></div>
-            <div class="cj-card rule pl-ex"><img src="${DIR}place-motion/${come.file}" alt="${X(come.alt)}"><button type="button" class="pl-say" data-say="내가 도서관에 있어요. 친구가 도서관에 와요." lang="ko"><span>내가 도서관에 있어요.</span><b>친구가 도서관에 와요.</b>${CJ_SPK}</button></div>`;
+            <div class="cj-card rule pl-ex"><img src="${DIR}place-motion/${come.file}" alt="${X(come.alt)}"><button type="button" class="pl-say" data-say="친구가 도서관에 와요." lang="ko"><b>친구가 도서관에 와요.</b>${CJ_SPK}</button></div>`;
         } else {
-          const q = d.questions.find((x) => x.id === 'library') || d.questions[0];
-          sec.innerHTML = `<div class="cj-card rule pl-ex at"><div class="pl-card mini" lang="ko"><b>${X(q.placeCard)}</b><span class="pl-art">${placeArt(q.place)}</span></div><button type="button" class="pl-say" data-say="${X(q.sentence)}" lang="ko"><b>${X(q.sentence)}</b>${CJ_SPK}</button></div>`;
+          const q = d.questions.find((x) => x.id === 'library') || d.questions[0], lg = (t) => (t.length > 6 ? ' lg' : '');
+          sec.innerHTML = `<div class="cj-card rule pl-ex at"><p class="pl-how">Choose the action that fits best.</p>
+            <div class="pl-demo pl-game" aria-hidden="true"><div class="pl-card at mini pl-dcard" lang="ko"><b>${X(q.placeCard)}</b><span class="pl-art">${placeArt(q.place)}</span></div>
+              <div class="pl-dboxes"><span class="cj-box pl-box${lg(q.other)}" data-k="wrong" lang="ko"><span>${X(q.other)}</span></span><span class="cj-box pl-box${lg(q.correct)}" data-k="right" lang="ko"><span>${X(q.correct)}</span></span></div>
+              <span class="pl-hand">${HAND}</span></div>
+            <button type="button" class="pl-say" data-say="${X(q.sentence)}" lang="ko"><b>${X(q.sentence)}</b>${CJ_SPK}</button></div>`;
+          demo(sec);
         }
         sec.insertAdjacentHTML('beforeend', '<div class="rv-foot solo"><button type="button" class="cta rv-go ready">Start Game</button></div>');
         sec.querySelectorAll('.pl-say').forEach((b) => b.addEventListener('click', () => { Sound.tap(); AudioHub.voiceReset(); cjSay(b.dataset.say); }));
         sec.querySelector('.rv-go').addEventListener('click', () => { Sound.tap(); Shell.go(ConjGame, o); });
       }).catch(() => { if (sec.isConnected) sec.innerHTML = `<button class="ghost en-retry" type="button">Retry</button>`; const r = sec.querySelector('.en-retry'); if (r) r.addEventListener('click', () => Shell.reload()); });
+    }
+    /* 에서 예시: 장소 카드를 맞는 행동 칸으로 끌어다 놓는 손 (되풀이) → 칸이 초록 · 문장이 톡 */
+    const HAND = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.5 4.5a2.3 2.3 0 0 1 4.6 0v9.2l1-.2a2.3 2.3 0 0 1 2.7 1.6l.1.4.8-.1a2.3 2.3 0 0 1 2.6 1.7l.1.5.4-.1a2.3 2.3 0 0 1 2.7 2.2v4.2c0 3.6-2.9 6.6-6.6 6.6h-3.2c-2 0-3.9-.9-5.1-2.5l-4.7-6.1a2.3 2.3 0 0 1 3.5-2.9l1.1 1.2z" fill="#fff" stroke="#3A3F47" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    function demo(sec) {
+      const box = sec.querySelector('.pl-demo'), card = box.querySelector('.pl-dcard'), ok = box.querySelector('[data-k="right"]'), hand = box.querySelector('.pl-hand'), say = sec.querySelector('.pl-say');
+      if (reduce()) { ok.classList.add('ok'); say.classList.add('on'); hand.hidden = true; return; }
+      const loop = () => {
+        if (!sec.isConnected) return;
+        card.getAnimations().forEach((a) => a.cancel()); hand.getAnimations().forEach((a) => a.cancel()); ok.classList.remove('ok'); say.classList.remove('on');
+        const R = box.getBoundingClientRect(), cr = card.getBoundingClientRect(), br = ok.getBoundingClientRect();
+        const dx = br.left + br.width / 2 - (cr.left + cr.width / 2), dy = br.top + br.height / 2 - (cr.top + cr.height / 2);
+        const hx = cr.left + cr.width / 2 - R.left - 6, hy = cr.top + cr.height * 0.62 - R.top;
+        card.animate([{ transform: 'none', opacity: 0, offset: 0 }, { transform: 'none', opacity: 1, offset: 0.08 }, { transform: 'scale(.94)', opacity: 1, offset: 0.2 }, { transform: `translate(${dx * 0.94}px,${dy * 0.94}px) scale(.62)`, opacity: 1, offset: 0.66 }, { transform: `translate(${dx}px,${dy}px) scale(.45)`, opacity: 0, offset: 0.76 }, { transform: `translate(${dx}px,${dy}px) scale(.45)`, opacity: 0, offset: 1 }], { duration: 2200, easing: 'ease-in-out', fill: 'forwards' });
+        hand.animate([{ transform: `translate(${hx}px,${hy + 20}px)`, opacity: 0, offset: 0 }, { transform: `translate(${hx}px,${hy}px)`, opacity: 1, offset: 0.14 }, { transform: `translate(${hx}px,${hy + 4}px) scale(.9)`, opacity: 1, offset: 0.2 }, { transform: `translate(${hx + dx * 0.94}px,${hy + dy * 0.94}px) scale(.9)`, opacity: 1, offset: 0.66 }, { transform: `translate(${hx + dx}px,${hy + dy + 10}px)`, opacity: 0, offset: 0.84 }, { transform: `translate(${hx + dx}px,${hy + dy + 10}px)`, opacity: 0, offset: 1 }], { duration: 2200, easing: 'ease-in-out', fill: 'forwards' });
+        setTimeout(() => { if (sec.isConnected) { ok.classList.add('ok'); try { Sound.tap(); } catch (e) { /* 무시 */ } } }, 1600);
+        setTimeout(() => { if (sec.isConnected) say.classList.add('on'); }, 1750);
+        setTimeout(loop, 4400);
+      };
+      setTimeout(loop, 500);
     }
     function mount(view, o, E) {
       v = view; O = o; L = Life();
@@ -19290,7 +19348,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         pop.innerHTML = `<div class="cj-res" lang="ko"${n > 7 ? ` style="font-size:${Math.max(22, Math.floor(330 / n))}px"` : ''}>${X(it.sentence)}</div>`;
         pop.classList.add('done'); cjSay(it.sentence); try { Sound.merge(); } catch (e) { /* 무시 */ }
         G.done.push({ ko: it.sentence });
-        L.later(() => { if (G !== me) return; G.i++; show(); }, 1800);
+        L.later(() => { if (G !== me) return; G.i++; show(); }, G.E.place === 'actions' ? 3800 : 1800);      // 에서: 완성 문장을 2초 더
       }, reduce() ? 60 : 280);
     }
     function finish() {
@@ -20654,6 +20712,27 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return api;
     }
 
+    /* ───────── 앱 전체 접속 표 — 친구가 앱 어디에 있든(토익 푸는 중이어도) 접속으로 뜨고 초대를 받음 (듀얼과 같음) ───────── */
+    let hub = null, hubP = null;      // hub = { ch, online: [{key,nick,pet,busy,at}], uid } · hubP = 연결 중인 약속 (대기실이 같이 기다림)
+    function hubOn() { if (hub || !meId()) return Promise.resolve(); return hubP || (hubP = hubConnect().finally(() => { hubP = null; })); }
+    async function hubConnect() {
+      const uid = meId();
+      try {
+        const ch = await chan('lp-hail-hub', uid), H = hub = { ch, online: [], uid };
+        ch.onPresence((list) => {
+          if (hub !== H) return; H.online = list.filter((m) => m && m.key && m.key !== uid);
+          if (lobby) { lobby.online = H.online; H.online.forEach((m) => lobby.people.set(m.key, { nick: m.nick || '', pet: m.pet || null, busy: !!m.busy })); drawFriends(); drawInv(); }
+        });
+        ch.on('friend', (p) => { if (p && p.to === uid && lobby) loadRel().then(drawFriends); });      // 친구 신청·수락이 오면 바로 다시 그림
+        ch.on('invite', (p) => { if (p && p.to === uid && !Game.on()) askInvite(p); });      // 앱 어디서든 초대 카드
+        ch.on('answer', (p) => { if (!p || p.to !== uid || !lobby || lobby.inviteTo !== p.from) return; lobby.inviteTo = null; drawFriends(); drawInv(); if (p.ok) { closeInv(); } if (p.ok) Game.start({ match: p.match, host: true, op: p.from, opNick: p.nick, opPet: p.pet }); else SFX.miss(); });
+        hubTrack(false);
+      } catch (e) { console.warn('hail hub', e); hub = null; }
+    }
+    function hubTrack(busy) { if (hub) hub.ch.track({ nick: myNick(), pet: myPet(), busy: !!busy, at: lobby ? 'hail' : '' }); }      // at: 'hail' = 우박 대기실에 있음
+    function hubOff() { if (hub) { const h = hub; hub = null; try { h.ch.close(); } catch (e) { /* 무시 */ } } }
+    function boot() { if (meId()) hubOn(); try { Cloud.onChange(() => { if (meId()) hubOn(); else hubOff(); }); } catch (e) { /* 무시 */ } }
+
     /* ───────── 대기실: 친구 펫을 누르면 초대 · 로봇 = 연습 ───────── */
     let lobby = null;      // { ch, friends: Map(id → {nick, pet}), online: Set, inviteTo, inviteT, el }
     const Lobby = {
@@ -20674,16 +20753,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         try {
           await loadRel();
           if (!lobby || lobby.el !== sec) return;
-          const ch = lobby.ch = await chan('hail-lobby', uid);
-          if (!lobby || lobby.el !== sec) { ch.close(); return; }
-          ch.onPresence((list) => { if (!lobby) return; lobby.online = list.filter((m) => m && m.key && m.key !== uid); lobby.online.forEach((m) => lobby.people.set(m.key, { nick: m.nick || '', pet: m.pet || null, busy: !!m.busy })); drawFriends(); drawInv(); });
-          ch.on('friend', (p) => { if (p && p.to === uid) loadRel().then(drawFriends); });      // 친구 신청·수락이 오면 바로 다시 그림
-          ch.on('invite', (p) => { if (p && p.to === uid && lobby && !Game.on()) askInvite(p); });
-          ch.on('answer', (p) => { if (!p || p.to !== uid || !lobby || lobby.inviteTo !== p.from) return; lobby.inviteTo = null; drawFriends(); drawInv(); if (p.ok) { closeInv(); } if (p.ok) Game.start({ match: p.match, host: true, op: p.from, opNick: p.nick, opPet: p.pet }); else SFX.miss(); });
-          ch.track({ nick: myNick(), pet: myPet(), busy: false });
+          await hubOn();
+          if (!lobby || lobby.el !== sec || !hub) return;
+          lobby.ch = hub.ch; lobby.online = hub.online; hub.online.forEach((m) => lobby.people.set(m.key, { nick: m.nick || '', pet: m.pet || null, busy: !!m.busy }));
+          hubTrack(false); drawFriends(); drawInv();
         } catch (e) { console.warn('hail lobby', e); }
       },
-      unmount() { if (lobby) { clearTimeout(lobby.inviteT); if (lobby.ch) lobby.ch.close(); } lobby = null; document.querySelectorAll('.hl-ask,.hl-sheet').forEach((x) => x.remove()); },
+      unmount() { if (lobby) clearTimeout(lobby.inviteT); lobby = null; hubTrack(Game.on()); document.querySelectorAll('.hl-ask,.hl-sheet').forEach((x) => x.remove()); },
     };
     async function loadRel() {      // 친구 관계: friend · in(나에게 신청) · out(내가 신청)
       if (!lobby) return; if (window.__hailRel) { lobby.rel = new Map(Object.entries(window.__hailRel)); return; }      // 시험용
@@ -20693,7 +20769,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function drawFriends() {
       if (!lobby) return; const box = lobby.el.querySelector('.hl-friends'); box.innerHTML = '';
       const rank = (id) => ({ friend: 0, in: 1, out: 2 }[lobby.rel.get(id)] ?? 3);
-      for (const m of lobby.online.slice().sort((a, b) => rank(a.key) - rank(b.key))) {
+      for (const m of lobby.online.filter((x) => lobby.rel.get(x.key) === 'friend' || x.at === 'hail').sort((a, b) => rank(a.key) - rank(b.key))) {
         const id = m.key, r = lobby.rel.get(id) || null, f = lobby.people.get(id) || {};
         const badge = r === 'friend' ? '' : r === 'in' ? `<i class="hl-badge2 ok">${IC.ok}</i>` : r === 'out' || lobby.asked.has(id) ? `<i class="hl-badge2 wait">${IC.wait}</i>` : `<i class="hl-badge2 add">${IC.plus}</i>`;
         const b = mk('button', 'hl-fr' + (lobby.inviteTo === id ? ' wait' : '') + (r === 'friend' ? ' fr' : ' stranger') + (f.busy ? ' busy' : ''), `<span class="hl-fig">${petFig(f.pet, 'hl-pf')}${badge}</span><b>${X(f.nick)}</b>`); b.type = 'button'; b.setAttribute('role', 'listitem');
@@ -20750,7 +20826,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       document.querySelectorAll('.hl-ask').forEach((x) => x.remove());
       const a = mk('div', 'hl-ask', `<div class="hl-card"><span class="hl-fig">${petFig(p.pet, 'hl-pf')}</span><b>${X(p.nick)}</b><div class="hl-row"><button class="hl-no" type="button" aria-label="No">${IC.x}</button><button class="hl-yes" type="button" aria-label="Yes">${IC.ok}</button></div></div>`);
       document.body.appendChild(a); SFX.tick();
-      const answer = (ok) => { a.remove(); if (!lobby || !lobby.ch) return; lobby.ch.send('answer', { from: meId(), to: p.from, ok, match: p.match, nick: myNick(), pet: myPet() }); if (ok) Game.start({ match: p.match, host: false, op: p.from, opNick: p.nick, opPet: p.pet }); };
+      const answer = (ok) => { a.remove(); if (!hub) return; hub.ch.send('answer', { from: meId(), to: p.from, ok, match: p.match, nick: myNick(), pet: myPet() }); if (ok) Game.start({ match: p.match, host: false, op: p.from, opNick: p.nick, opPet: p.pet }); };
       a.querySelector('.hl-yes').addEventListener('click', () => { Sound.tap(); answer(true); });
       a.querySelector('.hl-no').addEventListener('click', () => { Sound.tap(); answer(false); });
       setTimeout(() => { if (a.isConnected) a.remove(); }, 20000);
@@ -20771,7 +20847,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (o.bot && !o.match) o = Object.assign({}, o, { match: 'bot-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) });      // 298: AI를 이겨도 30코인 (한 판에 한 번)
         /* 297단계: 하얀 바탕 · 두 칸 같은 크기 · 오른쪽 아래에 두 펫이 마주 보고 응원 */
         /* 300단계: 위 = 경주 게이지(내 펫 · 상대 소라색 표식 · 결승선) · 내 칸 연한 핑크 / 상대 칸 소라색 · 하트는 각 칸 위 · 응원 펫은 각자 자기 칸에서 */
-        const el = mk('div', 'hl-game', `<div class="hl-top"><button class="hl-x" type="button" aria-label="Exit">${IC.x}</button><div class="hl-race"></div><div class="hl-lv" aria-label="Level">${IC.speed}<b>1</b></div></div>
+        const el = mk('div', 'hl-game', `<div class="hl-top"><button class="hl-x" type="button" aria-label="Exit">${IC.x}</button><div class="hl-lv" aria-label="Level">${IC.speed}<b>1</b></div></div>
           <div class="hl-fields"><div class="hl-f me"><div class="hl-hearts me"></div><div class="hl-pet me"><div class="hl-hop"></div></div><div class="hl-stones"></div><div class="hl-ground"></div></div><div class="hl-f op"><div class="hl-hearts op"></div><div class="hl-pet op"><div class="hl-hop op"></div></div><div class="hl-stones"></div><div class="hl-ground"></div></div></div>
           <div class="hl-bar"><label class="hl-type"><input class="hl-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" lang="ko" aria-label="Type"></label></div>
           <div class="hl-count" aria-hidden="true"></div>`);
@@ -20779,7 +20855,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const me = HailEngine.create({ words: WORDS, prefix: 'm' });
         G = { o, el, me, op: { stones: new Map(), hearts: HailEngine.HEARTS }, raf: 0, last: 0, phase: 'wait', result: null, lastHeard: Date.now(), hb: 0, opDeadAt: null, startAt: 0, mine: new Map(), bot: null, ch: null, poseI: 0, poseT: 0, pend: null };
         G.inp = el.querySelector('.hl-in');
-        G.race = Race.make('hl-rg'); el.querySelector('.hl-race').appendChild(G.race); G.rMe = 0; G.rOp = 0; race();
+        G.rMe = 0; G.rOp = 0;      // 달리기 경주 게이지는 없앰 (race()는 G.race가 없으면 그냥 지나감)
         hearts(); petPose('pom'); opFig();
         el.querySelector('.hl-x').addEventListener('click', () => { Sound.tap(); quitAsk(); });
         el.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) setTimeout(() => G && G.inp.focus({ preventScroll: true }), 0); });
@@ -20787,7 +20863,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         G.inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (G.inp.value.trim() && !tryWord(G.inp.value)) { wrong(); } } });
         if (window.visualViewport) { G.vv = () => layout(); visualViewport.addEventListener('resize', G.vv); visualViewport.addEventListener('scroll', G.vv); }
         layout(); G.inp.focus({ preventScroll: true });
-        if (lobby && lobby.ch) lobby.ch.track({ nick: myNick(), pet: myPet(), busy: true });
+        hubTrack(true);
         if (o.bot) { setupBot(); countdown(); }
         else connect();
         window.__hail = G;      // 확인용
@@ -21046,13 +21122,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (g.ch) { try { g.ch.send('bye', {}); } catch (e) { /* 무시 */ } setTimeout(() => g.ch.close(), 300); }
         if (g.vv && window.visualViewport) { visualViewport.removeEventListener('resize', g.vv); visualViewport.removeEventListener('scroll', g.vv); }
         g.el.remove();
-        if (lobby && lobby.ch) lobby.ch.track({ nick: myNick(), pet: myPet(), busy: false });
+        hubTrack(false);
       }
       return { start, stop, on, quitAsk, get G() { return G; } };
     })();
     window.__hailGame = Game;      // 확인용
-    return { Lobby, Game, WORDS };
+    return { Lobby, Game, WORDS, boot };
   })();
+  try { Hail.boot(); } catch (e) { /* 무시 */ }      // 앱 어디서든 접속 표시 · 초대 받기
   /* ═════════ 298단계: 친구 대전 (2~4명) — Jamo Game · Picture Game · Check the Meaning (한국어 3개 · 일본어·중국어는 Picture·Meaning) ═════════
      · 게임 카드 오른쪽 위 친구 단추(윷놀이와 같은 그림) → 대기실: 내 자리 + 친구 3자리 · ＋ = 앱을 켜 둔 친구 목록에서 초대
      · 초대는 앱 어디에 있든 받음 (Supabase Realtime 'lp-hub' Presence · Broadcast — 데이터베이스를 거치지 않음)
@@ -25093,7 +25170,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     let ov = null, back0 = 0, net = null, acct = null, snap = null, card = null, joining = false, retryAt = 0, rang = null;
     const profile = () => ({ name: (typeof Rank !== 'undefined' && Rank.mine().nick) || Pet.S.dog?.name || '친구', pet: Pet.S.dog?.breed || 'maltese' });
     const bridge = { apiBase: API, getToken: () => Cloud.yutToken(), authenticated: () => !!(Cloud.user && Cloud.user.id), getProfile: profile,
-      soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov };
+      soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov,
+      friends: () => (snap && snap.connected && snap.friends) || [], invite: (fid) => inviteFromGame(fid) };
     window.LingoPetGoStop = bridge;
     function toast(m) {
       let t = document.querySelector('.yut-host-status');
@@ -25119,6 +25197,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     async function invite(fid) {
       if (!net || joining) return; joining = true;
       try { await net.invite(fid); open(true, fid); } catch (e) { toast(e.message || '잠시 뒤에 다시 해 주세요.'); } finally { joining = false; }
+    }
+    /* 게임 안의 '친구와 하기': 초대를 보낸 뒤 연습 창을 닫고 친구 대전 창을 엶 */
+    async function inviteFromGame(fid) {
+      if (!net || joining) throw new Error('잠시 뒤에 다시 해 주세요.');
+      joining = true;
+      try { await net.invite(fid); } finally { joining = false; }
+      close(false); open(true, fid);
     }
     function drawInvite() {
       const it = snap && snap.connected && snap.invites && snap.invites[0];

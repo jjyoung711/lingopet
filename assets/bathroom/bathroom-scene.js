@@ -9,7 +9,17 @@
       this.canvas=canvas; this.ctx=canvas.getContext('2d'); this.data=data;
       this.base=baseURL; this.flow=flow; this.cache=new Map(); this.config={}; this.revision=0;
       this.ready=false; this.time=0; this.touches=[]; this.pointer=null; this.reducedMotion=false;
-      canvas.width=W*1.5; canvas.height=H*1.5; this.ctx.scale(1.5,1.5);
+      this.top=0; this.foot=0; this.view=null; this.fit();
+    }
+    /* LingoPet: 화면 전체 — 가로는 화면 너비에 맞추고(양 끝 조금 잘림), 벽지는 위로(무늬 120px 반복)·바닥은 아래로 늘려 빈 곳 없이.
+       top = 위 머리줄 높이 · foot = 아래 단추 자리 (CSS px). 장면 좌표(800×560)·눌러 맞히기는 그대로 */
+    fit(){
+      const cv=this.canvas, cw=Math.max(1,cv.clientWidth||W), ch=Math.max(1,cv.clientHeight||H), k=Math.min(2,global.devicePixelRatio||1);
+      const v=this.view; if(v&&v.cw===cw&&v.ch===ch&&v.k===k&&v.top===this.top&&v.foot===this.foot) return v;
+      const bw=Math.round(cw*k), bh=Math.round(ch*k); if(cv.width!==bw) cv.width=bw; if(cv.height!==bh) cv.height=bh;
+      const top=this.top||0, foot=this.foot||0, room=Math.max(120,ch-top-foot), s=Math.min(cw/740,room/H);
+      const ox=(cw-W*s)/2, oy=top+Math.max(0,room-H*s)*.62;
+      return (this.view={cw,ch,k,s,ox,oy,top:this.top,foot:this.foot});
     }
     load(path) {
       const url=this.base+path;
@@ -38,7 +48,7 @@
     }
     stop(){this.revision++;this.ready=false;this.drop();}
     drop(){this.pointer=null;this.touches=[];}
-    pos(clientX,clientY){const r=this.canvas.getBoundingClientRect();return {x:(clientX-r.left)*W/r.width,y:(clientY-r.top)*H/r.height};}
+    pos(clientX,clientY){const r=this.canvas.getBoundingClientRect(),v=this.fit();return {x:(clientX-r.left-v.ox)/v.s,y:(clientY-r.top-v.oy)/v.s};}
     down(p){if(!this.ready||!['soap','rinse','dry'].includes(this.flow.phase))return false;this.pointer={...p,distance:0,phase:this.flow.phase};return true;}
     move(p){const q=this.pointer;if(!q)return;q.distance+=Math.hypot(q.x-p.x,q.y-p.y)/W;q.x=p.x;q.y=p.y;}
     up(){this.pointer=null;}
@@ -66,8 +76,17 @@
       const prop=(img,x,y,w)=>{const h=w*img.height/img.width;image(img,x-w/2,y-h,w,h);};
       const ellipse=(x,y,rx,ry,color)=>{c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,2*Math.PI);c.fill();};
       const curve=(x,y,rx,ry,color,width,start,end)=>{c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.ellipse(x,y,rx,ry,0,start,end);c.stroke();};
-      c.clearRect(0,0,W,H);
-      image(i.wall,0,0,W,322);image(i.floor,0,322,W,H-322);
+      const v=this.fit();
+      c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,this.canvas.width,this.canvas.height);
+      c.setTransform(v.k*v.s,0,0,v.k*v.s,v.k*v.ox,v.k*v.oy);
+      const y0=-v.oy/v.s, y1=(v.ch-v.oy)/v.s, x0=-v.ox/v.s, P=120*322/450, fb=Math.max(H,y1+1);
+      const back=(dx)=>{      // 벽지(위로 무늬 반복) + 바닥(아래까지 늘림) 한 벌
+        for(let y=0;y>y0;y-=P) c.drawImage(i.wall,0,0,i.wall.width,120*i.wall.height/450,dx,y-P,W,P+.6);
+        image(i.wall,dx,0,W,322);image(i.floor,dx,322,W,fb-322);
+      };
+      back(0);
+      if(x0<0) for(let dx=-W;dx>x0-W;dx-=W){c.save();c.translate(2*dx+W,0);c.scale(-1,1);back(dx);c.restore();}      // 넓은 화면: 좌우는 거울로 이어 붙임
+      if(x0<0) for(let dx=W;dx<W-x0;dx+=W){c.save();c.translate(2*dx+W,0);c.scale(-1,1);back(dx);c.restore();}
       // The furnishings stand on the floor. The wash mat is in front of the tub.
       ellipse(110,374,55,7,'#65523a1c');prop(i.toilet,110,374,112);
       ellipse(687,370,69,7,'#65523a1c');prop(i.sink,687,371,150);

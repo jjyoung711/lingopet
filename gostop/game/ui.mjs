@@ -522,6 +522,18 @@ function goBack() {
   quitAsk();
 }
 $('#exit').onclick = goBack;
+/* 친구와 하기: 연습 판 위쪽 단추 → 친구 목록(접속 중인 친구만 누를 수 있음) → 누르면 초대하고 친구 대전 창으로 */
+if (host?.apiBase && !ONLINE) {
+  const fb = $('#friend'); fb.hidden = false;
+  fb.onclick = () => {
+    const ok = host.authenticated?.() !== false, fs = ok ? (host.friends?.() || []).slice().sort((a, b) => (b.online ? 1 : 0) - (a.online ? 1 : 0)) : [], nm = (t) => String(t).replace(/[<>&"]/g, '');
+    const s = sheet(`<div class="frs">${fs.length ? fs.map((f) => `<button type="button" class="fr" data-id="${nm(f.id)}"${f.online ? '' : ' disabled'}><img src="${petImg(f.pet)}" alt=""><b>${nm(f.name)}</b><i></i></button>`).join('') : `<p class="frs-none">${ok ? '친구가 없어요' : '로그인이 필요해요'}</p>`}</div>`, 'center');
+    s.addEventListener('click', (e) => {
+      const b = e.target.closest('.fr'); if (!b || b.disabled) return; b.disabled = true;
+      Promise.resolve(host.invite(b.dataset.id)).catch((err) => { closeSheet(); flash(err && err.message ? err.message : '잠시 뒤에 다시 해 주세요.'); });
+    });
+  };
+}
 window.__gsBack = goBack;
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); goBack(); } });
 

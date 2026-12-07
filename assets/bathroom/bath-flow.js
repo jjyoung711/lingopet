@@ -37,8 +37,7 @@
     interact(phase, { hit, elapsed, distance }) {
       if (phase !== this.phase || !manual.includes(phase) || !hit || !(elapsed > 0)) return false;
       const time = Math.min(elapsed,.09);
-      const amount = phase === 'soap' ? Math.min(Math.max(0,distance || 0)/.75, time/3.2)
-                   : time/(phase === 'rinse' ? 2.25 : 2.7);
+      const amount = time/3;      // LingoPet: 비누·헹구기·말리기 모두 펫을 문지르는 동안 3초
       this.progress = limit(this.progress + amount);
       if (this.progress >= .9999) this.advance();
       return true;
