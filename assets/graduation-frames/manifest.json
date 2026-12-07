@@ -1,0 +1,412 @@
+{
+  "version": 1,
+  "size": [
+    512,
+    512
+  ],
+  "changePriceCoins": 120,
+  "legacyStyle": "legacy_wood",
+  "themes": [
+    {
+      "id": "basic",
+      "ko": "베이직",
+      "en": "Basic",
+      "art": "art/basic.png",
+      "mask": "masks/basic.png",
+      "portraitBox": [
+        121,
+        110,
+        304,
+        304
+      ],
+      "matte": "#F4EEDF"
+    },
+    {
+      "id": "modern",
+      "ko": "모던 시티",
+      "en": "Modern City",
+      "art": "art/modern.png",
+      "mask": "masks/modern.png",
+      "portraitBox": [
+        86,
+        91,
+        338,
+        338
+      ],
+      "matte": "#E3EDEB"
+    },
+    {
+      "id": "gothic",
+      "ko": "고딕",
+      "en": "Gothic",
+      "art": "art/gothic.png",
+      "mask": "masks/gothic.png",
+      "portraitBox": [
+        115,
+        137,
+        280,
+        280
+      ],
+      "matte": "#EAE2F0"
+    },
+    {
+      "id": "baroque",
+      "ko": "바로크",
+      "en": "Baroque",
+      "art": "art/baroque.png",
+      "mask": "masks/baroque.png",
+      "portraitBox": [
+        105,
+        125,
+        300,
+        300
+      ],
+      "matte": "#F4EBD8"
+    },
+    {
+      "id": "dancheong",
+      "ko": "단청 한옥",
+      "en": "Hanok Palace",
+      "art": "art/dancheong.png",
+      "mask": "masks/dancheong.png",
+      "portraitBox": [
+        107,
+        119,
+        296,
+        296
+      ],
+      "matte": "#E9F1E8"
+    },
+    {
+      "id": "royal",
+      "ko": "클래식 로열",
+      "en": "Classic Royal",
+      "art": "art/royal.png",
+      "mask": "masks/royal.png",
+      "portraitBox": [
+        90,
+        90,
+        330,
+        330
+      ],
+      "matte": "#E4EAF1"
+    },
+    {
+      "id": "princess",
+      "ko": "공주",
+      "en": "Princess",
+      "art": "art/princess.png",
+      "mask": "masks/princess.png",
+      "portraitBox": [
+        104,
+        141,
+        302,
+        302
+      ],
+      "matte": "#FFF0E9"
+    },
+    {
+      "id": "space",
+      "ko": "우주",
+      "en": "Space",
+      "art": "art/space.png",
+      "mask": "masks/space.png",
+      "portraitBox": [
+        119,
+        119,
+        296,
+        296
+      ],
+      "matte": "#EBE7F9"
+    },
+    {
+      "id": "brick_pop",
+      "ko": "블록 팝",
+      "en": "Brick Pop",
+      "art": "art/brick_pop.png",
+      "mask": "masks/brick_pop.png",
+      "portraitBox": [
+        106,
+        107,
+        296,
+        296
+      ],
+      "matte": "#E9F2F5"
+    },
+    {
+      "id": "cozy_cabin",
+      "ko": "숲속 오두막",
+      "en": "Cozy Cabin",
+      "art": "art/cozy_cabin.png",
+      "mask": "masks/cozy_cabin.png",
+      "portraitBox": [
+        120,
+        127,
+        274,
+        274
+      ],
+      "matte": "#F5EBDA"
+    },
+    {
+      "id": "pure_white",
+      "ko": "퓨어 화이트",
+      "en": "Pure White",
+      "art": "art/pure_white.png",
+      "mask": "masks/pure_white.png",
+      "portraitBox": [
+        119,
+        120,
+        270,
+        270
+      ],
+      "matte": "#E4EAE8"
+    },
+    {
+      "id": "jungle_haven",
+      "ko": "정글",
+      "en": "Jungle Haven",
+      "art": "art/jungle_haven.png",
+      "mask": "masks/jungle_haven.png",
+      "portraitBox": [
+        132,
+        135,
+        242,
+        242
+      ],
+      "matte": "#E6F0D9"
+    },
+    {
+      "id": "default",
+      "ko": "낡은 방",
+      "en": "Old Room",
+      "art": "art/default.png",
+      "mask": "masks/default.png",
+      "portraitBox": [
+        102,
+        104,
+        306,
+        306
+      ],
+      "matte": "#EAE6DF"
+    },
+    {
+      "id": "oak",
+      "ko": "오크",
+      "en": "Cozy Oak",
+      "art": "art/oak.png",
+      "mask": "masks/oak.png",
+      "portraitBox": [
+        106,
+        112,
+        298,
+        298
+      ],
+      "matte": "#F5EFDD"
+    },
+    {
+      "id": "ribbon",
+      "ko": "리본 궁전",
+      "en": "Ribbon Palace",
+      "art": "art/ribbon.png",
+      "mask": "masks/ribbon.png",
+      "portraitBox": [
+        108,
+        141,
+        294,
+        294
+      ],
+      "matte": "#FCE9EA"
+    },
+    {
+      "id": "lavender",
+      "ko": "라벤더 드림",
+      "en": "Lavender Dream",
+      "art": "art/lavender.png",
+      "mask": "masks/lavender.png",
+      "portraitBox": [
+        105,
+        112,
+        304,
+        304
+      ],
+      "matte": "#F2EAF8"
+    },
+    {
+      "id": "forest",
+      "ko": "숲속 코티지",
+      "en": "Forest Cottage",
+      "art": "art/forest.png",
+      "mask": "masks/forest.png",
+      "portraitBox": [
+        101,
+        128,
+        280,
+        280
+      ],
+      "matte": "#EBEFDB"
+    },
+    {
+      "id": "moon",
+      "ko": "달 기지",
+      "en": "Moon Station",
+      "art": "art/moon.png",
+      "mask": "masks/moon.png",
+      "portraitBox": [
+        95,
+        98,
+        318,
+        318
+      ],
+      "matte": "#E5EBF3"
+    }
+  ],
+  "portraitSource": {
+    "sheet": "grad/t-{breed}.webp",
+    "grid": [
+      4,
+      2
+    ],
+    "cell": [
+      0,
+      1
+    ],
+    "cropCoordinatesRelativeToCell": [
+      400,
+      400
+    ],
+    "cropByBreed": {
+      "maltese": [
+        23,
+        7,
+        353,
+        382
+      ],
+      "greyhound": [
+        47,
+        7,
+        306,
+        381
+      ],
+      "korshort": [
+        43,
+        8,
+        313,
+        382
+      ],
+      "golden": [
+        48,
+        7,
+        306,
+        383
+      ],
+      "red_panda": [
+        69,
+        43,
+        261,
+        293
+      ],
+      "british": [
+        61,
+        8,
+        279,
+        382
+      ],
+      "lop": [
+        24,
+        7,
+        353,
+        383
+      ],
+      "panda": [
+        69,
+        43,
+        262,
+        294
+      ],
+      "hamster": [
+        46,
+        8,
+        307,
+        382
+      ],
+      "jrt": [
+        58,
+        7,
+        285,
+        383
+      ],
+      "white_poodle": [
+        114,
+        25,
+        172,
+        322
+      ],
+      "giraffe": [
+        52,
+        8,
+        296,
+        382
+      ],
+      "sloth": [
+        34,
+        7,
+        331,
+        383
+      ],
+      "yorkie": [
+        40,
+        7,
+        319,
+        382
+      ],
+      "ragdoll": [
+        40,
+        7,
+        322,
+        382
+      ],
+      "minirex": [
+        65,
+        8,
+        269,
+        382
+      ],
+      "capybara": [
+        72,
+        43,
+        256,
+        293
+      ],
+      "djungarian": [
+        35,
+        7,
+        329,
+        383
+      ],
+      "pom": [
+        38,
+        7,
+        324,
+        382
+      ],
+      "shihtzu": [
+        22,
+        7,
+        356,
+        383
+      ],
+      "chihuahua": [
+        34,
+        7,
+        333,
+        382
+      ],
+      "siamese": [
+        49,
+        8,
+        302,
+        382
+      ]
+    }
+  }
+}

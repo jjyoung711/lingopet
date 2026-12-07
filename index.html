@@ -4255,6 +4255,27 @@ svg.il.zv image{image-rendering:auto}
 .gy-pets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
 .gy-pet{aspect-ratio:1;border:0;border-radius:14px;background:#F3F5F7;display:grid;place-items:center;padding:2px;cursor:pointer}
 .gy-pet.on{box-shadow:0 0 0 2.5px #2FC09A;background:#E8FBF5}.gy-pf{width:92%;height:92%}
+/* 300단계: 졸업 액자 18종 — 바탕색·초상(마스크 안) 위에 액자 그림 */
+.gfr{position:relative;display:block;background:none!important}
+.gfr-in{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.gfr-pt{position:absolute;background-repeat:no-repeat}
+.gfr-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.gfr .gp-nm{z-index:2}
+.gd-fig .gd-chf{display:block;margin:6px auto 0;padding:7px 12px;border:0;border-radius:14px;background:#FFF1D6;color:#8A5A12;font:800 12.5px/1.1 var(--font-ui);cursor:pointer}
+.gd-fig .gd-chf:active{transform:scale(.96)}
+.gfp .gd-card{max-width:460px}
+.gfp-big{width:min(62vw,240px);aspect-ratio:1;margin:2px auto 10px;--gw:min(62vw,240px)}
+.gfp-big .gp-pic{width:100%;height:100%}
+.gfp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:0 0 10px}
+.gfp-it{position:relative;aspect-ratio:1;padding:4px;border:0;border-radius:14px;background:#F6F1E6;cursor:pointer}
+.gfp-it img,.gfp-it .gfp-wood{display:block;width:100%;height:100%;object-fit:contain}
+.gfp-it .gfp-wood{background-repeat:no-repeat}
+.gfp-it.on{background:#E4F1E2;box-shadow:inset 0 0 0 3px #3CC4A0}
+.gfp-it.cur::after{content:"";position:absolute;right:-3px;top:-3px;width:18px;height:18px;border-radius:50%;background:#3CC4A0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 0 0 2px #fff}
+.gfp-need{margin:0 0 8px;text-align:center;color:#D9604A;font:800 14px/1.3 var(--font-ui)}
+.gfp-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.gfp-go .coin,.gfp-go svg{width:20px;height:20px}
+.gfp-go.short{opacity:.6}
 /* ═════════ 207·208단계: 세로 XP 막대 · 오늘의 퀘스트 · 포토카드 앨범 ═════════ */
 /* 217단계: XP 게이지 — 14칸(한 칸 = 10 XP), 숫자는 게이지 안에 세로로 */
 .pr-xp.v{left:6px;right:auto;top:50px;width:42px;height:236px;flex-direction:column;justify-content:flex-start;gap:5px;padding:8px 0 7px;border-radius:21px}
@@ -8811,6 +8832,21 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (G.cur === gid) { G.cur = null; ch = true; }
         return { ok: true, changed: ch };
       },
+      /* 300단계: 졸업생 한 마리의 액자 바꾸기 — 확정할 때만 120코인 한 번 (같은 작업 ID는 한 번만) · 처음 나무 액자(legacy_wood)로 돌아가도 같은 값 */
+      gradFrame(S, gid, theme, now, op) {
+        const g = gradOf(S).list.find((x) => x.gid === gid); if (!g || !g.done) return { ok: false, why: 'grad' };
+        const FR = typeof GRAD_FRAMES !== 'undefined' ? GRAD_FRAMES : null;
+        if (theme !== 'legacy_wood' && !(FR && FR.themes.some((t) => t.id === theme))) return { ok: false, why: 'theme' };
+        if ((g.frameTheme || 'legacy_wood') === theme) return { ok: true, same: true };
+        if (op && S.seen && S.seen[op]) return { ok: false, why: 'dup' };
+        const price = (FR && FR.price) || 120;
+        if (S.coins.balance < price) return { ok: false, why: 'coins', need: price - S.coins.balance };
+        if (op) { if (!S.seen) S.seen = {}; S.seen[op] = now; }
+        S.coins.balance -= price; S.coins.spent += price; g.frameTheme = theme;
+        push(S.purchases, { t: now, id: 'gradframe:' + gid + ':' + theme, price }, 100);
+        push(S.ledger, { t: now, d: -price, w: 'Changed ' + (g.name || 'graduation') + "'s frame" }, 200);
+        return { ok: true, price };
+      },
       gradColor(S, gid, color) {      // 과잠 색 바꾸기 (무료) — 그 개체만
         const g = gradOf(S).list.find((x) => x.gid === gid); if (!g || !GC.colors.includes(color) || g.color === color) return { ok: false };
         g.color = color; return { ok: true };
@@ -10638,6 +10674,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       landed(gid) { const r = PetCore.landed(S, gid, now()); if (r.ok && r.changed) commit('grad', gid); return r; },
       gradColor(gid, c) { const r = PetCore.gradColor(S, gid, c); if (r.ok) commit('grad', gid); return r; },
+      gradFrame(gid, theme, op) { const r = PetCore.gradFrame(S, gid, theme, now(), op); if (r.ok && !r.same) commit('coins', 0); return r; },      // 300단계: 졸업 액자 (그 졸업생만 · 120코인)
       revive(deathId) { const r = PetCore.revive(S, now(), pauses(), deathId); if (r.ok) commit('revive', 0); return r; },      // 61단계: 코인 차감과 부활을 한 번에 저장
       /* 집·가구 (동물 종류별) */
       home(sp) { const r = HomeCore.home(S, sp, now()), m = HomeCore.migrate(S, sp, now()); if (r.created || r.upgraded || m) commit('home'); else if (r.starter && ready) st.save(S); return S.home[sp]; },
@@ -15453,6 +15490,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   })();
   /* 171단계: 졸업(서울 유학) 좌표 — 원본 2048 기준 (build/make_grad.py · grad_kit.py · make_campus2.py가 만듦) */
   const GRAD_META = {"canvas":2048,"petAtlas":{"size":2048,"inset":24,"cell":400,"columns":5,"rows":5,"travelRow":["boardWalk","boardStep","peek","wave","graduationPortrait"],"classRows":["listen","actionStart","actionPeak","actionEnd"],"classColumns":["navy","pink","black","whiteNavy","whitePink"]},"objectsFile":"Campus_Objects_2048.png","objects":{"planeBoard":[12,114,488,283],"planeCruise":[524,133,488,246],"planeLand":[1036,119,488,273],"windowGlass":[1602,12,379,488],"owlIdle":[97,524,318,488],"owlPoint":[555,524,426,488],"owlRead":[1105,524,349,488],"lectern":[1584,524,416,488],"chair":[111,1036,289,488],"desk":[524,1143,488,274],"photoFrame":[1038,1036,484,488],"capButton":[1548,1091,488,378],"koreaButton":[89,1548,334,488],"ticket":[524,1617,488,350],"suitcase":[1127,1548,306,488],"windowRim":[1602,1548,379,488]},"roomFile":"Campus_20_Seats_2048.png","cabin":{"file":"Seoul_Cabin_Window_2048.png","windowGlassPolygon":[[1494,1000],[1494,1040],[1493,1083],[1491,1127],[1488,1171],[1481,1217],[1471,1262],[1455,1308],[1432,1351],[1406,1391],[1372,1426],[1333,1455],[1290,1476],[1244,1491],[1195,1499],[1148,1503],[1102,1504],[1058,1504],[1014,1504],[970,1504],[924,1504],[879,1503],[833,1498],[786,1489],[740,1473],[697,1452],[658,1422],[624,1390],[596,1349],[573,1307],[557,1262],[545,1217],[539,1171],[534,1127],[531,1084],[529,1042],[529,1000],[529,957],[531,915],[532,870],[537,825],[544,779],[555,735],[570,688],[593,645],[619,604],[653,568],[692,541],[737,519],[784,508],[833,503],[882,503],[926,503],[970,503],[1014,503],[1057,503],[1101,503],[1146,503],[1194,503],[1244,506],[1292,518],[1338,537],[1377,567],[1411,601],[1437,643],[1458,688],[1473,733],[1483,781],[1488,826],[1493,870],[1494,915],[1494,957]],"windowFaceRect":[534,603,957,957]},"lecture":{"owlBox":[850,248,385,380],"lecternInBackground":[1166,437,160,188]},"seats":[{"seat":1,"centerX":358,"petTop":604,"petSize":236,"clipY":808,"desk":[244,762,227,128]},{"seat":2,"centerX":691,"petTop":604,"petSize":236,"clipY":808,"desk":[578,762,227,128]},{"seat":3,"centerX":1024,"petTop":604,"petSize":236,"clipY":808,"desk":[910,762,227,128]},{"seat":4,"centerX":1357,"petTop":604,"petSize":236,"clipY":808,"desk":[1244,762,227,128]},{"seat":5,"centerX":1690,"petTop":604,"petSize":236,"clipY":808,"desk":[1576,762,227,128]},{"seat":6,"centerX":324,"petTop":925,"petSize":261,"clipY":1151,"desk":[200,1101,247,139]},{"seat":7,"centerX":674,"petTop":925,"petSize":261,"clipY":1151,"desk":[550,1101,247,139]},{"seat":8,"centerX":1024,"petTop":925,"petSize":261,"clipY":1151,"desk":[900,1101,247,139]},{"seat":9,"centerX":1374,"petTop":925,"petSize":261,"clipY":1151,"desk":[1250,1101,247,139]},{"seat":10,"centerX":1724,"petTop":925,"petSize":261,"clipY":1151,"desk":[1600,1101,247,139]},{"seat":11,"centerX":284,"petTop":1253,"petSize":284,"clipY":1499,"desk":[148,1444,273,154]},{"seat":12,"centerX":654,"petTop":1253,"petSize":284,"clipY":1499,"desk":[518,1444,273,154]},{"seat":13,"centerX":1024,"petTop":1253,"petSize":284,"clipY":1499,"desk":[888,1444,273,154]},{"seat":14,"centerX":1394,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1258,1444,273,154]},{"seat":15,"centerX":1764,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1628,1444,273,154]},{"seat":16,"centerX":252,"petTop":1584,"petSize":310,"clipY":1852,"desk":[102,1791,301,169]},{"seat":17,"centerX":638,"petTop":1584,"petSize":310,"clipY":1852,"desk":[488,1791,301,169]},{"seat":18,"centerX":1024,"petTop":1584,"petSize":310,"clipY":1852,"desk":[874,1791,301,169]},{"seat":19,"centerX":1410,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1260,1791,301,169]},{"seat":20,"centerX":1796,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1646,1791,301,169]}],"backdropsFile":"Seoul_Flight_Backgrounds_2048.png","backdrops":{"depart":[0,0,1024,1024],"sky":[1024,0,1024,1024],"approach":[0,1024,1024,1024],"land":[1024,1024,1024,1024]},"groupSheets":{"files":["Seoul_Boarding_18_2048.png","Seoul_Window_18_2048.png","Graduation_Portraits_18_2048.png"],"colCount":5,"rowCount":4,"left":24,"top":224,"cell":400,"speciesOrder":["maltese","italian_greyhound","shih_tzu","pomeranian","golden_retriever","yorkshire_terrier","jack_russell","chihuahua","orange_tabby","blue_cat","siamese","ragdoll","white_rabbit","lop_rabbit","golden_hamster","dwarf_hamster","giraffe","sloth"]},"suitcaseWalk":{"file":"Seoul_Suitcase_Walk_18_2048.png","size":2048,"columns":6,"rows":6,"inset":16,"cell":336,"framesPerPet":2,"phaseOrder":["stride","passing"],"baselineInCell":324,"speciesOrder":["maltese","italian_greyhound","shih_tzu","pomeranian","golden_retriever","yorkshire_terrier","jack_russell","chihuahua","orange_tabby","blue_cat","siamese","ragdoll","white_rabbit","lop_rabbit","golden_hamster","dwarf_hamster","giraffe","sloth"],"frameDurationMs":200,"packedWithSuitcase":true},"app":["maltese","greyhound","shihtzu","pom","golden","yorkie","jrt","chihuahua","korshort","british","siamese","ragdoll","minirex","lop","hamster","djungarian","giraffe","sloth"],"pack":{"kit":{"size":[1024,808],"r":{"capButton":[0,0,192,192],"koreaButton":[196,0,192,192],"ticket":[392,0,192,192],"owlIdle":[588,0,159,244],"owlPoint":[751,0,213,244],"owlRead":[0,248,174,244],"planeBoard":[178,248,488,283],"planeCruise":[0,535,488,246],"planeLand":[492,535,488,273]}}},"frameHole":[74,78,336,328,484,488],"files":{"flight":1800,"cabin":1600,"campus":1800},"acts":["Typing on a laptop","Raising a paw to ask a question","Reading a book","Taking notes with a pencil","Passing a handout to a friend","Looking out the window, ears up","Nodding along with headphones","Eating a piece of gimbap","Following the chalk on the board","Studying a chart with a magnifier","Practicing a presentation","Organizing notes with sticky tabs","Writing with a carrot pen","Lifting a floppy ear and nodding","Snacking on sunflower seeds","Reviewing seed word cards","Checking the horns in a hand mirror","Dozing off, then waking up"],"sheets":{"flightcab":{"size":[1800,3404],"flight":[0,0,1800,1800],"cabin":[0,1804,1600,1600]}},"room2":{"size":[1518,2408],"seats":[{"seat":1,"centerX":278,"petTop":604,"petSize":236,"clipY":808,"desk":[164,762,227,128]},{"seat":2,"centerX":611,"petTop":604,"petSize":236,"clipY":808,"desk":[498,762,227,128]},{"seat":3,"centerX":907,"petTop":604,"petSize":236,"clipY":808,"desk":[794,762,227,128]},{"seat":4,"centerX":1240,"petTop":604,"petSize":236,"clipY":808,"desk":[1126,762,227,128]},{"seat":5,"centerX":244,"petTop":925,"petSize":261,"clipY":1151,"desk":[120,1101,247,139]},{"seat":6,"centerX":594,"petTop":925,"petSize":261,"clipY":1151,"desk":[470,1101,247,139]},{"seat":7,"centerX":924,"petTop":925,"petSize":261,"clipY":1151,"desk":[800,1101,247,139]},{"seat":8,"centerX":1274,"petTop":925,"petSize":261,"clipY":1151,"desk":[1150,1101,247,139]},{"seat":9,"centerX":204,"petTop":1253,"petSize":284,"clipY":1499,"desk":[68,1444,273,154]},{"seat":10,"centerX":574,"petTop":1253,"petSize":284,"clipY":1499,"desk":[438,1444,273,154]},{"seat":11,"centerX":944,"petTop":1253,"petSize":284,"clipY":1499,"desk":[808,1444,273,154]},{"seat":12,"centerX":1314,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1178,1444,273,154]},{"seat":13,"centerX":172,"petTop":1584,"petSize":310,"clipY":1852,"desk":[22,1791,301,169]},{"seat":14,"centerX":558,"petTop":1584,"petSize":310,"clipY":1852,"desk":[408,1791,301,169]},{"seat":15,"centerX":960,"petTop":1584,"petSize":310,"clipY":1852,"desk":[810,1791,301,169]},{"seat":16,"centerX":1346,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1196,1791,301,169]},{"seat":17,"centerX":172,"petTop":1944,"petSize":310,"clipY":2212,"desk":[22,2151,301,169]},{"seat":18,"centerX":558,"petTop":1944,"petSize":310,"clipY":2212,"desk":[408,2151,301,169]},{"seat":19,"centerX":960,"petTop":1944,"petSize":310,"clipY":2212,"desk":[810,2151,301,169]},{"seat":20,"centerX":1346,"petTop":1944,"petSize":310,"clipY":2212,"desk":[1196,2151,301,169]}],"owl":[529,248,385,380],"window":[1,5,9,13,17]}};
+  /* 300단계: 졸업 액자 18종 (packs/grad_frames/assets/graduation-frames/manifest.json에서) — 그림은 assets/graduation-frames/art/<id>.webp · 마스크 masks/<id>.png */
+  const GRAD_FRAMES = {"price":120,"legacy":"legacy_wood","crop":{"maltese":[23,7,353,382],"greyhound":[47,7,306,381],"korshort":[43,8,313,382],"golden":[48,7,306,383],"red_panda":[69,43,261,293],"british":[61,8,279,382],"lop":[24,7,353,383],"panda":[69,43,262,294],"hamster":[46,8,307,382],"jrt":[58,7,285,383],white_poodle:[114,25,172,322],"giraffe":[52,8,296,382],"sloth":[34,7,331,383],"yorkie":[40,7,319,382],"ragdoll":[40,7,322,382],"minirex":[65,8,269,382],"capybara":[72,43,256,293],"djungarian":[35,7,329,383],"pom":[38,7,324,382],"shihtzu":[22,7,356,383],"chihuahua":[34,7,333,382],"siamese":[49,8,302,382]},"themes":[{"id":"basic","en":"Basic","ko":"베이직","box":[121,110,304,304],"matte":"#F4EEDF"},{"id":"modern","en":"Modern City","ko":"모던 시티","box":[86,91,338,338],"matte":"#E3EDEB"},{"id":"gothic","en":"Gothic","ko":"고딕","box":[115,137,280,280],"matte":"#EAE2F0"},{"id":"baroque","en":"Baroque","ko":"바로크","box":[105,125,300,300],"matte":"#F4EBD8"},{"id":"dancheong","en":"Hanok Palace","ko":"단청 한옥","box":[107,119,296,296],"matte":"#E9F1E8"},{"id":"royal","en":"Classic Royal","ko":"클래식 로열","box":[90,90,330,330],"matte":"#E4EAF1"},{"id":"princess","en":"Princess","ko":"공주","box":[104,141,302,302],"matte":"#FFF0E9"},{"id":"space","en":"Space","ko":"우주","box":[119,119,296,296],"matte":"#EBE7F9"},{"id":"brick_pop","en":"Brick Pop","ko":"블록 팝","box":[106,107,296,296],"matte":"#E9F2F5"},{"id":"cozy_cabin","en":"Cozy Cabin","ko":"숲속 오두막","box":[120,127,274,274],"matte":"#F5EBDA"},{"id":"pure_white","en":"Pure White","ko":"퓨어 화이트","box":[119,120,270,270],"matte":"#E4EAE8"},{"id":"jungle_haven","en":"Jungle Haven","ko":"정글","box":[132,135,242,242],"matte":"#E6F0D9"},{"id":"default","en":"Old Room","ko":"낡은 방","box":[102,104,306,306],"matte":"#EAE6DF"},{"id":"oak","en":"Cozy Oak","ko":"오크","box":[106,112,298,298],"matte":"#F5EFDD"},{"id":"ribbon","en":"Ribbon Palace","ko":"리본 궁전","box":[108,141,294,294],"matte":"#FCE9EA"},{"id":"lavender","en":"Lavender Dream","ko":"라벤더 드림","box":[105,112,304,304],"matte":"#F2EAF8"},{"id":"forest","en":"Forest Cottage","ko":"숲속 코티지","box":[101,128,280,280],"matte":"#EBEFDB"},{"id":"moon","en":"Moon Station","ko":"달 기지","box":[95,98,318,318],"matte":"#E5EBF3"}]};
   /* ═════════ 171단계: 졸업 — 14일 생존 성장 · 서울 유학 · 부엉이 교수님의 20석 강의실 ═════════
      · 생존 XP(엔진: PetCore.xp*) → 방의 얇은 XP 바 · 140이면 오른쪽 줄에 학사모 'Graduate'
      · 200코인 항공권(한 거래) → 공항~서울 비행(약 10초) → 방 벽의 졸업사진 · 'Korea' 버튼 → 강의실
@@ -15491,6 +15530,23 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const hash = (s) => { let h0 = 2166136261; for (let i = 0; i < String(s).length; i++) { h0 ^= String(s).charCodeAt(i); h0 = Math.imul(h0, 16777619); } return h0 >>> 0; };
     const rnd = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
     const done = () => Pet.grad().list.filter((g) => g.done);
+    /* 300단계: 졸업 액자 — 아래에서 위로 '테마 바탕색 → 졸업 초상(그 펫의 졸업 의상) → 액자 그림'. 마스크는 바탕색·초상에만 (바깥은 방 벽이 보임)
+       · 처음 나무 액자(legacy_wood · 선택 없음) = 예전처럼 c- 그림의 액자 칸 · 새 액자 = t- 그림의 액자 없는 학사모 초상(TR.portrait) */
+    const FDIR = 'assets/graduation-frames/', FTH = Object.fromEntries((typeof GRAD_FRAMES !== 'undefined' ? GRAD_FRAMES.themes : []).map((t) => [t.id, t]));
+    const maskBad = {};
+    const frameId = (g) => (g && (g.frameTheme || g.frame)) || 'legacy_wood';
+    const pc = (n) => (n / 5.12).toFixed(3) + '%';
+    function photo(g, cls = 'gp-pic', inner = '', legacy = framed, extra = '') {
+      const b = breedOf(g.breed), at = window.PetWardrobe ? window.PetWardrobe.snapshotAttrs(g, 'young') : '', th = FTH[frameId(g)];
+      if (!th) return `<span class="${cls}" ${at} ${extra} style="${legacy(b)}">${inner}</span>`;
+      const cr = GRAD_FRAMES.crop[b] || [0, 0, 400, 400], [bx, by, bw, bh] = th.box, k = Math.min(bw / cr[2], bh / cr[3]), dw = cr[2] * k, dh = cr[3] * k;
+      const X = TR.portrait[0] * 400 + cr[0], Y = TR.portrait[1] * 400 + cr[1];
+      const pt = `left:${pc(bx + (bw - dw) / 2)};top:${pc(by + (bh - dh) / 2)};width:${pc(dw)};height:${pc(dh)};background-image:url(${T(b)});background-size:${(1600 / cr[2]) * 100}% ${(800 / cr[3]) * 100}%;background-position:${(X / (1600 - cr[2])) * 100}% ${(Y / (800 - cr[3])) * 100}%`;
+      const mk = maskBad[th.id] ? '' : `-webkit-mask-image:url(${FDIR}masks/${th.id}.png);mask-image:url(${FDIR}masks/${th.id}.png);`;
+      return `<span class="${cls} gfr" ${at} ${extra} data-frame="${th.id}"><span class="gfr-in" style="${mk}background-color:${th.matte}"><span class="gfr-pt" style="${pt}"></span></span><img class="gfr-art" data-outfit-off src="${FDIR}art/${th.id}.webp" alt="" draggable="false" onerror="this.style.visibility='hidden'">${inner}</span>`;
+    }
+    /* 새 그림이 잠시 없어도 사진은 보이게: 마스크를 못 읽으면 마스크 없이 (선택·잔액은 그대로) */
+    function checkMasks(ids) { ids.forEach((id) => { if (!FTH[id] || maskBad[id] != null) return; maskBad[id] = false; const im = new Image(); im.onerror = () => { maskBad[id] = true; document.querySelectorAll(`.gfr[data-frame="${id}"] .gfr-in`).forEach((x) => { x.style.webkitMaskImage = 'none'; x.style.maskImage = 'none'; }); }; im.src = FDIR + 'masks/' + id + '.png'; }); }
 
     /* ── 방: XP 바 · 오른쪽 버튼 · 벽의 졸업사진 ── */
     /* 207단계: XP는 왼쪽 세로 막대 (아래에서 위로 참) · 가운데 금 = 청년(70) · 위 = 졸업(140)
@@ -15539,10 +15595,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function wallPhoto(E, fin) {
       const el = E.room.querySelector('.pr-grads'); if (!el) return;
       if (!fin.length) { el.hidden = true; return; }
-      const g = fin[fin.length - 1], key = g.gid + '|' + fin.length;
+      const g = fin[fin.length - 1], key = g.gid + '|' + fin.length + '|' + frameId(g);      // 300단계: 액자를 바꾸면 벽에도 바로
       if (el.dataset.k !== key) {
-        el.dataset.k = key;
-        el.innerHTML = `<span class="gp-pic" ${window.PetWardrobe.snapshotAttrs(g,"young")} style="${framed(g.breed)}"></span><span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
+        el.dataset.k = key; checkMasks([frameId(g)]);
+        el.innerHTML = `${photo(g)}<span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
         el.setAttribute('aria-label', `Graduation photo of ${g.name}${fin.length > 1 ? `, ${fin.length} photos` : ''}. Open the photo gallery`);
       }
       el.hidden = false; place(E, el);
@@ -15576,10 +15632,48 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function gallery() {
       const fin = done(); if (!fin.length) return;
       const O = overlay('gd-gal', `<div class="gd-card" role="dialog" aria-modal="true" aria-label="Graduation photos"><button class="gd-x" type="button" aria-label="Close">×</button><h2>Graduation Photos</h2>
-        <div class="gd-grid">${fin.slice().reverse().map((g) => `<figure class="gd-fig"><span class="gp-pic" ${window.PetWardrobe.snapshotAttrs(g,"young")} style="${framed(g.breed)}"><span class="gp-nm">${nameOf(g)}</span></span><figcaption><b>${nameOf(g)}</b><small>${esc(breedName(g.breed))} · ${dateOf(g.done)}</small></figcaption></figure>`).join('')}</div>
+        <div class="gd-grid">${fin.slice().reverse().map((g) => `<figure class="gd-fig" data-gid="${esc(g.gid)}">${photo(g, 'gp-pic', `<span class="gp-nm">${nameOf(g)}</span>`)}<figcaption><b>${nameOf(g)}</b><small>${esc(breedName(g.breed))} · ${dateOf(g.done)}</small></figcaption><button class="gd-chf" type="button">Change frame</button></figure>`).join('')}</div>
         <button class="cta gd-go" type="button">${ICON(1)}Visit the classroom</button></div>`);
+      checkMasks(fin.map(frameId));
       O.el.querySelector('.gd-x').addEventListener('click', () => { Sound.tap(); O.close(); });
       O.el.querySelector('.gd-go').addEventListener('click', () => { Sound.tap(); O.close(); openKorea(); });
+      O.el.querySelectorAll('.gd-chf').forEach((b) => b.addEventListener('click', () => { Sound.tap(); const gid = b.closest('.gd-fig').dataset.gid; O.close(); framePick(gid); }));
+    }
+    /* 300단계: 액자 바꾸기 — 큰 미리보기 + 19칸(처음 액자 + 18종). 누를 때마다 미리보기만 (무료) · 확정할 때만 120코인 */
+    function framePick(gid) {
+      const g0 = Pet.grad().list.find((x) => x.gid === gid && x.done); if (!g0) return;
+      const price = GRAD_FRAMES.price, cur = frameId(g0);
+      let pick = cur, op = null;
+      const ids = ['legacy_wood', ...GRAD_FRAMES.themes.map((t) => t.id)];
+      checkMasks(ids);
+      const thumb = (id) => (id === 'legacy_wood' ? `<span class="gfp-wood" style="${framed(breedOf(g0.breed))}"></span>` : `<img src="${FDIR}art/${id}.webp" alt="" loading="lazy" draggable="false">`);
+      const O = overlay('gd-gal gfp', `<div class="gd-card" role="dialog" aria-modal="true" aria-label="Change frame"><button class="gd-x" type="button" aria-label="Close">×</button><h2>${nameOf(g0)}</h2>
+        <div class="gfp-big"></div>
+        <div class="gfp-grid" role="radiogroup" aria-label="Frames">${ids.map((id) => `<button type="button" role="radio" class="gfp-it${id === cur ? ' cur' : ''}" data-id="${id}" aria-label="${id === 'legacy_wood' ? 'Original frame' : esc(FTH[id].en)}${id === cur ? ', current' : ''}">${thumb(id)}</button>`).join('')}</div>
+        <p class="gfp-need" role="alert" hidden></p>
+        <button class="cta gfp-go" type="button" disabled>Apply ${coinIc()} ${price}</button></div>`, null, null);
+      const big = O.el.querySelector('.gfp-big'), go = O.el.querySelector('.gfp-go'), need = O.el.querySelector('.gfp-need');
+      const show = () => {
+        const g = Object.assign({}, g0, { frameTheme: pick });
+        big.innerHTML = photo(g, 'gp-pic gfp-pic', `<span class="gp-nm">${nameOf(g0)}</span>`);
+        O.el.querySelectorAll('.gfp-it').forEach((b) => { b.setAttribute('aria-checked', String(b.dataset.id === pick)); b.classList.toggle('on', b.dataset.id === pick); });
+        const same = pick === frameId(Pet.grad().list.find((x) => x.gid === gid) || g0), bal = Pet.S.coins.balance;
+        go.disabled = same; need.hidden = same || bal >= price; if (!need.hidden) need.textContent = `${price - bal} more coin${price - bal === 1 ? '' : 's'} needed`;
+        go.classList.toggle('short', !same && bal < price);
+      };
+      O.el.querySelectorAll('.gfp-it').forEach((b) => b.addEventListener('click', () => { Sound.tap(); if (pick !== b.dataset.id) { pick = b.dataset.id; op = null; } show(); }));
+      O.el.querySelector('.gd-x').addEventListener('click', () => { Sound.tap(); O.close(); });
+      go.addEventListener('click', () => {
+        if (go.disabled) return;
+        if (Pet.S.coins.balance < price) { Sound.error ? Sound.error() : Sound.tap(); show(); return; }
+        if (!op) op = 'gradframe:' + gid + ':' + pick + ':' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);      // 확정 한 번 = 거래 ID 하나 (연타·재시도에도 같음)
+        go.disabled = true;
+        const r = Pet.gradFrame(gid, pick, op);
+        if (!r.ok) { if (r.why === 'coins') show(); else go.disabled = false; return; }
+        if (!r.same) { try { Sound.cash ? Sound.cash() : Sound.pop(); } catch (e) { /* 무시 */ } }
+        O.close(); gallery();
+      });
+      show();
     }
 
     /* ── 학사모 → 항공권 창 ── */
@@ -15772,10 +15866,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       E.room.classList.add('gd-empty');
       if (D.status === 'departing') return { html: `<span class="rip-nm">${esc(D.name)}</span><b>${esc(D.name)} is on the way to Seoul!</b><p>The flight was not finished.</p><div class="gd-cbtn"><button class="cta gd-watch" type="button">Watch the flight</button><button class="ghost gd-skipf" type="button">Skip to Seoul</button></div>`,
         wire: (c) => { c.querySelector('.gd-watch').addEventListener('click', () => { Sound.tap(); fly(g.gid); }); c.querySelector('.gd-skipf').addEventListener('click', () => { Sound.tap(); Pet.landed(g.gid); Shell.go(Room, {}); }); } };
-      return { html: `<span class="gd-cph" style="${framed(D.breed)}"></span><b>${esc(D.name)} is studying in Seoul!</b><p>Visit the classroom any time, or adopt a new pet.</p><div class="gd-cbtn"><button class="cta gd-new" type="button">Adopt a new pet</button><button class="ghost gd-kor" type="button">${ICON(1)}Visit Korea</button></div>`,
+      return { html: `${photo(Object.assign({ breed: D.breed }, g), 'gd-cph')}<b>${esc(D.name)} is studying in Seoul!</b><p>Visit the classroom any time, or adopt a new pet.</p><div class="gd-cbtn"><button class="cta gd-new" type="button">Adopt a new pet</button><button class="ghost gd-kor" type="button">${ICON(1)}Visit Korea</button></div>`,
         wire: (c) => { c.querySelector('.gd-new').addEventListener('click', () => { Sound.tap(); Shell.go(Join, { again: true }); }); c.querySelector('.gd-kor').addEventListener('click', () => { Sound.tap(); openKorea(); }); } };
     }
-    return { on: GRAD_ON, xpHTML, btnHTML, wallHTML, wire, paint, place, ticket, fly, gallery, openKorea, Campus, card, icon: ICON, get flying() { return !!flying; } };
+    return { on: GRAD_ON, xpHTML, btnHTML, wallHTML, wire, paint, place, ticket, fly, gallery, framePick, photo, openKorea, Campus, card, icon: ICON, get flying() { return !!flying; } };
   })();
   window.__grad = Grad;      // 확인용
 
@@ -19637,7 +19731,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return { nick: String((S.profile && S.profile.nick) || 'Player').slice(0, 20), xp: Math.max(0, Math.round(xp)), grads: GL.length,
         pet: D ? { outfit: D.outfit || '', breed: D.breed, name: D.name, k: k || '', st: D.status || 'home' } : null,
         room: Object.assign({ sp, items, coins }, Object.keys(pk).length ? { pk } : {}, S.deco ? { wall: S.deco.wall, floor: S.deco.floor } : {}),
-        album: { cards, grads: GL.slice(-40).map((g) => ({ breed: g.breed, name: g.name, color: g.color, outfit: g.outfit || '', t: g.done || g.t })) } };
+        album: { cards, grads: GL.slice(-40).map((g) => ({ breed: g.breed, name: g.name, color: g.color, outfit: g.outfit || '', t: g.done || g.t, frame: g.frameTheme || '' })) } };
     }
     /* ── 방의 단추 (XP 게이지 바로 아래): 내 발자국 + Lv ── */
     const btnHTML = () => `<button class="pr-rank" type="button" aria-label="Leaderboard"><i class="rk-trophy" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="rkGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".45" stop-color="#FFC21A"/><stop offset="1" stop-color="#E0900A"/></linearGradient></defs><path d="M11 8h18v6c0 6-4 10.5-9 10.5S11 20 11 14z" fill="url(#rkGold)"/><path d="M11 10H6.5v2.5c0 3.4 2.6 6 6 6.3M29 10h4.5v2.5c0 3.4-2.6 6-6 6.3" fill="none" stroke="#F2A818" stroke-width="2.6" stroke-linecap="round"/><path d="M17.5 24h5v4.5h-5z" fill="#E8A010"/><rect x="12.5" y="28" width="15" height="5" rx="2" fill="url(#rkGold)"/><path d="M15 11.5c0 3 .8 5.4 2.4 7" fill="none" stroke="#FFF6CF" stroke-width="2" stroke-linecap="round" opacity=".9"/></svg><span class="rk-spark"></span></i></button>`;      // 279단계: 글씨(Lv.·Leaderboard)는 빼고 트로피만
@@ -19804,7 +19898,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const gl = (r.album && Array.isArray(r.album.grads)) ? r.album.grads : [];
       const el = h('div', 'pm vs-col'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Collection');
       el.innerHTML = `<div class="pm-card"><button class="pm-x" type="button" aria-label="Close">×</button><div class="vs-colh">${Grad.icon(0)}<b>${gl.length}</b></div>
-        ${gl.length ? `<div class="vs-grid">${gl.map((g) => `<div class="vs-gp"><span class="vs-gpic" ${window.PetWardrobe.snapshotAttrs(g,"young")} style="${capPic(breedOf(g.breed))}"></span><b>${rEsc(g.name || '')}</b></div>`).join('')}</div>` : `<p class="vs-none">🎓 0</p>`}</div>`;
+        ${gl.length ? `<div class="vs-grid">${gl.map((g) => `<div class="vs-gp">${Grad.photo(g, 'vs-gpic', '', capPic)}<b>${rEsc(g.name || '')}</b></div>`).join('')}</div>` : `<p class="vs-none">🎓 0</p>`}</div>`;
       const bye = () => el.remove();
       el.addEventListener('click', (e) => { if (e.target === el) bye(); });
       el.querySelector('.pm-x').addEventListener('click', () => { Sound.tap(); bye(); });
