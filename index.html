@@ -6004,6 +6004,7 @@ body.du-on #subbar .pnum{display:none}
 .ch-swipe{color:#6E8268}
 .ch-sug button,.ch-stk button{background:#E4ECDF}
 .ch-sug button+button{margin-left:2px}
+.rk-hall{touch-action:pan-y}      /* 312단계: 좌우로 밀어 All ↔ Chats */
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -20581,7 +20582,31 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (bd) { bd.hidden = !nIn; bd.textContent = nIn; }
           const cb = wrap.querySelector('.rk-tab[data-t="chat"] .ch-un'); if (cb) { cb.dataset.plus = String(nIn); try { Chat.paintBadges(); } catch (e) { /* 무시 */ } }      // 307단계: 받은 친구 신청 + 새 메시지
         }
-        wrap.querySelectorAll('.rk-tab').forEach((b) => b.addEventListener('click', () => { if (tabNow === b.dataset.t) return; Sound.tap(); tabNow = b.dataset.t; paint(); }));
+        /* 312단계: 탭을 바꿀 때 목록이 옆으로 밀려 들어옴 · 목록을 좌우로 밀어도 All ↔ Chats */
+        const tabOrder = () => [...wrap.querySelectorAll('.rk-tab')].map((b) => b.dataset.t);
+        function goTab(t, dir) {
+          if (!t || t === tabNow) return; Sound.tap(); tabNow = t; paint();
+          if (dir) { try { list.animate([{ transform: `translateX(${dir * 42}px)`, opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.3,1)' }); } catch (e) { /* 무시 */ } }
+        }
+        wrap.querySelectorAll('.rk-tab').forEach((b) => b.addEventListener('click', () => { const o = tabOrder(); goTab(b.dataset.t, Math.sign(o.indexOf(b.dataset.t) - o.indexOf(tabNow))); }));
+        { const hall = wrap.querySelector('.rk-hall'); let P = null, swiped = 0;
+          hall.addEventListener('pointerdown', (e) => { if (e.button || tabOrder().length < 2 || e.target.closest('.rk-tabs')) return; P = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false }; });
+          hall.addEventListener('pointermove', (e) => {
+            if (!P || e.pointerId !== P.id) return; const dx = e.clientX - P.x, dy = e.clientY - P.y;
+            if (!P.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { P = null; return; } if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.5) P.on = true; else return; }
+            const o = tabOrder(), i = o.indexOf(tabNow), edge = (dx > 0 && i <= 0) || (dx < 0 && i >= o.length - 1);
+            list.style.transition = 'none'; list.style.transform = `translateX(${(edge ? dx * 0.18 : dx * 0.5).toFixed(1)}px)`;
+          });
+          const up = (e) => {
+            if (!P || e.pointerId !== P.id) return; const p = P; P = null; if (!p.on) return;
+            const dx = e.clientX - p.x, o = tabOrder(), i = o.indexOf(tabNow), to = dx < -56 ? o[i + 1] : dx > 56 ? o[i - 1] : null;
+            swiped = Date.now(); list.style.transition = 'transform .2s ease'; list.style.transform = '';
+            setTimeout(() => { list.style.transition = ''; }, 220);
+            if (to) { list.style.transition = ''; goTab(to, dx < 0 ? 1 : -1); }
+          };
+          hall.addEventListener('pointerup', up); hall.addEventListener('pointercancel', (e) => { if (P && e.pointerId === P.id) { P = null; list.style.transform = ''; } });
+          Lf.on(document, 'click', (e) => { if (Date.now() - swiped < 350) { e.stopPropagation(); e.preventDefault(); } }, true);      // 밀고 난 손을 뗀 것은 누르기가 아님 (어디에 떨어지든)
+        }
         if (CHAT) { Chat.paintBadges(); Chat.refreshUnread(); const off = Chat.onNew(() => { if (tabNow === 'chat' && list.isConnected) paint(); }); Lf.on(window, 'pagehide', off); chatOff = off; }
         if (!online) { ALL = { rows: [meRow] }; rank = 1; myNo.textContent = '1'; paint(); return; }      // Claude 미리보기: 나만
         /* 309단계: 들어올 때마다 로딩이 뜨지 않게 — 지난번 목록(이 기기에 저장)을 바로 그리고, 새 목록이 오면 달라졌을 때만 다시 그림 */
