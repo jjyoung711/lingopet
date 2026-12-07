@@ -213,8 +213,8 @@
     const t=rolling?s.time-1.02:durations.machine;
     ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#263044';ctx.fillRect(x,y,w,h);
     for(let k=0;k<3;k++){
-      const end=1.12+.37*k,pt=clamp(t/end);
-      let scroll=12*(1-Math.pow(1-pt,2.35))+((seed+k*3)%4);
+      const end=1.12+.37*k,pt=clamp(t/end),jp=seed>=1000;      // 1000 이상 = 잭팟 (세 칸 모두 같은 그림으로 멈춤)
+      let scroll=12*(1-Math.pow(1-pt,2.35))+((seed+(jp?0:k*3))%4);
       if(s.reduced)scroll=Math.floor(scroll);
       const base=Math.floor(scroll),f=scroll-base,left=x+k*w/3;
       ctx.fillStyle=k===1?'#364255':'#30394f';ctx.fillRect(left+1,y+1,w/3-2,h-2);
@@ -283,8 +283,9 @@
     function frame(ms){
       raf=0;if(!ready||destroyed)return;
       const t=ms/1000,elapsed=active?t-active.start:0;
-      if(active?.item.fam==='machine'&&elapsed>=1.02)stoppedReels[active.item.id]=actionCount;
-      const opts={origin:active?active.origin:pos,clock:t,reduced:wantsReduced(),beatTime:options.beatTime?.(),mirrors,stoppedReels,reelSeed:actionCount};
+      const seedNow=actionCount+(active?.win?1000:0);
+      if(active?.item.fam==='machine'&&elapsed>=1.02)stoppedReels[active.item.id]=seedNow;
+      const opts={origin:active?active.origin:pos,clock:t,reduced:wantsReduced(),beatTime:options.beatTime?.(),mirrors,stoppedReels,reelSeed:seedNow};
       latest=sample(room,active?.item.id,elapsed,opts);
       if(active&&elapsed>=durations[active.item.fam]){pos=copy(latest.foot);active=null;latest=sample(room,null,0,{...opts,origin:pos});}
       latest.hidePet=petHidden;draw(ctx,room,latest);notify();
@@ -327,7 +328,9 @@
         const on=!mirrors[item.id];mirrors[item.id]=on;mirrorCache[item.id]=on;
         try{options.settings?.setMirror?.(on,item.id);}catch(e){onError(e);}
       }
-      if(item.fam==='machine'&&options.wallet?.claim){
+      if(item.fam==='machine'){let jp=null;try{jp=options.wallet?.spin?!!options.wallet.spin():null;}catch(e){jp=false;}active.win=jp===true;      // 잭팟 5%: 이길 때만 코인 (지갑이 정함)
+        if(jp===false){claimSeq++;reward={awarded:false,amount:0,day:'',balance};rewardPending=false;noticeSeq++;}}
+      if(item.fam==='machine'&&options.wallet?.claim&&(!options.wallet.spin||active.win)){
         const tap=++claimSeq,rev=revision;rewardPending=true;
         Promise.resolve().then(()=>options.wallet.claim()).then(result=>{
           if(destroyed||rev!==revision||tap!==claimSeq)return;

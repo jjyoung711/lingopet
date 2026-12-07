@@ -36,8 +36,10 @@ const IC = {
   team: '<svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="11" r="3.4"/><path d="M3 22.5c.7-3.6 3.2-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><circle cx="17.5" cy="12" r="2.8"/><path d="M17.2 17.3c2.8.2 4.6 1.9 5.3 4.9"/></g><circle cx="21.5" cy="6.5" r="5" fill="#E0785C"/><path d="M21.5 4v5M19 6.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',      // 275: 친구 초대 = 팀 모양 + 플러스
   invite: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  bot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="4"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1.1" fill="currentColor"/><circle cx="9.3" cy="13.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13.2" r="1.3" fill="currentColor" stroke="none"/></svg>',      // AI와 하기
 };
-let mode = 'local', playerCount = 2, chosen = [...defaultPets], localState = null, shown = null;
+const AI_PRIZE = 50;      // AI전 이기면 50코인 (앱이 하루 10번까지만 줌)
+let mode = 'local', aiMode = false, aiCoins = 0, aiIv = 0, aiAt = 0, playerCount = 2, chosen = [...defaultPets], localState = null, shown = null;
 let net = null, snapshot = null;
 let busy = false, requesting = false, epoch = 0, lastRev = -1, roomKey = '', transition = Promise.resolve();
 let lastRoll = null, lastInviteKey = '', sheetView = '', pickSlot = null, dropMove = null, word = '', drag = null, selOrigin = null;
@@ -82,8 +84,9 @@ function flash(message) { const f = $('#feedback'); f.textContent = message || '
 
 /* ── 누가 노는지 ── */
 function localPlayers() { return chosen.slice(0, playerCount).map((id, i) => ({ id: 'p' + (i + 1), name: '참가자 ' + (i + 1), pet: id })); }
+const aiTurn = () => aiMode && mode === 'local' && !!shown && (shown.auto || []).includes(shown.players[shown.turn]?.id);      // AI와 하기: 지금이 AI 차례
 function roster4() { return shown?.players ?? (mode === 'online' && snapshot?.room?.members?.length ? snapshot.room.members : mode === 'online' ? [] : localPlayers()); }
-function myTurn() { return !!shown && shown.phase !== 'over' && (mode === 'local' || (snapshot?.connected && snapshot?.self?.id === shown.players[shown.turn].id)); }
+function myTurn() { return !!shown && shown.phase !== 'over' && ((mode === 'local' && !aiTurn()) || (snapshot?.connected && snapshot?.self?.id === shown.players[shown.turn].id)); }
 function activeMoves() { return shown && shown.phase === 'move' && myTurn() && !busy && !requesting ? legalMoves(shown) : []; }
 /* 링고펫 282: 같은 펫을 키우는 사람이 둘 이상이면 뒤 사람의 말은 다른 펫으로 (어느 화면에서나 같게: 사람 id로 정함) */
 const dispCache = new Map();
@@ -550,6 +553,7 @@ function drawSheet() {
   sheet('<div class="row">' + [2, 3, 4].map(n => '<button class="count" type="button" data-count="' + n + '" aria-pressed="' + (n === playerCount) + '" aria-label="' + n + '명">' + n + '</button>').join('') + '</div>'
     + '<div class="row">' + ps.map((p, i) => '<button class="pick" type="button" data-pick="' + i + '" style="--team:' + COLORS[i] + '" aria-label="말 바꾸기">' + img(petAt(ps, i)) + '</button>').join('') + '</div>'
     + '<div class="row"><button class="go" type="button" id="start-local" aria-label="시작">' + IC.play + '</button></div>'
+    + '<button class="corner ai" type="button" id="to-ai" aria-label="AI와 하기">' + IC.bot + '</button>'      // AI와 하기 = 아래 왼쪽 구석 (이기면 50코인)
     + (onlineReady() ? '<button class="corner" type="button" id="to-online" aria-label="친구 초대">' + IC.team + '</button>' : ''));      // 친구 초대 단추 = 아래 오른쪽 구석
 }
 function pickSheet(slot) {
@@ -571,7 +575,7 @@ function lobbySheet() {
     + '<div class="friends">' + rows + '</div>'
     + '<div class="row"><button class="small" type="button" id="' + (room ? 'leave-room' : 'to-local') + '" aria-label="나가기">' + IC.back + '</button>' + (room && isHost ? '<button class="go" type="button" id="start-net" ' + (members.length < 2 ? 'disabled' : '') + ' aria-label="시작">' + IC.play + '</button>' : '') + '</div>');
 }
-const PRIZE = (r, n) => (r === 0 ? 100 : r === 1 && n >= 3 ? 50 : 0);      // 291: 1등 100 · 2등 50(셋 이상)
+const PRIZE = (r, n) => (r === 0 ? 100 : r === 1 && n >= 3 ? 50 : r >= 2 ? 10 : 0);      // 291: 1등 100 · 2등 50(셋 이상) · 301: 3·4등 10
 function rankPop(i, r, c) {      // 291: 등수가 정해지면 잠깐 (게임은 계속)
   const el = document.createElement('div'); el.className = 'rank-pop'; el.style.setProperty('--c', COLORS[i]);
   el.innerHTML = '<b>' + (r + 1) + '</b>' + img(petAt(shown.players, i)) + (c ? '<em class="coin"><i></i>+' + c + '</em>' : '');
@@ -581,9 +585,9 @@ function resultSheet() {
   sheetView = 'result';
   const winner = shown.players.find(p => p.id === shown.winner), wi = shown.players.indexOf(winner), me = snapshot?.self?.id;
   const ranks = shown.ranks?.length ? shown.ranks : [shown.winner], n = shown.players.length, mine = ranks.indexOf(me);
-  const won = mode === 'local' || winner.id === me, art = '<img class="result-art" src="./assets/' + (won || mine === 1 && n >= 3 ? 'victory' : 'defeat') + '.webp" alt="">';
+  const won = (mode === 'local' && (!aiMode || winner.id === 'p1')) || winner.id === me, art = '<img class="result-art" src="./assets/' + (won || mine === 1 && n >= 3 ? 'victory' : 'defeat') + '.webp" alt="">';
   const again = '<div class="row"><button class="go" type="button" id="new-game" aria-label="다시">' + IC.again + '</button></div>';
-  if (n >= 3 && ranks.length === n) {      // 291: 등수 (1·2·3·4) — 내 줄은 표시, 받은 코인
+  if (n >= 3 && ranks.length === n && !aiMode) {      // 291: 등수 (1·2·3·4) — 내 줄은 표시, 받은 코인
     sheet('<div>' + art + '<ol class="ranks">' + ranks.map((id, r) => {
       const i = shown.players.findIndex(p => p.id === id), c = mode === 'online' ? PRIZE(r, n) : 0;
       return '<li class="' + (id === me ? 'me' : '') + '" style="--c:' + COLORS[i] + '"><b>' + (r + 1) + '</b><img src="' + esc(pet(petAt(shown.players, i)).src) + '" alt=""><span>' + esc(shown.players[i].name || '') + '</span>' + (c ? '<em class="coin"><i></i>+' + c + '</em>' : '') + '</li>';
@@ -593,6 +597,7 @@ function resultSheet() {
   sheet('<div>' + art
     + '<img class="result-pet" src="' + esc(pet(petAt(shown.players, wi)).src) + '" alt="" style="filter:drop-shadow(0 0 0 ' + COLORS[wi] + ')">'
     + (mode === 'online' ? '<p class="coin">' + (won ? '<i></i>+100' : esc(winner.name)) + '</p>' : '')
+    + (aiMode && aiCoins ? '<p class="coin"><i></i>+' + aiCoins + '</p>' : '')
     + again + '</div>', 'center');
 }
 function drawInvite() {
@@ -612,17 +617,18 @@ $('#sheet').addEventListener('click', e => {
   if (b.dataset.pick !== undefined) { pickSheet(Number(b.dataset.pick)); return; }
   if (b.dataset.pet) { chosen[pickSlot] = b.dataset.pet; sheetView = ''; render(); return; }
   if (b.id === 'start-local') { startLocal(); return; }
+  if (b.id === 'to-ai') { startLocal(true); return; }
   if (b.id === 'to-online') { mode = 'online'; render(); action(connectOnline); return; }
   if (b.id === 'to-local') { if (snapshot?.room) return; mode = 'local'; render(); return; }
   if (b.id === 'connect') { action(connectOnline); return; }
   if (b.classList.contains('inv')) { action(() => net.invite(b.dataset.id)); return; }
   if (b.id === 'start-net') { action(() => net.start()); return; }
   if (b.id === 'leave-room') { action(() => net.leave()); return; }
-  if (b.id === 'new-game') { action(async () => { if (mode === 'online') await net.leave(); resetScene(); render(); }); }
+  if (b.id === 'new-game') { if (aiMode && mode === 'local') { startLocal(true); return; } action(async () => { if (mode === 'online') await net.leave(); resetScene(); render(); }); }      // AI와 하기: 바로 한 판 더
 });
 
 /* ── 상태 흐름 (던지기 애니메이션 → 이동 애니메이션 → 다음 상태) ── */
-function resetScene() { clearDrop(); clock.key = ''; clearInterval(clock.iv); idle.key = ''; clearInterval(idle.iv); epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; hold = null; rest = null; setWord(''); }
+function resetScene() { aiMode = false; aiCoins = 0; clearInterval(aiIv); clearDrop(); clock.key = ''; clearInterval(clock.iv); idle.key = ''; clearInterval(idle.iv); epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; hold = null; rest = null; setWord(''); }
 function enqueueState(next, key, strength = 0.52, persistentThrow = null) {
   if (!next) return;
   if (roomKey !== key) {
@@ -651,8 +657,9 @@ function enqueueState(next, key, strength = 0.52, persistentThrow = null) {
       setWord('');
     }
     if (serial !== epoch) return;
+    if (aiMode && next.phase === 'over' && next.winner === 'p1' && !aiCoins) aiCoins = Math.max(0, Number(host?.reward?.('yut-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), AI_PRIZE)) || 0);      // AI를 이기면 50코인 (하루 10번까지)
     shown = next; busy = false; if (next.phase !== 'move') setWord(''); render();
-    if (next.phase === 'over') cue(mode === 'local' || next.winner === snapshot?.self?.id ? 'victory' : 'defeat');
+    if (next.phase === 'over') cue((mode === 'local' && (!aiMode || next.winner === 'p1')) || next.winner === snapshot?.self?.id ? 'victory' : 'defeat');
     else if ((next.ranks?.length || 0) > (prev?.ranks?.length || 0)) {      // 291: 누가 다 들어옴 → 등수 알림, 나머지는 계속
       const r = next.ranks.length - 1, id = next.ranks[r], i = next.players.findIndex(p => p.id === id), c = mode === 'online' ? PRIZE(r, next.players.length) : 0;
       cue(mode === 'online' && id === snapshot?.self?.id ? 'victory' : 'finish');
@@ -666,8 +673,8 @@ async function action(work) {
   try { await work(); } catch (e) { flash(e?.message || '다시 해 주세요.'); }
   finally { requesting = false; if (!busy) render(); }
 }
-function doThrow(power) {
-  if (!shown || shown.phase !== 'roll' || !myTurn() || busy || requesting) return;
+function doThrow(power, byAI = false) {
+  if (!shown || shown.phase !== 'roll' || !(myTurn() || (byAI && aiTurn())) || busy || requesting) return;
   unlockAudio(); const strength = Math.min(1, Math.max(0, power));
   action(async () => {
     if (mode === 'online') { await net.roll(strength); return; }
@@ -675,8 +682,8 @@ function doThrow(power) {
   });
 }
 function clearDrop() { if (dropLand) { dropLand.el.remove(); dropLand = null; } }
-function doMove(id, dropped) {
-  if (!activeMoves().some(m => m.id === id)) { clearDrop(); render(); return; }
+function doMove(id, dropped, byAI = false) {
+  if (!(byAI && aiTurn() && shown.phase === 'move' && !busy && !requesting ? legalMoves(shown) : activeMoves()).some(m => m.id === id)) { clearDrop(); render(); return; }
   if (dropped) dropMove = id;
   drawTargets(null);
   let failed = false;
@@ -770,7 +777,19 @@ function goBack() {
 $('#exit').onclick = () => { playTap(); goBack(); };
 window.__yutBack = goBack;      // 휴대폰 뒤로 (바깥 앱이 부름)
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); if (host?.back) host.back(); else goBack(); } });      // 컴퓨터 Esc = 뒤로
-function startLocal() { resetScene(); const ps = localPlayers(), state = createGame(ps, Math.floor(Math.random() * ps.length)); enqueueState(state, 'local'); localState = state; render(); }      // enqueueState가 처음에 장면을 비우므로 그 뒤에 localState
+function startLocal(ai = false) {
+  resetScene();
+  const ps = localPlayers().map((p, i) => (ai && i > 0 ? Object.assign({}, p, { name: 'AI' }) : p));
+  let state = createGame(ps, Math.floor(Math.random() * ps.length));
+  if (ai) { state = Object.assign({}, state, { auto: ps.slice(1).map(p => p.id) }); aiMode = true; aiAt = performance.now() + 500; clearInterval(aiIv); aiIv = setInterval(aiTick, 450); }      // AI와 하기: 1번 = 나, 나머지 = AI (로봇 표시)
+  enqueueState(state, 'local'); localState = state; render();
+}
+function aiTick() {      // AI 차례가 되면 잠깐 뒤 던지고, 가장 좋은 수로 말을 옮김
+  if (!aiMode || mode !== 'local' || !shown || shown.phase === 'over' || busy || requesting || document.hidden || rulesOpen || !aiTurn()) return;
+  if (performance.now() - aiAt < 800) return; aiAt = performance.now();
+  if (shown.phase === 'roll') doThrow(.3 + Math.random() * .35, true);
+  else if (shown.phase === 'move') { const id = bestMove(shown); if (id) doMove(id, false, true); }
+}      // enqueueState가 처음에 장면을 비우므로 그 뒤에 localState
 if (hostMode) {
   try { const profile = await host?.getProfile?.(); if (profile?.pet && pets.has(profile.pet)) chosen[0] = profile.pet; } catch { /* 무시 */ }
 }

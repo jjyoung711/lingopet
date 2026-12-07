@@ -497,9 +497,10 @@ $('#help').onclick = () => {
 function endSheet() {
   if (ONLINE) { endSheetNet(); return; }
   const res = S.result, me = res.winner === ME, nag = res.ending === 'nagari';
+  const prize = me && !nag ? Math.max(0, Number(host?.reward?.('r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), 20)) || 0) : 0;      // 봇을 이기면 20코인 (하루 10번까지)
   const pw = res.powers || {}, PN = { shake_bomb: '흔들기·폭탄', three_plus_go: '3고 이상', gwang_bak: '광박', pi_bak: '피박', seven_animals: '열끗 7장', go_bak: '고박' };
   const tags = Object.entries(pw).filter(([, n]) => n).map(([k, n]) => `<span>${PN[k]}${n > 1 ? ' ×' + 2 ** n : ' ×2'}</span>`).join('');
-  const s = sheet(`<div class="end"><img class="face" src="${petImg(nag ? myPet : me ? myPet : oppPet)}" alt=""><b>${nag ? '나가리' : me ? '이겼어요' : '졌어요'}</b>${nag ? '' : `<p class="pt">${res.score}점</p>`}${res.ending === 'chongtong' ? '<div class="pw"><span>총통</span></div>' : tags ? `<div class="pw">${tags}</div>` : ''}
+  const s = sheet(`<div class="end"><img class="face" src="${petImg(nag ? myPet : me ? myPet : oppPet)}" alt=""><b>${nag ? '나가리' : me ? '이겼어요' : '졌어요'}</b>${nag ? '' : `<p class="pt">${res.score}점</p>`}${prize ? `<p class="coin"><i></i>+${prize}</p>` : ''}${res.ending === 'chongtong' ? '<div class="pw"><span>총통</span></div>' : tags ? `<div class="pw">${tags}</div>` : ''}
     <div class="row"><button class="again" type="button" data-a="again">한 판 더</button><button class="small" type="button" data-a="exit" aria-label="나가기">${IC.no}</button></div></div>`, 'center');
   s.querySelector('[data-a="again"]').onclick = () => { closeSheet(); starterNext = nag ? 1 - S.starter : res.winner; newRound(); };
   s.querySelector('[data-a="exit"]').onclick = () => { closeSheet(); leave(); };

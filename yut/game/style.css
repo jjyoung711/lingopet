@@ -146,6 +146,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .sheet{position:fixed}
 .corner{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#f1eee3;color:#4d5a46;display:grid;place-items:center;box-shadow:0 3px 0 #ddd6c4}
 .corner svg{width:32px;height:32px}
+.corner.ai{right:auto;left:16px}
 .corner:active{transform:translateY(2px);box-shadow:0 1px 0 #ddd6c4}
 
 /* LingoPet 278: 3D 윷가락 · 쓸어 모으는 손 */
