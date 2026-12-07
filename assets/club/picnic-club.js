@@ -16,7 +16,7 @@
   const bounded=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   function mount({view,visit,Pet,C,Shell,Room,Baby,Sound,AudioHub,breedOf,icons={},openShop,makeWallet}){
     let dead=false,revision=0,buildSeq=0,ctrl=null,edit=false,drag=null,selected=null,loading=false,box=null;
-    let roulette=null,rouletteLoad=0,rouletteManifest=null;
+    let roulette=null,rouletteLoad=0,rouletteManifest=null,geoLater=false;
     let noticeTimer=0,timer=0,ro=null,musicOff=null,seenReward=null,previewSuppression=null;
     let lastProfile='',lastPlacements='',pickup=null,pickupActive=false,quietDropUntil=0,lastPointerKind='',petPointer=null;
     const assets=new Map(),hitButtons=new Map(),listeners=[];
@@ -133,7 +133,7 @@
         roulette?.close();
         roulette=window.LingoPetRoulette.open({theme:item.item.theme,breed:p.breed,age:p.age,
           manifest,host:sec,resolve:path=>idOf('roulette/'+path),sound:()=>Sound.sfxOn!==false && Sound.on!==false,
-          onClose:()=>{roulette=null;}});
+          onClose:()=>{roulette=null;if(geoLater&&!dead){geoLater=false;geometry();}}});      // 300: 룰렛을 쓰는 동안(키보드가 올라와도) 방을 다시 그리지 않음
         await roulette.ready;
       }catch(err){if(!dead)showAssetError(err);}
     }
@@ -333,7 +333,7 @@
     on(field,'pointerdown',e=>{if(selected&&!edit&&!e.target.closest('.club-controls, button[data-id]')){selected=null;editControls();}},true);
     on(storage,'click',makeStoreSheet);on(home,'click',()=>{if(live())Pet.picnicEnd(visit.id);Shell.go(Room,{});});
     function geometry(){
-      if(dead)return;const rect=room.getBoundingClientRect(),header=document.querySelector('.app .top');
+      if(dead)return;if(roulette){geoLater=true;return;}const rect=room.getBoundingClientRect(),header=document.querySelector('.app .top');
       const hudHeight=(header?Math.max(0,header.getBoundingClientRect().bottom-rect.top):54)+6;
       room.style.setProperty('--hud',hudHeight+'px');
       const playableHeight=Math.max(80,rect.height-hudHeight-72),sr=safe.getBoundingClientRect(),tall=!!api.setHeight&&sr.width>0&&sr.height/sr.width>660/900+.02;
