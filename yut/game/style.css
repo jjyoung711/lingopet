@@ -63,7 +63,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 @keyframes burst{from{opacity:1;transform:translate(-50%,-50%) scale(.3)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
 
 /* 모서리 아이콘 */
-.yt-ic{position:absolute;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fffdf7e6;box-shadow:0 2px 8px #5b4a2a22;color:#5a5446;z-index:6}
+.yt-ic{position:absolute;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fffdf7e6;box-shadow:0 2px 8px #5b4a2a22;color:#5a5446;z-index:45}      /* 301: 시작·결과 화면 위에서도 나가기가 눌림 */
 .yt-ic svg{width:20px;height:20px}
 .yt-exit{left:0}.yt-sound{right:0}.yt-help{right:48px;font:900 20px/1 system-ui,sans-serif;color:#5a5446}
 .yt-ic:active{transform:scale(.92)}
@@ -195,3 +195,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 
 /* 297: 자동 두기 중인 사람 차례 — 펫 옆에 작은 로봇 */
 .mat.auto::after{content:"";position:absolute;left:46px;top:40px;z-index:5;width:24px;height:24px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4.5' y='7.5' width='15' height='11' rx='4' fill='%237c8fa0'/%3E%3Ccircle cx='9.5' cy='13' r='1.7' fill='%23fff'/%3E%3Ccircle cx='14.5' cy='13' r='1.7' fill='%23fff'/%3E%3Cpath d='M12 7.5V4.6' stroke='%237c8fa0' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.6' r='1.6' fill='%237c8fa0'/%3E%3C/svg%3E") center/80% no-repeat;box-shadow:0 1px 3px #0003;pointer-events:none}
+
+/* 301: 시작 화면 — "한 판?" 글자 그림 아래 왼쪽 친구 · 오른쪽 AI (한글 우박 대기실과 같은 단추) */
+.ask-art{width:min(76vw,320px);height:auto;display:block;margin:0 auto}
+.ask-row{display:flex;justify-content:center;gap:44px;margin-top:30px}
+.ask-btn{width:76px;height:76px;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ask-btn svg{width:42px;height:42px;display:block}
+.ask-btn.ask-fr{background:#f1eee3;color:#4d5a46;box-shadow:0 4px 0 #ddd6c4}
+.ask-btn.ask-ai{background:linear-gradient(160deg,#7B6CF6,#5A46D6);color:#fff;box-shadow:0 4px 0 #4331AE}
+.ask-btn:active{transform:translateY(3px)}
+.ask-btn.ask-fr:active{box-shadow:0 1px 0 #ddd6c4}.ask-btn.ask-ai:active{box-shadow:0 1px 0 #4331AE}

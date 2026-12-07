@@ -20,6 +20,8 @@ const KNUM = ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '
 const kn = (n) => (n <= 20 ? KNUM[n] : String(n));
 const josa = (w, a, b) => { const ch = w.charCodeAt(w.length - 1) - 0xAC00; return w + (ch >= 0 && ch <= 11171 && ch % 28 ? a : b); };      // 받침 있으면 a
 const IC = {
+  team: '<svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="11" r="3.4"/><path d="M3 22.5c.7-3.6 3.2-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><circle cx="17.5" cy="12" r="2.8"/><path d="M17.2 17.3c2.8.2 4.6 1.9 5.3 4.9"/></g><circle cx="21.5" cy="6.5" r="5" fill="#E0785C"/><path d="M21.5 4v5M19 6.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+  ai: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9V5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="4.4" r="2.8" fill="#7CF2D6"/><rect x="8" y="10" width="32" height="25" rx="10" fill="#fff"/><rect x="12.5" y="15" width="23" height="14" rx="7" fill="#26304A"/><g><rect x="16.2" y="19" width="4.6" height="6" rx="2.3" fill="#7CF2D6"/><rect x="27.2" y="19" width="4.6" height="6" rx="2.3" fill="#7CF2D6"/></g><rect x="4" y="17.5" width="4" height="9" rx="2" fill="#fff" opacity=".85"/><rect x="40" y="17.5" width="4" height="9" rx="2" fill="#fff" opacity=".85"/><path d="M17 40.5h14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>',
   on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
   off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
   no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -520,20 +522,27 @@ function goBack() {
   if (document.querySelector('.lobby-sheet')) { if (lobbyKey.startsWith('wait')) net.leave().catch(() => {}); else leaveNet(); return; }      // 기다리기 취소 / 나가기
   if (document.querySelector('.sheet:not(.center)') || (document.querySelector('.sheet.center') && S && S.phase !== 'over')) { closeSheet(); return; }
   if (sel || mode === 'target') { if (mode === 'target' && !sel) return; clearSel(); return; }
+  if (document.querySelector('.entry')) { leave(); return; }      // 시작 화면에서는 바로 나감
   quitAsk();
 }
 $('#exit').onclick = goBack;
-/* 친구와 하기: 연습 판 위쪽 단추 → 친구 목록(접속 중인 친구만 누를 수 있음) → 누르면 초대하고 친구 대전 창으로 */
-if (host?.apiBase && !ONLINE) {
-  const fb = $('#friend'); fb.hidden = false;
-  fb.onclick = () => {
-    const ok = host.authenticated?.() !== false, fs = ok ? (host.friends?.() || []).slice().sort((a, b) => (b.online ? 1 : 0) - (a.online ? 1 : 0)) : [], nm = (t) => String(t).replace(/[<>&"]/g, '');
-    const s = sheet(`<div class="frs">${fs.length ? fs.map((f) => `<button type="button" class="fr" data-id="${nm(f.id)}"${f.online ? '' : ' disabled'}><img src="${petImg(f.pet)}" alt=""><b>${nm(f.name)}</b><i></i></button>`).join('') : `<p class="frs-none">${ok ? '친구가 없어요' : '로그인이 필요해요'}</p>`}</div>`, 'center');
-    s.addEventListener('click', (e) => {
-      const b = e.target.closest('.fr'); if (!b || b.disabled) return; b.disabled = true;
-      Promise.resolve(host.invite(b.dataset.id)).catch((err) => { closeSheet(); flash(err && err.message ? err.message : '잠시 뒤에 다시 해 주세요.'); });
-    });
-  };
+/* 시작 화면: "고스톱 한 판?" 아래 왼쪽 친구 · 오른쪽 AI (친구 목록에서 접속 중인 친구를 누르면 초대하고 친구 대전 창으로) */
+function openFriends() {
+  const ok = host.authenticated?.() !== false, fs = ok ? (host.friends?.() || []).slice().sort((a, b) => (b.online ? 1 : 0) - (a.online ? 1 : 0)) : [], nm = (t) => String(t).replace(/[<>&"]/g, '');
+  const s = sheet(`<div class="frs">${fs.length ? fs.map((f) => `<button type="button" class="fr" data-id="${nm(f.id)}"${f.online ? '' : ' disabled'}><img src="${petImg(f.pet)}" alt=""><b>${nm(f.name)}</b><i></i></button>`).join('') : `<p class="frs-none">${ok ? '친구가 없어요' : '로그인이 필요해요'}</p>`}</div>`, 'center');
+  s.addEventListener('click', (e) => {
+    const b = e.target.closest('.fr'); if (!b || b.disabled) return; b.disabled = true;
+    Promise.resolve(host.invite(b.dataset.id)).catch((err) => { closeSheet(); flash(err && err.message ? err.message : '잠시 뒤에 다시 해 주세요.'); });
+  });
+}
+function showEntry() {
+  document.querySelectorAll('.entry').forEach((x) => x.remove());
+  const el = document.createElement('div'); el.className = 'entry'; el.id = 'entry';
+  el.innerHTML = `<img class="ask-art" src="../../yut/game/assets/ask-gostop.webp" alt="고스톱 한 판?"><div class="ask-row">${host?.apiBase ? `<button class="ask-btn ask-fr" id="ask-friend" type="button" aria-label="친구와 하기">${IC.team}</button>` : ''}<button class="ask-btn ask-ai" id="ask-ai" type="button" aria-label="AI와 하기">${IC.ai}</button></div>`;
+  document.body.appendChild(el);
+  el.querySelector('#ask-friend')?.addEventListener('click', openFriends);
+  el.querySelector('#ask-ai').addEventListener('click', () => { el.remove(); newRound(); });
+  live('고스톱 한 판?');
 }
 window.__gsBack = goBack;
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); goBack(); } });
@@ -688,4 +697,4 @@ function newRound() {
 let rz = 0;
 addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!V) return; metrics(); paint(0); }); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S && V && !busy) { V = ONLINE ? visNet(S, true) : visOf(S); paint(0); } });
-if (ONLINE) startOnline(); else { metrics(); newRound(); }
+if (ONLINE) startOnline(); else { metrics(); showEntry(); }

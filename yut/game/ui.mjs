@@ -28,6 +28,7 @@ const img = (id, cls = '') => '<img class="' + cls + '" src="' + esc(pet(id).src
 const readSetting = (k, f) => { try { return localStorage.getItem('lingopet.yut.' + k) ?? f; } catch { return f; } };
 const saveSetting = (k, v) => { try { localStorage.setItem('lingopet.yut.' + k, v); } catch { /* 무시 */ } };
 const IC = {
+  ai: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9V5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="4.4" r="2.8" fill="#7CF2D6"/><rect x="8" y="10" width="32" height="25" rx="10" fill="#fff"/><rect x="12.5" y="15" width="23" height="14" rx="7" fill="#26304A"/><g><rect x="16.2" y="19" width="4.6" height="6" rx="2.3" fill="#7CF2D6"/><rect x="27.2" y="19" width="4.6" height="6" rx="2.3" fill="#7CF2D6"/></g><rect x="4" y="17.5" width="4" height="9" rx="2" fill="#fff" opacity=".85"/><rect x="40" y="17.5" width="4" height="9" rx="2" fill="#fff" opacity=".85"/><path d="M17 40.5h14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
   ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -549,12 +550,9 @@ function drawSheet() {
   if (sheetView === 'pick') return;
   if (mode === 'online') { lobbySheet(); return; }
   sheetView = 'setup';
-  const ps = localPlayers();
-  sheet('<div class="row">' + [2, 3, 4].map(n => '<button class="count" type="button" data-count="' + n + '" aria-pressed="' + (n === playerCount) + '" aria-label="' + n + '명">' + n + '</button>').join('') + '</div>'
-    + '<div class="row">' + ps.map((p, i) => '<button class="pick" type="button" data-pick="' + i + '" style="--team:' + COLORS[i] + '" aria-label="말 바꾸기">' + img(petAt(ps, i)) + '</button>').join('') + '</div>'
-    + '<div class="row"><button class="go" type="button" id="start-local" aria-label="시작">' + IC.play + '</button></div>'
-    + '<button class="corner ai" type="button" id="to-ai" aria-label="AI와 하기">' + IC.bot + '</button>'      // AI와 하기 = 아래 왼쪽 구석 (이기면 50코인)
-    + (onlineReady() ? '<button class="corner" type="button" id="to-online" aria-label="친구 초대">' + IC.team + '</button>' : ''));      // 친구 초대 단추 = 아래 오른쪽 구석
+  sheet('<div class="ask-box"><img class="ask-art" src="./assets/ask-yut.webp" alt="윷놀이 한 판?"><div class="ask-row">'
+    + (onlineReady() ? '<button class="ask-btn ask-fr" type="button" id="ask-friend" aria-label="친구와 하기">' + IC.team + '</button>' : '')
+    + '<button class="ask-btn ask-ai" type="button" id="ask-ai" aria-label="AI와 하기">' + IC.ai + '</button></div></div>', 'center');      // 301: 고스톱과 같은 시작 화면 (왼쪽 친구 · 오른쪽 AI)
 }
 function pickSheet(slot) {
   sheetView = 'pick'; pickSlot = slot;
@@ -617,8 +615,8 @@ $('#sheet').addEventListener('click', e => {
   if (b.dataset.pick !== undefined) { pickSheet(Number(b.dataset.pick)); return; }
   if (b.dataset.pet) { chosen[pickSlot] = b.dataset.pet; sheetView = ''; render(); return; }
   if (b.id === 'start-local') { startLocal(); return; }
-  if (b.id === 'to-ai') { startLocal(true); return; }
-  if (b.id === 'to-online') { mode = 'online'; render(); action(connectOnline); return; }
+  if (b.id === 'to-ai' || b.id === 'ask-ai') { startLocal(true); return; }
+  if (b.id === 'to-online' || b.id === 'ask-friend') { mode = 'online'; render(); action(connectOnline); return; }
   if (b.id === 'to-local') { if (snapshot?.room) return; mode = 'local'; render(); return; }
   if (b.id === 'connect') { action(connectOnline); return; }
   if (b.classList.contains('inv')) { action(() => net.invite(b.dataset.id)); return; }
@@ -772,6 +770,7 @@ $('#help').onclick = () => { playTap(); showRules(); };
 function goBack() {
   const open = document.querySelector('.ask'); if (open) { open.remove(); return; }
   if (sheetView === 'pick') { sheetView = ''; render(); return; }
+  if (!shown && mode !== 'online' && sheetView === 'setup') { action(leaveAll); return; }      // 시작 화면에서는 바로 나감
   quitAsk();
 }
 $('#exit').onclick = () => { playTap(); goBack(); };

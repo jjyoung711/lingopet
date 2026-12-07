@@ -4107,8 +4107,8 @@ svg.il.zv image{image-rendering:auto}
 .ty-flip svg{width:30px;height:30px}
 .ty .sw-card.shown .ty-flip{display:none}
 @keyframes ty-pulse{50%{transform:scale(1.08)}}
-.ty .sw-card.flip{animation:ty-flip .33s ease-in-out}
-@keyframes ty-flip{0%{transform:perspective(900px) rotateY(0)}45%,55%{transform:perspective(900px) rotateY(90deg)}100%{transform:perspective(900px) rotateY(0)}}
+.ty .sw-card.flip{animation:ty-flip .33s linear}
+@keyframes ty-flip{0%{transform:perspective(900px) rotateY(0);animation-timing-function:ease-in}49.9%{transform:perspective(900px) rotateY(90deg)}50.1%{transform:perspective(900px) rotateY(-90deg);animation-timing-function:ease-out}100%{transform:perspective(900px) rotateY(0)}}      /* 옆면에서 반대쪽으로 이어 돌아 끝까지 한 방향으로 뒤집힘 (예전: 90°까지 갔다가 되돌아옴) */
 .ty-mode{border-color:#CFE0FF;background:linear-gradient(135deg,#F2F7FF,#FFFFFF 70%)}
 .ty-mode .ic{display:grid;place-items:center;background:#E6F0FF}
 .ty-mode .ic svg{width:34px;height:34px}
@@ -4722,6 +4722,13 @@ svg.il.zv image{image-rendering:auto}
 
 .vs-dog .wiggle{animation:pet-wiggle .26s ease-in-out infinite alternate;transform-origin:50% 100%}      /* 300단계: 친구 펫을 문지르면 꼼지락 (내 펫과 같은 움직임) */
 .vs-room .vs-palm{z-index:9}
+
+/* 302: 홈 왼쪽 줄 = 경험치 막대 → 남은 XP 글씨 → 트로피 → 앨범 (서로 겹치지 않게 위에서부터 차례로) */
+.pr-hud{--lc:322px}
+.pr-hud:has(> .pr-xq[hidden]){--lc:296px}
+.pr-xq{top:290px}
+.pr-rank{top:var(--lc)}
+.pr-hud > .study-cta.album-cta.in-room{left:1px;right:auto;top:calc(var(--lc) + 52px)}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -5364,6 +5371,11 @@ body:has(.pk-club) .top #titleText,body:has(.pk-club) .top #btnBack{color:#fff;t
 .pk-club .club-shop:active{transform:translateY(2px)}
 
 .pk-tool.pk-shop{color:#C27B12}      /* 300단계: 마당·바닷가·캠핑장·클럽 오른쪽 위 상점 단추 */
+.pk-tool.pk-shop svg{width:27px;height:27px}
+.pk-sh-shop{background:#fff;box-shadow:0 2px 6px -3px rgba(40,30,20,.4)}
+.pk-sh-shop svg{width:26px;height:26px}
+.pk-club .club-shop{background:#fff}
+.pk-club .club-shop svg{width:42px;height:42px}
 /* 300단계: 화장실 */
 .study-cta.bath-cta .sc-ic{position:relative}
 .study-cta.bath-cta .sc-ic img.bt-ic{width:80%;height:80%;object-fit:contain;display:block;pointer-events:none}
@@ -11503,7 +11515,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     function bubbleFit() {      // 243단계: 긴 말은 두 줄로, 방 밖으로 나가지 않게 옆으로 밀기 (꼬리는 펫 위 그대로)
       try { const b = E.bubble; b.style.setProperty('--bx', '0px'); const sb = stageBox(), r = b.getBoundingClientRect(), sc = 1 / 0.9;
-        const w = r.width * sc, cx = r.left + r.width / 2, L0 = sb.left + 6, R0 = sb.left + sb.width - 6;
+        const w = r.width * sc, cx = r.left + r.width / 2, L0 = sb.left + 62, R0 = sb.left + sb.width - 62;
         const dx = cx - w / 2 < L0 ? L0 - (cx - w / 2) : cx + w / 2 > R0 ? R0 - (cx + w / 2) : 0; b.style.setProperty('--bx', Math.round(dx) + 'px'); } catch (e) { /* 무시 */ }
     }
     function note(html, ms = 3200, cls = '') { E.msg.className = 'pr-msg show ' + cls; E.msg.innerHTML = html; clearTimeout(E.mt); if (ms) E.mt = setTimeout(() => { E.msg.className = 'pr-msg'; E.msg.textContent = tip(); }, ms); }
@@ -11838,9 +11850,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* 175단계: 오른쪽 버튼 줄(Shop 아래 Study · Walk · Move …)을 실제 높이대로 같은 간격으로 쌓음 — 이름표 줄 수가 달라도 틈이 같음 */
     function stackSide() {
       if (!E || !E.room) return;
-      const nav = E.room.querySelector('.pr-hud > .pr-nav'); if (!nav || !nav.offsetHeight) return;
-      let y = nav.offsetTop + nav.offsetHeight;
-      E.room.querySelectorAll('.pr-hud > .study-cta.in-room').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
+      const hud = E.room.querySelector('.pr-hud'); if (!hud || !hud.offsetHeight) return;
+      let y = 48 - 10;      // 첫 칸 = 위 48px (오른쪽 줄: 산책 · 피크닉 · 퀘스트 · 화장실 · 상점 · 서류가방 순서)
+      hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.album-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
     }
     function wireFurn() {
       const st = E.stage;
@@ -13199,7 +13211,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       }
       return r;
     }
-    function rubCapNote() { if (rubCapSaid) return; rubCapSaid = true; setTimeout(() => note(`${name()} loved the petting! That's +10 Affection for today. Play with toys for more, or pet again tomorrow.`, 5200), 900); }
+    function rubCapNote() { if (rubCapSaid) return; rubCapSaid = true; setTimeout(() => note('Pet me again tomorrow.', 3200), 900); }
     function rubAdd(ms, e) {
       if (((Pet.view() || {}).rubLeft ?? 1) <= 0) { rubPend = 0; rubCapNote(); playExpr = 'happy'; setExpr(); feel(['bliss'], 700); clearTimeout(rubT); rubT = setTimeout(() => { if (!busy) { playExpr = E.nap ? 'happy' : ''; if (L && L.alive) setExpr(); } }, 700); palm(e, true); return; }      // 한도 뒤에는 좋아하기만 하고 쌓지 않음
       rubPend += ms;
@@ -13463,8 +13475,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             <div class="rm-card" hidden></div>
           </div>
           <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 1)}${g('aff', UIC('aff'), 'Affection')}</div>${Grad.xpHTML()}${typeof Rank !== 'undefined' ? Rank.btnHTML() : ''}
-            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${StudyCTA.html('in-room')}${WalkCTA.html()}${Picnic.btnHTML()}${Bathroom.btnHTML()}${DailyQuest.btnHTML()}${Album.btnHTML()}${Grad.btnHTML()}
-            <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav></div>
+            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${WalkCTA.html()}${Picnic.btnHTML()}${DailyQuest.btnHTML()}${Bathroom.btnHTML()}
+            <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav>${StudyCTA.html('in-room')}${Album.btnHTML()}${Grad.btnHTML()}</div>
           <div class="pr-pop" role="dialog" aria-label="Cleanliness" hidden></div>
           <div class="pr-ckp" role="dialog" aria-label="Active time" hidden></div>
           <div class="pr-tut" hidden></div>
@@ -14498,7 +14510,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       box: SV('<path d="M4 9.5 14 5l10 4.5v10L14 24 4 19.5z"/><path d="M4 9.5 14 14l10-4.5M14 14v10"/>', 2.4),
       x: SV('<path d="M7 7l14 14M21 7 7 21"/>', 3),
       prev: SV('<path d="M17 6l-8 8 8 8"/>', 3.2), next: SV('<path d="M11 6l8 8-8 8"/>', 3.2),
-      shop: SV('<path d="M5 11h18l-1.5 12h-15z"/><path d="M10 11V8a4 4 0 0 1 8 0v3"/>', 2.6),
+      get shop() { try { return TAB_IC.shop; } catch (e) { return SV('<path d="M5 11h18l-1.5 12h-15z"/><path d="M10 11V8a4 4 0 0 1 8 0v3"/>', 2.6); } },      // 홈 화면(펫 방)의 펫 숍 아이콘과 같은 그림 (마당·바다·산·클럽)
       done: SV('<path d="M6 14.5l5 5L22 8"/>', 3.2),
     };
     const img = (src, cls) => `<img class="${cls || ''}" src="${X(src)}" alt="" draggable="false" decoding="async">`;
@@ -19979,7 +19991,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const lv = lvOf(Pet.xpTotal()); b.hidden = false;
       { const pw = b.querySelector('.rk-paw'); if (pw) pw.setAttribute('style', `--c:${(lv - 1) % 5};--r:${Math.floor((lv - 1) / 5)}`); }      // 275단계: 단추 그림은 금색 트로피 (발바닥 등급 그림은 리더보드 안에서만)
       b.setAttribute('aria-label', `Leaderboard · Lv.${lv} ${nameOf(lv)}`);
-      const xb = root.querySelector('.pr-xp.v'); b.style.top = xb && !xb.hidden && xb.offsetHeight ? (xb.offsetTop + xb.offsetHeight + 10) + 'px' : '';
+      b.style.top = '';      // 302: 위치는 CSS(--lc)가 정함: XP 막대 → 남은 XP 글씨 → 트로피 → 앨범
     }
     /* ── 등급이 오르면 축하 ── */
     let seenLv = 0;
