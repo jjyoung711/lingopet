@@ -1,0 +1,289 @@
+(() => {
+  'use strict';
+
+  const config = {
+    "series": "LP01",
+    "weights": [
+      70,
+      25,
+      5
+    ],
+    "pets": [
+      "maltese",
+      "pom",
+      "golden",
+      "shihtzu",
+      "greyhound",
+      "yorkie",
+      "jrt",
+      "chihuahua",
+      "white_poodle",
+      "korshort",
+      "ragdoll",
+      "siamese",
+      "british",
+      "lop",
+      "minirex",
+      "hamster",
+      "djungarian",
+      "giraffe",
+      "sloth",
+      "capybara",
+      "panda",
+      "red_panda"
+    ],
+    "tiers": [
+      [
+        {
+          "id": "hello",
+          "title": "Hello!",
+          "ko": "안녕!",
+          "fill": "#F9D7CC"
+        },
+        {
+          "id": "dream",
+          "title": "Sweet Dreams",
+          "ko": "좋은 꿈",
+          "fill": "#D9D4F5"
+        },
+        {
+          "id": "bubble",
+          "title": "Portrait Pose",
+          "ko": "얌전히 앉기",
+          "fill": "#CFEBE6"
+        },
+        {
+          "id": "snack",
+          "title": "Quiet Moment",
+          "ko": "조용히 생각하기",
+          "fill": "#FFE5AF"
+        },
+        {
+          "id": "towel",
+          "title": "Big Stretch",
+          "ko": "기지개",
+          "fill": "#F6CFE5"
+        },
+        {
+          "id": "smile",
+          "title": "Big Smile",
+          "ko": "활짝 웃기",
+          "fill": "#FFE89F"
+        },
+        {
+          "id": "curious",
+          "title": "Curious?",
+          "ko": "고개 갸웃",
+          "fill": "#CBEAD3"
+        },
+        {
+          "id": "win",
+          "title": "Paw Up",
+          "ko": "앞발 들기",
+          "fill": "#D0E7F9"
+        },
+        {
+          "id": "muscle",
+          "title": "Ready to Play",
+          "ko": "놀 준비",
+          "fill": "#FFD4A8"
+        },
+        {
+          "id": "jump",
+          "title": "Jump for Joy",
+          "ko": "깡충 뛰기",
+          "fill": "#E4D3FA"
+        },
+        {
+          "id": "love",
+          "title": "Little Blink",
+          "ko": "눈 깜빡",
+          "fill": "#F5CDD8"
+        },
+        {
+          "id": "walk",
+          "title": "Little Steps",
+          "ko": "사뿐사뿐",
+          "fill": "#D8EAC0"
+        }
+      ],
+      [
+        {
+          "id": "water",
+          "title": "Sip of Water",
+          "ko": "물 마시기"
+        },
+        {
+          "id": "bed",
+          "title": "Cozy Nap",
+          "ko": "침대에서 낮잠"
+        },
+        {
+          "id": "bowl",
+          "title": "Snack Time",
+          "ko": "밥그릇에서 먹기"
+        },
+        {
+          "id": "swing",
+          "title": "Garden Swing",
+          "ko": "마당 그네"
+        },
+        {
+          "id": "pool",
+          "title": "Splash Time",
+          "ko": "마당에서 물장구"
+        },
+        {
+          "id": "sand",
+          "title": "Sand Digging",
+          "ko": "모래 파기"
+        },
+        {
+          "id": "slide",
+          "title": "Down the Slide",
+          "ko": "미끄럼틀 타기"
+        },
+        {
+          "id": "trampoline",
+          "title": "Bounce!",
+          "ko": "트램펄린 점프"
+        },
+        {
+          "id": "toybox",
+          "title": "Squeaky Duck",
+          "ko": "장난감 상자와 삑삑이"
+        },
+        {
+          "id": "hideout",
+          "title": "Peekaboo",
+          "ko": "집에서 빼꼼"
+        },
+        {
+          "id": "tug",
+          "title": "Tug Time",
+          "ko": "터그 장난감 놀이"
+        },
+        {
+          "id": "corner",
+          "title": "My Favorite Spot",
+          "ko": "좋아하는 자리"
+        }
+      ],
+      [
+        {
+          "id": "starship",
+          "title": "Starship Captain",
+          "ko": "별빛 우주선 선장",
+          "theme": "space"
+        },
+        {
+          "id": "moonbase",
+          "title": "Moon Base Explorer",
+          "ko": "달 기지 탐험가",
+          "theme": "space"
+        },
+        {
+          "id": "saturn",
+          "title": "Saturn Skyport",
+          "ko": "토성의 우주 항구",
+          "theme": "space"
+        },
+        {
+          "id": "rose-palace",
+          "title": "Rose Palace Princess",
+          "ko": "장미 궁전의 공주",
+          "theme": "princess"
+        },
+        {
+          "id": "crystal-ballroom",
+          "title": "Crystal Ballroom",
+          "ko": "수정 궁전 무도회",
+          "theme": "princess"
+        },
+        {
+          "id": "lantern-garden",
+          "title": "Lantern Garden",
+          "ko": "등불 정원의 초대",
+          "theme": "princess"
+        },
+        {
+          "id": "brick-castle",
+          "title": "Brick Castle Guard",
+          "ko": "블록 성의 근위병",
+          "theme": "brick"
+        },
+        {
+          "id": "brick-playground",
+          "title": "Brick Sky Park",
+          "ko": "하늘 블록 놀이터",
+          "theme": "brick"
+        },
+        {
+          "id": "brick-fair",
+          "title": "Brick Dreamland",
+          "ko": "블록 놀이공원",
+          "theme": "brick"
+        },
+        {
+          "id": "versailles",
+          "title": "Hall of Mirrors",
+          "ko": "베르사유의 거울의 방",
+          "theme": "baroque"
+        },
+        {
+          "id": "royal-fountains",
+          "title": "Royal Fountains",
+          "ko": "베르사유의 분수 정원",
+          "theme": "baroque"
+        },
+        {
+          "id": "palace-knight",
+          "title": "Baroque Palace Knight",
+          "ko": "바로크 궁전의 기사",
+          "theme": "baroque"
+        }
+      ]
+    ]
+  };
+  const pets = new Set(config.pets);
+  const setSize = 12;
+  const rarityOf = record => record?.rarity === 2 || record?.rarity === 3 ? record.rarity : 1;
+  const stageOf = stage => stage === 'baby' ? 'baby' : 'adult';
+  const twoDigits = n => String(n).padStart(2, '0');
+
+  function describe(record) {
+    const rarity = rarityOf(record);
+    const list = config.tiers[rarity - 1];
+    let index = list.findIndex(item => item.id === record.m);
+    if (index < 0) index = 0;
+    const scene = list[index];
+    const pet = record.breed;
+    const stage = stageOf(record.st);
+    const no = twoDigits(index + 1);
+    const key = config.series + '-' + pet + '-' + stage + '-s' + rarity + '-' + no;
+    const file = pets.has(pet) ? 'pc/series-01/' + pet + '/' + stage + '/s' + rarity + '-' + no + '.webp' : '';
+    return { rarity, stage, no, key, file, holo:rarity === 3, ...scene };
+  }
+
+  // A streak award needs the same draw when a second tab completes the same day.
+  function unit(seed, lane) {
+    let value = 2166136261;
+    for (const char of seed + '|' + lane) value = Math.imul(value ^ char.codePointAt(0), 16777619);
+    value ^= value >>> 16;
+    value = Math.imul(value, 0x7feb352d);
+    value ^= value >>> 15;
+    value = Math.imul(value, 0x846ca68b);
+    return ((value ^ value >>> 16) >>> 0) / 0x100000000;
+  }
+
+  function draw(grantKey) {
+    const seed = config.series + '|' + grantKey;
+    const p = unit(seed, 'tier') * 100;
+    const [common, uncommon] = config.weights;
+    const rarity = p < common ? 1 : p < common + uncommon ? 2 : 3;
+    const m = config.tiers[rarity - 1][Math.floor(unit(seed, 'scene') * setSize)].id;
+    return { rarity, m };
+  }
+
+  window.LingoPhotocards = Object.freeze({ draw, describe, rarityOf, setSize, series:config.series });
+})();
