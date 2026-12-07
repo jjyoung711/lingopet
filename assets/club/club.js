@@ -328,7 +328,7 @@
         const on=!mirrors[item.id];mirrors[item.id]=on;mirrorCache[item.id]=on;
         try{options.settings?.setMirror?.(on,item.id);}catch(e){onError(e);}
       }
-      if(item.fam==='machine'){let jp=null;try{jp=options.wallet?.spin?!!options.wallet.spin():null;}catch(e){jp=false;}active.win=jp===true;      // 잭팟 5%: 이길 때만 코인 (지갑이 정함)
+      if(item.fam==='machine'){let jp=null;try{jp=options.wallet?.spin?!!options.wallet.spin():null;}catch(e){jp=false;}active.win=jp===true;      // 잭팟 30%: 이길 때만 코인 (지갑이 정함)
         if(jp===false){claimSeq++;reward={awarded:false,amount:0,day:'',balance};rewardPending=false;noticeSeq++;}}
       if(item.fam==='machine'&&options.wallet?.claim&&(!options.wallet.spin||active.win)){
         const tap=++claimSeq,rev=revision;rewardPending=true;

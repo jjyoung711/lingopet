@@ -9408,6 +9408,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       push(S.purchases, { t: now, id, price: f.price }, 100);
       push(S.ledger, { t: now, d: -f.price, w: 'Bought ' + f.name }, 200);
       const one = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl]);
+      /* 302단계: 다른 테마의 같은 가구를 사면 방에 있던 것은 자동으로 보관함(Storage)으로 — 새 것이 그 자리·위치에 놓임 (소유는 그대로) */
+      const sames = f.solo ? [] : Object.keys(h.items).filter((o) => o !== id && FURN[o] && FURN[o].line === f.line && h.items[o].slot);
+      if (sames.length) {
+        const s0 = h.items[sames[0]].slot, r = f.slots.includes(s0) && HOME_SLOTS[f.sp][s0] ? place(S, id, s0) : { ok: false };
+        sames.forEach((o) => { if (h.items[o].slot && !(r.ok && h.items[id].slot === h.items[o].slot)) { if (canShow(FURN[o])) unshelfAll(h, o); h.items[o].slot = null; delete h.items[o].pos; } });
+        if (r.ok) return { ok: true, slot: s0, moved: sames };
+        if (!h.items[id].slot) h.items[id].slot = freeSlot(h, f);      // 같은 자리가 안 맞으면 비어 있는 자리에
+      }
       if (!slot && one.length === 1) { const r = place(S, id, one[0]); if (r.ok) return { ok: true, slot: one[0], moved: r.moved }; }      // 247단계: 자리가 하나뿐인 물건(밥그릇)은 산 즉시 그 자리로 — 있던 것은 My Items로, 위치는 그대로
       return { ok: true, slot };
     }
@@ -15140,11 +15148,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             clubHost = window.LingoPetClubHost.mount({
               view:v, visit:w, Pet, C, Shell, Room, Baby, Sound, AudioHub, breedOf, icons:IC,
               openShop:()=>openShop('club'),
-              makeWallet:()=>{      // 잭팟머신: 누를 때마다 5%로 잭팟 → 10코인 (하루 10번까지)
+              makeWallet:()=>{      // 잭팟머신: 누를 때마다 30%로 잭팟 → 10코인 (하루 10번까지)
                 const key=()=>'club:jackpot:'+new Date().toISOString().slice(0,10), used=()=>{ try { return +(Pet.kv.get(key())||0); } catch(e) { return 99; } };
                 const bal=()=>({balance:Pet.S.coins.balance,awarded:false,amount:0,day:new Date().toISOString().slice(0,10)});
                 return {read:async()=>bal(),
-                        spin:()=>used()<10&&Math.random()<0.05,
+                        spin:()=>used()<10&&Math.random()<0.30,
                         claim:async()=>{
                           const id='jp'+Date.now().toString(36)+Math.random().toString(36).slice(2,8), r=Pet.judge('club-jackpot:'+id,'bonus','club','Club Jackpot',10);
                           if(!r||!r.ok) return bal();
