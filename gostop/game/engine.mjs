@@ -220,7 +220,10 @@ export function botPlay(s, p, rnd = Math.random) {
   const bombs = hand.filter((c) => cn[month(c)] === 3 && matching(s, c).length === 1);
   if (bombs.length) return { card: maxBy(bombs, collectible), bomb: true };
   if (s.blanks[p] && (!hand.length || !hand.some((c) => matching(s, c).length))) return { blank: true };
-  const pr = (c) => { const m = matching(s, c); return m.length ? 10 + collectible(c) + Math.max(...m.map(collectible)) : -collectible(c); };
+  /* 짝이 없어 버려야 할 때: 공개된 패(내 손·바닥·양쪽이 딴 패)로 같은 달이 아직 안 보인 장수를 세어, 상대가 먹을 수 없는 달(남은 장이 없음)의 패를 먼저 버림 */
+  const seen = new Set([...hand, ...s.floor, ...s.cap[0], ...s.cap[1]]);
+  const unseen = (c) => { const base = (c >> 2) << 2; let n = 0; for (let k = 0; k < 4; k++) if (!seen.has(base + k)) n++; return n; };
+  const pr = (c) => { const m = matching(s, c); return m.length ? 10 + collectible(c) + Math.max(...m.map(collectible)) : -collectible(c) * (unseen(c) ? 1 : 0.35); };
   const best = Math.max(...hand.map(pr)), pool = hand.filter((c) => pr(c) === best), card = pool[Math.floor(rnd() * pool.length)];
   const m = matching(s, card);
   return { card, target: m.length === 2 ? maxBy(m, collectible) : undefined, shake: cn[month(card)] === 3 && !m.length };

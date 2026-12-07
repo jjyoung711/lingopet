@@ -342,7 +342,8 @@ async function flow(r, p) {
   const my = gen; busy = true; paintHand();
   try {
     for (;;) {
-      await run(r.events, my); if (my !== gen) return;
+      try { await run(r.events, my); } catch (e) { console.warn('gostop run', e); }      // 연출 중 오류가 나도 게임은 이어 감 (상대 차례가 멈추지 않게)
+      if (my !== gen) return;
       if (r.need === 'drawTarget') {
         V.phase = 'drawTarget';
         if (p === ME) { busy = false; const t = await new Promise((ok) => { pickTarget(S.pend.options, ok); mode = 'draw'; }); busy = true; r = G.chooseDraw(S, ME, t); }
@@ -368,11 +369,17 @@ async function flow(r, p) {
   if (S.turn === BOT) botTurn(my);
   else { live('내 차례'); }
 }
+let botWait = false;
 async function botTurn(my) {
-  await wait(700); if (my !== gen || S.phase !== 'play' || S.turn !== BOT) return;
-  const r = G.play(S, BOT, G.botPlay(S, BOT));
-  if (r.ok) flow(r, BOT);
+  if (botWait) return; botWait = true;
+  try {
+    await wait(700); if (my !== gen || S.phase !== 'play' || S.turn !== BOT) return;
+    const r = G.play(S, BOT, G.botPlay(S, BOT));
+    if (r.ok) flow(r, BOT);
+  } finally { botWait = false; }
 }
+/* 지킴이: 연습 상대 차례인데 아무도 진행하지 않으면(연출 오류·탭 전환 등) 이어서 두게 함 */
+setInterval(() => { if (!ONLINE && typeof S !== 'undefined' && S && S.phase === 'play' && S.turn === BOT && !busy && !botWait && !document.querySelector('.entry')) botTurn(gen); }, 1800);
 let cupDone = null;
 function onGroup(p, g) {
   if (mode === 'cup' && p === ME && (g === 1 || g === 3) && cupDone) { const f = cupDone; cupDone = null; f(g === 1 ? 'A' : 'D'); return; }
@@ -520,7 +527,7 @@ function quitAsk() {
 function goBack() {
   const a = document.querySelector('.ask'); if (a) { a.remove(); return; }
   if (document.querySelector('.lobby-sheet')) { if (lobbyKey.startsWith('wait')) net.leave().catch(() => {}); else leaveNet(); return; }      // 기다리기 취소 / 나가기
-  if (document.querySelector('.sheet:not(.center)') || (document.querySelector('.sheet.center') && S && S.phase !== 'over')) { closeSheet(); return; }
+  if (document.querySelector('.sheet:not(.center)') || document.querySelector('.sheet .frs') || (document.querySelector('.sheet.center') && S && S.phase !== 'over')) { closeSheet(); return; }      // 친구 목록은 시작 화면에서도 뒤로가기로 닫힘
   if (sel || mode === 'target') { if (mode === 'target' && !sel) return; clearSel(); return; }
   if (document.querySelector('.entry')) { leave(); return; }      // 시작 화면에서는 바로 나감
   quitAsk();
@@ -531,6 +538,7 @@ function openFriends() {
   const ok = host.authenticated?.() !== false, fs = ok ? (host.friends?.() || []).slice().sort((a, b) => (b.online ? 1 : 0) - (a.online ? 1 : 0)) : [], nm = (t) => String(t).replace(/[<>&"]/g, '');
   const s = sheet(`<div class="frs">${fs.length ? fs.map((f) => `<button type="button" class="fr" data-id="${nm(f.id)}"${f.online ? '' : ' disabled'}><img src="${petImg(f.pet)}" alt=""><b>${nm(f.name)}</b><i></i></button>`).join('') : `<p class="frs-none">${ok ? '친구가 없어요' : '로그인이 필요해요'}</p>`}</div>`, 'center');
   s.addEventListener('click', (e) => {
+    if (e.target === s || e.target.classList.contains('frs')) { closeSheet(); return; }      // 빈 곳을 누르면 닫힘
     const b = e.target.closest('.fr'); if (!b || b.disabled) return; b.disabled = true;
     Promise.resolve(host.invite(b.dataset.id)).catch((err) => { closeSheet(); flash(err && err.message ? err.message : '잠시 뒤에 다시 해 주세요.'); });
   });

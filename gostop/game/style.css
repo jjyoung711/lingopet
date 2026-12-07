@@ -19,7 +19,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .zone-floor{position:absolute;left:6px;right:6px;border-radius:22px;background:var(--felt)}
 
 /* 윷놀이와 같은 동그란 단추 40px (누르는 자리 44px) */
-.yt-ic{position:absolute;top:max(6px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;z-index:30;color:#5a5446}
+.yt-ic{position:absolute;top:max(6px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;z-index:65;color:#5a5446}
 .yt-ic>span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fffdf7e6;box-shadow:0 2px 8px #5b4a2a22}
 .yt-ic svg{width:20px;height:20px}
 .yt-exit{left:4px}.yt-sound{right:4px}.yt-help{right:52px;font:900 20px/1 system-ui,sans-serif}

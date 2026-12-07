@@ -4147,7 +4147,8 @@ svg.il.zv image{image-rendering:auto}
 .pr-xp .xn{flex:none;font:900 10px/1 var(--font-ui);font-style:normal;color:#2B3A36;font-variant-numeric:tabular-nums}
 .pr-room.gd-empty .pr-gauges,.pr-room.gd-empty .pr-xp{visibility:hidden}
 /* 벽에 걸린 졸업사진 */
-.pr-grads{position:absolute;z-index:1;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 5px rgba(60,40,20,.35))}
+.pr-grads{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:absolute;z-index:1;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 5px rgba(60,40,20,.35))}
+.pr-grads.gp-lift{z-index:6;transform:scale(1.1);filter:drop-shadow(0 10px 12px rgba(60,40,20,.4));transition:transform .12s;cursor:grabbing}
 .pr-grads .gp-pic,.gd-fig .gp-pic,.gt-photo,.gd-cph{display:block;position:relative;width:100%;height:100%;background-repeat:no-repeat}
 .gp-nm{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:5px;background:#FFF7E6;color:#5A3D12;font:900 calc(var(--gw,90px) * .11)/1.25 var(--font-ui);box-shadow:0 1px 2px rgba(80,50,20,.35)}
 .gp-n{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#FF6B57;color:#fff;font:900 12px/22px var(--font-ui);box-shadow:0 0 0 2px #fff}
@@ -15648,7 +15649,35 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const cap = E.room.querySelector('.grad-cta'), kr = E.room.querySelector('.korea-cta'), wall = E.room.querySelector('.pr-grads');
       if (cap) cap.addEventListener('click', () => { Sound.tap(); ticket(); });
       if (kr) kr.addEventListener('click', () => { Sound.tap(); openKorea(); });
-      if (wall) wall.addEventListener('click', () => { Sound.tap(); gallery(); });
+      if (wall) {
+        let sup = 0;
+        wall.addEventListener('click', () => { if (Date.now() < sup) return; Sound.tap(); gallery(); });
+        /* 302단계: 졸업 액자 — 0.6초 꾹 누르면 들림 → 끌어서 놓으면 그 자리 저장 (가구와 같은 방식) · 톡 누르기 = 사진첩 */
+        wall.addEventListener('contextmenu', (e) => e.preventDefault());
+        wall.addEventListener('pointerdown', (e) => {
+          if (e.button) return;
+          const st = E.stage.getBoundingClientRect(), r0 = wall.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, offX = x0 - r0.left, offY = y0 - r0.top;
+          let lifted = false, moved = false; const pid = e.pointerId;
+          const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+          const timer = setTimeout(() => { if (moved) return; lifted = true; wall.classList.add('gp-lift'); try { wall.setPointerCapture(pid); } catch (er) { /* 무시 */ } try { Sound.pop(); } catch (er) { /* 무시 */ } }, 600);
+          const mv = (ev) => {
+            if (ev.pointerId !== pid) return;
+            if (!lifted) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 10) { moved = true; clearTimeout(timer); off(); } return; }
+            ev.preventDefault();
+            const w = wall.offsetWidth, hh = wall.offsetHeight;
+            wall.style.left = cl(ev.clientX - st.left - offX, 0, st.width - w).toFixed(1) + 'px'; wall.style.top = cl(ev.clientY - st.top - offY, 0, st.height - hh).toFixed(1) + 'px';
+          };
+          const up = (ev) => {
+            if (ev.pointerId !== pid) return; clearTimeout(timer); off();
+            if (lifted) {
+              wall.classList.remove('gp-lift'); sup = Date.now() + 500;
+              try { Pet.kv.set('gp:pos', (parseFloat(wall.style.left) / st.width).toFixed(4) + ',' + (parseFloat(wall.style.top) / st.height).toFixed(4)); } catch (er) { /* 무시 */ }
+            }
+          };
+          const off = () => { wall.removeEventListener('pointermove', mv); wall.removeEventListener('pointerup', up); wall.removeEventListener('pointercancel', up); };
+          wall.addEventListener('pointermove', mv); wall.addEventListener('pointerup', up); wall.addEventListener('pointercancel', up);
+        });
+      }
     }
     function paint(E) {
       if (!GRAD_ON || !E || !E.room) return;
@@ -15693,8 +15722,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       el.hidden = false; place(E, el);
     }
     function place(E, el) {
+      if (el.classList.contains('gp-lift')) return;
       const room = E.room.getBoundingClientRect(), stage = E.stage.getBoundingClientRect(); if (!stage.width) return;
       const w = Math.round(Math.max(62, Math.min(96, stage.width * 0.2))), hgt = Math.round(w * 1.0);
+      let sv = null; try { sv = Pet.kv.get('gp:pos'); } catch (e) { sv = null; }      // 302단계: 옮겨 둔 자리
+      if (sv) { const [fx, fy] = String(sv).split(',').map(Number); if (isFinite(fx) && isFinite(fy)) { el.style.cssText = `left:${Math.max(0, Math.min(stage.width - w, fx * stage.width)).toFixed(1)}px;top:${Math.max(0, Math.min(stage.height - hgt, fy * stage.height)).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${w}px`; return; } }
       const hud = [...E.room.querySelectorAll('.pr-gauges')].reduce((m, n) => Math.max(m, n.getBoundingClientRect().bottom), stage.top);      // 207단계: XP는 왼쪽 세로 막대 → 장애물로
       const fl = E.room.querySelector('.pr-floorl'), wallBottom = fl && fl.getBoundingClientRect().height ? fl.getBoundingClientRect().top : stage.top + stage.height * 0.48;
       const obs = [...E.room.querySelectorAll('.f-item[data-id], .pr-win, .pr-hud > .in-room:not([hidden]), .pr-hud > .pr-nav, .study-arrow, .rm-dog, .pr-xp:not([hidden]), .pr-xq:not([hidden])')].map((n) => n.getBoundingClientRect()).filter((r) => r.width);
