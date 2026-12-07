@@ -2963,55 +2963,80 @@ button.pr-g:active{transform:translateY(1px)}
 .cl-steps .b3-step{cursor:default}
 .cl-steps .b3-step.off{opacity:.45}
 .cl-steps .b3-step .ic svg{display:block;width:100%;height:100%}
-/* 162단계: 하루 첫 Streak 알림 — 카드가 뿅 → 한 날마다 불꽃이 활활 → 내 펫 폼폼 + 파이팅! → 사라짐 */
-.skh{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:16px;background:rgba(24,28,36,.42);animation:skh-in .28s ease both;touch-action:none;-webkit-tap-highlight-color:transparent}
-.skh.out{animation:skh-fade .42s ease forwards}
-.skh-card{position:relative;width:min(380px,100%);box-sizing:border-box;padding:18px 14px 12px;border-radius:26px;background:#fff;box-shadow:0 24px 60px -18px rgba(0,0,0,.45);text-align:center;animation:skh-pop .55s cubic-bezier(.2,1.5,.4,1) both}
-.skh.out .skh-card{animation:skh-down .42s ease forwards}
-.skh-top{display:flex;align-items:center;justify-content:center;gap:6px;font:900 21px/1.1 var(--font-ui);color:var(--ink)}
-.skh-ic{width:28px;height:28px}.skh-ic svg{width:100%;height:100%;display:block}
-.skh-sub{margin:6px 4px 8px;font:800 14.5px/1.35 var(--font-ui);color:var(--muted)}
-.skh .sk-days{margin:6px 0 2px}
-.skh .sk-days.pre li.done:not(.lit) .dot{background:#F1F3F5;box-shadow:inset 0 0 0 2px #E3E8EC}
-.skh .sk-days.pre li.done:not(.lit) .dot>svg{filter:grayscale(1);opacity:.45}
-.skh .sk-days.pre li.done:not(.lit) .ck{transform:scale(0)}
-.skh .sk-days.pre li.done:not(.lit) small{color:var(--muted)}
-.skh .sk-days.pre .next .dot{animation:none}
-.skh .sk-days.now .next .dot{animation:sk-glow 1.1s ease-in-out infinite}
-.skh .sk-days .ck{transition:transform .3s .28s cubic-bezier(.2,1.6,.4,1)}
-.skh li.lit .dot{animation:skh-glow .9s ease-out both}
-.skh li.lit .dot>svg{transform-origin:50% 85%;animation:skh-flame .55s cubic-bezier(.2,1.7,.4,1) both,skh-flick 1.3s .55s ease-in-out infinite}
-.skh li.lit small{animation:skh-tag .4s .1s ease both}
-.skh-burst{position:absolute;inset:0;pointer-events:none}
-.skh-burst i{position:absolute;left:50%;bottom:34%;width:13px;height:20px;margin-left:-6.5px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#FFF0A8 0 22%,#FFB23D 52%,#FF5A2A 100%);opacity:0;animation:skh-tongue .95s ease-out forwards}
-.skh-burst i:nth-child(1){--dx:-15px;--h:-30px;--s:.85}
-.skh-burst i:nth-child(2){--dx:-6px;--h:-44px;--s:1.05;animation-delay:.05s}
-.skh-burst i:nth-child(3){--dx:2px;--h:-52px;--s:1.25;animation-delay:.02s}
-.skh-burst i:nth-child(4){--dx:9px;--h:-42px;--s:1;animation-delay:.08s}
-.skh-burst i:nth-child(5){--dx:16px;--h:-28px;--s:.8;animation-delay:.11s}
-.skh-burst b{position:absolute;left:50%;top:38%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#FFC94A;opacity:0;animation:skh-spark .8s .12s ease-out forwards}
-.skh-burst b:nth-of-type(1){--sx:-22px;--sy:-38px}.skh-burst b:nth-of-type(2){--sx:20px;--sy:-44px;animation-delay:.2s}.skh-burst b:nth-of-type(3){--sx:4px;--sy:-60px;animation-delay:.28s}
-.skh-cheer{display:flex;align-items:flex-end;justify-content:center;gap:2px;min-height:64px;margin-top:10px;opacity:0;transform:translateY(26px) scale(.7);transform-origin:50% 100%}
-.skh.cheer .skh-cheer{animation:skh-up .5s cubic-bezier(.2,1.5,.4,1) forwards}
-.skh-pet{display:block;transform-origin:50% 100%}.skh-pet>*{display:block}
-.skh.cheer .skh-pet{animation:skh-bob .32s .5s ease-in-out 6 alternate}
-.skh-go{display:block;font:900 36px/1 var(--font-ui);color:#FF7417;text-shadow:0 3px 0 #FFD7B0;letter-spacing:-.5px;margin:0 0 18px 2px;transform:rotate(-7deg) scale(0);white-space:nowrap}
-.skh.cheer .skh-go{animation:skh-go .6s .12s cubic-bezier(.2,1.8,.4,1) forwards}
-.skh-cheer.nopet .skh-go{font-size:44px;margin:4px 0 10px}
-@keyframes skh-in{from{opacity:0}to{opacity:1}}
-@keyframes skh-fade{to{opacity:0}}
-@keyframes skh-pop{0%{opacity:0;transform:translateY(18px) scale(.72)}60%{opacity:1;transform:translateY(-4px) scale(1.04)}100%{transform:none}}
-@keyframes skh-down{to{transform:translateY(14px) scale(.94)}}
-@keyframes skh-glow{0%{background:#FFF1E0;box-shadow:inset 0 0 0 2px #FFB56B,0 0 0 0 rgba(255,128,32,.75)}100%{background:#FFF1E0;box-shadow:inset 0 0 0 2px #FFB56B,0 0 0 14px rgba(255,128,32,0)}}
-@keyframes skh-flame{0%{transform:scale(.2);opacity:.3}60%{transform:scale(1.4);opacity:1}100%{transform:scale(1)}}
-@keyframes skh-flick{0%,100%{transform:none}25%{transform:scale(.97,1.08) rotate(-3deg)}50%{transform:scale(1.03,.97) rotate(2deg)}75%{transform:scale(.98,1.06) rotate(-1deg)}}
-@keyframes skh-tag{0%{transform:scale(.6);opacity:.4}100%{transform:none;opacity:1}}
-@keyframes skh-tongue{0%{opacity:0;transform:translate(0,6px) scale(.35)}25%{opacity:1;transform:translate(calc(var(--dx) * .4),calc(var(--h) * .3)) scale(var(--s))}100%{opacity:0;transform:translate(var(--dx),var(--h)) scale(.25)}}
-@keyframes skh-spark{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.4)}}
-@keyframes skh-up{0%{opacity:0;transform:translateY(26px) scale(.7)}65%{opacity:1;transform:translateY(-6px) scale(1.05)}100%{opacity:1;transform:none}}
-@keyframes skh-bob{0%{transform:rotate(-4deg) translateY(0)}100%{transform:rotate(4deg) translateY(-6px)}}
-@keyframes skh-go{0%{transform:rotate(-7deg) scale(0)}70%{transform:rotate(-7deg) scale(1.22)}100%{transform:rotate(-7deg) scale(1)}}
-@media (prefers-reduced-motion:reduce){.skh,.skh *,.skh *::before,.skh *::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important}.skh-burst{display:none}}
+/* 304단계: 하루 첫 인사 — 화면 가득 (햇살이 도는 배경 · 큰 별 · 내 펫 · DAY n · Let's go!). 움직임은 transform·opacity만, 칸 크기는 --s(별 크기)로 고정 */
+.dh{position:fixed;inset:0;z-index:9500;overflow:hidden;background:#FF9B53;color:#fff;touch-action:none;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;contain:layout paint style;animation:dh-in .28s ease both}
+.dh::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% var(--cy,46%),rgba(255,221,160,.6) 0,rgba(255,186,118,.28) 30%,rgba(255,155,83,0) 60%);pointer-events:none}
+.dh.out{animation:dh-out .46s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+.dh-rayw{position:absolute;left:50%;top:var(--cy,46%);width:0;height:0;pointer-events:none;animation:dh-rays-in 1.1s cubic-bezier(.16,.84,.3,1) both}
+.dh-rays{position:absolute;left:-110vmax;top:-110vmax;width:220vmax;height:220vmax;animation:dh-spin 90s linear infinite;will-change:transform}
+.dh-bs{position:absolute;display:block;width:calc(var(--s) * var(--k,.6));height:calc(var(--s) * var(--k,.6));opacity:.5;pointer-events:none;animation:dh-float var(--d,6s) ease-in-out infinite alternate}
+.dh-bs svg{display:block;width:100%;height:100%;overflow:visible;animation:dh-pop .7s var(--w,.2s) cubic-bezier(.2,1.4,.4,1) both}
+.dh-bs.b1{left:-4%;top:calc(var(--cy,46%) - var(--s) * 1.3);--k:.78;--r:-14deg;--d:6.5s;--w:.18s}
+.dh-bs.b2{right:5%;top:calc(var(--cy,46%) - var(--s) * .86);--k:.3;--r:20deg;--d:5.2s;--w:.34s;opacity:.62}
+.dh-bs.b3{left:5%;top:calc(var(--cy,46%) + var(--s) * .36);--k:.68;--r:10deg;--d:7.2s;--w:.26s;opacity:.58}
+.dh-bs.b4{right:-7%;top:calc(var(--cy,46%) + var(--s) * .62);--k:.98;--r:-24deg;--d:8s;--w:.42s;opacity:.4}
+.dh-col{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:calc(104px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dh.bye .dh-col{animation:dh-bye .5s cubic-bezier(.3,0,.2,1) forwards}
+.dh-bub{position:relative;flex:none;display:grid;place-items:center;width:min(80vw,calc(var(--s) * 1.14));height:max(60px,calc(var(--s) * .27));margin-bottom:calc(var(--s) * .085);border-radius:calc(var(--s) * .1);background:#fff;transform:scale(0);transform-origin:24% 125%}
+.dh-bub.on{animation:dh-bub-in .5s cubic-bezier(.2,1.5,.4,1) both}
+.dh-bub.on.boing{animation:dh-boing .44s cubic-bezier(.3,1.7,.5,1) both}
+.dh-bub b{display:block;font:900 calc(var(--s) * .118)/1.1 var(--font-ui);color:#35261B;white-space:nowrap;letter-spacing:-.01em;animation:dh-word .36s cubic-bezier(.2,1.7,.4,1) both}
+.dh-bub b:lang(en){font-size:calc(var(--s) * .098)}
+.dh-bub b:empty{animation:none}
+.dh-tail{position:absolute;left:19%;top:calc(100% - 1px);width:calc(var(--s) * .1);height:calc(var(--s) * .08);display:block}
+.dh.nopet .dh-bub{visibility:hidden}
+.dh-stage{position:relative;flex:none;width:var(--s);height:var(--s)}
+.dh-starw{position:absolute;inset:0;animation:dh-star-in .74s .1s cubic-bezier(.2,1.45,.35,1) both}
+.dh-star{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transform-origin:50% 55%;animation:dh-sway 3.4s 1s ease-in-out infinite alternate}
+.dh-ring{position:absolute;left:50%;top:53%;width:74%;height:74%;margin:-37% 0 0 -37%;border-radius:50%;border:5px solid rgba(255,255,255,.85);box-sizing:border-box;opacity:0;pointer-events:none}
+.dh-ring.go{animation:dh-ring .8s cubic-bezier(.15,.7,.3,1) both}
+.dh-sp{position:absolute;display:block;width:calc(var(--s) * var(--k,.1));height:calc(var(--s) * var(--k,.1));margin:calc(var(--s) * var(--k,.1) / -2) 0 0 calc(var(--s) * var(--k,.1) / -2);pointer-events:none;animation:dh-pop .42s var(--w,.7s) cubic-bezier(.2,1.7,.4,1) both,dh-tw var(--d,1.7s) calc(var(--w,.7s) + .45s) ease-in-out infinite alternate}
+.dh-sp svg{display:block;width:100%;height:100%}
+.dh-sp.s1{left:23%;top:37%;--k:.13;--w:.62s;--d:1.5s}.dh-sp.s2{left:78%;top:34%;--k:.14;--w:.74s;--d:1.9s}.dh-sp.s3{left:-5%;top:72%;--k:.11;--w:.86s;--d:1.3s}.dh-sp.s4{left:105%;top:62%;--k:.145;--w:.94s;--d:2.1s}
+.dh-cf{position:absolute;left:50%;top:50%;pointer-events:none;will-change:transform,opacity}
+.dh-shadow{position:absolute;left:50%;bottom:-6%;width:48%;height:6.5%;margin-left:-24%;border-radius:50%;background:rgba(156,78,24,.3);pointer-events:none;animation:dh-fade .4s .5s both,dh-shadow 1.7s 1.15s cubic-bezier(.45,0,.55,1) infinite}
+.dh.nopet .dh-shadow{display:none}
+.dh-petw{position:absolute;left:0;right:0;bottom:-4.5%;display:flex;justify-content:center;align-items:flex-end;transform:scale(var(--pk,1));transform-origin:50% 100%;pointer-events:none}
+.dh-pet{transform-origin:50% 100%;animation:dh-pet-in .62s .36s cubic-bezier(.2,1.5,.4,1) both}
+.dh-pet.poke{animation:dh-poke .5s cubic-bezier(.3,1.5,.5,1) both}
+.dh-hop{transform-origin:50% 100%;animation:dh-hop 1.7s 1.15s cubic-bezier(.45,0,.55,1) infinite}
+.dh-hop>*{display:block}
+.dh.bye .dh-hop{animation:dh-jump .55s cubic-bezier(.3,0,.3,1) both}
+.dh-day{flex:none;display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--s) * .1);font-family:var(--font-ui);font-weight:900;line-height:1;text-shadow:0 calc(var(--s) * .012) 0 rgba(206,98,26,.3)}
+.dh-day small{display:block;font-size:calc(var(--s) * .135);letter-spacing:.08em;animation:dh-up .42s .6s ease-out both}
+.dh-n{position:relative;display:block;height:calc(var(--s) * .44);margin-top:calc(var(--s) * .015);font-size:calc(var(--s) * .44);text-align:center}
+.dh-n b{display:block;font-weight:900;line-height:1;animation:dh-num .52s .7s cubic-bezier(.2,1.7,.4,1) both}
+.dh-n b.old{position:absolute;left:0;right:0;top:0;animation:dh-num-out .3s cubic-bezier(.5,0,.8,.4) forwards}
+.dh-n b.new{animation:dh-num-in .52s cubic-bezier(.2,1.7,.4,1) both}
+.dh-gow{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;animation:dh-btn .56s 1.5s cubic-bezier(.2,1.3,.4,1) both}
+.dh-go{width:min(86vw,420px);height:58px;padding:0;border:0;border-radius:18px;background:#fff;color:#35261B;font:900 21px/1 var(--font-ui);box-shadow:0 5px 0 #F3D2B6;cursor:pointer;touch-action:manipulation;transition:transform .09s ease,box-shadow .09s ease}
+.dh-go:active,.dh-go.dn{transform:translateY(4px);box-shadow:0 1px 0 #F3D2B6}
+@keyframes dh-in{from{opacity:0}to{opacity:1}}
+@keyframes dh-out{to{opacity:0;transform:scale(1.05)}}
+@keyframes dh-fade{from{opacity:0}to{opacity:1}}
+@keyframes dh-rays-in{from{opacity:0;transform:scale(.3) rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes dh-spin{to{transform:rotate(360deg)}}
+@keyframes dh-float{from{transform:translateY(-1.5%) rotate(calc(var(--r,0deg) - 3deg))}to{transform:translateY(2.5%) rotate(calc(var(--r,0deg) + 3deg))}}
+@keyframes dh-pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes dh-star-in{0%{opacity:0;transform:scale(.1) rotate(-55deg)}50%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes dh-sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg) scale(1.035)}}
+@keyframes dh-ring{0%{opacity:.95;transform:scale(.55)}100%{opacity:0;transform:scale(1.95)}}
+@keyframes dh-tw{from{opacity:1;transform:none}to{opacity:.5;transform:scale(.5) rotate(28deg)}}
+@keyframes dh-pet-in{0%{opacity:0;transform:translateY(34%) scale(.4)}45%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes dh-poke{0%{transform:none}30%{transform:scale(1.1,.88)}62%{transform:translateY(-9%) scale(.95,1.07)}100%{transform:none}}
+@keyframes dh-hop{0%,58%,100%{transform:none}8%{transform:scale(1.055,.94)}26%{transform:translateY(-8.5%) scale(.965,1.045)}33%{transform:translateY(-10%) scale(.985,1.02)}47%{transform:translateY(0) scale(1.05,.945)}53%{transform:scale(.99,1.012)}79%{transform:scale(1.012,.988)}}
+@keyframes dh-shadow{0%,58%,100%{transform:none}8%{transform:scale(1.05)}26%,33%{transform:scale(.8)}47%{transform:scale(1.07)}}
+@keyframes dh-jump{0%{transform:none}22%{transform:scale(1.1,.86)}100%{transform:translateY(-34%) scale(.95,1.08)}}
+@keyframes dh-bye{to{transform:scale(1.04)}}
+@keyframes dh-bub-in{from{transform:scale(0)}to{transform:none}}
+@keyframes dh-boing{from{transform:scale(.9)}to{transform:none}}
+@keyframes dh-word{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes dh-up{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+@keyframes dh-num{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes dh-num-out{to{opacity:0;transform:translateY(-62%) scale(.7)}}
+@keyframes dh-num-in{from{opacity:0;transform:translateY(70%) scale(.7)}to{opacity:1;transform:none}}
+@keyframes dh-btn{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dh,.dh *,.dh *::before,.dh *::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important}.dh-rays{animation:none!important}}
 /* 162단계: 취소 ✕를 더 잘 보이게 — 빨간 테두리 + 'Cancel' 글자 (목욕·청소 모두 같은 모양) */
 .pr-panel .b3>.b3-x,.pr-panel .b3-steps>.b3-x,.pr-panel .b3-x{flex:0 0 62px;width:62px;min-height:50px;padding:5px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;border:2px solid #F09A8C;background:#FFF0ED;color:#D63E28;box-shadow:0 3px 0 #F4C3BA;cursor:pointer}
 .pr-panel .b3-x .xx{font:900 21px/1 var(--font-ui)}
@@ -6500,6 +6525,22 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         noise(t, 0.16, 0.34, 'bandpass', 700 * k, 0.9, sfx); noise(t + 0.05, 0.1, 0.42, 'lowpass', 1800 * k, 0.6, sfx); tone('sine', 140 * k, 260 * k, t, 0.01, 0.16, 0.26, sfx, 0.16); tone('triangle', 520 * k, 880 * k, t + 0.04, 0.004, 0.05, 0.16, sfx, 0.1); },
       swish() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; for (let i = 0; i < 3; i++) noise(t + i * 0.12, 0.09, 0.08, 'lowpass', 1100, 0.7, sfx); },
       chime() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.12; bell(1976, t, 0.08, 0.16, sfx); bell(2637, t + 0.06, 0.07, 0.26, sfx); },
+      /* 304단계: 하루 첫 인사 화면 — 오르골 벨 (오리지널). 'jingle' = 또로로롱 따-단~ · 'ting' = 말풍선 한 마디 · 'go' = Let's go 단추.
+         소리 장치가 아직 잠겨 있으면(첫 터치 전) false → 화면이 첫 터치 때 다시 부름 */
+      ready() { return !!live(); },
+      day(kind, i = 0) {
+        if (!live()) return false; if (window.__sfx) window.__sfx.push('day:' + kind); if (!fxOn) return true;
+        const t = ctx.currentTime + 0.03;
+        const box = (f, at, v, d) => { tone('sine', f, 0, at, 0.003, v, d, sfx); tone('sine', f * 2, 0, at, 0.002, v * 0.3, d * 0.42, sfx); tone('sine', f * 3.01, 0, at, 0.002, v * 0.1, d * 0.18, sfx); tone('triangle', f * 5.2, 0, at, 0.001, v * 0.045, 0.04, sfx); };
+        if (kind === 'ting') { const f = [1568, 1760, 2093][i % 3]; box(f, t, 0.06, 0.4); box(f * 1.5, t + 0.07, 0.045, 0.45); return true; }
+        if (kind === 'go') { [1175, 1480, 1760, 2349].forEach((f, k) => box(f, t + k * 0.055, 0.07 + k * 0.008, k === 3 ? 0.7 : 0.3)); bell(3520, t + 0.26, 0.03, 0.4, sfx); return true; }
+        [880, 1175, 1480, 1760, 2349].forEach((f, k) => box(f, t + k * 0.082, 0.075 + k * 0.008, 0.5));                    // 또로로롱 (올라가는 오르골)
+        box(1568, t + 0.56, 0.1, 0.42); box(1976, t + 0.56, 0.085, 0.42);                                                 // 따
+        [1175, 1480, 1760, 2349].forEach((f, k) => box(f, t + 0.8 + k * 0.012, k === 3 ? 0.11 : 0.09, 1.9));               // 단~
+        tone('sine', 587, 0, t + 0.8, 0.01, 0.07, 1.3, sfx);
+        [[3520, 0.98, 0.035], [4699, 1.07, 0.028], [2960, 1.17, 0.03], [3951, 1.28, 0.022], [4699, 1.42, 0.016]].forEach(([f, at, v]) => bell(f, t + at, v, 0.5, sfx));      // 반짝이는 여운
+        return true;
+      },
       /* 끝 화면 코인 (20단계): 8비트 '띵!'(네모파 두 음, 0.18초) · 마지막 '띠로롱!'(네 음 0.3초) · 짧은 팡파레(코인 연출이 있을 때 긴 화음 대신).
          효과음 음량(sfx 버스 = Sound Effects × Master)을 따르고, 학습 음성이 나오는 중이면 작게 */
       crowdCheer() {                                                   // 74단계: 짧은 환호성 (녹음 없음 → 합성)
@@ -14033,10 +14074,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   window.__gameDoneTest = (g) => Pet.gameDone('test-done:' + Date.now().toString(36), g || 'test');      // 확인용 (한 판 끝 → 불꽃·XP)
 
   /* ───────── 162단계: 하루 첫 Streak 알림 ─────────
-     그날(현지 날짜, 자정이 지나면 새날) 앱을 처음 열면: 7-Day Streak 카드가 뿅 → 지금까지 한 날의 불꽃이 차례로 활·활·활 → 내 펫이 폼폼을 들고 '파이팅!' → 저절로 사라짐.
+     그날(현지 날짜, 자정이 지나면 새날) 앱을 처음 열면: 화면 가득 햇살 · 큰 별 · 내 펫 · DAY n → 'Let's go!'를 누르면 닫힘 (304단계. 그 전에는 작은 카드였음).
      · 하루 한 번 (Pet.kv 'sk:hello' = 그날, 계정이면 다른 기기와도 같이). 입양한 날은 띄우지 않음
      · 앱을 여는 시작 화면·다시 돌아왔을 때(화면이 다시 보일 때)만 확인. 시작 애니메이션·튜토리얼·메뉴·게임 중에는 끝날 때까지 기다림
-     · 아무 곳이나 누르면 바로 닫힘. 움직임 줄이기 설정이면 짧게 */
+     · 움직임 줄이기 설정이면 짧게 */
   const StreakHello = (() => {
     const K = 'sk:hello', OK = new Set(['room', 'hub', 'lang', 'books', 'levels', 'progress', 'stats', 'shop', 'ja-hub', 'modes']);
     let timer = 0, on = false, tries = 0;
@@ -14060,31 +14101,106 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         show();
       }, wait || 500);
     }
-    function burst(li) {
-      const d = li.querySelector('.dot'); if (!d) return;
-      const b = h('i', 'skh-burst', '<i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b>'); b.setAttribute('aria-hidden', 'true'); d.appendChild(b); setTimeout(() => b.remove(), 1300);
+    /* 304단계: 하루 첫 인사를 화면 가득 — 햇살이 도는 배경 · 큰 별이 뿅 · 내 펫이 폴짝 · DAY n · Let's go!
+       · 오르골 '또로로롱 따-단~' (Sound.day) · 펫이 공부하는 언어로 '가자! 할 수 있어! 파이팅!' (동물 소리 + 높은 목소리)
+       · 소리 장치가 잠겨 있으면(첫 터치 전) 화면을 처음 누를 때 소리와 함께 다시 한 번
+       · 움직임은 transform·opacity만, 칸 크기는 모두 고정 (글자가 바뀌어도 화면이 밀리지 않음). Let's go!를 눌러야 닫힘 */
+    const SAY = { ko: ['가자!', '할 수 있어!', '파이팅!'], ja: ['行こう！', 'できるよ！', 'ファイト！'], zh: ['走吧！', '你可以的！', '加油！'], en: ["Let's go!", 'You can do it!', 'Go for it!'] };
+    const starPts = (cx, cy, R, r) => Array.from({ length: 10 }, (_, k) => { const a = (k * 36 - 90) * Math.PI / 180, q = k % 2 ? r : R; return (cx + q * Math.cos(a)).toFixed(1) + ',' + (cy + q * Math.sin(a)).toFixed(1); }).join(' ');
+    const STAR_PTS = starPts(100, 106, 76, 43), starShape = (fill, sw) => `<polygon points="${STAR_PTS}" fill="${fill}" stroke="${fill}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    const SPARK = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.6-3.2 3.2-1.6 11 0 3.2 1.6 1.6 3.2 0 11-1.6 3.2-3.2 1.6-11 0-3.2-1.6-1.6-3.2 0-11Z" fill="#fff"/></svg>';
+    function bigStar() {
+      const rays = Array.from({ length: 10 }, (_, k) => { const a0 = (k * 36 - 99) * Math.PI / 180, a1 = (k * 36 - 81) * Math.PI / 180; return `<path d="M100 122L${(100 + 170 * Math.cos(a0)).toFixed(1)} ${(122 + 170 * Math.sin(a0)).toFixed(1)}L${(100 + 170 * Math.cos(a1)).toFixed(1)} ${(122 + 170 * Math.sin(a1)).toFixed(1)}Z"/>`; }).join('');
+      return `<svg class="dh-star" viewBox="0 0 200 200" aria-hidden="true"><defs><mask id="dhStarMask" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">${starShape('#fff', 22)}</mask></defs>${starShape('#FFF4E6', 40)}${starShape('#FDBD2B', 22)}<g mask="url(#dhStarMask)" fill="#FFD969" opacity=".78">${rays}</g></svg>`;
+    }
+    function raysCanvas() {
+      const cv = document.createElement('canvas'); cv.className = 'dh-rays'; cv.width = cv.height = 512; cv.setAttribute('aria-hidden', 'true');
+      try {
+        const g = cv.getContext('2d'); g.translate(256, 256);
+        const gr = g.createRadialGradient(0, 0, 16, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,.3)'); gr.addColorStop(0.45, 'rgba(255,255,255,.14)'); gr.addColorStop(1, 'rgba(255,255,255,.05)'); g.fillStyle = gr;
+        for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 256, a - 0.135, a + 0.135); g.closePath(); g.fill(); }
+      } catch (e) { /* 그림판을 못 쓰면 햇살 없이 */ }
+      return cv;
     }
     function show() {
       on = true; try { Pet.kv.set(K, Pet.today()); } catch (e) { /* 무시 */ }
-      const st = Pet.streak(), n = st.done, rm = reduce();
-      const sub = st.todayDone ? 'Done for today! See you tomorrow.' : n === 0 ? 'Start Day 1 today!' : n >= 6 ? `${n} days in a row! One more day for a new photocard.` : `${n} day${n > 1 ? 's' : ''} in a row! Learn today for Day ${n + 1}.`;
-      const el = h('div', 'skh', `<div class="skh-card" role="status" aria-live="polite" aria-label="7-Day Streak: ${n} of 7 days. ${sub}">
-        <div class="skh-top"><span class="skh-ic">${TAB_IC.progress}</span><b>7-Day Streak</b></div><p class="skh-sub">${sub}</p>${streakDays(st)}
-        <div class="skh-cheer" aria-hidden="true"><span class="skh-pet"></span><b class="skh-go" lang="ko">파이팅!</b></div></div>`);
-      const ol = el.querySelector('.sk-days'); ol.classList.add('pre');
-      document.body.appendChild(el);
-      let P = null; try { P = Cheer.pom(Math.round(Math.max(96, Math.min(150, window.innerHeight * 0.15)))); } catch (e) { P = null; }
-      if (P) el.querySelector('.skh-pet').appendChild(P.el); else el.querySelector('.skh-cheer').classList.add('nopet');
-      const T = [], later = (f, ms) => T.push(setTimeout(f, ms)), log = window.__skHello = { n, at: Date.now(), lit: [], cheer: 0, out: 0, pet: P ? P.breed + ':' + P.pose : '' };
-      let closed = false;
-      const close = (fast) => { if (closed) return; closed = true; T.forEach(clearTimeout); log.out = Date.now(); el.classList.add('out'); setTimeout(() => { el.remove(); on = false; }, fast ? 200 : 450); };
-      el.addEventListener('pointerdown', (e) => { e.preventDefault(); close(true); });
-      const lit = [...ol.querySelectorAll('li.done')], t0 = rm ? 250 : 700, step = rm ? 120 : 430;
-      lit.forEach((li, i) => later(() => { li.classList.add('lit'); if (!rm) burst(li); log.lit.push(Date.now()); try { Sound.flame(i); } catch (e) { /* 무시 */ } }, t0 + i * step));
-      const tc = t0 + lit.length * step + (lit.length ? 380 : 120);
-      later(() => ol.classList.add('now'), Math.max(0, tc - 260));
-      later(() => { el.classList.add('cheer'); log.cheer = Date.now(); if (P) P.say('파이팅!'); else { try { Sound.twinkle(); } catch (e) { /* 무시 */ } } }, tc);
-      later(() => close(false), tc + (rm ? 1500 : 2100));
+      const st = Pet.streak(), n = Math.max(1, st.todayDone ? st.done : st.next || 1), rm = reduce();
+      let lang = 'ko'; try { const l = Pet.kv.get('ja:lang'); if (SAY[l]) lang = l; } catch (e) { lang = 'ko'; }
+      const words = SAY[lang], shownTx = (t) => t.replace(/!$/, '!!');
+      const size = () => Math.round(Math.max(150, Math.min(window.innerWidth * 0.72, (window.innerHeight - 128) / 2.1, 360)));
+      const S0 = size();
+      const el = h('div', 'skh dh', `<div class="dh-rayw"></div>
+        <i class="dh-bs b1"><svg viewBox="0 0 200 200" aria-hidden="true">${starShape('#FFD15C', 26)}</svg></i><i class="dh-bs b2"><svg viewBox="0 0 200 200" aria-hidden="true">${starShape('#FFD15C', 26)}</svg></i><i class="dh-bs b3"><svg viewBox="0 0 200 200" aria-hidden="true">${starShape('#FFD15C', 26)}</svg></i><i class="dh-bs b4"><svg viewBox="0 0 200 200" aria-hidden="true">${starShape('#FFD15C', 26)}</svg></i>
+        <div class="dh-col">
+          <div class="dh-bub" aria-hidden="true"><b></b><svg class="dh-tail" viewBox="0 0 30 24"><path d="M3 0C5 9 9 17 15 22c2 2 5 0 4-3C17 12 18 6 22 0Z" fill="#fff"/></svg></div>
+          <div class="dh-stage"><div class="dh-starw">${bigStar()}</div><i class="dh-ring"></i>
+            <i class="dh-sp s1">${SPARK}</i><i class="dh-sp s2">${SPARK}</i><i class="dh-sp s3">${SPARK}</i><i class="dh-sp s4">${SPARK}</i>
+            <i class="dh-shadow"></i><div class="dh-petw"><div class="dh-pet"><div class="dh-hop"></div></div></div></div>
+          <div class="dh-day"><small>DAY</small><span class="dh-n"><b>${n > 1 && !rm ? n - 1 : n}</b></span></div>
+        </div>
+        <div class="dh-gow"><button class="dh-go" type="button">Let’s go!</button></div>`);
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Day ${n}. ${words.join(' ')}`);
+      el.querySelector('.dh-rayw').appendChild(raysCanvas());
+      const stage = el.querySelector('.dh-stage'), bub = el.querySelector('.dh-bub'), nb = el.querySelector('.dh-n'), btn = el.querySelector('.dh-go'), petw = el.querySelector('.dh-petw');
+      let P = null; try { P = Cheer.pom(Math.round(S0 * 0.68)); } catch (e) { P = null; }
+      if (P) el.querySelector('.dh-hop').appendChild(P.el); else el.classList.add('nopet');
+      const fit = () => { const S = size(); el.style.setProperty('--s', S + 'px'); petw.style.setProperty('--pk', (S / S0).toFixed(4)); const r = stage.getBoundingClientRect(); if (r.height) el.style.setProperty('--cy', Math.round(r.top + r.height * 0.53) + 'px'); };
+      const T = [], PT = [], later = (f, ms, arr) => (arr || T).push(setTimeout(f, ms));
+      const log = window.__skHello = { n, at: Date.now(), lang, pet: P ? P.breed + ':' + P.pose : '', sound: 0, said: [], cheer: 0, out: 0 };
+      let closed = false, needTap = false, pi = -1, pokeAt = 0;
+      const metas = [...document.querySelectorAll('meta[name="theme-color"]')], metaOld = metas.map((m) => m.content);
+      const confetti = () => {
+        if (rm) return; const S = size(), C = ['#fff', '#FFE58F', '#9BE8CC', '#FFC9DA', '#FFF4C2'];
+        for (let k = 0; k < 18; k++) {
+          const c = h('i', 'dh-cf'), a = (k / 18) * Math.PI * 2 + Math.random() * 0.3, d = S * (0.5 + Math.random() * 0.42), z = S * (0.03 + Math.random() * 0.028), x = Math.cos(a) * d, y = Math.sin(a) * d - S * 0.12, r0 = Math.random() * 360;
+          c.style.cssText = `width:${z.toFixed(1)}px;height:${(z * (k % 3 ? 1 : 0.5)).toFixed(1)}px;background:${C[k % C.length]};border-radius:${k % 2 ? '50%' : '3px'}`; stage.appendChild(c);
+          c.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 }, { transform: `translate(calc(-50% + ${(x * 0.82).toFixed(1)}px),calc(-50% + ${(y * 0.82).toFixed(1)}px)) rotate(${r0.toFixed(0)}deg)`, opacity: 1, offset: 0.32 },
+            { transform: `translate(calc(-50% + ${x.toFixed(1)}px),calc(-50% + ${(y + S * 0.34).toFixed(1)}px)) scale(.75) rotate(${(r0 + 220).toFixed(0)}deg)`, opacity: 0 }], { duration: 1150 + Math.random() * 450, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'both' }).onfinish = () => c.remove();
+        }
+      };
+      const pulse = () => { const r = el.querySelector('.dh-ring'); r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); };
+      const roll = () => { const o = nb.querySelector('b'); if (!o || o.textContent === String(n)) return; o.className = 'old'; nb.appendChild(h('b', 'new', String(n))); setTimeout(() => o.remove(), 340); };
+      const phrase = (k, voiced) => {
+        if (!P) return; pi = k; const tx = words[k % words.length], first = !bub.classList.contains('on');
+        bub.classList.add('on'); bub.classList.remove('boing'); if (!first) { void bub.offsetWidth; bub.classList.add('boing'); }
+        const b = h('b', '', esc(shownTx(tx))); b.lang = lang === 'zh' ? 'zh-CN' : lang; bub.replaceChild(b, bub.querySelector('b'));
+        log.said.push(tx); log.cheer = Date.now();
+        if (voiced) { try { Sound.day('ting', k); } catch (e) { /* 무시 */ } try { Cheer.talk(tx, lang); } catch (e) { /* 무시 */ } }
+      };
+      const talkAll = (t0) => { PT.forEach(clearTimeout); PT.length = 0; words.forEach((_, k) => later(() => phrase(k, true), t0 + k * (rm ? 1500 : 1900), PT)); };
+      const jingle = () => { let ok = false; try { ok = !!Sound.day('jingle'); } catch (e) { ok = false; } if (ok) log.sound++; return ok; };
+      /* 소리 장치가 잠겨 있었으면: 화면을 처음 누를 때 풀고 '따단~'부터 다시 */
+      const wake = () => {
+        needTap = false; try { Sound.unlock && Sound.unlock(); Speech.unlock && Speech.unlock(); } catch (e) { /* 무시 */ }
+        let tries = 0; const go1 = () => { if (closed) return; if (jingle()) { later(pulse, 800); later(confetti, 800); talkAll(1250); } else if (++tries < 14) later(go1, 70); }; go1();
+      };
+      const poke = () => {      // 펫을 누르면: 폴짝 + 다음 한 마디
+        const t = Date.now(); if (t - pokeAt < 650) return; pokeAt = t;
+        const p = el.querySelector('.dh-pet'); p.classList.remove('poke'); void p.offsetWidth; p.classList.add('poke');
+        PT.forEach(clearTimeout); PT.length = 0; phrase((pi + 1) % words.length, true);
+      };
+      const end = () => { T.forEach(clearTimeout); PT.forEach(clearTimeout); window.removeEventListener('resize', fit); metas.forEach((m, k) => { m.content = metaOld[k]; }); el.remove(); on = false; };
+      const close = () => {
+        if (closed) return; closed = true; T.forEach(clearTimeout); PT.forEach(clearTimeout); log.out = Date.now();
+        try { Sound.unlock && Sound.unlock(); Speech.unlock && Speech.unlock(); } catch (e) { /* 무시 */ }
+        btn.classList.add('dn'); if (P && pi !== 0) phrase(0, false); el.classList.add('bye');
+        setTimeout(() => { try { Sound.day('go'); } catch (e) { /* 무시 */ } if (P) { try { Cheer.talk(words[0], lang); } catch (e) { /* 무시 */ } } }, needTap ? 140 : 0);
+        setTimeout(() => el.classList.add('out'), rm ? 0 : 330); setTimeout(end, rm ? 220 : 800);
+      };
+      btn.addEventListener('click', close);
+      el.addEventListener('pointerdown', (e) => { if (e.target.closest('.dh-go') || closed) return; e.preventDefault(); if (needTap) wake(); else if (P && e.target.closest('.dh-stage')) poke(); });
+      el.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });      // 화면이 끌려 움직이지 않게
+      const start = () => {
+        if (closed) return;
+        el.style.setProperty('--s', S0 + 'px'); document.body.appendChild(el); fit(); window.addEventListener('resize', fit);
+        metas.forEach((m) => { m.content = '#FF9B53'; });
+        try { Sound.unlock && Sound.unlock(); } catch (e) { /* 무시 */ }
+        later(() => { if (!jingle()) needTap = true; }, rm ? 60 : 150);
+        later(() => { roll(); pulse(); confetti(); }, rm ? 300 : 960);
+        talkAll(rm ? 500 : 1450);
+      };
+      (P ? Promise.race([P.ready, new Promise((ok) => setTimeout(ok, 900))]) : Promise.resolve()).then(start, start);
+      return { close };
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) maybe(600); });
     return { maybe, due, show };
@@ -17998,7 +18114,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const text = String(req && req.text != null ? req.text : '').trim();
       if (hidden || running || q.length || !cfg.sfxOn || cfg.master <= 0 || (!req.fx && voiceLevel() <= 0)) { log('cheer-skip', { text, lang: 'ko', key: 'cheer' }); return Promise.resolve('skip'); }
       let done; const p = new Promise((r) => { done = r; });
-      const it = { text, lang: 'ko', cheer: true, fx: req.fx || null, opt: req.opt || null, key: 'cheer', k: null, onstart: req.onstart, at: performance.now(), epoch, done, p, dead: false, cancel: null };
+      const it = { text, lang: ['ja', 'zh', 'en'].includes(req.lang) ? req.lang : 'ko', cheer: true, fx: req.fx || null, opt: req.opt || null, key: 'cheer', k: null, onstart: req.onstart, at: performance.now(), epoch, done, p, dead: false, cancel: null };
       q.push(it); log('q', it);
       duck(true); if (it.fx) Sound.duckFx(false);                    // 배경음악만 낮춤 (동물 소리는 효과음 줄로 나므로 그 줄은 낮추지 않음)
       run();
@@ -18572,11 +18688,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (idle) sound(me, w); else log('sound', { r: 'skip-voice', word: me.word, kind: 'none' });     // 발음이 너무 길면 소리 없이 지나감 (겹치지 않게)
     }
     /* 응원 한 마디 또는 동물 소리 하나 (말풍선의 그 말) */
-    function sound(me, w) {
-      const fx = w.sp === 'dog' ? (on) => Sound.cheerClip([w.B.bark, 'yip'], { rate: w.B.rate, gain: 0.9, max: 1, onstart: on })      // 강아지: 녹음 '멍멍'
+    function fxOf(w) {
+      return w.sp === 'dog' ? (on) => Sound.cheerClip([w.B.bark, 'yip'], { rate: w.B.rate, gain: 0.9, max: 1, onstart: on })      // 강아지: 녹음 '멍멍'
         : w.sp === 'cat' ? (on) => Sound.cheerClip(Math.random() < 0.5 ? ['meow', 'meow2', 'mew'] : ['meow2', 'meow', 'mew'], { rate: w.B.rate, gain: 0.9, max: 1, onstart: on })      // 고양이: 녹음 '야옹'
           : w.sp === 'hamster' ? (on) => Sound.cheerPeep(w.B.rate, { onstart: on })                                          // 햄스터: 짧은 '찍찍' (녹음이 없어 합성)
             : (on) => Sound.cheerTwinkle({ onstart: on });                                                                   // 토끼: 짧은 응원 효과음 (다른 동물 소리는 쓰지 않음)
+    }
+    function sound(me, w) {
+      const fx = fxOf(w);
       AudioHub.cheer({ text: me.word, fx, opt: { rate: 1.12, pitch: 1.45 } }).then((r) => log('sound', { r: String(r), word: me.word, kind: w.sp === 'rabbit' ? 'fx' : 'animal' }));
     }
     function end(me, cut) {
@@ -18615,6 +18734,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (pose === 'muscle') el.dataset.outfitOff = '';
       return { el, pose, breed: w.id, sp: w.sp, ready, say };
     }
+    /* 304단계: 하루 첫 인사 — 내 펫이 동물 소리 다음에 그 말을 소리 내어 (기기 음성 · 높고 빠르게 = 펫 목소리). lang = 공부하는 언어 */
+    function talk(text, lang) {
+      const w = who(); if (!w) return Promise.resolve(false);
+      try { return AudioHub.cheer({ text, fx: fxOf(w) }).then((r) => (r === 'skip' ? r : AudioHub.cheer({ text, lang, opt: { rate: 1.1, pitch: 1.5 } }))).catch(() => false); } catch (e) { return Promise.resolve(false); }
+    }
     /* 293단계: 한글 우박 — 내 펫 응원 그림 한 장 (포즈를 골라서) · 응원 그림이 없는 품종은 '기쁨' 표정 */
     function poseEl(pose, ref) {
       const w = who(); if (!w) return null;
@@ -18634,7 +18758,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return el;
     }
     const posesOf = () => { const w = who(); return w && w.sheet ? POSES.filter((p) => w.sheet[p]) : []; };
-    return { hit, gate, settle: gate, screen, pom, poseEl, posesOf, who, busy: () => !!(pend || pass), passing: () => !!pass, state: () => ({ n, pending: !!pend, passing: !!pass, pose: lastPose, word: lastWord }) };
+    return { hit, gate, settle: gate, screen, pom, talk, poseEl, posesOf, who, busy: () => !!(pend || pass), passing: () => !!pass, state: () => ({ n, pending: !!pend, passing: !!pass, pose: lastPose, word: lastWord }) };
   })();
   window.__cheer = Cheer;                                                    // 확인용
   /* ═════════ 20단계: 끝 화면의 "Review your mistakes" (한글·어휘 모든 게임 공통) ═════════
