@@ -5926,6 +5926,60 @@ body.du-on #subbar .pnum{display:none}
 @keyframes ch-flash{0%,100%{filter:none}30%{filter:brightness(.82)}}
 @keyframes ch-nope{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.ch-typing i,.ch-rec-dot{animation:none}.ch-menu{animation:none}}
+/* 306단계: 단톡방(최대 6명) — 목록의 모둠 얼굴 · 이름표 · 알림 줄 · 친구 고르기/사람들 창 */
+.ch-av.sm{width:40px;height:40px}.ch-av.xs{width:28px;height:28px}
+.ch-av.grp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:0;background:none;border-radius:16px}
+.ch-av.grp i{position:relative;display:block;border-radius:50%;background:var(--tint,#FFF4E2);overflow:hidden}
+.ch-av.grp i svg{position:absolute;left:4%;top:6%;width:92%;height:94%}
+.ch-av.grp.n2 i:nth-child(2){grid-column:2;grid-row:2}
+.ch-av.grp.n3 i:first-child{grid-column:1 / 3;justify-self:center;width:calc(50% - 1px)}
+.ch-av.grp.n1 i{grid-column:1 / 3;grid-row:1 / 3}
+.ch-n{display:inline-block;margin-left:5px;font:800 12px/1 var(--font-ui);font-style:normal;color:#9AA3AB;vertical-align:1px}
+.ch-tools{display:flex;justify-content:flex-end;list-style:none;padding:0 2px 2px}
+.ch-newg{display:flex;align-items:center;gap:5px;height:34px;padding:0 13px 0 9px;border:0;border-radius:17px;background:#E3F3FD;color:#2F97D8;font:900 13.5px/1 var(--font-ui);cursor:pointer;transition:transform .1s ease}
+.ch-newg:active{transform:scale(.93)}.ch-newg svg{width:20px;height:20px}.ch-newg.nope{animation:ch-nope .4s ease}
+.ch-sys{align-self:center;max-width:86%;margin:6px 0 4px;text-align:center}
+.ch-sys span{display:inline-block;padding:4px 10px;border-radius:99px;font:700 11.5px/1.3 var(--font-ui);color:#8A939B}
+.ch-from{display:block;margin:5px 0 2px 36px;font:800 11.5px/1 var(--font-ui);color:#7F8A90}
+.ch-ava{flex:none;align-self:flex-start;display:block;width:28px;height:28px}
+.ch-m.grp .ch-row{max-width:92%}
+.ch-m.grp .ch-rx{margin-left:42px}
+.ch-m.grp .ch-swipe{left:-4px}
+.ch-rx b{margin:0 3px 0 1px;font:800 11px/1 var(--font-ui);color:#7F8A90;vertical-align:2px}
+.ch-typing{display:flex;align-items:center;gap:6px}
+.ch-typing small{font:800 11.5px/1 var(--font-ui);color:#8A939B}
+.ch-mem{display:flex;align-items:center;gap:2px;height:40px;padding:0 6px;border:0;border-radius:20px;background:none;color:#6B767D;font:900 13px/1 var(--font-ui);cursor:pointer;transition:transform .1s ease}
+.ch-mem:active{transform:scale(.9)}.ch-mem svg{width:24px;height:24px}.ch-mem.nope{animation:ch-nope .4s ease}
+.ch-sheet{position:fixed;inset:0;z-index:9550;display:flex;align-items:flex-end;justify-content:center}
+.ch-sheet-bg{position:absolute;inset:0;background:rgba(20,28,32,.42);opacity:0;transition:opacity .2s ease}
+.ch-sheet.on .ch-sheet-bg{opacity:1}
+.ch-sheet-box{position:relative;width:100%;max-width:560px;max-height:78%;display:flex;flex-direction:column;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#fff;transform:translateY(105%);transition:transform .24s cubic-bezier(.2,.9,.3,1)}
+.ch-sheet.on .ch-sheet-box{transform:none}
+.ch-sheet-top{flex:none;display:flex;align-items:center;gap:8px;padding:2px 2px 10px}
+.ch-sheet-ic{width:26px;height:26px;color:#3BA7E8}.ch-sheet-ic svg{display:block;width:100%;height:100%}
+.ch-sheet-n{flex:1;font:900 16px/1 var(--font-ui);color:var(--ink,#26303A);font-variant-numeric:tabular-nums}
+.ch-sheet-x{flex:none;width:34px;height:34px;padding:8px;border:0;border-radius:50%;background:#F1F3F4;color:#7A8781}.ch-sheet-x svg{display:block;width:100%;height:100%}
+.ch-sheet-name{flex:none;height:42px;margin:0 0 8px;padding:0 14px;border:0;border-radius:14px;background:#F1F3F4;font:700 16px/1 var(--font-ui);color:var(--ink,#26303A);outline:none;-webkit-appearance:none;appearance:none}
+.ch-sheet-list{flex:1;min-height:60px;margin:0;padding:0;list-style:none;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:4px;align-content:start}
+.ch-sheet-list li{display:grid;grid-template-columns:40px minmax(0,1fr) 28px;align-items:center;gap:10px;padding:6px 8px;border-radius:14px}
+.ch-sheet-list li[data-id]{cursor:pointer;transition:background .12s ease,opacity .12s ease}
+.ch-sheet-list li b{font:900 15px/1.2 var(--font-ui);color:#22302B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-sheet-list li.on{background:#E6F7F1}
+.ch-sheet-list li.off{opacity:.4}
+.ch-ck{display:grid;place-items:center;width:26px;height:26px;padding:5px;border-radius:50%;background:#E9EDEF;color:transparent;box-sizing:border-box;transition:background .12s ease,color .12s ease}
+.ch-ck svg{display:block;width:100%;height:100%}
+.ch-sheet-list li.on .ch-ck{background:#2FC09A;color:#fff}
+.ch-sheet-list .ch-empty{display:grid;grid-template-columns:1fr;padding:26px 0}
+.ch-sheet-ok{flex:none;display:grid;place-items:center;height:50px;margin-top:10px;padding:12px;border:0;border-radius:16px;background:#2FC09A;color:#fff;box-shadow:0 4px 0 #1E9C7B;cursor:pointer;transition:transform .09s ease,box-shadow .09s ease,opacity .15s ease}
+.ch-sheet-ok svg{height:100%}
+.ch-sheet-ok:disabled{opacity:.35;box-shadow:0 4px 0 #1E9C7B}
+.ch-sheet-ok:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #1E9C7B}
+.ch-sheet-acts{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ch-sheet-acts button{display:grid;place-items:center;height:50px;padding:12px;border:0;border-radius:16px;background:#F1F3F4;color:#5E6A72;cursor:pointer;transition:transform .1s ease,background .15s ease,color .15s ease}
+.ch-sheet-acts button:active{transform:scale(.96)}.ch-sheet-acts svg{height:100%}
+.ch-mem-add{color:#2F97D8!important;background:#E3F3FD!important}.ch-mem-add:disabled{opacity:.35}
+.ch-mem-leave.sure{background:#FF5A4D!important;color:#fff!important}
+.app[data-screen="chat"] #btnMe,.app[data-screen="chat"] #btnMenu{display:none}      /* 채팅방: 제목(방 이름)과 사람들·벨 단추가 들어갈 자리 */
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -20263,6 +20317,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         send: (room, cid, kind, body, meta, reply) => rpc('chat_send', { p_room: room, p_client: cid, p_kind: kind, p_body: body || '', p_meta: meta || null, p_reply: reply || null }),
         react: (msg, emoji) => rpc('chat_react', { p_msg: msg, p_emoji: emoji }), read: (room, upto) => rpc('chat_read', { p_room: room, p_upto: upto }), bell: (room, on) => rpc('chat_bell', { p_room: room, p_on: !!on }),
         pushLink: (endpoint, on) => rpc('chat_push_link', { p_endpoint: endpoint, p_on: on !== false }),
+        /* 306단계: 단톡방(최대 6명) */ rooms: () => rpc('chat_rooms', {}), count: () => rpc('chat_count', {}), groupCreate: (members, name) => rpc('chat_group_create', { p_members: members, p_name: name || '' }),
+        groupInvite: (room, members) => rpc('chat_group_invite', { p_room: room, p_members: members }), groupLeave: (room) => rpc('chat_group_leave', { p_room: room }),
         async upload(path, blob, type) { const c = await client(); const { error } = await c.storage.from('chat').upload(path, blob, { contentType: type || blob.type || 'application/octet-stream', upsert: false, cacheControl: '31536000' }); if (error && !/exist|duplicate/i.test(String(error.message || error.error || ''))) throw error; return path; },      // 다시 올리면 '이미 있음' → 그대로 씀
         async fileUrl(path) { const c = await client(); const { data, error } = await c.storage.from('chat').createSignedUrl(path, 3600); if (error || !data) throw error || new Error('url'); return data.signedUrl; },
         async channel(name, opts) { const c = await client(); return c.channel(name, opts); }, async dropChannel(ch) { try { const c = await client(); await c.removeChannel(ch); } catch (e) { /* 무시 */ } },
@@ -20906,7 +20962,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       down: sv('<path d="M12 5v13M6 12.500l6 6 6-6"/>', { w: 2.6 }),
       retry: sv('<path d="M19.500 12a7.500 7.500 0 1 1-2.400-5.500"/><path d="M19.500 4.500v4.200h-4.200"/>', { w: 2.4 }),
       lock: sv('<rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>'),
+      people: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8.500" r="3.600" fill="currentColor"/><circle cx="16.200" cy="9.500" r="3" fill="currentColor" opacity=".6"/><path d="M2.500 20c.600-3.800 3-6 6-6s5.400 2.200 6 6z" fill="currentColor"/><path d="M13 20c.400-2.900 2-4.600 4.200-4.600s3.900 1.700 4.300 4.600z" fill="currentColor" opacity=".6"/></svg>',
+      addp: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.500" cy="8.500" r="3.800" fill="currentColor"/><path d="M2.500 20.500c.700-4 3.400-6.300 7-6.300s6.300 2.300 7 6.300z" fill="currentColor"/><path d="M19 4.500v6M16 7.500h6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>',
+      leave: sv('<path d="M14 4.500H7.500a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14"/><path d="M11 12h9.500M17 8.500l3.500 3.500-3.500 3.500"/>', { w: 2.3 }),
+      check: sv('<path d="m5 12.500 4.500 4.500L19 7.500"/>', { w: 3 }),
     };
+    /* 306단계: 단톡방(최대 6명) — 이름이 없으면 사람들 이름 · 알림 줄(만듦·초대·나감) */
+    const MAXP = 6, nickOf = (p) => (p && p.nick) || 'Player';
+    const groupTitle = (x) => (x && x.name) || ((x && x.people) || []).filter((p) => !p.left).map(nickOf).join(', ') || 'Group';
+    const sysText = (m, nameOf) => { const by = nameOf(m.s), who = ((m.m && m.m.who) || []).map(nameOf).join(', '); return m.m.sys === 'leave' ? `${by} left` : `${by} invited ${who}`; };
     /* 이모티콘: 내 펫의 동작·표정 (m = 그림 이름 · t = 뜻 · kw = 입력창에서 찾는 말) */
     const STICKERS = [
       { m: 'hello', t: 'Hello!', kw: ['hello', 'hi', 'hey', '안녕', 'こんにちは', '你好'] },
@@ -20954,7 +21018,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       } catch (e) { return ''; }
     }
     const stickerHTML = (meta, cap) => { const s = STK[meta && meta.m]; return `<span class="ch-st"><span class="ch-st-art">${stickerArt(meta)}</span>${cap === false ? '' : `<b>${cEsc(s ? s.t : '')}</b>`}</span>`; };
-    const preview = (m, mine) => { if (!m) return ''; const who = mine ? '<i class="ch-pv-me">You:</i> ' : '';
+    const preview = (m, mine, nameOf) => { if (!m) return ''; if (m.m && m.m.sys) return cEsc(sysText(m, nameOf || (() => 'Player'))); const who = mine ? '<i class="ch-pv-me">You:</i> ' : nameOf ? `<i class="ch-pv-me">${cEsc(nameOf(m.s))}:</i> ` : '';
       if (m.k === 'photo') return who + `<i class="ch-pv-ic">${IC.photo}</i>Photo`; if (m.k === 'voice') return who + `<i class="ch-pv-ic">${IC.mic}</i>Voice`;
       if (m.k === 'sticker') return who + cEsc((STK[m.m && m.m.m] || {}).t || m.b || 'Sticker'); return who + cEsc(m.b || ''); };
     /* 입력한 말에 맞는 이모티콘 (good → Good! · Goodbye! · Good night) */
@@ -20975,7 +21039,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!signed() || !api()) { UN = 0; paintBadges(); return 0; }
       if (!force && Date.now() - unAt < 4000) return UN;
       unAt = Date.now();
-      try { const n = await api().unread(); UN = Math.max(0, Number(n) || 0); } catch (e) { /* 다음에 */ }
+      try { const A = api(), n = await (A.count ? A.count() : A.unread()); UN = Math.max(0, Number(n) || 0); } catch (e) { /* 다음에 */ }
       paintBadges(); return UN;
     }
     function badgeOn(el) { if (!el || el.querySelector('.ch-un')) return; const b = h('i', 'ch-un hud'); b.dataset.total = '1'; b.hidden = !UN; b.textContent = UN > 99 ? '99+' : String(UN); el.appendChild(b); if (signed()) refreshUnread(); }
@@ -21003,20 +21067,59 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     document.addEventListener('visibilitychange', () => { if (!document.hidden && signed()) refreshUnread(true); });
 
     /* ── 채팅 목록 (명예의 전당 Chats 탭 안에 그림): 최근 대화순 · 이름 · 마지막 메시지 · 시간 · 새 메시지 수 ── */
+    const avatar = (p, cls) => `<span class="ch-av${cls ? ' ' + cls : ''}" style="--tint:${tint(p && p.pet)}">${fig(p && p.pet, 'happy', 'ch-avf')}</span>`;
+    const groupAvatar = (people) => { const a = (people || []).filter((p) => !p.left).slice(0, 4); return `<span class="ch-av grp n${a.length}">${a.map((p) => `<i style="--tint:${tint(p.pet)}">${fig(p.pet, 'happy', 'ch-avf')}</i>`).join('')}</span>`; };
     async function paintList(list, back) {
       const A = api(); if (!A || !signed()) { list.innerHTML = ''; return; }
-      if (!list.querySelector('.ch-li')) list.innerHTML = '<li class="rk-wait"><span class="spin"></span></li>';
-      let r = null; try { r = await A.list(); } catch (e) { r = null; }
+      if (!list.querySelector('.ch-li, .ch-tools')) list.innerHTML = '<li class="rk-wait"><span class="spin"></span></li>';
+      let r = null; try { r = await (A.rooms ? A.rooms() : A.list()); } catch (e) { r = null; }
       if (!list.isConnected || list.dataset.tab !== 'chat') return;
       const rooms = (r && r.ok && r.rooms) || [], me = myId();
       UN = rooms.reduce((a, x) => a + (x.unread || 0), 0); unAt = Date.now(); paintBadges();
-      if (!rooms.length) { list.innerHTML = `<li class="ch-empty" aria-label="No chats yet">${IC.bubble}</li>`; return; }
-      list.innerHTML = rooms.map((x) => `<li class="ch-li" data-friend="${cEsc(x.friend)}" role="button" tabindex="0" aria-label="Chat with ${cEsc(x.nick || 'Player')}${x.unread ? ', ' + x.unread + ' new' : ''}">
-        <span class="ch-av" style="--tint:${tint(x.pet)}">${fig(x.pet, 'happy', 'ch-avf')}</span>
-        <span class="ch-li-t"><b>${cEsc(x.nick || 'Player')}</b><small>${preview(x.last, x.last && x.last.s === me)}</small></span>
-        <span class="ch-li-r"><time>${listTime(x.at)}</time>${x.unread ? `<i class="ch-un">${x.unread > 99 ? '99+' : x.unread}</i>` : ''}</span></li>`).join('');
-      list.querySelectorAll('.ch-li').forEach((li) => { const go = () => { Sound.tap(); const x = rooms.find((q) => q.friend === li.dataset.friend); if (x) Shell.go(Room, { friend: x.friend, nick: x.nick, pet: x.pet, back }); };
+      const tools = A.groupCreate ? `<li class="ch-tools"><button class="ch-newg" type="button" aria-label="New group chat">${IC.addp}<b>Group</b></button></li>` : '';      // 306단계: 단톡방 만들기
+      list.innerHTML = tools + (rooms.length ? rooms.map((x, k) => {
+        const g = x.kind === 'group', ppl = x.people || (x.friend ? [{ id: x.friend, nick: x.nick, pet: x.pet }] : []), f = ppl[0] || {}, title = g ? groupTitle(x) : nickOf(f);
+        const nameOf = (uid) => (uid === me ? 'You' : nickOf(ppl.find((p) => p.id === uid)));
+        return `<li class="ch-li" data-k="${k}" role="button" tabindex="0" aria-label="Chat with ${cEsc(title)}${x.unread ? ', ' + x.unread + ' new' : ''}">
+        ${g ? groupAvatar(ppl) : avatar(f)}
+        <span class="ch-li-t"><b>${cEsc(title)}${g ? `<i class="ch-n">${x.n || ppl.length + 1}</i>` : ''}</b><small>${preview(x.last, x.last && x.last.s === me, g ? nameOf : (x.last && x.last.m && x.last.m.sys ? nameOf : null))}</small></span>
+        <span class="ch-li-r"><time>${listTime(x.at)}</time>${x.unread ? `<i class="ch-un">${x.unread > 99 ? '99+' : x.unread}</i>` : ''}</span></li>`; }).join('') : `<li class="ch-empty" aria-label="No chats yet">${IC.bubble}</li>`);
+      list.querySelectorAll('.ch-li').forEach((li) => { const go = () => { Sound.tap(); const x = rooms[Number(li.dataset.k)]; if (!x) return; const f = (x.people || [])[0] || {};
+          Shell.go(Room, x.kind === 'group' ? { room: x.room, kind: 'group', nick: groupTitle(x), back } : { room: x.room, friend: x.friend || f.id, nick: x.nick || f.nick, pet: x.pet || f.pet, back }); };
         li.addEventListener('click', go); li.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); }); });
+      const ng = list.querySelector('.ch-newg');
+      if (ng) ng.addEventListener('click', async () => {
+        Sound.tap(); const sel = await pickFriends({ min: 2, max: MAXP - 1, name: true }); if (!sel) return;
+        ng.disabled = true; let res = null; try { res = await A.groupCreate(sel.ids, sel.name); } catch (e) { res = null; }
+        ng.disabled = false;
+        if (res && res.ok) { try { Sound.success(); } catch (e) { /* 무시 */ } sel.ids.forEach((id) => pingUser(id, res.room)); Shell.go(Room, { room: res.room, kind: 'group', back }); }
+        else { ng.classList.remove('nope'); void ng.offsetWidth; ng.classList.add('nope'); }
+      });
+    }
+    /* 친구 고르기 (단톡방 만들기 · 초대): 내 친구 목록에서 min~max명. → { ids, name } 또는 null */
+    function pickFriends(o) {
+      return new Promise((done) => {
+        const el = h('div', 'ch-sheet', `<div class="ch-sheet-bg"></div><div class="ch-sheet-box" role="dialog" aria-modal="true" aria-label="Choose friends"><div class="ch-sheet-top"><i class="ch-sheet-ic">${IC.people}</i><b class="ch-sheet-n">0 / ${o.max}</b><button class="ch-sheet-x" type="button" aria-label="Close">${IC.x}</button></div>
+          ${o.name ? '<input class="ch-sheet-name" type="text" maxlength="30" placeholder="Group name" aria-label="Group name" autocomplete="off">' : ''}
+          <ul class="ch-sheet-list"><li class="rk-wait"><span class="spin"></span></li></ul><button class="ch-sheet-ok" type="button" disabled aria-label="Done">${IC.check}</button></div>`);
+        document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+        const ul = el.querySelector('.ch-sheet-list'), ok = el.querySelector('.ch-sheet-ok'), nEl = el.querySelector('.ch-sheet-n'), picked = new Set(), skip = new Set(o.exclude || []);
+        let closed = false;
+        const close = (v) => { if (closed) return; closed = true; el.classList.remove('on'); setTimeout(() => el.remove(), 220); try { Shell.esc(null); } catch (e) { /* 무시 */ } done(v); };
+        try { Shell.esc(() => { close(null); return true; }); } catch (e) { /* 무시 */ }
+        el.querySelector('.ch-sheet-bg').addEventListener('click', () => close(null)); el.querySelector('.ch-sheet-x').addEventListener('click', () => { Sound.tap(); close(null); });
+        const paint = () => { nEl.textContent = `${picked.size} / ${o.max}`; ok.disabled = picked.size < (o.min || 1); ul.querySelectorAll('li[data-id]').forEach((li) => { const on = picked.has(li.dataset.id); li.classList.toggle('on', on); li.setAttribute('aria-checked', String(on)); li.classList.toggle('off', !on && picked.size >= o.max); }); };
+        ok.addEventListener('click', () => { if (ok.disabled) return; Sound.tap(); const nm = el.querySelector('.ch-sheet-name'); close({ ids: [...picked], name: nm ? nm.value.trim() : '' }); });
+        (async () => {
+          let rows = [];
+          try { if (o.load) rows = await o.load(); else { const fl = await Friends.load(true), ids = fl.filter((f) => f.rel === 'friend').map((f) => f.other); rows = ids.length ? await Cloud.boardOf(ids) : []; } } catch (e) { rows = []; }
+          if (closed) return; rows = rows.filter((x) => x && x.user_id && !skip.has(x.user_id));
+          if (!rows.length) { ul.innerHTML = `<li class="ch-empty" aria-label="No friends to add">${IC.people}</li>`; return; }
+          ul.innerHTML = rows.map((x) => `<li data-id="${cEsc(x.user_id)}" role="checkbox" aria-checked="false" tabindex="0">${avatar({ pet: x.pet }, 'sm')}<b>${cEsc(x.nick || 'Player')}</b><i class="ch-ck">${IC.check}</i></li>`).join('');
+          ul.querySelectorAll('li[data-id]').forEach((li) => li.addEventListener('click', () => { const id = li.dataset.id; if (picked.has(id)) picked.delete(id); else if (picked.size < o.max) picked.add(id); else return; Sound.tap(); paint(); }));
+          paint();
+        })();
+      });
     }
     const openWith = (friend, info, back) => { if (!friend) return; Shell.go(Room, Object.assign({ friend, back }, info || {})); };
 
@@ -21030,13 +21133,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       id: 'chat',
       mount(v, o) {
         const L = Life(); this.L = L; o = o || {};
-        const A = api(), me = myId(), friend = o.friend;
-        let nick = o.nick || '', pet = o.pet || null;
+        const A = api(), me = myId();
+        let nick = o.nick || '', pet = o.pet || null, friend = o.friend || '';
         const goBack = () => (o.back ? o.back() : Shell.go(Rank.Board, { tab: 'chat' }));
         Shell.title(nick || 'Chat'); Shell.back(goBack); Sound.song('calm');
         v.classList.add('ch-view');
         const root = h('section', 'ch', `<div class="ch-scroll"><div class="ch-top"><span class="spin"></span></div><ol class="ch-msgs" role="log" aria-live="polite"></ol>
-            <div class="ch-typing" hidden aria-label="Typing"><span><i></i><i></i><i></i></span></div></div>
+            <div class="ch-typing" hidden aria-label="Typing"><span><i></i><i></i><i></i></span><small></small></div></div>
           <button class="ch-jump" type="button" hidden aria-label="New messages">${IC.down}<b></b></button>
           <div class="ch-sug" hidden></div>
           <div class="ch-reply" hidden><i class="ch-reply-ic">${IC.reply}</i><span class="ch-reply-t"><b></b><small></small></span><button class="ch-reply-x" type="button" aria-label="Cancel reply">${IC.x}</button></div>
@@ -21049,13 +21152,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         root.dataset.outfitOff = ''; v.appendChild(root);
         const $ = (s) => root.querySelector(s), sc = $('.ch-scroll'), ol = $('.ch-msgs'), ta = $('.ch-in'), bar = $('.ch-bar'), sendB = $('.ch-send'), micB = $('.ch-mic'), plusB = $('.ch-plus'),
           panel = $('.ch-panel'), stk = $('.ch-stk'), pick = $('.ch-pick'), sug = $('.ch-sug'), rep = $('.ch-reply'), jump = $('.ch-jump'), typingEl = $('.ch-typing'), top = $('.ch-top'), rec = $('.ch-rec'), file = $('.ch-file');
-        const S = { room: null, M: [], more: false, loading: false, stick: true, since: null, reply: null, fresh: 0, bell: true, ch: null, typingT: 0, typeSent: 0, typeOff: 0, syncing: false, again: false, blocked: false, menu: null, audio: null };
+        const S = { room: null, kind: o.kind === 'group' ? 'group' : 'dm', people: [], n: 2, name: '', sig: '', sheet: null, M: [], more: false, loading: false, stick: true, since: null, reply: null, fresh: 0, bell: true, ch: null, typingT: 0, typeSent: 0, typeOff: 0, syncing: false, again: false, blocked: false, menu: null, audio: null };
         this.S = S; window.__chatRoom = S;      // 확인용
         const atBottom = () => sc.scrollHeight - sc.scrollTop - sc.clientHeight < 60;
         const toBottom = () => { sc.scrollTop = sc.scrollHeight; S.stick = true; S.fresh = 0; jump.hidden = true; };
         const byId = (id) => S.M.find((m) => m.id === id);
         const elOf = (m) => ol.querySelector(`li[data-key="${m.c || m.id}"]`);
-        const nameOf = (uid) => (uid === me ? 'You' : nick || 'Friend');
+        const isG = () => S.kind === 'group', who = (uid) => S.people.find((p) => p.id === uid) || null;
+        const nameOf = (uid) => (uid === me ? 'You' : isG() ? nickOf(who(uid)) : nick || nickOf(who(uid)));
+        const others = () => (isG() ? S.people.filter((p) => !p.left).map((p) => p.id) : friend ? [friend] : []);
+        const setTitle = () => Shell.title(isG() ? groupTitle({ name: S.name, people: S.people }) : nick || 'Chat');
 
         /* ── 그리기 ── */
         const quoteHTML = (r) => (r ? `<button class="ch-q" type="button" data-to="${r.id}"><b>${cEsc(nameOf(r.s))}</b><small>${r.k === 'text' ? cEsc(r.b || '') : preview(r, false)}</small></button>` : '');
@@ -21066,25 +21172,27 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             return `<span class="ch-vo"><button class="ch-vo-b" type="button" aria-label="Play voice message">${IC.play}</button><span class="ch-vo-w" aria-hidden="true">${wv.map((x) => `<i style="height:${Math.round(18 + Math.max(0, Math.min(9, Number(x) || 0)) / 9 * 82)}%"></i>`).join('')}</span><time>${durTx(m.m && m.m.dur)}</time></span>`; }
           return `<p>${cEsc(m.b || '')}</p>`;
         }
-        const rxHTML = (m) => (m.x || []).filter((x) => x.e && RXMAP[x.e]).map((x) => `<i${x.u === me ? ' class="me"' : ''}>${RXMAP[x.e]}</i>`).join('');
-        function msgEl(m) {
-          const mine = m.s === me, li = h('li', `ch-m ${mine ? 'me' : 'you'} k-${m.k}${m.pend ? ' pend' : ''}${m.fail ? ' fail' : ''}`);
+        const rxHTML = (m) => { const c = new Map(); (m.x || []).forEach((x) => { if (x.e && RXMAP[x.e]) c.set(x.e, (c.get(x.e) || 0) + 1); }); return [...c].map(([e, n]) => `<i>${RXMAP[e]}${n > 1 ? `<b>${n}</b>` : ''}</i>`).join(''); };      // 단톡: 같은 반응은 한 번 + 수
+        function msgEl(m, prev) {
+          if (m.m && m.m.sys) { const sy = h('li', 'ch-sys', `<span>${cEsc(sysText(m, nameOf))}</span>`); sy.dataset.key = m.c || m.id; return sy; }      // 알림 줄 (초대 · 나감)
+          const mine = m.s === me, g = isG() && !mine, head = g && !(prev && prev.s === m.s && !(prev.m && prev.m.sys) && dayKey(prev.t) === dayKey(m.t));
+          const li = h('li', `ch-m ${mine ? 'me' : 'you'} k-${m.k}${m.pend ? ' pend' : ''}${m.fail ? ' fail' : ''}${g ? ' grp' : ''}${head ? ' head' : ''}`);
           li.dataset.key = m.c || m.id; if (m.id) li.dataset.id = m.id;
-          li.innerHTML = `<div class="ch-row"><i class="ch-swipe" aria-hidden="true">${IC.reply}</i><div class="ch-b">${quoteHTML(m.r)}${bodyHTML(m)}</div><span class="ch-meta">${m.fail ? `<button class="ch-retry" type="button" aria-label="Send again">${IC.retry}</button>` : ''}<time>${timeTx(m.t)}</time></span></div><div class="ch-rx">${rxHTML(m)}</div>`;
+          li.innerHTML = `${head ? `<span class="ch-from">${cEsc(nameOf(m.s))}</span>` : ''}<div class="ch-row">${g ? `<span class="ch-ava">${head ? avatar(who(m.s), 'xs') : ''}</span>` : ''}<i class="ch-swipe" aria-hidden="true">${IC.reply}</i><div class="ch-b">${quoteHTML(m.r)}${bodyHTML(m)}</div><span class="ch-meta">${m.fail ? `<button class="ch-retry" type="button" aria-label="Send again">${IC.retry}</button>` : ''}<time>${timeTx(m.t)}</time></span></div><div class="ch-rx">${rxHTML(m)}</div>`;
           if (m.k === 'photo' && !m.local && m.m && m.m.path) fileUrl(m.m.path).then((u) => { const im = li.querySelector('.ch-ph img'); if (im) im.src = u; }).catch(() => { li.classList.add('gone'); });
           return li;
         }
         function render() {      // 전체를 다시 그림 (처음 · 예전 기록을 붙였을 때)
           const fr = document.createDocumentFragment(); let day = '';
-          S.M.forEach((m) => { const k = dayKey(m.t); if (k !== day) { day = k; const d = h('li', 'ch-day', `<span>${dayTx(m.t)}</span>`); fr.appendChild(d); } fr.appendChild(msgEl(m)); });
+          S.M.forEach((m, i) => { const k = dayKey(m.t); if (k !== day) { day = k; const d = h('li', 'ch-day', `<span>${dayTx(m.t)}</span>`); fr.appendChild(d); } fr.appendChild(msgEl(m, S.M[i - 1])); });
           ol.replaceChildren(fr);
         }
         function append(m) {
           const last = S.M[S.M.length - 2];
           if (!last || dayKey(last.t) !== dayKey(m.t)) ol.appendChild(h('li', 'ch-day', `<span>${dayTx(m.t)}</span>`));
-          ol.appendChild(msgEl(m));
+          ol.appendChild(msgEl(m, last));
         }
-        function replace(m) { const old = elOf(m); if (old) old.replaceWith(msgEl(m)); }
+        function replace(m) { const old = elOf(m), i = S.M.indexOf(m); if (old) old.replaceWith(msgEl(m, i > 0 ? S.M[i - 1] : null)); }
         /* 서버에서 온 메시지 하나를 목록에 넣음 (내가 보낸 임시 줄이 있으면 그것과 바꿈) → 새로 붙였으면 true */
         function take(m) {
           let i = S.M.findIndex((x) => x.id && x.id === m.id);
@@ -21098,7 +21206,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
 
         /* ── 불러오기 · 맞추기 ── */
         function blocked() {      // 친구가 아니게 됨: 대화를 닫고 자물쇠만
-          if (S.blocked) return; S.blocked = true; root.classList.add('blocked'); ol.replaceChildren(); top.hidden = true; try { paintBell(); } catch (e) { /* 벨이 아직 없음 */ }
+          if (S.blocked) return; S.blocked = true; root.classList.add('blocked'); ol.replaceChildren(); top.hidden = true; try { paintTools(); if (S.sheet) S.sheet.close(); } catch (e) { /* 단추가 아직 없음 */ }
           root.insertAdjacentHTML('afterbegin', `<div class="ch-lock" role="status" aria-label="Friends only">${IC.lock}</div>`);
           try { ta.blur(); } catch (e) { /* 무시 */ }
         }
@@ -21117,6 +21225,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           try {
             const r = await L.guard(A.sync(S.room, lastId(), S.since));
             if (r && r.ok) {
+              people(r);
               const was = atBottom(); let added = 0, mineNew = false;
               (r.msgs || []).forEach((m) => { if (take(m)) { added++; if (m.s !== me) S.fresh++; else mineNew = true; } });
               (r.rx || []).forEach((x) => { const m = byId(x.m); if (!m) return; m.x = (m.x || []).filter((q) => q.u !== x.u); if (x.e) m.x.push({ u: x.u, e: x.e }); const el = elOf(m), box = el && el.querySelector('.ch-rx'); if (box) box.innerHTML = rxHTML(m); });
@@ -21126,7 +21235,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           } catch (e) { /* 다음 번에 */ }
           S.syncing = false; if (S.again) { S.again = false; sync(); }
         }
-        function typing(on) { clearTimeout(S.typingT); const was = atBottom(); typingEl.hidden = !on; if (on) { S.typingT = setTimeout(() => { typingEl.hidden = true; }, 6000); if (was) sc.scrollTop = sc.scrollHeight; } }
+        function people(r) {      // 서버가 알려 준 방 정보 (종류 · 이름 · 사람들) — 바뀌었으면 제목·이름표를 다시 그림
+          if (!r) return; const ppl = r.people || (r.friend ? [r.friend] : null); if (!ppl) return;
+          const sig = JSON.stringify([r.kind, r.name, r.n, ppl.map((x) => x.id + (x.left ? '-' : '') + (x.nick || ''))]); if (sig === S.sig) return; const first = !S.sig; S.sig = sig;
+          S.kind = r.kind === 'group' ? 'group' : 'dm'; S.people = ppl; S.n = r.n || ppl.length + 1; S.name = r.name || '';
+          if (!isG()) { const f = ppl[0]; if (f) { nick = f.nick || nick; pet = f.pet || pet; friend = f.id || friend; } }
+          setTitle(); try { paintTools(); } catch (e) { /* 아직 단추가 없음 */ }
+          if (!first && isG()) { const was = atBottom(); render(); if (was) toBottom(); if (S.sheet) S.sheet.paint(); }
+        }
+        function typing(on, uid) { clearTimeout(S.typingT); const was = atBottom(); typingEl.hidden = !on; typingEl.querySelector('small').textContent = on && isG() && uid ? nameOf(uid) : ''; if (on) { S.typingT = setTimeout(() => { typingEl.hidden = true; }, 6000); if (was) sc.scrollTop = sc.scrollHeight; } }
         const cast = (event, payload) => { try { if (S.ch) S.ch.send({ type: 'broadcast', event, payload: Object.assign({ u: me }, payload || {}) }); } catch (e) { /* 무시 */ } };
         function typed() {      // 내가 입력 중: 2초에 한 번 알리고, 3초 쉬면 멈춤을 알림
           const now = Date.now(); if (now - S.typeSent > 2000) { S.typeSent = now; cast('typing', { on: true }); }
@@ -21139,21 +21256,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const ch = await A.channel('chat:' + S.room, { config: { broadcast: { self: false } } }); if (!L.alive) { A.dropChannel(ch); return; }
             S.ch = ch;
             ch.on('broadcast', { event: 'new' }, () => sync()).on('broadcast', { event: 'rx' }, () => sync())
-              .on('broadcast', { event: 'typing' }, (p) => { const d = (p && p.payload) || {}; if (d.u && d.u !== me) typing(!!d.on); });
+              .on('broadcast', { event: 'typing' }, (p) => { const d = (p && p.payload) || {}; if (d.u && d.u !== me) typing(!!d.on, d.u); });
             ch.subscribe();
           } catch (e) { S.ch = null; }
         }
         (async () => {
-          if (!A || !signed() || !friend) { blocked(); return; }
+          if (!A || !signed() || (!friend && !o.room)) { blocked(); return; }
           try {
-            const o1 = await L.guard(A.open(friend));
-            if (!o1 || !o1.ok) { blocked(); return; }
-            S.room = o1.room;
+            if (o.room) S.room = o.room;      // 목록·알림에서 옴: 방 번호를 이미 앎
+            else { const o1 = await L.guard(A.open(friend)); if (!o1 || !o1.ok) { blocked(); return; } S.room = o1.room; }
             const r = await L.guard(A.fetch(S.room, null, 30));
             if (!r || !r.ok) { blocked(); return; }
             S.M = r.msgs || []; S.more = !!r.more; S.bell = r.bell !== false; if (r.now) S.since = new Date(new Date(r.now).getTime() - 5000).toISOString();
-            if (r.friend) { nick = r.friend.nick || nick; pet = r.friend.pet || pet; Shell.title(nick || 'Chat'); }
-            render(); top.hidden = !S.more; toBottom(); requestAnimationFrame(toBottom); markRead(); paintBell();
+            people(r);
+            render(); top.hidden = !S.more; toBottom(); requestAnimationFrame(toBottom); markRead(); paintTools();
             join(); L.every(() => { if (!document.hidden) sync(); }, 5000);
           } catch (e) { top.innerHTML = `<button class="ch-again" type="button" aria-label="Try again">${IC.retry}</button>`; top.querySelector('.ch-again').addEventListener('click', () => Shell.reload()); }
         })();
@@ -21168,7 +21284,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           try {
             if (m.blob && !m.up) { await A.upload(m.m.path, m.blob, m.blob.type || m.type); m.up = true; }
             const r = await A.send(S.room, m.c, m.k, m.b || '', m.k === 'text' ? null : m.m, m.rid || null);
-            if (r && r.ok && r.msg) { m.blob = null; take(r.msg); cast('new'); pingUser(friend, S.room); toBottom(); return true; }
+            if (r && r.ok && r.msg) { m.blob = null; take(r.msg); cast('new'); others().forEach((id) => pingUser(id, S.room)); toBottom(); return true; }
             if (r && r.code === 'friend') { blocked(); return false; }
             throw new Error((r && r.code) || 'send');
           } catch (e) { const cur = S.M.find((x) => !x.id && x.c === m.c); if (cur) { cur.pend = false; cur.fail = true; replace(cur); } return false; }
@@ -21342,7 +21458,35 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         }
 
         /* ── 알림 벨 (이 방만): 켜짐 = 황금색 벨 · 꺼짐 = 회색 빗금 벨 ── */
-        const bellB = h('button', 'ch-bell'); bellB.type = 'button'; Shell.tools(bellB);
+        const bellB = h('button', 'ch-bell'), memB = h('button', 'ch-mem'); bellB.type = 'button'; memB.type = 'button'; memB.hidden = true; Shell.tools(memB, bellB);
+        function paintTools() { memB.hidden = !isG() || S.blocked || !S.room; memB.innerHTML = `${IC.people}<b>${S.n}</b>`; memB.setAttribute('aria-label', `${S.n} people`); paintBell(); }
+        /* 306단계: 단톡방 사람들 — 목록 · 초대(내 친구, 6명까지) · 나가기(두 번 눌러 확인) */
+        function membersSheet() {
+          if (S.sheet || !isG()) return;
+          const el = h('div', 'ch-sheet', `<div class="ch-sheet-bg"></div><div class="ch-sheet-box" role="dialog" aria-modal="true" aria-label="People"><div class="ch-sheet-top"><i class="ch-sheet-ic">${IC.people}</i><b class="ch-sheet-n"></b><button class="ch-sheet-x" type="button" aria-label="Close">${IC.x}</button></div>
+            <ul class="ch-sheet-list"></ul><div class="ch-sheet-acts"><button class="ch-mem-add" type="button" aria-label="Invite friends">${IC.addp}</button><button class="ch-mem-leave" type="button" aria-label="Leave chat">${IC.leave}</button></div></div>`);
+          document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+          const ul = el.querySelector('.ch-sheet-list'), add = el.querySelector('.ch-mem-add'), lv = el.querySelector('.ch-mem-leave'); let sureT = 0;
+          const paint = () => { el.querySelector('.ch-sheet-n').textContent = `${S.n} / ${MAXP}`; add.disabled = S.n >= MAXP;
+            ul.innerHTML = [{ id: me, nick: 'You', pet: myPet() }].concat(S.people.filter((x) => !x.left)).map((x) => `<li>${avatar(x, 'sm')}<b>${cEsc(x.id === me ? 'You' : nickOf(x))}</b></li>`).join(''); };
+          const close = () => { if (S.sheet !== api0) return; S.sheet = null; clearTimeout(sureT); el.classList.remove('on'); setTimeout(() => el.remove(), 220); try { Shell.esc(null); } catch (e) { /* 무시 */ } };
+          const api0 = { paint, close, el }; S.sheet = api0; paint();
+          try { Shell.esc(() => { close(); return true; }); } catch (e) { /* 무시 */ }
+          el.querySelector('.ch-sheet-bg').addEventListener('click', close); el.querySelector('.ch-sheet-x').addEventListener('click', () => { Sound.tap(); close(); });
+          add.addEventListener('click', async () => {
+            if (add.disabled) return; Sound.tap(); close();
+            const sel = await pickFriends({ min: 1, max: MAXP - S.n, exclude: others().concat([me]) }); if (!sel || !L.alive) return;
+            let r = null; try { r = await A.groupInvite(S.room, sel.ids); } catch (e) { r = null; }
+            if (r && r.ok) { try { Sound.success(); } catch (e) { /* 무시 */ } cast('new'); sel.ids.concat(others()).forEach((id) => pingUser(id, S.room)); sync(); }
+            else { memB.classList.remove('nope'); void memB.offsetWidth; memB.classList.add('nope'); }
+          });
+          lv.addEventListener('click', async () => {
+            if (!lv.classList.contains('sure')) { Sound.tap(); lv.classList.add('sure'); sureT = setTimeout(() => lv.classList.remove('sure'), 3000); return; }
+            lv.disabled = true; let r = null; try { r = await A.groupLeave(S.room); } catch (e) { r = null; }
+            if (r && r.ok) { cast('new'); others().forEach((id) => pingUser(id, S.room)); close(); goBack(); } else { lv.disabled = false; lv.classList.remove('sure'); }
+          });
+        }
+        memB.addEventListener('click', () => { Sound.tap(); membersSheet(); });
         const pushReady = () => { try { return typeof PetAlarm !== 'undefined' && PetAlarm.chatOn && PetAlarm.chatOn(); } catch (e) { return false; } };
         const pushShown = () => { try { return !!window.__chatApi || (typeof PetAlarm !== 'undefined' && PetAlarm.shown()); } catch (e) { return false; } };
         function paintBell() { const on = S.bell && (pushReady() || !!window.__chatApi); bellB.hidden = !pushShown() || !S.room || S.blocked; bellB.innerHTML = on ? IC.bell : IC.bellOff; bellB.classList.toggle('on', on); bellB.setAttribute('aria-pressed', String(on)); bellB.setAttribute('aria-label', on ? 'Notifications on' : 'Notifications off'); }
@@ -21359,19 +21503,19 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           } catch (e) { /* 그대로 */ }
           bellB.disabled = false; paintBell();
         });
-        this.leave = () => { stopTyping(); closeMenu(); try { if (R.rec) recStop(false); } catch (e) { /* 무시 */ } try { if (S.audio) { S.audio.a.pause(); S.audio.reset(); } } catch (e) { /* 무시 */ } if (S.viewer) S.viewer.remove(); if (S.ch) { try { A.dropChannel(S.ch); } catch (e) { /* 무시 */ } S.ch = null; } };
+        this.leave = () => { stopTyping(); closeMenu(); try { if (R.rec) recStop(false); } catch (e) { /* 무시 */ } try { if (S.audio) { S.audio.a.pause(); S.audio.reset(); } } catch (e) { /* 무시 */ } if (S.viewer) S.viewer.remove(); if (S.sheet) S.sheet.close(); document.querySelectorAll('.ch-sheet').forEach((x) => x.remove()); if (S.ch) { try { A.dropChannel(S.ch); } catch (e) { /* 무시 */ } S.ch = null; } };
       },
       unmount() { try { if (this.leave) this.leave(); } catch (e) { /* 무시 */ } if (this.ro) this.ro.disconnect(); if (this.L) this.L.end(); window.__chatRoom = null; refreshUnread(true); },
     };
     /* 알림을 눌러 들어옴: 그 친구와의 방으로 (앱이 준비되고 로그인이 확인된 뒤) */
-    let wantFriend = '';
-    function openLater(friend) {
-      if (!/^[0-9a-f-]{36}$/i.test(String(friend || ''))) return; wantFriend = friend; let n = 0;
-      const tryGo = () => { if (!wantFriend) return; if (Pet.ready && signed()) { const f = wantFriend; wantFriend = ''; Shell.go(Room, { friend: f, back: () => Shell.go(Rank.Board, { tab: 'chat' }) }); return; } if (++n < 40) setTimeout(tryGo, 500); };
+    let want = null;
+    function openLater(friend, room) {
+      const ok = (x) => /^[0-9a-f-]{36}$/i.test(String(x || '')); if (!ok(friend) && !ok(room)) return; want = { friend: ok(friend) ? friend : '', room: ok(room) ? room : '' }; let n = 0;
+      const tryGo = () => { if (!want) return; if (Pet.ready && signed()) { const w = want; want = null; Shell.go(Room, Object.assign({ back: () => Shell.go(Rank.Board, { tab: 'chat' }) }, w.room ? { room: w.room, friend: w.friend } : { friend: w.friend })); return; } if (++n < 40) setTimeout(tryGo, 500); };
       tryGo();
     }
-    try { const mh = /[#&]chat=([0-9a-f-]{36})/i.exec(location.hash || ''); if (mh) { openLater(mh[1]); try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* 무시 */ } } } catch (e) { /* 무시 */ }
-    try { if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.lpChat) openLater(e.data.lpChat); }); } catch (e) { /* 무시 */ }
+    try { const hs = location.hash || '', mh = /[#&]chat=([0-9a-f-]{36})/i.exec(hs), mr = /[#&]room=([0-9a-f-]{36})/i.exec(hs); if (mh || mr) { openLater(mh && mh[1], mr && mr[1]); try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* 무시 */ } } } catch (e) { /* 무시 */ }
+    try { if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && (e.data.lpChat || e.data.lpRoom)) openLater(e.data.lpChat, e.data.lpRoom); }); } catch (e) { /* 무시 */ }
     try { if (typeof Cloud !== 'undefined' && Cloud.onChange) Cloud.onChange(() => { if (signed()) start(); else { UN = 0; paintBadges(); } }); } catch (e) { /* 무시 */ }
     return { IC, Room, STICKERS, signed, start, paintList, openWith, openLater, refreshUnread, badgeOn, paintBadges, suggest, stickerHTML, onNew(f) { listeners.add(f); return () => listeners.delete(f); }, get unread() { return UN; } };
   })();
