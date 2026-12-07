@@ -45,7 +45,7 @@
     const music=button('Club music','pk-tool club-play',mediaIcon);
     const home=button('Bring Home','fo-back pk-home',icons.back,true);
     const shopBtn=button('Shop','pk-tool pk-shop',icons.shop);shopBtn.addEventListener('click',()=>{try{Sound.tap();}catch(e){}openShop();});
-    editBtn.setAttribute('aria-pressed','false');tools.append(music,storage,editBtn,shopBtn);hud.append(clock,tools,home);
+    editBtn.setAttribute('aria-pressed','false');tools.append(music,shopBtn);hud.append(clock,tools,home);
     room.append(back,safe,hud);sec.append(room);view.classList.remove('scroll');view.append(sec);
     Shell.title('Club');Shell.back(()=>Shell.go(Room,{}));
     const live=()=>{const v=Pet.picnicNow();return !!v&&v.id===visit.id&&v.dest==='club'&&v.pet===Pet.S.dog?.id;};
@@ -65,9 +65,11 @@
     function closeSheet(){if(box){box.remove();box=null;storage.focus({preventScroll:true});}}
     function editControls(){
       controls.replaceChildren();
-      if(!edit||!selected||!scene().items[selected])return;
+      controls.classList.remove('club-at');controls.style.left=controls.style.top='';
+      if(!selected||!scene().items[selected])return;
       const id=selected,b=button('Store '+name(id),'club-action',icons.box);b.title='Store '+name(id);
-      b.replaceChildren(document.createTextNode('Store'));b.setAttribute('aria-label','Store '+name(id));
+      const rec=records().find(v=>v.id===id);if(rec&&!edit){const [l,t,r]=rec.bounds;controls.classList.add('club-at');controls.style.left=Math.min(88,Math.max(12,50*(l+r)/api.width))+'%';controls.style.top=Math.max(9,100*t/api.height-1)+'%';}      /* 300단계: 꾹 누른 가구 위에 Store */
+      b.innerHTML=(icons.box||'')+'<span>Store</span>';b.setAttribute('aria-label','Store '+name(id));
       b.onclick=()=>{if(!live())return;cancelDrag();const result=Pet.picnicStore(id);
         if(!result?.ok){notify('Could not store this item.');return;}
         selected=null;refresh().catch(showAssetError);};controls.append(b);
@@ -197,7 +199,7 @@
     },true);
     function cancelDrag(){
       if(!drag)return;
-      const d=drag;drag=null;try{d.el.releasePointerCapture(d.pid);}catch{}
+      const d=drag;drag=null;clearTimeout(d.timer);d.el.classList.remove('club-held');try{d.el.releasePointerCapture(d.pid);}catch{}
       if(d.moved&&ctrl?.room){ctrl.setPositions({[d.id]:d.start});boxes();}
     }
     async function refresh(){
@@ -253,24 +255,38 @@
       return {x:bounded(x,minX,maxX),y:bounded(y,Math.max(api.fy?api.fy(.54):.54,ay-t/H+.004),Math.min(.98,ay+1-b/H-.004))};
     }
     function records(){return ctrl?.room?.items||[];}
+    /* 300단계: 홈처럼 가구를 0.6초 꾹 → 들어서 끌어 놓기 · 그대로 떼면 위에 Store · 짧게 톡 → 원래 동작 (이동 단추 없음) */
+    const HOLD=600;let noClickUntil=0;
+    function holdOn(d){
+      if(drag!==d||d.cancel||d.on||!live())return;
+      d.on=true;ctrl.cancel();pickup?.cancel();selected=null;editControls();d.el.classList.add('club-held');
+      try{navigator.vibrate&&navigator.vibrate(14);}catch{}try{Sound.lift?Sound.lift():Sound.tap();}catch{}
+      window.__clubLift=d.id;
+    }
     function press(e){
-      if(!edit||loading||drag||e.isPrimary===false||e.button!==0||!live())return;
+      if(loading||drag||e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0)||!live())return;
       const el=e.target.closest('button[data-id]');if(!el)return;const i=records().find(v=>v.id===el.dataset.id);if(!i)return;
-      ctrl.cancel();selected=i.id;editControls();drag={id:i.id,el,pid:e.pointerId,x:e.clientX,y:e.clientY,start:{...i.anchor},item:i,moved:false,p:{...i.anchor}};
+      if(selected&&selected!==i.id){selected=null;editControls();}
+      drag={id:i.id,el,pid:e.pointerId,x:e.clientX,y:e.clientY,start:{...i.anchor},item:i,moved:false,p:{...i.anchor},on:edit,slop:e.pointerType==='touch'?14:8};
+      if(edit){ctrl.cancel();selected=i.id;editControls();}else{const d=drag;d.timer=setTimeout(()=>holdOn(d),HOLD);}
       try{el.setPointerCapture(e.pointerId);}catch{}
       e.preventDefault();
     }
     function move(e){
       if(!drag||e.pointerId!==drag.pid)return;const d=drag,dx=e.clientX-d.x,dy=e.clientY-d.y;
+      if(!d.on){if(!d.cancel&&Math.hypot(dx,dy)>d.slop){d.cancel=true;clearTimeout(d.timer);}return;}
       if(!d.moved&&Math.hypot(dx,dy)<5)return;
       const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
       d.moved=true;d.p=clamped(d.item,d.start.x+dx/r.width,d.start.y+dy/r.height);
       ctrl.setPositions({[d.id]:d.p});boxes();e.preventDefault();
     }
     function lift(e){
-      if(!drag||drag.pid!==e.pointerId)return;move(e);const d=drag;drag=null;
+      if(!drag||drag.pid!==e.pointerId)return;clearTimeout(drag.timer);
+      if(!drag.on){const d=drag;drag=null;try{d.el.releasePointerCapture(d.pid);}catch{}return;}      // 짧게 톡 → click에서 원래 동작
+      move(e);const d=drag;drag=null;d.el.classList.remove('club-held');
       try{d.el.releasePointerCapture(d.pid);}catch{}
-      previewSuppression=d.id;
+      previewSuppression=d.id;noClickUntil=performance.now()+450;
+      if(!edit&&!d.moved){selected=d.id;editControls();}
       if(d.moved){if(!live()||!Pet.picnicMove(d.id,d.p.x,d.p.y)?.ok){ctrl.setPositions({[d.id]:d.start});notify('Could not move this item.');}
         lastPlacements=JSON.stringify(entries());boxes();}
     }
@@ -281,6 +297,8 @@
       const b=e.target.closest('button[data-id]');if(!b||loading||!ctrl||!live())return;
       const id=b.dataset.id;
       if(edit){if(previewSuppression===id){previewSuppression=null;return;}selected=id;editControls();return;}
+      if(performance.now()<noClickUntil)return;
+      if(selected){selected=null;editControls();}
       ctrl.activate(id);
     });
     on(hits,'keydown',e=>{
@@ -297,6 +315,8 @@
       editBtn.setAttribute('aria-pressed',String(edit));editBtn.setAttribute('aria-label',edit?'Finish moving furniture':'Move furniture');
       if(icons.move)editBtn.innerHTML=edit?icons.done:icons.move;locatePet(ctrl.snapshot());boxes();editControls();
     });
+    on(hits,'contextmenu',e=>{if(e.target.closest('button[data-id]'))e.preventDefault();});
+    on(field,'pointerdown',e=>{if(selected&&!edit&&!e.target.closest('.club-controls, button[data-id]')){selected=null;editControls();}},true);
     on(storage,'click',makeStoreSheet);on(home,'click',()=>{if(live())Pet.picnicEnd(visit.id);Shell.go(Room,{});});
     function geometry(){
       if(dead)return;const rect=room.getBoundingClientRect(),header=document.querySelector('.app .top');

@@ -4,7 +4,7 @@
 .pk-club .club-field{position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:900/660;max-width:calc(100cqh * 1.363636);touch-action:manipulation}
 .pk-club canvas,.pk-club .club-hits{position:absolute;inset:0;display:block;width:100%;height:100%}
 .pk-club .club-hits{pointer-events:none;z-index:1}
-.pk-club .club-hit{position:absolute;pointer-events:auto;touch-action:manipulation;min-width:0;min-height:0;background:transparent;border:0;padding:0;cursor:pointer;border-radius:9px}
+.pk-club .club-hit{position:absolute;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;min-width:0;min-height:0;background:transparent;border:0;padding:0;cursor:pointer;border-radius:9px}
 .pk-club .club-hit:focus-visible{outline:3px solid #ffef94;outline-offset:-3px}
 .pk-club.pk-editing .club-hit{outline:2px dashed #fff9;outline-offset:-2px;cursor:grab;touch-action:none}
 .pk-club .club-pet{position:absolute;z-index:2;touch-action:none;cursor:grab;background:transparent;border:0;padding:0;min-width:0;min-height:0;border-radius:34%}
@@ -28,3 +28,8 @@
 /* 링고펫 300단계: 세로 화면 = 클럽이 화면 가득 (위는 천장색, 아래 단추 뒤는 바닥색이 이어짐) */
 .pk-club.club-tall .club-backdrop{inset:0;filter:none;background:linear-gradient(to bottom,#48458F 0,#48458F var(--hud,60px),#7666B9 var(--hud,60px),#7666B9 100%)}
 .pk-club.club-tall .club-field{width:100%;height:100%;aspect-ratio:auto;max-width:none}
+
+.pk-club .club-hit.club-held{outline:2px dashed #fff9;outline-offset:-2px;cursor:grabbing}
+.pk-club .club-controls.club-at{transform:translate(-50%,-100%)}
+.pk-club .club-controls .club-action{display:inline-flex;align-items:center;gap:5px;color:#33403C}
+.pk-club .club-controls .club-action svg{width:18px;height:18px}
