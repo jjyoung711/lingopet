@@ -18232,7 +18232,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return Math.max(0.6, n / cps / ((opt && opt.rate) || 1));
     }
     /* 95%를 넘게 들었으면 끝까지 들은 것으로 봄 (마지막 몇 음절 남기고 멈추거나 화면을 떠나도 '들음' — 코인·기록이 같은 기준) */
-    const HEARD = 0.95, heardEnough = (it) => !!(it && it.t0 && it.dur > 0 && (performance.now() - it.t0) / 1000 >= it.dur * HEARD);
+    /* 310단계: 거의 다 들었으면 들은 것 — 75% 넘게 들었거나 남은 소리가 1초 안쪽 (마지막 한 글자 전에 다음 문장으로 넘겨도 셈) */
+    const HEARD = 0.75, HEARD_LEFT = 1.0, heardEnough = (it) => { if (!(it && it.t0 && it.dur > 0)) return false; const s = (performance.now() - it.t0) / 1000; return s >= it.dur * HEARD || it.dur - s <= HEARD_LEFT; };
     async function playCheer(it) {                                    // 응원 한 마디: 동물 소리(효과음 줄) 또는 짧은 기기 음성
       if (it.fx) {
         const r = it.fx(() => { it.via = 'fx'; log('start', it); if (it.onstart) { try { it.onstart(); } catch (e) { /* 무시 */ } } });
@@ -24092,13 +24093,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       let v = null, A = null, play = null, pop = null, live = false, heard = new Set(), shut = 0, unseen = null;
       /* 248단계: 읽기 코인 = 모든 문장의 소리를 끝까지 들었을 때 (전체 듣기든 문장 스피커든, 끊기지 않고 끝난 문장만 셈) — 단추만 눌러서는 안 줌 */
       function heardOne(si) {
-        heard.add(si); studyEv('right', 'en-sent', 'en-sent:' + A.id + ':' + si);
+        heard.add(si); kvSet('h:' + A.id, JSON.stringify([...heard]));      // 310단계: 들은 문장은 기억 (나갔다 와도 이어서 셈)
+        studyEv('right', 'en-sent', 'en-sent:' + A.id + ':' + si);
         if (heard.size < A.sentences.length) return;
         studyEv('done', 'en-read', 'en-read:' + A.id);
         if (markRead(A)) { const t = v && v.querySelector('.en-ttl'); if (t) t.classList.add('en-got'); }
       }
       function mount(view, id) {
-        v = view; live = true; heard = new Set();
+        v = view; live = true; heard = new Set(); try { const hh = JSON.parse(kvGet('h:' + id) || '[]'); if (Array.isArray(hh)) hh.forEach((x) => heard.add(x)); } catch (e) { /* 무시 */ }
         Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } if (isJ(id)) { Shell.go(JList, jField); return; } const x = D && D.byId.get(id); if (x && (fromLv || x.lv !== 3)) Shell.go(LvList, fromLv || x.lv); else if (x) Shell.go(List, x.cat); else Shell.go(Home); }); Sound.song('calm');
         v.classList.add('scroll');
         (isJ(id) ? loadingJ_ : loading_)(v, () => {
@@ -24920,13 +24922,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const Read = (() => {
       let v = null, A = null, play = null, pop = null, live = false, heard = new Set(), shut = 0, unseen = null;
       function heardOne(si) {
-        heard.add(si); studyEv('right', K + '-sent', K + '-sent:' + A.id + ':' + si);
+        heard.add(si); kvSet('h:' + A.id, JSON.stringify([...heard]));      // 310단계: 들은 문장은 기억 (나갔다 와도 이어서 셈)
+        studyEv('right', K + '-sent', K + '-sent:' + A.id + ':' + si);
         if (heard.size < A.s.length) return;
         studyEv('done', K + '-read', K + '-read:' + A.id);
         if (markRead(A)) { const t = v && v.querySelector('.en-ttl'); if (t) t.classList.add('en-got'); }
       }
       function mount(view, id) {
-        v = view; live = true; heard = new Set();
+        v = view; live = true; heard = new Set(); try { const hh = JSON.parse(kvGet('h:' + id) || '[]'); if (Array.isArray(hh)) hh.forEach((x) => heard.add(x)); } catch (e) { /* 무시 */ }
         const L = lvOf(id);
         Shell.back(() => { if (readFrom === 'voc') { vocBack = true; Shell.go(Vocab); return; } if (L === NEWS) { const a = byId.get(id); Shell.go(NewsList, a ? a.cat : ''); return; } if (isFolk(L)) { Shell.go(Folk); return; } Shell.go(List, L || LEVELS[0].k); }); Sound.song('calm');
         Shell.title(labelOf(L));
