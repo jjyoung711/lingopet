@@ -1832,7 +1832,7 @@ button.pr-g:active{transform:translateY(1px)}
 .streak{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0 24px;text-align:center}
 .streak .h-title{margin:0}
 .sk-p{margin:0;font:800 15px/1.4 var(--font-ui);color:var(--ink-2)}
-.sk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;margin:6px 0 2px;padding:0;list-style:none}
+.sk-days{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:4px;width:100%;max-width:calc(var(--n,7) * 76px);margin:6px auto 2px;padding:0;list-style:none}
 .sk-days li{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .sk-days .dot{position:relative;display:grid;place-items:center;width:min(44px,100%);aspect-ratio:1;border-radius:50%;background:#F1F3F5;box-shadow:inset 0 0 0 2px #E3E8EC;color:#B3BCC4}
 .sk-days .dot b{font:900 15px/1 var(--font-ui)}
@@ -4751,6 +4751,21 @@ svg.il.zv image{image-rendering:auto}
 .pr-hud{--lc:296px}
 .pr-rank{top:var(--lc)}
 .pr-hud > .study-cta.album-cta.in-room{left:1px;right:auto;top:calc(var(--lc) + 52px)}
+/* Streak 불꽃: 앨범 바로 아래 (왼쪽 줄) */
+.pr-hud > .study-cta.streak-cta.in-room{left:1px;right:auto;top:calc(var(--lc) + 104px)}
+.study-cta.streak-cta .sc-ic svg{width:36px;height:36px}
+.study-cta.streak-cta .fl.lit .fl-g{transform-box:fill-box;transform-origin:50% 100%;animation:fl-flick 1.4s ease-in-out infinite alternate}
+@keyframes fl-flick{from{transform:scale(1,1)}to{transform:scale(.97,1.05) skewX(-1.5deg)}}
+@media (prefers-reduced-motion:reduce){.study-cta.streak-cta .fl.lit .fl-g{animation:none}}
+/* 하트 단추: Toy · Walk 고르기 */
+.pr-room .pr-aff{position:absolute;right:8px;bottom:84px;z-index:27;display:flex;gap:4px;padding:8px 10px;border-radius:22px;background:rgba(255,255,255,.98);box-shadow:0 6px 22px -8px rgba(38,48,58,.55);transform-origin:90% 100%;animation:af-pop .2s cubic-bezier(.3,1.5,.5,1)}
+.pr-room .pr-aff[hidden]{display:none}
+.pr-aff .af-b{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;padding:4px 0;border:0;background:none;color:#2B3A36;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-aff .af-b>svg{width:40px;height:38px}
+.pr-aff .af-b b{font:800 12px/1.1 var(--font-ui)}
+.pr-aff .af-b:active{transform:scale(.92)}
+@keyframes af-pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pr-room .pr-aff{animation:none}}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -5399,12 +5414,9 @@ body:has(.pk-club) .top #titleText,body:has(.pk-club) .top #btnBack{color:#fff;t
 .pk-club .club-shop{background:#fff}
 .pk-club .club-shop svg{width:42px;height:42px}
 /* 300단계: 화장실 */
-.study-cta.bath-cta .sc-ic{position:relative}
-.study-cta.bath-cta .sc-ic img.bt-ic{width:80%;height:80%;object-fit:contain;display:block;pointer-events:none}
-.study-cta.bath-cta .n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--mint,#3CC4A0);color:#fff;font:900 11px/20px var(--font-ui);text-align:center;box-shadow:0 2px 0 var(--mint-deep,#249879);pointer-events:none}
-.study-cta.bath-cta.empty .n{background:#C9D0D5;box-shadow:0 2px 0 #B3BBC1}
-.study-cta.bath-cta .n:empty{display:none}
-.study-cta.bath-cta.care-hint .sc-ic{animation:care-bob .5s cubic-bezier(.3,1.6,.5,1) var(--hd,0ms) 3;box-shadow:0 0 0 2.5px #FFC93C,0 0 14px rgba(255,201,60,.9)}
+/* 아래 줄: 먹이 · 물 · 욕조 · 청소기 · 하트 (다섯 칸) */
+.pr-room .rm-bar.pr-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pr-room .pr-bar .it>img.bt-ic{width:36px;height:34px;object-fit:contain;display:block;pointer-events:none}
 .bth{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:100%;padding:4px 0 calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .bth-stage{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:800/560;border-radius:18px;overflow:hidden;background:#EEF4F6;box-shadow:0 6px 18px -12px rgba(30,45,60,.45)}
 .bth-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;outline:none}
@@ -6946,13 +6958,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   function artSvg(name) { const svg = ART[name]; if (!svg) return ''; if (svg.indexOf('id="') < 0) return svg; const k = '_' + (++artSeq).toString(36); return svg.replace(/(id="|url\(#|href="#)([^"\)]+)/g, (m, a, b) => a + b + k); }
   function artHTML(name) { const svg = artSvg(name); return svg ? `<span class="emo">${svg}</span>` : ''; }
   /* 단어 그림 (지피티 시트를 칸별로 잘라 묶음마다 한 장으로 다시 붙인 wordart/bNN.webp). 단어 → 그림 id(bNN-k), id → [시트 가로, 세로, x, y, w, h]. 그림이 없는 단어는 예전 그림 그대로 */
-  const WORDART_WORDS = {"선생님": "b01-1", "학생": "b01-2", "대학생": "b01-3", "기자": "b01-4", "의사": "b01-5", "간호사": "b01-6", "경찰": "b01-7", "요리사": "b01-8", "회사원": "b01-9", "배우": "b02-1", "가수": "b02-2", "프로그래머": "b02-3", "운동선수": "b02-4", "가이드": "b02-5", "아이": "b02-6", "아빠": "b02-7", "사람": "b02-8", "사라 씨": "b02-9", "교실": "b03-1", "창문": "b03-2", "책상": "b03-3", "의자": "b03-4", "컴퓨터": "b03-5", "시계": "b03-6", "가방": "b03-7", "책": "b03-8", "공책": "b03-9", "연필": "b04-1", "볼펜": "b04-2", "지우개": "b04-3", "필통": "b04-4", "가위": "b04-5", "테이프": "b04-6", "휴대폰": "b04-7", "카메라": "b04-8", "라디오": "b04-9", "집": "b05-1", "방": "b05-2", "부엌": "b05-3", "화장실": "b05-4", "침대": "b05-5", "텔레비전": "b05-6", "노트북": "b05-7", "에어컨": "b05-8", "세탁기": "b05-9", "냉장고": "b06-1", "샤워": "b06-2", "비누": "b06-3", "휴지": "b06-4", "우산": "b06-5", "약": "b06-6", "공": "b06-7", "요요": "b06-8", "옷": "b06-9", "모자": "b07-1", "바지": "b07-2", "이": "b07-3", "코": "b07-4", "귀": "b07-5", "손": "b07-6", "기차": "b07-7", "차|car, tea": "b07-8", "나무": "b07-9", "회사": "b08-1", "카페": "b08-2", "영화관": "b08-3", "은행": "b08-4", "나라": "b08-5", "고향": "b08-6", "바다": "b08-7", "꽃": "b08-8", "달": "b08-9", "음료수": "b09-1", "차|tea": "b09-2", "우유": "b09-3", "주스": "b09-4", "물": "b09-5", "커피": "b09-6", "빵": "b09-7", "샌드위치": "b09-8", "음식": "b09-9", "과일": "b10-1", "사과": "b10-2", "딸기": "b10-3", "수박": "b10-4", "바나나": "b10-5", "포도": "b10-6", "자두": "b10-7", "토마토": "b10-8", "오이": "b10-9", "개": "b12-1", "토끼": "b12-2", "여우": "b12-3", "사자": "b12-4", "하마": "b12-5", "코끼리": "b12-6", "곰": "b12-7", "돼지": "b12-8", "새": "b12-9", "하나": "b13-1", "둘": "b13-2", "셋": "b13-3", "넷": "b13-4", "다섯": "b13-5", "여섯": "b13-6", "일곱": "b13-7", "여덟": "b13-8", "아홉": "b13-9", "열": "b14-1", "몇": "b14-2", "원": "b14-3", "비싸다": "b14-4", "게": "b14-5", "나비": "b14-6", "직업": "b14-7", "노래": "b14-8", "이야기": "b14-9", "앞": "b15-1", "뒤": "b15-2", "옆": "b15-3", "위": "b15-4", "아래": "b15-5", "밑": "b15-6", "안": "b15-7", "밖": "b15-8", "누구": "b15-9", "여기": "b16-1", "거기": "b16-2", "저기": "b16-3", "왼쪽": "b16-4", "오른쪽": "b16-5", "우리": "b16-6", "드라마": "b16-7", "아주": "b16-8", "너무": "b16-9", "보다": "b17-1", "읽다": "b17-2", "먹다": "b17-3", "마시다": "b17-4", "사다": "b17-5", "만나다": "b17-6", "전화하다": "b17-7", "좋아하다": "b17-8", "공부하다": "b17-9", "배우다": "b18-1", "일하다": "b18-2", "아르바이트하다": "b18-3", "운동하다": "b18-4", "네.": "b18-5", "아니요.": "b18-6", "아니에요.": "b18-7", "그래.": "b18-8", "왜요?": "b18-9", "오": "b13-5"};
+  const WORDART_WORDS = {"선생님": "b01-1", "학생": "b01-2", "대학생": "b01-3", "기자": "b01-4", "의사": "b01-5", "간호사": "b01-6", "경찰": "b01-7", "요리사": "b01-8", "회사원": "b01-9", "배우": "b02-1", "가수": "b02-2", "프로그래머": "b02-3", "운동선수": "b02-4", "가이드": "b02-5", "아이": "b02-6", "아빠": "b02-7", "사람": "b02-8", "사라 씨": "b02-9", "교실": "b03-1", "창문": "b03-2", "책상": "b03-3", "의자": "b03-4", "컴퓨터": "b03-5", "시계": "b03-6", "가방": "b03-7", "책": "b03-8", "공책": "b03-9", "연필": "b04-1", "볼펜": "b04-2", "지우개": "b04-3", "필통": "b04-4", "가위": "b04-5", "테이프": "b04-6", "휴대폰": "b04-7", "카메라": "b04-8", "라디오": "b04-9", "집": "b05-1", "방": "b05-2", "부엌": "b05-3", "화장실": "b05-4", "침대": "b05-5", "텔레비전": "b05-6", "노트북": "b05-7", "에어컨": "b05-8", "세탁기": "b05-9", "냉장고": "b06-1", "샤워": "b06-2", "비누": "b06-3", "휴지": "b06-4", "우산": "b06-5", "약": "b06-6", "공": "b06-7", "요요": "b06-8", "옷": "b06-9", "모자": "b07-1", "바지": "b07-2", "이": "b07-3", "코": "b07-4", "귀": "b07-5", "손": "b07-6", "기차": "b07-7", "차|car, tea": "b07-8", "나무": "b07-9", "회사": "b08-1", "카페": "b08-2", "영화관": "b08-3", "은행": "b08-4", "나라": "b08-5", "고향": "b08-6", "바다": "b08-7", "꽃": "b08-8", "달": "b08-9", "음료수": "b09-1", "차|tea": "b09-2", "우유": "b09-3", "주스": "b09-4", "물": "b09-5", "커피": "b09-6", "빵": "b09-7", "샌드위치": "b09-8", "음식": "b09-9", "과일": "b10-1", "사과": "b10-2", "딸기": "b10-3", "수박": "b10-4", "바나나": "b10-5", "포도": "b10-6", "자두": "b10-7", "토마토": "b10-8", "오이": "b10-9", "개": "b12-1", "토끼": "b12-2", "여우": "b12-3", "사자": "b12-4", "하마": "b12-5", "코끼리": "b12-6", "곰": "b12-7", "돼지": "b12-8", "새": "b12-9", "하나": "b13-1", "둘": "b13-2", "셋": "b13-3", "넷": "b13-4", "다섯": "b13-5", "여섯": "b13-6", "일곱": "b13-7", "여덟": "b13-8", "아홉": "b13-9", "열": "b14-1", "몇": "b14-2", "원": "b14-3", "비싸다": "b14-4", "게": "b14-5", "나비": "b14-6", "직업": "b14-7", "노래": "b14-8", "이야기": "b14-9", "앞": "b15-1", "뒤": "b15-2", "옆": "b15-3", "위": "b15-4", "아래": "b15-5", "밑": "b15-6", "안": "b15-7", "밖": "b38-1", "누구": "b15-9", "여기": "b38-2", "거기": "b38-3", "저기": "b16-3", "왼쪽": "b16-4", "오른쪽": "b16-5", "우리": "b16-6", "드라마": "b16-7", "아주": "b16-8", "너무": "b16-9", "보다": "b17-1", "읽다": "b17-2", "먹다": "b17-3", "마시다": "b17-4", "사다": "b17-5", "만나다": "b17-6", "전화하다": "b17-7", "좋아하다": "b17-8", "공부하다": "b17-9", "배우다": "b18-1", "일하다": "b18-2", "아르바이트하다": "b18-3", "운동하다": "b18-4", "네.": "b18-5", "아니요.": "b18-6", "아니에요.": "b18-7", "그래.": "b18-8", "왜요?": "b18-9", "오": "b13-5"};
   const WORDART_RECT = {"b01-1": [1017, 1128, 5, 5, 329, 364], "b01-2": [1017, 1128, 344, 5, 157, 366], "b01-3": [1017, 1128, 683, 5, 328, 366], "b01-4": [1017, 1128, 5, 381, 160, 366], "b01-5": [1017, 1128, 344, 381, 143, 366], "b01-6": [1017, 1128, 683, 381, 152, 366], "b01-7": [1017, 1128, 5, 757, 174, 366], "b01-8": [1017, 1128, 344, 757, 253, 366], "b01-9": [1017, 1128, 683, 757, 191, 366], "b02-1": [1128, 1128, 5, 5, 330, 366], "b02-2": [1128, 1128, 381, 5, 302, 366], "b02-3": [1128, 1128, 757, 5, 366, 285], "b02-4": [1128, 1128, 5, 381, 248, 366], "b02-5": [1128, 1128, 381, 381, 304, 366], "b02-6": [1128, 1128, 757, 381, 262, 354], "b02-7": [1128, 1128, 5, 757, 242, 366], "b02-8": [1128, 1128, 381, 757, 156, 366], "b02-9": [1128, 1128, 757, 757, 219, 366], "b03-1": [1128, 1095, 5, 5, 347, 344], "b03-2": [1128, 1095, 381, 5, 338, 301], "b03-3": [1128, 1095, 757, 5, 366, 249], "b03-4": [1128, 1095, 5, 370, 237, 343], "b03-5": [1128, 1095, 381, 370, 344, 314], "b03-6": [1128, 1095, 757, 370, 319, 328], "b03-7": [1128, 1095, 5, 735, 336, 355], "b03-8": [1128, 1095, 381, 735, 296, 328], "b03-9": [1128, 1095, 757, 735, 323, 323], "b04-1": [1128, 1122, 5, 5, 306, 347], "b04-2": [1128, 1122, 381, 5, 306, 357], "b04-3": [1128, 1122, 757, 5, 334, 270], "b04-4": [1128, 1122, 5, 379, 366, 291], "b04-5": [1128, 1122, 381, 379, 353, 355], "b04-6": [1128, 1122, 757, 379, 366, 278], "b04-7": [1128, 1122, 5, 753, 250, 364], "b04-8": [1128, 1122, 381, 753, 341, 261], "b04-9": [1128, 1122, 757, 753, 361, 360], "b05-1": [1128, 1128, 5, 5, 366, 322], "b05-2": [1128, 1128, 381, 5, 366, 362], "b05-3": [1128, 1128, 757, 5, 350, 349], "b05-4": [1128, 1128, 5, 381, 355, 366], "b05-5": [1128, 1128, 381, 381, 363, 310], "b05-6": [1128, 1128, 757, 381, 357, 317], "b05-7": [1128, 1128, 5, 757, 333, 285], "b05-8": [1128, 1128, 381, 757, 366, 258], "b05-9": [1128, 1128, 757, 757, 322, 308], "b06-1": [1128, 1128, 5, 5, 259, 366], "b06-2": [1128, 1128, 381, 5, 347, 330], "b06-3": [1128, 1128, 757, 5, 326, 273], "b06-4": [1128, 1128, 5, 381, 358, 260], "b06-5": [1128, 1128, 381, 381, 323, 327], "b06-6": [1128, 1128, 757, 381, 322, 331], "b06-7": [1128, 1128, 5, 757, 291, 297], "b06-8": [1128, 1128, 381, 757, 349, 296], "b06-9": [1128, 1128, 757, 757, 366, 290], "b07-1": [1128, 1110, 5, 5, 347, 258], "b07-2": [1128, 1110, 381, 5, 265, 352], "b07-3": [1128, 1110, 757, 5, 317, 323], "b07-4": [1128, 1110, 5, 375, 347, 360], "b07-5": [1128, 1110, 381, 375, 304, 360], "b07-6": [1128, 1110, 757, 375, 279, 348], "b07-7": [1128, 1110, 5, 745, 366, 256], "b07-8": [1128, 1110, 381, 745, 366, 213], "b07-9": [1128, 1110, 757, 745, 353, 354], "b08-1": [1128, 1113, 5, 5, 366, 320], "b08-2": [1128, 1113, 381, 5, 352, 343], "b08-3": [1128, 1113, 757, 5, 361, 322], "b08-4": [1128, 1113, 5, 376, 366, 314], "b08-5": [1128, 1113, 381, 376, 285, 361], "b08-6": [1128, 1113, 757, 376, 366, 273], "b08-7": [1128, 1113, 5, 747, 366, 325], "b08-8": [1128, 1113, 381, 747, 273, 356], "b08-9": [1128, 1113, 757, 747, 322, 303], "b09-1": [1128, 1068, 5, 5, 323, 339], "b09-2": [1128, 1068, 381, 5, 366, 288], "b09-3": [1128, 1068, 757, 5, 309, 329], "b09-4": [1128, 1068, 5, 361, 293, 346], "b09-5": [1128, 1068, 381, 361, 208, 290], "b09-6": [1128, 1068, 757, 361, 319, 341], "b09-7": [1128, 1068, 5, 717, 355, 295], "b09-8": [1128, 1068, 381, 717, 318, 331], "b09-9": [1128, 1068, 757, 717, 366, 262], "b10-1": [1128, 1086, 5, 5, 353, 352], "b10-2": [1128, 1086, 381, 5, 298, 321], "b10-3": [1128, 1086, 757, 5, 259, 313], "b10-4": [1128, 1086, 5, 367, 355, 328], "b10-5": [1128, 1086, 381, 367, 329, 314], "b10-6": [1128, 1086, 757, 367, 306, 334], "b10-7": [1128, 1086, 5, 729, 355, 323], "b10-8": [1128, 1086, 381, 729, 334, 320], "b10-9": [1128, 1086, 757, 729, 366, 326], "b12-1": [1128, 1128, 5, 5, 309, 331], "b12-2": [1128, 1128, 381, 5, 239, 366], "b12-3": [1128, 1128, 757, 5, 318, 348], "b12-4": [1128, 1128, 5, 381, 334, 366], "b12-5": [1128, 1128, 381, 381, 366, 291], "b12-6": [1128, 1128, 757, 381, 366, 321], "b12-7": [1128, 1128, 5, 757, 316, 366], "b12-8": [1128, 1128, 381, 757, 365, 314], "b12-9": [1128, 1128, 757, 757, 350, 331], "b13-1": [1107, 1122, 5, 5, 348, 355], "b13-2": [1107, 1122, 374, 5, 351, 353], "b13-3": [1107, 1122, 743, 5, 349, 355], "b13-4": [1107, 1122, 5, 379, 353, 363], "b13-5": [1107, 1122, 374, 379, 354, 363], "b13-6": [1107, 1122, 743, 379, 354, 364], "b13-7": [1107, 1122, 5, 753, 355, 364], "b13-8": [1107, 1122, 374, 753, 359, 364], "b13-9": [1107, 1122, 743, 753, 359, 364], "b14-1": [1128, 1056, 5, 5, 336, 330], "b14-2": [1128, 1056, 381, 5, 366, 342], "b14-3": [1128, 1056, 757, 5, 351, 333], "b14-4": [1128, 1056, 5, 357, 366, 332], "b14-5": [1128, 1056, 381, 357, 366, 287], "b14-6": [1128, 1056, 757, 357, 366, 276], "b14-7": [1128, 1056, 5, 709, 366, 331], "b14-8": [1128, 1056, 381, 709, 366, 319], "b14-9": [1128, 1056, 757, 709, 366, 323], "b15-1": [1128, 1128, 5, 5, 265, 279], "b15-2": [1128, 1128, 381, 5, 269, 309], "b15-3": [1128, 1128, 757, 5, 366, 237], "b15-4": [1128, 1128, 5, 381, 235, 366], "b15-5": [1128, 1128, 381, 381, 278, 366], "b15-6": [1128, 1128, 757, 381, 333, 341], "b15-7": [1128, 1128, 5, 757, 318, 274], "b15-8": [1128, 1128, 381, 757, 366, 160], "b15-9": [1128, 1128, 757, 757, 200, 359], "b16-1": [1128, 1128, 5, 5, 253, 352], "b16-2": [1128, 1128, 381, 5, 351, 346], "b16-3": [1128, 1128, 757, 5, 366, 318], "b16-4": [1128, 1128, 5, 381, 330, 220], "b16-5": [1128, 1128, 381, 381, 328, 220], "b16-6": [1128, 1128, 757, 381, 366, 291], "b16-7": [1128, 1128, 5, 757, 366, 288], "b16-8": [1128, 1128, 381, 757, 366, 323], "b16-9": [1128, 1128, 757, 757, 303, 366], "b17-1": [1128, 1122, 5, 5, 366, 296], "b17-2": [1128, 1122, 381, 5, 284, 327], "b17-3": [1128, 1122, 757, 5, 299, 337], "b17-4": [1128, 1122, 5, 379, 310, 311], "b17-5": [1128, 1122, 381, 379, 366, 340], "b17-6": [1128, 1122, 757, 379, 366, 275], "b17-7": [1128, 1122, 5, 753, 267, 364], "b17-8": [1128, 1122, 381, 753, 315, 364], "b17-9": [1128, 1122, 757, 753, 366, 295], "b18-1": [1128, 1128, 5, 5, 354, 366], "b18-2": [1128, 1128, 381, 5, 366, 322], "b18-3": [1128, 1128, 757, 5, 366, 352], "b18-4": [1128, 1128, 5, 381, 245, 366], "b18-5": [1128, 1128, 381, 381, 347, 325], "b18-6": [1128, 1128, 757, 381, 348, 334], "b18-7": [1128, 1128, 5, 757, 351, 357], "b18-8": [1128, 1128, 381, 757, 314, 358], "b18-9": [1128, 1128, 757, 757, 366, 361]};
+  Object.assign(WORDART_RECT, {"b38-1": [437, 778, 6, 6, 424, 244], "b38-2": [437, 778, 6, 256, 386, 255], "b38-3": [437, 778, 6, 517, 425, 255]});      // 새 그림: 밖 · 여기 · 거기 (선생님이 보낸 그림, b38 시트)
   /* 160단계: SNU Korean+ 4-2~8-2 (어휘 123개) + 기존 그림 6개 교체 — make_wordart_snu.py가 만듦 (다시 돌려도 같은 결과) */
   const SNU_MORE = [{"id": "4-2", "name": "4-2", "theme": "장소", "en": "Places", "tint": "#EAF2FF", "words": [{"ko": "학교", "en": "school", "art": "wa:b19-1"}, {"ko": "병원", "en": "hospital", "art": "wa:b19-2"}, {"ko": "약국", "en": "pharmacy", "art": "wa:b19-3"}, {"ko": "도서관", "en": "library", "art": "wa:b19-4"}, {"ko": "우체국", "en": "post office", "art": "wa:b19-5"}, {"ko": "식당", "en": "restaurant", "art": "wa:b19-6"}, {"ko": "영화관", "en": "movie theater", "art": "wa:b19-7"}, {"ko": "서점", "en": "bookstore", "art": "wa:b19-8"}, {"ko": "공원", "en": "park", "art": "wa:b19-9"}, {"ko": "회사", "en": "company; workplace", "art": "wa:b20-1"}, {"ko": "백화점", "en": "department store", "art": "wa:b20-2"}, {"ko": "은행", "en": "bank", "art": "wa:b20-3"}, {"ko": "스포츠 센터", "en": "sports center", "art": "wa:b20-4"}, {"ko": "시장", "en": "market", "art": "wa:b20-5"}]}, {"id": "5-1", "name": "5-1", "theme": "맛 · 한식", "en": "Taste & Korean Food", "tint": "#FFF2E3", "words": [{"ko": "맛있다", "en": "to be delicious", "art": "wa:b21-1"}, {"ko": "맛없다", "en": "to taste bad", "art": "wa:b21-2"}, {"ko": "재미있다", "en": "to be fun or interesting", "art": "wa:b21-3"}, {"ko": "재미없다", "en": "to be boring", "art": "wa:b21-4"}, {"ko": "많다", "en": "to be many or much", "art": "wa:b21-5"}, {"ko": "비싸다", "en": "to be expensive", "art": "wa:b21-6"}, {"ko": "싸다", "en": "to be inexpensive", "art": "wa:b21-7"}, {"ko": "좋다", "en": "to be good", "art": "wa:b21-8"}, {"ko": "친절하다", "en": "to be kind", "art": "wa:b21-9"}, {"ko": "깨끗하다", "en": "to be clean", "art": "wa:b22-1"}, {"ko": "비빔밥", "en": "bibimbap (rice mixed with vegetables)", "art": "wa:b22-2"}, {"ko": "삼겹살", "en": "grilled pork belly", "art": "wa:b22-3"}, {"ko": "불고기", "en": "bulgogi (marinated sliced beef)", "art": "wa:b22-4"}, {"ko": "김밥", "en": "gimbap (seaweed rice rolls)", "art": "wa:b22-5"}, {"ko": "냉면", "en": "naengmyeon (cold noodles)", "art": "wa:b22-6"}, {"ko": "갈비탕", "en": "galbitang (beef short rib soup)", "art": "wa:b22-7"}, {"ko": "떡볶이", "en": "tteokbokki (spicy rice cakes)", "art": "wa:b22-8"}, {"ko": "김치", "en": "kimchi", "art": "wa:b22-9"}, {"ko": "김치찌개", "en": "kimchi jjigae (kimchi stew)", "art": "wa:b23-1"}]}, {"id": "5-2", "name": "5-2", "theme": "메뉴 · 숫자", "en": "Menu & Numbers", "tint": "#EAF7EF", "words": [{"ko": "메뉴", "en": "menu", "art": "wa:b24-1"}, {"ko": "햄버거", "en": "hamburger", "art": "wa:b24-2"}, {"ko": "콜라", "en": "cola", "art": "wa:b24-3"}, {"ko": "사이다", "en": "lemon-lime soda", "art": "wa:b24-4"}, {"ko": "피자", "en": "pizza", "art": "wa:b24-5"}, {"ko": "스파게티", "en": "spaghetti", "art": "wa:b24-6"}]}, {"id": "6-1", "name": "6-1", "theme": "요일 · 때", "en": "Days & Time", "tint": "#F3EEFF", "words": [{"ko": "월요일", "en": "Monday", "art": "wa:b25-1"}, {"ko": "화요일", "en": "Tuesday", "art": "wa:b25-2"}, {"ko": "수요일", "en": "Wednesday", "art": "wa:b25-3"}, {"ko": "목요일", "en": "Thursday", "art": "wa:b25-4"}, {"ko": "금요일", "en": "Friday", "art": "wa:b25-5"}, {"ko": "토요일", "en": "Saturday", "art": "wa:b25-6"}, {"ko": "일요일", "en": "Sunday", "art": "wa:b25-7"}, {"ko": "평일", "en": "weekday", "art": "wa:b25-8"}, {"ko": "주말", "en": "weekend", "art": "wa:b25-9"}, {"ko": "지난주", "en": "last week", "art": "wa:b26-1"}, {"ko": "이번 주", "en": "this week", "art": "wa:b26-2"}, {"ko": "다음 주", "en": "next week", "art": "wa:b26-3"}, {"ko": "어제", "en": "yesterday", "art": "wa:b26-4"}, {"ko": "오늘", "en": "today", "art": "wa:b26-5"}, {"ko": "내일", "en": "tomorrow", "art": "wa:b26-6"}, {"ko": "아침", "en": "morning", "art": "wa:b26-7"}, {"ko": "점심", "en": "lunchtime; lunch", "art": "wa:b26-8"}, {"ko": "저녁", "en": "evening", "art": "wa:b26-9"}]}, {"id": "6-2", "name": "6-2", "theme": "날짜 · 활동", "en": "Dates & Activities", "tint": "#FFEFF1", "words": [{"ko": "일월", "en": "January", "art": "wa:b27-1"}, {"ko": "이월", "en": "February", "art": "wa:b27-2"}, {"ko": "삼월", "en": "March", "art": "wa:b27-3"}, {"ko": "사월", "en": "April", "art": "wa:b27-4"}, {"ko": "오월", "en": "May", "art": "wa:b27-5"}, {"ko": "유월", "en": "June", "art": "wa:b27-6"}, {"ko": "칠월", "en": "July", "art": "wa:b27-7"}, {"ko": "팔월", "en": "August", "art": "wa:b27-8"}, {"ko": "구월", "en": "September", "art": "wa:b27-9"}, {"ko": "시월", "en": "October", "art": "wa:b28-1"}, {"ko": "십일월", "en": "November", "art": "wa:b28-2"}, {"ko": "십이월", "en": "December", "art": "wa:b28-3"}, {"ko": "월", "en": "month (calendar unit)", "art": "wa:b28-4"}, {"ko": "일", "en": "day (calendar date)", "art": "wa:b28-5"}, {"ko": "며칠", "en": "what date; how many days", "art": "wa:b28-6"}, {"ko": "구경하다", "en": "to look around or sightsee", "art": "wa:b28-7"}, {"ko": "등산하다", "en": "to hike in the mountains", "art": "wa:b28-8"}, {"ko": "빨래하다", "en": "to do the laundry", "art": "wa:b28-9"}, {"ko": "사진을 찍다", "en": "to take a picture", "art": "wa:b29-1"}, {"ko": "산책하다", "en": "to take a walk", "art": "wa:b29-2"}, {"ko": "쇼핑하다", "en": "to go shopping", "art": "wa:b29-3"}, {"ko": "청소하다", "en": "to clean", "art": "wa:b29-4"}]}, {"id": "7-1", "name": "7-1", "theme": "하루 일과", "en": "Daily Routine", "tint": "#FFF7DE", "words": [{"ko": "일어나다", "en": "to get up", "art": "wa:b30-1"}, {"ko": "세수하다", "en": "to wash one's face", "art": "wa:b30-2"}, {"ko": "이를 닦다", "en": "to brush one's teeth", "art": "wa:b30-3"}, {"ko": "화장하다", "en": "to put on makeup", "art": "wa:b30-4"}, {"ko": "옷을 입다", "en": "to get dressed", "art": "wa:b30-5"}, {"ko": "샤워하다", "en": "to take a shower", "art": "wa:b30-6"}, {"ko": "요리하다", "en": "to cook", "art": "wa:b30-7"}, {"ko": "이야기하다", "en": "to talk", "art": "wa:b30-8"}, {"ko": "빨리", "en": "quickly", "art": "wa:b30-9"}, {"ko": "천천히", "en": "slowly", "art": "wa:b31-1"}, {"ko": "조금", "en": "a little", "art": "wa:b31-2"}, {"ko": "많이", "en": "a lot", "art": "wa:b31-3"}, {"ko": "일찍", "en": "early", "art": "wa:b31-4"}, {"ko": "늦게", "en": "late", "art": "wa:b31-5"}]}, {"id": "7-2", "name": "7-2", "theme": "운동 · 여가", "en": "Sports & Free Time", "tint": "#E6F6F5", "words": [{"ko": "수업이 끝나다", "en": "class ends", "art": "wa:b32-1"}, {"ko": "시험이 끝나다", "en": "the exam ends", "art": "wa:b32-2"}, {"ko": "여행하다", "en": "to travel", "art": "wa:b32-3"}, {"ko": "캠핑을 하다", "en": "to go camping", "art": "wa:b32-4"}, {"ko": "축구하다", "en": "to play soccer", "art": "wa:b32-5"}, {"ko": "농구하다", "en": "to play basketball", "art": "wa:b32-6"}, {"ko": "야구하다", "en": "to play baseball", "art": "wa:b32-7"}, {"ko": "수영하다", "en": "to swim", "art": "wa:b32-8"}, {"ko": "테니스 치다", "en": "to play tennis", "art": "wa:b32-9"}, {"ko": "골프 치다", "en": "to play golf", "art": "wa:b33-1"}]}, {"id": "8-1", "name": "8-1", "theme": "날씨 · 계절", "en": "Weather & Seasons", "tint": "#EAF2FF", "words": [{"ko": "맑다", "en": "to be clear or sunny", "art": "wa:b34-1"}, {"ko": "흐리다", "en": "to be cloudy", "art": "wa:b34-2"}, {"ko": "비가 오다", "en": "to rain", "art": "wa:b34-3"}, {"ko": "눈이 오다", "en": "to snow", "art": "wa:b34-4"}, {"ko": "따뜻하다", "en": "to be warm", "art": "wa:b34-5"}, {"ko": "시원하다", "en": "to be pleasantly cool", "art": "wa:b34-6"}, {"ko": "봄", "en": "spring", "art": "wa:b34-7"}, {"ko": "여름", "en": "summer", "art": "wa:b34-8"}, {"ko": "가을", "en": "autumn", "art": "wa:b34-9"}, {"ko": "겨울", "en": "winter", "art": "wa:b35-1"}]}, {"id": "8-2", "name": "8-2", "theme": "형용사", "en": "Adjectives", "tint": "#FFF2E3", "words": [{"ko": "춥다", "en": "to be cold", "art": "wa:b36-1"}, {"ko": "덥다", "en": "to be hot", "art": "wa:b36-2"}, {"ko": "어렵다", "en": "to be difficult", "art": "wa:b36-3"}, {"ko": "쉽다", "en": "to be easy", "art": "wa:b36-4"}, {"ko": "무겁다", "en": "to be heavy", "art": "wa:b36-5"}, {"ko": "가볍다", "en": "to be light in weight", "art": "wa:b36-6"}, {"ko": "맵다", "en": "to be spicy", "art": "wa:b36-7"}, {"ko": "무섭다", "en": "to be scary", "art": "wa:b36-8"}, {"ko": "귀엽다", "en": "to be cute", "art": "wa:b36-9"}]}];
   (() => { const have = new Set(TOPICS.map((t) => t.id)); SNU_MORE.forEach((t) => { if (!have.has(t.id)) { TOPICS.push(t); have.add(t.id); } }); })();      // 이미 있는 단원은 건드리지 않음 (중복 없음)
   Object.assign(WORDART_RECT, {"b19-1": [1128, 1098, 5, 5, 366, 356], "b19-2": [1128, 1098, 381, 5, 366, 308], "b19-3": [1128, 1098, 757, 5, 366, 350], "b19-4": [1128, 1098, 5, 371, 366, 329], "b19-5": [1128, 1098, 381, 371, 366, 311], "b19-6": [1128, 1098, 757, 371, 366, 348], "b19-7": [1128, 1098, 5, 737, 366, 336], "b19-8": [1128, 1098, 381, 737, 366, 354], "b19-9": [1128, 1098, 757, 737, 366, 344], "b20-1": [1128, 752, 5, 5, 354, 366], "b20-2": [1128, 752, 381, 5, 342, 366], "b20-3": [1128, 752, 757, 5, 366, 365], "b20-4": [1128, 752, 5, 381, 366, 330], "b20-5": [1128, 752, 381, 381, 366, 338], "b21-1": [1128, 1128, 5, 5, 333, 366], "b21-2": [1128, 1128, 381, 5, 345, 366], "b21-3": [1128, 1128, 757, 5, 366, 354], "b21-4": [1128, 1128, 5, 381, 359, 366], "b21-5": [1128, 1128, 381, 381, 350, 366], "b21-6": [1128, 1128, 757, 381, 366, 295], "b21-7": [1128, 1128, 5, 757, 366, 322], "b21-8": [1128, 1128, 381, 757, 333, 366], "b21-9": [1128, 1128, 757, 757, 366, 342], "b22-1": [1128, 1128, 5, 5, 325, 366], "b22-2": [1128, 1128, 381, 5, 366, 356], "b22-3": [1128, 1128, 757, 5, 366, 326], "b22-4": [1128, 1128, 5, 381, 366, 266], "b22-5": [1128, 1128, 381, 381, 366, 241], "b22-6": [1128, 1128, 757, 381, 366, 328], "b22-7": [1128, 1128, 5, 757, 366, 339], "b22-8": [1128, 1128, 381, 757, 366, 342], "b22-9": [1128, 1128, 757, 757, 366, 282], "b23-1": [1110, 376, 5, 5, 360, 366], "b24-1": [1128, 1128, 5, 5, 366, 357], "b24-2": [1128, 1128, 381, 5, 366, 346], "b24-3": [1128, 1128, 757, 5, 260, 366], "b24-4": [1128, 1128, 5, 381, 295, 366], "b24-5": [1128, 1128, 381, 381, 366, 324], "b24-6": [1128, 1128, 757, 381, 366, 366], "b24-7": [1128, 1128, 5, 757, 366, 295], "b25-1": [1128, 1056, 5, 5, 366, 341], "b25-2": [1128, 1056, 381, 5, 366, 342], "b25-3": [1128, 1056, 757, 5, 366, 341], "b25-4": [1128, 1056, 5, 357, 366, 341], "b25-5": [1128, 1056, 381, 357, 366, 342], "b25-6": [1128, 1056, 757, 357, 366, 341], "b25-7": [1128, 1056, 5, 709, 366, 341], "b25-8": [1128, 1056, 381, 709, 366, 342], "b25-9": [1128, 1056, 757, 709, 366, 341], "b26-1": [1128, 1128, 5, 5, 366, 341], "b26-2": [1128, 1128, 381, 5, 366, 342], "b26-3": [1128, 1128, 757, 5, 366, 341], "b26-4": [1128, 1128, 5, 381, 366, 340], "b26-5": [1128, 1128, 381, 381, 366, 341], "b26-6": [1128, 1128, 757, 381, 366, 340], "b26-7": [1128, 1128, 5, 757, 347, 366], "b26-8": [1128, 1128, 381, 757, 332, 366], "b26-9": [1128, 1128, 757, 757, 347, 366], "b27-1": [1128, 1056, 5, 5, 366, 341], "b27-2": [1128, 1056, 381, 5, 366, 342], "b27-3": [1128, 1056, 757, 5, 366, 341], "b27-4": [1128, 1056, 5, 357, 366, 341], "b27-5": [1128, 1056, 381, 357, 366, 342], "b27-6": [1128, 1056, 757, 357, 366, 341], "b27-7": [1128, 1056, 5, 709, 366, 341], "b27-8": [1128, 1056, 381, 709, 366, 342], "b27-9": [1128, 1056, 757, 709, 366, 341], "b28-1": [1128, 1128, 5, 5, 366, 341], "b28-2": [1128, 1128, 381, 5, 366, 342], "b28-3": [1128, 1128, 757, 5, 366, 341], "b28-4": [1128, 1128, 5, 381, 366, 340], "b28-5": [1128, 1128, 381, 381, 366, 341], "b28-6": [1128, 1128, 757, 381, 366, 340], "b28-7": [1128, 1128, 5, 757, 366, 336], "b28-8": [1128, 1128, 381, 757, 354, 366], "b28-9": [1128, 1128, 757, 757, 366, 359], "b29-1": [1128, 752, 5, 5, 335, 366], "b29-2": [1128, 752, 381, 5, 366, 365], "b29-3": [1128, 752, 757, 5, 366, 325], "b29-4": [1128, 752, 5, 381, 288, 366], "b30-1": [1128, 1128, 5, 5, 366, 363], "b30-2": [1128, 1128, 381, 5, 366, 328], "b30-3": [1128, 1128, 757, 5, 333, 366], "b30-4": [1128, 1128, 5, 381, 336, 366], "b30-5": [1128, 1128, 381, 381, 335, 366], "b30-6": [1128, 1128, 757, 381, 344, 366], "b30-7": [1128, 1128, 5, 757, 366, 361], "b30-8": [1128, 1128, 381, 757, 366, 317], "b30-9": [1128, 1128, 757, 757, 337, 366], "b31-1": [1128, 752, 5, 5, 296, 366], "b31-2": [1128, 752, 381, 5, 355, 366], "b31-3": [1128, 752, 757, 5, 366, 321], "b31-4": [1128, 752, 5, 381, 352, 366], "b31-5": [1128, 752, 381, 381, 356, 366], "b32-1": [1128, 1128, 5, 5, 366, 366], "b32-2": [1128, 1128, 381, 5, 366, 320], "b32-3": [1128, 1128, 757, 5, 366, 357], "b32-4": [1128, 1128, 5, 381, 366, 316], "b32-5": [1128, 1128, 381, 381, 366, 318], "b32-6": [1128, 1128, 757, 381, 366, 351], "b32-7": [1128, 1128, 5, 757, 360, 366], "b32-8": [1128, 1128, 381, 757, 366, 227], "b32-9": [1128, 1128, 757, 757, 366, 347], "b33-1": [1077, 376, 5, 5, 349, 366], "b34-1": [1128, 1128, 5, 5, 366, 326], "b34-2": [1128, 1128, 381, 5, 366, 312], "b34-3": [1128, 1128, 757, 5, 312, 366], "b34-4": [1128, 1128, 5, 381, 337, 366], "b34-5": [1128, 1128, 381, 381, 366, 358], "b34-6": [1128, 1128, 757, 381, 366, 337], "b34-7": [1128, 1128, 5, 757, 366, 351], "b34-8": [1128, 1128, 381, 757, 366, 354], "b34-9": [1128, 1128, 757, 757, 351, 366], "b35-1": [1089, 376, 5, 5, 353, 366], "b36-1": [1128, 1128, 5, 5, 306, 366], "b36-2": [1128, 1128, 381, 5, 325, 366], "b36-3": [1128, 1128, 757, 5, 360, 366], "b36-4": [1128, 1128, 5, 381, 358, 366], "b36-5": [1128, 1128, 381, 381, 329, 366], "b36-6": [1128, 1128, 757, 381, 336, 366], "b36-7": [1128, 1128, 5, 757, 347, 366], "b36-8": [1128, 1128, 381, 757, 366, 350], "b36-9": [1128, 1128, 757, 757, 364, 366], "b37-1": [1128, 740, 5, 5, 366, 346], "b37-2": [1128, 740, 381, 5, 366, 355], "b37-3": [1128, 740, 757, 5, 366, 360], "b37-4": [1128, 740, 5, 375, 366, 342], "b37-5": [1128, 740, 381, 375, 366, 357], "b37-6": [1128, 740, 757, 375, 366, 339]});
-  Object.assign(WORDART_WORDS, {"학교|school": "b19-1", "병원|hospital": "b19-2", "약국|pharmacy": "b19-3", "도서관|library": "b19-4", "우체국|post office": "b19-5", "식당|restaurant": "b19-6", "영화관|movie theater": "b19-7", "서점|bookstore": "b19-8", "공원|park": "b19-9", "회사|company; workplace": "b20-1", "백화점|department store": "b20-2", "은행|bank": "b20-3", "스포츠 센터|sports center": "b20-4", "시장|market": "b20-5", "맛있다|to be delicious": "b21-1", "맛없다|to taste bad": "b21-2", "재미있다|to be fun or interesting": "b21-3", "재미없다|to be boring": "b21-4", "많다|to be many or much": "b21-5", "비싸다|to be expensive": "b21-6", "싸다|to be inexpensive": "b21-7", "좋다|to be good": "b21-8", "친절하다|to be kind": "b21-9", "깨끗하다|to be clean": "b22-1", "비빔밥|bibimbap (rice mixed with vegetables)": "b22-2", "삼겹살|grilled pork belly": "b22-3", "불고기|bulgogi (marinated sliced beef)": "b22-4", "김밥|gimbap (seaweed rice rolls)": "b22-5", "냉면|naengmyeon (cold noodles)": "b22-6", "갈비탕|galbitang (beef short rib soup)": "b22-7", "떡볶이|tteokbokki (spicy rice cakes)": "b22-8", "김치|kimchi": "b22-9", "김치찌개|kimchi jjigae (kimchi stew)": "b23-1", "메뉴|menu": "b24-1", "햄버거|hamburger": "b24-2", "콜라|cola": "b24-3", "사이다|lemon-lime soda": "b24-4", "피자|pizza": "b24-5", "스파게티|spaghetti": "b24-6", "한자어 숫자|Sino-Korean numbers": "b24-7", "월요일|Monday": "b25-1", "화요일|Tuesday": "b25-2", "수요일|Wednesday": "b25-3", "목요일|Thursday": "b25-4", "금요일|Friday": "b25-5", "토요일|Saturday": "b25-6", "일요일|Sunday": "b25-7", "평일|weekday": "b25-8", "주말|weekend": "b25-9", "지난주|last week": "b26-1", "이번 주|this week": "b26-2", "다음 주|next week": "b26-3", "어제|yesterday": "b26-4", "오늘|today": "b26-5", "내일|tomorrow": "b26-6", "아침|morning": "b26-7", "점심|lunchtime; lunch": "b26-8", "저녁|evening": "b26-9", "일월|January": "b27-1", "이월|February": "b27-2", "삼월|March": "b27-3", "사월|April": "b27-4", "오월|May": "b27-5", "유월|June": "b27-6", "칠월|July": "b27-7", "팔월|August": "b27-8", "구월|September": "b27-9", "시월|October": "b28-1", "십일월|November": "b28-2", "십이월|December": "b28-3", "월|month (calendar unit)": "b28-4", "일|day (calendar date)": "b28-5", "며칠|what date; how many days": "b28-6", "구경하다|to look around or sightsee": "b28-7", "등산하다|to hike in the mountains": "b28-8", "빨래하다|to do the laundry": "b28-9", "사진을 찍다|to take a picture": "b29-1", "산책하다|to take a walk": "b29-2", "쇼핑하다|to go shopping": "b29-3", "청소하다|to clean": "b29-4", "일어나다|to get up": "b30-1", "세수하다|to wash one's face": "b30-2", "이를 닦다|to brush one's teeth": "b30-3", "화장하다|to put on makeup": "b30-4", "옷을 입다|to get dressed": "b30-5", "샤워하다|to take a shower": "b30-6", "요리하다|to cook": "b30-7", "이야기하다|to talk": "b30-8", "빨리|quickly": "b30-9", "천천히|slowly": "b31-1", "조금|a little": "b31-2", "많이|a lot": "b31-3", "일찍|early": "b31-4", "늦게|late": "b31-5", "수업이 끝나다|class ends": "b32-1", "시험이 끝나다|the exam ends": "b32-2", "여행하다|to travel": "b32-3", "캠핑을 하다|to go camping": "b32-4", "축구하다|to play soccer": "b32-5", "농구하다|to play basketball": "b32-6", "야구하다|to play baseball": "b32-7", "수영하다|to swim": "b32-8", "테니스 치다|to play tennis": "b32-9", "골프 치다|to play golf": "b33-1", "맑다|to be clear or sunny": "b34-1", "흐리다|to be cloudy": "b34-2", "비가 오다|to rain": "b34-3", "눈이 오다|to snow": "b34-4", "따뜻하다|to be warm": "b34-5", "시원하다|to be pleasantly cool": "b34-6", "봄|spring": "b34-7", "여름|summer": "b34-8", "가을|autumn": "b34-9", "겨울|winter": "b35-1", "춥다|to be cold": "b36-1", "덥다|to be hot": "b36-2", "어렵다|to be difficult": "b36-3", "쉽다|to be easy": "b36-4", "무겁다|to be heavy": "b36-5", "가볍다|to be light in weight": "b36-6", "맵다|to be spicy": "b36-7", "무섭다|to be scary": "b36-8", "귀엽다|to be cute": "b36-9", "짜다": "b37-1", "여기": "b37-2", "저기": "b37-3", "거기": "b37-4", "아르바이트하다": "b37-6"});
+  Object.assign(WORDART_WORDS, {"학교|school": "b19-1", "병원|hospital": "b19-2", "약국|pharmacy": "b19-3", "도서관|library": "b19-4", "우체국|post office": "b19-5", "식당|restaurant": "b19-6", "영화관|movie theater": "b19-7", "서점|bookstore": "b19-8", "공원|park": "b19-9", "회사|company; workplace": "b20-1", "백화점|department store": "b20-2", "은행|bank": "b20-3", "스포츠 센터|sports center": "b20-4", "시장|market": "b20-5", "맛있다|to be delicious": "b21-1", "맛없다|to taste bad": "b21-2", "재미있다|to be fun or interesting": "b21-3", "재미없다|to be boring": "b21-4", "많다|to be many or much": "b21-5", "비싸다|to be expensive": "b21-6", "싸다|to be inexpensive": "b21-7", "좋다|to be good": "b21-8", "친절하다|to be kind": "b21-9", "깨끗하다|to be clean": "b22-1", "비빔밥|bibimbap (rice mixed with vegetables)": "b22-2", "삼겹살|grilled pork belly": "b22-3", "불고기|bulgogi (marinated sliced beef)": "b22-4", "김밥|gimbap (seaweed rice rolls)": "b22-5", "냉면|naengmyeon (cold noodles)": "b22-6", "갈비탕|galbitang (beef short rib soup)": "b22-7", "떡볶이|tteokbokki (spicy rice cakes)": "b22-8", "김치|kimchi": "b22-9", "김치찌개|kimchi jjigae (kimchi stew)": "b23-1", "메뉴|menu": "b24-1", "햄버거|hamburger": "b24-2", "콜라|cola": "b24-3", "사이다|lemon-lime soda": "b24-4", "피자|pizza": "b24-5", "스파게티|spaghetti": "b24-6", "한자어 숫자|Sino-Korean numbers": "b24-7", "월요일|Monday": "b25-1", "화요일|Tuesday": "b25-2", "수요일|Wednesday": "b25-3", "목요일|Thursday": "b25-4", "금요일|Friday": "b25-5", "토요일|Saturday": "b25-6", "일요일|Sunday": "b25-7", "평일|weekday": "b25-8", "주말|weekend": "b25-9", "지난주|last week": "b26-1", "이번 주|this week": "b26-2", "다음 주|next week": "b26-3", "어제|yesterday": "b26-4", "오늘|today": "b26-5", "내일|tomorrow": "b26-6", "아침|morning": "b26-7", "점심|lunchtime; lunch": "b26-8", "저녁|evening": "b26-9", "일월|January": "b27-1", "이월|February": "b27-2", "삼월|March": "b27-3", "사월|April": "b27-4", "오월|May": "b27-5", "유월|June": "b27-6", "칠월|July": "b27-7", "팔월|August": "b27-8", "구월|September": "b27-9", "시월|October": "b28-1", "십일월|November": "b28-2", "십이월|December": "b28-3", "월|month (calendar unit)": "b28-4", "일|day (calendar date)": "b28-5", "며칠|what date; how many days": "b28-6", "구경하다|to look around or sightsee": "b28-7", "등산하다|to hike in the mountains": "b28-8", "빨래하다|to do the laundry": "b28-9", "사진을 찍다|to take a picture": "b29-1", "산책하다|to take a walk": "b29-2", "쇼핑하다|to go shopping": "b29-3", "청소하다|to clean": "b29-4", "일어나다|to get up": "b30-1", "세수하다|to wash one's face": "b30-2", "이를 닦다|to brush one's teeth": "b30-3", "화장하다|to put on makeup": "b30-4", "옷을 입다|to get dressed": "b30-5", "샤워하다|to take a shower": "b30-6", "요리하다|to cook": "b30-7", "이야기하다|to talk": "b30-8", "빨리|quickly": "b30-9", "천천히|slowly": "b31-1", "조금|a little": "b31-2", "많이|a lot": "b31-3", "일찍|early": "b31-4", "늦게|late": "b31-5", "수업이 끝나다|class ends": "b32-1", "시험이 끝나다|the exam ends": "b32-2", "여행하다|to travel": "b32-3", "캠핑을 하다|to go camping": "b32-4", "축구하다|to play soccer": "b32-5", "농구하다|to play basketball": "b32-6", "야구하다|to play baseball": "b32-7", "수영하다|to swim": "b32-8", "테니스 치다|to play tennis": "b32-9", "골프 치다|to play golf": "b33-1", "맑다|to be clear or sunny": "b34-1", "흐리다|to be cloudy": "b34-2", "비가 오다|to rain": "b34-3", "눈이 오다|to snow": "b34-4", "따뜻하다|to be warm": "b34-5", "시원하다|to be pleasantly cool": "b34-6", "봄|spring": "b34-7", "여름|summer": "b34-8", "가을|autumn": "b34-9", "겨울|winter": "b35-1", "춥다|to be cold": "b36-1", "덥다|to be hot": "b36-2", "어렵다|to be difficult": "b36-3", "쉽다|to be easy": "b36-4", "무겁다|to be heavy": "b36-5", "가볍다|to be light in weight": "b36-6", "맵다|to be spicy": "b36-7", "무섭다|to be scary": "b36-8", "귀엽다|to be cute": "b36-9", "짜다": "b37-1", "여기": "b38-2", "저기": "b37-3", "거기": "b38-3", "아르바이트하다": "b37-6"});
   /* 단어 그림: 새 그림이 있는 단어는 art를 'wa:<id>'로 바꿈. 모든 화면이 artHTML(w.art)로 그리므로 여기 한 곳에서 바뀜.
      그림은 <svg> 안의 <image>라서 기존 그림(svg)에 걸린 크기·애니메이션 규칙을 그대로 받음.
      mode 'il' = 어휘 앱 그림판(4:3, 160×120, 둘레 여백) / 'sq' = 한글 앱 그림판(정사각형 100×100, 가득) */
@@ -9771,16 +9784,24 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     return { state, owns, buy, apply };
   })();
   const StreakCore = (() => {
-    const GOAL = 7, REWARD = 100;
+    const GOAL = 3, REWARD = 100;      // 3일 연속 출석마다 포토카드 한 장 (예전 7일)
     const key = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const today = (now) => key(new Date(now));
     const yesterday = (now) => { const d = new Date(now); return key(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1)); };   // 현지 날짜 기준 (24시간 전이 아님)
     const state = (S) => { if (!S.streak) S.streak = { n: 0, last: '', days: [], rewards: [] }; const s = S.streak; if (!s.days) s.days = []; if (!s.rewards) s.rewards = []; return s; };
-    /* 학습 한 라운드를 마쳤을 때: 오늘 칸을 채움 (하루에 한 번). 7일째면 100코인을 한 번만 지급 */
+    const prevKey = (k) => { const p = String(k).split('-').map(Number); return key(new Date(p[0], p[1] - 1, p[2] - 1)); };
+    /* 이어서 출석한 날 수 (카드를 받아도 끊기지 않음) — 앨범 아래 불꽃 숫자 */
+    function runOf(s, now) {
+      if (!s || (s.last !== today(now) && s.last !== yesterday(now))) return 0;
+      const have = new Set(s.days || []); let k = s.last, n = 0; while (have.has(k) && n < 400) { n++; k = prevKey(k); }
+      return Math.max(n, Number(s.n) || 0, 1);
+    }
+    /* 학습 한 라운드를 마쳤을 때: 오늘 칸을 채움 (하루에 한 번). 3일째면 포토카드 한 장 (카드를 못 만들면 100코인) */
     function mark(S, now) {
       const s = state(S), t = today(now);
       if (s.last === t) return { changed: false, n: s.n, reward: 0 };
-      s.n = s.last === yesterday(now) && s.n >= 1 && s.n < GOAL ? s.n + 1 : 1;     // 하루를 건너뛰었거나 지난 도전을 마쳤으면 새 Day 1
+      const cont = s.last === yesterday(now) && s.n >= 1 && !s.rewards.includes(s.last);      // 어제에 이어졌고 어제가 카드 받은 날이 아니면 계속 (예전 7일 진행분은 3일째로 바로 마무리)
+      s.n = cont ? Math.min(GOAL, s.n + 1) : 1;     // 하루를 건너뛰었거나 지난 도전을 마쳤으면 새 Day 1
       s.last = t; s.days.unshift(t); if (s.days.length > 120) s.days.length = 120;
       let reward = 0, card = null;
       if (s.n === GOAL && !s.rewards.includes(t)) {
@@ -9789,17 +9810,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!card) {
           PetCore.coinDay(S, REWARD, now);
           S.coins.balance += REWARD; S.coins.earned += REWARD; reward = REWARD;
-          S.ledger.unshift({ t: now, d: REWARD, w: '7-day streak' }); if (S.ledger.length > 200) S.ledger.length = 200;
+          S.ledger.unshift({ t: now, d: REWARD, w: GOAL + '-day streak' }); if (S.ledger.length > 200) S.ledger.length = 200;
         }
       }
       return { changed: true, n: s.n, reward, card };
     }
     /* 화면에 보여 줄 상태: done = 채워진 날 수, todayDone, next = 오늘 도전할 칸(1~7) 또는 0 */
     function view(S, now) {
-      const s = S.streak || { n: 0, last: '' }, t = today(now);
-      if (s.last === t) return { done: s.n, todayDone: true, next: 0, rewarded: s.n === GOAL };
-      if (s.last === yesterday(now) && s.n < GOAL) return { done: s.n, todayDone: false, next: s.n + 1, rewarded: false };   // 어제까지 했으면 오늘 하기 전에도 유지
-      return { done: 0, todayDone: false, next: 1, rewarded: false };
+      const s = S.streak || { n: 0, last: '', rewards: [] }, t = today(now), rw = s.rewards || [], run = runOf(s, now);
+      if (s.last === t) return { done: Math.min(s.n, GOAL), todayDone: true, next: 0, rewarded: rw.includes(t), run };
+      if (s.last === yesterday(now) && s.n >= 1 && !rw.includes(s.last)) { const d = Math.min(s.n, GOAL - 1); return { done: d, todayDone: false, next: d + 1, rewarded: false, run }; }   // 어제까지 했으면 오늘 하기 전에도 유지
+      return { done: 0, todayDone: false, next: 1, rewarded: false, run };
     }
     return { GOAL, REWARD, mark, view, today };
   })();
@@ -11285,6 +11306,18 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* 31단계: 무덤 (게이지 하나가 0인 채로 이틀 지나면) — 둥근 비석 + 발바닥 + 이름 + 풀·꽃 */
   const PET_IDEAS = ['유니', '페퍼', '콩이', '팝콘'];
   const petName = () => { try { return (Pet.S && Pet.S.dog && Pet.S.dog.name) || 'your pet'; } catch (e) { return 'your pet'; } };      // 42단계: 이름 고르기 칸은 이 셋만 (입력 칸에는 예시 글자 없음)
+  /* 앨범 아래 Streak 불꽃: 테두리 없는 불꽃 안에 이어서 출석한 날 수 — 누르면 Statistics */
+  const StreakBtn = (() => {
+    const flame = (n) => { const on = n > 0, t = n > 99 ? '99+' : String(n), c = on ? ['#FF6A1F', '#FF9B1F', '#FFD84A', '#9A2F00'] : ['#CBD3D8', '#DCE2E6', '#EBEFF1', '#8D99A1'];
+      return `<svg class="fl${on ? ' lit' : ''}" viewBox="0 0 48 48" aria-hidden="true"><g class="fl-g"><path fill="${c[0]}" d="M24.6 2c.5 7.6 6.6 11.4 10.6 18 4 6.5 4.3 14.6-.5 20.2C31.5 44 27.8 46 24 46s-7.500-2-10.700-5.800C8.500 34.600 8.800 27 12.600 21.500c1-1.500 2.400-2.800 3-4.800 1.900 2.400 3.600 3 5.100 2.600C22.200 15 21.700 7.600 24.600 2z"/><path fill="${c[1]}" d="M24 15.500c.4 5.200 5.400 8.200 7.400 13.200 1.900 4.800.6 9.600-2.800 12.300-1.600 1.200-3.200 1.800-4.600 1.800s-3-.6-4.600-1.800c-3.400-2.700-4.700-7.300-2.700-12.200 1-2.500 2.600-4 3.700-6.200 1.200 1.700 2.400 2 3.300 1.200 1-2.700.5-5.500.3-8.300z"/><path fill="${c[2]}" d="M24 24c.8 3.200 4.600 5.500 5.700 9.500 1 3.600-.3 7.200-2.600 8.700-1 .7-2 1-3.100 1s-2.100-.3-3.100-1c-2.300-1.500-3.600-5.100-2.600-8.700 1.100-4 4.900-6.300 5.700-9.500z"/></g><text x="24" y="39.6" text-anchor="middle" style="font:900 ${t.length === 1 ? 19 : t.length === 2 ? 15 : 11}px/1 var(--font-ui);fill:${c[3]}">${t}</text></svg>`; };
+    const html = () => `<button class="study-cta streak-cta in-room" type="button" aria-label="Streak and statistics"><span class="sc-ic">${flame(0)}</span></button>`;
+    function paint(root) {
+      const b = root && root.querySelector('.streak-cta'); if (!b || !Pet.ready || !Pet.S) return;
+      const n = Math.max(0, Math.min(999, (Pet.streak() || {}).run | 0));      // 이어서 출석한 날 수 (3일째면 3 · 4일째면 4) if (b.dataset.n === String(n)) return;
+      b.dataset.n = String(n); b.querySelector('.sc-ic').innerHTML = flame(n); b.setAttribute('aria-label', `Streak: ${n} day${n === 1 ? '' : 's'}. Statistics`);
+    }
+    return { html, paint };
+  })();
   const StudyCTA = {
     html(cls) { const n = esc(petName()), room = /\bin-room\b/.test(cls || ''); return `<button class="study-cta study-main${cls ? ' ' + cls : ''}" type="button" aria-label="Work for ${n}"><span class="sc-ic">${room ? WORK_IC : STUDY_IC}</span><span class="sc-tx" aria-hidden="true">Work for<br><b>${n}</b></span></button>`; },      // 43단계: 펫을 위해 코인 벌러 가기
     nudge(root) {
@@ -11370,7 +11403,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   const CLOCK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   const PLACE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M12 9v7M9 13l3 3 3-3"/></svg>';
   const CHECK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-  const MY_TITLES = { room: 'My Pet', shop: 'Pet Shop', progress: '7-Day Streak' };
+  const MY_TITLES = { room: 'My Pet', shop: 'Pet Shop', progress: '3-Day Streak' };
   function myHead(title) { noteFrom(); Shell.title(title); Shell.back(myFrom ? myBack : null); Sound.song('calm'); }
   function myTabs(v, active) {
     myHead(MY_TITLES[active]);
@@ -11582,16 +11615,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const STEPS = [
       ['.it[data-k="food"]', 'Feed your pet'],
       ['.it[data-k="water"]', 'Give water'],
-      ['.bath-cta', 'Wash your pet'],      // 300단계: 목욕은 화장실 아이콘으로
+      ['.it[data-k="shampoo"]', 'Wash your pet'],      // 욕조는 아래 줄 (청소기 앞)
       ['.it[data-k="clean"]', 'Clean your room'],
       ['.rm-dog', 'Rub your pet ♥'],
-      ['.it[data-k="toys"]', 'Play with toys ♥'],
+      ['.it[data-k="toys"]', 'Toys & walks ♥'],
       ['.pr-xp', 'Fill XP for a surprise'],
       ['.pr-rank', 'Check your friends'],
       ['.quest-cta', 'Complete quests'],
       ['.pr-hud > .pr-nav button[data-k="shop"]', 'Buy food, toys & furniture'],      // 둘러보기 2판: 상점
       ['.picnic-cta', 'Go on a picnic'],      // 둘러보기 2판: 피크닉 (마당·바닷가·캠핑)
-      ['.album-cta', '7-day streak = photo card'],
+      ['.album-cta', '3-day streak = photo card'],
       ['#btnMenu', 'Pick your music in Settings'],      // 244단계
       ['.study-main.in-room', 'Study to earn coins'],
       ['.pr-gift', 'Open your gift!'],
@@ -11824,7 +11857,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       dust();
       if (E.pop && !E.pop.hidden) popPaint();
       setSpd(); paint(); setExpr();
-      Grad.paint(E); DailyQuest.paintBtn(E.room); Album.paintBtn(E.room); if (typeof Rank !== 'undefined') Rank.paintBtn(E.room); stackSide();
+      Grad.paint(E); DailyQuest.paintBtn(E.room); Album.paintBtn(E.room); StreakBtn.paint(E.room); if (typeof Rank !== 'undefined') Rank.paintBtn(E.room); stackSide();
       if (E.tg) { const on = !busy && !mode && !!Pet.visitOpen(); if (E.tg.hidden === on) E.tg.hidden = !on; }      // 214단계      // 171단계: XP 바 · 학사모/한국 버튼 · 벽 사진 · 207·208단계: 퀘스트·앨범 단추
     }
     /* 벽지·바닥: 가구·펫과 따로 있는 배경 층 (바꿔도 가구 배치·펫 상태는 그대로) */
@@ -12116,7 +12149,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!E || !E.room) return;
       const hud = E.room.querySelector('.pr-hud'); if (!hud || !hud.offsetHeight) return;
       let y = 48 - 10;      // 첫 칸 = 위 48px (오른쪽 줄: 산책 · 피크닉 · 퀘스트 · 화장실 · 상점 · 서류가방 순서)
-      hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.album-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
+      hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.album-cta):not(.streak-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
     }
     function wireFurn() {
       const st = E.stage;
@@ -13179,7 +13212,21 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       rubFlush(); palm(null);
       invPaint(); E.inv.hidden = false; E.shade.hidden = false; void E.inv.offsetWidth; E.inv.classList.add('open'); E.shade.classList.add('open');
     }
+    function affClose() {
+      if (!E || !E.aff || E.aff.hidden) return;
+      E.aff.hidden = true; E.btns.toys.setAttribute('aria-expanded', 'false');
+      if (E.inv.hidden) { E.shade.classList.remove('open'); E.shade.hidden = true; }
+    }
+    function affMenu() {      // 하트 단추: 장난감 칸이 열려 있으면 닫고, 아니면 Toy · Walk 고르기를 열고 닫음
+      if (!E.inv.hidden) { invClose(); return; }
+      if (!E.aff.hidden) { affClose(); return; }
+      rubFlush(); palm(null);
+      const rr = E.room.getBoundingClientRect(), br = E.bar.getBoundingClientRect();
+      E.aff.style.bottom = Math.round(rr.bottom - br.top + 8) + 'px';
+      E.aff.hidden = false; E.btns.toys.setAttribute('aria-expanded', 'true'); E.shade.hidden = false; void E.shade.offsetWidth; E.shade.classList.add('open');
+    }
     function invClose() {
+      affClose();
       if (E.inv.hidden) return;
       E.inv.classList.remove('open'); E.shade.classList.remove('open');
       const el = E.inv; clearTimeout(E.ivT); E.ivT = setTimeout(() => { if (!el.classList.contains('open')) { el.hidden = true; E.shade.hidden = true; } }, 240);
@@ -13670,7 +13717,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const ROOM_TIPS = [      // 241단계: 펫이 알려 주는 숨은 규칙 (실제 규칙과 같게: 산책 똥 +20 · 0이 된 뒤 이틀이면 끝 · 7일 연속 학습 = 포토카드 · 퀘스트 = XP · 0·9·12·18·21시 30분 안 = 30코인 · 리더보드 → 친구 방)
       'Pick up my poop on walks: +20 coins!',
       'Leave me alone for 2 days and I’ll die… ㅠㅠ',
-      'Study 7 days in a row for a photo card!',
+      'Study 3 days in a row for a photo card!',
       'Finish quests to earn XP!',
       'Visit at 9am, noon, 6pm, 9pm or midnight for 30 coins!',
       'Visit friends’ rooms from the Leaderboard!',
@@ -13749,16 +13796,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             <div class="rm-card" hidden></div>
           </div>
           <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 1)}${g('aff', UIC('aff'), 'Affection')}</div>${Grad.xpHTML()}${typeof Rank !== 'undefined' ? Rank.btnHTML() : ''}
-            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${WalkCTA.html()}${Picnic.btnHTML()}${DailyQuest.btnHTML()}${Bathroom.btnHTML()}
-            <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav>${StudyCTA.html('in-room')}${Album.btnHTML()}${Grad.btnHTML()}</div>
+            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${Picnic.btnHTML()}${DailyQuest.btnHTML()}
+            <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav>${StudyCTA.html('in-room')}${Album.btnHTML()}${StreakBtn.html()}${Grad.btnHTML()}</div>
           <div class="pr-pop" role="dialog" aria-label="Cleanliness" hidden></div>
           <div class="pr-ckp" role="dialog" aria-label="Active time" hidden></div>
           <div class="pr-tut" hidden></div>
           <p class="pr-msg" role="status" aria-live="polite"></p>
           <div class="pr-panel" hidden></div>
-          <div class="rm-bar pr-bar">${btn('food', CARE_IC[SP.id].food, 'Feed')}${btn('water', CARE_IC[SP.id].water, 'Water')}${btn('clean', ICV, 'Clean Room')}${btn('toys', TOYBOX_IC, 'Toys')}</div>
+          <div class="rm-bar pr-bar">${btn('food', CARE_IC[SP.id].food, 'Feed')}${btn('water', CARE_IC[SP.id].water, 'Water')}${btn('shampoo', Bathroom.iconHTML(), 'Bathroom')}${btn('clean', ICV, 'Clean Room')}${btn('toys', UIC('aff'), 'Toy or walk')}</div>
           <div class="pr-shade" hidden></div>
           <div class="pr-inv" role="dialog" aria-label="Toys" hidden><button type="button" class="iv-grip" aria-label="Close"><i></i></button><p class="iv-tip" role="status"></p><div class="iv-list"></div></div>
+          <div class="pr-aff" role="menu" aria-label="Affection" hidden><button type="button" class="af-b" data-k="toy" role="menuitem" aria-label="Toy">${TOYBOX_IC}<b>Toy</b></button><button type="button" class="af-b" data-k="walk" role="menuitem" aria-label="Walk">${WALK_IC}<b>Walk</b></button></div>
         </div>`;
         v.appendChild(sec);
         const q = (s) => sec.querySelector(s);
@@ -13768,7 +13816,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           dust: q('.pr-dustl'), mess: q('.pr-messl'), rug: q('.pr-rug'), cab: q('.pr-cabl'), furn: q('.pr-furn:not(.pr-furnf)'), furnF: q('.pr-furnf'), glow: q('.pr-glowl'), items: q('.pr-items'), vac: q('.pr-vac'), msg: q('.pr-msg'), panel: q('.pr-panel'), pop: q('.pr-pop'), tut: q('.pr-tut'), sleep: q('.pr-sleep'), clock: q('.pr-clock'), ckp: q('.pr-ckp'), sponge: q('.sponge'), card: q('.rm-card'), bar: q('.pr-bar'), tb: q('.pr-toyb'), mouth: q('.pt-mouth'), inv: q('.pr-inv'), shade: q('.pr-shade'), palm: q('.pr-palm'), state: app.querySelector('.logo .pr-state') || h('span'),
           g: { food: q('.pr-g.food'), water: q('.pr-g.water'), clean: q('.pr-g.clean'), aff: q('.pr-g.aff') }, btns: {} };
         sec.querySelectorAll('.it').forEach((b) => { E.btns[b.dataset.k] = b; });
-        E.btns.shampoo = q('.bath-cta');      // 300단계: 샴푸 단추 → 화장실 아이콘 (샴푸 개수·선물 상자 도착·청결 힌트도 여기로)
+        E.aff = q('.pr-aff');      // 하트 단추를 누르면 Toy · Walk 두 가지
         /* 214단계: 정해진 시간 방문 보상 말풍선 — 누르면 30코인 */
         E.tg = q('.tg-bub');
         if (E.tg) {
@@ -13780,8 +13828,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             plus(`+${r.gain} coins`, 'coin'); beHappy(); setTimeout(() => { if (L && L.alive) say('고마워!', 1800); }, 1300);
           });
         }
-        const act = { food: () => feedOrWater('food'), water: () => feedOrWater('water'), shampoo: startBath, clean: startClean, toys: invOpen };
+        const act = { food: () => feedOrWater('food'), water: () => feedOrWater('water'), shampoo: startBath, clean: startClean, toys: affMenu };
         Object.entries(E.btns).forEach(([k, b]) => b.addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); if (k !== 'toys') invClose(); act[k](); }));
+        E.aff.querySelectorAll('.af-b').forEach((b) => b.addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); affClose(); if (b.dataset.k === 'walk') Shell.go(WalkScreen, {}); else invOpen(); }));      // Toy = 장난감 인벤토리 · Walk = 목줄·똥봉투 사는 산책 준비 화면
         E.shade.addEventListener('pointerdown', (e) => { e.preventDefault(); invClose(); });                     // 바깥을 누르면 닫힘
         { const grip = E.inv.querySelector('.iv-grip'); let gy = null;                                              // 손잡이: 누르거나 아래로 끌면 닫힘
           grip.addEventListener('click', () => invClose());
@@ -13809,16 +13858,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         window.__furnState = () => ({ inHouse: E.inHouse || null, houseGo: !!E.houseGo, dy: E.dy || 0, useId: E.useId || null, front: [...E.furnF.querySelectorAll('.f-item')].map((e) => e.dataset.id), lit: furnEls().filter((e) => e.classList.contains('lit')).map((e) => e.dataset.id), glows: E.glow.children.length, peek: !!document.querySelector('.f-peek') });
         window.__dishSpot = (food) => { const d = dishSpot(food); return d && { x: Math.round(d.x), y: Math.round(d.y), w: Math.round(d.w) }; };
         sec.querySelector('.study-main').addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
-        { const wb = sec.querySelector('.walk-cta'); if (wb) wb.addEventListener('click', () => { Sound.tap(); Shell.go(WalkScreen, {}); }); }
         Grad.wire(E);      // 171단계: 졸업 버튼·한국 버튼·벽 사진
         if (typeof Friends !== 'undefined') { try { Friends.room(E, sec); } catch (e) { console.warn('friends room', e); } }
         try { Picnic.room(E, sec); } catch (e) { console.warn('picnic room', e); }      // 265단계: 피크닉 단추 · 피크닉 중이면 빈 방      // 226단계: 외출 중 빈 방 · 친구 펫 손님
         { const qb = sec.querySelector('.quest-cta'), ab = sec.querySelector('.album-cta');      // 207·208단계: 오늘의 퀘스트 · 포토카드 앨범
           if (qb) qb.addEventListener('click', () => { Sound.tap(); DailyQuest.open(); });
           if (ab) ab.addEventListener('click', () => { Sound.tap(); Shell.go(Album.Screen); });
+          { const sb = sec.querySelector('.streak-cta'); if (sb) sb.addEventListener('click', () => { Sound.tap(); Shell.go(Stats, {}); }); }      // 앨범 아래: 나의 Streak · Statistics
           const rb = sec.querySelector('.pr-rank'); if (rb) rb.addEventListener('click', () => { Sound.tap(); Shell.go(Rank.Board); });      // 226단계: 명예의 전당
           try { if (rb && typeof Chat !== 'undefined') Chat.badgeOn(rb); } catch (e) { /* 무시 */ }      // 305단계: 새 채팅 수
-          DailyQuest.paintBtn(sec); Album.paintBtn(sec); if (typeof Rank !== 'undefined') Rank.paintBtn(sec); }
+          DailyQuest.paintBtn(sec); Album.paintBtn(sec); StreakBtn.paint(sec); if (typeof Rank !== 'undefined') Rank.paintBtn(sec); }
         E.moveB = null;      // 279단계: 가구 옮기기 버튼은 없앰 — 가구를 1초 꾹 누르면 들림      // 164단계: 가구 옮기기 버튼      // 80단계: 산책      // 26단계: 언제든 공부하러
         L.on(document, 'pointerdown', (e) => { if (!E.ckp.hidden && !e.target.closest('.pr-ckp') && !e.target.closest('.pr-clock')) E.ckp.hidden = true; });
         sec.querySelectorAll('.pr-nav button').forEach((nb) => nb.addEventListener('click', () => { if (busy || mode || nb.dataset.k === 'room') return; Sound.tap(); Shell.go(Shop, {}); }));     // 방의 옆 버튼은 방·상점만 (7-Day Streak는 홈 화면에)
@@ -14247,8 +14296,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 7-Day Streak: 7일 연속 학습 → 100코인 (예전 통계 화면 자리. 기록 자료는 그대로 저장됨) ───────── */
   const CHEST_IC = (open) => `<svg viewBox="0 0 48 48" aria-hidden="true">${open ? '<path d="M8 20 12 7h24l4 13z" fill="#C98A3C"/><path d="M12 7h24l1.6 5H10.4z" fill="#E3A85A"/><circle cx="17" cy="17" r="4" fill="#FFD23E" stroke="#E5A91C" stroke-width="1.4"/><circle cx="25" cy="14.5" r="4.4" fill="#FFD23E" stroke="#E5A91C" stroke-width="1.4"/><circle cx="32" cy="17.5" r="3.6" fill="#FFD23E" stroke="#E5A91C" stroke-width="1.4"/>' : '<path d="M8 22v-4c0-7 5-11 16-11s16 4 16 11v4z" fill="#E3A85A"/><path d="M8 18c2-5 7-7 16-7s14 2 16 7" fill="none" stroke="#C98A3C" stroke-width="2"/>'}<rect x="6" y="20" width="36" height="21" rx="4" fill="#D9963F"/><rect x="6" y="20" width="36" height="5" fill="#B9762B"/><rect x="11" y="20" width="5" height="21" fill="#F2C063"/><rect x="32" y="20" width="5" height="21" fill="#F2C063"/><rect x="20.5" y="21" width="7" height="9" rx="2" fill="#FFE08A" stroke="#B9762B" stroke-width="1.6"/><circle cx="24" cy="25.5" r="1.4" fill="#B9762B"/></svg>`;
   /* 7칸 줄: 7-Day Streak 화면과 홈 화면 카드가 같이 씀 */
-  const streakDays = (st) => `<ol class="sk-days">${[1, 2, 3, 4, 5, 6, 7].map((n) => { const done = n <= st.done, next = n === st.next;
-    return `<li class="${done ? 'done' : next ? 'next' : 'todo'}${n === 7 ? ' last' : ''}" aria-label="Day ${n}${done ? ', done' : next ? ', today' : ''}"><span class="dot">${n === 7 ? `<span class="sk-card">${ALBUM_IC}</span>` : done ? TAB_IC.progress : `<b>${n}</b>`}${done ? `<i class="ck">${CHECK_IC}</i>` : ''}</span><small>Day ${n}</small></li>`; }).join('')}</ol>`;
+  const streakDays = (st) => `<ol class="sk-days" style="--n:${StreakCore.GOAL}">${Array.from({ length: StreakCore.GOAL }, (_, i) => i + 1).map((n) => { const done = n <= st.done, next = n === st.next, G = StreakCore.GOAL;
+    return `<li class="${done ? 'done' : next ? 'next' : 'todo'}${n === G ? ' last' : ''}" aria-label="Day ${n}${done ? ', done' : next ? ', today' : ''}"><span class="dot">${n === G ? `<span class="sk-card">${ALBUM_IC}</span>` : done ? TAB_IC.progress : `<b>${n}</b>`}${done ? `<i class="ck">${CHECK_IC}</i>` : ''}</span><small>Day ${n}</small></li>`; }).join('')}</ol>`;
   const Progress = {
     id: 'progress',
     mount(v) {
@@ -14258,9 +14307,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const sec = h('section', 'streak'); v.appendChild(sec);
         const paint = () => {
           const st = Pet.streak();
-          sec.innerHTML = `<h2 class="h-title">7-Day Streak</h2><p class="sk-p">Learn every day for 7 days to earn a new photocard!</p>
+          sec.innerHTML = `<h2 class="h-title">3-Day Streak</h2><p class="sk-p">Learn every day for 3 days to earn a new photocard!</p>
             ${streakDays(st)}
-            <p class="sk-rule">${ALBUM_IC}<span>7 days in a row = 1 photocard</span></p>
+            <p class="sk-rule">${ALBUM_IC}<span>3 days in a row = 1 photocard</span></p>
             ${st.todayDone ? `<p class="sk-done">${CHECK_IC}<span>Done for today! See you tomorrow.</span></p>` : ''}
             <div class="sk-acts"><button class="study-cta sk-al" type="button" aria-label="Album"><span class="sc-ic">${ALBUM_IC}</span><span class="sc-tx" aria-hidden="true"><b>Album</b></span></button><button class="study-cta sk-go" type="button" aria-label="Work for ${esc(petName())}"><span class="sc-ic">${WORK_IC}</span><span class="sc-tx" aria-hidden="true">Work for<br><b>${esc(petName())}</b></span></button></div>`;      // 228단계: 방의 앨범 · Work for 단추와 같은 모양
           const go = sec.querySelector('.sk-go'); if (go) go.addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
@@ -14280,7 +14329,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     },
     reward() {
       if (document.querySelector('.sk-fx')) return;
-      const el = h('div', 'sk-fx', `<div class="box" role="alertdialog" aria-label="7-day streak complete! +100 coins"><div class="chest">${CHEST_IC(false)}</div><b>7-day streak complete!</b><span class="amt">${coinIc()} +100 coins</span></div>`);
+      const el = h('div', 'sk-fx', `<div class="box" role="alertdialog" aria-label="3-day streak complete! +100 coins"><div class="chest">${CHEST_IC(false)}</div><b>3-day streak complete!</b><span class="amt">${coinIc()} +100 coins</span></div>`);
       document.body.appendChild(el);
       const close = () => { if (el.isConnected) { el.classList.add('out'); setTimeout(() => el.remove(), 260); } };
       el.addEventListener('click', close);
@@ -15714,7 +15763,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
 
   const Bathroom = (() => {
     const ICON = BATH_DIR + 'art/shared/bathroom-icon.png';
-    const btnHTML = () => `<button class="study-cta bath-cta in-room" type="button" aria-label="Bathroom"><span class="sc-ic"><img class="bt-ic" src="${ICON}" alt="" draggable="false"><b class="n"></b></span><span class="sc-tx" aria-hidden="true"><b>Bath</b></span></button>`;
+    const iconHTML = () => `<img class="bt-ic" src="${ICON}" alt="" draggable="false">`;      // 아래 줄 욕조 단추 그림 (청소기 앞)
     const ROLLER = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="15" height="6" rx="2" fill="#7EC8E3" stroke="#3E8FB0" stroke-width="1.6"/><path d="M18 6.5h2.2v5.2H11v3" fill="none" stroke="#6B7680" stroke-width="1.8" stroke-linejoin="round"/><rect x="9.2" y="14.3" width="3.6" height="7" rx="1.4" fill="#F2A93B" stroke="#C47F14" stroke-width="1.2"/></svg>';
     const STEP = { idle: '', brace: 'Jump in', enter: 'Jump in', play: 'Splash!', leave: 'Hop out', land: 'Hop out', soap: 'Scrub', rinse: 'Rinse', dry: 'Dry', saving: '', done: 'All clean!', retry: 'Try again', refused: '' };
     const MANUAL = ['soap', 'rinse', 'dry'];
@@ -15922,7 +15971,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       });
       body.appendChild(wrap);
     }
-    return { btnHTML, Screen, shopBody, ICON };
+    return { iconHTML, Screen, shopBody, ICON };
   })();
   /* 171단계: 졸업(서울 유학) 좌표 — 원본 2048 기준 (build/make_grad.py · grad_kit.py · make_campus2.py가 만듦) */
   const GRAD_META = {"canvas":2048,"petAtlas":{"size":2048,"inset":24,"cell":400,"columns":5,"rows":5,"travelRow":["boardWalk","boardStep","peek","wave","graduationPortrait"],"classRows":["listen","actionStart","actionPeak","actionEnd"],"classColumns":["navy","pink","black","whiteNavy","whitePink"]},"objectsFile":"Campus_Objects_2048.png","objects":{"planeBoard":[12,114,488,283],"planeCruise":[524,133,488,246],"planeLand":[1036,119,488,273],"windowGlass":[1602,12,379,488],"owlIdle":[97,524,318,488],"owlPoint":[555,524,426,488],"owlRead":[1105,524,349,488],"lectern":[1584,524,416,488],"chair":[111,1036,289,488],"desk":[524,1143,488,274],"photoFrame":[1038,1036,484,488],"capButton":[1548,1091,488,378],"koreaButton":[89,1548,334,488],"ticket":[524,1617,488,350],"suitcase":[1127,1548,306,488],"windowRim":[1602,1548,379,488]},"roomFile":"Campus_20_Seats_2048.png","cabin":{"file":"Seoul_Cabin_Window_2048.png","windowGlassPolygon":[[1494,1000],[1494,1040],[1493,1083],[1491,1127],[1488,1171],[1481,1217],[1471,1262],[1455,1308],[1432,1351],[1406,1391],[1372,1426],[1333,1455],[1290,1476],[1244,1491],[1195,1499],[1148,1503],[1102,1504],[1058,1504],[1014,1504],[970,1504],[924,1504],[879,1503],[833,1498],[786,1489],[740,1473],[697,1452],[658,1422],[624,1390],[596,1349],[573,1307],[557,1262],[545,1217],[539,1171],[534,1127],[531,1084],[529,1042],[529,1000],[529,957],[531,915],[532,870],[537,825],[544,779],[555,735],[570,688],[593,645],[619,604],[653,568],[692,541],[737,519],[784,508],[833,503],[882,503],[926,503],[970,503],[1014,503],[1057,503],[1101,503],[1146,503],[1194,503],[1244,506],[1292,518],[1338,537],[1377,567],[1411,601],[1437,643],[1458,688],[1473,733],[1483,781],[1488,826],[1493,870],[1494,915],[1494,957]],"windowFaceRect":[534,603,957,957]},"lecture":{"owlBox":[850,248,385,380],"lecternInBackground":[1166,437,160,188]},"seats":[{"seat":1,"centerX":358,"petTop":604,"petSize":236,"clipY":808,"desk":[244,762,227,128]},{"seat":2,"centerX":691,"petTop":604,"petSize":236,"clipY":808,"desk":[578,762,227,128]},{"seat":3,"centerX":1024,"petTop":604,"petSize":236,"clipY":808,"desk":[910,762,227,128]},{"seat":4,"centerX":1357,"petTop":604,"petSize":236,"clipY":808,"desk":[1244,762,227,128]},{"seat":5,"centerX":1690,"petTop":604,"petSize":236,"clipY":808,"desk":[1576,762,227,128]},{"seat":6,"centerX":324,"petTop":925,"petSize":261,"clipY":1151,"desk":[200,1101,247,139]},{"seat":7,"centerX":674,"petTop":925,"petSize":261,"clipY":1151,"desk":[550,1101,247,139]},{"seat":8,"centerX":1024,"petTop":925,"petSize":261,"clipY":1151,"desk":[900,1101,247,139]},{"seat":9,"centerX":1374,"petTop":925,"petSize":261,"clipY":1151,"desk":[1250,1101,247,139]},{"seat":10,"centerX":1724,"petTop":925,"petSize":261,"clipY":1151,"desk":[1600,1101,247,139]},{"seat":11,"centerX":284,"petTop":1253,"petSize":284,"clipY":1499,"desk":[148,1444,273,154]},{"seat":12,"centerX":654,"petTop":1253,"petSize":284,"clipY":1499,"desk":[518,1444,273,154]},{"seat":13,"centerX":1024,"petTop":1253,"petSize":284,"clipY":1499,"desk":[888,1444,273,154]},{"seat":14,"centerX":1394,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1258,1444,273,154]},{"seat":15,"centerX":1764,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1628,1444,273,154]},{"seat":16,"centerX":252,"petTop":1584,"petSize":310,"clipY":1852,"desk":[102,1791,301,169]},{"seat":17,"centerX":638,"petTop":1584,"petSize":310,"clipY":1852,"desk":[488,1791,301,169]},{"seat":18,"centerX":1024,"petTop":1584,"petSize":310,"clipY":1852,"desk":[874,1791,301,169]},{"seat":19,"centerX":1410,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1260,1791,301,169]},{"seat":20,"centerX":1796,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1646,1791,301,169]}],"backdropsFile":"Seoul_Flight_Backgrounds_2048.png","backdrops":{"depart":[0,0,1024,1024],"sky":[1024,0,1024,1024],"approach":[0,1024,1024,1024],"land":[1024,1024,1024,1024]},"groupSheets":{"files":["Seoul_Boarding_18_2048.png","Seoul_Window_18_2048.png","Graduation_Portraits_18_2048.png"],"colCount":5,"rowCount":4,"left":24,"top":224,"cell":400,"speciesOrder":["maltese","italian_greyhound","shih_tzu","pomeranian","golden_retriever","yorkshire_terrier","jack_russell","chihuahua","orange_tabby","blue_cat","siamese","ragdoll","white_rabbit","lop_rabbit","golden_hamster","dwarf_hamster","giraffe","sloth"]},"suitcaseWalk":{"file":"Seoul_Suitcase_Walk_18_2048.png","size":2048,"columns":6,"rows":6,"inset":16,"cell":336,"framesPerPet":2,"phaseOrder":["stride","passing"],"baselineInCell":324,"speciesOrder":["maltese","italian_greyhound","shih_tzu","pomeranian","golden_retriever","yorkshire_terrier","jack_russell","chihuahua","orange_tabby","blue_cat","siamese","ragdoll","white_rabbit","lop_rabbit","golden_hamster","dwarf_hamster","giraffe","sloth"],"frameDurationMs":200,"packedWithSuitcase":true},"app":["maltese","greyhound","shihtzu","pom","golden","yorkie","jrt","chihuahua","korshort","british","siamese","ragdoll","minirex","lop","hamster","djungarian","giraffe","sloth"],"pack":{"kit":{"size":[1024,808],"r":{"capButton":[0,0,192,192],"koreaButton":[196,0,192,192],"ticket":[392,0,192,192],"owlIdle":[588,0,159,244],"owlPoint":[751,0,213,244],"owlRead":[0,248,174,244],"planeBoard":[178,248,488,283],"planeCruise":[0,535,488,246],"planeLand":[492,535,488,273]}}},"frameHole":[74,78,336,328,484,488],"files":{"flight":1800,"cabin":1600,"campus":1800},"acts":["Typing on a laptop","Raising a paw to ask a question","Reading a book","Taking notes with a pencil","Passing a handout to a friend","Looking out the window, ears up","Nodding along with headphones","Eating a piece of gimbap","Following the chalk on the board","Studying a chart with a magnifier","Practicing a presentation","Organizing notes with sticky tabs","Writing with a carrot pen","Lifting a floppy ear and nodding","Snacking on sunflower seeds","Reviewing seed word cards","Checking the horns in a hand mirror","Dozing off, then waking up"],"sheets":{"flightcab":{"size":[1800,3404],"flight":[0,0,1800,1800],"cabin":[0,1804,1600,1600]}},"room2":{"size":[1518,2408],"seats":[{"seat":1,"centerX":278,"petTop":604,"petSize":236,"clipY":808,"desk":[164,762,227,128]},{"seat":2,"centerX":611,"petTop":604,"petSize":236,"clipY":808,"desk":[498,762,227,128]},{"seat":3,"centerX":907,"petTop":604,"petSize":236,"clipY":808,"desk":[794,762,227,128]},{"seat":4,"centerX":1240,"petTop":604,"petSize":236,"clipY":808,"desk":[1126,762,227,128]},{"seat":5,"centerX":244,"petTop":925,"petSize":261,"clipY":1151,"desk":[120,1101,247,139]},{"seat":6,"centerX":594,"petTop":925,"petSize":261,"clipY":1151,"desk":[470,1101,247,139]},{"seat":7,"centerX":924,"petTop":925,"petSize":261,"clipY":1151,"desk":[800,1101,247,139]},{"seat":8,"centerX":1274,"petTop":925,"petSize":261,"clipY":1151,"desk":[1150,1101,247,139]},{"seat":9,"centerX":204,"petTop":1253,"petSize":284,"clipY":1499,"desk":[68,1444,273,154]},{"seat":10,"centerX":574,"petTop":1253,"petSize":284,"clipY":1499,"desk":[438,1444,273,154]},{"seat":11,"centerX":944,"petTop":1253,"petSize":284,"clipY":1499,"desk":[808,1444,273,154]},{"seat":12,"centerX":1314,"petTop":1253,"petSize":284,"clipY":1499,"desk":[1178,1444,273,154]},{"seat":13,"centerX":172,"petTop":1584,"petSize":310,"clipY":1852,"desk":[22,1791,301,169]},{"seat":14,"centerX":558,"petTop":1584,"petSize":310,"clipY":1852,"desk":[408,1791,301,169]},{"seat":15,"centerX":960,"petTop":1584,"petSize":310,"clipY":1852,"desk":[810,1791,301,169]},{"seat":16,"centerX":1346,"petTop":1584,"petSize":310,"clipY":1852,"desk":[1196,1791,301,169]},{"seat":17,"centerX":172,"petTop":1944,"petSize":310,"clipY":2212,"desk":[22,2151,301,169]},{"seat":18,"centerX":558,"petTop":1944,"petSize":310,"clipY":2212,"desk":[408,2151,301,169]},{"seat":19,"centerX":960,"petTop":1944,"petSize":310,"clipY":2212,"desk":[810,2151,301,169]},{"seat":20,"centerX":1346,"petTop":1944,"petSize":310,"clipY":2212,"desk":[1196,2151,301,169]}],"owl":[529,248,385,380],"window":[1,5,9,13,17]}};
@@ -16394,7 +16443,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     return { ask, menu, close };
   })();
   window.__gradTry = GradTry;
-  /* Photocard series 01, awarded at the existing seven-day streak milestone. */
+  /* Photocard series 01, awarded every 3 days in a row. The book belongs to the account (it never changes when a pet graduates); each card is for the breed being raised at that time. */
   const ALBUM_IC = UIC('album');
   const QUEST_IC = UIC('quest');
   const Album = (() => {
@@ -16405,13 +16454,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return S.album;
     }
     function add(S, now) {
-      const A = data(S), D = S.dog;
+      const A = data(S), gl = S.grad && Array.isArray(S.grad.list) ? S.grad.list : [], last = gl[gl.length - 1];
+      const D = S.dog || (last && last.breed ? { id: last.pid, breed: last.breed, name: last.name, born: last.born } : null);      // 졸업 뒤 새 펫을 입양하기 전에도 카드는 마지막으로 키운 펫 것으로
       if (!D) return null;
       const grant = 'streak:' + StreakCore.today(now);
       const existing = A.cards.find(card => card.grant === grant);
       if (existing) return existing;
       const breed = breedOf(D.breed);
-      const stage = (S === Pet.S ? Pet.xp() : PetCore.xpView(S, now))?.stage;
+      let stage = ''; try { stage = (S === Pet.S ? Pet.xp() : PetCore.xpView(S, now))?.stage; } catch (e) { stage = ''; }      // 펫 상태가 어떻든 카드는 꼭 만들어짐
       const st = stage === 'baby' ? 'baby' : 'adult';
       const { rarity, m } = Series.draw((D.id || (breed + ':' + D.born)) + '|' + grant);
       const n = A.cards.reduce((max, card) => Math.max(max, Number(card.n) || 0), 0) + 1;
@@ -16498,7 +16548,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         for (let i = 0; i < shown.length; i += 9) pages.push(shown.slice(i, i + 9));
         if (!pages.length) pages.push([]);
         v.innerHTML = `<section class="al">
-          <header class="al-head"><div class="al-cov">${ALBUM_IC}</div><div><h2>${esc((SS.dog && SS.dog.name) || 'My')}'s Photocards</h2><p><b>${count}</b> designs collected</p></div></header>
+          <header class="al-head"><div class="al-cov">${ALBUM_IC}</div><div><h2>${esc((SS.profile && SS.profile.nick) || (SS.dog && SS.dog.name) || 'My')}'s Photocards</h2><p><b>${count}</b> designs collected</p></div></header>
           <div class="al-rarity" role="group" aria-label="Card rarity">
             ${[0,1,2,3].map(n => `<button type="button" data-rarity="${n}" aria-pressed="${n === rarity}" aria-label="${n ? n + ' star' : 'All cards'}">${n ? '★'.repeat(n) : 'All'}</button>`).join('')}
           </div>
@@ -16508,7 +16558,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               if (!c) return '<div class="al-slot blank" aria-hidden="true"></div>';
               const info = Series.describe(c);
               return `<button class="al-slot full" type="button" data-n="${esc(String(c.n))}" aria-label="${esc(info.title)}, ${info.rarity} star">${cardHTML(c)}</button>`;
-            }).join('') : `<div class="al-slot note">${rarity ? 'No cards of this rarity yet.' : 'Study 7 days in a row to earn your first card.'}</div>`}</div>`
+            }).join('') : `<div class="al-slot note">${rarity ? 'No cards of this rarity yet.' : 'Study 3 days in a row to earn your first card.'}</div>`}</div>`
           ).join('')}</div></div></div>
           <nav class="al-nav"><button class="al-arr prev" type="button" aria-label="Previous page" disabled>‹</button><div class="al-dots" aria-hidden="true">${pages.map((p, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div><button class="al-arr next" type="button" aria-label="Next page"${pages.length > 1 ? '' : ' disabled'}>›</button></nav>
         </section>`;
@@ -16578,7 +16628,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function zoom(c, title) {
       if (!c) return;
       const item = Series.describe(c);
-      const subtitle = [item.holo ? 'Holographic' : '', c.t ? 'Collected ' + dateTx(c.t) : '', '7-day streak'].filter(Boolean).join(' · ');
+      const subtitle = [item.holo ? 'Holographic' : '', c.t ? 'Collected ' + dateTx(c.t) : '', '3-day streak'].filter(Boolean).join(' · ');
       const el = h('div', 'pc-zoom', `<div class="pz-shade"></div><div class="pz-box" role="dialog" aria-modal="true" aria-label="${esc(item.title)} photocard">${title ? `<p class="pz-t">${title}</p>` : ''}<div class="pz-card">${cardHTML(c, true)}</div>
         <p class="pz-sub">${esc(subtitle)}</p><button class="cta pz-ok" type="button">${title ? 'Add to Album' : 'Close'}</button></div>`);
       document.body.appendChild(el);
@@ -16619,13 +16669,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* 7일째: 새 카드 뒤집어 보여 주기 */
     function reveal(c) {
       if (!c) return;
-      zoom(c, '7-day streak complete! New photocard');
+      zoom(c, '3-day streak complete! New photocard');
       const z = document.querySelector('.pc-zoom'); if (z) z.classList.add('reveal');
       try { Sound.fanfare ? Sound.fanfare() : Sound.success(); } catch (e) { /* 무시 */ }
     }
     return { add, data, cardHTML, art, artOf: oldArt, btnHTML, paintBtn, Screen, zoom, reveal, SET };      // 305단계: artOf = 펫 동작 한 칸 (채팅 이모티콘)
   })();
-  window.__album = Album;      // 확인용
+  window.__album = Album; window.__streakCore = StreakCore;      // 확인용
   /* ═════════ 207단계 → 210단계: 오늘의 퀘스트 (Today's Quests) — 언어별 ═════════
      · 퀘스트 창을 열면 먼저 언어 고르기: Korean · Japanese · Chinese · English → 고른 언어의 오늘 퀘스트 8개(영어 10개) 중 4개를 골라서 함 (226·253단계)
      · 한 개 끝낼 때마다 +1 XP → 한 언어를 다 하면 +10 XP, 세 언어를 다 하면 +30 XP (하루)
@@ -17597,7 +17647,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const L = WALK_ART.leash, r = L.rects[c] || L.rects.coral, k = hgt / L.size[1];
     return `<span class="lsh-pic" aria-hidden="true" style="width:${Math.round(r[2] * k)}px;height:${Math.round(hgt)}px;background:url(${L.img}) ${-Math.round(r[0] * k)}px 0/${Math.round(L.size[0] * k)}px ${Math.round(hgt)}px no-repeat"></span>`;
   }
-  const WalkCTA = { html: () => `<button class="study-cta walk-cta in-room" type="button" aria-label="Walk"><span class="sc-ic">${WALK_IC}</span><span class="sc-tx" aria-hidden="true"><b>Walk</b></span></button>` };
 
   /* 시트 속 민트색 하네스·목걸이·짧은 리드줄을 산 목줄 색으로 (명암은 그대로). 펫·색마다 한 번만 만들어 둠 */
   const WalkTint = (() => {
@@ -25888,7 +25937,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      · 설정(소리·계정)은 메뉴 항목이 아니라 홈 화면 맨 아래의 작은 버튼, 활동 시작 시각은 펫 방 안에서 */
   /* 228단계: 테두리 없는 단추 — 누르면 톡 튀는 반응 (화면이 그대로일 때 보임) */
   document.addEventListener('click', (e) => { const el = e.target && e.target.closest && e.target.closest('.tile-card:not(.sh-care),.gcard,.ghost,.icon-btn,.it,.be-t'); if (!el) return; el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); setTimeout(() => el.classList.remove('tap'), 360); }, true);
-  const MENU = [['stats', 'Statistics'], ['settings', 'Settings']];      // 230단계: My Pet은 위쪽 펫 단추로만 (메뉴에서 뺌)      // 151단계: Study는 서류 가방 단추로만 (메뉴에서 뺌)      // 26단계: 펫 방이 첫 화면, 공부 목차는 'Study'      // Settings = 음량·음악·저장 안내 (화면을 옮기지 않고 그 자리에서 열림)
+  const MENU = [['settings', 'Settings']];      // Statistics는 방의 앨범 아래 Streak 불꽃으로 옮김      // 230단계: My Pet은 위쪽 펫 단추로만 (메뉴에서 뺌)      // 151단계: Study는 서류 가방 단추로만 (메뉴에서 뺌)      // 26단계: 펫 방이 첫 화면, 공부 목차는 'Study'      // Settings = 음량·음악·저장 안내 (화면을 옮기지 않고 그 자리에서 열림)
   const MENU_OF = { room: 'pet', shop: 'pet', join: 'pet', quest: 'pet', stats: 'stats', progress: 'stats' };      // 그 밖의 화면(목차·게임)은 Home
   const MainMenu = (() => {
     let el = null;
@@ -26230,8 +26279,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (noStreak) return;
       sk.hidden = !Pet.ready; if (!Pet.ready) return;
       const st = Pet.streak();
-      sk.setAttribute('aria-label', `7-Day Streak: ${st.done} of 7 days${st.todayDone ? ', done for today' : ''}. 7 days in a row = a new photocard`);
-      sk.innerHTML = `<span class="hs-top"><span class="hs-ic">${TAB_IC.progress}</span><b>7-Day Streak</b></span>${streakDays(st)}`;
+      sk.setAttribute('aria-label', `3-Day Streak: ${st.done} of 3 days${st.todayDone ? ', done for today' : ''}. 3 days in a row = a new photocard`);
+      sk.innerHTML = `<span class="hs-top"><span class="hs-ic">${TAB_IC.progress}</span><b>3-Day Streak</b></span>${streakDays(st)}`;
     };
     paint(); return Pet.on(paint);
   }
