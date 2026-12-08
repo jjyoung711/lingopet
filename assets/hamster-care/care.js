@@ -289,9 +289,12 @@
       pour(g,st,{...rect,w:visualWidth},c.inlet,jug,b.height,water);
       if(st.pulse)pulseEffects(g,st.pulse,visualWidth);
     }
+    let drawFails=0;
     function paint() {
       if(!ok())return;
-      try { draw(); raf=requestAnimationFrame(paint); } catch(e) { animationError=e; }
+      // One bad frame (a browser hiccup while drawing) must not cancel the whole care; only a long run of failures does.
+      try { draw(); drawFails=0; } catch(e) { window.LingoPetHamsterCare.lastError=e; if(++drawFails>45){animationError=e;return;} }
+      raf=requestAnimationFrame(paint);
     }
     function animate(ms,fn) {
       return new Promise(resolve=>{

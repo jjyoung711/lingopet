@@ -13211,6 +13211,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     let hamsterController = null;
     async function hamsterCare(kind) {
+      // A care run that stops for no visible reason (not blocked by furniture) gets one automatic second try before any message.
+      if (await hamsterCareOnce(kind, false) === 'retry') await hamsterCareOnce(kind, true);
+    }
+    async function hamsterCareOnce(kind, retried) {
       const kit = window.LingoPetHamsterCare, life = L, room = E;
       if (!kit) { note('The hamster care artwork is still loading. Please try again.'); return; }
       const slot = kind === 'water' ? 'bottle' : 'dish';
@@ -13244,6 +13248,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         });
         if (!alive()) return;
         if (!complete) {
+          if (!blocked && !retried) return 'retry';
           note(blocked ? 'Move the bowl or bottle a little so your hamster can reach it.' : 'The care animation could not finish. Please try again.');
           return;
         }
