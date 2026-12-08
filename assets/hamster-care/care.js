@@ -140,28 +140,28 @@
     }
   }
   async function play(options) {
-    const {stage,target,pet,breed,age,kind,style,bottleKey,approach,alive,sound,onPhase} = options;
-    const water=kind==='water', key=[breed,age,kind].join('-'), poses=art.poses[key];
+    const {stage,target,kind,style,bottleKey,place,approach,motion,alive,sound,onPhase} = options;
+    const water = kind === 'water';
     const rig=water ? art.bottles[bottleKey] : art.bowls[style] || art.bowls.basic;
-    if (!rig || !poses || !target) return false;
+    if (!rig || !target) return false;
     const original=target.querySelector('img');
     if (water && !original) return false;
-    const [sheet,jug,base]=await Promise.all([
-      loadImage(path+'poses/'+key+'.webp'),water?loadImage(path+'pitcher.webp'):null,
-      water?loadImage(original.currentSrc||original.src):null
-    ]);
+    const [jug, base] = water ? await Promise.all([
+      loadImage(path + 'pitcher.webp'), loadImage(original.currentSrc || original.src)
+    ]) : [null, null];
     if (!alive() || !target.isConnected) return false;
     const canvas=document.createElement('canvas');canvas.className='hamster-care-animation';
     canvas.setAttribute('aria-hidden','true');
     canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:45;pointer-events:none';
     stage.appendChild(canvas);
     const g=canvas.getContext('2d');
-    const oldPet=pet.style.visibility, oldBase=original && original.style.visibility;
+    const oldBase=original && original.style.visibility;
+    let player;
     let raf=0,active=true, animationError;
     let interrupt; const interrupted=new Promise(resolve=>{interrupt=resolve;});
     const onAbort=()=>interrupt(false);
     if(options.signal)options.signal.addEventListener("abort",onAbort,{once:true});
-    const st={level:0,cap:0,pour:0,actor:false,f:0,retract:0,dir:1,dpr:1};
+    const st={level:0,cap:0,pour:0,dpr:1};
     const ok=()=>active && !animationError && alive() && stage.isConnected && target.isConnected;
     function coords() {
       const b=stage.getBoundingClientRect(),r=target.getBoundingClientRect();
@@ -169,14 +169,8 @@
       const pt=water ? at(rig.tip) : at(rig.opening);
       return {b,rect,pt,inlet:water?at(rig.inlet):pt};
     }
-    const scale=()=>options.petHeight()/poses.height;
-    function center(c,frame,direction) {
-      const m=poses.mouth[frame],s=scale(),pull=water?st.retract:0;
-      return {x:c.pt[0]-direction*((m[0]-256)*s+pull),
-        feet:c.pt[1]+(poses.floor-m[1])*s+pull*.25};
-    }
     function draw() {
-      const c=coords(), {b,rect,pt}=c;
+      const c=coords(), {b,rect}=c;
       st.dpr=Math.min(2,window.devicePixelRatio||1);
       const w=Math.max(1,Math.round(b.width*st.dpr)),h=Math.max(1,Math.round(b.height*st.dpr));
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
@@ -184,11 +178,6 @@
       if(water)bottle(g,rect,base,rig,st.level,st.cap);
       else if(st.level>0)dish(g,rect,rig.opening,st.level);
       pour(g,st,rect,c.inlet,jug,b.height,water);
-      if(st.actor) {
-        const s=scale(), f=st.f, anchor=poses.mouth[f],pull=st.retract;
-        g.save();g.translate(pt[0]-st.dir*pull,pt[1]+pull*.25);g.scale(st.dir*s,s);
-        g.drawImage(sheet,f*512,0,512,512,-anchor[0],-anchor[1],512,512);g.restore();
-      }
     }
     function paint() {
       if(!ok())return;
@@ -214,33 +203,32 @@
       }))return false;
       st.pour=st.cap=0;st.level=1;
       phase('approach');
-      const c=coords(), s=scale(), reach=water?2:1;
-      const fitError=d=>{
-        const x=center(c,reach,d).x;
-        return Math.max(0, -x+s*210, x+s*210-c.b.width);
-      };
-      st.dir=fitError(-1)+1<fitError(1)?-1:1;
-      const aim=center(c,reach,st.dir);
-      await Promise.race([approach(aim.x,aim.feet,st.dir),interrupted]);
-      if(!ok())return false;
-      phase(water?'drink':'eat');
-      pet.style.visibility='hidden'; st.f=1;st.actor=true;st.retract=water?3:0;
-      if(!await animate(170,t=>{st.retract=(1-t)*3;}))return false;
-      sound(water?'drink':'eat');
-      for(let i=0;i<4;i++) {
-        st.f=water?2:1;st.retract=0;
-        if(!await animate(205,t=>{st.level=1-(i+ease(t))/4;}))return false;
-        st.f=water?3:2;
-        if(!await animate(185,t=>{st.retract=Math.sin(t*Math.PI)*(water?2:1);} ))return false;
+      const {pt, rect} = coords();
+      const plan = place(pt, rect.y + rect.h, water);
+      await Promise.race([approach(plan), interrupted]);
+      if (!ok()) return false;
+      player = await motion(plan.dir, () => coords().pt);
+      if (!ok()) return false;
+      phase(water ? 'drink' : 'eat');
+      if (player) await player.pose(1, 360);
+      else if (!await animate(360, () => {})) return false;
+      if (!ok()) return false;
+      sound(water ? 'drink' : 'eat');
+      for (let i = 0; i < 4; i++) {
+        if (!await animate(205, t => { st.level = 1 - (i + ease(t)) / 4; })) return false;
+        if (player) {
+          if (!await player.pose(.90, 110) || !await player.pose(1, 110)) return false;
+        } else if (!await animate(220, () => {})) return false;
       }
-      st.level=0;
-      if(!await animate(140,t=>{st.retract=t*3;}))return false;
+      st.level = 0;
+      if (player && !await player.pose(0, 270)) return false;
+      if (!ok()) return false;
       phase('done');return true;
     } finally {
       active=false;cancelAnimationFrame(raf);canvas.remove();
       if(options.signal)options.signal.removeEventListener("abort",onAbort);
       if(original)original.style.visibility=oldBase;
-      pet.style.visibility=oldPet;
+      player?.remove();
     }
   }
   window.LingoPetHamsterCare={register, itemFor, starter, play};
