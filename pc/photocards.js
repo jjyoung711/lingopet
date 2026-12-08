@@ -276,11 +276,14 @@
     return ((value ^ value >>> 16) >>> 0) / 0x100000000;
   }
 
-  function draw(grantKey) {
+  // opt.holo: 0 = 홀로 없음 (일반·희귀만) · 1 = 꼭 홀로 · 0~1 사이 = 그 확률로 홀로 (안 나오면 일반·희귀) · 없으면 기본 확률(70/25/5)
+  function draw(grantKey, opt) {
     const seed = config.series + '|' + grantKey;
-    const p = unit(seed, 'tier') * 100;
-    const [common, uncommon] = config.weights;
-    const rarity = p < common ? 1 : p < common + uncommon ? 2 : 3;
+    const [common, uncommon, rare] = config.weights, h = opt && typeof opt.holo === 'number' ? opt.holo : null;
+    let rarity;
+    if (h === null) { const p = unit(seed, 'tier') * 100; rarity = p < common ? 1 : p < common + uncommon ? 2 : 3; }
+    else if (h >= 1 || (h > 0 && unit(seed, 'holo') < h)) rarity = 3;
+    else rarity = unit(seed, 'tier') * (common + uncommon) < common ? 1 : 2;      // 홀로가 아니면 일반 70 : 희귀 25 비율로
     const m = config.tiers[rarity - 1][Math.floor(unit(seed, 'scene') * setSize)].id;
     return { rarity, m };
   }

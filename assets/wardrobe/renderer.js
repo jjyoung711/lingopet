@@ -155,9 +155,20 @@
       // Source-atop keeps the source sprite's alpha, including its antialiased edges.
       ctx.globalCompositeOperation = 'source-atop';
       const sx = w / sheet.size[0], sy = h / sheet.size[1];
-      for (let i = 0; i < sheet.frames.length; i++) {
-        const fit = sheet.frames[i];
-        if (fit) dressFrame(ctx, sheet.rects[i], fit, textures.get(fit[6] || 'front'), sx, sy);
+      const bowl = sheet.bowl && bowlLayer(base, sheet.bowl);
+      try {
+        for (let i = 0; i < sheet.frames.length; i++) {
+          const fit = sheet.frames[i];
+          if (!fit) continue;
+          const texture = textures.get(fit[6] || 'front');
+          if (i && bowl) {
+            bowl.draw(ctx, sheet.rects[i], fit, texture, sheet.bowl.frames[i].headMatrix);
+          } else {
+            dressFrame(ctx, sheet.rects[i], fit, texture, sx, sy);
+          }
+        }
+      } finally {
+        bowl?.release();
       }
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       if (!blob) throw new Error('Outfit composite unavailable');
@@ -204,8 +215,11 @@
     const theme = themes.get(themeId);
     const sheet = has(path) ? index[path] : null;
     if (!theme || !sheet?.frames?.some(Boolean) || opts.signal?.aborted) return original;
-    // Include source identity because embedded low-res versions can share the full-size atlas key.
-    const key = themeId + '\n' + path + '\n' + source;
+    // Embedded low-resolution versions can share the full-size atlas key.
+    return acquireSheet(source, themeId + '\n' + path + '\n' + source, sheet, theme, opts, original);
+  }
+
+  async function acquireSheet(source, key, sheet, theme, opts, original) {
     let entry = entries.get(key);
     if (!entry) {
       entry = {refs: 0, url: '', weight: 0, lastUse: performance.now()};
@@ -237,7 +251,123 @@
     return {url: entry.url, release};
   }
 
-  const api = {ready, has, acquire};
+  const feedArtBreeds = new Set(['capybara', 'panda', 'red_panda', 'white_poodle']);
+
+  function feedingBoundary(x, rig) {
+    const boundary = rig.boundary;
+    let i = 0;
+    while (i + 1 < boundary.length && x >= boundary[i + 1][0]) i++;
+    const [left, lower] = boundary[i];
+    const [right, upper] = boundary[i + 1] || boundary[i];
+    const t = left === right ? 0 : Math.max(0, Math.min(1, (x - left) / (right - left)));
+    return lower + t * (upper - lower);
+  }
+
+  // Match the continuous shoulder blend of the nozzle artwork.
+  function feedingPoint(x, y, rig, matrix, padding) {
+    const core = 1 - 2 * padding;
+    if (!rig?.boundary?.length || !matrix) return [padding + x * core, padding + y * core];
+    const bottom = rig.feetY - rig.pinMargin;
+    const end = Math.min(feedingBoundary(x, rig), bottom - .045);
+    const stop = Math.min(end + rig.feather, bottom);
+    const u = Math.max(0, Math.min(1, (y - end) / (stop - end)));
+    const weight = 1 - (u < .12 ? u * u / .2112 : u > .88 ? 1 - (1 - u) ** 2 / .2112 : (u - .06) / .88);
+    const [a, b, c, d, e, f] = matrix;
+    return [
+      padding + (x + weight * (a * x + c * y + e - x)) * core,
+      padding + (y + weight * (b * x + d * y + f - y)) * core
+    ];
+  }
+
+  function feedingFit(fit, rig, frame, padding) {
+    function uv(x, y) {
+      const [u, v] = feedingPoint(x / 1000, y / 1000, rig, frame?.headMatrix, padding);
+      return [u * 1000, v * 1000];
+    }
+    function polygon(points) {
+      const mapped = [];
+      for (let i = 0; i < points.length; i += 2) mapped.push(...uv(points[i], points[i + 1]));
+      return mapped;
+    }
+    const [cx, cy, width, height, angle, outline, view, holes] = fit;
+    const axis = angle * Math.PI / 180;
+    const origin = uv(cx, cy);
+    const right = uv(cx + Math.cos(axis) * width * .25, cy + Math.sin(axis) * width * .25);
+    const dx = right[0] - origin[0], dy = right[1] - origin[1];
+    const degrees = Math.hypot(dx, dy) > 1 ? Math.atan2(dy, dx) * 180 / Math.PI : angle;
+    const core = 1 - 2 * padding;
+    return [...origin, width * core, height * core, degrees, polygon(outline), view, holes?.map(polygon)];
+  }
+
+  // In bowl poses the body and garment stay fixed. The transformed head
+  // mask prevents fabric from being drawn over the lowered face.
+  function bowlLayer(base, {size, padding, rig}) {
+    const core = 1 - 2 * padding;
+    const face = document.createElement('canvas');
+    const garment = document.createElement('canvas');
+    face.width = face.height = garment.width = garment.height = size;
+    const matte = face.getContext('2d', {willReadFrequently:true});
+    const clothing = garment.getContext('2d');
+    matte.drawImage(base, 0, 0, size, size, 0, 0, size, size);
+    const original = matte.getImageData(0, 0, size, size);
+    const bottom = rig.feetY - rig.pinMargin;
+    const neckline = Array.from({length:size}, (_, x) =>
+      Math.min(bottom, feedingBoundary((x / size - padding) / core, rig)));
+    for (let y = 0; y < size; y++) {
+      const v = (y / size - padding) / core;
+      for (let x = 0, a = y * size * 4 + 3; x < size; x++, a += 4) {
+        if (!original.data[a]) continue;
+        const fraction = (neckline[x] + .016 - v) / .022;
+        original.data[a] *= Math.max(0, Math.min(1, fraction));
+      }
+    }
+    matte.putImageData(original, 0, 0);
+    return {
+      draw(ctx, rect, fit, texture, matrix) {
+        clothing.clearRect(0, 0, size, size);
+        dressFrame(clothing, [0, 0, size, size], fit, texture, 1, 1);
+        if (matrix) {
+          const [a, b, c, d, e, f] = matrix;
+          clothing.save();
+          clothing.globalCompositeOperation = 'destination-out';
+          clothing.setTransform(a, b, c, d,
+            size * (padding * (1 - a - c) + core * e),
+            size * (padding * (1 - b - d) + core * f));
+          clothing.drawImage(face, 0, 0);
+          clothing.restore();
+        }
+        ctx.drawImage(garment, rect[0], rect[1]);
+      },
+      release() { face.width = face.height = garment.width = garment.height = 1; }
+    };
+  }
+
+  async function acquireFeeding(source, themeId, opts = {}) {
+    const original = {url: source, release: noop};
+    const {breed, stage, art, size, grid, signal} = opts;
+    if (!source || !themeId || !art?.frames?.length || !grid || !size || signal?.aborted || !await ready()) return original;
+    const age = stage === 'baby' ? 'baby' : 'young';
+    const baseKey = feedArtBreeds.has(breed)
+      ? 'art/' + breed + (age === 'baby' ? '-b.webp' : '-y.webp')
+      : (age === 'baby' ? 'baby/' : 'pets/') + breed + '.webp';
+    const fit = index[baseKey]?.frames?.[0];
+    const theme = themes.get(themeId);
+    if (!theme || !fit || signal?.aborted) return original;
+
+    const [cols, rows] = grid;
+    const padding = art.padding ?? opts.padding ?? 0;
+    const bowl = !art.nozzle && art.rig?.boundary?.length
+      ? {size, padding, rig:art.rig, frames:art.frames} : null;
+    const sheet = {
+      size: [size * cols, size * rows],
+      rects: art.frames.map((_, i) => [size * (i % cols), size * Math.floor(i / cols), size, size]),
+      frames: art.frames.map(frame => feedingFit(fit, art.rig, bowl ? null : frame, padding)),
+      bowl
+    };
+    return acquireSheet(source, 'feeding\n' + themeId + '\n' + source, sheet, theme, opts, original);
+  }
+
+  const api = {ready, has, acquire, acquireFeeding};
   window.PetWardrobeRender = window.LingoOutfitArt = Object.freeze(api);
   window.addEventListener('pagehide', () => trim(true));
 }());

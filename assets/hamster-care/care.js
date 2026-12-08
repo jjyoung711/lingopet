@@ -6,6 +6,7 @@
   const clamp = (value, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, value));
   const ease = t => t * t * (3 - 2 * t);
   const images = new Map();
+  const silhouettes = new WeakMap();
   function loadImage(url) {
     if (!images.has(url)) {
       const im = new Image();
@@ -27,7 +28,19 @@
   }
   function register(list, shapes) {
     for (const f of list) {
-      if (f.sp !== 'hamster' || !(f.dish || f.id === 'ham.bowl')) continue;
+      if (f.sp !== 'hamster') continue;
+      if (f.bottle) {
+        const rig = art.bottles[f.bowl2];
+        if (rig?.size) {
+          // Keep the tank at its existing room scale and center. The extra
+          // transparent space is only for the longer sipper reach.
+          f.img = path + 'bottles/' + f.bowl2 + '.webp';
+          f.vb = rig.size.slice();
+          f.w /= rig.scale;
+        }
+        continue;
+      }
+      if (!(f.dish || f.id === 'ham.bowl')) continue;
       const theme = art.bowls[f.style] ? f.style : 'basic';
       const entry = art.bowls[theme], key = 'hamster-dry-' + theme;
       const [cx, cy, rx, ry] = entry.opening;
@@ -79,9 +92,9 @@
       g.save(); g.beginPath(); g.rect(-1,-1,3,3);
       const cap = rig.cap; g.moveTo(...cap[0]); cap.slice(1).forEach(p => g.lineTo(...p)); g.closePath();
       g.clip('evenodd'); g.drawImage(source,0,0,1,1); g.restore();
-      oval(g,rig.inlet[0],rig.inlet[1]+.018,.125,.024,'#bbc4c4');
-      oval(g,rig.inlet[0],rig.inlet[1]+.019,.099,.013,'#edf4f3');
-      g.save(); g.translate(-.22*opened,-.13*opened); polygon(g,rig.cap); g.clip();
+      oval(g,rig.inlet[0],rig.inlet[1]+.018,.125*(rig.scale||1),.024,'#bbc4c4');
+      oval(g,rig.inlet[0],rig.inlet[1]+.019,.099*(rig.scale||1),.013,'#edf4f3');
+      g.save(); g.translate(-.22*opened*(rig.scale||1),-.13*opened); polygon(g,rig.cap); g.clip();
       g.drawImage(source,0,0,1,1); g.restore();
     } else g.drawImage(source,0,0,1,1);
     if (level>0) {
@@ -110,6 +123,54 @@
       const [u,v,a]=kernels[i];grain(g,x+w*.87*u,y+h*.84*v,w*.18,a,i);
     }
     g.restore();
+  }
+  function bottleSilhouette(source, tip) {
+    if (silhouettes.has(source)) return silhouettes.get(source);
+    // Read the real fixture's opacity. The tank, upright, and base can be
+    // separated by transparent gaps where a hamster can put its nose.
+    const w = 30, h = Math.max(1, Math.round(w * source.naturalHeight / source.naturalWidth));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const context = canvas.getContext('2d', {willReadFrequently:true});
+    if (!context) return [];
+    context.drawImage(source, 0, 0, w, h);
+    const alpha = context.getImageData(0, 0, w, h).data;
+    const rectangles = [];
+    let previous = new Map();
+    for (let y = 0; y < h; y++) {
+      const next = new Map();
+      function solid(x) {
+        if (x >= w || alpha[(y * w + x) * 4 + 3] < 112) return false;
+        // The first few pixels at the very end of the nozzle are a valid
+        // tongue contact, while the rest of the tube remains solid.
+        const dx = ((x + .5) / w - tip[0]) / .055;
+        const dy = ((y + .5) / h - tip[1]) / .031;
+        return dx * dx + dy * dy >= 1;
+      }
+      for (let x = 0; x < w;) {
+        if (!solid(x)) { x++; continue; }
+        const left = x++;
+        while (solid(x)) x++;
+        const key = left + ':' + x;
+        const merged = previous.get(key);
+        if (merged) merged.bottom = (y + 1) / h;
+        const rect = merged || {left:left / w, top:y / h, right:x / w, bottom:(y + 1) / h};
+        if (!merged) rectangles.push(rect);
+        next.set(key, rect);
+      }
+      previous = next;
+    }
+    silhouettes.set(source, rectangles);
+    return rectangles;
+  }
+  function canvasContext(canvas, width, height, ratio) {
+    const w = Math.max(1, Math.round(width * ratio)), h = Math.max(1, Math.round(height * ratio));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const g = canvas.getContext('2d');
+    g.setTransform(w / (width || 1), 0, 0, h / (height || 1), 0, 0);
+    g.clearRect(0, 0, width, height);
+    return g;
   }
   function pour(g,state,r,target,source,cheight,water) {
     const t=state.pour;
@@ -140,44 +201,93 @@
     }
   }
   async function play(options) {
-    const {stage,target,kind,style,bottleKey,place,approach,motion,alive,sound,onPhase} = options;
+    const {stage,target,kind,style,bottleKey,contact,alive,sound,onPhase} = options;
     const water = kind === 'water';
     const rig=water ? art.bottles[bottleKey] : art.bowls[style] || art.bowls.basic;
-    if (!rig || !target) return false;
+    if (!rig || !target || typeof contact !== 'function') return false;
     const original=target.querySelector('img');
     if (water && !original) return false;
     const [jug, base] = water ? await Promise.all([
       loadImage(path + 'pitcher.webp'), loadImage(original.currentSrc || original.src)
     ]) : [null, null];
     if (!alive() || !target.isConnected) return false;
-    const canvas=document.createElement('canvas');canvas.className='hamster-care-animation';
-    canvas.setAttribute('aria-hidden','true');
-    canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:45;pointer-events:none';
+    const tip = water && rig.tip;
+    const solids = water ? bottleSilhouette(base, tip) : [];
+    const canvas = document.createElement('canvas');
+    const prop = document.createElement('canvas');
+    canvas.className = 'hamster-care-animation';
+    prop.className = 'hamster-care-contents';
+    canvas.setAttribute('aria-hidden', 'true');
+    prop.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none';
+    // Keep the liquid/food on the existing furniture layer. Only the jug and
+    // small effects use the transparent stage overlay.
+    const bleedX = water ? .27 : 0, bleedY = water ? .17 : 0;
+    prop.style.cssText = `position:absolute;left:${-bleedX * 100}%;top:${-bleedY * 100}%;width:${(1 + bleedX) * 100}%;height:${(1 + bleedY) * 100}%;pointer-events:none`;
+    if (water) prop.style.filter = getComputedStyle(original).filter;
     stage.appendChild(canvas);
-    const g=canvas.getContext('2d');
-    const oldBase=original && original.style.visibility;
-    let player;
+    target.appendChild(prop);
+    const oldBase = original && original.style.visibility;
     let raf=0,active=true, animationError;
     let interrupt; const interrupted=new Promise(resolve=>{interrupt=resolve;});
     const onAbort=()=>interrupt(false);
     if(options.signal)options.signal.addEventListener("abort",onAbort,{once:true});
-    const st={level:0,cap:0,pour:0,dpr:1};
+    const st={level:0,cap:0,pour:0,dpr:1,pulse:null};
     const ok=()=>active && !animationError && alive() && stage.isConnected && target.isConnected;
     function coords() {
       const b=stage.getBoundingClientRect(),r=target.getBoundingClientRect();
       const rect={x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height},at=p=>[rect.x+p[0]*r.width,rect.y+p[1]*r.height];
-      const pt=water ? at(rig.tip) : at(rig.opening);
+      const pt=water ? at(tip) : at(rig.opening);
       return {b,rect,pt,inlet:water?at(rig.inlet):pt};
+    }
+    function getSpot() {
+      const {rect,pt} = coords();
+      const {x,y,w,h} = rect;
+      const bounds = {left:x,top:y,right:x+w,bottom:y+h};
+      if (water) {
+        const place = ([left,top,right,bottom]) => ({
+          left:x+left*w, top:y+top*h, right:x+right*w, bottom:y+bottom*h
+        });
+        return {type:'nozzle', center:pt, tip:pt, bounds, floor:y+h, side:-1, el:target,
+          solidRects:solids.map(({left,top,right,bottom}) => place([left,top,right,bottom])),
+          tubeRects:rig.tubeRects?.map(place) || [],
+          tubeBounds:rig.tubeBounds && place(rig.tubeBounds)};
+      }
+      return {type:'bowl', center:pt, bounds, floor:y+h, rx:w*rig.opening[2], ry:h*rig.opening[3], el:target};
+    }
+    function pulse(p) {
+      if (!ok()) return;
+      const [x,y] = coords().pt;
+      st.level = Number.isFinite(p.level) ? clamp(p.level) : Math.max(0, st.level - .25);
+      if (canvas.dataset.phase === 'approach') phase(water ? 'drink' : 'eat');
+      st.pulse = {x:Number.isFinite(p.x) ? p.x : x, y:Number.isFinite(p.y) ? p.y : y,
+        index:Number.isFinite(p.index) ? p.index : 0, started:performance.now()};
+    }
+    function pulseEffects(g, p, width) {
+      const t = (performance.now() - p.started) / 300;
+      if (t >= 1) return;
+      g.save();
+      g.globalAlpha = (1-t) * .85;
+      for (let i = 0; i < 3; i++) {
+        const sign = i % 2 ? -1 : 1, speed = width * (.10 + i * .044);
+        const x = p.x + sign * speed * t, y = p.y + speed * ((water ? 1.5 : 2) * t*t - .73*t);
+        const dot = clamp(width * (.021 + i * .007), .65, 2.6);
+        if (water) oval(g,x,y,dot*.76,dot,'#a2dff8');
+        else grain(g,x,y,dot,sign*t*(i+1),p.index+i);
+      }
+      g.restore();
     }
     function draw() {
       const c=coords(), {b,rect}=c;
-      st.dpr=Math.min(2,window.devicePixelRatio||1);
-      const w=Math.max(1,Math.round(b.width*st.dpr)),h=Math.max(1,Math.round(b.height*st.dpr));
-      if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-      g.setTransform(w/(b.width||1),0,0,h/(b.height||1),0,0);g.clearRect(0,0,b.width,b.height);
-      if(water)bottle(g,rect,base,rig,st.level,st.cap);
-      else if(st.level>0)dish(g,rect,rig.opening,st.level);
-      pour(g,st,rect,c.inlet,jug,b.height,water);
+      st.dpr = Math.min(3, window.devicePixelRatio || 1);
+      const g = canvasContext(canvas,b.width,b.height,st.dpr);
+      const local = canvasContext(prop,rect.w*(1+bleedX),rect.h*(1+bleedY),st.dpr);
+      const fixture = {x:rect.w*bleedX,y:rect.h*bleedY,w:rect.w,h:rect.h};
+      if(water)bottle(local,fixture,base,rig,st.level,st.cap);
+      else if(st.level>0)dish(local,fixture,rig.opening,st.level);
+      const visualWidth = rect.w * (rig.scale || 1);
+      pour(g,st,{...rect,w:visualWidth},c.inlet,jug,b.height,water);
+      if(st.pulse)pulseEffects(g,st.pulse,visualWidth);
     }
     function paint() {
       if(!ok())return;
@@ -203,32 +313,14 @@
       }))return false;
       st.pour=st.cap=0;st.level=1;
       phase('approach');
-      const {pt, rect} = coords();
-      const plan = place(pt, rect.y + rect.h, water);
-      await Promise.race([approach(plan), interrupted]);
-      if (!ok()) return false;
-      player = await motion(plan.dir, () => coords().pt);
-      if (!ok()) return false;
-      phase(water ? 'drink' : 'eat');
-      if (player) await player.pose(1, 360);
-      else if (!await animate(360, () => {})) return false;
-      if (!ok()) return false;
-      sound(water ? 'drink' : 'eat');
-      for (let i = 0; i < 4; i++) {
-        if (!await animate(205, t => { st.level = 1 - (i + ease(t)) / 4; })) return false;
-        if (player) {
-          if (!await player.pose(.90, 110) || !await player.pose(1, 110)) return false;
-        } else if (!await animate(220, () => {})) return false;
-      }
+      const completed = await Promise.race([contact(getSpot, pulse), interrupted]);
+      if (!completed || !ok()) return false;
       st.level = 0;
-      if (player && !await player.pose(0, 270)) return false;
-      if (!ok()) return false;
       phase('done');return true;
     } finally {
-      active=false;cancelAnimationFrame(raf);canvas.remove();
+      active=false;cancelAnimationFrame(raf);canvas.remove();prop.remove();
       if(options.signal)options.signal.removeEventListener("abort",onAbort);
       if(original)original.style.visibility=oldBase;
-      player?.remove();
     }
   }
   window.LingoPetHamsterCare={register, itemFor, starter, play};
