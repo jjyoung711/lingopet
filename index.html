@@ -1805,9 +1805,9 @@ button.pr-g:active{transform:translateY(1px)}
 @media (prefers-reduced-motion:reduce){.pr-bar .it.care-hint,.pr-bar .it.care-hint::before,.pr-bar .it.care-hint::after,.rm-dog.care-hint .pet-body,.rm-dog.care-hint::after{animation:none}.pr-bar .it.care-hint{box-shadow:0 0 0 3px #FFC93C}}
 /* ── 가게: 벽지 · 바닥 ── */
 .dc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sh-deco{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;padding:6px;border-radius:16px;text-align:center}
-.sh-deco.on{box-shadow:inset 0 0 0 2.5px var(--mint,#2FC09A)}
-.sh-deco b{font:900 12.5px/1.15 var(--font-ui);color:var(--ink);overflow-wrap:anywhere}
+.sh-deco,.sh-door{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;padding:6px;border-radius:16px;text-align:center}
+.sh-deco.on,.sh-door.on{box-shadow:inset 0 0 0 2.5px var(--mint,#2FC09A)}
+.sh-deco b,.sh-door b{font:900 12.5px/1.15 var(--font-ui);color:var(--ink);overflow-wrap:anywhere}
 .dc-prev{display:block;width:100%;height:84px;padding:0;border:0;border-radius:12px;background-color:#EEE;background-size:cover;background-repeat:no-repeat;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .dc-prev.wall{background-position:center 30%}.dc-prev.floor{background-position:center top}
 .dc-buy,.dc-apply,.dc-eq{display:grid;place-items:center;width:100%;min-height:36px;padding:0 2px;border-radius:12px;font:900 13px/1 var(--font-ui);box-sizing:border-box;white-space:nowrap}
@@ -2922,8 +2922,8 @@ button.pr-g:active{transform:translateY(1px)}
 /* 160단계: 카드 버튼 층위 — 한 줄의 카드는 높이가 같고, 사기·받기·적용·착용 버튼(또는 Owned·Equipped 표시)은 늘 카드 맨 아래 같은 높이
    (이름이 두 줄이거나 ×개수·설명 줄이 있는 카드와 없는 카드가 섞여도) */
 .lsh-shop, .dc-grid, .sh-tiers, .shop-body .sh-grid{align-items:stretch}
-:is(.sh-item:not(.sh-bible), .sh-tier, .sh-deco, .lsh-buy) > :is(.buy, .st, .price, .ghost, .dc-eq, .dc-buy, .dc-apply, .st-in, .pl){margin-top:auto}
-:is(.sh-item:not(.sh-bible), .sh-tier, .sh-deco, .lsh-buy) > :is(.buy, .st, .price, .ghost, .dc-eq, .dc-buy, .dc-apply, .st-in, .pl) ~ :is(.buy, .st, .ghost, .dc-eq, .dc-buy, .dc-apply, .st-in, .pl){margin-top:0}
+:is(.sh-item:not(.sh-bible), .sh-tier, .sh-deco, .sh-door, .lsh-buy) > :is(.buy, .st, .price, .ghost, .dc-eq, .dc-buy, .dc-apply, .st-in, .pl){margin-top:auto}
+:is(.sh-item:not(.sh-bible), .sh-tier, .sh-deco, .sh-door, .lsh-buy) > :is(.buy, .st, .price, .ghost, .dc-eq, .dc-buy, .dc-apply, .st-in, .pl) ~ :is(.buy, .st, .ghost, .dc-eq, .dc-buy, .dc-apply, .st-in, .pl){margin-top:0}
 /*   · 버튼 자리에 놓이는 것(Owned·Equipped 표시, Wear·Take off·Put on)도 옆 카드의 사기 버튼과 같은 크기 → 윗선·아랫선이 한 줄 */
 .sh-item:not(.sh-bible) > .ghost, .sh-item:not(.sh-bible) > .st:last-child{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:44px;border-radius:14px}
 .sh-item:not(.sh-bible) > .st:last-child{padding:0 8px;font-size:14px}
@@ -3197,6 +3197,11 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .j-have small{display:block;font:700 12px/1.3 var(--font-ko,var(--font-ui));color:#6B7672;text-decoration:none}
 
 /* 197단계: 아기 그림 */
+.pr-room .rm-dog[data-expr="normal"] .pet-body > .pet-spr[data-room-hd][data-expr="normal"]:not([data-outfit-layer]){
+  background-image:var(--lp-room-idle-image)!important;
+  background-size:100% 100%!important;
+  background-position:0 0!important;
+}
 .pet-spr.baby,.pet-clip.baby{position:absolute;background-repeat:no-repeat}
 .bb-acc{position:absolute;inset:0;pointer-events:none}
 .pet-head.baby{background-repeat:no-repeat}
@@ -3403,6 +3408,13 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 .pr-stage .f-item.hold{animation:f-hold .45s ease-in forwards}
 @keyframes f-hold{from{filter:drop-shadow(0 0 0 rgba(47,192,154,0))}to{filter:drop-shadow(0 0 8px rgba(47,192,154,.95)) brightness(1.06)}}
 .tier:empty{display:none}      /* 298: 퍼센트가 없는 장난감은 표시 없음 */
+/* Decor → Doors: 카드 하나에 현관문(왼쪽)·화장실문(오른쪽)을 나란히 */
+.dr-scope{margin:0 0 8px}
+.dr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:700px){.dr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dr-prev{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%;height:118px;padding:6px 4px 4px;border-radius:12px;background-color:#EEE;box-sizing:border-box;overflow:hidden}
+.dr-img{display:block;height:100%;width:auto;max-width:46%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.dr-img.bad{visibility:hidden}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -4790,6 +4802,9 @@ svg.il.zv image{image-rendering:auto}
 
 /* 상점: 물건을 살 때 다시 그려도 카드가 새로 올라오며 튀지 않게 (같은 화면 안에서만) */
 .shop-body.keep *:not(.pop):not(.nope):not(.flash){animation:none!important}
+/* 테마별 현관문·화장실문 그림: 단추 안의 SVG 자리에 같은 크기(84×172 비율)로 — 그림이 풀리면 SVG는 감춤 (둘이 같이 보이지 않음) */
+.pr-room .rm-ent img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.pr-room .rm-ent[data-art="img"] svg{display:none}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -9832,7 +9847,26 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const it = DECO[id]; if (!it || !owns(S, id)) return { ok: false, why: 'notowned' };
       state(S)[it.kind] = id; return { ok: true };
     }
-    return { state, owns, buy, apply };
+    /* 테마별 현관문·화장실문 (코인 없음): S.deco.doors = { front, bath } — 테마 id, null = 거실 벽지를 따라감(자동)
+       doors 칸이 아예 없으면(옛 저장·옛 버전) 둘 다 자동. null은 '자동으로 돌려 둠'이라는 분명한 선택이라 계정 동기화에서 칸이 없는 것과 구별함 */
+    const DOOR_SLOTS = ['front', 'bath'];
+    let DOOR_IDS = ['basic', 'modern', 'pure_white', 'default', 'oak', 'cozy_cabin', 'forest', 'jungle_haven', 'dancheong', 'gothic', 'baroque', 'royal', 'princess', 'ribbon', 'lavender', 'space', 'moon', 'brick_pop'];      // manifest.json을 읽기 전·못 읽을 때의 목록
+    const doorIds = (list) => { if (Array.isArray(list) && list.length) DOOR_IDS = list.filter((x) => typeof x === 'string' && x); return DOOR_IDS.slice(); };
+    const doorPick = (S, slot) => { const m = S && S.deco && S.deco.doors, v = m && typeof m === 'object' ? m[slot] : null; return typeof v === 'string' && v ? v : null; };      // 직접 고른 테마 (없으면 null)
+    /* 지금 그려야 할 테마: 직접 고른 것(목록에 있을 때) → 벽지 테마와 같은 이름 → 없으면 basic */
+    const doorFollow = (S) => { const w = DECO[state(S).wall], t = w && w.theme; return t && DOOR_IDS.includes(t) ? t : 'basic'; };      // 벽지를 따라갈 때의 테마
+    function doorTheme(S, slot) { const v = doorPick(S, slot); return v && DOOR_IDS.includes(v) ? v : doorFollow(S); }
+    /* scope: 'both' | 'front' | 'bath' · id: 테마 id 또는 null(벽지 따라가기) — 고르지 않은 문과 다른 장식 칸은 그대로 */
+    function setDoors(S, scope, id) {
+      const slots = scope === 'both' ? DOOR_SLOTS : DOOR_SLOTS.includes(scope) ? [scope] : null;
+      if (!slots || (id != null && !DOOR_IDS.includes(id))) return { ok: false, why: 'unknown' };
+      const d = state(S), had = d.doors && typeof d.doors === 'object' ? d.doors : null, m = Object.assign({ front: null, bath: null }, had || {});
+      let changed = !had;
+      slots.forEach((k) => { const nv = id == null ? null : id; if (m[k] !== nv) changed = true; m[k] = nv; });
+      if (changed) d.doors = m;
+      return { ok: true, changed };
+    }
+    return { state, owns, buy, apply, DOOR_SLOTS, doorIds, doorPick, doorFollow, doorTheme, setDoors };
   })();
   const StreakCore = (() => {
     const GOAL = 3, REWARD = 100;      // 3일 연속 출석마다 포토카드 한 장 (예전 7일)
@@ -10508,6 +10542,48 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   const PLAY_ART = {"british@y":{"f":"play/british-y.webp","c":384,"p":[[191.0,351,180,321],[190.5,317,61,350],[191.5,351,73,290],[191.0,351,90,287],[191.0,351,170,349],[190.5,351,85,236]],"r":5},"korshort@y":{"f":"play/korshort-y.webp","c":384,"p":[[192.5,351,181,288],[191.5,317,83,314],[191.0,351,90,257],[191.5,351,97,270],[191.5,353,173,350],[191.5,352,94,232]],"r":5},"ragdoll@y":{"f":"play/ragdoll-y.webp","c":384,"p":[[191.5,351,166,324],[191.5,317,94,350],[191.5,352,76,290],[191.5,351,76,306],[191.5,351,159,344],[191.0,351,82,261]],"r":5},"siamese@y":{"f":"play/siamese-y.webp","c":384,"p":[[191.0,353,191,297],[191.0,318,74,327],[191.5,352,80,262],[190.5,351,103,260],[191.0,351,175,351],[191.5,352,86,220]],"r":5},"golden@y":{"f":"play/golden-y.webp","c":384,"p":[[191.5,351,51,332],[191.5,317,91,348],[191.5,352,73,334],[192.0,352,74,331],[192.0,351,162,349],[191.5,352,51,280]],"r":5},"greyhound@y":{"f":"play/greyhound-y.webp","c":384,"p":[[191.0,351,62,325],[191.5,317,93,332],[191.0,350,158,321],[191.5,350,97,310],[191.5,352,208,350],[191.5,351,56,222]],"r":5},"jrt@y":{"f":"play/jrt-y.webp","c":384,"p":[[191.0,350,105,327],[191.5,317,54,330],[191.0,351,121,311],[191.5,351,62,328],[191.0,351,103,345],[191.5,351,31,214]],"r":5},"maltese@y":{"f":"play/maltese-y.webp","c":384,"p":[[191.5,351,111,304],[191.5,317,82,320],[191.0,351,132,313],[191.5,350,103,314],[192.0,350,216,349],[191.5,351,88,268]],"r":5},"pom@y":{"f":"play/pom-y.webp","c":384,"p":[[191.5,350,62,334],[191.5,317,78,340],[191.0,350,85,311],[191.5,350,90,320],[192.0,352,146,351],[191.5,351,67,304]],"r":5},"shihtzu@y":{"f":"play/shihtzu-y.webp","c":384,"p":[[191.0,351,90,315],[191.0,317,102,333],[192.0,351,112,317],[191.5,351,90,308],[191.5,351,149,350],[191.0,351,64,283]],"r":5},"yorkie@y":{"f":"play/yorkie-y.webp","c":384,"p":[[191.0,351,112,295],[191.5,317,29,276],[191.0,351,127,303],[191.0,352,94,295],[191.5,351,130,350],[191.5,351,44,216]],"r":5},"djungarian@y":{"f":"play/djungarian-y.webp","c":384,"p":[[192.0,350,31,273],[191.0,317,67,305],[191.5,351,74,292],[191.0,351,118,335],[191.0,350,81,275],[191.0,351,58,289]],"r":5},"hamster@y":{"f":"play/hamster-y.webp","c":384,"p":[[191.0,352,31,257],[191.5,318,58,316],[191.5,351,73,298],[191.5,350,115,346],[191.5,351,102,272],[191.0,351,52,279]],"r":5},"lop@y":{"f":"play/lop-y.webp","c":384,"p":[[191.0,317,52,297],[190.5,351,178,326],[191.5,350,79,250],[191.5,351,35,232],[191.0,351,188,349],[191.0,351,147,303]],"r":2},"minirex@y":{"f":"play/minirex-y.webp","c":384,"p":[[191.5,317,32,282],[191.5,351,133,298],[191.0,351,37,213],[191.0,351,31,187],[191.5,351,154,326],[191.5,351,124,266]],"r":5},"capybara@b":{"f":"play/capybara-b.webp","c":384,"p":[[192.5,324,11,264],[192.0,352,30,267],[191.5,351,37,262],[191.0,351,72,301],[191.5,352,131,346],[191.5,352,49,256]],"r":5},"panda@b":{"f":"play/panda-b.webp","c":384,"p":[[190.5,328,13,240],[191.0,351,31,267],[191.0,350,43,253],[191.5,352,82,280],[191.5,351,114,338],[191.5,351,52,252]],"r":5},"red_panda@b":{"f":"play/red_panda-b.webp","c":384,"p":[[191.5,317,24,272],[192.0,351,59,287],[191.0,352,56,267],[191.0,351,71,255],[191.5,351,149,350],[191.5,351,69,268]],"r":5},"capybara@y":{"f":"play/capybara-y.webp","c":384,"p":[[190.5,317,28,260],[191.5,350,31,260],[191.5,350,49,248],[192.0,351,76,261],[191.0,350,182,323],[191.5,352,61,262]],"r":5},"panda@y":{"f":"play/panda-y.webp","c":384,"p":[[191.0,320,13,229],[192.0,351,33,261],[191.5,351,46,224],[191.0,352,66,273],[191.5,351,157,350],[191.0,352,52,237]],"r":5},"red_panda@y":{"f":"play/red_panda-y.webp","c":384,"p":[[191.5,318,34,268],[191.5,353,67,296],[191.0,353,76,275],[190.5,351,86,266],[192.0,352,171,349],[191.0,352,73,269]],"r":5}};
   const PLAY_CAL = {"y":[0.5,1.0,1.0,1.0],"b":[0.49,1.0,0.705,0.68]};
   /* 300단계(패치 I): 쓰다듬기·톡 누르기 = 지금 보이는 그림의 몸 윤곽(떨어진 장식·빈 공간 제외) — 모든 동물·아기/청년·좌우 반전·표정 칸 */
+  // Use a decoded full-resolution room pose only while the matching pet is undressed.
+  // The wardrobe reads the original inline atlas URL, and still owns all dressed frames.
+  const ROOM_HD_IDLE = {
+    capybara: 'capybara-b', 'capybara@y': 'capybara-y',
+    panda: 'panda-b', 'panda@y': 'panda-y',
+    'red_panda@y': 'red_panda-y', 'white_poodle@y': 'white_poodle-y',
+  };
+  function mountRoomIdleHD(sprite, key, isPlain) {
+    const id = ROOM_HD_IDLE[key];
+    if (!id) return () => {};
+    const path = 'assets/room-idle-hd/' + id + '.png';
+    let active = true, ready = false, pending = false;
+    function update() {
+      if (!active || !sprite.isConnected) return;
+      const plain = isPlain();
+      sprite.toggleAttribute('data-room-hd', plain && ready);
+      if (!plain || ready || pending) return;
+      pending = true;
+      const picture = new Image();
+      const loaded = () => {
+        if (!active || !sprite.isConnected || picture.naturalWidth !== 512 || picture.naturalHeight !== 512) return;
+        ready = true;
+        sprite.style.setProperty('--lp-room-idle-image', 'url("' + path + '")');
+        update();
+      };
+      if (picture.decode) {
+        picture.src = path;
+        picture.decode().then(loaded, () => {});
+      } else {
+        picture.onload = loaded;
+        picture.src = path;
+      }
+    }
+    const off = Pet.on(update);
+    update();
+    return () => {
+      active = false;
+      off();
+      sprite.removeAttribute('data-room-hd');
+      sprite.style.removeProperty('--lp-room-idle-image');
+    };
+  }
   function petSpriteCell(sp, cs = getComputedStyle(sp)) {
     const m = /url\(["']?(.*?)["']?\)\s*$/.exec(cs.backgroundImage);
     if (!m) return null;
@@ -10770,6 +10846,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 세션: 화면과 게임이 쓰는 창구 ───────── */
   /* 300단계: 같은 펫의 계정 저장본을 가져올 때(더 많이 진행한 기기의 기록) 이 기기에만 있던 진열장 구매·배치·선반 기록을 합침
      (그쪽에 같은 진열장이 없을 때만 · 자리가 겹치면 보관함으로 · 선반 물건이 다른 곳에 있으면 그 칸은 비움 · 코인은 그대로) */
+  /* 문 선택: 계정 기록에 그 문 칸이 '없으면'(옛 버전이 올린 기록) 이 기기의 선택을 지킴 · 칸이 있으면(null = 자동으로 돌려 둠 포함) 계정 선택을 따름 */
+  function keepDoors(L0, N) {
+    const ld = L0 && L0.deco && L0.deco.doors; if (!ld || typeof ld !== 'object' || !N.deco || typeof N.deco !== 'object') return;
+    const nd = N.deco.doors && typeof N.deco.doors === 'object' ? N.deco.doors : (N.deco.doors = {});
+    ['front', 'bath'].forEach((k) => { if (nd[k] === undefined && ld[k] !== undefined) nd[k] = ld[k]; });
+  }
   function keepCabs(L0, N) {
     if (!L0.home) return; N.home = N.home || {};
     const cab = (id) => !!(FURN[id] && FURN[id].line === 'displaycabinet'), cp = (o) => JSON.parse(JSON.stringify(o));
@@ -10923,7 +11005,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       async importData(o) {
         if (!ready || !o || !o.S) return false;
         const N = PetCore.upgrade(JSON.parse(JSON.stringify(o.S))); mergePawJewelRecord(N, S); N.mode = mode; N.rev = Math.max(S.rev || 0, N.rev || 0) + 1; N.savedAt = now();
-        try { if (S && S.dog && N.dog && S.dog.id === N.dog.id) keepCabs(S, N); } catch (e) { console.warn('keepCabs', e); }      // 300단계: 이 기기에만 있던 진열장을 잃지 않게
+        try { if (S && S.dog && N.dog && S.dog.id === N.dog.id) keepCabs(S, N); } catch (e) { console.warn('keepCabs', e); }
+        try { keepDoors(S, N); } catch (e) { console.warn('keepDoors', e); }      // 계정 기록에 문 칸이 없으면(옛 버전이 쓴 기록) 이 기기에서 고른 문을 지킴      // 300단계: 이 기기에만 있던 진열장을 잃지 않게
         const ok = await st.saveNow(N); if (!ok) return false;
         S = N; try { for (const k in o.ls || {}) localStorage.setItem(k, o.ls[k]); } catch (e) { /* 무시 */ }
         emit('change', 'import'); return true;
@@ -11137,6 +11220,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       ownsDeco(id) { return DecoCore.owns(S, id); },
       buyDeco(id, op) { const r = DecoCore.buy(S, id, now(), op); if (r.ok) commit('coins', 0); return r; },
       applyDeco(id) { const r = DecoCore.apply(S, id); if (r.ok) commit('home'); return r; },
+      doorTheme(slot) { return DecoCore.doorTheme(S, slot); },      // 지금 그려지는 문 테마 (고른 것 또는 벽지를 따라간 것)
+      doorPick(slot) { return DecoCore.doorPick(S, slot); },      // 직접 고른 테마 (null = 벽지 따라가기)
+      applyDoors(scope, id) { const r = DecoCore.setDoors(S, scope, id); if (r.ok && r.changed) commit('home'); return r; },      // 'both'|'front'|'bath' · 코인 없음 · 한 번만 저장
       bath() { return BathCore.state(S); },      // 300단계: 화장실 (소유·장착 여섯 칸)
       bathBuy(slot, theme, op) { const r = BathCore.buy(S, slot, theme, now(), op); if (r.ok) commit('coins', 0); return r; },
       bathEquip(slot, theme) { const r = BathCore.equip(S, slot, theme); if (r.ok && !r.same) commit('home'); return r; },
@@ -11675,6 +11761,64 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     <circle cx="54" cy="35" r="4.6" fill="#E5484D"/><path d="M54 40.8l8.2 13.4h-3.4v6.4h-3.2v-6.4h-3.2v6.4h-3.2v-6.4h-3.4z" fill="#E5484D"/>
     <g fill="#B5D2CD"><rect x="17" y="84" width="50" height="3.6" rx="1.8"/><rect x="17" y="92" width="50" height="3.6" rx="1.8"/><rect x="17" y="100" width="50" height="3.6" rx="1.8"/><rect x="17" y="108" width="50" height="3.6" rx="1.8"/></g>
     <circle cx="18" cy="130" r="5.2" fill="#C9CFD4"/><circle cx="16.8" cy="128.8" r="1.7" fill="#F4F7F9"/><rect x="0" y="150" width="84" height="5" rx="2.5" fill="#CDBB9B"/></svg>`;
+  /* ───────── 테마별 현관문·화장실문 그림 (assets/room-doors/) ─────────
+     거실에 있는 두 문 단추 안의 '그림'만 바꿈 (단추·소리·눌림·뱃지는 그대로). 그림이 풀리기 전·못 받았을 때는 처음의 DOOR_FRONT·DOOR_BATH(SVG)를 그대로 보여 주고,
+     풀리면 그림으로 바꿈 — 둘이 함께 보이지 않음. 연달아 바꾸면 마지막 것만. */
+  const DoorArt = (() => {
+    const BASE = 'assets/room-doors/', files = {}, loads = new Map(), pending = new Set();
+    const NAME = { basic: 'Basic', modern: 'Modern City', pure_white: 'Pure White', default: 'Old Room', oak: 'Cozy Oak', cozy_cabin: 'Cozy Cabin', forest: 'Forest Cottage', jungle_haven: 'Jungle Haven', dancheong: 'Hanok Palace', gothic: 'Gothic', baroque: 'Baroque', royal: 'Classic Royal', princess: 'Princess', ribbon: 'Ribbon Palace', lavender: 'Lavender Dream', space: 'Space', moon: 'Moon Station', brick_pop: 'Brick Pop' };
+    let man = null, manP = null, retryAt = 0;
+    const url = (id, slot) => BASE + ((files[id] && files[id][slot]) || `${id}/${slot}.png`);
+    function load(u) {      // 받고 풀어 둠 (실패하면 다음에 다시 시도할 수 있게 비움)
+      if (loads.has(u)) return loads.get(u);
+      const im = new Image(); im.decoding = 'async';
+      const p = new Promise((ok, no) => { im.onload = () => ok(im); im.onerror = () => no(new Error('door image')); im.src = u; }).then((x) => (x.decode ? x.decode().catch(() => {}).then(() => x) : x));
+      p.catch(() => { if (loads.get(u) === p) loads.delete(u); });
+      loads.set(u, p); return p;
+    }
+    function manifest() {      // manifest.json → 테마 목록 (이름은 manifest의 영어 이름)
+      if (man) return Promise.resolve(man);
+      if (!manP) manP = fetch(BASE + 'manifest.json').then((r) => { if (!r.ok) throw new Error('manifest'); return r.json(); }).then((j) => {
+        const ts = (j && j.themes || []).filter((t) => t && typeof t.id === 'string' && /^[\w-]+$/.test(t.id) && typeof t.front === 'string' && typeof t.bath === 'string');
+        if (!ts.length) throw new Error('manifest empty');
+        ts.forEach((t) => { files[t.id] = { front: t.front, bath: t.bath }; });
+        DecoCore.doorIds(ts.map((t) => t.id));
+        man = ts.map((t) => ({ id: t.id, name: (t.name && t.name.en) || NAME[t.id] || t.id }));
+        return man;
+      }).catch((e) => { manP = null; throw e; });
+      return manP;
+    }
+    const list = () => man || DecoCore.doorIds().map((id) => ({ id, name: NAME[id] || id }));      // 아직 못 읽었으면 들어 있는 목록
+    const nameOf = (id) => { const t = list().find((x) => x.id === id); return t ? t.name : NAME[id] || id; };
+    function wait(btn, slot, theme, n) {      // 못 받았을 때: 조금 뒤·인터넷이 다시 연결될 때 다시 시도 (그 사이엔 SVG)
+      pending.add(btn);
+      const ms = [1200, 2500, 5000, 10000, 20000, 40000][n]; if (ms == null) return;
+      setTimeout(() => { if (btn.isConnected && pending.has(btn) && btn.dataset.doorFail) paint(btn, slot, theme, n + 1); }, ms);
+    }
+    function paint(btn, slot, theme, again) {
+      if (!btn || !btn.isConnected) return;
+      const u = url(theme, slot);
+      if (again === undefined && btn.dataset.doorWant === u) return;      // 이미 이 그림을 기다리거나 보여 주는 중
+      btn.dataset.doorWant = u; delete btn.dataset.doorFail;
+      load(u).then(() => {
+        if (!btn.isConnected || btn.dataset.doorWant !== u) return;      // 그 사이 다른 테마로 바뀜 → 마지막 것만
+        const old = btn.querySelector(':scope > .rm-img'), im = document.createElement('img');
+        im.className = 'rm-img'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.draggable = false; im.decoding = 'async'; im.src = u;
+        (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => {
+          if (!btn.isConnected || btn.dataset.doorWant !== u) return;
+          const svg = btn.querySelector(':scope > svg');
+          if (old) old.replaceWith(im); else if (svg) svg.after(im); else btn.prepend(im);      // 단추를 통째로 다시 쓰지 않음
+          btn.dataset.art = 'img'; delete btn.dataset.doorFail; pending.delete(btn);
+        });
+      }, () => {
+        if (!btn.isConnected || btn.dataset.doorWant !== u) return;
+        const old = btn.querySelector(':scope > .rm-img'); if (old) old.remove();
+        btn.dataset.art = 'svg'; btn.dataset.doorFail = '1'; wait(btn, slot, theme, again || 0);
+      });
+    }
+    window.addEventListener('online', () => { pending.forEach((b) => { if (b.isConnected && b.dataset.doorFail) { const k = b.classList.contains('bath') ? 'bath' : 'front'; paint(b, k, DecoCore.doorTheme(Pet.S, k), 0); } else pending.delete(b); }); });
+    return { url, load, manifest, list, nameOf, paint, warm() { ['front', 'bath'].forEach((k) => load(url(DecoCore.doorTheme(Pet.S, k), k)).catch(() => {})); } };
+  })();
 
   /* ═════════ 230단계: 처음 한 번 둘러보기 — 크레파스 동그라미 + 화살표 + 한 줄 명령어. 아무 데나 누르면 다음 (1분 안에) ═════════ */
   const Tour = (() => {
@@ -11862,7 +12006,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return true;
     }
     function stopClip() {
-      clearTimeout(clipT); if (!clipOn) return; clipOn = '';
+      clearTimeout(clipT); if (typeof careHDOff === 'function') { careHDOff(); maltRigOff(); } if (!clipOn) return; clipOn = '';
       if (E && E.clip) { E.spr.style.visibility = ''; E.clip.hidden = true; E.dog.classList.remove('clip'); }
     }
     function blinkLoop() {
@@ -11930,11 +12074,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     /* 벽지·바닥: 가구·펫과 따로 있는 배경 층 (바꿔도 가구 배치·펫 상태는 그대로) */
     function paintDeco() {
-      const d = Pet.deco(), key = d.wall + '|' + d.floor; if (!E.wall || E.decoKey === key) return;
+      const d = Pet.deco(), key = d.wall + '|' + d.floor + '|' + (DecoCore.doorPick(Pet.S, 'front') || '') + '|' + (DecoCore.doorPick(Pet.S, 'bath') || ''); if (!E.wall || (E.decoKey === key && E.doorsOk)) return;      // 문 선택도 열쇠에 (벽지만 바뀌어도 따라가는 문이 바뀜) · 문 단추가 아직 없으면 다음에 다시
       E.room.classList.toggle('drafty', d.wall === 'wall-default'); oldRoomFit(E.room, E.geo);      // 228단계: 기본 벽 = 구멍 난 벽 (바깥이 보이고 바람이 들어옴) → 새 벽지를 사면 사라짐
       E.decoKey = key; E.wall.style.backgroundImage = `url(${decoPic(DECO[d.wall])})`; E.floorl.style.backgroundImage = `url(${decoPic(DECO[d.floor])})`;
       E.wall.classList.toggle('tiled', !!DECO[d.wall].sheet); E.floorl.classList.toggle('tiled', !!DECO[d.floor].sheet);      // 시트의 표면 샘플: 벽은 높이에 맞춰 옆으로 이어 붙이고, 바닥은 타일처럼 반복
       E.room.dataset.wall = DECO[d.wall].theme; E.room.dataset.floor = DECO[d.floor].theme;
+      E.doorsOk = !!(E.door && E.btns && E.btns.shampoo);
+      if (E.doorsOk) { DoorArt.paint(E.door, 'front', DecoCore.doorTheme(Pet.S, 'front')); DoorArt.paint(E.btns.shampoo, 'bath', DecoCore.doorTheme(Pet.S, 'bath')); }      // 현관문·화장실문: 고른 테마 · 안 골랐으면 벽지를 따라감
     }
     /* ── 집: 산 가구를 자리마다 그림 (러그는 먼지 아래, 나머지는 펫 뒤). 바뀐 게 있을 때만 다시 그림 ── */
     function renderHome() {
@@ -12614,6 +12760,74 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return fill;
     }
     const POUR_MS = 1560;
+    /* 먹기·마시기 접촉 칸의 512px 원화 (카피바라·판다·레서판다·흰 푸들, 두 성장 단계): 앱 시트의 같은 칸을 2배 해상도로 겹쳐 보여 줌.
+       [파일, 시트 첫 칸 번호, 열, 행] — 시트 칸 k = 앱 시트의 (첫 칸 + k)번 칸. 디코딩이 끝나기 전·실패하면 기존 칸을 그대로 씀 */
+    const CARE_HD = {
+      capybara: ['capybara-b', 24, 4, 4], 'capybara@y': ['capybara-y', 24, 4, 4], panda: ['panda-b', 24, 4, 4], 'panda@y': ['panda-y', 24, 4, 4],
+      red_panda: ['red_panda-b', 24, 4, 4], 'red_panda@y': ['red_panda-y', 24, 4, 4], white_poodle: ['white_poodle-b', 12, 4, 2], 'white_poodle@y': ['white_poodle-y', 12, 4, 2],
+    };
+    const careHDState = {};
+    function careHDLoad(key) {
+      const m = CARE_HD[key]; if (!m) return null; const url = `assets/care-hd/${m[0]}.webp`;
+      if (!(url in careHDState)) {
+        careHDState[url] = false; const im = new Image(); im.src = url;
+        (im.decode ? im.decode() : new Promise((ok, no) => { im.onload = ok; im.onerror = no; })).then(() => { careHDState[url] = true; }, () => { delete careHDState[url]; });
+      }
+      return url;
+    }
+    function careHDOff() {
+      if (!E || !E.clipHD) return;
+      E.clipHD.hidden = true; E.clip.style.visibility = '';
+    }
+    /* 말티즈 청년기 물 마시기: 방에서 보이는 원래 그림(보통 표정)을 몸·머리 두 장으로 나눈 층. 머리를 숙여 혀끝이 물그릇 물 위에 닿음 (얼굴·귀·털·장식 그대로, 새 그림 없음).
+       옷·머리·목 장식을 하고 있거나 그림이 아직 준비되지 않았으면 기존 칸을 씀 */
+    const MALT_RIG = { url: 'assets/maltese-drink/rig.webp', pv: [320, 290], root: [364, 226], tongue: 40 };
+    let maltRigReady = false, maltRigLoading = false;
+    function maltRigLoad() {
+      if (maltRigReady || maltRigLoading) return; maltRigLoading = true; const im = new Image(); im.src = MALT_RIG.url;
+      (im.decode ? im.decode() : new Promise((ok, no) => { im.onload = ok; im.onerror = no; })).then(() => { maltRigReady = true; }, () => { maltRigLoading = false; });
+    }
+    function maltRigOff() { if (E && E.rig) { E.rig.remove(); E.rig = null; } }
+    function maltRigMake(spot, dir) {
+      if (!maltRigReady || !E || !E.spr || PID !== 'maltese' || BB) return null;
+      const pet = D(), wear = Pet.accOf ? Pet.accOf() : null; if (!pet || pet.outfit || (wear && (wear.head || wear.neck))) return null;
+      const box = E.spr.getBoundingClientRect(), sb = stageBox(), flip = new DOMMatrix(getComputedStyle(E.dog.querySelector('.rm-flip')).transform).a < 0;
+      if (!box.width) return null; const k = box.width / 512;
+      const tx = sb.left + spot.cx - dir * spot.rx * 0.42, ty = sb.top + spot.cy - spot.ry * 0.05;      // 혀끝이 닿을 물 위의 점 (화면)
+      const T = [((flip ? box.right - tx : tx - box.left)) / k, (ty - box.top) / k], PH = MALT_RIG.pv, R0 = MALT_RIG.root;
+      const solve = (L) => { let best = null; for (let deg = 14; deg <= 42; deg += 2) { const a = deg * Math.PI / 180, c = Math.cos(a), s2 = Math.sin(a), vx = R0[0] - PH[0], vy = R0[1] + L - PH[1], rx = c * vx - s2 * vy, ry = s2 * vx + c * vy, dx = T[0] - (PH[0] + rx), dy = T[1] - (PH[1] + ry), cost = Math.hypot(dx, dy) + Math.abs(deg - 26) * 0.6; if (!best || cost < best.cost) best = { deg, dx, dy, cost }; } return best; };
+      const lap = solve(MALT_RIG.tongue), bow = { deg: lap.deg * 0.8, dx: lap.dx * 0.8, dy: lap.dy * 0.8 - 5 };
+      if (Math.hypot(lap.dx, lap.dy) > 150) return null;      // 너무 멀면(그릇이 입에서 멂) 기존 칸
+      const el = h('span', 'pet-rig'); el.setAttribute('aria-hidden', 'true');
+      const geom = `position:absolute;left:${E.spr.style.left};top:${E.spr.style.top};width:${E.spr.style.width};height:${E.spr.style.height};pointer-events:none`;
+      const layer = (pos) => `background:url(${MALT_RIG.url}) no-repeat ${pos} 0/200% 100%;position:absolute;inset:0`;
+      const w = 13, L = MALT_RIG.tongue, x = R0[0], y = R0[1];
+      const tongue = `<svg viewBox="0 0 512 512" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><g class="rg-t" style="transform-box:view-box;transform-origin:${x}px ${y}px;transform:scaleY(.12);transition:transform .16s ease-out"><polygon points="${x - w},${y - 2} ${x + w},${y - 2} ${x + w * .95},${y + L * .55} ${x + w * .55},${y + L * .9} ${x},${y + L} ${x - w * .55},${y + L * .9} ${x - w * .95},${y + L * .55}" fill="#EE8692"/><line x1="${x}" y1="${y + 3}" x2="${x}" y2="${y + L * .8}" stroke="#D66C7A" stroke-width="3"/></g></svg>`;
+      el.style.cssText = geom;
+      el.innerHTML = `<span style="${layer('0%')}"></span><span class="rg-h" style="${layer('100%')};transform-origin:${PH[0] / 5.12}% ${PH[1] / 5.12}%;transition:transform .3s cubic-bezier(.3,.7,.3,1)">${tongue}</span>`;
+      E.clip.after(el); E.rig = el; const head = el.querySelector('.rg-h'), tg = el.querySelector('.rg-t');
+      const place = (p, tl) => { head.style.transform = `translate(${(p.dx * k).toFixed(2)}px,${(p.dy * k).toFixed(2)}px) rotate(${p.deg.toFixed(1)}deg)`; tg.style.transform = `scaleY(${tl})`; };
+      place({ deg: 0, dx: 0, dy: 0 }, 0.12);
+      return { pose(name) { if (name === 'lap') place(lap, 1); else if (name === 'lap2') place({ deg: lap.deg, dx: lap.dx, dy: lap.dy - 3 }, 0.55); else place(bow, 0.12); }, T, lap };
+    }
+    function careHDShow(f) {
+      const key = BB && Baby.key(PID), m = key && CARE_HD[key]; if (!m || !E || !E.clipHD) return false;
+      const k = f - m[1], n = m[2] * m[3], url = careHDLoad(key);
+      if (k < 0 || k >= n || !careHDState[url]) { careHDOff(); return false; }
+      const hd = E.clipHD, cs = E.clip.style;
+      hd.style.cssText = `${cs.cssText};visibility:visible;background-image:url(${url});background-size:${m[2] * 100}% ${m[3] * 100}%;background-position:${(k % m[2]) / Math.max(1, m[2] - 1) * 100}% ${Math.floor(k / m[2]) / Math.max(1, m[3] - 1) * 100}%`;
+      hd.hidden = false; E.clip.style.visibility = 'hidden'; hd.dataset.f = f; window.__feed.hd = (window.__feed.hd || 0) + 1;
+      return true;
+    }
+    // Use the room expression layer (including worn items) for upright bookends.
+    // The contact layer keeps its original geometry at the dish or nozzle.
+    function roomCarePose(expression) {
+      playExpr = expression;
+      setExpr();
+      careHDOff(); maltRigOff();
+      if (E.clip) E.clip.hidden = true;
+      E.spr.style.visibility = '';
+    }
     let hamsterController = null;
     async function hamsterCare(kind) {
       const kit = window.LingoPetHamsterCare, life = L, room = E;
@@ -12670,6 +12884,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const life = L, aid = actId(PID), own = !!ACT_META[PID], M = ACT_META[aid], A = M[food ? 'eat' : 'drink'], row = food ? 2 : 3, made = [];
       const step = (p) => { window.__feed = Object.assign(p === 'fly' || p === 'plain' || !window.__feed ? {} : window.__feed, { kind, phase: p, own, at: Date.now() }); };
       const got = await Promise.race([actLoad(aid), life.wait(2500).then(() => false)]);
+      if (!life.alive) return;
       /* 157단계: 그릇 없이 그린 먹기·마시기 칸(eat2·drink2)이 있으면 — 방에 놓인 그릇으로 걸어가 그 그릇에서 먹음 (그릇을 숨기지 않음) */
       const C2 = !!(CLIP && clipReady && E.clip && CLIP.seq[food ? 'eat2' : 'drink2'] && CLIP.mouth2), M2 = C2 ? CLIP.mouth2[food ? 'eat' : 'drink'] : null;
       const mouthAt = (d) => { const dr = E.dog.getBoundingClientRect(), sb = stageBox(), fx = (M2[0] - FR[0]) / FR[2]; return dr.left - sb.left + dr.width * (d > 0 ? fx : 1 - fx); };
@@ -12681,13 +12896,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       };
       /* 47단계: 자기 먹기·마시기 그림이 있는 펫(요키·잭 러셀): 시트의 그림만으로 — 그릇이 그려진 그림이라 앱 그릇은 띄우지 않음(두 개로 보이지 않음)
          준비(그릇 앞) → 고개 숙이기 → 먹기·마시기 3번 반복 → 만족 → 원래 그림. 모두 같은 배율·같은 바닥선, 한 장 안의 칸만 바꿈 */
-      if (!C2 && (!own || BB) && CLIP && CLIP.seq[food ? 'eat' : 'drink'] && clipReady && E.clip) {      // 197단계: 아기는 늘 아기 먹기 칸으로
-        const q = CLIP.seq[food ? 'eat' : 'drink'], show = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; window.__feed.frames = (window.__feed.frames || '') + q.indexOf(f); };
-        stopWalk(); sleepFrame(false); step('frames'); turn(1);
-        const spot0 = (!food && BB && Baby.water(PID) === 'nozzle' && bottleSpot()) || dishSpot(food), bk0 = food ? 'eat' : 'drink', drawn = !(CLIP.bowlIn && CLIP.bowlIn[bk0] === false);      // 197단계: 아기 햄스터는 물병 꼭지에서
+      const q = (clipReady && E.clip && CLIP?.seq?.[food ? 'eat' : 'drink']) || [];
+      // BB also identifies young pets that use a dedicated stage atlas.
+      if (!C2 && (BB || (!own && q.length))) {
+        const show = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; window.__feed.frames = (window.__feed.frames || '') + q.indexOf(f); careHDShow(f); };
+        stopWalk(); sleepFrame(false); step(q.length ? 'frames' : 'plain'); turn(1);
+        const spot0 = (!food && BB && Baby.water(PID) === 'nozzle' && bottleSpot()) || dishSpot(food), bk0 = food ? 'eat' : 'drink', drawn = q.length > 0 && !(CLIP.bowlIn && CLIP.bowlIn[bk0] === false);      // 197단계: 아기 햄스터는 물병 꼭지에서
         const nozzle = !food && BB && Baby.water(PID) === 'nozzle'; let pf0 = null;
         /* 230단계: 그릇 옆(먹는 자리)으로 바로 걸어가고, 걷는 동안 사료·물을 부음 → 닿자마자 먹기 (한 걸음 물러나 멈칫·앉았다 다시 일어나는 동작 없음) */
         let want = null, free = false;
+        if (BB && q.length > 1) roomCarePose('normal');
         if (spot0 && !spot0.bottle) {      // 233단계: 그릇을 앞뒤로 옮겼으면 그 줄까지 먼저 걸어감 (아기·그림 펫도 · 허공에서 먹지 않게)
           const sb0 = stageBox(), dyD = spot0.el.getBoundingClientRect().bottom - sb0.top - sb0.height * 0.005 - homeFeet();
           if (Math.abs(dyD - (E.dy || 0)) > 6) { await goDepth(dyD); if (!life.alive) return; }
@@ -12705,19 +12923,26 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         } else if (want != null) { await moveTo(want, false, free); turn(1); await life.wait(60); if (!life.alive) return; }
         if (want != null) { E.dishUse = spot0; if (drawn) { spot0.el.style.visibility = 'hidden'; if (pf0) pf0.style.visibility = 'hidden'; } window.__feed.dish = 1; }
         const near = E.dog.getBoundingClientRect(), sb = stageBox(), poured = !!pf0 && q.length > 1;
-        show(poured ? q[1] : q[0]); E.clip.hidden = false; E.spr.style.visibility = 'hidden';      // 부었으면 앉는 첫 칸 없이 바로 숙여 먹는 칸으로
+        if (q.length) { show(poured ? q[1] : q[0]); E.clip.hidden = false; E.spr.style.visibility = 'hidden'; }      // 부었으면 앉는 첫 칸 없이 바로 숙여 먹는 칸으로
         let fb = null; const bk = food ? 'eat' : 'drink';      // 75단계: 그릇이 그려지지 않은 먹기 그림(요키·잭 러셀 새 시트)은 앱 그릇을 입 앞에 놓음
-        if (got && !E.dishUse && M && M.c && CLIP.bowlIn && CLIP.bowlIn[bk] === false && CLIP.bowlAt && CLIP.bowlAt[bk]) {
+        if (q.length && got && !E.dishUse && M && M.c && CLIP.bowlIn && CLIP.bowlIn[bk] === false && CLIP.bowlAt && CLIP.bowlAt[bk]) {
           const cr = E.clip.getBoundingClientRect(), ax = CLIP.bowlAt[bk][0], ay = CLIP.bowlAt[bk][1], w = cr.width * 0.34, m = M.c[food ? '01' : '03'], hg = w * m[3] / m[2];
           fb = h('span', 'pr-actp', actPic(aid, 0, food ? 1 : 3, true, w)); fb.style.left = (cr.left - sb.left + cr.width * ax / 512 - w / 2) + 'px'; fb.style.top = (cr.top - sb.top + cr.height * ay / 512 - hg) + 'px'; fb.style.width = w + 'px';
           E.fx.appendChild(fb); made.push(fb); fb.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); window.__feed.bowl = 1;
         }
         if (!pf0) {      // 붓기 그림이 없을 때만: 붓는 소리·반짝이 + 잠깐 (부었으면 이미 다 보여 줌)
+          // During this wait the active stage's room pet is still waiting at its own dish.
+          if (BB && q.length > 1) roomCarePose('normal');
           if (food) Sound.kibble(); else Sound.clip('pour_water', { gain: 0.8 });
           for (let i = 0; i < 4; i++) particle(near.right - sb.left - near.width * 0.12, near.bottom - sb.top - near.height * 0.2, '✦', 'spark', (Math.random() - 0.5) * 40, -24, 600);
           await life.wait(700); if (!life.alive) return;
         }
-        if (q.length === 1) {                                         // 70단계: 먹기·마시기 그림이 한 장(그릇이 그림 안에): 그 그림 + 오물오물 움직임 + 부스러기·물방울
+        if (!q.length) {
+          feel(['eat'], 0);
+          Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
+          await life.wait(1800); if (!life.alive) return;
+          feel([], 0);
+        } else if (q.length === 1) {                                         // 70단계: 먹기·마시기 그림이 한 장(그릇이 그림 안에): 그 그림 + 오물오물 움직임 + 부스러기·물방울
           const cr = E.clip.getBoundingClientRect(), px = cr.left - sb.left + cr.width * 0.74, py = cr.top - sb.top + cr.height * 0.86, aid = actId(PID);
           E.clip.classList.add('feedbob'); Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
           for (let r = 0; r < 4; r++) {
@@ -12726,15 +12951,28 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           }
           E.clip.classList.remove('feedbob'); await life.wait(350); if (!life.alive) return;
         } else {
-        show(q[1]); await life.wait(poured ? 260 : 380);
-        Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
-        for (let r = 0; r < 3; r++) { for (const k of [2, 3, 4]) { show(q[k]); await life.wait(260); if (!life.alive) return; } }
-        show(q[5]); await life.wait(900); if (!life.alive) return;
+          show(q[1]); E.clip.hidden = false; E.spr.style.visibility = 'hidden';
+          await life.wait(poured ? 260 : 380); if (!life.alive) return;
+          Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
+          for (let r = 0; r < 3; r++) {
+            for (const f of q.slice(2, 5)) {
+              show(f); await life.wait(260); if (!life.alive) return;
+            }
+          }
+          // Some stages have a real swallow or head lift (the poodle has two
+          // recovery frames for food). Keep it brief before the room expression.
+          const happy = BB ? Baby.frameOf('happy', PID) : null;
+          const recovery = q.slice(5).filter(f => f !== happy);
+          for (const f of recovery) {
+            show(f); await life.wait(150); if (!life.alive) return;
+          }
+          roomCarePose('happy');
+          await life.wait(Math.max(0, 900 - recovery.length * 150)); if (!life.alive) return;
         }
         if (fb) fb.remove();
         made.forEach((e) => { try { e.remove(); } catch (er) { /* 무시 */ } });      // 229단계: 부은 사료·물 그림 정리
         if (E.dishUse) { E.dishUse.el.style.visibility = ''; E.dishUse = null; }
-        E.clip.hidden = true; E.spr.style.visibility = '';
+        if (q.length) { careHDOff(); E.clip.hidden = true; E.spr.style.visibility = ''; }
         playExpr = 'happy'; setExpr(); life.later(() => { playExpr = ''; if (life.alive) setExpr(); }, 1100);
         const r = finish(); step('done'); window.__feed.ok = !!r.ok;
         if (E && Math.abs(E.dy || 0) > 1) { await life.wait(350); if (!life.alive) return; await goDepth(0); if (!life.alive) return; }      // 233단계: 다 먹으면 원래 줄로
@@ -12751,10 +12989,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       let dir = NO_FLIP.has(PID) ? 1 : x < b.width / 2 ? 1 : -1;      // 그릇은 방 안쪽에 놓임 (뒤집지 않는 펫은 늘 오른쪽)
       const spot = dishSpot(food); let useDish = false, approach = null;
       /* 시트 속 좌표 → 방 좌표. 자기 시트가 있으면 프레임을 지금 서 있는 그림(보통 표정) 위에 그대로 겹침: 얼굴 크기·위치가 같아서 그림이 바뀌어도 커지거나 튀지 않음 */
-      /* 첫 프레임(보통 얼굴)은 서 있는 보통 그림에, 마지막 프레임(웃는 얼굴)은 웃는 그림에 맞춘 배율·자리를 씀 (시트 안에서도 프레임마다 머리 크기가 조금 달라서) */
-      const fitOf = (last) => { if (!FIT) return null; if (!last) return { s: FIT.s0, d: FIT.d0 }; const t = exprFit(PID, 'happy'); return { s: FIT.s3 * t.s, d: [FIT.d3[0] * t.s + t.x, FIT.d3[1] * t.s + t.y] }; };
-      const geo = (last) => {
-        const dr = E.dog.getBoundingClientRect(), c = dr.width / FR[2], cxD = dr.left - b.left + dr.width / 2, fit = fitOf(last);
+      const fit = FIT && { s: FIT.s0, d: FIT.d0 };
+      const geo = () => {
+        const dr = E.dog.getBoundingClientRect(), c = dr.width / FR[2], cxD = dr.left - b.left + dr.width / 2;
         if (!fit) { const k = dr.width * 0.5 / (A.bowl[2] - A.bowl[0]), bw = k * (A.bowl[2] - A.bowl[0]); return { k, bw, bh: k * (A.bowl[3] - A.bowl[1]), bx: x + dir * (dr.width * 0.5 + bw * 0.4), by: fy + 8 }; }
         const k = fit.s * c, L0 = dr.left - b.left - FR[0] * c + fit.d[0] * c, T0 = dr.top - b.top - FR[1] * c + fit.d[1] * c, S = 256 * k;      // 오른쪽을 볼 때의 프레임 자리
         const mir = (px) => (dir > 0 ? px : 2 * cxD - px), bxu = L0 + k * (A.bowl[0] + A.bowl[2]) / 2;
@@ -12811,39 +13048,43 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       /* 3) 고개를 숙이고 먹음·마심 */
       step('eat');
       if (C2) {
-        const q = CLIP.seq[food ? 'eat2' : 'drink2'], show = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; window.__feed.frames = (window.__feed.frames || '') + q.indexOf(f); };
-        playExpr = 'normal'; setExpr(); feel([], 0); motion = ''; paint();
-        show(q[0]); E.clip.hidden = false; E.spr.style.visibility = 'hidden'; E.dog.classList.add('clip'); window.__feed.c2 = 1;
+        const q = CLIP.seq[food ? 'eat2' : 'drink2'];
+        let rig = null; const clipShow = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; window.__feed.frames = (window.__feed.frames || '') + q.indexOf(f); };
+        const show = (f) => { if (rig) { rig.pose(f === q[2] ? 'lap' : 'bow'); window.__feed.frames = (window.__feed.frames || '') + q.indexOf(f); } else clipShow(f); };
+        roomCarePose('normal'); feel([], 0); motion = ''; paint();
+        if (!food && useDish && PID === 'maltese') rig = maltRigMake(spot, dir);      // 말티즈 청년기: 방의 원래 얼굴로 숙임
         await life.wait(window.__feedHold || 240); if (!life.alive) return;
-        show(q[1]); await life.wait(300); if (!life.alive) return;
+        show(q[1]); if (rig) window.__feed.rig = 1; else E.clip.hidden = false; E.spr.style.visibility = 'hidden'; E.dog.classList.add('clip'); window.__feed.c2 = 1;
+        await life.wait(300); if (!life.alive) return;
         Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
         for (let i = 0; i < 4; i++) { show(q[2]); burst(food ? 3 : 2, true); if (fill) fill.lvl(1 - (i + 1) * 0.22); await life.wait(300); if (!life.alive) return; show(q[1]); await life.wait(220); if (!life.alive) return; }      // 먹을수록 줄어듦
-        show(q[3]); await life.wait(window.__feedHold || 760); if (!life.alive) return;      // 고개를 들고 입맛
-        playExpr = 'happy'; setExpr();
-        await new Promise((r) => requestAnimationFrame(() => r()));
-        E.clip.hidden = true; E.spr.style.visibility = ''; E.dog.classList.remove('clip');
+        roomCarePose('happy'); E.dog.classList.remove('clip');
+        await life.wait(window.__feedHold || 760); if (!life.alive) return;
         if (full) full.remove();
         life.later(() => { playExpr = ''; if (life.alive) setExpr(); }, 1100);
       } else if (own) {
         const S = g.S, layer = h('span', 'pr-actl', actPic(aid, row, 0, false)), im = layer.firstChild;
         layer.style.width = S + 'px'; layer.style.height = S + 'px'; layer.style.left = g.left + 'px'; layer.style.top = g.top + 'px'; if (dir < 0) im.style.transform = 'scaleX(-1)';
         const frame = (c) => { im.style.backgroundPosition = `${(c * 256 / 768 * 100).toFixed(3)}% ${(row * 256 / 1280 * 100).toFixed(3)}%`; layer.dataset.f = c; window.__feed.frames = (window.__feed.frames || '') + c; };
-        playExpr = 'normal'; setExpr();                                // 프레임 1(보통 얼굴)과 같은 얼굴에서 넘어감
-        layer.style.visibility = 'hidden'; E.fx.appendChild(layer); made.push(layer); frame(0); if (full) full.remove();
-        await new Promise((r) => requestAnimationFrame(() => r()));        // 같은 화면 프레임에서 바꿔 끼움: 두 그림이 겹쳐 보이는 순간(잔상)이 없음
-        layer.style.visibility = ''; E.dog.style.visibility = 'hidden';
-        if (useDish) { spot.el.style.visibility = 'hidden'; if (fill) fill.style.visibility = 'hidden'; }      // 먹는 그림에 그릇이 그려져 있음 → 그동안 방 그릇은 숨김 (두 개로 보이지 않게)
-        await life.wait(window.__feedHold || 200); frame(1); await life.wait(300);
+        roomCarePose('normal');
+        layer.style.visibility = 'hidden'; E.fx.appendChild(layer); made.push(layer);
+        await life.wait(window.__feedHold || 200); if (!life.alive) return;
+        frame(1); layer.style.visibility = ''; E.dog.style.visibility = 'hidden';
+        if (full) full.remove();
+        if (useDish) { spot.el.style.visibility = 'hidden'; if (fill) fill.style.visibility = 'hidden'; }
+        await life.wait(300); if (!life.alive) return;
         Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
-        for (let i = 0; i < 4; i++) { frame(2); burst(food ? 3 : 2, true); if (fill) fill.lvl(1 - (i + 1) * 0.22); await life.wait(300); frame(1); await life.wait(210); }      // 먹을수록 줄어듦
-        g = geo(true); k = g.k; bw = g.bw; bh = g.bh; bx = g.bx; by = g.by;      // 고개를 드는 마지막 프레임: 웃는 원래 그림과 얼굴 크기·자리가 같게
-        layer.style.width = g.S + 'px'; layer.style.height = g.S + 'px'; layer.style.left = g.left + 'px'; layer.style.top = g.top + 'px';
-        frame(3); burst(2, true); await life.wait(window.__feedHold || 760);
-        playExpr = 'happy'; setExpr(); feel([], 0); motion = ''; paint();   // 웃는 프레임 → 웃는 원래 그림으로 (숙이던 몸짓은 미리 풀어 둠)
-        await new Promise((r) => requestAnimationFrame(() => r()));
+        for (let i = 0; i < 4; i++) {
+          frame(2); burst(food ? 3 : 2, true); if (fill) fill.lvl(1 - (i + 1) * 0.22);
+          await life.wait(300); if (!life.alive) return;
+          frame(1); await life.wait(210); if (!life.alive) return;
+        }
+        burst(2, true);
+        roomCarePose('happy'); feel([], 0); motion = ''; paint();
         E.dog.style.visibility = ''; layer.remove();
-        if (useDish) spot.el.style.visibility = '';
-        life.later(() => { if (!busy || true) { playExpr = ''; if (life.alive) setExpr(); } }, 1100);
+        if (useDish) { spot.el.style.visibility = ''; if (fill) fill.style.visibility = ''; }
+        await life.wait(window.__feedHold || 760); if (!life.alive) return;
+        life.later(() => { playExpr = ''; if (life.alive) setExpr(); }, 1100);
       } else {
         const off = dogW() * (mouthFrac() - 0.5); await moveTo(clampX(bx - dir * off), false); turn(dir); feel(['eat'], 0);
         Sound.clip(food ? 'eat' : 'drink', { gain: 0.9 });
@@ -13385,36 +13626,58 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* 놀이 한 번: (던지기 / 바닥에 놓기 / 레이저 점 조작) → 그 장난감의 놀이
        128단계: 애정도는 놀이가 시작되는 순간 한 번 지급하고 바로 저장 (던지기·놓기 = 방에 떨어뜨린 순간, 레이저 = 점을 처음 움직인 순간).
        고르기만 하거나 끌다가 취소한 것은 여기까지 오지 않음. 도중에 나가거나 새로고침해도 오른 값은 그대로, 끝나도 다시 주지 않음 */
-    /* 245단계: 놀이 자세 — 장난감 놀이 앞(준비 → 뛰어오름)과 뒤(웅크림 → 앞발 → 뒹굴기 → 기쁨)에 시트의 자세를 보여 줌
-       그 품종·그 단계(아기 b / 청년 y)의 시트가 있을 때만. 기쁜 자세의 키 = 방에서 보이는 몸의 키(PLAY_CAL), 발은 같은 바닥선 */
+    /* 놀이 시트는 같은 품종·성장 단계의 웅크림·앞발·뒹굴기에 사용한다.
+       준비·도약·마무리는 현재 방의 펫이 맡고, 시트는 기쁜 자세의 키와 발 바닥선을 방에 맞춘다. */
     const playImg = {};
     function playPose(life) {
       const stg = typeof Baby !== 'undefined' && Baby.stage() === 'baby' ? 'b' : 'y', key = PID + '@' + stg, A = typeof PLAY_ART !== 'undefined' && PLAY_ART[key], K = typeof PLAY_CAL !== 'undefined' && PLAY_CAL[stg];
       if (!A || !K || !E || !E.hop) return null;
-      let el = E.hop.querySelector('.pet-play');
+      const room = E;
+      if (room.hidePlayPose) room.hidePlayPose();
+      let el = room.hop.querySelector('.pet-play');
       if (!el) { el = h('div', 'pet-play'); el.setAttribute('aria-hidden', 'true'); E.hop.appendChild(el); }
-      el.style.backgroundImage = `url("${A.f}")`;
       let ready = playImg[A.f];
-      if (!ready) { const im = new Image(); im.src = A.f; ready = playImg[A.f] = (im.decode ? im.decode() : new Promise((r) => { im.onload = r; })).catch(() => {}); }
+      if (!ready) {
+        const im = new Image();
+        const loaded = im.decode ? null : new Promise((ok, fail) => { im.onload = ok; im.onerror = fail; });
+        im.src = A.f;
+        ready = playImg[A.f] = (loaded || im.decode()).then(() => true, () => {
+          delete playImg[A.f]; // Retry on the next toy interaction.
+          return false;
+        });
+      }
       const ref = A.p[A.r != null ? A.r : 5];
-      let on = false, hop = null;
+      let available, hop = null;
       const place = (i) => {
         const W = E.hop.clientWidth || 100, H = E.hop.clientHeight || 100, s = (K[2] * H) / Math.max(1, ref[1] - ref[2]), P = A.p[i], C = A.c * s;
         el.style.width = C + 'px'; el.style.height = C + 'px'; el.style.left = (K[0] * W - P[0] * s) + 'px'; el.style.top = (K[1] * H - P[1] * s) + 'px';
         el.style.backgroundPosition = `${(i % 3) * 50}% ${Math.floor(i / 3) * 100}%`;
         return H;
       };
-      const show = async (i, ms) => {
-        await Promise.race([ready, life.wait(700)]); if (!life.alive || !E) return;
-        if (!on) { stopClip(); E.body.style.visibility = 'hidden'; el.style.display = 'block'; on = true; }
-        place(i); window.__playPose = (window.__playPose || '') + i;
+      const hide = () => {
+        if (hop) { hop.cancel(); hop = null; }
+        if (room.hidePlayPose !== hide) return;
+        room.hidePlayPose = null;
+        el.style.display = 'none'; room.body.style.visibility = '';
+      };
+      const show = async (i, ms, leap = false) => {
+        available ??= life.guard(Promise.race([ready, life.wait(700).then(() => false)]));
+        if (!(await available) || !life.alive || E !== room) return;
+        if (room.hidePlayPose !== hide) {
+          stopClip();
+          el.style.backgroundImage = `url("${A.f}")`;
+          room.hidePlayPose = hide;
+          el.style.display = 'block'; room.body.style.visibility = 'hidden';
+        }
+        const H = place(i);
+        if (leap) {
+          if (hop) hop.cancel();
+          hop = el.animate([{ transform: 'none' }, { transform: `translateY(${-H * 0.2}px)`, offset: 0.45, easing: 'ease-in' }, { transform: 'none' }], { duration: ms, easing: 'ease-out' });
+        }
+        window.__playPose = (window.__playPose || '') + i;
         await life.wait(ms);
       };
-      return {
-        show,
-        async leap(i, ms) { const H = (await Promise.race([ready, life.wait(700)]), place(i)); if (hop) hop.cancel(); hop = el.animate([{ transform: 'none' }, { transform: `translateY(${-H * 0.2}px)`, offset: 0.45, easing: 'ease-in' }, { transform: 'none' }], { duration: ms, easing: 'ease-out' }); await show(i, ms); },
-        hide() { if (hop) { hop.cancel(); hop = null; } if (!on || !E) return; on = false; el.style.display = 'none'; E.body.style.visibility = ''; },
-      };
+      return { show, leap: (i, ms) => show(i, ms, true), hide };
     }
     async function playContactToy(c, id, key, data, prop, host) {
       const rope = key === 'tug', floorX = c.at, floorY = c.fy + 6;
@@ -13514,6 +13777,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const dataReady = actionKey && player ? player.prepare(PID, Baby.stage() === 'baby' ? 'baby' : 'young') : null;
       let enriched = false, actionProp = null, data = null;
       const PP = playPose(life);      // 245단계
+      const reduceToyMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       playExpr = 'normal'; setExpr();                                // 노는 동안은 눈을 뜬 보통 표정, 잡거나 찾은 순간(c.joy)부터 기쁜 표정
       window.__toyStart = { id, at: Date.now(), use: PToys.USE[id] };
       if (PToys.USE[id] !== 'aim') award();                          // 던지기·놓기: 방에 떨어뜨린 지금 지급
@@ -13523,6 +13787,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (use !== 'aim' && use !== 'fly') {                         // 156단계: 원반(fly)은 놀이 쪽에서 직접 날림
           const gw = Math.max(gs[2] * ROOM_S, pw * gs[0]), gh = gw * gs[1], g = c.el('fx', itemIc(id), gw, gh), ly = fy + 6;
           put(g, drop.x, drop.y + gh / 2);
+          if (!PP && !actionKey && !reduceToyMotion) {
+            // 장난감이 내려오는 동안 현재 펫이 살짝 몸을 기울인다.
+            c.body([{ transform: 'none' }, { transform: 'rotate(3deg)' }, { transform: 'none' }],
+              { duration: 280, easing: 'ease-in-out', fill: 'none' });
+          }
           const dx = c.at - drop.x, dy = ly - (drop.y + gh / 2), up = Math.min(0, dy) - 46 * ROOM_S;
           if (use === 'throw') {                                     // 짧은 포물선으로 날아가 바닥에서 두 번 튐
             g.animate([{ transform: 'none', easing: 'cubic-bezier(.2,.6,.5,1)' }, { transform: `translate(${dx * 0.5}px,${up}px) rotate(120deg)`, offset: 0.3, easing: 'cubic-bezier(.5,0,.8,.5)' }, { transform: `translate(${dx}px,${dy}px) rotate(240deg)`, offset: 0.58, easing: 'ease-out' },
@@ -13545,7 +13814,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const done = await playContactToy(c, id, actionKey, data, actionProp, host);
           if (!done) throw Object.assign(Error('cancel'), {played:true});
         } else {
-        if (PP && life.alive) { await PP.show(0, 520); await PP.leap(1, 520); PP.hide(); }      // 245단계: 놀 준비 → 폴짝
+        if (PP && c.alive()) {
+          // 방의 원래 얼굴, 몸, 옷을 한꺼번에 움직여 준비하고 폴짝 뛴다.
+          if (!reduceToyMotion) {
+            c.body([
+              { transform: 'none' },
+              { transform: 'rotate(4deg)', offset: 0.40 },
+              { transform: 'none', offset: 0.50 },
+              { transform: 'translateY(-16%)', offset: 0.72 },
+              { transform: 'none' }
+            ], { duration: 1040, easing: 'ease-in-out', fill: 'none' });
+          }
+          await c.wait(1040);
+          if (!c.alive()) return;
+        }
         const poodleToy = PID === 'white_poodle' && BB && clipReady && E.clip && ({
           ball: 'toyBall', bone: 'toyBone', 'toy-rubber-duck': 'toyDuck',
           'toy-donut-squeaker': 'toyDonut', 'toy-bungeoppang': 'toyFish'
@@ -13599,7 +13881,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!life.alive) return;                                       // 방을 나갔으면 완료가 아님
       if (!ok) { if (!played) Pet.toyBack(id); setExpr(); feel([], 0); window.__toyCancel = (window.__toyCancel || 0) + 1; }      // 놀이가 이루어지지 않고 취소됨(레이저 점을 움직이지 않음) → 쓴 1개를 돌려줌
       if (ok) {                                                      // 끝까지 마침: 기쁨 표현만 (애정도는 시작할 때 이미 지급)
-        if (PP) { for (const [k, ms] of [[2, 440], [3, 480], [4, 760]]) { if (!life.alive) return; await PP.show(k, ms); } if (!life.alive) return; PP.show(5, 0); life.later(() => PP.hide(), 1500); }      // 245단계: 웅크림 → 앞발 → 뒹굴기 → 기쁨
+        if (PP) {
+          for (const [frame, ms] of [[2, 440], [3, 480], [4, 760]]) {
+            if (!life.alive) return;
+            await PP.show(frame, ms);
+          }
+          if (!life.alive) return;
+          PP.hide();  // 마지막 뒹굴기 뒤에 방의 원래 기쁜 표정을 바로 표시한다.
+        }
         if (!paid) award();                                          // (안전장치) 시작 때 못 줬으면 지금 한 번
         feel(['happy', 'wag'], 1800); Voice.bark(D().breed); beHappy(); hearts(3); say(pick(LINES.toy), 2400);      // 26단계: 신난다! / 더 놀아줘!
       }
@@ -13883,6 +14172,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
 
     function mount(view) {
+      try { if (Pet.ready && Pet.S && Pet.S.dog) DoorArt.warm(); } catch (e) { /* 무시 */ }      // 방에 들어올 때 두 문 그림부터 받음 (상점 목록 썸네일보다 먼저)
       v = view; L = Life(); busy = false; mode = null; capSaid = false; rubCapSaid = false; rubPend = 0; drag = null; temp = []; motion = ''; vac = null; walkA = null;
       myHead('My Pet'); Shell.back(null); myFrom = null;      // 38단계: 펫 방은 맨 처음 화면 — 어디서 와도 왼쪽 위 뒤로 단추 없음 (공부는 'Let's go study', 메뉴는 오른쪽 위)
       waitReady(v, () => {
@@ -13952,11 +14242,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         { const grip = E.inv.querySelector('.iv-grip'); let gy = null;                                              // 손잡이: 누르거나 아래로 끌면 닫힘
           grip.addEventListener('click', () => invClose());
           grip.addEventListener('pointerdown', (e) => { gy = e.clientY; }); grip.addEventListener('pointermove', (e) => { if (gy !== null && e.clientY - gy > 24) { gy = null; invClose(); } }); grip.addEventListener('pointerup', () => { gy = null; }); }
+        const hdBreed = PID, hdKey = BB && Baby.key(hdBreed);
+        const leaveIdleHD = mountRoomIdleHD(E.spr, hdKey, () => {
+          const pet = D();
+          return !!pet && pet.status === 'home' && !pet.outfit && Baby.key(hdBreed) === hdKey;
+        });
         PetTouch.hit(E.spr); actLoad(actId(PID));
         E.g.clean.addEventListener('click', () => { if (D().status !== 'home') return; Sound.tap(); E.pop.hidden = !E.pop.hidden; if (!E.pop.hidden) popPaint(); careHint('clean'); });
         ['food', 'water', 'aff'].forEach((k) => E.g[k].addEventListener('click', () => { Sound.tap(); careHint(k); }));      // 298단계: 막대를 누르면 채우는 물품·행동이 반짝
         wirePointer(); wireFurn(); wireSponge(); wireClean(); wireBath3(); if (!BB) PetSheet.loadFull(PID, E.spr);
         E.clip = sec.querySelector('.pet-clip');
+        if (!BB && PID === 'maltese') maltRigLoad();
+        if (BB && E.clip && CARE_HD[Baby.key(PID)]) {      // 512px 먹기·마시기 칸을 올릴 같은 자리의 층 (평소엔 숨김) + 미리 디코딩
+          E.clipHD = h('span', 'pet-clip baby hd'); E.clipHD.hidden = true; E.clipHD.setAttribute('aria-hidden', 'true'); E.clip.after(E.clipHD); careHDLoad(Baby.key(PID));
+        }
         if (E.accOff) E.accOff(); E.accOff = PetAcc.watch(E, BB ? Baby.accKey(PID) : PID, () => Pet.accOf());      // 156단계: 액세서리가 펫 그림을 따라감 · 206단계: 아기는 아기 기준점
         window.__clip = (n) => playClip(n); window.__clipState = () => ({ on: clipOn, ready: clipReady, has: !!CLIP });
         if (CLIP && E.clip) { const im = new Image(), myL = L; im.src = CLIP.img; (im.decode ? im.decode() : new Promise((ok) => { im.onload = ok; })).then(() => { if (L === myL && L.alive) { clipReady = true; if (E && E.nap && !busy && !mode) sleepFrame(true); } }, () => {}); }
@@ -14020,7 +14319,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           return false;
         });
         L.on(document, 'visibilitychange', () => { if (document.hidden) vacOn(false); });
-        this.off = () => { off(); offG(); };
+        this.off = () => { off(); offG(); leaveIdleHD(); };
       });
     }
     function unmount() { window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } if (E.pick) { E.pick.destroy(); E.pick = null; } E.lifted = false; clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
@@ -14082,7 +14381,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       { const pv = Shell.prev && Shell.prev(); Shop.fromBath = !!(pv && pv[0] === Bathroom.Screen); }      // 300단계: 화장실에서 꾸미러 왔으면 뒤로 = 화장실
       Shell.back(() => { if (Shop.fromBath && Pet.ready && Pet.S && Pet.S.dog && Pet.S.dog.status === 'home') Shell.go(Bathroom.Screen, {}); else if (Pet.ready && Pet.S && Pet.S.dog) Shell.go(Room, {}); else myBack(); });      // 22단계: 펫 가게의 뒤로 = 내 펫 방 (방의 뒤로가 들어오기 전 화면)
       if (opt && opt.tab) Shop.tab = opt.tab;
-      Shop.focus = opt && opt.focus || null;
+      Shop.focus = opt && opt.focus || null; Shop.doorScope = 'both';      // Doors: 기본은 '두 문 함께'
       waitReady(v, () => {
         const S = Pet.S, D = S.dog, sp = D ? spOf(D.breed).id : null;
         if (sp) Pet.home(sp);
@@ -14280,6 +14579,39 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           lazyBg(c.querySelector('.dc-prev'));      // 79단계: 화면에 보일 때만 그림을 풂 (Decor 탭을 열 때 0.5초 멈춤 방지)
           return c;
         }
+        /* 문 (Decor): 두 문 함께 · 현관문 · 화장실문 — 코인 없이 적용. 카드 하나가 왼쪽 현관문 + 오른쪽 화장실문을 나란히 보여 줌 · Match wallpaper = 거실 벽지를 따라감 */
+        const DOOR_SCOPES = [['both', 'Both doors'], ['front', 'Front door'], ['bath', 'Bathroom door']], doorSeen = new Set();
+        const doorIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; doorIO.unobserve(el); el.src = el.dataset.src; }), { rootMargin: '240px 0px' }) : null;
+        const doorThumb = (id, slot) => {      // 썸네일은 화면에 보일 때만 받음 (이미 받은 건 바로)
+          const u = DoorArt.url(id, slot), im = document.createElement('img');
+          im.className = 'dr-img ' + slot; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.draggable = false; im.decoding = 'async'; im.dataset.src = u;
+          im.addEventListener('load', () => doorSeen.add(u)); im.addEventListener('error', () => im.classList.add('bad'));
+          if (doorSeen.has(u) || !doorIO) im.src = u; else doorIO.observe(im);
+          return im;
+        };
+        let doorSig = '';
+        function doorsSection(st) {
+          const scope = Shop.doorScope || 'both', all = DoorArt.list(), styleOf = (id) => DECO_STYLE[id] || id;
+          const picks = (scope === 'both' ? ['front', 'bath'] : [scope]).map((k) => DecoCore.doorPick(Pet.S, k)), follow = DecoCore.doorFollow(Pet.S);
+          const ts = [{ id: null, name: 'Match wallpaper' }].concat(all.filter((t) => st === 'all' || styleOf(t.id) === st));
+          doorSig = all.map((t) => t.id + ':' + t.name).join('|');
+          const row = h('section', 'sh-line dr-line', '<h4>Doors</h4>'), bar = h('div', 'sty-bar dr-scope');
+          bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Doors to change');
+          bar.innerHTML = DOOR_SCOPES.map(([k, n]) => `<button type="button" class="sty-chip" data-k="${k}" aria-pressed="${scope === k}">${n}</button>`).join('');
+          bar.querySelectorAll('.sty-chip').forEach((b) => b.addEventListener('click', () => { if ((Shop.doorScope || 'both') === b.dataset.k) return; Shop.doorScope = b.dataset.k; Sound.tap(); render(); }));
+          const g = h('div', 'dc-grid dr-grid'); row.appendChild(bar); row.appendChild(g);
+          ts.forEach((t, i) => {
+            const auto = t.id == null, shown = auto ? follow : t.id, on = auto ? picks.every((x) => x == null) : picks.every((x) => x === t.id);
+            const c = h('div', `tile-card sh-door dr-card${on ? ' on' : ''}`); c.style.setProperty('--i', i); c.dataset.door = auto ? 'auto' : t.id;
+            c.innerHTML = `<div class="dr-prev" role="img" aria-label="${esc(t.name)} doors"></div><b>${esc(t.name)}</b>${on ? '<span class="dc-eq">Equipped</span>' : '<button type="button" class="dc-apply">Apply</button>'}`;
+            const pv = c.querySelector('.dr-prev'); pv.appendChild(doorThumb(shown, 'front')); pv.appendChild(doorThumb(shown, 'bath'));
+            const b = c.querySelector('.dc-apply');
+            if (b) b.addEventListener('click', () => { const r = Pet.applyDoors(Shop.doorScope || 'both', t.id); if (!r.ok) { Sound.error(); say('Please try again.', 'warn'); return; } Sound.pop(); say(`<button type="button" class="go-room">See my room</button>`); render(); });
+            g.appendChild(c);
+          });
+          return row;
+        }
+        DoorArt.manifest().then(() => { if (Shop.tab === 'decor' && body.isConnected && DoorArt.list().map((t) => t.id + ':' + t.name).join('|') !== doorSig) render(); }, () => { /* 못 읽으면 들어 있는 목록 그대로 */ });
         function placeIt(id) {
           SlotSheet.open(id, (r, slot) => {
             if (!r.ok) { Sound.error(); say('That spot does not fit this item.', 'warn'); return; }
@@ -14392,6 +14724,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               const g = h('div', 'dc-grid sh-one'); let n = 0;
               [['wall', 'Wallpaper'], ['floor', 'Floor']].forEach(([kind, title]) => DECO_LIST.filter((x) => x.kind === kind && x.style === st).forEach((it) => { const c = decoCard(it, n++); c.insertAdjacentHTML('afterbegin', `<b class="sh-nm">${title}</b>`); g.appendChild(c); }));
               wrap.appendChild(g.children.length ? g : h('p', 'mi-empty sty-none', `No ${STYLE_NAME[st]} wallpaper or floor yet.`));
+              wrap.appendChild(doorsSection(st));
               body.appendChild(wrap); return;
             }
             [['wall', 'Wallpapers'], ['floor', 'Floors']].forEach(([kind, title]) => {
@@ -14401,6 +14734,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               if (!ds.length) g.replaceWith(h('p', 'mi-empty sty-none', `No ${STYLE_NAME[st]} ${kind === 'wall' ? 'wallpaper' : 'floor'} yet.`));
               wrap.appendChild(row);
             });
+            wrap.appendChild(doorsSection('all'));
             body.appendChild(wrap);
             if (st !== 'all') return;                                       // 스타일을 골랐을 때는 그 스타일의 벽지·바닥만
             const more = h('section', 'sh-line', '<h4>More</h4>'); more.appendChild(grid); wrap.appendChild(more);

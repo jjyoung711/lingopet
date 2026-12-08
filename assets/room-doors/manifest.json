@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "logicalSize": {
+    "width": 84,
+    "height": 172
+  },
+  "pixelSize": {
+    "width": 336,
+    "height": 688
+  },
+  "pixelRatio": 4,
+  "registration": {
+    "anchorX": 42,
+    "wallFloorY": 150,
+    "thresholdBottomY": 154,
+    "frontMatBottomY": 170
+  },
+  "slots": {
+    "front": {
+      "ko": "현관문",
+      "en": "Front door"
+    },
+    "bath": {
+      "ko": "화장실문",
+      "en": "Bathroom door"
+    }
+  },
+  "followTheme": {
+    "source": "livingRoomWallpaperThemeId",
+    "fallbackThemeId": "basic"
+  },
+  "themes": [
+    {
+      "id": "basic",
+      "name": {
+        "ko": "베이직",
+        "en": "Basic"
+      },
+      "front": "basic/front.png",
+      "bath": "basic/bath.png"
+    },
+    {
+      "id": "modern",
+      "name": {
+        "ko": "모던 시티",
+        "en": "Modern City"
+      },
+      "front": "modern/front.png",
+      "bath": "modern/bath.png"
+    },
+    {
+      "id": "pure_white",
+      "name": {
+        "ko": "퓨어 화이트",
+        "en": "Pure White"
+      },
+      "front": "pure_white/front.png",
+      "bath": "pure_white/bath.png"
+    },
+    {
+      "id": "default",
+      "name": {
+        "ko": "낡은 방",
+        "en": "Old Room"
+      },
+      "front": "default/front.png",
+      "bath": "default/bath.png"
+    },
+    {
+      "id": "oak",
+      "name": {
+        "ko": "코지 오크",
+        "en": "Cozy Oak"
+      },
+      "front": "oak/front.png",
+      "bath": "oak/bath.png"
+    },
+    {
+      "id": "cozy_cabin",
+      "name": {
+        "ko": "숲속 오두막",
+        "en": "Cozy Cabin"
+      },
+      "front": "cozy_cabin/front.png",
+      "bath": "cozy_cabin/bath.png"
+    },
+    {
+      "id": "forest",
+      "name": {
+        "ko": "숲속 코티지",
+        "en": "Forest Cottage"
+      },
+      "front": "forest/front.png",
+      "bath": "forest/bath.png"
+    },
+    {
+      "id": "jungle_haven",
+      "name": {
+        "ko": "정글",
+        "en": "Jungle Haven"
+      },
+      "front": "jungle_haven/front.png",
+      "bath": "jungle_haven/bath.png"
+    },
+    {
+      "id": "dancheong",
+      "name": {
+        "ko": "단청 한옥",
+        "en": "Hanok Palace"
+      },
+      "front": "dancheong/front.png",
+      "bath": "dancheong/bath.png"
+    },
+    {
+      "id": "gothic",
+      "name": {
+        "ko": "고딕",
+        "en": "Gothic"
+      },
+      "front": "gothic/front.png",
+      "bath": "gothic/bath.png"
+    },
+    {
+      "id": "baroque",
+      "name": {
+        "ko": "바로크",
+        "en": "Baroque"
+      },
+      "front": "baroque/front.png",
+      "bath": "baroque/bath.png"
+    },
+    {
+      "id": "royal",
+      "name": {
+        "ko": "클래식 로열",
+        "en": "Classic Royal"
+      },
+      "front": "royal/front.png",
+      "bath": "royal/bath.png"
+    },
+    {
+      "id": "princess",
+      "name": {
+        "ko": "공주",
+        "en": "Princess"
+      },
+      "front": "princess/front.png",
+      "bath": "princess/bath.png"
+    },
+    {
+      "id": "ribbon",
+      "name": {
+        "ko": "리본 궁전",
+        "en": "Ribbon Palace"
+      },
+      "front": "ribbon/front.png",
+      "bath": "ribbon/bath.png"
+    },
+    {
+      "id": "lavender",
+      "name": {
+        "ko": "라벤더 드림",
+        "en": "Lavender Dream"
+      },
+      "front": "lavender/front.png",
+      "bath": "lavender/bath.png"
+    },
+    {
+      "id": "space",
+      "name": {
+        "ko": "우주",
+        "en": "Space"
+      },
+      "front": "space/front.png",
+      "bath": "space/bath.png"
+    },
+    {
+      "id": "moon",
+      "name": {
+        "ko": "달 기지",
+        "en": "Moon Station"
+      },
+      "front": "moon/front.png",
+      "bath": "moon/bath.png"
+    },
+    {
+      "id": "brick_pop",
+      "name": {
+        "ko": "블록 팝",
+        "en": "Brick Pop"
+      },
+      "front": "brick_pop/front.png",
+      "bath": "brick_pop/bath.png"
+    }
+  ]
+}
