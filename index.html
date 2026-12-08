@@ -23168,7 +23168,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           ${Swipe.startHTML()}`;      // 246단계: Test Yourself도 몰라요 / 알아요 · 3라운드
         v.appendChild(root);
         const track = root.querySelector('.sw-track'), posEl = root.querySelector('.sw-pos'), hintEl = root.querySelector('.sw-hint') || h('div'), againEl = root.querySelector('.sw-again'), finEl = root.querySelector('.sw-fin'), startEl = root.querySelector('.sw-start');
-        let started = false, moving = false, finished = false, drag = null, lis = null, active = -1, anim = 0, H = 0;
+        let started = false, moving = false, finished = false, drag = null, lis = null, active = -1, anim = 0, H = 0, lockAt = 0;
+        const unstick = () => { if (moving && !finished && performance.now() - lockAt > 2200) { moving = false; try { cards.forEach((el) => { el.style.opacity = ''; }); } catch (e) { /* 무시 */ } } };      // 카드가 넘어가는 중에 멈춰 버린 채 남는 일 없게 (폰에서 시간이 밀려도 다음 손길에 풀림)
         let queue = [], nextQ = [], round = 1, roundN = 0, decided = 0, known = new Set(), pass = new Set(), R = { ok: new Set(), gone: new Set() };
         const pay = (k) => { if (!L.alive) return; if (T) payCard(c.key + '-test', k, pass, { app: c.att.app, game: c.lang + '-be-test', why: c.att.why.replace('Picture Match', 'Test Yourself') }, 3, 3); else if (c.played) c.played(k, pass); };
         const play = (k) => {
@@ -23224,30 +23225,32 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           paint();
           if (!nextQ.length || round >= ROUNDS) { finish(); return; }
           round++; queue = nextQ; nextQ = []; roundN = queue.length; decided = 0; newPass();
-          again(`Round ${round}`); paint(); moving = true;      // 'Round 2' 동안은 넘기지 않음
+          again(`Round ${round}`); paint(); moving = true; lockAt = performance.now();      // 'Round 2' 동안은 넘기지 않음
           const my = anim; L.later(() => { if (my !== anim || finished) return; moving = false; showTop(); }, 1300);
         };
         const decide = (dir) => {
+          unstick();
           if (!started || moving || finished || !queue.length) return;
           if (T && !cards[queue[0]].classList.contains('shown')) { const e0 = cards[queue[0]]; e0.style.transition = 'transform .25s cubic-bezier(.3,1.4,.5,1)'; e0.style.transform = ''; e0.style.setProperty('--dx', 0); flip(queue[0]); return; }      // 246단계: 뒤집어 확인한 뒤에 넘김
-          const k = queue[0], el = cards[k]; moving = true; hintEl.classList.add('gone');
-          R.gone.add(k); if (R.ok.has(k)) pay(k);
-          hush();
+          const k = queue[0], el = cards[k]; moving = true; lockAt = performance.now(); hintEl.classList.add('gone');
+          try { R.gone.add(k); if (R.ok.has(k)) pay(k); } catch (e) { /* 코인 계산이 실패해도 카드는 그대로 넘어감 */ }
+          try { hush(); } catch (e) { /* 무시 */ }
           try { if (dir > 0) Sound.pop(); else Sound.tap(); } catch (e) { /* 무시 */ }
           el.style.transition = 'transform .3s cubic-bezier(.3,.6,.4,1), opacity .3s'; el.style.setProperty('--dx', dir);
           el.style.transform = `translateX(${dir * 120}%) rotate(${dir * 16}deg)`; el.style.opacity = '0';
-          const my = ++anim;
-          L.later(() => {
-            if (my !== anim) return;
+          const my = ++anim; let settled = false;
+          const settle = () => {
+            if (settled || my !== anim) return; settled = true;
             el.style.transition = 'none'; el.style.transform = ''; el.style.opacity = ''; el.style.setProperty('--dx', 0); void el.offsetWidth; el.style.transition = '';
             queue.shift(); decided++; if (dir > 0) known.add(k); else nextQ.push(k);
             moving = false;
             if (queue.length) showTop(); else roundEnd();
-          }, 300);
+          };
+          L.later(settle, 300); L.later(settle, 1100);      // 300ms 뒤 넘김 · 폰에서 첫 타이머가 밀리거나 빠져도 1.1초 안에는 꼭 넘김 (숫자·코인이 멈춰 있던 것 방지)
         };
         finEl.querySelector('.sw-re').addEventListener('click', () => { Sound.tap(); finEl.classList.remove('on'); finEl.hidden = true; startRounds(); showTop(); });
         /* 손가락·마우스: 좌우로 끌기 (Learn Words와 같은 값) */
-        L.on(root, 'pointerdown', (e) => { if (!started || moving || finished || (e.pointerType === 'mouse' && e.button !== 0) || !queue.length) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, on: false, pts: [{ t: e.timeStamp, x: e.clientX }] }; });
+        L.on(root, 'pointerdown', (e) => { unstick(); if (!started || moving || finished || (e.pointerType === 'mouse' && e.button !== 0) || !queue.length) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, on: false, pts: [{ t: e.timeStamp, x: e.clientX }] }; });
         L.on(root, 'pointermove', (e) => {
           if (!drag || e.pointerId !== drag.id) return;
           let dx = e.clientX - drag.sx;
