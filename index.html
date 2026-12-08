@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta name="theme-color" content="#FFFFFF"><link rel="manifest" id="siteManifest" href="manifest.webmanifest"><link rel="icon" id="siteIcon" href="icons/icon-192.png"><link rel="apple-touch-icon" id="siteTouch" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LingoPet"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script src="assets/room-motion/landmarks.js"></script><script src="assets/room-motion/mesh.js"></script><script src="assets/room-motion/feeding-placement.js"></script><script src="assets/room-feed/player.js"></script><script src="assets/hamster-care/geometry.js"></script><script src="assets/hamster-care/care.js"></script><script>/* 89단계: 웹사이트판 전용 (Claude 밖). 앱 본문보다 먼저 실행
+<head><meta name="theme-color" content="#FFFFFF"><link rel="manifest" id="siteManifest" href="manifest.webmanifest"><link rel="icon" id="siteIcon" href="icons/icon-192.png"><link rel="apple-touch-icon" id="siteTouch" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LingoPet"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script src="assets/room-motion/landmarks.js"></script><script src="assets/room-motion/mesh.js"></script><script src="assets/room-motion/feeding-placement.js"></script><script src="assets/room-feed/player.js"></script><script src="assets/hamster-care/geometry.js"></script><script src="assets/hamster-care/care.js"></script><script src="assets/hamster-sand-bath/motion.js"></script><script>/* 89단계: 웹사이트판 전용 (Claude 밖). 앱 본문보다 먼저 실행
    1) 말하기 채점: 폰 브라우저 음성 인식(Web Speech API)을 claude.use('dictation')과 같은 모양으로 → Say the Word·리듬 게임이 그대로 씀
    2) 기록: 계정이 없으니 폰 저장소(localStorage) — 지워지지 않게 '오래 보관' 요청
    3) 홈 화면에 앱으로 설치 (처음 열면 큰 '홈 화면에 추가' 단추 · 안드로이드는 바로 설치 창, 아이폰은 화살표로 한 단계씩)
@@ -12179,11 +12179,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const lit = it.line === 'lamp' && HomeCore.isOn(Pet.S, id);
         const el = h('div', `f-item f-${g.k}${slot === 'dish' ? ' f-dish' : ''}${slot === 'bottle' ? ' f-bottle' : ''}${it.img ? ' img' : ''}${lit ? ' lit' : ''}${id && !was.has(id) ? ' new' : ''}`, furnSVG(it));
         el.style.cssText = `left:${(gx * 100).toFixed(2)}%;top:${(gy * 100).toFixed(2)}%;width:${(w * 100).toFixed(2)}%;z-index:${g.k === 'wall' || g.k === 'sill' ? 1 : Math.round(gy * 100)}`;
-        if (it.jewelTheme) {
+        const sandTray = sp === 'hamster' && (it.line === 'sandbath' || id === 'ham.sandbath');
+        if (it.jewelTheme || sandTray) {
           el.tabIndex = 0;
           el.setAttribute('role', 'button');
-          el.setAttribute('aria-label', 'Open ' + it.name);
-          el.setAttribute('aria-haspopup', 'dialog');
+          el.setAttribute('aria-label', (sandTray ? 'Use ' : 'Open ') + it.name);
+          if (!sandTray) el.setAttribute('aria-haspopup', 'dialog');
           el.addEventListener('keydown', (event) => {
             if (event.key !== 'Enter' && event.key !== ' ') return;
             event.preventDefault();
@@ -12601,6 +12602,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         });
         return;
       }
+      if (SP.id === 'hamster' && ln === 'sandbath') return playSandBath(el);
       if (ln === 'lamp') return lampTap(el);
       if (ln === 'house') { if (E.inHouse) leaveHouse(false, true); else goHouse(false); return; }
       if (ln === 'displaycabinet') { if (!busy && !mode && D().status === 'home') { try { Sound.tap(); } catch (e) { /* 무시 */ } CabEdit.open(el.dataset.id, () => { homeKey = ''; renderHome(); }); } return; }      // 295단계: 진열장을 누르면 선반 편집창
@@ -13208,6 +13210,49 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           y: box.top - board.top + box.height * my};
       }
       return {pose, remove, mouth};
+    }
+    async function playSandBath(target) {
+      const player = window.LingoPetSandBath;
+      if (!player || !furnOK() || E.arr || E.lifted || !target.isConnected) return;
+      const room = E, life = L, controller = new AbortController();
+      const alive = () => life.alive && E === room && !controller.signal.aborted;
+      const initial = {x: curX() / (stageBox().width || 1), dy: room.dy || 0, face};
+      const sourceFacing = BB ? -1 : 1;
+      room.sandBathAbort = controller;
+      lock(true); palm(null); prepareCarePose();
+      try {
+        await player.play({
+          stage: room.stage, target, pet: room.dog, tier: FURN[target.dataset.id]?.tier || 1,
+          breed: PID, age: BB ? 'baby' : 'young', signal: controller.signal,
+          petHeight: () => {
+            const h = room.dog.getBoundingClientRect().height;
+            return h * (BB ? BABY_META.pets[PID]?.K || .7 : (PM.box[3] - PM.box[1]) / FR[3]);
+          },
+          approach: async point => {
+            await goDepth(point.y - homeFeet());
+            if (!alive()) return false;
+            await moveTo(point.x, false, 1, true, sourceFacing);
+            if (!alive() || !target.isConnected) return false;
+            turn(point.side * sourceFacing);
+            room.useId = target.dataset.id;
+            depthSort();
+            return true;
+          }
+        });
+      } finally {
+        if (room.sandBathAbort === controller) room.sandBathAbort = null;
+        if (alive()) {
+          room.useId = null;
+          depthSort();
+          try {
+            await moveTo(stageBox().width * initial.x, false, 1, true, sourceFacing);
+            if (alive()) await goDepth(initial.dy);
+            if (alive()) turn(initial.face);
+          } finally {
+            if (alive()) { playExpr = ''; setExpr(); lock(false); }
+          }
+        }
+      }
     }
     let hamsterController = null;
     async function hamsterCare(kind) {
@@ -14436,7 +14481,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         window.__petNap = (on) => (on ? napStart() : wake());      // 확인용
         window.__homeT = () => ({ HomeCore, FURN, FURN_LIST, FURN_PRE });      // 확인용: 가구 규칙 시뮬레이션
         window.__shopDump = () => ({ furn: FURN_LIST.filter((f) => !f.retired && !f.free).map((f) => [f.id, f.sp, f.line || '', f.tier || 0, f.style || '', f.price]), deco: DECO_LIST.map((d) => [d.id, d.price]) });      // 확인용: 상점 가격 목록 (가격 조정 계산)
-        window.__furnTry = (line) => { const sp = SP.id, f = FURN_LIST.find((x) => x.sp === sp && x.line === line && !x.retired); if (!f) return null; Pet.S.coins.balance += 500; Pet.buyFurn(f.id, 'test:' + Date.now()); const r = Pet.placeFurn(f.id, f.slots[0]); renderHome(); return { id: f.id, slot: f.slots[0], ok: r.ok }; };      // 확인용: 그 동물의 가구 하나를 사서 놓아 봄
+        window.__furnTry = (line, tier) => { const sp = SP.id, f = FURN_LIST.find((x) => x.sp === sp && x.line === line && !x.retired && (!tier || x.tier === tier)); if (!f) return null; Pet.S.coins.balance += 500; Pet.buyFurn(f.id, 'test:' + Date.now()); const r = Pet.placeFurn(f.id, f.slots[0]); renderHome(); return { id: f.id, slot: f.slots[0], ok: r.ok }; };      // 확인용: 그 동물의 가구 하나를 사서 놓아 봄
         window.__furnSet = (style) => { const sp = SP.id, out = []; Pet.S.coins.balance += 5000;      // 확인용: 그 스타일 가구를 종류마다 하나씩 사서 놓음
           FURN_LIST.filter((f) => f.sp === sp && !f.retired && f.line && f.style === style && !f.free).forEach((f) => { if (out.some((o) => FURN[o].line === f.line)) return; Pet.buyFurn(f.id, 't:' + f.id + ':' + Date.now()); const h0 = Pet.S.home[sp]; if (h0 && h0.items[f.id] && !h0.items[f.id].slot) { const sl = HomeCore.freeSlot(h0, f) || f.slots[0]; Pet.placeFurn(f.id, sl); } out.push(f.id); });
           homeKey = ''; renderHome(); return out; };
@@ -14494,7 +14539,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         this.off = () => { off(); offG(); leaveIdleHD(); };
       });
     }
-    function unmount() { window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } hamsterController?.abort(); E.careMotion?.(); if (E.pick) { E.pick.destroy(); E.pick = null; } E.lifted = false; clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
+    function unmount() { window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { E.sandBathAbort?.abort(); if (E.accOff) { E.accOff(); E.accOff = null; } hamsterController?.abort(); E.careMotion?.(); if (E.pick) { E.pick.destroy(); E.pick = null; } E.lifted = false; clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
     return { id: 'room', mount, unmount };
   })();
 
