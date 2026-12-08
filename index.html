@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.62.2', pend = false, busy = false;
+  var APPV = '12.63.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3420,7 +3420,8 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 .tile-card.mi-card .mi-pic{background:#fff}
 
 /* 273단계: 설정 — Pet Alarm (켜기·끄기 한 줄 · 막혔을 때만 짧은 한 줄) */
-.ms-set.al .ms-row{min-height:46px}
+.ms-set.al .ms-row,.ms-set.mx .ms-row{min-height:46px}
+.ms-set.mx+.ms-set.al{margin-top:0;padding-top:0;border-top:0}      /* Mix 줄과 Pet Alarm 줄은 선 하나로 묶음 */
 .ms-am{margin:0;font:700 12.5px/1.35 var(--font-ui);color:#C2410C}
 .ms-am:empty{display:none}
 
@@ -6333,6 +6334,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     function holdSession() {
       if (!IOS || document.hidden) return;
+      if (window.__asPref === 'ambient') { try { if (media && !media.paused) media.pause(); } catch (e) { /* 무시 */ } return; }
       try {
         if (!media) {
           media = document.createElement('audio');
@@ -6352,7 +6354,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     const kickSilent = () => { try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch (e) { /* 무시 */ } };
     function unlock() {
-      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* 미지원 */ }
+      try { const as = navigator.audioSession; if (as && as.type !== 'play-and-record') as.type = window.__asPref || 'playback'; } catch (e) { /* 미지원 */ }
       if (!ensure()) return;
       unlocked = true;
       holdSession();
@@ -19022,14 +19024,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     ];
     const T = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
     /* master = 앱 전체 음량(배경음악·효과음·발음에 모두 곱해짐). 켬/끔 스위치는 없음: 음량 0 = 꺼짐 (bgmOn·sfxOn은 음량에서 따라 나오는 값) */
-    const DEF = { track: 'original', master: 1, bgmOn: true, bgmVol: 0.8, sfxOn: true, sfxVol: 0.8, voiceVol: 1 };
+    const DEF = { track: 'original', master: 1, bgmOn: true, bgmVol: 0.8, sfxOn: true, sfxVol: 0.8, voiceVol: 1, mix: false };
     const num = (v, d) => (typeof v === 'number' && isFinite(v) ? Math.max(0, Math.min(1, v)) : d);
     function clean(o) {                                             // 잘못된 값은 기본값으로
       o = o && typeof o === 'object' ? o : {};
       let bgmVol = num(o.bgmVol, DEF.bgmVol), sfxVol = num(o.sfxVol, DEF.sfxVol);
       if (o.bgmOn === false) bgmVol = 0;                          // 예전에 '끔'으로 저장된 값 → 음량 0
       if (o.sfxOn === false) sfxVol = 0;
-      return { track: T[o.track] ? o.track : DEF.track, master: num(o.master, DEF.master), bgmOn: bgmVol > 0, bgmVol, sfxOn: sfxVol > 0, sfxVol, voiceVol: num(o.voiceVol, DEF.voiceVol) };
+      return { track: T[o.track] ? o.track : DEF.track, master: num(o.master, DEF.master), bgmOn: bgmVol > 0, bgmVol, sfxOn: sfxVol > 0, sfxVol, voiceVol: num(o.voiceVol, DEF.voiceVol), mix: o.mix === true };
     }
     function load() {
       let o = null;
@@ -19041,6 +19043,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return clean(o);
     }
     let cfg = load();
+    /* 아이폰 · 아이패드 소리 세션. 기본은 '재생'(129단계: 무음 스위치가 켜져 있어도 소리가 나고, 마이크를 쓴 뒤에도 스피커로 나옴) — 다만 다른 앱 소리(유튜브·음악)를 멈춤.
+       설정의 'Mix with Other Apps'를 켜면 '앰비언트': 유튜브·음악과 함께 나옴(대신 무음 스위치를 따름). 녹음하는 동안(play-and-record)은 건드리지 않음 (Safari 16.4+ navigator.audioSession, 없으면 아무것도 안 함) */
+    const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    function applySession() {
+      window.__asPref = IOS ? (cfg.mix ? 'ambient' : 'playback') : 'auto';
+      try { const as = navigator.audioSession; if (IOS && as && as.type !== 'play-and-record') as.type = window.__asPref; } catch (e) { /* 이 기기에는 없음 */ }
+    }
+    applySession();
     const subs = new Set();
     const emit = () => subs.forEach((f) => { try { f(cfg); } catch (e) { /* 무시 */ } });
     function persist() {
@@ -19125,6 +19135,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (patch.bgmVol !== undefined && patch.bgmOn === undefined) patch.bgmOn = patch.bgmVol > 0;
       if (patch.sfxVol !== undefined && patch.sfxOn === undefined) patch.sfxOn = patch.sfxVol > 0;
       cfg = clean(Object.assign({}, cfg, patch));
+      if (cfg.mix !== before.mix) applySession();
       if (!opts || opts.save !== false) persist();
       emit();
       if (cfg.track !== before.track || cfg.bgmOn !== before.bgmOn) { if (preview && cfg.track !== before.track && preview.id === cfg.track) { preview = null; applyLevels(0.08); emit(); } else sync(); }
@@ -19350,15 +19361,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       else sync();
     });
     window.addEventListener('pagehide', () => voiceReset());
-    /* 129단계: 아이폰 · 아이패드 — 소리 세션을 '재생'으로. 무음 스위치가 켜져 있으면 녹음(Web Audio)만 꺼지고 기기 음성(영어 설명)만 나던 것,
-       마이크를 쓴 뒤 소리가 수화기 쪽으로 작게 나던 것을 막음 (Safari 17부터 있는 navigator.audioSession, 없으면 아무것도 안 함) */
-    const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    window.__asPref = IOS ? 'playback' : 'auto';
-    try { if (IOS && navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* 이 기기에는 없음 */ }
     return {
-      TRACKS, get cfg() { return cfg; }, set, on(f) { subs.add(f); return () => subs.delete(f); },
+      TRACKS, get cfg() { return cfg; }, get mixable() { return !!(IOS && navigator.audioSession); }, set, on(f) { subs.add(f); return () => subs.delete(f); },
       /* 저장된 계정 설정을 불러왔을 때 (계정 값이 있으면 그것을 따름) */
-      adopt(o) { if (!o || typeof o !== 'object') return; const p = {}; for (const k in o) if (o[k] !== undefined) p[k] = o[k]; const c = clean(Object.assign({}, cfg, p)); if (JSON.stringify(c) === JSON.stringify(cfg)) return; cfg = c; try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* 무시 */ } emit(); sync(); },
+      adopt(o) { if (!o || typeof o !== 'object') return; const p = {}; for (const k in o) if (o[k] !== undefined) p[k] = o[k]; const c = clean(Object.assign({}, cfg, p)); if (JSON.stringify(c) === JSON.stringify(cfg)) return; cfg = c; applySession(); try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* 무시 */ } emit(); sync(); },
       kick() { applyLevels(0); sync(); },
       /* 리듬 게임: 평소 배경음악을 멈추고(on) 게임이 끝나면 원래대로(off). 게임의 비트는 Sound.beatOut()으로 따로 남 */
       solo(on) { on = !!on; if (solo === on) return; solo = on; sync(); },
@@ -19523,6 +19529,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const c = AudioHub.cfg, pv = AudioHub.previewing;
       el.querySelectorAll('.ms-tr').forEach((b) => { const on = b.dataset.id === c.track; b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on); b.classList.toggle('bad', !AudioHub.trackOk(b.dataset.id)); });
       el.querySelectorAll('.ms-pv').forEach((b) => { const on = b.dataset.id === pv; b.classList.toggle('on', on); b.innerHTML = on ? STOP : PLAY; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? 'Stop preview: ' : 'Preview: ') + b.dataset.n); });
+      { const mx = el.querySelector('.sw.mx'); if (mx) mx.checked = !!c.mix; }
       el.querySelectorAll('input[type=range][data-k]').forEach((i) => {
         const v = Math.round(c[i.dataset.k] * 100);
         if (document.activeElement !== i) i.value = v;
@@ -19536,6 +19543,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       el = h('div', 'ms-wrap', `<div class="ms" role="dialog" aria-modal="true" aria-label="Settings"><button type="button" class="ms-grip" aria-label="Close"></button>
         <div class="ms-head"><h3>Settings</h3><button type="button" class="ms-x" aria-label="Close">✕</button></div>
         <div class="ms-set vol" role="group" aria-label="Volume">${VOL.map(([k, n]) => `<label class="ms-row"><span>${n}</span><input type="range" min="0" max="100" step="1" data-k="${k}" aria-label="${n}"><output data-o="${k}" aria-hidden="true"></output></label>`).join('')}</div>
+        ${AudioHub.mixable ? `<div class="ms-set mx"><label class="ms-row"><span>Mix with Other Apps</span><input type="checkbox" class="sw mx" aria-label="Mix with other apps"${AudioHub.cfg.mix ? ' checked' : ''}></label></div>` : ''}
         ${PetAlarm.shown() ? `<div class="ms-set al"><label class="ms-row"><span>Pet Alarm</span><input type="checkbox" class="sw al" aria-label="Pet Alarm"${PetAlarm.isOn() ? ' checked' : ''}></label><p class="ms-am" role="status" aria-live="polite"></p></div>` : ''}
         <h4 class="ms-h">Music</h4>
         <ul class="ms-list" role="radiogroup" aria-label="Music">${AudioHub.TRACKS.map((t) => `<li><button type="button" class="ms-tr" role="radio" data-id="${t.id}"><span class="ic">${ART[t.id]}</span><b>${t.name}</b><span class="ck">${CHECK}</span></button><button type="button" class="ms-pv" data-id="${t.id}" data-n="${t.name}">${PLAY}</button></li>`).join('')}</ul>
@@ -19609,6 +19617,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (k === 'voiceVol') AudioHub.say({ text: '안녕하세요', lang: 'ko', key: 'ms-voice' });
         });
       });
+      /* 다른 앱 소리(유튜브·음악)와 함께 — 아이폰·아이패드에서만 보임 */
+      { const mx = el.querySelector('.sw.mx'); if (mx) mx.addEventListener('change', () => { AudioHub.set({ mix: mx.checked }); try { Sound.tap(); } catch (e) { /* 무시 */ } }); }
       /* 273단계: 펫 돌봄 알림 켜기·끄기 (아이폰을 브라우저로 열었으면 홈 화면 설치 안내) */
       { const al = el.querySelector('.sw.al'), am = el.querySelector('.ms-am');
         if (al) al.addEventListener('change', async () => {
@@ -27185,7 +27195,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.62.2';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.63.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
