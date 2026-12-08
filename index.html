@@ -13776,7 +13776,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const actionKey = ({'toy-rubber-duck':'squeak','dog.rope':'tug'})[id];
       const player = window.LingoPetActions, host = E.hop;
       const dataReady = actionKey && player ? player.prepare(PID, Baby.stage() === 'baby' ? 'baby' : 'young') : null;
-      let enriched = false, actionProp = null, data = null;
+      let enriched = false, actionProp = null, data = null, landed = null;      // landed: 바닥에 떨어진 장난감 — 펫의 준비 동작(1초) 동안 그대로 두었다가 놀이가 시작될 때 놀이 장난감과 바꿈
       const PP = playPose(life);      // 245단계
       const reduceToyMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       playExpr = 'normal'; setExpr();                                // 노는 동안은 눈을 뜬 보통 표정, 잡거나 찾은 순간(c.joy)부터 기쁜 표정
@@ -13802,14 +13802,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           } else {                                                    // 설치형: 바닥에 내려놓음
             g.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px)`, offset: 0.8 }, { transform: `translate(${dx}px,${dy}px) scale(1.08,.9)`, offset: 0.9 }, { transform: `translate(${dx}px,${dy}px)` }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
             life.later(() => Sound.bounce(0.4), 240);
-            await life.wait(320); g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' });
+            await life.wait(320); if (!(PP && !actionKey)) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' });
           }
           if (dataReady) {
             data = await dataReady;
             if (!c.alive()) throw Object.assign(Error('cancel'), {played:true});
             if (data?.clips[actionKey]) { actionProp = g; enriched = true; }
           }
-          if (use === 'throw' && !enriched) g.remove();
+          if (!enriched && PP && (use === 'throw' || !actionKey)) landed = g; else if (use === 'throw' && !enriched) g.remove();      // 준비 동작 동안 장난감이 사라졌다 나타나지 않게
         }
         if (enriched) {
           const done = await playContactToy(c, id, actionKey, data, actionProp, host);
@@ -13829,6 +13829,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           await c.wait(1040);
           if (!c.alive()) return;
         }
+        if (landed) { if (use === 'throw') landed.remove(); else landed.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }); landed = null; }      // 놀이 장난감이 같은 자리에 나오는 순간 바꿈
         const poodleToy = PID === 'white_poodle' && BB && clipReady && E.clip && ({
           ball: 'toyBall', bone: 'toyBone', 'toy-rubber-duck': 'toyDuck',
           'toy-donut-squeaker': 'toyDonut', 'toy-bungeoppang': 'toyFish'
