@@ -17489,6 +17489,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     function onMove(e) {
       if (!drag || e.pointerId !== drag.id) return;
+      drag.lx = e.clientX;      // 마지막 손가락 위치 (아이폰은 손을 떼는 대신 pointercancel을 보내고 위치가 0으로 올 때가 있음)
       let dx = e.clientX - drag.sx;
       if (!drag.on) { if (Math.abs(dx) < C.dragStartPx || Math.abs(dx) < Math.abs(e.clientY - drag.sy)) return; drag.on = true; try { root.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ } }
       const c = cardEls[queue[0]], W = root.clientWidth || 360;
@@ -17499,7 +17500,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!drag || e.pointerId !== drag.id) return;
       const d = drag; drag = null; if (!d.on) return;
       try { root.releasePointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
-      const W = root.clientWidth || 360, dx = e.clientX - d.sx, a = d.pts.filter((p) => e.timeStamp - p.t < 110)[0] || d.pts[0], vel = (e.clientX - a.x) / Math.max(16, e.timeStamp - a.t);
+      const ex = ((e.type === 'pointercancel' || (e.clientX === 0 && e.clientY === 0) || !Number.isFinite(e.clientX)) && d.lx != null) ? d.lx : e.clientX;
+      const W = root.clientWidth || 360, dx = ex - d.sx, a = d.pts.filter((p) => e.timeStamp - p.t < 110)[0] || d.pts[0], vel = (ex - a.x) / Math.max(16, e.timeStamp - a.t);
       if ((Math.abs(dx) > W * 0.28 || (Math.abs(vel) > C.flickV && Math.sign(vel) === Math.sign(dx) && Math.abs(dx) > 24))) { decide(dx > 0 ? 1 : -1); return; }
       const c = cardEls[queue[0]]; c.style.transition = 'transform .25s cubic-bezier(.3,1.4,.5,1)'; c.style.transform = ''; c.style.setProperty('--dx', 0);
     }
@@ -23302,6 +23304,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         L.on(root, 'pointerdown', (e) => { unstick(); if (!started || moving || finished || (e.pointerType === 'mouse' && e.button !== 0) || !queue.length) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, on: false, pts: [{ t: e.timeStamp, x: e.clientX }] }; });
         L.on(root, 'pointermove', (e) => {
           if (!drag || e.pointerId !== drag.id) return;
+          drag.lx = e.clientX;      // 마지막 손가락 위치 (아이폰은 손을 떼는 대신 pointercancel을 보내고 위치가 0으로 올 때가 있음)
           let dx = e.clientX - drag.sx;
           if (!drag.on) { if (Math.abs(dx) < C.dragStartPx || Math.abs(dx) < Math.abs(e.clientY - drag.sy)) return; drag.on = true; try { root.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ } }
           const el = cards[queue[0]], W = root.clientWidth || 360;
@@ -23312,7 +23315,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (!drag || e.pointerId !== drag.id) return;
           const d = drag; drag = null; if (!d.on) return;
           try { root.releasePointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
-          const W = root.clientWidth || 360, dx = e.clientX - d.sx, a = d.pts.filter((p) => e.timeStamp - p.t < 110)[0] || d.pts[0], vel = (e.clientX - a.x) / Math.max(16, e.timeStamp - a.t);
+          const ex = ((e.type === 'pointercancel' || (e.clientX === 0 && e.clientY === 0) || !Number.isFinite(e.clientX)) && d.lx != null) ? d.lx : e.clientX;
+          const W = root.clientWidth || 360, dx = ex - d.sx, a = d.pts.filter((p) => e.timeStamp - p.t < 110)[0] || d.pts[0], vel = (ex - a.x) / Math.max(16, e.timeStamp - a.t);
           if ((Math.abs(dx) > W * 0.28 || (Math.abs(vel) > C.flickV && Math.sign(vel) === Math.sign(dx) && Math.abs(dx) > 24))) { decide(dx > 0 ? 1 : -1); return; }
           const el = cards[queue[0]]; el.style.transition = 'transform .25s cubic-bezier(.3,1.4,.5,1)'; el.style.transform = ''; el.style.setProperty('--dx', 0);
         };
