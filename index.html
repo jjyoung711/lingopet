@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.58.0', pend = false, busy = false;
+  var APPV = '12.59.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -6027,6 +6027,14 @@ body.du-on #subbar .pnum{display:none}
 <link rel="stylesheet" href="pc/photocards.css">
 <script src="pc/photocards.js"></script>
 <script src="enrichment/action-player.js"></script>
+<script src="assets/disc-fetch/player.js"></script>
+<style>
+.disc-fetch-pose{position:absolute;pointer-events:none;background-size:400% 300%;background-repeat:no-repeat;z-index:0}
+.disc-fetch-grip{position:absolute;width:0;height:0;pointer-events:none}
+.rm-dog.disc-fetching:not(.disc-sheet-visible) .disc-fetch-pose{background-image:none!important}
+.rm-dog.disc-sheet-visible .pet-body>.pet-spr{visibility:hidden!important}
+.rm-dog.disc-fetching .pa-it[data-id="toy-flying-disc"]{visibility:hidden!important}
+</style>
 <script src="assets/pet-pickup/pickup.js"></script>
 <link rel="stylesheet" href="yut/host.css">
 <!-- LingoPet Club -->
@@ -9955,7 +9963,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      · 펫과 같은 상자(pet-body) 안에 있어서 좌우 뒤집기는 펫과 함께 한 번만. 왼쪽 전용 그림(잭 러셀·치와와)은 그 칸의 머리 기준(반전 값)
      · 목욕 칸·머리를 찾지 못한 칸은 잠깐 숨김. 걷기 칸은 모자 옆모습(오른쪽)을 씀 (정면과 같은 배율) */
   function canPlayToy(item, species) {
-    return !item.sp || item.sp === species || item.id === 'toy-rubber-duck' || item.id === 'dog.rope';
+    return !item.sp || item.sp === species || item.id === 'toy-rubber-duck' || item.id === 'dog.rope' || item.id === 'toy-flying-disc';
   }
   function actionWear(playingId) {
     const current = Pet.accOf() || {};
@@ -10378,7 +10386,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       /* 미니 원반: 던지면 빙글빙글 돌며 짧은 포물선 → 바닥에 미끄러져 멈춤 → 가장자리를 물어 가져옴 */
       async 'toy-flying-disc'(c) {
-        const id = 'toy-flying-disc', d = tEl(c, id, 0.44), p0 = c.drop || { x: c.W * 0.5, y: c.H * 0.3 };
+        const id = 'toy-flying-disc', d = tEl(c, id, c.discSize || 0.44), p0 = c.drop || { x: c.W * 0.5, y: c.H * 0.3 };
         const gy = tGround(c, d, id), sy = Math.min(gy, p0.y + d._h / 2), dir = c.at >= p0.x ? 1 : -1, fx = c.fit(c.at + dir * c.pw * 0.12, d._w / 2);
         c.put(d, p0.x, sy);
         const dx = fx - p0.x, dy = gy - sy, up = Math.min(0, dy) - c.H * 0.1, T = 880;
@@ -10389,16 +10397,19 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const chase = c.wait(T * 0.3).then(() => tGo(c, fx, c.pw * 0.46));      // 날아가는 동안 쫓아감
         await c.wait(T); fly.cancel(); c.put(d, fx, gy);
         await chase;
+        c.discPose?.('reach');
         c.body([{ transform: 'none' }, { transform: 'translate(6px,7px) rotate(14deg)', offset: 0.5 }, { transform: 'none' }], { duration: 420 });      // 고개를 숙여 가장자리를 묾
         await c.wait(200);
-        await c.move(d, ...tHold(c, d, id), 180); c.joy(); c.snd.pop();
+        await c.move(d, ...tHold(c, d, id), 180);
+        c.discPose?.('hold'); c.joy(); c.snd.pop();
+        await c.move(d, ...tHold(c, d, id), 125);
         let carry = true; const hold = () => { if (!carry || !c.alive()) return; c.put(d, ...tHold(c, d, id)); requestAnimationFrame(hold); }; hold();
         const home = c.clamp(c.W * 0.5);                                  // 가운데(나에게)로 가져옴. 이미 가운데면 그 자리에서 깡충
         if (Math.abs(home - c.x()) > c.pw * 0.3) await c.walk(home, true);
         else { c.body([{ transform: 'none' }, { transform: `translateY(-${c.pw * 0.14}px)`, offset: 0.45 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); await c.wait(440); }
         await c.wait(300); carry = false;
         await c.move(d, c.fit(d._x, d._w / 2), tGround(c, d, id), 220, 'ease-in'); c.snd.bounce(0.4);
-        c.feel(['happy', 'wag'], 0); await c.wait(600); await fade(c, [d]);
+        c.discPose?.('happy'); c.feel(['happy', 'wag'], 0); await c.wait(600); await fade(c, [d]);
       },
       /* 도넛 삑삑이: 분홍 고리 한쪽을 깨물면 눌렸다 복원되며 삑 */
       async 'toy-donut-squeaker'(c) {
@@ -11987,12 +11998,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const vw = Pet.view(), slow = vw && vw.low < 30 ? 0.55 : vw && vw.low < 60 ? 0.8 : 1;
       return Math.max(250, dist / ((run ? 260 : 120) * slow) * 1000);
     }
-    async function moveTo(px, run, free) {
+    async function moveTo(px, run, free, nativeGait = true) {
       if (E && E.lifted) return;      // 299단계: 손에 든 동안은 걷지 않음
       stopClip(); stopWalk(); if (free) { const W = stageBox().width, r = typeof free === 'number' ? free : reach() * 0.7; px = Math.max(r, Math.min(W - r, px)); } else px = clampX(px);
       const dist = Math.abs(px - x); if (dist < 4) return;
       turn(px > x ? 1 : -1);
-      if ((NO_FLIP.has(PID) && px < x) || (CLIP && CLIP.seq && CLIP.seq.walk && px > x)) walkFrames(true, px > x ? 1 : -1);      // 80단계: 오른쪽 걷기 그림이 있으면 그것도
+      if (nativeGait && ((NO_FLIP.has(PID) && px < x) || (CLIP && CLIP.seq && CLIP.seq.walk && px > x))) walkFrames(true, px > x ? 1 : -1);      // 80단계: 오른쪽 걷기 그림이 있으면 그것도
       const vw = Pet.view(), slow = vw && vw.low < 30 ? 0.55 : vw && vw.low < 60 ? 0.8 : 1;
       const speed = (run ? 260 : 120) * slow, ms = Math.max(250, dist / speed * 1000);
       const per = (run ? 200 : 360) * (parseFloat(E.body.style.getPropertyValue('--spd')) || 1), n = Math.max(1, Math.round(ms / per));
@@ -13399,8 +13410,36 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const player = window.LingoPetActions, host = E.hop;
       const dataReady = actionKey && player ? player.prepare(PID, Baby.stage() === 'baby' ? 'baby' : 'young') : null;
       let enriched = false, actionProp = null, data = null;
-      const PP = playPose(life);      // 245단계
+      const isDisc = id === 'toy-flying-disc';
+      const PP = isDisc ? null : playPose(life);
       playExpr = 'normal'; setExpr();                                // 노는 동안은 눈을 뜬 보통 표정, 잡거나 찾은 순간(c.joy)부터 기쁜 표정
+      if (isDisc) {
+        const room = E;
+        const stage = Baby.stage() === 'baby' ? 'baby' : 'young';
+        c.discSize = stage === 'baby' ? 0.34 : 0.44;
+        const fetchPose = window.LingoPetDisc?.open({ breed: PID, stage, dog: room.dog, spr: room.spr, alive: c.alive, outfit: D().outfit });
+        room.discFetch = fetchPose;
+        const plainTurn = c.turn;
+        c.turn = dir => { plainTurn(dir); fetchPose?.turn(dir); };
+        c.walk = async (px, run) => {
+          const carrying = fetchPose?.holding();
+          if (Math.abs(c.clamp(px) - x) >= 4) {
+            c.turn(px > x ? 1 : -1);
+            fetchPose?.pose(carrying ? 'return' : 'chase');
+            await moveTo(px, run, false, false);
+          }
+          if (c.alive()) fetchPose?.pose('hold');
+        };
+        if (fetchPose) {
+          c.discPose = fetchPose.pose;
+          c.face = fetchPose.facing;
+          c.mouth = () => {
+            const box = stageBox(), grip = fetchPose.grip();
+            return { x: grip.left - box.left, y: grip.top - box.top };
+          };
+          offs.push(() => { fetchPose.close(); if (room.discFetch === fetchPose) room.discFetch = null; });
+        }
+      }
       window.__toyStart = { id, at: Date.now(), use: PToys.USE[id] };
       if (PToys.USE[id] !== 'aim') award();                          // 던지기·놓기: 방에 떨어뜨린 지금 지급
       try {
@@ -13892,6 +13931,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const onSize = () => { const W2 = stageBox().width; if (!W2 || Math.abs(W2 - (E.lastW || 0)) < 0.5) return; stopWalk(); x = clampX(x * W2 / (E.lastW || W2)); E.lastW = W2; stopWalk(); E.dog.style.left = x + 'px'; };   // 크기가 바뀌어도 같은 비율 위치
         if (window.ResizeObserver) { E.ro = new ResizeObserver(() => { fit(); onSize(); stackSide(); Grad.paint(E); }); E.ro.observe(E.room); } else L.on(window, 'resize', () => { fit(); onSize(); stackSide(); });
         fit(); onSize(); spotFit(); { const sp1 = Pet.spot('home'); if (sp1) { x = clampX(sp1[0] * stageBox().width); E.dog.style.left = x + 'px'; } }
+        window.LingoPetDisc?.preload(PID, Baby.stage() === 'baby' ? 'baby' : 'young', D().outfit);
         pickWire();      // 299단계: 꾹 눌러 들어 옮기기
         /* 뒤로(화면 버튼·휴대폰 뒤로): 열린 창 → 청소 → 목욕 순서로 먼저 닫음 */
         Shell.esc(() => {
@@ -13906,7 +13946,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         this.off = () => { off(); offG(); };
       });
     }
-    function unmount() { window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } if (E.pick) { E.pick.destroy(); E.pick = null; } E.lifted = false; clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
+    function unmount() { E?.discFetch?.close(); window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } if (E.pick) { E.pick.destroy(); E.pick = null; } E.lifted = false; clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
     return { id: 'room', mount, unmount };
   })();
 
@@ -26238,7 +26278,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.58.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.59.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
