@@ -21786,16 +21786,22 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         pm.classList.add('on'); pm.classList.toggle('rub', !!rub); pm.style.setProperty('--p', String(done ? 1 : Math.min(1, strokes / NEED)));
       };
       const wiggle = () => { hop.classList.add('wiggle'); clearTimeout(wt); wt = setTimeout(() => hop.classList.remove('wiggle'), 400); };
+      let capT = -1e9, capM = null, capH = 0;      // 오늘 한도: 내 방과 같은 알림 모양(아래쪽 알약) · 같은 문구 · 계속 문지르면 8초 뒤에 다시 한 번만
+      const capNote = () => {
+        const t = performance.now(); if (t - capT < 8000) return; capT = t;
+        const host = stage.closest('.pr-room') || stage; if (!capM || !capM.isConnected) { capM = h('p', 'pr-msg'); capM.setAttribute('role', 'status'); host.appendChild(capM); }
+        capM.textContent = 'Pet me again tomorrow.'; void capM.offsetWidth; capM.classList.add('show'); clearTimeout(capH); capH = setTimeout(() => { if (capM) capM.classList.remove('show'); }, 3200);
+      };
       const pat = async () => {
         if (busy || done) return; busy = true;
         try {
-          const n = await Cloud.patPet(r.user_id);
+          const n = await (typeof window.__patStub === 'function' ? window.__patStub : Cloud.patPet)(r.user_id);
           if (n > 0) { heart('+5'); setTimeout(() => heart(''), 160); setTimeout(() => heart(''), 320); try { Sound.success ? Sound.success() : Sound.pop(); } catch (er) { /* 무시 */ } }
-          else if (n === -2) { done = true; el.classList.add('vs-patfull'); }      // 오늘 이 친구 펫은 다 쓰다듬음
+          else if (n === -2) { done = true; el.classList.add('vs-patfull'); setTimeout(capNote, 900); }      // 오늘 이 친구 펫은 다 쓰다듬음
         } catch (er) { /* 무시 */ }
         setTimeout(() => { busy = false; }, 900);
       };
-      let hT = 0; const stroke = () => { if (done) return; strokes++; if (performance.now() - hT > 380) { hT = performance.now(); heart(''); } if (strokes >= NEED) { strokes = 0; pat(); } };
+      let hT = 0; const stroke = () => { if (done) { capNote(); return; } strokes++; if (performance.now() - hT > 380) { hT = performance.now(); heart(''); } if (strokes >= NEED) { strokes = 0; pat(); } };
       const petLayer = e => el.contains(e.target) || e.target === stage;
       stage.addEventListener('pointerdown', e => {
         if (pd || !petLayer(e) || (e.pointerType === 'mouse' && e.button !== 0) || !PetTouch.hit(visual)?.(e.clientX, e.clientY)) return;
