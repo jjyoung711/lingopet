@@ -1630,7 +1630,7 @@ button.pr-g:active{transform:translateY(1px)}
 .sh-tier .st-in{border:0;background:#E3F8EF;color:var(--mint-deep,#1F9E7D)}.sh-tier .st-in svg{width:20px;height:20px}
 .sh-tier .pl{border:2px solid var(--mint,#2FC09A);border-bottom-width:4px;background:#fff;color:var(--mint-deep,#1F9E7D)}.sh-tier .pl svg{width:22px;height:22px}
 .sh-tier.placed{box-shadow:inset 0 0 0 2px var(--mint,#2FC09A)}
-.sh-tier.pop{animation:f-new .7s cubic-bezier(.3,1.5,.5,1)}
+.sh-tier.pop{animation:sh-new .6s cubic-bezier(.3,1.5,.5,1)}@keyframes sh-new{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}      /* 산 카드: 제자리에서 커지며 나타남 (방 가구용 f-new를 쓰면 위·왼쪽으로 튀었음) */
 @media (max-width:360px){.sh-tiers{gap:4px}.sh-tier{padding:4px 3px 5px}.sh-tier .tier-art{height:62px}.sh-tier .buy{font-size:13px}}
 /* 방의 그림 가구 */
 .f-item img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 2px rgba(80,60,30,.18))}
@@ -14495,7 +14495,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         function doorsSection(st) {
           const scope = Shop.doorScope || 'both', all = DoorArt.list(), styleOf = (id) => DECO_STYLE[id] || id;
           const picks = (scope === 'both' ? ['front', 'bath'] : [scope]).map((k) => DecoCore.doorPick(Pet.S, k)), follow = DecoCore.doorFollow(Pet.S);
-          const ts = [{ id: null, name: 'Match wallpaper' }].concat(all.filter((t) => st === 'all' || styleOf(t.id) === st));
+          const list = all.filter((t) => st === 'all' || styleOf(t.id) === st);
+          const ts = list.some((t) => t.id === follow) ? list : [{ id: null, name: 'Match wallpaper' }].concat(list);      // 벽지를 따라가는 문과 같은 테마 카드가 같이 보이면 한 장으로 (같은 그림이 두 장 뜨지 않게)
           doorSig = all.map((t) => t.id + ':' + t.name).join('|');
           const row = h('section', 'sh-line dr-line', '<h4>Doors</h4>'), bar = h('div', 'sty-bar dr-scope');
           bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Doors to change');
@@ -14503,12 +14504,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           bar.querySelectorAll('.sty-chip').forEach((b) => b.addEventListener('click', () => { if ((Shop.doorScope || 'both') === b.dataset.k) return; Shop.doorScope = b.dataset.k; Sound.tap(); render(); }));
           const g = h('div', 'dc-grid dr-grid'); row.appendChild(bar); row.appendChild(g);
           ts.forEach((t, i) => {
-            const auto = t.id == null, shown = auto ? follow : t.id, on = auto ? picks.every((x) => x == null) : picks.every((x) => x === t.id);
+            const auto = t.id == null, shown = auto ? follow : t.id, merged = !auto && t.id === follow, on = auto ? picks.every((x) => x == null) : merged ? picks.every((x) => x == null || x === t.id) : picks.every((x) => x === t.id);      // merged: 벽지를 따라가는 테마 = 같은 그림이라 한 장으로 (누르면 '벽지 따라가기')
             const c = h('div', `tile-card sh-door dr-card${on ? ' on' : ''}`); c.style.setProperty('--i', i); c.dataset.door = auto ? 'auto' : t.id;
             c.innerHTML = `<div class="dr-prev" role="img" aria-label="${esc(t.name)} doors"></div><b>${esc(t.name)}</b>${on ? '<span class="dc-eq">Equipped</span>' : '<button type="button" class="dc-apply">Apply</button>'}`;
             const pv = c.querySelector('.dr-prev'); pv.appendChild(doorThumb(shown, 'front')); pv.appendChild(doorThumb(shown, 'bath'));
             const b = c.querySelector('.dc-apply');
-            if (b) b.addEventListener('click', () => { const r = Pet.applyDoors(Shop.doorScope || 'both', t.id); if (!r.ok) { Sound.error(); say('Please try again.', 'warn'); return; } Sound.pop(); say(`<button type="button" class="go-room">See my room</button>`); render(); });
+            if (b) b.addEventListener('click', () => { const r = Pet.applyDoors(Shop.doorScope || 'both', merged ? null : t.id); if (!r.ok) { Sound.error(); say('Please try again.', 'warn'); return; } Sound.pop(); say(`<button type="button" class="go-room">See my room</button>`); render(); });
             g.appendChild(c);
           });
           return row;

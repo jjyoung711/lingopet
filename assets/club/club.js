@@ -330,17 +330,22 @@
       }
       if(item.fam==='machine'){let jp=null;try{jp=options.wallet?.spin?!!options.wallet.spin():null;}catch(e){jp=false;}active.win=jp===true;      // 잭팟 30%: 이길 때만 코인 (지갑이 정함)
         if(jp===false){claimSeq++;reward={awarded:false,amount:0,day:'',balance};rewardPending=false;noticeSeq++;}}
+      flushClaim();      // 앞의 잭팟이 아직 지급 전이면 지금 바로 지급 (코인을 잃지 않게)
       if(item.fam==='machine'&&options.wallet?.claim&&(!options.wallet.spin||active.win)){
         const tap=++claimSeq,rev=revision;rewardPending=true;
-        Promise.resolve().then(()=>options.wallet.claim()).then(result=>{
+        const pay=()=>Promise.resolve().then(()=>options.wallet.claim()).then(result=>{
           if(destroyed||rev!==revision||tap!==claimSeq)return;
           if(Number.isFinite(result?.balance))balance=result.balance;
           if(selected===item.id){reward=result;rewardPending=false;}
           noticeSeq++;notify();
         }).catch(err=>{if(destroyed||tap!==claimSeq||rev!==revision)return;if(selected===item.id){rewardPending=false;rewardError=true;}onError(err);noticeSeq++;notify();});
+        /* 코인은 머신 동작(릴이 돌고 멈추고 기뻐하는 것)이 다 끝난 뒤에 올림 — 누르는 순간 올라가던 것을 늦춤. 나가거나 다시 누르면 바로 지급 */
+        pendingClaim={run:pay,timer:setTimeout(flushClaim,Math.round(durations.machine*1000)+80)};
       }
       redraw();return true;
     }
+    let pendingClaim=null;
+    function flushClaim(){if(!pendingClaim)return;const c=pendingClaim;pendingClaim=null;clearTimeout(c.timer);c.run();}
     function hit(cx,cy){
       if(!ready)return null;
       const b=canvas.getBoundingClientRect(),x=(cx-b.left)*W/Math.max(1,b.width),y=(cy-b.top)*H/Math.max(1,b.height);
@@ -383,7 +388,7 @@
       room.items=placed(options.furniture,room.theme,layout);redraw();
     }
     function setPetHidden(value){petHidden=!!value;redraw();}
-    return {select,activate,hit,snapshot,redraw,cancel,landAt,platformAt,setPetHidden,setPositions,get room(){return room;},destroy(){destroyed=true;ready=false;revision++;stop();}};
+    return {select,activate,hit,snapshot,redraw,cancel,landAt,platformAt,setPetHidden,setPositions,get room(){return room;},destroy(){flushClaim();destroyed=true;ready=false;revision++;stop();}};
   }
   const api={width:W,get height(){return H;},get floor(){return FL;},fy,setHeight,durations,ageKey,bind,sample,draw,create};
   if(typeof window!=='undefined')window.LingoPetClub=api;
