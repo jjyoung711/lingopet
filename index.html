@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta name="theme-color" content="#FFFFFF"><link rel="manifest" id="siteManifest" href="manifest.webmanifest"><link rel="icon" id="siteIcon" href="icons/icon-192.png"><link rel="apple-touch-icon" id="siteTouch" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LingoPet"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>/* 89단계: 웹사이트판 전용 (Claude 밖). 앱 본문보다 먼저 실행
+<head><meta name="theme-color" content="#FFFFFF"><link rel="manifest" id="siteManifest" href="manifest.webmanifest"><link rel="icon" id="siteIcon" href="icons/icon-192.png"><link rel="apple-touch-icon" id="siteTouch" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LingoPet"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script src="assets/hamster-care/geometry.js"></script><script src="assets/hamster-care/care.js"></script><script>/* 89단계: 웹사이트판 전용 (Claude 밖). 앱 본문보다 먼저 실행
    1) 말하기 채점: 폰 브라우저 음성 인식(Web Speech API)을 claude.use('dictation')과 같은 모양으로 → Say the Word·리듬 게임이 그대로 씀
    2) 기록: 계정이 없으니 폰 저장소(localStorage) — 지워지지 않게 '오래 보관' 요청
    3) 홈 화면에 앱으로 설치 (처음 열면 큰 '홈 화면에 추가' 단추 · 안드로이드는 바로 설치 창, 아이폰은 화살표로 한 단계씩)
@@ -1760,7 +1760,7 @@ button.pr-g:active{transform:translateY(1px)}
 .pr-room.drafty .pr-win{display:none}
 /* 229단계: 바닥 쓰레기 = PNG 한 장 (위치·흡입 움직임은 바깥 .pr-dust, 크기·기울기는 안쪽 img). 흰 그림자 없음 */
 .pr-stage .pr-dust,.pr-stage[data-dirt] .pr-dust{width:auto;filter:none;line-height:0}
-.pr-dust img{display:block;width:calc(var(--w,30px) * var(--k,1) * var(--d,1));max-width:none;height:auto;pointer-events:none;-webkit-user-drag:none}
+.pr-dust img{display:block;width:calc(var(--w,30px) * var(--k,1) * var(--d,1) * var(--rs,1));max-width:none;height:auto;pointer-events:none;-webkit-user-drag:none}
 .pr-stage .pr-wdust{width:13%;max-width:72px}
 .pr-stage .pr-wdust img{display:block;width:100%;height:auto;pointer-events:none}
 /* 229단계: 샤워기 = PNG 한 장, 정사각형 그대로. 누르는 동안만 분사면(sprayCenter 0.406, 0.626)에서 물이 아래로 */
@@ -1769,7 +1769,7 @@ button.pr-g:active{transform:translateY(1px)}
 .b3-tool:not(.held)>img{animation:bob 1.4s ease-in-out infinite}
 .b3-tool.rinse .b3-water{left:40.6%;top:62.6%;width:34px;margin-left:-17px}
 .b3-step .ic img{display:block;width:100%;height:100%;object-fit:contain}
-.pr-stage .pr-dust>svg{display:block;width:calc(30px * var(--k,1))}
+.pr-stage .pr-dust>svg{display:block;width:calc(30px * var(--k,1) * var(--rs,1))}
 
 /* 230단계: 처음 둘러보기 — 크레파스 동그라미 · 화살표 · 한 줄 */
 .tour{position:fixed;inset:0;z-index:9000;opacity:0;transition:opacity .25s;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -2422,8 +2422,8 @@ button.pr-g:active{transform:translateY(1px)}
 .study-cta.in-room{top:152px}
 /* 35단계: 오줌·똥 */
 .pr-messl{position:absolute;inset:0;z-index:4;pointer-events:none}
-.pr-mess{position:absolute;transform:translate(-50%,-50%);width:13%;max-width:76px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pr-mess.pee{width:17%;max-width:96px}
+.pr-mess{position:absolute;transform:translate(-50%,-50%);width:calc(13% * var(--rs,1));max-width:calc(76px * var(--rs,1));padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-mess.pee{width:calc(17% * var(--rs,1));max-width:calc(96px * var(--rs,1))}
 .pr-mess svg{display:block;width:100%;height:auto}
 .pr-mess.poo::after{content:"";position:absolute;left:50%;top:-8%;width:30%;height:40%;background:radial-gradient(circle,rgba(150,170,90,.35),transparent 70%);transform:translateX(-50%);animation:poo-smell 1.6s ease-in-out infinite}
 @keyframes poo-smell{0%,100%{transform:translate(-50%,0);opacity:.2}50%{transform:translate(-50%,-30%);opacity:.7}}
@@ -4071,7 +4071,7 @@ svg.il.zv image{image-rendering:auto}
 .rv-unit.wide b{min-width:0;white-space:nowrap;overflow:hidden;font-size:19px;line-height:1.25}
 
 /* 229단계: 입양 선물 상자 (방 바닥) */
-.pr-gift{position:absolute;z-index:8;width:21%;max-width:96px;aspect-ratio:1;transform:translate(-50%,-100%);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;animation:gift-in .7s cubic-bezier(.3,1.4,.5,1) both}
+.pr-gift{position:absolute;z-index:8;width:calc(21% * var(--rs,1));max-width:calc(96px * var(--rs,1));aspect-ratio:1;transform:translate(-50%,-100%);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;animation:gift-in .7s cubic-bezier(.3,1.4,.5,1) both}
 .pr-gift svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 92%}
 .pr-gift:not(.opening) svg{animation:gift-wob 2.6s ease-in-out infinite}
 .pr-gift .gb-lid{transform-box:fill-box;transform-origin:50% 100%}
@@ -4747,12 +4747,12 @@ svg.il.zv image{image-rendering:auto}
 .vs-dog .wiggle{animation:pet-wiggle .26s ease-in-out infinite alternate;transform-origin:50% 100%}      /* 300단계: 친구 펫을 문지르면 꼼지락 (내 펫과 같은 움직임) */
 .vs-room .vs-palm{z-index:9}
 
-/* 302: 홈 왼쪽 줄 = 경험치 막대 → 트로피 → 앨범 (서로 겹치지 않게 위에서부터 차례로) */
+/* 302: 홈 왼쪽 줄 = 경험치 막대 → 트로피 → 불꽃 (앨범은 오른쪽 줄 서류가방 위로 옮김) */
 .pr-hud{--lc:296px}
 .pr-rank{top:var(--lc)}
-.pr-hud > .study-cta.album-cta.in-room{left:1px;right:auto;top:calc(var(--lc) + 52px)}
-/* Streak 불꽃: 앨범 바로 아래 (왼쪽 줄) */
-.pr-hud > .study-cta.streak-cta.in-room{left:1px;right:auto;top:calc(var(--lc) + 104px)}
+/* 앨범은 오른쪽 줄로 옮김 (서류가방 바로 위 · 자리는 stackSide가 쌓음) */
+/* Streak 불꽃: 트로피 바로 아래 (왼쪽 줄) */
+.pr-hud > .study-cta.streak-cta.in-room{left:1px;right:auto;top:calc(var(--lc) + 52px)}
 .study-cta.streak-cta .sc-ic svg{width:36px;height:36px}
 .study-cta.streak-cta .fl.lit .fl-g{transform-box:fill-box;transform-origin:50% 100%;animation:fl-flick 1.4s ease-in-out infinite alternate}
 @keyframes fl-flick{from{transform:scale(1,1)}to{transform:scale(.97,1.05) skewX(-1.5deg)}}
@@ -4766,6 +4766,30 @@ svg.il.zv image{image-rendering:auto}
 .pr-aff .af-b:active{transform:scale(.92)}
 @keyframes af-pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.pr-room .pr-aff{animation:none}}
+
+/* ── 거실 문: 왼쪽 현관문(밖으로: Walk · Picnic) · 오른쪽 화장실 문(샤워). 벽 아래 선(무대 높이의 56%)에 서 있고, 가구·펫은 문 앞에 겹침 ── */
+.pr-room .pr-doors{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pr-room .rm-ent{position:absolute;top:56%;width:21%;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;translate:0 -87.2%;transform-origin:50% 87%;-webkit-tap-highlight-color:transparent;transition:transform .12s ease;filter:drop-shadow(0 3px 3px rgba(60,40,20,.22))}
+.pr-room .rm-ent.front{left:15.5%}
+.pr-room .rm-ent.bath{left:63.5%}
+.pr-room .rm-ent svg{display:block;width:100%;height:auto;pointer-events:none}
+.pr-room .rm-ent:active{transform:scale(.96)}
+.pr-room .rm-ent .n{position:absolute;top:4px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2FB58E;color:#fff;font:800 11px/20px var(--font-ui);text-align:center;box-shadow:0 2px 5px -2px rgba(0,0,0,.4);pointer-events:none}
+.pr-room .rm-ent .n:empty{display:none}
+.pr-room .rm-ent.empty .n{background:#B7BEC4}
+.pr-room .rm-ent.care-hint{animation:care-bob .5s cubic-bezier(.3,1.6,.5,1) var(--hd,0ms) 3}
+.pr-room .pr-dmenu{position:absolute;z-index:27;display:flex;gap:4px;padding:8px 10px;border-radius:22px;background:rgba(255,255,255,.98);box-shadow:0 6px 22px -8px rgba(38,48,58,.55);translate:0 -100%;transform-origin:50% 100%;animation:af-pop .2s cubic-bezier(.3,1.5,.5,1)}
+.pr-room .pr-dmenu[hidden]{display:none}
+.pr-dmenu .dm-b{display:flex;flex-direction:column;align-items:center;gap:3px;width:68px;padding:4px 0;border:0;background:none;color:#2B3A36;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-dmenu .dm-b>svg,.pr-dmenu .dm-b .sc-ic{display:block;width:40px;height:38px}
+.pr-dmenu .dm-b .sc-ic img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pr-dmenu .dm-b b{font:800 12px/1.1 var(--font-ui)}
+.pr-dmenu .dm-b:active{transform:scale(.92)}
+.pr-dmenu .dm-b.on .sc-ic{filter:drop-shadow(0 0 4px #F2A93B)}
+@media (prefers-reduced-motion:reduce){.pr-room .pr-dmenu,.pr-room .rm-ent.care-hint{animation:none}}
+
+/* 상점: 물건을 살 때 다시 그려도 카드가 새로 올라오며 튀지 않게 (같은 화면 안에서만) */
+.shop-body.keep *:not(.pop):not(.nope):not(.flash){animation:none!important}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -5415,7 +5439,7 @@ body:has(.pk-club) .top #titleText,body:has(.pk-club) .top #btnBack{color:#fff;t
 .pk-club .club-shop svg{width:42px;height:42px}
 /* 300단계: 화장실 */
 /* 아래 줄: 먹이 · 물 · 욕조 · 청소기 · 하트 (다섯 칸) */
-.pr-room .rm-bar.pr-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pr-room .rm-bar.pr-bar{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pr-room .pr-bar .it>img.bt-ic{width:36px;height:34px;object-fit:contain;display:block;pointer-events:none}
 .bth{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:100%;padding:4px 0 calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .bth-stage{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:800/560;border-radius:18px;overflow:hidden;background:#EEF4F6;box-shadow:0 6px 18px -12px rgba(30,45,60,.45)}
@@ -6027,14 +6051,6 @@ body.du-on #subbar .pnum{display:none}
 <link rel="stylesheet" href="pc/photocards.css">
 <script src="pc/photocards.js"></script>
 <script src="enrichment/action-player.js"></script>
-<script src="assets/disc-fetch/player.js"></script>
-<style>
-.disc-fetch-pose{position:absolute;pointer-events:none;background-size:400% 300%;background-repeat:no-repeat;z-index:0}
-.disc-fetch-grip{position:absolute;width:0;height:0;pointer-events:none}
-.rm-dog.disc-fetching:not(.disc-sheet-visible) .disc-fetch-pose{background-image:none!important}
-.rm-dog.disc-sheet-visible .pet-body>.pet-spr{visibility:hidden!important}
-.rm-dog.disc-fetching .pa-it[data-id="toy-flying-disc"]{visibility:hidden!important}
-</style>
 <script src="assets/pet-pickup/pickup.js"></script>
 <link rel="stylesheet" href="yut/host.css">
 <!-- LingoPet Club -->
@@ -8032,7 +8048,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     hamster: { id: 'hamster', label: 'Hamster', ko: '햄스터', pet: 'hamster', Pet: 'Hamster', pets: 'hamsters', food: 'Hamster Food', shampoo: 'Bathing Sand', toy: 'Chew Stick', toyShort: 'Stick', collar: 'Ribbon', hi: 'Squeak!', ideas: ['도토리', '땅콩', '호두', 'Peanut', 'Nugget'] },
     rabbit: { id: 'rabbit', label: 'Rabbit', ko: '토끼', pet: 'bunny', Pet: 'Bunny', pets: 'bunnies', food: 'Rabbit Food', shampoo: 'Bunny Dry Shampoo', toy: 'Carrot Toy', toyShort: 'Carrot', collar: 'Ribbon', hi: 'Hop hop!', ideas: ['당근', '솜이', '달이', 'Bun', 'Cotton'] },
     /* 80단계: 기린·나무늘보 = Other Animals. 방·가구·돌봄 도구·목욕 방법은 강아지 것을 함께 씀(id 'dog'), 목록에서는 따로 보임(key 'other') */
-    other: { id: 'dog', key: 'other', label: 'Other Animals', ko: '다른 동물', pet: 'pet', Pet: 'Pet', pets: 'pets', food: 'Pet Food', shampoo: 'Pet Shampoo', toy: 'Ball Toy', toyShort: 'Ball', collar: 'Collar', hi: 'Hello!', ideas: ['콩이', '보리', '초코', 'Mochi', 'Max'] },
+    other: { id: 'dog', key: 'other', label: 'Other Animals', ko: '다른 동물', pet: 'pet', Pet: 'Pet', pets: 'pets', food: 'Pet Food', shampoo: 'Pet Shampoo', toy: 'Bone Toy', toyShort: 'Bone', collar: 'Collar', hi: 'Hello!', ideas: ['콩이', '보리', '초코', 'Mochi', 'Max'] },
   };
   const SPECIES_IDS = ['dog', 'cat', 'hamster', 'rabbit', 'other'];
   const spOf = (breed) => SPECIES[BREEDS[breedOf(breed)].sp || 'dog'];
@@ -8354,14 +8370,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       { id: 'dog.rope', name: 'Tug Rope', price: 80, kind: 'toy', sp: 'dog', premium: true, effect: 'Yours to keep.' },
       { id: 'cat.laser', name: 'Laser Pointer', price: 60, kind: 'toy', sp: 'cat', premium: true, effect: 'Yours to keep.' },
       { id: 'cat.fly', name: 'Butterfly Spinner', price: 80, kind: 'toy', sp: 'cat', premium: true, effect: 'Yours to keep.' },
-      { id: 'ham.maze', name: 'Maze Tunnel', price: 60, kind: 'toy', sp: 'hamster', premium: true, effect: 'Yours to keep.' },
-      { id: 'ham.seed', name: 'Seed Puzzle', price: 80, kind: 'toy', sp: 'hamster', premium: true, effect: 'Yours to keep.' },
+      { id: 'ham.maze', name: 'Maze Tunnel', price: 80, kind: 'toy', sp: 'hamster', premium: true, effect: 'Yours to keep.' },
+      { id: 'ham.seed', name: 'Seed Puzzle', price: 40, kind: 'toy', sp: 'hamster', premium: true, effect: 'Yours to keep.' },
       { id: 'rab.carrot', name: 'Carrot Mat', price: 60, kind: 'toy', sp: 'rabbit', premium: true, effect: 'Yours to keep.' },
       { id: 'rab.ball', name: 'Willow Ball', price: 80, kind: 'toy', sp: 'rabbit', premium: true, effect: 'Yours to keep.' },
       /* 156단계: 강아지 장난감 4종 — 같은 그림을 머리 장식으로도 씀 (사면 착용도 열림, 놀이 수량은 S.inv) */
       { id: 'toy-rubber-duck', name: 'Rubber Duck', price: 24, kind: 'toy', sp: 'dog', acc: true, effect: 'Yours to keep.' },
       { id: 'toy-donut-squeaker', name: 'Donut Squeaker', price: 30, kind: 'toy', sp: 'dog', acc: true, effect: 'Yours to keep.' },
-      { id: 'toy-flying-disc', name: 'Mini Flying Disc', price: 40, kind: 'toy', sp: 'dog', acc: true, effect: 'Yours to keep.' },
       { id: 'toy-bungeoppang', name: 'Crinkle Bungeoppang', price: 50, kind: 'toy', sp: 'dog', acc: true, effect: 'Yours to keep.' },
       { id: 'collar', name: 'Collar', price: 60, kind: 'decor', effect: 'Just for looks.' },
       { id: 'bed', name: 'Pet Bed', price: 80, kind: 'decor', effect: 'Room decoration. Just for looks.' },
@@ -8395,7 +8410,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       { id: 'fruit-apple', name: 'Apple', price: 45, slot: 'head', cat: 'fruit' },
       { id: 'fruit-banana', name: 'Banana', price: 45, slot: 'head', cat: 'fruit' },
       { id: 'toy-rubber-duck', toy: true, slot: 'head', cat: 'toys' },
-      { id: 'toy-flying-disc', toy: true, slot: 'head', cat: 'toys' },
       { id: 'toy-donut-squeaker', toy: true, slot: 'head', cat: 'toys' },
       { id: 'toy-bungeoppang', toy: true, slot: 'head', cat: 'toys' },
     ],
@@ -8473,6 +8487,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       }
       /* 300단계(패치 G): 없앤 Squeaky Duck(dog.duck) — 남은 개수(예전 '가짐' 기록 포함)를 Rubber Duck으로 옮기고 지움 → 다시 열어도 두 번 더해지지 않음 */
       { const rd = 'dog.duck'; if (S.inv[rd] !== undefined || S.owned[rd] !== undefined) { const n = Number(S.inv[rd] ?? (S.owned[rd] ? 1 : 0)); if (Number.isSafeInteger(n) && n > 0) S.inv['toy-rubber-duck'] = (Number(S.inv['toy-rubber-duck']) || 0) + n; delete S.inv[rd]; delete S.owned[rd]; } if (S.play && S.play.id === rd) S.play = null; }
+      /* 미니 플라잉 디스크(toy-flying-disc): 모든 동물에서 없앰 — 산 만큼(40코인씩) 한 번만 돌려주고, 보관·착용·놀이 중인 것도 지움 */
+      { const id = 'toy-flying-disc'; if (!S.discGone) {
+          S.discGone = 1; const left = Number(S.inv[id]) || 0, bought = (Array.isArray(S.purchases) ? S.purchases : []).filter((x) => x && x.id === id).length;
+          const n = Math.max(bought, left, (S.acc.own[id] || S.owned[id]) ? 1 : 0), pay = 40 * n;
+          if (n > 0 && S.coins && typeof S.coins.balance === 'number') { S.coins.balance += pay; S.coins.spent = Math.max(0, (S.coins.spent || 0) - pay); if (Array.isArray(S.ledger)) S.ledger.unshift({ t: Date.now(), d: pay, w: 'Refund: Mini Flying Disc' }); }
+        }
+        delete S.inv[id]; delete S.owned[id]; delete S.acc.own[id];
+        Object.values(S.acc.wear).forEach((w) => { if (w) for (const k of ['head', 'neck']) if (w[k] === id) w[k] = null; });
+        if (S.play && S.play.id === id) S.play = null; }
       C.items.forEach((it) => { if (it.kind === 'toy' && S.owned[it.id] !== undefined) { if (S.owned[it.id] && S.inv[it.id] === undefined) S.inv[it.id] = 1; delete S.owned[it.id]; } });
       const D = S.dog;
       if (D && D.cv !== 2) {                                            // 예전의 '하나짜리 청결도'(화면에 보이던 값 = 둘 중 낮은 쪽)를 방·펫 양쪽에 그대로 옮김 → 전환 직후 값이 달라지지 않음
@@ -8772,11 +8795,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (keys.length < 1500) return;
       for (const k of keys) if (now - S.seen[k] > 3 * DAY) delete S.seen[k];
     }
-    const tierOf = (it) => { const t = C.toyTiers.find((x) => it.price < x.under) || C.toyTiers[C.toyTiers.length - 1]; const b = t.bonus || 0; return Object.assign({}, t, { gain: Math.round(it.price * (1 + b)), tag: b ? '+' + Math.round(b * 100) + '%' : '' }); };      // 298단계: 등급 이름(Basic·Mid·Premium) 없이 퍼센트만     // 가격대 → 등급 이름 · 58단계: 애정도는 가격과 같게 (24코인 공 → +24, 80코인 → +80)
+    const SP_PRICE = { hamster: { bone: 24 } };      // 동물마다 값이 다른 장난감: 햄스터의 Chew Stick(bone)은 24
+    const priceOf = (it, sp) => { const o = sp && SP_PRICE[sp]; return o && o[it.id] != null ? o[it.id] : it.price; };
+    const tierOf = (it, sp) => { const pr = priceOf(it, sp), t = C.toyTiers.find((x) => pr < x.under) || C.toyTiers[C.toyTiers.length - 1]; const b = t.bonus || 0; return Object.assign({}, t, { gain: Math.round(pr * (1 + b)), tag: b ? '+' + Math.round(b * 100) + '%' : '' }); };      // 298단계: 등급 이름(Basic·Mid·Premium) 없이 퍼센트만     // 가격대 → 등급 이름 · 58단계: 애정도는 가격과 같게 (24코인 공 → +24, 80코인 → +80)
     const once = (S, op, now) => { if (!op) return true; if (S.seen[op]) return false; S.seen[op] = now; pruneSeen(S, now); return true; };
 
     return {
-      GAUGES, CARE, ITEM, ACC, HR, DAY, WIN, upgrade, tierOf, buddySet, BUDDY_SLOW, toyGain: (id) => (ITEM[id] && ITEM[id].kind === 'toy' ? tierOf(ITEM[id]).gain : 0), dayKey, blank, view, settle, normPauses, active, after, label, dustNeeded,
+      GAUGES, CARE, ITEM, ACC, HR, DAY, WIN, upgrade, tierOf, priceOf, buddySet, BUDDY_SLOW, toyGain: (id, sp) => (ITEM[id] && ITEM[id].kind === 'toy' ? tierOf(ITEM[id], sp).gain : 0), dayKey, blank, view, settle, normPauses, active, after, label, dustNeeded,
       /* 코인: 문제(시도) 하나마다 한 번만 판정. kind = right | wrong | slow */
       award(S, evt, kind, game, why, now, amount) {
         if (!evt || S.seen[evt]) return { ok: false, dup: true };
@@ -8806,13 +8831,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!it) return { ok: false, why: 'unknown' };
         upgrade(S);
         if (it.kind !== 'use' && it.kind !== 'toy' && S.owned[id]) return { ok: false, why: 'owned' };
-        if (S.coins.balance < it.price) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: it.price - S.coins.balance };
+        const price = priceOf(it, S.dog ? SPECIES_OF(S.dog.breed) : null);
+        if (S.coins.balance < price) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: price - S.coins.balance };
         if (!once(S, op, now)) return { ok: false, why: 'dup' };
-        S.coins.balance -= it.price; S.coins.spent += it.price;
+        S.coins.balance -= price; S.coins.spent += price;
         if (it.kind === 'use' || it.kind === 'toy') S.inv[id] = (S.inv[id] || 0) + 1; else S.owned[id] = true;      // 장난감도 개수로 보관 (1개 = 놀이 1번)
         if (it.acc) S.acc.own[id] = 1;                                   // 156단계: 장난감 4종은 사면 머리 장식으로도 계속 쓸 수 있음 (놀이 수량과 따로)
-        push(S.purchases, { t: now, id, price: it.price }, 100);
-        push(S.ledger, { t: now, d: -it.price, w: 'Bought ' + it.name }, 200);
+        push(S.purchases, { t: now, id, price }, 100);
+        push(S.ledger, { t: now, d: -price, w: 'Bought ' + it.name }, 200);
         return { ok: true };
       },
       /* 61단계: 부활 (하나의 작업): 지금 시각으로 먼저 확정 → 여전히 사망·같은 사망 회차인지 → 잔액 → 100 차감 → 살아남 → 게이지 50 · 0% 기록 초기화 · 시간 기준을 지금으로.
@@ -9042,7 +9068,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!S.play || S.play.id !== id) return { ok: false, why: 'nouse' };      // 장난감을 쓰지 않은 놀이에는 보상 없음 (무제한 사용 경로 없음)
         if (!once(S, op, now)) return { ok: false, why: 'dup' };
         S.play = null;
-        const tier = tierOf(it);
+        const tier = tierOf(it, SPECIES_OF(D.breed));
         if (D.aff >= 99.5) return { ok: true, gain: 0, full: true, tier: tier.id };
         const before = D.aff; D.aff = clamp(D.aff + tier.gain); const g = D.aff - before;       // 80에서 +50 → 100 (+20)
         push(S.careLog, { t: now, a: 'played with the ' + (id === 'ball' ? 'ball' : 'toy') }, 120);
@@ -9264,6 +9290,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      초라함 = 바랜 색, 낡은 재질, 단순한 구조, 가구 없음 (먼지·오물로 표현하지 않음). 4:3 (400×300) */
 
   /* 방마다 펫이 서는 선·걷는 범위·먼지가 생기는 바닥 (모두 무대 비율). 먼지는 가구 아래 선보다 앞쪽 바닥에만 */
+  /* 거실 축소: 펫·가구·소품·쓰레기를 이 한 값으로 같이 줄임 (피크닉의 마당·바닷가·캠핑장과 같은 아기자기한 크기). 가구 폭은 home_items.js, 펫 키는 pet.js·rank.js가 이 값을 곱함 */
+  const ROOM_S = 0.7;
   const ROOMS = {
     dog:     { feet: 0.87, petH: 0.48, xr: [0.22, 0.78], zones: [[0.04, 0.82, 0.96, 0.97]], avoid: [] },
     cat:     { feet: 0.87, petH: 0.48, xr: [0.22, 0.78], zones: [[0.04, 0.82, 0.96, 0.97]], avoid: [] },
@@ -9486,6 +9514,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         get price() { const j = jw(); return j ? j.price : 0; }, get free() { const j = jw(); return !!(j && j.free); }, get retired() { return !jw(); } });
     });
   });
+  /* 햄스터 돌봄(packs/hamster_care): 한 칸 사료그릇 그림·테마 12종 + 무료 급수기(ham.bottle.free) 등록 — 상점 미리보기·방이 같은 그림을 씀 */
+  if (window.LingoPetHamsterCare) window.LingoPetHamsterCare.register(FURN_LIST, BOWL2);
   const jewelArtworkSizes = {"baroque":[472,385],"basic":[472,362],"brick_pop":[472,380],"cozy_cabin":[472,370],"dancheong":[472,367],"default":[472,371],"forest":[472,398],"gothic":[472,384],"jungle_haven":[472,372],"lavender":[472,368],"modern":[472,366],"moon":[472,393],"oak":[472,395],"princess":[472,368],"pure_white":[472,349],"ribbon":[472,379],"royal":[472,371],"space":[472,362]};
   // The six room editions share the matching furniture-shop filter.
   const jewelEditions = [
@@ -9505,6 +9535,18 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
   }
   const FURN = Object.fromEntries(FURN_LIST.map((x) => [x.id, x]));
+  FURN_LIST.forEach((f) => { f.w = +(f.w * ROOM_S).toFixed(4); });
+  /* 거실 축소: 가구가 작아진 만큼 놓을 자리를 늘림 — 기존 자리 순서는 그대로, 새 자리는 뒤에 붙임 (이미 놓은 가구는 그 자리 그대로)
+     벽 가구 → 벽 자리 추가 · 바닥에 놓는 가구(집·침대·장난감 상자·조각상 등) → 뒷줄·가운데줄·바닥줄 자리 추가 · 키 큰 가구(blocks)·그릇·러그·진열장은 그대로 */
+  const SLOT_MORE = { dog: ['wallM1', 'wallM2', 'back2', 'backC', 'back3', 'midA', 'midB', 'midC', 'midD', 'floorL2', 'floorC', 'floorR2'], cat: ['wallM1', 'wallM2', 'back2', 'backC', 'back3', 'midA', 'midB', 'midC', 'midD', 'floorL2', 'floorC', 'floorR2'],
+    hamster: ['back2', 'back3', 'midA', 'midB', 'midC', 'floorL2', 'floorC', 'floorR2'], rabbit: ['wallM1', 'back2', 'back3', 'midA', 'midB', 'midC', 'midD', 'floorL2', 'floorC', 'floorR2'] };
+  FURN_LIST.forEach((f) => {
+    const more = SLOT_MORE[f.sp]; if (!more || f.blocks) return;
+    const own = f.slots, hasWall = own.some((k) => k === 'wallL' || k === 'wallR'), hasFloor = own.some((k) => ['backL', 'backR', 'backC', 'floorL', 'floorR', 'lamp', 'toy', 'deco', 'deco2'].includes(k));
+    const add = more.filter((k) => !own.includes(k) && (/^wall/.test(k) ? hasWall : hasFloor));
+    if (add.length) f.slots = own.concat(add);
+  });
+      // 거실 축소: 모든 가구 폭을 ROOM_S배 (펫과 같은 비율 · 모양·자리 규칙은 그대로)
   /* 81단계: 그림 가구는 동물별 스프라이트 시트에서 그 자리만 잘라 보여 줌 (viewBox로 자름 → 크기·비율은 낱장 그림과 같음, 아래쪽 맞춤) */
   const furnPic = (src) => {
     const a = typeof FURN_ATLAS !== 'undefined' && FURN_ATLAS[src];
@@ -9519,13 +9561,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
 
   /* 자리: x, y = 방 비율. back/floor/dish/rug는 밑변 가운데, wall은 가운데가 그 점. s = 뒤쪽 자리는 조금 작게 */
   const HOME_SLOTS = {
-    dog:     { wallL: { x: 0.2, y: 0.2, k: 'wall' }, wallR: { x: 0.8, y: 0.2, k: 'wall' }, backL: { x: 0.19, y: 0.64, k: 'back', s: 0.95 }, lamp: { x: 0.46, y: 0.625, k: 'back', s: 0.92 }, backR: { x: 0.81, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.1, y: 0.83, k: 'floor' }, floorR: { x: 0.9, y: 0.83, k: 'floor' }, dish: { x: 0.67, y: 0.865, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' } },
-    cat:     { wallL: { x: 0.17, y: 0.25, k: 'wall' }, wallR: { x: 0.83, y: 0.25, k: 'wall' }, window: { x: 0.5, y: 0.367, k: 'sill' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, toy: { x: 0.39, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.84, k: 'floor' }, floorR: { x: 0.89, y: 0.84, k: 'floor' }, dish: { x: 0.72, y: 0.865, k: 'dish' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' } },
-    hamster: { deco: { x: 0.6, y: 0.88, k: 'floor' }, deco2: { x: 0.4, y: 0.9, k: 'floor' }, backL: { x: 0.21, y: 0.655, k: 'back', s: 0.95 }, backC: { x: 0.5, y: 0.64, k: 'back', s: 0.9 }, backR: { x: 0.79, y: 0.655, k: 'back', s: 0.95 }, bottle: { x: 0.645, y: 0.695, k: 'back', s: 0.95 }, floorL: { x: 0.13, y: 0.8, k: 'floor' }, floorR: { x: 0.87, y: 0.8, k: 'floor' }, dish: { x: 0.38, y: 0.825, k: 'dish' } , cab: { x: 0.5, y: 0.625, k: 'cab' } },
-    rabbit:  { wallL: { x: 0.33, y: 0.37, k: 'wall' }, wallR: { x: 0.67, y: 0.37, k: 'wall' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.41, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.83, k: 'floor' }, floorR: { x: 0.89, y: 0.83, k: 'floor' }, dish: { x: 0.72, y: 0.87, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' } },
+    dog:     { wallL: { x: 0.2, y: 0.2, k: 'wall' }, wallR: { x: 0.8, y: 0.2, k: 'wall' }, backL: { x: 0.19, y: 0.64, k: 'back', s: 0.95 }, lamp: { x: 0.46, y: 0.625, k: 'back', s: 0.92 }, backR: { x: 0.81, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.1, y: 0.83, k: 'floor' }, floorR: { x: 0.9, y: 0.83, k: 'floor' }, dish: { x: 0.67, y: 0.865, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, wallM1: { x: 0.36, y: 0.2, k: 'wall' }, wallM2: { x: 0.64, y: 0.2, k: 'wall' }, back2: { x: 0.34, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.5, y: 0.64, k: 'back', s: 0.95 }, back3: { x: 0.66, y: 0.64, k: 'back', s: 0.95 }, midA: { x: 0.2, y: 0.75, k: 'floor' }, midB: { x: 0.4, y: 0.74, k: 'floor' }, midC: { x: 0.6, y: 0.74, k: 'floor' }, midD: { x: 0.8, y: 0.75, k: 'floor' }, floorL2: { x: 0.27, y: 0.83, k: 'floor' }, floorC: { x: 0.5, y: 0.83, k: 'floor' }, floorR2: { x: 0.73, y: 0.83, k: 'floor' } },
+    cat:     { wallL: { x: 0.17, y: 0.25, k: 'wall' }, wallR: { x: 0.83, y: 0.25, k: 'wall' }, window: { x: 0.5, y: 0.367, k: 'sill' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, toy: { x: 0.39, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.84, k: 'floor' }, floorR: { x: 0.89, y: 0.84, k: 'floor' }, dish: { x: 0.72, y: 0.865, k: 'dish' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, wallM1: { x: 0.34, y: 0.25, k: 'wall' }, wallM2: { x: 0.66, y: 0.25, k: 'wall' }, back2: { x: 0.31, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.52, y: 0.64, k: 'back', s: 0.95 }, back3: { x: 0.67, y: 0.64, k: 'back', s: 0.95 }, midA: { x: 0.2, y: 0.75, k: 'floor' }, midB: { x: 0.4, y: 0.74, k: 'floor' }, midC: { x: 0.6, y: 0.74, k: 'floor' }, midD: { x: 0.8, y: 0.75, k: 'floor' }, floorL2: { x: 0.27, y: 0.84, k: 'floor' }, floorC: { x: 0.5, y: 0.84, k: 'floor' }, floorR2: { x: 0.73, y: 0.84, k: 'floor' } },
+    hamster: { deco: { x: 0.6, y: 0.88, k: 'floor' }, deco2: { x: 0.4, y: 0.9, k: 'floor' }, backL: { x: 0.21, y: 0.655, k: 'back', s: 0.95 }, backC: { x: 0.5, y: 0.64, k: 'back', s: 0.9 }, backR: { x: 0.79, y: 0.655, k: 'back', s: 0.95 }, bottle: { x: 0.645, y: 0.695, k: 'back', s: 0.95 }, floorL: { x: 0.13, y: 0.8, k: 'floor' }, floorR: { x: 0.87, y: 0.8, k: 'floor' }, dish: { x: 0.38, y: 0.825, k: 'dish' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, back2: { x: 0.35, y: 0.655, k: 'back', s: 0.92 }, back3: { x: 0.65, y: 0.655, k: 'back', s: 0.92 }, midA: { x: 0.25, y: 0.73, k: 'floor' }, midB: { x: 0.5, y: 0.72, k: 'floor' }, midC: { x: 0.75, y: 0.73, k: 'floor' }, floorL2: { x: 0.3, y: 0.8, k: 'floor' }, floorC: { x: 0.52, y: 0.8, k: 'floor' }, floorR2: { x: 0.7, y: 0.8, k: 'floor' } },
+    rabbit:  { wallL: { x: 0.33, y: 0.37, k: 'wall' }, wallR: { x: 0.67, y: 0.37, k: 'wall' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.41, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.83, k: 'floor' }, floorR: { x: 0.89, y: 0.83, k: 'floor' }, dish: { x: 0.72, y: 0.87, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, wallM1: { x: 0.5, y: 0.2, k: 'wall' }, back2: { x: 0.3, y: 0.64, k: 'back', s: 0.95 }, back3: { x: 0.62, y: 0.64, k: 'back', s: 0.95 }, midA: { x: 0.2, y: 0.75, k: 'floor' }, midB: { x: 0.4, y: 0.74, k: 'floor' }, midC: { x: 0.6, y: 0.74, k: 'floor' }, midD: { x: 0.8, y: 0.75, k: 'floor' }, floorL2: { x: 0.27, y: 0.83, k: 'floor' }, floorC: { x: 0.5, y: 0.83, k: 'floor' }, floorR2: { x: 0.73, y: 0.83, k: 'floor' } },
   };
 
-  const SLOT_LABEL = { wallL: 'Left wall', wallR: 'Right wall', window: 'Windowsill', backL: 'Back left', backC: 'Back middle', lamp: 'Back middle', toy: 'Back middle', bottle: 'Bottle spot', backR: 'Back right', floorL: 'Floor left', floorR: 'Floor right', deco: 'Front of the room', deco2: 'Front corner', dish: 'Bowl spot', rug: 'Middle of the floor', cab: 'By the wall' };
+  const SLOT_LABEL = { wallM1: 'Wall, middle left', wallM2: 'Wall, middle right', back2: 'Back, left of middle', backC: 'Back center', back3: 'Back, right of middle', midA: 'Middle row, left', midB: 'Middle row, center left', midC: 'Middle row, center right', midD: 'Middle row, right', floorL2: 'Floor, left of middle', floorC: 'Floor center', floorR2: 'Floor, right of middle', wallL: 'Left wall', wallR: 'Right wall', window: 'Windowsill', backL: 'Back left', backC: 'Back middle', lamp: 'Back middle', toy: 'Back middle', bottle: 'Bottle spot', backR: 'Back right', floorL: 'Floor left', floorR: 'Floor right', deco: 'Front of the room', deco2: 'Front corner', dish: 'Bowl spot', rug: 'Middle of the floor', cab: 'By the wall' };
 
   /* 먹이·물·위생용품: 동물마다 이름과 그림이 다름 (값·회복량은 같음) */
   const CARE_IC = (() => {
@@ -9574,7 +9616,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     /* 선물 가구: S.gifts[이름] = 받은 때 → 이 동물의 집에 없으면 넣어 줌 (무료 · 비어 있는 앞쪽 자리, 없으면 보관함) */
     function syncGifts(S, h, sp) {
-      const G = S.gifts; if (!G || typeof FURN_PRE === 'undefined') return false; let ch = false;
+      let ch = sp === 'hamster' && !!window.LingoPetHamsterCare && window.LingoPetHamsterCare.starter(h, FURN, Date.now());      // 햄스터 돌봄: 급수기·사료그릇이 하나도 없으면 무료 기본 것을 한 번만 마련 (home.hamsterCareSetup = 1)
+      const G = S.gifts; if (!G || typeof FURN_PRE === 'undefined') return ch;
       for (const k in G) { const id = `${FURN_PRE[sp]}.gift.${k}`, f = FURN[id]; if (!f || h.items[id]) continue; h.items[id] = { sp, slot: freeSlot(h, f), at: G[k], gift: 1 }; ch = true; }
       return ch;
     }
@@ -9963,7 +10006,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      · 펫과 같은 상자(pet-body) 안에 있어서 좌우 뒤집기는 펫과 함께 한 번만. 왼쪽 전용 그림(잭 러셀·치와와)은 그 칸의 머리 기준(반전 값)
      · 목욕 칸·머리를 찾지 못한 칸은 잠깐 숨김. 걷기 칸은 모자 옆모습(오른쪽)을 씀 (정면과 같은 배율) */
   function canPlayToy(item, species) {
-    return !item.sp || item.sp === species || item.id === 'toy-rubber-duck' || item.id === 'dog.rope' || item.id === 'toy-flying-disc';
+    if (species === 'hamster') return item.id === 'bone' || item.sp === 'hamster';      // 햄스터: Chew Stick · Maze Tunnel · Seed Puzzle만 (공·오리·줄다리기 등은 없음)
+    return !item.sp || item.sp === species || item.id === 'toy-rubber-duck' || item.id === 'dog.rope';
   }
   function actionWear(playingId) {
     const current = Pet.accOf() || {};
@@ -10134,7 +10178,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const A = (el, frames, opt) => el.animate(frames, Object.assign({ duration: 400, easing: 'ease-in-out', fill: 'forwards' }, opt));
     /* 156단계 장난감 도우미: 그림 조각 · 바닥에 놓기 · 입에 물기(문 자리 = gripPx) · 다가가기 */
     const TV = (id) => ACC_META[id].v.front, TP = (id) => ACC_META[id].play;
-    function tEl(c, id, k) { const v = TV(id), w = Math.max(30, c.pw * k), hh = w * v.ah / v.aw, e = c.el('fx', `<span class="pt-fl"><img class="pt-im" src="${v.img}" alt="" draggable="false"></span>`, w, hh); e._fl = e.querySelector('.pt-fl'); e._im = e.querySelector('.pt-im'); return e; }
+    function tEl(c, id, k) { const v = TV(id), w = Math.max(30 * ROOM_S, c.pw * k), hh = w * v.ah / v.aw, e = c.el('fx', `<span class="pt-fl"><img class="pt-im" src="${v.img}" alt="" draggable="false"></span>`, w, hh); e._fl = e.querySelector('.pt-fl'); e._im = e.querySelector('.pt-im'); return e; }
     const tGround = (c, e, id) => c.fy + 6 + (1 - TP(id).ground[1]) * e._h;
     const tFloor = (c, e, id, x) => c.put(e, x, tGround(c, e, id));
     /* 300단계(패치 A): 입에 무는 자리 — 펫이 바라보는 쪽에 맞춰 장난감의 잡는 점(grip)이 입을 따라감 (그림은 아래 가운데 기준) */
@@ -10156,7 +10200,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const play = {
       /* 공 (기본): 던져진 공으로 달려가 물고, 가운데로 가져와 내려놓음 */
       async ball(c) {
-        const bs = Math.max(26, c.pw * 0.24), b = c.el('fx', c.icon('ball'), bs, bs), y = c.fy + 5; c.put(b, c.at, y);
+        const bs = Math.max(26 * ROOM_S, c.pw * 0.24), b = c.el('fx', c.icon('ball'), bs, bs), y = c.fy + 5; c.put(b, c.at, y);
         c.feel(['wag'], 0); await c.wait(420);                               // 공을 바라보다가
         const dir = c.at >= c.x() ? 1 : -1;
         await c.walk(c.at - dir * c.pw * 0.34, true); c.turn(dir);
@@ -10173,7 +10217,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       /* 씹는 장난감 (중급: 뼈다귀·생선·나무 막대·당근): 던져진 장난감으로 가서 물고 질겅질겅 */
       async bone(c) {
-        const s = Math.max(30, c.pw * 0.3), b = c.el('fx', c.icon('bone'), s, s), y = c.fy + 6; c.put(b, c.at, y);
+        const s = Math.max(30 * ROOM_S, c.pw * 0.3), b = c.el('fx', c.icon('bone'), s, s), y = c.fy + 6; c.put(b, c.at, y);
         c.feel(['wag'], 0); await c.wait(200);
         const dir = c.at >= c.x() ? 1 : -1;
         await c.walk(c.at - dir * c.pw * 0.4, true); c.turn(dir);
@@ -10296,7 +10340,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       /* 햄스터 B: 해바라기 보물찾기 — 낮은 판의 뚜껑을 앞발로 밀어 열고 숨은 씨앗을 찾아 볼에 넣고 오물오물 */
       async 'ham.seed'(c) {
-        const bw = Math.min(c.W * 0.6, Math.max(120, c.pw * 1.9)), bh = bw * 0.307, bx = c.fit(c.at + c.pw * 0.2, bw / 2 + c.pw * 0.35, bw / 2), by = c.fy + 12, gap = bw * 0.267, ls = bw * 0.2, ly = by - bh * 0.36;
+        const bw = Math.min(c.W * 0.6, Math.max(120 * ROOM_S, c.pw * 1.9)), bh = bw * 0.307, bx = c.fit(c.at + c.pw * 0.2, bw / 2 + c.pw * 0.35, bw / 2), by = c.fy + 12, gap = bw * 0.267, ls = bw * 0.2, ly = by - bh * 0.36;
         const bd = c.el('back', PTOY_EXTRA.board, bw, bh); c.put(bd, bx, by);
         const hid = 1 + Math.floor(Math.random() * 2), sx = bx + (hid - 1) * gap;
         const seed = c.el('fx', PTOY_EXTRA.seed, bw * 0.09, bw * 0.117); c.put(seed, sx, ly - ls * 0.2); seed.style.opacity = '0';
@@ -10320,7 +10364,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       /* 토끼 A: 당근 뽑기 노즈워크 매트 — 코로 킁킁 살피다가 당근을 입으로 물고 고개를 젖혀 쏙 뽑음 */
       async 'rab.carrot'(c) {
-        const mw = Math.min(c.W * 0.6, Math.max(130, c.pw * 1.7)), mh = mw * 0.25, mx = c.fit(c.at + c.pw * 0.2, mw / 2 + c.pw * 0.35, mw / 2), my = c.fy + 12, gap = mw * 0.28, ty = my - mh * 0.55;
+        const mw = Math.min(c.W * 0.6, Math.max(130 * ROOM_S, c.pw * 1.7)), mh = mw * 0.25, mx = c.fit(c.at + c.pw * 0.2, mw / 2 + c.pw * 0.35, mw / 2), my = c.fy + 12, gap = mw * 0.28, ty = my - mh * 0.55;
         const mat = c.el('back', PTOY_EXTRA.mat, mw, mh); c.put(mat, mx, my);
         const tops = [-1, 0, 1].map((i) => { const t = c.el('back', PTOY_EXTRA.top, mw * 0.1, mw * 0.12); c.put(t, mx + i * gap, ty); return t; });
         [mat, ...tops].forEach((e) => A(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: 'none' }));
@@ -10386,7 +10430,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       /* 미니 원반: 던지면 빙글빙글 돌며 짧은 포물선 → 바닥에 미끄러져 멈춤 → 가장자리를 물어 가져옴 */
       async 'toy-flying-disc'(c) {
-        const id = 'toy-flying-disc', d = tEl(c, id, c.discSize || 0.44), p0 = c.drop || { x: c.W * 0.5, y: c.H * 0.3 };
+        const id = 'toy-flying-disc', d = tEl(c, id, 0.44), p0 = c.drop || { x: c.W * 0.5, y: c.H * 0.3 };
         const gy = tGround(c, d, id), sy = Math.min(gy, p0.y + d._h / 2), dir = c.at >= p0.x ? 1 : -1, fx = c.fit(c.at + dir * c.pw * 0.12, d._w / 2);
         c.put(d, p0.x, sy);
         const dx = fx - p0.x, dy = gy - sy, up = Math.min(0, dy) - c.H * 0.1, T = 880;
@@ -10397,19 +10441,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const chase = c.wait(T * 0.3).then(() => tGo(c, fx, c.pw * 0.46));      // 날아가는 동안 쫓아감
         await c.wait(T); fly.cancel(); c.put(d, fx, gy);
         await chase;
-        c.discPose?.('reach');
         c.body([{ transform: 'none' }, { transform: 'translate(6px,7px) rotate(14deg)', offset: 0.5 }, { transform: 'none' }], { duration: 420 });      // 고개를 숙여 가장자리를 묾
         await c.wait(200);
-        await c.move(d, ...tHold(c, d, id), 180);
-        c.discPose?.('hold'); c.joy(); c.snd.pop();
-        await c.move(d, ...tHold(c, d, id), 125);
+        await c.move(d, ...tHold(c, d, id), 180); c.joy(); c.snd.pop();
         let carry = true; const hold = () => { if (!carry || !c.alive()) return; c.put(d, ...tHold(c, d, id)); requestAnimationFrame(hold); }; hold();
         const home = c.clamp(c.W * 0.5);                                  // 가운데(나에게)로 가져옴. 이미 가운데면 그 자리에서 깡충
         if (Math.abs(home - c.x()) > c.pw * 0.3) await c.walk(home, true);
         else { c.body([{ transform: 'none' }, { transform: `translateY(-${c.pw * 0.14}px)`, offset: 0.45 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); await c.wait(440); }
         await c.wait(300); carry = false;
         await c.move(d, c.fit(d._x, d._w / 2), tGround(c, d, id), 220, 'ease-in'); c.snd.bounce(0.4);
-        c.discPose?.('happy'); c.feel(['happy', 'wag'], 0); await c.wait(600); await fade(c, [d]);
+        c.feel(['happy', 'wag'], 0); await c.wait(600); await fade(c, [d]);
       },
       /* 도넛 삑삑이: 분홍 고리 한쪽을 깨물면 눌렸다 복원되며 삑 */
       async 'toy-donut-squeaker'(c) {
@@ -11620,21 +11661,36 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   }
   const ICV = UIC('vac');      // 213단계: 청소기 아이콘 (첨부 그림)
 
+  /* 거실 문 두 개 (벽에 붙은 그림 · 글씨 없음): 왼쪽 현관문 + 발매트 = 밖으로 (산책 · 피크닉), 오른쪽 화장실 문(파랑 남자 · 빨강 여자) = 샤워.
+     viewBox 84×172: 문은 0~150, 그 아래는 바닥에 깔린 발매트. 테두리 없이 면으로만 */
+  const DOOR_FRONT = `<svg viewBox="0 0 84 172" aria-hidden="true" focusable="false"><rect x="1" y="3" width="82" height="147" rx="7" fill="#E7D5B8"/><rect x="7" y="9" width="70" height="141" rx="3" fill="#C98B57"/><rect x="7" y="9" width="70" height="8" rx="3" fill="#B87A48"/>
+    <circle cx="42" cy="47" r="19" fill="#9A6439"/><circle cx="42" cy="47" r="15.5" fill="#BFE7F7"/><path d="M30 55c5-9 12-14 24-16v17c-9 5-17 5-24-1z" fill="#DDF3FC"/><path d="M33 40l7-7M38 45l11-11" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+    <rect x="15" y="76" width="54" height="29" rx="3" fill="#B67A4B"/><rect x="15" y="111" width="54" height="31" rx="3" fill="#B67A4B"/><rect x="15" y="76" width="54" height="3" rx="1.5" fill="#D59C69" opacity=".7"/><rect x="15" y="111" width="54" height="3" rx="1.5" fill="#D59C69" opacity=".7"/>
+    <circle cx="66" cy="100" r="5.4" fill="#F4D067"/><circle cx="64.6" cy="98.6" r="1.8" fill="#FFF4C7"/><rect x="0" y="150" width="84" height="5" rx="2.5" fill="#CDBB9B"/>
+    <path d="M13 158H71L79 170H5Z" fill="#37899B"/><path d="M17 160.5H67L72.5 168H11.5Z" fill="#4FA3B4"/><g fill="#EAF7FA"><ellipse cx="42" cy="166" rx="4.2" ry="3.2"/><circle cx="34.6" cy="161.6" r="1.6"/><circle cx="39.6" cy="160.2" r="1.6"/><circle cx="44.4" cy="160.2" r="1.6"/><circle cx="49.4" cy="161.6" r="1.6"/></g></svg>`;
+  const DOOR_BATH = `<svg viewBox="0 0 84 172" aria-hidden="true" focusable="false"><rect x="1" y="3" width="82" height="147" rx="7" fill="#E7D5B8"/><rect x="7" y="9" width="70" height="141" rx="3" fill="#CFE6E2"/><rect x="7" y="9" width="70" height="8" rx="3" fill="#BBD9D4"/>
+    <rect x="15" y="25" width="54" height="38" rx="8" fill="#fff"/>
+    <circle cx="30" cy="35" r="4.6" fill="#2F7BE5"/><path d="M24 41.5h12a2.6 2.6 0 0 1 2.6 2.6v8.4h-4.2v8h-3.6v-8h-1.8v8h-3.6v-8h-4.2v-8.4A2.6 2.6 0 0 1 24 41.5z" fill="#2F7BE5"/>
+    <rect x="41.3" y="30" width="1.4" height="29" rx=".7" fill="#D5DDE0"/>
+    <circle cx="54" cy="35" r="4.6" fill="#E5484D"/><path d="M54 40.8l8.2 13.4h-3.4v6.4h-3.2v-6.4h-3.2v6.4h-3.2v-6.4h-3.4z" fill="#E5484D"/>
+    <g fill="#B5D2CD"><rect x="17" y="84" width="50" height="3.6" rx="1.8"/><rect x="17" y="92" width="50" height="3.6" rx="1.8"/><rect x="17" y="100" width="50" height="3.6" rx="1.8"/><rect x="17" y="108" width="50" height="3.6" rx="1.8"/></g>
+    <circle cx="18" cy="130" r="5.2" fill="#C9CFD4"/><circle cx="16.8" cy="128.8" r="1.7" fill="#F4F7F9"/><rect x="0" y="150" width="84" height="5" rx="2.5" fill="#CDBB9B"/></svg>`;
+
   /* ═════════ 230단계: 처음 한 번 둘러보기 — 크레파스 동그라미 + 화살표 + 한 줄 명령어. 아무 데나 누르면 다음 (1분 안에) ═════════ */
   const Tour = (() => {
     const KEY = 'lp-tour';
     const STEPS = [
       ['.it[data-k="food"]', 'Feed your pet'],
       ['.it[data-k="water"]', 'Give water'],
-      ['.it[data-k="shampoo"]', 'Wash your pet'],      // 욕조는 아래 줄 (청소기 앞)
+      ['.rm-ent.bath', 'Wash your pet'],      // 화장실 문 (벽)
       ['.it[data-k="clean"]', 'Clean your room'],
       ['.rm-dog', 'Rub your pet ♥'],
-      ['.it[data-k="toys"]', 'Toys & walks ♥'],
+      ['.it[data-k="toys"]', 'Toys ♥'],
       ['.pr-xp', 'Fill XP for a surprise'],
       ['.pr-rank', 'Check your friends'],
       ['.quest-cta', 'Complete quests'],
       ['.pr-hud > .pr-nav button[data-k="shop"]', 'Buy food, toys & furniture'],      // 둘러보기 2판: 상점
-      ['.picnic-cta', 'Go on a picnic'],      // 둘러보기 2판: 피크닉 (마당·바닷가·캠핑)
+      ['.rm-ent.front', 'Walks & picnics'],      // 현관문: 산책 · 피크닉 (마당·바닷가·캠핑)
       ['.album-cta', '3-day streak = photo card'],
       ['#btnMenu', 'Pick your music in Settings'],      // 244단계
       ['.study-main.in-room', 'Study to earn coins'],
@@ -11700,7 +11756,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   })();
   const Room = (() => {
     let HY = HYGIENE.dog, homeKey = '';
-    const PET_K = 0.8;      // 160단계: 방 안의 펫 크기 (가구와 어울리게 0.8배)
+    const PET_K = 0.8 * ROOM_S;
+  const PET_UNI_H = 0.48;      // 모든 펫이 같은 크기 (품종·동물 종류와 상관없이 방 높이 비율 0.48)      // 160단계: 방 안의 펫 크기 (가구와 어울리게 0.8배)
     let PID = 'maltese', PM = null, FR = [0, 0, 1, 1], FEETF = 0.87, expr = '', happyUntil = 0, happyT = 0, endedOn = false;
     let CLIP = null, clipOn = '', clipT = 0, clipReady = false, BB = false;      // BB = 197단계: 지금 아기(유아기) 그림      // 20단계: 동작 프레임이 있는 펫(정글리안)
     let L, v, E, B, RM, SP = SPECIES.dog, busy = false, mode = null, foam = 0, pd = null, capSaid = false, lastWhine = 0, x = 0, face = 1, playExpr = '';
@@ -11998,12 +12055,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const vw = Pet.view(), slow = vw && vw.low < 30 ? 0.55 : vw && vw.low < 60 ? 0.8 : 1;
       return Math.max(250, dist / ((run ? 260 : 120) * slow) * 1000);
     }
-    async function moveTo(px, run, free, nativeGait = true) {
+    async function moveTo(px, run, free) {
       if (E && E.lifted) return;      // 299단계: 손에 든 동안은 걷지 않음
       stopClip(); stopWalk(); if (free) { const W = stageBox().width, r = typeof free === 'number' ? free : reach() * 0.7; px = Math.max(r, Math.min(W - r, px)); } else px = clampX(px);
       const dist = Math.abs(px - x); if (dist < 4) return;
       turn(px > x ? 1 : -1);
-      if (nativeGait && ((NO_FLIP.has(PID) && px < x) || (CLIP && CLIP.seq && CLIP.seq.walk && px > x))) walkFrames(true, px > x ? 1 : -1);      // 80단계: 오른쪽 걷기 그림이 있으면 그것도
+      if ((NO_FLIP.has(PID) && px < x) || (CLIP && CLIP.seq && CLIP.seq.walk && px > x)) walkFrames(true, px > x ? 1 : -1);      // 80단계: 오른쪽 걷기 그림이 있으면 그것도
       const vw = Pet.view(), slow = vw && vw.low < 30 ? 0.55 : vw && vw.low < 60 ? 0.8 : 1;
       const speed = (run ? 260 : 120) * slow, ms = Math.max(250, dist / speed * 1000);
       const per = (run ? 200 : 360) * (parseFloat(E.body.style.getPropertyValue('--spd')) || 1), n = Math.max(1, Math.round(ms / per));
@@ -12159,8 +12216,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function stackSide() {
       if (!E || !E.room) return;
       const hud = E.room.querySelector('.pr-hud'); if (!hud || !hud.offsetHeight) return;
-      let y = 48 - 10;      // 첫 칸 = 위 48px (오른쪽 줄: 산책 · 피크닉 · 퀘스트 · 화장실 · 상점 · 서류가방 순서)
-      hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.album-cta):not(.streak-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
+      let y = 48 - 10;      // 첫 칸 = 위 48px (오른쪽 줄: 퀘스트 · 상점 · 앨범 · 서류가방 순서)
+      hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.streak-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
     }
     function wireFurn() {
       const st = E.stage;
@@ -12557,9 +12614,54 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return fill;
     }
     const POUR_MS = 1560;
+    let hamsterController = null;
+    async function hamsterCare(kind) {
+      const kit = window.LingoPetHamsterCare, life = L, room = E;
+      if (!kit) { note('The hamster care artwork is still loading. Please try again.'); return; }
+      const slot = kind === 'water' ? 'bottle' : 'dish';
+      const home = Pet.home('hamster'), id = kit.itemFor(home, FURN, slot);
+      if (!id) { note(kind === 'water' ? 'A water bottle is needed.' : 'A food bowl is needed.'); return; }
+      if (home.items[id].slot !== slot && !Pet.placeFurn(id, slot).ok) return;
+      renderHome();
+      const target = room.stage.querySelector('[data-slot="' + slot + '"][data-id="' + id + '"]');
+      if (!target) { note('The hamster furniture is still loading. Please try again.'); return; }
+      const controller = new AbortController(); hamsterController = controller;
+      { const end0 = life.end.bind(life); life.end = () => { controller.abort(); end0(); }; }      // 방을 나가면(수명 끝) 진행 중인 돌봄을 끊음 — 물·사료는 줄지 않음
+      const alive = () => life.alive && E === room && !controller.signal.aborted;
+      const operation = opId(kind);
+      lock(true); rubFlush(); palm(null); stopWalk(); sleepFrame(false);
+      try {
+        const complete = await kit.play({
+          stage: room.stage, pet: room.dog, target, breed: PID, age: BB ? 'baby' : 'young', kind,
+          style: FURN[id].style, bottleKey: FURN[id].bowl2, signal: controller.signal, alive,
+          petHeight: () => room.dog.getBoundingClientRect().height * (BB ? (BABY_META.pets[PID]?.K || .7) : 1),
+          approach: async (cx, feet, direction) => {
+            if (!alive()) return;
+            await goDepth(feet - homeFeet()); if (!alive()) return;
+            await moveTo(cx, false, 1); if (alive()) turn(direction);
+          },
+          sound: key => key === 'kibble' ? Sound.kibble() : Sound.clip(key, {gain:.85}),
+          onPhase: phase => { window.__feed = {kind, phase, target:id, at:Date.now()}; }
+        });
+        if (!alive()) return;
+        if (!complete) { note('The care animation could not finish. Please try again.'); return; }
+        const result = Pet.care(kind, operation);
+        if (result.ok) {
+          plus('+' + result.gain + (kind === 'water' ? ' Water' : ' Food'), kind);
+          feel(['happy'], 900); hearts(2); hud(); say(pick(LINES.done[kind]), 2400);
+        } else refuse(result, kind, kind === 'water' ? 'Water' : SP.food);
+        if (Math.abs(room.dy || 0) > 1) await goDepth(0);
+      } catch (error) {
+        if (alive()) note('The hamster care artwork could not load. Please try again.');
+      } finally {
+        if (hamsterController === controller) hamsterController = null;
+        if (life.alive && E === room) lock(false);
+      }
+    }
     async function feedOrWater(kind) {
       const care = kind, c0 = Pet.canCare(care), food = kind === 'food';
       if (!c0.ok) return refuse(c0, care, food ? SP.food : 'Water');
+      if (SP.id === 'hamster') return hamsterCare(kind);      // 햄스터: 방에 놓인 급수기·한 칸 사료그릇으로 (packs/hamster_care) — 다른 동물은 아래 기존 방식
       if (!dishSpot(food)) {                                             // 158단계: 그릇이 있어야 밥·물을 줌 (가게에 공짜 그릇)
         Sound.tap(); say(food ? '배고파…' : '목말라…', 2200); note(`${name()} needs a bowl first. <button type="button" class="tshop">Get free bowls</button>`, 5200, 'warn');
         const t = E.msg.querySelector('.tshop'); if (t) t.addEventListener('click', () => { Shop.style = 'all'; Shell.go(Shop, { tab: 'furniture', focus: 'bowl' }); }); return;
@@ -13192,10 +13294,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
        · 가진 장난감만 보임 (보유 기록 S.owned의 item ID 그대로). 다른 동물 전용은 흐리게, 끌 수 없음
        · 놀이를 끝까지 마쳤을 때만 등급만큼 애정도 ↑ (Basic +10 · Mid +25 · Premium +50). 여는 것·고르는 것·던지는 것만으로는 오르지 않음
        · 방 밖에 놓거나 취소하면 제자리로 돌아가고 아무 일도 없음. 쓸 때마다 코인이 들거나 없어지지 않음 */
-    const toyGain = (id) => PetCore.toyGain(id), toyTier = (id) => PetCore.tierOf(PetCore.ITEM[id]);
+    const toyGain = (id) => PetCore.toyGain(id, SP.id), toyTier = (id) => PetCore.tierOf(PetCore.ITEM[id], SP.id);
     const usable = it => canPlayToy(it, SP.id);
     function invPaint() {
-      const S = Pet.S, cnt = (it) => S.inv[it.id] || 0, mine = PET_CONFIG.items.filter((it) => it.kind === 'toy' && S.inv[it.id] !== undefined).sort((a, b) => (usable(a) ? 0 : 1) - (usable(b) ? 0 : 1));
+      const S = Pet.S, cnt = (it) => S.inv[it.id] || 0, mine = PET_CONFIG.items.filter((it) => it.kind === 'toy' && S.inv[it.id] !== undefined && (usable(it) || it.sp)).sort((a, b) => (usable(a) ? 0 : 1) - (usable(b) ? 0 : 1));
       const list = E.inv.querySelector('.iv-list'), tip = E.inv.querySelector('.iv-tip');
       if (!mine.length) {
         tip.textContent = 'No toys yet.';
@@ -13223,18 +13325,19 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       rubFlush(); palm(null);
       invPaint(); E.inv.hidden = false; E.shade.hidden = false; void E.inv.offsetWidth; E.inv.classList.add('open'); E.shade.classList.add('open');
     }
-    function affClose() {
-      if (!E || !E.aff || E.aff.hidden) return;
-      E.aff.hidden = true; E.btns.toys.setAttribute('aria-expanded', 'false');
+    function affClose() {      // 현관문 메뉴 닫기
+      if (!E || !E.dm || E.dm.hidden) return;
+      E.dm.hidden = true; E.door && E.door.setAttribute('aria-expanded', 'false');
       if (E.inv.hidden) { E.shade.classList.remove('open'); E.shade.hidden = true; }
     }
-    function affMenu() {      // 하트 단추: 장난감 칸이 열려 있으면 닫고, 아니면 Toy · Walk 고르기를 열고 닫음
-      if (!E.inv.hidden) { invClose(); return; }
-      if (!E.aff.hidden) { affClose(); return; }
+    function affMenu() { invOpen(); }      // 하트 단추 = 장난감 칸 (산책·피크닉은 현관문으로 옮김)
+    function doorMenu() {      // 현관문을 누르면: 문 옆에 Walk · Picnic
+      if (!E.dm.hidden) { affClose(); return; }
       rubFlush(); palm(null);
-      const rr = E.room.getBoundingClientRect(), br = E.bar.getBoundingClientRect();
-      E.aff.style.bottom = Math.round(rr.bottom - br.top + 8) + 'px';
-      E.aff.hidden = false; E.btns.toys.setAttribute('aria-expanded', 'true'); E.shade.hidden = false; void E.shade.offsetWidth; E.shade.classList.add('open');
+      const rr = E.room.getBoundingClientRect(), dr = E.door.getBoundingClientRect(), mw = 156;
+      const left = Math.max(70, Math.min(rr.width - mw - 8, dr.left - rr.left + dr.width / 2 - mw / 2));
+      E.dm.style.left = Math.round(left) + 'px'; E.dm.style.top = Math.round(Math.max(rr.top + 120, dr.top) - rr.top - 8) + 'px';
+      E.dm.hidden = false; E.door.setAttribute('aria-expanded', 'true'); E.shade.hidden = false; void E.shade.offsetWidth; E.shade.classList.add('open');
     }
     function invClose() {
       affClose();
@@ -13410,48 +13513,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const player = window.LingoPetActions, host = E.hop;
       const dataReady = actionKey && player ? player.prepare(PID, Baby.stage() === 'baby' ? 'baby' : 'young') : null;
       let enriched = false, actionProp = null, data = null;
-      const isDisc = id === 'toy-flying-disc';
-      const PP = isDisc ? null : playPose(life);
+      const PP = playPose(life);      // 245단계
       playExpr = 'normal'; setExpr();                                // 노는 동안은 눈을 뜬 보통 표정, 잡거나 찾은 순간(c.joy)부터 기쁜 표정
-      if (isDisc) {
-        const room = E;
-        const stage = Baby.stage() === 'baby' ? 'baby' : 'young';
-        c.discSize = stage === 'baby' ? 0.34 : 0.44;
-        const fetchPose = window.LingoPetDisc?.open({ breed: PID, stage, dog: room.dog, spr: room.spr, alive: c.alive, outfit: D().outfit });
-        room.discFetch = fetchPose;
-        const plainTurn = c.turn;
-        c.turn = dir => { plainTurn(dir); fetchPose?.turn(dir); };
-        c.walk = async (px, run) => {
-          const carrying = fetchPose?.holding();
-          if (Math.abs(c.clamp(px) - x) >= 4) {
-            c.turn(px > x ? 1 : -1);
-            fetchPose?.pose(carrying ? 'return' : 'chase');
-            await moveTo(px, run, false, false);
-          }
-          if (c.alive()) fetchPose?.pose('hold');
-        };
-        if (fetchPose) {
-          c.discPose = fetchPose.pose;
-          c.face = fetchPose.facing;
-          c.mouth = () => {
-            const box = stageBox(), grip = fetchPose.grip();
-            return { x: grip.left - box.left, y: grip.top - box.top };
-          };
-          offs.push(() => { fetchPose.close(); if (room.discFetch === fetchPose) room.discFetch = null; });
-        }
-      }
       window.__toyStart = { id, at: Date.now(), use: PToys.USE[id] };
       if (PToys.USE[id] !== 'aim') award();                          // 던지기·놓기: 방에 떨어뜨린 지금 지급
       try {
         turn(c.at >= x ? 1 : -1); feel(['perk'], 0);                 // 장난감 쪽으로 고개를 돌림
         const use = PToys.USE[id], gs = { ball: [0.24, 1, 26], bone: [0.3, 1, 30], 'rab.ball': [0.4, 1, 0], 'toy-rubber-duck': [0.34, 0.942, 0], 'toy-donut-squeaker': [0.36, 0.928, 0], 'toy-bungeoppang': [0.5, 0.611, 0] }[id] || [0.4, 0.86, 34];
         if (use !== 'aim' && use !== 'fly') {                         // 156단계: 원반(fly)은 놀이 쪽에서 직접 날림
-          const gw = Math.max(gs[2], pw * gs[0]), gh = gw * gs[1], g = c.el('fx', itemIc(id), gw, gh), ly = fy + 6;
+          const gw = Math.max(gs[2] * ROOM_S, pw * gs[0]), gh = gw * gs[1], g = c.el('fx', itemIc(id), gw, gh), ly = fy + 6;
           put(g, drop.x, drop.y + gh / 2);
-          const dx = c.at - drop.x, dy = ly - (drop.y + gh / 2), up = Math.min(0, dy) - 46;
+          const dx = c.at - drop.x, dy = ly - (drop.y + gh / 2), up = Math.min(0, dy) - 46 * ROOM_S;
           if (use === 'throw') {                                     // 짧은 포물선으로 날아가 바닥에서 두 번 튐
             g.animate([{ transform: 'none', easing: 'cubic-bezier(.2,.6,.5,1)' }, { transform: `translate(${dx * 0.5}px,${up}px) rotate(120deg)`, offset: 0.3, easing: 'cubic-bezier(.5,0,.8,.5)' }, { transform: `translate(${dx}px,${dy}px) rotate(240deg)`, offset: 0.58, easing: 'ease-out' },
-              { transform: `translate(${dx}px,${dy - 20}px) rotate(300deg)`, offset: 0.72, easing: 'ease-in' }, { transform: `translate(${dx}px,${dy}px) rotate(350deg)`, offset: 0.86, easing: 'ease-out' }, { transform: `translate(${dx}px,${dy - 6}px) rotate(358deg)`, offset: 0.93, easing: 'ease-in' }, { transform: `translate(${dx}px,${dy}px) rotate(360deg)` }], { duration: 760, fill: 'forwards' });
+              { transform: `translate(${dx}px,${dy - 20 * ROOM_S}px) rotate(300deg)`, offset: 0.72, easing: 'ease-in' }, { transform: `translate(${dx}px,${dy}px) rotate(350deg)`, offset: 0.86, easing: 'ease-out' }, { transform: `translate(${dx}px,${dy - 6 * ROOM_S}px) rotate(358deg)`, offset: 0.93, easing: 'ease-in' }, { transform: `translate(${dx}px,${dy}px) rotate(360deg)` }], { duration: 760, fill: 'forwards' });
             life.later(() => Sound.bounce(0.7), 440); life.later(() => Sound.bounce(0.4), 650);
             await life.wait(780);
           } else {                                                    // 설치형: 바닥에 내려놓음
@@ -13711,9 +13786,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const Hs = (feetY - Y0) / (RM.feet - h0), st = Y0 - h0 * Hs;
       E.stage.style.top = Math.round(st) + 'px'; E.stage.style.height = Math.round(Hs) + 'px';
       E.geo = { W, Y0, st, Hs }; oldRoomFit(E.room, E.geo);      // 229단계
-      E.stage.style.setProperty('--k', (W / 390).toFixed(3));      // 229단계: 쓰레기 그림 너비 = 390px 기준 × 방 너비
+      E.stage.style.setProperty('--k', (W / 390).toFixed(3));
+      E.stage.style.setProperty('--rs', String(ROOM_S));      // 거실 축소: 바닥 쓰레기·오물도 펫·가구와 같은 비율      // 229단계: 쓰레기 그림 너비 = 390px 기준 × 방 너비
       const room = st + RM.feet * Hs - hb - 100;                    // 게이지 아래부터 발까지
-      E.dog.style.height = Math.round(Math.max(48, Math.min(RM.petH * B.size * W * 0.9 * PET_K, room))) + 'px';      // 160단계: 펫을 0.8배로 — 가구(1.4배)와 크기가 어울리게
+      E.dog.style.height = Math.round(Math.max(34, Math.min(PET_UNI_H * W * 0.9 * PET_K, room))) + 'px';      // 160단계: 펫을 0.8배로 — 가구(1.4배)와 크기가 어울리게
       spotFit();      // 299단계: 들어 옮겨 둔 자리를 지금 화면의 바닥 안으로
       requestAnimationFrame(() => { if (E) { depthSort(); if (E.inHouse) peek(false); } });
     }
@@ -13827,7 +13903,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           <div class="pr-wall">${DRAFT_HOLE}</div><div class="pr-floorl"></div>
           <div class="rm-stage pr-stage" data-room="${SP.id}">
             ${SP.id === 'cat' ? `<div class="pr-win">${WIN_SVG}</div>` : ''}
-            ${Grad.wallHTML()}<div class="pr-cabl"></div><div class="pr-rug"></div><div class="pr-dustl"></div><div class="pr-glowl" aria-hidden="true"></div><div class="pr-messl"></div><div class="pr-furn"></div><div class="pr-items"></div><div class="pr-toyb"></div>
+            <div class="pr-doors"><button class="rm-ent front" type="button" data-k="out" aria-label="Go outside" aria-haspopup="menu">${DOOR_FRONT}</button><button class="rm-ent bath" type="button" data-k="shampoo" aria-label="Bathroom">${DOOR_BATH}<b class="n"></b></button></div>${Grad.wallHTML()}<div class="pr-cabl"></div><div class="pr-rug"></div><div class="pr-dustl"></div><div class="pr-glowl" aria-hidden="true"></div><div class="pr-messl"></div><div class="pr-furn"></div><div class="pr-items"></div><div class="pr-toyb"></div>
             <div class="rm-dog${BB ? ' baby' : ''}" data-expr="normal" style="bottom:${((1 - FEETF) * 100).toFixed(2)}%;aspect-ratio:${FR[2]}/${FR[3]}"><div class="rm-flip"><div class="rm-hop"><div class="pet-body">${BB ? `<span class="pet-spr big baby" style="${Baby.roomStyle(PID, FR, 0)}"></span><span class="pet-clip baby" style="${Baby.roomStyle(PID, FR, 0)}" hidden></span><style>${Baby.hideCss(PID)}</style><span class="bb-acc" style="${Baby.accStyle(PID, FR)}">${PetAcc.layer(Baby.accKey(PID), FR, Pet.accOf())}</span>` : `<span class="pet-spr big" data-sheet="${PID}" style="${sprStyle(PID, 'normal', FR)}"></span>${CLIP ? `<span class="pet-clip" style="${sprStyle(PID, 'normal', FR)};background-image:url(${CLIP.img});background-size:${CLIP.cols * 100}% ${CLIP.rows * 100}%" hidden></span>` : ''}${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}`}</div><div class="rm-foam"></div><i class="pt-mouth" style="${mouthCss()}"></i></div></div><div class="bubble" lang="ko"></div><button type="button" class="tg-bub" hidden aria-label="Visit bonus: 30 coins. Tap to collect.">${coinIc()}<b>30</b></button></div>
             <div class="pr-furn pr-furnf"></div><div class="rm-shower"></div><div class="rm-fx"></div><span class="pr-palm" aria-hidden="true">${IC.pet}<i class="ph">${IC.love}</i></span>
             <button class="sponge" type="button" aria-label="Drag over your pet" hidden>${HY.tool === 'sponge' ? IC.sponge : TOOL_IC[HY.tool]}</button>
@@ -13835,17 +13911,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             <div class="rm-card" hidden></div>
           </div>
           <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 1)}${g('aff', UIC('aff'), 'Affection')}</div>${Grad.xpHTML()}${typeof Rank !== 'undefined' ? Rank.btnHTML() : ''}
-            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${Picnic.btnHTML()}${DailyQuest.btnHTML()}
-            <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav>${StudyCTA.html('in-room')}${Album.btnHTML()}${StreakBtn.html()}${Grad.btnHTML()}</div>
+            <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${DailyQuest.btnHTML()}
+            <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav>${Album.btnHTML()}${StudyCTA.html('in-room')}${StreakBtn.html()}${Grad.btnHTML()}</div>
           <div class="pr-pop" role="dialog" aria-label="Cleanliness" hidden></div>
           <div class="pr-ckp" role="dialog" aria-label="Active time" hidden></div>
           <div class="pr-tut" hidden></div>
           <p class="pr-msg" role="status" aria-live="polite"></p>
           <div class="pr-panel" hidden></div>
-          <div class="rm-bar pr-bar">${btn('food', CARE_IC[SP.id].food, 'Feed')}${btn('water', CARE_IC[SP.id].water, 'Water')}${btn('shampoo', Bathroom.iconHTML(), 'Bathroom')}${btn('clean', ICV, 'Clean Room')}${btn('toys', UIC('aff'), 'Toy or walk')}</div>
+          <div class="rm-bar pr-bar">${btn('food', CARE_IC[SP.id].food, 'Feed')}${btn('water', CARE_IC[SP.id].water, 'Water')}${btn('clean', ICV, 'Clean Room')}${btn('toys', UIC('aff'), 'Toys')}</div>
           <div class="pr-shade" hidden></div>
           <div class="pr-inv" role="dialog" aria-label="Toys" hidden><button type="button" class="iv-grip" aria-label="Close"><i></i></button><p class="iv-tip" role="status"></p><div class="iv-list"></div></div>
-          <div class="pr-aff" role="menu" aria-label="Affection" hidden><button type="button" class="af-b" data-k="toy" role="menuitem" aria-label="Toy">${TOYBOX_IC}<b>Toy</b></button><button type="button" class="af-b" data-k="walk" role="menuitem" aria-label="Walk">${WALK_IC}<b>Walk</b></button></div>
+          <div class="pr-dmenu" role="menu" aria-label="Go outside" hidden><button type="button" class="dm-b" data-k="walk" role="menuitem" aria-label="Walk">${WALK_IC}<b>Walk</b></button><button type="button" class="dm-b picnic-cta" data-k="picnic" role="menuitem" aria-label="Picnic">${Picnic.iconHTML()}<b>Picnic</b></button></div>
         </div>`;
         v.appendChild(sec);
         const q = (s) => sec.querySelector(s);
@@ -13855,7 +13931,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           dust: q('.pr-dustl'), mess: q('.pr-messl'), rug: q('.pr-rug'), cab: q('.pr-cabl'), furn: q('.pr-furn:not(.pr-furnf)'), furnF: q('.pr-furnf'), glow: q('.pr-glowl'), items: q('.pr-items'), vac: q('.pr-vac'), msg: q('.pr-msg'), panel: q('.pr-panel'), pop: q('.pr-pop'), tut: q('.pr-tut'), sleep: q('.pr-sleep'), clock: q('.pr-clock'), ckp: q('.pr-ckp'), sponge: q('.sponge'), card: q('.rm-card'), bar: q('.pr-bar'), tb: q('.pr-toyb'), mouth: q('.pt-mouth'), inv: q('.pr-inv'), shade: q('.pr-shade'), palm: q('.pr-palm'), state: app.querySelector('.logo .pr-state') || h('span'),
           g: { food: q('.pr-g.food'), water: q('.pr-g.water'), clean: q('.pr-g.clean'), aff: q('.pr-g.aff') }, btns: {} };
         sec.querySelectorAll('.it').forEach((b) => { E.btns[b.dataset.k] = b; });
-        E.aff = q('.pr-aff');      // 하트 단추를 누르면 Toy · Walk 두 가지
+        E.dm = q('.pr-dmenu'); E.btns.shampoo = q('.rm-ent.bath'); E.door = q('.rm-ent.front');      // 현관문 = Walk · Picnic 고르기 · 화장실 문 = 샤워 (아래 단추들과 같은 흐름)
         /* 214단계: 정해진 시간 방문 보상 말풍선 — 누르면 30코인 */
         E.tg = q('.tg-bub');
         if (E.tg) {
@@ -13869,7 +13945,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         }
         const act = { food: () => feedOrWater('food'), water: () => feedOrWater('water'), shampoo: startBath, clean: startClean, toys: affMenu };
         Object.entries(E.btns).forEach(([k, b]) => b.addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); if (k !== 'toys') invClose(); act[k](); }));
-        E.aff.querySelectorAll('.af-b').forEach((b) => b.addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); affClose(); if (b.dataset.k === 'walk') Shell.go(WalkScreen, {}); else invOpen(); }));      // Toy = 장난감 인벤토리 · Walk = 목줄·똥봉투 사는 산책 준비 화면
+        E.door.addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); if (!E.inv.hidden) invClose(); doorMenu(); });
+        E.dm.querySelector('.dm-b[data-k="walk"]').addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); affClose(); Shell.go(WalkScreen, {}); });      // Walk = 목줄·똥봉투 사는 산책 준비 화면 (Picnic은 피크닉 쪽 코드가 연결)
+        E.dm.querySelector('.picnic-cta').addEventListener('click', () => { affClose(); });
         E.shade.addEventListener('pointerdown', (e) => { e.preventDefault(); invClose(); });                     // 바깥을 누르면 닫힘
         { const grip = E.inv.querySelector('.iv-grip'); let gy = null;                                              // 손잡이: 누르거나 아래로 끌면 닫힘
           grip.addEventListener('click', () => invClose());
@@ -13931,7 +14009,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const onSize = () => { const W2 = stageBox().width; if (!W2 || Math.abs(W2 - (E.lastW || 0)) < 0.5) return; stopWalk(); x = clampX(x * W2 / (E.lastW || W2)); E.lastW = W2; stopWalk(); E.dog.style.left = x + 'px'; };   // 크기가 바뀌어도 같은 비율 위치
         if (window.ResizeObserver) { E.ro = new ResizeObserver(() => { fit(); onSize(); stackSide(); Grad.paint(E); }); E.ro.observe(E.room); } else L.on(window, 'resize', () => { fit(); onSize(); stackSide(); });
         fit(); onSize(); spotFit(); { const sp1 = Pet.spot('home'); if (sp1) { x = clampX(sp1[0] * stageBox().width); E.dog.style.left = x + 'px'; } }
-        window.LingoPetDisc?.preload(PID, Baby.stage() === 'baby' ? 'baby' : 'young', D().outfit);
         pickWire();      // 299단계: 꾹 눌러 들어 옮기기
         /* 뒤로(화면 버튼·휴대폰 뒤로): 열린 창 → 청소 → 목욕 순서로 먼저 닫음 */
         Shell.esc(() => {
@@ -13946,7 +14023,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         this.off = () => { off(); offG(); };
       });
     }
-    function unmount() { E?.discFetch?.close(); window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } if (E.pick) { E.pick.destroy(); E.pick = null; } E.lifted = false; clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
+    function unmount() { window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } if (E.pick) { E.pick.destroy(); E.pick = null; } E.lifted = false; clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
     return { id: 'room', mount, unmount };
   })();
 
@@ -14083,10 +14160,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         }
         /* 공·씹는 장난감(놀이용, 영구) · 목걸이/리본(착용) — 예전 상품 그대로 */
         function toyCard(it, i) {
-          const toy = it.kind === 'toy', n = toy ? S.inv[it.id] || 0 : 0, own = !toy && !!S.owned[it.id], c = h('div', 'tile-card sh-item' + (own ? ' owned' : '')); c.style.setProperty('--i', i);      // 장난감은 소모품: 1개 = 놀이 1번
-          c.innerHTML = `<span class="sh-ic${it.premium ? ' big' : ''}">${itemIc(it.id)}</span><b>${itemName(it)}</b>${it.kind === 'toy' ? `<small class="tier ${PetCore.tierOf(it).id}">${PetCore.tierOf(it).tag}</small><span class="sh-aff" aria-label="Affection +${PetCore.toyGain(it.id)} each play">${IC.love}+${PetCore.toyGain(it.id)}</span>${n ? `<span class="sh-n" aria-label="You have ${n}">×${n}</span>` : ''}` : ''}${own ? priceTag(it.price) : ''}
+          const pr = PetCore.priceOf(it, sp), toy = it.kind === 'toy', n = toy ? S.inv[it.id] || 0 : 0, own = !toy && !!S.owned[it.id], c = h('div', 'tile-card sh-item' + (own ? ' owned' : '')); c.style.setProperty('--i', i);      // 장난감은 소모품: 1개 = 놀이 1번
+          c.innerHTML = `<span class="sh-ic${it.premium ? ' big' : ''}">${itemIc(it.id)}</span><b>${itemName(it)}</b>${it.kind === 'toy' ? `<small class="tier ${PetCore.tierOf(it, sp).id}">${PetCore.tierOf(it, sp).tag}</small><span class="sh-aff" aria-label="Affection +${PetCore.toyGain(it.id, sp)} each play">${IC.love}+${PetCore.toyGain(it.id, sp)}</span>${n ? `<span class="sh-n" aria-label="You have ${n}">×${n}</span>` : ''}` : ''}${own ? priceTag(pr) : ''}
             ${own ? (it.id === 'collar' ? `<span class="st placed">${S.wear.collar ? 'Wearing' : 'Owned'}</span><button class="ghost wear" type="button">${S.wear.collar ? 'Take off' : 'Put on'}</button>` : '<span class="st owned">Owned</span>')
-              : `<button class="buy${S.coins.balance < it.price ? ' short' : ''}" type="button" aria-label="Buy ${itemName(it)} for ${it.price} coins">${coinIc()}<span>${it.price}</span></button>`}`;
+              : `<button class="buy${S.coins.balance < pr ? ' short' : ''}" type="button" aria-label="Buy ${itemName(it)} for ${pr} coins">${coinIc()}<span>${pr}</span></button>`}`;
           const buy = c.querySelector('.buy');
           if (buy) buy.addEventListener('click', () => { if (!once()) return; const r = Pet.buy(it.id, opId('buy:' + it.id)); if (r.ok) { Sound.cash(); say(`You got ${itemName(it)}!`); render(); return; } refuse(buy, r); });
           const wear = c.querySelector('.wear'); if (wear) wear.addEventListener('click', () => { Pet.wear(!S.wear.collar); Sound.pop(); render(); });
@@ -14253,7 +14330,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           requestAnimationFrame(() => { const on = bar.querySelector('[aria-pressed="true"]'); if (on && bar.scrollWidth > bar.clientWidth && !bar.scrollLeft) bar.scrollLeft = Math.max(0, on.offsetLeft - 16); });
           return bar;
         }
+        /* 같은 화면에서 다시 그릴 때(물건을 살 때마다) — 카드가 다시 올라오는 애니메이션·스크롤 튐 없이 그 자리에서 숫자·단추만 바뀌게 */
+        let viewKey = '';
+        const scroller = () => { for (let n = body; n && n !== document.body; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) return n; } return null; };
         function render() {
+          const key = [Shop.tab, Shop.place || 'room', Shop.style || 'all'].join('|'), same = key === viewKey && !Shop.focus; viewKey = key;
+          const sc = same ? scroller() : null, top = sc ? sc.scrollTop : 0;
+          body.classList.toggle('keep', same);
+          renderNow();
+          if (sc) sc.scrollTop = top;
+        }
+        function renderNow() {
           sec.querySelectorAll('.sh-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.k === Shop.tab)));
           body.replaceChildren();
           if (!sp) { body.appendChild(h('p', 'mi-empty', 'Adopt a pet first. Then its own shop opens here.')); return; }
@@ -14266,7 +14353,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             if (Shop.focus === 'bible') { Shop.focus = null; bc.classList.add('flash'); requestAnimationFrame(() => { try { bc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { bc.scrollIntoView(); } }); }
           }
           else if (Shop.tab === 'wear') { window.PetWardrobe.mount(body, wearTab); return; }
-          else if (Shop.tab === 'toys') PET_CONFIG.items.filter((it) => it.kind === 'toy' && canPlayToy(it, sp)).map((it, k) => [it, k]).sort((a, b) => a[0].price - b[0].price || a[1] - b[1]).forEach(([it], i) => grid.appendChild(toyCard(it, i)));      // 228단계: 싼 것부터
+          else if (Shop.tab === 'toys') PET_CONFIG.items.filter((it) => it.kind === 'toy' && canPlayToy(it, sp)).map((it, k) => [it, k]).sort((a, b) => PetCore.priceOf(a[0], sp) - PetCore.priceOf(b[0], sp) || a[1] - b[1]).forEach(([it], i) => grid.appendChild(toyCard(it, i)));      // 228단계: 싼 것부터
           else if (Shop.tab === 'furniture') {
             if (Shop.focus === 'bowl') Shop.place = 'room';      // 방 그릇으로 가는 길은 Room
             body.appendChild(Picnic.placeChips(Shop.place || 'room', (k) => { Shop.place = k; render(); }));      // 265단계: Room · Yard · Beach · Camp
@@ -15111,7 +15198,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           : `<span class="pet-spr big" data-sheet="${pid}" style="${sprStyle(pid, 'normal', fr)}"></span>${petAccSVG(pid, fr)}${PetAcc.layer(pid, fr, Pet.accOf())}`;
         const e = mk('div', 'rm-dog pk-pet' + (bb ? ' baby' : ''), `<div class="rm-flip"><div class="rm-hop"><div class="pet-body">${inner}</div></div></div><i class="pk-zz" aria-hidden="true" hidden>z<b>z</b></i>`);
         e.dataset.expr = 'normal'; e.style.setProperty('--face', 1);
-        return { el: e, pid, fr, bb, ar: fr[2] / fr[3], size: ((BREEDS[breedOf(d.breed)] || {}).size || 1) * ((roomOf(d.breed) || {}).petH || 0.48) / 0.48 };
+        return { el: e, pid, fr, bb, ar: fr[2] / fr[3], size: 1 };      // 모든 펫 같은 크기
       }
       const baseH = () => Math.max(40, Math.min(st.H * 0.3, st.U * 0.15 * st.pet.size));
       function setPet(x, y, hgt, z, ms) {
@@ -15236,7 +15323,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         try { art = Object.fromEntries(await Promise.all(keys.map(async (k) => [k, await ypImg(v.art[k])]))); } catch (e) { return; }
         if (PD) sheet = await ypImg(PD.sheet).catch(() => null);
         if (!ok()) return;
-        const reduced = RM_(), k = Math.max(0.72, Math.min(1, P.size / 0.82)) * (age === 'baby' ? 0.79 : 1);      // 큰 종도 상자 안 · 아주 작은 종(햄스터)은 너무 작아지지 않게
+        const reduced = RM_(), k = 1 * (age === 'baby' ? 0.79 : 1);      // 큰 종도 상자 안 · 아주 작은 종(햄스터)은 너무 작아지지 않게
         const Zr = Math.max(0.6, Math.min(2.4, baseH() * 0.86 / (YP_BOX.walk[1] * bx.sz * k)));      // 302: 놀이기구에서도 펫 몸집이 땅에서와 같게
         const boxPx = (pose) => { const b = YP_BOX[pose] || YP_BOX.walk; return [b[0] * bx.sz * k * Zr, b[1] * bx.sz * k * Zr]; };
         const bodyH = (pose) => boxPx(pose)[1] / 0.86;      // 방에서 쓰는 몸: 그림이 상자 높이의 약 86%
@@ -16159,7 +16246,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function place(E, el) {
       if (el.classList.contains('gp-lift')) return;
       const room = E.room.getBoundingClientRect(), stage = E.stage.getBoundingClientRect(); if (!stage.width) return;
-      const w = Math.round(Math.max(62, Math.min(96, stage.width * 0.2))), hgt = Math.round(w * 1.0);
+      const w = Math.round(Math.max(44, Math.min(68, stage.width * 0.2 * ROOM_S))), hgt = Math.round(w * 1.0);      // 거실 축소(ROOM_S)에 맞춰 벽 사진도 함께
       let sv = null; try { sv = Pet.kv.get('gp:pos'); } catch (e) { sv = null; }      // 302단계: 옮겨 둔 자리
       if (sv) { const [fx, fy] = String(sv).split(',').map(Number); if (isFinite(fx) && isFinite(fy)) { el.style.cssText = `left:${Math.max(0, Math.min(stage.width - w, fx * stage.width)).toFixed(1)}px;top:${Math.max(0, Math.min(stage.height - hgt, fy * stage.height)).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${w}px`; return; } }
       const hud = [...E.room.querySelectorAll('.pr-gauges')].reduce((m, n) => Math.max(m, n.getBoundingClientRect().bottom), stage.top);      // 207단계: XP는 왼쪽 세로 막대 → 장애물로
@@ -17669,7 +17756,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   const ROOM_K = { dog: 0.865, cat: 0.865, rabbit: 0.868, hamster: 0.817 };
   function roomPetH(id, W) {
     const sp = typeof spOf === 'function' ? spOf(id).id : 'dog', R = typeof roomOf === 'function' ? roomOf(id) : { petH: 0.5 };
-    return W * (ROOM_K[sp] || 0.865) * (R.petH || 0.5) * ((BREEDS[id] || {}).size || 1);
+    return W * (ROOM_K[sp] || 0.865) * 0.48;      // 모든 펫 같은 크기
   }
   /* 행동: 칸 번호(0~35)와 칸마다 시간(ms). 1행 걷기(0 서기, 1~4 걷기, 5 웃으며 보기) · 2행 냄새 · 3행 대변 · 4행 소변(뒷다리 들기) · 5행 깡충 · 6행 빙글 */
   const WALK2_ACT = {
@@ -20828,10 +20915,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const stg = sec.querySelector('.pr-stage'); stg.style.top = Math.round(st) + 'px'; stg.style.height = Math.round(Hs) + 'px';
           oldRoomFit(R0, { W, Y0, st, Hs });      // 229단계: 낡은 방이면 창턱 장식·바람을 벽 그림에 맞춤
           const dg = sec.querySelector('.vs-dog:not(.vs-mine)'); if (!dg) return;
-          const size = (BREEDS[breed] && BREEDS[breed].size) || 1, petH = (RMv && RMv.petH) || 0.48, room2 = st + feet * Hs - hb - 100;
-          dg.style.height = Math.round(Math.max(48, Math.min(petH * size * W * 0.9 * 0.8, room2))) + 'px';
-          const mn = sec.querySelector('.vs-mine'); if (mn) { const D = Pet.S && Pet.S.dog, s2 = D && BREEDS[breedOf(D.breed)] ? BREEDS[breedOf(D.breed)].size || 1 : 1; mn.style.height = Math.round(Math.max(48, Math.min(petH * s2 * W * 0.9 * 0.8, room2))) + 'px'; }
-          sec.querySelectorAll('.vs-guest').forEach((g) => { const b = g.dataset.breed, s3 = BREEDS[breedOf(b)] ? BREEDS[breedOf(b)].size || 1 : 1; g.style.height = Math.round(Math.max(48, Math.min(petH * s3 * W * 0.9 * 0.8, room2))) + 'px'; });
+          const size = 1, petH = 0.48, room2 = st + feet * Hs - hb - 100;
+          dg.style.height = Math.round(Math.max(34, Math.min(petH * size * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px';
+          const mn = sec.querySelector('.vs-mine'); if (mn) { const D = Pet.S && Pet.S.dog, s2 = 1; mn.style.height = Math.round(Math.max(34, Math.min(petH * s2 * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px'; }
+          sec.querySelectorAll('.vs-guest').forEach((g) => { const b = g.dataset.breed, s3 = 1; g.style.height = Math.round(Math.max(34, Math.min(petH * s3 * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px'; });
         };
         fit(); requestAnimationFrame(fit); const t1 = setTimeout(fit, 350); window.addEventListener('resize', fit);
         let ro = null; try { ro = new ResizeObserver(() => fit()); ro.observe(sec.querySelector('.pr-room')); const tp = app.querySelector('.top'); if (tp) ro.observe(tp); } catch (e) { ro = null; }
