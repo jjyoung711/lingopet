@@ -4805,6 +4805,7 @@ svg.il.zv image{image-rendering:auto}
 /* 테마별 현관문·화장실문 그림: 단추 안의 SVG 자리에 같은 크기(84×172 비율)로 — 그림이 풀리면 SVG는 감춤 (둘이 같이 보이지 않음) */
 .pr-room .rm-ent img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .pr-room .rm-ent[data-art="img"] svg{display:none}
+.vs-room .rm-ent{pointer-events:none;cursor:default}.vs-room .pr-grads{z-index:2}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -16577,15 +16578,27 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       }
       el.hidden = false; place(E, el);
     }
-    function place(E, el) {
+    function visitWall(E, list, pos) {      // 친구 방 구경: 그 친구가 졸업시킨 펫 가운데 가장 최근 사진 (내 방의 벽 사진과 같은 모양)
+      if (!GRAD_ON || !E || !E.room) return;
+      const el = E.room.querySelector('.pr-grads'); if (!el) return;
+      const fin = (list || []).filter((g) => g && g.breed); if (!fin.length) { el.hidden = true; return; }
+      const g = fin[fin.length - 1], key = (g.name || '') + '|' + fin.length + '|' + frameId(g) + '|' + g.breed;
+      if (el.dataset.k !== key) {
+        el.dataset.k = key; checkMasks([frameId(g)]);
+        el.innerHTML = `${photo(g)}<span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
+        el.setAttribute('aria-label', `Graduation photo of ${g.name || ''}${fin.length > 1 ? `, ${fin.length} photos` : ''}. Open the classroom`);
+      }
+      el.hidden = false; place(E, el, pos || '');
+    }
+    function place(E, el, pos) {
       if (el.classList.contains('gp-lift')) return;
       const room = E.room.getBoundingClientRect(), stage = E.stage.getBoundingClientRect(); if (!stage.width) return;
       const w = Math.round(Math.max(44, Math.min(68, stage.width * 0.2 * ROOM_S))), hgt = Math.round(w * 1.0);      // 거실 축소(ROOM_S)에 맞춰 벽 사진도 함께
-      let sv = null; try { sv = Pet.kv.get('gp:pos'); } catch (e) { sv = null; }      // 302단계: 옮겨 둔 자리
+      let sv = null; if (pos !== undefined) sv = pos; else { try { sv = Pet.kv.get('gp:pos'); } catch (e) { sv = null; } }      // 302단계: 옮겨 둔 자리 (친구 방 구경은 그 친구가 옮겨 둔 자리)
       if (sv) { const [fx, fy] = String(sv).split(',').map(Number); if (isFinite(fx) && isFinite(fy)) { el.style.cssText = `left:${Math.max(0, Math.min(stage.width - w, fx * stage.width)).toFixed(1)}px;top:${Math.max(0, Math.min(stage.height - hgt, fy * stage.height)).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${w}px`; return; } }
       const hud = [...E.room.querySelectorAll('.pr-gauges')].reduce((m, n) => Math.max(m, n.getBoundingClientRect().bottom), stage.top);      // 207단계: XP는 왼쪽 세로 막대 → 장애물로
       const fl = E.room.querySelector('.pr-floorl'), wallBottom = fl && fl.getBoundingClientRect().height ? fl.getBoundingClientRect().top : stage.top + stage.height * 0.48;
-      const obs = [...E.room.querySelectorAll('.f-item[data-id], .pr-win, .pr-hud > .in-room:not([hidden]), .pr-hud > .pr-nav, .study-arrow, .rm-dog, .pr-xp:not([hidden]), .pr-xq:not([hidden])')].map((n) => n.getBoundingClientRect()).filter((r) => r.width);
+      const obs = [...E.room.querySelectorAll('.f-item[data-id], .pr-win, .pr-hud > .in-room:not([hidden]), .pr-hud > .pr-nav, .study-arrow, .rm-dog, .pr-xp:not([hidden]), .pr-xq:not([hidden]), .vs-tag, .vs-side')].map((n) => n.getBoundingClientRect()).filter((r) => r.width);
       const top0 = hud + 10, cands = [];
       for (const fy of [0, 0.5, 1]) for (const fx of [0.05, 0.3, 0.5, 0.18, 0.62]) {
         const top = top0 + (wallBottom - top0 - hgt - 8) * fy, left = stage.left + stage.width * fx - (fx >= 0.3 ? w / 2 : 0);
@@ -16846,7 +16859,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return { html: `${photo(Object.assign({ breed: D.breed }, g), 'gd-cph')}<b>${esc(D.name)} is studying in Seoul!</b><p>Visit the classroom any time, or adopt a new pet.</p><div class="gd-cbtn"><button class="cta gd-new" type="button">Adopt a new pet</button><button class="ghost gd-kor" type="button">${ICON(1)}Visit Korea</button></div>`,
         wire: (c) => { c.querySelector('.gd-new').addEventListener('click', () => { Sound.tap(); Shell.go(Join, { again: true }); }); c.querySelector('.gd-kor').addEventListener('click', () => { Sound.tap(); openKorea(); }); } };
     }
-    return { on: GRAD_ON, xpHTML, btnHTML, wallHTML, wire, paint, place, ticket, fly, gallery, framePick, photo, openKorea, Campus, card, icon: ICON, get flying() { return !!flying; } };
+    return { on: GRAD_ON, xpHTML, btnHTML, wallHTML, visitWall, wire, paint, place, ticket, fly, gallery, framePick, photo, openKorea, Campus, card, icon: ICON, get flying() { return !!flying; } };
   })();
   window.__grad = Grad;      // 확인용
 
@@ -20927,9 +20940,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const items = {}; try { const hm = S.home && S.home[sp]; Object.entries((hm && hm.items) || {}).forEach(([id, r]) => { if (r && r.slot) items[id] = Object.assign({ slot: r.slot }, r.pos ? { pos: r.pos } : {}, r.on ? { on: 1 } : {}, Array.isArray(r.shelf) && r.shelf.some(Boolean) ? { shelf: r.shelf.slice(0, 6) } : {}); }); } catch (e) { /* 무시 */ }      // 298: 진열장 선반도 (친구가 볼 수 있게)
       const pk = {}; try { const P = S.picnic && S.picnic.scene; ['yard', 'beach', 'camp', 'club'].forEach((dk) => { const it = P && P[dk] && P[dk].items; if (!it) return; const o = {}; Object.entries(it).slice(0, 40).forEach(([id, a]) => { if (a && isFinite(a.x) && isFinite(a.y)) o[id] = dk === 'club' && P[dk].mirrors && P[dk].mirrors[id] ? [+(+a.x).toFixed(3), +(+a.y).toFixed(3), 1] : [+(+a.x).toFixed(3), +(+a.y).toFixed(3)]; }); /* 300: 클럽은 켜 둔 미러볼 표시(셋째 칸) */ if (Object.keys(o).length) pk[dk] = o; }); } catch (e) { /* 무시 */ }      // 298: 꾸민 마당·바닷가·캠핑장 (친구 방에서 구경)
       const coins = Math.max(0, Math.round((S.coins && (S.coins.earned || S.coins.balance)) || 0));      // 298: 지금까지 모은 코인
+      let dd = null; try { const m = S.deco && S.deco.doors; if (m && typeof m === 'object') { const f = typeof m.front === 'string' ? m.front.slice(0, 30) : null, b = typeof m.bath === 'string' ? m.bath.slice(0, 30) : null; if (f || b) dd = { front: f, bath: b }; } } catch (e) { dd = null; }      // 친구 방에도 내가 고른 문 테마 (안 골랐으면 벽지를 따라감)
+      let gp = ''; try { const v = String(Pet.kv.get('gp:pos') || ''); if (/^[0-9.]{1,8},[0-9.]{1,8}$/.test(v)) gp = v; } catch (e) { gp = ''; }      // 내가 옮겨 둔 졸업 액자 자리
       return { nick: String((S.profile && S.profile.nick) || 'Player').slice(0, 20), xp: Math.max(0, Math.round(xp)), grads: GL.length,
         pet: D ? { outfit: D.outfit || '', breed: D.breed, name: D.name, k: k || '', st: D.status || 'home' } : null,
-        room: Object.assign({ sp, items, coins }, Object.keys(pk).length ? { pk } : {}, S.deco ? { wall: S.deco.wall, floor: S.deco.floor } : {}),
+        room: Object.assign({ sp, items, coins }, Object.keys(pk).length ? { pk } : {}, S.deco ? Object.assign({ wall: S.deco.wall, floor: S.deco.floor }, dd ? { doors: dd } : {}) : {}, gp ? { gp } : {}),
         album: { cards, grads: GL.slice(-40).map((g) => ({ breed: g.breed, name: g.name, color: g.color, outfit: g.outfit || '', t: g.done || g.t, frame: g.frameTheme || '' })) } };
     }
     /* ── 방의 단추 (XP 게이지 바로 아래): 내 발자국 + Lv ── */
@@ -21220,10 +21235,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const W0 = it(room.wall, 'wall'), F0 = it(room.floor, 'floor');
         const F = furnHTML({ home: { [sp]: { created: 1, items: room.items || {} } } }, sp, feet);
         const gN = (r.album && Array.isArray(r.album.grads)) ? r.album.grads.length : (r.grads || 0);
+        const gradList = (r.album && Array.isArray(r.album.grads)) ? r.album.grads.filter((g) => g && g.breed) : [];
         const sec = h('section', 'room pr full vs-room');
         sec.innerHTML = `<div class="pr-room${W0 && W0.id === 'wall-default' ? ' drafty' : ''}"${W0 ? ` data-wall="${W0.theme}"` : ''}${F0 ? ` data-floor="${F0.theme}"` : ''}>
             <div class="pr-wall${W0 && W0.sheet ? ' tiled' : ''}"${W0 ? ` style="background-image:url(${decoImg(W0, sp)})"` : ''}>${W0 && W0.id === 'wall-default' ? DRAFT_HOLE : ''}</div><div class="pr-floorl${F0 && F0.sheet ? ' tiled' : ''}"${F0 ? ` style="background-image:url(${decoImg(F0, sp)})"` : ''}></div>
             <div class="rm-stage pr-stage" data-room="${sp}">${sp === 'cat' ? `<div class="pr-win">${WIN_SVG}</div>` : ''}
+              <div class="pr-doors" aria-hidden="true"><div class="rm-ent front">${DOOR_FRONT}</div><div class="rm-ent bath">${DOOR_BATH}</div></div>${Grad.wallHTML()}
               <div class="pr-rug">${F.rug}</div><div class="pr-furn">${F.back}</div>
               ${roomPet(p, feet)}${(() => { const o = Pet.outNow && Pet.outNow(); if (!o || o.host !== r.user_id || !Pet.S.dog) return ''; const D = Pet.S.dog; let k = ''; try { k = Baby.key(D.breed); } catch (e) { k = ''; } const mp = roomPet({ outfit:D.outfit || '', breed: D.breed, name: D.name, k }, feet); return mp.replace('class="rm-dog vs-dog', 'class="rm-dog vs-dog vs-mine').replace('class="vs-dog svg', 'class="vs-dog svg vs-mine'); })()}
               <div class="pr-furn pr-furnf">${F.front}</div>
@@ -21248,6 +21265,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const h0 = 0.56, feetY = Y0 + Math.min(H * 0.2, (barTop - Y0) * 0.62), Hs = (feetY - Y0) / (feet - h0), st = Y0 - h0 * Hs;
           const stg = sec.querySelector('.pr-stage'); stg.style.top = Math.round(st) + 'px'; stg.style.height = Math.round(Hs) + 'px';
           oldRoomFit(R0, { W, Y0, st, Hs });      // 229단계: 낡은 방이면 창턱 장식·바람을 벽 그림에 맞춤
+          if (Grad.visitWall) Grad.visitWall({ room: R0, stage: stg }, gradList, room.gp || '');      // 친구가 졸업시킨 펫의 졸업 액자 (친구가 옮겨 둔 자리 · 없으면 빈 벽 자리)
           const dg = sec.querySelector('.vs-dog:not(.vs-mine)'); if (!dg) return;
           const size = 1, petH = 0.48, room2 = st + feet * Hs - hb - 100;
           dg.style.height = Math.round(Math.max(34, Math.min(petH * size * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px';
@@ -21255,6 +21273,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           sec.querySelectorAll('.vs-guest').forEach((g) => { const b = g.dataset.breed, s3 = 1; g.style.height = Math.round(Math.max(34, Math.min(petH * s3 * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px'; });
         };
         fit(); requestAnimationFrame(fit); const t1 = setTimeout(fit, 350); window.addEventListener('resize', fit);
+        { const theme = (k) => { const ids = DecoCore.doorIds(), v = room.doors && room.doors[k]; return typeof v === 'string' && ids.includes(v) ? v : (W0 && ids.includes(W0.theme) ? W0.theme : 'basic'); }, paintDoors = () => { ['front', 'bath'].forEach((k) => { const b = sec.querySelector('.rm-ent.' + k); if (b) DoorArt.paint(b, k, theme(k)); }); }; paintDoors(); DoorArt.manifest().then(paintDoors, () => { /* 못 읽으면 처음 SVG 문 그대로 */ }); }      // 친구 방의 두 문: 친구가 고른 테마 (안 골랐으면 벽지를 따라감) · 그림이 풀리기 전엔 SVG
+        { const gw = sec.querySelector('.pr-grads'); if (gw) gw.addEventListener('click', () => { const cb = sec.querySelector('[data-k="col"]'); if (cb) cb.click(); }); }      // 졸업 액자를 누르면 그 친구의 강의실
         let ro = null; try { ro = new ResizeObserver(() => fit()); ro.observe(sec.querySelector('.pr-room')); const tp = app.querySelector('.top'); if (tp) ro.observe(tp); } catch (e) { ro = null; }
         visitOff = () => { clearTimeout(t1); window.removeEventListener('resize', fit); if (ro) ro.disconnect(); };
         const bark = (el, breed) => el.addEventListener('click', (e) => { if (!PetTouch.hit(PetTouch.visualOf(el))?.(e.clientX, e.clientY)) return; e.stopPropagation(); try { if (breed && typeof Voice !== 'undefined') { Sound.unlock && Sound.unlock(); Voice.bark(breed); } } catch (err) { /* 무시 */ } el.classList.remove('bop'); void el.offsetWidth; el.classList.add('bop'); });
