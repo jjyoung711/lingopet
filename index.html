@@ -9847,6 +9847,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      sheet가 있는 벽지는 스타일 시트의 그림을 씀 — 동물(강아지·고양이·토끼·햄스터)마다 다른 그림. 상품 ID·가격·보유는 그대로 */
   const DECO_STYLE = { default: 'basic', oak: 'basic', forest: 'basic', ribbon: 'princess', lavender: 'princess', moon: 'space' };
   const DECO_SHEET = { ribbon: 'princess', moon: 'space' };
+  const THEME_STYLE = (t) => DECO_STYLE[t] || t;      // 테마 → 상점의 스타일 칩 (Old Room·Cozy Oak·Forest Cottage = Basic, Ribbon Palace·Lavender Dream = Princess, Moon Station = Space)
   const DECO_NEW = [['modern', 'Modern City'], ['gothic', 'Gothic'], ['baroque', 'Baroque'], ['dancheong', 'Hanok Palace'], ['royal', 'Classic Royal'], ['brick_pop', 'Brick Pop'], ['cozy_cabin', 'Cozy Cabin'], ['pure_white', 'Pure White'], ['jungle_haven', 'Jungle Haven']];
   /* 277단계: 벽지·바닥도 가구처럼 테마는 모두 160, Basic만 그 50%(80) — 테마 한 세트(가구 6 + 벽지 + 바닥) 1,010코인 ≈ 하루 20분 일주일 */
   const DECO_TIER = { basic: 1, royal: 2, modern: 2, cozy_cabin: 2, pure_white: 2, princess: 3, gothic: 3, dancheong: 3, brick_pop: 3, space: 4, baroque: 4, jungle_haven: 4 };
@@ -14907,8 +14908,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           else if (Shop.tab === 'furniture') {
             if (Shop.focus === 'bowl') Shop.place = 'room';      // 방 그릇으로 가는 길은 Room
             body.appendChild(Picnic.placeChips(Shop.place || 'room', (k) => { Shop.place = k; render(); }));      // 265단계: Room · Yard · Beach · Camp
-            if (Shop.place === 'bath') { Bathroom.shopBody(body, { coinIc, CHECK_IC, PLACE_IC, once, refuse, opId, render }); return; }      // 300단계: 화장실 가구
-            if ((Shop.place || 'room') !== 'room') { Picnic.shopBody(body, Shop.place, { coinIc, CHECK_IC, PLACE_IC, once, refuse, opId, render }); return; }
+            if (Shop.place === 'bath') { body.appendChild(styleChips()); Bathroom.shopBody(body, { coinIc, CHECK_IC, PLACE_IC, once, refuse, opId, render, style: Shop.style || 'all' }); return; }      // 300단계: 화장실 가구 · 테마(스타일) 골라 보기
+            if ((Shop.place || 'room') !== 'room') { if (Picnic.hasThemes(Shop.place)) body.appendChild(styleChips()); Picnic.shopBody(body, Shop.place, { coinIc, CHECK_IC, PLACE_IC, once, refuse, opId, render, style: Shop.style || 'all' }); return; }      // 마당은 테마 · 해변·캠프는 색이라 칩 없음
             body.appendChild(styleChips());
             const wrap = h('div', 'sh-lines'), st = Shop.style || 'all';
             /* 24단계: 스타일 하나를 고르면 종류마다 한 줄(세로로 한 장씩) 대신 한 판에 가로로 (카드마다 종류 이름) */
@@ -16369,29 +16370,37 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const PLACES = [['room', 'Room'], ['yard', 'Yard'], ['beach', 'Beach'], ['camp', 'Camp'], ['club','Club']];
     function placeChips(cur, pick) {
       const row = mk('div', 'sty-chips pk-places'); row.setAttribute('role', 'tablist');
-      PLACES.concat([['bath', 'Bathroom']]).forEach(([k, n]) => { const b = mk('button', 'sty-chip' + (k === cur ? ' on' : ''), X(n));      // 300단계: 화장실 칸 b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === cur));
+      PLACES.concat([['bath', 'Bathroom']]).forEach(([k, n]) => { const b = mk('button', 'sty-chip' + (k === cur ? ' on' : ''), X(n)); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === cur));      // 300단계: 화장실 칸 포함
         b.addEventListener('click', () => { if (k === cur) return; Sound.tap(); pick(k); }); row.appendChild(b); });
       return row;
     }
     function shopBody(body, dest, K) {
-      const S = Pet.S, P = C.ensure(S), d = DATA.dest[dest], wrap = mk('div', 'sh-lines pk-shop');
-      Object.entries(d.fam).forEach(([fk, f], li) => {
-        const vs = d.items.filter((v) => v.fam === fk).map((v, k) => [C.ITEM[v.id], k]).sort((a, b) => C.price(a[0].id) - C.price(b[0].id) || a[1] - b[1]).map((x) => x[0]);
-        const row = mk('section', 'sh-line', `<h4>${X(f.name.en)}</h4><div class="sh-tiers"></div>`), g = row.querySelector('.sh-tiers');
-        vs.forEach((v, t) => {
-          const own = !!P.own[v.id], at = P.scene[dest].items[v.id], cost = C.price(v.id), nm = C.itemName(v);
-          const c = mk('div', `tile-card sh-tier pk-tier${own ? ' owned' : ''}${at ? ' placed' : ''}`); c.style.setProperty('--i', li * 2 + t); c.title = `${nm} · ${cost} coins`; c.dataset.pk = v.id;
-          c.innerHTML = `<span class="tier-art">${img(v.shop || v.img)}</span>${!own ? `<button class="buy${S.coins.balance < cost ? ' short' : ''}" type="button" aria-label="Buy ${X(nm)} for ${cost} coins">${K.coinIc()}<span>${cost}</span></button>`
-            : at ? `<button class="st-in" type="button" aria-label="${X(nm)} is out at your ${destName(dest)}" disabled>${K.CHECK_IC}</button>` : `<button class="pl" type="button" aria-label="Place ${X(nm)}">${K.PLACE_IC}</button>`}`;
-          const buy = c.querySelector('.buy');
-          if (buy) buy.addEventListener('click', () => {
-            if (!K.once()) return;
-            const r = Pet.picnicBuy(v.id, K.opId('pk:' + v.id)); if (!r.ok) return K.refuse(buy, r);
-            Sound.cash(); K.render(); const n = document.querySelector(`[data-pk="${v.id}"]`); if (n) n.classList.add('pop');
-          });
-          const pl = c.querySelector('.pl'); if (pl) pl.addEventListener('click', () => { Sound.tap(); Pet.picnicPlace(v.id); K.render(); });
-          g.appendChild(c);
+      const S = Pet.S, P = C.ensure(S), d = DATA.dest[dest], wrap = mk('div', 'sh-lines pk-shop'), st = K.style || 'all';
+      const hasTheme = d.items.some((v) => v.theme);      // 마당은 테마 18종 · 해변·캠프는 색(빨강·파랑·초록·검정)이라 스타일 칩이 없음
+      const card = (v, i, famName) => {
+        const own = !!P.own[v.id], at = P.scene[dest].items[v.id], cost = C.price(v.id), nm = C.itemName(v);
+        const c = mk('div', `tile-card sh-tier pk-tier${own ? ' owned' : ''}${at ? ' placed' : ''}`); c.style.setProperty('--i', i); c.title = `${nm} · ${cost} coins`; c.dataset.pk = v.id;
+        c.innerHTML = `${famName ? `<b class="sh-nm">${X(famName)}</b>` : ''}<span class="tier-art">${img(v.shop || v.img)}</span>${!own ? `<button class="buy${S.coins.balance < cost ? ' short' : ''}" type="button" aria-label="Buy ${X(nm)} for ${cost} coins">${K.coinIc()}<span>${cost}</span></button>`
+          : at ? `<button class="st-in" type="button" aria-label="${X(nm)} is out at your ${destName(dest)}" disabled>${K.CHECK_IC}</button>` : `<button class="pl" type="button" aria-label="Place ${X(nm)}">${K.PLACE_IC}</button>`}`;
+        const buy = c.querySelector('.buy');
+        if (buy) buy.addEventListener('click', () => {
+          if (!K.once()) return;
+          const r = Pet.picnicBuy(v.id, K.opId('pk:' + v.id)); if (!r.ok) return K.refuse(buy, r);
+          Sound.cash(); K.render(); const n = document.querySelector(`[data-pk="${v.id}"]`); if (n) n.classList.add('pop');
         });
+        const pl = c.querySelector('.pl'); if (pl) pl.addEventListener('click', () => { Sound.tap(); Pet.picnicPlace(v.id); K.render(); });
+        return c;
+      };
+      const pick = (fk) => d.items.filter((v) => v.fam === fk && (!hasTheme || st === 'all' || THEME_STYLE(v.theme) === st)).map((v, k) => [C.ITEM[v.id], k]).sort((a, b) => C.price(a[0].id) - C.price(b[0].id) || a[1] - b[1]).map((x) => x[0]);
+      if (hasTheme && st !== 'all') {      // 스타일 하나: 그 스타일의 마당 물건을 한 판에 (카드마다 물건 이름)
+        const g = mk('div', 'sh-tiers sh-one'); let n = 0;
+        Object.entries(d.fam).forEach(([fk, f]) => pick(fk).forEach((v) => g.appendChild(card(v, n++, f.name.en))));
+        if (g.children.length) wrap.appendChild(g); else wrap.appendChild(mk('p', 'mi-empty sty-none', 'Nothing here yet.'));
+        body.appendChild(wrap); return;
+      }
+      Object.entries(d.fam).forEach(([fk, f], li) => {
+        const row = mk('section', 'sh-line', `<h4>${X(f.name.en)}</h4><div class="sh-tiers"></div>`), g = row.querySelector('.sh-tiers');
+        pick(fk).forEach((v, t) => g.appendChild(card(v, li * 2 + t, '')));
         wrap.appendChild(row);
       });
       body.appendChild(wrap);
@@ -16405,7 +16414,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       document.addEventListener('visibilitychange', () => { if (!document.hidden) try { Pet.picnicTick(); } catch (e) { /* 무시 */ } });
     }
     window.__picnic = { Picker, open: () => Picker.open(), go: (d) => { const r = Pet.picnicStart(d); if (r.ok) Shell.go(Scene, { dest: d }); return r; }, scene: () => Scene, friend: (pk, dest) => Shell.go(FView, { pk, dest, back: () => Shell.go(Room, {}) }), shop: (d) => openShop(d), view: () => { const w = Pet.picnicNow(); if (w) Shell.go(Scene, { dest: w.dest }); return !!w; } };      // 확인용
-    return { btnHTML, room, Scene, placeChips, shopBody, openShop, init, NAME, iconHTML, viewFriend, FView };
+    return { btnHTML, room, Scene, placeChips, shopBody, openShop, init, NAME, iconHTML, viewFriend, FView, hasThemes: (dest) => DATA.dest[dest].items.some((v) => v.theme) };
   })();
   Picnic.init();
   /* ───────── 300단계: 화장실 (LingoPet_Bathroom 팩 · assets/bathroom/) ─────────
@@ -16419,6 +16428,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   const BATH_THEMES = [['basic', 'Basic', 1], ['modern', 'Modern City', 2], ['gothic', 'Gothic', 3], ['baroque', 'Baroque', 4], ['dancheong', 'Hanok Palace', 3], ['royal', 'Classic Royal', 2],
     ['princess', 'Princess', 3], ['space', 'Space', 4], ['brick_pop', 'Brick Pop', 3], ['cozy_cabin', 'Cozy Cabin', 2], ['pure_white', 'Pure White', 2], ['jungle_haven', 'Jungle Haven', 4],
     ['default', 'Old Room', 2], ['oak', 'Cozy Oak', 2], ['ribbon', 'Ribbon Palace', 3], ['lavender', 'Lavender Dream', 3], ['forest', 'Forest Cottage', 2], ['moon', 'Moon Station', 4]];
+  const BATH_FLOOR_TWINS = [['cozy_cabin', 'oak'], ['dancheong', 'default']];      // 거의 똑같은 바닥 그림 두 쌍 → 상점에는 앞의 것만 (뒤의 것을 이미 산 사람은 그것만 보임)
   const BATH_LINE = { tub: 'house', toilet: 'bed', sink: 'lamp', head: 'bowls' };      // 가격을 빌려 오는 가구 줄
   const BathCore = (() => {
     const TH = Object.fromEntries(BATH_THEMES.map(([id, name, tier]) => [id, { id, name, tier }])), SL = Object.fromEntries(BATH_SLOTS);
@@ -16656,25 +16666,39 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     };
     /* 가구 상점 → Bathroom: 칸마다 한 줄 · 같은 네모 카드 · 가격 순 */
     function shopBody(body, K) {
-      const S = Pet.S, eq = BathCore.equipped(S), wrap = document.createElement('div'); wrap.className = 'sh-lines bth-shop';
+      const S = Pet.S, eq = BathCore.equipped(S), wrap = document.createElement('div'), st = K.style || 'all'; wrap.className = 'sh-lines bth-shop';
+      const themesOf = (slot) => BATH_THEMES.filter(([t]) => {
+        if (st !== 'all' && THEME_STYLE(t) !== st) return false;
+        if (slot !== 'floor') return true;
+        const tw = BATH_FLOOR_TWINS.find(([a, b]) => t === a || t === b); if (!tw) return true;
+        const [a, b] = tw, ownA = BathCore.owns(S, 'floor', a), ownB = BathCore.owns(S, 'floor', b);
+        return t === b ? ownB : !(ownB && !ownA);      // 뒤의 것은 산 사람만 · 앞의 것은 뒤의 것만 산 사람에게는 숨김
+      }).map(([t], k) => [t, k]).sort((a, b) => BathCore.price(slot, a[0]) - BathCore.price(slot, b[0]) || a[1] - b[1]);
+      const card = (slot, title, theme, i, nameLabel) => {
+        const own = BathCore.owns(S, slot, theme), on = eq[slot] === theme, cost = BathCore.price(slot, theme), nm = `${BathCore.TH[theme].name} ${title}`;
+        const c = document.createElement('div'); c.className = `tile-card sh-tier bth-tier bth-${slot}${own ? ' owned' : ''}${on ? ' placed' : ''}`; c.style.setProperty('--i', i);
+        c.dataset.bth = slot + ':' + theme; c.title = own ? nm : `${nm} · ${cost} coins`;
+        c.innerHTML = `${nameLabel ? `<b class="sh-nm">${title}</b>` : ''}<span class="tier-art"><img src="${BATH_DIR}art/${theme}/${slot}.png" alt="" loading="lazy" draggable="false"></span>${!own ? `<button class="buy${S.coins.balance < cost ? ' short' : ''}" type="button" aria-label="Buy ${nm} for ${cost} coins">${K.coinIc()}<span>${cost}</span></button>`
+          : on ? `<button class="st-in" type="button" aria-label="${nm} is in your bathroom" disabled>${K.CHECK_IC}</button>` : `<button class="pl" type="button" aria-label="Use ${nm}">${K.PLACE_IC}</button>`}`;
+        const buy = c.querySelector('.buy');
+        if (buy) buy.addEventListener('click', () => {
+          if (!K.once()) return;
+          const r = Pet.bathBuy(slot, theme, K.opId('bath:' + slot + ':' + theme)); if (!r.ok) return K.refuse(buy, r);
+          Sound.cash(); K.render(); const n = document.querySelector(`[data-bth="${slot}:${theme}"]`); if (n) n.classList.add('pop');
+        });
+        const pl = c.querySelector('.pl'); if (pl) pl.addEventListener('click', () => { Sound.tap(); Pet.bathEquip(slot, theme); K.render(); });
+        return c;
+      };
+      if (st !== 'all') {      // 스타일 하나: 그 스타일의 벽지·바닥·변기·세면대·욕조·헤드를 한 판에 (카드마다 칸 이름)
+        const g = document.createElement('div'); g.className = 'sh-tiers sh-one'; let n = 0;
+        BATH_SLOTS.forEach(([slot, title]) => themesOf(slot).forEach(([theme]) => g.appendChild(card(slot, title, theme, n++, true))));
+        if (g.children.length) wrap.appendChild(g); else { const p = document.createElement('p'); p.className = 'mi-empty sty-none'; p.textContent = 'Nothing here yet.'; wrap.appendChild(p); }
+        body.appendChild(wrap); return;
+      }
       BATH_SLOTS.forEach(([slot, title], li) => {
         const row = document.createElement('section'); row.className = 'sh-line'; row.innerHTML = `<h4>${title}</h4><div class="sh-tiers"></div>`;
         const grid = row.querySelector('.sh-tiers');
-        BATH_THEMES.map(([t], k) => [t, k]).sort((a, b) => BathCore.price(slot, a[0]) - BathCore.price(slot, b[0]) || a[1] - b[1]).forEach(([theme], t) => {
-          const own = BathCore.owns(S, slot, theme), on = eq[slot] === theme, cost = BathCore.price(slot, theme), nm = `${BathCore.TH[theme].name} ${title}`;
-          const c = document.createElement('div'); c.className = `tile-card sh-tier bth-tier bth-${slot}${own ? ' owned' : ''}${on ? ' placed' : ''}`; c.style.setProperty('--i', li * 2 + t);
-          c.dataset.bth = slot + ':' + theme; c.title = own ? nm : `${nm} · ${cost} coins`;
-          c.innerHTML = `<span class="tier-art"><img src="${BATH_DIR}art/${theme}/${slot}.png" alt="" loading="lazy" draggable="false"></span>${!own ? `<button class="buy${S.coins.balance < cost ? ' short' : ''}" type="button" aria-label="Buy ${nm} for ${cost} coins">${K.coinIc()}<span>${cost}</span></button>`
-            : on ? `<button class="st-in" type="button" aria-label="${nm} is in your bathroom" disabled>${K.CHECK_IC}</button>` : `<button class="pl" type="button" aria-label="Use ${nm}">${K.PLACE_IC}</button>`}`;
-          const buy = c.querySelector('.buy');
-          if (buy) buy.addEventListener('click', () => {
-            if (!K.once()) return;
-            const r = Pet.bathBuy(slot, theme, K.opId('bath:' + slot + ':' + theme)); if (!r.ok) return K.refuse(buy, r);
-            Sound.cash(); K.render(); const n = document.querySelector(`[data-bth="${slot}:${theme}"]`); if (n) n.classList.add('pop');
-          });
-          const pl = c.querySelector('.pl'); if (pl) pl.addEventListener('click', () => { Sound.tap(); Pet.bathEquip(slot, theme); K.render(); });
-          grid.appendChild(c);
-        });
+        themesOf(slot).forEach(([theme], t) => grid.appendChild(card(slot, title, theme, li * 2 + t, false)));
         wrap.appendChild(row);
       });
       body.appendChild(wrap);
