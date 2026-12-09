@@ -15181,7 +15181,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     mount(v, opt) {
       myTabs(v, 'shop'); v.classList.add('scroll');
       { const pv = Shell.prev && Shell.prev(); Shop.fromBath = !!(pv && pv[0] === Bathroom.Screen); }      // 300단계: 화장실에서 꾸미러 왔으면 뒤로 = 화장실
-      Shell.back(() => { if (Shop.fromBath && Pet.ready && Pet.S && Pet.S.dog && Pet.S.dog.status === 'home') Shell.go(Bathroom.Screen, {}); else if (Pet.ready && Pet.S && Pet.S.dog) Shell.go(Room, {}); else myBack(); });      // 22단계: 펫 가게의 뒤로 = 내 펫 방 (방의 뒤로가 들어오기 전 화면)
+      { const pv = Shell.prev && Shell.prev(); if (pv && pv[0] && pv[0].id === 'farm') Shop.fromFarm = pv; else if (!(pv && pv[0] && pv[0].id === 'shop')) Shop.fromFarm = null; }      // 농장에서 샵으로 왔으면 뒤로 = 농장
+      Shell.back(() => { if (Shop.fromFarm) Shell.go(Shop.fromFarm[0], Shop.fromFarm[1] || {}); else if (Shop.fromBath && Pet.ready && Pet.S && Pet.S.dog && Pet.S.dog.status === 'home') Shell.go(Bathroom.Screen, {}); else if (Pet.ready && Pet.S && Pet.S.dog) Shell.go(Room, {}); else myBack(); });      // 22단계: 펫 가게의 뒤로 = 내 펫 방 (방의 뒤로가 들어오기 전 화면)
       if (opt && opt.tab) Shop.tab = opt.tab;
       Shop.focus = opt && opt.focus || null; Shop.doorScope = 'both';      // Doors: 기본은 '두 문 함께'
       waitReady(v, () => {
