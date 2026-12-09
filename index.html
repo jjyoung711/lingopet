@@ -4783,7 +4783,7 @@ svg.il.zv image{image-rendering:auto}
 .vs-pat{position:absolute;left:50%;top:6%;z-index:30;display:flex;align-items:center;gap:2px;pointer-events:none;transform:translateX(-50%);animation:vs-pat 1.1s ease-out forwards}
 .vs-pat svg{width:26px;height:26px}.vs-pat b{font:900 16px/1 var(--font-ui);color:#FF4F7B;text-shadow:0 1px 0 #fff}
 @keyframes vs-pat{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
-.vs-side .vs-btn .pk-ic,.vs-side .vs-btn .vl-ic{display:block;width:31px;height:31px;object-fit:contain}      /* 298: 친구 방 피크닉 단추 */
+.vs-side .vs-btn .pk-ic,.vs-side .vs-btn .vl-ic,.vs-side .vs-btn .mo-ic{display:block;width:31px;height:31px;object-fit:contain}      /* 298: 친구 방 피크닉 단추 */
 
 .vs-dog .wiggle{animation:pet-wiggle .26s ease-in-out infinite alternate;transform-origin:50% 100%}      /* 300단계: 친구 펫을 문지르면 꼼지락 (내 펫과 같은 움직임) */
 .vs-room .vs-palm{z-index:9}
@@ -5981,6 +5981,7 @@ body.du-on #subbar .pnum{display:none}
 .fm-plot.busy{opacity:.7}
 .fm-plot:focus-visible{outline:3px solid #23628f;outline-offset:1px;z-index:2}
 .fm-plot.due::after{content:"";position:absolute;right:6%;top:4%;width:30%;aspect-ratio:1;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5c3.2 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.3-6 5.5-10z' fill='%2348A4DE'/%3E%3C/svg%3E") center/72% no-repeat;box-shadow:0 1px 3px rgba(30,60,90,.35);animation:fm-bob 1.4s ease-in-out infinite;pointer-events:none;z-index:4}
+.fm-plot .crop.rotten{filter:grayscale(.55) sepia(.55) brightness(.5) contrast(1.05)}
 .fm-plot.ready::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.7),rgba(255,236,150,0) 70%);pointer-events:none;z-index:0}
 @keyframes fm-bob{50%{transform:translateY(-12%)}}
 
@@ -18643,6 +18644,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   const DAY = 86400000;
   const WINDOW = 3 * DAY;
   const MIN = 60000;
+  /* 안 캐면 썩음: 셋째 물을 준 날로부터 3일째가 되는 0시에 썩음 (익은 날 = 3일째, 4일째까지 캘 수 있고 5일째가 되면 썩음). 썩은 칸은 캐기 도구로 치우면 빈 땅 (감자 없음).
+   * ROT_FROM 전에는 안 썩음: 이 규칙이 생기기 전부터 익어 있던 감자를 위한 유예 */
+  const ROT_DAYS = 3;
+  const ROT_FROM = Date.UTC(2026, 11, 13);
   const TIERS = Object.freeze({
     basic: Object.freeze({cost: 10, uses: 1}),
     silver: Object.freeze({cost: 20, uses: 3}),
@@ -18677,6 +18682,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     if (cell.plantedAt === null) return 'tilled';
     const today = dayOf(now, tz);
     const completed = cell.waters.filter(time => dayOf(time, tz) < today).length;      // 지난 날에 준 물만 자란 것으로 셈
+    if (completed >= 3 && now >= ROT_FROM && today >= dayOf(cell.waters[2], tz) + ROT_DAYS) return 'rotten';
     return ['seeded', 'sprout', 'growing', 'ready'][completed];
   }
   function readyForWater(cell, now, tz) {
@@ -18760,8 +18766,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         let indices = bedIndices(cmd.index);
         if (cmd.type === 'harvest') indices = [cmd.index];
         const ripe = indices.filter(i => stage(s.cells[i], now, tz) === 'ready');
-        requireRule(ripe.length, 'not_ready');
-        requireRule(s.potatoes < 50, 'full');
+        const rotten = indices.filter(i => stage(s.cells[i], now, tz) === 'rotten');
+        requireRule(ripe.length || rotten.length, 'not_ready');
+        requireRule(rotten.length || s.potatoes < 50, 'full');
+        for (const i of rotten) s.cells[i] = emptySoil();      // 썩은 건 치우기만 함
         for (const i of ripe.slice(0, 50 - s.potatoes)) {
           s.cells[i] = emptySoil();
           s.potatoes++;
@@ -18798,7 +18806,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     requireRule(Number.isInteger(jump) && jump >= 10 && jump <= 30, 'bad_jump');
     return (previousSlot + jump) % 40;
   }
-  const api = Object.freeze({DAY, WINDOW, TIERS, COOP_PRICE, PRICES: Object.freeze(prices.slice()), create, stage, readyForWater, wet, dayOf, nextDayAt, quota, bedIndices, apply, priceForSlot, advanceSlot});
+  const api = Object.freeze({DAY, WINDOW, ROT_DAYS, ROT_FROM, TIERS, COOP_PRICE, PRICES: Object.freeze(prices.slice()), create, stage, readyForWater, wet, dayOf, nextDayAt, quota, bedIndices, apply, priceForSlot, advanceSlot});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.PotatoFarm = api;
 })(globalThis);
@@ -19192,7 +19200,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     };
     const dur = (ms) => FarmTrade.dur(ms);
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-    const stageName = { untouched: 'Untilled', tilled: 'Tilled', seeded: 'Seeded', sprout: 'Sprout', growing: 'Growing', ready: 'Ready' };
+    const stageName = { untouched: 'Untilled', tilled: 'Tilled', seeded: 'Seeded', sprout: 'Sprout', growing: 'Growing', ready: 'Ready', rotten: 'Rotten' };
 
     /* 칸 설명: 지금 단계 · 다음에 할 일 · 남은 시간 */
     function cellInfo(c, now) {
@@ -19200,6 +19208,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (st === 'untouched') return { st, a: 'Untilled', b: 'Till it with a hoe' };
       if (st === 'tilled') return { st, a: 'Tilled', b: 'Ready for a seed' };
       if (st === 'ready') return { st, a: 'Ready', b: 'Harvest it' };
+      if (st === 'rotten') return { st, a: 'Rotten', b: 'Clear it' };
       if (F.readyForWater(c, now, tz)) return { st, a: stageName[st], b: 'Water it now' };
       if (F.wet(c, now, tz)) return { st, a: stageName[st], b: 'Growing', ms: F.nextDayAt(now, tz) - now };      // 오늘 물 줬음 → 내일 0시에 다음 단계
       return { st, a: stageName[st], b: 'Water it' };
@@ -19343,8 +19352,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               const c = hold && hold.set.has(i) ? hold.cells[i] : cells[i], b = plots[i];
               const tzv = C.tz(), stg = F.stage(c, s.now, tzv), soil = !c.tilled ? 'soil-untouched' : F.wet(c, s.now, tzv) ? 'soil-tilled-wet' : 'soil-tilled-dry';
               setSrc(b.firstChild, `${A}field/${soil}.png`);
-              const crop = b.lastChild, cs = stg === 'seeded' || stg === 'sprout' || stg === 'growing' || stg === 'ready' ? stg : '';
-              if (cs) { setSrc(crop, `${A}field/crop-${cs}.png`); crop.hidden = false; } else crop.hidden = true;
+              const crop = b.lastChild, cs = stg === 'seeded' || stg === 'sprout' || stg === 'growing' || stg === 'ready' || stg === 'rotten' ? stg : '';
+              if (cs) { setSrc(crop, `${A}field/crop-${cs === 'rotten' ? 'ready' : cs}.png`); crop.hidden = false; } else crop.hidden = true;
+              crop.classList.toggle('rotten', stg === 'rotten');
               const due = !!c.plantedAt && F.readyForWater(c, s.now, tzv);
               b.classList.toggle('due', due); b.classList.toggle('ready', stg === 'ready');
               const al = `Zone ${Math.floor(i / 10) + 1}, cell ${i % 10 + 1}: ${stageName[stg]}${due ? ', needs water' : ''}`;
@@ -23504,6 +23514,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               <button class="study-cta vs-btn" type="button" data-k="col" aria-label="Classroom"><span class="sc-ic">${Grad.icon(0)}${gN ? `<i class="vs-badge">${gN}</i>` : ''}</span></button>
               ${room.pk && typeof Picnic !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="pk" aria-label="Picnic">${Picnic.iconHTML()}</button>` : ''}
               ${vlOK(room.vl) && typeof VillageMap !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="vl" aria-label="Village"><span class="sc-ic"><img class="vl-ic" src="assets/village/map/map-icon.png" alt="" draggable="false"></span></button>` : ''}
+              ${typeof FarmTrade !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="mole" aria-label="Potato market"><span class="sc-ic"><img class="mo-ic" src="assets/farm/shop/mole_greet.png" alt="" draggable="false"></span></button>` : ''}
               <span class="vs-fr">${typeof Friends !== 'undefined' ? Friends.sideHTML(r) : ''}</span>
             </div>
           </div>`;
@@ -23544,6 +23555,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           Shell.go(Grad.Campus, { list: gl.map((g, i) => ({ gid: 'f' + i + ':' + (g.t || 0) + ':' + (g.name || ''), seat: i, breed: g.breed, name: g.name || '', color: g.color, outfit: g.outfit || '' })), back: () => Shell.go(Visit, r) });
         });
         { const vb = sec.querySelector('[data-k="vl"]'); if (vb) vb.addEventListener('click', () => { Sound.tap(); Shell.go(VillageMap.Friend, { nick: r.nick, pet: p, vl: room.vl, back: () => Shell.go(Visit, r) }); }); }      // 친구 마을 구경
+        { const mb = sec.querySelector('[data-k="mole"]'); if (mb) mb.addEventListener('click', () => { Sound.tap(); FarmTrade.open({ from: mb }); }); }      // 친구 방의 두더지 아저씨: 내 감자를 파는 창 (시세·한도는 내 계정 그대로)
         { const pk = sec.querySelector('[data-k="pk"]'); if (pk) pk.addEventListener('click', () => { Sound.tap(); Picnic.viewFriend(room.pk, () => Shell.go(Visit, r)); }); }      // 298단계: 친구가 꾸민 마당·바닷가·캠핑장
         sec.querySelectorAll('.vs-jb').forEach((jb) => jb.addEventListener('click', (e) => {      // 298단계: 친구의 보석함 — 친구 레벨만큼 모은 보석을 구경 (내 기록은 그대로)
           e.stopPropagation(); if (!window.LingoPetPawBox || window.LingoPetPawBox.isOpen()) return; const it = FURN[jb.dataset.id]; if (!it) return;
