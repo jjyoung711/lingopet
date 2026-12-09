@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const Art = window.PetWardrobeRender;
+  /* 옷 기능 숨김: 어떤 펫도 옷을 입은 모습으로 그리지 않고, 옷 탭도 만들지 않음 (산 옷 기록은 지우지 않음) */
+  const HIDE_OUTFITS = true;
   const assetRoot = new URL('.', document.currentScript.src);
   const candidates = '[style*="url("],[data-sheet],img[src],svg image';
   const styleText = '[data-outfit-layer="bg"]{background-image:var(--lp-outfit-art)!important}' +
@@ -47,7 +49,7 @@
     return catalogPending;
   }
   function snapshotAttrs(record, stage) {
-    return 'data-outfit-snapshot="' + token(record && record.outfit) + '" data-outfit-breed="' +
+    return 'data-outfit-snapshot="' + (HIDE_OUTFITS ? '' : token(record && record.outfit)) + '" data-outfit-breed="' +
       token(record && record.breed) + '" data-outfit-stage="' + stageId(stage) + '"';
   }
   function contextFor(el) {
@@ -185,7 +187,8 @@
     if (ready) scan(root);
   }
   function refresh(force) {
-    const next = session && session.read() || empty;
+    const raw = session && session.read();
+    const next = raw ? (HIDE_OUTFITS ? {...raw, theme:''} : raw) : empty;
     if (!force && ['id','breed','stage','theme'].every(k => next[k] === current[k])) return;
     current = next;
     if (current.theme && !ready) ensureReady();
@@ -289,6 +292,7 @@
     entry.repaint();
   }
   function mount(section, accessories) {
+    if (HIDE_OUTFITS) { section.append(accessories()); return; }
     const box = document.createElement('section');
     const bar = document.createElement('div'); bar.className = 'wardrobe-switch';
     const panel = document.createElement('div');

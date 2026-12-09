@@ -8840,6 +8840,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const o = S.leash || {}, had = !!(o.own || (o.list && o.list.length) || (S.purchases || []).some((x) => x && /^leash/.test(String(x.id))) || Object.keys(S.walks || {}).length);
         S.leash = { own: had, v2: 1 };
       }
+      { const d = S.dog; if (d && d.outfit) { d.outfitHidden = d.outfit; delete d.outfit; } }      // 옷 기능 숨김: 입고 있던 옷은 벗김 (산 옷 S.outfits와 입었던 옷 기록은 그대로)
       S.bags = Math.max(0, Math.floor(+S.bags || 0));
       return S;
     }
