@@ -1925,6 +1925,7 @@ button.pr-g:active{transform:translateY(1px)}
 .st-cell .tm{font:900 10.5px/1.1 var(--font-ui);color:#2B6FD0;white-space:nowrap;letter-spacing:-.02em}
 .st-cell .cn{display:inline-flex;align-items:center;gap:2px;font:900 10.5px/1.1 var(--font-ui);color:#8A5B00;white-space:nowrap}
 .st-cell .cn .coin{width:11px;height:11px;flex:none}.st-cell .cn .coin svg{width:100%;height:100%;display:block}
+.st-cell .fl{position:absolute;top:2px;right:2px;width:15px;height:15px;display:block;pointer-events:none}.st-cell .fl svg{width:100%;height:100%;display:block}
 .st-cell.on{background:#E6F7F1}.st-cell.on b{color:var(--ink)}
 .st-cell.future{background:transparent;cursor:default}.st-cell.future b{color:#C3CAD1}
 .st-cell.today{border-color:#FF9A3D}.st-cell.today b{color:#E06A00}
@@ -3446,6 +3447,9 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 /* 산책 미로: 앱 머리줄을 숨기고 화면 전체를 미로에 (미로 자체 머리줄에 나가기·시간·코인) */
 /* 가구 가게: 카드에 가구 이름 없음 (그림·가격만) */
 .sh-tier>.sh-nm{display:none!important}
+/* Jamo Game: 단어를 다 만들면 밑에는 영어 뜻만 (한국어·일본어·중국어 모두) — 위 블록에 이미 단어가 보임 */
+.mg .result .ko,.mg .result .dash{display:none}
+.mg .result .en{font:800 34px/1.15 var(--font-ui);color:var(--mint-deep)}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -36272,12 +36276,13 @@ function bootHangul(HROOT, HOSTEL, HUB) {
           const grid = q('.st-grid'); grid.replaceChildren();
           for (let k = 0; k < M.first; k++) grid.appendChild(h('span', 'st-pad'));
           if (!M.cells.some((c) => c.key === sel)) sel = (M.cells.find((c) => c.today) || M.cells.filter((c) => c.on).pop() || M.cells[0]).key;
+          const sdays = new Set((Pet.S && Pet.S.streak && Pet.S.streak.days) || []);      // 공부를 마친(Streak 칸을 채운) 날 — 오른쪽 위 모서리에 불꽃
           M.cells.forEach((c) => {
-            const t = StatsCore.fmt(c.ms);
+            const t = StatsCore.fmt(c.ms), fl = !c.future && (sdays.has(c.key) || c.done > 0);
             const b = h('button', 'st-cell' + (c.on ? ' on' : '') + (c.today ? ' today' : '') + (c.future ? ' future' : '') + (c.key === sel ? ' sel' : ''),
-              `<b>${c.d}</b>${t ? `<span class="tm">${t}</span>` : ''}${c.earn ? `<span class="cn">${coinIc()}${c.earn}</span>` : ''}`);
+              `<b>${c.d}</b>${t ? `<span class="tm">${t}</span>` : ''}${c.earn ? `<span class="cn">${coinIc()}${c.earn}</span>` : ''}${fl ? `<i class="fl" aria-hidden="true">${TAB_IC.progress}</i>` : ''}`);
             b.type = 'button'; b.dataset.k = c.key; b.setAttribute('role', 'gridcell');
-            b.setAttribute('aria-label', `${MONTHS[m]} ${c.d}${c.today ? ', today' : ''}: ${c.on ? `${t || '0 minutes'} in the app, ${c.earn} coins earned` : 'no study'}`);
+            b.setAttribute('aria-label', `${MONTHS[m]} ${c.d}${c.today ? ', today' : ''}: ${c.on ? `${t || '0 minutes'} in the app, ${c.earn} coins earned` : 'no study'}${fl ? ', streak' : ''}`);
             b.setAttribute('aria-pressed', String(c.key === sel));
             b.addEventListener('click', () => { if (sel === c.key) return; Sound.tap(); sel = c.key; render(); });
             grid.appendChild(b);
