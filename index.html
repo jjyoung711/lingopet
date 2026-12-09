@@ -5885,7 +5885,7 @@ body.du-on #subbar .pnum{display:none}
 /* 지도 화면 */
 .vm{display:flex;flex-direction:column;gap:10px;padding:8px 10px 18px;width:100%;max-width:560px;margin:0 auto;box-sizing:border-box}
 .vm-wrap{position:relative;width:100%}
-.vm-view{position:relative;width:100%;aspect-ratio:1;overflow:auto;border-radius:20px;background:#72cccf;box-shadow:inset 0 0 0 1px rgba(40,60,50,.12);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.vm-view{position:relative;width:100%;aspect-ratio:1;overflow:auto;border-radius:20px;background:#72cccf;box-shadow:inset 0 0 0 1px rgba(40,60,50,.12);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pan-y}
 .vm-view::-webkit-scrollbar{display:none}
 .vm-stage{position:relative;width:100%;aspect-ratio:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .vm.placing .vm-stage{cursor:crosshair}
@@ -5898,14 +5898,9 @@ body.du-on #subbar .pnum{display:none}
 .vm-badge{position:absolute;left:50%;bottom:-9%;width:34%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 2px #2FC09A,0 1px 3px rgba(0,0,0,.3);overflow:hidden;display:block}
 .vm-badge img{width:100%;height:100%;object-fit:cover;display:block}
 .vm.placing .vm-pin{pointer-events:none}
-.vm-ghost{position:absolute;width:8.4%;aspect-ratio:1;transform:translate(-50%,-100%);opacity:.72;filter:drop-shadow(0 0 3px #fcffce);touch-action:none;pointer-events:auto;z-index:2000}
-.vm-ghost.bad{opacity:.5;filter:grayscale(1) drop-shadow(0 0 3px #ff9d8f)}
+.vm-ghost{position:absolute;width:8.4%;aspect-ratio:1;transform:translate(-50%,-100%);opacity:.5;filter:drop-shadow(0 0 3px #fcffce);touch-action:none;pointer-events:auto;z-index:2000}
+.vm-ghost.bad{opacity:.4;filter:grayscale(1) drop-shadow(0 0 3px #ff9d8f)}
 .vm-ghost[hidden]{display:none}
-.vm-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:5}
-.vm-zoom button{width:38px;height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px -3px rgba(40,30,20,.5);color:#2B3A36;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.vm-zoom button svg{width:20px;height:20px}
-.vm-zoom button:active{transform:scale(.92)}
-.vm-zoom button:disabled{opacity:.4}
 .vm-note{min-height:20px;margin:0;font:700 14px/1.3 var(--font-ui);color:#2B3A36;text-align:center;opacity:0;transition:opacity .15s}
 .vm-note.on{opacity:1}
 .vm-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
@@ -5935,8 +5930,9 @@ body.du-on #subbar .pnum{display:none}
 .vc-b .vc-go{min-width:46px;padding:0 10px}.vc-b .vc-go svg{width:22px;height:22px}
 .vm-buy:active,.vp-ok:active{transform:translateY(2px);box-shadow:0 1px 0 #D96A3E}
 .vp-ok:disabled{background:#CBD3D1;box-shadow:0 3px 0 #AEB8B5;cursor:default}
-.vm-place{display:flex;align-items:center;gap:8px;width:100%}
-.vm-place .vp-ok{flex:1;min-width:0;white-space:nowrap}
+.vm-mv{display:flex;justify-content:center;gap:12px;margin:10px 0 2px}.vm-mv[hidden]{display:none}.vm-mv button{width:64px;height:46px;border:0;border-radius:14px;background:#F1F5F4;color:#2B3A36;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.vm-mv button svg{width:24px;height:24px}.vm-mv button:active{transform:scale(.92)}.vm-mv button:disabled{opacity:.4}
+.vm-place{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.vm-place .vp-ok{min-width:220px;white-space:nowrap}
 .vm-place button:not(.vp-ok){width:46px;height:46px;flex:0 0 auto;border:0;border-radius:14px;background:#F1F5F4;color:#2B3A36;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vm-place button svg{width:22px;height:22px}
 .vm-place button:not(.vp-ok):active{transform:scale(.92)}
@@ -18473,6 +18469,27 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       paw: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.2" fill="currentColor"/><circle cx="5.5" cy="11" r="2.1" fill="currentColor"/><circle cx="9.3" cy="6.7" r="2.1" fill="currentColor"/><circle cx="14.7" cy="6.7" r="2.1" fill="currentColor"/><circle cx="18.5" cy="11" r="2.1" fill="currentColor"/></svg>',
     };
     const ZOOMS = [1, 1.7, 2.6, 4];
+    /* 두 손가락(트랙패드는 Ctrl+휠)으로 확대·축소 — 한 손가락은 그대로 밀어서 이동 */
+    function zoomer(view, stage, onPinch) {
+      let z = 1, pz = null; const MAXZ = ZOOMS[ZOOMS.length - 1];
+      function set(n, fx, fy) {
+        const r = view.getBoundingClientRect(), cx = fx == null ? r.width / 2 : fx - r.left, cy = fy == null ? r.height / 2 : fy - r.top;
+        const old = view.scrollWidth || 1, u = (view.scrollLeft + cx) / old, w2 = (view.scrollTop + cy) / old;
+        z = Math.max(1, Math.min(MAXZ, n)); stage.style.width = (z * 100) + '%';
+        const w = view.scrollWidth; view.scrollLeft = u * w - cx; view.scrollTop = w2 * w - cy;
+      }
+      const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1;
+      view.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { pz = { d: dist(e.touches), z }; if (onPinch) onPinch(); } else pz = null; }, { passive: true });
+      view.addEventListener('touchmove', (e) => {
+        if (!pz || e.touches.length !== 2) return;
+        if (e.cancelable) e.preventDefault();
+        set(pz.z * dist(e.touches) / pz.d, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
+      }, { passive: false });
+      const end = (e) => { if (e.touches.length < 2) pz = null; };
+      view.addEventListener('touchend', end, { passive: true }); view.addEventListener('touchcancel', end, { passive: true });
+      view.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); set(z * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY); }, { passive: false });
+      return { set, get z() { return z; } };
+    }
     const priceTag = () => `<span class="vm-pr">${typeof coinIc === 'function' ? coinIc() : ''}<b>${Village.PRICE}</b></span>`;
     const btnHTML = () => `<button class="pr-map" type="button" aria-label="Map" title="Map"><img src="${A}map/map-icon.png" alt="" draggable="false"></button>`;
     const jong = (s) => { const c = String(s || '').trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : -1; };      // 받침: 0 = 없음, -1 = 한글 아님
@@ -18527,18 +18544,19 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       mount(v) {
         Shell.title('내 섬마을'); Shell.back(() => { Village.setView(null); Shell.go(Room, {}); }); Sound.song('calm');
         v.classList.add('scroll');
-        let sel = null, placing = false, ghost = null, zi = 0, busy = false, noteT = 0, plotI = -1, alive = true;
+        let sel = null, placing = false, ghost = null, busy = false, noteT = 0, plotI = -1, alive = true;
         let pend = null;      // 분양 작업 ID: 저장 실패·응답 유실 뒤 같은 자리를 다시 누르면 같은 작업 ID로 다시 보냄
         const root = h('section', 'vm');
         root.innerHTML = `<div class="vm-wrap"><div class="vm-view"><div class="vm-stage"><img class="vm-island" src="${A}map/island.webp" alt="" draggable="false"><div class="vm-houses"></div><img class="vm-ghost" alt="" draggable="false" hidden></div></div>
-          <div class="vm-zoom"><button type="button" class="zi" aria-label="Zoom in">${I.plus}</button><button type="button" class="zo" aria-label="Zoom out">${I.minus}</button></div></div>
+</div>
+          <div class="vm-mv" hidden><button type="button" class="vp-p" aria-label="Previous plot">${I.prev}</button><button type="button" class="vp-n" aria-label="Next plot">${I.next}</button></div>
           <p class="vm-note" role="status" aria-live="polite"></p>
           <div class="vm-chips"></div>
           <div class="vm-card"></div>
           <div class="vm-act"></div>`;
         v.appendChild(root);
         const view = root.querySelector('.vm-view'), stage = root.querySelector('.vm-stage'), isl = root.querySelector('.vm-island'), pins = root.querySelector('.vm-houses'), gh = root.querySelector('.vm-ghost');
-        const chips = root.querySelector('.vm-chips'), card = root.querySelector('.vm-card'), act = root.querySelector('.vm-act'), note = root.querySelector('.vm-note');
+        const chips = root.querySelector('.vm-chips'), card = root.querySelector('.vm-card'), act = root.querySelector('.vm-act'), note = root.querySelector('.vm-note'), mv = root.querySelector('.vm-mv');
         const S0 = () => Pet.S;
         const say = (t, ms) => { note.textContent = t || ''; note.classList.toggle('on', !!t); clearTimeout(noteT); if (t && ms !== 0) noteT = setTimeout(() => { note.textContent = ''; note.classList.remove('on'); }, ms || 3200); };
         const houses = () => (Village.state(S0()) ? Village.state(S0()).houses : []);
@@ -18547,12 +18565,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
 
         /* 섬 그림이 실제로 그려진 사각형 기준 좌표 (바깥 래퍼·확대 비율과 무관) */
         const norm = (cx, cy) => { const r = isl.getBoundingClientRect(); return r.width ? { x: (cx - r.left) / r.width, y: (cy - r.top) / r.height } : null; };
-        function setZoom(n) {
-          const old = view.scrollWidth || 1, cxr = (view.scrollLeft + view.clientWidth / 2) / old, cyr = (view.scrollTop + view.clientHeight / 2) / old;
-          zi = Math.max(0, Math.min(ZOOMS.length - 1, n)); stage.style.width = (ZOOMS[zi] * 100) + '%';
-          const w = view.scrollWidth; view.scrollLeft = cxr * w - view.clientWidth / 2; view.scrollTop = cyr * w - view.clientHeight / 2;
-          root.querySelector('.zi').disabled = zi >= ZOOMS.length - 1; root.querySelector('.zo').disabled = zi <= 0;
-        }
+        const zm = zoomer(view, stage, () => { dr = null; });
+        const setZoom = (n) => zm.set(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, n))]);
         function focusOn(x, y) { const w = view.scrollWidth; view.scrollTo({ left: x * w - view.clientWidth / 2, top: y * w - view.clientHeight / 2, behavior: 'smooth' }); }
 
         function paintPins() {
@@ -18577,16 +18591,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (mv) mv.addEventListener('click', () => { Sound.tap(); if (!S0().dog || S0().dog.stub) { say('함께 살 펫이 아직 없어요'); return; } startMove(H.id); });
         }
         function paintAct() {
+          mv.hidden = !placing; mv.querySelectorAll('button').forEach((b) => { b.disabled = busy; });
           if (!placing) {
             act.innerHTML = `<button type="button" class="vm-buy">집 분양받기${priceTag()}</button>`;
             act.querySelector('.vm-buy').addEventListener('click', () => { Sound.tap(); startPlace(); });
             return;
           }
           const ok = !!(ghost && ghost.ok);
-          act.innerHTML = `<div class="vm-place"><button type="button" class="vp-x" aria-label="Cancel">${I.x}</button><button type="button" class="vp-p" aria-label="Previous plot">${I.prev}</button><button type="button" class="vp-n" aria-label="Next plot">${I.next}</button><button type="button" class="vp-ok"${ok && !busy ? '' : ' disabled'}>여기에 분양받기${priceTag()}</button></div>`;
+          act.innerHTML = `<div class="vm-place"><button type="button" class="vp-ok"${ok && !busy ? '' : ' disabled'}>집 분양받기${priceTag()}</button><button type="button" class="vp-x" aria-label="Cancel">${I.x}</button></div>`;
           act.querySelector('.vp-x').addEventListener('click', () => { Sound.tap(); endPlace(); });
-          act.querySelector('.vp-p').addEventListener('click', () => { Sound.tap(); stepPlot(-1); });
-          act.querySelector('.vp-n').addEventListener('click', () => { Sound.tap(); stepPlot(1); });
           act.querySelector('.vp-ok').addEventListener('click', confirmBuy);
         }
         function paintGhost() {
@@ -18600,7 +18613,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         function pick(id) { sel = id; paintAll(); const H = Village.houseOf(S0(), id); if (H) focusOn(H.x, H.y - Village.SPR / 2); }
 
         /* ── 분양: 위치 고르기 (결제는 마지막 확인에서만) ── */
-        function startPlace() { placing = true; ghost = null; plotI = -1; pend = null; say(''); paintAll(); }
+        function startPlace() {      // 누르면 바로 흐릿한 집이 지도에 뜸 (보이는 가운데에서 가장 가까운 빈 집터)
+          placing = true; ghost = null; plotI = -1; pend = null; say(''); paintAll();
+          const list = Village.freePlots(S0()); if (!list.length) { say('비어 있는 집터가 없어요'); return; }
+          const r = view.getBoundingClientRect(), c = norm(r.left + r.width / 2, r.top + r.height / 2) || { x: .5, y: .5 };
+          let bi = 0, bd = 9; list.forEach((q, i) => { const d = Math.hypot(q.x - c.x, q.y - c.y); if (d < bd) { bd = d; bi = i; } });
+          plotI = bi; setGhost(list[bi].x, list[bi].y, false);
+        }
         function endPlace() { placing = false; ghost = null; busy = false; say(''); paintAll(); }
         function setGhost(x, y, pan) {
           const c = Village.check(S0(), x, y);
@@ -18655,8 +18674,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (placing) { const p = norm(e.clientX, e.clientY); if (p) { Sound.tap(); setGhost(p.x, p.y, false); } }
         };
         stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-        root.querySelector('.zi').addEventListener('click', () => { Sound.tap(); setZoom(zi + 1); });
-        root.querySelector('.zo').addEventListener('click', () => { Sound.tap(); setZoom(zi - 1); });
+        mv.querySelector('.vp-p').addEventListener('click', () => { Sound.tap(); stepPlot(-1); });
+        mv.querySelector('.vp-n').addEventListener('click', () => { Sound.tap(); stepPlot(1); });
         chips.addEventListener('click', (e) => { const b = e.target.closest('.vm-chip'); if (!b || placing) return; Sound.tap(); pick(b.dataset.id); });
 
         Screen.off = Pet.on((type) => { if (!alive) return; if (type === 'village' || type === 'change' || type === 'home' || type === 'coins') { if (!busy) paintAll(); } });
@@ -18682,24 +18701,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         v.classList.add('scroll');
         const root = h('section', 'vm');
         root.innerHTML = `<div class="vm-wrap"><div class="vm-view"><div class="vm-stage"><img class="vm-island" src="${A}map/island.webp" alt="" draggable="false"><div class="vm-houses"></div></div></div>
-          <div class="vm-zoom"><button type="button" class="zi" aria-label="Zoom in">${I.plus}</button><button type="button" class="zo" aria-label="Zoom out">${I.minus}</button></div></div>
+</div>
           <div class="vm-chips"></div><div class="vm-card"></div>`;
         v.appendChild(root);
         const view = root.querySelector('.vm-view'), stage = root.querySelector('.vm-stage'), pins = root.querySelector('.vm-houses'), chips = root.querySelector('.vm-chips'), card = root.querySelector('.vm-card');
-        let sel = rid, zi = 0;
+        let sel = rid;
         const name = (th) => esc2(Village.NAME[th] || Village.NAME.default || '');
-        function setZoom(n) {
-          const old = view.scrollWidth || 1, cxr = (view.scrollLeft + view.clientWidth / 2) / old, cyr = (view.scrollTop + view.clientHeight / 2) / old;
-          zi = Math.max(0, Math.min(ZOOMS.length - 1, n)); stage.style.width = (ZOOMS[zi] * 100) + '%';
-          const w = view.scrollWidth; view.scrollLeft = cxr * w - view.clientWidth / 2; view.scrollTop = cyr * w - view.clientHeight / 2;
-          root.querySelector('.zi').disabled = zi >= ZOOMS.length - 1; root.querySelector('.zo').disabled = zi <= 0;
-        }
+        const zm = zoomer(view, stage);
+        const setZoom = (n) => zm.set(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, n))]);
         function focusOn(x, y) { const w = view.scrollWidth; view.scrollTo({ left: x * w - view.clientWidth / 2, top: y * w - view.clientHeight / 2, behavior: 'smooth' }); }
         function paint() {
           pins.innerHTML = list.map((H) => { const res = H.i === rid; return `<button type="button" class="vm-pin${H.i === sel ? ' on' : ''}${res ? ' res' : ''}" data-i="${H.i}" aria-pressed="${H.i === sel}" aria-label="${name(H.th)}${res ? ' · 살고 있는 집' : ''}" style="left:${(H.x * 100).toFixed(3)}%;top:${(H.y * 100).toFixed(3)}%;z-index:${Math.round(H.y * 1000)}"><img src="${Village.img(H.th)}" alt="" draggable="false">${res && face ? `<i class="vm-badge"><img src="${face}" alt="" draggable="false" onerror="this.remove()"></i>` : ''}</button>`; }).join('');
           chips.innerHTML = list.length > 1 ? list.map((H) => `<button type="button" class="vm-chip${H.i === sel ? ' on' : ''}${H.i === rid ? ' res' : ''}" data-i="${H.i}" aria-label="${name(H.th)}"><img src="${Village.img(H.th)}" alt="" draggable="false">${H.i === rid ? `<i>${I.paw}</i>` : ''}</button>`).join('') : '';
           const S1 = list.find((H) => H.i === sel);
-          card.hidden = !S1; card.innerHTML = S1 ? `<img class="vc-img" src="${Village.img(S1.th)}" alt=""><div class="vc-tx"><b>${name(S1.th)}</b>${S1.i === rid ? `<small class="vc-res">${I.paw}살고 있는 집</small>` : ''}</div>` : '';
+          card.hidden = !S1; card.innerHTML = S1 ? `<img class="vc-img" src="${Village.img(S1.th)}" alt=""><div class="vc-tx"><b>${name(S1.th)}</b>${S1.i === rid ? `<small class="vc-res" aria-label="Home">${I.paw}</small>` : ''}</div>` : '';
         }
         function pick(i) { sel = i; paint(); const H = list.find((x) => x.i === i); if (H) focusOn(H.x, H.y - Village.SPR / 2); }
         let dr = null;
@@ -18707,8 +18722,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         stage.addEventListener('pointermove', (e) => { if (dr && e.pointerId === dr.id && Math.hypot(e.clientX - dr.x0, e.clientY - dr.y0) > 8) dr.moved = true; });
         const up = (e) => { if (!dr || e.pointerId !== dr.id) return; const d = dr; dr = null; if (d.moved || e.type === 'pointercancel') return; const pin = e.target.closest ? e.target.closest('.vm-pin') : null; if (pin) { Sound.tap(); pick(+pin.dataset.i); } };
         stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-        root.querySelector('.zi').addEventListener('click', () => { Sound.tap(); setZoom(zi + 1); });
-        root.querySelector('.zo').addEventListener('click', () => { Sound.tap(); setZoom(zi - 1); });
         chips.addEventListener('click', (e) => { const b = e.target.closest('.vm-chip'); if (!b) return; Sound.tap(); pick(+b.dataset.i); });
         paint(); setZoom(0);
         window.__vmf = { get sel() { return sel; }, pick, list, root };      // 확인용
@@ -23883,7 +23896,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function guestsIn(E, sec) {
       if (!signed() || !sec.isConnected || sec.dataset.guests) return;
       sec.dataset.guests = '1';
-      load(true).then((l) => { const n = l.filter((f) => f.rel === 'in').length, b = sec.querySelector('.pr-rank'); if (b) b.classList.toggle('dot', n > 0); }).catch(() => {});      // 받은 친구 신청 = 발자국 단추에 빨간 점
+      load(true).then(async (l) => {      // 받은 친구 신청 = 트로피 단추에 빨간 점 (Hall of Fame 목록에 실제로 보이는 사람만 셈 — 프로필이 없는 사람의 신청은 받을 수 없으니 점도 없음)
+        const ids = l.filter((f) => f.rel === 'in').map((f) => f.other), rows = ids.length ? await Cloud.boardOf(ids) : [], b = sec.querySelector('.pr-rank');
+        if (b) b.classList.toggle('dot', rows.length > 0);
+      }).catch(() => {});
       Cloud.guests().then((list) => { if (!sec.isConnected || !list.length) return; list.slice(0, 2).forEach((g, i) => addGuest(E, sec, g, i)); }).catch(() => { delete sec.dataset.guests; });
       if (Cloud.visits) Cloud.visits().then((v) => { if (v.length || (Pet.S && Pet.S.dog && Pet.S.dog.buddy && Pet.S.dog.buddy.length)) Pet.buddy(v); }).catch(() => {});      // 259단계: 친구 펫이 와 있던 동안 내 펫 애정도는 20% 느리게
     }
