@@ -5931,6 +5931,8 @@ body.du-on #subbar .pnum{display:none}
 .vc-b button:active{transform:scale(.95)}
 .vm-act{display:flex;justify-content:center}
 .vm-buy,.vp-ok{min-height:48px;padding:0 20px;border:0;border-radius:16px;background:#FF8A5B;color:#fff;font:900 16px/1 var(--font-ui);box-shadow:0 3px 0 #D96A3E;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vm-buy,.vp-ok{display:inline-flex;align-items:center;justify-content:center;gap:8px}.vm-pr{display:inline-flex;align-items:center;gap:4px}.vm-pr b{font:inherit}.vm-pr .coin{display:inline-grid;width:22px;height:22px}.vm-pr .coin svg{width:100%;height:100%;display:block}
+.vc-b .vc-go{min-width:46px;padding:0 10px}.vc-b .vc-go svg{width:22px;height:22px}
 .vm-buy:active,.vp-ok:active{transform:translateY(2px);box-shadow:0 1px 0 #D96A3E}
 .vp-ok:disabled{background:#CBD3D1;box-shadow:0 3px 0 #AEB8B5;cursor:default}
 .vm-place{display:flex;align-items:center;gap:8px;width:100%}
@@ -18471,6 +18473,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       paw: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.2" fill="currentColor"/><circle cx="5.5" cy="11" r="2.1" fill="currentColor"/><circle cx="9.3" cy="6.7" r="2.1" fill="currentColor"/><circle cx="14.7" cy="6.7" r="2.1" fill="currentColor"/><circle cx="18.5" cy="11" r="2.1" fill="currentColor"/></svg>',
     };
     const ZOOMS = [1, 1.7, 2.6, 4];
+    const priceTag = () => `<span class="vm-pr">${typeof coinIc === 'function' ? coinIc() : ''}<b>${Village.PRICE}</b></span>`;
     const btnHTML = () => `<button class="pr-map" type="button" aria-label="Map" title="Map"><img src="${A}map/map-icon.png" alt="" draggable="false"></button>`;
     const jong = (s) => { const c = String(s || '').trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : -1; };      // 받침: 0 = 없음, -1 = 한글 아님
     const gwa = (name) => { const j = jong(name); return j < 0 ? '과(와)' : j === 0 ? '와' : '과'; };
@@ -18568,19 +18571,19 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (placing || !H) { card.hidden = true; card.innerHTML = ''; return; }
           card.hidden = false;
           const e = Village.exterior(S0(), H), res = H.id === resId(), hasPet = !!S0().dog;
-          card.innerHTML = `<img class="vc-img" src="${Village.img(e.th)}" alt=""><div class="vc-tx"><b>${esc2(Village.label(e))}</b>${res ? `<small class="vc-res">${I.paw}살고 있는 집</small>` : ''}</div><div class="vc-b"><button type="button" class="vc-go" aria-label="Enter">${I.door}<span>들어가기</span></button>${res ? '' : `<button type="button" class="vc-mv"${hasPet ? '' : ' aria-disabled="true"'}>${I.move}<span>이사하기</span></button>`}</div>`;
+          card.innerHTML = `<img class="vc-img" src="${Village.img(e.th)}" alt=""><div class="vc-tx"><b>${esc2(Village.label(e))}</b>${res ? `<small class="vc-res" aria-label="Home">${I.paw}</small>` : ''}</div><div class="vc-b"><button type="button" class="vc-go" aria-label="Enter">${I.next}</button>${res ? '' : `<button type="button" class="vc-mv"${hasPet ? '' : ' aria-disabled="true"'}>${I.move}<span>이사하기</span></button>`}</div>`;
           card.querySelector('.vc-go').addEventListener('click', () => { Sound.tap(); enter(H.id); });
           const mv = card.querySelector('.vc-mv');
           if (mv) mv.addEventListener('click', () => { Sound.tap(); if (!S0().dog || S0().dog.stub) { say('함께 살 펫이 아직 없어요'); return; } startMove(H.id); });
         }
         function paintAct() {
           if (!placing) {
-            act.innerHTML = `<button type="button" class="vm-buy">${'집 분양받기 · ' + Village.PRICE + '코인'}</button>`;
+            act.innerHTML = `<button type="button" class="vm-buy">집 분양받기${priceTag()}</button>`;
             act.querySelector('.vm-buy').addEventListener('click', () => { Sound.tap(); startPlace(); });
             return;
           }
           const ok = !!(ghost && ghost.ok);
-          act.innerHTML = `<div class="vm-place"><button type="button" class="vp-x" aria-label="Cancel">${I.x}</button><button type="button" class="vp-p" aria-label="Previous plot">${I.prev}</button><button type="button" class="vp-n" aria-label="Next plot">${I.next}</button><button type="button" class="vp-ok"${ok && !busy ? '' : ' disabled'}>여기에 분양받기 · ${Village.PRICE}코인</button></div>`;
+          act.innerHTML = `<div class="vm-place"><button type="button" class="vp-x" aria-label="Cancel">${I.x}</button><button type="button" class="vp-p" aria-label="Previous plot">${I.prev}</button><button type="button" class="vp-n" aria-label="Next plot">${I.next}</button><button type="button" class="vp-ok"${ok && !busy ? '' : ' disabled'}>여기에 분양받기${priceTag()}</button></div>`;
           act.querySelector('.vp-x').addEventListener('click', () => { Sound.tap(); endPlace(); });
           act.querySelector('.vp-p').addEventListener('click', () => { Sound.tap(); stepPlot(-1); });
           act.querySelector('.vp-n').addEventListener('click', () => { Sound.tap(); stepPlot(1); });
