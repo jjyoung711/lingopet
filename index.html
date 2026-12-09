@@ -10284,7 +10284,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place, store, placed, move, lamp, posOf, isOn, gift, isCab, canShow, shelf, shelfAt, shelve, unshelve, displayables, CAB_N };
   })();
   /* ───────── 벽지·바닥 (방 꾸미기) + 7일 연속 학습 ─────────
-     S.deco   = { wall, floor, owned: { 'wall-oak': 구입 시각, … } }   기본(낡은 벽지·바닥)은 무료, Basic 스타일은 80코인, 나머지는 160코인·영구 소유 (277단계)
+     S.deco   = { wall, floor, owned: { 'wall-oak': 구입 시각, … }, doorOwn: { 문 테마: 구입 시각 }, doors: { front, bath }, doorsV2: 1 }   기본(낡은 벽지·바닥)은 무료, Basic 스타일은 80코인, 나머지는 160코인·영구 소유 (277단계)
      S.streak = { n: 이번 도전의 연속 일수(1~7), last: 마지막으로 학습을 마친 날(현지 날짜), days: [달성한 날…], rewards: [보상받은 날…] } */
   const DECO_THEMES = [['default', 'Old Room'], ['oak', 'Cozy Oak'], ['ribbon', 'Ribbon Palace'], ['lavender', 'Lavender Dream'], ['forest', 'Forest Cottage'], ['moon', 'Moon Station']];
   /* 스타일: 기존 벽지·바닥도 분류 (Old Room·Cozy Oak·Forest Cottage = Basic, Ribbon Palace·Lavender Dream = Princess, Moon Station = Space).
@@ -10311,8 +10311,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       doors: { get: () => hd.doors, set: (v) => { hd.doors = v; }, enumerable: true }, owned: { get: () => b.owned, enumerable: true },
     });
     function state(S) {
-      if (!S.deco) S.deco = { wall: 'wall-default', floor: 'floor-default', owned: {} };
+      if (!S.deco) S.deco = { wall: 'wall-default', floor: 'floor-default', owned: {}, doorOwn: {}, doorsV2: 1 };
       const b = S.deco; if (!b.owned) b.owned = {};
+      if (!b.doorsV2) doorMigrate(S);
       const hd = Village.decoOf(S), d = hd ? houseView(b, hd) : b;
       if (!DECO[d.wall] || !owns(S, d.wall)) d.wall = 'wall-default';
       if (!DECO[d.floor] || !owns(S, d.floor)) d.floor = 'floor-default';
@@ -10336,26 +10337,55 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const it = DECO[id]; if (!it || !owns(S, id)) return { ok: false, why: 'notowned' };
       state(S)[it.kind] = id; return { ok: true };
     }
-    /* 테마별 현관문·화장실문 (코인 없음): S.deco.doors = { front, bath } — 테마 id, null = 거실 벽지를 따라감(자동)
-       doors 칸이 아예 없으면(옛 저장·옛 버전) 둘 다 자동. null은 '자동으로 돌려 둠'이라는 분명한 선택이라 계정 동기화에서 칸이 없는 것과 구별함 */
-    const DOOR_SLOTS = ['front', 'bath'];
+    /* 문은 벽지·바닥과 따로 삼 (S.deco.doorOwn = { 테마: 구입 시각 }) — 한 번 사면 현관문·화장실문 둘 다 쓸 수 있음 (영구)
+       처음엔 '낡은 문(default)'만 무료로 가지고 있고, 벽지를 따라가지 않음. S.deco.doors = { front, bath } = 고른 테마 (집마다 따로)
+       이전(doorsV2 표식이 없는 계정): 지금까지 보이던 문이 그대로 보이게 고른 문으로 정해 두고, 그 문과 이미 산 벽지의 문은 가진 것으로 쳐 줌 — 잃는 것 없음 */
+    const DOOR_SLOTS = ['front', 'bath'], DOOR_FREE = 'default';
     let DOOR_IDS = ['basic', 'modern', 'pure_white', 'default', 'oak', 'cozy_cabin', 'forest', 'jungle_haven', 'dancheong', 'gothic', 'baroque', 'royal', 'princess', 'ribbon', 'lavender', 'space', 'moon', 'brick_pop'];      // manifest.json을 읽기 전·못 읽을 때의 목록
     const doorIds = (list) => { if (Array.isArray(list) && list.length) DOOR_IDS = list.filter((x) => typeof x === 'string' && x); return DOOR_IDS.slice(); };
-    const doorPick = (S, slot) => { const hd = S && Village.decoOf(S), m = hd ? hd.doors : S && S.deco && S.deco.doors, v = m && typeof m === 'object' ? m[slot] : null; return typeof v === 'string' && v ? v : null; };      // 직접 고른 테마 (없으면 null)
-    /* 지금 그려야 할 테마: 직접 고른 것(목록에 있을 때) → 벽지 테마와 같은 이름 → 없으면 basic */
-    const doorFollow = (S) => { const w = DECO[state(S).wall], t = w && w.theme; return t && DOOR_IDS.includes(t) ? t : 'basic'; };      // 벽지를 따라갈 때의 테마
-    function doorTheme(S, slot) { const v = doorPick(S, slot); return v && DOOR_IDS.includes(v) ? v : doorFollow(S); }
-    /* scope: 'both' | 'front' | 'bath' · id: 테마 id 또는 null(벽지 따라가기) — 고르지 않은 문과 다른 장식 칸은 그대로 */
+    const doorPrice = (id) => (id === DOOR_FREE ? 0 : (DECO_TIER[DECO_STYLE[id] || id] || 1) === 1 ? 40 : 80);      // 벽지의 절반: Basic 계열 40 · 나머지 80 (낡은 문은 무료)
+    const doorOwns = (S, id) => typeof id === 'string' && DOOR_IDS.includes(id) && (id === DOOR_FREE || !!(S && S.deco && S.deco.doorOwn && S.deco.doorOwn[id]));
+    const doorPick = (S, slot) => { const hd = S && Village.decoOf(S), m = hd ? hd.doors : S && S.deco && S.deco.doors, v = m && typeof m === 'object' ? m[slot] : null; return typeof v === 'string' && v ? v : null; };      // 고른 테마 (없으면 null)
+    const doorFollow = () => DOOR_FREE;      // 예전엔 벽지를 따라갔지만 이제는 낡은 문이 기본
+    function doorTheme(S, slot) { const v = doorPick(S, slot); return v && doorOwns(S, v) ? v : DOOR_FREE; }
+    function doorMigrate(S) {
+      const b = S.deco; if (!b || b.doorsV2) return;
+      const own = b.doorOwn && typeof b.doorOwn === 'object' ? b.doorOwn : (b.doorOwn = {});
+      Object.keys(b.owned || {}).forEach((id) => { const w = DECO[id]; if (w && w.kind === 'wall' && DOOR_IDS.includes(w.theme) && w.theme !== DOOR_FREE && !own[w.theme]) own[w.theme] = b.owned[id] || 1; });      // 산 벽지와 같은 이름의 문은 가진 것으로
+      const keep = (d) => {      // 예전에 보이던 문(고른 것, 안 골랐으면 벽지를 따라간 것)을 그대로 고른 문으로
+        const m = d.doors && typeof d.doors === 'object' ? d.doors : (d.doors = {}), w = DECO[d.wall], fol = w && DOOR_IDS.includes(w.theme) ? w.theme : 'basic';
+        DOOR_SLOTS.forEach((k) => { const v = typeof m[k] === 'string' && DOOR_IDS.includes(m[k]) ? m[k] : fol; m[k] = v; if (v !== DOOR_FREE && !own[v]) own[v] = 1; });
+      };
+      keep(b);
+      try { const vs = S.village && Array.isArray(S.village.houses) ? S.village.houses : []; vs.forEach((h) => { if (h && !h.first && h.deco && typeof h.deco === 'object') keep(h.deco); }); } catch (e) { /* 무시 */ }
+      b.doorsV2 = 1;
+    }
+    /* 사기: 잔액 확인 → 한 번만 차감 → 영구 소유 (바로 쓰는 건 setDoors) */
+    function buyDoor(S, id, now, op, name) {
+      if (typeof id !== 'string' || !DOOR_IDS.includes(id)) return { ok: false, why: 'unknown' };
+      state(S);
+      if (doorOwns(S, id)) return { ok: false, why: 'owned' };
+      const price = doorPrice(id); if (S.coins.balance < price) return { ok: false, why: 'coins', need: price - S.coins.balance };
+      if (op) { if (S.seen[op]) return { ok: false, why: 'dup' }; S.seen[op] = now; }
+      S.coins.balance -= price; S.coins.spent += price;
+      if (!S.deco.doorOwn || typeof S.deco.doorOwn !== 'object') S.deco.doorOwn = {};
+      S.deco.doorOwn[id] = now;
+      push(S.purchases, { t: now, id: 'door:' + id, price }, 100);
+      push(S.ledger, { t: now, d: -price, w: 'Bought ' + (name || id) + ' Doors' }, 200);
+      return { ok: true, price };
+    }
+    /* scope: 'both' | 'front' | 'bath' · id: 가진 문 테마 (null이면 낡은 문) — 고르지 않은 문과 다른 장식 칸은 그대로 */
     function setDoors(S, scope, id) {
-      const slots = scope === 'both' ? DOOR_SLOTS : DOOR_SLOTS.includes(scope) ? [scope] : null;
-      if (!slots || (id != null && !DOOR_IDS.includes(id))) return { ok: false, why: 'unknown' };
-      const d = state(S), had = d.doors && typeof d.doors === 'object' ? d.doors : null, m = Object.assign({ front: null, bath: null }, had || {});
+      const slots = scope === 'both' ? DOOR_SLOTS : DOOR_SLOTS.includes(scope) ? [scope] : null, want = id == null ? DOOR_FREE : id;
+      if (!slots || !DOOR_IDS.includes(want)) return { ok: false, why: 'unknown' };
+      const d = state(S); if (!doorOwns(S, want)) return { ok: false, why: 'notowned' };
+      const had = d.doors && typeof d.doors === 'object' ? d.doors : null, m = Object.assign({ front: null, bath: null }, had || {});
       let changed = !had;
-      slots.forEach((k) => { const nv = id == null ? null : id; if (m[k] !== nv) changed = true; m[k] = nv; });
+      slots.forEach((k) => { if (m[k] !== want) changed = true; m[k] = want; });
       if (changed) d.doors = m;
       return { ok: true, changed };
     }
-    return { state, owns, buy, apply, DOOR_SLOTS, doorIds, doorPick, doorFollow, doorTheme, setDoors };
+    return { state, owns, buy, apply, DOOR_SLOTS, doorIds, doorPick, doorFollow, doorTheme, setDoors, doorOwns, doorPrice, buyDoor, doorMigrate };
   })();
   const StreakCore = (() => {
     const GOAL = 1, REWARD = 0;      // 하루 출석(첫 공부)마다 포토카드 한 장 (예전 3일 연속·7일) · 카드를 못 만들 때 주던 코인은 없앰
@@ -11810,7 +11840,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       applyDeco(id) { const r = DecoCore.apply(S, id); if (r.ok) commit('home'); return r; },
       doorTheme(slot) { return DecoCore.doorTheme(S, slot); },      // 지금 그려지는 문 테마 (고른 것 또는 벽지를 따라간 것)
       doorPick(slot) { return DecoCore.doorPick(S, slot); },      // 직접 고른 테마 (null = 벽지 따라가기)
-      applyDoors(scope, id) { const r = DecoCore.setDoors(S, scope, id); if (r.ok && r.changed) commit('home'); return r; },      // 'both'|'front'|'bath' · 코인 없음 · 한 번만 저장
+      applyDoors(scope, id) { const r = DecoCore.setDoors(S, scope, id); if (r.ok && r.changed) commit('home'); return r; },      // 'both'|'front'|'bath' · 가진 문만 (코인 없음) · 한 번만 저장
+      ownsDoor(id) { DecoCore.state(S); return DecoCore.doorOwns(S, id); },
+      doorPrice(id) { return DecoCore.doorPrice(id); },
+      buyDoor(id, op) { const r = DecoCore.buyDoor(S, id, now(), op, DoorArt.nameOf(id)); if (r.ok) commit('coins', 0); return r; },      // 문은 벽지·바닥과 따로 삼 (Basic 계열 40 · 그 밖 80 · 낡은 문 무료)
       bath() { return BathCore.state(S); },      // 300단계: 화장실 (소유·장착 여섯 칸)
       bathBuy(slot, theme, op) { const r = BathCore.buy(S, slot, theme, now(), op); if (r.ok) commit('coins', 0); return r; },
       bathEquip(slot, theme) { const r = BathCore.equip(S, slot, theme); if (r.ok && !r.same) commit('home'); return r; },
@@ -15319,7 +15352,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           lazyBg(c.querySelector('.dc-prev'));      // 79단계: 화면에 보일 때만 그림을 풂 (Decor 탭을 열 때 0.5초 멈춤 방지)
           return c;
         }
-        /* 문 (Decor): 두 문 함께 · 현관문 · 화장실문 — 코인 없이 적용. 카드 하나가 왼쪽 현관문 + 오른쪽 화장실문을 나란히 보여 줌 · Match wallpaper = 거실 벽지를 따라감 */
+        /* 문 (Decor): 벽지·바닥과 따로 삼 — 한 번 사면 영구, 두 문 함께·현관문·화장실문에 코인 없이 적용. 카드 하나가 왼쪽 현관문 + 오른쪽 화장실문을 나란히 · 낡은 문이 기본(무료) · 싼 것부터 */
         const DOOR_SCOPES = [['both', 'Both doors'], ['front', 'Front door'], ['bath', 'Bathroom door']], doorSeen = new Set();
         const doorIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; doorIO.unobserve(el); el.src = el.dataset.src; }), { rootMargin: '240px 0px' }) : null;
         const doorThumb = (id, slot) => {      // 썸네일은 화면에 보일 때만 받음 (이미 받은 건 바로)
@@ -15330,11 +15363,20 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           return im;
         };
         let doorSig = '';
+        function doorAct(t, btn) {
+          const scope = Shop.doorScope || 'both';
+          if (Pet.ownsDoor(t.id)) { const r = Pet.applyDoors(scope, t.id); if (!r.ok) { Sound.error(); say('Please try again.', 'warn'); return; } Sound.pop(); say(`<button type="button" class="go-room">See my room</button>`); render(); return; }
+          if (!once()) return;
+          const r = Pet.buyDoor(t.id, opId('door:' + t.id));
+          if (r.ok) { Pet.applyDoors(scope, t.id); Sound.cash(); say(`<button type="button" class="go-room">See my room</button>`); render(); return; }
+          Sound.error(); const b2 = btn && btn.isConnected ? btn : body.querySelector(`[data-door="${t.id}"] .dc-buy`); if (b2) { b2.classList.remove('nope'); void b2.offsetWidth; b2.classList.add('nope'); }
+          say(r.why === 'coins' ? `Need ${r.need} more coins.` : r.why === 'owned' ? 'You already have this.' : 'Please try again.', 'warn');
+          if (r.why === 'coins') StudyCTA.nudge(v);
+        }
         function doorsSection(st) {
           const scope = Shop.doorScope || 'both', all = DoorArt.list(), styleOf = (id) => DECO_STYLE[id] || id;
-          const picks = (scope === 'both' ? ['front', 'bath'] : [scope]).map((k) => DecoCore.doorPick(Pet.S, k)), follow = DecoCore.doorFollow(Pet.S);
-          const list = all.filter((t) => st === 'all' || styleOf(t.id) === st);
-          const ts = list.some((t) => t.id === follow) ? list : [{ id: null, name: 'Match wallpaper' }].concat(list);      // 벽지를 따라가는 문과 같은 테마 카드가 같이 보이면 한 장으로 (같은 그림이 두 장 뜨지 않게)
+          const cur = (scope === 'both' ? ['front', 'bath'] : [scope]).map((k) => DecoCore.doorTheme(Pet.S, k));
+          const ts = all.map((t, i) => ({ t, i })).filter((x) => st === 'all' || styleOf(x.t.id) === st).sort((a, b) => Pet.doorPrice(a.t.id) - Pet.doorPrice(b.t.id) || a.i - b.i).map((x) => x.t);      // 싼 것부터 (낡은 문 무료가 맨 앞)
           doorSig = all.map((t) => t.id + ':' + t.name).join('|');
           const row = h('section', 'sh-line dr-line', '<h4>Doors</h4>'), bar = h('div', 'sty-bar dr-scope');
           bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Doors to change');
@@ -15342,12 +15384,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           bar.querySelectorAll('.sty-chip').forEach((b) => b.addEventListener('click', () => { if ((Shop.doorScope || 'both') === b.dataset.k) return; Shop.doorScope = b.dataset.k; Sound.tap(); render(); }));
           const g = h('div', 'dc-grid dr-grid'); row.appendChild(bar); row.appendChild(g);
           ts.forEach((t, i) => {
-            const auto = t.id == null, shown = auto ? follow : t.id, merged = !auto && t.id === follow, on = auto ? picks.every((x) => x == null) : merged ? picks.every((x) => x == null || x === t.id) : picks.every((x) => x === t.id);      // merged: 벽지를 따라가는 테마 = 같은 그림이라 한 장으로 (누르면 '벽지 따라가기')
-            const c = h('div', `tile-card sh-door dr-card${on ? ' on' : ''}`); c.style.setProperty('--i', i); c.dataset.door = auto ? 'auto' : t.id;
-            c.innerHTML = `<div class="dr-prev" role="img" aria-label="${esc(t.name)} doors"></div><b>${esc(t.name)}</b>${on ? '<span class="dc-eq">Equipped</span>' : '<button type="button" class="dc-apply">Apply</button>'}`;
-            const pv = c.querySelector('.dr-prev'); pv.appendChild(doorThumb(shown, 'front')); pv.appendChild(doorThumb(shown, 'bath'));
-            const b = c.querySelector('.dc-apply');
-            if (b) b.addEventListener('click', () => { const r = Pet.applyDoors(Shop.doorScope || 'both', merged ? null : t.id); if (!r.ok) { Sound.error(); say('Please try again.', 'warn'); return; } Sound.pop(); say(`<button type="button" class="go-room">See my room</button>`); render(); });
+            const own = Pet.ownsDoor(t.id), price = Pet.doorPrice(t.id), on = cur.every((x) => x === t.id);
+            const c = h('div', `tile-card sh-door dr-card${on ? ' on' : ''}`); c.style.setProperty('--i', i); c.dataset.door = t.id;
+            c.innerHTML = `<div class="dr-prev" role="img" aria-label="${esc(t.name)} doors"></div><b>${esc(t.name)}</b>${on ? '<span class="dc-eq">Equipped</span>' : own ? '<button type="button" class="dc-apply">Apply</button>' : `<button type="button" class="dc-buy${S.coins.balance < price ? ' short' : ''}" aria-label="Buy ${esc(t.name)} doors for ${price} coins">Buy · ${price}</button>`}`;
+            const pv = c.querySelector('.dr-prev'); pv.appendChild(doorThumb(t.id, 'front')); pv.appendChild(doorThumb(t.id, 'bath'));
+            const b = c.querySelector('.dc-apply, .dc-buy'); if (b) b.addEventListener('click', () => doorAct(t, b));
             g.appendChild(c);
           });
           return row;
@@ -23106,7 +23147,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const items = {}; try { const hm = Village.resHomes(S)[sp]; Object.entries((hm && hm.items) || {}).forEach(([id, r]) => { if (r && r.slot) items[id] = Object.assign({ slot: r.slot }, r.pos ? { pos: r.pos } : {}, r.on ? { on: 1 } : {}, Array.isArray(r.shelf) && r.shelf.some(Boolean) ? { shelf: r.shelf.slice(0, 6) } : {}); }); } catch (e) { /* 무시 */ }      // 298: 진열장 선반도 (친구가 볼 수 있게)
       const pk = {}; try { const P = S.picnic && S.picnic.scene; ['yard', 'beach', 'camp', 'club'].forEach((dk) => { const it = P && P[dk] && P[dk].items; if (!it) return; const o = {}; Object.entries(it).slice(0, 40).forEach(([id, a]) => { if (a && isFinite(a.x) && isFinite(a.y)) o[id] = dk === 'club' && P[dk].mirrors && P[dk].mirrors[id] ? [+(+a.x).toFixed(3), +(+a.y).toFixed(3), 1] : [+(+a.x).toFixed(3), +(+a.y).toFixed(3)]; }); /* 300: 클럽은 켜 둔 미러볼 표시(셋째 칸) */ if (Object.keys(o).length) pk[dk] = o; }); } catch (e) { /* 무시 */ }      // 298: 꾸민 마당·바닷가·캠핑장 (친구 방에서 구경)
       const coins = Math.max(0, Math.round((S.coins && (S.coins.earned || S.coins.balance)) || 0));      // 298: 지금까지 모은 코인
-      let dd = null; try { const m = ((Village.resDeco(S) || S.deco) || {}).doors; if (m && typeof m === 'object') { const f = typeof m.front === 'string' ? m.front.slice(0, 30) : null, b = typeof m.bath === 'string' ? m.bath.slice(0, 30) : null; if (f || b) dd = { front: f, bath: b }; } } catch (e) { dd = null; }      // 친구 방에도 내가 고른 문 테마 (안 골랐으면 벽지를 따라감)
+      let dd = null; try { DecoCore.state(S); const m = ((Village.resDeco(S) || S.deco) || {}).doors || {}, pickD = (k) => (typeof m[k] === 'string' && DecoCore.doorOwns(S, m[k]) ? m[k] : 'default'); dd = { front: pickD('front'), bath: pickD('bath') }; } catch (e) { dd = null; }      // 친구 방에도 내가 고른 문 테마 (고른 게 없으면 낡은 문)
       let gp = ''; try { const v = String(Pet.kv.get('gp:pos') || ''); if (/^[0-9.]{1,8},[0-9.]{1,8}$/.test(v)) gp = v; } catch (e) { gp = ''; }      // 내가 옮겨 둔 졸업 액자 자리
       return { nick: String((S.profile && S.profile.nick) || 'Player').slice(0, 20), xp: Math.max(0, Math.round(xp)), grads: GL.length,
         pet: D ? { outfit: D.outfit || '', breed: D.breed, name: D.name, k: k || '', st: D.status || 'home' } : null,
