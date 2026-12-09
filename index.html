@@ -6011,25 +6011,13 @@ body.du-on #subbar .pnum{display:none}
 
 .fm-bar{flex:none;display:grid;gap:6px;padding:8px 10px max(10px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:#fff;box-shadow:0 -4px 14px -8px rgba(40,50,30,.35);position:relative;z-index:2}
 .fm-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.fm-mode{position:relative;display:grid;place-items:center;padding:6px 0 5px;border:0;border-radius:16px;background:#F6F8F9;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}
+.fm-mode{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;padding:7px 0 6px;border:0;border-radius:16px;background:#F6F8F9;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}
 .fm-mode img{width:44px;height:44px;object-fit:contain;pointer-events:none}
-.fm-mode .n{position:absolute;right:7px;bottom:4px;font:900 12px/1 var(--font-ui);color:#4B3A12;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.fm-mode .n{min-width:14px;font:900 17px/1 var(--font-ui);color:#4B3A12}
 .fm-mode.zero .n{color:#C0392B}
 .fm-mode.on{background:#DDEFC8;transform:translateY(-2px)}
 .fm-mode:active{transform:scale(.95)}
-.fm-opts{display:flex;align-items:center;gap:6px;min-height:44px}
-.fm-tiers{flex:1;display:flex;gap:6px;min-width:0}
-.fm-tiers[hidden]{display:none}
-.fm-tier{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;height:42px;border:0;border-radius:14px;background:#F6F8F9;color:#4B3A12;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fm-tier img{width:30px;height:30px;object-fit:contain}
-.fm-tier b{font:900 13px/1 var(--font-ui)}
-.fm-tier.on{background:#DDEFC8}
-.fm-tier.zero{opacity:.55}
-.fm-tier:active{transform:scale(.95)}
-.fm-shopb{flex:none;margin-left:auto;width:46px;height:42px;border:0;border-radius:14px;background:#FFF3CF;color:#8A5A12;display:grid;place-items:center;cursor:pointer}
-.fm-shopb svg{width:32px;height:32px}
-.fm-shopb:active{transform:scale(.94)}
-@media (max-height:640px){.fm-mode img{width:36px;height:36px}.fm-bar{gap:4px;padding:6px 8px max(8px,env(safe-area-inset-bottom))}.fm-tier,.fm-shopb{height:36px}.fm-opts{min-height:36px}}
+@media (max-height:640px){.fm-mode img{width:36px;height:36px}.fm-bar{gap:4px;padding:6px 8px max(8px,env(safe-area-inset-bottom))}}
 
 /* 상점 Farm 탭 */
 .fm-shop-tab{display:block}
@@ -6041,11 +6029,6 @@ body.du-on #subbar .pnum{display:none}
 .fm-good .sh-ic img{width:50px;height:50px;object-fit:contain;display:block}
 .fm-own{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#8DBA55;color:#fff;font:900 11px/20px var(--font-ui);font-style:normal;text-align:center}
 .fm-good .have.get{padding:2px 9px;border-radius:999px;background:#EEF3E2;color:#4C6B25;font:900 12px/1.4 var(--font-ui)}
-.fm-good.rec{background:#FFF3CF}
-.fm-combo{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 0 10px;padding:6px;border-radius:16px;background:#FFF6DC;font:900 16px/1 var(--font-ui);color:#4B3A12}
-.fm-combo img{width:40px;height:40px;object-fit:contain}
-.fm-combo i{font-style:normal;opacity:.5;margin:0 2px}
-.fm-combo .coin{width:20px;height:20px}
 .fm-stall{display:block;width:100%;margin:14px 0 4px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fm-stall img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}
 .fm-stall:active{transform:scale(.985)}
@@ -19110,7 +19093,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const F = globalThis.PotatoFarm, C = FarmCore, A = 'assets/farm/';
     const ANCH = {"pom-baby":[264,226,240,188],"pom-young":[281,233,258,190],"golden-baby":[261,222,210,185],"golden-young":[276,228,256,183],"shihtzu-baby":[263,223,246,186],"shihtzu-young":[286,222,249,196],"maltese-baby":[262,222,211,185],"maltese-young":[282,232,258,195],"greyhound-baby":[252,215,204,177],"greyhound-young":[268,232,257,178],"yorkie-baby":[257,218,229,181],"yorkie-young":[258,216,242,167],"jrt-baby":[255,217,208,180],"jrt-young":[265,225,249,174],"chihuahua-baby":[257,218,230,181],"chihuahua-young":[264,210,234,176],"korshort-baby":[265,227,224,190],"korshort-young":[278,233,259,187],"ragdoll-baby":[266,227,222,189],"ragdoll-young":[276,236,262,185],"siamese-baby":[267,229,238,192],"siamese-young":[284,233,261,196],"british-baby":[269,231,219,193],"british-young":[261,227,254,169],"hamster-baby":[251,215,212,178],"hamster-young":[281,230,259,190],"djungarian-baby":[248,210,205,172],"djungarian-young":[274,219,240,182],"lop-baby":[259,220,217,183],"lop-young":[284,235,262,194],"minirex-baby":[245,207,208,170],"minirex-young":[278,220,245,191],"giraffe-baby":[241,203,192,165],"giraffe-young":[276,207,238,185],"sloth-baby":[260,222,217,185],"sloth-young":[269,214,236,178],"capybara-baby":[237,197,194,159],"capybara-young":[265,231,255,174],"panda-baby":[243,203,202,165],"panda-young":[276,238,266,186],"red_panda-baby":[250,209,212,172],"red_panda-young":[275,236,262,185],"white_poodle-baby":[242,203,197,166],"white_poodle-young":[254,201,230,162]};      // 펫별 도구가 닿는 가로 위치(320 기준 픽셀): [갈기, 심기, 물주기, 수확]
     const TIERS = ['basic', 'silver', 'gold'];
-    const TIER_NAME = { basic: 'Basic', silver: 'Silver', gold: 'Gold' };
     const disk = (t) => (t === 'basic' ? 'worn' : t);
     const MODES = [['hoe', 'Till', 'till'], ['seeds', 'Plant', 'plant'], ['can', 'Water', 'water'], ['potato', 'Harvest', 'harvest']];
     const COL = { till: 0, plant: 1, water: 2, harvest: 3 }, CONTACT = { till: 3, plant: 4, water: 3, harvest: 4 }, FRAME_MS = [150, 150, 130, 185, 210, 190];
@@ -19132,8 +19114,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       drop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.2 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.3-6 5.5-10z" fill="currentColor"/></svg>',
     };
     const UIK = 'lp-farm-ui';
-    const ui = (() => { const d = { mode: 'hoe', tiers: { hoe: 'basic', can: 'basic' }, set: false }; const s = (() => { try { return JSON.parse(localStorage.getItem(UIK)); } catch (e) { return null; } })(); if (s && typeof s === 'object') { if (['hoe', 'seeds', 'can', 'potato'].includes(s.mode)) d.mode = s.mode; if (s.tiers) { if (TIERS.includes(s.tiers.hoe)) d.tiers.hoe = s.tiers.hoe; if (TIERS.includes(s.tiers.can)) d.tiers.can = s.tiers.can; } d.set = !!s.set; } return d; })();
-    const saveUi = () => { ui.set = true; try { localStorage.setItem(UIK, JSON.stringify({ mode: ui.mode, tiers: ui.tiers, set: 1 })); } catch (e) { /* 무시 */ } };
+    const ui = (() => { const d = { mode: 'hoe' }; const s = (() => { try { return JSON.parse(localStorage.getItem(UIK)); } catch (e) { return null; } })(); if (s && typeof s === 'object' && ['hoe', 'seeds', 'can', 'potato'].includes(s.mode)) d.mode = s.mode; return d; })();
+    const saveUi = () => { try { localStorage.setItem(UIK, JSON.stringify({ mode: ui.mode })); } catch (e) { /* 무시 */ } };
+    /* 등급은 없앰: 상점에는 실버 괭이·실버 물뿌리개만 남고, 예전에 산 기본·골드 도구는 남은 횟수만큼 그대로 씀 */
+    const USE_ORDER = ['silver', 'basic', 'gold'];
+    const uses = (st, kind) => USE_ORDER.reduce((n, t) => n + (st.tools[kind][t] | 0), 0);
+    const tierFor = (st, kind) => USE_ORDER.find((t) => (st.tools[kind][t] | 0) > 0) || 'silver';
 
     const petKey = () => {
       const D = Pet.S && Pet.S.dog, st = typeof Baby !== 'undefined' && Baby.stage && Baby.stage() === 'baby' ? 'baby' : 'young';
@@ -19169,11 +19155,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* ───────── 상점 Farm 탭 ───────── */
     const ORDER = ['hoe', 'can', 'seeds'];
     const GOODS = [
-      { item: 'hoe', tier: 'basic', price: 10, uses: 1, name: 'Basic Hoe', ic: 'hoe_basic' }, { item: 'can', tier: 'basic', price: 10, uses: 1, name: 'Basic Can', ic: 'can_basic' }, { item: 'seeds', tier: '', price: 10, uses: 10, name: 'Seeds', ic: 'seeds' },
-      { item: 'hoe', tier: 'silver', price: 20, uses: 3, name: 'Silver Hoe', ic: 'hoe_silver' }, { item: 'can', tier: 'silver', price: 20, uses: 3, name: 'Silver Can', ic: 'can_silver' },
-      { item: 'hoe', tier: 'gold', price: 30, uses: 5, name: 'Gold Hoe', ic: 'hoe_gold' }, { item: 'can', tier: 'gold', price: 30, uses: 5, name: 'Gold Can', ic: 'can_gold' },
-    ].map((g, i) => Object.assign(g, { i })).sort((a, b) => ORDER.indexOf(a.item) - ORDER.indexOf(b.item) || a.price - b.price);      // 괭이는 괭이끼리 · 물뿌리개는 물뿌리개끼리 · 씨는 씨끼리 (한 줄 3개, 같은 종류 안에서는 싼 것부터)
-    const owned = (g, s) => (g.item === 'seeds' ? s.st.seeds : s.st.tools[g.item][g.tier]) | 0;
+      { item: 'hoe', tier: 'silver', price: 20, uses: 3, name: 'Hoe', ic: 'hoe_silver' },
+      { item: 'can', tier: 'silver', price: 20, uses: 3, name: 'Can', ic: 'can_silver' },
+      { item: 'seeds', tier: '', price: 10, uses: 10, name: 'Seeds', ic: 'seeds' },
+    ].map((g, i) => Object.assign(g, { i }));
+    const owned = (g, s) => (g.item === 'seeds' ? s.st.seeds | 0 : uses(s.st, g.item));
     function shopBody(body, H) {
       let off = null, alive = true, cards = [], liveNow = null;
       const wrap = h('div', 'fm-shop-tab'); body.appendChild(wrap);
@@ -19181,21 +19167,18 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       /* 연타 사기: 누른 만큼 바로 화면에 반영(extra·spend)하고, 서버 확인은 한 줄로 차례대로. 화면은 다시 그리지 않고 숫자·버튼만 제자리에서 바꿈 */
       let queued = 0, spend = 0, chain = Promise.resolve(), extra = {}, abort = false;
       const key = (g) => g.item + ':' + (g.tier || '');
-      const isFresh = (s) => !Object.values(extra).some((x) => x > 0) && !s.pend && s.st.seeds === 0 && F.TIERS && ['hoe', 'can'].every((k) => TIERS.every((t) => !s.st.tools[k][t])) && s.st.cells.every((c) => !c.tilled && c.plantedAt === null);
-      const isRec = (g) => (g.item === 'hoe' && g.tier === 'basic') || (g.item === 'can' && g.tier === 'silver') || g.item === 'seeds';
       function paint() {      // 제자리 갱신: 가진 개수 · 부족 표시 · 시작 세트 안내 · 연습 코인
         if (!alive) return;
         if (!wrap.isConnected) { if (off) off(); alive = false; return; }
         const s = C.snap(); if (!s) return;
         if (!cards.length || liveNow !== !!s.live) { fill(); return; }
-        const have = s.coins - spend, fresh = isFresh(s);
+        const have = s.coins - spend;
         const pc = wrap.querySelector('.fm-chip.pr.big b:last-child'); if (pc) pc.textContent = String(s.coins);
-        if (!fresh) { const cb = wrap.querySelector('.fm-combo'); if (cb) cb.remove(); }
         cards.forEach(({ g, c, buy }) => {
           const n = owned(g, s) + (extra[key(g)] | 0), ic = c.querySelector('.sh-ic');
           let em = ic.querySelector('.fm-own');
           if (n > 0) { if (!em) { em = h('em', 'fm-own'); ic.appendChild(em); } em.textContent = String(n); em.setAttribute('aria-label', 'You have ' + n); } else if (em) em.remove();
-          buy.classList.toggle('short', have < g.price); c.classList.toggle('rec', fresh && isRec(g));
+          buy.classList.toggle('short', have < g.price);
         });
       }
       async function buyOne(g, buy) {
@@ -19218,15 +19201,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const s = C.snap();
         if (!s) { msgLoad(); return; }
         liveNow = !!s.live; cards = [];
-        const fresh = isFresh(s);
         wrap.innerHTML = `${s.live ? '' : `<p class="fm-chip pr big"><b>Practice</b>${coin()}<b>${s.coins}</b></p>`}
-          ${fresh ? `<div class="fm-combo" role="img" aria-label="Starter set: Basic Hoe, Silver Can, Seeds, 40 coins"><img src="${A}shop/hoe_basic.png" alt="" draggable="false"><i>+</i><img src="${A}shop/can_silver.png" alt="" draggable="false"><i>+</i><img src="${A}shop/seeds.png" alt="" draggable="false"><i>=</i><b>40</b>${coin()}</div>` : ''}
           <div class="shop-grid fm-goods"></div>
           <button class="fm-stall" type="button" aria-label="Potato market"><img src="${A}shop/mole_stall.png" alt="" draggable="false"></button>`;
         const grid = wrap.querySelector('.fm-goods'), have = s.coins - spend;
         GOODS.forEach((g, i) => {
-          const n = owned(g, s) + (extra[key(g)] | 0), rec = fresh && isRec(g);
-          const c = h('div', 'tile-card sh-item sh-care fm-good' + (rec ? ' rec' : '')); c.style.setProperty('--i', i);
+          const n = owned(g, s) + (extra[key(g)] | 0);
+          const c = h('div', 'tile-card sh-item sh-care fm-good'); c.style.setProperty('--i', i);
           c.innerHTML = `<span class="sh-ic"><img src="${A}shop/${g.ic}.png" alt="" draggable="false">${n ? `<em class="fm-own" aria-label="You have ${n}">${n}</em>` : ''}</span><b>${g.name}</b><span class="have get">×${g.uses}</span>
             <button class="buy${have < g.price ? ' short' : ''}" type="button" aria-label="Buy ${g.name} for ${g.price} coins">${coin()}<span>${g.price}</span></button>`;
           const buy = c.querySelector('.buy');
@@ -19266,7 +19247,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               <div class="fm-plots" role="grid" aria-label="Potato field"></div>
               <div class="fm-pet"><div class="fm-art"></div></div>
               <div class="fm-tip" role="status" hidden></div><p class="fm-toast" role="status" aria-live="polite"></p></div>
-            <div class="fm-bar"><div class="fm-modes" role="radiogroup" aria-label="Tool"></div><div class="fm-opts"><div class="fm-tiers" role="radiogroup" aria-label="Tier"></div><button class="fm-shopb" type="button" aria-label="Shop">${typeof UIC === 'function' ? UIC('shop') : IC.bag}</button></div></div>`;
+            <div class="fm-bar"><div class="fm-modes" role="radiogroup" aria-label="Tool"></div></div>`;
           v.appendChild(root);
           const q = (s) => root.querySelector(s);
           const land = q('.fm-land'), plotsEl = q('.fm-plots'), petEl = q('.fm-pet'), art = q('.fm-art'), tip = q('.fm-tip'), toastEl = q('.fm-toast');
@@ -19310,9 +19291,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             q('.fm-po b').textContent = String(st.potatoes | 0);
             q('.fm-po').classList.toggle('full', (st.potatoes | 0) >= 50);
             q('.fm-chip.pr').hidden = s.live; q('.fm-chip.pd').hidden = !s.pend; q('.fm-chip.off').hidden = !(s.live && s.stale);
-            if (!ui.set) {      // 처음 한 번만: 가진 가장 낮은 등급을 기본으로 (이후에는 고른 대로, 다 쓴 도구는 자동으로 바꾸지 않음)
-              for (const k of ['hoe', 'can']) { if (!st.tools[k][ui.tiers[k]]) { const t = TIERS.find((x) => st.tools[k][x] > 0); if (t) ui.tiers[k] = t; } }
-            }
             paintBar(s);
           }
           function paintBar(s) {
@@ -19320,36 +19298,23 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             if (!modes.children.length) {
               for (const [m, label] of MODES) {
                 const b = h('button', 'fm-mode', '<img alt="" draggable="false"><b class="n"></b>'); b.type = 'button'; b.dataset.m = m; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', label);
-                b.addEventListener('click', () => { Sound.tap(); ui.mode = m; saveUi(); paint(); });
+                b.addEventListener('click', () => {
+                  Sound.tap(); ui.mode = m; saveUi();
+                  const cs = C.snap(), left = !cs ? 1 : m === 'hoe' ? uses(cs.st, 'hoe') : m === 'can' ? uses(cs.st, 'can') : m === 'seeds' ? (cs.st.seeds | 0) : 1;
+                  if (!left) { Shell.go(Shop, { tab: 'farm' }); return; }      // 다 쓴 괭이·물뿌리개·씨를 누르면 바로 Farm 상점
+                  paint();
+                });
                 modes.appendChild(b);
               }
             }
             for (const b of modes.children) {
               const m = b.dataset.m, on = m === ui.mode; b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on);
               const imgEl = b.firstChild, n = b.lastChild;
-              if (m === 'hoe') { setSrc(imgEl, `${A}shop/hoe_${ui.tiers.hoe}.png`); n.textContent = String(st.tools.hoe[ui.tiers.hoe] | 0); }
-              else if (m === 'can') { setSrc(imgEl, `${A}shop/can_${ui.tiers.can}.png`); n.textContent = String(st.tools.can[ui.tiers.can] | 0); }
+              if (m === 'hoe') { setSrc(imgEl, `${A}shop/hoe_silver.png`); n.textContent = String(uses(st, 'hoe')); }
+              else if (m === 'can') { setSrc(imgEl, `${A}shop/can_silver.png`); n.textContent = String(uses(st, 'can')); }
               else if (m === 'seeds') { setSrc(imgEl, `${A}shop/seeds.png`); n.textContent = String(st.seeds | 0); }
               else { setSrc(imgEl, `${A}shop/potato.png`); n.textContent = String(st.potatoes | 0); }
               b.classList.toggle('zero', n.textContent === '0');
-            }
-            const tiers = q('.fm-tiers'), gear = ui.mode === 'hoe' ? 'hoe' : ui.mode === 'can' ? 'can' : '';
-            tiers.hidden = !gear;
-            if (gear) {
-              if (tiers.dataset.g !== gear) { tiers.dataset.g = gear; tiers.replaceChildren(); }
-              if (!tiers.children.length) {
-                for (const t of TIERS) {
-                  const b = h('button', 'fm-tier', '<img alt="" draggable="false"><b></b>'); b.type = 'button'; b.dataset.t = t; b.setAttribute('role', 'radio');
-                  b.addEventListener('click', () => { Sound.tap(); ui.tiers[gear] = t; saveUi(); paint(); });
-                  tiers.appendChild(b);
-                }
-              }
-              for (const b of tiers.children) {
-                const t = b.dataset.t, n = st.tools[gear][t] | 0, on = ui.tiers[gear] === t;
-                setSrc(b.firstChild, `${A}shop/${gear}_${t}.png`); b.lastChild.textContent = `×${n}`;
-                b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on); b.classList.toggle('zero', !n);
-                b.setAttribute('aria-label', `${TIER_NAME[t]} ${gear === 'hoe' ? 'hoe' : 'can'}, ${n} left`);
-              }
             }
           }
 
@@ -19421,8 +19386,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const ACT = { hoe: 'till', can: 'water', seeds: 'plant', potato: 'harvest' };
           function cmdFor(i) {
             const m = ui.mode;
-            if (m === 'hoe') return { type: 'till', index: i, tier: ui.tiers.hoe };
-            if (m === 'can') return { type: 'water', index: i, tier: ui.tiers.can };
+            const cs = C.snap();
+            if (m === 'hoe') return { type: 'till', index: i, tier: cs ? tierFor(cs.st, 'hoe') : 'silver' };
+            if (m === 'can') return { type: 'water', index: i, tier: cs ? tierFor(cs.st, 'can') : 'silver' };
             if (m === 'seeds') return { type: 'plantBed', index: i };
             return { type: 'harvestBed', index: i };
           }
@@ -19445,7 +19411,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             }
             const changed = targets(i, ui.mode).filter((j) => !same(r.before.cells[j], r.after.cells[j]));
             if (!changed.length) { paint(); showTip(i); return; }
-            const act = ACT[ui.mode], tier = ui.mode === 'hoe' ? ui.tiers.hoe : ui.mode === 'can' ? ui.tiers.can : '';
+            const act = ACT[ui.mode], tier = cmd.tier || '';
             play(i, act, tier, changed, r.before.cells);
             showTip(i);
           }
@@ -19462,7 +19428,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             e.preventDefault(); const n = plots[at(nr, nc)]; plots.forEach((p) => { p.tabIndex = -1; }); n.tabIndex = 0; n.focus(); mark(+n.dataset.i, true);
           });
           plotsEl.addEventListener('focusout', () => mark(0, false));
-          q('.fm-shopb').addEventListener('click', () => { Sound.tap(); Shell.go(Shop, { tab: 'farm' }); });
 
           /* ── 그림 미리 받기 (현재 펫의 서 있는 그림 + 동작 9장) ── */
           (function preload() {
