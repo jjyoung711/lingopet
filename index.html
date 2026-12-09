@@ -1281,6 +1281,9 @@ button.pr-g:active{transform:translateY(1px)}
 .pr-panel .msg,.pr-panel .pp{font-size:13px;line-height:1.3}
 .pr-panel .pp-bar{height:8px}
 .pr-panel .b3>*,.pr-panel .b3 .cta,.pr-panel .b3 .ghost{padding:9px 6px 8px;min-height:40px;font-size:14.5px}
+.pr-wdl{position:absolute;inset:0;z-index:2;pointer-events:none}
+.pr-stage .pr-wdl .pr-wdust{width:11%;max-width:60px}
+.cl-steps .b3-step{cursor:pointer}
 /* ═════════ 통합 앱: 홈 · 메뉴 · 코인 안내 · 문제 타이머 · 한글 앱 자리 ═════════ */
 .view.hg-view{padding:0;overflow:hidden}
 .hg-host{display:block;flex:1;min-height:0;height:100%}
@@ -9468,11 +9471,19 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       /* 방 먼지: 먼지 수는 방 청결도에서 정해짐 (먼지 1개 = 5). 위치는 저장 */
       dust(D) { return D.dust || []; },
-      syncDust(D, now, pauses, place) {        // place(seq) → [x, y] (먼지가 놓일 바닥 위치, 같은 seq면 같은 자리)
+      syncDust(D, now, pauses, place, rnd) {        // place(seq, 'f'|'w') → [x, y] (바닥 'f' · 벽 'w' 먼지가 놓일 자리 — 만들 때 한 번 정해 저장). rnd = 0~1 난수 (시험용으로 바꿀 수 있음)
         if (!D || D.status !== 'home') return false;
         const need = dustNeeded(valuesAt(D, now, normPauses(pauses)).roomClean);       // valuesAt이 활동 시간만 셈
         D.dust = D.dust || []; let changed = false;
-        while (D.dust.length < need) { const s = ++D.dustSeq; const [x, y] = place(s); D.dust.push([s, Math.round(x * 10) / 10, Math.round(y * 10) / 10]); changed = true; }
+        const R = typeof rnd === 'function' ? rnd : Math.random;
+        while (D.dust.length < need) {
+          /* 방이 많이 더러워질수록(= 오래 비울수록) 새로 쌓이는 먼지 중 벽에 붙는 몫이 커짐: n번째 먼지는 n ≥ 8부터 (n−7)×6% (최대 45%) 확률로 벽, 벽 먼지는 최대 8개 */
+          const s = ++D.dustSeq, n = D.dust.length + 1, wn = D.dust.reduce((m, d) => m + (d[4] === 'w' ? 1 : 0), 0);
+          const wall = n >= 8 && wn < 8 && R() < Math.min(0.45, (n - 7) * 0.06);
+          const [x, y] = place(s, wall ? 'w' : 'f'), e = [s, Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+          if (wall) e.push('', 'w');      // 넷째 칸 = 그림(나중에 채움) · 다섯째 칸 'w' = 벽 먼지
+          D.dust.push(e); changed = true;
+        }
         while (D.dust.length > need) { D.dust.pop(); changed = true; }
         return changed;
       },
@@ -11816,7 +11827,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       shelveFurn(cabId, idx, itemId) { const r = HomeCore.shelve(S, cabId, idx, itemId); if (r.ok) commit('home'); return r; },      // 295단계: 진열장 칸에 올리기 · 칸끼리 바꾸기
       unshelveFurn(cabId, idx) { const r = HomeCore.unshelve(S, cabId, idx); if (r.ok) commit('home'); return r; },
       giftFurn(k) { const r = HomeCore.gift(S, k, now()); if (r.ok) { try { if (S.dog && S.dog.breed) HomeCore.home(S, (typeof BREEDS !== 'undefined' && BREEDS[S.dog.breed] && BREEDS[S.dog.breed].sp) || 'dog', now()); } catch (e) { /* 무시 */ } commit('gift', k); } return r; },      // 선물 가구 (설정의 Special Thanks 이름 6번)
-      relocateDust(bad, place) { const D = S.dog; if (!D || !D.dust) return; let n = 0; D.dust.forEach((d) => { if (bad(d[1], d[2])) { const [x, y] = place(d[0]); d[1] = Math.round(x * 10) / 10; d[2] = Math.round(y * 10) / 10; n++; } }); if (n) commit('dust'); },
+      relocateDust(bad, place) { const D = S.dog; if (!D || !D.dust) return; let n = 0; D.dust.forEach((d) => { if (bad(d[1], d[2], d)) { const [x, y] = place(d[0], d[4] === 'w' ? 'w' : 'f'); d[1] = Math.round(x * 10) / 10; d[2] = Math.round(y * 10) / 10; n++; } }); if (n) commit('dust'); },
       rename(n) { if (PetCore.rename(S, n)) commit('dog'); },
       wear(on) { S.wear.collar = !!on; commit('dog'); },
       /* 156단계: 강아지 액세서리 — 사기(한 번) · 착용(지금 펫, 머리 1 + 목 1) · 지금 착용 */
@@ -12356,17 +12367,21 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
      배경 → 침대 장식 → 먼지 → 펫 → 효과(거품·하트) → 도구(청소기·스펀지) 순서로 겹칩니다.
      배경에 그려진 그릇·가구는 정적인 그림이고, 먹이·물·청소는 따로 만든 요소로 보여 줍니다. */
   const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
-  /* 먼지가 놓일 자리: 같은 펫·같은 번호면 언제나 같은 자리 (저장해 두어 새로고침해도 그대로) */
-  function dustPlace(D, seq) {
-    const RM = roomOf(D.breed);
+  /* 먼지가 놓일 자리: 먼지는 생길 때마다 바닥(방 아래쪽 넓게) · 벽(위쪽) 어디든 무작위로 정해 저장 (새로고침해도 그대로, 청소할 때마다 다른 자리).
+     오줌·똥 자리만 번호마다 고정 (저장하지 않고 매번 같은 값으로 그림) */
+  const FLOOR_UP = 0.12, WALL_ZONE = [0.2, 0.16, 0.8, 0.46];
+  const dustZone = (RM, kind) => (kind === 'w' ? WALL_ZONE : kind === 'f' ? [RM.zones[0][0], RM.zones[0][1] - FLOOR_UP, RM.zones[0][2], RM.zones[0][3]] : RM.zones[0]);
+  function dustPlace(D, seq, kind) {
+    const RM = roomOf(D.breed), live = kind === 'f' || kind === 'w', wall = kind === 'w', z = dustZone(RM, kind);
+    const near = (D.dust || []).filter((d) => (d[4] === 'w') === wall), gx = wall ? 0.13 : 0.05, gy = wall ? 0.1 : 0.045;
     for (let k = 0; k < 30; k++) {
-      const z = RM.zones[0], u = hash(D.id + ':' + seq + ':' + k), w = hash(D.id + ':' + seq + ':' + k + 'y');
+      const u = live ? Math.random() : hash(D.id + ':' + seq + ':' + k), w = live ? Math.random() : hash(D.id + ':' + seq + ':' + k + 'y');
       const x = z[0] + (z[2] - z[0]) * u, y = z[1] + (z[3] - z[1]) * w;
-      if (RM.avoid.some((a) => x > a[0] && x < a[2] && y > a[1] && y < a[3])) continue;
-      if ((D.dust || []).some((d) => Math.abs(d[1] / 100 - x) < 0.05 && Math.abs(d[2] / 100 - y) < 0.045) && k < 25) continue;
+      if (!wall && RM.avoid.some((a) => x > a[0] && x < a[2] && y > a[1] && y < a[3])) continue;
+      if (near.some((d) => Math.abs(d[1] / 100 - x) < gx && Math.abs(d[2] / 100 - y) < gy) && k < 25) continue;
       return [x * 100, y * 100];
     }
-    return [50, (RM.zones[0][1] + RM.zones[0][3]) * 50];
+    return [50, (z[1] + z[3]) * 50];
   }
   /* 먼지 그림: 방 청결도 구간에 따라 작은 먼지 → 털 → 먼지 뭉치·부스러기 → 넓게 더러운 자리 */
   const dustTier = (rc) => (rc >= 80 ? 0 : rc >= 60 ? 1 : rc >= 30 ? 2 : 3);
@@ -12378,10 +12393,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   window.addEventListener('error', (e) => { const t = e.target; if (!t || t.tagName !== 'IMG' || !t.classList.contains('dbr') || !t.parentNode) return; t.parentNode.innerHTML = dustSVG(+t.dataset.t || 0, +t.dataset.q || 0); }, true);      // 229단계: 그림을 못 받으면(미리보기 등) 예전 먼지 그림
   /* 새 먼지 하나의 그림: 그 먼지가 생길 때의 청결도 구간(쌓인 순서 = 가벼운 것부터)에서, 방에 적게 나온 그림 → 동률이면 펫 ID·seq 해시 */
   function debrisPick(D, d, all, i) {
-    const pool = DEBRIS_TIERS[dustTier(100 - (i + 1) * 5)], n = (id) => all.reduce((m, x) => m + (x !== d && x[3] === id ? 1 : 0), 0);
+    const wall = d[4] === 'w', pool = wall ? WALL_DUST : DEBRIS_TIERS[dustTier(100 - (i + 1) * 5)], n = (id) => all.reduce((m, x) => m + (x !== d && x[3] === id ? 1 : 0), 0);
     const low = Math.min(...pool.map(n)), cand = pool.filter((id) => n(id) === low);
-    return cand[Math.min(cand.length - 1, Math.floor(hash(D.id + ':' + d[0]) * cand.length))];
+    return cand[Math.min(cand.length - 1, Math.floor((wall ? Math.random() : hash(D.id + ':' + d[0])) * cand.length))];
   }
+  /* 벽 먼지 그림: 벽에 붙은 먼지 뭉치 (WALL_DUST 그림만) — 기울기는 먼지마다 다름 */
+  const wallImg = (D, d) => { const id = WALL_DUST.includes(d[3]) ? d[3] : WALL_DUST[0], rot = (hash(D.id + ':' + d[0] + ':r') * 24 - 12).toFixed(1);
+    return `<img class="dbr" data-t="1" data-q="${d[0]}" src="${debrisSrc(id)}" alt="" draggable="false" style="transform:rotate(${rot}deg)">`; };
   const debrisImg = (D, d) => { const id = DEBRIS_W[d[3]] ? d[3] : 'dust-tuft', rot = (hash(D.id + ':' + d[0] + ':r') * 16 - 8).toFixed(1);
     return `<img class="dbr" data-t="${Math.max(0, DEBRIS_TIERS.findIndex((p) => p.includes(id)))}" data-q="${d[0]}" src="${debrisSrc(id)}" alt="" draggable="false" style="--w:${DEBRIS_W[id]}px;--d:${Math.max(0.9, Math.min(1.06, 0.95 + (d[2] / 100 - 0.64) * 0.3)).toFixed(3)};transform:rotate(${rot}deg)">`; };
   function dustSVG(tier, seq) {
@@ -12795,14 +12813,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     /* ── 먼지 레이어: 저장된 위치에 그림. 청소기만 이 레이어를 바꿈 ── */
     function dust() {
-      if (mode === 'clean' && vac && vac.sucking) return;
-      const list = Pet.syncDust((seq) => dustPlace(D(), seq), (d, all, i) => debrisPick(D(), d, all, i)), vw = Pet.view(), tier = dustTier(vw ? vw.roomClean : 100);
-      const have = new Map([...E.dust.children].map((el) => [+el.dataset.id, el]));
+      if (mode === 'clean' && ((vac && vac.sucking) || (CL && CL.wsuck))) return;
+      const list = Pet.syncDust((seq, kind) => dustPlace(D(), seq, kind), (d, all, i) => debrisPick(D(), d, all, i)), vw = Pet.view(), tier = dustTier(vw ? vw.roomClean : 100);
+      const have = new Map([...E.dust.children, ...E.wdl.children].map((el) => [+el.dataset.id, el]));
       for (const d of list) {
-        const [id, dx, dy, sp] = d;
+        const [id, dx, dy, sp] = d, wall = d[4] === 'w';
         let el = have.get(id);
-        if (!el) { el = h('span', 'pr-dust'); el.dataset.id = id; el.style.left = dx + '%'; el.style.top = dy + '%'; E.dust.appendChild(el); }
-        if (el.dataset.s !== String(sp)) { el.dataset.s = sp; el.innerHTML = debrisImg(D(), d); }      // 229단계: 그림 하나 = 청소 대상 하나 (흡입될 때까지 같은 그림)
+        if (!el) { el = h('span', wall ? 'pr-wdust' : 'pr-dust'); el.dataset.id = id; el.style.left = dx + '%'; el.style.top = dy + '%'; (wall ? E.wdl : E.dust).appendChild(el); }
+        if (el.dataset.s !== String(sp)) { el.dataset.s = sp; el.innerHTML = wall ? wallImg(D(), d) : debrisImg(D(), d); }      // 229단계: 그림 하나 = 청소 대상 하나 (빨아들일·털 때까지 같은 그림) · 벽 먼지는 먼지떨이로
         have.delete(id);
       }
       have.forEach((el) => el.remove());
@@ -14263,48 +14281,71 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     async function startClean() {
       const vw = Pet.view(); if (!vw || vw.status !== 'home' || mode) return;
       const floor = () => [...E.dust.children, ...(E.mess ? E.mess.children : [])].filter((el) => !el.dataset.gone);
-      if (!floor().length && vw.roomClean >= 99.5) { note('The room is already clean.'); Sound.error(); return; }
+      if (!floor().length && !walls().length && vw.roomClean >= 99.5) { note('The room is already clean.'); Sound.error(); return; }
       lock(true); mode = 'clean'; E.stage.classList.add('cleaning'); E.pop.hidden = true;
       const life = L, b = stageBox(), z = RM.zones[0];
-      const me = CL = { step: 'vac', ptr: null, wall: [], snap: Pet.cleanSnap(), n0: floor().length };      // 161단계: 시작 모습을 찍어 둠 (✕ = 그대로 되돌리기)
+      const me = CL = { step: 'vac', ptr: null, snap: Pet.cleanSnap(), n0: floor().length, w0: walls().length };      // 161단계: 시작 모습을 찍어 둠 (✕ = 그대로 되돌리기)
       const on = () => mode === 'clean' && CL === me && life.alive;
-      clPanel(); clProg();
-      /* ① 청소기 */
+      /* 두 도구: 청소기(바닥 먼지·오줌·똥) · 먼지떨이(벽 먼지). 아래 칩을 눌러 언제든 바꿔 씀. 한 도구의 몫을 다 치우면 남은 쪽으로 저절로 넘어감 */
+      CL.step = floor().length || !walls().length ? 'vac' : 'dust';
       vac = { x: b.width * 0.5, y: b.height * (z[1] + z[3]) / 2, auto: false, sucking: 0, n: 0 };
-      E.vac.style.transition = ''; E.vac.classList.remove('flip'); E.vac.hidden = false; placeVac();
-      fly(E.vac, [b.width * 0.6, -b.height * 0.7, -200], 650); life.later(() => Sound.bounce && Sound.bounce(0.6), 460);
-      hint(E.vac);
-      while (on() && floor().length && Pet.view().roomLeft > 0) { clProg(); await life.wait(160); }
-      if (!on()) return;
-      clProg(); await life.wait(260); if (!on()) return; vacOn(false); E.vac.animate([{ transform: 'none' }, { transform: `translate(${b.width}px,${-b.height * 0.6}px) rotate(220deg)` }], { duration: 480, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
-      await life.wait(470); if (!on()) return;
-      E.vac.hidden = true; E.vac.getAnimations().forEach((a) => a.cancel());
-      /* ② 먼지떨이 + 벽 먼지 */
-      CL.step = 'dust';
-      const n = 3 + Math.round(Math.random());
-      for (let k = 0; k < n; k++) {
-        const x = 20 + (k + 0.25 + Math.random() * 0.5) * (58 / n), y = 26 + Math.random() * 20;
-        const w = h('span', 'pr-wdust', `<img class="dbr" data-t="1" data-q="${k}" src="${debrisSrc(WALL_DUST[(k + Math.floor(Math.random() * 3)) % WALL_DUST.length])}" alt="" draggable="false" style="transform:rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)">`);      // 229단계: 벽 먼지 = manifest wallDustPool 그림만
-        w.style.left = x + '%'; w.style.top = y + '%'; E.stage.appendChild(w); CL.wall.push(w);
-        w.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4)' }, { opacity: 1, transform: 'translate(-50%,-50%)' }], { duration: 320, delay: k * 90, fill: 'backwards' });
+      CL.du = h('div', 'pr-duster', actPic(actId(PID), 1, 3, true)); CL.du.hidden = true; E.stage.appendChild(CL.du);
+      clPanel(); clProg(); toolIn(CL.step);
+      while (on()) {
+        const f = Pet.view().roomLeft > 0 ? floor().length : 0, w = walls().length;
+        if (!f && !w) break;
+        if (!CL.swap) { if (CL.step === 'vac' && !f) await toolTo('dust'); else if (CL.step === 'dust' && !w) await toolTo('vac'); }
+        clProg(); await life.wait(160);
       }
-      CL.du = h('div', 'pr-duster', actPic(actId(PID), 1, 3, true)); E.stage.appendChild(CL.du);
-      { const w0 = CL.wall[0]; CL.dx = w0 ? b.width * parseFloat(w0.style.left) / 100 + 34 : b.width * 0.5; CL.dy = w0 ? b.height * parseFloat(w0.style.top) / 100 + 30 : b.height * 0.42; }      // 55단계: 첫 벽 먼지 옆에 놓임
-      CL.du.style.left = CL.dx + 'px'; CL.du.style.top = CL.dy + 'px';
-      CL.ptr = null; CL.lp = null;                                    // 55단계: 청소기를 끌던 손가락은 여기서 끝 → 먼지떨이는 새로 눌러서 (날아오는 중에 끌려가 화면 밖으로 사라지던 문제)
-      fly(CL.du, [-b.width * 0.55, -b.height * 0.4, 220], 600); life.later(() => Sound.swish && Sound.swish(), 380);
-      hint(CL.du);
-      clProg();
-      while (on() && CL.wall.some((w) => !w.dataset.gone)) { clProg(); await life.wait(160); }
       if (!on()) return;
-      clProg(); CL.paid = true;                                     // 여기부터는 취소 없음 (벽 먼지까지 다 끝남)
+      clProg(); CL.paid = true; CL.swap = true; CL.ptr = null;      // 여기부터는 취소 없음 (바닥·벽 먼지까지 다 끝남)
       E.panel.querySelectorAll('.b3-x').forEach((x) => { x.disabled = true; });
-      await life.wait(300); CL.du.animate([{ transform: 'none' }, { transform: `translate(${b.width}px,${-b.height * 0.5}px) rotate(200deg)` }], { duration: 460, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
-      await life.wait(450); if (mode !== 'clean' || CL !== me) return;
+      await life.wait(300); if (!on()) return;
+      await toolOut(CL.step); if (mode !== 'clean' || CL !== me) return;
       const done = Pet.cleanCycle(opId('cycle'));                 // 한 사이클 완료 → 청결도 100 (실제로 오른 만큼만 표시)
       if (done.ok && done.gain > 0) { const sb = stageBox(); particle(sb.width / 2, sb.height * 0.4, `<b>+${done.gain}</b>`, 'txt clean', 0, -36, 1100); Sound.sparkle && Sound.sparkle(); }
       window.__cleanDone = (window.__cleanDone || 0) + 1;
       endClean();
+    }
+    /* 청소 도구 꺼내기·넣기·바꾸기 */
+    const floorEls = () => [...E.dust.children, ...(E.mess ? E.mess.children : [])].filter((el) => !el.dataset.gone);
+    const walls = () => [...E.wdl.children].filter((el) => !el.dataset.gone);
+    function toolIn(k) {
+      const b = stageBox();
+      if (k === 'vac') {
+        E.vac.getAnimations().forEach((a) => a.cancel()); E.vac.style.transition = ''; E.vac.classList.remove('flip'); E.vac.hidden = false; placeVac();
+        fly(E.vac, [b.width * 0.6, -b.height * 0.7, -200], 650); L.later(() => Sound.bounce && Sound.bounce(0.6), 460); hint(E.vac);
+      } else {
+        const du = CL.du, w = walls(), w0 = w[Math.floor(Math.random() * w.length)];
+        du.getAnimations().forEach((a) => a.cancel()); du.hidden = false; CL.duOn = false;
+        CL.dx = w0 ? b.width * parseFloat(w0.style.left) / 100 + 34 : b.width * 0.5; CL.dy = w0 ? b.height * parseFloat(w0.style.top) / 100 + 30 : b.height * 0.42;      // 55단계: 벽 먼지 옆에 놓임
+        du.style.left = CL.dx + 'px'; du.style.top = CL.dy + 'px';
+        CL.lp = null; fly(du, [-b.width * 0.55, -b.height * 0.4, 220], 600); L.later(() => Sound.swish && Sound.swish(), 380); hint(du);
+      }
+    }
+    async function toolOut(k) {
+      const el = k === 'vac' ? E.vac : CL && CL.du, b = stageBox(); if (!el) return;
+      vacOn(false);
+      el.animate([{ transform: 'none' }, { transform: k === 'vac' ? `translate(${b.width}px,${-b.height * 0.6}px) rotate(220deg)` : `translate(${b.width}px,${-b.height * 0.5}px) rotate(200deg)` }], { duration: 470, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
+      await L.wait(470); el.getAnimations().forEach((a) => a.cancel()); el.hidden = true;
+    }
+    async function toolTo(k) {
+      const cl = CL; if (!cl || cl.swap || cl.paid || cl.step === k || mode !== 'clean') return;
+      cl.swap = true; cl.ptr = null; cl.lx = null; cl.lp = null; E.stage.querySelectorAll('.cl-hint').forEach((x) => x.remove());
+      await toolOut(cl.step); if (CL !== cl || mode !== 'clean' || !L.alive) return;
+      cl.step = k; toolIn(k); cl.swap = false; clProg();
+    }
+    /* 벽 먼지 하나를 털어 냄: 사라지는 연출이 끝나면 방 청결도가 오름 (바닥 먼지와 같은 5점) */
+    function wallOff(el) {
+      const cl = CL; if (!cl) return; cl.wsuck = (cl.wsuck || 0) + 1;
+      el.animate([{ opacity: 1, transform: 'translate(-50%,-50%)' }, { opacity: 0, transform: 'translate(-50%,-30%) scale(.5)' }], { duration: 360, fill: 'forwards' }).onfinish = () => {
+        cl.wsuck--;
+        const back = () => { el.getAnimations().forEach((a) => a.cancel()); el.removeAttribute('data-gone'); el.style.opacity = ''; delete el.dataset.rub; delete el.dataset.hit; };
+        if (cl.off) { back(); return; }
+        const res = Pet.cleanDust(+el.dataset.id, opId('dust'));
+        if (res.ok) el.remove(); else { back(); if (res.why === 'capped') warn(`That's the cleaning limit for now (+35 every 6 hours). More at ${when(res.next)}.`, 5000); }
+        hud(); clProg();
+      };
     }
     function hint(el) {                                              // 손가락이 도구를 끌어 보이는 작은 안내 (글자 없음, 처음 만질 때 사라짐)
       E.stage.querySelectorAll('.cl-hint').forEach((x) => x.remove());
@@ -14315,7 +14356,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function wireClean() {
       const tool = () => (CL && CL.step === 'vac' ? E.vac : CL && CL.du);
       const move = (e) => {
-        if (!CL || mode !== 'clean' || !CL.ptr || e.pointerId !== CL.ptr) return;
+        if (!CL || mode !== 'clean' || CL.swap || !CL.ptr || e.pointerId !== CL.ptr) return;
         const b = stageBox(), fx = e.clientX - b.left, fy = e.clientY - b.top;
         if (CL.step === 'vac') {
           const n0 = nozzle(); vac.x += fx - n0.x; vac.y += fy - 8 - n0.y; E.vac.classList.toggle('flip', fx < (CL.lx == null ? fx : CL.lx) - 2 ? true : fx > (CL.lx == null ? fx : CL.lx) + 2 ? false : E.vac.classList.contains('flip')); placeVac(); checkSuck();
@@ -14327,14 +14368,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const mv = CL.lp ? Math.hypot(fx - CL.lp[0], fy - CL.lp[1]) : 0; CL.lp = [fx, fy];
           CL.du.classList.add('dusting'); clearTimeout(CL.dt); CL.dt = setTimeout(() => CL && CL.du && CL.du.classList.remove('dusting'), 160);
           const rr = Math.max(30, b.width * 0.08);
-          CL.wall.forEach((w) => {
-            if (w.dataset.gone) return;
+          walls().forEach((w) => {
             const q = w.getBoundingClientRect(), wx = q.left - b.left + q.width / 2, wy = q.top - b.top + q.height / 2;
             const tx = fx, ty = fy - lift;                                 // 털 부분이 지나간 자리
             if (Math.hypot(wx - tx, wy - ty) < rr && mv >= 3) {
               w.dataset.rub = (+w.dataset.rub || 0) + Math.min(mv, 40); w.dataset.hit = Math.floor(+w.dataset.rub / 30);      // 실제로 문지른 거리 (가만히 누르기·톡 누르기로는 안 털림)
-              if (+w.dataset.rub >= 180) { w.dataset.gone = '1'; Sound.swish && Sound.swish(); for (let i = 0; i < 7; i++) particle(wx + (Math.random() - 0.5) * 30, wy, '<i class="puff"></i>', 'puffp', (Math.random() - 0.5) * 90, -10 - Math.random() * 40, 620);
-                w.animate([{ opacity: 1, transform: 'translate(-50%,-50%)' }, { opacity: 0, transform: 'translate(-50%,-30%) scale(.5)' }], { duration: 360, fill: 'forwards' }); }
+              if (+w.dataset.rub >= 180) { w.dataset.gone = '1'; Sound.swish && Sound.swish(); for (let i = 0; i < 7; i++) particle(wx + (Math.random() - 0.5) * 30, wy, '<i class="puff"></i>', 'puffp', (Math.random() - 0.5) * 90, -10 - Math.random() * 40, 620); wallOff(w); }
               else w.style.opacity = String(1 - +w.dataset.hit * 0.1);
             }
           });
@@ -14342,7 +14381,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         CL.lx = fx;
       };
       E.stage.addEventListener('pointerdown', (e) => {
-        if (!CL || mode !== 'clean' || e.target.closest('.cl-x, .pr-panel')) return;
+        if (!CL || mode !== 'clean' || CL.swap || e.target.closest('.cl-x, .pr-panel')) return;
         CL.hov = false; clearTimeout(CL.ht);
         CL.ptr = e.pointerId; try { E.stage.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
         E.stage.querySelectorAll('.cl-hint').forEach((x) => x.remove());
@@ -14351,7 +14390,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       }, true);
       /* 300단계: PC(마우스)는 누르지 않고 움직이기만 해도 도구가 따라옴 (멈추면 0.4초 뒤 꺼짐) — 누르고 끌기도 그대로 */
       E.stage.addEventListener('pointermove', (e) => {
-        if (CL && mode === 'clean' && !CL.ptr && e.pointerType === 'mouse' && !e.buttons && !e.target.closest('.cl-x, .pr-panel')) {
+        if (CL && mode === 'clean' && !CL.swap && !CL.ptr && e.pointerType === 'mouse' && !e.buttons && !e.target.closest('.cl-x, .pr-panel')) {
           CL.ptr = e.pointerId; CL.hov = true; E.stage.querySelectorAll('.cl-hint').forEach((x) => x.remove());
           if (CL.step === 'vac') { vacOn(true); E.vac.style.transition = 'none'; }
         }
@@ -14394,7 +14433,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       };
     }
     function endClean(quiet) {
-      vacOn(false); mode = null; vac = null; E.vac.hidden = true; E.vac.getAnimations().forEach((x) => x.cancel()); E.stage.classList.remove('cleaning'); E.stage.querySelectorAll('.pr-duster, .pr-wdust, .cl-x, .cl-hint').forEach((x) => x.remove()); if (CL) clearTimeout(CL.dt); CL = null; closePanel(); lock(false);
+      vacOn(false); mode = null; vac = null; E.vac.hidden = true; E.vac.getAnimations().forEach((x) => x.cancel()); E.stage.classList.remove('cleaning'); E.stage.querySelectorAll('.pr-duster, .cl-x, .cl-hint').forEach((x) => x.remove()); if (CL) clearTimeout(CL.dt); CL = null; closePanel(); lock(false);
       const vw = Pet.view(); hud();
       if (!quiet && vw && vw.dust === 0) { say('깨끗해!', 2000); feel(['happy', 'wag'], 1500); }
     }
@@ -14404,22 +14443,27 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const chip = (k, ic, t) => `<span class="b3-step" data-s="${k}"><span class="ic">${ic}</span><b>${t}</b><span class="pg"><i></i></span><span class="ck">${CHECK_IC}</span></span>`;
       panel(`<div class="b3-steps cl-steps" role="group" aria-label="Cleaning steps">${chip('vac', ICV, 'Vacuum')}${chip('dust', CL_DUST_IC, 'Dust')}<button type="button" class="icon-btn b3-x" aria-label="Cancel cleaning"><span class="xx" aria-hidden="true">✕</span><small aria-hidden="true">Cancel</small></button></div>`);
       E.panel.querySelector('.b3-x').addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); cancelClean(); });
+      E.panel.querySelectorAll('.cl-steps .b3-step').forEach((c) => {      // 칩을 누르면 그 도구로 바꿈 (남은 먼지가 있는 도구만)
+        c.setAttribute('role', 'button'); c.tabIndex = 0;
+        c.addEventListener('click', (e) => { e.stopPropagation(); const k = c.dataset.s; if (!CL || CL.swap || CL.paid || k === CL.step || !(k === 'vac' ? floorEls().length : walls().length)) return; Sound.tap(); toolTo(k); });
+      });
     }
     function clProg() {
       if (!CL) return;
       const c = (k) => E.panel.querySelector(`.cl-steps .b3-step[data-s="${k}"]`), v = c('vac'), d = c('dust'); if (!v || !d) return;
-      const left = [...E.dust.children, ...(E.mess ? E.mess.children : [])].filter((el) => !el.dataset.gone).length;
-      const pv = CL.step === 'vac' ? (CL.n0 ? Math.max(0, Math.min(100, (1 - left / CL.n0) * 100)) : 100) : 100;
-      const pd = CL.step === 'dust' && CL.wall.length ? CL.wall.filter((w) => w.dataset.gone).length / CL.wall.length * 100 : 0;
+      const fl = floorEls().length, wl = walls().length, pc = (left, n0) => (n0 ? Math.max(0, Math.min(100, (1 - left / n0) * 100)) : 100);
+      const pv = pc(fl, CL.n0), pd = pc(wl, CL.w0);
+      v.style.display = CL.n0 || !CL.w0 ? '' : 'none'; d.style.display = CL.w0 ? '' : 'none';      // 치울 게 처음부터 없던 도구는 칩도 없음
       v.querySelector('.pg i').style.width = pv.toFixed(0) + '%'; d.querySelector('.pg i').style.width = pd.toFixed(0) + '%';
-      v.classList.toggle('on', CL.step === 'vac'); v.classList.toggle('done', CL.step !== 'vac');
-      d.classList.toggle('on', CL.step === 'dust'); d.classList.toggle('off', CL.step === 'vac'); d.classList.toggle('done', CL.step === 'dust' && pd >= 100);
+      v.classList.toggle('on', CL.step === 'vac'); v.classList.toggle('done', !fl);
+      d.classList.toggle('on', CL.step === 'dust'); d.classList.remove('off'); d.classList.toggle('done', !wl);
     }
     function cancelClean() {
       if (!CL || mode !== 'clean' || CL.paid) return;
       const cl = CL; cl.off = true;
       E.dust.querySelectorAll('[data-gone]').forEach((el) => { el.getAnimations().forEach((a) => a.cancel()); el.removeAttribute('data-gone'); });
       if (E.mess) E.mess.querySelectorAll('[data-gone]').forEach((el) => { el.getAnimations().forEach((a) => a.cancel()); el.remove(); });
+      E.wdl.querySelectorAll('.pr-wdust').forEach((el) => { el.getAnimations().forEach((a) => a.cancel()); el.removeAttribute('data-gone'); el.style.opacity = ''; delete el.dataset.rub; delete el.dataset.hit; });
       const r = cl.snap ? Pet.cleanUndo(cl.snap) : { ok: false };
       endClean(true); dust(); hud();
       window.__cleanCancel = (window.__cleanCancel || 0) + 1;      // 확인용
@@ -14996,7 +15040,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         CLIP = (typeof PET_CLIPS !== 'undefined' && PET_CLIPS[PID]) || null; clipOn = ''; clearTimeout(clipT); clipReady = false;
         BB = typeof Baby !== 'undefined' ? Baby.key(PID) : ''; if (BB) CLIP = Baby.clip(PID);      // 197단계: 0~69 XP는 아기 그림 · 동작도 아기 칸으로
         HY = HYGIENE[SP.id] || HYGIENE.dog; homeKey = ''; Pet.home(SP.id);
-        { const z = RM.zones[0]; Pet.relocateDust((x, y) => y < z[1] * 100 - 0.5 || y > z[3] * 100 + 0.5 || x < z[0] * 100 - 0.5 || x > z[2] * 100 + 0.5, (seq) => dustPlace(D(), seq)); }
+        Pet.relocateDust((x, y, d) => { const z = dustZone(RM, d[4] === 'w' ? 'w' : 'f'); return y < z[1] * 100 - 0.5 || y > z[3] * 100 + 0.5 || x < z[0] * 100 - 0.5 || x > z[2] * 100 + 0.5; }, (seq, kind) => dustPlace(D(), seq, kind));
         const sec = h('section', 'room pr');
         const btn = (k, ic, l) => `<button class="it" type="button" data-k="${k}" aria-label="${l}" title="${l}">${ic}<b class="n"></b></button>`;
         const g = (k, ic, l, pop) => `<button class="pr-g ${k}" data-l="${l}" type="button"${pop ? ' aria-haspopup="dialog"' : ''}>${ic}<span class="gv"><em></em><span class="tr"><i></i></span></span></button>`;      // 298: 네 막대 모두 누르면 채우는 방법이 반짝
@@ -15006,7 +15050,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           <div class="pr-wall">${DRAFT_HOLE}</div><div class="pr-floorl"></div>
           <div class="rm-stage pr-stage" data-room="${SP.id}">
             ${SP.id === 'cat' ? `<div class="pr-win">${WIN_SVG}</div>` : ''}
-            <div class="pr-doors"><button class="rm-ent front" type="button" data-k="out" aria-label="Go outside" aria-haspopup="menu">${DOOR_FRONT}</button><button class="rm-ent bath" type="button" data-k="shampoo" aria-label="Bathroom">${DOOR_BATH}<b class="n"></b></button></div>${Grad.wallHTML()}<div class="pr-cabl"></div><div class="pr-rug"></div><div class="pr-dustl"></div><div class="pr-glowl" aria-hidden="true"></div><div class="pr-messl"></div><div class="pr-furn"></div><div class="pr-items"></div><div class="pr-toyb"></div>
+            <div class="pr-doors"><button class="rm-ent front" type="button" data-k="out" aria-label="Go outside" aria-haspopup="menu">${DOOR_FRONT}</button><button class="rm-ent bath" type="button" data-k="shampoo" aria-label="Bathroom">${DOOR_BATH}<b class="n"></b></button></div>${Grad.wallHTML()}<div class="pr-cabl"></div><div class="pr-rug"></div><div class="pr-dustl"></div><div class="pr-wdl"></div><div class="pr-glowl" aria-hidden="true"></div><div class="pr-messl"></div><div class="pr-furn"></div><div class="pr-items"></div><div class="pr-toyb"></div>
             <div class="rm-dog${BB ? ' baby' : ''}" data-expr="normal" style="bottom:${((1 - FEETF) * 100).toFixed(2)}%;aspect-ratio:${FR[2]}/${FR[3]}"><div class="rm-flip"><div class="rm-hop"><div class="pet-body">${BB ? `<span class="pet-spr big baby" style="${Baby.roomStyle(PID, FR, 0)}"></span><span class="pet-clip baby" style="${Baby.roomStyle(PID, FR, 0)}" hidden></span><style>${Baby.hideCss(PID)}</style><span class="bb-acc" style="${Baby.accStyle(PID, FR)}">${PetAcc.layer(Baby.accKey(PID), FR, Pet.accOf())}</span>` : `<span class="pet-spr big" data-sheet="${PID}" style="${sprStyle(PID, 'normal', FR)}"></span>${CLIP ? `<span class="pet-clip" style="${sprStyle(PID, 'normal', FR)};background-image:url(${CLIP.img});background-size:${CLIP.cols * 100}% ${CLIP.rows * 100}%" hidden></span>` : ''}${petAccSVG(PID, FR)}${PetAcc.layer(PID, FR, Pet.accOf())}`}</div><div class="rm-foam"></div><i class="pt-mouth" style="${mouthCss()}"></i></div></div><div class="bubble" lang="ko"></div><button type="button" class="tg-bub" hidden aria-label="Visit bonus: 30 coins. Tap to collect.">${coinIc()}<b>30</b></button></div>
             <div class="pr-furn pr-furnf"></div><div class="rm-shower"></div><div class="rm-fx"></div><span class="pr-palm" aria-hidden="true">${IC.pet}<i class="ph">${IC.love}</i></span>
             <button class="sponge" type="button" aria-label="Drag over your pet" hidden>${HY.tool === 'sponge' ? IC.sponge : TOOL_IC[HY.tool]}</button>
@@ -15034,7 +15078,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         { const lg = app.querySelector('.logo'); if (lg && !lg.querySelector('.pr-state')) { const ms = h('span', 'pr-state'); ms.setAttribute('role', 'img'); lg.appendChild(ms); } }
         if (away) app.setAttribute('data-vaway', '1'); else app.removeAttribute('data-vaway');   // 이름 옆 기분 얼굴
         E = { room: q('.pr-room'), wall: q('.pr-wall'), floorl: q('.pr-floorl'), stage: q('.pr-stage'), dog: q('.rm-dog'), flip: q('.rm-flip'), hop: q('.rm-hop'), body: q('.pet-body'), spr: q('.pet-spr'), bubble: q('.bubble'), fx: q('.rm-fx'), foam: q('.rm-foam'), shower: q('.rm-shower'),
-          dust: q('.pr-dustl'), mess: q('.pr-messl'), rug: q('.pr-rug'), cab: q('.pr-cabl'), furn: q('.pr-furn:not(.pr-furnf)'), furnF: q('.pr-furnf'), glow: q('.pr-glowl'), items: q('.pr-items'), vac: q('.pr-vac'), msg: q('.pr-msg'), panel: q('.pr-panel'), pop: q('.pr-pop'), tut: q('.pr-tut'), sleep: q('.pr-sleep'), clock: q('.pr-clock'), ckp: q('.pr-ckp'), sponge: q('.sponge'), card: q('.rm-card'), bar: q('.pr-bar'), tb: q('.pr-toyb'), mouth: q('.pt-mouth'), inv: q('.pr-inv'), shade: q('.pr-shade'), palm: q('.pr-palm'), state: app.querySelector('.logo .pr-state') || h('span'),
+          dust: q('.pr-dustl'), wdl: q('.pr-wdl'), mess: q('.pr-messl'), rug: q('.pr-rug'), cab: q('.pr-cabl'), furn: q('.pr-furn:not(.pr-furnf)'), furnF: q('.pr-furnf'), glow: q('.pr-glowl'), items: q('.pr-items'), vac: q('.pr-vac'), msg: q('.pr-msg'), panel: q('.pr-panel'), pop: q('.pr-pop'), tut: q('.pr-tut'), sleep: q('.pr-sleep'), clock: q('.pr-clock'), ckp: q('.pr-ckp'), sponge: q('.sponge'), card: q('.rm-card'), bar: q('.pr-bar'), tb: q('.pr-toyb'), mouth: q('.pt-mouth'), inv: q('.pr-inv'), shade: q('.pr-shade'), palm: q('.pr-palm'), state: app.querySelector('.logo .pr-state') || h('span'),
           g: { food: q('.pr-g.food'), water: q('.pr-g.water'), clean: q('.pr-g.clean'), aff: q('.pr-g.aff') }, btns: {} };
         sec.querySelectorAll('.it').forEach((b) => { E.btns[b.dataset.k] = b; });
         E.dm = q('.pr-dmenu'); E.btns.shampoo = q('.rm-ent.bath'); E.door = q('.rm-ent.front');      // 현관문 = Walk · Picnic 고르기 · 화장실 문 = 샤워 (아래 단추들과 같은 흐름)
