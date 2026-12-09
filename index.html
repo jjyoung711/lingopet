@@ -5966,7 +5966,7 @@ body.du-on #subbar .pnum{display:none}
 
 /* ───────── 감자밭 ───────── */
 /* 방 왼쪽 줄: 순위 → 지도 → 연속 학습 → 감자밭 */
-.pr-farm{position:absolute;left:6px;top:calc(var(--lc) + var(--lcs) * 2);z-index:3;width:42px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-farm{position:absolute;left:6px;top:calc(var(--lc) + var(--lcs));z-index:3;width:42px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pr-farm{overflow:visible}
 .pr-farm .fm-bd{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#ef4a3c;color:#fff;font:800 12px/19px var(--font-ui);text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .pr-farm .fm-bd[hidden]{display:none}
@@ -13042,6 +13042,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (sb && chip && chip.offsetWidth && sb.offsetWidth) {
         const h = hud.getBoundingClientRect(), c = chip.getBoundingClientRect();
         sb.style.right = 'auto'; sb.style.left = Math.round(c.left - 4 - sb.offsetWidth - h.left) + 'px'; sb.style.top = Math.round(c.top + (c.height - sb.offsetHeight) / 2 - h.top) + 'px';
+        const mp = hud.querySelector(':scope > .pr-map:not(.join-map)');      // 마을지도 = 불꽃 바로 왼쪽
+        if (mp && mp.offsetWidth) { mp.style.left = Math.round(c.left - 4 - sb.offsetWidth - 2 - mp.offsetWidth - h.left) + 'px'; mp.style.top = Math.round(c.top + (c.height - mp.offsetHeight) / 2 - h.top) + 'px'; }
       }
     }
     function wireFurn() {
