@@ -1642,6 +1642,8 @@ button.pr-g:active{transform:translateY(1px)}
 /* ── 펫 방: 화면 전체 (벽지·바닥 층 + 가구·펫 칸 + 떠 있는 정보·도구) ── */
 .app[data-screen="room"] .view{position:static;overflow:visible}
 .app[data-screen="room"] .top{position:relative;z-index:30}
+.app[data-screen="room"] .top,.app[data-screen="room"] .titlebar{pointer-events:none}      /* 맨 위 줄 빈 자리는 통과 → 코인 옆 Streak 불꽃이 눌림 */
+.app[data-screen="room"] .titlebar > *{pointer-events:auto}
 .app[data-screen="room"] .logo{flex:0 1 auto;margin-right:auto;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px -3px rgba(40,30,20,.4)}
 .app[data-screen="room"] .logo .pr-state{width:24px;height:24px;flex:none}
 .app[data-screen="room"] .logo .pr-state svg{width:24px;height:24px}
@@ -5964,7 +5966,7 @@ body.du-on #subbar .pnum{display:none}
 
 /* ───────── 감자밭 ───────── */
 /* 방 왼쪽 줄: 순위 → 지도 → 연속 학습 → 감자밭 */
-.pr-farm{position:absolute;left:6px;top:calc(var(--lc) + var(--lcs) * 3);z-index:3;width:42px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-farm{position:absolute;left:6px;top:calc(var(--lc) + var(--lcs) * 2);z-index:3;width:42px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pr-farm{overflow:visible}
 .pr-farm .fm-bd{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#ef4a3c;color:#fff;font:800 12px/19px var(--font-ui);text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .pr-farm .fm-bd[hidden]{display:none}
@@ -13035,6 +13037,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const hud = E.room.querySelector('.pr-hud'); if (!hud || !hud.offsetHeight) return;
       let y = 48 - 10;      // 첫 칸 = 위 48px (오른쪽 줄: 퀘스트 · 상점 · 앨범 · 서류가방 순서)
       hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.streak-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
+      /* Streak 불꽃: 맨 위 줄, 코인 칸 바로 왼쪽 (코인 숫자가 길어져도 안 겹치게 칸 위치를 재서 맞춤) */
+      const sb = hud.querySelector(':scope > .streak-cta'), chip = document.getElementById('btnMe');
+      if (sb && chip && chip.offsetWidth && sb.offsetWidth) {
+        const h = hud.getBoundingClientRect(), c = chip.getBoundingClientRect();
+        sb.style.right = 'auto'; sb.style.left = Math.round(c.left - 4 - sb.offsetWidth - h.left) + 'px'; sb.style.top = Math.round(c.top + (c.height - sb.offsetHeight) / 2 - h.top) + 'px';
+      }
     }
     function wireFurn() {
       const st = E.stage;
@@ -15109,7 +15117,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const offG = Pet.on((t) => { if (t === 'gift' && L.alive && v.isConnected) { homeKey = ''; renderHome(); } });      // 선물 가구를 받으면 방에 바로
         const off = Pet.on((t) => { if (t === 'change' && !busy && !mode && L.alive) { if (D() && D().status !== 'home') ended(); else hud(); } });
         const onSize = () => { const W2 = stageBox().width; if (!W2 || Math.abs(W2 - (E.lastW || 0)) < 0.5) return; stopWalk(); x = clampX(x * W2 / (E.lastW || W2)); E.lastW = W2; stopWalk(); E.dog.style.left = x + 'px'; };   // 크기가 바뀌어도 같은 비율 위치
-        if (window.ResizeObserver) { E.ro = new ResizeObserver(() => { fit(); onSize(); stackSide(); Grad.paint(E); }); E.ro.observe(E.room); } else L.on(window, 'resize', () => { fit(); onSize(); stackSide(); });
+        if (window.ResizeObserver) { E.ro = new ResizeObserver(() => { fit(); onSize(); stackSide(); Grad.paint(E); }); E.ro.observe(E.room); { const mc = document.getElementById('btnMe'); if (mc) E.ro.observe(mc); } } else L.on(window, 'resize', () => { fit(); onSize(); stackSide(); });
         fit(); onSize(); spotFit(); { const sp1 = Pet.spot('home'); if (sp1) { x = clampX(sp1[0] * stageBox().width); E.dog.style.left = x + 'px'; } }
         pickWire();      // 299단계: 꾹 눌러 들어 옮기기
         /* 뒤로(화면 버튼·휴대폰 뒤로): 열린 창 → 청소 → 목욕 순서로 먼저 닫음 */
