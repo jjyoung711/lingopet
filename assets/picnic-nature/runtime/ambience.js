@@ -7,7 +7,7 @@
   const tracks = {
     beach: [
       { file: 'beach/waves-loop.mp3', gain: .65, loop: true },
-      { file: 'beach/geese.mp3', gain: .31, first: [8, 18], repeat: [25, 48] },
+      { file: 'beach/geese.mp3', gain: .7, manual: true },      // 기러기 무리가 하늘을 지날 때만 (화면 속 기러기와 같이)
     ],
     camp: [
       { file: 'camp/fire-loop.mp3', gain: .62, loop: true, fire: true },
@@ -89,7 +89,7 @@
         if (!permitted(c)) {
           stopChannel(c); clearTimeout(c.timer); c.timer = null;
         } else if (c.spec.loop) play(c);
-        else schedule(c);
+        else if (!c.spec.manual) schedule(c);
       });
     }
     function ensureGraph(allowCreate) {
@@ -137,6 +137,7 @@
         if (level && navigator.userActivation && navigator.userActivation.isActive) unlock();
         else update();
       },
+      once(name) { const c = channels.find(x => x.spec.manual && x.spec.file.includes(name)); if (c && permitted(c)) { stopChannel(c); play(c); } },
       setFire(v) { if (hasFire !== !!v) { hasFire = !!v; update(); } },
       destroy() {
         stopped = true;

@@ -120,10 +120,18 @@
     }
   }
 
+  const GOOSE_SVG='<svg viewBox="0 0 104 64" aria-hidden="true"><polygon points="30,34 10,29 13,41" fill="#cfc7b8"/><ellipse cx="50" cy="36" rx="25" ry="9.5" fill="#f4f0e7" stroke="#b9b1a2" stroke-width="1.4"/><path d="M68 32 C80 30 83 24 84 20" fill="none" stroke="#f4f0e7" stroke-width="8" stroke-linecap="round"/><circle cx="87" cy="19" r="6" fill="#f4f0e7" stroke="#b9b1a2" stroke-width="1.2"/><polygon points="92,17.5 103,21.5 92,24" fill="#f29a2e"/><circle cx="88.5" cy="17.5" r="1.4" fill="#33281d"/><polygon class="wu" points="36,31 54,30 66,3 42,9" fill="#e6dece" stroke="#b9b1a2" stroke-width="1.3" stroke-linejoin="round"/><polygon class="wd" points="36,38 56,38 70,60 42,55" fill="#e6dece" stroke="#b9b1a2" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  const POOP_SVG='<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="32" rx="16" ry="7" fill="#7b4c22"/><ellipse cx="20" cy="23" rx="12" ry="7" fill="#8e5a29"/><ellipse cx="20" cy="14.5" rx="8" ry="5.5" fill="#a06830"/><path d="M20 4 C24 7 22 9 20 9.5 C18 9 17 7 20 4Z" fill="#a06830"/><ellipse cx="16" cy="12.5" rx="2.4" ry="1.6" fill="#c08a4c" opacity=".7"/><circle cx="15.5" cy="23" r="2.3" fill="#fff"/><circle cx="24.5" cy="23" r="2.3" fill="#fff"/><circle cx="16" cy="23.4" r="1.1" fill="#2b1b0e"/><circle cx="25" cy="23.4" r="1.1" fill="#2b1b0e"/></svg>';
+  function makeFlock(stage) {
+    const box=document.createElement('div');box.className='pk-geese';box.setAttribute('aria-hidden','true');
+    const geese=[0,1,2].map(i=>{const g=document.createElement('span');g.className='pk-gs';g.innerHTML=GOOSE_SVG;g.querySelector('.wd').style.animationDelay=(-.25-i*.07)+'s';g.querySelector('.wu').style.animationDelay=(-i*.07)+'s';box.appendChild(g);return g;});
+    stage.appendChild(box);return {box,geese};
+  }
+
   function makeEventButton(kind, base, stage) {
     const button=document.createElement('button');button.type='button';
     button.dataset.picnicEvent=kind;
-    button.setAttribute('aria-label',({bottle:'유리병 편지 열기',crab:'꽃게 잡기',star:'별똥별 잡기'})[kind]);
+    button.setAttribute('aria-label',({bottle:'Open the bottle letter',crab:'Crab, 10 coins',star:'Catch the shooting star',goose:'Pick up, 10 coins'})[kind]);
     css(button,{position:'absolute',zIndex:'4001',margin:'0',padding:'0',background:'transparent',
       border:'0',borderRadius:'50%',boxShadow:'none',cursor:'pointer',touchAction:'manipulation',
       overflow:'visible',lineHeight:'0',boxSizing:'border-box',transform:'translate(-50%,-50%)',
@@ -133,11 +141,14 @@
     css(contact,{position:'absolute',pointerEvents:'none',borderRadius:'50%',height:'10%',
       bottom:'12%',width:'67%',background:'radial-gradient(ellipse,rgba(104,76,45,.22),rgba(133,93,50,.12) 38%,transparent 75%)'});
     if(kind!=='star')button.appendChild(contact);
-    const art=document.createElement(kind==='crab'?'span':'img');art.setAttribute('aria-hidden','true');
-    if(kind!=='crab'){art.alt='';art.draggable=false;art.src=base+(kind==='bottle'?'letter-bottle.webp':'shooting-star.webp');}
+    const art=document.createElement(kind==='crab'||kind==='goose'?'span':'img');art.setAttribute('aria-hidden','true');
+    if(kind==='goose'){art.className='pk-poop';art.innerHTML=POOP_SVG;}
+    if(kind!=='crab'&&kind!=='goose'){art.alt='';art.draggable=false;art.src=base+(kind==='bottle'?'letter-bottle.webp':'shooting-star.webp');}
     css(art,{position:'absolute',maxWidth:'none',maxHeight:'none',pointerEvents:'none',display:'block',border:'0',objectFit:'contain'});
     if(kind==='crab'){css(art,{backgroundImage:'url("'+base+'flower-crab-walk.webp")',backgroundSize:'400% 300%',backgroundRepeat:'no-repeat'});}
-    button.appendChild(art);stage.appendChild(button);return {button,art,contact};
+    button.appendChild(art);
+    if(kind==='crab'){const bb=document.createElement('span');bb.className='pk-cbb in';bb.setAttribute('aria-hidden','true');bb.innerHTML='<b>10</b><i class="pk-cbc"></i>';button.appendChild(bb);}      // 꽃게 머리 위 10코인 말풍선
+    stage.appendChild(button);return {button,art,contact};
   }
 
   function mount(options) {
@@ -163,7 +174,7 @@
     if(fire){attachFire();flame.src=base+'campfire-blaze.webp';}
     function end(e,reason){
       if(events.get(e.kind)!==e)return;
-      events.delete(e.kind);e.button.remove();
+      events.delete(e.kind);e.button.remove();if(e.fly)e.fly.box.remove();
       if(reason==='hit'){
         try{if(onHit)onHit(e.kind);}finally{if(e.onEnd)e.onEnd(reason);}
       }else if(e.onEnd)e.onEnd(reason);
@@ -214,6 +225,26 @@
         css(contact,{height:Math.max(3,width*.09)+'px',width:(width*.72)+'px',bottom:'19%'});
         css(art,{width:width+'px',height:width*200/280+'px',backgroundPosition:(f%4*100/3)+'% '+(Math.floor(f/4)*50)+'%'});
         css(button,{width:Math.max(46,width*.94)+'px',height:Math.max(46,width*200/280)+'px'});
+      }else if(kind==='goose'){
+        const gw=clamp(scale*.11,40,76), pw=clamp(scale*.075,34,50), fly=4.2, drop=e.dropAt||1.9, fall=1.25;
+        const skyY=(frame.y+frame.height*.15)*h, yg=e.yg==null?(e.yg=within(Math.max(shoreY+frame.height*h*.12,h*.52)+h*e.offset*.7,h,34)):e.yg;
+        const xDrop=w*blend(-.12,1.12,drop/fly);
+        if(still){x=e.x*w;y=yg;if(e.fly)e.fly.box.style.display='none';}
+        else{
+          const fp=clamp(age/fly,0,1);
+          if(e.fly){
+            const lx=w*blend(-.12,1.12,fp), ly=skyY+Math.sin(age*2.2)*4;
+            e.fly.box.style.display=fp>=1?'none':'block';
+            e.fly.box.style.setProperty('--w',gw+'px');
+            e.fly.geese.forEach((g,i)=>{const off=[[0,0],[-gw*.78,-gw*.34],[-gw*.78,gw*.34]][i];g.style.left=(lx+off[0])+'px';g.style.top=(ly+off[1]+Math.sin(age*2.2+i)*2)+'px';});
+          }
+          const u=clamp((age-drop)/fall,0,1);
+          x=xDrop;y=blend(skyY+gw*.25,yg,u*u);rotation=u<1?u*360:0;
+        }
+        css(contact,{height:Math.max(3,pw*.18)+'px',width:(pw*.9)+'px',bottom:'4%'});
+        css(art,{width:pw+'px',height:pw+'px',transform:'rotate('+rotation+'deg)'});
+        css(button,{width:Math.max(46,pw*1.1)+'px',height:Math.max(46,pw*1.1)+'px',display:(still||age>=drop)?'grid':'none'});
+        opacity=clamp((1-p)*7,0,1);
       }else{
         const q=still?.57:smooth(p);
         x=within(w*blend(.10,.86,q),w,24);
@@ -261,11 +292,12 @@
     resize();
     return {
       show(kind,config={}) {
-        if(dead||events.has(kind)||!(place==='beach'?['crab','bottle']:['star']).includes(kind))return false;
+        if(dead||events.has(kind)||!(place==='beach'?['crab','bottle','goose']:['star']).includes(kind))return false;
         if(kind==='star')measureSkyClearance();
         const parts=makeEventButton(kind,base,stage);
-        const e={kind,...parts,started:time,duration:kind==='bottle'?5:kind==='crab'?10.5:(still?8:4.2),
+        const e={kind,...parts,started:time,duration:kind==='bottle'?5:kind==='crab'?10.5:kind==='goose'?(still?8:11.5):(still?8:4.2),dropAt:1.9,
           x:.31+Math.random()*.36,offset:Math.random()*.14,direction:Math.random()<.5?-1:1,onEnd:config.onEnd};
+        if(kind==='goose'&&!still)e.fly=makeFlock(stage);
         events.set(kind,e);
         ['pointerdown','pointerup','touchstart','touchend','mousedown','mouseup'].forEach(type=>
           e.button.addEventListener(type,ev=>ev.stopPropagation(),{passive:true}));

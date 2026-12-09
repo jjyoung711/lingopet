@@ -19,3 +19,21 @@ body:has(.pk-stage[data-dest="camp"]) .top #btnBack {
   color: #fffaf0;
   text-shadow: 0 1px 3px rgba(12, 18, 46, .72);
 }
+/* 코인 말풍선 (꽃게·참새): 머리 위에 숫자 + 동전, 누르면 코인 */
+.pk-cbb{display:flex;align-items:center;gap:4px;box-sizing:border-box;padding:4px 9px 4px 8px;border:0;border-radius:15px;background:#fff;color:#7a4a00;font:900 15px/1 system-ui,sans-serif;box-shadow:0 2px 7px rgba(30,20,8,.3);white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;z-index:4002}
+.pk-cbb::after{content:"";position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:#fff;transform:rotate(45deg);border-radius:0 0 3px 0}
+.pk-cbb.in{position:absolute;left:50%;top:-2px;transform:translate(-50%,-100%);pointer-events:none}
+.pk-cbb.sep{position:absolute;transform:translate(-50%,-100%)}
+.pk-cbb b{font-weight:900}
+.pk-cbc{display:block;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe27a,#f5b82e 72%);box-shadow:inset 0 0 0 2px #e09a14}
+.pk-cbb.pop{animation:pkCbPop .55s ease-out forwards;pointer-events:none}
+@keyframes pkCbPop{to{margin-top:-34px;opacity:0;scale:1.15}}
+@media (prefers-reduced-motion:reduce){.pk-cbb.pop{animation:pkCbFade .3s forwards}@keyframes pkCbFade{to{opacity:0}}}
+/* 기러기 무리 (하늘을 지나감) */
+.pk-geese{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:4000}
+.pk-gs{position:absolute;width:var(--w);height:calc(var(--w)*.62);margin:calc(var(--w)*-.31) 0 0 calc(var(--w)*-.5)}
+.pk-gs svg{display:block;width:100%;height:100%;overflow:visible}
+.pk-gs .wu,.pk-gs .wd{animation:pkWing .5s steps(1) infinite}
+.pk-gs .wd{animation-delay:-.25s}
+@keyframes pkWing{0%{opacity:1}50%{opacity:0}}
+.pk-poop svg{display:block;width:100%;height:100%;overflow:visible}

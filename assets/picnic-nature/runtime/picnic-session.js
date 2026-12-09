@@ -2,8 +2,9 @@
 (function (global) {
   'use strict';
 
-  const rewards = Object.freeze({ bottle: 20, crab: 10, star: 20 });
-  const labels = { bottle: '병 속의 편지', crab: '꽃게를 발견했어요', star: '별똥별을 잡았어요' };
+  const rewards = Object.freeze({ bottle: 20, crab: 10, star: 20, goose: 10 });
+  const labels = { bottle: '병 속의 편지', crab: 'Crab', star: '별똥별을 잡았어요', goose: 'Goose gift' };
+  const silent = new Set(['crab', 'goose']);      // 말풍선·주운 것으로 충분: 안내 창 없이 코인만
   const letters = [
     '오늘 하루, 네가 좋아하는 순간을 하나 만나길 바라.',
     '조금 늦게 피는 꽃도 자기 계절을 만나요. 오늘은 네 속도로 가요.',
@@ -42,6 +43,14 @@
     if (kind === 'bottle') {
       if (visit.dest !== 'beach' || fraction(key) >= 0.10 || age < 1200) return null;
       return { id: key, kind, message: letters[Math.floor(fraction(key + ':letter') * letters.length)] };
+    }
+    if (kind === 'goose') {
+      // 바닷가: 기러기 무리가 지나가며 똥을 떨어뜨림 — 95초마다 한 번, 같은 창에서는 받은 걸로 기록
+      if (visit.dest !== 'beach') return null;
+      const gw = 95000, gn = Math.floor(age / gw), gid = key + ':' + gn;
+      const goff = gn === 0 ? 14000 + fraction(gid) * 16000 : 6000 + fraction(gid) * (gw - 26000);
+      if (age % gw < goff || age % gw > goff + 2600) return null;
+      return { id: gid, kind };
     }
     if (kind !== (visit.dest === 'beach' ? 'crab' : 'star')) return null;
     // One passage in each fixed-length window. A missed visit to the screen never
@@ -89,7 +98,7 @@
         const result = await award(payload);
         if (result && (result.dup || result.granted)) {
           redeemed.add(event.id);
-          if (result.granted && isCurrent() && notice) notice(payload);
+          if (result.granted && isCurrent() && notice && !silent.has(kind)) notice(payload);
         } else {
           throw Error('Wallet did not accept the reward');
         }
@@ -116,13 +125,14 @@
         active.delete(event.kind);
       } else {
         offered.set(event.kind, event.id);
+        if (event.kind === 'goose' && sound.once) sound.once('geese');      // 기러기 울음은 기러기가 보일 때
       }
     }
     function poll() {
       if (stopped || suspended || document.hidden) return;
       if (!isCurrent()) { destroy(); return; }
       const t = now();
-      if (visit.dest === 'beach') offer(plan(visit, 'bottle', t));
+      if (visit.dest === 'beach') { offer(plan(visit, 'bottle', t)); offer(plan(visit, 'goose', t)); }
       const wanderingKind = visit.dest === 'beach' ? 'crab' : 'star';
       offer(plan(visit, wanderingKind, t));
     }

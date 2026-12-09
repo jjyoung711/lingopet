@@ -3444,6 +3444,8 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 .dr-img.bad{visibility:hidden}
 
 /* 산책 미로: 앱 머리줄을 숨기고 화면 전체를 미로에 (미로 자체 머리줄에 나가기·시간·코인) */
+/* 가구 가게: 카드에 가구 이름 없음 (그림·가격만) */
+.sh-tier>.sh-nm{display:none!important}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -5380,7 +5382,8 @@ svg.il.zv image{image-rendering:auto}
 .pk-hit{position:absolute;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
 .pk-front .pk-hit{display:none}
 .pk-ball{transition:transform .8s}
-.pk-it.pk-bop{animation:vsBop .4s}
+.pk-it.pk-bop{animation:pkBop .34s ease-out;transform-origin:50% 92%}      /* 조각상 톡: 옆으로 가지 않고 제자리에서 살짝 */
+@keyframes pkBop{45%{transform:translateY(-1.6%) scale(1.025)}}
 .pk-pet{position:absolute;z-index:5;pointer-events:none;will-change:left,top}
 .pk-scene .pk-pet{transform:none}
 .pk-scene .pk-pet{pointer-events:auto;cursor:grab}.pk-scene.pk-editing .pk-pet,.pk-scene .pk-pet.pk-yride{pointer-events:none}      /* 299단계: 펫을 꾹 눌러 들기 (꾸미기·놀이기구 중에는 가구가 먼저) */      /* 298단계: 방의 .rm-dog 가운데 맞춤(translateX(-50%))이 마당에서도 걸려 펫이 늘 반 폭만큼 왼쪽에 그려졌음 — setPet이 이미 가운데를 맞춤 */
@@ -5960,6 +5963,9 @@ body.du-on #subbar .pnum{display:none}
 /* ───────── 감자밭 ───────── */
 /* 방 왼쪽 줄: 순위 → 지도 → 연속 학습 → 감자밭 */
 .pr-farm{position:absolute;left:6px;top:calc(var(--lc) + var(--lcs) * 3);z-index:3;width:42px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-farm{overflow:visible}
+.pr-farm .fm-bd{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#ef4a3c;color:#fff;font:800 12px/19px var(--font-ui);text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.pr-farm .fm-bd[hidden]{display:none}
 .pr-farm img{width:34px;height:34px;object-fit:contain;display:block;pointer-events:none}
 .pr-farm:active{transform:scale(.94)}
 
@@ -16378,7 +16384,25 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const s = P.el.style; s.setProperty('transition', ms && !RM_() ? `left ${ms}ms linear, top ${ms}ms linear, width ${Math.min(ms, 300)}ms ease, height ${Math.min(ms, 300)}ms ease` : 'none', 'important');      // .rm-dog의 transition:none!important를 이김
         s.left = (x - w0 / 2) + 'px'; s.top = (y - h0) + 'px'; s.width = w0 + 'px'; s.height = h0 + 'px'; s.zIndex = z != null ? z : 10 + Math.round(y / st.H * 1000) * 3 + 1;
       }
-      function expr(e) { const P = st.pet; if (P.bb) return; const sp = P.el.querySelector('.pet-spr'); if (sp) try { PetSheet.apply(sp, P.pid, e); } catch (er) { /* 무시 */ } }
+      /* 텐트 낮잠: 방에서 쓰는 '자는 그림'(눈 감고 웅크림)으로 바꿈 — 깨면(표정이 바뀌면) 원래대로. 자는 그림이 없는 펫은 Zzz만. 돌려주는 값 = 그림에 Z가 이미 있음 */
+      function sleepPose(on) {
+        const P = st.pet, body = P.el.querySelector('.pet-body'); if (!body) return false;
+        const spr = body.querySelector('.pet-spr'), old = body.querySelector('.pk-slp');
+        if (old) { clearInterval(old._t); old.remove(); }
+        if (spr) spr.style.visibility = '';
+        P.el.classList.remove('pk-asleep'); if (!on || !spr) return false;
+        let CL = null; try { CL = P.bb ? Baby.clip(P.pid) : (typeof PET_CLIPS !== 'undefined' ? PET_CLIPS[P.pid] : null); } catch (e) { CL = null; }
+        const q = CL && CL.seq && CL.seq.sleep; if (!q || !q.length) return false;
+        const el = document.createElement('span'); el.className = 'pet-clip pk-slp' + (P.bb ? ' baby' : '');
+        el.style.cssText = P.bb ? Baby.roomStyle(P.pid, P.fr, 0) : `${sprStyle(P.pid, 'normal', P.fr)};background-image:url(${CL.img});background-size:${CL.cols * 100}% ${CL.rows * 100}%`;
+        spr.after(el);
+        let i = 1, lie = CL.seq.lie2 ? CL.seq.lie2[0] : null;
+        const show = () => { let f; if (lie != null) { f = lie; lie = null; } else { f = q[Math.min(q.length - 1, i)]; i = i >= q.length - 1 ? 1 : i + 1; } el.style.backgroundPosition = `${(f % CL.cols) / Math.max(1, CL.cols - 1) * 100}% ${Math.floor(f / CL.cols) / Math.max(1, CL.rows - 1) * 100}%`; el.dataset.f = f; };
+        show(); el._t = setInterval(() => { if (!el.isConnected) { clearInterval(el._t); return; } show(); }, (CL.ms && CL.ms.sleep) || 900);
+        spr.style.visibility = 'hidden'; P.el.classList.add('pk-asleep');
+        return !!(CL.zzIn && CL.zzIn.sleep);
+      }
+      function expr(e) { const P = st.pet; if (P.el.classList.contains('pk-asleep')) sleepPose(false); if (P.bb) return; const sp = P.el.querySelector('.pet-spr'); if (sp) try { PetSheet.apply(sp, P.pid, e); } catch (er) { /* 무시 */ } }
       function face(dir) { if (NO_FLIP.has(st.pet.pid)) return; st.pet.el.style.setProperty('--face', dir); }
       function walkTo(x, y, hgt, z) {
         { const P = st.pet; if (P.out && !(z != null && P.out.z === z)) { const o = P.out; P.out = null; const sc = st, tk = st.token; return o().then(() => (st === sc && st.token === tk ? walkTo(x, y, hgt, z) : null)); } }      // 300단계: 가구 안·위에 있으면 먼저 뛰어 내려와서(텐트는 입구로) 걸음 — 몸이 가구를 통과하지 않게
@@ -16435,6 +16459,29 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const bird = fx('sparrow', 'fly', sx, sy, w, z, { keep: true }); if (!bird) return false;
         st.bird = bird; bird.classList.add('pk-bird'); const flip = fromR ? 'scaleX(-1)' : 'none';      // 그림은 오른쪽을 봄 → 오른쪽에서 오면 왼쪽을 보게
         bird.style.transform = flip; bird.style.transformOrigin = '50% 58%';
+        /* 참새 머리 위 20코인 말풍선: 누르면 코인 (90초 창마다 한 번 · 받은 창은 기록이라 새로 고쳐도 다시 안 줌) */
+        try {
+          const win = Math.floor((Pet.now() - st.v.from) / 90000), rid = 'picnic:bird:' + st.v.id + ':' + win;
+          if (!(Pet.S.seen && Object.prototype.hasOwnProperty.call(Pet.S.seen, rid))) {
+            const sc0 = st, bb = mk('button', 'pk-cbb sep', '<b>20</b><i class="pk-cbc"></i>'); bb.type = 'button'; bb.setAttribute('aria-label', 'Sparrow, 20 coins'); bb.style.visibility = 'hidden';
+            ['pointerdown', 'pointerup', 'touchstart', 'mousedown'].forEach((t) => bb.addEventListener(t, (e) => e.stopPropagation(), { passive: true }));
+            st.stage.appendChild(bb); let live = true; bird.style.pointerEvents = 'auto'; bird.style.cursor = 'pointer';
+            const claim = (ev) => {
+              if (ev) ev.stopPropagation(); if (!live || st !== sc0) return;
+              let r = null; try { const w = Pet.picnicNow(); if (w && w.id === sc0.v.id) r = Pet.judge(rid, 'bonus', 'picnic', 'Sparrow', 20); } catch (e) { r = null; }
+              if (!(r && (r.dup || (r.ok && !r.queued && r.delta === 20)))) return;
+              live = false; bird.style.pointerEvents = 'none'; bb.classList.add('pop'); try { Sound.cash(); } catch (e) { /* 무시 */ } setTimeout(() => bb.remove(), 600);
+            };
+            bb.addEventListener('click', claim); bird.addEventListener('click', claim);
+            const track = () => {
+              if (!live || !bird.isConnected || st !== sc0) { if (live) bb.remove(); return; }
+              const rb = bird.getBoundingClientRect(), rs = sc0.stage.getBoundingClientRect();
+              bb.style.left = (rb.left + rb.width / 2 - rs.left) + 'px'; bb.style.top = (rb.top - rs.top - 2) + 'px';
+              bb.style.visibility = (+getComputedStyle(bird).opacity) < 0.6 ? 'hidden' : 'visible'; requestAnimationFrame(track);
+            };
+            requestAnimationFrame(track);
+          }
+        } catch (e) { /* 말풍선 없이 평소처럼 */ }
         const gone = () => !st || !bird.isConnected || !st.boxes[id] || st.boxes[id].v !== bx.v || st.boxes[id].gx !== bx.gx || st.boxes[id].gy !== bx.gy;      // 새집을 치우거나 옮기면 그만
         const end = () => { if (bird.isConnected) bird.remove(); if (st && st.bird === bird) st.bird = null; if (done) done(); };
         const pose = (clip) => { const fi = F.clips[clip].frames[0]; bird.style.backgroundPosition = `${fi / (F.cols - 1) * 100}% 0%`; };
@@ -16700,7 +16747,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           expr('happy'); st.pet.el.querySelector('.rm-hop').classList.add('pk-sit');
           later(() => { if (!ok()) return; st.pet.el.querySelector('.rm-hop').classList.remove('pk-sit'); const [nx, ny] = near(); expr('normal'); walkTo(nx, ny); }, 3200);
         } else if (kind === 'nap') {
-          expr('normal'); const z = st.pet.el.querySelector('.pk-zz'); z.hidden = false;
+          expr('normal'); const z = st.pet.el.querySelector('.pk-zz'); z.hidden = sleepPose(true);
         } else if (kind === 'shade_rest' || kind === 'rest_or_volley') {
           expr('normal'); st.pet.el.querySelector('.pet-body').classList.add('pk-bliss');
           later(() => { if (ok()) st.pet.el.querySelector('.pet-body').classList.remove('pk-bliss'); }, 5000);
@@ -16750,7 +16797,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           clearTimeout(d.timer); clearTimeout(d.hold); { const el = itEl(d.id); if (el) el.classList.remove('pk-hold'); }
           if (!d.lift) return;                                              // 톡 누르기 → click에서 놀기
           if (!st.edit) { st.noClick = true; setTimeout(() => { if (st) st.noClick = false; }, 450); }      // 꾹 누른 뒤에는 놀기를 하지 않음
-          if (d.moved) { const at = Pet.S.picnic.scene[st.dest].items[d.id]; Pet.picnicMove(d.id, at.x, at.y); drawItems(); try { Sound.bounce ? Sound.bounce(0.5) : Sound.tap(); } catch (er) { /* 무시 */ } return; }
+          if (d.moved) { const at = Pet.S.picnic.scene[st.dest].items[d.id]; Pet.picnicMove(d.id, at.x, at.y); drawItems(); unhide(); try { Sound.bounce ? Sound.bounce(0.5) : Sound.tap(); } catch (er) { /* 무시 */ } return; }
           if (!st.edit) drawItems(); storeTag(d.id);      // 300단계: 꾹 누른 뒤 그대로 떼면 그 가구 위에 Store (이동 단추·보관 상자 없이)
         };
         document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
@@ -16827,11 +16874,34 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         sh.querySelector('.pk-sh-shop').addEventListener('click', () => { Sound.tap(); sh.remove(); openShop(st.dest); });
         st.root.appendChild(sh);
       }
+      /* 펫이 앞쪽 가구에 가려지는 정도(0~1) · 가려지지 않는 빈 자리 고르기 — 의자·텐트 뒤에 펫이 숨지 않게 */
+      function covered(x, y) {
+        const h0 = baseH(), w0 = h0 * st.pet.ar, x0 = x - w0 / 2, x1 = x + w0 / 2, y0 = y - h0; let worst = 0;
+        Object.values(st.boxes).forEach((bx) => {
+          if (bx.v.prop || bx.gy <= y + 2) return;      // 뒤에 있는 가구·땅 소품은 가리지 않음
+          const b = bx.v.bounds || [0, 0, 1, 1], L = bx.L + b[0] * bx.sz, R = bx.L + b[2] * bx.sz, T = bx.T + b[1] * bx.sz, B = bx.T + b[3] * bx.sz;
+          const ox = Math.max(0, Math.min(x1, R) - Math.max(x0, L)), oy = Math.max(0, Math.min(y, B) - Math.max(y0, T));
+          worst = Math.max(worst, ox * oy / (w0 * h0));
+        });
+        return worst;
+      }
+      function freeSpot() {
+        let best = null, bc = 9;
+        for (let k = 0; k < 18; k++) {
+          const x = st.W * (0.15 + Math.random() * 0.7), y = st.H * (st.g.top + 0.12 + Math.random() * (0.95 - st.g.top - 0.12)), c = covered(x, y);
+          if (c < bc) { bc = c; best = [x, y]; if (c < 0.1) break; }
+        }
+        return best;
+      }
+      function unhide() {      // 지금 자리가 가구 뒤에 가려져 있으면 보이는 자리로
+        if (!st || st.pet.out || st.lifted || st.edit || covered(st.pet.x, st.pet.y) <= 0.3) return;
+        const q = freeSpot(); if (q) setPet(q[0], q[1]);
+      }
       function idle() {      // 가끔 빈 땅으로 몇 걸음 (놀이 중이 아닐 때만)
         if (!st) return;
         later(() => {
           if (!st || st.edit || document.hidden) { idle(); return; }
-          if (Date.now() - st.lastAct > 7000) { const tok = ++st.token, x = st.W * (0.15 + Math.random() * 0.7), y = st.H * (st.g.top + 0.12 + Math.random() * (0.95 - st.g.top - 0.12)); expr('normal'); walkTo(x, y).then(() => { if (st && st.token === tok) st.lastAct = Date.now(); }); st.lastAct = Date.now(); }
+          if (Date.now() - st.lastAct > 7000) { const tok = ++st.token, q = freeSpot(), x = q[0], y = q[1]; expr('normal'); walkTo(x, y).then(() => { if (st && st.token === tok) st.lastAct = Date.now(); }); st.lastAct = Date.now(); }
           idle();
         }, 6000 + Math.random() * 4000);
       }
@@ -16862,6 +16932,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           }
 
           Shell.title(destName(dest)); Shell.back(() => Shell.go(Room, {})); Sound.song('calm');      // 뒤로 = 보기만 닫음 (체류는 그대로)
+          try { Sound.hold(true); } catch (e) { /* 무시 */ }      // 마당·바닷가·캠핑장은 자기 소리가 있어서 배경음악은 자동으로 끔 (나가면 다시)
           v.classList.remove('scroll');
           const sec = mk('section', 'room pr full pk-scene', `<div class="pr-room pk-room"><div class="pk-stage" data-dest="${dest}">${img(DATA.dest[dest].bg, 'pk-bg')}<div class="pk-layer"></div></div>
             <div class="pk-hud"><span class="pk-time" role="timer" aria-label="Time left">⏱ <b></b></span><span class="pk-tools"><button class="pk-tool pk-shop" type="button" aria-label="Shop">${IC.shop}</button></span>
@@ -16870,7 +16941,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           st = { v: w, dest, root: sec, stage: sec.querySelector('.pk-stage'), bgEl: sec.querySelector('.pk-bg'), layer: sec.querySelector('.pk-layer'), token: 0, edit: false, timers: [], boxes: {}, lastAct: Date.now() };
           st.pet = petEl(); st.layer.parentNode.appendChild(st.pet.el); st.pet.el.style.position = 'absolute';
           geo(); drawItems();
-          const start = () => { if (!st) return; geo(); drawItems(); const sp = Pet.spot(dest); if (sp) { const q = pkFloor({ x: sp[0] * st.W, y: sp[1] * st.H }); setPet(q.x, q.y); } else { const footY = st.H * Math.min(0.92,st.g.top + 0.42); setPet(PICNIC_COLLECTION.arrivalX(st,baseH(),footY),footY); } };      // 299단계: 들어 옮겨 둔 자리
+          const start = () => { if (!st) return; geo(); drawItems(); const sp = Pet.spot(dest); if (sp) { const q = pkFloor({ x: sp[0] * st.W, y: sp[1] * st.H }); setPet(q.x, q.y); } else { const footY = st.H * Math.min(0.92,st.g.top + 0.42); setPet(PICNIC_COLLECTION.arrivalX(st,baseH(),footY),footY); } unhide(); };      // 299단계: 들어 옮겨 둔 자리
           start();
           st.picnicNature = window.LingoPetPicnicNature.mount({st, Pet, AudioHub, Sound});
           st.layer.parentNode.appendChild(st.pet.el);
@@ -16889,6 +16960,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         },
         unmount() {
           if (clubHost) { clubHost.destroy(); clubHost=null; return; }
+          try { Sound.hold(false); } catch (e) { /* 무시 */ }
           if (!st) return; if (st.picnicNature) st.picnicNature.destroy(); if (st.pick) { st.pick.destroy(); st.pick = null; } stopYardAction(); if (st.offDoc) st.offDoc(); st.timers.forEach(clearTimeout); removeEventListener('resize', st.onR); if (st.ro) st.ro.disconnect(); st = null;      // 애니메이션만 정리 (체류는 그대로)
         },
       };
@@ -16928,13 +17000,21 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!fv) return; const r = fv.stage.getBoundingClientRect(), W = r.width || 1, H = r.height || 1, [bw, bh] = DATA.dest[fv.dest].size || [1536, 1024];
         const s0 = Math.max(W / bw, H / bh), dw = bw * s0, dh = bh * s0, ox = (W - dw) / 2, oy = (H - dh) / 2, U = Math.min(dw, Math.max(W, H * 0.8));
         fv.bg.style.cssText = `left:${ox}px;top:${oy}px;width:${dw}px;height:${dh}px`;
-        fv.layer.replaceChildren();
+        fv.layer.replaceChildren(); let fire = null;
         Object.entries(fv.pk[fv.dest] || {}).forEach(([id, at]) => {
           const v = C.ITEM[id]; if (!v || !Array.isArray(at)) return; const f = v.prop ? null : C.famOf(v), sz = (v.prop ? v.w : f.w) * U, gx = at[0] * W, gy = at[1] * H, L = gx - v.ground[0] * sz, T = gy - v.ground[1] * sz, z = 10 + Math.round(at[1] * 1000) * 3;
+          if (fv.dest === 'camp' && (v.fam === 'campfire' || id === 'camp.default.campfire')) fire = { L, T, sz, z, v };      // 친구 캠핑장의 모닥불 자리 (불꽃은 아래에서 얹음)
           const e = mk('div', 'pk-it', img(v.id === 'camp.default.campfire' ? PICNIC_COLLECTION.hearth(fv.pk.camp,C.ITEM) : v.img)); e.style.cssText = `left:${L}px;top:${T}px;width:${sz}px;height:${sz}px;z-index:${z}`; fv.layer.appendChild(e);
           if (v.front) { const fr = mk('div', 'pk-it', img(v.front)); fr.style.cssText = e.style.cssText.replace(`z-index:${z}`, `z-index:${z + 2}`); fv.layer.appendChild(fr); }
           if (v.ball && f && f.act && f.act.ball) { const A = f.act.ball, bs = A.canvasWidth * sz, px = gx + (A.startOnMat[0] - v.ground[0]) * sz, py = gy + (A.startOnMat[1] - v.ground[1]) * sz; const b = mk('div', 'pk-it', img(v.ball)); b.style.cssText = `left:${px - A.anchorOnBall[0] * bs}px;top:${py - A.anchorOnBall[1] * bs}px;width:${bs}px;height:${bs}px;z-index:${z + 2}`; fv.layer.appendChild(b); }
         });
+        /* 친구 바닷가·캠핑장도 내 장소처럼: 파도와 모닥불 불꽃 (소리·보상 없이 그림만) */
+        if (window.PicnicFX && (fv.dest === 'beach' || fv.dest === 'camp')) {
+          const sceneFrame = { x: ox / W, y: oy / H, width: dw / W, height: dh / H }, loc = fire && (fire.v.flameAnchor || [0.49, 0.635, 0.64]);
+          const anchor = fire ? { x: (fire.L + loc[0] * fire.sz) / W, y: (fire.T + loc[1] * fire.sz) / H, width: loc[2] * fire.sz / W, zIndex: fire.z + 1, layer: fv.layer } : null;
+          if (!fv.fx) { try { fv.fx = window.PicnicFX.mount({ stage: fv.stage, place: fv.dest, sceneFrame, fireAnchor: anchor, effectsBase: new URL('assets/picnic-nature/effects/', document.baseURI).href }); } catch (e) { fv.fx = null; } }
+          else { fv.fx.setSceneFrame(sceneFrame); fv.fx.setFireAnchor(anchor); }
+        }
       }
       const screen = {
         id: 'picnic-friend',
@@ -16942,7 +17022,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const pk = (arg && arg.pk) || {}, dests = ORDER.filter((d) => pk[d] && Object.keys(pk[d]).length), back = (arg && arg.back) || (() => Shell.go(Room, {}));
           const dest = arg && arg.dest && dests.includes(arg.dest) ? arg.dest : dests[0];
           if (!dest) { setTimeout(back, 0); return; }
-          Shell.title(destName(dest)); Shell.back(back); Sound.song('calm'); v.classList.remove('scroll');
+          Shell.title(destName(dest)); Shell.back(back); Sound.song('calm'); try { Sound.hold(true); } catch (e) { /* 무시 */ } v.classList.remove('scroll');
           const sec = mk('section', 'room pr full pk-scene pk-fv', `<div class="pr-room pk-room"><div class="pk-stage" data-dest="${dest}">${img(DATA.dest[dest].bg, 'pk-bg')}<div class="pk-layer"></div></div>${dests.length > 1 ? `<div class="sty-chips pk-places pk-fvd" role="tablist">${dests.map((d) => `<button class="sty-chip${d === dest ? ' on' : ''}" type="button" role="tab" aria-selected="${d === dest}" data-k="${d}">${X(destName(d))}</button>`).join('')}</div>` : ''}</div>`);
           v.appendChild(sec);
           fv = { pk, dest, stage: sec.querySelector('.pk-stage'), bg: sec.querySelector('.pk-bg'), layer: sec.querySelector('.pk-layer') };
@@ -16950,7 +17030,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           draw(); requestAnimationFrame(draw); fv.onR = () => draw(); addEventListener('resize', fv.onR);
           window.__pkFriend = { dest, n: fv.layer.children.length, dests };      // 확인용
         },
-        unmount() { if (fv && fv.onR) removeEventListener('resize', fv.onR); fv = null; },
+        unmount() { try { Sound.hold(false); } catch (e) { /* 무시 */ } if (fv && fv.fx) { try { fv.fx.destroy(); } catch (e) { /* 무시 */ } } if (fv && fv.onR) removeEventListener('resize', fv.onR); fv = null; },
       };
       return screen;
     })();
@@ -16989,7 +17069,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           title.textContent = PICNIC_COLLECTION.themeLabel(theme);
           row.append(title,grid);
           d.items.filter(item => PICNIC_COLLECTION.matches(item,theme.id)).forEach((item,i) => {
-            grid.appendChild(card(C.ITEM[item.id],i,PICNIC_COLLECTION.themeLabel(d.fam[item.fam].name)));
+            grid.appendChild(card(C.ITEM[item.id],i,''));
           });
           wrap.appendChild(row);
         }
@@ -16998,7 +17078,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const pick = (fk) => d.items.filter((v) => v.fam === fk && (!hasTheme || st === 'all' || THEME_STYLE(v.theme) === st)).map((v, k) => [C.ITEM[v.id], k]).sort((a, b) => C.price(a[0].id) - C.price(b[0].id) || a[1] - b[1]).map((x) => x[0]);
       if (hasTheme && st !== 'all') {      // 스타일 하나: 그 스타일의 마당 물건을 한 판에 (카드마다 물건 이름)
         const g = mk('div', 'sh-tiers sh-one'); let n = 0;
-        Object.entries(d.fam).forEach(([fk, f]) => pick(fk).forEach((v) => g.appendChild(card(v, n++, f.name.en))));
+        Object.entries(d.fam).forEach(([fk, f]) => pick(fk).forEach((v) => g.appendChild(card(v, n++, ''))));
         if (g.children.length) wrap.appendChild(g); else wrap.appendChild(mk('p', 'mi-empty sty-none', 'Nothing here yet.'));
         body.appendChild(wrap); return;
       }
@@ -19222,6 +19302,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const b = h('button', 'pr-farm', `<img src="${A}shop/potato.png" alt="" draggable="false">`); b.type = 'button'; b.setAttribute('aria-label', 'Potato farm');
       b.addEventListener('click', () => { Sound.tap(); Shell.go(Screen); });
       hud.appendChild(b);
+      /* 다 자란 감자가 있으면 아이콘에 알림 숫자 (다 자란 구역 수) — 시간이 지나 익거나 캐면 알아서 바뀜 */
+      const bd = h('i', 'fm-bd'); bd.hidden = true; bd.setAttribute('aria-hidden', 'true'); b.appendChild(bd);
+      const upd = () => {
+        if (!b.isConnected) { clearInterval(tm); off(); return; }
+        const sn = C.snap(); let n = 0;
+        if (sn && sn.st && Array.isArray(sn.st.cells)) { const tz = C.tz(), zs = new Set(); sn.st.cells.forEach((c, i) => { if (F.stage(c, sn.now, tz) === 'ready') zs.add(Math.floor(i / 10)); }); n = zs.size; }
+        bd.hidden = !n; bd.textContent = n ? String(n) : '';
+        b.setAttribute('aria-label', n ? 'Potato farm, ' + n + ' ready' : 'Potato farm');
+      };
+      const off = C.on(upd), tm = setInterval(upd, 30000); upd();
     }
 
     /* ───────── 상점 Farm 탭 ───────── */
