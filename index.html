@@ -29142,6 +29142,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       rewardTotal: () => Cloud.yutTotal(),
       applyWallet: (id, total) => { if (Cloud.user?.id === id) Pet.yutWallet(id, total); },
       soundOn: () => Sound.sfxOn,
+      channel: (name, opts) => Cloud.channel(name, opts), dropChannel: ch => Cloud.dropChannel(ch),      // 반응(킬킬·아놔·대박)은 실시간 방송으로
       reward: (id, amount) => { try { const k = 'yut:ai:' + new Date().toISOString().slice(0, 10), n = +(Pet.kv.get(k) || 0); if (n >= 10) return 0; const r = Pet.judge('yut-ai:' + id, 'bonus', 'yut', 'Yut', amount); if (r && r.ok) { Pet.kv.set(k, n + 1); return amount; } } catch (e) { /* 무시 */ } return 0; },      // AI전 이기면 코인 (우박과 같이 하루 10번까지)
       onClosed: () => { if (app.dataset.screen !== 'room') Shell.go(Room, {}); },      // 링고펫 292: 게임 종료 → 펫 방(다마고치 홈)
     })).catch(e => { yutReady = null; throw e; });

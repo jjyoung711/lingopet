@@ -309,6 +309,17 @@ function wood(freq = 2000, gain = .4, dur = .06, delay = 0) {
 const tickWood = () => wood(2100 + Math.random() * 700, .3, .045);                                   // 하나 집을 때 '딱'
 const clatter = (n = 3, g = .34) => { for (let k = 0; k < n; k++) wood(1500 + Math.random() * 1100, g, .055, k * .048 + Math.random() * .018); };   // 다그닥
 const thud = () => wood(780 + Math.random() * 260, .62, .13);                                        // 방석에 떨어짐
+function bell(freq = 880, gain = .16, dur = .3) {      // 딩 (만들어 내는 종소리 · 파일 없이)
+  if (!volumeOn) return;
+  if (!audioCtx) unlockAudio();
+  const c = audioCtx; if (!c) return;
+  if (c.state !== 'running') c.resume().catch(() => {});
+  try {
+    const t = c.currentTime + .005, out = c.createGain();
+    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(gain, t + .004); out.gain.exponentialRampToValueAtTime(.0005, t + dur); out.connect(c.destination);
+    for (const [m, a] of [[1, 1], [2.01, .32], [3.97, .1]]) { const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.value = freq * m; og.gain.value = a; o.connect(og); og.connect(out); o.start(t); o.stop(t + dur + .05); }
+  } catch { /* 무시 */ }
+}
 
 /* 손가락 → 방석 위 자리 */
 function rel(e) { const r = $('#tray').getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; }
@@ -541,7 +552,7 @@ function timeUp(key) {
 
 /* ── 그리기 ── */
 function render() {
-  drawBoard(); drawPieces(); drawTargets(selOrigin && activeMoves().some(m => m.from === selOrigin) ? selOrigin : null); drawMat(); drawSheet(); drawInvite(); clockSync();
+  drawBoard(); drawPieces(); drawTargets(selOrigin && activeMoves().some(m => m.from === selOrigin) ? selOrigin : null); drawMat(); drawSheet(); drawInvite(); clockSync(); reactSync();
 }
 function sheet(html, cls = '') { const s = $('#sheet'); s.className = 'sheet' + (cls ? ' ' + cls : ''); s.innerHTML = html; s.hidden = !html; }
 function drawSheet() {
@@ -625,13 +636,107 @@ $('#sheet').addEventListener('click', e => {
   if (b.id === 'new-game') { if (aiMode && mode === 'local') { startLocal(true); return; } action(async () => { if (mode === 'online') await net.leave(); resetScene(); render(); }); }      // AI와 하기: 바로 한 판 더
 });
 
+/* ── 시작 연출: 3·2·1 → 순서 룰렛(프로필이 나란히 · 딩딩딩딩 두 바퀴 돌다 '띵!' = 첫 사람) → 나머지 2·3·4번 ──
+   순서는 서버가 정한 그대로 (첫 사람 = state.turn · 그 뒤 = 판에 놓인 차례) — 어느 화면에서나 같음 */
+const intro = { el: null, skip: false };
+function clearIntro() { if (intro.el) { intro.el.remove(); intro.el = null; } }
+async function introRun(state, serial) {
+  const ps = state.players, n = ps.length, first = state.turn, look = petsOf(ps), fast = reduce();
+  const ok = () => serial === epoch && intro.el;
+  const nap = ms => intro.skip ? Promise.resolve() : wait(ms);
+  const ding = (...a) => { if (!intro.skip) bell(...a); };
+  clearIntro(); intro.skip = false;
+  const el = document.createElement('div'); el.className = 'intro';
+  el.innerHTML = '<b class="cd" aria-hidden="true"></b><div class="roul">' + ps.map((p, i) => '<div class="rp" style="--c:' + COLORS[i] + '"><i class="ord"></i><img src="' + esc(pet(look[i]).src) + '" alt="" draggable="false">' + (mode === 'online' ? '<span>' + esc(p.name || '') + '</span>' : '') + '</div>').join('') + '</div>';
+  el.addEventListener('pointerdown', () => { intro.skip = true; });
+  document.body.appendChild(el); intro.el = el;
+  const cards = [...el.querySelectorAll('.rp')], cd = el.querySelector('.cd'), ord = i => cards[i].querySelector('.ord');
+  const order = k => { const i = (first + k) % n; cards[i].classList.add('set'); const o = ord(i); o.textContent = k + 1; o.classList.add('on'); };
+  if (!fast) {
+    for (const num of [3, 2, 1]) {      // 3 · 2 · 1
+      if (!ok()) return;
+      cd.textContent = num; cd.classList.remove('pop'); void cd.offsetWidth; cd.classList.add('pop'); ding(num === 1 ? 880 : 620, .15, .28);
+      await nap(780);
+    }
+    if (!ok()) return;
+    cd.textContent = '';
+    const laps = Math.max(2, Math.ceil(8 / n)), total = laps * n + first;      // 보통 두 바퀴 (둘이 할 땐 너무 짧아서 여덟 칸 이상)
+    let at = -1;
+    for (let k = 0; k <= total; k++) {      // 딩딩딩딩… 점점 느려짐
+      if (!ok()) return;
+      const i = k % n; if (at >= 0) cards[at].classList.remove('hot'); cards[i].classList.add('hot'); at = i;
+      if (k < total) { ding(700 + (k % n) * 70, .13, .16); await nap(80 + 250 * Math.pow(k / total, 3)); }
+    }
+    if (!ok()) return;
+    cards[first].classList.remove('hot'); cards[first].classList.add('win'); ding(1320, .3, .95); ding(1980, .1, .8);      // 띵!
+    try { navigator.vibrate?.(14); } catch { /* 무시 */ }
+    order(0); await nap(650);
+    for (let k = 1; k < n; k++) { if (!ok()) return; order(k); ding(980, .12, .22); await nap(420); }      // 2 · 3 · 4
+    await nap(900);
+  } else {
+    cards[first].classList.add('win'); for (let k = 0; k < n; k++) order(k);
+    await wait(1200);
+  }
+  if (!ok()) return;
+  el.classList.add('out'); await wait(fast ? 0 : 300);
+  if (intro.el === el) clearIntro();
+}
+
+/* ── 반응 (킬킬·아놔·대박): 누르면 같은 판 친구 화면 오른쪽 아래에 작은 말풍선이 뿅 (소리는 살짝 작게) ──
+   서버를 거치지 않고 실시간 방송으로 · 받는 쪽은 방 식구가 보낸 것만, 정해진 세 가지 말만 보여 줌 */
+const REACTS = { kk: '킬킬', an: '아놔', db: '대박' };
+let reactCh = null, reactRoom = '', reactSent = 0;
+const reactSeen = new Map();
+function reactSound(k) {      // 작고 짧은 '뿅' (킬킬 = 도도 · 아놔 = 내려옴 · 대박 = 올라감)
+  const seq = k === 'kk' ? [[880, 0], [1100, .07]] : k === 'an' ? [[520, 0], [380, .1]] : [[600, 0], [820, .07], [1180, .14]];
+  for (const [f, d] of seq) setTimeout(() => bell(f, .07, .13), d * 1000);
+}
+function showReact(msg) {
+  const room = snapshot?.room, from = msg && typeof msg.from === 'string' ? msg.from : '', k = msg?.k;
+  if (!room?.state || !REACTS[k] || from === snapshot?.self?.id) return;
+  const i = room.state.players.findIndex(p => p.id === from); if (i < 0) return;
+  const now = performance.now(); if (now - (reactSeen.get(from) || 0) < 500) return; reactSeen.set(from, now);
+  const box = $('#bubs'); while (box.children.length >= 4) box.firstElementChild.remove();
+  const el = document.createElement('div'); el.className = 'bub'; el.style.setProperty('--c', COLORS[i]);
+  el.innerHTML = img(petAt(room.state.players, i)) + '<b>' + REACTS[k] + '</b>';
+  box.appendChild(el); setTimeout(() => el.remove(), 2300);
+  reactSound(k);
+}
+function reactSync() {
+  const want = mode === 'online' && !!host?.channel && !!snapshot?.connected && !!snapshot.room?.state ? snapshot.room.id : '';
+  $('#react').hidden = !want;
+  if (want === reactRoom) return;
+  const old = reactCh; reactCh = null; reactRoom = want; if (old) { try { host.dropChannel?.(old); } catch { /* 무시 */ } }
+  if (!want) { $('#bubs').innerHTML = ''; return; }
+  (async () => {
+    try {
+      const ch = await host.channel('yut-react:' + want, { config: { broadcast: { self: false } } });
+      if (reactRoom !== want) { try { host.dropChannel?.(ch); } catch { /* 무시 */ } return; }
+      ch.on('broadcast', { event: 'r' }, ({ payload }) => showReact(payload)); ch.subscribe(); reactCh = ch;
+    } catch { /* 반응만 안 됨 */ }
+  })();
+}
+$('#react').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (!b || !reactCh || !snapshot?.self?.id) return;
+  const now = performance.now(); if (now - reactSent < 900) return; reactSent = now;
+  unlockAudio(); b.classList.remove('sent'); void b.offsetWidth; b.classList.add('sent');
+  reactCh.send({ type: 'broadcast', event: 'r', payload: { k: b.dataset.k, from: snapshot.self.id } }).catch(() => {});
+});
+window.__yutDispose = () => { const c = reactCh; reactCh = null; reactRoom = ''; if (c) { try { host?.dropChannel?.(c); } catch { /* 무시 */ } } };
+window.addEventListener('pagehide', () => window.__yutDispose());
+
 /* ── 상태 흐름 (던지기 애니메이션 → 이동 애니메이션 → 다음 상태) ── */
-function resetScene() { aiMode = false; aiCoins = 0; clearInterval(aiIv); clearDrop(); clock.key = ''; clearInterval(clock.iv); idle.key = ''; clearInterval(idle.iv); epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; hold = null; rest = null; setWord(''); }
+function resetScene() { clearIntro(); aiMode = false; aiCoins = 0; clearInterval(aiIv); clearDrop(); clock.key = ''; clearInterval(clock.iv); idle.key = ''; clearInterval(idle.iv); epoch++; transition = Promise.resolve(); lastRev = -1; roomKey = ''; busy = false; lastRoll = null; shown = null; localState = null; selOrigin = null; dropMove = null; hold = null; rest = null; setWord(''); }
 function enqueueState(next, key, strength = 0.52, persistentThrow = null) {
   if (!next) return;
   if (roomKey !== key) {
     resetScene(); roomKey = key; lastRev = next.revision; shown = next;
-    lastRoll = visualThrow(next.pending || persistentThrow?.result, persistentThrow?.revision ?? next.revision, persistentThrow?.playerId ?? next.last?.playerId); render(); return;
+    lastRoll = visualThrow(next.pending || persistentThrow?.result, persistentThrow?.revision ?? next.revision, persistentThrow?.playerId ?? next.last?.playerId);
+    if (next.revision === 0 && next.last?.type === 'start' && next.phase === 'roll') {      // 새 판의 시작: 3·2·1 → 순서 룰렛 (판이 이어지는 중간에 들어오면 건너뜀)
+      const serial = epoch; busy = true;
+      transition = introRun(next, serial).catch(() => {}).finally(() => { if (serial === epoch) { busy = false; render(); } });
+    }
+    render(); return;
   }
   if (next.revision <= lastRev) return;
   lastRev = next.revision; const serial = epoch;
@@ -794,5 +899,5 @@ function aiTick() {      // AI 차례가 되면 잠깐 뒤 던지고, 가장 좋
 if (hostMode) {
   try { const profile = await host?.getProfile?.(); if (profile?.pet && pets.has(profile.pet)) chosen[0] = profile.pet; } catch { /* 무시 */ }
 }
-window.__yut = { get shown() { return shown; }, activeMoves, doMove, doThrow, startLocal, loadAI(state) { resetScene(); enqueueState(state, 'local'); localState = state; aiMode = true; aiAt = performance.now() + 500; clearInterval(aiIv); aiIv = setInterval(aiTick, 450); render(); }, get busy() { return busy; }, get audio() { return audioCtx ? audioCtx.state : 'none'; } };      // 확인용
+window.__yut = { get shown() { return shown; }, activeMoves, doMove, doThrow, startLocal, loadAI(state) { resetScene(); enqueueState(state, 'local'); localState = state; aiMode = true; aiAt = performance.now() + 500; clearInterval(aiIv); aiIv = setInterval(aiTick, 450); render(); }, feed(s) { mode = 'online'; incoming(s); }, get busy() { return busy; }, get audio() { return audioCtx ? audioCtx.state : 'none'; } };      // 확인용
 if (hostQuery.get('online') === '1' && onlineReady()) { mode = 'online'; render(); action(connectOnline); } else render();

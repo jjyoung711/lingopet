@@ -45,6 +45,7 @@ export function attachHost(app) {
   function close(byUser) {
     if (!overlay) return;
     const restored = focusReturn;
+    try { overlay.querySelector('iframe')?.contentWindow?.__yutDispose?.(); } catch { /* 무시 */ }      // 반응 방송 채널을 닫음
     const current = overlay; overlay = null; openAccount = null; focusReturn = null;
     current.close(); current.remove();
     if (restored?.isConnected) restored.focus();
@@ -141,6 +142,7 @@ export function attachHost(app) {
   }
   const bridge = { apiBase, getToken:app.getToken, getProfile:app.getProfile,
     authenticated:() => Boolean(app.accountId()), open, close: () => close(true), back, isOpen: () => Boolean(overlay), syncCoins, soundOn:app.soundOn,
+    channel: app.channel, dropChannel: app.dropChannel,
     reward: (id, amount) => { try { return app.reward ? app.reward(id, amount) : 0; } catch { return 0; } } };      // AI전 이기면 코인 (앱이 하루 한도를 셈)
   window.LingoPetYut = bridge;
   if (!apiBase) return bridge;      // 링고펫 273단계: 게임 서버가 생기기 전에는 한 기기에서만 (요청 없음)

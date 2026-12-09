@@ -205,3 +205,37 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .ask-btn.ask-ai{background:linear-gradient(160deg,#7B6CF6,#5A46D6);color:#fff;box-shadow:0 4px 0 #4331AE}
 .ask-btn:active{transform:translateY(3px)}
 .ask-btn.ask-fr:active{box-shadow:0 1px 0 #ddd6c4}.ask-btn.ask-ai:active{box-shadow:0 1px 0 #4331AE}
+
+/* 반응 (킬킬·아놔·대박): 온라인 판에서만 · 아래 왼쪽 단추 → 친구 화면 아래 오른쪽에 작은 말풍선이 뿅 */
+.react{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:42;display:flex;gap:6px}
+.react button{height:32px;padding:0 12px;border-radius:16px;background:#fffdf7eb;color:#5a5446;font:900 14px/1 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 2px 8px #5b4a2a26;transition:transform .12s,opacity .2s}
+.react button:active,.react button.sent{transform:scale(.9)}
+.react button.sent{animation:rsent .28s cubic-bezier(.3,1.7,.5,1)}
+@keyframes rsent{from{transform:scale(.8)}to{transform:none}}
+.react button:disabled{opacity:.45}
+.bubs{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 4px);z-index:43;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:6px;pointer-events:none}
+.bub{display:flex;align-items:center;gap:5px;padding:4px 11px 4px 5px;border-radius:16px 16px 4px 16px;background:#fff;box-shadow:0 0 0 2px var(--c),0 4px 12px #0002;font:900 15px/1 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#4b3e27;transform-origin:100% 100%;animation:bubin .46s cubic-bezier(.3,1.8,.5,1) both,bubout .3s ease-in 1.9s forwards}
+.bub img{width:26px;height:26px;object-fit:contain}
+@keyframes bubin{from{opacity:0;transform:translateY(10px) scale(.2)}60%{opacity:1;transform:translateY(-3px) scale(1.12)}to{transform:none}}
+@keyframes bubout{to{opacity:0;transform:translateY(-8px) scale(.9)}}
+
+/* 시작 연출: 3·2·1 → 순서 룰렛(딩딩딩딩 · 띵!) → 1·2·3·4번 */
+.intro{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4dvh;padding:0 16px;background:#fbf8f0f0;animation:introin .25s ease-out both}
+.intro.out{animation:introout .3s ease-in forwards}
+@keyframes introin{from{opacity:0}}@keyframes introout{to{opacity:0}}
+.intro .cd{display:block;height:24dvh;font:900 min(44vw,190px)/24dvh "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#e0785c;-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:0 8px 0 #c9674c33;text-align:center}
+.intro .cd.pop{animation:cdpop .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes cdpop{0%{opacity:0;transform:scale(2.2)}30%{opacity:1;transform:scale(.92)}45%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+.intro .cd:empty{visibility:hidden}
+.roul{display:flex;gap:10px;justify-content:center;width:min(100%,440px)}
+.rp{position:relative;flex:1 1 0;max-width:112px;padding:8px 4px 6px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--c) 45%,#fff),0 2px 6px #0001;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.55;transition:transform .09s,opacity .09s,box-shadow .09s,background .09s}
+.rp img{width:100%;aspect-ratio:1;object-fit:contain}
+.rp span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 12px/1.2 system-ui,sans-serif;color:#5b4a35}
+.rp.hot{opacity:1;transform:scale(1.12);background:color-mix(in srgb,var(--c) 18%,#fff);box-shadow:inset 0 0 0 4px var(--c),0 8px 18px #4b352233}
+.rp.win{opacity:1;animation:rpwin .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes rpwin{0%{transform:scale(1.12)}30%{transform:scale(1.34) rotate(-3deg)}55%{transform:scale(1.2) rotate(2deg)}100%{transform:scale(1.2)}}
+.rp.set{opacity:1}
+.rp .ord{position:absolute;right:-6px;top:-10px;min-width:28px;height:28px;padding:0 4px;border-radius:14px;background:var(--c);color:#fff;font:900 17px/28px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff,0 3px 6px #0003;transform:scale(0);pointer-events:none}
+.rp .ord.on{animation:ordin .4s cubic-bezier(.3,1.9,.5,1) both}
+@keyframes ordin{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.intro .cd.pop{animation-duration:.001ms!important;animation-fill-mode:forwards}}
