@@ -152,7 +152,6 @@
     openSheet("rules","놀이 방법");
     const ul=element("ul","rule-list");
     for(const [term,description] of [
-      ["차례","흑돌부터 빈 교차점에 한 알씩 놓아요."],
       ["승리","같은 편 오목알 다섯 개 이상을 가로, 세로, 대각선으로 이으면 이겨요."],
       ["착수","빈 자리를 누르세요. 누른 채 움직이면 뗀 자리에 놓여요."],
       ["키보드","방향키로 옮기고 Enter 또는 스페이스바로 놓아요."]]) {
@@ -212,7 +211,7 @@
     [1,2].forEach(side=>{
       const seat=element("div","seat"+(!ended()&&game.turn===side?" active":""));
       const details=element("span"), title=element("strong","",owner(side));
-      title.title=owner(side);details.append(title,element("small","",ink(side)+(side===1?" · 선공":" · 후공")+(roster.has(sidePet(side))?"":" · 기본 알")));
+      title.title=owner(side);details.append(title);
       seat.append(picture(stone(side),(roster.get(sidePet(side))?.name||"기본 오목알")),details); seats.append(seat);
     });
   }
@@ -269,7 +268,7 @@
       body.append(picture("assets/ui/"+(game.winner===mySide?"victory":"defeat")+".webp","","result-art"),
         picture(portrait(sidePet(game.winner),game.winner),"","result-pet"));
     }
-    body.append(element("p","result-copy",game.draw?"225곳에 모두 놓았어요.":game.forfeit?oppName+"님이 나갔어요":owner(game.winner)+" · "+ink(game.winner)+" 승리"));
+    body.append(element("p","result-copy",game.draw?"225곳에 모두 놓았어요.":game.forfeit?oppName+"님이 나갔어요":owner(game.winner)+" 승리"));
     if(mode==="online") {
       const oppAgreed=!!(room?.view?.again&&room.view.again[1-room.seat]);
       const again=oppGone?null:button(againSent?"기다리는 중":"한 판 더","action"+(oppAgreed&&!againSent?" hot":""),askAgain,"rematch");

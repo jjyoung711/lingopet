@@ -231,7 +231,9 @@
           if (i && bowl) {
             bowl.draw(ctx, sheet.rects[i], fit, texture, sheet.bowl.frames[i].headMatrix);
           } else {
-            dressFrame(ctx, sheet.rects[i], fit, texture, sx, sy, lieAlongBody(base, sheet.rects[i], fit, sx, sy, sheet.breed));
+            let place = null;
+            try { place = lieAlongBody(base, sheet.rects[i], fit, sx, sy, sheet.breed); } catch (e) { place = null; }
+            dressFrame(ctx, sheet.rects[i], fit, texture, sx, sy, place);
           }
         }
       } finally {

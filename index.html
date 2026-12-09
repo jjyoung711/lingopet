@@ -2685,6 +2685,12 @@ button.pr-g:active{transform:translateY(1px)}
 .study-cta.walk-cta.in-room{top:202px}
 .walk-cta .sc-ic svg{width:34px;height:34px}
 .walk-prep{padding:6px 0 28px}
+.walk-done{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:calc(100dvh - 220px);padding:0 24px}
+.walk-done .wd-pet{display:block;max-width:100%}
+.walk-done .wd-fig{width:min(260px,70vw)}
+.walk-done .wd-fig svg{width:100%;height:auto;display:block}
+.walk-done .mi-empty{margin:0;font:800 18px/1.3 var(--font-ui);color:var(--ink)}
+.walk-done .cta{margin-top:6px;min-width:160px}
 .walk-prep .j-p{margin:4px 0 14px;font:600 14px/1.45 var(--font-ui);color:#4A5A55}
 .walk-prep .g-h{margin:16px 0 8px;font:800 15px/1.2 var(--font-ui);color:#2B3A36}
 .walk-prep .g-h small{font-weight:700;color:#7A8A85}
@@ -4777,7 +4783,7 @@ svg.il.zv image{image-rendering:auto}
 .vs-pat{position:absolute;left:50%;top:6%;z-index:30;display:flex;align-items:center;gap:2px;pointer-events:none;transform:translateX(-50%);animation:vs-pat 1.1s ease-out forwards}
 .vs-pat svg{width:26px;height:26px}.vs-pat b{font:900 16px/1 var(--font-ui);color:#FF4F7B;text-shadow:0 1px 0 #fff}
 @keyframes vs-pat{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
-.vs-side .vs-btn .pk-ic{display:block;width:31px;height:31px;object-fit:contain}      /* 298: 친구 방 피크닉 단추 */
+.vs-side .vs-btn .pk-ic,.vs-side .vs-btn .vl-ic{display:block;width:31px;height:31px;object-fit:contain}      /* 298: 친구 방 피크닉 단추 */
 
 .vs-dog .wiggle{animation:pet-wiggle .26s ease-in-out infinite alternate;transform-origin:50% 100%}      /* 300단계: 친구 펫을 문지르면 꼼지락 (내 펫과 같은 움직임) */
 .vs-room .vs-palm{z-index:9}
@@ -10044,6 +10050,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       sync(S);
       return true;
     }
+    /* 아직 지도를 연 적 없는 계정의 첫 집 (저장은 안 함 — ensure가 나중에 같은 자리에 만듦): 친구에게 보여 줄 때만 씀 */
+    function firstHouse(S) { const pl = VILLAGE_GEO.plots, p = pl[fnv('village:first:' + seedOf(S)) % pl.length]; return { x: clean(p.x), y: clean(p.y), th: exterior(S, { id: H0, first: 1 }).th }; }
     /* ── 50코인 분양: 한 번의 거래 (작업 ID 하나 = 집 한 채) ── */
     const push = (arr, x, max) => { if (!Array.isArray(arr)) return; arr.unshift(x); if (arr.length > max) arr.length = max; };
     function buy(S, op, x, y, now) {
@@ -10095,7 +10103,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     return {
       THEMES, NAME, SPR, SEP, PRICE, MAPPX, WHY, img, H0,
       state: V, houseOf: byId, resId, curId, cur, isFirst, homes, decoOf, bathOf, resHomes, resDeco,
-      check, freePlots, exterior, label, sync, ensure, buy, moveIn, reconcile, speciesOf, votes, pickTheme, auto,
+      check, freePlots, exterior, label, sync, ensure, firstHouse, buy, moveIn, reconcile, speciesOf, votes, pickTheme, auto,
       setView(id) { view = id && id !== resId(typeof Pet !== 'undefined' ? Pet.S : {}) ? id : null; notify(); },
       view: () => view, onView: (f) => { subs.add(f); return () => subs.delete(f); },
       onGrass,
@@ -18577,7 +18585,51 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         window.__vm = { get sel() { return sel; }, get placing() { return placing; }, get ghost() { return ghost; }, pick, startPlace, endPlace, setGhost, confirmBuy, setZoom, norm, root };      // 확인용
       },
     };
-    return { btnHTML, wire, roomBtn, joinBtn, Screen };
+    /* ── 친구 마을 구경: 친구가 올려 둔 집 위치·외관만 보여 줌 (읽기 전용) ── */
+    const Friend = {
+      id: 'village-visit',
+      unmount() { if (Friend.end) { Friend.end(); Friend.end = null; } },
+      mount(v, o) {
+        o = o || {}; const vl = o.vl || {}, p = o.pet || null;
+        const list = (Array.isArray(vl.h) ? vl.h : []).map((a, i) => (Array.isArray(a) && isFinite(a[0]) && isFinite(a[1]) && a[0] >= 0 && a[0] <= 1 && a[1] >= 0 && a[1] <= 1 ? { i, x: +a[0], y: +a[1], th: Village.THEMES.includes(a[2]) ? a[2] : 'default' } : null)).filter(Boolean);
+        const rid = list.some((H) => H.i === vl.r) ? vl.r : (list[0] ? list[0].i : -1), face = p && p.breed ? `icons/pets/${esc2(p.breed)}-192.png` : '';
+        Shell.title(String(o.nick || '') + '의 섬마을'); Shell.back(() => { if (o.back) o.back(); else Shell.go(Room, {}); }); Sound.song('calm');
+        v.classList.add('scroll');
+        const root = h('section', 'vm');
+        root.innerHTML = `<div class="vm-wrap"><div class="vm-view"><div class="vm-stage"><img class="vm-island" src="${A}map/island.webp" alt="" draggable="false"><div class="vm-houses"></div></div></div>
+          <div class="vm-zoom"><button type="button" class="zi" aria-label="Zoom in">${I.plus}</button><button type="button" class="zo" aria-label="Zoom out">${I.minus}</button></div></div>
+          <div class="vm-chips"></div><div class="vm-card"></div>`;
+        v.appendChild(root);
+        const view = root.querySelector('.vm-view'), stage = root.querySelector('.vm-stage'), pins = root.querySelector('.vm-houses'), chips = root.querySelector('.vm-chips'), card = root.querySelector('.vm-card');
+        let sel = rid, zi = 0;
+        const name = (th) => esc2(Village.NAME[th] || Village.NAME.default || '');
+        function setZoom(n) {
+          const old = view.scrollWidth || 1, cxr = (view.scrollLeft + view.clientWidth / 2) / old, cyr = (view.scrollTop + view.clientHeight / 2) / old;
+          zi = Math.max(0, Math.min(ZOOMS.length - 1, n)); stage.style.width = (ZOOMS[zi] * 100) + '%';
+          const w = view.scrollWidth; view.scrollLeft = cxr * w - view.clientWidth / 2; view.scrollTop = cyr * w - view.clientHeight / 2;
+          root.querySelector('.zi').disabled = zi >= ZOOMS.length - 1; root.querySelector('.zo').disabled = zi <= 0;
+        }
+        function focusOn(x, y) { const w = view.scrollWidth; view.scrollTo({ left: x * w - view.clientWidth / 2, top: y * w - view.clientHeight / 2, behavior: 'smooth' }); }
+        function paint() {
+          pins.innerHTML = list.map((H) => { const res = H.i === rid; return `<button type="button" class="vm-pin${H.i === sel ? ' on' : ''}${res ? ' res' : ''}" data-i="${H.i}" aria-pressed="${H.i === sel}" aria-label="${name(H.th)}${res ? ' · 살고 있는 집' : ''}" style="left:${(H.x * 100).toFixed(3)}%;top:${(H.y * 100).toFixed(3)}%;z-index:${Math.round(H.y * 1000)}"><img src="${Village.img(H.th)}" alt="" draggable="false">${res && face ? `<i class="vm-badge"><img src="${face}" alt="" draggable="false" onerror="this.remove()"></i>` : ''}</button>`; }).join('');
+          chips.innerHTML = list.length > 1 ? list.map((H) => `<button type="button" class="vm-chip${H.i === sel ? ' on' : ''}${H.i === rid ? ' res' : ''}" data-i="${H.i}" aria-label="${name(H.th)}"><img src="${Village.img(H.th)}" alt="" draggable="false">${H.i === rid ? `<i>${I.paw}</i>` : ''}</button>`).join('') : '';
+          const S1 = list.find((H) => H.i === sel);
+          card.hidden = !S1; card.innerHTML = S1 ? `<img class="vc-img" src="${Village.img(S1.th)}" alt=""><div class="vc-tx"><b>${name(S1.th)}</b>${S1.i === rid ? `<small class="vc-res">${I.paw}살고 있는 집</small>` : ''}</div>` : '';
+        }
+        function pick(i) { sel = i; paint(); const H = list.find((x) => x.i === i); if (H) focusOn(H.x, H.y - Village.SPR / 2); }
+        let dr = null;
+        stage.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button !== 0) return; dr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false }; });
+        stage.addEventListener('pointermove', (e) => { if (dr && e.pointerId === dr.id && Math.hypot(e.clientX - dr.x0, e.clientY - dr.y0) > 8) dr.moved = true; });
+        const up = (e) => { if (!dr || e.pointerId !== dr.id) return; const d = dr; dr = null; if (d.moved || e.type === 'pointercancel') return; const pin = e.target.closest ? e.target.closest('.vm-pin') : null; if (pin) { Sound.tap(); pick(+pin.dataset.i); } };
+        stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+        root.querySelector('.zi').addEventListener('click', () => { Sound.tap(); setZoom(zi + 1); });
+        root.querySelector('.zo').addEventListener('click', () => { Sound.tap(); setZoom(zi - 1); });
+        chips.addEventListener('click', (e) => { const b = e.target.closest('.vm-chip'); if (!b) return; Sound.tap(); pick(+b.dataset.i); });
+        paint(); setZoom(0);
+        window.__vmf = { get sel() { return sel; }, pick, list, root };      // 확인용
+      },
+    };
+    return { btnHTML, wire, roomBtn, joinBtn, Screen, Friend };
   })();
   /* 방·상점·지도 밖의 화면으로 가면 보던 집을 놓고 펫이 사는 집으로 돌아옴 (공부·게임·피크닉은 늘 펫이 사는 집에서) */
   (() => { const KEEP = new Set(['room', 'shop', 'village']), go = Shell.go; Shell.go = function (screen, ...a) { if (screen && !KEEP.has(screen.id)) { Village.setView(null); Pet.houseOnly(false); } return go.call(this, screen, ...a); }; })();
@@ -20151,12 +20203,41 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function leave() { stop(); Shell.go(Room, {}); }
     function stop() { cancelAnimationFrame(raf); raf = 0; if (S && S.music) music(false); S = null; tok++; full(false); }
     function music(on) { if (!on) { try { AudioHub.previewEnd(); } catch (e) { /* 무시 */ } } }
+    /* ── 오늘 이미 산책함: 가운데에 걷는 펫 → Walked today. → Back (모든 동물 같음) ── */
+    function walkedToday(D) {
+      const sec = h('section', 'walk-prep walk-done', `<canvas class="wd-pet" role="img" aria-label="${esc(D.name)} on a walk"></canvas><p class="mi-empty">Walked today.</p><button class="cta" type="button">Back</button>`);
+      v.replaceChildren(sec); sec.querySelector('.cta').addEventListener('click', () => leave());
+      const cv = sec.querySelector('.wd-pet'), my = tok;
+      (async () => {
+        try {
+          const id = breedOf(D.breed), BBw = typeof Baby !== 'undefined' && Baby.is(id), W2 = BBw ? Baby.walk(id) : typeof WALK2 !== 'undefined' ? WALK2[id] : null;
+          if (!W2 || !W2.img) throw new Error('no sheet');
+          const im = new Image(); im.src = W2.img; await im.decode();
+          if (tok !== my || !cv.isConnected) return;
+          const C = W2.cell, k = 1, cols = Math.max(1, Math.round(im.naturalWidth / C)), sx = (k % cols) * C, sy = Math.floor(k / cols) * C;
+          const probe = document.createElement('canvas'); probe.width = probe.height = 96; const pg = probe.getContext('2d', { willReadFrequently: true });
+          pg.drawImage(im, sx, sy, C, C, 0, 0, 96, 96);
+          const a = pg.getImageData(0, 0, 96, 96).data; let x0 = 96, y0 = 96, x1 = -1, y1 = -1;      // 그림이 있는 부분만 잘라 가운데 놓기
+          for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if (a[(y * 96 + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+          if (x1 < 0) throw new Error('empty');
+          const f = C / 96, bx = Math.max(0, x0 - 2) * f, by = Math.max(0, y0 - 2) * f, bw = Math.min(C - bx, (x1 - x0 + 5) * f), bh = Math.min(C - by, (y1 - y0 + 5) * f);
+          const maxW = Math.min(300, Math.round(window.innerWidth * 0.78)), maxH = Math.round(Math.min(window.innerHeight * 0.34, 300)), sc = Math.min(maxW / bw, maxH / bh), dpr = Math.min(3, window.devicePixelRatio || 1);
+          const w = Math.round(bw * sc), hgt = Math.round(bh * sc);
+          cv.width = Math.round(w * dpr); cv.height = Math.round(hgt * dpr); cv.style.width = w + 'px'; cv.style.height = hgt + 'px';
+          const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+          g.drawImage(im, sx + bx, sy + by, bw, bh, 0, 0, cv.width, cv.height);
+        } catch (e) {      // 걷는 그림이 없으면 방 그림으로
+          if (tok !== my || !cv.isConnected) return;
+          const box = h('div', 'wd-pet wd-fig'); try { box.innerHTML = dogSVG(breedOf(D.breed), 'happy'); } catch (e2) { /* 무시 */ } cv.replaceWith(box);
+        }
+      })();
+    }
     /* ── 준비: 목줄 · 똥봉투 사기 (하루에 한 번만 산책) ── */
     function prep(note) {
       stop(); v.classList.add('scroll');
       const D = Pet.S && Pet.S.dog, vw = Pet.view && Pet.view();
       if (!D || !vw || vw.status !== 'home') { v.replaceChildren(h('section', 'walk-prep', `<p class="mi-empty">Your pet can't go for a walk right now.</p><button class="cta" type="button">Back</button>`)); v.querySelector('.cta').addEventListener('click', () => leave()); return; }
-      if (vw.walked) { v.replaceChildren(h('section', 'walk-prep', `<p class="mi-empty">Walked today.</p><button class="cta" type="button">Back</button>`)); v.querySelector('.cta').addEventListener('click', () => leave()); return; }      // 산책은 펫마다 하루에 한 번
+      if (vw.walked) { walkedToday(D); return; }      // 산책은 펫마다 하루에 한 번
       const own = Pet.leashes().own, bal = Pet.S.coins.balance, W = PET_CONFIG.walk, bags = Pet.bags();
       let pend = Pet.walkPend(); if (pend && pend.petId !== D.id) { Pet.pendClear(); pend = null; }      // 다른 펫의 산책은 이어 가지 않음
       const sec = h('section', 'walk-prep');
@@ -23099,10 +23180,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const pk = {}; try { const P = S.picnic && S.picnic.scene; ['yard', 'beach', 'camp', 'club'].forEach((dk) => { const it = P && P[dk] && P[dk].items; if (!it) return; const o = {}; Object.entries(it).slice(0, 40).forEach(([id, a]) => { if (a && isFinite(a.x) && isFinite(a.y)) o[id] = dk === 'club' && P[dk].mirrors && P[dk].mirrors[id] ? [+(+a.x).toFixed(3), +(+a.y).toFixed(3), 1] : [+(+a.x).toFixed(3), +(+a.y).toFixed(3)]; }); /* 300: 클럽은 켜 둔 미러볼 표시(셋째 칸) */ if (Object.keys(o).length) pk[dk] = o; }); } catch (e) { /* 무시 */ }      // 298: 꾸민 마당·바닷가·캠핑장 (친구 방에서 구경)
       const coins = Math.max(0, Math.round((S.coins && (S.coins.earned || S.coins.balance)) || 0));      // 298: 지금까지 모은 코인
       let dd = null; try { DecoCore.state(S); const m = ((Village.resDeco(S) || S.deco) || {}).doors || {}, pickD = (k) => (typeof m[k] === 'string' && DecoCore.doorOwns(S, m[k]) ? m[k] : 'default'); dd = { front: pickD('front'), bath: pickD('bath') }; } catch (e) { dd = null; }      // 친구 방에도 내가 고른 문 테마 (고른 게 없으면 낡은 문)
+      let vl = null; try { const VS = Village.state(S); if (VS) { const hs = VS.houses.slice(0, 40).filter((H) => H && isFinite(H.x) && isFinite(H.y)).map((H) => [+(+H.x).toFixed(4), +(+H.y).toFixed(4), Village.THEMES.includes(H.th) ? H.th : 'default']), ri = VS.houses.slice(0, 40).findIndex((H) => H.id === Village.resId(S)); if (hs.length) vl = { r: Math.max(0, ri), h: hs }; } else if (D) { const f = Village.firstHouse(S); vl = { r: 0, h: [[+f.x.toFixed(4), +f.y.toFixed(4), Village.THEMES.includes(f.th) ? f.th : 'default']] }; } } catch (e) { vl = null; }      // 친구가 볼 수 있게 내 마을: 집마다 [x, y, 외관] + 펫이 사는 집 번호
       let gp = ''; try { const v = String(Pet.kv.get('gp:pos') || ''); if (/^[0-9.]{1,8},[0-9.]{1,8}$/.test(v)) gp = v; } catch (e) { gp = ''; }      // 내가 옮겨 둔 졸업 액자 자리
       return { nick: String((S.profile && S.profile.nick) || 'Player').slice(0, 20), xp: Math.max(0, Math.round(xp)), grads: GL.length,
         pet: D ? { outfit: D.outfit || '', breed: D.breed, name: D.name, k: k || '', st: D.status || 'home' } : null,
-        room: Object.assign({ sp, items, coins }, Object.keys(pk).length ? { pk } : {}, (Village.resDeco(S) || S.deco) ? Object.assign({ wall: (Village.resDeco(S) || S.deco).wall, floor: (Village.resDeco(S) || S.deco).floor }, dd ? { doors: dd } : {}) : {}, gp ? { gp } : {}),
+        room: Object.assign({ sp, items, coins }, Object.keys(pk).length ? { pk } : {}, (Village.resDeco(S) || S.deco) ? Object.assign({ wall: (Village.resDeco(S) || S.deco).wall, floor: (Village.resDeco(S) || S.deco).floor }, dd ? { doors: dd } : {}) : {}, gp ? { gp } : {}, vl ? { vl } : {}),
         album: { cards, grads: GL.slice(-40).map((g) => ({ breed: g.breed, name: g.name, color: g.color, outfit: g.outfit || '', t: g.done || g.t, frame: g.frameTheme || '' })) } };
     }
     /* ── 방의 단추 (XP 게이지 바로 아래): 내 발자국 + Lv ── */
@@ -23380,6 +23462,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       } catch (e) { return `<div class="vs-dog svg" ${window.PetWardrobe.snapshotAttrs(p,p.k && !String(p.k).endsWith("@y") ? "baby" : "young")} style="${bottom}">${petFig(p, 'vs-fig')}</div>`; }
     }
     let visitOff = null;
+    const vlOK = (vl) => !!(vl && Array.isArray(vl.h) && vl.h.some((a) => Array.isArray(a) && isFinite(a[0]) && isFinite(a[1])));      // 친구 마을 자료가 있는지
     const Visit = {
       id: 'visit',
       mount(v, r) {
@@ -23408,6 +23491,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               <button class="study-cta vs-btn" type="button" data-k="album" aria-label="Album"><span class="sc-ic">${ALBUM_IC}${cards.length ? `<i class="vs-badge">${cards.length}</i>` : ''}</span></button>
               <button class="study-cta vs-btn" type="button" data-k="col" aria-label="Classroom"><span class="sc-ic">${Grad.icon(0)}${gN ? `<i class="vs-badge">${gN}</i>` : ''}</span></button>
               ${room.pk && typeof Picnic !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="pk" aria-label="Picnic">${Picnic.iconHTML()}</button>` : ''}
+              ${vlOK(room.vl) && typeof VillageMap !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="vl" aria-label="Village"><span class="sc-ic"><img class="vl-ic" src="assets/village/map/map-icon.png" alt="" draggable="false"></span></button>` : ''}
               <span class="vs-fr">${typeof Friends !== 'undefined' ? Friends.sideHTML(r) : ''}</span>
             </div>
           </div>`;
@@ -23447,6 +23531,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (!Grad.Campus) { collection(r); return; }      /* 300: 졸업생이 없어도 강의실 (빈 교실) */
           Shell.go(Grad.Campus, { list: gl.map((g, i) => ({ gid: 'f' + i + ':' + (g.t || 0) + ':' + (g.name || ''), seat: i, breed: g.breed, name: g.name || '', color: g.color, outfit: g.outfit || '' })), back: () => Shell.go(Visit, r) });
         });
+        { const vb = sec.querySelector('[data-k="vl"]'); if (vb) vb.addEventListener('click', () => { Sound.tap(); Shell.go(VillageMap.Friend, { nick: r.nick, pet: p, vl: room.vl, back: () => Shell.go(Visit, r) }); }); }      // 친구 마을 구경
         { const pk = sec.querySelector('[data-k="pk"]'); if (pk) pk.addEventListener('click', () => { Sound.tap(); Picnic.viewFriend(room.pk, () => Shell.go(Visit, r)); }); }      // 298단계: 친구가 꾸민 마당·바닷가·캠핑장
         sec.querySelectorAll('.vs-jb').forEach((jb) => jb.addEventListener('click', (e) => {      // 298단계: 친구의 보석함 — 친구 레벨만큼 모은 보석을 구경 (내 기록은 그대로)
           e.stopPropagation(); if (!window.LingoPetPawBox || window.LingoPetPawBox.isOpen()) return; const it = FURN[jb.dataset.id]; if (!it) return;
