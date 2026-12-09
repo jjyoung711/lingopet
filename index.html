@@ -19511,7 +19511,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           }
           const clearFx = () => { land.querySelectorAll('.work-fx').forEach((n) => n.remove()); };
           function release() { if (hold) { hold = null; paint(); } }
-          function stopAnim() { seq++; clearTimeout(fxT); clearTimeout(homeT); petEl.classList.remove('go'); release(); clearFx(); idle(); }
+          function stopAnim() { seq++; clearTimeout(fxT); clearTimeout(homeT); petEl.classList.remove('fm-go'); release(); clearFx(); idle(); }
           async function walkLoop(my, ms) {
             const url = sheetUrl('approach'), im = new Image(); im.src = url;
             await im.decode().catch(() => { /* 무시 */ });
@@ -19524,12 +19524,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             stopAnim(); const my = seq; lastCell = i; lastAct = act;
             hold = { cells: before, set: new Set(changed) }; paint();
             if (reduced()) { place(true); release(); work(act, changed.length); return; }
-            petEl.classList.add('go'); place(false);
+            petEl.classList.add('fm-go'); place(false);
             const name = act === 'plant' ? 'sow' : act === 'harvest' ? 'harvest' : `${act === 'till' ? 'till' : 'water'}-${disk(tier)}`, url = sheetUrl(name);
             const sheet = new Image(); sheet.src = url;
             await Promise.all([wait(380), walkLoop(my, 360), sheet.decode().catch(() => { /* 무시 */ })]);
             if (my !== seq) return;
-            petEl.classList.remove('go');
+            petEl.classList.remove('fm-go');
             if (!sheet.naturalWidth) { release(); work(act, changed.length); idle(); return; }
             for (let f = 0; f < 6; f++) {
               if (my !== seq) return;
