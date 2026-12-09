@@ -49,6 +49,10 @@
   let sound = saved("sound") !== "off";
   let ready = !hostMode, game = null, mode = "", mySide = 1, aiPet = "";
   let aiTimer = 0, resultTimer = 0, noticeTimer = 0, activePoint = null, pointer = null;
+  // 친구 대국(서버가 판을 가짐): 서버 번호(rev)·기보(moves)를 그대로 받아 그리고, 내 수는 서버가 받아 준 뒤에야 돌이 놓임
+  let net = null, room = null, online = false, oppName = "친구", oppGone = false, applied = 0, curGames = 0, resultFor = 0;
+  let pendingCell = null, quietNext = false, waitFor = null, againSent = false, linkDown = false, noEnterUntil = 0, friendsKey = "", dismissedInvite = "";
+  const wait = ms => new Promise(r => setTimeout(r, ms));
   let keyboardPos = [7,7], sheetView = "", lastDialogFocus;
   const soundEffect = new Audio("assets/audio/place.wav");
   soundEffect.preload = "auto";
@@ -57,7 +61,7 @@
   path.setAttribute("viewBox","0 0 100 100");path.setAttribute("aria-hidden","true");path.setAttribute("class","win-path");
   grid.before(path);
   const ink = side => side === 1 ? "흑돌" : "백돌";
-  const owner = side => side === mySide ? me : mode === "ai" ? "AI" : "친구";
+  const owner = side => side === mySide ? me : mode === "ai" ? "AI" : mode === "online" ? oppName : "친구";
   const sidePet = side => side === mySide ? mine : mode === "ai" ? aiPet : friend;
   const stone = (side,id=sidePet(side)) => {
     const color=side===1?"black":"white";
@@ -69,7 +73,8 @@
   }
   const posName = (row,col) => String.fromCharCode(65+col)+(15-row);
   const ended = () => game && (game.winner || game.draw);
-  const canPlace = () => game && !ended() && !(mode==="ai" && game.turn!==mySide) && !dialog.open;
+  const myTurnOnly = () => mode==="ai" || mode==="online";
+  const canPlace = () => game && !ended() && !(myTurnOnly() && game.turn!==mySide) && !(mode==="online" && (pendingCell || linkDown)) && !dialog.open;
 
   function tip(text) {
     $("notice").textContent = text; clearTimeout(noticeTimer);
@@ -105,6 +110,7 @@
     const previous=sheetView;
     sheetView="";
     if(dialog.open) dialog.close();
+    if(previous==="wait" && waitFor && net) {waitFor=null;net.cancel().catch(()=>{});friendList();return;}
     if(previous==="result" && game) $("show-result").focus({preventScroll:true});
     else if(lastDialogFocus?.isConnected && !lastDialogFocus.closest("[hidden]")) lastDialogFocus.focus({preventScroll:true});
     if(game && !ended()) scheduleAI();
@@ -157,7 +163,7 @@
   function requestExit() {
     if(!game || ended() || !game.moves.length){lobby();return;}
     openSheet("exit","대국을 끝낼까요?");
-    body.append(element("p","explain","지금 두던 판이 끝나고 시작 화면으로 돌아가요."));
+    body.append(element("p","explain",mode==="online"?"나가면 기권패가 돼요.":"지금 두던 판이 끝나고 시작 화면으로 돌아가요."));
     actions(button("계속 두기","secondary",closeSheet),button("나가기","action",lobby,"leave-match"));
   }
 
@@ -176,6 +182,8 @@
     clearTimeout(aiTimer);clearTimeout(resultTimer);aiTimer=0;resultTimer=0;
   }
   function lobby() {
+    if(online) {online=false;room=null;noEnterUntil=Date.now()+4000;const n=net;if(n) Promise.race([n.leave(),wait(2500)]).catch(()=>{});}
+    waitFor=null;pendingCell=null;applied=0;curGames=0;resultFor=0;againSent=false;
     clearTimers();clearGhost();game=null;pointer=null;
     closeSheet();$("match").hidden=true;$("lobby").hidden=false;
     $("app").dataset.screen="lobby";$("back").hidden=!hostMode;$("own-pet").hidden=hostMode;
@@ -183,18 +191,21 @@
   }
   function startMatch(kind,rematch=false) {
     if(!ready) return;
-    clearTimers();clearGhost();
+    online=false;clearTimers();clearGhost();
     game=engine.createGame();mode=kind;mySide=rematch?3-mySide:1;
     if(kind==="ai" && !rematch) {
       const other=pets.filter(p=>p.id!==mine);
       aiPet=other[Math.floor(Math.random()*other.length)].id;
     }
+    boardScreen(kind==="ai"?"AI 대국":"친구 대국");
+    paintMatch();scheduleAI();
+  }
+  function boardScreen(label) {
     closeSheet();$("lobby").hidden=true;$("match").hidden=false;
     $("app").dataset.screen="game";$("back").hidden=false;$("own-pet").hidden=true;
     grid.querySelectorAll(".point").forEach(b=>{b.className="point";b.replaceChildren();b.tabIndex=-1;});
     keyboardPos=[7,7];cells[7][7].tabIndex=0;path.replaceChildren();pointer=null;
-    $("match-kind").textContent=kind==="ai"?"AI 대국":"친구 대국";$("game-title").focus({preventScroll:true});
-    paintMatch();scheduleAI();
+    $("match-kind").textContent=label;$("game-title").focus({preventScroll:true});
   }
   function buildSeats() {
     const seats=$("seats");seats.replaceChildren();
@@ -211,12 +222,12 @@
     $("show-result").hidden=!terminal;
     for(let r=0;r<engine.SIZE;r++) for(let c=0;c<engine.SIZE;c++) {
       const cell=cells[r][c],side=game.board[r][c],isLast=last?.row===r&&last?.col===c;
-      if (side && !cell.querySelector("img:not(.ghost)")) {
+      if (side && !cell.querySelector("img:not(.ghost):not(.pend)")) {
         cell.replaceChildren(picture(stone(side)));cell.classList.add("new");
       } else if (!isLast) cell.classList.remove("new");
       cell.classList.toggle("last",!!isLast);
       cell.setAttribute("aria-label",posName(r,c)+", "+(side?ink(side)+" "+owner(side):"빈 자리"));
-      cell.setAttribute("aria-disabled",String(!!side||!!terminal||(mode==="ai"&&game.turn!==mySide)));
+      cell.setAttribute("aria-disabled",String(!!side||!!terminal||(myTurnOnly()&&game.turn!==mySide)));
     }
     if(game.winningLine.length) {
       const first=game.winningLine[0],end=game.winningLine.at(-1),line=document.createElementNS(SVG,"line");
@@ -226,11 +237,13 @@
     }
     buildSeats();
     $("turn").textContent=terminal?(game.draw?"무승부":owner(game.winner)+" 승리"):
+      mode==="online"&&linkDown?"연결을 확인하고 있어요":
       mode==="ai"&&game.turn!==mySide?"AI가 생각하고 있어요":owner(game.turn)+" 차례";
     $("move-counter").textContent=last?game.moves.length+"수 · "+posName(last.row,last.col):"첫 수";
   }
   function place(row,col) {
     if(!game) return false;
+    if(mode==="online") return placeOnline(row,col);
     if(!engine.play(game,row,col)) return false;
     clearGhost();playSound();paintMatch();
     if(ended()) {resultTimer=setTimeout(()=>{if(game&&ended()&&!dialog.open)showResult();},950);}
@@ -256,7 +269,16 @@
       body.append(picture("assets/ui/"+(game.winner===mySide?"victory":"defeat")+".webp","","result-art"),
         picture(portrait(sidePet(game.winner),game.winner),"","result-pet"));
     }
-    body.append(element("p","result-copy",game.draw?"225곳에 모두 놓았어요.":owner(game.winner)+" · "+ink(game.winner)+" 승리"));
+    body.append(element("p","result-copy",game.draw?"225곳에 모두 놓았어요.":game.forfeit?oppName+"님이 나갔어요":owner(game.winner)+" · "+ink(game.winner)+" 승리"));
+    if(mode==="online") {
+      const oppAgreed=!!(room?.view?.again&&room.view.again[1-room.seat]);
+      const again=oppGone?null:button(againSent?"기다리는 중":"한 판 더","action"+(oppAgreed&&!againSent?" hot":""),askAgain,"rematch");
+      if(again) {again.disabled=againSent;if(oppAgreed&&!againSent)again.setAttribute("aria-label","한 판 더, 상대가 기다리고 있어요");}
+      actions(...[button("놓은 판 보기","secondary",closeSheet,"view-board"),again].filter(Boolean));
+      actions(button("시작 화면","plain",lobby,"to-start"));
+      (again&&!again.disabled?again:$("view-board")).focus({preventScroll:true});
+      return;
+    }
     actions(button("놓은 판 보기","secondary",closeSheet,"view-board"),button("한 판 더","action",()=>startMatch(mode,true),"rematch"));
     actions(button("시작 화면","plain",lobby));
     $("rematch").focus({preventScroll:true});
@@ -318,6 +340,140 @@
     rememberFocus(Math.max(0,Math.min(14,r+step[0])),Math.max(0,Math.min(14,c+step[1])),true);
   });
 
+
+  /* ───── 친구 대국 ─────
+     · 연결(net.mjs)은 친구 단추를 처음 누를 때(또는 ?online=1 로 열릴 때) 만들어 짐 · 판·차례·승패는 서버가 정하고 나는 받은 기보를 그대로 그림
+     · 내 수: 누르면 반투명 돌을 먼저 보이고, 서버가 받아 준 뒤 진짜 돌 + 착수음 한 번 · 이미 쌓인 기보(접속 복구)·같은 기보 재전송에는 소리 없음 */
+  const faceOf = id => roster.get(id)?.src || "assets/stones/white-base.webp";
+  function setLink(down) {
+    if(linkDown===down) return;
+    linkDown=down;
+    if(online && game) paintMatch();
+  }
+  async function connectNet() {
+    if(!net) {
+      const {createNetwork}=await import("./net.mjs");
+      net=createNetwork({base:host.apiBase,getToken:()=>host.getToken(),pollMs:4000,fastMs:1200,onChange:onNet,onOk:()=>setLink(false),onError:()=>setLink(true)});
+    }
+    await net.connect({name:me,pet:mine});
+  }
+  function onNet(snap) {
+    const quiet=quietNext; quietNext=false;
+    if(!snap || !snap.connected) {setLink(true);return;}
+    setLink(false);
+    const rm=snap.room;
+    if(online) {
+      if(!rm || !rm.view || rm.status==="lobby") {endOnline("대국이 끝났어요.");return;}
+      applyRoom(rm,quiet,false);return;
+    }
+    if(Date.now()<noEnterUntil) return;
+    if(rm && rm.view && rm.status==="playing") {enterOnline(rm);return;}
+    const waiting=rm && rm.status==="lobby" && (rm.waiting||[]).length>0;
+    if(waiting && !game) {waitFor=rm.waiting[0]; if(sheetView!=="wait") showWait(); return;}
+    if(waitFor && !waiting) {      // 거절했거나 시간이 지난 초대 → 친구 고르기로
+      waitFor=null;
+      if(sheetView==="wait") {tip("초대가 끝났어요.");friendList();}
+      return;
+    }
+    const it=snap.invites && snap.invites[0];
+    if(it && !game && sheetView!=="wait" && it.id!==dismissedInvite) {if(sheetView!=="invite-in") showInvite(it);return;}
+    if(!it && sheetView==="invite-in") {closeSheet();return;}
+    if(sheetView==="friends") friendList(true);
+  }
+  function endOnline(message) {
+    online=false;room=null;clearTimeout(resultTimer);
+    lobby();tip(message);
+  }
+  function enterOnline(rm) {
+    waitFor=null;sheetView="";
+    clearTimers();clearGhost();
+    online=true;mode="online";room=rm;applied=0;curGames=0;resultFor=0;againSent=false;pendingCell=null;
+    game=engine.createGame();
+    boardScreen("친구 대국");
+    applyRoom(rm,true,true);
+  }
+  function applyRoom(rm,quiet,restoring) {
+    const v=rm.view;room=rm;
+    const opp=rm.members[1-rm.seat];
+    oppName=(opp&&opp.name)||"친구";oppGone=!opp||!opp.id;friend=(opp&&opp.pet)||"maltese";
+    mySide=rm.seat===v.first?1:2;
+    if(curGames && v.games!==curGames) {      // 새 판(한 판 더): 판을 비우고 선후공이 바뀐 채 다시 시작
+      clearTimeout(resultTimer);game=engine.createGame();applied=0;resultFor=0;pendingCell=null;
+      if(sheetView==="result") {sheetView="";if(dialog.open)dialog.close();}
+      boardScreen("친구 대국");
+    }
+    curGames=v.games;
+    againSent=!!(v.again && v.again[rm.seat]);
+    const had=applied;
+    for(let i=applied;i<v.moves.length;i++) engine.play(game,v.moves[i][0],v.moves[i][1]);
+    applied=Math.max(applied,v.moves.length);
+    if(v.winner!==-1 && !game.winner && !game.draw) {game.winner=v.winner===v.first?1:2;game.forfeit=true;}
+    paintMatch();
+    if(v.moves.length>had && !restoring && !quiet) playSound();
+    if(ended()) {
+      if(resultFor!==curGames) {
+        resultFor=curGames;clearTimeout(resultTimer);
+        resultTimer=setTimeout(()=>{if(game&&ended()&&!dialog.open)showResult();},restoring?250:950);
+      } else if(sheetView==="result") showResult();
+    }
+  }
+  function placeOnline(row,col) {
+    if(!net || !room || pendingCell || linkDown || game.board[row][col]) return false;
+    pendingCell={row,col};
+    const ghost=picture(stone(game.turn),"","pend");cells[row][col].append(ghost);
+    net.move(row,col).catch(e=>{
+      ghost.remove();tip((e&&e.message)||"잠시 뒤에 다시 해 주세요.");
+      Promise.resolve(net.refresh()).catch(()=>{});
+    }).finally(()=>{pendingCell=null;ghost.remove();});
+    return true;
+  }
+  function askAgain() {
+    if(!net || againSent) return;
+    againSent=true;showResult();
+    net.again().catch(e=>{againSent=false;tip((e&&e.message)||"잠시 뒤에 다시 해 주세요.");if(sheetView==="result")showResult();});
+  }
+  function friendList(soft) {
+    const fs=((net&&net.getSnapshot().friends)||[]).slice().sort((x,y)=>(y.online?1:0)-(x.online?1:0)||String(x.name).localeCompare(String(y.name)));
+    const key=fs.map(f=>f.id+(f.online?"1":"0")).join("|");
+    if(soft && key===friendsKey && sheetView==="friends") return;
+    friendsKey=key;
+    openSheet("friends","친구");
+    if(!fs.length) {body.append(element("p","explain","친구가 없어요"));return;}
+    const list=element("div","fr-list");
+    for(const f of fs) {
+      const b=button("","fr-item",()=>{list.querySelectorAll("button").forEach(x=>{x.disabled=true;});inviteFriend(f.id);});
+      b.disabled=!f.online;b.dataset.friend=f.id;b.setAttribute("aria-label",f.name+(f.online?"":", 접속 안 함"));
+      b.append(picture(faceOf(f.pet)),element("b","",f.name),element("i","dot"+(f.online?" on":"")));
+      list.append(b);
+    }
+    body.append(list);
+  }
+  async function inviteFriend(id) {
+    try {await net.invite(id);}
+    catch(e) {tip((e&&e.message)||"잠시 뒤에 다시 해 주세요.");Promise.resolve(net.refresh()).catch(()=>{});friendList();}
+  }
+  function showWait() {
+    const f=((net&&net.getSnapshot().friends)||[]).find(x=>x.id===waitFor)||{};
+    openSheet("wait","오목 한 판?");
+    const row=element("div","friend-row wait");
+    const dots=element("span","dots");dots.append(element("i"),element("i"),element("i"));
+    row.append(picture(faceOf(f.pet)),element("strong","",f.name||"친구"),dots);
+    body.append(row);
+    actions(button("취소","secondary",closeSheet,"cancel-invite"));
+  }
+  function showInvite(it) {
+    openSheet("invite-in","오목 한 판?");
+    const row=element("div","friend-row");
+    row.append(picture(faceOf(it.fromPet)),element("strong","",it.fromName));body.append(row);
+    actions(button("거절","secondary",async()=>{dismissedInvite=it.id;try{await net.respond(it.id,false);}catch(e){tip((e&&e.message)||"초대가 끝났어요.");}closeSheet();},"decline-invite"),
+      button("수락","action",async()=>{
+        try {await net.respond(it.id,true);}
+        catch(e) {tip((e&&e.message)||"초대를 다시 확인해 주세요.");dismissedInvite=it.id;closeSheet();Promise.resolve(net.refresh()).catch(()=>{});}
+      },"accept-invite"));
+  }
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden) quietNext=true;});      // 돌아와서 받는 첫 기보는 소리 없이
+  window.addEventListener("pagehide",()=>{try{net&&net.disconnect();}catch{}});
+
   $("go-friend").append(picture("assets/ui/friend-add.svg"));
   $("go-ai").append(picture("assets/ui/ai.svg"));
   $("back").innerHTML=icon("back");$("back").onclick=()=>{if(!game&&hostMode){try{host.close();}catch{}return;}requestExit();};
@@ -333,7 +489,11 @@
   $("go-friend").onclick=()=>{
     if(!ready){tip("내 펫 정보를 확인해 주세요.");return;}
     if(!hostMode){friendLobby();return;}
-    if(typeof host?.openFriendLobby==="function")Promise.resolve().then(()=>host.openFriendLobby()).catch(()=>tip("친구 대기실에 연결할 수 없어요."));
+    if(host?.apiBase && host.authenticated?.()!==false) {      // 로그인한 계정: 내 친구 목록·접속 상태 → 초대
+      connectNet().then(()=>{if(!online && !sheetView) friendList();}).catch(e=>tip((e&&e.message)||"친구 대기실에 연결할 수 없어요."));
+      return;
+    }
+    if(typeof host?.openFriendLobby==="function")Promise.resolve().then(()=>host.openFriendLobby()).catch(()=>tip("친구 대기실에 연결할 수 없어요."));      // 로그인 안내 등은 앱이 보여 줌
     else tip("친구 대기실에 연결할 수 없어요.");
   };
   createGrid();paintOwn();paintSound();
@@ -348,6 +508,7 @@
       mine=profile.pet.trim();me=String(profile.name||"내 펫").slice(0,32);
       paintSound();
       paintOwn();ready=true;
+      if(query.get("online")==="1" && host?.apiBase && host.authenticated?.()!==false) connectNet().catch(()=>tip("친구 대국에 연결할 수 없어요."));      // 하던 판·기다리던 초대로 다시 열림
     }).catch(()=>{const message=element("p","explain","내 펫의 오목알을 불러올 수 없어요.");body.replaceChildren();openSheet("missing","펫 정보를 확인해 주세요");body.append(message);actions(button("닫기","secondary",closeSheet));})
       .finally(()=>{$("go-ai").disabled=false;$("go-friend").disabled=false;});
   }

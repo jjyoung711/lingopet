@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.63.0', pend = false, busy = false;
+  var APPV = '12.64.0', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -28932,7 +28932,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.63.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.64.0';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
@@ -29060,7 +29060,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       { const gc = h('button', 'tile-card hub-card gostop-card', `<span class="gostop-art" aria-hidden="true"><img src="gostop/game/cards/08-1.webp" alt=""><img src="gostop/game/cards/03-1.webp" alt=""></span><span class="tx"><b>고스톱</b></span><span class="go">${ICON.go}</span>`); gc.type = 'button';
         gc.addEventListener('click', () => { Sound.tap(); GoStopHost.open(GoStopHost.live()); }); wrap.appendChild(gc); }      // 친구와 하던 판이 있으면 그 판으로      // 300단계: 고스톱 (맞고) — 윷놀이와 같은 목록·카드
       { const oc = h('button', 'tile-card hub-card omok-card', `<span class="omok-art" aria-hidden="true"><img src="omok/game/assets/ui/omok-menu.webp" alt=""></span><span class="tx"><b>오목</b></span><span class="go">${ICON.go}</span>`); oc.type = 'button';
-        oc.addEventListener('click', () => { Sound.tap(); OmokHost.open(); }); wrap.appendChild(oc); }      // 오목 — 윷놀이·고스톱과 같은 목록·카드
+        oc.addEventListener('click', () => { Sound.tap(); OmokHost.open(OmokHost.live() ? { online: true } : undefined); }); wrap.appendChild(oc); }      // 오목 — 윷놀이·고스톱과 같은 목록·카드
       { const hc = h('button', 'tile-card hub-card hail-card', `<span class="hail-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>한글 우박</b></span><span class="go">${ICON.go}</span>`); hc.type = 'button'; hc.addEventListener('click', () => { Sound.tap(); Shell.go(Hail.Lobby); }); wrap.appendChild(hc); }      // 293단계
       v.appendChild(wrap);
     },
@@ -29155,22 +29155,68 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   })();
   /* 오목 게임 창 — 윷놀이·고스톱과 같은 전체 화면 dialog + iframe. 내 펫(종 ID·이름)은 getProfile()로 그 판에 고정 · 휴대폰 뒤로 = 게임 안의 뒤로 */
   const OmokHost = (() => {
-    
+    let boot = () => {}, live = () => false;      // 친구 대국 연결 코드가 있으면 아래에서 채움
+    const API = "https://adswurfrdfyvkktdxgoo.supabase.co";
+    let net = null, acct = null, snap = null, card = null, joining = false, retryAt = 0, rang = null;
+    const authed = () => !!(Cloud.user && Cloud.user.id);
+    function toast(m) {
+      let t = document.querySelector('.yut-host-status');
+      if (!t) { t = document.createElement('div'); t.className = 'yut-host-status'; t.setAttribute('role', 'status'); document.body.append(t); }
+      t.textContent = m; clearTimeout(t._timer); t._timer = setTimeout(() => t.remove(), 3400);
+    }
+    /* 친구와 하던 판(또는 기다리는 초대)이 있는지 → 오목 카드를 누르면 그 판으로 */
+    live = () => {
+      const r = snap && snap.connected && snap.room; if (!r) return false;
+      if (Date.now() - Date.parse(r.updated) > 20 * 60000) return false;
+      return r.status === 'playing' || (r.status === 'lobby' && (r.waiting || []).length > 0);
+    };
+    /* 받은 초대 카드 (위쪽) · 수락하면 대국 창이 하던 판으로 열림 · 게임 창이 열려 있으면 창 안에서 받음 */
+    function drawInvite() {
+      const it = snap && snap.connected && snap.invites && snap.invites[0];
+      if (ov || !it) { card?.remove(); card = null; return; }
+      if (card && card.dataset.id === it.id) return;
+      card?.remove();
+      const c = document.createElement('aside'); c.className = 'yut-host-invite omok-invite'; c.dataset.id = it.id; c.setAttribute('aria-label', '오목 초대'); c.setAttribute('aria-live', 'polite');
+      if (document.querySelector('.yut-host-invite:not(.omok-invite)')) c.style.top = 'calc(max(14px,env(safe-area-inset-top)) + 64px)';      // 고스톱 초대 카드와 겹치지 않게
+      const tx = document.createElement('strong'); tx.textContent = `${it.fromName}님의 오목 초대`;
+      const yes = document.createElement('button'); yes.type = 'button'; yes.textContent = '수락';
+      const no = document.createElement('button'); no.type = 'button'; no.textContent = '거절';
+      yes.addEventListener('click', async () => { if (joining) return; joining = true; try { await net.respond(it.id, true); open({ online: true }); } catch (e) { toast(e.message || '초대를 다시 확인해 주세요.'); net.refresh().catch(() => {}); } finally { joining = false; } });
+      no.addEventListener('click', async () => { try { await net.respond(it.id, false); } catch (e) { net.refresh().catch(() => {}); } });      // 이미 끝난 초대면 카드만 사라짐
+      c.append(tx, yes, no); document.body.append(c); card = c;
+      if (rang !== it.id && Sound.sfxOn !== false) { rang = it.id; const a = new Audio('yut/game/assets/audio/invite.wav'); a.volume = .5; a.play().catch(() => {}); }
+    }
+    async function refresh() {
+      const id = (Cloud.user && Cloud.user.id) || null;
+      if (id !== acct) { const old = net; net = null; snap = null; acct = id; retryAt = 0; old?.disconnect(); drawInvite(); }
+      if (!id || document.hidden || net || Date.now() < retryAt) return;
+      try {
+        const { createNetwork } = await import('./omok/game/net.mjs');
+        if (acct !== id || net) return;
+        const n = createNetwork({ base: API, getToken: () => Cloud.yutToken(), pollMs: 12000, fastMs: 12000, onChange: (x) => { if (n !== net) return; snap = x; drawInvite(); }, onError: () => {} });
+        net = n; await n.connect(profile());
+      } catch (e) { net?.disconnect(); net = null; snap = null; retryAt = Date.now() + 10000; }
+    }
+    boot = () => {
+      if (!API) return;
+      Cloud.onChange(refresh); window.addEventListener('focus', refresh); document.addEventListener('visibilitychange', refresh);
+      setInterval(refresh, 4000); refresh();
+    };
     let ov = null, back0 = 0;
     const profile = () => ({ name: (typeof Rank !== 'undefined' && Rank.mine().nick) || Pet.S.dog?.name || '내 펫', pet: Pet.S.dog?.breed || 'maltese' });
-    const bridge = { getProfile: profile, soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov, openFriendLobby: () => friends() };
+    const bridge = { getProfile: profile, soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov, openFriendLobby: () => friends(), apiBase: API, getToken: () => Cloud.yutToken(), authenticated: authed };
     window.LingoPetOmok = bridge;
-    function close(byUser) { if (!ov) return; const d = ov; ov = null; try { d.close(); } catch (e) { /* 무시 */ } d.remove();  if (byUser && app.dataset.screen !== 'room') Shell.go(Room, {}); }
+    function close(byUser) { if (!ov) return; const d = ov; ov = null; try { d.close(); } catch (e) { /* 무시 */ } d.remove(); drawInvite(); if (net) net.refresh().catch(() => {}); if (byUser && app.dataset.screen !== 'room') Shell.go(Room, {}); }
     function back() { const t = Date.now(); if (t - back0 < 400) return; back0 = t; try { const w = ov?.querySelector('iframe')?.contentWindow; if (w && typeof w.__omokBack === 'function') { w.__omokBack(); return; } } catch (e) { /* 무시 */ } close(true); }
     function open(opts) {
       if (ov) return;
       ov = document.createElement('dialog'); ov.className = 'yut-host-game omok-host'; ov.setAttribute('aria-label', '오목');
-      const f = document.createElement('iframe'); f.title = '링고펫 오목'; f.src = 'omok/game/index.html?host=1' + (opts && opts.room ? '&room=' + encodeURIComponent(opts.room) : '');
+      const f = document.createElement('iframe'); f.title = '링고펫 오목'; f.src = 'omok/game/index.html?host=1' + (opts && opts.online ? '&online=1' : '');
       ov.addEventListener('cancel', (e) => { e.preventDefault(); back(); });
       ov.append(f); document.body.append(ov); ov.showModal(); f.focus();
     }
-    async function friends() { throw new Error('친구 대국을 준비하고 있어요.'); }
-    return { open, close, back, boot: () => {}, get isOpen() { return !!ov; } };
+    async function friends() { if (!authed()) { toast('로그인이 필요해요.'); return; } toast('친구 대국을 준비하고 있어요.'); }
+    return { open, close, back, boot: () => boot(), live: () => live(), get isOpen() { return !!ov; } };
   })();
   let yutReady;
   function setupYut() {
@@ -37134,6 +37180,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     syncViewport();
     setupYut().catch(e => console.warn('윷놀이 연결', e));
     GoStopHost.boot();      // 300단계: 고스톱 초대 받기
+    OmokHost.boot();      // 오목 초대 받기
     Shell.go(Start);      // 26단계: 시작 화면 → 펫 방
     const hot = window.claude && window.claude.hot;
     if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ music: Sound.musicOn }));
