@@ -110,7 +110,7 @@
     return true;
   }
 
-  function dressFrame(ctx, rect, fit, art, scaleX, scaleY) {
+  function dressFrame(ctx, rect, fit, art, scaleX, scaleY, place) {
     const [cx, cy, width, height, degrees, outline, , holes] = fit;
     if (!outline || width <= 0 || height <= 0 || !rect || rect[2] <= 0 || rect[3] <= 0) return;
     const fw = rect[2] * scaleX, fh = rect[3] * scaleY;
@@ -131,11 +131,78 @@
         if (trace(ctx, hole, ux, uy)) ctx.clip('evenodd');
       }
     }
+    if (place) {
+      ctx.translate(place.x, place.y);
+      ctx.rotate(place.deg * Math.PI / 180);
+      ctx.drawImage(art.image, ...art.crop, -place.w / 2, -place.h / 2, place.w, place.h);
+      ctx.restore();
+      return;
+    }
     ctx.translate(cx * ux, cy * uy);
     ctx.rotate(degrees * Math.PI / 180);
     const dw = width * ux, dh = height * uy;
     ctx.drawImage(art.image, ...art.crop, -dw / 2, -dh / 2, dw, dh);
     ctx.restore();
+  }
+
+  /* Four-legged bodies lie along the spine: a vest worn by a dog is not a chest plate standing upright.
+     The garment's neck-to-hem axis follows the torso's long axis, collar toward the head. Upright bodies
+     (sitting, front-facing, round) keep their calibrated fit. */
+  let probe;
+  function headSide(base, rect, sx, sy) {
+    // Where the head is: the centroid of the sprite's highest part, in frame pixels.
+    if (!probe) { probe = document.createElement('canvas'); probe.width = probe.height = 48; }
+    const g = probe.getContext('2d', {willReadFrequently: true});
+    g.clearRect(0, 0, 48, 48);
+    g.drawImage(base, rect[0] * sx, rect[1] * sy, rect[2] * sx, rect[3] * sy, 0, 0, 48, 48);
+    const a = g.getImageData(0, 0, 48, 48).data;
+    let top = 48, bottom = -1;
+    for (let y = 0; y < 48 && top === 48; y++) for (let x = 0; x < 48; x++) if (a[(y * 48 + x) * 4 + 3] > 40) { top = y; break; }
+    for (let y = 47; y >= 0 && bottom < 0; y--) for (let x = 0; x < 48; x++) if (a[(y * 48 + x) * 4 + 3] > 40) { bottom = y; break; }
+    if (top >= bottom) return null;
+    const limit = top + Math.max(3, (bottom - top) * .3);
+    let sumX = 0, sumY = 0, n = 0;
+    for (let y = top; y <= limit; y++) for (let x = 0; x < 48; x++) if (a[(y * 48 + x) * 4 + 3] > 40) { sumX += x; sumY += y; n++; }
+    return n ? [sumX / n / 48 * rect[2] * sx, sumY / n / 48 * rect[3] * sy] : null;
+  }
+
+  // Breeds that stand on four legs in their sprites. Their torso is horizontal even when the pose is drawn three-quarter.
+  const walkers = new Set(['chihuahua', 'golden', 'greyhound', 'jrt', 'maltese', 'pom', 'shihtzu', 'yorkie', 'white_poodle', 'giraffe', 'capybara', 'red_panda']);
+
+  function lieAlongBody(base, rect, fit, sx, sy, breed) {
+    const outline = fit[5], view = fit[6] || 'front';
+    if (!walkers.has(breed) || view !== 'front' || !Array.isArray(outline) || outline.length < 8) return null;
+    const fw = rect[2] * sx, fh = rect[3] * sy, pts = [];
+    for (let i = 0; i + 1 < outline.length; i += 2) pts.push([outline[i] * fw / 1000, outline[i + 1] * fh / 1000]);
+    let mx = 0, my = 0;
+    for (const p of pts) { mx += p[0]; my += p[1]; }
+    mx /= pts.length; my /= pts.length;
+    const head = headSide(base, rect, sx, sy);
+    if (!head) return null;
+    const along = (ax, ay) => {
+      let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
+      for (const p of pts) {
+        const u = (p[0] - mx) * ax + (p[1] - my) * ay, v = -(p[0] - mx) * ay + (p[1] - my) * ax;
+        if (u < u0) u0 = u; if (u > u1) u1 = u; if (v < v0) v0 = v; if (v > v1) v1 = v;
+      }
+      const cx = mx + ax * (u0 + u1) / 2 - ay * (v0 + v1) / 2, cy = my + ay * (u0 + u1) / 2 + ax * (v0 + v1) / 2;
+      return {x: cx, y: cy, deg: Math.atan2(ax, -ay) * 180 / Math.PI, w: (v1 - v0) * 1.1, h: (u1 - u0) * 1.06};
+    };
+    let sxx = 0, syy = 0, sxy = 0;
+    for (const p of pts) { const dx = p[0] - mx, dy = p[1] - my; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; }
+    const phi = .5 * Math.atan2(2 * sxy, sxx - syy);
+    let ax = Math.cos(phi), ay = Math.sin(phi);
+    const hx = head[0] - mx, hy = head[1] - my;
+    const wide = Math.abs(ax) >= .5 && (() => { const r = along(ax, ay); return r.h / r.w > 1.25 * 1.06 / 1.1; })();
+    if (wide) {
+      // Already stretched along the body: turn the collar toward the head.
+      if (hx * ax + hy * ay < 0) { ax = -ax; ay = -ay; }
+      return along(ax, ay);
+    }
+    if (Math.abs(fit[4]) > 15) return null;            // a pose that was already hand-turned
+    if (Math.abs(hx) < fw * .08) return null;          // facing the viewer
+    const dir = hx > 0 ? 1 : -1, tilt = 12 * Math.PI / 180;
+    return along(dir * Math.cos(tilt), -Math.sin(tilt));
   }
 
   async function composite(source, sheet, theme) {
@@ -164,7 +231,7 @@
           if (i && bowl) {
             bowl.draw(ctx, sheet.rects[i], fit, texture, sheet.bowl.frames[i].headMatrix);
           } else {
-            dressFrame(ctx, sheet.rects[i], fit, texture, sx, sy);
+            dressFrame(ctx, sheet.rects[i], fit, texture, sx, sy, lieAlongBody(base, sheet.rects[i], fit, sx, sy, sheet.breed));
           }
         }
       } finally {

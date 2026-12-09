@@ -300,8 +300,11 @@
     function button(label, fn) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost slim'; b.textContent = label; b.addEventListener('click',fn); return b;
     }
-    async function draw() {
+    async function draw(still) {
       const n = ++version;
+      /* 사거나 입을 때 다시 그려도 카드가 다시 올라오지 않고 보던 자리 그대로 (still) */
+      if (still) panel.style.minHeight = panel.offsetHeight + 'px';
+      const settle = () => { if (still) requestAnimationFrame(() => { if (version === n) panel.style.minHeight = ''; }); };
       bar.replaceChildren(); panel.replaceChildren();
       for (const [key,label] of opts) {
         const b = button(label,() => {
@@ -312,14 +315,14 @@
         b.setAttribute('aria-pressed',String(key === selected)); bar.append(b);
       }
       if (selected !== 'outfits') { panel.append(accessories()); return; }
-      const cardList = document.createElement('div'); cardList.className = 'shop-grid wr-grid outfit-grid';
+      const cardList = document.createElement('div'); cardList.className = 'shop-grid wr-grid outfit-grid' + (still ? ' still' : '');
       const preview = document.createElement('div'); preview.className = 'wardrobe-preview';
       preview.innerHTML = session.preview();
       panel.append(preview,cardList);
       try {
         const themes = await getCatalog(); if (version !== n || !box.isConnected) return;
-        const pet = session.read(); if (!pet || !pet.id) return;
-        const equip = theme => { if (!session.set(pet.id,theme)) return; refresh(true); draw(); };
+        const pet = session.read(); if (!pet || !pet.id) { panel.style.minHeight = ''; return; }
+        const equip = theme => { if (!session.set(pet.id,theme)) return; refresh(true); draw(true); };
         const clearButton = button('Take off',() => equip('')); clearButton.disabled = !pet.theme; preview.append(clearButton);
         const price = session.price || 0;
         /* LingoPet 298: 안 산 옷도 그림을 누르면 위 펫이 입어 봄 (액세서리처럼) — 다시 누르면 벗음 · 사기 전엔 저장하지 않음 */
@@ -357,9 +360,11 @@
           });
           tryB.append(pic); c.append(tryB,name,buy); cardList.append(c);
         }
+        settle();
       } catch {
         if (n !== version) return;
-        panel.append(button('Reload outfits',draw));
+        panel.style.minHeight = '';
+        panel.append(button('Reload outfits',() => draw()));
       }
     }
     draw();

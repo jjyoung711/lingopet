@@ -17,3 +17,5 @@
 .wardrobe-item.locked .wr-try{display:grid;place-items:center;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wardrobe-item.locked .wr-try:active img{transform:scale(.94)}
 .wardrobe-item.locked.trying{box-shadow:0 0 0 3px #2FC09A}
+
+.outfit-grid.still .tile-card,.outfit-grid.still .tile-card *{animation:none!important}
