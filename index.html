@@ -19138,16 +19138,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const hist = (s.hist || []).slice(-6);
         const hi = Math.max(15, ...hist.map((x) => x.price), s.quote ? s.quote.price : 0);
         const bars = hist.concat(s.quote ? [{ dayKey: s.quote.dayKey, price: s.quote.price, today: 1 }] : []).map((x) => `<li${x.today ? ' class="now"' : ''}><i style="height:${Math.round(x.price / hi * 100)}%"></i><b>${x.price}</b><small>${e2(mmdd(x.dayKey))}</small></li>`).join('');
-        const tot = s.totals ? `<span class="tt up" aria-label="Sold">+${s.totals.sales}</span><span class="tt dn" aria-label="Spent">−${s.totals.spent}</span><span class="tt eq" aria-label="Net">${s.totals.sales - s.totals.spent >= 0 ? '+' : '−'}${Math.abs(s.totals.sales - s.totals.spent)}</span>` : '';
         body.innerHTML = `
           <div class="fm-q ${ch}"><img src="${img('potato')}" alt="" draggable="false"><b class="fm-p" aria-label="Price per potato">${p}</b>${coin()}${ch === 'market' ? `<span class="fm-cd" aria-live="off">${IC.clock}<em></em></span>` : ''}</div>
           ${ch === 'market' ? `<ol class="fm-hist" aria-label="Recent prices">${bars}</ol>` : ''}
           <div class="fm-qty"><button type="button" class="fm-st m" aria-label="Fewer">${IC.minus}</button><input class="fm-in" type="number" inputmode="numeric" min="1" max="${Math.max(1, L.max)}" step="1" value="${qty}" aria-label="How many potatoes"><button type="button" class="fm-st p" aria-label="More">${IC.plus}</button><button type="button" class="fm-max" aria-label="All">Max</button></div>
           <button type="button" class="fm-sell"${L.max < 1 || busy || s.pend ? ' disabled' : ''}><span class="fm-sum"></span></button>
           <p class="fm-note" role="status" aria-live="polite"></p>
-          <div class="fm-meta"><span class="mp" aria-label="Potatoes in storage"><img src="${img('crate')}" alt="" draggable="false"><b>${L.pot}</b><small>/50</small></span>
-            ${ch === 'market' ? `<span class="mq" aria-label="Market limit left"><b>${L.q.left}</b><small>/10</small>${L.q.back ? `<span class="fm-back" title="Next return">${IC.clock}<em></em></span>` : ''}</span>` : ''}
-            <span class="mw" aria-label="Wallet">${coin()}<b>${s.coins}</b></span>${live ? `<span class="mt">${tot}</span>` : ''}</div>
           ${stale ? '<p class="fm-warn">Price updates at midnight UTC.</p>' : ''}${s.pend ? `<p class="fm-warn">${IC.clock}<span>Waiting to confirm</span></p>` : ''}`;
         wireChoose(); upd();
       }
@@ -19218,9 +19214,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         setMole(); renderTabs();
         const R = receipt, q = R.quota;
         body.innerHTML = `<div class="fm-rc"><div class="fm-got" aria-label="Received">+<b>${R.got}</b>${coin('big')}</div>
-          <div class="fm-meta"><span class="mp" aria-label="Potatoes in storage"><img src="${img('crate')}" alt="" draggable="false"><b>${R.pot}</b><small>/50</small></span>
-            ${R.market && q ? `<span class="mq" aria-label="Market limit left"><b>${q.left}</b><small>/10</small>${q.back ? `<span class="fm-back">${IC.clock}<em></em></span>` : ''}</span>` : ''}
-            <span class="mw" aria-label="Wallet">${coin()}<b>${R.coins}</b></span></div>
           <button type="button" class="fm-sell ok">OK</button></div>`;
         const bk = body.querySelector('.fm-back em'); if (bk && q && q.back) { const s = snap(); bk.textContent = `+${q.back.qty} · ${dur(q.back.at - (s ? s.now : Date.now()))}`; }
         const ok = body.querySelector('.fm-sell'); ok.addEventListener('click', () => { Sound.tap(); receipt = null; touched = false; renderChoose(); }); ok.focus();
