@@ -1,0 +1,21 @@
+.lp-picnic-note {
+  position: absolute; z-index: 7500; width: max-content; max-width: min(82%, 24rem);
+  box-sizing: border-box; left: 50%; top: clamp(3.5rem, 16%, 7rem);
+  transform: translateX(-50%); padding: 1rem 2.6rem 1rem 1.15rem;
+  border-radius: 1rem; color: #383326; background: #fff5da;
+  box-shadow: 0 .3rem 1.8rem #29211632; font: 500 .9rem/1.55 system-ui, sans-serif;
+}
+.lp-picnic-note strong { display: block; font-size: 1rem; }
+.lp-picnic-note p { margin: .45rem 0 .55rem; }
+.lp-picnic-note .lp-picnic-coin { display: inline-block; margin-top: .25rem; font-weight: 800; color: #95590e; }
+.lp-picnic-note > button {
+  position: absolute; right: .2rem; top: .2rem; width: 2.5rem; height: 2.5rem;
+  background: transparent; border: 0; color: #524c40; font-size: 1.3rem; cursor: pointer;
+}
+.lp-picnic-note > button:focus-visible { outline: 2px solid #425c51; border-radius: 50%; }
+/* The mountain sky sits behind the app title and back arrow. */
+body:has(.pk-stage[data-dest="camp"]) .top #titleText,
+body:has(.pk-stage[data-dest="camp"]) .top #btnBack {
+  color: #fffaf0;
+  text-shadow: 0 1px 3px rgba(12, 18, 46, .72);
+}
