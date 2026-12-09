@@ -5953,6 +5953,7 @@ body.du-on #subbar .pnum{display:none}
 .pr-mv svg{width:20px;height:20px}
 .pr-mv:active{transform:scale(.94)}
 .pr-empty .pk-away-card,.pr-empty .pr-gauges{display:none!important}
+.join-map{left:auto;right:10px;top:6px;z-index:5}
 /* 305단계: 친구 1:1 채팅 — 목록(명예의 전당 Chats 탭) · 방(메시지 · 입력창 · 사진/이모티콘 · 음성) */
 .ch-un{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF5A4D;color:#fff;font:900 11px/18px var(--font-ui);font-style:normal;text-align:center;box-sizing:border-box}
 .ch-un[hidden]{display:none}
@@ -11554,6 +11555,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       },
       buyHouse(op, x, y) { return Pet.villageTx((S2, t) => Village.buy(S2, op, x, y, t)); },
       viewHouse(id) { Village.setView(id); },
+      /* 펫이 없는 계정이 집만 꾸밀 때: 저장되지 않는 임시 펫(JSON에 들어가지 않는 숨은 속성)으로 방 화면을 그림 — 화면을 나가면 지움 */
+      houseOnly(on) {
+        if (!ready || !S.profile) return false;
+        if (!on) { if (S.dog && S.dog.stub) Object.defineProperty(S, 'dog', { value: null, enumerable: true, writable: true, configurable: true }); return false; }
+        if (S.dog) return !!S.dog.stub;
+        const T = { careLog: [], giftGiven: true, clock: S.clock || null }, t = now();
+        PetCore.adopt(T, 'pom', '', t); T.dog.stub = 1; T.dog.graceUntil = t + 1e11;
+        Object.defineProperty(S, 'dog', { value: T.dog, enumerable: false, writable: true, configurable: true });
+        return true;
+      },
       /* 이사: 펫(이름·나이·XP·게이지·옷·진행)과 피크닉 입구가 함께 이 집으로. 피크닉 중이면 같은 방문(남은 시간·보상) 그대로. 친구 집 방문·졸업 연출 중에는 기존 활동 규칙대로 막음 */
       async moveIn(id, op) {
         if (!ready || !S.dog) return { ok: false, why: 'nopet', msg: '함께 살 펫이 아직 없어요' };
@@ -11977,6 +11988,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const st = { step: S.profile ? 2 : 0, nick: S.profile ? S.profile.nick : '', breed: null, name: '' };
         const steps = S.profile ? [2, 3] : [0, 1, 2, 3];
         const wrap = h('section', 'join'); v.replaceChildren(wrap);
+        if (S.profile && !S.dog) VillageMap.joinBtn(v);      // 내 섬마을: 펫이 없어도 내 집은 꾸밀 수 있음
         const dots = () => `<div class="j-dots">${steps.map((n) => `<i class="${n <= st.step ? 'on' : ''}"></i>`).join('')}</div>`;
         const field = (label, ph, val, max) => `<label class="j-field"><span>${label}</span><input type="text" maxlength="${max}" placeholder="${ph}" value="${esc(val)}" autocomplete="off"></label>`;
         /* 80단계: 휴대폰 한글 자판은 글자를 다 쓰기 전까지 값을 넘기지 않는 경우가 있음 → Next를 끄지 않음(흐리게만).
@@ -14744,7 +14756,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const btn = (k, ic, l) => `<button class="it" type="button" data-k="${k}" aria-label="${l}" title="${l}">${ic}<b class="n"></b></button>`;
         const g = (k, ic, l, pop) => `<button class="pr-g ${k}" data-l="${l}" type="button"${pop ? ' aria-haspopup="dialog"' : ''}>${ic}<span class="gv"><em></em><span class="tr"><i></i></span></span></button>`;      // 298: 네 막대 모두 누르면 채우는 방법이 반짝
         sec.className = 'room pr full';
-        if (Village.curId(Pet.S) !== Village.resId(Pet.S)) sec.classList.add('pr-empty');      // 내 섬마을: 펫이 살지 않는 집 = 펫·돌봄 없이 꾸미기만
+        if ((Pet.S.dog && Pet.S.dog.stub) || Village.curId(Pet.S) !== Village.resId(Pet.S)) sec.classList.add('pr-empty');      // 내 섬마을: 펫이 살지 않는 집 = 펫·돌봄 없이 꾸미기만
         sec.innerHTML = `<div class="pr-room">
           <div class="pr-wall">${DRAFT_HOLE}</div><div class="pr-floorl"></div>
           <div class="rm-stage pr-stage" data-room="${SP.id}">
@@ -18150,6 +18162,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const b = root && root.querySelector('.pr-map'); if (!b) return;
       b.addEventListener('click', () => { Sound.tap(); Shell.go(Screen); });
     }
+    /* 펫이 없는 계정: 입양 화면 오른쪽 위의 지도 단추 */
+    function joinBtn(wrap) {
+      if (wrap.querySelector('.join-map')) return;
+      wrap.style.position = 'relative';
+      const b = h('button', 'pr-map join-map', `<img src="${A}map/map-icon.png" alt="" draggable="false">`); b.type = 'button'; b.setAttribute('aria-label', 'Map');
+      b.addEventListener('click', () => { Sound.tap(); Shell.go(Screen); });
+      wrap.appendChild(b);
+    }
     /* 방 안: 펫이 살지 않는 집이면 왼쪽 위에 '이사하기' */
     function roomBtn(sec, say) {
       if (!sec.classList.contains('pr-empty')) return;
@@ -18161,7 +18181,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     /* 이사 확인 → Pet.moveIn (단계 2). 펫이 없으면 이유만 알려 줌 */
     function move(id, say, after) {
-      if (!Pet.S.dog) { say('함께 살 펫이 아직 없어요'); return; }
+      if (!Pet.S.dog || Pet.S.dog.stub) { say('함께 살 펫이 아직 없어요'); return; }
       confirmMove(id, async () => {
         if (typeof Pet.moveIn !== 'function') { say('이사는 곧 열려요'); return; }
         const r = await Pet.moveIn(id, 'mv-' + uid());
@@ -18201,7 +18221,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const say = (t, ms) => { note.textContent = t || ''; note.classList.toggle('on', !!t); clearTimeout(noteT); if (t && ms !== 0) noteT = setTimeout(() => { note.textContent = ''; note.classList.remove('on'); }, ms || 3200); };
         const houses = () => (Village.state(S0()) ? Village.state(S0()).houses : []);
         const resId = () => Village.resId(S0());
-        const petFace = () => { const D = S0().dog; return D && D.breed ? `icons/pets/${esc2(D.breed)}-192.png` : ''; };
+        const petFace = () => { const D = S0().dog; return D && D.breed && !D.stub ? `icons/pets/${esc2(D.breed)}-192.png` : ''; };
 
         /* 섬 그림이 실제로 그려진 사각형 기준 좌표 (바깥 래퍼·확대 비율과 무관) */
         const norm = (cx, cy) => { const r = isl.getBoundingClientRect(); return r.width ? { x: (cx - r.left) / r.width, y: (cy - r.top) / r.height } : null; };
@@ -18232,7 +18252,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           card.innerHTML = `<img class="vc-img" src="${Village.img(e.th)}" alt=""><div class="vc-tx"><b>${esc2(Village.label(e))}</b>${res ? `<small class="vc-res">${I.paw}살고 있는 집</small>` : ''}</div><div class="vc-b"><button type="button" class="vc-go" aria-label="Enter">${I.door}<span>들어가기</span></button>${res ? '' : `<button type="button" class="vc-mv"${hasPet ? '' : ' aria-disabled="true"'}>${I.move}<span>이사하기</span></button>`}</div>`;
           card.querySelector('.vc-go').addEventListener('click', () => { Sound.tap(); enter(H.id); });
           const mv = card.querySelector('.vc-mv');
-          if (mv) mv.addEventListener('click', () => { Sound.tap(); if (!S0().dog) { say('함께 살 펫이 아직 없어요'); return; } startMove(H.id); });
+          if (mv) mv.addEventListener('click', () => { Sound.tap(); if (!S0().dog || S0().dog.stub) { say('함께 살 펫이 아직 없어요'); return; } startMove(H.id); });
         }
         function paintAct() {
           if (!placing) {
@@ -18254,7 +18274,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         }
         function paintAll() { paintPins(); paintChips(); paintCard(); paintAct(); paintGhost(); root.classList.toggle('placing', placing); }
 
-        function enter(id) { Village.setView(id); Shell.go(Room, {}); }
+        function enter(id) { Village.setView(id); if (!S0().dog) Pet.houseOnly(true); Shell.go(Room, {}); }
         function pick(id) { sel = id; paintAll(); const H = Village.houseOf(S0(), id); if (H) focusOn(H.x, H.y - Village.SPR / 2); }
 
         /* ── 분양: 위치 고르기 (결제는 마지막 확인에서만) ── */
@@ -18328,10 +18348,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         window.__vm = { get sel() { return sel; }, get placing() { return placing; }, get ghost() { return ghost; }, pick, startPlace, endPlace, setGhost, confirmBuy, setZoom, norm, root };      // 확인용
       },
     };
-    return { btnHTML, wire, roomBtn, Screen };
+    return { btnHTML, wire, roomBtn, joinBtn, Screen };
   })();
   /* 방·상점·지도 밖의 화면으로 가면 보던 집을 놓고 펫이 사는 집으로 돌아옴 (공부·게임·피크닉은 늘 펫이 사는 집에서) */
-  (() => { const KEEP = new Set(['room', 'shop', 'village']), go = Shell.go; Shell.go = function (screen, ...a) { if (screen && !KEEP.has(screen.id)) Village.setView(null); return go.call(this, screen, ...a); }; })();
+  (() => { const KEEP = new Set(['room', 'shop', 'village']), go = Shell.go; Shell.go = function (screen, ...a) { if (screen && !KEEP.has(screen.id)) { Village.setView(null); Pet.houseOnly(false); } return go.call(this, screen, ...a); }; })();
   /* ═════════ 218단계: 화면 자판 (휴대폰 자판 대신) ═════════
      · 타자 연습처럼 답을 쳐야 하는 곳(낱말 소나기 등)에서 휴대폰 자판을 띄우지 않고, 화면 아래 그린 자판을 눌러 입력
      · 한국어 = 두벌식 (⇧로 ㅃㅉㄸㄲㅆㅒㅖ) · 일본어 = 히라가나 50음 (゛゜ 小 ー). 가타카나 답도 히라가나로 맞음 (JV.norm)
