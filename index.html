@@ -3438,10 +3438,6 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 .dr-img.bad{visibility:hidden}
 
 /* 산책 미로: 앱 머리줄을 숨기고 화면 전체를 미로에 (미로 자체 머리줄에 나가기·시간·코인) */
-.app.wk-maze .top{display:none}
-.app.wk-maze .view.wk-full{position:static;overflow:visible}
-.walk.wk-mz{position:absolute;inset:0;z-index:40;padding:0;gap:0;background:#f9f6ed}
-.wk-mzh{position:absolute;inset:0;width:100%;height:100%}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -6022,24 +6018,27 @@ body.du-on #subbar .pnum{display:none}
 .fm-mode.on{background:#DDEFC8;transform:translateY(-2px)}
 .fm-mode:active{transform:scale(.95)}
 .fm-opts{display:flex;align-items:center;gap:6px;min-height:44px}
-.fm-tiers,.fm-scope{flex:1;display:flex;gap:6px;min-width:0}
-.fm-tiers[hidden],.fm-scope[hidden]{display:none}
-.fm-tier,.fm-sc{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;height:42px;border:0;border-radius:14px;background:#F6F8F9;color:#4B3A12;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fm-tiers{flex:1;display:flex;gap:6px;min-width:0}
+.fm-tiers[hidden]{display:none}
+.fm-tier{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;height:42px;border:0;border-radius:14px;background:#F6F8F9;color:#4B3A12;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fm-tier img{width:30px;height:30px;object-fit:contain}
 .fm-tier b{font:900 13px/1 var(--font-ui)}
-.fm-sc svg{width:28px;height:28px}
-.fm-tier.on,.fm-sc.on{background:#DDEFC8}
+.fm-tier.on{background:#DDEFC8}
 .fm-tier.zero{opacity:.55}
-.fm-tier:active,.fm-sc:active{transform:scale(.95)}
-.fm-shopb{flex:none;width:46px;height:42px;border:0;border-radius:14px;background:#FFF3CF;color:#8A5A12;display:grid;place-items:center;cursor:pointer}
-.fm-shopb svg{width:26px;height:26px}
+.fm-tier:active{transform:scale(.95)}
+.fm-shopb{flex:none;margin-left:auto;width:46px;height:42px;border:0;border-radius:14px;background:#FFF3CF;color:#8A5A12;display:grid;place-items:center;cursor:pointer}
+.fm-shopb svg{width:32px;height:32px}
 .fm-shopb:active{transform:scale(.94)}
-@media (max-height:640px){.fm-mode img{width:36px;height:36px}.fm-bar{gap:4px;padding:6px 8px max(8px,env(safe-area-inset-bottom))}.fm-tier,.fm-sc,.fm-shopb{height:36px}.fm-opts{min-height:36px}}
+@media (max-height:640px){.fm-mode img{width:36px;height:36px}.fm-bar{gap:4px;padding:6px 8px max(8px,env(safe-area-inset-bottom))}.fm-tier,.fm-shopb{height:36px}.fm-opts{min-height:36px}}
 
 /* 상점 Farm 탭 */
 .fm-shop-tab{display:block}
+.fm-goods{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fm-good{padding-left:6px;padding-right:6px}
+.fm-good>b{font-size:13px;line-height:1.2;text-align:center}
+.fm-good .buy{width:100%;padding-left:4px;padding-right:4px}
 .fm-good .sh-ic{position:relative}
-.fm-good .sh-ic img{width:58px;height:58px;object-fit:contain;display:block}
+.fm-good .sh-ic img{width:50px;height:50px;object-fit:contain;display:block}
 .fm-own{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#8DBA55;color:#fff;font:900 11px/20px var(--font-ui);font-style:normal;text-align:center}
 .fm-good .have.get{padding:2px 9px;border-radius:999px;background:#EEF3E2;color:#4C6B25;font:900 12px/1.4 var(--font-ui)}
 .fm-good.rec{background:#FFF3CF}
@@ -7063,6 +7062,32 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       roll(i) { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.003, f = 820 * Math.pow(2, Math.min(i || 0, 30) / 30); tone('triangle', f, f * 1.12, t, 0.002, 0.09, 0.045, sfx, 0.02); },      // 229단계: 숫자가 올라갈 때 '디로로록'
       pop() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; tone('sine', 380, 980, t, 0.004, 0.22, 0.09, sfx, 0.04); tone('sine', 760, 1500, t + 0.02, 0.003, 0.08, 0.06, sfx, 0.03); },
       lift() { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; tone('sine', 300, 540, t, 0.01, 0.12, 0.12, sfx, 0.05); noise(t, 0.04, 0.05, 'bandpass', 1400, 1.2, sfx); },
+      /* 감자밭 일하는 소리 (녹음 없이 합성) — 팔이 땅에 닿는 순간에 맞춰 냄: 밭 갈기 푹·사각 · 씨 뿌리기 촤르륵 · 물 주기 쏴아·졸졸 · 캐기 쑥·뽕 */
+      dig() {
+        if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005, r = Math.random;
+        tone('sine', 160, 55, t, 0.003, 0.34, 0.15, sfx, 0.09); noise(t, 0.22, 0.14, 'lowpass', 950, 0.7, sfx);      // 푹
+        for (let i = 0; i < 7; i++) noise(t + 0.06 + i * 0.04 + r() * 0.02, 0.12 + r() * 0.06, 0.06, 'bandpass', 1200 + r() * 1800, 1.5, sfx);      // 흙이 부서지는 사각사각
+        tone('sine', 120, 60, t + 0.22, 0.003, 0.2, 0.1, sfx, 0.06); noise(t + 0.22, 0.12, 0.1, 'lowpass', 750, 0.7, sfx);      // 한 번 더 푹
+      },
+      sow() {
+        if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005, r = Math.random;
+        noise(t, 0.12, 0.28, 'bandpass', 3200, 0.9, sfx); noise(t + 0.05, 0.08, 0.2, 'highpass', 5200, 0.7, sfx);      // 촤르륵 흩뿌림
+        for (let i = 0; i < 12; i++) { const tt = t + 0.05 + i * 0.028 + r() * 0.02; tone('sine', 1500 + r() * 1600, 0, tt, 0.001, 0.05, 0.02, sfx); noise(tt, 0.1, 0.012, 'bandpass', 3000 + r() * 2500, 3, sfx); }      // 씨앗 톡톡
+        for (let i = 0; i < 4; i++) tone('sine', 230 + r() * 70, 150, t + 0.26 + i * 0.05 + r() * 0.03, 0.002, 0.07, 0.05, sfx, 0.03);      // 흙에 떨어지는 소리
+      },
+      pour() {
+        if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005, r = Math.random;
+        for (let k = 0; k < 6; k++) noise(t + k * 0.1, 0.09, 0.22, 'bandpass', 2200 + r() * 600, 0.7, sfx);      // 쏴아
+        noise(t + 0.05, 0.05, 0.5, 'highpass', 3800, 0.7, sfx);
+        for (let i = 0; i < 9; i++) { const f = 650 + r() * 500; tone('sine', f, f * 1.9, t + 0.12 + i * 0.07 + r() * 0.04, 0.002, 0.045, 0.05, sfx, 0.04); }      // 졸졸 물방울
+      },
+      pluck(n = 1) {
+        if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005, r = Math.random;
+        tone('sine', 200, 520, t, 0.004, 0.22, 0.1, sfx, 0.08); noise(t, 0.16, 0.12, 'bandpass', 1500, 1, sfx);      // 쑥
+        for (let i = 0; i < 4; i++) noise(t + 0.03 + i * 0.03, 0.09, 0.04, 'bandpass', 1400 + r() * 1400, 2, sfx);      // 흙 털리는 소리
+        tone('sine', 700, 1500, t + 0.1, 0.003, 0.2, 0.07, sfx, 0.03);      // 뽕
+        for (let i = 1; i < Math.min(4, n); i++) tone('sine', 760 + r() * 240, 1500 + r() * 300, t + 0.1 + i * 0.07, 0.003, 0.1, 0.05, sfx, 0.03);      // 여러 개 캘 때 뽕뽕
+      },
       bounce(v = 1) { if (!live() || !fxOn) return; const t = ctx.currentTime + 0.005; tone('sine', 230, 110, t, 0.003, 0.3 * v, 0.09, sfx, 0.05); noise(t, 0.08 * v, 0.03, 'lowpass', 900, 0.7, sfx); },
       squeak() {
         if (!live() || !fxOn) return;
@@ -8975,7 +9000,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       for (const k of ['food', 'water', 'clean']) wait[k] = last[k] && now - last[k] < C.careCooldownHours * HR ? last[k] + C.careCooldownHours * HR : 0;
       return { status, endAt, food: v.food, water: v.water, petClean: v.petClean, roomClean: v.roomClean, clean, cleanPct, aff: v.aff, low, label: label(Math.round(low)),      // 상태 이름은 화면에 보이는 숫자(반올림) 기준: 50%로 보이면 Good
         
-        wait, rub: D.rub || 0, rubLeft: Math.max(0, C.affection.rubDayMax - (D.rubDay && D.rubDay.d === dayKey(now) ? D.rubDay.n : 0)), mess: (D.mess || []).length + (status === 'home' ? messTimes(D, now, pauses).length : 0), deathAt: status === 'home' && C.deathAfterZeroH ? deathAt(D, pauses) : 0,
+        wait, walked: !!(D.walkDay && D.walkDay === dayKey(now)), rub: D.rub || 0, rubLeft: Math.max(0, C.affection.rubDayMax - (D.rubDay && D.rubDay.d === dayKey(now) ? D.rubDay.n : 0)), mess: (D.mess || []).length + (status === 'home' ? messTimes(D, now, pauses).length : 0), deathAt: status === 'home' && C.deathAfterZeroH ? deathAt(D, pauses) : 0,
         roomLeft: Math.max(0, C.room.capPer6h - sumWin(D.roomLog, now)), roomNext: nextWin(D.roomLog, now),
         dust: dustNeeded(v.roomClean), paused: pauses.some((p) => now >= p.from && now < p.to), grace: (D.graceUntil || 0) > now ? D.graceUntil : 0,
         start: startOf(D), asleep: status === 'home' && !clockAt(now, startOf(D)).awake, wakeAt: clockAt(now, startOf(D)).wakeAt, sleepAt: clockAt(now, startOf(D)).sleepAt };
@@ -9384,7 +9409,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!walkId || S.walks[walkId]) return { ok: false, why: 'done' };
         if (!D || D.status !== 'home' || D.id !== petId) return { ok: false, why: 'away' };
         if (!S.leash.own) return { ok: false, why: 'leash' };
+        if (D.walkDay === dayKey(now)) return { ok: false, why: 'today' };      // 산책은 펫마다 하루에 한 번 (모든 동물 같음)
         if (S.walkPend && S.walkPend.walkId === walkId) S.walkPend = null;
+        D.walkDay = dayKey(now);
         S.walks[walkId] = now; const ks = Object.keys(S.walks); if (ks.length > 60) ks.sort((a, b) => S.walks[a] - S.walks[b]).slice(0, ks.length - 60).forEach((k) => delete S.walks[k]);
         const before = D.aff; D.aff = clamp(D.aff + W.aff); const g = D.aff - before;
         push(S.careLog, { t: now, a: 'went for a walk' }, 120);
@@ -11649,6 +11676,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       leashOn() { return PetCore.leashOn(S); },
       leashes() { const own = !!(S.leash && S.leash.own); return { own, list: own ? [{ id: 'L', c: 'mint', left: Infinity }] : [], on: own ? 'L' : null }; },      // 153단계: 공용 목줄 하나
       bags() { return Math.max(0, S.bags || 0); },
+      albumSeen() { if (!S || !S.album || !Array.isArray(S.album.cards)) return false; const m = S.album.cards.reduce((x, c) => Math.max(x, Number(c.n) || 0), 0); if ((S.album.seenN || 0) >= m) return false; S.album.seenN = m; commit('album', 0); return true; },      // 앨범 아이콘 숫자: 앨범을 열어 본 뒤엔 사라짐
       bagBuy(op) { const r = PetCore.bagBuy(S, now(), op); if (r.ok) commit('coins', 0); return r; },
       walkPend() { return S.walkPend || null; },
       pooWait(o) { const r = PetCore.pooWait(S, o, now()); if (r.ok) commit('leash'); return r; },
@@ -11905,6 +11933,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   });
   window.__petSkip = (h) => Pet.skip(h); window.__petView = () => { const v = Pet.view(); return v ? { status: v.status, food: v.food, water: v.water, clean: v.clean, aff: v.aff, deathAt: v.deathAt, mess: v.mess, now: Pet.now() } : null; };      // 확인용 (31단계)
   window.__pet = Pet;      // 확인용(시험): 지갑·방문 상태를 직접 읽기
+  window.__sound = Sound;      // 확인용(시험): 효과음을 직접 불러 크기 확인
   window.__vil = { get Village() { return Village; }, get HomeCore() { return HomeCore; }, get FURN() { return FURN; }, get FURN_LIST() { return FURN_LIST; } };      // 확인용(시험): 섬마을 외관·가구 계산을 직접 읽기
   /* 학습 시간: 게임 화면 + 탭이 보임 + 60초 안에 입력이 있을 때만 */
   let lastInput = Date.now();
@@ -17876,8 +17905,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const btnHTML = () => `<button class="study-cta album-cta in-room" type="button"><span class="sc-ic">${ALBUM_IC}<i class="al-badge" aria-hidden="true" hidden></i></span><span class="sc-tx" aria-hidden="true"><b>Album</b></span></button>`;
     function paintBtn(root) {
       const b = root && root.querySelector('.album-cta'); if (!b || !Pet.ready || !Pet.S) { if (b) b.hidden = true; return; }
-      const n = data().cards.length, bd = b.querySelector('.al-badge'); b.hidden = false;
-      bd.hidden = !n; bd.textContent = String(n); b.setAttribute('aria-label', `Photocard album: ${n} card${n === 1 ? '' : 's'}`);
+      const A = data(), seen = A.seenN || 0, n = A.cards.filter((c) => (Number(c.n) || 0) > seen).length, bd = b.querySelector('.al-badge'); b.hidden = false;      // 새로 받은 카드 수만 · 앨범을 열면 사라짐
+      bd.hidden = !n; bd.textContent = String(n); b.setAttribute('aria-label', n ? `Photocard album: ${n} new card${n === 1 ? '' : 's'}` : 'Photocard album');
     }
     /* 앨범 화면: 바인더 한 쪽에 9칸(3×3)
        225단계: 화면에 꽉 차게 · 한 쪽씩 책장 넘기듯 (밀거나 ‹ › 누르기, 종이 넘기는 소리) · 카드를 누르면 내 펫 목소리 */
@@ -17886,6 +17915,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       id: 'album',
       mount(v, o) {      // 226단계: o = { S: 남의 기록(앨범·펫), back } — 명예의 전당 방문하기
         const SS = (o && o.S) || Pet.S;
+        if (!(o && o.S)) { try { Pet.albumSeen(); } catch (e) { /* 무시 */ } }      // 내 앨범을 열면 '새 카드' 숫자를 지움 (친구 앨범 구경은 해당 없음)
         Shell.title('Photocard Album'); Shell.back(() => (o && o.back ? o.back() : Shell.go(Room, {}))); Sound.song('calm');
         v.classList.remove('scroll'); v.classList.add('al-view');
         const cards = data(SS).cards;
@@ -18020,6 +18050,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       zoom(c, title || 'New photocard!');
       const z = document.querySelector('.pc-zoom'); if (z) z.classList.add('reveal');
       try { Sound.fanfare ? Sound.fanfare() : Sound.success(); } catch (e) { /* 무시 */ }
+      try { const A = data(); if (A.cards.every((x) => (Number(x.n) || 0) <= (Number(c.n) || 0))) { Pet.albumSeen(); paintBtn(document); } } catch (e) { /* 무시 */ }      // 새 카드를 확인(뒤집기)하면 앨범 숫자도 지움
     }
     return { add, granted, graduate, data, cardHTML, art, artOf: oldArt, btnHTML, paintBtn, Screen, zoom, reveal, SET };      // 305단계: artOf = 펫 동작 한 칸 (채팅 이모티콘)
   })();
@@ -19100,8 +19131,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       drop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.2 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.3-6 5.5-10z" fill="currentColor"/></svg>',
     };
     const UIK = 'lp-farm-ui';
-    const ui = (() => { const d = { mode: 'hoe', tiers: { hoe: 'basic', can: 'basic' }, scope: 'zone', set: false }; const s = (() => { try { return JSON.parse(localStorage.getItem(UIK)); } catch (e) { return null; } })(); if (s && typeof s === 'object') { if (['hoe', 'seeds', 'can', 'potato'].includes(s.mode)) d.mode = s.mode; if (s.tiers) { if (TIERS.includes(s.tiers.hoe)) d.tiers.hoe = s.tiers.hoe; if (TIERS.includes(s.tiers.can)) d.tiers.can = s.tiers.can; } if (s.scope === 'cell' || s.scope === 'zone') d.scope = s.scope; d.set = !!s.set; } return d; })();
-    const saveUi = () => { ui.set = true; try { localStorage.setItem(UIK, JSON.stringify({ mode: ui.mode, tiers: ui.tiers, scope: ui.scope, set: 1 })); } catch (e) { /* 무시 */ } };
+    const ui = (() => { const d = { mode: 'hoe', tiers: { hoe: 'basic', can: 'basic' }, set: false }; const s = (() => { try { return JSON.parse(localStorage.getItem(UIK)); } catch (e) { return null; } })(); if (s && typeof s === 'object') { if (['hoe', 'seeds', 'can', 'potato'].includes(s.mode)) d.mode = s.mode; if (s.tiers) { if (TIERS.includes(s.tiers.hoe)) d.tiers.hoe = s.tiers.hoe; if (TIERS.includes(s.tiers.can)) d.tiers.can = s.tiers.can; } d.set = !!s.set; } return d; })();
+    const saveUi = () => { ui.set = true; try { localStorage.setItem(UIK, JSON.stringify({ mode: ui.mode, tiers: ui.tiers, set: 1 })); } catch (e) { /* 무시 */ } };
 
     const petKey = () => {
       const D = Pet.S && Pet.S.dog, st = typeof Baby !== 'undefined' && Baby.stage && Baby.stage() === 'baby' ? 'baby' : 'young';
@@ -19135,50 +19166,87 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
 
     /* ───────── 상점 Farm 탭 ───────── */
+    const ORDER = ['hoe', 'can', 'seeds'];
     const GOODS = [
       { item: 'hoe', tier: 'basic', price: 10, uses: 1, name: 'Basic Hoe', ic: 'hoe_basic' }, { item: 'can', tier: 'basic', price: 10, uses: 1, name: 'Basic Can', ic: 'can_basic' }, { item: 'seeds', tier: '', price: 10, uses: 10, name: 'Seeds', ic: 'seeds' },
       { item: 'hoe', tier: 'silver', price: 20, uses: 3, name: 'Silver Hoe', ic: 'hoe_silver' }, { item: 'can', tier: 'silver', price: 20, uses: 3, name: 'Silver Can', ic: 'can_silver' },
       { item: 'hoe', tier: 'gold', price: 30, uses: 5, name: 'Gold Hoe', ic: 'hoe_gold' }, { item: 'can', tier: 'gold', price: 30, uses: 5, name: 'Gold Can', ic: 'can_gold' },
-    ].map((g, i) => Object.assign(g, { i })).sort((a, b) => a.price - b.price || a.i - b.i);
+    ].map((g, i) => Object.assign(g, { i })).sort((a, b) => ORDER.indexOf(a.item) - ORDER.indexOf(b.item) || a.price - b.price);      // 괭이는 괭이끼리 · 물뿌리개는 물뿌리개끼리 · 씨는 씨끼리 (한 줄 3개, 같은 종류 안에서는 싼 것부터)
     const owned = (g, s) => (g.item === 'seeds' ? s.st.seeds : s.st.tools[g.item][g.tier]) | 0;
     function shopBody(body, H) {
-      let off = null, alive = true;
+      let off = null, alive = true, cards = [], liveNow = null;
       const wrap = h('div', 'fm-shop-tab'); body.appendChild(wrap);
       const msgLoad = () => { wrap.innerHTML = '<p class="fm-load"><span class="spin"></span></p>'; };
+      /* 연타 사기: 누른 만큼 바로 화면에 반영(extra·spend)하고, 서버 확인은 한 줄로 차례대로. 화면은 다시 그리지 않고 숫자·버튼만 제자리에서 바꿈 */
+      let queued = 0, spend = 0, chain = Promise.resolve(), extra = {}, abort = false;
+      const key = (g) => g.item + ':' + (g.tier || '');
+      const isFresh = (s) => !Object.values(extra).some((x) => x > 0) && !s.pend && s.st.seeds === 0 && F.TIERS && ['hoe', 'can'].every((k) => TIERS.every((t) => !s.st.tools[k][t])) && s.st.cells.every((c) => !c.tilled && c.plantedAt === null);
+      const isRec = (g) => (g.item === 'hoe' && g.tier === 'basic') || (g.item === 'can' && g.tier === 'silver') || g.item === 'seeds';
+      function paint() {      // 제자리 갱신: 가진 개수 · 부족 표시 · 시작 세트 안내 · 연습 코인
+        if (!alive) return;
+        if (!wrap.isConnected) { if (off) off(); alive = false; return; }
+        const s = C.snap(); if (!s) return;
+        if (!cards.length || liveNow !== !!s.live) { fill(); return; }
+        const have = s.coins - spend, fresh = isFresh(s);
+        const pc = wrap.querySelector('.fm-chip.pr.big b:last-child'); if (pc) pc.textContent = String(s.coins);
+        if (!fresh) { const cb = wrap.querySelector('.fm-combo'); if (cb) cb.remove(); }
+        cards.forEach(({ g, c, buy }) => {
+          const n = owned(g, s) + (extra[key(g)] | 0), ic = c.querySelector('.sh-ic');
+          let em = ic.querySelector('.fm-own');
+          if (n > 0) { if (!em) { em = h('em', 'fm-own'); ic.appendChild(em); } em.textContent = String(n); em.setAttribute('aria-label', 'You have ' + n); } else if (em) em.remove();
+          buy.classList.toggle('short', have < g.price); c.classList.toggle('rec', fresh && isRec(g));
+        });
+      }
+      async function buyOne(g, buy) {
+        let r, tries = 0;
+        if (abort) r = { ok: false, err: 'skip' };
+        else do {
+          r = await C.run({ type: 'buy', item: g.item, tier: g.tier || undefined });
+          if (r.ok || (r.err !== 'busy' && r.err !== 'again')) break;      // 다른 요청이 끝나길 잠깐 기다렸다가 같은 구매를 다시
+          await new Promise((ok) => setTimeout(ok, 160));
+        } while (++tries < 6);
+        queued--; spend -= g.price; extra[key(g)] = (extra[key(g)] | 0) - 1;
+        if (!r.ok && (r.pending || r.err === 'net' || r.err === 'login' || r.err === 'pending')) abort = true;      // 연결이 없으면 남은 것도 멈춤
+        if (queued <= 0) { queued = 0; spend = 0; extra = {}; abort = false; }
+        if (!alive || !wrap.isConnected) return;
+        if (!r.ok && r.err !== 'skip') { if (r.err === 'coins') H.refuse(buy, { why: 'coins' }); else { try { Sound.error(); } catch (e) { /* 무시 */ } H.say(MSG[r.err] != null ? MSG[r.err] : 'Please try again.', 'warn'); } }
+        paint();
+      }
       function fill() {
         if (!wrap.isConnected) { if (off) off(); alive = false; return; }
         const s = C.snap();
         if (!s) { msgLoad(); return; }
-        const fresh = !s.pend && s.st.seeds === 0 && F.TIERS && ['hoe', 'can'].every((k) => TIERS.every((t) => !s.st.tools[k][t])) && s.st.cells.every((c) => !c.tilled && c.plantedAt === null);
+        liveNow = !!s.live; cards = [];
+        const fresh = isFresh(s);
         wrap.innerHTML = `${s.live ? '' : `<p class="fm-chip pr big"><b>Practice</b>${coin()}<b>${s.coins}</b></p>`}
           ${fresh ? `<div class="fm-combo" role="img" aria-label="Starter set: Basic Hoe, Silver Can, Seeds, 40 coins"><img src="${A}shop/hoe_basic.png" alt="" draggable="false"><i>+</i><img src="${A}shop/can_silver.png" alt="" draggable="false"><i>+</i><img src="${A}shop/seeds.png" alt="" draggable="false"><i>=</i><b>40</b>${coin()}</div>` : ''}
           <div class="shop-grid fm-goods"></div>
           <button class="fm-stall" type="button" aria-label="Potato market"><img src="${A}shop/mole_stall.png" alt="" draggable="false"></button>`;
-        const grid = wrap.querySelector('.fm-goods');
+        const grid = wrap.querySelector('.fm-goods'), have = s.coins - spend;
         GOODS.forEach((g, i) => {
-          const n = owned(g, s), rec = fresh && ((g.item === 'hoe' && g.tier === 'basic') || (g.item === 'can' && g.tier === 'silver') || g.item === 'seeds');
+          const n = owned(g, s) + (extra[key(g)] | 0), rec = fresh && isRec(g);
           const c = h('div', 'tile-card sh-item sh-care fm-good' + (rec ? ' rec' : '')); c.style.setProperty('--i', i);
           c.innerHTML = `<span class="sh-ic"><img src="${A}shop/${g.ic}.png" alt="" draggable="false">${n ? `<em class="fm-own" aria-label="You have ${n}">${n}</em>` : ''}</span><b>${g.name}</b><span class="have get">×${g.uses}</span>
-            <button class="buy${s.coins < g.price ? ' short' : ''}" type="button" aria-label="Buy ${g.name} for ${g.price} coins">${coin()}<span>${g.price}</span></button>`;
+            <button class="buy${have < g.price ? ' short' : ''}" type="button" aria-label="Buy ${g.name} for ${g.price} coins">${coin()}<span>${g.price}</span></button>`;
           const buy = c.querySelector('.buy');
-          buy.addEventListener('click', async () => {
-            if (!H.once()) return;
+          buy.addEventListener('click', () => {      // 연타 가능: 두 번 누르면 두 개 (한 번에 최대 30개까지 쌓임)
             const cur = C.snap(); if (!cur) return;
-            if (cur.coins < g.price) { H.refuse(buy, { why: 'coins', zero: cur.coins === 0 }); return; }
-            const r = await C.run({ type: 'buy', item: g.item, tier: g.tier || undefined });
-            if (!alive || !wrap.isConnected) return;
-            if (!r.ok) { if (r.err === 'coins') H.refuse(buy, { why: 'coins' }); else { try { Sound.error(); } catch (e) { /* 무시 */ } H.say(MSG[r.err] != null ? MSG[r.err] : 'Please try again.', 'warn'); } fill(); return; }
+            const left = cur.coins - spend;
+            if (left < g.price) { H.refuse(buy, { why: 'coins', zero: left === 0 }); return; }
+            if (queued >= 30) return;
+            queued++; spend += g.price; extra[key(g)] = (extra[key(g)] | 0) + 1;
             try { Sound.cash(); } catch (e) { /* 무시 */ }
-            H.say(`You got ${g.name}!`); fill();
+            H.say(`You got ${g.name}!`); paint();
+            chain = chain.then(() => buyOne(g, buy));
           });
-          grid.appendChild(c);
+          grid.appendChild(c); cards.push({ g, c, buy });
         });
         const stall = wrap.querySelector('.fm-stall');
         stall.addEventListener('click', () => { Sound.tap(); FarmTrade.open({ from: stall, onClose: () => { if (alive && wrap.isConnected) fill(); } }); });
       }
-      off = C.on(() => { if (alive && wrap.isConnected && !document.querySelector('.fm-bg')) fill(); });
+      off = C.on(() => { if (alive && wrap.isConnected && !document.querySelector('.fm-bg')) paint(); });
       fill();
-      if (C.live() && C.stale()) C.load().then(() => { if (alive) fill(); }).catch(() => { if (alive && !C.snap()) wrap.innerHTML = '<p class="fm-load off">' + IC.off + '</p>'; });
+      if (C.live() && C.stale()) C.load().then(() => { if (alive) paint(); }).catch(() => { if (alive && !C.snap()) wrap.innerHTML = '<p class="fm-load off">' + IC.off + '</p>'; });
     }
 
     /* ───────── 밭 화면 ───────── */
@@ -19197,7 +19265,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               <div class="fm-plots" role="grid" aria-label="Potato field"></div>
               <div class="fm-pet"><div class="fm-art"></div></div>
               <div class="fm-tip" role="status" hidden></div><p class="fm-toast" role="status" aria-live="polite"></p></div>
-            <div class="fm-bar"><div class="fm-modes" role="radiogroup" aria-label="Tool"></div><div class="fm-opts"><div class="fm-tiers" role="radiogroup" aria-label="Tier"></div><div class="fm-scope" role="radiogroup" aria-label="Range" hidden></div><button class="fm-shopb" type="button" aria-label="Shop">${IC.bag}</button></div></div>`;
+            <div class="fm-bar"><div class="fm-modes" role="radiogroup" aria-label="Tool"></div><div class="fm-opts"><div class="fm-tiers" role="radiogroup" aria-label="Tier"></div><button class="fm-shopb" type="button" aria-label="Shop">${typeof UIC === 'function' ? UIC('shop') : IC.bag}</button></div></div>`;
           v.appendChild(root);
           const q = (s) => root.querySelector(s);
           const land = q('.fm-land'), plotsEl = q('.fm-plots'), petEl = q('.fm-pet'), art = q('.fm-art'), tip = q('.fm-tip'), toastEl = q('.fm-toast');
@@ -19221,7 +19289,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           idle();
 
           /* ── 그리기 ── */
-          const targets = (i, m) => { m = m || ui.mode; return m === 'hoe' || m === 'can' || ui.scope === 'zone' ? F.bedIndices(i) : [i]; };
+          const targets = (i) => F.bedIndices(i);      // 어느 도구든 늘 한 구역(8칸)씩
           function setSrc(el, u) { if (el.getAttribute('src') !== u) el.setAttribute('src', u); }
           function paint() {
             const s = C.snap(); if (!s) return;
@@ -19264,8 +19332,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               else { setSrc(imgEl, `${A}shop/potato.png`); n.textContent = String(st.potatoes | 0); }
               b.classList.toggle('zero', n.textContent === '0');
             }
-            const tiers = q('.fm-tiers'), scope = q('.fm-scope'), gear = ui.mode === 'hoe' ? 'hoe' : ui.mode === 'can' ? 'can' : '';
-            tiers.hidden = !gear; scope.hidden = !!gear;
+            const tiers = q('.fm-tiers'), gear = ui.mode === 'hoe' ? 'hoe' : ui.mode === 'can' ? 'can' : '';
+            tiers.hidden = !gear;
             if (gear) {
               if (tiers.dataset.g !== gear) { tiers.dataset.g = gear; tiers.replaceChildren(); }
               if (!tiers.children.length) {
@@ -19281,15 +19349,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
                 b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on); b.classList.toggle('zero', !n);
                 b.setAttribute('aria-label', `${TIER_NAME[t]} ${gear === 'hoe' ? 'hoe' : 'can'}, ${n} left`);
               }
-            } else {
-              if (!scope.children.length) {
-                for (const [k, ic, lb] of [['cell', IC.cell, 'One cell'], ['zone', IC.zone, 'Whole zone']]) {
-                  const b = h('button', 'fm-sc', ic); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', lb);
-                  b.addEventListener('click', () => { Sound.tap(); ui.scope = k; saveUi(); paint(); });
-                  scope.appendChild(b);
-                }
-              }
-              for (const b of scope.children) { const on = ui.scope === b.dataset.k; b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on); }
             }
           }
 
@@ -19331,22 +19390,23 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const end = performance.now() + ms; let n = 0;
             while (my === seq && performance.now() < end) { frame(url, n % 6); n++; await wait(55); }
           }
+          const work = (act, n) => { try { if (act === 'till') Sound.dig(); else if (act === 'plant') Sound.sow(); else if (act === 'water') Sound.pour(); else Sound.pluck(n); } catch (e) { /* 무시 */ } };      // 일하는 소리: 팔이 땅에 닿는 순간
           async function play(i, act, tier, changed, before) {
             stopAnim(); const my = seq; lastCell = i; lastAct = act;
             hold = { cells: before, set: new Set(changed) }; paint();
-            if (reduced()) { place(true); release(); return; }
+            if (reduced()) { place(true); release(); work(act, changed.length); return; }
             petEl.classList.add('go'); place(false);
             const name = act === 'plant' ? 'sow' : act === 'harvest' ? 'harvest' : `${act === 'till' ? 'till' : 'water'}-${disk(tier)}`, url = sheetUrl(name);
             const sheet = new Image(); sheet.src = url;
             await Promise.all([wait(380), walkLoop(my, 360), sheet.decode().catch(() => { /* 무시 */ })]);
             if (my !== seq) return;
             petEl.classList.remove('go');
-            if (!sheet.naturalWidth) { release(); idle(); return; }
+            if (!sheet.naturalWidth) { release(); work(act, changed.length); idle(); return; }
             for (let f = 0; f < 6; f++) {
               if (my !== seq) return;
               frame(url, f);
               if (f === CONTACT[act]) {
-                release();
+                release(); work(act, changed.length);
                 if (act === 'water' || act === 'harvest') for (const j of changed) { if (j === i) continue; const fx = h('span', 'work-fx ' + act); fx.style.animationDelay = (Math.abs(j - i) * 35) + 'ms'; plots[j].appendChild(fx); }
               }
               await wait(FRAME_MS[f]);
@@ -19362,8 +19422,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const m = ui.mode;
             if (m === 'hoe') return { type: 'till', index: i, tier: ui.tiers.hoe };
             if (m === 'can') return { type: 'water', index: i, tier: ui.tiers.can };
-            if (m === 'seeds') return { type: ui.scope === 'zone' ? 'plantBed' : 'plant', index: i };
-            return { type: ui.scope === 'zone' ? 'harvestBed' : 'harvest', index: i };
+            if (m === 'seeds') return { type: 'plantBed', index: i };
+            return { type: 'harvestBed', index: i };
           }
           async function tap(i) {
             if (inflight) return;
@@ -19385,7 +19445,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const changed = targets(i, ui.mode).filter((j) => !same(r.before.cells[j], r.after.cells[j]));
             if (!changed.length) { paint(); showTip(i); return; }
             const act = ACT[ui.mode], tier = ui.mode === 'hoe' ? ui.tiers.hoe : ui.mode === 'can' ? ui.tiers.can : '';
-            try { if (act === 'harvest') Sound.cash && Sound.pop && Sound.pop(); else Sound.tap(); } catch (e) { /* 무시 */ }
             play(i, act, tier, changed, r.before.cells);
             showTip(i);
           }
@@ -20124,105 +20183,32 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       v.classList.add('scroll'); prep();
     }
     function leave() { stop(); Shell.go(Room, {}); }
-    function stop() { cancelAnimationFrame(raf); raf = 0; if (S && S.music) music(false); S = null; tok++; full(false); mzStop(); }
+    function stop() { cancelAnimationFrame(raf); raf = 0; if (S && S.music) music(false); S = null; tok++; full(false); }
     function music(on) { if (!on) { try { AudioHub.previewEnd(); } catch (e) { /* 무시 */ } } }
-    /* ── 준비: 목줄 사기 (이미 있으면 바로 미로) ── */
+    /* ── 준비: 목줄 · 똥봉투 사기 (하루에 한 번만 산책) ── */
     function prep(note) {
       stop(); v.classList.add('scroll');
       const D = Pet.S && Pet.S.dog, vw = Pet.view && Pet.view();
       if (!D || !vw || vw.status !== 'home') { v.replaceChildren(h('section', 'walk-prep', `<p class="mi-empty">Your pet can't go for a walk right now.</p><button class="cta" type="button">Back</button>`)); v.querySelector('.cta').addEventListener('click', () => leave()); return; }
-      const own = Pet.leashes().own, bal = Pet.S.coins.balance, W = PET_CONFIG.walk;
-      if (own && !note) { startMaze(); return; }      // 목줄이 있으면 준비 화면 없이 바로 미로
+      if (vw.walked) { v.replaceChildren(h('section', 'walk-prep', `<p class="mi-empty">Walked today.</p><button class="cta" type="button">Back</button>`)); v.querySelector('.cta').addEventListener('click', () => leave()); return; }      // 산책은 펫마다 하루에 한 번
+      const own = Pet.leashes().own, bal = Pet.S.coins.balance, W = PET_CONFIG.walk, bags = Pet.bags();
+      let pend = Pet.walkPend(); if (pend && pend.petId !== D.id) { Pet.pendClear(); pend = null; }      // 다른 펫의 산책은 이어 가지 않음
       const sec = h('section', 'walk-prep');
       sec.innerHTML = `<h2 class="h-title wk-h">Go for a walk <span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${IC.love}+${W.aff}</span></h2>
         <div class="lsh-shop wk-sup">
           <div class="tile-card lsh-buy">${leashPic('mint', 58)}<b>Leash</b>${own ? '<span class="dc-eq">Owned</span>' : `<button class="buy lsh-b${bal < W.price ? ' short' : ''}" type="button" aria-label="Buy a leash for ${W.price} coins">${coinIc()}<span>${W.price}</span></button>`}</div>
+          <div class="tile-card lsh-buy wk-bagc"><span class="wk-bagic">${BAG_IC}</span><b>Poop Bag</b><span class="have" aria-label="You have ${bags}">×${bags}</span><button class="buy bag-b${bal < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button></div>
         </div>
         <p class="walk-msg" role="status">${note || ''}</p>
-        <button class="cta walk-go" type="button"${own ? '' : ' disabled'}>Start walk</button>`;
+        <button class="cta walk-go" type="button"${own ? '' : ' disabled'}>${pend ? 'Continue walk' : 'Start walk'}</button>`;
       v.replaceChildren(sec);
       let lock = false;
       const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
       const fail = (r) => { Sound.error(); const m = sec.querySelector('.walk-msg'); m.textContent = r.why === 'coins' ? `${r.need} more coin${r.need > 1 ? 's' : ''} needed.` : 'Please try again.'; m.classList.add('warn'); };
       const lb = sec.querySelector('.lsh-b'); if (lb) lb.addEventListener('click', tap(() => { const r = Pet.leashBuy('mint', 'leash:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep('You got a leash! Every pet can use it.'); } else fail(r); }));
+      sec.querySelector('.bag-b').addEventListener('click', tap(() => { const r = Pet.bagBuy('bag:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep('You got a poop bag!'); } else fail(r); }));
       const go = sec.querySelector('.walk-go');
-      go.addEventListener('click', () => { if (go.disabled) return; go.disabled = true; Sound.tap(); startMaze(); });      // 연속으로 눌러도 한 번만
-    }
-    /* ═════════ 산책 미로: 15초 드래그 미로 (walkmaze/ — 플레이어·카탈로그·SVG는 들어올 때 지연 로드) ═════════
-       · 참여 애정도 = 판이 준비돼 타이머가 시작되는 순간 Pet.walkDone 한 번 ('maze-'+attemptId) · 도착 코인 = 5초 미만 20 · 10초 미만 10 (그 외 0 = 지갑 호출 없음)
-       · 지급 키 'walk-maze:'+walkId (같은 판 재통지·더블탭 무시) · 나가기·화면 교체 시 destroy() */
-    const MZ_BASE = 'walkmaze/', MZ_CACHE = 'lp-walkmaze-v1';
-    let MZI = null, MZ = null, mzLib = null;
-    function mzStop() { const i = MZI; MZI = null; MZ = null; if (i) { try { i.destroy(); } catch (e) { /* 무시 */ } } const a = appEl(); if (a) a.classList.remove('wk-maze'); }
-    const mzUrl = (p) => new URL(MZ_BASE + p, document.baseURI).href;
-    function mzLoad() {      // 플레이어·카탈로그는 한 번만 (버전이 바뀌면 새로)
-      if (window.WalkMaze && window.WALK_MAZES) return Promise.resolve();
-      if (mzLib) return mzLib;
-      const ver = '?v=083e445f0e';      // 빌드가 플레이어·카탈로그 내용 지문으로 바꿔 넣음 (바뀔 때만 새로 받음)
-      const js = (src) => new Promise((ok, no) => { const el = document.createElement('script'); el.src = mzUrl(src) + ver; el.onload = ok; el.onerror = () => no(new Error('maze script')); document.head.appendChild(el); });
-      const css = new Promise((ok, no) => { const el = document.createElement('link'); el.rel = 'stylesheet'; el.href = mzUrl('walk-style.css') + ver; el.onload = ok; el.onerror = () => no(new Error('maze css')); document.head.appendChild(el); });
-      return (mzLib = Promise.all([css, js('data/mazes.js').then(() => js('walk-player.js'))]).then(() => { if (!window.WalkMaze || !window.WALK_MAZES) throw new Error('maze missing'); }, (e) => { mzLib = null; throw e; }));
-    }
-    async function mzOffline(all) {      // 연결이 없으면 이미 받아 둔 미로 중에서만
-      if (navigator.onLine !== false) return all;
-      let have = new Set();
-      try { const c = await caches.open(MZ_CACHE); have = new Set((await c.keys()).map((q) => { const u = new URL(q.url); return u.origin + u.pathname; })); } catch (e) { /* 무시 */ }
-      return all.filter((m) => { const u = new URL(mzUrl(m.image)); return have.has(u.origin + u.pathname); });
-    }
-    function mzProbe(url) { return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(url); im.onerror = () => no(new Error('piece')); im.src = url; }); }
-    function mzPiece(id) {      // 윷놀이 원본 말 → (없거나 오프라인이면) 같은 그림의 산책 폴더 사본 → 말티즈
-      const yut = new URL('yut/game/assets/pets/' + id + '.webp', document.baseURI).href;
-      const local = mzUrl('assets/pets/' + id + '.webp');
-      return mzProbe(yut).then((u) => { mzProbe(local).catch(() => 0); return u; }, () => mzProbe(local)).catch(() => mzProbe(mzUrl('assets/pets/maltese.webp')));      // 윷놀이 원본이 열리면 같은 그림 사본도 미리 저장해 둠 (오프라인에서 쓰도록)
-    }
-    function mzLegacy(D, leashId) {      // 업데이트 전에 남은 이어 하기 산책: 같은 펫이면 기존 정산으로 한 번만, 아니면 비움
-      const pend = Pet.walkPend(); if (!pend) return;
-      if (pend.petId === D.id && Pet.leashes().own) Pet.walkDone(pend.walkId, pend.petId, leashId);
-      Pet.pendClear();
-    }
-    function startMaze() {
-      const D = Pet.S && Pet.S.dog, vw = Pet.view && Pet.view(), ls = Pet.leashes(), lsh = ls.list.find((x) => x.id === ls.on);
-      if (!D || !vw || vw.status !== 'home' || !lsh || !Pet.ready) { prep('Please try again.'); return; }
-      mzLegacy(D, lsh.id);
-      const my = ++tok, petId = D.id, leashId = lsh.id, id = breedOf(D.breed);
-      v.classList.remove('scroll'); full(true); { const a = appEl(); if (a) a.classList.add('wk-maze'); }
-      const root = h('section', 'walk full wk-mz', '<div class="wk-mzh" aria-label="Walk maze"></div>'); v.replaceChildren(root);
-      const host = root.firstElementChild, ses = { my, petId, leashId, att: new Map() };
-      MZ = ses;
-      const alive = () => MZ === ses && tok === my && v && host.isConnected;
-      const fail = () => { if (alive()) prep(navigator.onLine === false ? 'Maze not saved yet. Connect once to load it.' : 'Please try again.'); };
-      Promise.all([mzLoad(), mzPiece(id)]).then(async ([, piece]) => {
-        if (!alive()) return;
-        const all = await mzOffline(window.WALK_MAZES);
-        if (!alive()) return;
-        if (!all.length) { fail(); return; }
-        const off = all.length !== window.WALK_MAZES.length;
-        MZI = window.WalkMaze.mount(host, {
-          mazes: all, baseUrl: mzUrl(''), petUrl: piece, petName: D.name || '', welcome: false,
-          storageKey: 'lingopet.walkMaze.v1:' + (Pet.mode || 'guest') + (off ? ':offline' : ''),
-          onStart: (e) => {      // 참여: 판이 준비돼 타이머가 시작된 순간 — 애정도 한 번
-            if (!alive() || !Pet.ready || !e || !e.attemptId || ses.att.has(e.attemptId)) return null;
-            const d = Pet.S.dog, vw2 = Pet.view && Pet.view();
-            if (!d || d.id !== petId || !vw2 || vw2.status !== 'home') return null;
-            const walkId = 'maze-' + e.attemptId, r = Pet.walkDone(walkId, petId, leashId);
-            ses.att.set(e.attemptId, { walkId, ok: !!r.ok, done: false });
-            if (!r.ok) return null;
-            window.__walkDone = (window.__walkDone || 0) + 1;
-            return { affectionText: r.gain > 0 ? `애정도 +${Math.round(r.gain)} · 현재 ${Math.round(r.value)}%` : '애정도가 가득 찼어요' };
-          },
-          onFinish: (e) => {      // 도착 코인: 참여가 등록된 같은 판의 goal 1회만 · 10/20만 지갑 호출
-            const a = e && ses.att.get(e.attemptId);
-            if (!alive() || !a || !a.ok || a.done) return;
-            a.done = true;
-            if (e.outcome !== 'goal') return;
-            const ms = Number(e.elapsedMs), c = ms >= 0 && ms < 5000 ? 20 : ms >= 0 && ms < 10000 ? 10 : 0;
-            if (c === 0 || e.coins !== c) return;
-            Pet.judge('walk-maze:' + a.walkId, 'bonus', 'walk-maze', '산책 미로', c);
-          },
-          onExit: () => { if (alive()) leave(); },
-          onError: () => { /* 판 안에서 '다시 열기'를 보여 줌 · 참여 지급은 시작되지 않음 */ }
-        });
-      }).catch(fail);
+      go.addEventListener('click', () => { if (go.disabled) return; go.disabled = true; Sound.tap(); start(pend); });      // 연속으로 눌러도 산책은 하나
     }
     /* ── 산책 (공통: 무대·배경·음악·완료) ── */
     function start(pend) {
@@ -20666,7 +20652,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return api;
     }
     function unmount() { stop(); if (L) L.end(); v = null; }
-    window.__mazeState = () => (MZI ? MZI.getState() : null);      // 확인용(시험)
     window.__walkState = () => (S ? { walkId: S.walkId, phase: S.phase, x: Math.round(S.x), travel: Math.round(S.travel || 0), x0: Math.round(S.x0 || 0), speed: Math.round(S.speed || 0), music: !!S.music, marks: v ? v.querySelectorAll('.wk-marks > *').length : 0, fi: S.fi, log: (S.log || []).slice() } : null);      // 확인용
     return { id: 'walk', mount, unmount };
   })();
