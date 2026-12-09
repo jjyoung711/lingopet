@@ -16071,10 +16071,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const restore = () => {
               player.stop(host); effects.forEach(node => node.remove());
               pet.el.style.clipPath = ''; if (ring) { ring.remove(); ring = null; }
-              if (st === scene) setPet(nx, ny, H0);
+              if (st === scene) setPet(nx, ny, H0, flat ? bx.z + 1 : null);      // 해변 모래성: 놀이가 끝나도 펫은 모래성 앞 (예전엔 땅 자리 기준이라 모래성 뒤로 숨음)
             };
             await walkTo(nx, ny);
             if (!ok()) return;
+            if (flat) setPet(nx, ny, H0, bx.z + 1);      // 도착하면 곧바로 모래성 앞으로 (놀이 시작 때 튀지 않게)
             st.endAction = restore; face(direction);
             try {
               await window.PetWardrobe.playAction(player,host,data,key,{
