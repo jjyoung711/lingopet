@@ -5868,6 +5868,91 @@ body.du-on #subbar .pnum{display:none}
 @keyframes cab-slot-glow{0%,100%{box-shadow:0 0 0 0 rgba(47,192,154,0)}50%{box-shadow:0 0 0 4px rgba(47,192,154,.22)}}
 .cab-fly{position:fixed;z-index:9999;pointer-events:none;transform-origin:0 0;object-fit:contain;will-change:transform}
 @media (prefers-reduced-motion:reduce){.cab-slot{animation:none;opacity:1;transform:none}}
+/* ───────── 내 섬마을 ───────── */
+/* 홈 왼쪽 줄: 경험치 막대 → 리더보드 → 지도 → 연속 학습 (--lc = 리더보드 자리) */
+.pr-hud{--lcs:52px}
+.pr-map{position:absolute;left:6px;top:calc(var(--lc) + var(--lcs));z-index:3;width:42px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-map img{width:34px;height:34px;object-fit:contain;display:block;pointer-events:none}
+.pr-map:active{transform:scale(.94)}
+.pr-hud > .study-cta.streak-cta.in-room{top:calc(var(--lc) + var(--lcs) * 2)}
+@media (max-height:640px){.pr-hud{--lcs:48px}}
+.app.vm-on .top{}
+/* 지도 화면 */
+.vm{display:flex;flex-direction:column;gap:10px;padding:8px 10px 18px;width:100%;max-width:560px;margin:0 auto;box-sizing:border-box}
+.vm-wrap{position:relative;width:100%}
+.vm-view{position:relative;width:100%;aspect-ratio:1;overflow:auto;border-radius:20px;background:#72cccf;box-shadow:inset 0 0 0 1px rgba(40,60,50,.12);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.vm-view::-webkit-scrollbar{display:none}
+.vm-stage{position:relative;width:100%;aspect-ratio:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vm.placing .vm-stage{cursor:crosshair}
+.vm-island{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
+.vm-houses{position:absolute;inset:0;pointer-events:none}
+.vm-pin{position:absolute;width:8.9%;aspect-ratio:1;transform:translate(-50%,-100%);padding:0;border:0;background:none;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.vm-pin > img{width:94.4%;height:94.4%;margin:0 2.8%;display:block;object-fit:contain;pointer-events:none;transition:transform .12s}
+.vm-pin:active > img{transform:scale(.94)}
+.vm-pin.on > img{filter:drop-shadow(1px 0 0 #fff7d4) drop-shadow(-1px 0 0 #fff7d4) drop-shadow(0 1px 0 #fff7d4) drop-shadow(0 2px 2px rgba(33,76,47,.7))}
+.vm-badge{position:absolute;left:50%;bottom:-9%;width:34%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 2px #2FC09A,0 1px 3px rgba(0,0,0,.3);overflow:hidden;display:block}
+.vm-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.vm.placing .vm-pin{pointer-events:none}
+.vm-ghost{position:absolute;width:8.4%;aspect-ratio:1;transform:translate(-50%,-100%);opacity:.72;filter:drop-shadow(0 0 3px #fcffce);touch-action:none;pointer-events:auto;z-index:2000}
+.vm-ghost.bad{opacity:.5;filter:grayscale(1) drop-shadow(0 0 3px #ff9d8f)}
+.vm-ghost[hidden]{display:none}
+.vm-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.vm-zoom button{width:38px;height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px -3px rgba(40,30,20,.5);color:#2B3A36;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vm-zoom button svg{width:20px;height:20px}
+.vm-zoom button:active{transform:scale(.92)}
+.vm-zoom button:disabled{opacity:.4}
+.vm-note{min-height:20px;margin:0;font:700 14px/1.3 var(--font-ui);color:#2B3A36;text-align:center;opacity:0;transition:opacity .15s}
+.vm-note.on{opacity:1}
+.vm-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.vm-chips::-webkit-scrollbar{display:none}
+.vm-chip{position:relative;flex:0 0 auto;width:54px;height:54px;padding:3px;border:0;border-radius:14px;background:#F1F5F4;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vm-chip img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.vm-chip.on{background:#DDF3EA;box-shadow:0 0 0 2px #2FC09A}
+.vm-chip i{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#2FC09A;color:#fff;display:grid;place-items:center}
+.vm-chip i svg{width:11px;height:11px}
+.vm-chip:active{transform:scale(.94)}
+.vm-card{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:#F6F9F8}
+.vm-card[hidden]{display:none}
+.vc-img{width:64px;height:64px;object-fit:contain;flex:0 0 auto}
+.vc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vc-tx b{font:800 16px/1.25 var(--font-ui);color:#2B3A36}
+.vc-res{display:inline-flex;align-items:center;gap:4px;font:800 12px/1 var(--font-ui);color:#1E9F7A}
+.vc-res svg{width:13px;height:13px}
+.vc-b{display:flex;flex-direction:column;gap:6px}
+.vc-b button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 12px;border:0;border-radius:12px;background:#2FC09A;color:#fff;font:800 14px/1 var(--font-ui);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vc-b button svg{width:18px;height:18px}
+.vc-b .vc-mv{background:#fff;color:#1E9F7A;box-shadow:inset 0 0 0 2px #BFEAD9}
+.vc-b .vc-mv[aria-disabled=true]{opacity:.5}
+.vc-b button:active{transform:scale(.95)}
+.vm-act{display:flex;justify-content:center}
+.vm-buy,.vp-ok{min-height:48px;padding:0 20px;border:0;border-radius:16px;background:#FF8A5B;color:#fff;font:900 16px/1 var(--font-ui);box-shadow:0 3px 0 #D96A3E;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vm-buy:active,.vp-ok:active{transform:translateY(2px);box-shadow:0 1px 0 #D96A3E}
+.vp-ok:disabled{background:#CBD3D1;box-shadow:0 3px 0 #AEB8B5;cursor:default}
+.vm-place{display:flex;align-items:center;gap:8px;width:100%}
+.vm-place .vp-ok{flex:1;min-width:0;white-space:nowrap}
+.vm-place button:not(.vp-ok){width:46px;height:46px;flex:0 0 auto;border:0;border-radius:14px;background:#F1F5F4;color:#2B3A36;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vm-place button svg{width:22px;height:22px}
+.vm-place button:not(.vp-ok):active{transform:scale(.92)}
+/* 이사 확인 */
+.vm-dlg{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
+.vm-dlg-sh{position:absolute;inset:0;background:rgba(20,30,26,.42)}
+.vm-dlg-box{position:relative;max-width:340px;width:100%;padding:20px 18px 16px;border-radius:22px;background:#fff;box-shadow:0 12px 40px -10px rgba(0,0,0,.5);text-align:center}
+.vm-dlg-box p{margin:0 0 16px;font:800 17px/1.45 var(--font-ui);color:#2B3A36;word-break:keep-all}
+.vm-dlg-btns{display:flex;gap:10px;justify-content:center}
+.vm-dlg-btns button{min-height:46px;border:0;border-radius:14px;cursor:pointer;font:900 16px/1 var(--font-ui);-webkit-tap-highlight-color:transparent}
+.vm-dlg-btns .no{width:54px;background:#F1F5F4;color:#2B3A36;display:grid;place-items:center;padding:0}
+.vm-dlg-btns .no svg{width:22px;height:22px}
+.vm-dlg-btns .yes{flex:1;background:#2FC09A;color:#fff}
+.vm-dlg-btns button:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.vm-pin > img,.vm-note{transition:none}}
+/* 펫이 살지 않는 집: 펫·게이지·돌봄 단추·먼지 없이 꾸미기만 */
+.pr-empty .rm-dog,.pr-empty .pr-bar,.pr-empty .pr-gauges,.pr-empty .pr-vac,.pr-empty .pr-palm,.pr-empty .rm-fx,.pr-empty .pr-clock,.pr-empty .pr-sleep,.pr-empty .pr-debris,.pr-empty [data-dust]{display:none!important}
+.app[data-vaway] .logo .pr-state{display:none!important}
+.pr-empty .pr-xp,.pr-empty .pr-gift{display:none!important}
+.pr-mv{position:absolute;left:6px;top:50px;z-index:3;display:flex;align-items:center;gap:5px;height:42px;padding:0 13px 0 10px;border:0;border-radius:21px;background:rgba(255,255,255,.94);color:#1E9F7A;font:900 14px/1 var(--font-ui);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-mv svg{width:20px;height:20px}
+.pr-mv:active{transform:scale(.94)}
+.pr-empty .pk-away-card,.pr-empty .pr-gauges{display:none!important}
 /* 305단계: 친구 1:1 채팅 — 목록(명예의 전당 Chats 탭) · 방(메시지 · 입력창 · 사진/이모티콘 · 음성) */
 .ch-un{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF5A4D;color:#fff;font:900 11px/18px var(--font-ui);font-style:normal;text-align:center;box-sizing:border-box}
 .ch-un[hidden]{display:none}
@@ -9682,11 +9767,176 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     brush: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="34" height="14" rx="6" fill="#C98F5D"/>${[14, 20, 26, 32, 38].map((x) => `<rect x="${x}" y="38" width="3" height="10" rx="1.5" fill="#F5E6CF"/>`).join('')}<rect x="42" y="28" width="16" height="9" rx="4.5" fill="#B57B4B"/></svg>`,
     scoop: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26h30c0 10-7 18-15 18S10 36 10 26z" fill="#8FCBE3"/><path d="M14 27c4 6 18 6 22 0z" fill="#F1DDAE"/><rect x="38" y="22" width="20" height="7" rx="3.5" fill="#78B6D0"/></svg>`,
   };
+/* 내 섬마을: 잔디 영역 7곳(좌표 0~1, 좌상단 원점)과 추천 집터 25곳 — assets/village 원본(ground-zones.json·suggested-plots.json)에서 가져옴 */
+  const VILLAGE_GEO = {"zones":[{"id":"forest","polygon":[[0.258462,0.170769],[0.284615,0.152308],[0.312308,0.147692],[0.344615,0.129231],[0.378462,0.12],[0.409231,0.12],[0.446154,0.123077],[0.478462,0.132308],[0.518462,0.141538],[0.546154,0.155385],[0.566154,0.173846],[0.592308,0.186154],[0.589231,0.201538],[0.573846,0.216923],[0.54,0.227692],[0.521538,0.241538],[0.490769,0.235385],[0.466154,0.226154],[0.435385,0.221538],[0.403077,0.216923],[0.366154,0.22],[0.336923,0.223077],[0.303077,0.22],[0.275385,0.221538],[0.256923,0.210769],[0.249231,0.189231]]},{"id":"pond","polygon":[[0.130769,0.255385],[0.158462,0.24],[0.183077,0.232308],[0.203077,0.230769],[0.22,0.243077],[0.24,0.255385],[0.256923,0.263077],[0.267692,0.275385],[0.26,0.289231],[0.241538,0.301538],[0.221538,0.310769],[0.203077,0.316923],[0.192308,0.309231],[0.189231,0.295385],[0.178462,0.283077],[0.158462,0.28],[0.14,0.286154],[0.126154,0.283077]]},{"id":"sunrise","polygon":[[0.701538,0.198462],[0.736923,0.192308],[0.772308,0.189231],[0.790769,0.184615],[0.810769,0.192308],[0.818462,0.215385],[0.847692,0.227692],[0.870769,0.246154],[0.883077,0.263077],[0.869231,0.284615],[0.849231,0.301538],[0.847692,0.318462],[0.833846,0.332308],[0.826154,0.346154],[0.812308,0.352308],[0.790769,0.353846],[0.770769,0.364615],[0.752308,0.38],[0.733846,0.376923],[0.72,0.361538],[0.701538,0.36],[0.683077,0.364615],[0.673846,0.352308],[0.664615,0.335385],[0.647692,0.313846],[0.635385,0.296923],[0.629231,0.283077],[0.630769,0.258462],[0.644615,0.232308],[0.666154,0.213846]]},{"id":"central","polygon":[[0.335385,0.278462],[0.358462,0.266154],[0.392308,0.258462],[0.423077,0.26],[0.452308,0.267692],[0.473846,0.281538],[0.478462,0.296923],[0.496923,0.309231],[0.523077,0.310769],[0.547692,0.312308],[0.573846,0.321538],[0.593846,0.338462],[0.609231,0.364615],[0.610769,0.376923],[0.6,0.387692],[0.566154,0.4],[0.538462,0.413846],[0.518462,0.429231],[0.498462,0.441538],[0.475385,0.46],[0.463077,0.48],[0.449231,0.498462],[0.430769,0.515385],[0.407692,0.527692],[0.376923,0.533846],[0.346154,0.533846],[0.312308,0.523077],[0.283077,0.507692],[0.255385,0.495385],[0.244615,0.478462],[0.232308,0.463077],[0.22,0.447692],[0.2,0.447692],[0.183077,0.446154],[0.181538,0.424615],[0.190769,0.403077],[0.206154,0.386154],[0.223077,0.375385],[0.238462,0.364615],[0.272308,0.347692],[0.296923,0.329231],[0.313846,0.301538]]},{"id":"cove","polygon":[[0.515385,0.5],[0.533846,0.48],[0.566154,0.464615],[0.596923,0.450769],[0.623077,0.44],[0.655385,0.433846],[0.703077,0.433846],[0.746154,0.436923],[0.778462,0.429231],[0.8,0.413846],[0.821538,0.392308],[0.84,0.386154],[0.844615,0.401538],[0.841538,0.418462],[0.852308,0.435385],[0.870769,0.446154],[0.883077,0.466154],[0.88,0.487692],[0.870769,0.512308],[0.850769,0.524615],[0.843077,0.543077],[0.847692,0.556923],[0.838462,0.570769],[0.832308,0.593846],[0.813846,0.604615],[0.796923,0.612308],[0.781538,0.624615],[0.770769,0.624615],[0.766154,0.610769],[0.741538,0.612308],[0.718462,0.629231],[0.698462,0.644615],[0.676923,0.658462],[0.649231,0.678462],[0.624615,0.695385],[0.609231,0.709231],[0.583077,0.72],[0.553846,0.724615],[0.529231,0.724615],[0.510769,0.716923],[0.498462,0.704615],[0.492308,0.690769],[0.490769,0.676923],[0.476923,0.656923],[0.458462,0.644615],[0.433846,0.643077],[0.430769,0.621538],[0.44,0.603077],[0.463077,0.578462],[0.483077,0.552308],[0.501538,0.521538]]},{"id":"western","polygon":[[0.183077,0.552308],[0.206154,0.54],[0.227692,0.538462],[0.252308,0.544615],[0.278462,0.555385],[0.313846,0.570769],[0.352308,0.581538],[0.384615,0.586154],[0.4,0.586154],[0.392308,0.606154],[0.383077,0.630769],[0.381538,0.655385],[0.389231,0.681538],[0.401538,0.7],[0.42,0.72],[0.433846,0.738462],[0.432308,0.756923],[0.416923,0.773846],[0.4,0.787692],[0.376923,0.8],[0.36,0.816923],[0.34,0.829231],[0.321538,0.824615],[0.301538,0.813846],[0.278462,0.807692],[0.252308,0.804615],[0.238462,0.790769],[0.22,0.769231],[0.195385,0.752308],[0.178462,0.736923],[0.163077,0.727692],[0.149231,0.727692],[0.153846,0.704615],[0.150769,0.686154],[0.136923,0.670769],[0.136923,0.653846],[0.146154,0.633846],[0.158462,0.618462],[0.172308,0.607692],[0.175385,0.596923],[0.166154,0.584615],[0.163077,0.573846]]},{"id":"pier","polygon":[[0.484615,0.769231],[0.506154,0.767692],[0.538462,0.767692],[0.547692,0.770769],[0.549231,0.786154],[0.558462,0.8],[0.572308,0.809231],[0.572308,0.821538],[0.556923,0.833846],[0.535385,0.843077],[0.513846,0.847692],[0.489231,0.849231],[0.467692,0.84],[0.447692,0.843077],[0.430769,0.843077],[0.415385,0.838462],[0.423077,0.826154],[0.44,0.810769],[0.458462,0.795385],[0.473846,0.78]]}],"plots":[{"id":"forest-01","x":0.32217,"y":0.21372},{"id":"forest-02","x":0.42903,"y":0.20574},{"id":"forest-03","x":0.52711,"y":0.2193},{"id":"pond-01","x":0.19936,"y":0.30781},{"id":"sunrise-01","x":0.68979,"y":0.25997},{"id":"sunrise-02","x":0.80463,"y":0.2496},{"id":"sunrise-03","x":0.69856,"y":0.35726},{"id":"sunrise-04","x":0.8134,"y":0.3437},{"id":"central-01","x":0.38038,"y":0.32695},{"id":"central-02","x":0.5303,"y":0.38357},{"id":"central-03","x":0.27671,"y":0.42026},{"id":"central-04","x":0.40271,"y":0.42344},{"id":"central-05","x":0.35167,"y":0.51914},{"id":"cove-01","x":0.61244,"y":0.52233},{"id":"cove-02","x":0.72568,"y":0.50638},{"id":"cove-03","x":0.8429,"y":0.51834},{"id":"cove-04","x":0.53668,"y":0.62281},{"id":"cove-05","x":0.6555,"y":0.62041},{"id":"cove-06","x":0.7807,"y":0.62121},{"id":"cove-07","x":0.57018,"y":0.7201},{"id":"western-01","x":0.23206,"y":0.61324},{"id":"western-02","x":0.33254,"y":0.66986},{"id":"western-03","x":0.20255,"y":0.71132},{"id":"western-04","x":0.33333,"y":0.76954},{"id":"pier-01","x":0.49203,"y":0.83812}]};
+  /* ───────── 내 섬마을: 집 여러 채 (자료·판정·거래) ─────────
+     S.village = { v:1, houses:[{ id, t, x, y, th, first?, home?, deco?, beq? }], res:'<펫이 사는 집 ID>', done:{ <작업ID>: <집 ID> } }
+     · 첫 집(first:1)은 예전 저장 자리를 그대로 씀: 가구 S.home · 벽지·바닥·문 S.deco · 욕실 장착 S.bath.eq → 옛 저장·옛 기기·친구 방과 호환
+     · 새 집은 house.home{종류:{created,items}} · house.deco{wall,floor,doors} · house.beq{칸:테마} — 가구는 집마다 따로 사고 놓음
+     · 벽지·욕실 '구입 기록'(deco.owned·bath.own)은 계정 전체가 같이 쓰고, '적용'만 집마다
+     · x, y = 0~1 (좌상단 원점), 집 그림 아래 중앙. 지도는 1254×1254 정사각형
+     · 지금 보고 있는 집(view)은 저장하지 않음 — 펫이 사는 집(res)과 다름 */
+  const Village = (() => {
+    const SPR = 0.084, SEP = 0.094, PRICE = 50, MAPPX = 1254;
+    const THEMES = ['default', 'basic', 'modern', 'pure_white', 'oak', 'cozy_cabin', 'forest', 'jungle_haven', 'dancheong', 'gothic', 'baroque', 'royal', 'princess', 'ribbon', 'lavender', 'space', 'moon', 'brick_pop'];      // 외관 18종 (manifest.themes 순서 = 동률일 때 우선순위)
+    const NAME = { basic: '베이직', modern: '모던 시티', pure_white: '퓨어 화이트', default: '낡은 집', oak: '코지 오크', cozy_cabin: '숲속 오두막', forest: '숲속 코티지', jungle_haven: '정글', dancheong: '단청 한옥', gothic: '고딕', baroque: '바로크', royal: '클래식 로열', princess: '공주', ribbon: '리본 궁전', lavender: '라벤더 드림', space: '우주', moon: '달 기지', brick_pop: '블록 팝' };
+    const DIR = 'assets/village/';
+    const img = (th) => DIR + 'houses/' + (THEMES.includes(th) ? th : 'default') + '.png';
+    const H0 = 'h0';
+    let view = null;      // 지금 방·상점·꾸미기에서 보는 집 (null = 펫이 사는 집)
+    const subs = new Set();
+    const cp = (o) => JSON.parse(JSON.stringify(o));
+    const fnv = (s) => { let x = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x >>> 0; };
+    const V = (S) => (S && S.village && Array.isArray(S.village.houses) && S.village.houses.length ? S.village : null);
+    const byId = (S, id) => { const v = V(S); return v ? v.houses.find((x) => x.id === id) || null : null; };
+    const resId = (S) => { const v = V(S); return v ? (byId(S, v.res) ? v.res : v.houses[0].id) : H0; };
+    const isMine = (S) => S === (typeof Pet !== 'undefined' ? Pet.S : null);
+    /* 지금 가구·벽지·욕실이 읽고 쓰는 집: 내 저장이면 보고 있는 집, 친구 저장 등 다른 저장이면 그 펫이 사는 집 */
+    const curId = (S) => { const v = V(S); if (!v) return H0; const w = isMine(S) && view && byId(S, view) ? view : null; return w || resId(S); };
+    const cur = (S) => byId(S, curId(S));
+    const isFirst = (S) => { const h = cur(S); return !h || !!h.first; };
+    /* 집마다 따로인 자료를 돌려줌 (첫 집은 예전 자리 그대로) */
+    function homes(S) {
+      const h = cur(S);
+      if (!h || h.first) { if (!S.home) S.home = {}; return S.home; }
+      if (!h.home || typeof h.home !== 'object') h.home = {};
+      return h.home;
+    }
+    function decoOf(S) {      // 첫 집이면 null (S.deco를 그대로 씀) · 새 집이면 적용된 벽지·바닥·문
+      const h = cur(S); if (!h || h.first) return null;
+      if (!h.deco || typeof h.deco !== 'object') h.deco = { wall: 'wall-default', floor: 'floor-default', doors: {} };
+      if (!h.deco.doors || typeof h.deco.doors !== 'object') h.deco.doors = {};
+      return h.deco;
+    }
+    function bathOf(S) {      // 첫 집이면 null (S.bath.eq) · 새 집이면 집의 욕실 장착
+      const h = cur(S); if (!h || h.first) return null;
+      if (!h.beq || typeof h.beq !== 'object') h.beq = {};
+      return h.beq;
+    }
+    const resDeco = (S) => { const h = byId(S, resId(S)); return h && !h.first ? (h.deco && typeof h.deco === 'object' ? h.deco : { wall: 'wall-default', floor: 'floor-default', doors: {} }) : null; };      // 펫이 사는 집의 벽지·바닥·문 (첫 집이면 null = S.deco)
+    const resHomes = (S) => { const h = byId(S, resId(S)); if (!h || h.first) return S.home || {}; return h.home || {}; };      // 친구 방·순위표처럼 '펫이 사는 집'만 필요할 때
+
+    /* ── 위치 판정: 잔디 다각형 7곳 + 다른 집과의 거리 (max(|dx|,|dy|) < 0.094이면 겹침) ── */
+    const inPoly = (x, y, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+    const onGrass = (x, y) => VILLAGE_GEO.zones.some((z) => inPoly(x, y, z.polygon));
+    const clean = (n) => Math.round(n * 100000) / 100000;
+    function check(S, x, y, ignore) {
+      if (typeof x !== 'number' || typeof y !== 'number' || !isFinite(x) || !isFinite(y) || x < 0 || x > 1 || y < 0 || y > 1) return { ok: false, why: 'ground' };
+      if (!onGrass(x, y)) return { ok: false, why: 'ground' };
+      const v = V(S);
+      if (v && v.houses.some((o) => o.id !== ignore && Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) < SEP)) return { ok: false, why: 'near' };
+      return { ok: true };
+    }
+    const WHY = { ground: '여기에는 집을 지을 수 없어요', near: '다른 집과 너무 가까워요' };
+    /* 추천점 중 비어 있는 것 (처음 집 추첨 · 이전/다음 집터 버튼) */
+    const freePlots = (S, ignore) => VILLAGE_GEO.plots.filter((p) => check(S, p.x, p.y, ignore).ok);
+
+    /* ── 외관: 거실에 실제로 놓인 테마 가구, 한 개 = 한 표 ── */
+    const AUTO_LINES = ['jewelbox', 'bowls', 'bowl', 'bottle'];
+    /* 자동으로 마련해 준 기본 용품(입주 보석함·햄스터 기본 급수/급식·선물)은 직접 꾸민 것이 아님 — 직접 사거나 옮기면 u 표시가 붙어 일반 가구와 같아짐 */
+    const auto = (r, f) => !r.u && !!(r.auto || r.gift || (f.free && AUTO_LINES.includes(f.line)));
+    const themeOf = (f) => { const t = f.line === 'displaycabinet' ? f.cabTheme : f.line === 'jewelbox' ? f.jewelTheme : f.style; return typeof t === 'string' && THEMES.includes(t) ? t : null; };
+    function speciesOf(S) { try { return S.dog && S.dog.breed ? spOf(S.dog.breed).id : 'dog'; } catch (e) { return 'dog'; } }
+    function votes(S, house) {
+      const map = house.first ? S.home : house.home, sp = speciesOf(S), hm = map && map[sp], out = {}; let total = 0;
+      if (hm && hm.items) for (const id in hm.items) {
+        const r = hm.items[id], f = FURN[id]; if (!r || !f || !r.slot) continue;      // 보관함 속·선반 위 물건은 제외 (slot 없음)
+        if (auto(r, f)) continue;
+        const t = themeOf(f); if (!t) continue;      // 등록된 18종이 아닌 ID·all 태그는 제외
+        out[t] = (out[t] || 0) + 1; total++;
+      }
+      return { out, total };
+    }
+    /* 가장 많은 테마 · 동률이면 현재 외관이 공동 1위일 때 그대로, 아니면 목록에서 먼저 나오는 것 · 0표는 default */
+    function pickTheme(out, total, current) {
+      if (!total) return 'default';
+      const top = Math.max(...Object.values(out)), win = THEMES.filter((t) => out[t] === top);
+      return win.includes(current) ? current : win[0];
+    }
+    function exterior(S, house) {
+      const { out, total } = votes(S, house), th = pickTheme(out, total, house.th), n = total ? out[th] : 0;
+      return { th, name: NAME[th], n, total, pct: total ? Math.round((n / total) * 100) : 0 };
+    }
+    /* 저장된 외관을 다시 계산해 바뀌었으면 고침 (위치·크기는 그대로) */
+    function sync(S) {
+      const v = V(S); if (!v) return false; let ch = false;
+      v.houses.forEach((h) => { const e = exterior(S, h); if (h.th !== e.th) { h.th = e.th; ch = true; } });
+      return ch;
+    }
+    const label = (e) => (e.total ? `${e.name} · ${e.pct}%` : '낡은 집');
+
+    /* ── 처음 한 번: 첫 집 (기존 계정은 예전 방·펫이 그대로 연결) ── */
+    function seedOf(S) { return String((S.profile && (S.profile.id || S.profile.created || S.profile.name)) || (S.dog && S.dog.id) || S.created || 'lingopet'); }
+    function ensure(S, now) {
+      if (V(S)) return false;
+      const pl = VILLAGE_GEO.plots, p = pl[fnv('village:first:' + seedOf(S)) % pl.length];      // 계정마다 정해진 추천 집터 하나 (기기를 바꿔도 같은 자리)
+      S.village = { v: 1, houses: [{ id: H0, t: now || Date.now(), x: clean(p.x), y: clean(p.y), first: 1 }], res: H0, done: {} };
+      sync(S);
+      return true;
+    }
+    /* ── 50코인 분양: 한 번의 거래 (작업 ID 하나 = 집 한 채) ── */
+    const push = (arr, x, max) => { if (!Array.isArray(arr)) return; arr.unshift(x); if (arr.length > max) arr.length = max; };
+    function buy(S, op, x, y, now) {
+      if (typeof op !== 'string' || !/^[\w:.-]{6,80}$/.test(op)) return { ok: false, why: 'op' };
+      ensure(S, now);
+      const v = S.village, prev = v.done && v.done[op];
+      if (prev) return { ok: true, dup: true, house: byId(S, prev) || null };      // 같은 작업 ID는 한 번만 (응답을 잃고 다시 보낸 경우 같은 결과)
+      const c = check(S, x, y); if (!c.ok) return { ok: false, why: c.why };
+      if (!(S.coins && S.coins.balance >= PRICE)) return { ok: false, why: 'coins', need: PRICE - ((S.coins && S.coins.balance) || 0) };
+      const id = 'h' + fnv(op).toString(36) + (v.houses.length).toString(36);
+      S.coins.balance -= PRICE; S.coins.spent = (S.coins.spent || 0) + PRICE;
+      const house = { id, t: now, x: clean(x), y: clean(y), th: 'default', home: {}, deco: { wall: 'wall-default', floor: 'floor-default', doors: {} }, beq: {} };
+      v.houses.push(house); if (!v.done) v.done = {}; v.done[op] = id;
+      const ks = Object.keys(v.done); if (ks.length > 200) ks.slice(0, ks.length - 200).forEach((k) => { delete v.done[k]; });
+      push(S.purchases, { t: now, id: 'village.house', price: PRICE }, 100);
+      push(S.ledger, { t: now, d: -PRICE, w: 'Bought a house' }, 200);
+      return { ok: true, house, price: PRICE };
+    }
+    /* ── 이사: 같은 펫·같은 피크닉(S.picnic 하나)이 그대로 이 집으로 — 바뀌는 것은 '펫이 사는 집' 표시 하나뿐 (무료) ── */
+    function moveIn(S, op, id, now) {
+      if (typeof op !== 'string' || !/^[\w:.-]{6,80}$/.test(op)) return { ok: false, why: 'op' };
+      const v = V(S); if (!v) return { ok: false, why: 'none' };
+      if (v.done && v.done[op]) return { ok: true, dup: true, house: byId(S, v.done[op]) || null };
+      const to = byId(S, id); if (!to) return { ok: false, why: 'none', msg: '그 집을 찾을 수 없어요' };
+      if (!S.dog) return { ok: false, why: 'nopet', msg: '함께 살 펫이 아직 없어요' };
+      if (v.res === to.id) return { ok: true, dup: true, house: to, same: true };
+      if (S.out && S.out.to > now) return { ok: false, why: 'out', msg: '친구 집에 가 있는 동안은 이사할 수 없어요' };
+      if (S.dog.status !== 'home') return { ok: false, why: 'away', msg: '지금은 이사할 수 없어요' };
+      v.res = to.id; if (!v.done) v.done = {}; v.done[op] = to.id;
+      const ks = Object.keys(v.done); if (ks.length > 200) ks.slice(0, ks.length - 200).forEach((k) => { delete v.done[k]; });
+      return { ok: true, house: to, price: 0 };
+    }
+    /* 다른 기기·다른 탭의 저장본을 가져올 때: 이 기기에서만 분양한 집을 새 저장본에 다시 더함 (같은 작업 ID는 한 번 · 자리·잔액이 안 되면 더하지 않음) */
+    function reconcile(local, remote, now) {
+      const lv = V(local); if (!lv) return false;
+      if (!V(remote)) { remote.village = cp(local.village); return true; }
+      const rv = remote.village; let ch = false;
+      lv.houses.forEach((h) => {
+        if (h.first || rv.houses.some((o) => o.id === h.id)) return;
+        const op = Object.keys(lv.done || {}).find((k) => lv.done[k] === h.id);
+        if (op && rv.done && rv.done[op]) return;
+        if (!(remote.coins && remote.coins.balance >= PRICE) || !check(remote, h.x, h.y).ok) return;
+        remote.coins.balance -= PRICE; remote.coins.spent = (remote.coins.spent || 0) + PRICE;
+        rv.houses.push(cp(h)); if (!rv.done) rv.done = {}; if (op) rv.done[op] = h.id; ch = true;
+      });
+      return ch;
+    }
+    const notify = () => subs.forEach((f) => { try { f(); } catch (e) { /* 무시 */ } });
+    return {
+      THEMES, NAME, SPR, SEP, PRICE, MAPPX, WHY, img, H0,
+      state: V, houseOf: byId, resId, curId, cur, isFirst, homes, decoOf, bathOf, resHomes, resDeco,
+      check, freePlots, exterior, label, sync, ensure, buy, moveIn, reconcile, speciesOf, votes, pickTheme, auto,
+      setView(id) { view = id && id !== resId(typeof Pet !== 'undefined' ? Pet.S : {}) ? id : null; notify(); },
+      view: () => view, onView: (f) => { subs.add(f); return () => subs.delete(f); },
+      onGrass,
+    };
+  })();
   /* ───────── 펫의 집 (동물 종류마다 하나): S.home[종류] = { created, items: { 물품ID: { sp, slot, at } } } ─────────
      · 집은 그 종류를 처음 키울 때 한 번만 빈 집으로 만듦 (새로고침·재로그인에도 다시 비우거나 기본 가구를 주지 않음)
      · 같은 종류의 다른 품종은 같은 집, 다른 종류로 바꿔도 이전 집은 그대로 보존
      · 가구는 영구 소유: 한 번만 결제, 능력치·코인을 주지 않음. 보관해도 소유는 그대로 (환불 없음) */
   const HomeCore = (() => {
+    const HM = (S) => Village.homes(S);      // 지금 보고 있는 집의 가구 자료 { 종류: { created, items } } — 첫 집은 예전 S.home 그대로
     const push = (arr, x, max) => { arr.unshift(x); if (arr.length > max) arr.length = max; };
     /* 예전 그림 가구를 가진 경우: 같은 종류의 새 가구로 바꿔 줌 (한 번만, 코인 변화 없음). 놓여 있던 자리는 되도록 그대로 */
     function upgrade(h) {
@@ -9702,8 +9952,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* 선물 가구: S.gifts[이름] = 받은 때 → 이 동물의 집에 없으면 넣어 줌 (무료 · 비어 있는 앞쪽 자리, 없으면 보관함) */
     function syncGifts(S, h, sp) {
       let ch = sp === 'hamster' && !!window.LingoPetHamsterCare && window.LingoPetHamsterCare.starter(h, FURN, Date.now());      // 햄스터 돌봄: 급수기·사료그릇이 하나도 없으면 무료 기본 것을 한 번만 마련 (home.hamsterCareSetup = 1)
+      if (!Village.isFirst(S)) return ch;      // 선물 가구는 첫 집에만 (새 집마다 되풀이해 받지 않음) · 햄스터 기본 급수·급식은 새 집에도
       const G = S.gifts; if (!G || typeof FURN_PRE === 'undefined') return ch;
-      for (const k in G) { const id = `${FURN_PRE[sp]}.gift.${k}`, f = FURN[id]; if (!f || h.items[id]) continue; h.items[id] = { sp, slot: freeSlot(h, f), at: G[k], gift: 1 }; ch = true; }
+      for (const k in G) { const id = `${FURN_PRE[sp]}.gift.${k}`, f = FURN[id]; if (!f || h.items[id]) continue; h.items[id] = { sp, slot: freeSlot(h, f), at: G[k], gift: 1, auto: 1 }; ch = true; }
       return ch;
     }
     function gift(S, k, now) {
@@ -9716,7 +9967,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const item = FURN[FURN_PRE[sp] + '.jewelbox.basic'];
       if (!item) return false;
       const boxes = Object.keys(h.items).filter((id) => FURN[id] && FURN[id].line === 'jewelbox');
-      if (!boxes.length) { h.items[item.id] = { sp, at: now, slot: freeSlot(h, item) }; return true; }
+      if (!boxes.length) { h.items[item.id] = { sp, at: now, slot: freeSlot(h, item), auto: 1 }; return true; }      // auto = 자동 제공 (외관 투표에 세지 않음)
       if (boxes.length < 2) return false;
       // One jewel box per home: keep the newest bought one where a box already stood.
       boxes.sort((a, b) => (FURN[a].free ? 1 : 0) - (FURN[b].free ? 1 : 0) || (h.items[b].at || 0) - (h.items[a].at || 0));
@@ -9726,9 +9977,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return true;
     }
     function home(S, sp, now) {
-      if (!S.home) S.home = {};
-      const created = !S.home[sp];
-      const h = S.home[sp] || (S.home[sp] = { created: now, items: {} });
+      const M = HM(S);
+      const created = !M[sp];
+      const h = M[sp] || (M[sp] = { created: now, items: {} });
       const upgraded = upgrade(h), gifts = syncGifts(S, h, sp), starter = syncJewelStarter(h, sp, now);
       return { h, created, upgraded: upgraded || gifts, starter };
     }
@@ -9741,9 +9992,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       out.delete(f.id); return [...out];
     }
     const freeSlot = (h, f) => f.slots.find((s) => HOME_SLOTS[f.sp][s] && !conflicts(h, f, s).length) || null;
-    const owned = (S, id) => { const f = FURN[id]; return !!(f && S.home && S.home[f.sp] && S.home[f.sp].items[id]); };
+    const owned = (S, id) => { const f = FURN[id]; return !!(f && HM(S)[f.sp] && HM(S)[f.sp].items[id]); };
     /* 예전 'Pet Bed' 구입 기록 → 이 동물 종류의 침대로 한 번만 옮김 (코인은 다시 받지 않음) */
     function migrate(S, sp, now) {
+      if (!Village.isFirst(S)) return false;      // 예전 침대 구입 기록은 첫 집에서만 한 번
       if (S.homeMig) return false;
       S.homeMig = 1;
       if (!(S.owned && S.owned.bed)) return true;
@@ -9757,7 +10009,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const CAB_N = 6;
     const isCab = (f) => !!(f && f.line === 'displaycabinet');
     const canShow = (f) => !!(f && f.display);
-    const homeOf = (S, id) => { const f = FURN[id]; return f && S.home && S.home[f.sp] ? S.home[f.sp] : null; };
+    const homeOf = (S, id) => { const f = FURN[id]; return f && HM(S)[f.sp] ? HM(S)[f.sp] : null; };
     function shelfIn(h, cabId) {
       const r = h && h.items[cabId], a = r && Array.isArray(r.shelf) ? r.shelf.slice(0, CAB_N) : [];
       while (a.length < CAB_N) a.push(null);
@@ -9775,7 +10027,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     const shelf = (S, cabId) => { const h = homeOf(S, cabId); return h && isCab(FURN[cabId]) && h.items[cabId] ? shelfIn(h, cabId) : Array(CAB_N).fill(null); };
     const shelfAt = (S, itemId) => { const h = homeOf(S, itemId); return h ? shelfWhere(h, itemId) : null; };
-    const displayables = (S, sp) => { const h = S.home && S.home[sp]; return h ? Object.keys(h.items).filter((id) => canShow(FURN[id])).sort((a, b) => (h.items[a].at || 0) - (h.items[b].at || 0)) : []; };
+    const displayables = (S, sp) => { const h = HM(S)[sp]; return h ? Object.keys(h.items).filter((id) => canShow(FURN[id])).sort((a, b) => (h.items[a].at || 0) - (h.items[b].at || 0)) : []; };
     /* 칸에 올리기: 바닥에 있던 것은 바닥에서, 다른 칸에 있던 것은 그 칸에서 옮김. 채워진 칸끼리는 자리를 바꿈 (밖에서 온 물건이면 원래 물건은 보관함으로) */
     function shelve(S, cabId, idx, itemId) {
       const h = homeOf(S, cabId), fc = FURN[cabId], fi = FURN[itemId];
@@ -9811,7 +10063,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const was = olds.map((o) => h.items[o]).find((r) => r.slot) || null;
       olds.forEach((o) => { delete h.items[o]; });
       const slot = was && f.slots.includes(was.slot) && HOME_SLOTS[f.sp][was.slot] && !conflicts(h, f, was.slot).length ? was.slot : freeSlot(h, f);                       // 비어 있는 추천 자리에 바로 놓음 (없으면 보관함)
-      h.items[id] = { sp: f.sp, slot, at: now };
+      h.items[id] = { sp: f.sp, slot, at: now, u: 1 };      // u = 직접 고른 가구 (외관 투표에 셈)
       if (isCab(f)) h.items[id].shelf = Array(CAB_N).fill(null);
       if (was && slot === was.slot && was.pos) h.items[id].pos = was.pos.slice();
       push(S.purchases, { t: now, id, price: f.price }, 100);
@@ -9829,10 +10081,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return { ok: true, slot };
     }
     function place(S, id, slot) {
-      const f = FURN[id], h = f && S.home && S.home[f.sp];
+      const f = FURN[id], h = f && HM(S)[f.sp];
       if (!h || !h.items[id]) return { ok: false, why: 'notowned' };
       if (!f.slots.includes(slot) || !HOME_SLOTS[f.sp][slot]) return { ok: false, why: 'slot' };
-      if (h.items[id].slot === slot) { delete h.items[id].pos; return { ok: true, slot, moved: [] }; }      // 160단계: 자리를 다시 고르면 그 자리의 기본 위치로
+      if (h.items[id].slot === slot) { delete h.items[id].pos; h.items[id].u = 1; delete h.items[id].auto; return { ok: true, slot, moved: [] }; }      // 160단계: 자리를 다시 고르면 그 자리의 기본 위치로
       const moved = conflicts(h, f, slot);
       const was = moved.map((o) => h.items[o]).find((x) => x.slot === slot && x.pos), keep = was ? was.pos.slice() : null;
       if (canShow(f)) unshelfAll(h, id);      // 295단계: 선반의 조각상을 바닥에 놓으면 선반 칸은 비움
@@ -9842,11 +10094,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         h.items[id].shelf = B; h.items[o].shelf = Array(CAB_N).fill(null);
       });      // 247단계: 같은 자리의 물건과 바꾸면 그 물건이 옮겨 둔 위치 그대로 (밥그릇 바꿔도 같은 곳)
       moved.forEach((o) => { h.items[o].slot = null; delete h.items[o].pos; });   // 겹치는 물건은 보관함으로 (소유는 그대로)
-      h.items[id].slot = slot; if (keep) h.items[id].pos = keep; else delete h.items[id].pos;
+      h.items[id].slot = slot; h.items[id].u = 1; delete h.items[id].auto; if (keep) h.items[id].pos = keep; else delete h.items[id].pos;
       return { ok: true, slot, moved };
     }
     function store(S, id) {
-      const f = FURN[id], h = f && S.home && S.home[f.sp];
+      const f = FURN[id], h = f && HM(S)[f.sp];
       if (!h || !h.items[id]) return { ok: false, why: 'notowned' };
       if (canShow(f)) unshelfAll(h, id);      // 295단계: 선반에서 내려 보관 (진열장 자체를 보관하면 칸은 그대로 두고 숨김)
       h.items[id].slot = null; delete h.items[id].pos;
@@ -9854,21 +10106,21 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     /* 160단계: 방에서 꾹 눌러 들어 옮긴 자리 (무대 비율: x = 가운데, y = 바닥에 닿는 아래쪽 · 벽 물건은 가운데) */
     function move(S, id, x, y) {
-      const f = FURN[id], h = f && S.home && S.home[f.sp], r = h && h.items[id];
+      const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id];
       if (!r || !r.slot || !isFinite(x) || !isFinite(y)) return { ok: false, why: 'notplaced' };
-      r.pos = [Math.round(Math.max(0, Math.min(1, x)) * 1000) / 1000, Math.round(Math.max(0, Math.min(1.2, y)) * 1000) / 1000];
+      r.pos = [Math.round(Math.max(0, Math.min(1, x)) * 1000) / 1000, Math.round(Math.max(0, Math.min(1.2, y)) * 1000) / 1000]; r.u = 1; delete r.auto;
       return { ok: true, pos: r.pos };
     }
     /* 160단계: 램프 켜기·끄기 (켠 상태는 저장) */
     function lamp(S, id, on) {
-      const f = FURN[id], h = f && S.home && S.home[f.sp], r = h && h.items[id];
+      const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id];
       if (!r) return { ok: false };
       r.on = on == null ? !r.on : !!on; if (!r.on) delete r.on;
       return { ok: true, on: !!r.on };
     }
-    const posOf = (S, id) => { const f = FURN[id], h = f && S.home && S.home[f.sp], r = h && h.items[id]; return r && r.pos ? r.pos : null; };
-    const isOn = (S, id) => { const f = FURN[id], h = f && S.home && S.home[f.sp], r = h && h.items[id]; return !!(r && r.on); };
-    const placed = (S, sp) => { const h = S.home && S.home[sp]; if (h) { upgrade(h); syncGifts(S, h, sp); } return h ? Object.keys(h.items).filter((id) => h.items[id].slot && FURN[id]).map((id) => [id, h.items[id].slot]) : []; };
+    const posOf = (S, id) => { const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id]; return r && r.pos ? r.pos : null; };
+    const isOn = (S, id) => { const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id]; return !!(r && r.on); };
+    const placed = (S, sp) => { const h = HM(S)[sp]; if (h) { upgrade(h); syncGifts(S, h, sp); } return h ? Object.keys(h.items).filter((id) => h.items[id].slot && FURN[id]).map((id) => [id, h.items[id].slot]) : []; };
     return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place, store, placed, move, lamp, posOf, isOn, gift, isCab, canShow, shelf, shelfAt, shelve, unshelve, displayables, CAB_N };
   })();
   /* ───────── 벽지·바닥 (방 꾸미기) + 7일 연속 학습 ─────────
@@ -9893,9 +10145,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   window.__decoImgs = () => [...new Set(DECO_LIST.flatMap((it) => ['dog', 'cat', 'rabbit', 'hamster'].map((sp) => decoImg(it, sp)).concat(it.img ? [it.img] : [])))];      // 확인용
   const DecoCore = (() => {
     const push = (arr, x, max) => { arr.unshift(x); if (arr.length > max) arr.length = max; };
+    /* 새 집은 적용된 벽지·바닥·문만 집에 따로 두고, 구입 기록(owned)은 계정 전체가 같이 씀 (첫 집은 예전 S.deco 그대로) */
+    const houseView = (b, hd) => Object.defineProperties({}, {
+      wall: { get: () => hd.wall, set: (v) => { hd.wall = v; }, enumerable: true }, floor: { get: () => hd.floor, set: (v) => { hd.floor = v; }, enumerable: true },
+      doors: { get: () => hd.doors, set: (v) => { hd.doors = v; }, enumerable: true }, owned: { get: () => b.owned, enumerable: true },
+    });
     function state(S) {
       if (!S.deco) S.deco = { wall: 'wall-default', floor: 'floor-default', owned: {} };
-      const d = S.deco; if (!d.owned) d.owned = {};
+      const b = S.deco; if (!b.owned) b.owned = {};
+      const hd = Village.decoOf(S), d = hd ? houseView(b, hd) : b;
       if (!DECO[d.wall] || !owns(S, d.wall)) d.wall = 'wall-default';
       if (!DECO[d.floor] || !owns(S, d.floor)) d.floor = 'floor-default';
       return d;
@@ -9923,7 +10181,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const DOOR_SLOTS = ['front', 'bath'];
     let DOOR_IDS = ['basic', 'modern', 'pure_white', 'default', 'oak', 'cozy_cabin', 'forest', 'jungle_haven', 'dancheong', 'gothic', 'baroque', 'royal', 'princess', 'ribbon', 'lavender', 'space', 'moon', 'brick_pop'];      // manifest.json을 읽기 전·못 읽을 때의 목록
     const doorIds = (list) => { if (Array.isArray(list) && list.length) DOOR_IDS = list.filter((x) => typeof x === 'string' && x); return DOOR_IDS.slice(); };
-    const doorPick = (S, slot) => { const m = S && S.deco && S.deco.doors, v = m && typeof m === 'object' ? m[slot] : null; return typeof v === 'string' && v ? v : null; };      // 직접 고른 테마 (없으면 null)
+    const doorPick = (S, slot) => { const hd = S && Village.decoOf(S), m = hd ? hd.doors : S && S.deco && S.deco.doors, v = m && typeof m === 'object' ? m[slot] : null; return typeof v === 'string' && v ? v : null; };      // 직접 고른 테마 (없으면 null)
     /* 지금 그려야 할 테마: 직접 고른 것(목록에 있을 때) → 벽지 테마와 같은 이름 → 없으면 basic */
     const doorFollow = (S) => { const w = DECO[state(S).wall], t = w && w.theme; return t && DOOR_IDS.includes(t) ? t : 'basic'; };      // 벽지를 따라갈 때의 테마
     function doorTheme(S, slot) { const v = doorPick(S, slot); return v && DOOR_IDS.includes(v) ? v : doorFollow(S); }
@@ -10965,6 +11223,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     let S = PetCore.blank('guest', Date.now()), st = null, mode = 'connecting', notice = '', owner = false, offset = 0, skew = 0;
     let shared = { pauses: [] }, sharedRef = null, db = null, unsub = null, ready = false;
     let gradBusy = false;
+    let vilBusy = false;
     const teacher = /#teacher\b/.test(location.hash);
     const queue = [], subs = new Set();
     const now = () => Date.now() + offset + skew * HR;
@@ -10976,6 +11235,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function commit(type, data) {
       if (!ready) return;
       if (!S.pawJewelLevel || type === 'xp' || type === 'dog' || type === 'grad') syncPawJewelLevel();
+      if (type === 'home' && Village.state(S)) Village.sync(S);      // 내 섬마을: 놓기·넣기·옮기기·사기 직후 바깥 모양과 비율을 바로 다시 계산
       S.rev = (S.rev || 0) + 1; S.savedAt = now();
       st.save(S); emit(type || 'change', data);
     }
@@ -11264,7 +11524,46 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       gradFrame(gid, theme, op) { const r = PetCore.gradFrame(S, gid, theme, now(), op); if (r.ok && !r.same) commit('coins', 0); return r; },      // 300단계: 졸업 액자 (그 졸업생만 · 120코인)
       revive(deathId) { const r = PetCore.revive(S, now(), pauses(), deathId); if (r.ok) commit('revive', 0); return r; },      // 61단계: 코인 차감과 부활을 한 번에 저장
       /* 집·가구 (동물 종류별) */
-      home(sp) { const r = HomeCore.home(S, sp, now()), m = HomeCore.migrate(S, sp, now()); if (r.created || r.upgraded || m) commit('home'); else if (r.starter && ready) st.save(S); return S.home[sp]; },
+      /* ───── 내 섬마을: 집 여러 채 ─────
+         지갑·집이 걸린 일(분양·이사)은 한 번의 거래: 다른 탭과 겹치지 않게(잠금) → 저장된 최신 상태를 다시 읽고 → 메모리에서 한 번에 바꾼 뒤 → 바로 저장 → 저장이 안 되면 모두 되돌림
+         같은 작업 ID는 한 번만 적용 (응답을 잃고 다시 보내도 같은 결과) */
+      async villageTx(fn) {
+        if (!ready) return { ok: false, why: 'wait' };
+        if (vilBusy) return { ok: false, why: 'busy' };
+        vilBusy = true;
+        const run = async () => {
+          try { if (typeof Cloud !== 'undefined' && Cloud.fresh) await withTimeout(Cloud.fresh(), 6000); } catch (e) { /* 이 기기 값으로 */ }      // 계정에 로그인했으면 다른 기기의 최신 저장을 먼저 가져옴
+          try { const o = await withTimeout(Promise.resolve(st.load()), 5000); adoptRemote(o); } catch (e) { /* 지금 값으로 */ }
+          const keep = JSON.stringify(S), r = fn(S, now());
+          if (!r || !r.ok || r.dup) { if (r && r.dup) emit('change', 'village'); return r; }
+          Village.sync(S); S.rev = (S.rev || 0) + 1; S.savedAt = now();
+          let saved = false; try { saved = (await withTimeout(st.saveNow ? st.saveNow(S) : Promise.resolve(st.save(S)), 9000)) === true; } catch (e) { saved = false; }
+          if (!saved) { S = PetCore.upgrade(JSON.parse(keep)); emit('change', 'revert'); return { ok: false, why: 'save' }; }
+          emit('coins', -(r.price || 0)); emit('change', 'village');
+          try { if (typeof Cloud !== 'undefined') Cloud.push(); } catch (e) { /* 몇 초 뒤 자동 */ }
+          return r;
+        };
+        try { return navigator.locks && navigator.locks.request ? await navigator.locks.request('lingopet-village', run) : await run(); } finally { vilBusy = false; }
+      },
+      /* 지도를 처음 열 때: 첫 집을 한 번만 만들어 바로 저장 (기존 계정은 예전 방·펫이 그대로 첫 집에 연결) */
+      async villageOpen() {
+        if (!ready) return null;
+        if (!Village.state(S)) await Pet.villageTx((S2, t) => (Village.ensure(S2, t) ? { ok: true } : { ok: true, dup: true }));
+        if (Village.sync(S)) commit('home');
+        return Village.state(S);
+      },
+      buyHouse(op, x, y) { return Pet.villageTx((S2, t) => Village.buy(S2, op, x, y, t)); },
+      viewHouse(id) { Village.setView(id); },
+      /* 이사: 펫(이름·나이·XP·게이지·옷·진행)과 피크닉 입구가 함께 이 집으로. 피크닉 중이면 같은 방문(남은 시간·보상) 그대로. 친구 집 방문·졸업 연출 중에는 기존 활동 규칙대로 막음 */
+      async moveIn(id, op) {
+        if (!ready || !S.dog) return { ok: false, why: 'nopet', msg: '함께 살 펫이 아직 없어요' };
+        if (typeof Grad !== 'undefined' && Grad.flying) return { ok: false, why: 'grad', msg: '지금은 이사할 수 없어요' };
+        const r = await Pet.villageTx((S2, t) => Village.moveIn(S2, op, id, t));
+        if (r && r.ok) { Village.setView(null); emit('change', 'move'); }
+        else if (r && !r.msg) r.msg = r.why === 'save' ? '저장하지 못했어요. 다시 눌러 주세요.' : r.why === 'busy' ? '' : '이사하지 못했어요';
+        return r;
+      },
+      home(sp) { const r = HomeCore.home(S, sp, now()), m = HomeCore.migrate(S, sp, now()); if (r.created || r.upgraded || m) commit('home'); else if (r.starter && ready) st.save(S); return r.h; },      // 보고 있는 집의 가구 자료 (첫 집은 S.home[sp])
       buyFurn(id, op) { const r = HomeCore.buy(S, id, now(), op); if (r.ok) commit('coins', 0); return r; },
       placeFurn(id, slot) { const r = HomeCore.place(S, id, slot); if (r.ok) commit('home'); return r; },
       moveFurn(id, x, y) { const r = HomeCore.move(S, id, x, y); if (r.ok) commit('home'); return r; },      // 160단계: 가구를 들어서 옮김
@@ -11390,6 +11689,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   });
   window.__petSkip = (h) => Pet.skip(h); window.__petView = () => { const v = Pet.view(); return v ? { status: v.status, food: v.food, water: v.water, clean: v.clean, aff: v.aff, deathAt: v.deathAt, mess: v.mess, now: Pet.now() } : null; };      // 확인용 (31단계)
   window.__pet = Pet;      // 확인용(시험): 지갑·방문 상태를 직접 읽기
+  window.__vil = { get Village() { return Village; }, get HomeCore() { return HomeCore; }, get FURN() { return FURN; }, get FURN_LIST() { return FURN_LIST; } };      // 확인용(시험): 섬마을 외관·가구 계산을 직접 읽기
   /* 학습 시간: 게임 화면 + 탭이 보임 + 60초 안에 입력이 있을 때만 */
   let lastInput = Date.now();
   for (const ev of ['pointerdown', 'keydown', 'touchstart', 'input']) document.addEventListener(ev, () => { lastInput = Date.now(); }, true);
@@ -12025,7 +12325,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* 229단계: 입양 선물 = 방 바닥의 선물 상자. 누르면 흔들리다 뚜껑이 열리고, 코인·사료·물·샴푸가 각 단추로 날아가 숫자가 디로로록 올라감 */
     const GIFT_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="95" rx="34" ry="4.5" fill="rgba(70,45,20,.2)"/><g class="gb-body"><rect x="17" y="46" width="66" height="47" rx="7" fill="#FF8DA6"/><rect x="17" y="46" width="66" height="9" fill="#E86F8C" opacity=".45"/><rect x="44" y="46" width="12" height="47" fill="#FFD95E"/><path d="M24 58v26" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><g class="gb-lid"><rect x="12" y="33" width="76" height="16" rx="6" fill="#FFA0B6"/><rect x="43" y="33" width="14" height="16" fill="#FFE07A"/><path d="M50 34C40 16 22 18 27 29c3 6 14 6 23 5z" fill="#FFD24D" stroke="#F2B630" stroke-width="2" stroke-linejoin="round"/><path d="M50 34c10-18 28-16 23-5-3 6-14 6-23 5z" fill="#FFD24D" stroke="#F2B630" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="32" r="5.5" fill="#F7B92B"/></g></svg>';
     function giftBox() {
-      const want = !!(Pet.S.giftBox && D() && D().status === 'home' && !mode);
+      const want = !!(Pet.S.giftBox && D() && D().status === 'home' && !mode && !E.room.classList.contains('pr-empty'));
       if (!want) { if (E.gift && !E.gift.dataset.open) { E.gift.remove(); E.gift = null; } return; }
       if (E.gift) return;
       const g = h('button', 'pr-gift', GIFT_SVG); g.type = 'button'; g.setAttribute('aria-label', 'Open gift');
@@ -12191,7 +12491,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     /* ── 집: 산 가구를 자리마다 그림 (러그는 먼지 아래, 나머지는 펫 뒤). 바뀐 게 있을 때만 다시 그림 ── */
     function renderHome() {
-      const sp = SP.id, hm = Pet.S.home && Pet.S.home[sp]; if (!hm || !E) return;
+      const sp = SP.id, hm = Village.homes(Pet.S)[sp]; if (!hm || !E) return;
       const pl = HomeCore.placed(Pet.S, sp).filter(([, slot]) => HOME_SLOTS[sp][slot]);
       const key = JSON.stringify(pl.map(([id, slot]) => [id, slot, HomeCore.posOf(Pet.S, id), HomeCore.isOn(Pet.S, id) ? 1 : 0, HomeCore.isCab(FURN[id]) ? HomeCore.shelf(Pet.S, id) : 0]));      // 160단계: 옮긴 자리·램프 불도 바뀌면 다시 그림 · 295단계: 진열장 칸이 바뀌어도
       if (key === homeKey) return;
@@ -14402,7 +14702,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function idle() {
       if (!L.alive) return;
       const vw = Pet.view();
-      if (!busy && !mode && !(E && (E.nap || E.inHouse || E.houseGo || fp || E.lifted)) && vw && vw.status === 'home' && !document.hidden && Date.now() - lastInput < 120000) {      // 63단계: 자는 동안은 돌아다니거나 말하지 않음
+      if (!busy && !mode && !(E && (E.nap || E.inHouse || E.houseGo || fp || E.lifted)) && !(v && v.querySelector('.pr-empty')) && vw && vw.status === 'home' && !document.hidden && Date.now() - lastInput < 120000) {      // 63단계: 자는 동안은 돌아다니거나 말하지 않음
         const r = Math.random(), active = vw.low >= 60;
         if (vw.aff < 30 && Date.now() - lastWhine > 300000) { lastWhine = Date.now(); Voice.whimper(D().breed); say(pick(LINES.lonely)); }
         else if (r < (active ? 0.3 : 0.12)) { const W = stageBox().width; moveTo(W * (RM.xr[0] + Math.random() * (RM.xr[1] - RM.xr[0])), false).then(() => { if (Math.random() < 0.5) turn(-face); }); }
@@ -14444,6 +14744,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const btn = (k, ic, l) => `<button class="it" type="button" data-k="${k}" aria-label="${l}" title="${l}">${ic}<b class="n"></b></button>`;
         const g = (k, ic, l, pop) => `<button class="pr-g ${k}" data-l="${l}" type="button"${pop ? ' aria-haspopup="dialog"' : ''}>${ic}<span class="gv"><em></em><span class="tr"><i></i></span></span></button>`;      // 298: 네 막대 모두 누르면 채우는 방법이 반짝
         sec.className = 'room pr full';
+        if (Village.curId(Pet.S) !== Village.resId(Pet.S)) sec.classList.add('pr-empty');      // 내 섬마을: 펫이 살지 않는 집 = 펫·돌봄 없이 꾸미기만
         sec.innerHTML = `<div class="pr-room">
           <div class="pr-wall">${DRAFT_HOLE}</div><div class="pr-floorl"></div>
           <div class="rm-stage pr-stage" data-room="${SP.id}">
@@ -14455,7 +14756,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             <div class="pr-vac" hidden>${actPic(actId(PID), 1, 2, true)}</div>
             <div class="rm-card" hidden></div>
           </div>
-          <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 1)}${g('aff', UIC('aff'), 'Affection')}</div>${Grad.xpHTML()}${typeof Rank !== 'undefined' ? Rank.btnHTML() : ''}
+          <div class="pr-hud"><div class="pr-gauges">${g('food', UIC('food'), 'Food')}${g('water', UIC('water'), 'Water')}${g('clean', UIC('clean'), 'Cleanliness', 1)}${g('aff', UIC('aff'), 'Affection')}</div>${Grad.xpHTML()}${typeof Rank !== 'undefined' ? Rank.btnHTML() : ''}${VillageMap.btnHTML()}
             <p class="pr-sleep" role="status" hidden></p><button class="pr-clock" type="button" aria-haspopup="dialog"></button>${DailyQuest.btnHTML()}
             <nav class="pr-nav" aria-label="My Page">${['shop'].map((k) => `<button type="button" data-k="${k}" aria-label="${MY_TITLES[k]}" title="${MY_TITLES[k]}" ${k === 'room' ? 'aria-current="page"' : ''}>${TAB_IC[k]}</button><span class="nav-tx" aria-hidden="true">Shop</span>`).join('')}</nav>${Album.btnHTML()}${StudyCTA.html('in-room')}${StreakBtn.html()}${Grad.btnHTML()}</div>
           <div class="pr-pop" role="dialog" aria-label="Cleanliness" hidden></div>
@@ -14470,8 +14771,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         </div>`;
         v.appendChild(sec);
         const q = (s) => sec.querySelector(s);
-        Shell.title(name());
-        { const lg = app.querySelector('.logo'); if (lg && !lg.querySelector('.pr-state')) { const ms = h('span', 'pr-state'); ms.setAttribute('role', 'img'); lg.appendChild(ms); } }   // 이름 옆 기분 얼굴
+        VillageMap.roomBtn(sec, (t) => note(esc(t)));      // 내 섬마을: 펫이 살지 않는 집에는 '이사하기'
+        const away = sec.classList.contains('pr-empty');
+        Shell.title(away ? esc(Village.label(Village.exterior(Pet.S, Village.houseOf(Pet.S, Village.curId(Pet.S))))) : name());
+        { const lg = app.querySelector('.logo'); if (lg && !lg.querySelector('.pr-state')) { const ms = h('span', 'pr-state'); ms.setAttribute('role', 'img'); lg.appendChild(ms); } }
+        if (away) app.setAttribute('data-vaway', '1'); else app.removeAttribute('data-vaway');   // 이름 옆 기분 얼굴
         E = { room: q('.pr-room'), wall: q('.pr-wall'), floorl: q('.pr-floorl'), stage: q('.pr-stage'), dog: q('.rm-dog'), flip: q('.rm-flip'), hop: q('.rm-hop'), body: q('.pet-body'), spr: q('.pet-spr'), bubble: q('.bubble'), fx: q('.rm-fx'), foam: q('.rm-foam'), shower: q('.rm-shower'),
           dust: q('.pr-dustl'), mess: q('.pr-messl'), rug: q('.pr-rug'), cab: q('.pr-cabl'), furn: q('.pr-furn:not(.pr-furnf)'), furnF: q('.pr-furnf'), glow: q('.pr-glowl'), items: q('.pr-items'), vac: q('.pr-vac'), msg: q('.pr-msg'), panel: q('.pr-panel'), pop: q('.pr-pop'), tut: q('.pr-tut'), sleep: q('.pr-sleep'), clock: q('.pr-clock'), ckp: q('.pr-ckp'), sponge: q('.sponge'), card: q('.rm-card'), bar: q('.pr-bar'), tb: q('.pr-toyb'), mouth: q('.pt-mouth'), inv: q('.pr-inv'), shade: q('.pr-shade'), palm: q('.pr-palm'), state: app.querySelector('.logo .pr-state') || h('span'),
           g: { food: q('.pr-g.food'), water: q('.pr-g.water'), clean: q('.pr-g.clean'), aff: q('.pr-g.aff') }, btns: {} };
@@ -14489,8 +14793,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           });
         }
         const act = { food: () => feedOrWater('food'), water: () => feedOrWater('water'), shampoo: startBath, clean: startClean, toys: affMenu };
-        Object.entries(E.btns).forEach(([k, b]) => b.addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); if (k !== 'toys') invClose(); act[k](); }));
-        E.door.addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); if (!E.inv.hidden) invClose(); doorMenu(); });
+        Object.entries(E.btns).forEach(([k, b]) => b.addEventListener('click', () => { if (sec.classList.contains('pr-empty')) { Sound.tap(); note('펫이 사는 집에서 할 수 있어요'); return; } if (busy || mode || D().status !== 'home') return; Sound.tap(); if (k !== 'toys') invClose(); act[k](); }));
+        E.door.addEventListener('click', () => { if (sec.classList.contains('pr-empty')) { Sound.tap(); note('피크닉은 펫이 사는 집에서 갈 수 있어요'); return; } if (busy || mode || D().status !== 'home') return; Sound.tap(); if (!E.inv.hidden) invClose(); doorMenu(); });
         E.dm.querySelector('.dm-b[data-k="walk"]').addEventListener('click', () => { if (busy || mode || D().status !== 'home') return; Sound.tap(); affClose(); Shell.go(WalkScreen, {}); });      // Walk = 목줄·똥봉투 사는 산책 준비 화면 (Picnic은 피크닉 쪽 코드가 연결)
         E.dm.querySelector('.picnic-cta').addEventListener('click', () => { affClose(); });
         E.shade.addEventListener('pointerdown', (e) => { e.preventDefault(); invClose(); });                     // 바깥을 누르면 닫힘
@@ -14517,7 +14821,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         window.__shopDump = () => ({ furn: FURN_LIST.filter((f) => !f.retired && !f.free).map((f) => [f.id, f.sp, f.line || '', f.tier || 0, f.style || '', f.price]), deco: DECO_LIST.map((d) => [d.id, d.price]) });      // 확인용: 상점 가격 목록 (가격 조정 계산)
         window.__furnTry = (line, tier) => { const sp = SP.id, f = FURN_LIST.find((x) => x.sp === sp && x.line === line && !x.retired && (!tier || x.tier === tier)); if (!f) return null; Pet.S.coins.balance += 500; Pet.buyFurn(f.id, 'test:' + Date.now()); const r = Pet.placeFurn(f.id, f.slots[0]); renderHome(); return { id: f.id, slot: f.slots[0], ok: r.ok }; };      // 확인용: 그 동물의 가구 하나를 사서 놓아 봄
         window.__furnSet = (style) => { const sp = SP.id, out = []; Pet.S.coins.balance += 5000;      // 확인용: 그 스타일 가구를 종류마다 하나씩 사서 놓음
-          FURN_LIST.filter((f) => f.sp === sp && !f.retired && f.line && f.style === style && !f.free).forEach((f) => { if (out.some((o) => FURN[o].line === f.line)) return; Pet.buyFurn(f.id, 't:' + f.id + ':' + Date.now()); const h0 = Pet.S.home[sp]; if (h0 && h0.items[f.id] && !h0.items[f.id].slot) { const sl = HomeCore.freeSlot(h0, f) || f.slots[0]; Pet.placeFurn(f.id, sl); } out.push(f.id); });
+          FURN_LIST.filter((f) => f.sp === sp && !f.retired && f.line && f.style === style && !f.free).forEach((f) => { if (out.some((o) => FURN[o].line === f.line)) return; Pet.buyFurn(f.id, 't:' + f.id + ':' + Date.now()); const h0 = Village.homes(Pet.S)[sp]; if (h0 && h0.items[f.id] && !h0.items[f.id].slot) { const sl = HomeCore.freeSlot(h0, f) || f.slots[0]; Pet.placeFurn(f.id, sl); } out.push(f.id); });
           homeKey = ''; renderHome(); return out; };
         window.__furnMove = (line, fx, fy) => { const el = furnEls().find((e) => lineOf(e) === line); if (!el) return null; const r = Pet.moveFurn(el.dataset.id, fx, fy); homeKey = ''; renderHome(); return r; };
         window.__houseIds = () => FURN_LIST.filter((f) => f.sp === SP.id && f.line === 'house' && !f.retired).map((f) => f.id); window.__placeHouse = (id) => { Pet.S.coins.balance += 500; if (!HomeCore.owned(Pet.S, id)) Pet.buyFurn(id, 't:' + id + Date.now()); Pet.placeFurn(id, 'backL'); homeKey = ''; renderHome(); return true; };
@@ -14532,7 +14836,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (qb) qb.addEventListener('click', () => { Sound.tap(); DailyQuest.open(); });
           if (ab) ab.addEventListener('click', () => { Sound.tap(); Shell.go(Album.Screen); });
           { const sb = sec.querySelector('.streak-cta'); if (sb) sb.addEventListener('click', () => { Sound.tap(); Shell.go(Stats, {}); }); }      // 앨범 아래: 나의 Streak · Statistics
-          const rb = sec.querySelector('.pr-rank'); if (rb) rb.addEventListener('click', () => { Sound.tap(); Shell.go(Rank.Board); });      // 226단계: 명예의 전당
+          const rb = sec.querySelector('.pr-rank'); if (rb) rb.addEventListener('click', () => { Sound.tap(); Shell.go(Rank.Board); });
+          VillageMap.wire(sec);      // 내 섬마을: 리더보드 아래 지도 버튼      // 226단계: 명예의 전당
           try { if (rb && typeof Chat !== 'undefined') Chat.badgeOn(rb); } catch (e) { /* 무시 */ }      // 305단계: 새 채팅 수
           DailyQuest.paintBtn(sec); Album.paintBtn(sec); StreakBtn.paint(sec); if (typeof Rank !== 'undefined') Rank.paintBtn(sec); }
         E.moveB = null;      // 279단계: 가구 옮기기 버튼은 없앰 — 가구를 1초 꾹 누르면 들림      // 164단계: 가구 옮기기 버튼      // 80단계: 산책      // 26단계: 언제든 공부하러
@@ -14587,7 +14892,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function close() { if (el) { el.remove(); el = null; } }
     function open(id, done) {
       close();
-      const f = FURN[id], hm = Pet.S.home[f.sp];
+      const f = FURN[id], hm = Village.homes(Pet.S)[f.sp];
       { const can = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl] && !(hm.items[id] && hm.items[id].slot === sl));      // 247단계: 놓을 자리가 하나뿐이면(밥그릇) 묻지 않고 바로 — 있던 것은 My Items로, 옮겨 둔 위치는 그대로
         if (can.length === 1) { const r = Pet.placeFurn(id, can[0]); done(r, can[0]); return; }
         /* 273단계: 묻지 않고 알아서 — 빈자리가 있으면 그중 첫 자리, 없으면 첫 자리에 (있던 것은 My Items로). 모든 가구 같음 */
@@ -14770,7 +15075,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const keep = (fn) => { const sc = document.scrollingElement || document.documentElement, y = sc.scrollTop, vy = v.scrollTop; fn(); sc.scrollTop = y; v.scrollTop = vy; };      // 다시 그려도 보던 자리 그대로
         /* 가구·장식: Buy → Owned(보관 중) → Placed(방에 있음) */
         function furnCard(f, i) {
-          const rec = S.home[sp].items[f.id], own = !!rec, c = h('div', 'tile-card sh-item' + (own ? ' owned' : '')); c.style.setProperty('--i', i);
+          const rec = Village.homes(S)[sp].items[f.id], own = !!rec, c = h('div', 'tile-card sh-item' + (own ? ' owned' : '')); c.style.setProperty('--i', i);
           const wide = f.vb[0] / f.vb[1] > 2.2;
           c.innerHTML = `<span class="sh-art${wide ? ' wide' : ''}">${furnSVG(f)}</span><b>${f.name}</b>${own ? priceTag(f.price) : ''}
             ${!own ? `<button class="buy${S.coins.balance < f.price ? ' short' : ''}" type="button" aria-label="Buy ${f.name} for ${f.price} coins">${coinIc()}<span>${f.price}</span></button>`
@@ -14791,7 +15096,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         }
         /* 등급 카드: 그림 · 별(등급) · 동전 값. 산 뒤에는 ✓(방에 있음) 또는 놓기 버튼 */
         function tierCard(f, i) {
-          const rec = S.home[sp].items[f.id], own = !!rec, c = h('div', `tile-card sh-tier t${f.tier}${own ? ' owned' : ''}${rec && rec.slot ? ' placed' : ''}`);
+          const rec = Village.homes(S)[sp].items[f.id], own = !!rec, c = h('div', `tile-card sh-tier t${f.tier}${own ? ' owned' : ''}${rec && rec.slot ? ' placed' : ''}`);
           c.style.setProperty('--i', i); c.title = `${f.name} · ${f.price} coins`; c.dataset.f = f.id;
           c.innerHTML = `<span class="tier-art">${furnSVG(f)}</span>${f.free ? '<span class="sh-free">Free</span>' : ''}
             ${!own ? (f.free ? `<button class="buy free" type="button" aria-label="Get ${f.name} for free">Get</button>` : `<button class="buy${S.coins.balance < f.price ? ' short' : ''}" type="button" aria-label="Buy ${f.name} for ${f.price} coins">${coinIc()}<span>${f.price}</span></button>`)
@@ -14874,7 +15179,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         /* My Items: 이 동물의 집에 있는 가구 — 270단계: 'In Room'·'Storage' 두 묶음의 같은 모양 네모 카드 (방에서 두 번 톡톡 → Store 로 넣은 것도 여기)
            방에 있는 것: 카드를 누르면 자리 바꾸기 · 작은 Store 단추 / 보관함: 카드를 누르면 놓기. 보관해도 소유는 그대로 */
         function mine() {
-          const box = h('div', 'mi-list'), hm = S.home[sp];
+          const box = h('div', 'mi-list'), hm = Village.homes(S)[sp];
           const all = Object.keys(hm.items).filter((id) => FURN[id]).sort((a, b) => hm.items[a].at - hm.items[b].at);
           const onShelf = (id) => { const at = HomeCore.shelfAt(S, id); return !!(at && hm.items[at[0]] && hm.items[at[0]].slot); };      // 295단계: 놓인 진열장 선반 위 = 방에 있음
           const placed = all.filter((id) => hm.items[id].slot || onShelf(id)), stored = all.filter((id) => !hm.items[id].slot && !onShelf(id));
@@ -16498,9 +16803,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     function state(S) {
       if (!S.bath || typeof S.bath !== 'object') S.bath = { own: {}, eq: {} };
-      const b = S.bath;
-      if (!b.own || typeof b.own !== 'object') b.own = {};
-      if (!b.eq || typeof b.eq !== 'object') b.eq = {};
+      const b0 = S.bath;
+      if (!b0.own || typeof b0.own !== 'object') b0.own = {};
+      if (!b0.eq || typeof b0.eq !== 'object') b0.eq = {};
+      const be = Village.bathOf(S), b = be ? { own: b0.own, eq: be } : b0;      // 새 집은 장착(eq)만 집마다 따로 · 구입 기록(own)은 계정 전체 (첫 집은 예전 S.bath 그대로)
       BATH_SLOTS.forEach(([s]) => { if (!TH[b.eq[s]]) b.eq[s] = 'basic'; });      // 빈 칸만 베이직으로 (장착해 둔 것은 그대로)
       return b;
     }
@@ -17817,6 +18123,215 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     return { state, list, left, ready, tick, open, openList, go, btnHTML, paintBtn, defOf, make, resetTxt, LANGS, N, N_OF, PICK };
   })();
   window.__quest = DailyQuest;      // 확인용
+  /* ───────── 내 섬마을: 지도 화면 · 집 분양 위치 고르기 · 이사 확인 ─────────
+     · 홈 왼쪽 줄: 리더보드 → 지도 → 연속 학습(streak). 지도 버튼은 assets/village/map/map-icon.png
+     · 좌표 = 섬 그림(island.webp)이 실제로 그려진 사각형 기준 0~1 (확대해도 같은 좌표)
+     · 분양은 '여기에 분양받기 · 50코인'을 누른 한 번에만 결제 (Pet.buyHouse) */
+  const VillageMap = (() => {
+    const A = 'assets/village/';
+    const I = {
+      plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+      minus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+      x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+      prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      door: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h8A1.5 1.5 0 0 1 16 5.5V20M3 20h18M12.5 12h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      move: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h12M11 7l5 5-5 5M20 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      paw: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.2" fill="currentColor"/><circle cx="5.5" cy="11" r="2.1" fill="currentColor"/><circle cx="9.3" cy="6.7" r="2.1" fill="currentColor"/><circle cx="14.7" cy="6.7" r="2.1" fill="currentColor"/><circle cx="18.5" cy="11" r="2.1" fill="currentColor"/></svg>',
+    };
+    const ZOOMS = [1, 1.7, 2.6, 4];
+    const btnHTML = () => `<button class="pr-map" type="button" aria-label="Map" title="Map"><img src="${A}map/map-icon.png" alt="" draggable="false"></button>`;
+    const jong = (s) => { const c = String(s || '').trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : -1; };      // 받침: 0 = 없음, -1 = 한글 아님
+    const gwa = (name) => { const j = jong(name); return j < 0 ? '과(와)' : j === 0 ? '와' : '과'; };
+    const esc2 = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const uid = () => { try { return 'vh-' + crypto.randomUUID(); } catch (e) { return 'vh-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); } };
+
+    function wire(root) {      // 방 화면의 지도 버튼
+      const b = root && root.querySelector('.pr-map'); if (!b) return;
+      b.addEventListener('click', () => { Sound.tap(); Shell.go(Screen); });
+    }
+    /* 방 안: 펫이 살지 않는 집이면 왼쪽 위에 '이사하기' */
+    function roomBtn(sec, say) {
+      if (!sec.classList.contains('pr-empty')) return;
+      sec.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.picnic-cta')) { e.stopPropagation(); e.preventDefault(); Sound.tap(); say('피크닉은 펫이 사는 집에서 갈 수 있어요'); } }, true);      // 펫이 살지 않는 집의 피크닉 단추
+      const hud = sec.querySelector('.pr-hud'); if (!hud) return;
+      const b = h('button', 'pr-mv', `${I.move}<span>이사하기</span>`); b.type = 'button';
+      b.addEventListener('click', () => { Sound.tap(); move(Village.curId(Pet.S), say, () => Shell.go(Room, {})); });
+      hud.appendChild(b);
+    }
+    /* 이사 확인 → Pet.moveIn (단계 2). 펫이 없으면 이유만 알려 줌 */
+    function move(id, say, after) {
+      if (!Pet.S.dog) { say('함께 살 펫이 아직 없어요'); return; }
+      confirmMove(id, async () => {
+        if (typeof Pet.moveIn !== 'function') { say('이사는 곧 열려요'); return; }
+        const r = await Pet.moveIn(id, 'mv-' + uid());
+        if (r && r.ok) { if (after) after(r); } else say(r && r.msg ? r.msg : '이사하지 못했어요');
+      });
+    }
+    /* 지금 집을 바꾸려는 이사 (확인 창) */
+    function confirmMove(id, done) {
+      const S = Pet.S, D = S.dog, name = D && D.name ? D.name : '';
+      const el = h('div', 'vm-dlg', `<div class="vm-dlg-sh"></div><div class="vm-dlg-box" role="dialog" aria-modal="true"><p>${esc2(name)}${gwa(name)} 꾸며 둔 피크닉 장소를 이 집으로 옮길까요?</p><div class="vm-dlg-btns"><button type="button" class="no" aria-label="Cancel">${I.x}</button><button type="button" class="yes">이사하기</button></div></div>`);
+      document.body.appendChild(el);
+      const close = () => { el.remove(); };
+      el.querySelector('.vm-dlg-sh').addEventListener('click', close);
+      el.querySelector('.no').addEventListener('click', () => { Sound.tap(); close(); });
+      el.querySelector('.yes').addEventListener('click', () => { Sound.tap(); close(); done(); });
+    }
+
+    const Screen = {
+      id: 'village',
+      unmount() { if (Screen.off) { Screen.off(); Screen.off = null; } if (Screen.end) { Screen.end(); Screen.end = null; } },
+      mount(v) {
+        Shell.title('내 섬마을'); Shell.back(() => { Village.setView(null); Shell.go(Room, {}); }); Sound.song('calm');
+        v.classList.add('scroll');
+        let sel = null, placing = false, ghost = null, zi = 0, busy = false, noteT = 0, plotI = -1, alive = true;
+        let pend = null;      // 분양 작업 ID: 저장 실패·응답 유실 뒤 같은 자리를 다시 누르면 같은 작업 ID로 다시 보냄
+        const root = h('section', 'vm');
+        root.innerHTML = `<div class="vm-wrap"><div class="vm-view"><div class="vm-stage"><img class="vm-island" src="${A}map/island.webp" alt="" draggable="false"><div class="vm-houses"></div><img class="vm-ghost" alt="" draggable="false" hidden></div></div>
+          <div class="vm-zoom"><button type="button" class="zi" aria-label="Zoom in">${I.plus}</button><button type="button" class="zo" aria-label="Zoom out">${I.minus}</button></div></div>
+          <p class="vm-note" role="status" aria-live="polite"></p>
+          <div class="vm-chips"></div>
+          <div class="vm-card"></div>
+          <div class="vm-act"></div>`;
+        v.appendChild(root);
+        const view = root.querySelector('.vm-view'), stage = root.querySelector('.vm-stage'), isl = root.querySelector('.vm-island'), pins = root.querySelector('.vm-houses'), gh = root.querySelector('.vm-ghost');
+        const chips = root.querySelector('.vm-chips'), card = root.querySelector('.vm-card'), act = root.querySelector('.vm-act'), note = root.querySelector('.vm-note');
+        const S0 = () => Pet.S;
+        const say = (t, ms) => { note.textContent = t || ''; note.classList.toggle('on', !!t); clearTimeout(noteT); if (t && ms !== 0) noteT = setTimeout(() => { note.textContent = ''; note.classList.remove('on'); }, ms || 3200); };
+        const houses = () => (Village.state(S0()) ? Village.state(S0()).houses : []);
+        const resId = () => Village.resId(S0());
+        const petFace = () => { const D = S0().dog; return D && D.breed ? `icons/pets/${esc2(D.breed)}-192.png` : ''; };
+
+        /* 섬 그림이 실제로 그려진 사각형 기준 좌표 (바깥 래퍼·확대 비율과 무관) */
+        const norm = (cx, cy) => { const r = isl.getBoundingClientRect(); return r.width ? { x: (cx - r.left) / r.width, y: (cy - r.top) / r.height } : null; };
+        function setZoom(n) {
+          const old = view.scrollWidth || 1, cxr = (view.scrollLeft + view.clientWidth / 2) / old, cyr = (view.scrollTop + view.clientHeight / 2) / old;
+          zi = Math.max(0, Math.min(ZOOMS.length - 1, n)); stage.style.width = (ZOOMS[zi] * 100) + '%';
+          const w = view.scrollWidth; view.scrollLeft = cxr * w - view.clientWidth / 2; view.scrollTop = cyr * w - view.clientHeight / 2;
+          root.querySelector('.zi').disabled = zi >= ZOOMS.length - 1; root.querySelector('.zo').disabled = zi <= 0;
+        }
+        function focusOn(x, y) { const w = view.scrollWidth; view.scrollTo({ left: x * w - view.clientWidth / 2, top: y * w - view.clientHeight / 2, behavior: 'smooth' }); }
+
+        function paintPins() {
+          const list = houses(), rid = resId();
+          pins.innerHTML = list.map((H) => {
+            const e = Village.exterior(S0(), H), res = H.id === rid, face = petFace();
+            return `<button type="button" class="vm-pin${H.id === sel ? ' on' : ''}${res ? ' res' : ''}" data-id="${esc2(H.id)}" aria-pressed="${H.id === sel}" aria-label="${esc2(Village.label(e))}${res ? ' · 살고 있는 집' : ''}" style="left:${(H.x * 100).toFixed(3)}%;top:${(H.y * 100).toFixed(3)}%;z-index:${Math.round(H.y * 1000)}"><img src="${Village.img(e.th)}" alt="" draggable="false">${res && face ? `<i class="vm-badge"><img src="${face}" alt="" draggable="false" onerror="this.remove()"></i>` : ''}</button>`;
+          }).join('');
+        }
+        function paintChips() {
+          const list = houses(), rid = resId();
+          chips.innerHTML = list.map((H) => { const e = Village.exterior(S0(), H); return `<button type="button" class="vm-chip${H.id === sel ? ' on' : ''}${H.id === rid ? ' res' : ''}" data-id="${esc2(H.id)}" aria-label="${esc2(Village.label(e))}"><img src="${Village.img(e.th)}" alt="" draggable="false">${H.id === rid ? `<i>${I.paw}</i>` : ''}</button>`; }).join('');
+        }
+        function paintCard() {
+          const H = sel && Village.houseOf(S0(), sel);
+          if (placing || !H) { card.hidden = true; card.innerHTML = ''; return; }
+          card.hidden = false;
+          const e = Village.exterior(S0(), H), res = H.id === resId(), hasPet = !!S0().dog;
+          card.innerHTML = `<img class="vc-img" src="${Village.img(e.th)}" alt=""><div class="vc-tx"><b>${esc2(Village.label(e))}</b>${res ? `<small class="vc-res">${I.paw}살고 있는 집</small>` : ''}</div><div class="vc-b"><button type="button" class="vc-go" aria-label="Enter">${I.door}<span>들어가기</span></button>${res ? '' : `<button type="button" class="vc-mv"${hasPet ? '' : ' aria-disabled="true"'}>${I.move}<span>이사하기</span></button>`}</div>`;
+          card.querySelector('.vc-go').addEventListener('click', () => { Sound.tap(); enter(H.id); });
+          const mv = card.querySelector('.vc-mv');
+          if (mv) mv.addEventListener('click', () => { Sound.tap(); if (!S0().dog) { say('함께 살 펫이 아직 없어요'); return; } startMove(H.id); });
+        }
+        function paintAct() {
+          if (!placing) {
+            act.innerHTML = `<button type="button" class="vm-buy">${'집 분양받기 · ' + Village.PRICE + '코인'}</button>`;
+            act.querySelector('.vm-buy').addEventListener('click', () => { Sound.tap(); startPlace(); });
+            return;
+          }
+          const ok = !!(ghost && ghost.ok);
+          act.innerHTML = `<div class="vm-place"><button type="button" class="vp-x" aria-label="Cancel">${I.x}</button><button type="button" class="vp-p" aria-label="Previous plot">${I.prev}</button><button type="button" class="vp-n" aria-label="Next plot">${I.next}</button><button type="button" class="vp-ok"${ok && !busy ? '' : ' disabled'}>여기에 분양받기 · ${Village.PRICE}코인</button></div>`;
+          act.querySelector('.vp-x').addEventListener('click', () => { Sound.tap(); endPlace(); });
+          act.querySelector('.vp-p').addEventListener('click', () => { Sound.tap(); stepPlot(-1); });
+          act.querySelector('.vp-n').addEventListener('click', () => { Sound.tap(); stepPlot(1); });
+          act.querySelector('.vp-ok').addEventListener('click', confirmBuy);
+        }
+        function paintGhost() {
+          if (!placing || !ghost) { gh.hidden = true; return; }
+          gh.src = Village.img('default'); gh.hidden = false; gh.style.left = (ghost.x * 100).toFixed(3) + '%'; gh.style.top = (ghost.y * 100).toFixed(3) + '%';
+          gh.classList.toggle('bad', !ghost.ok);
+        }
+        function paintAll() { paintPins(); paintChips(); paintCard(); paintAct(); paintGhost(); root.classList.toggle('placing', placing); }
+
+        function enter(id) { Village.setView(id); Shell.go(Room, {}); }
+        function pick(id) { sel = id; paintAll(); const H = Village.houseOf(S0(), id); if (H) focusOn(H.x, H.y - Village.SPR / 2); }
+
+        /* ── 분양: 위치 고르기 (결제는 마지막 확인에서만) ── */
+        function startPlace() { placing = true; ghost = null; plotI = -1; pend = null; say(''); paintAll(); }
+        function endPlace() { placing = false; ghost = null; busy = false; say(''); paintAll(); }
+        function setGhost(x, y, pan) {
+          const c = Village.check(S0(), x, y);
+          ghost = { x, y, ok: c.ok, why: c.why }; say(c.ok ? '' : Village.WHY[c.why], 0);
+          if (pend && (Math.abs(pend.x - x) > 1e-6 || Math.abs(pend.y - y) > 1e-6)) pend = null;      // 자리가 바뀌면 새 작업
+          paintGhost(); paintAct(); if (pan) focusOn(x, y - Village.SPR / 2);
+        }
+        function stepPlot(d) {
+          const list = Village.freePlots(S0()); if (!list.length) { say('비어 있는 집터가 없어요'); return; }
+          plotI = ((plotI < 0 ? (d > 0 ? -1 : 0) : plotI) + d + list.length * 4) % list.length; const p = list[plotI];
+          setGhost(p.x, p.y, true);
+        }
+        async function confirmBuy() {
+          if (busy || !placing || !ghost || !ghost.ok) return;
+          busy = true; paintAct();
+          const g = ghost; if (!pend) pend = { op: uid(), x: g.x, y: g.y };
+          const r = await Pet.buyHouse(pend.op, pend.x, pend.y);
+          busy = false; if (!alive) return;
+          if (r && r.ok) {
+            const H = r.house || (Village.state(S0()) ? Village.state(S0()).houses.slice(-1)[0] : null);
+            pend = null; placing = false; ghost = null; sel = H ? H.id : sel; say('낡은 집을 분양받았어요.'); paintAll(); if (H) focusOn(H.x, H.y - Village.SPR / 2);
+            Sound.coin && Sound.coin();
+            return;
+          }
+          const why = r && r.why;
+          if (why === 'coins') say('코인이 모자라요'); else if (why === 'ground' || why === 'near') { pend = null; say(Village.WHY[why]); setGhost(g.x, g.y); }
+          else if (why === 'busy') say('');
+          else { say('저장하지 못했어요. 다시 눌러 주세요.'); }      // 같은 작업 ID로 다시 보냄 — 이미 처리됐으면 같은 집을 돌려받음
+          paintAct();
+        }
+        function startMove(id) { move(id, say, () => { if (!alive) return; say(''); sel = id; paintAll(); }); }
+
+        /* ── 터치: 빈 잔디 탭 = 후보 위치 · 후보 끌기 · 집 탭 = 선택 ── */
+        let dr = null;
+        stage.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          const onGhost = e.target === gh && placing;
+          dr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), ghost: onGhost, moved: false };
+          if (onGhost) { try { gh.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ } e.preventDefault(); }
+        });
+        stage.addEventListener('pointermove', (e) => {
+          if (!dr || e.pointerId !== dr.id) return;
+          if (Math.hypot(e.clientX - dr.x0, e.clientY - dr.y0) > 8) dr.moved = true;
+          if (dr.ghost && dr.moved) { const p = norm(e.clientX, e.clientY); if (p) setGhost(Math.max(0, Math.min(1, p.x)), Math.max(0, Math.min(1, p.y)), false); }
+        });
+        const up = (e) => {
+          if (!dr || e.pointerId !== dr.id) return;
+          const d = dr; dr = null;
+          if (d.ghost || d.moved || e.type === 'pointercancel') return;      // 끌기·스크롤은 탭이 아님
+          const pin = e.target.closest ? e.target.closest('.vm-pin') : null;
+          if (pin && !placing) { Sound.tap(); pick(pin.dataset.id); return; }
+          if (placing) { const p = norm(e.clientX, e.clientY); if (p) { Sound.tap(); setGhost(p.x, p.y, false); } }
+        };
+        stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+        root.querySelector('.zi').addEventListener('click', () => { Sound.tap(); setZoom(zi + 1); });
+        root.querySelector('.zo').addEventListener('click', () => { Sound.tap(); setZoom(zi - 1); });
+        chips.addEventListener('click', (e) => { const b = e.target.closest('.vm-chip'); if (!b || placing) return; Sound.tap(); pick(b.dataset.id); });
+
+        Screen.off = Pet.on((type) => { if (!alive) return; if (type === 'village' || type === 'change' || type === 'home' || type === 'coins') { if (!busy) paintAll(); } });
+        Screen.end = () => { alive = false; clearTimeout(noteT); };
+        (async () => {
+          await Pet.villageOpen();
+          if (!alive) return;
+          sel = resId(); paintAll(); setZoom(0);
+          const H = Village.houseOf(S0(), sel); if (H && ZOOMS.length > 1) { /* 처음에는 섬 전체 */ }
+        })();
+        window.__vm = { get sel() { return sel; }, get placing() { return placing; }, get ghost() { return ghost; }, pick, startPlace, endPlace, setGhost, confirmBuy, setZoom, norm, root };      // 확인용
+      },
+    };
+    return { btnHTML, wire, roomBtn, Screen };
+  })();
+  /* 방·상점·지도 밖의 화면으로 가면 보던 집을 놓고 펫이 사는 집으로 돌아옴 (공부·게임·피크닉은 늘 펫이 사는 집에서) */
+  (() => { const KEEP = new Set(['room', 'shop', 'village']), go = Shell.go; Shell.go = function (screen, ...a) { if (screen && !KEEP.has(screen.id)) Village.setView(null); return go.call(this, screen, ...a); }; })();
   /* ═════════ 218단계: 화면 자판 (휴대폰 자판 대신) ═════════
      · 타자 연습처럼 답을 쳐야 하는 곳(낱말 소나기 등)에서 휴대폰 자판을 띄우지 않고, 화면 아래 그린 자판을 눌러 입력
      · 한국어 = 두벌식 (⇧로 ㅃㅉㄸㄲㅆㅒㅖ) · 일본어 = 히라가나 50음 (゛゜ 小 ー). 가타카나 답도 히라가나로 맞음 (JV.norm)
@@ -21308,6 +21823,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       window.addEventListener('pagehide', () => { if (user) push(); });
     }
     async function bring(d) {      // 계정의 펫을 이 기기로
+      try { if (d && d.S && Pet.S && Pet.S.dog && d.S.dog && d.S.dog.id === Pet.S.dog.id) Village.reconcile(Pet.S, d.S, Date.now()); } catch (e) { /* 무시 */ }      // 이 기기에서만 분양한 집은 가져온 저장본에 다시 더함
       setBase(stamp(d && d.S));
       const ok = await Pet.importData(d);
       if (ok) { window.__skipExitSave = true; location.reload(); }
@@ -21337,6 +21853,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (k === 'bring') { if (inGame()) { lastPull = 0; return; } await bring(r.data); }      // 게임 중이면 다음에 다시 확인
       else if (k === 'force') { setBase(stamp(R)); push(); }
     }
+    /* 거래(분양·이사) 직전: 로그인했으면 다른 기기의 최신 저장을 먼저 가져옴 (가져오면 화면이 새로 고쳐짐) */
+    async function fresh() { if (!user || !sb || Pet.gradTry) return false; await recheck(); return true; }
     /* ── 화면 ── */
     function close() { if (el) { el.remove(); el = null; } }
     function sheet(html) {
@@ -21448,7 +21966,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       return data.session.access_token;
     }
     const yutTotal = () => rpc('yut_my_total', {});
-    return { yutToken, yutTotal, clubDaily: (claim,zone,id,uid) => rpc('lingopet_club_wallet',{p_claim:claim,p_zone:zone,p_request:id,p_expected:uid}), on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits, outingPets,
+    return { yutToken, yutTotal, clubDaily: (claim,zone,id,uid) => rpc('lingopet_club_wallet',{p_claim:claim,p_zone:zone,p_request:id,p_expected:uid}), on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits, outingPets, fresh,
       request: (id) => rpc('request_friend', { target: id }), answer: (id, ok) => rpc('answer_friend', { other: id, ok: !!ok }), unfriend: (id) => rpc('unfriend', { other: id }),
       sendPet: (host, pet, minutes, nick) => rpc('send_pet', { host_id: host, pet_info: pet, minutes, nick }),
       patPet: (host) => rpc('pat_pet', { host_id: host }), takePats: () => rpc('take_pats', {}),      // 298단계: 친구 펫 쓰다듬기 (+5 · 하루 4번) · 내 펫이 받은 쓰다듬기 가져오기
@@ -21522,14 +22040,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const GL = S.grad && Array.isArray(S.grad.list) ? S.grad.list.filter((g) => g && g.done) : [];
       const cards = (S.album && Array.isArray(S.album.cards) ? S.album.cards : []).slice(-72).map(c => ({ n:c.n, m:c.m, breed:c.breed, k:c.k, st:c.st, name:c.name, t:c.t, rarity:LingoPhotocards.rarityOf(c), series:c.series || LingoPhotocards.series }));
       let sp = 'dog'; try { sp = D ? spOf(D.breed).id : 'dog'; } catch (e) { sp = 'dog'; }
-      const items = {}; try { const hm = S.home && S.home[sp]; Object.entries((hm && hm.items) || {}).forEach(([id, r]) => { if (r && r.slot) items[id] = Object.assign({ slot: r.slot }, r.pos ? { pos: r.pos } : {}, r.on ? { on: 1 } : {}, Array.isArray(r.shelf) && r.shelf.some(Boolean) ? { shelf: r.shelf.slice(0, 6) } : {}); }); } catch (e) { /* 무시 */ }      // 298: 진열장 선반도 (친구가 볼 수 있게)
+      const items = {}; try { const hm = Village.resHomes(S)[sp]; Object.entries((hm && hm.items) || {}).forEach(([id, r]) => { if (r && r.slot) items[id] = Object.assign({ slot: r.slot }, r.pos ? { pos: r.pos } : {}, r.on ? { on: 1 } : {}, Array.isArray(r.shelf) && r.shelf.some(Boolean) ? { shelf: r.shelf.slice(0, 6) } : {}); }); } catch (e) { /* 무시 */ }      // 298: 진열장 선반도 (친구가 볼 수 있게)
       const pk = {}; try { const P = S.picnic && S.picnic.scene; ['yard', 'beach', 'camp', 'club'].forEach((dk) => { const it = P && P[dk] && P[dk].items; if (!it) return; const o = {}; Object.entries(it).slice(0, 40).forEach(([id, a]) => { if (a && isFinite(a.x) && isFinite(a.y)) o[id] = dk === 'club' && P[dk].mirrors && P[dk].mirrors[id] ? [+(+a.x).toFixed(3), +(+a.y).toFixed(3), 1] : [+(+a.x).toFixed(3), +(+a.y).toFixed(3)]; }); /* 300: 클럽은 켜 둔 미러볼 표시(셋째 칸) */ if (Object.keys(o).length) pk[dk] = o; }); } catch (e) { /* 무시 */ }      // 298: 꾸민 마당·바닷가·캠핑장 (친구 방에서 구경)
       const coins = Math.max(0, Math.round((S.coins && (S.coins.earned || S.coins.balance)) || 0));      // 298: 지금까지 모은 코인
-      let dd = null; try { const m = S.deco && S.deco.doors; if (m && typeof m === 'object') { const f = typeof m.front === 'string' ? m.front.slice(0, 30) : null, b = typeof m.bath === 'string' ? m.bath.slice(0, 30) : null; if (f || b) dd = { front: f, bath: b }; } } catch (e) { dd = null; }      // 친구 방에도 내가 고른 문 테마 (안 골랐으면 벽지를 따라감)
+      let dd = null; try { const m = ((Village.resDeco(S) || S.deco) || {}).doors; if (m && typeof m === 'object') { const f = typeof m.front === 'string' ? m.front.slice(0, 30) : null, b = typeof m.bath === 'string' ? m.bath.slice(0, 30) : null; if (f || b) dd = { front: f, bath: b }; } } catch (e) { dd = null; }      // 친구 방에도 내가 고른 문 테마 (안 골랐으면 벽지를 따라감)
       let gp = ''; try { const v = String(Pet.kv.get('gp:pos') || ''); if (/^[0-9.]{1,8},[0-9.]{1,8}$/.test(v)) gp = v; } catch (e) { gp = ''; }      // 내가 옮겨 둔 졸업 액자 자리
       return { nick: String((S.profile && S.profile.nick) || 'Player').slice(0, 20), xp: Math.max(0, Math.round(xp)), grads: GL.length,
         pet: D ? { outfit: D.outfit || '', breed: D.breed, name: D.name, k: k || '', st: D.status || 'home' } : null,
-        room: Object.assign({ sp, items, coins }, Object.keys(pk).length ? { pk } : {}, S.deco ? Object.assign({ wall: S.deco.wall, floor: S.deco.floor }, dd ? { doors: dd } : {}) : {}, gp ? { gp } : {}),
+        room: Object.assign({ sp, items, coins }, Object.keys(pk).length ? { pk } : {}, (Village.resDeco(S) || S.deco) ? Object.assign({ wall: (Village.resDeco(S) || S.deco).wall, floor: (Village.resDeco(S) || S.deco).floor }, dd ? { doors: dd } : {}) : {}, gp ? { gp } : {}),
         album: { cards, grads: GL.slice(-40).map((g) => ({ breed: g.breed, name: g.name, color: g.color, outfit: g.outfit || '', t: g.done || g.t, frame: g.frameTheme || '' })) } };
     }
     /* ── 방의 단추 (XP 게이지 바로 아래): 내 발자국 + Lv ── */
