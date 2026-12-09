@@ -18633,7 +18633,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   })();
   /* 방·상점·지도 밖의 화면으로 가면 보던 집을 놓고 펫이 사는 집으로 돌아옴 (공부·게임·피크닉은 늘 펫이 사는 집에서) */
   (() => { const KEEP = new Set(['room', 'shop', 'village']), go = Shell.go; Shell.go = function (screen, ...a) { if (screen && !KEEP.has(screen.id)) { Village.setView(null); Pet.houseOnly(false); } return go.call(this, screen, ...a); }; })();
-  /* 감자밭 규칙 (패키지 farm-model, 서버와 같은 코드 — 오류는 코드로 돌려줌) */
+/* 감자밭 규칙 (패키지 farm-model, 서버와 같은 코드 — 오류는 코드로 돌려줌) */
 /* LingoPet potato farm rules. No DOM, clock reads, persistence or network.
  * The caller owns the wallet, authoritative time, market and transaction log.
  * A successful call returns a fresh JSON-serializable snapshot.
@@ -18642,14 +18642,23 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   'use strict';
   const DAY = 86400000;
   const WINDOW = 3 * DAY;
+  const MIN = 60000;
   const TIERS = Object.freeze({
     basic: Object.freeze({cost: 10, uses: 1}),
     silver: Object.freeze({cost: 20, uses: 3}),
     gold: Object.freeze({cost: 30, uses: 5})
   });
-  const PRICE_BLOCKS = [[5, 8], [9, 5], [10, 10], [11, 5], [14, 2], [15, 4], [16, 2], [20, 4]];
+  /* 수익 규칙: 감자 1개를 한 구역(10칸) 단위로 키우는 데 드는 돈 = 씨앗 1 + 괭이 20/3/10 + 물 3번 × 20/3/10 = 약 3.67코인.
+   * 시세는 그 돈의 2배 이상: 8코인(≈2.2배, 보통 75%) · 11코인(3배, 운 좋음 20%) · 15코인(≈4.1배, 초특급 5%). 상시 납품도 8코인.
+   * 칸 40개짜리 바퀴: 8이 30칸, 11이 8칸, 15가 2칸 (날마다 10~30칸씩 돌아감) */
+  const COOP_PRICE = 8;
+  const PRICE_BLOCKS = [[8, 13], [11, 4], [8, 9], [15, 2], [8, 8], [11, 4]];
   const wheel = PRICE_BLOCKS.flatMap(([price, length]) => Array(length).fill(price));
-  const prices = [...new Set(wheel)];
+  const prices = [...new Set(wheel)].sort((a, b) => a - b);
+  /* 날짜 기준 하루 1번 물주기: 하루는 그 사람 시간대의 자정부터 (tz = UTC보다 몇 분 빠른지, -840~840) */
+  const tzOf = tz => (Number.isInteger(tz) && tz >= -840 && tz <= 840 ? tz : 0);
+  const dayOf = (time, tz) => Math.floor((time + tzOf(tz) * MIN) / DAY);
+  const nextDayAt = (now, tz) => (dayOf(now, tz) + 1) * DAY - tzOf(tz) * MIN;
   const emptySoil = () => ({tilled: false, plantedAt: null, waters: []});
   const tierInventory = () => ({basic: 0, silver: 0, gold: 0});
   function requireRule(condition, message) {
@@ -18663,20 +18672,21 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     return {version: 1, coins, seeds: 0, potatoes: 0, tools: {hoe: tierInventory(), can: tierInventory()},
       cells: Array.from({length: 50}, emptySoil), marketSales: [], lastActionAt: 0};
   }
-  function stage(cell, now) {
+  function stage(cell, now, tz) {
     if (!cell.tilled) return 'untouched';
     if (cell.plantedAt === null) return 'tilled';
-    const completed = cell.waters.filter(time => time + DAY <= now).length;
+    const today = dayOf(now, tz);
+    const completed = cell.waters.filter(time => dayOf(time, tz) < today).length;      // 지난 날에 준 물만 자란 것으로 셈
     return ['seeded', 'sprout', 'growing', 'ready'][completed];
   }
-  function readyForWater(cell, now) {
+  function readyForWater(cell, now, tz) {
     if (cell.plantedAt === null || now < cell.plantedAt || cell.waters.length >= 3) return false;
     const last = cell.waters[cell.waters.length - 1];
-    return last === undefined || now >= last + DAY;
+    return last === undefined || dayOf(last, tz) < dayOf(now, tz);      // 오늘 아직 안 줬으면 (자정이 지나면 다시)
   }
-  function wet(cell, now) {
+  function wet(cell, now, tz) {
     const last = cell.waters[cell.waters.length - 1];
-    return last !== undefined && last <= now && now < last + DAY;
+    return last !== undefined && last <= now && dayOf(last, tz) === dayOf(now, tz);
   }
   function activeSales(state, now) {
     return state.marketSales.filter(sale => sale.at > now - WINDOW);
@@ -18701,6 +18711,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   }
   function apply(previous, cmd, context) {
     const now = context && context.now;
+    const tz = tzOf(context && context.tz !== undefined ? context.tz : cmd && cmd.tz);
     requireRule(previous && previous.version === 1, 'bad_state');
     requireRule(natural(now) && now >= previous.lastActionAt, 'bad_time');
     requireRule(cmd && typeof cmd.type === 'string', 'bad_cmd');
@@ -18723,7 +18734,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       case 'till':
       case 'water': {
         const tilling = cmd.type === 'till';
-        const cells = bedIndices(cmd.index).map(i => s.cells[i]).filter(c => tilling ? !c.tilled : readyForWater(c, now));
+        const cells = bedIndices(cmd.index).map(i => s.cells[i]).filter(c => tilling ? !c.tilled : readyForWater(c, now, tz));
         useTool(s, tilling ? 'hoe' : 'can', cmd.tier, cells);
         for (const cell of cells) {
           if (tilling) cell.tilled = true;
@@ -18735,7 +18746,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       case 'plantBed': {
         let indices = bedIndices(cmd.index);
         if (cmd.type === 'plant') indices = [cmd.index];
-        const free = indices.filter(i => stage(s.cells[i], now) === 'tilled');
+        const free = indices.filter(i => stage(s.cells[i], now, tz) === 'tilled');
         requireRule(free.length, 'no_tilled');
         requireRule(s.seeds > 0, 'no_seeds');
         for (const i of free.slice(0, s.seeds)) {
@@ -18748,7 +18759,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       case 'harvestBed': {
         let indices = bedIndices(cmd.index);
         if (cmd.type === 'harvest') indices = [cmd.index];
-        const ripe = indices.filter(i => stage(s.cells[i], now) === 'ready');
+        const ripe = indices.filter(i => stage(s.cells[i], now, tz) === 'ready');
         requireRule(ripe.length, 'not_ready');
         requireRule(s.potatoes < 50, 'full');
         for (const i of ripe.slice(0, 50 - s.potatoes)) {
@@ -18760,7 +18771,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       case 'sell': {
         requireRule(Number.isSafeInteger(cmd.qty) && cmd.qty > 0 && cmd.qty <= s.potatoes, 'bad_sell_qty');
         requireRule(cmd.channel === 'market' || cmd.channel === 'coop', 'bad_channel');
-        let price = 4;
+        let price = COOP_PRICE;
         if (cmd.channel === 'market') {
           requireRule(context.dayKey === new Date(now).toISOString().slice(0, 10) && prices.includes(context.price), 'quote');
           requireRule(cmd.qty <= quota(s, now), 'quota');
@@ -18787,11 +18798,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     requireRule(Number.isInteger(jump) && jump >= 10 && jump <= 30, 'bad_jump');
     return (previousSlot + jump) % 40;
   }
-  const api = Object.freeze({DAY, WINDOW, TIERS, create, stage, readyForWater, wet, quota, bedIndices, apply, priceForSlot, advanceSlot});
+  const api = Object.freeze({DAY, WINDOW, TIERS, COOP_PRICE, PRICES: Object.freeze(prices.slice()), create, stage, readyForWater, wet, dayOf, nextDayAt, quota, bedIndices, apply, priceForSlot, advanceSlot});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.PotatoFarm = api;
 })(globalThis);
-
 
   /* ───────── 감자밭 연결: 서버(로그인) · 연습(로그인 전)을 같은 모양으로 ─────────
      · 로그인: 서버 함수 farm이 계정·시각·시세·행동 번호를 확인하고 결과를 돌려줌 (코인 지급은 Pet.farmSettle 한 곳)
@@ -18812,13 +18822,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const VK = () => 'lp-farm-view:' + uid, OK = () => 'lp-farm-pend:' + uid;
     const opUid = () => { try { return 'f-' + crypto.randomUUID(); } catch (e) { return 'f-' + Date.now().toString(36) + (++nonce).toString(36) + Math.random().toString(36).slice(2, 10); } };
     const dayKey = (t) => new Date(t).toISOString().slice(0, 10);
+    const tz = () => { const m = -new Date().getTimezoneOffset(); return Number.isInteger(m) && m >= -840 && m <= 840 ? m : 0; };      // 내 시간대 (UTC보다 몇 분 빠른지): 물주기는 내 자정부터 하루
     const code = (e) => { const m = String(e && e.message || ''); return /^[a-z_]{3,24}$/.test(m) ? m : 'bad_cmd'; };
 
     /* ── 연습용 시세: 서버 달력과 무관한 이 기기만의 값 (같은 날 같은 값 · 이틀 연속 같은 값 없음) ── */
     const slotMemo = { day: -1, slot: 7 };
     function slotOf(d) {
       if (d < slotMemo.day) { slotMemo.day = 0; slotMemo.slot = 7; }
-      while (slotMemo.day < d) { slotMemo.slot = F.advanceSlot(slotMemo.slot, 10 + ((slotMemo.day + 1) * 7919) % 21); slotMemo.day++; }
+      while (slotMemo.day < d) { slotMemo.slot = F.advanceSlot(slotMemo.slot, 10 + ((Math.imul(slotMemo.day + 1, 2654435761) >>> 16) % 21)); slotMemo.day++; }
       return slotMemo.slot;
     }
     const practiceQuote = (t) => { const d = Math.floor(t / DAY); return { dayKey: dayKey(t), price: F.priceForSlot(slotOf(d)), nextAt: (d + 1) * DAY }; };
@@ -18905,12 +18916,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function runPractice(cmd, opt) {
       const t = Date.now(), q = practiceQuote(t), before = practice.state;
       if (cmd.type === 'sell' && cmd.channel === 'market' && opt && opt.quote && (opt.quote.dayKey !== q.dayKey || opt.quote.price !== q.price)) return { ok: false, err: 'quote' };
-      let next; try { next = F.apply(before, cmd, { now: t, dayKey: q.dayKey, price: q.price }); } catch (e) { return { ok: false, err: code(e) }; }
+      let next; try { next = F.apply(before, cmd, { now: t, dayKey: q.dayKey, price: q.price, tz: tz() }); } catch (e) { return { ok: false, err: code(e) }; }
       practice = { state: next }; LS.set(PKEY, practice); emit();
       return { ok: true, before, after: next, delta: next.coins - before.coins, cmd };
     }
     async function run(cmd, opt) {
       if (busy) return { ok: false, err: 'busy' };
+      cmd = Object.assign({}, cmd, { tz: tz() });
       busy = true;
       try { return live() ? await runLive(cmd, opt) : runPractice(cmd, opt); } finally { busy = false; }
     }
@@ -18942,7 +18954,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     window.addEventListener('online', () => { if (uid && pend && !busy) settle(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && uid && pend && !busy) settle(); });
     return {
-      live, sync, snap, load, run, settle, touch, quotaInfo, quoteFresh, nowMs, dayKey, practiceQuote,
+      live, sync, snap, load, run, settle, touch, quotaInfo, quoteFresh, nowMs, dayKey, practiceQuote, tz,
       pend: () => pend, busy: () => busy, stale: () => cached || !view,
       on(f) { subs.add(f); return () => subs.delete(f); },
       resetPractice() { if (uid) return false; practice = { state: F.create({ coins: PRACTICE_COINS }) }; LS.set(PKEY, practice); emit(); return true; },
@@ -18997,7 +19009,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const max = ch === 'market' ? Math.min(pot, q.left) : pot;
         return { q, pot, max };
       };
-      const unit = (s) => (ch === 'market' ? (s.quote ? s.quote.price : 0) : 4);
+      const unit = (s) => (ch === 'market' ? (s.quote ? s.quote.price : 0) : F.COOP_PRICE);
       function setMole() { const n = receipt ? 'mole_pay' : touched ? 'mole_appraise' : 'mole_greet'; const u = img(n); if (moleEl.getAttribute('src') !== u) moleEl.src = u; }
       function clamp(s) {
         const L = limits(s);
@@ -19015,7 +19027,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const L = clamp(s), p = unit(s), live = s.live;
         const stale = ch === 'market' && !C.quoteFresh(s);
         const hist = (s.hist || []).slice(-6);
-        const hi = Math.max(20, ...hist.map((x) => x.price), s.quote ? s.quote.price : 0);
+        const hi = Math.max(15, ...hist.map((x) => x.price), s.quote ? s.quote.price : 0);
         const bars = hist.concat(s.quote ? [{ dayKey: s.quote.dayKey, price: s.quote.price, today: 1 }] : []).map((x) => `<li${x.today ? ' class="now"' : ''}><i style="height:${Math.round(x.price / hi * 100)}%"></i><b>${x.price}</b><small>${e2(mmdd(x.dayKey))}</small></li>`).join('');
         const tot = s.totals ? `<span class="tt up" aria-label="Sold">+${s.totals.sales}</span><span class="tt dn" aria-label="Spent">−${s.totals.spent}</span><span class="tt eq" aria-label="Net">${s.totals.sales - s.totals.spent >= 0 ? '+' : '−'}${Math.abs(s.totals.sales - s.totals.spent)}</span>` : '';
         body.innerHTML = `
@@ -19184,13 +19196,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
 
     /* 칸 설명: 지금 단계 · 다음에 할 일 · 남은 시간 */
     function cellInfo(c, now) {
-      const st = F.stage(c, now);
+      const tz = C.tz(), st = F.stage(c, now, tz);
       if (st === 'untouched') return { st, a: 'Untilled', b: 'Till it with a hoe' };
       if (st === 'tilled') return { st, a: 'Tilled', b: 'Ready for a seed' };
       if (st === 'ready') return { st, a: 'Ready', b: 'Harvest it' };
-      const done = c.waters.filter((t) => t + F.DAY <= now).length, last = c.waters[c.waters.length - 1];
-      if (F.readyForWater(c, now)) return { st, a: stageName[st], b: 'Water it now' };
-      if (c.waters.length > done && last !== undefined) return { st, a: stageName[st], b: 'Growing', ms: last + F.DAY - now };
+      if (F.readyForWater(c, now, tz)) return { st, a: stageName[st], b: 'Water it now' };
+      if (F.wet(c, now, tz)) return { st, a: stageName[st], b: 'Growing', ms: F.nextDayAt(now, tz) - now };      // 오늘 물 줬음 → 내일 0시에 다음 단계
       return { st, a: stageName[st], b: 'Water it' };
     }
 
@@ -19330,11 +19341,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const st = s.st, cells = st.cells;
             for (let i = 0; i < 50; i++) {
               const c = hold && hold.set.has(i) ? hold.cells[i] : cells[i], b = plots[i];
-              const stg = F.stage(c, s.now), soil = !c.tilled ? 'soil-untouched' : F.wet(c, s.now) ? 'soil-tilled-wet' : 'soil-tilled-dry';
+              const tzv = C.tz(), stg = F.stage(c, s.now, tzv), soil = !c.tilled ? 'soil-untouched' : F.wet(c, s.now, tzv) ? 'soil-tilled-wet' : 'soil-tilled-dry';
               setSrc(b.firstChild, `${A}field/${soil}.png`);
               const crop = b.lastChild, cs = stg === 'seeded' || stg === 'sprout' || stg === 'growing' || stg === 'ready' ? stg : '';
               if (cs) { setSrc(crop, `${A}field/crop-${cs}.png`); crop.hidden = false; } else crop.hidden = true;
-              const due = !!c.plantedAt && F.readyForWater(c, s.now);
+              const due = !!c.plantedAt && F.readyForWater(c, s.now, tzv);
               b.classList.toggle('due', due); b.classList.toggle('ready', stg === 'ready');
               const al = `Zone ${Math.floor(i / 10) + 1}, cell ${i % 10 + 1}: ${stageName[stg]}${due ? ', needs water' : ''}`;
               if (b.getAttribute('aria-label') !== al) b.setAttribute('aria-label', al);
@@ -19450,7 +19461,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             stopAnim();
             const cmd = cmdFor(i);
             let pre = '';      // 서버와 같은 규칙으로 미리 확인 — 안 되는 일은 보내지 않음 (도구·씨앗은 줄지 않음)
-            try { F.apply(Object.assign({}, s.st, { coins: s.coins, version: 1 }), cmd, { now: Math.max(s.now, s.st.lastActionAt || 0) }); } catch (e) { const c = String(e && e.message || ''); if (MSG[c] && c !== 'coins') pre = c; }
+            try { F.apply(Object.assign({}, s.st, { coins: s.coins, version: 1 }), cmd, { now: Math.max(s.now, s.st.lastActionAt || 0), tz: C.tz() }); } catch (e) { const c = String(e && e.message || ''); if (MSG[c] && c !== 'coins') pre = c; }
             if (pre) { showTip(i); toast(MSG[pre]); try { Sound.error(); } catch (e) { /* 무시 */ } return; }
             inflight = true; plots[i].classList.add('busy');
             const r = await C.run(cmd);
@@ -20131,9 +20142,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* 85단계: 산책하는 펫 크기 = 방에서 보이는 크기와 같게 (그림이 크게 늘어나 뿌옇게 보이지 않게, 배경만 화면 가득)
      방 무대 높이 = 앱 폭 × k (실제 화면에서 잰 값), 펫 몸 높이 = 무대 높이 × 방 설정 petH × 품종 크기 */
   const ROOM_K = { dog: 0.865, cat: 0.865, rabbit: 0.868, hamster: 0.817 };
+  const SIZE_K = { hamster: 0.7 };      // 산책에서 햄스터는 다른 동물보다 작게 (내 펫이든 만난 친구든 같음)
   function roomPetH(id, W) {
     const sp = typeof spOf === 'function' ? spOf(id).id : 'dog', R = typeof roomOf === 'function' ? roomOf(id) : { petH: 0.5 };
-    return W * (ROOM_K[sp] || 0.865) * 0.48;      // 모든 펫 같은 크기
+    return W * (ROOM_K[sp] || 0.865) * 0.48 * (SIZE_K[sp] || 1);      // 모든 펫 같은 크기 (햄스터만 작게)
   }
   /* 행동: 칸 번호(0~35)와 칸마다 시간(ms). 1행 걷기(0 서기, 1~4 걷기, 5 웃으며 보기) · 2행 냄새 · 3행 대변 · 4행 소변(뒷다리 들기) · 5행 깡충 · 6행 빙글 */
   const WALK2_ACT = {
