@@ -18542,7 +18542,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* 지금 집을 바꾸려는 이사 (확인 창) */
     function confirmMove(id, done) {
       const S = Pet.S, D = S.dog, name = D && D.name ? D.name : '';
-      const el = h('div', 'vm-dlg', `<div class="vm-dlg-sh"></div><div class="vm-dlg-box" role="dialog" aria-modal="true"><p>${esc2(name)}${gwa(name)} 꾸며 둔 피크닉 장소를 이 집으로 옮길까요?</p><div class="vm-dlg-btns"><button type="button" class="no" aria-label="Cancel">${I.x}</button><button type="button" class="yes">이사하기</button></div></div>`);
+      const el = h('div', 'vm-dlg', `<div class="vm-dlg-sh"></div><div class="vm-dlg-box" role="dialog" aria-modal="true"><p>${esc2(name)}${gwa(name)} 꾸며 둔 피크닉 장소를<br>이 집으로 옮길까요?</p><div class="vm-dlg-btns"><button type="button" class="no" aria-label="Cancel">${I.x}</button><button type="button" class="yes">이사하기</button></div></div>`);
       document.body.appendChild(el);
       const close = () => { el.remove(); };
       el.querySelector('.vm-dlg-sh').addEventListener('click', close);
