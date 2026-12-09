@@ -18854,7 +18854,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         let indices = bedIndices(cmd.index);
         if (cmd.type === 'plant') indices = [cmd.index];
         const free = indices.filter(i => stage(s.cells[i], now, tz) === 'tilled');
-        requireRule(free.length, 'no_tilled');
+        requireRule(free.length, indices.some(i => stage(s.cells[i], now, tz) === 'untouched') ? 'no_tilled' : 'planted');      // 갈 땅이 남았으면 '먼저 갈기', 이미 다 심었으면 '이미 심었어요'
         requireRule(s.seeds > 0, 'no_seeds');
         for (const i of free.slice(0, s.seeds)) {
           s.cells[i].plantedAt = now;
@@ -19104,7 +19104,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       bg.innerHTML = `<div class="fm-sheet fm-trade" role="dialog" aria-modal="true" aria-label="Potato market">
         <button class="fm-x" type="button" aria-label="Close">${IC.x}</button>
         <div class="fm-mole"><img alt="" draggable="false"></div>
-        <div class="fm-chs" role="tablist"><button type="button" role="tab" data-c="market">Market</button><button type="button" role="tab" data-c="coop">Delivery</button></div>
         <div class="fm-tb"></div></div>`;
       document.body.appendChild(bg);
       const sheet = bg.firstElementChild, moleEl = sheet.querySelector('.fm-mole img'), body = sheet.querySelector('.fm-tb');
@@ -19127,7 +19126,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (qty < 1) qty = 1;
         return L;
       }
-      function renderTabs() { sheet.querySelectorAll('.fm-chs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.c === ch))); }
+      function renderTabs() { }
 
       /* ── 개수 고르는 화면 ── */
       function renderChoose() {
@@ -19238,7 +19237,6 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       document.addEventListener('keydown', onKey, true);
       bg.addEventListener('pointerdown', (e) => { if (e.target === bg) { e.preventDefault(); close(); } });
       closeBtn.addEventListener('click', () => { Sound.tap(); close(); });
-      sheet.querySelectorAll('.fm-chs button').forEach((b) => b.addEventListener('click', () => { if (busy || receipt || b.dataset.c === ch) return; Sound.tap(); ch = b.dataset.c; note = ''; renderChoose(); }));
       const offSub = C.on(() => { if (alive && !receipt && !busy) { const a = document.activeElement; if (!(a && a.classList && a.classList.contains('fm-in'))) renderChoose(); else upd(); } });
       tickT = setInterval(() => { if (!alive) return; const s = snap(); if (!s) return; if (!receipt) { upd(); if (ch === 'market' && !C.quoteFresh(s) && !busy) refreshQuote(); } else { const bk = body.querySelector('.fm-back em'); const q = receipt.quota; if (bk && q && q.back) bk.textContent = `+${q.back.qty} · ${dur(q.back.at - s.now)}`; } }, 1000);
       renderChoose();
@@ -19264,7 +19262,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const COL = { till: 0, plant: 1, water: 2, harvest: 3 }, CONTACT = { till: 3, plant: 4, water: 3, harvest: 4 }, FRAME_MS = [150, 150, 130, 185, 210, 190];
     const MSG = {
       coins: 'Not enough coins.', hoe_empty: 'Hoe used up.', can_empty: 'Can is empty.', no_soil: 'Nothing to till here.', no_water: 'Nothing to water now.',
-      no_tilled: 'Till the soil first.', no_seeds: 'No seeds left.', not_ready: 'Not ready yet.', full: 'Storage is full.', quota: 'Market limit reached.',
+      no_tilled: 'Till the soil first.', planted: 'Already planted.', no_seeds: 'No seeds left.', not_ready: 'Not ready yet.', full: 'Storage is full.', quota: 'Market limit reached.',
       quote: 'Price changed.', stale: 'Updated from another device.', sync: 'Try again in a moment.', login: 'Sign in to save.', net: 'No connection. Will confirm when online.',
       pending: 'Waiting to confirm.', again: 'Saved. Tap again.', bad_cell: 'Try again.', busy: '',
     };
