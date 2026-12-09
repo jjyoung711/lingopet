@@ -5954,6 +5954,165 @@ body.du-on #subbar .pnum{display:none}
 .pr-mv:active{transform:scale(.94)}
 .pr-empty .pk-away-card,.pr-empty .pr-gauges{display:none!important}
 .join-map{left:auto;right:10px;top:6px;z-index:5}
+
+/* ───────── 감자밭 ───────── */
+/* 방 왼쪽 줄: 순위 → 지도 → 연속 학습 → 감자밭 */
+.pr-farm{position:absolute;left:6px;top:calc(var(--lc) + var(--lcs) * 3);z-index:3;width:42px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-farm img{width:34px;height:34px;object-fit:contain;display:block;pointer-events:none}
+.pr-farm:active{transform:scale(.94)}
+
+/* 상점: 탭이 7개 → 4열 */
+.shop .sh-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shop .sh-tabs button{font-size:12.5px;padding:0 2px}
+
+/* 밭 화면 */
+.app[data-screen="farm"] .view{padding:0!important;overflow:hidden!important;margin:0 calc(-1 * max(18px,env(safe-area-inset-right))) calc(-1 * max(14px,env(safe-area-inset-bottom))) calc(-1 * max(18px,env(safe-area-inset-left)))}
+.fm{position:relative;width:100%;height:100%;min-height:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fm-land{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;container-type:size;isolation:isolate;background:#d8e2b5 url(assets/farm/field/farm-background.webp) center bottom/cover no-repeat;touch-action:manipulation}
+.fm-land.wait .fm-plots{opacity:.55}
+.fm-plots{position:absolute;left:50%;width:min(85%,54cqh);top:15%;bottom:5%;transform:translateX(-50%);display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:1.6cqh;isolation:isolate;transition:opacity .2s}
+.fm-zone{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));padding:.5cqh;border-radius:1.6cqh;background:rgba(255,255,255,.15);box-shadow:0 0 0 .35cqh rgba(255,255,255,.42)}
+.fm-zone:nth-child(even){background:rgba(70,110,40,.12)}
+.fm-plot{position:relative;display:block;min-width:0;min-height:0;padding:0;border:0;border-radius:1cqh;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.fm-plot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.fm-plot.mk{background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.fm-plot.busy{opacity:.7}
+.fm-plot:focus-visible{outline:3px solid #23628f;outline-offset:1px;z-index:2}
+.fm-plot.due::after{content:"";position:absolute;right:6%;top:4%;width:30%;aspect-ratio:1;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5c3.2 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.3-6 5.5-10z' fill='%2348A4DE'/%3E%3C/svg%3E") center/72% no-repeat;box-shadow:0 1px 3px rgba(30,60,90,.35);animation:fm-bob 1.4s ease-in-out infinite;pointer-events:none;z-index:4}
+.fm-plot.ready::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.7),rgba(255,236,150,0) 70%);pointer-events:none;z-index:0}
+@keyframes fm-bob{50%{transform:translateY(-12%)}}
+
+.fm-pet{position:absolute;left:10%;top:99%;width:clamp(72px,23%,95px);aspect-ratio:1;z-index:6;pointer-events:none;transform:translate(-50%,-85%);transition:left .38s ease-in-out,top .38s ease-in-out;filter:drop-shadow(0 2px 1px rgba(78,69,43,.26))}
+.fm-pet.now{transition:none}
+.fm-art{width:100%;height:100%;background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+.work-fx{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background-size:800% 100%;background-repeat:no-repeat;animation:fm-fx .8s steps(7,end) both}
+.work-fx.water{background-image:url(assets/farm/field/fx/water-strip.png)}
+.work-fx.harvest{background-image:url(assets/farm/field/fx/harvest-strip.png)}
+@keyframes fm-fx{0%{opacity:0;background-position:0 0}10%{opacity:.85}85%{opacity:.85}100%{opacity:0;background-position:100% 0}}
+
+.fm-hud{position:absolute;left:8px;right:8px;top:8px;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.fm-w,.fm-po{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 2px 6px -3px rgba(40,30,20,.4);font:900 15px/1 var(--font-ui);color:#4B3A12;font-variant-numeric:tabular-nums}
+.fm-w[hidden]{display:none}
+.fm-w .coin{width:20px;height:20px}
+.fm-po img{width:24px;height:24px;object-fit:contain}
+.fm-po small{font-size:11px;opacity:.55}
+.fm-po.full b{color:#C0392B}
+.fm-chips{display:flex;gap:6px;align-items:center}
+.fm-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 2px 6px -3px rgba(40,30,20,.4);font:900 11px/1 var(--font-ui);color:#6B5B1E}
+.fm-chip[hidden]{display:none}
+.fm-chip svg{width:16px;height:16px}
+.fm-chip.pd{color:#B8601A}
+.fm-chip.off{color:#A33}
+.fm-chip.pr.big{display:flex;justify-content:center;gap:8px;height:34px;margin:0 0 10px;background:#FFF3CF;box-shadow:none;font-size:13px}
+.fm-chip.pr.big .coin{width:18px;height:18px}
+
+.fm-tip{position:absolute;z-index:9;max-width:72%;display:flex;flex-direction:column;gap:1px;padding:6px 10px;border-radius:12px;background:#fff;box-shadow:0 3px 10px -4px rgba(30,40,20,.5);font:800 12.5px/1.25 var(--font-ui);color:#31402F;pointer-events:none}
+.fm-tip[hidden]{display:none}
+.fm-tip b{font-weight:900;font-size:13px}
+.fm-tip span{opacity:.75}
+.fm-toast{position:absolute;left:50%;bottom:10px;z-index:10;max-width:88%;margin:0;padding:8px 14px;border-radius:12px;background:rgba(36,48,40,.92);color:#fff;font:800 13px/1.3 var(--font-ui);text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .2s,transform .2s}
+.fm-toast.on{opacity:1;transform:translate(-50%,0)}
+
+.fm-bar{flex:none;display:grid;gap:6px;padding:8px 10px max(10px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:#fff;box-shadow:0 -4px 14px -8px rgba(40,50,30,.35);position:relative;z-index:2}
+.fm-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fm-mode{position:relative;display:grid;place-items:center;padding:6px 0 5px;border:0;border-radius:16px;background:#F6F8F9;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}
+.fm-mode img{width:44px;height:44px;object-fit:contain;pointer-events:none}
+.fm-mode .n{position:absolute;right:7px;bottom:4px;font:900 12px/1 var(--font-ui);color:#4B3A12;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.fm-mode.zero .n{color:#C0392B}
+.fm-mode.on{background:#DDEFC8;transform:translateY(-2px)}
+.fm-mode:active{transform:scale(.95)}
+.fm-opts{display:flex;align-items:center;gap:6px;min-height:44px}
+.fm-tiers,.fm-scope{flex:1;display:flex;gap:6px;min-width:0}
+.fm-tiers[hidden],.fm-scope[hidden]{display:none}
+.fm-tier,.fm-sc{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;height:42px;border:0;border-radius:14px;background:#F6F8F9;color:#4B3A12;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fm-tier img{width:30px;height:30px;object-fit:contain}
+.fm-tier b{font:900 13px/1 var(--font-ui)}
+.fm-sc svg{width:28px;height:28px}
+.fm-tier.on,.fm-sc.on{background:#DDEFC8}
+.fm-tier.zero{opacity:.55}
+.fm-tier:active,.fm-sc:active{transform:scale(.95)}
+.fm-shopb{flex:none;width:46px;height:42px;border:0;border-radius:14px;background:#FFF3CF;color:#8A5A12;display:grid;place-items:center;cursor:pointer}
+.fm-shopb svg{width:26px;height:26px}
+.fm-shopb:active{transform:scale(.94)}
+@media (max-height:640px){.fm-mode img{width:36px;height:36px}.fm-bar{gap:4px;padding:6px 8px max(8px,env(safe-area-inset-bottom))}.fm-tier,.fm-sc,.fm-shopb{height:36px}.fm-opts{min-height:36px}}
+
+/* 상점 Farm 탭 */
+.fm-shop-tab{display:block}
+.fm-good .sh-ic{position:relative}
+.fm-good .sh-ic img{width:58px;height:58px;object-fit:contain;display:block}
+.fm-own{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#8DBA55;color:#fff;font:900 11px/20px var(--font-ui);font-style:normal;text-align:center}
+.fm-good .have.get{padding:2px 9px;border-radius:999px;background:#EEF3E2;color:#4C6B25;font:900 12px/1.4 var(--font-ui)}
+.fm-good.rec{background:#FFF3CF}
+.fm-combo{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 0 10px;padding:6px;border-radius:16px;background:#FFF6DC;font:900 16px/1 var(--font-ui);color:#4B3A12}
+.fm-combo img{width:40px;height:40px;object-fit:contain}
+.fm-combo i{font-style:normal;opacity:.5;margin:0 2px}
+.fm-combo .coin{width:20px;height:20px}
+.fm-stall{display:block;width:100%;margin:14px 0 4px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fm-stall img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}
+.fm-stall:active{transform:scale(.985)}
+.fm-stall:focus-visible{outline:3px solid #23628f;outline-offset:3px;border-radius:16px}
+.fm-load{display:grid;place-items:center;height:120px;margin:0}
+.fm-load.off svg{width:34px;height:34px;color:#A33}
+
+/* 두더지 가게 창 */
+.fm-bg{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,26,32,.42);animation:fm-fade .15s both}
+.fm-bg.out{opacity:0;transition:opacity .16s}
+@keyframes fm-fade{from{opacity:0}}
+.fm-sheet{position:relative;width:min(520px,100%);max-height:92vh;overflow-y:auto;padding:10px 16px max(16px,env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#FFFDF6;animation:sheet-in .28s cubic-bezier(.2,.8,.3,1) both;overscroll-behavior:contain}
+.fm-x{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.06);color:#4B3A12;cursor:pointer}
+.fm-x svg{width:18px;height:18px}
+.fm-mole{display:flex;align-items:center;justify-content:center;height:min(26vh,210px);margin-top:4px;overflow:hidden}
+.fm-mole img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;-webkit-user-drag:none}
+.fm-chs{display:flex;gap:4px;margin:6px 0;padding:3px;border-radius:999px;background:#F1EEE2}
+.fm-chs button{flex:1;height:34px;border:0;border-radius:999px;background:transparent;font:900 13px/1 var(--font-ui);color:#6B5B1E;cursor:pointer}
+.fm-chs button[aria-selected="true"]{background:#fff;color:#4B3A12;box-shadow:0 2px 6px -2px rgba(60,40,10,.3)}
+.fm-q{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:4px;font:900 30px/1 var(--font-ui);color:#4B3A12}
+.fm-q img{width:36px;height:36px;object-fit:contain}
+.fm-q .coin{width:24px;height:24px}
+.fm-cd{flex-basis:100%;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:800 11.5px/1 var(--font-ui);opacity:.7}
+.fm-cd svg{width:14px;height:14px}
+.fm-cd em{font-style:normal;font-variant-numeric:tabular-nums}
+.fm-hist{list-style:none;margin:8px 0 2px;padding:0;display:flex;gap:6px;height:86px}
+.fm-hist li{flex:1;min-width:0;display:grid;grid-template-rows:1fr auto auto;justify-items:center;height:100%}
+.fm-hist i{align-self:end;display:block;width:100%;max-width:26px;min-height:3px;border-radius:6px 6px 2px 2px;background:#D8E2B5}
+.fm-hist li.now i{background:#8DBA55}
+.fm-hist b{font:900 11px/1.5 var(--font-ui);color:#4B3A12}
+.fm-hist small{font:700 9px/1.2 var(--font-ui);opacity:.55}
+.fm-qty{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0}
+.fm-st{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:#F1EEE2;color:#4B3A12;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fm-st svg{width:22px;height:22px}
+.fm-st:disabled{opacity:.4}
+.fm-st:active:not(:disabled){transform:scale(.92)}
+.fm-in{width:84px;height:48px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #E6DFC8;font:900 24px/1 var(--font-ui);color:#4B3A12;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.fm-in::-webkit-outer-spin-button,.fm-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fm-in:focus-visible,.fm-max:focus-visible,.fm-st:focus-visible,.fm-sell:focus-visible,.fm-x:focus-visible,.fm-chs button:focus-visible{outline:3px solid #23628f;outline-offset:2px}
+.fm-max{height:48px;padding:0 12px;border:0;border-radius:14px;background:#F1EEE2;font:900 13px/1 var(--font-ui);color:#6B5B1E;cursor:pointer}
+.fm-sell{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:18px;background:linear-gradient(#FFD768,#F6B93B);font:900 19px/1 var(--font-ui);color:#4B3000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fm-sell:disabled{opacity:.45;filter:grayscale(.4);cursor:default}
+.fm-sell:active:not(:disabled){transform:scale(.98)}
+.fm-sell .coin{width:24px;height:24px}
+.fm-sum{display:inline-flex;align-items:center;gap:6px}
+.fm-sum b{font-size:24px}
+.fm-sell.ok{margin-top:12px;background:#8DBA55;color:#fff}
+.fm-note{min-height:18px;margin:6px 0 0;text-align:center;font:800 12.5px/1.3 var(--font-ui);color:#B8601A}
+.fm-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;margin-top:6px;font:900 14px/1 var(--font-ui);color:#4B3A12}
+.fm-meta>span{display:inline-flex;align-items:center;gap:4px}
+.fm-meta .mp img{width:26px;height:26px;object-fit:contain}
+.fm-meta small{opacity:.55;font-size:11px}
+.fm-meta .coin{width:18px;height:18px}
+.fm-back{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font:800 11px/1 var(--font-ui);opacity:.7}
+.fm-back svg{width:13px;height:13px}
+.fm-back em{font-style:normal;font-variant-numeric:tabular-nums}
+.fm-meta .mt .tt{margin-left:6px;font-size:11.5px}
+.fm-meta .tt.up{color:#2E8B57}.fm-meta .tt.dn{color:#B8601A}
+.fm-warn{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0 0;font:800 12px/1.3 var(--font-ui);color:#8A6A1A}
+.fm-warn svg{width:15px;height:15px}
+.fm-rc{padding-top:6px}
+.fm-got{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 12px;font:900 36px/1.1 var(--font-ui);color:#8A5A12}
+.fm-got b{font-size:48px}
+.fm-got .coin{width:34px;height:34px}
+
+@media (prefers-reduced-motion:reduce){.fm-pet{transition:none}.work-fx{animation:none;opacity:0}.fm-plot.due::after{animation:none}.fm-sheet,.fm-bg{animation:none}}
 /* 305단계: 친구 1:1 채팅 — 목록(명예의 전당 Chats 탭) · 방(메시지 · 입력창 · 사진/이모티콘 · 음성) */
 .ch-un{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF5A4D;color:#fff;font:900 11px/18px var(--font-ui);font-style:normal;text-align:center;box-sizing:border-box}
 .ch-un[hidden]{display:none}
@@ -11443,6 +11602,19 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       cleanCycle(op) { const r = PetCore.cleanCycle(S, now(), pauses(), op); if (r.ok) commit('care', 'clean'); return r; },      // 방 청소 한 사이클을 끝까지 마쳤을 때: 청결도 100
       setClock(hour) { let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* 모름 */ } const r = PetCore.setClock(S, hour, now(), pauses(), tz); commit('dog'); return r; },   // 활동 시작 시각 (사용자별 저장)
       buy(id, op) { const r = PetCore.buy(S, id, now(), op); if (r.ok) commit('coins', 0); return r; },
+      /* 감자밭: 서버 장부(net)와 이 지갑에 이미 반영한 양(applied)의 차이만 더하고 뺌 — 같은 값을 두 번 받아도, 다시 로그인해도 한 번만 반영 (지갑은 S.coins 하나)
+         학습 통계(coinDay의 earn)와 XP·연속 학습에는 넣지 않음. 처음 이 계정 장부에 연결할 때는 지갑을 건드리지 않음 */
+      farmSettle(net, uid) {
+        net = Math.trunc(+net) || 0; if (!ready || !S || !uid) return 0;
+        const f = S.farm && typeof S.farm === 'object' ? S.farm : (S.farm = { v: 1 });
+        if (f.acct !== uid) { f.acct = uid; f.applied = net; commit('farm', 0); return 0; }
+        const d = net - (Math.trunc(+f.applied) || 0); if (!d) return 0;
+        const t = now(); PetCore.coinDay(S, 0, t);
+        S.coins.balance = Math.max(0, (S.coins.balance || 0) + d);
+        if (d > 0) S.coins.earned = (S.coins.earned || 0) + d; else S.coins.spent = (S.coins.spent || 0) - d;
+        S.ledger.unshift({ t, d, w: d > 0 ? 'Potato sales' : 'Farm shop' }); if (S.ledger.length > 200) S.ledger.length = 200;
+        f.applied = net; commit('coins', 0); return d;
+      },
       leashBuy(color, op) { const r = PetCore.leashBuy(S, color, now(), op); if (r.ok) commit('coins', 0); return r; },      // 80단계: 산책 목줄
       leashOn() { return PetCore.leashOn(S); },
       leashes() { const own = !!(S.leash && S.leash.own); return { own, list: own ? [{ id: 'L', c: 'mint', left: Infinity }] : [], on: own ? 'L' : null }; },      // 153단계: 공용 목줄 하나
@@ -14849,7 +15021,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (ab) ab.addEventListener('click', () => { Sound.tap(); Shell.go(Album.Screen); });
           { const sb = sec.querySelector('.streak-cta'); if (sb) sb.addEventListener('click', () => { Sound.tap(); Shell.go(Stats, {}); }); }      // 앨범 아래: 나의 Streak · Statistics
           const rb = sec.querySelector('.pr-rank'); if (rb) rb.addEventListener('click', () => { Sound.tap(); Shell.go(Rank.Board); });
-          VillageMap.wire(sec);      // 내 섬마을: 리더보드 아래 지도 버튼      // 226단계: 명예의 전당
+          VillageMap.wire(sec); Farm.wire(sec);      // 내 섬마을: 리더보드 아래 지도 버튼      // 226단계: 명예의 전당
           try { if (rb && typeof Chat !== 'undefined') Chat.badgeOn(rb); } catch (e) { /* 무시 */ }      // 305단계: 새 채팅 수
           DailyQuest.paintBtn(sec); Album.paintBtn(sec); StreakBtn.paint(sec); if (typeof Rank !== 'undefined') Rank.paintBtn(sec); }
         E.moveB = null;      // 279단계: 가구 옮기기 버튼은 없앰 — 가구를 1초 꾹 누르면 들림      // 164단계: 가구 옮기기 버튼      // 80단계: 산책      // 26단계: 언제든 공부하러
@@ -14897,7 +15069,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── Pet Shop: 지금 키우는 동물에 맞는 상품만 ─────────
      Care(먹이·물·위생, 소모품) · Furniture(가구·생활용품) · Decor(장식) · My Items(산 가구 놓기·보관)
      가구는 한 번만 결제하는 영구 소유품. 사면 빈 추천 자리에 바로 놓이고, 집에 들어가면 보임 */
-  const SHOP_TABS = [['care', 'Care'], ['furniture', 'Furniture'], ['toys', 'Toys'], ['decor', 'Decor'], ['wear', 'Wear'], ['mine', 'Storage']];      // 298단계: Accessories → Wear · My Items → Storage      // 158단계: 착용하는 것은 모두 Accessories
+  const SHOP_TABS = [['care', 'Care'], ['furniture', 'Furniture'], ['toys', 'Toys'], ['decor', 'Decor'], ['wear', 'Wear'], ['farm', 'Farm'], ['mine', 'Storage']];      // 298단계: Accessories → Wear · My Items → Storage      // 158단계: 착용하는 것은 모두 Accessories
   /* 자리 고르기: 놓을 수 있는 자리만. 다른 물건이 있으면 그 물건은 보관함으로 */
   const SlotSheet = (() => {
     let el = null;
@@ -15246,6 +15418,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           body.replaceChildren();
           if (!sp) { body.appendChild(h('p', 'mi-empty', 'Adopt a pet first. Then its own shop opens here.')); return; }
           if (Shop.tab === 'mine') { body.appendChild(mine()); return; }
+          if (Shop.tab === 'farm') { Farm.shopBody(body, { coinIc, say, refuse, once, render }); return; }      // 감자밭: 농기구·씨감자·두더지 가게
           const grid = h('div', 'shop-grid');
           if (Shop.tab === 'care') {
             const care = PET_CONFIG.items.filter((it) => it.kind === 'use'); care.forEach((it, i) => grid.appendChild(careCard(it, i)));
@@ -18352,6 +18525,868 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   })();
   /* 방·상점·지도 밖의 화면으로 가면 보던 집을 놓고 펫이 사는 집으로 돌아옴 (공부·게임·피크닉은 늘 펫이 사는 집에서) */
   (() => { const KEEP = new Set(['room', 'shop', 'village']), go = Shell.go; Shell.go = function (screen, ...a) { if (screen && !KEEP.has(screen.id)) { Village.setView(null); Pet.houseOnly(false); } return go.call(this, screen, ...a); }; })();
+  /* 감자밭 규칙 (패키지 farm-model, 서버와 같은 코드 — 오류는 코드로 돌려줌) */
+/* LingoPet potato farm rules. No DOM, clock reads, persistence or network.
+ * The caller owns the wallet, authoritative time, market and transaction log.
+ * A successful call returns a fresh JSON-serializable snapshot.
+ */
+(function (root) {
+  'use strict';
+  const DAY = 86400000;
+  const WINDOW = 3 * DAY;
+  const TIERS = Object.freeze({
+    basic: Object.freeze({cost: 10, uses: 1}),
+    silver: Object.freeze({cost: 20, uses: 3}),
+    gold: Object.freeze({cost: 30, uses: 5})
+  });
+  const PRICE_BLOCKS = [[5, 8], [9, 5], [10, 10], [11, 5], [14, 2], [15, 4], [16, 2], [20, 4]];
+  const wheel = PRICE_BLOCKS.flatMap(([price, length]) => Array(length).fill(price));
+  const prices = [...new Set(wheel)];
+  const emptySoil = () => ({tilled: false, plantedAt: null, waters: []});
+  const tierInventory = () => ({basic: 0, silver: 0, gold: 0});
+  function requireRule(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  function natural(n) {
+    return Number.isSafeInteger(n) && n >= 0;
+  }
+  function create({coins = 0} = {}) {
+    requireRule(natural(coins), 'bad_coins');
+    return {version: 1, coins, seeds: 0, potatoes: 0, tools: {hoe: tierInventory(), can: tierInventory()},
+      cells: Array.from({length: 50}, emptySoil), marketSales: [], lastActionAt: 0};
+  }
+  function stage(cell, now) {
+    if (!cell.tilled) return 'untouched';
+    if (cell.plantedAt === null) return 'tilled';
+    const completed = cell.waters.filter(time => time + DAY <= now).length;
+    return ['seeded', 'sprout', 'growing', 'ready'][completed];
+  }
+  function readyForWater(cell, now) {
+    if (cell.plantedAt === null || now < cell.plantedAt || cell.waters.length >= 3) return false;
+    const last = cell.waters[cell.waters.length - 1];
+    return last === undefined || now >= last + DAY;
+  }
+  function wet(cell, now) {
+    const last = cell.waters[cell.waters.length - 1];
+    return last !== undefined && last <= now && now < last + DAY;
+  }
+  function activeSales(state, now) {
+    return state.marketSales.filter(sale => sale.at > now - WINDOW);
+  }
+  function quota(state, now) {
+    return Math.max(0, 10 - activeSales(state, now).reduce((total, sale) => total + sale.qty, 0));
+  }
+  function bedIndices(index) {
+    requireRule(Number.isInteger(index) && index >= 0 && index < 50, 'bad_cell');
+    const start = Math.floor(index / 10) * 10;
+    return Array.from({length: 10}, (_, k) => start + k);
+  }
+  function gear(tier) {
+    requireRule(Object.prototype.hasOwnProperty.call(TIERS, tier), 'bad_tier');
+    return TIERS[tier];
+  }
+  function useTool(state, kind, tier, candidates) {
+    gear(tier);
+    requireRule(candidates.length, kind === 'hoe' ? 'no_soil' : 'no_water');
+    requireRule(state.tools[kind][tier] >= 1, kind === 'hoe' ? 'hoe_empty' : 'can_empty');
+    state.tools[kind][tier]--;
+  }
+  function apply(previous, cmd, context) {
+    const now = context && context.now;
+    requireRule(previous && previous.version === 1, 'bad_state');
+    requireRule(natural(now) && now >= previous.lastActionAt, 'bad_time');
+    requireRule(cmd && typeof cmd.type === 'string', 'bad_cmd');
+    // The full snapshot is tiny (50 cells). Copy nested arrays, retaining caller state on failure.
+    const s = JSON.parse(JSON.stringify(previous));
+    s.marketSales = activeSales(s, now);
+    switch (cmd.type) {
+      case 'buy': {
+        const seeds = cmd.item === 'seeds';
+        requireRule(seeds || cmd.item === 'hoe' || cmd.item === 'can', 'bad_item');
+        const item = seeds ? {cost: 10, uses: 10} : gear(cmd.tier);
+        requireRule(s.coins >= item.cost, 'coins');
+        const balance = seeds ? s.seeds : s.tools[cmd.item][cmd.tier];
+        requireRule(natural(balance + item.uses), 'bad_qty');
+        if (seeds) s.seeds += item.uses;
+        else s.tools[cmd.item][cmd.tier] += item.uses;
+        s.coins -= item.cost;
+        break;
+      }
+      case 'till':
+      case 'water': {
+        const tilling = cmd.type === 'till';
+        const cells = bedIndices(cmd.index).map(i => s.cells[i]).filter(c => tilling ? !c.tilled : readyForWater(c, now));
+        useTool(s, tilling ? 'hoe' : 'can', cmd.tier, cells);
+        for (const cell of cells) {
+          if (tilling) cell.tilled = true;
+          else cell.waters.push(now);
+        }
+        break;
+      }
+      case 'plant':
+      case 'plantBed': {
+        let indices = bedIndices(cmd.index);
+        if (cmd.type === 'plant') indices = [cmd.index];
+        const free = indices.filter(i => stage(s.cells[i], now) === 'tilled');
+        requireRule(free.length, 'no_tilled');
+        requireRule(s.seeds > 0, 'no_seeds');
+        for (const i of free.slice(0, s.seeds)) {
+          s.cells[i].plantedAt = now;
+          s.seeds--;
+        }
+        break;
+      }
+      case 'harvest':
+      case 'harvestBed': {
+        let indices = bedIndices(cmd.index);
+        if (cmd.type === 'harvest') indices = [cmd.index];
+        const ripe = indices.filter(i => stage(s.cells[i], now) === 'ready');
+        requireRule(ripe.length, 'not_ready');
+        requireRule(s.potatoes < 50, 'full');
+        for (const i of ripe.slice(0, 50 - s.potatoes)) {
+          s.cells[i] = emptySoil();
+          s.potatoes++;
+        }
+        break;
+      }
+      case 'sell': {
+        requireRule(Number.isSafeInteger(cmd.qty) && cmd.qty > 0 && cmd.qty <= s.potatoes, 'bad_sell_qty');
+        requireRule(cmd.channel === 'market' || cmd.channel === 'coop', 'bad_channel');
+        let price = 4;
+        if (cmd.channel === 'market') {
+          requireRule(context.dayKey === new Date(now).toISOString().slice(0, 10) && prices.includes(context.price), 'quote');
+          requireRule(cmd.qty <= quota(s, now), 'quota');
+          s.marketSales.push({at: now, qty: cmd.qty});
+          price = context.price;
+        }
+        const payout = cmd.qty * price;
+        requireRule(natural(s.coins + payout), 'bad_wallet');
+        s.potatoes -= cmd.qty;
+        s.coins += payout;
+        break;
+      }
+      default: throw new Error('unsupported');
+    }
+    s.lastActionAt = now;
+    return s;
+  }
+  function priceForSlot(slot) {
+    requireRule(Number.isInteger(slot) && slot >= 0 && slot < 40, 'bad_slot');
+    return wheel[slot];
+  }
+  function advanceSlot(previousSlot, jump) {
+    priceForSlot(previousSlot);
+    requireRule(Number.isInteger(jump) && jump >= 10 && jump <= 30, 'bad_jump');
+    return (previousSlot + jump) % 40;
+  }
+  const api = Object.freeze({DAY, WINDOW, TIERS, create, stage, readyForWater, wet, quota, bedIndices, apply, priceForSlot, advanceSlot});
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.PotatoFarm = api;
+})(globalThis);
+
+
+  /* ───────── 감자밭 연결: 서버(로그인) · 연습(로그인 전)을 같은 모양으로 ─────────
+     · 로그인: 서버 함수 farm이 계정·시각·시세·행동 번호를 확인하고 결과를 돌려줌 (코인 지급은 Pet.farmSettle 한 곳)
+     · 연습(게스트·졸업 연습 모드): 이 기기 안의 연습 밭 + 연습 코인. 진짜 계정 코인에는 아무 영향 없음
+     · 같은 행동 번호로 다시 보내면 서버가 처음 결과를 그대로 돌려줌 → 응답이 끊겨도 한 번만 반영
+     · 서버 시각 = Date.now() + 마지막 응답과의 차이 (Pet.now·개발용 시간 이동은 쓰지 않음) */
+  const FarmCore = (() => {
+    const F = globalThis.PotatoFarm, DAY = F.DAY;
+    const LS = {
+      get(k) { try { const t = localStorage.getItem(k); return t ? JSON.parse(t) : null; } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 무시 */ } },
+      del(k) { try { localStorage.removeItem(k); } catch (e) { /* 무시 */ } },
+    };
+    const PRACTICE_COINS = 150, PKEY = 'lp-farm-practice';
+    const subs = new Set();
+    let uid = '', view = null, offset = 0, pend = null, busy = false, loadedAt = 0, practice = null, retryT = 0, cached = false, nonce = 0;
+    const emit = () => { subs.forEach((f) => { try { f(); } catch (e) { /* 무시 */ } }); };
+    const VK = () => 'lp-farm-view:' + uid, OK = () => 'lp-farm-pend:' + uid;
+    const opUid = () => { try { return 'f-' + crypto.randomUUID(); } catch (e) { return 'f-' + Date.now().toString(36) + (++nonce).toString(36) + Math.random().toString(36).slice(2, 10); } };
+    const dayKey = (t) => new Date(t).toISOString().slice(0, 10);
+    const code = (e) => { const m = String(e && e.message || ''); return /^[a-z_]{3,24}$/.test(m) ? m : 'bad_cmd'; };
+
+    /* ── 연습용 시세: 서버 달력과 무관한 이 기기만의 값 (같은 날 같은 값 · 이틀 연속 같은 값 없음) ── */
+    const slotMemo = { day: -1, slot: 7 };
+    function slotOf(d) {
+      if (d < slotMemo.day) { slotMemo.day = 0; slotMemo.slot = 7; }
+      while (slotMemo.day < d) { slotMemo.slot = F.advanceSlot(slotMemo.slot, 10 + ((slotMemo.day + 1) * 7919) % 21); slotMemo.day++; }
+      return slotMemo.slot;
+    }
+    const practiceQuote = (t) => { const d = Math.floor(t / DAY); return { dayKey: dayKey(t), price: F.priceForSlot(slotOf(d)), nextAt: (d + 1) * DAY }; };
+    const practiceHist = (t) => { const out = []; for (let i = 6; i >= 1; i--) { const q = practiceQuote(t - i * DAY); out.push({ dayKey: q.dayKey, price: q.price }); } return out; };
+
+    function sync() {      // 계정이 바뀌었으면 메모리·기록을 그 계정 것으로
+      const u = (typeof Cloud !== 'undefined' && Cloud.farm && Cloud.farm.uid()) || '';
+      if (u === uid && (u || practice)) return;
+      uid = u; view = null; pend = null; offset = 0; loadedAt = 0; cached = false; clearTimeout(retryT); retryT = 0;
+      if (uid) {
+        const v = LS.get(VK()); if (v && v.state && Array.isArray(v.state.cells) && v.state.cells.length === 50) { view = v; cached = true; offset = Number(v.offset) || 0; }
+        const p = LS.get(OK()); if (p && p.id && p.cmd) { pend = p; arm(); }
+      } else {
+        const p = LS.get(PKEY);
+        practice = p && p.state && p.state.version === 1 && p.state.cells && p.state.cells.length === 50 ? p : { state: F.create({ coins: PRACTICE_COINS }) };
+        if (!p) LS.set(PKEY, practice);
+      }
+      emit();
+    }
+    const live = () => { sync(); return !!uid; };
+    const nowMs = () => (uid ? Date.now() + offset : Date.now());
+
+    async function call(body) {
+      const C = Cloud.farm, tok = await C.token();
+      if (!tok) { const e = new Error('login'); e.code = 'login'; throw e; }
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
+      let r, j = null;
+      try {
+        r = await fetch(C.url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok, apikey: C.key }, body: JSON.stringify(body), signal: ctl.signal });
+        try { j = await r.json(); } catch (e) { j = null; }
+      } catch (e) { const n = new Error('net'); n.code = 'net'; throw n; } finally { clearTimeout(to); }
+      if (r.ok && j && j.ok) return j;
+      const e = new Error((j && j.error) || 'net'); e.code = r.status === 401 ? 'login' : r.status >= 500 || r.status === 429 || !j ? 'net' : String((j && j.error) || 'bad_cmd'); e.view = j && j.view; throw e;
+    }
+    function accept(v) {      // 서버가 알려 준 밭 · 시세 · 합계를 받아 둠 (코인은 여기서 한 번만 지갑에 반영)
+      if (!v || !v.state || !uid) return;
+      view = v; offset = (Number(v.now) || Date.now()) - Date.now(); cached = false; loadedAt = Date.now();
+      LS.set(VK(), Object.assign({}, v, { offset }));
+      try { Pet.farmSettle(v.net, uid); } catch (e) { /* 무시 */ }
+      emit();
+    }
+    async function load() {
+      if (!live()) return null;
+      const my = uid;
+      const v = await call({ action: 'state' });
+      if (my !== uid) return null;
+      accept(v); return v;
+    }
+    function arm() {      // 확정 못 한 요청이 있으면 15초마다 같은 번호로 다시 보냄
+      clearTimeout(retryT); retryT = 0;
+      if (!pend) return;
+      retryT = setTimeout(async () => { retryT = 0; if (pend && !busy) await settle(); if (pend) arm(); }, 15000);
+    }
+    async function settle() {
+      if (!pend || !uid) return null;
+      busy = true;
+      try { return await send(pend, null); } finally { busy = false; }
+    }
+    async function send(op, before) {
+      try {
+        const res = await call({ action: 'cmd', opId: op.id, ver: op.ver, cmd: op.cmd, quote: op.quote });
+        const prev = before || (view && view.state) || null;
+        pend = null; LS.del(OK()); clearTimeout(retryT); retryT = 0;
+        accept(res);
+        return { ok: true, before: prev, after: res.state, delta: res.delta | 0, cmd: res.cmd || op.cmd, replay: !!res.replay };
+      } catch (e) {
+        const c = e.code || 'net';
+        if (c === 'net' || c === 'login') { arm(); emit(); return { ok: false, err: c, pending: true }; }      // 결과를 아직 모름 → 같은 번호 유지
+        pend = null; LS.del(OK()); clearTimeout(retryT); retryT = 0;
+        if (e.view) accept(e.view); else emit();
+        return { ok: false, err: c };
+      }
+    }
+    async function runLive(cmd, opt) {
+      if (pend) { const r = await send(pend, null); if (pend) return { ok: false, err: 'pending', pending: true }; return { ok: false, err: 'again', last: r }; }
+      if (!view) { try { await load(); } catch (e) { return { ok: false, err: e.code === 'login' ? 'login' : 'net' }; } if (!view) return { ok: false, err: 'net' }; }
+      else if (cached) { try { await load(); } catch (e) { /* 연결이 없으면 마지막으로 본 밭 기준으로 보내 보고, 확정 못 하면 '확인 중'으로 남음 */ } }
+      const op = { id: opUid(), cmd, ver: view.version, t: Date.now() };
+      if (cmd.type === 'sell' && cmd.channel === 'market') op.quote = { dayKey: opt && opt.quote && opt.quote.dayKey, price: opt && opt.quote && opt.quote.price };
+      if (cmd.type === 'buy') { try { await Cloud.farm.flush(); } catch (e) { /* 무시: 서버가 저장된 지갑과 대조 */ } }
+      pend = op; LS.set(OK(), op);
+      return send(op, view.state);
+    }
+    function runPractice(cmd, opt) {
+      const t = Date.now(), q = practiceQuote(t), before = practice.state;
+      if (cmd.type === 'sell' && cmd.channel === 'market' && opt && opt.quote && (opt.quote.dayKey !== q.dayKey || opt.quote.price !== q.price)) return { ok: false, err: 'quote' };
+      let next; try { next = F.apply(before, cmd, { now: t, dayKey: q.dayKey, price: q.price }); } catch (e) { return { ok: false, err: code(e) }; }
+      practice = { state: next }; LS.set(PKEY, practice); emit();
+      return { ok: true, before, after: next, delta: next.coins - before.coins, cmd };
+    }
+    async function run(cmd, opt) {
+      if (busy) return { ok: false, err: 'busy' };
+      busy = true;
+      try { return live() ? await runLive(cmd, opt) : runPractice(cmd, opt); } finally { busy = false; }
+    }
+
+    /* 화면이 그릴 모양: 로그인·연습이 같은 모양 */
+    function snap() {
+      live();
+      const t = nowMs();
+      if (uid) {
+        if (!view) return null;
+        const st = view.state, q = view.quote || null;
+        return { live: true, st, quote: q, hist: view.history || [], coins: Pet.S && Pet.S.coins ? Pet.S.coins.balance | 0 : 0, now: t, totals: view.totals || { sales: 0, spent: 0 }, stale: cached, pend: pend ? pend.cmd : null };
+      }
+      const q = practiceQuote(t);
+      return { live: false, st: practice.state, quote: q, hist: practiceHist(t), coins: practice.state.coins, now: t, totals: null, stale: false, pend: null };
+    }
+    /* 시세 한도: 남은 개수 + 가장 먼저 돌아오는 칸 (그 시각 · 개수) */
+    function quotaInfo(s) {
+      const sales = (s.st.marketSales || []).filter((x) => x.at > s.now - F.WINDOW).sort((a, b) => a.at - b.at);
+      return { left: F.quota({ marketSales: sales }, s.now), back: sales.length ? { at: sales[0].at + F.WINDOW, qty: sales[0].qty } : null };
+    }
+    const quoteFresh = (s) => !!(s && s.quote && s.quote.dayKey === dayKey(s.now));
+    let touchT = 0;
+    function touch() {      // 방에 들어올 때 조용히 한 번: 다른 기기에서 바뀐 코인 반영 (60초에 한 번)
+      if (!live() || busy || Date.now() - touchT < 60000) return; touchT = Date.now();
+      if (pend) { settle(); return; }
+      load().catch(() => { /* 연결이 없으면 다음에 */ });
+    }
+    window.addEventListener('online', () => { if (uid && pend && !busy) settle(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && uid && pend && !busy) settle(); });
+    return {
+      live, sync, snap, load, run, settle, touch, quotaInfo, quoteFresh, nowMs, dayKey, practiceQuote,
+      pend: () => pend, busy: () => busy, stale: () => cached || !view,
+      on(f) { subs.add(f); return () => subs.delete(f); },
+      resetPractice() { if (uid) return false; practice = { state: F.create({ coins: PRACTICE_COINS }) }; LS.set(PKEY, practice); emit(); return true; },
+      PRACTICE_COINS,
+    };
+  })();
+
+  /* ───────── 두더지 가게(판매 창) ─────────
+     · 두더지 그림은 인사 → (개수 고르는 동안) 감정 → (판매 확정 뒤) 지급, 같은 자리에서 바뀜
+     · 개수·오늘 단가·받을 코인·판매 단추는 그림 밖의 진짜 글자·단추
+     · 시세 판매: 오늘 단가(모든 계정 같음), 72시간 안에 최대 10개 / 상시 납품: 개당 4코인, 한도 없음 (서로 따로)
+     · 한도보다 많이 고르면 한도로 줄이고, 남는 것은 자동으로 납품하지 않음 */
+  const FarmTrade = (() => {
+    const F = globalThis.PotatoFarm, C = FarmCore, A = 'assets/farm/';
+    const e2 = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const coin = (cls) => (typeof coinIc === 'function' ? coinIc(cls || '') : '<span class="coin"></span>');
+    const IC = {
+      x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+      minus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
+      plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
+      clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    };
+    const MSG = { quote: 'Price changed. Check and tap again.', quota: 'Market limit reached.', stale: 'Updated from another device.', net: 'No connection. Will confirm when online.', pending: 'Waiting to confirm.', login: 'Sign in to save.', bad_sell_qty: 'Pick how many.', bad_channel: 'Try again.', busy: '', again: 'Saved. Check and tap again.', sync: 'Try again.' };
+    const img = (n) => `${A}shop/${n}.png`;
+    function dur(ms) {
+      ms = Math.max(0, Math.ceil(ms / 1000));
+      const d = Math.floor(ms / 86400), hh = Math.floor(ms % 86400 / 3600), m = Math.floor(ms % 3600 / 60), s = ms % 60, p2 = (n) => String(n).padStart(2, '0');
+      return d ? `${d}d ${hh}h` : hh ? `${hh}h ${p2(m)}m` : `${m}m ${p2(s)}s`;
+    }
+    const clock = (t) => { try { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+    const mmdd = (key) => key.slice(5).replace('-', '/');
+
+    function open(opt) {
+      opt = opt || {};
+      let alive = true, ch = 'market', qty = 1, touched = false, receipt = null, busy = false, note = '', tickT = 0, hold = 0, holdT = 0, refreshing = false;
+      const from = opt.from || document.activeElement;
+      const bg = h('div', 'fm-bg');
+      bg.innerHTML = `<div class="fm-sheet fm-trade" role="dialog" aria-modal="true" aria-label="Potato market">
+        <button class="fm-x" type="button" aria-label="Close">${IC.x}</button>
+        <div class="fm-mole"><img alt="" draggable="false"></div>
+        <div class="fm-chs" role="tablist"><button type="button" role="tab" data-c="market">Market</button><button type="button" role="tab" data-c="coop">Delivery</button></div>
+        <div class="fm-tb"></div></div>`;
+      document.body.appendChild(bg);
+      const sheet = bg.firstElementChild, moleEl = sheet.querySelector('.fm-mole img'), body = sheet.querySelector('.fm-tb');
+      const closeBtn = sheet.querySelector('.fm-x');
+      const preload = ['mole_greet', 'mole_appraise', 'mole_pay'].map((n) => { const i = new Image(); i.src = img(n); return i; });      // 그림 바꿀 때 깜빡이지 않게
+      void preload;
+
+      const snap = () => C.snap();
+      const limits = (s) => {
+        const q = C.quotaInfo(s), pot = s.st.potatoes | 0;
+        const max = ch === 'market' ? Math.min(pot, q.left) : pot;
+        return { q, pot, max };
+      };
+      const unit = (s) => (ch === 'market' ? (s.quote ? s.quote.price : 0) : 4);
+      function setMole() { const n = receipt ? 'mole_pay' : touched ? 'mole_appraise' : 'mole_greet'; const u = img(n); if (moleEl.getAttribute('src') !== u) moleEl.src = u; }
+      function clamp(s) {
+        const L = limits(s);
+        if (L.max < 1) { qty = 1; return L; }
+        if (qty > L.max) { qty = L.max; if (L.pot > L.max) note = `Limit ${L.max}`; }
+        if (qty < 1) qty = 1;
+        return L;
+      }
+      function renderTabs() { sheet.querySelectorAll('.fm-chs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.c === ch))); }
+
+      /* ── 개수 고르는 화면 ── */
+      function renderChoose() {
+        const s = snap(); setMole(); renderTabs();
+        if (!s) { body.innerHTML = '<p class="fm-load"><span class="spin"></span></p>'; return; }
+        const L = clamp(s), p = unit(s), live = s.live;
+        const stale = ch === 'market' && !C.quoteFresh(s);
+        const hist = (s.hist || []).slice(-6);
+        const hi = Math.max(20, ...hist.map((x) => x.price), s.quote ? s.quote.price : 0);
+        const bars = hist.concat(s.quote ? [{ dayKey: s.quote.dayKey, price: s.quote.price, today: 1 }] : []).map((x) => `<li${x.today ? ' class="now"' : ''}><i style="height:${Math.round(x.price / hi * 100)}%"></i><b>${x.price}</b><small>${e2(mmdd(x.dayKey))}</small></li>`).join('');
+        const tot = s.totals ? `<span class="tt up" aria-label="Sold">+${s.totals.sales}</span><span class="tt dn" aria-label="Spent">−${s.totals.spent}</span><span class="tt eq" aria-label="Net">${s.totals.sales - s.totals.spent >= 0 ? '+' : '−'}${Math.abs(s.totals.sales - s.totals.spent)}</span>` : '';
+        body.innerHTML = `
+          <div class="fm-q ${ch}"><img src="${img('potato')}" alt="" draggable="false"><b class="fm-p" aria-label="Price per potato">${p}</b>${coin()}${ch === 'market' ? `<span class="fm-cd" aria-live="off">${IC.clock}<em></em></span>` : ''}</div>
+          ${ch === 'market' ? `<ol class="fm-hist" aria-label="Recent prices">${bars}</ol>` : ''}
+          <div class="fm-qty"><button type="button" class="fm-st m" aria-label="Fewer">${IC.minus}</button><input class="fm-in" type="number" inputmode="numeric" min="1" max="${Math.max(1, L.max)}" step="1" value="${qty}" aria-label="How many potatoes"><button type="button" class="fm-st p" aria-label="More">${IC.plus}</button><button type="button" class="fm-max" aria-label="All">Max</button></div>
+          <button type="button" class="fm-sell"${L.max < 1 || busy || s.pend ? ' disabled' : ''}><span class="fm-sum"></span></button>
+          <p class="fm-note" role="status" aria-live="polite"></p>
+          <div class="fm-meta"><span class="mp" aria-label="Potatoes in storage"><img src="${img('crate')}" alt="" draggable="false"><b>${L.pot}</b><small>/50</small></span>
+            ${ch === 'market' ? `<span class="mq" aria-label="Market limit left"><b>${L.q.left}</b><small>/10</small>${L.q.back ? `<span class="fm-back" title="Next return">${IC.clock}<em></em></span>` : ''}</span>` : ''}
+            <span class="mw" aria-label="Wallet">${coin()}<b>${s.coins}</b></span>${live ? `<span class="mt">${tot}</span>` : ''}</div>
+          ${stale ? '<p class="fm-warn">Price updates at midnight UTC.</p>' : ''}${s.pend ? `<p class="fm-warn">${IC.clock}<span>Waiting to confirm</span></p>` : ''}`;
+        wireChoose(); upd();
+      }
+      function upd() {      // 개수·합계·카운트다운만 다시 씀 (입력 중 칸이 튀지 않게)
+        const s = snap(); if (!s || receipt) return;
+        const L = clamp(s), p = unit(s);
+        const sum = body.querySelector('.fm-sum'), inp = body.querySelector('.fm-in'), nt = body.querySelector('.fm-note');
+        if (inp && document.activeElement !== inp) inp.value = String(qty);
+        if (inp) inp.max = String(Math.max(1, L.max));
+        if (sum) sum.innerHTML = L.max < 1 ? (L.pot < 1 ? 'No potatoes' : 'Limit reached') : `<span>${qty} × ${p} =</span> <b>${qty * p}</b>${coin()}`;
+        if (nt) nt.textContent = note;
+        const cd = body.querySelector('.fm-cd em');
+        if (cd && s.quote) cd.textContent = `${clock(s.quote.nextAt)} · ${dur(s.quote.nextAt - s.now)}`;
+        const bk = body.querySelector('.fm-back em');
+        if (bk) { const q = C.quotaInfo(s); bk.textContent = q.back ? `+${q.back.qty} · ${dur(q.back.at - s.now)}` : ''; }
+        const mn = body.querySelector('.fm-st.m'), pl = body.querySelector('.fm-st.p');
+        if (mn) mn.disabled = qty <= 1; if (pl) pl.disabled = qty >= L.max;
+        const sb = body.querySelector('.fm-sell'); if (sb) sb.disabled = L.max < 1 || busy || !!s.pend;
+      }
+      function step(d) { const s = snap(); if (!s) return; const L = limits(s); touched = true; note = ''; const n = Math.min(Math.max(1, L.max), Math.max(1, qty + d)); if (qty + d > L.max && L.pot > L.max && d > 0) note = `Limit ${L.max}`; qty = n; setMole(); upd(); }
+      function wireChoose() {
+        const inp = body.querySelector('.fm-in'), sell = body.querySelector('.fm-sell');
+        inp.addEventListener('input', () => { touched = true; note = ''; const v = parseInt(inp.value, 10); const s = snap(); const L = s ? limits(s) : { max: 1, pot: 0 }; if (Number.isFinite(v)) { qty = Math.max(1, v); if (L.max >= 1 && qty > L.max) { qty = L.max; if (L.pot > L.max) note = `Limit ${L.max}`; inp.value = String(qty); } } setMole(); upd(); });
+        inp.addEventListener('blur', () => { inp.value = String(qty); });
+        inp.addEventListener('keydown', (e) => { if (e.key === 'ArrowUp') { e.preventDefault(); step(1); inp.value = String(qty); } else if (e.key === 'ArrowDown') { e.preventDefault(); step(-1); inp.value = String(qty); } else if (e.key === 'Enter') { e.preventDefault(); sell.click(); } });
+        body.querySelector('.fm-max').addEventListener('click', () => { Sound.tap(); const s = snap(); if (!s) return; const L = limits(s); touched = true; note = ''; qty = Math.max(1, L.max); if (L.pot > L.max) note = `Limit ${L.max}`; setMole(); upd(); });
+        for (const b of body.querySelectorAll('.fm-st')) {
+          const d = b.classList.contains('p') ? 1 : -1;
+          const stop = () => { clearTimeout(holdT); clearInterval(hold); holdT = 0; hold = 0; };
+          b.addEventListener('pointerdown', (e) => { if (b.disabled) return; e.preventDefault(); Sound.tap(); step(d); stop(); holdT = setTimeout(() => { hold = setInterval(() => step(d), 85); }, 380); });
+          for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, stop);
+          b.addEventListener('click', (e) => { if (e.detail === 0) { step(d); } });      // 키보드(Enter·Space)로 누른 경우
+        }
+        sell.addEventListener('click', sellNow);
+      }
+
+      async function refreshQuote() {
+        if (refreshing) return; refreshing = true;
+        try { if (C.live()) await C.load(); } catch (e) { /* 무시 */ }
+        refreshing = false;
+        if (alive && !receipt) renderChoose();
+      }
+      async function sellNow() {
+        if (busy || receipt) return;
+        const s = snap(); if (!s) return;
+        const L = limits(s);
+        if (L.max < 1) return;
+        qty = Math.min(qty, L.max);
+        if (ch === 'market' && !C.quoteFresh(s)) { note = 'Price updated. Check and tap again.'; await refreshQuote(); if (alive) { const n = body.querySelector('.fm-note'); if (n) n.textContent = note; } return; }
+        busy = true; note = ''; upd();
+        const want = qty, price = unit(s);
+        const r = await C.run({ type: 'sell', channel: ch, qty: want }, { quote: s.quote });
+        busy = false;
+        if (!alive) return;
+        if (r.ok) {
+          const s2 = snap(), q2 = s2 ? C.quotaInfo(s2) : null, got = r.delta > 0 ? r.delta : want * price;
+          receipt = { qty: want, got, pot: r.after.potatoes | 0, coins: s2 ? s2.coins : 0, quota: q2, market: ch === 'market' };
+          try { Sound.cash(); } catch (e) { /* 무시 */ }
+          renderReceipt(); return;
+        }
+        if (r.err === 'quote' || r.err === 'stale' || r.err === 'again' || r.err === 'quota') { note = MSG[r.err] || ''; renderChoose(); return; }
+        note = MSG[r.err] != null ? MSG[r.err] : 'Try again.';
+        try { Sound.error(); } catch (e) { /* 무시 */ }
+        renderChoose();
+      }
+      /* ── 판매가 끝난 뒤: 두더지 지급 그림 + 보관·지갑·남은 한도 ── */
+      function renderReceipt() {
+        setMole(); renderTabs();
+        const R = receipt, q = R.quota;
+        body.innerHTML = `<div class="fm-rc"><div class="fm-got" aria-label="Received">+<b>${R.got}</b>${coin('big')}</div>
+          <div class="fm-meta"><span class="mp" aria-label="Potatoes in storage"><img src="${img('crate')}" alt="" draggable="false"><b>${R.pot}</b><small>/50</small></span>
+            ${R.market && q ? `<span class="mq" aria-label="Market limit left"><b>${q.left}</b><small>/10</small>${q.back ? `<span class="fm-back">${IC.clock}<em></em></span>` : ''}</span>` : ''}
+            <span class="mw" aria-label="Wallet">${coin()}<b>${R.coins}</b></span></div>
+          <button type="button" class="fm-sell ok">OK</button></div>`;
+        const bk = body.querySelector('.fm-back em'); if (bk && q && q.back) { const s = snap(); bk.textContent = `+${q.back.qty} · ${dur(q.back.at - (s ? s.now : Date.now()))}`; }
+        const ok = body.querySelector('.fm-sell'); ok.addEventListener('click', () => { Sound.tap(); receipt = null; touched = false; renderChoose(); }); ok.focus();
+      }
+
+      /* ── 열고 닫기 ── */
+      function close() {
+        if (!alive) return; alive = false;
+        clearInterval(tickT); clearInterval(hold); clearTimeout(holdT); document.removeEventListener('keydown', onKey, true); offSub();
+        bg.classList.add('out'); setTimeout(() => bg.remove(), 160);
+        try { if (from && from.focus && from.isConnected) from.focus(); } catch (e) { /* 무시 */ }
+        if (opt.onClose) opt.onClose();
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+        if (e.key === 'Tab') {      // 창 안에서만 돌게
+          const f = [...sheet.querySelectorAll('button:not([disabled]),input')].filter((x) => x.offsetParent !== null); if (!f.length) return;
+          const i = f.indexOf(document.activeElement);
+          if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
+        }
+      }
+      document.addEventListener('keydown', onKey, true);
+      bg.addEventListener('pointerdown', (e) => { if (e.target === bg) { e.preventDefault(); close(); } });
+      closeBtn.addEventListener('click', () => { Sound.tap(); close(); });
+      sheet.querySelectorAll('.fm-chs button').forEach((b) => b.addEventListener('click', () => { if (busy || receipt || b.dataset.c === ch) return; Sound.tap(); ch = b.dataset.c; note = ''; renderChoose(); }));
+      const offSub = C.on(() => { if (alive && !receipt && !busy) { const a = document.activeElement; if (!(a && a.classList && a.classList.contains('fm-in'))) renderChoose(); else upd(); } });
+      tickT = setInterval(() => { if (!alive) return; const s = snap(); if (!s) return; if (!receipt) { upd(); if (ch === 'market' && !C.quoteFresh(s) && !busy) refreshQuote(); } else { const bk = body.querySelector('.fm-back em'); const q = receipt.quota; if (bk && q && q.back) bk.textContent = `+${q.back.qty} · ${dur(q.back.at - s.now)}`; } }, 1000);
+      renderChoose();
+      closeBtn.focus();
+      if (C.live()) C.load().catch(() => { /* 연결이 없으면 마지막으로 본 값 */ });
+      return { close };
+    }
+    return { open, dur, clock };
+  })();
+
+  /* ───────── 감자밭: 방 입구 · 밭 화면 · 상점 Farm 탭 ─────────
+     · 밭 5열 × 10행 = 50칸, 두 줄씩 5개 구역(줄 1–2, 3–4, 5–6, 7–8, 9–10)
+     · 괭이·물뿌리개는 구역 단위(한 번 쓰면 구역 전체), 씨감자·수확은 한 칸 / 구역 중 고름
+     · 모든 계산은 서버(로그인) 또는 이 기기 연습 밭(FarmCore)이 하고, 여기는 그리기와 눌림만
+     · 동물마다 같은 규칙: 펫 그림만 breedOf(품종) × (유아|청년)으로 바뀜
+     · 코인은 애니메이션 콜백에서 지급하지 않음 — 결과를 받는 즉시 한 번만 반영 */
+  const Farm = (() => {
+    const F = globalThis.PotatoFarm, C = FarmCore, A = 'assets/farm/';
+    const ANCH = {"pom-baby":[264,226,240,188],"pom-young":[281,233,258,190],"golden-baby":[261,222,210,185],"golden-young":[276,228,256,183],"shihtzu-baby":[263,223,246,186],"shihtzu-young":[286,222,249,196],"maltese-baby":[262,222,211,185],"maltese-young":[282,232,258,195],"greyhound-baby":[252,215,204,177],"greyhound-young":[268,232,257,178],"yorkie-baby":[257,218,229,181],"yorkie-young":[258,216,242,167],"jrt-baby":[255,217,208,180],"jrt-young":[265,225,249,174],"chihuahua-baby":[257,218,230,181],"chihuahua-young":[264,210,234,176],"korshort-baby":[265,227,224,190],"korshort-young":[278,233,259,187],"ragdoll-baby":[266,227,222,189],"ragdoll-young":[276,236,262,185],"siamese-baby":[267,229,238,192],"siamese-young":[284,233,261,196],"british-baby":[269,231,219,193],"british-young":[261,227,254,169],"hamster-baby":[251,215,212,178],"hamster-young":[281,230,259,190],"djungarian-baby":[248,210,205,172],"djungarian-young":[274,219,240,182],"lop-baby":[259,220,217,183],"lop-young":[284,235,262,194],"minirex-baby":[245,207,208,170],"minirex-young":[278,220,245,191],"giraffe-baby":[241,203,192,165],"giraffe-young":[276,207,238,185],"sloth-baby":[260,222,217,185],"sloth-young":[269,214,236,178],"capybara-baby":[237,197,194,159],"capybara-young":[265,231,255,174],"panda-baby":[243,203,202,165],"panda-young":[276,238,266,186],"red_panda-baby":[250,209,212,172],"red_panda-young":[275,236,262,185],"white_poodle-baby":[242,203,197,166],"white_poodle-young":[254,201,230,162]};      // 펫별 도구가 닿는 가로 위치(320 기준 픽셀): [갈기, 심기, 물주기, 수확]
+    const TIERS = ['basic', 'silver', 'gold'];
+    const TIER_NAME = { basic: 'Basic', silver: 'Silver', gold: 'Gold' };
+    const disk = (t) => (t === 'basic' ? 'worn' : t);
+    const MODES = [['hoe', 'Till', 'till'], ['seeds', 'Plant', 'plant'], ['can', 'Water', 'water'], ['potato', 'Harvest', 'harvest']];
+    const COL = { till: 0, plant: 1, water: 2, harvest: 3 }, CONTACT = { till: 3, plant: 4, water: 3, harvest: 4 }, FRAME_MS = [150, 150, 130, 185, 210, 190];
+    const MSG = {
+      coins: 'Not enough coins.', hoe_empty: 'Hoe used up.', can_empty: 'Can is empty.', no_soil: 'Nothing to till here.', no_water: 'Nothing to water now.',
+      no_tilled: 'Till the soil first.', no_seeds: 'No seeds left.', not_ready: 'Not ready yet.', full: 'Storage is full.', quota: 'Market limit reached.',
+      quote: 'Price changed.', stale: 'Updated from another device.', sync: 'Try again in a moment.', login: 'Sign in to save.', net: 'No connection. Will confirm when online.',
+      pending: 'Waiting to confirm.', again: 'Saved. Tap again.', bad_cell: 'Try again.', busy: '',
+    };
+    const e2 = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const coin = (cls) => (typeof coinIc === 'function' ? coinIc(cls || '') : '<span class="coin"></span>');
+    const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+    const IC = {
+      bag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11l-1-11.5z M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      cell: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.4" fill="currentColor"/></svg>',
+      zone: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2" y="7" width="3.4" height="4.4" rx="1"/><rect x="6.6" y="7" width="3.4" height="4.4" rx="1"/><rect x="11.2" y="7" width="3.4" height="4.4" rx="1"/><rect x="15.8" y="7" width="3.4" height="4.4" rx="1"/><rect x="20.4" y="7" width="1.8" height="4.4" rx=".8"/><rect x="2" y="12.6" width="3.4" height="4.4" rx="1"/><rect x="6.6" y="12.6" width="3.4" height="4.4" rx="1"/><rect x="11.2" y="12.6" width="3.4" height="4.4" rx="1"/><rect x="15.8" y="12.6" width="3.4" height="4.4" rx="1"/><rect x="20.4" y="12.6" width="1.8" height="4.4" rx=".8"/></g></svg>',
+      clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      off: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 18.5h11a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.4 4.6 4.6 0 0 0 6.5 18.5zM4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      drop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.2 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.3-6 5.5-10z" fill="currentColor"/></svg>',
+    };
+    const UIK = 'lp-farm-ui';
+    const ui = (() => { const d = { mode: 'hoe', tiers: { hoe: 'basic', can: 'basic' }, scope: 'zone', set: false }; const s = (() => { try { return JSON.parse(localStorage.getItem(UIK)); } catch (e) { return null; } })(); if (s && typeof s === 'object') { if (['hoe', 'seeds', 'can', 'potato'].includes(s.mode)) d.mode = s.mode; if (s.tiers) { if (TIERS.includes(s.tiers.hoe)) d.tiers.hoe = s.tiers.hoe; if (TIERS.includes(s.tiers.can)) d.tiers.can = s.tiers.can; } if (s.scope === 'cell' || s.scope === 'zone') d.scope = s.scope; d.set = !!s.set; } return d; })();
+    const saveUi = () => { ui.set = true; try { localStorage.setItem(UIK, JSON.stringify({ mode: ui.mode, tiers: ui.tiers, scope: ui.scope, set: 1 })); } catch (e) { /* 무시 */ } };
+
+    const petKey = () => {
+      const D = Pet.S && Pet.S.dog, st = typeof Baby !== 'undefined' && Baby.stage && Baby.stage() === 'baby' ? 'baby' : 'young';
+      const id = D ? breedOf(D.breed) : 'maltese', k = id + '-' + st;
+      return ANCH[k] ? k : 'maltese-' + st;
+    };
+    const dur = (ms) => FarmTrade.dur(ms);
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const stageName = { untouched: 'Untilled', tilled: 'Tilled', seeded: 'Seeded', sprout: 'Sprout', growing: 'Growing', ready: 'Ready' };
+
+    /* 칸 설명: 지금 단계 · 다음에 할 일 · 남은 시간 */
+    function cellInfo(c, now) {
+      const st = F.stage(c, now);
+      if (st === 'untouched') return { st, a: 'Untilled', b: 'Till it with a hoe' };
+      if (st === 'tilled') return { st, a: 'Tilled', b: 'Ready for a seed' };
+      if (st === 'ready') return { st, a: 'Ready', b: 'Harvest it' };
+      const done = c.waters.filter((t) => t + F.DAY <= now).length, last = c.waters[c.waters.length - 1];
+      if (F.readyForWater(c, now)) return { st, a: stageName[st], b: 'Water it now' };
+      if (c.waters.length > done && last !== undefined) return { st, a: stageName[st], b: 'Growing', ms: last + F.DAY - now };
+      return { st, a: stageName[st], b: 'Water it' };
+    }
+
+    /* ───────── 방 입구 ───────── */
+    function wire(sec) {
+      try { C.touch(); } catch (e) { /* 무시 */ }
+      const hud = sec && sec.querySelector('.pr-hud');
+      if (!hud || sec.classList.contains('pr-empty') || hud.querySelector('.pr-farm')) return;
+      const b = h('button', 'pr-farm', `<img src="${A}shop/potato.png" alt="" draggable="false">`); b.type = 'button'; b.setAttribute('aria-label', 'Potato farm');
+      b.addEventListener('click', () => { Sound.tap(); Shell.go(Screen); });
+      hud.appendChild(b);
+    }
+
+    /* ───────── 상점 Farm 탭 ───────── */
+    const GOODS = [
+      { item: 'hoe', tier: 'basic', price: 10, uses: 1, name: 'Basic Hoe', ic: 'hoe_basic' }, { item: 'can', tier: 'basic', price: 10, uses: 1, name: 'Basic Can', ic: 'can_basic' }, { item: 'seeds', tier: '', price: 10, uses: 10, name: 'Seeds', ic: 'seeds' },
+      { item: 'hoe', tier: 'silver', price: 20, uses: 3, name: 'Silver Hoe', ic: 'hoe_silver' }, { item: 'can', tier: 'silver', price: 20, uses: 3, name: 'Silver Can', ic: 'can_silver' },
+      { item: 'hoe', tier: 'gold', price: 30, uses: 5, name: 'Gold Hoe', ic: 'hoe_gold' }, { item: 'can', tier: 'gold', price: 30, uses: 5, name: 'Gold Can', ic: 'can_gold' },
+    ].map((g, i) => Object.assign(g, { i })).sort((a, b) => a.price - b.price || a.i - b.i);
+    const owned = (g, s) => (g.item === 'seeds' ? s.st.seeds : s.st.tools[g.item][g.tier]) | 0;
+    function shopBody(body, H) {
+      let off = null, alive = true;
+      const wrap = h('div', 'fm-shop-tab'); body.appendChild(wrap);
+      const msgLoad = () => { wrap.innerHTML = '<p class="fm-load"><span class="spin"></span></p>'; };
+      function fill() {
+        if (!wrap.isConnected) { if (off) off(); alive = false; return; }
+        const s = C.snap();
+        if (!s) { msgLoad(); return; }
+        const fresh = !s.pend && s.st.seeds === 0 && F.TIERS && ['hoe', 'can'].every((k) => TIERS.every((t) => !s.st.tools[k][t])) && s.st.cells.every((c) => !c.tilled && c.plantedAt === null);
+        wrap.innerHTML = `${s.live ? '' : `<p class="fm-chip pr big"><b>Practice</b>${coin()}<b>${s.coins}</b></p>`}
+          ${fresh ? `<div class="fm-combo" role="img" aria-label="Starter set: Basic Hoe, Silver Can, Seeds, 40 coins"><img src="${A}shop/hoe_basic.png" alt="" draggable="false"><i>+</i><img src="${A}shop/can_silver.png" alt="" draggable="false"><i>+</i><img src="${A}shop/seeds.png" alt="" draggable="false"><i>=</i><b>40</b>${coin()}</div>` : ''}
+          <div class="shop-grid fm-goods"></div>
+          <button class="fm-stall" type="button" aria-label="Potato market"><img src="${A}shop/mole_stall.png" alt="" draggable="false"></button>`;
+        const grid = wrap.querySelector('.fm-goods');
+        GOODS.forEach((g, i) => {
+          const n = owned(g, s), rec = fresh && ((g.item === 'hoe' && g.tier === 'basic') || (g.item === 'can' && g.tier === 'silver') || g.item === 'seeds');
+          const c = h('div', 'tile-card sh-item sh-care fm-good' + (rec ? ' rec' : '')); c.style.setProperty('--i', i);
+          c.innerHTML = `<span class="sh-ic"><img src="${A}shop/${g.ic}.png" alt="" draggable="false">${n ? `<em class="fm-own" aria-label="You have ${n}">${n}</em>` : ''}</span><b>${g.name}</b><span class="have get">×${g.uses}</span>
+            <button class="buy${s.coins < g.price ? ' short' : ''}" type="button" aria-label="Buy ${g.name} for ${g.price} coins">${coin()}<span>${g.price}</span></button>`;
+          const buy = c.querySelector('.buy');
+          buy.addEventListener('click', async () => {
+            if (!H.once()) return;
+            const cur = C.snap(); if (!cur) return;
+            if (cur.coins < g.price) { H.refuse(buy, { why: 'coins', zero: cur.coins === 0 }); return; }
+            const r = await C.run({ type: 'buy', item: g.item, tier: g.tier || undefined });
+            if (!alive || !wrap.isConnected) return;
+            if (!r.ok) { if (r.err === 'coins') H.refuse(buy, { why: 'coins' }); else { try { Sound.error(); } catch (e) { /* 무시 */ } H.say(MSG[r.err] != null ? MSG[r.err] : 'Please try again.', 'warn'); } fill(); return; }
+            try { Sound.cash(); } catch (e) { /* 무시 */ }
+            H.say(`You got ${g.name}!`); fill();
+          });
+          grid.appendChild(c);
+        });
+        const stall = wrap.querySelector('.fm-stall');
+        stall.addEventListener('click', () => { Sound.tap(); FarmTrade.open({ from: stall, onClose: () => { if (alive && wrap.isConnected) fill(); } }); });
+      }
+      off = C.on(() => { if (alive && wrap.isConnected && !document.querySelector('.fm-bg')) fill(); });
+      fill();
+      if (C.live() && C.stale()) C.load().then(() => { if (alive) fill(); }).catch(() => { if (alive && !C.snap()) wrap.innerHTML = '<p class="fm-load off">' + IC.off + '</p>'; });
+    }
+
+    /* ───────── 밭 화면 ───────── */
+    const Screen = {
+      id: 'farm',
+      unmount() { if (Screen.end) { Screen.end(); Screen.end = null; } },
+      mount(v) {
+        waitReady(v, () => {
+          const D0 = Pet.S && Pet.S.dog;
+          if (!D0 || D0.stub) { Shell.go(Room, {}); return; }
+          Shell.title('Potato Farm'); Shell.back(() => Shell.go(Room, {})); try { Sound.song('calm'); } catch (e) { /* 무시 */ }
+          v.classList.remove('scroll');
+          C.sync();
+          const root = h('section', 'fm');
+          root.innerHTML = `<div class="fm-land"><div class="fm-hud"><span class="fm-w" aria-label="Wallet">${coin()}<b></b></span><span class="fm-chips"><span class="fm-chip pr" hidden>Practice</span><span class="fm-chip pd" hidden aria-label="Waiting to confirm">${IC.clock}</span><span class="fm-chip off" hidden aria-label="Offline">${IC.off}</span></span><span class="fm-po" aria-label="Potatoes in storage"><img src="${A}shop/potato.png" alt="" draggable="false"><b></b><small>/50</small></span></div>
+              <div class="fm-plots" role="grid" aria-label="Potato field"></div>
+              <div class="fm-pet"><div class="fm-art"></div></div>
+              <div class="fm-tip" role="status" hidden></div><p class="fm-toast" role="status" aria-live="polite"></p></div>
+            <div class="fm-bar"><div class="fm-modes" role="radiogroup" aria-label="Tool"></div><div class="fm-opts"><div class="fm-tiers" role="radiogroup" aria-label="Tier"></div><div class="fm-scope" role="radiogroup" aria-label="Range" hidden></div><button class="fm-shopb" type="button" aria-label="Shop">${IC.bag}</button></div></div>`;
+          v.appendChild(root);
+          const q = (s) => root.querySelector(s);
+          const land = q('.fm-land'), plotsEl = q('.fm-plots'), petEl = q('.fm-pet'), art = q('.fm-art'), tip = q('.fm-tip'), toastEl = q('.fm-toast');
+          let alive = true, seq = 0, hold = null, inflight = false, lastCell = -1, lastAct = 'till', tipI = -1, tipT = 0, toastT = 0, fxT = 0, homeT = 0, pk = petKey();
+          const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+          /* 5개 구역 × 10칸 */
+          const plots = [];
+          for (let z = 0; z < 5; z++) {
+            const zone = h('div', 'fm-zone'); zone.dataset.z = z; zone.setAttribute('role', 'row');
+            for (let k = 0; k < 10; k++) {
+              const i = z * 10 + k;
+              const b = h('button', 'fm-plot', '<img class="soil" alt="" draggable="false"><img class="crop" alt="" draggable="false" hidden>'); b.type = 'button'; b.dataset.i = i; b.setAttribute('role', 'gridcell'); b.tabIndex = i === 0 ? 0 : -1;
+              zone.appendChild(b); plots.push(b);
+            }
+            plotsEl.appendChild(zone);
+          }
+          const idle = () => { art.style.backgroundImage = `url("${A}pets/idle/${pk}.webp")`; art.style.backgroundSize = '100% 100%'; art.style.backgroundPosition = 'center'; };
+          const frame = (url, n) => { art.style.backgroundImage = `url("${url}")`; art.style.backgroundSize = '300% 200%'; art.style.backgroundPosition = `${n % 3 * 50}% ${n < 3 ? 0 : 100}%`; };
+          const sheetUrl = (name) => `${A}pets/motion/${pk}/${name}.webp`;
+          idle();
+
+          /* ── 그리기 ── */
+          const targets = (i, m) => { m = m || ui.mode; return m === 'hoe' || m === 'can' || ui.scope === 'zone' ? F.bedIndices(i) : [i]; };
+          function setSrc(el, u) { if (el.getAttribute('src') !== u) el.setAttribute('src', u); }
+          function paint() {
+            const s = C.snap(); if (!s) return;
+            const st = s.st, cells = st.cells;
+            for (let i = 0; i < 50; i++) {
+              const c = hold && hold.set.has(i) ? hold.cells[i] : cells[i], b = plots[i];
+              const stg = F.stage(c, s.now), soil = !c.tilled ? 'soil-untouched' : F.wet(c, s.now) ? 'soil-tilled-wet' : 'soil-tilled-dry';
+              setSrc(b.firstChild, `${A}field/${soil}.png`);
+              const crop = b.lastChild, cs = stg === 'seeded' || stg === 'sprout' || stg === 'growing' || stg === 'ready' ? stg : '';
+              if (cs) { setSrc(crop, `${A}field/crop-${cs}.png`); crop.hidden = false; } else crop.hidden = true;
+              const due = !!c.plantedAt && F.readyForWater(c, s.now);
+              b.classList.toggle('due', due); b.classList.toggle('ready', stg === 'ready');
+              const al = `Zone ${Math.floor(i / 10) + 1}, cell ${i % 10 + 1}: ${stageName[stg]}${due ? ', needs water' : ''}`;
+              if (b.getAttribute('aria-label') !== al) b.setAttribute('aria-label', al);
+            }
+            q('.fm-w b').textContent = String(s.coins); q('.fm-w').hidden = s.live;      // 로그인하면 윗줄의 지갑이 곧 이 지갑 — 연습 때만 따로 보여 줌
+            q('.fm-po b').textContent = String(st.potatoes | 0);
+            q('.fm-po').classList.toggle('full', (st.potatoes | 0) >= 50);
+            q('.fm-chip.pr').hidden = s.live; q('.fm-chip.pd').hidden = !s.pend; q('.fm-chip.off').hidden = !(s.live && s.stale);
+            if (!ui.set) {      // 처음 한 번만: 가진 가장 낮은 등급을 기본으로 (이후에는 고른 대로, 다 쓴 도구는 자동으로 바꾸지 않음)
+              for (const k of ['hoe', 'can']) { if (!st.tools[k][ui.tiers[k]]) { const t = TIERS.find((x) => st.tools[k][x] > 0); if (t) ui.tiers[k] = t; } }
+            }
+            paintBar(s);
+          }
+          function paintBar(s) {
+            const st = s.st, modes = q('.fm-modes');
+            if (!modes.children.length) {
+              for (const [m, label] of MODES) {
+                const b = h('button', 'fm-mode', '<img alt="" draggable="false"><b class="n"></b>'); b.type = 'button'; b.dataset.m = m; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', label);
+                b.addEventListener('click', () => { Sound.tap(); ui.mode = m; saveUi(); paint(); });
+                modes.appendChild(b);
+              }
+            }
+            for (const b of modes.children) {
+              const m = b.dataset.m, on = m === ui.mode; b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on);
+              const imgEl = b.firstChild, n = b.lastChild;
+              if (m === 'hoe') { setSrc(imgEl, `${A}shop/hoe_${ui.tiers.hoe}.png`); n.textContent = String(st.tools.hoe[ui.tiers.hoe] | 0); }
+              else if (m === 'can') { setSrc(imgEl, `${A}shop/can_${ui.tiers.can}.png`); n.textContent = String(st.tools.can[ui.tiers.can] | 0); }
+              else if (m === 'seeds') { setSrc(imgEl, `${A}shop/seeds.png`); n.textContent = String(st.seeds | 0); }
+              else { setSrc(imgEl, `${A}shop/potato.png`); n.textContent = String(st.potatoes | 0); }
+              b.classList.toggle('zero', n.textContent === '0');
+            }
+            const tiers = q('.fm-tiers'), scope = q('.fm-scope'), gear = ui.mode === 'hoe' ? 'hoe' : ui.mode === 'can' ? 'can' : '';
+            tiers.hidden = !gear; scope.hidden = !!gear;
+            if (gear) {
+              if (tiers.dataset.g !== gear) { tiers.dataset.g = gear; tiers.replaceChildren(); }
+              if (!tiers.children.length) {
+                for (const t of TIERS) {
+                  const b = h('button', 'fm-tier', '<img alt="" draggable="false"><b></b>'); b.type = 'button'; b.dataset.t = t; b.setAttribute('role', 'radio');
+                  b.addEventListener('click', () => { Sound.tap(); ui.tiers[gear] = t; saveUi(); paint(); });
+                  tiers.appendChild(b);
+                }
+              }
+              for (const b of tiers.children) {
+                const t = b.dataset.t, n = st.tools[gear][t] | 0, on = ui.tiers[gear] === t;
+                setSrc(b.firstChild, `${A}shop/${gear}_${t}.png`); b.lastChild.textContent = `×${n}`;
+                b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on); b.classList.toggle('zero', !n);
+                b.setAttribute('aria-label', `${TIER_NAME[t]} ${gear === 'hoe' ? 'hoe' : 'can'}, ${n} left`);
+              }
+            } else {
+              if (!scope.children.length) {
+                for (const [k, ic, lb] of [['cell', IC.cell, 'One cell'], ['zone', IC.zone, 'Whole zone']]) {
+                  const b = h('button', 'fm-sc', ic); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', lb);
+                  b.addEventListener('click', () => { Sound.tap(); ui.scope = k; saveUi(); paint(); });
+                  scope.appendChild(b);
+                }
+              }
+              for (const b of scope.children) { const on = ui.scope === b.dataset.k; b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on); }
+            }
+          }
+
+          /* ── 알림 · 칸 설명 ── */
+          function toast(t) { toastEl.textContent = t || ''; toastEl.classList.toggle('on', !!t); clearTimeout(toastT); if (t) toastT = setTimeout(() => { toastEl.classList.remove('on'); }, 2400); }
+          function tipText(i) {
+            const s = C.snap(); if (!s) return '';
+            const c = (hold && hold.set.has(i) ? hold.cells[i] : s.st.cells[i]), x = cellInfo(c, s.now);
+            return `<b>${x.a}</b><span>${x.ms != null ? `Grows in ${dur(x.ms)}` : x.b}</span>`;
+          }
+          function showTip(i) {
+            tipI = i; clearTimeout(tipT);
+            const html = tipText(i); if (!html) { tip.hidden = true; return; }
+            tip.innerHTML = html; tip.hidden = false;
+            const L = land.getBoundingClientRect(), r = plots[i].getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+            let x = r.left - L.left + r.width / 2 - tw / 2; x = Math.max(4, Math.min(L.width - tw - 4, x));
+            let y = r.top - L.top - th - 4; if (y < 38) y = r.bottom - L.top + 4;
+            tip.style.left = x + 'px'; tip.style.top = y + 'px';
+            tipT = setTimeout(() => { tip.hidden = true; tipI = -1; }, 4500);
+          }
+
+          /* ── 펫 ── */
+          function place(instant) {
+            if (lastCell < 0) { petEl.style.left = '10%'; petEl.style.top = '99%'; return; }
+            const L = land.getBoundingClientRect(), cell = plots[lastCell].getBoundingClientRect(); if (!L.width) return;
+            const ax = (ANCH[pk] || [232, 232, 232, 232])[COL[lastAct]], size = petEl.getBoundingClientRect().width || 80;
+            const x = cell.left - L.left + cell.width * .5 - (ax / 320 - .5) * size, y = cell.top - L.top + cell.height * .71 + (.85 - 263 / 320) * size;
+            if (instant) petEl.classList.add('now');
+            petEl.style.left = (100 * x / L.width) + '%'; petEl.style.top = (100 * y / L.height) + '%';
+            if (instant) { void petEl.offsetWidth; petEl.classList.remove('now'); }
+          }
+          const clearFx = () => { land.querySelectorAll('.work-fx').forEach((n) => n.remove()); };
+          function release() { if (hold) { hold = null; paint(); } }
+          function stopAnim() { seq++; clearTimeout(fxT); clearTimeout(homeT); petEl.classList.remove('go'); release(); clearFx(); idle(); }
+          async function walkLoop(my, ms) {
+            const url = sheetUrl('approach'), im = new Image(); im.src = url;
+            await im.decode().catch(() => { /* 무시 */ });
+            if (my !== seq || !im.naturalWidth) return;
+            const end = performance.now() + ms; let n = 0;
+            while (my === seq && performance.now() < end) { frame(url, n % 6); n++; await wait(55); }
+          }
+          async function play(i, act, tier, changed, before) {
+            stopAnim(); const my = seq; lastCell = i; lastAct = act;
+            hold = { cells: before, set: new Set(changed) }; paint();
+            if (reduced()) { place(true); release(); return; }
+            petEl.classList.add('go'); place(false);
+            const name = act === 'plant' ? 'sow' : act === 'harvest' ? 'harvest' : `${act === 'till' ? 'till' : 'water'}-${disk(tier)}`, url = sheetUrl(name);
+            const sheet = new Image(); sheet.src = url;
+            await Promise.all([wait(380), walkLoop(my, 360), sheet.decode().catch(() => { /* 무시 */ })]);
+            if (my !== seq) return;
+            petEl.classList.remove('go');
+            if (!sheet.naturalWidth) { release(); idle(); return; }
+            for (let f = 0; f < 6; f++) {
+              if (my !== seq) return;
+              frame(url, f);
+              if (f === CONTACT[act]) {
+                release();
+                if (act === 'water' || act === 'harvest') for (const j of changed) { if (j === i) continue; const fx = h('span', 'work-fx ' + act); fx.style.animationDelay = (Math.abs(j - i) * 35) + 'ms'; plots[j].appendChild(fx); }
+              }
+              await wait(FRAME_MS[f]);
+            }
+            if (my !== seq) return;
+            idle(); release();
+            fxT = setTimeout(() => { if (my === seq) clearFx(); }, 520);
+          }
+
+          /* ── 눌렀을 때 ── */
+          const ACT = { hoe: 'till', can: 'water', seeds: 'plant', potato: 'harvest' };
+          function cmdFor(i) {
+            const m = ui.mode;
+            if (m === 'hoe') return { type: 'till', index: i, tier: ui.tiers.hoe };
+            if (m === 'can') return { type: 'water', index: i, tier: ui.tiers.can };
+            if (m === 'seeds') return { type: ui.scope === 'zone' ? 'plantBed' : 'plant', index: i };
+            return { type: ui.scope === 'zone' ? 'harvestBed' : 'harvest', index: i };
+          }
+          async function tap(i) {
+            if (inflight) return;
+            const s = C.snap(); if (!s) { toast('Loading…'); return; }
+            stopAnim();
+            const cmd = cmdFor(i);
+            let pre = '';      // 서버와 같은 규칙으로 미리 확인 — 안 되는 일은 보내지 않음 (도구·씨앗은 줄지 않음)
+            try { F.apply(Object.assign({}, s.st, { coins: s.coins, version: 1 }), cmd, { now: Math.max(s.now, s.st.lastActionAt || 0) }); } catch (e) { const c = String(e && e.message || ''); if (MSG[c] && c !== 'coins') pre = c; }
+            if (pre) { showTip(i); toast(MSG[pre]); try { Sound.error(); } catch (e) { /* 무시 */ } return; }
+            inflight = true; plots[i].classList.add('busy');
+            const r = await C.run(cmd);
+            inflight = false; plots[i].classList.remove('busy');
+            if (!alive) return;
+            if (!r.ok) {
+              paint(); showTip(i);
+              if (r.pending) toast(MSG[r.err] || ''); else if (r.err !== 'busy') { toast(MSG[r.err] != null ? MSG[r.err] : 'Try again.'); try { Sound.error(); } catch (e) { /* 무시 */ } }
+              return;
+            }
+            const changed = targets(i, ui.mode).filter((j) => !same(r.before.cells[j], r.after.cells[j]));
+            if (!changed.length) { paint(); showTip(i); return; }
+            const act = ACT[ui.mode], tier = ui.mode === 'hoe' ? ui.tiers.hoe : ui.mode === 'can' ? ui.tiers.can : '';
+            try { if (act === 'harvest') Sound.cash && Sound.pop && Sound.pop(); else Sound.tap(); } catch (e) { /* 무시 */ }
+            play(i, act, tier, changed, r.before.cells);
+            showTip(i);
+          }
+          const mark = (i, on) => { for (const j of (on ? targets(i) : [])) plots[j].classList.add('mk'); if (!on) plots.forEach((b) => b.classList.remove('mk')); };
+          plotsEl.addEventListener('click', (e) => { const b = e.target.closest('.fm-plot'); if (b) tap(+b.dataset.i); });
+          plotsEl.addEventListener('pointerdown', (e) => { const b = e.target.closest('.fm-plot'); if (b) mark(+b.dataset.i, true); });
+          for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) plotsEl.addEventListener(ev, () => mark(0, false));
+          plotsEl.addEventListener('keydown', (e) => {
+            const b = e.target.closest('.fm-plot'); if (!b) return;
+            const i = +b.dataset.i, z = Math.floor(i / 10), k = i % 10, col = k % 5, row = z * 2 + Math.floor(k / 5);
+            const at = (r, c) => { const zz = Math.floor(r / 2); return zz * 10 + (r % 2) * 5 + c; };
+            let nr = row, nc = col;
+            if (e.key === 'ArrowRight') nc = Math.min(4, col + 1); else if (e.key === 'ArrowLeft') nc = Math.max(0, col - 1); else if (e.key === 'ArrowDown') nr = Math.min(9, row + 1); else if (e.key === 'ArrowUp') nr = Math.max(0, row - 1); else return;
+            e.preventDefault(); const n = plots[at(nr, nc)]; plots.forEach((p) => { p.tabIndex = -1; }); n.tabIndex = 0; n.focus(); mark(+n.dataset.i, true);
+          });
+          plotsEl.addEventListener('focusout', () => mark(0, false));
+          q('.fm-shopb').addEventListener('click', () => { Sound.tap(); Shell.go(Shop, { tab: 'farm' }); });
+
+          /* ── 그림 미리 받기 (현재 펫의 서 있는 그림 + 동작 9장) ── */
+          (function preload() {
+            const urls = [`${A}pets/idle/${pk}.webp`, sheetUrl('approach'), sheetUrl('till-worn'), sheetUrl('sow'), sheetUrl('water-worn'), sheetUrl('harvest'), sheetUrl('till-silver'), sheetUrl('water-silver'), sheetUrl('till-gold'), sheetUrl('water-gold')];
+            urls.forEach((u, n) => setTimeout(() => { if (alive) { const im = new Image(); im.src = u; } }, n * 120));
+          })();
+
+          /* ── 갱신: 상태가 바뀌면 · 시간이 지나면 ── */
+          const offSub = C.on(() => { if (alive) paint(); });
+          const tick = setInterval(() => { if (!alive) return; if (!hold) paint(); if (tipI >= 0 && !tip.hidden) { const t = tipText(tipI); if (t && tip.innerHTML !== t) tip.innerHTML = t; } }, 2000);
+          const poll = setInterval(() => { if (alive && C.live() && !document.hidden && !C.busy() && !C.pend()) C.load().catch(() => { /* 무시 */ }); }, 45000);
+          const vis = () => { if (!document.hidden && alive) { paint(); if (C.live() && !C.busy()) { if (C.pend()) C.settle(); else C.load().catch(() => { /* 무시 */ }); } } };
+          document.addEventListener('visibilitychange', vis);
+          const onRez = () => place(true); window.addEventListener('resize', onRez);
+          Screen.end = () => { alive = false; seq++; clearInterval(tick); clearInterval(poll); clearTimeout(tipT); clearTimeout(toastT); clearTimeout(fxT); clearTimeout(homeT); offSub(); document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', onRez); };
+
+          if (!C.snap()) { land.classList.add('wait'); }
+          paint(); place(true);
+          if (C.live()) C.load().then(() => { if (alive) { land.classList.remove('wait'); paint(); } }).catch(() => { if (alive) { land.classList.remove('wait'); paint(); toast(MSG.net); } });
+          requestAnimationFrame(() => place(true));
+        });
+      },
+    };
+    return { wire, shopBody, Screen, cellInfo, petKey, ANCH };
+  })();
   /* ═════════ 218단계: 화면 자판 (휴대폰 자판 대신) ═════════
      · 타자 연습처럼 답을 쳐야 하는 곳(낱말 소나기 등)에서 휴대폰 자판을 띄우지 않고, 화면 아래 그린 자판을 눌러 입력
      · 한국어 = 두벌식 (⇧로 ㅃㅉㄸㄲㅆㅒㅖ) · 일본어 = 히라가나 50음 (゛゜ 小 ー). 가타카나 답도 히라가나로 맞음 (JV.norm)
@@ -21978,7 +23013,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       } catch (e) { console.warn('cloud wipe', e); return false; }
     }
     const label = () => (user ? (user.email || 'Google account') : 'Sign in with Google');
-    window.__cloud = { get user() { return user; }, get status() { return status; }, push, pull: () => (user ? pull() : null), fake: (u) => { user = u; status = u ? 'in' : 'out'; tell(); } };      // 확인용 (fake = 늦게 온 로그인 확인 흉내)
+    let fakeTok = '';      // 검사 전용: fake(사용자, 임시 토큰)으로만 채워짐 (밭 서버 호출 확인용, 서버가 어차피 토큰을 검증함)
+    window.__cloud = { get user() { return user; }, get status() { return status; }, push, pull: () => (user ? pull() : null), fake: (u, tok) => { user = u; fakeTok = u && tok ? String(tok) : ''; status = u ? 'in' : 'out'; tell(); } };      // 확인용 (fake = 늦게 온 로그인 확인 흉내)
     async function yutToken() {
       if (!user) return null;
       const c = await client(), {data, error} = await c.auth.getSession();
@@ -22009,6 +23045,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         me: () => (user ? user.id : ''),
       },
       /* 293단계: 한글 우박 실시간 (Realtime Broadcast · Presence) */ async channel(name, opts) { const c = await client(); return c.channel(name, opts); }, async dropChannel(ch) { try { const c = await client(); await c.removeChannel(ch); } catch (e) { /* 무시 */ } },
+      /* 감자밭: 서버 함수 호출에 필요한 것 (로그인했을 때만 uid가 있음) — 서버가 계정·시각·시세·행동 번호를 확인함 */
+      farm: {
+        uid: () => (user && !Pet.gradTry ? user.id : ''),
+        url: SB_URL + '/functions/v1/farm', key: SB_KEY,
+        async token() { if (fakeTok) return fakeTok; try { const c = await client(); const { data } = await c.auth.getSession(); return data && data.session ? data.session.access_token : ''; } catch (e) { return ''; } },
+        flush: () => push(),
+      },
       onChange(f) { subs.add(f); return () => subs.delete(f); } };
   })();
   /* ═════════ 226단계: 명예의 전당 (Hall of Fame) — 링고펫 사용자 전체의 누적 XP 순위 ═════════
