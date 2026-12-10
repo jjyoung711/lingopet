@@ -57,7 +57,7 @@ function screen(name) {
 }
 function clearSel() { selShelf = null; selHand.clear(); selManual = false; }
 function toStart() {
-  clearTimeout(aiTimer); aiTimer = 0;
+  clearTimeout(aiTimer); aiTimer = 0; stopIntro();
   if (online) { online = false; room = null; noEnterUntil = Date.now() + 4000; const n = net; if (n) Promise.race([n.leave(), wait(2500)]).catch(() => {}); }
   mode = ''; local = null; view = null; busy = false; shownN = 0; clearSel();
   if (dialog.open) { sheetView = ''; dialog.close(); }
@@ -281,7 +281,8 @@ function startAI(n) {
   mode = 'ai'; online = false; busy = false; shownN = 0; coins = 0; clearSel();
   screen('match'); view = null; render(R.viewFor(local, 0)); gid = local.gid;
   say('내 사진 3장, 진열대 4장');
-  runAI();
+  const g = local.gid; busy = true; paintPick();
+  playIntro(view).then(() => { if (mode !== 'ai' || !local || local.gid !== g) return; busy = false; render(view); runAI(); });
 }
 function runAI() {
   clearTimeout(aiTimer);
@@ -415,22 +416,85 @@ function enterOnline(rm) {
   lobbyKey = ''; lobbyHad = false; drawInvite(null);
   online = true; mode = 'online'; room = rm; local = null; busy = false; coins = 0; clearSel();
   screen('match'); view = null; shownN = 0;
-  show(rm.view, { quiet: true }).then(maybeResult);
+  show(rm.view, { quiet: true }).then(() => { introOnline(rm.view); maybeResult(); });
 }
 function applyOnline(v) {
-  if (view && v.gid !== view.gid) { shownN = 0; view = null; resultFor = ''; }
+  const fresh = view && v.gid !== view.gid;
+  if (fresh) { shownN = 0; view = null; resultFor = ''; }
   busy = false;
-  show(v).then(() => { maybeResult(); });
+  show(v, { quiet: fresh }).then(() => { if (fresh) introOnline(v); maybeResult(); });
+}
+const introSeen = new Set();
+function introOnline(v) {      // 새 판을 처음 볼 때만 (판 중간에 다시 들어오면 건너뜀)
+  if (!v || v.phase !== 'play' || v.turn !== 0 || introSeen.has(v.gid)) return;
+  introSeen.add(v.gid); busy = true; paintPick();
+  playIntro(v).then(() => { if (mode !== 'online') return; busy = false; render(view); });
 }
 function endOnline(msg) { online = false; room = null; toStart(); tip(msg); }
-/* 차례인 사람이 오래 안 두면 서버에 알림 (서버가 끊김 45초 → 이탈 · 1분 → 그 턴만 AI 로 판단) */
+/* ── 시작 연출: 3·2·1 → 순서 룰렛 (윷놀이와 같음: 프로필이 나란히 · 딩딩딩 돌다 '띵!' = 첫 사람 → 2·3·4번) ──
+   순서는 판이 정한 그대로 (첫 사람 = view.first · 그 뒤 = 자리 순서) — 어느 화면에서나 같음 · 누르면 빨리 넘김 */
+const intro = { el: null, on: false, skip: false, tok: 0 };
+async function playIntro(v) {
+  if (intro.el) intro.el.remove();
+  const n = v.n, first = v.first, fast = reduced(), tok = ++intro.tok;      // 새로 시작하면 앞의 연출은 멈춤
+  intro.on = true; intro.skip = false;
+  const el = document.createElement('div'); el.className = 'intro';
+  el.innerHTML = '<b class="cd" aria-hidden="true"></b><div class="roul">' + v.seats.map((x, i) => `<div class="rp" style="--c:${SEATC[i]}"><i class="ord"></i><img src="${PET(x.pet)}" alt="" draggable="false"><span>${String(seatName(v, i)).replace(/[&<>]/g, '')}</span></div>`).join('') + '</div>';
+  el.addEventListener('pointerdown', () => { intro.skip = true; });
+  document.body.append(el); intro.el = el;
+  const gone = () => intro.tok !== tok, nap = (ms) => (intro.skip || gone() ? Promise.resolve() : wait(ms)), ding = (...a) => { if (!intro.skip && !gone()) Snd.bell(...a); };
+  const cards = [...el.querySelectorAll('.rp')], cd = el.querySelector('.cd');
+  const order = (k) => { const i = (first + k) % n; cards[i].classList.add('set'); const o = cards[i].querySelector('.ord'); o.textContent = k + 1; o.classList.add('on'); };
+  say(seatName(v, first) + '부터 시작');
+  if (!fast) {
+    for (const num of [3, 2, 1]) { cd.textContent = num; cd.classList.remove('pop'); void cd.offsetWidth; cd.classList.add('pop'); ding(num === 1 ? 880 : 620, 0.15, 0.28); await nap(780); }
+    cd.textContent = '';
+    const laps = Math.max(2, Math.ceil(8 / n)), total = laps * n + first;
+    let at = -1;
+    for (let k = 0; k <= total; k++) {      // 딩딩딩… 점점 느려짐
+      const i = k % n; if (at >= 0) cards[at].classList.remove('hot'); cards[i].classList.add('hot'); at = i;
+      if (k < total) { ding(700 + (k % n) * 70, 0.13, 0.16); await nap(80 + 250 * Math.pow(k / total, 3)); }
+    }
+    cards[first].classList.remove('hot'); cards[first].classList.add('win'); ding(1320, 0.3, 0.95); ding(1980, 0.1, 0.8);      // 띵!
+    try { navigator.vibrate && navigator.vibrate(14); } catch (e) { /* 무시 */ }
+    order(0); await nap(650);
+    for (let k = 1; k < n; k++) { order(k); ding(980, 0.12, 0.22); await nap(420); }
+    await nap(900);
+  } else { cards[first].classList.add('win'); for (let k = 0; k < n; k++) order(k); await wait(1200); }
+  el.classList.add('out'); await wait(fast || gone() ? 0 : 300);
+  el.remove(); if (gone()) return; intro.el = null; intro.on = false;
+}
+function stopIntro() { intro.tok++; if (intro.el) intro.el.remove(); intro.el = null; intro.on = false; }
+
+/* ── 한 턴 15초: 참가자 칸 아래 막대가 줄어듦 (내 차례 = 주황 · 남의 차례 = 그 사람 색 · 마지막 5초 빨강) ──
+   AI 대전: 내 시간이 끝나면 간단한 수(바로 붙이기 수준)로 대신 둠 · 창을 연 동안은 멈춤
+   친구 대전: 시간이 끝나면 내 화면이 서버에 알림 → 서버가 같은 간단한 수로 둠. 남의 차례도 2초 더 지나면 알림 (끊겼으면 45초 뒤 이탈 → AI) */
+let tKey = '', tSince = 0, tFired = 0, tTick = -1;
 setInterval(() => {
-  if (!online || !net || !view || view.phase !== 'play' || view.cur === view.me || busy || document.hidden) return;
-  const s = net.getSnapshot(), rm = s && s.room; if (!rm) return;
-  const idle = Date.now() - Date.parse(rm.updated);
-  if (idle < 46000 || Date.now() - nudgeAt < 8000) return;
-  nudgeAt = Date.now(); net.nudge(view.turn).catch(() => {});
-}, 5000);
+  const bar = $('tbar'); if (!bar) return;
+  const live = !!view && view.phase === 'play' && !busy && !intro.on && ((mode === 'ai' && view.cur === view.me && !dialog.open) || (mode === 'online' && online));
+  const key = live ? view.gid + ':' + view.turn : '';
+  if (key !== tKey) { tKey = key; tSince = Date.now(); tFired = 0; tTick = -1; }
+  if (!key) { bar.classList.remove('on', 'low', 'mine'); return; }
+  const left = R.TURN_MS - (Date.now() - tSince), mine = view.cur === view.me;
+  bar.classList.add('on'); bar.classList.toggle('mine', mine); bar.classList.toggle('low', mine && left < 5000);
+  bar.style.setProperty('--c', SEATC[view.cur] || '#999');
+  bar.firstElementChild.style.transform = 'scaleX(' + Math.max(0, Math.min(1, left / R.TURN_MS)).toFixed(3) + ')';
+  const sec = Math.ceil(left / 1000); if (mine && sec <= 3 && sec >= 1 && sec !== tTick) { tTick = sec; Snd.bell(sec === 1 ? 760 : 620, 0.08, 0.12); }
+  if (left > 0) return;
+  if (mode === 'ai') { if (tFired) return; tFired = Date.now(); timeUp(); return; }
+  const lateFor = mine ? 0 : 2000;      // 남의 차례는 2초 더 기다렸다가 (그 사람 화면이 먼저 알리게)
+  if (-left < lateFor || (tFired && Date.now() - tFired < 4000) || !net || document.hidden) return;
+  tFired = Date.now();
+  if (mine) { clearSel(); paintPick(); tip('시간 끝! 대신 뒀어요'); }
+  net.nudge(view.turn).catch(() => {});
+}, 200);
+function timeUp() {      // AI 대전에서 내 시간이 끝남
+  if (mode !== 'ai' || !local || busy || R.current(local) !== 0) return;
+  const mv = R.simpleMove(local, 0, Math.random, 2); if (!mv) return;
+  clearSel(); tip('시간 끝! 대신 뒀어요');
+  commit(mv);
+}
 
 const TEAM = ['#e0785c', '#4f9a6e', '#4a8fd0', '#9a6ad6'];
 function showLobby() {

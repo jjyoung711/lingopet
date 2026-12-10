@@ -3,18 +3,19 @@
 //   · 가져오기 take  — 진열대 사진 1장을 내 손으로 (손패 최대 6장 · 가져간 사진은 모두가 봄)
 //   · 붙이기  meld  — 진열대 사진 1장 + 같은 장면 내 사진 1장 이상을 한 묶음으로 앨범에. 묶음 장수 2·3·4·5장 = 1·3·6·10점
 //   · 정리    tidy  — 내 사진 1장 + 진열대 사진 1장을 버림
-//   턴이 끝나면 진열대를 채우고(새 사진은 맨 오른쪽) 내 덱에서 1장. 각자 8턴.
+//   턴이 끝나면 진열대를 채우고(새 사진은 맨 오른쪽) 내 덱에서 1장. 각자 12턴 (v4 — 8턴보다 모아서 붙이는 쪽이 더 이김: 모의 대전 74% → 89%).
 //   끝나면: 장면마다 앨범의 별 합이 혼자 가장 많은 사람 = 장면 왕 +3 · 네 장면을 모두 모은 사람 +3
 //   · 매치용 카드 ID(p0-03, c17 …)는 섞은 뒤에 붙임 → ID만 보고는 무슨 카드인지 알 수 없음. 포토카드 정의 ID(m)·소장 번호(own)와는 따로
 //   · 설계 근거(모의 대전): test/design_sim.mjs · design_sim2.mjs — 생각하는 쪽 승률이 예전 규칙 51% → 78%
-export const RULES = 3;
+export const RULES = 4;      // 4: 각자 12턴 · 공용 덱 벌 수 늘림 (3: 8턴) — 서버는 다른 버전으로 하던 방을 닫음
 export const SCENES = ['snack', 'bath', 'nap', 'play'];
 export const SCENE_KO = { snack: '간식', bath: '목욕', nap: '낮잠', play: '놀이' };
 export const STARS = [1, 2, 2, 3];      // 장면마다 1성 1장 · 2성 2장 · 3성 1장 → 16장
-export const TURNS = 8, HAND = 3, HAND_MAX = 6, SHELF = 4, KING = 3, COMPLETE = 3;
+export const TURNS = 12, HAND = 3, HAND_MAX = 6, SHELF = 4, KING = 3, COMPLETE = 3;
+export const TURN_MS = 15000;      // 한 턴 15초 — 지나면 간단한 수(바로 붙이기 수준)로 대신 둠 (화면·서버 같은 값)
 export const TABLE = [0, 0, 1, 3, 6, 10, 15, 21];      // 묶음 장수 → 점수 (한 장 더 붙일 때마다 +2, +3, +4 …)
 export const groupPoints = (n) => TABLE[Math.max(0, Math.min(n | 0, TABLE.length - 1))];
-export const poolSets = (n) => (n <= 3 ? 2 : 3);      // 공용 덱: 2·3인 32장 · 4인 48장 → 끝까지 진열대 4장
+export const poolSets = (n) => Math.ceil((n * TURNS + SHELF) / 16);      // 공용 덱 벌 수: 끝까지 진열대 4장이 차게 (12턴: 2인 2벌 · 3인 3벌 · 4인 4벌)
 
 /* 포토카드 시리즈 LP01 정의 (build/pc/photocards.js와 같은 순서 — 그림 파일 번호 = 순서 + 1) */
 export const TIERS = {

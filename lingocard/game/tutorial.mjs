@@ -1,4 +1,4 @@
-// 링고카드 — 세로 스와이프 튜토리얼 9단계 (시작 화면 오른쪽 위 '튜토리얼'에서 엶 · 열 때마다 같은 연습 카드) · 규칙 v3
+// 링고카드 — 세로 스와이프 튜토리얼 10단계 (시작 화면 오른쪽 위 '튜토리얼'에서 엶 · 열 때마다 같은 연습 카드) · 규칙 v3
 //   · 한 화면 = 한 단계 (세로 스크롤 스냅) · 위로 밀면 다음, 아래로 밀면 이전 · 이전/다음 단추·키보드도
 //   · 점수·합법 행동은 실제 게임과 같은 rules.mjs 함수(act·options·groupPoints·tally·kingsOf·standings)를 부름 · 튜토리얼 상태는 따로 (소장 기록에 손대지 않음)
 //   · 단계에 들어갈 때 짧은 움직임 한 번 → 멈춰도 뜻이 남게 이름표·숫자를 화면에 남김 · 다시 보기(↻) · 모션 감소면 바로 끝 모습
@@ -6,7 +6,7 @@ import * as R from './rules.mjs';
 import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, popPoints, Snd } from './cards.mjs';
 
 const P = (s, r, b, m) => ({ s, r, b: b || 'maltese', st: 'adult', m: m || R.FREE[s][r === 1 ? 0 : r === 2 ? 1 : 3] });      // 연습 카드 (펫은 예시 그림)
-const TITLES = ['화면 보기', '카드 종류', '한 턴에 하나만 해요', '붙이기', '모아서 한 번에 붙여요', '끝나면 보너스 두 가지', '이렇게 머리를 써요', '직접 해 볼까요?', '모두 8번씩 하면 끝'];
+const TITLES = ['화면 보기', '카드 종류', '한 턴에 하나만 해요', '붙이기', '모아서 한 번에 붙여요', '끝나면 보너스 두 가지', '숫자 읽기', '이렇게 머리를 써요', '직접 해 볼까요?', `모두 ${R.TURNS}번씩 하면 끝`];
 const N = TITLES.length, LAST = N - 1, PRACTICE = TITLES.indexOf('직접 해 볼까요?');
 const SEATS2 = [{ name: '나', pet: 'maltese' }, { name: '친구', pet: 'ragdoll' }];
 const PETIMG = (p) => '../../yut/game/assets/pets/' + p + '.webp';
@@ -22,6 +22,26 @@ function albumRow(stars = {}) {      // 내 앨범 네 칸 (장면 · 별 합)
 const setStars = (al, s, n) => { const sl = al.querySelector(`[data-s="${s}"]`); sl.classList.add('has', 'flash'); sl.querySelector('.my em').textContent = n; };
 const setGroup = (al, s, cards) => { const sl = al.querySelector(`[data-s="${s}"]`); sl.classList.add('has', 'flash', 'grp'); sl.querySelector('.my').innerHTML = cards.map((c) => `<img class="mini" src="${ART(c)}" alt="">`).join(''); };      // 붙인 사진이 그대로 보이게
 const rect = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
+const SC2 = ['#e0785c', '#4a8fd0'];      // 게임의 자리 색 (나 · 친구)
+function example() {      // 나: 목욕 3장(★6)·간식 2장(★3) · 친구: 놀이 3장(★5), 진열대에서 낮잠 ★★·★★★를 가져감, 안 보이는 사진 2장
+  const A = (groups) => groups.map((g) => ({ cards: g, pts: R.groupPoints(g.length) }));
+  const albums = [A([[P('bath', 3), P('bath', 2), P('bath', 1)], [P('snack', 2), P('snack', 1)]]), A([[P('play', 2, 'ragdoll'), P('play', 2, 'ragdoll'), P('play', 1, 'ragdoll')]])];
+  const T = R.tally(albums);
+  return { T, Kg: R.kingsOf(T), tot: R.totalsOf(albums), took: [P('nap', 2, 'ragdoll'), P('nap', 3, 'ragdoll')], hidden: 2 };
+}
+function seatChip(i, ex, big) {      // 게임의 참가자 칸과 같은 모양
+  const el = h('div', 'seat' + (i === 0 ? ' me on' : '') + (big ? ' big' : '')); el.style.setProperty('--sc', SC2[i]);
+  const im = document.createElement('img'); im.src = PETIMG(i === 0 ? 'maltese' : 'ragdoll'); im.alt = ''; el.append(im, h('span', 'nm', i === 0 ? '나' : '친구'), h('b', 'sc', String(ex.tot[i].total)));
+  if (i === 1) { const kn = h('span', 'kn'); ex.took.forEach((c) => kn.append(pill(c))); kn.append(h('i', 'hid', String(ex.hidden))); el.append(kn); }
+  return el;
+}
+function albumSlot(sc, ex) {      // 게임의 앨범 칸과 같은 모양: 큰 숫자 = 내 별 · 색 숫자 = 친구 별 · 왕관
+  const k = R.SCENES.indexOf(sc), el = h('div', 'slot sc-' + sc + (ex.T[0].ct[sc] ? ' has' : '') + (ex.Kg[k] === 0 ? ' king' : ''));
+  el.dataset.s = sc;
+  el.innerHTML = `<span class="ic">${SCENE_IC[sc]}</span>${ex.Kg[k] === 0 ? '<i class="crown">' + IC.crown + '</i>' : ''}<b class="my"><img src="${STAR}" alt="">${ex.T[0].st[sc]}</b>`;
+  const oth = h('span', 'oth'), o = h('i', ex.Kg[k] === 1 ? 'king' : '', String(ex.T[1].st[sc])); o.style.setProperty('--sc', SC2[1]); oth.append(o); el.append(oth);
+  return el;
+}
 const actChip = (k, on) => h('span', 'tact ' + k + (on ? ' on' : ''), IC[k] + '<b>' + { take: '가져오기', meld: '붙이기', tidy: '정리' }[k] + '</b>');
 
 export function openTutorial(root, { onClose }) {
@@ -45,58 +65,21 @@ export function openTutorial(root, { onClose }) {
 
   /* 단계마다: build() = 처음 모습 · play(t) = 움직임 (t()가 참이면 멈춤) · end() = 끝 모습 (모션 감소) */
   const steps = [
-    { // 1. 화면 보기 — 게임 화면과 같은 모양: 참가자 칸 · 진열대 · 내 앨범 · 내 사진 + 숫자 뜻 ①~④ (점수·왕은 실제 규칙 함수로 계산)
+    { // 1. 화면 보기 — 게임 화면과 같은 배치 (숫자 뜻은 '숫자 읽기' 단계에서 그림으로)
       build(pg) {
-        const SC = ['#e0785c', '#4a8fd0'];      // 게임의 자리 색 (나 · 친구)
-        const A = (groups) => groups.map((g) => ({ cards: g, pts: R.groupPoints(g.length) }));
-        const albums = [A([[P('bath', 3), P('bath', 2), P('bath', 1)], [P('snack', 2), P('snack', 1)]]), A([[P('play', 2, 'ragdoll'), P('play', 2, 'ragdoll'), P('play', 1, 'ragdoll')]])];
-        const T = R.tally(albums), Kg = R.kingsOf(T), tot = R.totalsOf(albums);
-        const mk = (n) => h('i', 'tmk', String(n));
-        const st = h('div', 'tstage s1');
-        /* 참가자 칸 */
-        const seats = h('div', 'seats tseats'); seats.style.setProperty('--n', 2);
-        [['나', 'maltese'], ['친구', 'ragdoll']].forEach(([nm, pet], i) => {
-          const el = h('div', 'seat' + (i === 0 ? ' me on' : '')); el.style.setProperty('--sc', SC[i]);
-          const im = document.createElement('img'); im.src = PETIMG(pet); im.alt = ''; el.append(im, h('span', 'nm', nm));
-          const sc = h('b', 'sc', String(tot[i].total));
-          if (i === 1) {
-            el.append(mk(1), sc);
-            const kn = h('span', 'kn'); kn.append(mk(2)); [P('nap', 2), P('nap', 3)].forEach((c) => kn.append(pill(c)));
-            kn.append(h('span', 'tgap'), mk(3), h('i', 'hid', '2')); el.append(kn);
-          } else el.append(sc);
-          seats.append(el);
-        });
-        /* 진열대 · 내 앨범(게임과 같은 칸: 큰 숫자 = 내 별 · 색 숫자 = 친구 별 · 왕관) · 내 사진 */
+        const ex = example(), st = h('div', 'tstage s1');
+        const seats = h('div', 'seats tseats tagged'); seats.style.setProperty('--n', 2); seats.append(seatChip(0, ex), seatChip(1, ex)); seats.dataset.tag = '나 · 친구';
         const sh = row([P('bath', 3, 'ragdoll'), P('play', 3, 'pom'), P('snack', 2, 'golden'), P('nap', 1, 'shihtzu')], '', 54);
-        const al = h('div', 'album talbum');
-        R.SCENES.forEach((sc, k) => {
-          const el = h('div', 'slot sc-' + sc + (T[0].ct[sc] ? ' has' : '') + (Kg[k] === 0 ? ' king' : ''));
-          el.dataset.s = sc;
-          el.innerHTML = `<span class="ic">${SCENE_IC[sc]}</span>${Kg[k] === 0 ? '<i class="crown">' + IC.crown + '</i>' : ''}<b class="my"><img src="${STAR}" alt="">${T[0].st[sc]}</b>`;
-          const oth = h('span', 'oth'), o = h('i', Kg[k] === 1 ? 'king' : '', String(T[1].st[sc])); o.style.setProperty('--sc', SC[1]); oth.append(o);
-          if (sc === 'play') oth.prepend(mk(4));
-          el.append(oth); al.append(el);
-        });
+        const al = h('div', 'album talbum'); R.SCENES.forEach((sc) => al.append(albumSlot(sc, ex)));
         const hd = row([P('nap', 1), P('play', 2), P('snack', 2)], '', 62);
         sh.dataset.tag = '진열대'; al.dataset.tag = '내 앨범'; hd.dataset.tag = '내 사진';
         st.append(seats, sh, al, hd); pg.stage.append(st);
-        const lg = h('ol', 'tlegend');
-        lg.innerHTML = `<li data-k="1"><i class="tmk">1</i>점수</li>
-          <li data-k="2"><i class="tmk">2</i>친구가 가져간 사진 · 색 = 장면 · 숫자 = 별</li>
-          <li data-k="3"><i class="tmk">3</i>친구 손의 안 보이는 사진</li>
-          <li data-k="4"><i class="tmk">4</i>친구가 이 장면에 붙인 별 · 큰 숫자 = 내 별</li>
-          <li data-k="5"><i class="tcr">${IC.crown}</i>지금 그 장면 왕</li>`;
-        pg.extra.append(lg);
-        return { rows: [sh, al, hd], seats, marks: [...st.querySelectorAll('.tmk')], items: [...lg.querySelectorAll('li')] };
+        pg.cap.textContent = '내 사진은 아래, 모두의 사진은 가운데 진열대';
+        return { rows: [seats, sh, al, hd] };
       },
-      async play(o, t) {
-        o.items.forEach((x) => x.classList.remove('on')); o.marks.forEach((x) => x.classList.remove('on'));
-        for (const el of o.rows) { if (t()) return; o.rows.forEach((x) => x.classList.toggle('hi', x === el)); await wait(650); }
-        if (t()) return; o.rows.forEach((x) => x.classList.remove('hi'));
-        for (let k = 0; k < o.items.length; k++) { await wait(650); if (t()) return; o.items[k].classList.add('on'); if (o.marks[k]) o.marks[k].classList.add('on'); }
-      },
-      end(o) { o.rows.forEach((x) => x.classList.remove('hi')); o.items.forEach((x) => x.classList.add('on')); o.marks.forEach((x) => x.classList.add('on')); },
-      text: '맨 위는 나와 친구의 칸, 그 아래 진열대, 내 앨범, 맨 아래 내 사진. 1, 큰 숫자는 점수. 2, 색깔 숫자는 친구가 진열대에서 가져간 사진: 색은 장면, 숫자는 별. 3, 회색 카드 모양 숫자는 친구 손에 있는 안 보이는 사진 장수. 4, 내 앨범 칸의 큰 숫자는 내가 그 장면에 붙인 별, 작은 색 숫자는 친구가 붙인 별. 왕관은 지금 그 장면 왕.',
+      async play(o, t) { for (const el of o.rows) { if (t()) return; o.rows.forEach((x) => x.classList.toggle('hi', x === el)); await wait(800); } if (!t()) o.rows.forEach((x) => x.classList.remove('hi')); },
+      end(o) { o.rows.forEach((x) => x.classList.remove('hi')); },
+      text: '맨 위는 나와 친구의 칸, 그 아래 모두가 쓰는 진열대, 내 앨범, 맨 아래 내 사진.',
     },
     { // 2. 카드 종류 — 장면 4가지 × 별 (1성 1장 · 2성 2장 · 3성 1장) = 한 벌 16장
       build(pg) {
@@ -223,7 +206,37 @@ export function openTutorial(root, { onClose }) {
       end(o) { o.king.classList.add('on'); o.done.classList.add('on'); o.lines.forEach((x) => x.classList.add('on')); },
       text: '게임이 끝나면 보너스가 두 가지. 하나, 장면 왕: 장면마다 앨범에 붙인 카드의 별을 더해서 가장 많은 사람이 3점. 목욕은 나 별 6, 친구 별 4라서 내가 목욕 왕. 별이 같으면 왕이 없어요. 둘, 네 장면 모두: 간식, 목욕, 낮잠, 놀이에 한 장씩이라도 붙였으면 3점.',
     },
-    { // 7. 이렇게 머리를 써요 — 고르는 기준 세 가지 (모의 대전에서 이기는 쪽이 하는 것)
+    { // 7. 숫자 읽기 — 친구 칸·앨범 칸을 크게 놓고, 숫자가 무엇인지 그림으로 (= 오른쪽이 실제 카드)
+      build(pg) {
+        const ex = example(), st = h('div', 'tstage s7n');
+        const eq = (box, cls, left, right, label) => { const r = h('div', 'teq ' + cls); const l = h('span', 'tq-l'), m = h('i', 'tq-eq', '='), rr = h('span', 'tq-r'); left(l); right(rr); r.append(l, m, rr, h('b', 'tq-lab', label)); box.append(r); return r; };
+        /* ① 친구 칸 */
+        const a = h('section', 'tbonus tzoom'); const chip = seatChip(1, ex, true); a.append(chip);
+        const r1 = eq(a, 'q-sc', (l) => l.append(h('b', 'znum', String(ex.tot[1].total))), (r) => r.append(h('span', 'zpt', '점')), '친구 점수');
+        const r2 = eq(a, 'q-pill', (l) => ex.took.forEach((c) => l.append(pill(c))), (r) => { r.append(sceneBadge('nap')); ex.took.forEach((c) => r.append(cardEl(c))); }, '친구가 진열대에서 가져간 사진');
+        const r3 = eq(a, 'q-hid', (l) => l.append(h('i', 'hid', String(ex.hidden))), (r) => { for (let k = 0; k < ex.hidden; k++) r.append(h('i', 'tback')); }, '친구 손의 안 보이는 사진');
+        /* ② 내 앨범 칸 */
+        const b = h('section', 'tbonus tzoom'); const slots = h('div', 'album tslots'); ['bath', 'play'].forEach((sc) => slots.append(albumSlot(sc, ex))); b.append(slots);
+        const r4 = eq(b, 'q-my', (l) => l.append(h('b', 'znum', `<img src="${STAR}" alt="">${ex.T[0].st.bath}`)), (r) => r.append(row([P('bath', 3), P('bath', 2), P('bath', 1)], 'mini', 26)), '내가 붙인 별');
+        const r5 = eq(b, 'q-oth', (l) => { const o = h('i', 'zoth king', String(ex.T[1].st.play)); o.style.setProperty('--sc', SC2[1]); l.append(o); }, (r) => r.append(row([P('play', 2, 'ragdoll'), P('play', 2, 'ragdoll'), P('play', 1, 'ragdoll')], 'mini', 26)), '친구가 붙인 별');
+        const r6 = eq(b, 'q-king', (l) => l.append(h('i', 'zcrown', IC.crown)), (r) => r.append(h('span', 'zpt', `+${R.KING}`)), '지금 그 장면 왕');
+        st.append(a, b); pg.stage.append(st);
+        /* 줄이 나올 때 위의 칸에서 같은 곳이 반짝 */
+        const hiOf = [chip.querySelector('.sc'), chip.querySelector('.kn'), chip.querySelector('.hid'), slots.querySelector('[data-s=bath] .my'), slots.querySelector('[data-s=play] .oth'), slots.querySelector('[data-s=bath] .crown')];
+        return { rows: [r1, r2, r3, r4, r5, r6], hiOf, boxes: [a, b] };
+      },
+      async play(o, t) {
+        o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on'));
+        for (let k = 0; k < o.rows.length; k++) {
+          await wait(700); if (t()) return;
+          o.hiOf.forEach((x, i) => x && x.classList.toggle('zhi', i === k)); o.rows[k].classList.add('on');
+        }
+        await wait(900); if (!t()) o.hiOf.forEach((x) => x && x.classList.remove('zhi'));
+      },
+      end(o) { o.boxes.forEach((x) => x.classList.add('on')); o.rows.forEach((x) => x.classList.add('on')); o.hiOf.forEach((x) => x && x.classList.remove('zhi')); },
+      text: '친구 칸: 큰 숫자는 친구 점수. 색깔 숫자는 친구가 진열대에서 가져간 사진으로, 색은 장면, 숫자는 별. 보라색 2와 3은 낮잠 별 2개, 별 3개 사진. 회색 카드 숫자는 친구 손의 안 보이는 사진 장수. 내 앨범 칸: 큰 숫자는 내가 그 장면에 붙인 별, 파란 작은 숫자는 친구가 붙인 별, 왕관은 지금 그 장면 왕.',
+    },
+    { // 8. 이렇게 머리를 써요 — 고르는 기준 세 가지 (모의 대전에서 이기는 쪽이 하는 것)
       build(pg) {
         const st = h('div', 'tstage s7t');
         const tip = (cls, ic, title) => { const b = h('section', 'tbonus ttip ' + cls); b.append(h('h3', '', `<i class="tic">${ic}</i>${title}`)); st.append(b); return b; };
@@ -251,7 +264,7 @@ export function openTutorial(root, { onClose }) {
       end(o) { o.tips.forEach((x) => x.classList.add('on')); },
       text: '머리 쓰는 법 세 가지. 하나, 지금 붙일까 더 모을까: 목욕 4장이면 6점, 한 장 더 모아 5장이면 10점. 하지만 손은 6장까지이고, 끝날 때 손에 남은 사진은 0점이라 남은 턴을 보고 정해요. 둘, 친구 칸에 보이는 색깔 숫자는 친구가 진열대에서 가져간 사진이에요. 친구가 놀이를 모으면, 친구에게 필요한 놀이 사진을 먼저 가져오거나 정리로 버려요. 셋, 장면 왕은 별 합으로 정해지니 같은 장면이면 별 3개 사진부터 모으고, 친구가 약한 장면을 노려요.',
     },
-    { // 8. 직접 해 보기 — 두 턴에 6점 (가져온 다음 한 번에 붙이기). 실제 규칙 함수로 진행
+    { // 9. 직접 해 보기 — 두 턴에 6점 (가져온 다음 한 번에 붙이기). 실제 규칙 함수로 진행
       build(pg) {
         const st = h('div', 'tstage s6'); pg.stage.append(st);
         const goal = h('div', 'tgoal', '<span>목표</span><b>6점</b><i></i>');
@@ -319,13 +332,13 @@ export function openTutorial(root, { onClose }) {
       end() {},
       text: '내 손에 목욕 사진 2장. 진열대에 목욕 사진 2장. 두 턴 안에 6점을 만들어 보세요. 진열대 사진을 누르고 가져오기 또는 붙이기를 골라요.',
     },
-    { // 9. 모두 8번씩 하면 끝
+    { // 10. 모두 12번씩 하면 끝
       build(pg) {
         const st = h('div', 'tstage s7');
         const ring = h('div', 'tseats'); const pets = ['maltese', 'ragdoll', 'pom', 'golden'];
         pets.forEach((p, i) => { const s = h('span', 'tseat'); const im = document.createElement('img'); im.src = PETIMG(p); im.alt = ''; s.append(im); s.dataset.i = i; ring.append(s); });
         const marker = h('i', 'tmark'); ring.append(marker);
-        const facts = h('div', 'tfacts', `<span>각자 ${R.TURNS}턴</span><span>최고 점수가 승리</span>`);
+        const facts = h('div', 'tfacts', `<span>각자 ${R.TURNS}턴</span><span>한 턴 ${R.TURN_MS / 1000}초</span><span>최고 점수가 승리</span>`);
         const scores = [14, 14, 12, 9], r = R.standings(scores, [], 4);
         const res = h('ol', 'trank');
         scores.forEach((v, i) => { const li = h('li', r.winners.includes(i) ? 'win' : '', `<img src="${PETIMG(pets[i])}" alt=""><b>${v}</b>${r.winners.includes(i) ? '<i class="crown"></i>' : ''}`); li.setAttribute('aria-label', v + '점' + (r.winners.includes(i) ? ', 공동 1위' : '')); res.append(li); });
@@ -345,7 +358,7 @@ export function openTutorial(root, { onClose }) {
         if (t()) return; o.res.classList.add('on'); await wait(500); if (t()) return; o.joint.classList.add('on'); say('14, 14, 12, 9점. 앞의 두 사람만 공동 1위');
       },
       end(o) { o.res.classList.add('on'); o.joint.classList.add('on'); },
-      text: '2명에서 4명까지 차례대로 각자 8턴. 최고 점수가 승리. 14, 14, 12, 9점이면 앞의 두 사람만 공동 1위.',
+      text: `2명에서 4명까지 차례대로 각자 ${R.TURNS}턴, 한 턴은 ${R.TURN_MS / 1000}초. 시간이 지나면 저절로 둬요. 최고 점수가 승리. 14, 14, 12, 9점이면 앞의 두 사람만 공동 1위.`,
     },
   ];
 

@@ -520,3 +520,64 @@ dialog::backdrop{background:#34302455}
 .tt-def{display:flex;align-items:center;gap:6px;font-size:12.5px!important;color:#7a7465!important}
 .tt-def b.gray{padding:2px 8px;border-radius:99px;background:#5f6b63;color:#fff!important;font-size:12px}
 .slot .oth i.tmk{display:inline-grid;place-items:center;padding:0;border-radius:50%;background:#e0603a;color:#fff;font:900 10px/1 system-ui,sans-serif}
+/* 숫자 읽기 단계: 크게 놓은 친구 칸·앨범 칸 + 그림 등식 */
+.s7n{gap:10px}
+.tzoom{justify-items:stretch;gap:6px}
+.seat.big{justify-self:center;width:min(100%,290px);padding:8px 12px 8px 8px;gap:8px;border-left-width:6px}
+.seat.big img{width:46px;height:46px}
+.seat.big .nm{font-size:15px}
+.seat.big .sc{font-size:28px}
+.seat.big .kn{gap:5px;margin-top:4px}
+.seat.big .pill,.tq-l .pill{min-width:22px;height:22px;font-size:13px;border-radius:6px}
+.seat.big .kn .hid,.tq-l .hid{width:18px;height:24px;font-size:12px;border-radius:4px}
+.tq-l .hid{display:inline-grid;place-items:center;background:linear-gradient(160deg,#b9b2a2,#8f8878);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);color:#fff;font-weight:900;font-style:normal}
+.tslots{grid-template-columns:repeat(2,100px);justify-content:center;margin:6px 0 2px}
+.teq{display:grid;grid-template-columns:62px 14px auto 1fr;align-items:center;gap:6px;padding:4px 6px;border-radius:12px;opacity:.15;transition:opacity .3s,background .3s}
+.teq.on{opacity:1;background:#fff}
+.tq-l{display:flex;align-items:center;justify-content:center;gap:3px}
+.tq-eq{font:900 16px/1 system-ui,sans-serif;font-style:normal;color:#c9c2b0;text-align:center}
+.tq-r{display:flex;align-items:center;gap:3px}
+.tq-r>.sc{display:inline-flex;align-items:center;gap:2px;padding:2px 7px 2px 3px;border-radius:99px;background:var(--scc);color:#fff;font:900 11px/1.1 system-ui,sans-serif;white-space:nowrap}
+.tq-r>.sc svg{width:13px;height:13px}
+.tq-r .card{--cw:30px;width:30px}
+.tq-r .card .sc,.tq-r .trow .card .sc{display:none}
+.tq-r .trow.mini{padding:0;gap:2px}
+.tback{display:inline-block;width:22px;height:30px;border-radius:4px;background:linear-gradient(160deg,#b9b2a2,#8f8878);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 1px 2px #0002}
+.tq-lab{font:800 12.5px/1.3 system-ui,sans-serif;color:#5a5446;word-break:keep-all}
+.znum{display:inline-flex;align-items:center;gap:2px;font:900 24px/1 system-ui,sans-serif;color:#3d3b34}
+.znum img{width:16px;height:16px}
+.zpt{font:900 15px/1 system-ui,sans-serif;color:#e0603a}
+.zoth{font:900 14px/1 system-ui,sans-serif;font-style:normal;padding:3px 7px;border-radius:7px;background:var(--sc);color:#fff}
+.zcrown{display:inline-grid;width:24px;height:24px;color:#F5B81C}
+.zcrown svg{width:100%;height:100%}
+.zhi{border-radius:8px;box-shadow:0 0 0 3px #e0603a;animation:zhi 1s ease-in-out infinite}
+@keyframes zhi{50%{box-shadow:0 0 0 5px #e0603a55}}
+@media (prefers-reduced-motion:reduce){.zhi{animation:none}}
+.tseats{margin-top:6px}
+/* 시작 연출 (윷놀이와 같음): 3·2·1 → 순서 룰렛 */
+.intro{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4dvh;padding:0 16px;background:#fbf8f0f0;animation:introin .25s ease-out both}
+.intro.out{animation:introout .3s ease-in forwards}
+@keyframes introin{from{opacity:0}}@keyframes introout{to{opacity:0}}
+.intro .cd{display:block;height:24dvh;font:900 min(44vw,190px)/24dvh system-ui,sans-serif;color:#e0785c;-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:0 8px 0 #c9674c33;text-align:center}
+.intro .cd.pop{animation:cdpop .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes cdpop{0%{opacity:0;transform:scale(2.2)}30%{opacity:1;transform:scale(.92)}45%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+.intro .cd:empty{visibility:hidden}
+.roul{display:flex;gap:10px;justify-content:center;width:min(100%,440px)}
+.rp{position:relative;flex:1 1 0;max-width:112px;padding:8px 4px 6px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--c) 45%,#fff),0 2px 6px #0001;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.55;transition:transform .09s,opacity .09s,box-shadow .09s,background .09s}
+.rp img{width:100%;aspect-ratio:1;object-fit:contain}
+.rp span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 12px/1.2 system-ui,sans-serif;color:#5b4a35}
+.rp.hot{opacity:1;transform:scale(1.12);background:color-mix(in srgb,var(--c) 18%,#fff);box-shadow:inset 0 0 0 4px var(--c),0 8px 18px #4b352233}
+.rp.win{opacity:1;animation:rpwin .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes rpwin{0%{transform:scale(1.12)}30%{transform:scale(1.34) rotate(-3deg)}55%{transform:scale(1.2) rotate(2deg)}100%{transform:scale(1.2)}}
+.rp.set{opacity:1}
+.rp .ord{position:absolute;right:-6px;top:-10px;min-width:28px;height:28px;padding:0 4px;border-radius:14px;background:var(--c);color:#fff;font:900 17px/28px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 3px #fff,0 3px 6px #0003;transform:scale(0);pointer-events:none}
+.rp .ord.on{animation:ordin .4s cubic-bezier(.3,1.9,.5,1) both}
+@keyframes ordin{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.intro .cd.pop{animation-duration:.001ms!important;animation-fill-mode:forwards}}
+/* 한 턴 15초 막대 (참가자 칸 아래) */
+.tbar{width:min(100%,560px);height:5px;border-radius:3px;background:#ebe5d6;overflow:hidden;opacity:0;transition:opacity .2s;margin-top:-2px}
+.tbar.on{opacity:1}
+.tbar b{display:block;height:100%;border-radius:3px;background:var(--c,#999);transform-origin:left center;transition:transform .2s linear}
+.tbar.mine b{background:#f3a53c}
+.tbar.low b{background:#e0603a;animation:tlow .5s ease-in-out infinite}
+@keyframes tlow{50%{opacity:.45}}

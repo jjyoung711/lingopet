@@ -60,6 +60,16 @@ export const Snd = {
     if (!Snd.on()) return;
     try { const a = audio[name] || (audio[name] = new Audio(ROOT + 'yut/game/assets/audio/' + name + '.wav')); a.volume = vol; a.currentTime = 0; a.play().catch(() => {}); } catch (e) { /* 무시 */ }
   },
+  bell(freq = 880, gain = 0.16, dur = 0.3) {      // 딩 (파일 없이 만드는 종소리 — 윷놀이 시작 연출과 같은 소리)
+    if (!Snd.on()) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state !== 'running') AC.resume().catch(() => {});
+      const t = AC.currentTime + 0.005, out = AC.createGain();
+      out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(gain, t + 0.004); out.gain.exponentialRampToValueAtTime(0.0005, t + dur); out.connect(AC.destination);
+      for (const [m, a] of [[1, 1], [2.01, 0.32], [3.97, 0.1]]) { const o = AC.createOscillator(), og = AC.createGain(); o.type = 'sine'; o.frequency.value = freq * m; og.gain.value = a; o.connect(og); og.connect(out); o.start(t); o.stop(t + dur + 0.05); }
+    } catch (e) { /* 무시 */ }
+  },
   shutter() {
     if (!Snd.on()) return;
     try {
