@@ -422,3 +422,78 @@ dialog::backdrop{background:#34302455}
 .talbum .slot.grp{min-height:74px}
 .talbum .slot.grp .my{display:flex;justify-content:center;align-items:center;padding-left:10px}
 .talbum .slot.grp .mini{width:30px;height:42px;object-fit:cover;border-radius:6px;border:2px solid #fff;margin-left:-10px;box-shadow:0 1px 4px rgba(60,50,30,.3)}
+/* 튜토리얼 v3b — 2단계 카드 종류 · 6단계 끝나면 보너스 (카드로) */
+.tkinds,.tvs,.tall{--pill:13px}
+.tk-row>.sc,.tvs>.sc,.tal-s>.sc{display:inline-flex;align-items:center;gap:2px;padding:3px 8px 3px 4px;border-radius:99px;background:var(--scc);color:#fff;font:900 var(--pill)/1.1 system-ui,sans-serif;white-space:nowrap;justify-self:start}
+.tk-row>.sc svg,.tvs>.sc svg,.tal-s>.sc svg{width:15px;height:15px}
+.tkinds{display:grid;gap:8px;width:min(100%,400px)}
+.tk-hd,.tk-row{display:grid;grid-template-columns:repeat(4,var(--cw,62px));gap:8px;align-items:center;justify-content:center}
+.tk-hd{color:#c99a1f;font:900 13px/1 system-ui,sans-serif;text-align:center;letter-spacing:-1px}
+.tk-hd .two{grid-column:span 2}
+.tk-row .card{--cw:inherit;width:var(--cw)}
+.tk-row{opacity:.12;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.tk-row.on{opacity:1;transform:none}
+.tdeck{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.tdeck li{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:#f1ece0;color:#5a5446;font:800 13px/1.2 system-ui,sans-serif;word-break:keep-all}
+.tdeck img{width:22px;height:22px;object-fit:contain}
+.tdeck .pool,.tdeck .own{width:15px;height:20px;border-radius:3px;background:linear-gradient(160deg,#b9b2a2,#8f8878);box-shadow:inset 0 0 0 1.5px #fff8}
+.tdeck .own{background:linear-gradient(160deg,#ffcf6b,#f39a1e)}
+.tbonus{width:min(100%,380px);padding:12px 12px 10px;border-radius:20px;background:#f4efe3;display:grid;gap:8px;justify-items:center;opacity:.12;transition:opacity .4s}
+.tbonus.on{opacity:1}
+.tbonus h3{margin:0;display:flex;align-items:center;gap:5px;font:900 18px/1.2 system-ui,sans-serif;color:#3d3b34}
+.tbonus h3 b{color:#e0603a}
+.tbonus .crown{display:inline-flex;width:20px;height:20px;color:#F5B81C}
+.tbonus .crown svg{width:100%;height:100%}
+.tvs{display:grid;gap:6px;justify-items:center;width:100%}
+.tvl{display:grid;grid-template-columns:52px 1fr auto 58px;align-items:center;gap:6px;width:100%;padding:5px 8px;border-radius:14px;opacity:.15;transition:opacity .35s,background .35s}
+.tvl.on{opacity:1}
+.tvl.win.on{background:#fff4dc;box-shadow:inset 0 0 0 2px #f3b54a}
+.tvl .who{display:flex;flex-direction:column;align-items:center;gap:1px;font:800 12px/1 system-ui,sans-serif;color:#7a7465}
+.tvl .who img{width:30px;height:30px;object-fit:contain}
+.tvl .trow.mini{justify-content:flex-start;padding:0;gap:4px}
+.tvl .sum{display:flex;align-items:center;gap:2px;font:900 22px/1 system-ui,sans-serif;color:#3d3b34}
+.tvl .sum img{width:17px;height:17px}
+.tvl .got{display:flex;align-items:center;gap:2px;font:900 16px/1 system-ui,sans-serif;color:#e0603a;justify-self:end}
+.tvl .got .crown{width:18px;height:18px}
+.tsame{margin:0;font:800 12px/1.2 system-ui,sans-serif;color:#9a9381}
+.tall{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.tal-s{position:relative;display:grid;justify-items:center;gap:5px;--pill:11px}
+.tal-s .card{--cw:48px;width:48px}
+.tal-s .ok{position:absolute;right:2px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#43b06f;color:#fff;display:grid;place-items:center;font:900 12px/1 system-ui,sans-serif;font-style:normal;box-shadow:0 1px 3px #0003}
+.s6b{gap:12px}
+@media (max-width:340px){.tk-hd,.tk-row{gap:5px}.tvl{grid-template-columns:44px 1fr auto 50px}}
+/* 장면 표시는 칸의 배지로 하나만 (작은 카드의 배지는 숨김) */
+.tvl .card .sc,.tal-s .card .sc,.ttip .card .sc{display:none}
+/* 7단계 머리 쓰기 */
+.s7t{gap:10px}
+.ttip{justify-items:stretch}
+.ttip h3{justify-content:flex-start;font-size:16px}
+.ttip .tic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#e0603a;flex:none}
+.ttip .tic svg{width:17px;height:17px}
+.ttip.tt-read .tic{color:#3aa1dc}.ttip.tt-king .tic{color:#F5B81C}
+.ttip p{margin:0;font:700 13.5px/1.45 system-ui,sans-serif;color:#5a5446;word-break:keep-all}
+.ttip p b{color:#3d3b34}
+.tt-cmp{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.tt-opt{display:grid;justify-items:center;gap:4px;padding:6px 8px;border-radius:12px;background:#fff}
+.tt-opt.more{box-shadow:inset 0 0 0 2px #f3b54a}
+.tt-opt .trow.mini{padding:0;gap:3px}
+.tt-opt b{font:900 13px/1 system-ui,sans-serif;color:#5a5446}
+.tt-opt em{font-style:normal;color:#e0603a;font-size:16px}
+.tt-cmp .arr{font:900 18px/1 system-ui,sans-serif;color:#c9c2b0}
+.tt-warn{text-align:center}
+.tt-warn b{color:#e0603a!important}
+.tt-seat{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;background:#fff;justify-self:center}
+.tt-seat img{width:30px;height:30px;object-fit:contain}
+.tt-pills{display:flex;align-items:center;gap:3px}
+.tt-pills .hid{display:inline-grid;place-items:center;width:13px;height:17px;border-radius:3px;background:linear-gradient(160deg,#b9b2a2,#8f8878);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);color:#fff;font:900 9px/1 system-ui,sans-serif;font-style:normal;margin-left:2px}
+.tt-lab{display:flex;align-items:center;gap:4px;font:800 12.5px/1 system-ui,sans-serif;color:#5a5446;--pill:11px}
+.tt-lab .sc{display:inline-flex;align-items:center;gap:2px;padding:2px 7px 2px 3px;border-radius:99px;background:var(--scc);color:#fff;font:900 11px/1.1 system-ui,sans-serif}
+.tt-lab .sc svg{width:13px;height:13px}
+/* 위로 밀어 다음: 글 아래에 따라 붙음 (작은 화면에서 글을 가리지 않게) */
+.tut-cue{position:static;left:auto;bottom:auto;transform:none;margin-top:auto;padding-top:6px;flex:none}
+@keyframes cue2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.tut-cue{animation:cue2 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tut-cue{animation:none}}
+/* 7단계: 지금 / 더 모으면 위아래로 */
+.tt-cmp{flex-direction:column;gap:4px}
+.tt-cmp .arr{transform:rotate(90deg)}

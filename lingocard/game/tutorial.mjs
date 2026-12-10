@@ -1,12 +1,13 @@
-// 링고카드 — 세로 스와이프 튜토리얼 7단계 (시작 화면 오른쪽 위 '튜토리얼'에서 엶 · 열 때마다 같은 연습 카드) · 규칙 v3
+// 링고카드 — 세로 스와이프 튜토리얼 9단계 (시작 화면 오른쪽 위 '튜토리얼'에서 엶 · 열 때마다 같은 연습 카드) · 규칙 v3
 //   · 한 화면 = 한 단계 (세로 스크롤 스냅) · 위로 밀면 다음, 아래로 밀면 이전 · 이전/다음 단추·키보드도
 //   · 점수·합법 행동은 실제 게임과 같은 rules.mjs 함수(act·options·groupPoints·tally·kingsOf·standings)를 부름 · 튜토리얼 상태는 따로 (소장 기록에 손대지 않음)
 //   · 단계에 들어갈 때 짧은 움직임 한 번 → 멈춰도 뜻이 남게 이름표·숫자를 화면에 남김 · 다시 보기(↻) · 모션 감소면 바로 끝 모습
 import * as R from './rules.mjs';
-import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, reduced, wait, fly, popPoints, Snd } from './cards.mjs';
+import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, popPoints, Snd } from './cards.mjs';
 
 const P = (s, r, b, m) => ({ s, r, b: b || 'maltese', st: 'adult', m: m || R.FREE[s][r === 1 ? 0 : r === 2 ? 1 : 3] });      // 연습 카드 (펫은 예시 그림)
-const TITLES = ['내 사진과 진열대 사진', '한 턴에 하나만 해요', '붙이기', '모아서 한 번에 붙여요', '장면 왕과 앨범 완성', '직접 해 볼까요?', '모두 8번씩 하면 끝'];
+const TITLES = ['내 사진과 진열대 사진', '카드 종류', '한 턴에 하나만 해요', '붙이기', '모아서 한 번에 붙여요', '끝나면 보너스 두 가지', '이렇게 머리를 써요', '직접 해 볼까요?', '모두 8번씩 하면 끝'];
+const N = TITLES.length, LAST = N - 1, PRACTICE = TITLES.indexOf('직접 해 볼까요?');
 const SEATS2 = [{ name: '나', pet: 'maltese' }, { name: '친구', pet: 'ragdoll' }];
 const PETIMG = (p) => '../../yut/game/assets/pets/' + p + '.webp';
 
@@ -59,7 +60,27 @@ export function openTutorial(root, { onClose }) {
       end(o) { [o.hd, o.sh, o.al].forEach((x) => x.classList.remove('hi')); },
       text: '아래는 내 사진 3장, 위는 모두가 보는 진열대 4장, 가운데는 내 앨범. 장면은 간식, 목욕, 낮잠, 놀이 네 가지.',
     },
-    { // 2. 한 턴에 하나만 — 가져오기 시연
+    { // 2. 카드 종류 — 장면 4가지 × 별 (1성 1장 · 2성 2장 · 3성 1장) = 한 벌 16장
+      build(pg) {
+        const st = h('div', 'tstage s2c');
+        const grid = h('div', 'tkinds');
+        grid.style.setProperty('--cw', Math.max(52, Math.min(76, Math.floor((Math.min(window.innerWidth, 420) - 48) / 4))) + 'px');      // 카드 4장이 화면 폭에 딱 맞게
+        const hd = h('div', 'tk-hd'); hd.append(h('b', '', '★'), h('b', 'two', '★★'), h('b', '', '★★★')); grid.append(hd);
+        R.SCENES.forEach((sc, k) => {
+          const r = h('div', 'tk-row'); r.dataset.k = k;
+          R.STARS.forEach((rr, i) => r.append(cardEl({ s: sc, r: rr, m: R.FREE[sc][i], b: 'maltese', st: 'adult' })));
+          grid.append(r);
+        });
+        st.append(grid); pg.stage.append(st);
+        pg.cap.innerHTML = `장면 4가지 × 별 1~3개 = <b>한 벌 ${R.SCENES.length * R.STARS.length}장</b>`;
+        pg.extra.append(h('ul', 'tdeck', `<li><img src="${PETIMG('maltese')}" alt="">내 덱 1벌</li><li><i class="pool"></i>진열대 2벌 · 4명이면 3벌</li><li><i class="own"></i>내 포토카드는 같은 칸에 들어가요</li>`));
+        return { rows: [...grid.querySelectorAll('.tk-row')] };
+      },
+      async play(o, t) { o.rows.forEach((r) => r.classList.remove('on')); for (const r of o.rows) { await wait(380); if (t()) return; r.classList.add('on'); } },
+      end(o) { o.rows.forEach((r) => r.classList.add('on')); },
+      text: '카드는 간식, 목욕, 낮잠, 놀이 네 장면. 장면마다 별 1개 1장, 별 2개 2장, 별 3개 1장, 한 벌 16장. 내 덱은 1벌, 진열대는 2벌, 4명이면 3벌. 내가 가진 포토카드는 같은 장면, 같은 별 칸에 들어가요.',
+    },
+    { // 3. 한 턴에 하나만 — 가져오기 시연
       build(pg) {
         const taken = P('bath', 3, 'ragdoll'), add = P('play', 1, 'capybara'), drew = P('snack', 1, 'panda');
         const shelf = [taken, P('snack', 3, 'pom'), P('bath', 2, 'golden'), P('nap', 1, 'shihtzu')], hand = [P('bath', 1, 'maltese'), P('bath', 2, 'maltese'), P('play', 2, 'korshort')];
@@ -83,7 +104,7 @@ export function openTutorial(root, { onClose }) {
       end(o) { if (o.done) return; o.done = true; o.taken.el.remove(); o.hd.append(cardEl(o.taken, 'fresh')); o.sh.append(cardEl(o.add, 'enter')); },
       text: '한 턴에 하나만 해요. 가져오기: 진열대 사진 1장을 내 손으로. 붙이기: 사진을 앨범에 붙여 점수. 정리: 내 사진 1장과 진열대 사진 1장 버리기. 턴이 끝나면 내 덱에서 1장 받아요.',
     },
-    { // 3. 붙이기
+    { // 4. 붙이기
       build(pg) {
         const a = P('bath', 1, 'maltese'), b = P('bath', 2, 'maltese'), anchor = P('bath', 3, 'ragdoll');
         const shelf = [anchor, P('snack', 3, 'pom'), P('play', 1, 'capybara'), P('nap', 1, 'shihtzu')], hand = [a, b, P('play', 2, 'korshort')];
@@ -109,7 +130,7 @@ export function openTutorial(root, { onClose }) {
       end(o) { [o.a, o.b, o.anchor].forEach((c) => { c.el.style.visibility = 'hidden'; }); setGroup(o.al, 'bath', [o.anchor, o.b, o.a]); o.res.classList.add('on'); },
       text: '붙이기: 진열대 사진 1장과 같은 장면의 내 사진을 함께 앨범에 붙여요. 목욕 3장 = 3점. 다른 장면끼리는 붙일 수 없어요.',
     },
-    { // 4. 모아서 한 번에
+    { // 5. 모아서 한 번에
       build(pg) {
         const st = h('div', 'tstage s4');
         const ladder = h('div', 'tladder');
@@ -127,34 +148,74 @@ export function openTutorial(root, { onClose }) {
       end(o) { [...o.ladder.children].forEach((x) => x.classList.add('on')); o.cmp.classList.add('on'); },
       text: '많이 모아 한 번에 붙일수록 점수가 커져요. 2장 1점, 3장 3점, 4장 6점, 5장 10점. 2장씩 두 번 붙이면 2점, 4장을 한 번에 붙이면 6점.',
     },
-    { // 5. 장면 왕 · 앨범 완성 (표의 숫자·왕은 실제 규칙 함수로 계산)
+    { // 6. 끝나면 보너스 두 가지 — 카드로 보여 줌 (별 합·왕은 실제 규칙 함수로 계산)
       build(pg) {
         const A = (groups) => groups.map((g) => ({ cards: g, pts: R.groupPoints(g.length) }));
-        const mine = A([[P('bath', 3), P('bath', 2), P('bath', 1)], [P('nap', 2), P('nap', 1)], [P('play', 2), P('play', 2)], [P('snack', 1), P('snack', 1)]]);
-        const yours = A([[P('bath', 2), P('bath', 2)], [P('nap', 2), P('nap', 1)], [P('play', 3), P('play', 2)]]);
-        const T = R.tally([mine, yours]), Kg = R.kingsOf(T), tot = R.totalsOf([mine, yours]);
-        const st = h('div', 'tstage s5k');
-        const tbl = h('div', 'tking');
-        tbl.append(h('span', 'hd'), h('span', 'hd who', `<img src="${PETIMG('maltese')}" alt="">나`), h('span', 'hd who', `<img src="${PETIMG('ragdoll')}" alt="">친구`), h('span', 'hd'));
-        R.SCENES.forEach((s, k) => {
-          const badge = sceneBadge(s), a = h('b', 'v' + (Kg[k] === 0 ? ' top' : ''), `<img src="${STAR}" alt="">${T[0].st[s]}`), b = h('b', 'v' + (Kg[k] === 1 ? ' top' : ''), `<img src="${STAR}" alt="">${T[1].st[s]}`);
-          const res = h('span', 'res' + (Kg[k] >= 0 ? ' won' : ''), Kg[k] >= 0 ? `<i class="crown">${IC.crown}</i>${Kg[k] === 0 ? '나' : '친구'} +${R.KING}` : '같으면 왕 없음');
-          [badge, a, b, res].forEach((x) => { x.dataset.k = k; x.classList.add('cell'); tbl.append(x); });
+        const mineB = [P('bath', 3, 'maltese'), P('bath', 2, 'maltese'), P('bath', 1, 'maltese')], yoursB = [P('bath', 2, 'ragdoll'), P('bath', 2, 'ragdoll')];
+        const T = R.tally([A([mineB]), A([yoursB])]), Kg = R.kingsOf(T)[R.SCENES.indexOf('bath')];
+        const st = h('div', 'tstage s6b');
+        /* ① 장면 왕 */
+        const king = h('section', 'tbonus tb-king');
+        king.append(h('h3', '', `<i class="crown">${IC.crown}</i>장면 왕 <b>+${R.KING}</b>`));
+        const vs = h('div', 'tvs'); vs.append(sceneBadge('bath'));
+        [[0, '나', 'maltese', mineB], [1, '친구', 'ragdoll', yoursB]].forEach(([i, who, pet, cards]) => {
+          const ln = h('div', 'tvl' + (Kg === i ? ' win' : '')); ln.dataset.i = i;
+          ln.append(h('span', 'who', `<img src="${PETIMG(pet)}" alt="">${who}`));
+          const cs = row(cards, 'mini', 34); ln.append(cs);
+          ln.append(h('b', 'sum', `<img src="${STAR}" alt="">${T[i].st.bath}`));
+          if (Kg === i) ln.append(h('span', 'got', `<i class="crown">${IC.crown}</i>+${R.KING}`));
+          vs.append(ln);
         });
-        const done = h('p', 'tdone', `<span>${R.SCENES.map((s) => `<i class="sc-${s}">${SCENE_IC[s]}</i>`).join('')}</span>네 장면 모두 <b>+${tot[0].complete}</b>`);
-        st.append(tbl, done); pg.stage.append(st);
-        pg.cap.innerHTML = '장면마다 붙인 <b>별이 가장 많은 사람</b>이 왕';
-        return { tbl, done };
+        king.append(vs, h('p', 'tsame', '별이 같으면 왕 없음'));
+        /* ② 네 장면 모두 */
+        const done = h('section', 'tbonus tb-all');
+        done.append(h('h3', '', `네 장면 모두 <b>+${R.COMPLETE}</b>`));
+        const al = h('div', 'tall');
+        R.SCENES.forEach((sc, k) => { const sl = h('div', 'tal-s'); sl.append(sceneBadge(sc)); sl.append(cardEl(P(sc, k === 1 ? 2 : 1 + (k % 3), 'maltese'))); sl.append(h('i', 'ok', '✓')); al.append(sl); });
+        done.append(al);
+        st.append(king, done); pg.stage.append(st);
+        pg.cap.innerHTML = '장면마다 앨범에 붙인 <b>별을 더해서</b> 비교';
+        return { king, done, lines: [...vs.querySelectorAll('.tvl')] };
       },
       async play(o, t) {
-        const cells = [...o.tbl.querySelectorAll('.cell')]; cells.forEach((x) => x.classList.remove('on')); o.done.classList.remove('on');
-        for (let k = 0; k < 4; k++) { await wait(550); if (t()) return; cells.filter((x) => +x.dataset.k === k).forEach((x) => x.classList.add('on')); }
-        await wait(700); if (t()) return; o.done.classList.add('on'); say('장면마다 별이 가장 많은 사람이 장면 왕, 3점. 별이 같으면 왕이 없어요. 네 장면을 모두 모으면 3점.');
+        o.king.classList.remove('on'); o.done.classList.remove('on'); o.lines.forEach((x) => x.classList.remove('on'));
+        await wait(400); if (t()) return; o.king.classList.add('on');
+        for (const l of o.lines) { await wait(600); if (t()) return; l.classList.add('on'); }
+        await wait(900); if (t()) return; o.done.classList.add('on');
+        say('게임이 끝나면 장면마다 앨범에 붙인 별을 더해요. 목욕: 나 별 6, 친구 별 4, 내가 목욕 왕, 3점. 별이 같으면 왕이 없어요. 네 장면에 모두 붙였으면 3점 더.');
       },
-      end(o) { o.tbl.querySelectorAll('.cell').forEach((x) => x.classList.add('on')); o.done.classList.add('on'); },
-      text: '게임이 끝나면 장면마다 앨범의 별이 가장 많은 사람이 장면 왕, +3점. 별이 같으면 왕이 없어요. 네 장면을 모두 모으면 +3점.',
+      end(o) { o.king.classList.add('on'); o.done.classList.add('on'); o.lines.forEach((x) => x.classList.add('on')); },
+      text: '게임이 끝나면 보너스가 두 가지. 하나, 장면 왕: 장면마다 앨범에 붙인 카드의 별을 더해서 가장 많은 사람이 3점. 목욕은 나 별 6, 친구 별 4라서 내가 목욕 왕. 별이 같으면 왕이 없어요. 둘, 네 장면 모두: 간식, 목욕, 낮잠, 놀이에 한 장씩이라도 붙였으면 3점.',
     },
-    { // 6. 직접 해 보기 — 두 턴에 6점 (가져온 다음 한 번에 붙이기). 실제 규칙 함수로 진행
+    { // 7. 이렇게 머리를 써요 — 고르는 기준 세 가지 (모의 대전에서 이기는 쪽이 하는 것)
+      build(pg) {
+        const st = h('div', 'tstage s7t');
+        const tip = (cls, ic, title) => { const b = h('section', 'tbonus ttip ' + cls); b.append(h('h3', '', `<i class="tic">${ic}</i>${title}`)); st.append(b); return b; };
+        /* ① 지금 붙일까, 더 모을까 */
+        const a = tip('tt-wait', IC.meld, '지금 붙일까, 더 모을까?');
+        const cmp = h('div', 'tt-cmp');
+        const now = h('div', 'tt-opt'), more = h('div', 'tt-opt more');
+        now.append(row([P('bath', 1), P('bath', 2), P('bath', 2), P('bath', 3)], 'mini', 30), h('b', '', `4장 <em>${R.groupPoints(4)}점</em>`));
+        more.append(row([P('bath', 1), P('bath', 2), P('bath', 2), P('bath', 3), P('bath', 1)], 'mini', 30), h('b', '', `5장 <em>${R.groupPoints(5)}점</em>`));
+        cmp.append(now, h('span', 'arr', '→'), more);
+        a.append(cmp, h('p', 'tt-warn', `손은 ${R.HAND_MAX}장까지 · <b>끝날 때 손에 남은 사진은 0점</b>`));
+        /* ② 친구가 모으는 장면 읽기 */
+        const b = tip('tt-read', IC.eye, '친구가 뭘 모으는지 봐요');
+        const seat = h('div', 'tt-seat'); seat.append(h('img', '')); seat.querySelector('img').src = PETIMG('ragdoll');
+        const pills = h('span', 'tt-pills'); [P('play', 2), P('play', 1), P('play', 3)].forEach((c) => pills.append(pill(c))); pills.append(h('i', 'hid', '2'));
+        seat.append(pills, h('span', 'tt-lab', `${sceneBadge('play').outerHTML} 모으는 중`));
+        b.append(seat, h('p', '', '친구에게 필요한 사진은 <b>먼저 가져오거나</b> <b>정리로 버려요</b>'));
+        /* ③ 장면 왕은 별로 */
+        const c = tip('tt-king', IC.crown, '장면 왕은 별 싸움');
+        c.append(h('p', '', `같은 장면이면 <b>★★★</b>부터 · 친구가 약한 장면을 노려요`));
+        pg.stage.append(st);
+        return { tips: [a, b, c] };
+      },
+      async play(o, t) { o.tips.forEach((x) => x.classList.remove('on')); for (const x of o.tips) { await wait(650); if (t()) return; x.classList.add('on'); } },
+      end(o) { o.tips.forEach((x) => x.classList.add('on')); },
+      text: '머리 쓰는 법 세 가지. 하나, 지금 붙일까 더 모을까: 목욕 4장이면 6점, 한 장 더 모아 5장이면 10점. 하지만 손은 6장까지이고, 끝날 때 손에 남은 사진은 0점이라 남은 턴을 보고 정해요. 둘, 친구 칸에 보이는 색깔 숫자는 친구가 진열대에서 가져간 사진이에요. 친구가 놀이를 모으면, 친구에게 필요한 놀이 사진을 먼저 가져오거나 정리로 버려요. 셋, 장면 왕은 별 합으로 정해지니 같은 장면이면 별 3개 사진부터 모으고, 친구가 약한 장면을 노려요.',
+    },
+    { // 8. 직접 해 보기 — 두 턴에 6점 (가져온 다음 한 번에 붙이기). 실제 규칙 함수로 진행
       build(pg) {
         const st = h('div', 'tstage s6'); pg.stage.append(st);
         const goal = h('div', 'tgoal', '<span>목표</span><b>6점</b><i></i>');
@@ -222,7 +283,7 @@ export function openTutorial(root, { onClose }) {
       end() {},
       text: '내 손에 목욕 사진 2장. 진열대에 목욕 사진 2장. 두 턴 안에 6점을 만들어 보세요. 진열대 사진을 누르고 가져오기 또는 붙이기를 골라요.',
     },
-    { // 7. 모두 8번씩 하면 끝
+    { // 9. 모두 8번씩 하면 끝
       build(pg) {
         const st = h('div', 'tstage s7');
         const ring = h('div', 'tseats'); const pets = ['maltese', 'ragdoll', 'pom', 'golden'];
@@ -254,11 +315,11 @@ export function openTutorial(root, { onClose }) {
 
   const built = [];
   TITLES.forEach((title, i) => {
-    const pg = h('article', 'tut-page'); pg.dataset.i = i; pg.setAttribute('aria-label', `${i + 1} / 7 단계, ${title}`);
+    const pg = h('article', 'tut-page'); pg.dataset.i = i; pg.setAttribute('aria-label', `${i + 1} / ${N} 단계, ${title}`);
     const hd = h('h2', 'tut-h'); hd.textContent = title;
     const stage = h('div', 'tut-stage'), cap = h('div', 'tut-cap'), extra = h('div', 'tut-extra');
     pg.append(hd, stage, cap, extra);
-    if (i < 6) pg.append(h('div', 'tut-cue', IC.up + '<span>위로 밀어 다음</span>'));
+    if (i < LAST) pg.append(h('div', 'tut-cue', IC.up + '<span>위로 밀어 다음</span>'));
     pages.append(pg);
     built.push({ pg, stage, cap, extra });
   });
@@ -270,15 +331,15 @@ export function openTutorial(root, { onClose }) {
   function enter(i, again = false) {
     if (i === cur && !again) return;
     cur = i; const my = ++tok; const stopped = () => my !== tok || closing;
-    prog.textContent = `${i + 1} / 7`;
-    prev.disabled = i === 0; next.hidden = i === 6;
+    prog.textContent = `${i + 1} / ${N}`;
+    prev.disabled = i === 0; next.hidden = i === LAST;
     rebuild(i);
-    say(`${i + 1} / 7 단계, ${TITLES[i]}. ${steps[i].text}`);
+    say(`${i + 1} / ${N} 단계, ${TITLES[i]}. ${steps[i].text}`);
     if (reduced()) { steps[i].end(state[i]); return; }
     Promise.resolve(steps[i].play(state[i], stopped)).catch(() => {});
   }
   function goTo(i) {
-    i = Math.max(0, Math.min(6, i));
+    i = Math.max(0, Math.min(LAST, i));
     const pg = built[i].pg;
     pages.scrollTo({ top: pg.offsetTop, behavior: reduced() ? 'auto' : 'smooth' });
     if (reduced()) enter(i);
@@ -289,7 +350,7 @@ export function openTutorial(root, { onClose }) {
   built.forEach((b) => io.observe(b.pg));
   prev.addEventListener('click', () => goTo(cur - 1));
   next.addEventListener('click', () => goTo(cur + 1));
-  replay.addEventListener('click', () => { if (cur === 5) { state[5].fresh(); return; } enter(cur, true); });
+  replay.addEventListener('click', () => { if (cur === PRACTICE) { state[PRACTICE].fresh(); return; } enter(cur, true); });
   close.addEventListener('click', () => finish(false));
   pages.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goTo(cur + 1); }
