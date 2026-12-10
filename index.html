@@ -29183,15 +29183,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     };
     const subjOf = (id) => SUBJ.find((s) => id.startsWith(s.k + '-'));
 
-    /* ───────── 코인 (토익과 같은 규칙: 푼 문제마다 1 — 맞아도 틀려도) ───────── */
+    /* ───────── 코인: 맞힌 문제마다 1 (틀리면 없음) ───────── */
     const sess = Date.now().toString(36) + Math.random().toString(36).slice(2, 5); let seq = 0;
     function pay(ok) {
       const id = `nomu:${sess}:${++seq}`;
       try {
         if (ok) { try { Cheer.hit({ game: 'exam-nomu', app: 'exam' }); } catch (e) { /* 무시 */ } return Pet.judge(id + ':r', 'right', 'exam-nomu', 'Exam · 노무사', 1); }
-        const r = Pet.judge(id + ':p', 'wrong', 'exam-nomu', 'Exam · 노무사');      // 오답 기록(통계)은 그대로
-        Pet.judge(id + ':c', 'bonus', 'exam-nomu', 'Exam · 노무사', 1);      // 푼 문제마다 코인 1 (틀려도)
-        return r;
+        return Pet.judge(id + ':p', 'wrong', 'exam-nomu', 'Exam · 노무사');      // 틀리면 코인 없음 (오답 기록만)
       } catch (e) { return null; }
     }
 
