@@ -3,7 +3,7 @@
 //   · 화면은 언제나 view 하나로 그림 (render) · 새 턴(view.log)은 하나씩 움직여 보여 준 뒤 최종 view로 맞춤
 //   · 내 턴: 진열대 사진을 누름 → 가져오기 · 붙이기(+점수) · 정리 가운데 하나. 같은 장면 내 사진은 저절로 골라지고, 눌러서 빼거나 넣을 수 있음
 import * as R from './rules.mjs';
-import { PET, IC, SCENE_IC, STAR, cardEl, pill, sceneBadge, Snd, reduced, wait, fly, popPoints, esc } from './cards.mjs';
+import { PET, ART, IC, SCENE_IC, STAR, cardEl, pill, sceneBadge, Snd, reduced, wait, fly, popPoints, esc } from './cards.mjs';
 import { openTutorial } from './tutorial.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -21,7 +21,7 @@ const AI_K = 12;      // AI가 한 수마다 가정해 보는 횟수
 
 /* ── 판 상태 ── */
 let mode = '', local = null, view = null, busy = false, shownN = 0, aiTimer = 0, gid = '', paidFor = '', resultFor = '', coins = 0, sheetView = '';
-let selShelf = null, selManual = false; const selHand = new Set();
+let selShelf = null, selManual = false, goalFlash = ''; const selHand = new Set();
 let net = null, online = false, room = null, linkDown = false, nudgeAt = 0, noEnterUntil = 0, lobbyKey = '', lobbyHad = false, inviteEl = null, dismissed = '';
 
 function tip(t) { const n = $('notice'); n.textContent = t; clearTimeout(tip.t); tip.t = setTimeout(() => { n.textContent = ''; }, 2200); }
@@ -91,7 +91,7 @@ function seatName(v, i) { const x = v.seats[i]; return i === v.me ? (x.name || m
 function sizes() {      // 카드 크기: 폭(진열 4장 · 손패 3~6장)과 높이(위 막대·참가자·단추 줄·앨범·여백을 뺀 곳) 가운데 작은 쪽
   const W = Math.min(window.innerWidth, 560) - 20, H = window.innerHeight, nh = Math.max(3, view ? view.hand.length : 3);
   const sw = Math.min(104, Math.floor((W - 12 - 21) / 4)), hw = Math.min(118, Math.floor((W - 8 - 6 * (nh - 1)) / nh));
-  const free = H - 64 - 70 - 56 - 84 - 70;
+  const free = H - 64 - 70 - 56 - 96 - 70;
   const k = Math.max(0.55, Math.min(1, free / (sw * 1.397 + Math.min(hw, 118) * 1.397 + 30)));
   $('match').style.setProperty('--sw', Math.max(54, Math.floor(sw * k)) + 'px');
   $('match').style.setProperty('--hw', Math.max(46, Math.floor(hw * Math.min(1, k * 1.05))) + 'px');
@@ -147,12 +147,21 @@ function render(v, ev) {
     el.dataset.s = s;
     el.innerHTML = `<span class="ic">${SCENE_IC[s]}</span>${K[k] === v.me ? '<i class="crown">' + IC.crown + '</i>' : ''}<b class="my"><img src="../../pc/rarity-star.webp" alt="">${mine.st[s]}</b>`;
     const others = document.createElement('span'); others.className = 'oth';
-    v.seats.forEach((x, i) => { if (i === v.me) return; const o = document.createElement('i'); o.style.setProperty('--sc', SEATC[i]); o.textContent = T[i].st[s]; if (K[k] === i) o.className = 'king'; others.append(o); });
+    let rival = -1, rv = -1;      // 이 장면에서 나와 겨루는 가장 센 사람
+    v.seats.forEach((x, i) => { if (i === v.me) return; const o = document.createElement('i'); o.style.setProperty('--sc', SEATC[i]); o.textContent = T[i].st[s]; if (K[k] === i) o.className = 'king'; others.append(o); if (T[i].st[s] > rv) { rv = T[i].st[s]; rival = i; } });
     el.append(others);
-    el.setAttribute('aria-label', R.SCENE_KO[s] + ', 내 별 ' + mine.st[s] + (K[k] === v.me ? ', 장면 왕' : '') + ', 다른 사람 ' + v.seats.map((x, i) => (i === v.me ? null : T[i].st[s])).filter((x) => x != null).join(' '));
+    { const sum = mine.st[s] + Math.max(0, rv), race = document.createElement('span'); race.className = 'race' + (sum ? '' : ' none'); race.setAttribute('aria-hidden', 'true');      // 왕 순위 막대: 나(왼쪽) 대 가장 센 상대(오른쪽)
+      race.style.setProperty('--me', SEATC[v.me]); race.style.setProperty('--rv', SEATC[rival < 0 ? v.me : rival]); race.style.setProperty('--p', sum ? Math.round(100 * mine.st[s] / sum) + '%' : '50%'); el.append(race); }
+    if (v.goal === s) { const gl = document.createElement('i'); gl.className = 'goal' + (K[k] === v.me ? ' hit' : '') + (goalFlash === v.gid ? '' : ' reveal'); gl.innerHTML = IC.goal + '<b>+' + R.GOAL + '</b>'; gl.setAttribute('aria-label', '비밀 목표, 장면 왕이 되면 +' + R.GOAL); el.append(gl); el.classList.add('goal'); }
+    el.setAttribute('aria-label', R.SCENE_KO[s] + ', 내 별 ' + mine.st[s] + (K[k] === v.me ? ', 장면 왕' : '') + (v.goal === s ? ', 비밀 목표' : '') + ', 다른 사람 ' + v.seats.map((x, i) => (i === v.me ? null : T[i].st[s])).filter((x) => x != null).join(' '));
     album.append(el);
   });
   album.classList.toggle('complete', tot[v.me].complete > 0);
+  if (v.goal && v.phase === 'play' && !intro.on) goalFlash = v.gid;      // 목표 표시는 판마다 처음 한 번만 반짝
+  /* 공용 덱 맨 위 1장(모두에게 보임) · 손에 남은 사진 = 끝났을 때 −1장당 */
+  { const nx = $('next'); nx.replaceChildren(); if (v.next) { const c = v.next, el = document.createElement('span'); el.className = 'nxc sc-' + c.s; el.dataset.id = c.id; el.innerHTML = `<img src="${ART(c)}" alt="" draggable="false"><i class="si">${SCENE_IC[c.s]}</i><b>${c.r}</b>`; nx.append(el); nx.setAttribute('aria-label', '다음에 나올 사진 ' + R.SCENE_KO[c.s] + ' ' + c.r + '성'); } else nx.removeAttribute('aria-label'); nx.hidden = !v.next; }
+  { const rest = $('rest'), n = v.hand.length, left = v.phase === 'play' ? R.TURNS - R.turnsDone(v, v.me) : 0; rest.querySelector('b').textContent = n ? '−' + n * R.REST : '0'; rest.classList.toggle('zero', !n); rest.classList.toggle('late', left > 0 && left <= 2 && n > 0);
+    rest.setAttribute('aria-label', '끝났을 때 손에 남은 사진 ' + n + '장 = ' + (n ? '−' + n * R.REST + '점' : '감점 없음')); }
   /* 손패 */
   const hand = $('hand'); hand.replaceChildren(); hand.classList.toggle('wait', !myTurn() || busy);
   for (const id of [...selHand]) if (!v.hand.some((c) => c.id === id)) selHand.delete(id);
@@ -355,11 +364,13 @@ function showResult() {
     const mid = document.createElement('span'); mid.className = 'mid';
     const b = document.createElement('b'); b.textContent = seatName(v, i);
     const sm = document.createElement('small');
-    sm.innerHTML = `<i>묶음 ${p.meld}</i>` + r.kings.map((kk, si) => (kk === i ? `<i class="kg sc-${R.SCENES[si]}">${IC.crown}+${R.KING}</i>` : '')).join('') + (p.complete ? `<i class="cp">완성 +${p.complete}</i>` : '');
+    const gs = r.goals && r.goals[i];      // 끝나면 모두의 비밀 목표가 공개됨 (이룬 사람은 +2)
+    sm.innerHTML = `<i>묶음 ${p.meld}</i>` + r.kings.map((kk, si) => (kk === i ? `<i class="kg sc-${R.SCENES[si]}">${IC.crown}+${R.KING}</i>` : '')).join('') + (p.complete ? `<i class="cp">완성 +${p.complete}</i>` : '')
+      + (gs ? `<i class="gl sc-${gs}${p.goal ? ' hit' : ''}" aria-label="비밀 목표 ${R.SCENE_KO[gs]}${p.goal ? ' 성공 +' + p.goal : ' 못 이룸'}">${IC.goal}${SCENE_IC[gs]}${p.goal ? '+' + p.goal : ''}</i>` : '') + (p.rest ? `<i class="rs" aria-label="손에 남은 사진 ${-p.rest / R.REST}장">${p.rest}</i>` : '');
     mid.append(b, sm); li.append(mid);
     if (x.left) { const g = document.createElement('i'); g.className = 'gone'; g.innerHTML = IC.exit; g.style.cssText = 'position:static;width:16px;height:16px'; li.append(g); }
     const s = document.createElement('span'); s.className = 'v'; s.textContent = r.scores[i]; li.append(s);
-    li.setAttribute('aria-label', seatName(v, i) + ' ' + r.scores[i] + '점, 묶음 ' + p.meld + ', 장면 왕 ' + p.king + ', 완성 ' + p.complete + (r.winners.includes(i) ? (r.tie === 'joint' ? ', 공동 1위' : r.tie === 'draw' ? ', 무승부' : ', 1위') : ''));
+    li.setAttribute('aria-label', seatName(v, i) + ' ' + r.scores[i] + '점, 묶음 ' + p.meld + ', 장면 왕 ' + p.king + ', 완성 ' + p.complete + (p.goal ? ', 목표 +' + p.goal : '') + (p.rest ? ', 손패 ' + p.rest : '') + (r.winners.includes(i) ? (r.tie === 'joint' ? ', 공동 1위' : r.tie === 'draw' ? ', 무승부' : ', 1위') : ''));
     ol.append(li);
   });
   body.append(ol);
@@ -483,8 +494,13 @@ async function playIntro(v) {
     for (let k = 1; k < n; k++) { order(k); ding(980, 0.12, 0.22); await nap(420); }
     await nap(900);
   } else { cards[first].classList.add('win'); for (let k = 0; k < n; k++) order(k); await wait(1200); }
+  if (v.goal && !gone()) {      // 내 비밀 목표 장면 (나만 봄)
+    const g = document.createElement('div'); g.className = 'glr sc-' + v.goal; g.setAttribute('role', 'img'); g.setAttribute('aria-label', '내 비밀 목표 ' + R.SCENE_KO[v.goal] + ', 그 장면의 왕이 되면 +' + R.GOAL);
+    g.innerHTML = `<i>${IC.goal}</i><span>${SCENE_IC[v.goal]}</span><b>+${R.GOAL}</b>`; el.classList.add('goal-on'); el.append(g); ding(1046, 0.16, 0.3); ding(1568, 0.1, 0.5); await nap(fast ? 1100 : 1500);
+  }
   el.classList.add('out'); await wait(fast || gone() ? 0 : 300);
   el.remove(); if (gone()) return; intro.el = null; intro.on = false;
+  goalFlash = v.gid; { const g = document.querySelector('#album .goal'); if (g) { g.classList.remove('reveal'); void g.offsetWidth; g.classList.add('reveal'); } }
 }
 function stopIntro() { intro.tok++; if (intro.el) intro.el.remove(); intro.el = null; intro.on = false; }
 

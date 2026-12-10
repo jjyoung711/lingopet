@@ -32,7 +32,7 @@
       <div class="table">
         <div id="shelf" class="shelf" aria-label="진열대"></div>
         <div class="piles">
-          <span class="pile pool" id="pool" role="button" tabindex="0" aria-label="공용 덱 — 남은 사진 보기"><i></i><b></b></span>
+          <span class="pile pool" id="pool" role="button" tabindex="0" aria-label="공용 덱 — 남은 사진 보기"><i></i><b></b><span class="nx" id="next"></span></span>
           <div id="acts" class="acts" hidden>
             <button id="act-take" class="act take" type="button"></button>
             <button id="act-meld" class="act meld" type="button"></button>
@@ -43,6 +43,7 @@
       </div>
       <div id="album" class="album" aria-label="내 앨범"></div>
       <div class="hand-wrap">
+        <span class="rest" id="rest" aria-live="off"><i></i><b></b></span>
         <div id="hand" class="hand" aria-label="내 손패"></div>
         <span class="pile mine" id="mydeck" aria-label="내 덱"><i></i><b></b></span>
       </div>

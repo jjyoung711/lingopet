@@ -29,6 +29,7 @@ export const IC = {
   take: svg('<path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/>', 2.6),
   meld: svg('<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.6-3h4.8L16 7"/><circle cx="12" cy="13.5" r="3.4"/>', 2.2),
   crown: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V8l4.5 4L12 5l4.5 7L21 8v10z" fill="currentColor"/></svg>',
+  goal: svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>', 2.2),
   eye: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/>', 2),
 };
 export const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));

@@ -604,3 +604,78 @@ dialog::backdrop{background:#34302455}
 .s7n{gap:7px}
 .s7n .tzoom{gap:4px;padding:9px 12px 8px}
 .s7n .tzoom.slim{padding:5px 12px}
+
+/* ── v5: 왕 순위 막대 · 비밀 목표 · 덱 맨 위 사진 · 남은 손패 감점 ── */
+.slot .race{align-self:stretch;height:5px;margin-top:1px;border-radius:3px;background:linear-gradient(90deg,var(--me) var(--p),var(--rv) var(--p));opacity:.9}
+.slot .race.none{background:#e7e2d4;opacity:1}
+.slot.king .race{box-shadow:0 0 0 1px #f5b81c88}
+.slot .goal{position:absolute;left:4px;bottom:3px;display:inline-flex;align-items:center;gap:1px;padding:1px 4px 1px 2px;border-radius:9px;background:#f4efe2;color:#8a8472;font-style:normal}
+.slot .goal svg{width:13px;height:13px}
+.slot .goal b{font:900 10px/1 system-ui,sans-serif}
+.slot .goal.hit{background:#f5b81c;color:#fff}
+.slot.goal{box-shadow:inset 0 0 0 1px #f5b81c66}
+.slot .goal.reveal{animation:goalpulse 1.1s ease-in-out 3}
+@keyframes goalpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35);box-shadow:0 0 0 4px #f5b81c55}}
+.pile.pool{padding-right:2px}
+.pile .nx{display:inline-flex;margin-left:2px}
+.pile .nx[hidden]{display:none}
+.nxc{position:relative;display:block;width:27px;height:38px;border-radius:5px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px var(--scc,#d8d3c5),0 1px 3px #0003}
+.nxc img{width:100%;height:100%;object-fit:cover;display:block}
+.nxc .si{position:absolute;left:1px;top:1px;width:11px;height:11px;border-radius:50%;background:var(--scc);color:#fff;display:grid;place-items:center;box-shadow:none;background-image:none;transform:none}
+.nxc .si svg{width:8px;height:8px}
+.nxc b{position:absolute;right:0;bottom:0;min-width:11px;padding:0 2px;border-radius:5px 0 0 0;background:#fffc;color:#3d3b34;font:900 10px/12px system-ui,sans-serif;text-align:center}
+.pile .nxc{animation:nxin .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes nxin{from{transform:translateY(-8px) scale(.7);opacity:0}}
+.rest{position:absolute;left:4px;top:4px;display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:10px;background:#fdecea;color:#c4402f;font:900 13px/1 system-ui,sans-serif}
+.rest i{width:11px;height:15px;border-radius:3px;background:linear-gradient(135deg,#ffd9c9,#f7b7a3);box-shadow:2px 2px 0 #e9cdbf,inset 0 0 0 1.5px #fff}
+.rest.zero{background:#eef2ee;color:#8a9a8c}
+.rest.late:not(.zero){animation:restlate 1s ease-in-out infinite}
+@keyframes restlate{50%{background:#f9c9c2}}
+.intro.goal-on .roul{opacity:0;transition:opacity .25s}
+.intro .glr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:26px;background:#fff;color:var(--scc);box-shadow:0 10px 30px #0003;animation:glrin .45s cubic-bezier(.2,.9,.3,1.4)}
+.intro .glr i svg{width:44px;height:44px;color:#f5b81c}
+.intro .glr span svg{width:40px;height:40px}
+.intro .glr b{font:900 30px/1 system-ui,sans-serif;color:#e0603a}
+@keyframes glrin{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+.rank .gl{display:inline-flex;align-items:center;gap:2px;color:var(--scc);font:900 11px/1 system-ui,sans-serif;font-style:normal;opacity:.55}
+.rank .gl svg{width:14px;height:14px}
+.rank .gl.hit{opacity:1;background:#fff4d6;border-radius:8px;padding:1px 4px;color:#b07d00}
+.rank .rs{color:#c4402f;font:900 11px/1 system-ui,sans-serif;font-style:normal}
+@media(prefers-reduced-motion:reduce){.slot .goal.reveal,.rest.late,.pile .nxc,.intro .glr{animation:none}}
+/* 튜토리얼: 덱 위 사진 · 남은 손패 · 비밀 목표 */
+.s8v .zneg{color:#c4402f}
+.s8v .zgoal{display:inline-flex;align-items:center;gap:6px;color:var(--scc)}
+.s8v .zgoal svg{width:30px;height:30px}
+.s8v .zgoal svg:first-child{color:#f5b81c}
+.s8v .tq-l .tback{width:22px;height:30px;margin-left:-8px}
+.s8v .tq-l .tback:first-child{margin-left:0}
+.s8v .tzoom .pile.zpile .nxc{width:30px;height:42px}
+
+.s8v{gap:14px;align-content:center}
+.s8v .tzoom{padding:16px 12px 14px;gap:10px}
+.s8v .teq{grid-template-columns:1fr 18px 1fr;row-gap:10px;padding:12px 8px}
+.s8v .tq-lab{grid-column:1/-1;text-align:center;font-size:14.5px}
+.s8v .tq-l{justify-content:flex-end}
+.s8v .tq-r{justify-content:flex-start}
+.s8v .zpt{font-size:26px}
+.s8v .zgoal svg{width:40px;height:40px}
+.s8v .zcrown{display:inline-flex;width:30px;height:30px;color:#F5B81C}
+.s8v .zcrown svg{width:100%;height:100%}
+.s8v .tq-l .tback{width:30px;height:42px}
+.s8v .tq-l .tback:not(:first-child){margin-left:-12px}
+.s8v .tq-r .card{--cw:34px;width:34px}
+.s8v .tzoom .pile.zpile{font-size:22px;gap:6px}
+.s8v .tzoom .pile.zpile .nxc{width:38px;height:54px}
+.s8v .teq{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr)}
+.s8v .tq-l,.s8v .tq-r{min-width:0}
+@media (max-width:350px){
+  .s8v .tzoom{padding:12px 6px 10px}
+  .s8v .teq{padding:8px 2px}
+  .s8v .tq-r .card{--cw:28px;width:28px}
+  .s8v .tzoom .pile.zpile{font-size:18px;gap:4px}
+  .s8v .tzoom .pile.zpile .nxc{width:30px;height:42px}
+  .s8v .zpt{font-size:22px}
+  .s8v .zgoal svg{width:32px;height:32px}
+  .s8v .tq-l .tback{width:24px;height:34px}
+  .s8v .tq-lab{font-size:13px}
+}

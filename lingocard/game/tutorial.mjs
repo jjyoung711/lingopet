@@ -6,7 +6,7 @@ import * as R from './rules.mjs';
 import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, popPoints, Snd } from './cards.mjs';
 
 const P = (s, r, b, m) => ({ s, r, b: b || 'maltese', st: 'adult', m: m || R.FREE[s][r === 1 ? 0 : r === 2 ? 1 : 3] });      // 연습 카드 (펫은 예시 그림)
-const TITLES = ['화면 보기', '카드 종류', '한 턴에 하나만 해요', '붙이기', '모아서 한 번에 붙여요', '끝나면 보너스 두 가지', '숫자 읽기', '이렇게 머리를 써요', '직접 해 볼까요?', `모두 ${R.TURNS}번씩 하면 끝`];
+const TITLES = ['화면 보기', '카드 종류', '한 턴에 하나만 해요', '붙이기', '모아서 한 번에 붙여요', '끝나면 보너스 두 가지', '숫자 읽기', '이렇게 머리를 써요', '덱 위 사진 · 남은 손패 · 비밀 목표', '직접 해 볼까요?', `모두 ${R.TURNS}번씩 하면 끝`];
 const N = TITLES.length, LAST = N - 1, PRACTICE = TITLES.indexOf('직접 해 볼까요?');
 const SEATS2 = [{ name: '나', pet: 'maltese' }, { name: '친구', pet: 'ragdoll' }];
 const PETIMG = (p) => '../../yut/game/assets/pets/' + p + '.webp';
@@ -251,7 +251,7 @@ export function openTutorial(root, { onClose }) {
         now.append(row([P('bath', 1), P('bath', 2), P('bath', 2), P('bath', 3)], 'mini', 30), h('b', '', `4장 <em>${R.groupPoints(4)}점</em>`));
         more.append(row([P('bath', 1), P('bath', 2), P('bath', 2), P('bath', 3), P('bath', 1)], 'mini', 30), h('b', '', `5장 <em>${R.groupPoints(5)}점</em>`));
         cmp.append(now, h('span', 'arr', '→'), more);
-        a.append(cmp, h('p', 'tt-warn', `손은 ${R.HAND_MAX}장까지 · <b>끝날 때 손에 남은 사진은 0점</b>`));
+        a.append(cmp, h('p', 'tt-warn', `손은 ${R.HAND_MAX}장까지 · <b>끝날 때 손에 남은 사진은 1장마다 −${R.REST}점</b>`));
         /* ② 친구가 모으는 장면 읽기 */
         const b = tip('tt-read', IC.eye, '친구가 뭘 모으는지 봐요');
         const seat = h('div', 'tt-seat'); seat.append(h('img', '')); seat.querySelector('img').src = PETIMG('ragdoll');
@@ -266,7 +266,27 @@ export function openTutorial(root, { onClose }) {
       },
       async play(o, t) { o.tips.forEach((x) => x.classList.remove('on')); for (const x of o.tips) { await wait(650); if (t()) return; x.classList.add('on'); } },
       end(o) { o.tips.forEach((x) => x.classList.add('on')); },
-      text: '머리 쓰는 법 세 가지. 하나, 지금 붙일까 더 모을까: 목욕 4장이면 6점, 한 장 더 모아 5장이면 10점. 하지만 손은 6장까지이고, 끝날 때 손에 남은 사진은 0점이라 남은 턴을 보고 정해요. 둘, 친구 칸에 보이는 색깔 숫자는 친구가 진열대에서 가져간 사진이에요. 친구가 놀이를 모으면, 친구에게 필요한 놀이 사진을 먼저 가져오거나 정리로 버려요. 셋, 장면 왕은 별 합으로 정해지니 같은 장면이면 별 3개 사진부터 모으고, 친구가 약한 장면을 노려요.',
+      text: '머리 쓰는 법 세 가지. 하나, 지금 붙일까 더 모을까: 목욕 4장이면 6점, 한 장 더 모아 5장이면 10점. 하지만 손은 6장까지이고, 끝날 때 손에 남은 사진은 1장마다 마이너스 1점이라 남은 턴을 보고 정해요. 둘, 친구 칸에 보이는 색깔 숫자는 친구가 진열대에서 가져간 사진이에요. 친구가 놀이를 모으면, 친구에게 필요한 놀이 사진을 먼저 가져오거나 정리로 버려요. 셋, 장면 왕은 별 합으로 정해지니 같은 장면이면 별 3개 사진부터 모으고, 친구가 약한 장면을 노려요.',
+    },
+    { // 9. 덱 위 사진 · 남은 손패 · 비밀 목표 — 그림으로 세 줄 (게임 화면과 같은 모양)
+      build(pg) {
+        const st = h('div', 'tstage s7n s8v');
+        const eq = (box, cls, left, right, label) => { const r = h('div', 'teq ' + cls); const l = h('span', 'tq-l'), m = h('i', 'tq-eq', '='), rr = h('span', 'tq-r'); left(l); right(rr); r.append(l, m, rr, h('b', 'tq-lab', label)); box.append(r); return r; };
+        const a = h('section', 'tbonus tzoom slim'), b = h('section', 'tbonus tzoom slim'), c = h('section', 'tbonus tzoom slim');
+        const top = P('play', 2, 'ragdoll');
+        const r1 = eq(a, 'q-next', (l) => { const pl = h('span', 'pile pool zpile'); pl.append(h('i', ''), h('b', '', '24')); const nx = h('span', 'nx'), nc = h('span', 'nxc sc-play'); nc.innerHTML = `<img src="${ART(top)}" alt=""><i class="si">${SCENE_IC.play}</i><b>2</b>`; nx.append(nc); pl.append(nx); l.append(pl); },
+          (r) => r.append(row([P('nap', 1), P('snack', 2), P('bath', 1), top], 'mini', 26)), '덱 맨 위 = 다음 진열대 사진');
+        const r2 = eq(b, 'q-rest', (l) => { for (let k = 0; k < 3; k++) l.append(h('i', 'tback')); }, (r) => r.append(h('b', 'zpt zneg', `−${3 * R.REST}`)), '손에 남은 사진 1장 = −' + R.REST);
+        const r3 = eq(c, 'q-goal', (l) => l.append(h('span', 'zgoal sc-nap', `${IC.goal}${SCENE_IC.nap}`)), (r) => r.append(h('i', 'zcrown', IC.crown), h('b', 'zpt', `+${R.GOAL}`)), '내 목표 장면 왕 = +' + R.GOAL);
+        st.append(a, b, c); pg.stage.append(st);
+        return { rows: [r1, r2, r3], boxes: [a, b, c] };
+      },
+      async play(o, t) {
+        o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on'));
+        for (const x of o.rows) { await wait(750); if (t()) return; x.classList.add('on'); }
+      },
+      end(o) { o.boxes.forEach((x) => x.classList.add('on')); o.rows.forEach((x) => x.classList.add('on')); },
+      text: `세 가지가 더 있어요. 하나, 공용 덱 맨 위 사진은 모두에게 보여요. 턴이 끝나면 그 사진이 진열대 맨 오른쪽에 나와요. 둘, 게임이 끝났을 때 손에 남은 사진은 1장마다 마이너스 ${R.REST}점이에요. 내 마지막 턴에는 덱에서 새로 뽑지 않아요. 셋, 시작할 때 나만 아는 목표 장면을 하나 받아요. 그 장면의 왕이 되면 ${R.GOAL}점 더. 목표는 사람마다 다르고, 끝나면 모두에게 공개돼요.`,
     },
     { // 9. 직접 해 보기 — 두 턴에 6점 (가져온 다음 한 번에 붙이기). 실제 규칙 함수로 진행
       build(pg) {
