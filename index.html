@@ -3456,6 +3456,23 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 .mg .result .ko,.mg .result .dash{display:none}
 .mg .result .en{font:800 34px/1.15 var(--font-ui);color:var(--mint-deep)}
 
+/* 닉네임 한 번만 바꾸기 (Settings 맨 위) */
+.ms-set.nk{margin-top:4px;padding-top:2px;border-top:0}
+.ms-set.nk+.ms-set.vol{margin-top:6px;padding-top:6px;border-top:2px solid #EEF1F3}
+.nk-row{min-height:46px}
+.nk-v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;font:900 15px/1.2 var(--font-ui);color:var(--ink)}
+.nk-edit,.nk-ok,.nk-no,.nk-yes,.nk-back{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;padding:0;border:0;background:#EEF1F3;color:var(--ink-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nk-edit svg,.nk-ok svg,.nk-no svg,.nk-yes svg,.nk-back svg{width:18px;height:18px}
+.nk-ok,.nk-yes{background:var(--mint,#2FC49A);color:#fff}
+.nk-edit:active,.nk-ok:active,.nk-no:active,.nk-yes:active,.nk-back:active{transform:scale(.9)}
+.nk-form,.nk-ask{display:flex;align-items:center;gap:8px;min-height:46px}
+.nk-in{flex:1;min-width:0;height:42px;padding:0 12px;border:2px solid #E3E8EE;border-radius:12px;font:800 15px var(--font-ui);color:var(--ink);background:#fff}
+.nk-in:focus{outline:none;border-color:var(--mint,#2FC09A)}
+.nk-in.bad{animation:nkbad .26s linear;border-color:#E0785C}
+@keyframes nkbad{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.nk-ask b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:900 16px/1.2 var(--font-ui);color:var(--ink)}
+.nk-ask small{flex:none;font:800 12px/1 var(--font-ui);color:var(--ink-2)}
+
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
 .fin-coins .fc-row{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:14px;background:#FFF8E1;border:2px solid #FBE3A3;font:800 15px/1.25 var(--font-ui,system-ui,sans-serif);color:var(--ink,#26303A)}
@@ -11650,6 +11667,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       day(k) { return PetCore.dayView(S, k); },
       flushStudy,
       setProfile(nick) { S.profile = Object.assign({}, S.profile, { nick }); commit('profile'); },
+      /* 닉네임은 계정당 딱 한 번만 바꿀 수 있음 (S.profile.nickChanged) — 바꾸면 리더보드·친구 목록·게임 이름도 바로 새 이름 */
+      nickLocked() { return !!(S.profile && S.profile.nickChanged); },
+      renameNick(nick) {
+        const n = cleanName(nick, 14);
+        if (!S.profile || !n) return { ok: false, why: 'empty' };
+        if (S.profile.nickChanged) return { ok: false, why: 'used' };
+        if (n === S.profile.nick) return { ok: false, why: 'same' };
+        S.profile = Object.assign({}, S.profile, { nick: n, nickChanged: 1 }); commit('profile');
+        try { if (typeof Cloud !== 'undefined') Cloud.push(); } catch (e) { /* 몇 초 뒤 자동 */ }
+        return { ok: true, nick: n };
+      },
       openGift() { const g = PetCore.openGift(S, now()); if (g) commit('coins', g.coins); return g; },      // 229단계: 선물 상자
       adopt(breed, name, nick) { if (nick) S.profile = Object.assign({}, S.profile, { nick }); const g = PetCore.adopt(S, breed, name, now()); if (!S.hangul) S.hangul = { kv: {} }; if (!S.hangul.kv) S.hangul.kv = {}; S.hangul.kv['sk:hello'] = StreakCore.today(now()); commit('dog'); return g; },      // 162단계: 입양한 날에는 하루 첫 Streak 알림을 띄우지 않음 (다음 날부터)
       canCare(k) { return PetCore.canCare(S, k, now(), pauses()); },
@@ -21494,6 +21522,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       kfolk: S('<path d="M5 9c4 2 4 8 0 10M23 9c-4 2-4 8 0 10"/><path d="M5 9h18M5 19h18"/><ellipse cx="5" cy="14" rx="2" ry="5"/><ellipse cx="23" cy="14" rx="2" ry="5"/>'),   // 228단계: K-포크 (장구)
     };
     const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>', STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>';
+    const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>', XIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    const eh = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const cleanNick = (t) => String(t || '').replace(/[<>&"'`\\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
     const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     function endPreview() { clearTimeout(pvT); pvT = 0; AudioHub.previewEnd(); }
     function close() {
@@ -21517,10 +21548,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     function open() {
       if (el) return;
-      let acc = '', teacher = false, paused = false;
+      let acc = '', teacher = false, paused = false, nk = null;
+      try { const pf = Pet.S && Pet.S.profile; if (pf && pf.nick) nk = { nick: pf.nick, locked: !!pf.nickChanged }; } catch (e) { nk = null; }
       try { acc = ''; /* 247단계: 'Saved on this device.' 안내 줄은 뺌 */ teacher = !!Pet.teacher; paused = teacher && !!Pet.paused(); } catch (e) { acc = ''; }
       el = h('div', 'ms-wrap', `<div class="ms" role="dialog" aria-modal="true" aria-label="Settings"><button type="button" class="ms-grip" aria-label="Close"></button>
         <div class="ms-head"><h3>Settings</h3><button type="button" class="ms-x" aria-label="Close">✕</button></div>
+        ${nk ? `<div class="ms-set nk"><div class="ms-row nk-row"><span>Nickname</span><b class="nk-v">${eh(nk.nick)}</b>${nk.locked ? '' : `<button type="button" class="nk-edit" aria-label="Change nickname">${PENCIL}</button>`}</div>
+          <form class="nk-form" hidden autocomplete="off"><input type="text" class="nk-in" maxlength="14" aria-label="Nickname" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="submit" class="nk-ok" aria-label="Save">${CHECK}</button><button type="button" class="nk-no" aria-label="Cancel">${XIC}</button></form>
+          <div class="nk-ask" hidden><b></b><small>Only once</small><button type="button" class="nk-yes" aria-label="Confirm">${CHECK}</button><button type="button" class="nk-back" aria-label="Back">${XIC}</button></div></div>` : ''}
         <div class="ms-set vol" role="group" aria-label="Volume">${VOL.map(([k, n]) => `<label class="ms-row"><span>${n}</span><input type="range" min="0" max="100" step="1" data-k="${k}" aria-label="${n}"><output data-o="${k}" aria-hidden="true"></output></label>`).join('')}</div>
         ${AudioHub.mixable ? `<div class="ms-set mx"><label class="ms-row"><span>Mix with Other Apps</span><input type="checkbox" class="sw mx" aria-label="Mix with other apps"${AudioHub.cfg.mix ? ' checked' : ''}></label></div>` : ''}
         ${PetAlarm.shown() ? `<div class="ms-set al"><label class="ms-row"><span>Pet Alarm</span><input type="checkbox" class="sw al" aria-label="Pet Alarm"${PetAlarm.isOn() ? ' checked' : ''}></label><p class="ms-am" role="status" aria-live="polite"></p></div>` : ''}
@@ -21533,6 +21568,28 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         ${acc ? `<p class="ms-acc">${acc}</p>` : ''}
         <div class="ms-reset"><button type="button" class="ms-rs">Reset all</button>
           <div class="ms-rs-ask" hidden><p>Delete your pet, coins and all progress?</p><div class="ms-rs-btns"><button type="button" class="ms-rs-no">Cancel</button><button type="button" class="ms-rs-yes">Reset</button></div></div></div></div>`);
+      /* 닉네임 한 번만 바꾸기: ✎ → 입력 → ✓ → 한 번 더 확인(Only once) → 바뀜 (그 뒤로 ✎는 사라짐) */
+      { const box = el.querySelector('.ms-set.nk');
+        if (box) {
+          const row = box.querySelector('.nk-row'), form = box.querySelector('.nk-form'), inp = box.querySelector('.nk-in'), ask = box.querySelector('.nk-ask'), val = box.querySelector('.nk-v'), edit = box.querySelector('.nk-edit');
+          let want = '';
+          const show = (w) => { row.hidden = w !== 'row'; form.hidden = w !== 'form'; ask.hidden = w !== 'ask'; };
+          if (edit) edit.addEventListener('click', () => { Sound.tap(); inp.value = val.textContent; show('form'); inp.focus(); inp.select(); });
+          box.querySelector('.nk-no').addEventListener('click', () => { Sound.tap(); show('row'); });
+          form.addEventListener('submit', (e) => {
+            e.preventDefault(); const n = cleanNick(inp.value);
+            if (!n) { Sound.error && Sound.error(); inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad'); return; }
+            if (n === val.textContent) { show('row'); return; }
+            want = n; ask.querySelector('b').textContent = n; inp.blur(); Sound.tap(); show('ask');
+          });
+          box.querySelector('.nk-back').addEventListener('click', () => { Sound.tap(); show('form'); inp.focus(); });
+          box.querySelector('.nk-yes').addEventListener('click', () => {
+            let r; try { r = Pet.renameNick(want); } catch (err) { r = { ok: false }; }
+            if (r.ok) { try { Sound.cash ? Sound.cash() : Sound.chime(); } catch (err) { /* 무시 */ } val.textContent = r.nick; if (edit) edit.remove(); }
+            else { try { Sound.error && Sound.error(); } catch (err) { /* 무시 */ } if (r.why === 'used' && edit) edit.remove(); }
+            show('row');
+          });
+        } }
       /* 159단계: 보상 코드 (선생님이 수업에서 알려 줌) → 코인. 한 계정에서 같은 코드는 한 번만 */
       { const f = el.querySelector('.ms-code'), inp = el.querySelector('.ms-ci'), msg = el.querySelector('.ms-cm'); let busy = false;
         f.addEventListener('submit', (e) => {
