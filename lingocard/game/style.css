@@ -581,3 +581,26 @@ dialog::backdrop{background:#34302455}
 .tbar.mine b{background:#f3a53c}
 .tbar.low b{background:#e0603a;animation:tlow .5s ease-in-out infinite}
 @keyframes tlow{50%{opacity:.45}}
+
+/* 공용 덱을 누르면: 남은 사진 (장면 × 별) */
+.pile.pool.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.pile.pool.tap:active{transform:scale(.9)}
+#sheet.pool-sheet{width:min(calc(100% - 56px),304px)}
+#sheet.pool-sheet #sheet-body{padding:18px 18px 20px}
+.pool-sheet .dialog-head{margin-bottom:12px}
+.pool-sheet .dialog-head .pile{font-size:20px;color:#5d584c}
+.pleft{display:grid;grid-template-columns:auto repeat(3,1fr);gap:7px 6px;align-items:center}
+.pl-st{display:flex;justify-content:center;gap:1px;height:18px;align-items:center}
+.pl-st img{width:14px;height:14px}
+.pleft>.sc{justify-self:start;position:static;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px 0 6px;border-radius:12px;background:var(--scc);color:#fff;font:900 12px/1 system-ui,sans-serif;white-space:nowrap}
+.pleft>.sc svg{width:13px;height:13px}
+.pl-n{display:grid;place-items:center;height:42px;border-radius:13px;background:color-mix(in srgb,var(--scc) 16%,#fff);color:color-mix(in srgb,var(--scc) 78%,#2a2a2a);font:900 21px/1 system-ui,sans-serif}
+.pl-n.zero{background:#efece3;color:#c9c3b4}
+.tut .pile.zpile{display:flex;gap:4px;font-size:15px;color:#5d584c}
+.zpile i{width:17px;height:23px;border-radius:4px;box-shadow:1.5px 1.5px 0 #e9cdbf,3px 3px 0 #e0c2b3,inset 0 0 0 1.5px #fff}
+.zgrid{display:grid;grid-template-columns:repeat(3,11px);gap:2px;padding:3px;border-radius:6px;background:#f4efe2}
+.zgrid i{width:11px;height:7px;border-radius:2px;background:var(--scc);opacity:.8}
+.tbonus.tzoom.slim{padding:6px 12px}
+.s7n{gap:7px}
+.s7n .tzoom{gap:4px;padding:9px 12px 8px}
+.s7n .tzoom.slim{padding:5px 12px}

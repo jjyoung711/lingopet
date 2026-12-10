@@ -268,7 +268,13 @@ export function botMove(s, seat, rng = Math.random, opts = {}) {
   return cand[b];
 }
 
-/* 한 좌석이 볼 수 있는 것만: 공개 상태(진열대·앨범·버림 더미·점수·장수·진열대에서 가져간 사진) + 내 손패. 남의 가려진 손패·덱·공용 덱은 장수만 */
+/* 공용 덱에 남은 사진: 장면마다 [1성, 2성, 3성] 장수. 공용 덱 구성은 정해져 있고 나온 사진은 모두 진열대를 거치므로, 누구나 세면 알 수 있는 정보 (순서는 모름) */
+export function poolLeft(s) {
+  const out = {}; for (const sc of SCENES) out[sc] = [0, 0, 0];
+  for (const id of s.pool) { const c = s.cards[id]; out[c.s][c.r - 1]++; }
+  return out;
+}
+/* 한 좌석이 볼 수 있는 것만: 공개 상태(진열대·앨범·버림 더미·점수·장수·진열대에서 가져간 사진) + 내 손패. 남의 가려진 손패·덱은 장수만 · 공용 덱은 장수와 종류별 남은 장수 */
 export function viewFor(s, seat) {
   const card = (id) => (id ? Object.assign({ id }, s.cards[id]) : null);
   const ev = (e) => ({ n: e.n, seat: e.seat, kind: e.kind, hand: e.hand.map(card), shelf: card(e.shelf), pts: e.pts, add: card(e.add), drew: e.drew ? (e.seat === seat ? card(e.drew) : true) : null, auto: !!e.auto });
@@ -276,7 +282,7 @@ export function viewFor(s, seat) {
     v: s.v, gid: s.gid, n: s.n, me: seat, first: s.first, turn: s.turn, turns: TURNS, cur: s.phase === 'play' ? current(s) : -1, phase: s.phase,
     seats: s.seats.map((x, i) => ({ name: x.name, pet: x.pet, ai: x.ai, left: x.left, auto: x.auto, score: s.scores[i], hand: s.hands[i].length, deck: s.decks[i].length,
       known: s.known[i].map(card), album: s.albums[i].map((g) => ({ cards: g.cards.map(card), pts: g.pts })) })),
-    shelf: s.shelf.map(card), pool: s.pool.length, discard: { count: s.discard.length, top: s.discard.slice(-2).map(card) },
+    shelf: s.shelf.map(card), pool: s.pool.length, poolLeft: poolLeft(s), discard: { count: s.discard.length, top: s.discard.slice(-2).map(card) },
     hand: seat >= 0 && s.hands[seat] ? s.hands[seat].map(card) : [],
     last: s.last ? ev(s.last) : null, log: (s.log || []).map(ev),
     result: s.result,

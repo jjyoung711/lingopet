@@ -3493,6 +3493,22 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 @keyframes alring{0%,100%{transform:rotate(0)}20%{transform:rotate(-16deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}}
 @media(prefers-reduced-motion:reduce){.al-ask,.al-box,.al-pic i{animation:none}}
 
+/* 상점·보관함·장난감 칸: 영어 이름 없이 그림만 (크게) */
+.tile-card.sh-item.sh-care .sh-ic,.tile-card.sh-item.sh-toy .sh-ic,.tile-card.sh-item.sh-bible.sq .sh-ic{width:100%;max-width:136px;height:116px;border-radius:26px}
+.tile-card.sh-item.sh-care .sh-ic svg,.tile-card.sh-item.sh-toy .sh-ic svg,.tile-card.sh-item.sh-toy .sh-ic.big svg{width:96px;height:96px}
+.tile-card.sh-item.sh-care .sh-ic img,.tile-card.sh-item.sh-toy .sh-ic img{width:96px;height:96px;object-fit:contain}
+.tile-card.sh-item.sh-bible.sq .sh-ic img{width:78%;height:auto}
+.tile-card.sh-item.fm-good .sh-ic{max-width:none;height:96px}
+.tile-card.sh-item.fm-good .sh-ic img{width:80px;height:80px}
+.iv-it .art{width:68px;height:64px}
+
+/* Wear: 입혀보는 칸 = 진한 파랑 (흰 강아지가 잘 보이게) · 장소 버튼 = 아이콘 */
+.wr-fig{background:linear-gradient(#3A66C2,#25489A);box-shadow:0 6px 14px -10px rgba(20,40,90,.55)}
+.wr-wear svg{width:24px;height:24px}
+.sty-chip.pl-ic{display:inline-grid;place-items:center;flex:none;width:58px;height:48px;padding:0}
+.sty-chip.pl-ic svg{width:26px;height:26px}
+.wk-bagc .wk-bagic{width:76px;height:76px}
+
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
 .fin-coins .fc-row{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:14px;background:#FFF8E1;border:2px solid #FBE3A3;font:800 15px/1.25 var(--font-ui,system-ui,sans-serif);color:var(--ink,#26303A)}
@@ -6058,6 +6074,7 @@ body.du-on #subbar .pnum{display:none}
 .vm-buy,.vp-ok{min-height:48px;padding:0 20px;border:0;border-radius:16px;background:#FF8A5B;color:#fff;font:900 16px/1 var(--font-ui);box-shadow:0 3px 0 #D96A3E;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vm-buy,.vp-ok{display:inline-flex;align-items:center;justify-content:center;gap:8px}.vm-pr{display:inline-flex;align-items:center;gap:4px}.vm-pr b{font:inherit}.vm-pr .coin{display:inline-grid;width:22px;height:22px}.vm-pr .coin svg{width:100%;height:100%;display:block}
 .vc-b .vc-go{min-width:46px;padding:0 10px}.vc-b .vc-go svg{width:22px;height:22px}
+.vc-b .vc-go.vis{padding:0 12px}.vc-b .vc-go.vis svg{width:18px;height:18px}
 .vm-buy:active,.vp-ok:active{transform:translateY(2px);box-shadow:0 1px 0 #D96A3E}
 .vp-ok:disabled{background:#CBD3D1;box-shadow:0 3px 0 #AEB8B5;cursor:default}
 .vm-mv{display:flex;justify-content:center;gap:12px;margin:10px 0 2px}.vm-mv[hidden]{display:none}.vm-mv button{width:64px;height:46px;border:0;border-radius:14px;background:#F1F5F4;color:#2B3A36;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.vm-mv button svg{width:24px;height:24px}.vm-mv button:active{transform:scale(.92)}.vm-mv button:disabled{opacity:.4}
@@ -14625,7 +14642,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       list.innerHTML = mine.map((it) => { const ok = usable(it), t = toyTier(it.id), who = ok ? '' : (SPECIES[it.sp] || {}).label || '';
         const n = cnt(it), use = ok && n > 0;
         return `<button type="button" class="iv-it${ok ? '' : ' off'}${ok && !n ? ' zero' : ''}" data-id="${it.id}" data-n="${n}" ${use ? '' : 'aria-disabled="true"'} aria-label="${itemName(it)}, ${n} left, ${t.label}, Affection +${t.gain}${use ? '. Drag into the room to play' : ok ? '. None left: buy more in the Pet Shop' : `. For a ${who.toLowerCase()} only`}">
-          <span class="art">${itemIc(it.id)}</span><i class="iv-n">×${n}</i><b>${itemName(it)}</b><small class="tier ${t.id}">${t.tag}</small><span class="tag">${ok ? `${IC.love}+${t.gain}` : `${who} only`}</span></button>`; }).join('');
+          <span class="art">${itemIc(it.id)}</span><i class="iv-n">×${n}</i><small class="tier ${t.id}">${t.tag}</small><span class="tag">${ok ? `${IC.love}+${t.gain}` : `${who} only`}</span></button>`; }).join('');
       list.querySelectorAll('.iv-it').forEach((b) => {
         if (b.classList.contains('off')) { b.addEventListener('click', () => { tip.textContent = b.querySelector('.tag').textContent + '.'; }); return; }
         if (b.classList.contains('zero')) { b.addEventListener('click', () => { Sound.tap(); invClose(); Shell.go(Shop, { tab: 'toys' }); }); return; }      // 0개: 쓸 수 없음 → 상점에서 다시 구매
@@ -15210,6 +15227,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const q = (s) => sec.querySelector(s);
         VillageMap.roomBtn(sec, (t) => note(esc(t)));      // 내 섬마을: 펫이 살지 않는 집에는 '이사하기'
         const away = sec.classList.contains('pr-empty');
+        if (Village.curId(Pet.S) !== Village.resId(Pet.S)) Shell.back(() => Shell.go(VillageMap.Screen));      // 마을 지도에서 들어간 다른 집: 뒤로 = 지도로 (앱이 꺼지지 않게)
         Shell.title(away ? esc(Village.label(Village.exterior(Pet.S, Village.houseOf(Pet.S, Village.curId(Pet.S))))) : name());
         { const lg = app.querySelector('.logo'); if (lg && !lg.querySelector('.pr-state')) { const ms = h('span', 'pr-state'); ms.setAttribute('role', 'img'); lg.appendChild(ms); } }
         if (away) app.setAttribute('data-vaway', '1'); else app.removeAttribute('data-vaway');   // 이름 옆 기분 얼굴
@@ -15408,13 +15426,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         }
         function careCard(it, i) {
           const c = h('div', 'tile-card sh-item sh-care'); c.style.setProperty('--i', i); c.dataset.item = it.id;
-          c.innerHTML = `<span class="sh-ic">${itemIc(it.id)}</span><b>${itemName(it)}</b><span class="have"></span>
+          c.innerHTML = `<span class="sh-ic" role="img" aria-label="${esc(itemName(it))}">${itemIc(it.id)}</span><span class="have"></span>
             <button class="buy" type="button" aria-label="Buy ${itemName(it)} for ${it.price} coins">${coinIc()}<span>${it.price}</span></button>`;
           const buy = c.querySelector('.buy');
           buy.addEventListener('click', () => {
             const r = Pet.buy(it.id, opId('buy:' + it.id));
             if (!r.ok) return refuse(buy, r);
-            refreshCare(); Sound.cash(); say(`You got ${itemName(it)}!`);
+            refreshCare(); Sound.cash();
           });
           return c;
         }
@@ -15424,7 +15442,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const P = PET_CONFIG.revive.price;
           const c = h('div', 'tile-card sh-item sh-bible sq'); c.style.setProperty('--i', i); c.id = 'sh-bible';      // 228단계: 다른 Care 상품과 같은 네모 카드 (펫 샴푸 옆)
           const btn = `<button class="buy rv" type="button" disabled aria-label="Revive for ${P} coins">${coinIc()}<span>${P}</span></button>`;      // 298단계: 'Revive' 글씨 없이 코인 값만 (다른 상품 단추와 같게)
-          c.innerHTML = `<span class="sh-ic"><img src="img/bible.webp" alt="" draggable="false"></span><b>Revival Bible</b><small class="sh-note warn" hidden></small>
+          c.innerHTML = `<span class="sh-ic" role="img" aria-label="Revival Bible"><img src="img/bible.webp" alt="" draggable="false"></span><small class="sh-note warn" hidden></small>
             ${btn}<button class="ghost slim earn" type="button" hidden>Earn coins</button>`;
           const b = c.querySelector('.rv'), earn = c.querySelector('.earn'), note = c.querySelector('.sh-note');
           let deathId = null, petAt = null;      // 구매 대상 펫·사망 회차 (refreshBible이 그때그때 고정)
@@ -15453,12 +15471,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         }
         /* 공·씹는 장난감(놀이용, 영구) · 목걸이/리본(착용) — 예전 상품 그대로 */
         function toyCard(it, i) {
-          const pr = PetCore.priceOf(it, sp), toy = it.kind === 'toy', n = toy ? S.inv[it.id] || 0 : 0, own = !toy && !!S.owned[it.id], c = h('div', 'tile-card sh-item' + (own ? ' owned' : '')); c.style.setProperty('--i', i);      // 장난감은 소모품: 1개 = 놀이 1번
-          c.innerHTML = `<span class="sh-ic${it.premium ? ' big' : ''}">${itemIc(it.id)}</span><b>${itemName(it)}</b>${it.kind === 'toy' ? `<small class="tier ${PetCore.tierOf(it, sp).id}">${PetCore.tierOf(it, sp).tag}</small><span class="sh-aff" aria-label="Affection +${PetCore.toyGain(it.id, sp)} each play">${IC.love}+${PetCore.toyGain(it.id, sp)}</span>${n ? `<span class="sh-n" aria-label="You have ${n}">×${n}</span>` : ''}` : ''}${own ? priceTag(pr) : ''}
+          const pr = PetCore.priceOf(it, sp), toy = it.kind === 'toy', n = toy ? S.inv[it.id] || 0 : 0, own = !toy && !!S.owned[it.id], c = h('div', 'tile-card sh-item' + (toy ? ' sh-toy' : '') + (own ? ' owned' : '')); c.style.setProperty('--i', i);      // 장난감은 소모품: 1개 = 놀이 1번
+          c.innerHTML = `<span class="sh-ic${it.premium ? ' big' : ''}" role="img" aria-label="${esc(itemName(it))}">${itemIc(it.id)}</span>${toy ? '' : `<b>${itemName(it)}</b>`}${it.kind === 'toy' ? `<small class="tier ${PetCore.tierOf(it, sp).id}">${PetCore.tierOf(it, sp).tag}</small><span class="sh-aff" aria-label="Affection +${PetCore.toyGain(it.id, sp)} each play">${IC.love}+${PetCore.toyGain(it.id, sp)}</span>${n ? `<span class="sh-n" aria-label="You have ${n}">×${n}</span>` : ''}` : ''}${own ? priceTag(pr) : ''}
             ${own ? (it.id === 'collar' ? `<span class="st placed">${S.wear.collar ? 'Wearing' : 'Owned'}</span><button class="ghost wear" type="button">${S.wear.collar ? 'Take off' : 'Put on'}</button>` : '<span class="st owned">Owned</span>')
               : `<button class="buy${S.coins.balance < pr ? ' short' : ''}" type="button" aria-label="Buy ${itemName(it)} for ${pr} coins">${coinIc()}<span>${pr}</span></button>`}`;
           const buy = c.querySelector('.buy');
-          if (buy) buy.addEventListener('click', () => { if (!once()) return; const r = Pet.buy(it.id, opId('buy:' + it.id)); if (r.ok) { Sound.cash(); say(`You got ${itemName(it)}!`); render(); return; } refuse(buy, r); });
+          if (buy) buy.addEventListener('click', () => { if (!once()) return; const r = Pet.buy(it.id, opId('buy:' + it.id)); if (r.ok) { Sound.cash(); render(); return; } refuse(buy, r); });
           const wear = c.querySelector('.wear'); if (wear) wear.addEventListener('click', () => { Pet.wear(!S.wear.collar); Sound.pop(); render(); });
           return c;
         }
@@ -15466,27 +15484,25 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
            머리 1개 + 목 1개, 강아지마다 따로 저장. 장난감 4종은 Toys에서 산 것(또는 여기서 사기)을 머리에 얹을 수 있음. 착용·미리보기는 꾸미기라 보상 없음 */
         function wearTab() {
           const pid = petId(D.breed), fr = frameOf(pid, true), box = h('div', 'wr');
-          const oldCollar = () => { if (!Pet.S.owned.collar) return; const it = PetCore.ITEM.collar, row = h('section', 'sh-line', `<h4>${esc(itemName(it))}</h4><div class="shop-grid wr-grid"></div>`); row.querySelector('.wr-grid').appendChild(toyCard(it, 0)); box.appendChild(row); };      // 예전에 산 목걸이·리본
+          const oldCollar = () => { if (!Pet.S.owned.collar) return; const it = PetCore.ITEM.collar, row = h('section', 'sh-line', `<div class="shop-grid wr-grid"></div>`); row.querySelector('.wr-grid').appendChild(toyCard(it, 0)); box.appendChild(row); };      // 예전에 산 목걸이·리본
           if (!(typeof PetAcc !== 'undefined' && PetAcc.has(pid))) { box.appendChild(h('p', 'mi-empty', 'Wear is for puppies for now. More friends are coming soon!')); oldCollar(); return box; }
           if (Shop.tryPet !== D.id) { Shop.tryPet = D.id; Shop.try = {}; }
           const T = Shop.try, worn = () => Pet.accOf(), shown = () => { const w = worn(); return { head: 'head' in T ? T.head : w.head, neck: 'neck' in T ? T.neck : w.neck }; };
           const nm = (a) => esc(PetCore.ACC[a.id].name);      // 강아지 장난감으로 놀 수 있는 동물 (강아지·기린·나무늘보)
           const bb = typeof Baby !== 'undefined' ? Baby.key(pid) : '', ak = bb ? Baby.accKey(pid) : pid;      // 206단계: 아기(·기타 동물)는 지금 그림 + 그 그림의 기준점으로 입어 보기
-          const fig = h('div', 'wr-fig', `<span class="wr-pet" style="aspect-ratio:${fr[2]}/${fr[3]}">${bb ? `<span class="pet-spr baby" style="${Baby.roomStyle(pid, fr, 0)}"></span><span class="bb-acc" style="${Baby.accStyle(pid, fr)}">${PetAcc.layer(ak, fr, shown())}</span>` : `<span class="pet-spr" data-sheet="${pid}" style="${sprStyle(pid, 'normal', fr)}"></span>${PetAcc.layer(pid, fr, shown())}`}</span><p class="wr-now"></p>`);
+          const fig = h('div', 'wr-fig', `<span class="wr-pet" style="aspect-ratio:${fr[2]}/${fr[3]}">${bb ? `<span class="pet-spr baby" style="${Baby.roomStyle(pid, fr, 0)}"></span><span class="bb-acc" style="${Baby.accStyle(pid, fr)}">${PetAcc.layer(ak, fr, shown())}</span>` : `<span class="pet-spr" data-sheet="${pid}" style="${sprStyle(pid, 'normal', fr)}"></span>${PetAcc.layer(pid, fr, shown())}`}</span>`);
           box.appendChild(fig);
-          const lay = fig.querySelector('.pa-l'), now = fig.querySelector('.wr-now');
+          const lay = fig.querySelector('.pa-l');
           const paintFig = () => {
             const w = worn(), v = shown(); PetAcc.set(lay, ak, v);
-            const tr = ['head', 'neck'].filter((k) => v[k] && v[k] !== w[k]);
-            now.innerHTML = tr.length ? `${tr.map((k) => esc(PetCore.ACC[v[k]].name)).join(' + ')}` : (w.head || w.neck ? `<span class="wr-on-t">Wearing</span> ${[w.head, w.neck].filter(Boolean).map((k) => esc(PetCore.ACC[k].name)).join(' + ')}` : 'Tap a picture to try it on.');
             box.querySelectorAll('.wr-card').forEach((c) => { const a = PetCore.ACC[c.dataset.id]; c.classList.toggle('on', v[a.slot] === a.id); c.querySelector('.wr-pic').setAttribute('aria-pressed', String(v[a.slot] === a.id)); });
           };
           const card = (a, i) => {
             const playable = a.toy && canPlayToy(PetCore.ITEM[a.id], sp);
             const it = PetCore.ACC[a.id], own = Pet.accOwn(a.id), w = worn(), on = w[a.slot] === a.id, n = playable ? S.inv[a.id] || 0 : 0;
             const c = h('div', 'tile-card sh-item wr-card' + (own ? ' owned' : '')); c.dataset.id = a.id; c.style.setProperty('--i', i);
-            c.innerHTML = `<button type="button" class="wr-pic" aria-label="Try on ${nm(a)}">${PetAcc.img(a.id)}</button><b>${nm(a)}</b>${a.toy && n ? `<span class="sh-n" aria-label="You have ${n} to play">×${n}</span>` : ''}
-              ${own ? `<button class="ghost slim wr-wear${on ? ' off' : ''}" type="button">${on ? 'Take off' : 'Wear'}</button>` : `<button class="buy${S.coins.balance < it.price ? ' short' : ''}" type="button" aria-label="Buy ${nm(a)} for ${it.price} coins">${coinIc()}<span>${it.price}</span></button>`}`;
+            c.innerHTML = `<button type="button" class="wr-pic" aria-label="Try on ${nm(a)}">${PetAcc.img(a.id)}</button>${a.toy && n ? `<span class="sh-n" aria-label="You have ${n} to play">×${n}</span>` : ''}
+              ${own ? `<button class="ghost slim wr-wear${on ? ' off' : ''}" type="button" aria-label="${on ? 'Take off' : 'Wear'} ${nm(a)}">${on ? CHECK_IC : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a2.3 2.3 0 1 0-2.3-2.3"/><path d="M12 8v1.6L3.6 15.6a1.7 1.7 0 0 0 1 3.1h14.8a1.7 1.7 0 0 0 1-3.1L12 9.6"/></svg>'}</button>` : `<button class="buy${S.coins.balance < it.price ? ' short' : ''}" type="button" aria-label="Buy ${nm(a)} for ${it.price} coins">${coinIc()}<span>${it.price}</span></button>`}`;
             c.querySelector('.wr-pic').addEventListener('click', () => { Sound.tap(); const v = shown(); T[a.slot] = v[a.slot] === a.id ? null : a.id; if (T[a.slot] === worn()[a.slot]) delete T[a.slot]; paintFig(); });
             const wb = c.querySelector('.wr-wear');
             if (wb) wb.addEventListener('click', () => { const r = Pet.accWear(a.id, !on); if (!r.ok) { Sound.error(); return; } Sound.pop(); delete T[a.slot]; say(on ? `Took off the ${nm(a)}.` : `${nm(a)} on!`); keep(render); });
@@ -15496,14 +15512,14 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               const r = a.toy && playable ? Pet.buy(a.id, opId('buy:' + a.id)) : Pet.accBuy(a.id, opId('acc:' + a.id), a.toy);      // 놀 수 있는 동물은 장난감으로(수량 +1), 아니면 장식으로만
               if (!r.ok) { refuse(buy, r); return; }
               Sound.cash(); Pet.accWear(a.id, true); delete T[a.slot];
-              say(`You got the ${nm(a)}! Your ${esc(spOf(D.breed).pet)} is wearing it now.`); keep(render);
+              keep(render);
             });
             return c;
           };
           let n = 0;
           PET_CONFIG.accCats.forEach(([cat, title]) => {
             const list = PET_CONFIG.acc.filter((a) => a.cat === cat && !a.retired && PetAcc.META[a.id]); if (!list.length) return;      // 168단계: 그만 파는 것은 빼고
-            const row = h('section', 'sh-line', `<h4>${title}</h4><div class="shop-grid wr-grid"></div>`), g = row.querySelector('.wr-grid');
+            const row = h('section', 'sh-line', `<div class="shop-grid wr-grid"></div>`), g = row.querySelector('.wr-grid'); row.setAttribute('aria-label', title);
             list.forEach((a) => g.appendChild(card(a, n++))); box.appendChild(row);
           });
           oldCollar();
@@ -15566,7 +15582,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         function decoCard(it, i) {
           const d = Pet.deco(), own = Pet.ownsDeco(it.id), on = d[it.kind] === it.id, c = h('div', `tile-card sh-deco${on ? ' on' : ''}`);
           c.style.setProperty('--i', i); c.dataset.d = it.id;
-          c.innerHTML = `<button type="button" class="dc-prev ${it.kind}${it.sheet ? ' tiled' : ''}" data-bg="${decoPic(it)}" aria-label="Preview ${it.full}"></button><b>${it.name}</b>
+          c.innerHTML = `<button type="button" class="dc-prev ${it.kind}${it.sheet ? ' tiled' : ''}" data-bg="${decoPic(it)}" aria-label="Preview ${it.full}"></button>
             ${on ? '<span class="dc-eq">Equipped</span>' : own ? '<button type="button" class="dc-apply">Apply</button>' : `<button type="button" class="dc-buy${S.coins.balance < it.price ? ' short' : ''}" aria-label="Buy ${it.full} for ${it.price} coins">Buy · ${it.price}</button>`}`;
           c.querySelector('.dc-prev').addEventListener('click', () => { Sound.tap(); DecoPreview.open(it.id, () => decoAct(it)); });
           const b = c.querySelector('.dc-apply, .dc-buy'); if (b) b.addEventListener('click', () => decoAct(it, b));
@@ -15574,7 +15590,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           return c;
         }
         /* 문 (Decor): 벽지·바닥과 따로 삼 — 한 번 사면 영구, 두 문 함께·현관문·화장실문에 코인 없이 적용. 카드 하나가 왼쪽 현관문 + 오른쪽 화장실문을 나란히 · 낡은 문이 기본(무료) · 싼 것부터 */
-        const DOOR_SCOPES = [['both', 'Both doors'], ['front', 'Front door'], ['bath', 'Bathroom door']], doorSeen = new Set();
+        const DOOR_SCOPES = [['both', 'Both doors'], ['front', 'Front door'], ['bath', 'Bathroom door']], DOOR_IC = {"both": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"8\" height=\"16\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"8\" height=\"16\" rx=\"1.5\"/><path d=\"M9 12.5h.01M15 12.5h.01\"/></svg>", "front": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 11 12 3.500 20.500 11\"/><rect x=\"7.500\" y=\"9\" width=\"9\" height=\"12\" rx=\"1.500\"/><path d=\"M14 15.500h.01\"/></svg>", "bath": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5.500\" y=\"3\" width=\"13\" height=\"18\" rx=\"1.500\"/><path d=\"M12 8c-2 2.500-3 3.800-3 5.200a3 3 0 0 0 6 0C15 11.800 14 10.500 12 8z\"/></svg>"}, doorSeen = new Set();      // 문 고르는 버튼은 글자 없이 아이콘만
+        
         const doorIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; doorIO.unobserve(el); el.src = el.dataset.src; }), { rootMargin: '240px 0px' }) : null;
         const doorThumb = (id, slot) => {      // 썸네일은 화면에 보일 때만 받음 (이미 받은 건 바로)
           const u = DoorArt.url(id, slot), im = document.createElement('img');
@@ -15599,15 +15616,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const cur = (scope === 'both' ? ['front', 'bath'] : [scope]).map((k) => DecoCore.doorTheme(Pet.S, k));
           const ts = all.map((t, i) => ({ t, i })).filter((x) => st === 'all' || styleOf(x.t.id) === st).sort((a, b) => Pet.doorPrice(a.t.id) - Pet.doorPrice(b.t.id) || a.i - b.i).map((x) => x.t);      // 싼 것부터 (낡은 문 무료가 맨 앞)
           doorSig = all.map((t) => t.id + ':' + t.name).join('|');
-          const row = h('section', 'sh-line dr-line', '<h4>Doors</h4>'), bar = h('div', 'sty-bar dr-scope');
+          const row = h('section', 'sh-line dr-line'), bar = h('div', 'sty-bar dr-scope');
           bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Doors to change');
-          bar.innerHTML = DOOR_SCOPES.map(([k, n]) => `<button type="button" class="sty-chip" data-k="${k}" aria-pressed="${scope === k}">${n}</button>`).join('');
+          bar.innerHTML = DOOR_SCOPES.map(([k, n]) => `<button type="button" class="sty-chip pl-ic" data-k="${k}" aria-label="${n}" aria-pressed="${scope === k}">${DOOR_IC[k]}</button>`).join('');
           bar.querySelectorAll('.sty-chip').forEach((b) => b.addEventListener('click', () => { if ((Shop.doorScope || 'both') === b.dataset.k) return; Shop.doorScope = b.dataset.k; Sound.tap(); render(); }));
           const g = h('div', 'dc-grid dr-grid'); row.appendChild(bar); row.appendChild(g);
           ts.forEach((t, i) => {
             const own = Pet.ownsDoor(t.id), price = Pet.doorPrice(t.id), on = cur.every((x) => x === t.id);
             const c = h('div', `tile-card sh-door dr-card${on ? ' on' : ''}`); c.style.setProperty('--i', i); c.dataset.door = t.id;
-            c.innerHTML = `<div class="dr-prev" role="img" aria-label="${esc(t.name)} doors"></div><b>${esc(t.name)}</b>${on ? '<span class="dc-eq">Equipped</span>' : own ? '<button type="button" class="dc-apply">Apply</button>' : `<button type="button" class="dc-buy${S.coins.balance < price ? ' short' : ''}" aria-label="Buy ${esc(t.name)} doors for ${price} coins">Buy · ${price}</button>`}`;
+            c.innerHTML = `<div class="dr-prev" role="img" aria-label="${esc(t.name)} doors"></div>${on ? '<span class="dc-eq">Equipped</span>' : own ? '<button type="button" class="dc-apply">Apply</button>' : `<button type="button" class="dc-buy${S.coins.balance < price ? ' short' : ''}" aria-label="Buy ${esc(t.name)} doors for ${price} coins">Buy · ${price}</button>`}`;
             const pv = c.querySelector('.dr-prev'); pv.appendChild(doorThumb(t.id, 'front')); pv.appendChild(doorThumb(t.id, 'bath'));
             const b = c.querySelector('.dc-apply, .dc-buy'); if (b) b.addEventListener('click', () => doorAct(t, b));
             g.appendChild(c);
@@ -15631,7 +15648,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           const placed = all.filter((id) => hm.items[id].slot || onShelf(id)), stored = all.filter((id) => !hm.items[id].slot && !onShelf(id));
           if (!all.length) box.appendChild(h('p', 'mi-empty', 'No items yet.'));
           const card = (id, on) => {
-            const f = FURN[id], c = h('div', 'tile-card mi-card' + (on ? ' on' : ''), `<button type="button" class="mi-pic" aria-label="${on ? 'Move' : 'Place'} ${esc(f.name)}"><span class="mi-art">${furnSVG(f)}</span></button><b>${esc(f.name)}</b>${on ? '<button type="button" class="mi-st" aria-label="Store ' + esc(f.name) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#F7C873"/><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3z" fill="#E59A3C"/><path d="M9.5 12h5" stroke="#8A5A1C" stroke-width="2" stroke-linecap="round"/></svg>Store</button>' : '<button type="button" class="cta slim mi-pl">Place</button>'}`);
+            const f = FURN[id], c = h('div', 'tile-card mi-card' + (on ? ' on' : ''), `<button type="button" class="mi-pic" aria-label="${on ? 'Move' : 'Place'} ${esc(f.name)}"><span class="mi-art">${furnSVG(f)}</span></button>${on ? '<button type="button" class="mi-st" aria-label="Store ' + esc(f.name) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#F7C873"/><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3z" fill="#E59A3C"/><path d="M9.5 12h5" stroke="#8A5A1C" stroke-width="2" stroke-linecap="round"/></svg>Store</button>' : '<button type="button" class="cta slim mi-pl">Place</button>'}`);
             c.dataset.id = id;
             if (HomeCore.isCab(f)) { const eb = h('button', 'mi-cab', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="#E9C48F"/><path d="M6.5 5.5h11v13h-11z" fill="#FFF6E6"/><path d="M12 5.5v13M6.5 10h11M6.5 14.5h11" stroke="#C7955A" stroke-width="1.6"/></svg>'); eb.type = 'button'; eb.setAttribute('aria-label', 'Edit shelves'); eb.addEventListener('click', () => { Sound.tap(); CabEdit.open(id, () => render()); }); c.appendChild(eb); }      // 295단계: 가려져 있어도 여기서 선반 편집
             c.querySelector('.mi-pic').addEventListener('click', () => { Sound.tap(); placeIt(id); });
@@ -15648,7 +15665,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             if (L.length) {
               const sec = h('section', 'mi-sec', `<h3>Wallpaper · Floor<span>${L.length}</span></h3><div class="mi-grid"></div>`), g = sec.querySelector('.mi-grid');
               L.forEach((it) => {
-                const on = dc[it.kind] === it.id, c = h('div', 'tile-card mi-card dc' + (on ? ' on' : ''), `<span class="mi-pic"><span class="mi-art dc ${it.kind}${it.sheet ? ' tiled' : ''}" style="background-image:url(${decoPic(it)})"></span></span><b>${it.full}</b>${on ? '<span class="dc-eq">Equipped</span>' : '<button type="button" class="cta slim ap">Apply</button>'}`);
+                const on = dc[it.kind] === it.id, c = h('div', 'tile-card mi-card dc' + (on ? ' on' : ''), `<span class="mi-pic"><span class="mi-art dc ${it.kind}${it.sheet ? ' tiled' : ''}" style="background-image:url(${decoPic(it)})"></span></span>${on ? '<span class="dc-eq">Equipped</span>' : '<button type="button" class="cta slim ap">Apply</button>'}`);
                 c.dataset.d = it.id;
                 const ap = c.querySelector('.ap'); if (ap) ap.addEventListener('click', () => decoAct(it));
                 g.appendChild(c);
@@ -15726,13 +15743,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const wrap = h('div', 'sh-lines'), st = Shop.style || 'all';   // Decor: 벽지 · 바닥 · 그 밖의 장식 (같은 스타일 선택)
             if (st !== 'all') {                                            // 24단계: 스타일 하나면 벽지·바닥을 한 줄에 가로로
               const g = h('div', 'dc-grid sh-one'); let n = 0;
-              [['wall', 'Wallpaper'], ['floor', 'Floor']].forEach(([kind, title]) => DECO_LIST.filter((x) => x.kind === kind && x.style === st).forEach((it) => { const c = decoCard(it, n++); c.insertAdjacentHTML('afterbegin', `<b class="sh-nm">${title}</b>`); g.appendChild(c); }));
+              [['wall', 'Wallpaper'], ['floor', 'Floor']].forEach(([kind, title]) => DECO_LIST.filter((x) => x.kind === kind && x.style === st).forEach((it) => { g.appendChild(decoCard(it, n++)); }));
               wrap.appendChild(g.children.length ? g : h('p', 'mi-empty sty-none', `No ${STYLE_NAME[st]} wallpaper or floor yet.`));
               wrap.appendChild(doorsSection(st));
               body.appendChild(wrap); return;
             }
             [['wall', 'Wallpapers'], ['floor', 'Floors']].forEach(([kind, title]) => {
-              const row = h('section', 'sh-line', `<h4>${title}</h4><div class="dc-grid"></div>`), g = row.querySelector('.dc-grid');
+              const row = h('section', 'sh-line', `<div class="dc-grid"></div>`), g = row.querySelector('.dc-grid'); row.setAttribute('aria-label', title);
               const ds = DECO_LIST.filter((x) => x.kind === kind && (st === 'all' || x.style === st)).sort((x, y) => x.price - y.price);      // 262단계: 가격이 등급별로 달라져서 싼 것부터
               ds.forEach((it, i) => g.appendChild(decoCard(it, i)));
               if (!ds.length) g.replaceWith(h('p', 'mi-empty sty-none', `No ${STYLE_NAME[st]} ${kind === 'wall' ? 'wallpaper' : 'floor'} yet.`));
@@ -17231,10 +17248,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const viewFriend = (pk, back) => Shell.go(FView, { pk, back });
 
     /* ───────── 상점: Furniture 안에서 Room · Yard · Beach · Camp ───────── */
+    const PLACE_ICON = {"room": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 11.5 12 4l8.5 7.5\"/><path d=\"M5.5 10v9.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V10\"/><path d=\"M10 20.5v-5.5h4v5.5\"/></svg>", "yard": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M12 14.5V21\"/><path d=\"M12 17l-2.5-2M12 18.5l2.5-2\"/><path d=\"M4 21h16\"/></svg>", "beach": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 12.5a8.5 8.5 0 0 1 17 0z\"/><path d=\"M12 12.5V20\"/><path d=\"M3 21c1.5-1.2 3-1.2 4.500 0s3 1.2 4.500 0 3-1.2 4.500 0 3 1.2 4.500 0\"/></svg>", "camp": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 20.5 12 4l9.5 16.5z\"/><path d=\"M12 20.5 9 14.5h6z\"/></svg>", "club": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V6l11-2.5V16\"/><circle cx=\"6.500\" cy=\"18\" r=\"2.500\"/><circle cx=\"17.500\" cy=\"16\" r=\"2.500\"/></svg>", "bath": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h18v2.500a4.500 4.500 0 0 1-4.500 4.500h-9A4.500 4.500 0 0 1 3 14.500z\"/><path d=\"M6 12V6.500A2.500 2.500 0 0 1 8.500 4 2.500 2.500 0 0 1 11 6.500\"/><path d=\"M7 19.500 6 21.500M17 19.500l1 2\"/></svg>"};      // 장소 버튼은 글자 없이 아이콘만 (읽어 주기용 이름은 aria-label)
     const PLACES = [['room', 'Room'], ['yard', 'Yard'], ['beach', NAME.beach], ['camp', NAME.camp], ['club','Club']];
     function placeChips(cur, pick) {
       const row = mk('div', 'sty-chips pk-places'); row.setAttribute('role', 'tablist');
-      PLACES.concat([['bath', 'Bathroom']]).forEach(([k, n]) => { const b = mk('button', 'sty-chip' + (k === cur ? ' on' : ''), X(n)); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === cur));      // 300단계: 화장실 칸 포함
+      PLACES.concat([['bath', 'Bathroom']]).forEach(([k, n]) => { const b = mk('button', 'sty-chip pl-ic' + (k === cur ? ' on' : ''), PLACE_ICON[k] || X(n)); b.setAttribute('aria-label', n); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === cur));      // 300단계: 화장실 칸 포함
         b.addEventListener('click', () => { if (k === cur) return; Sound.tap(); pick(k); }); row.appendChild(b); });
       return row;
     }
@@ -18779,7 +18797,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (placing || !H) { card.hidden = true; card.innerHTML = ''; return; }
           card.hidden = false;
           const e = Village.exterior(S0(), H), res = H.id === resId(), hasPet = !!S0().dog;
-          card.innerHTML = `<img class="vc-img" src="${Village.img(e.th)}" alt=""><div class="vc-tx"><b>${esc2(Village.label(e))}</b>${res ? `<small class="vc-res" aria-label="Home">${I.paw}</small>` : ''}</div><div class="vc-b"><button type="button" class="vc-go" aria-label="Enter">${I.next}</button>${res ? '' : `<button type="button" class="vc-mv"${hasPet ? '' : ' aria-disabled="true"'}>${I.move}<span>이사하기</span></button>`}</div>`;
+          card.innerHTML = `<img class="vc-img" src="${Village.img(e.th)}" alt=""><div class="vc-tx"><b>${esc2(Village.label(e))}</b>${res ? `<small class="vc-res" aria-label="Home">${I.paw}</small>` : ''}</div><div class="vc-b"><button type="button" class="vc-go${res ? '' : ' vis'}" aria-label="${res ? 'Enter' : 'Visit'}">${I.next}${res ? '' : '<span>방문하기</span>'}</button>${res ? '' : `<button type="button" class="vc-mv"${hasPet ? '' : ' aria-disabled="true"'}>${I.move}<span>이사하기</span></button>`}</div>`;
           card.querySelector('.vc-go').addEventListener('click', () => { Sound.tap(); enter(H.id); });
           const mv = card.querySelector('.vc-mv');
           if (mv) mv.addEventListener('click', () => { Sound.tap(); if (!S0().dog || S0().dog.stub) { say('함께 살 펫이 아직 없어요'); return; } startMove(H.id); });
@@ -19620,7 +19638,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         GOODS.forEach((g, i) => {
           const n = owned(g, s) + (extra[key(g)] | 0);
           const c = h('div', 'tile-card sh-item sh-care fm-good'); c.style.setProperty('--i', i);
-          c.innerHTML = `<span class="sh-ic"><img src="${A}shop/${g.ic}.png" alt="" draggable="false">${n ? `<em class="fm-own" aria-label="You have ${n}">${n}</em>` : ''}</span><b>${g.name}</b><span class="have get">×${g.uses}</span>
+          c.innerHTML = `<span class="sh-ic" role="img" aria-label="${g.name}"><img src="${A}shop/${g.ic}.png" alt="" draggable="false">${n ? `<em class="fm-own" aria-label="You have ${n}">${n}</em>` : ''}</span><span class="have get">×${g.uses}</span>
             <button class="buy${have < g.price ? ' short' : ''}" type="button" aria-label="Buy ${g.name} for ${g.price} coins">${coin()}<span>${g.price}</span></button>`;
           const buy = c.querySelector('.buy');
           buy.addEventListener('click', () => {      // 연타 가능: 두 번 누르면 두 개 (한 번에 최대 30개까지 쌓임)
@@ -19630,7 +19648,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             if (queued >= 30) return;
             queued++; spend += g.price; extra[key(g)] = (extra[key(g)] | 0) + 1;
             try { Sound.cash(); } catch (e) { /* 무시 */ }
-            H.say(`You got ${g.name}!`); paint();
+            paint();
             chain = chain.then(() => buyOne(g, buy));
           });
           grid.appendChild(c); cards.push({ g, c, buy });
@@ -20606,8 +20624,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const sec = h('section', 'walk-prep');
       sec.innerHTML = `<h2 class="h-title wk-h">Go for a walk <span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${IC.love}+${W.aff}</span></h2>
         <div class="lsh-shop wk-sup">
-          <div class="tile-card lsh-buy">${leashPic('mint', 58)}<b>Leash</b>${own ? '<span class="dc-eq">Owned</span>' : `<button class="buy lsh-b${bal < W.price ? ' short' : ''}" type="button" aria-label="Buy a leash for ${W.price} coins">${coinIc()}<span>${W.price}</span></button>`}</div>
-          <div class="tile-card lsh-buy wk-bagc"><span class="wk-bagic">${BAG_IC}</span><b>Poop Bag</b><span class="have" aria-label="You have ${bags}">×${bags}</span><button class="buy bag-b${bal < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button></div>
+          <div class="tile-card lsh-buy">${leashPic('mint', 76)}${own ? '<span class="dc-eq">Owned</span>' : `<button class="buy lsh-b${bal < W.price ? ' short' : ''}" type="button" aria-label="Buy a leash for ${W.price} coins">${coinIc()}<span>${W.price}</span></button>`}</div>
+          <div class="tile-card lsh-buy wk-bagc"><span class="wk-bagic" role="img" aria-label="Poop Bag">${BAG_IC}</span><span class="have" aria-label="You have ${bags}">×${bags}</span><button class="buy bag-b${bal < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button></div>
         </div>
         <p class="walk-msg" role="status">${note || ''}</p>
         <button class="cta walk-go" type="button"${own ? '' : ' disabled'}>${pend ? 'Continue walk' : 'Start walk'}</button>`;
@@ -20615,8 +20633,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       let lock = false;
       const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
       const fail = (r) => { Sound.error(); const m = sec.querySelector('.walk-msg'); m.textContent = r.why === 'coins' ? `${r.need} more coin${r.need > 1 ? 's' : ''} needed.` : 'Please try again.'; m.classList.add('warn'); };
-      const lb = sec.querySelector('.lsh-b'); if (lb) lb.addEventListener('click', tap(() => { const r = Pet.leashBuy('mint', 'leash:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep('You got a leash! Every pet can use it.'); } else fail(r); }));
-      sec.querySelector('.bag-b').addEventListener('click', tap(() => { const r = Pet.bagBuy('bag:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep('You got a poop bag!'); } else fail(r); }));
+      const lb = sec.querySelector('.lsh-b'); if (lb) lb.addEventListener('click', tap(() => { const r = Pet.leashBuy('mint', 'leash:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep(''); } else fail(r); }));
+      sec.querySelector('.bag-b').addEventListener('click', tap(() => { const r = Pet.bagBuy('bag:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep(''); } else fail(r); }));
       const go = sec.querySelector('.walk-go');
       go.addEventListener('click', () => { if (go.disabled) return; go.disabled = true; Sound.tap(); start(pend); });      // 연속으로 눌러도 산책은 하나
     }

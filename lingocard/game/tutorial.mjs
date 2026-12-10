@@ -220,10 +220,14 @@ export function openTutorial(root, { onClose }) {
         const r4 = eq(b, 'q-my', (l) => l.append(h('b', 'znum', `<img src="${STAR}" alt="">${ex.T[0].st.bath}`)), (r) => r.append(row([P('bath', 3), P('bath', 2), P('bath', 1)], 'mini', 26)), '내가 붙인 별');
         const r5 = eq(b, 'q-oth', (l) => { const o = h('i', 'zoth king', String(ex.T[1].st.play)); o.style.setProperty('--sc', SC2[1]); l.append(o); }, (r) => r.append(row([P('play', 2, 'ragdoll'), P('play', 2, 'ragdoll'), P('play', 1, 'ragdoll')], 'mini', 26)), '친구가 붙인 별');
         const r6 = eq(b, 'q-king', (l) => l.append(h('i', 'zcrown', IC.crown)), (r) => r.append(h('span', 'zpt', `+${R.KING}`)), '지금 그 장면 왕');
-        st.append(a, b); pg.stage.append(st);
+        /* ③ 진열대 옆 공용 덱: 숫자 = 앞으로 진열대에 나올 사진 · 누르면 장면 × 별로 남은 장수 (작은 표 그림) */
+        const c = h('section', 'tbonus tzoom slim');
+        const r7 = eq(c, 'q-pool', (l) => { const pl = h('span', 'pile pool zpile'); pl.append(h('i', ''), h('b', '', String(R.poolSets(2) * 16 - R.SHELF))); l.append(pl); },
+          (r) => { const g = h('span', 'zgrid'); R.SCENES.forEach((sc) => { for (let k = 0; k < 3; k++) g.append(h('i', 'sc-' + sc)); }); r.append(g); }, '진열대에 나올 사진 · 누르면 종류별');
+        st.append(a, b, c); pg.stage.append(st);
         /* 줄이 나올 때 위의 칸에서 같은 곳이 반짝 */
-        const hiOf = [chip.querySelector('.sc'), chip.querySelector('.kn'), chip.querySelector('.hid'), slots.querySelector('[data-s=bath] .my'), slots.querySelector('[data-s=play] .oth'), slots.querySelector('[data-s=bath] .crown')];
-        return { rows: [r1, r2, r3, r4, r5, r6], hiOf, boxes: [a, b] };
+        const hiOf = [chip.querySelector('.sc'), chip.querySelector('.kn'), chip.querySelector('.hid'), slots.querySelector('[data-s=bath] .my'), slots.querySelector('[data-s=play] .oth'), slots.querySelector('[data-s=bath] .crown'), null];
+        return { rows: [r1, r2, r3, r4, r5, r6, r7], hiOf, boxes: [a, b, c] };
       },
       async play(o, t) {
         o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on'));
@@ -234,7 +238,7 @@ export function openTutorial(root, { onClose }) {
         await wait(900); if (!t()) o.hiOf.forEach((x) => x && x.classList.remove('zhi'));
       },
       end(o) { o.boxes.forEach((x) => x.classList.add('on')); o.rows.forEach((x) => x.classList.add('on')); o.hiOf.forEach((x) => x && x.classList.remove('zhi')); },
-      text: '친구 칸: 큰 숫자는 친구 점수. 색깔 숫자는 친구가 진열대에서 가져간 사진으로, 색은 장면, 숫자는 별. 보라색 2와 3은 낮잠 별 2개, 별 3개 사진. 회색 카드 숫자는 친구 손의 안 보이는 사진 장수. 내 앨범 칸: 큰 숫자는 내가 그 장면에 붙인 별, 파란 작은 숫자는 친구가 붙인 별, 왕관은 지금 그 장면 왕.',
+      text: '친구 칸: 큰 숫자는 친구 점수. 색깔 숫자는 친구가 진열대에서 가져간 사진으로, 색은 장면, 숫자는 별. 보라색 2와 3은 낮잠 별 2개, 별 3개 사진. 회색 카드 숫자는 친구 손의 안 보이는 사진 장수. 내 앨범 칸: 큰 숫자는 내가 그 장면에 붙인 별, 파란 작은 숫자는 친구가 붙인 별, 왕관은 지금 그 장면 왕. 진열대 옆 카드 더미의 숫자는 앞으로 진열대에 나올 사진 장수이고, 누르면 장면과 별마다 몇 장 남았는지 보여요.',
     },
     { // 8. 이렇게 머리를 써요 — 고르는 기준 세 가지 (모의 대전에서 이기는 쪽이 하는 것)
       build(pg) {

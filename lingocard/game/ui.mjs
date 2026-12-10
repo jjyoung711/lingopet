@@ -3,7 +3,7 @@
 //   · 화면은 언제나 view 하나로 그림 (render) · 새 턴(view.log)은 하나씩 움직여 보여 준 뒤 최종 view로 맞춤
 //   · 내 턴: 진열대 사진을 누름 → 가져오기 · 붙이기(+점수) · 정리 가운데 하나. 같은 장면 내 사진은 저절로 골라지고, 눌러서 빼거나 넣을 수 있음
 import * as R from './rules.mjs';
-import { PET, IC, SCENE_IC, cardEl, pill, Snd, reduced, wait, fly, popPoints, esc } from './cards.mjs';
+import { PET, IC, SCENE_IC, STAR, cardEl, pill, sceneBadge, Snd, reduced, wait, fly, popPoints, esc } from './cards.mjs';
 import { openTutorial } from './tutorial.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -46,6 +46,27 @@ function closeSheet() {
 }
 dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeSheet(); });
 dialog.addEventListener('click', (e) => { if (e.target !== dialog || sheetView === 'lobby' || sheetView === 'result') return; const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeSheet(); });
+
+/* ── 공용 덱을 누르면: 아직 안 나온 사진을 장면 × 별로 (나온 사진은 모두가 봤으니 누구나 셀 수 있는 것 — 순서는 안 보임) ── */
+function fillPool() {
+  const L = view && view.poolLeft, g = $('pool-left'); if (!L || !g) return;
+  $('pool-total').textContent = view.pool;
+  g.replaceChildren(document.createElement('span'));
+  [1, 2, 3].forEach((r) => { const hd = document.createElement('span'); hd.className = 'pl-st'; hd.innerHTML = ('<img src="' + STAR + '" alt="">').repeat(r); g.append(hd); });
+  R.SCENES.forEach((sc) => {
+    g.append(sceneBadge(sc));
+    L[sc].forEach((n, k) => { const b = document.createElement('b'); b.className = 'pl-n sc-' + sc + (n ? '' : ' zero'); b.textContent = n; b.setAttribute('aria-label', R.SCENE_KO[sc] + ' ' + (k + 1) + '성 ' + n + '장'); g.append(b); });
+  });
+}
+function showPool() {
+  if (!view || !view.poolLeft || view.phase !== 'play' || intro.on) return;
+  openSheet('pool', 'pool-sheet');
+  const hd = document.createElement('div'); hd.className = 'dialog-head';
+  const pile = document.createElement('span'); pile.className = 'pile pool'; pile.innerHTML = '<i></i><b id="pool-total"></b>'; pile.setAttribute('aria-label', '공용 덱에 남은 사진');
+  hd.append(pile, button(IC.close, 'close', closeSheet, '', '닫기'));
+  const g = document.createElement('div'); g.className = 'pleft'; g.id = 'pool-left';
+  body.append(hd, g); fillPool();
+}
 
 /* ── 화면 전환 ── */
 function screen(name) {
@@ -114,7 +135,8 @@ function render(v, ev) {
     const x0 = before.get(el.dataset.id); if (x0 == null) continue;
     const dx = x0 - el.getBoundingClientRect().left; if (Math.abs(dx) > 1) el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3,.7,.3,1)' });
   }
-  $('pool').querySelector('b').textContent = v.pool;
+  $('pool').querySelector('b').textContent = v.pool; $('pool').classList.toggle('tap', !!v.poolLeft);
+  if (sheetView === 'pool') fillPool();
   $('discard').querySelector('b').textContent = v.discard.count;
   $('mydeck').querySelector('b').textContent = v.seats[v.me].deck;
   /* 내 앨범: 장면마다 내 별 합(큰 숫자) · 남들의 별 합(자리 색) · 혼자 1등이면 왕관 */
@@ -472,7 +494,7 @@ function stopIntro() { intro.tok++; if (intro.el) intro.el.remove(); intro.el = 
 let tKey = '', tSince = 0, tFired = 0, tTick = -1;
 setInterval(() => {
   const bar = $('tbar'); if (!bar) return;
-  const live = !!view && view.phase === 'play' && !busy && !intro.on && ((mode === 'ai' && view.cur === view.me && !dialog.open) || (mode === 'online' && online));
+  const live = !!view && view.phase === 'play' && !busy && !intro.on && ((mode === 'ai' && view.cur === view.me && (!dialog.open || sheetView === 'pool')) || (mode === 'online' && online));
   const key = live ? view.gid + ':' + view.turn : '';
   if (key !== tKey) { tKey = key; tSince = Date.now(); tFired = 0; tTick = -1; }
   if (!key) { bar.classList.remove('on', 'low', 'mine'); return; }
@@ -590,6 +612,8 @@ if (saved('tut') !== '1') $('tut-open').classList.add('new');
 $('go-friend').append(img('../../omok/game/assets/ui/friend-add.svg'));
 $('go-ai').append(img('../../omok/game/assets/ui/ai.svg'));
 $('go-ai').addEventListener('click', askAI);
+$('pool').addEventListener('click', showPool);
+$('pool').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPool(); } });
 $('go-friend').addEventListener('click', () => {
   if (!ready) { tip('내 펫 정보를 확인해 주세요.'); return; }
   if (host && host.apiBase && host.authenticated && host.authenticated() !== false) {
