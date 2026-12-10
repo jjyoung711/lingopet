@@ -29356,7 +29356,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const profile = () => ({ name: (typeof Rank !== 'undefined' && Rank.mine().nick) || Pet.S.dog?.name || '친구', pet: Pet.S.dog?.breed || 'maltese' });
     const bridge = { apiBase: API, getToken: () => Cloud.yutToken(), authenticated: () => !!(Cloud.user && Cloud.user.id), getProfile: profile,
       soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov,
-      friends: () => (snap && snap.connected && snap.friends) || [], invite: (fid) => inviteFromGame(fid),
+      friends: () => (snap && snap.connected && snap.friends) || [], invite: (fid) => inviteFromGame(fid), lobby: () => { close(false); open(true); }, entry: () => { close(false); open(false); },
       reward: (id, amount) => { try { const k = 'gostop:ai:' + new Date().toISOString().slice(0, 10), n = +(Pet.kv.get(k) || 0); if (n >= 10) return 0; const r = Pet.judge('gostop-ai:' + id, 'bonus', 'gostop', 'GoStop', amount); if (r && r.ok) { Pet.kv.set(k, n + 1); return amount; } } catch (e) { /* 무시 */ } return 0; } };      // AI전 이기면 20코인 (우박과 같이 하루 10번까지)
     window.LingoPetGoStop = bridge;
     function toast(m) {
@@ -29378,7 +29378,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function live() {
       const r = snap && snap.connected && snap.room; if (!r) return false;
       if (Date.now() - Date.parse(r.updated) > 20 * 60000) return false;
-      return r.status === 'playing' || (r.status === 'lobby' && (r.waiting || []).length > 0);
+      return r.status === 'playing' || (r.status === 'lobby' && ((r.waiting || []).length > 0 || (r.members || []).length > 1));      // 대기실에 둘이 앉아 있어도 이어서
     }
     async function invite(fid) {
       if (!net || joining) return; joining = true;
@@ -29451,7 +29451,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     live = () => {
       const r = snap && snap.connected && snap.room; if (!r) return false;
       if (Date.now() - Date.parse(r.updated) > 20 * 60000) return false;
-      return r.status === 'playing' || (r.status === 'lobby' && (r.waiting || []).length > 0);
+      return r.status === 'playing' || (r.status === 'lobby' && ((r.waiting || []).length > 0 || (r.members || []).length > 1));      // 대기실에 둘이 앉아 있어도 이어서
     };
     /* 받은 초대 카드 (위쪽) · 수락하면 대국 창이 하던 판으로 열림 · 게임 창이 열려 있으면 창 안에서 받음 */
     function drawInvite() {

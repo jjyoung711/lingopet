@@ -25,6 +25,10 @@ const IC = {
   on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
   off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
   no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  invite: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
 };
 
 /* ───── 소리: 여섯 개를 한 번 디코딩해 재사용 · 음량 집기 < 뒤집기·회수 < 착지 ───── */
@@ -557,29 +561,20 @@ function quitAsk() {
 }
 function goBack() {
   const a = document.querySelector('.ask'); if (a) { a.remove(); return; }
-  if (document.querySelector('.lobby-sheet')) { if (lobbyKey.startsWith('wait')) net.leave().catch(() => {}); else leaveNet(); return; }      // 기다리기 취소 / 나가기
-  if (document.querySelector('.sheet:not(.center)') || document.querySelector('.sheet .frs') || (document.querySelector('.sheet.center') && S && S.phase !== 'over')) { closeSheet(); return; }      // 친구 목록은 시작 화면에서도 뒤로가기로 닫힘
+  if (document.querySelector('.lobby-sheet')) { leaveNet(true); return; }      // 대기실 나가기 (방장이면 대기실이 닫히고, 손님이면 내 자리만 비워짐) → 시작 화면
+  if (document.querySelector('.sheet:not(.center)') || (document.querySelector('.sheet.center') && S && S.phase !== 'over')) { closeSheet(); return; }
   if (sel || mode === 'target') { if (mode === 'target' && !sel) return; clearSel(); return; }
   if (document.querySelector('.entry')) { leave(); return; }      // 시작 화면에서는 바로 나감
   quitAsk();
 }
 $('#exit').onclick = goBack;
-/* 시작 화면: "고스톱 한 판?" 아래 왼쪽 친구 · 오른쪽 AI (친구 목록에서 접속 중인 친구를 누르면 초대하고 친구 대전 창으로) */
-function openFriends() {
-  const ok = host.authenticated?.() !== false, fs = ok ? (host.friends?.() || []).slice().sort((a, b) => (b.online ? 1 : 0) - (a.online ? 1 : 0)) : [], nm = (t) => String(t).replace(/[<>&"]/g, '');
-  const s = sheet(`<div class="frs">${fs.length ? fs.map((f) => `<button type="button" class="fr" data-id="${nm(f.id)}"${f.online ? '' : ' disabled'}><img src="${petImg(f.pet)}" alt=""><b>${nm(f.name)}</b><i></i></button>`).join('') : `<p class="frs-none">${ok ? '친구가 없어요' : '로그인이 필요해요'}</p>`}</div>`, 'center');
-  s.addEventListener('click', (e) => {
-    if (e.target === s || e.target.classList.contains('frs')) { closeSheet(); return; }      // 빈 곳을 누르면 닫힘
-    const b = e.target.closest('.fr'); if (!b || b.disabled) return; b.disabled = true;
-    Promise.resolve(host.invite(b.dataset.id)).catch((err) => { closeSheet(); flash(err && err.message ? err.message : '잠시 뒤에 다시 해 주세요.'); });
-  });
-}
+/* 시작 화면: "고스톱 한 판?" 아래 왼쪽 친구 · 오른쪽 AI — 친구 단추는 친구 대전 창(윷놀이와 같은 대기실)을 엶 */
 function showEntry() {
   document.querySelectorAll('.entry').forEach((x) => x.remove());
   const el = document.createElement('div'); el.className = 'entry'; el.id = 'entry';
   el.innerHTML = `<img class="ask-art" src="../../yut/game/assets/ask-gostop.webp" alt="고스톱 한 판?"><div class="ask-row">${host?.apiBase ? `<button class="ask-btn ask-fr" id="ask-friend" type="button" aria-label="친구와 하기">${IC.team}</button>` : ''}<button class="ask-btn ask-ai" id="ask-ai" type="button" aria-label="AI와 하기">${IC.ai}</button></div>`;
   document.body.appendChild(el);
-  el.querySelector('#ask-friend')?.addEventListener('click', openFriends);
+  el.querySelector('#ask-friend')?.addEventListener('click', () => { if (host?.lobby) host.lobby(); });
   el.querySelector('#ask-ai').addEventListener('click', () => { el.remove(); newRound(); });
   live('고스톱 한 판?');
 }
@@ -589,7 +584,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preven
 /* ───── 친구 대전: 서버가 셔플·손패·더미·점수·차례를 가짐 · 나는 내 손패와 공개 패만 받음 · 기록(log)의 새 사건만 한 번씩 연출 ─────
    · 내 자리는 늘 아래 (서버 자리 0/1 → 화면 ME/BOT) · 낸 패는 서버가 받아 줄 때까지 든 채로 · 같은 명령은 서버가 한 번만 적용 */
 let net = null, snapNow = null, room = null, mySeat = 0, gid = null, seen = -1, lastRev = -1, asked = -1, changedAt = Date.now(), nudgeAt = 0;
-let oppMember = null, oppAway = false, invited = Q.get('friend') || null, lobbyKey = '', chain = Promise.resolve();
+let oppMember = null, oppAway = false, lobbyKey = '', chain = Promise.resolve();
 const Lp = (p) => (typeof p === 'number' ? (p === mySeat ? ME : BOT) : p);
 const sw = (a) => (mySeat === 0 ? [a[0], a[1]] : [a[1], a[0]]);
 function orient(v) {
@@ -613,19 +608,19 @@ function visNet(s, keep) {
 const lastN = (v) => Math.max(v.seq, ...v.log.map((e) => e.n));
 let flashT = 0;
 function flash(t) { const f = $('#feedback'); f.textContent = t || ''; clearTimeout(flashT); flashT = setTimeout(() => { f.textContent = ''; }, 2600); }
-function onSnap(snap) { snapNow = snap; chain = chain.then(() => applyRoom(snap)).catch((e) => console.warn('gostop', e)); }
+function onSnap(snap) { snapNow = snap; drawInvite(snap.connected && snap.invites && snap.invites[0]); chain = chain.then(() => applyRoom(snap)).catch((e) => console.warn('gostop', e)); }
 async function applyRoom(snap) {
   $('#gs').classList.toggle('offline', !snap.connected);
   if (!snap.connected) return;
   const r = snap.room, age = r ? Date.now() - Date.parse(r.updated) : 0;
   room = r && (r.status !== 'finished' || gid || age < 120000) && age < 20 * 60000 ? r : null;      // 오래된 방·지난 판은 보이지 않음
-  if (!room) { if (!S || S.phase !== 'over') showLobby(false); return; }
+  if (!room) { if (!S || S.phase !== 'over') showLobby(); return; }
   mySeat = room.seat;
   oppMember = room.members.find((m, i) => i !== room.seat) || null;
-  if (oppMember) { oppPet = PETS.includes(oppMember.pet) ? oppMember.pet : 'maltese'; invited = oppMember.id; }
+  if (oppMember) oppPet = PETS.includes(oppMember.pet) ? oppMember.pet : 'maltese';
   oppAway = !!oppMember && !oppMember.online;
-  if (room.status === 'lobby') { showLobby(room.waiting && room.waiting.length > 0); return; }
-  document.querySelectorAll('.lobby-sheet').forEach((x) => { x.remove(); document.querySelectorAll('.shade').forEach((y) => y.remove()); }); lobbyKey = '';
+  if (room.status === 'lobby') { showLobby(); return; }
+  document.querySelectorAll('.lobby-sheet,.invite').forEach((x) => x.remove()); inviteEl = null; lobbyKey = '';
   const v = room.view; if (!v) return;
   const g = (v.log.find((e) => e.t === 'deal') || {}).gid || 'x';
   if (g !== gid || !V) { gid = g; lastRev = room.rev; changedAt = Date.now(); startNet(v, v.seq === 0); decide(); return; }
@@ -663,27 +658,52 @@ async function send(values) {
   paintHand();
 }
 function startNet(v, fresh) {
-  gen++; busy = false; mode = null; sel = null; asked = -1; closeSheet(); document.querySelectorAll('.acts,.gostop,.word,.lobby-sheet').forEach((x) => x.remove()); lobbyKey = '';
+  gen++; busy = false; mode = null; sel = null; asked = -1; closeSheet(); document.querySelectorAll('.acts,.gostop,.word,.lobby-sheet,.invite').forEach((x) => x.remove()); inviteEl = null; lobbyKey = '';
   for (const el of EL.values()) el.remove(); EL.clear();
   S = orient(v); seen = lastN(v); V = visNet(S, false); metrics(); paint(0);
   if (fresh) { dealIn(); live(S.turn === ME ? '내가 먼저 시작해요' : '상대가 먼저 시작해요'); }
   hook();
 }
-/* 방이 없거나 대기 중: 초대한 친구 얼굴 · 기다리는 점 · 다시 초대 · 나가기 */
-function showLobby(waiting) {
-  const fs = (snapNow && snapNow.friends) || [], wid = waiting && room ? room.waiting[0] : invited, f = fs.find((x) => x.id === wid) || null;
-  if (waiting) invited = wid;
-  const key = (waiting ? 'wait:' : 'idle:') + (f ? f.id + ':' + f.online : '');
+/* 친구 대기실 — 윷놀이와 같은 모양: 앉은 사람 동그라미(방장은 왕관) · 친구 줄(접속 점 · 초대 + / 초대함·들어옴 ✓) · 나가기 · 방장만 ▶(두 사람이 앉아야 켜짐) */
+const TEAM = ['#e0785c', '#4f9a6e'], nm = (t) => String(t).replace(/[<>&"]/g, '');
+function showLobby() {
+  const snap = snapNow && snapNow.connected ? snapNow : null, rm = room && room.status === 'lobby' ? room : null, self = snap && snap.self;
+  const members = rm ? rm.members.filter((m) => m && m.id) : [{ id: self, pet: myPet }], pending = rm ? rm.waiting || [] : [];
+  const isHost = !rm || rm.hostId === self;
+  const fs = ((snap && snap.friends) || []).slice().sort((a, b) => (b.online ? 1 : 0) - (a.online ? 1 : 0));
+  const key = [isHost ? 'h' : 'g', members.map((m) => m.id).join(','), pending.join(','), fs.map((f) => f.id + (f.online ? 1 : 0)).join('|')].join('/');
   if (key === lobbyKey && document.querySelector('.lobby-sheet')) return;
+  const again = !!document.querySelector('.lobby-sheet');
   lobbyKey = key; gen++; busy = false; closeSheet();
   for (const el of EL.values()) el.remove(); EL.clear(); S = null; gid = null;
   document.querySelectorAll('.who,.grp,.cd,.stock-n').forEach((x) => { x.hidden = true; });
-  const s = sheet(`<div class="lobby">${f ? `<img class="face${waiting ? '' : ' gone'}" src="${petImg(f.pet)}" alt=""><b>${f.name.replace(/[<>&"]/g, '')}</b>` : ''}${waiting ? '<span class="dots" aria-label="기다리는 중"><i></i><i></i><i></i></span>' : ''}
-    <div class="row">${!waiting && f && f.online ? `<button class="again" type="button" data-a="invite">초대</button>` : ''}<button class="small" type="button" data-a="${waiting ? 'cancel' : 'exit'}" aria-label="${waiting ? '취소' : '나가기'}">${IC.no}</button></div></div>`, 'center lobby-sheet');
+  const rows = fs.map((f) => {
+    const isM = members.some((m) => m.id === f.id), inv = pending.includes(f.id), can = isHost && !isM && f.online && !inv && members.length < 2;
+    return `<div class="lb-fr"><img src="${petImg(f.pet)}" alt=""><b>${nm(f.name)}</b><i class="${f.online ? 'on' : ''}"></i><button type="button" class="lb-inv" data-id="${nm(f.id)}"${can ? '' : ' disabled'} aria-label="초대">${isM || inv ? IC.ok : IC.invite}</button></div>`;
+  }).join('');
+  const s = sheet(`<div class="lb-row">${members.map((m, i) => `<span class="lb-pick" style="--team:${TEAM[i] || TEAM[0]}"><img src="${petImg(m.pet)}" alt="">${rm && m.id === rm.hostId ? '<i class="lb-host"></i>' : ''}</span>`).join('')}</div>`
+    + `<div class="lb-friends">${rows}</div>`
+    + `<div class="lb-row"><button class="lb-small" type="button" data-a="back" aria-label="나가기">${IC.back}</button>${rm && isHost ? `<button class="lb-go" type="button" data-a="start"${members.length < 2 ? ' disabled' : ''} aria-label="시작">${IC.play}</button>` : ''}</div>`, 'lobby-sheet' + (again ? ' still' : ''));
   document.querySelectorAll('.shade').forEach((y) => y.remove());
-  s.querySelector('[data-a="invite"]')?.addEventListener('click', async (e) => { e.currentTarget.disabled = true; try { await net.invite(f.id); } catch (err) { flash(err.message); e.currentTarget.disabled = false; } });
-  s.querySelector('[data-a="cancel"]')?.addEventListener('click', () => net.leave().catch(() => {}));
-  s.querySelector('[data-a="exit"]')?.addEventListener('click', () => leaveNet());
+  s.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled || !net) return;
+    if (b.dataset.a === 'back') { leaveNet(true); return; }
+    b.disabled = true;
+    try { if (b.dataset.a === 'start') await net.start(); else if (b.classList.contains('lb-inv')) await net.invite(b.dataset.id); }
+    catch (err) { flash(err && err.message ? err.message : '잠시 뒤에 다시 해 주세요.'); try { net.refresh(); } catch { /* 다음 확인 때 */ } lobbyKey = ''; showLobby(); }
+  });
+}
+/* 받은 초대 — 윷놀이처럼 위쪽에 펫 · 이름 · ✓ ✕ (게임 중에는 안 뜸) */
+let inviteEl = null, dismissed = '';
+function drawInvite(it) {
+  if (!it || it.id === dismissed || S) { inviteEl?.remove(); inviteEl = null; return; }
+  if (inviteEl && inviteEl.dataset.id === it.id) return;
+  inviteEl?.remove();
+  const el = document.createElement('div'); el.className = 'invite'; el.dataset.id = it.id;
+  el.innerHTML = `<img src="${petImg(it.fromPet)}" alt=""><b>${nm(it.fromName)}</b><button class="lb-small" type="button" data-yes aria-label="수락">${IC.ok}</button><button class="lb-small" type="button" data-no aria-label="거절">${IC.no}</button>`;
+  el.querySelector('[data-yes]').onclick = async () => { try { await net.respond(it.id, true); } catch (e) { flash(e.message); dismissed = it.id; drawInvite(null); try { net.refresh(); } catch { /* 다음 확인 때 */ } } };
+  el.querySelector('[data-no]').onclick = async () => { dismissed = it.id; drawInvite(null); try { await net.respond(it.id, false); } catch (e) { flash(e.message); } };
+  document.body.appendChild(el); inviteEl = el;
 }
 function endSheetNet() {
   const res = S.result; if (!res) return;
@@ -700,10 +720,10 @@ function endSheetNet() {
   live(res.ending === 'left' ? '상대가 나갔어요' : nag ? '나가리' : `${me ? '이겼어요' : '졌어요'}, ${res.score}점`);
 }
 /* 나가기: 방에서 빠진 뒤 창을 닫음 (창이 먼저 닫히면 요청이 끊김) */
-async function leaveNet() {
+async function leaveNet(entry) {
   gen++;
   try { await Promise.race([net ? net.leave() : null, wait(2500)]); } catch { /* 서버가 오래된 방을 정리함 */ }
-  net?.disconnect(); leave();
+  net?.disconnect(); if (entry && host?.entry) host.entry(); else leave();      // 대기실에서 나가면 시작 화면(친구·AI)으로
 }
 /* 친구가 접속을 끊었거나 1분 반 넘게 두지 않으면 서버가 대신 한 번 둠 */
 setInterval(() => {
@@ -714,7 +734,8 @@ setInterval(() => {
 async function startOnline() {
   metrics(); $('#gs').classList.add('net'); hook();
   net = createNetwork({ base: host.apiBase, getToken: host.getToken, onChange: onSnap, onError: () => {} });
-  try { await net.connect(prof); } catch (e) { flash(e.message); showLobby(false); }
+  showLobby();
+  try { await net.connect(prof); } catch (e) { flash(e.message); showLobby(); }
 }
 function hook() { window.__gs = { get S() { return S; }, get V() { return V; }, G, submit, get busy() { return busy; }, get mode() { return mode; }, get room() { return room; }, get net() { return net; }, ONLINE }; }      // 확인용
 function dealIn() {

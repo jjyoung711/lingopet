@@ -24,14 +24,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .yt-ic svg{width:20px;height:20px}
 .yt-exit{left:4px}.yt-sound{right:4px}.yt-help{right:52px;font:900 20px/1 system-ui,sans-serif}
 .yt-ic:active>span{transform:scale(.92)}
-.frs{display:grid;gap:8px;min-width:min(78vw,280px);max-height:60vh;overflow:auto}
-.fr{display:flex;align-items:center;gap:12px;padding:8px 12px;border:0;border-radius:18px;background:#fffdf7;box-shadow:0 1px 5px #5b4a2a22;font:inherit;color:#3d3a30;text-align:left}
-.fr img{width:44px;height:44px;object-fit:contain;flex:none}
-.fr b{flex:1;font:900 17px/1.2 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fr i{width:10px;height:10px;border-radius:50%;background:#4cb36b;flex:none}
-.fr:disabled{opacity:.5;filter:grayscale(.6)}.fr:disabled i{background:#b8b19c}
-.fr:not(:disabled):active{transform:scale(.97)}
-.frs-none{margin:6px 14px;font:800 17px/1.3 system-ui,sans-serif;color:#7a7364;text-align:center}
 
 /* 프로필: 펫 얼굴 · 점수 · 차례 불빛 */
 .who{position:absolute;display:flex;align-items:center;gap:6px;z-index:6;pointer-events:none}
@@ -127,16 +119,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 /* 친구 대전: 접속이 끊긴 친구는 흐리게 · 대기(초대한 친구 얼굴 + 점 세 개) */
 .who.away .face{opacity:.45;filter:grayscale(.6)}
 .face.gone{opacity:.45;filter:grayscale(.7)}
-.lobby{display:grid;justify-items:center;gap:8px;text-align:center}
-.lobby .face{width:110px;height:110px;object-fit:contain}
-.lobby b{font:900 22px/1.2 system-ui,sans-serif}
-.lobby .row{display:flex;justify-content:center;gap:12px;margin-top:14px}
-.dots{display:flex;gap:7px;height:14px;align-items:center}
-.dots i{width:9px;height:9px;border-radius:50%;background:#b8b19c;animation:dot 1.1s ease-in-out infinite}
-.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
-@keyframes dot{40%{background:#485e48;transform:translateY(-4px)}}
 .again:disabled{opacity:.6}
-@media (prefers-reduced-motion:reduce){.word,.gostop,.sheet,.ask>div{animation:none}.cd>i{transition:none}.mine-turn .cd.hand>i{animation:none}.grp.choose{animation:none}.dots i{animation:none}}
+@media (prefers-reduced-motion:reduce){.word,.gostop,.sheet,.ask>div{animation:none}.cd>i{transition:none}.mine-turn .cd.hand>i{animation:none}.grp.choose{animation:none}}
 .end .coin{display:flex;align-items:center;justify-content:center;gap:6px;font:900 24px/1 system-ui,sans-serif;color:#8a6510;margin-top:6px}
 .end .coin i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe68a,#f5b81c 60%,#d98f0a);box-shadow:inset 0 -2px #b9770a}
 
@@ -157,3 +141,29 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .tmr b{display:block;height:100%;width:100%;border-radius:3px;background:#f2c14e;transform-origin:left center}
 .tmr.on b{animation:tmrgo 20s linear forwards}
 @keyframes tmrgo{0%{transform:scaleX(1);background:#f2c14e}74%{background:#f2c14e}76%{background:#ef5b4c}100%{transform:scaleX(0);background:#ef5b4c}}
+
+/* 친구 대기실 · 받은 초대 — 윷놀이와 같은 모양 (아래에서 올라오는 판 · 동그라미 단추) */
+.sheet.lobby-sheet.still{animation:none}
+.lb-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.lb-friends+.lb-row{margin-top:14px}
+.lb-pick{position:relative;width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px var(--team),0 2px 6px #0001}
+.lb-pick img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+.lb-pick .lb-host{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:22px;height:14px;background:#F5B81C;clip-path:polygon(0 100%,0 20%,25% 60%,50% 0,75% 60%,100% 20%,100% 100%)}
+.lb-go{width:76px;height:76px;border-radius:50%;background:#485e48;color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #2f3f30;padding:0}
+.lb-go svg{width:34px;height:34px}
+.lb-go:disabled{background:#b5bcae;box-shadow:0 5px 0 #9aa194}
+.lb-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #2f3f30}
+.lb-small{width:46px;height:46px;border-radius:50%;background:#f1eee3;display:grid;place-items:center;color:#5b5544;padding:0}
+.lb-small svg{width:22px;height:22px}
+.lb-friends{display:grid;gap:6px;margin-top:14px;width:100%;max-width:420px;margin-inline:auto;max-height:min(40dvh,320px);overflow:auto}
+.lb-fr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:16px;background:#f4f1e7}
+.lb-fr img{width:38px;height:38px;object-fit:contain}
+.lb-fr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.lb-fr i{width:9px;height:9px;border-radius:50%;background:#b8b4a6;flex:none}
+.lb-fr i.on{background:#3f9a63}
+.lb-inv{width:40px;height:40px;border-radius:50%;background:#485e48;color:#fff;display:grid;place-items:center;padding:0}
+.lb-inv:disabled{background:#cfccc0}
+.lb-inv svg{width:20px;height:20px}
+.invite{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;border-radius:20px;background:#fff8e8;box-shadow:0 6px 24px #4b35222b}
+.invite img{width:36px;height:36px;object-fit:contain}
+.invite b{font-size:14px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

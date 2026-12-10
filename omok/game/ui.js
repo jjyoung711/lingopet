@@ -16,6 +16,13 @@
   function icon(name) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+symbols[name]+'</svg>';
   }
+  const IC = {      // 윷놀이 대기실과 같은 아이콘
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    invite: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+  };
   function element(tag, cls, text) {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -51,7 +58,7 @@
   let aiTimer = 0, resultTimer = 0, noticeTimer = 0, activePoint = null, pointer = null;
   // 친구 대국(서버가 판을 가짐): 서버 번호(rev)·기보(moves)를 그대로 받아 그리고, 내 수는 서버가 받아 준 뒤에야 돌이 놓임
   let net = null, room = null, online = false, oppName = "친구", oppGone = false, applied = 0, curGames = 0, resultFor = 0;
-  let pendingCell = null, quietNext = false, waitFor = null, againSent = false, linkDown = false, noEnterUntil = 0, friendsKey = "", dismissedInvite = "";
+  let pendingCell = null, quietNext = false, againSent = false, linkDown = false, noEnterUntil = 0, lobbyKey = "", lobbyHadRoom = false, inviteEl = null, dismissedInvite = "";
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let keyboardPos = [7,7], sheetView = "", lastDialogFocus;
   const soundEffect = new Audio("assets/audio/place.wav");
@@ -110,14 +117,19 @@
     const previous=sheetView;
     sheetView="";
     if(dialog.open) dialog.close();
-    if(previous==="wait" && waitFor && net) {waitFor=null;net.cancel().catch(()=>{});friendList();return;}
+    mountInvite();
+    if(previous==="lobby") {      // 대기실 나가기 — 방장이면 대기실이 닫히고, 손님이면 내 자리만 비워짐
+      lobbyKey="";lobbyHadRoom=false;
+      if(net && lobbyRoom()) Promise.resolve(net.leave()).catch(()=>{});
+      $("go-friend").focus({preventScroll:true});return;
+    }
     if(previous==="result" && game) $("show-result").focus({preventScroll:true});
     else if(lastDialogFocus?.isConnected && !lastDialogFocus.closest("[hidden]")) lastDialogFocus.focus({preventScroll:true});
     if(game && !ended()) scheduleAI();
   }
   function actions(...children) { const group=element("div","actions");group.append(...children);body.append(group); }
   dialog.addEventListener("cancel",ev=>{ev.preventDefault();closeSheet();});
-  dialog.addEventListener("click",ev=>{if(ev.target!==dialog) return; const r=dialog.getBoundingClientRect(); if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom) closeSheet();});
+  dialog.addEventListener("click",ev=>{if(ev.target!==dialog||sheetView==="lobby") return; const r=dialog.getBoundingClientRect(); if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom) closeSheet();});
 
   function pickPet(who) {
     openSheet("pick",who==="me"?"내 펫 고르기":"친구 펫 고르기");
@@ -182,7 +194,7 @@
   }
   function lobby() {
     if(online) {online=false;room=null;noEnterUntil=Date.now()+4000;const n=net;if(n) Promise.race([n.leave(),wait(2500)]).catch(()=>{});}
-    waitFor=null;pendingCell=null;applied=0;curGames=0;resultFor=0;againSent=false;
+    pendingCell=null;applied=0;curGames=0;resultFor=0;againSent=false;
     clearTimers();clearGhost();game=null;pointer=null;
     closeSheet();$("match").hidden=true;$("lobby").hidden=false;
     $("app").dataset.screen="lobby";$("back").hidden=!hostMode;$("own-pet").hidden=hostMode;
@@ -377,24 +389,21 @@
     }
     if(Date.now()<noEnterUntil) return;
     if(rm && rm.view && rm.status==="playing") {enterOnline(rm);return;}
-    const waiting=rm && rm.status==="lobby" && (rm.waiting||[]).length>0;
-    if(waiting && !game) {waitFor=rm.waiting[0]; if(sheetView!=="wait") showWait(); return;}
-    if(waitFor && !waiting) {      // 거절했거나 시간이 지난 초대 → 친구 고르기로
-      waitFor=null;
-      if(sheetView==="wait") {tip("초대가 끝났어요.");friendList();}
-      return;
-    }
     const it=snap.invites && snap.invites[0];
-    if(it && !game && sheetView!=="wait" && it.id!==dismissedInvite) {if(sheetView!=="invite-in") showInvite(it);return;}
-    if(!it && sheetView==="invite-in") {closeSheet();return;}
-    if(sheetView==="friends") friendList(true);
+    drawInvite(game?null:it);
+    if(game) return;
+    if(rm && rm.status==="lobby") {if(!dialog.open || sheetView==="lobby") showLobby();return;}
+    if(sheetView==="lobby" && lobbyHadRoom) {      // 방장이 나가서 대기실이 닫힘
+      sheetView="";lobbyKey="";lobbyHadRoom=false;if(dialog.open) dialog.close();
+      mountInvite();tip("대기실이 닫혔어요.");
+    }
   }
   function endOnline(message) {
     online=false;room=null;clearTimeout(resultTimer);
     lobby();tip(message);
   }
   function enterOnline(rm) {
-    waitFor=null;sheetView="";
+    sheetView="";lobbyKey="";lobbyHadRoom=false;
     clearTimers();clearGhost();
     online=true;mode="online";room=rm;applied=0;curGames=0;resultFor=0;againSent=false;pendingCell=null;
     game=engine.createGame();
@@ -442,44 +451,84 @@
     againSent=true;showResult();
     net.again().catch(e=>{againSent=false;tip((e&&e.message)||"잠시 뒤에 다시 해 주세요.");if(sheetView==="result")showResult();});
   }
-  function friendList(soft) {
-    const fs=((net&&net.getSnapshot().friends)||[]).slice().sort((x,y)=>(y.online?1:0)-(x.online?1:0)||String(x.name).localeCompare(String(y.name)));
-    const key=fs.map(f=>f.id+(f.online?"1":"0")).join("|");
-    if(soft && key===friendsKey && sheetView==="friends") return;
-    friendsKey=key;
-    openSheet("friends","친구");
-    if(!fs.length) {body.append(element("p","explain","친구가 없어요"));return;}
-    const list=element("div","fr-list");
+  /* 친구 대기실 — 윷놀이와 같은 모양: 앉은 사람 동그라미(방장은 왕관) · 친구 줄(접속 점 · 초대 + / 초대함·들어옴 ✓) · 나가기 · 방장만 ▶(두 사람이 앉아야 켜짐) */
+  const TEAM=["#e0785c","#4f9a6e"];
+  const lobbyRoom=()=>{const s=net&&net.getSnapshot();return s&&s.connected&&s.room&&s.room.status==="lobby"?s.room:null;};
+  function showLobby() {
+    const snap=net&&net.getSnapshot();if(!snap||!snap.connected) return;
+    const rm=lobbyRoom(),selfId=snap.self;
+    const members=rm?rm.members.filter(m=>m&&m.id):[{id:selfId,name:me,pet:mine}];
+    const pending=rm?(rm.waiting||[]):[];
+    const isHost=!rm||rm.hostId===selfId;
+    const fs=(snap.friends||[]).slice().sort((x,y)=>(y.online?1:0)-(x.online?1:0));
+    const key=[isHost?"h":"g",members.map(m=>m.id).join(","),pending.join(","),fs.map(f=>f.id+(f.online?"1":"0")).join("|")].join("/");
+    if(sheetView==="lobby" && key===lobbyKey) return;
+    lobbyKey=key;lobbyHadRoom=!!rm;
+    if(!dialog.open) lastDialogFocus=document.activeElement;
+    clearGhost();sheetView="lobby";dialog.className="lobby-sheet";body.replaceChildren();
+    if(!dialog.open) dialog.showModal();
+    mountInvite();
+    const row=element("div","lb-row");
+    members.forEach((m,i)=>{
+      const pick=element("span","lb-pick");pick.style.setProperty("--team",TEAM[i]||TEAM[0]);
+      pick.append(picture(faceOf(m.pet)));
+      if(rm && m.id===rm.hostId) pick.append(element("i","lb-host"));
+      row.append(pick);
+    });
+    body.append(row);
+    const list=element("div","lb-friends");
     for(const f of fs) {
-      const b=button("","fr-item",()=>{list.querySelectorAll("button").forEach(x=>{x.disabled=true;});inviteFriend(f.id);});
-      b.disabled=!f.online;b.dataset.friend=f.id;b.setAttribute("aria-label",f.name+(f.online?"":", 접속 안 함"));
-      b.append(picture(faceOf(f.pet)),element("b","",f.name),element("i","dot"+(f.online?" on":"")));
-      list.append(b);
+      const isMember=members.some(m=>m.id===f.id),invited=pending.includes(f.id);
+      const can=isHost && !isMember && f.online && !invited && members.length<2;
+      const line=element("div","lb-fr");line.dataset.friend=f.id;
+      const inv=element("button","lb-inv");inv.type="button";inv.disabled=!can;inv.dataset.id=f.id;
+      inv.setAttribute("aria-label","초대");inv.innerHTML=isMember||invited?IC.ok:IC.invite;
+      inv.addEventListener("click",()=>{inv.disabled=true;inviteFriend(f.id);});
+      line.append(picture(faceOf(f.pet)),element("b","",f.name),element("i",f.online?"on":""),inv);
+      list.append(line);
     }
     body.append(list);
+    const bar=element("div","lb-row");
+    const back=button("","lb-small",closeSheet,"leave-lobby");back.innerHTML=IC.back;back.setAttribute("aria-label","나가기");
+    bar.append(back);
+    if(rm && isHost) {
+      const go=button("","lb-go",startOnline,"start-net");go.innerHTML=IC.play;go.setAttribute("aria-label","시작");
+      go.disabled=members.length<2;bar.append(go);
+    }
+    body.append(bar);
   }
   async function inviteFriend(id) {
     try {await net.invite(id);}
-    catch(e) {tip((e&&e.message)||"잠시 뒤에 다시 해 주세요.");Promise.resolve(net.refresh()).catch(()=>{});friendList();}
+    catch(e) {tip((e&&e.message)||"잠시 뒤에 다시 해 주세요.");Promise.resolve(net.refresh()).catch(()=>{});lobbyKey="";showLobby();}
   }
-  function showWait() {
-    const f=((net&&net.getSnapshot().friends)||[]).find(x=>x.id===waitFor)||{};
-    openSheet("wait","오목 한 판?");
-    const row=element("div","friend-row wait");
-    const dots=element("span","dots");dots.append(element("i"),element("i"),element("i"));
-    row.append(picture(faceOf(f.pet)),element("strong","",f.name||"친구"),dots);
-    body.append(row);
-    actions(button("취소","secondary",closeSheet,"cancel-invite"));
+  async function startOnline() {
+    const go=$("start-net");if(go) go.disabled=true;
+    try {await net.start();}
+    catch(e) {tip((e&&e.message)||"잠시 뒤에 다시 해 주세요.");Promise.resolve(net.refresh()).catch(()=>{});lobbyKey="";showLobby();}
   }
-  function showInvite(it) {
-    openSheet("invite-in","오목 한 판?");
-    const row=element("div","friend-row");
-    row.append(picture(faceOf(it.fromPet)),element("strong","",it.fromName));body.append(row);
-    actions(button("거절","secondary",async()=>{dismissedInvite=it.id;try{await net.respond(it.id,false);}catch(e){tip((e&&e.message)||"초대가 끝났어요.");}closeSheet();},"decline-invite"),
-      button("수락","action",async()=>{
-        try {await net.respond(it.id,true);}
-        catch(e) {tip((e&&e.message)||"초대를 다시 확인해 주세요.");dismissedInvite=it.id;closeSheet();Promise.resolve(net.refresh()).catch(()=>{});}
-      },"accept-invite"));
+  /* 받은 초대 — 윷놀이처럼 위쪽에 펫 · 이름 · ✓ ✕ (대화 상자가 열려 있으면 그 안에 붙여 가려지지 않게) */
+  function mountInvite() {
+    if(!inviteEl) return;
+    const parent=dialog.open?dialog:document.body;
+    if(inviteEl.parentNode!==parent) parent.append(inviteEl);
+  }
+  function drawInvite(it) {
+    if(!it || it.id===dismissedInvite) {if(inviteEl){inviteEl.remove();inviteEl=null;}return;}
+    if(inviteEl && inviteEl.dataset.id===it.id) {mountInvite();return;}
+    if(inviteEl) inviteEl.remove();
+    const el=element("div","invite");el.dataset.id=it.id;
+    const yes=button("","lb-small",async()=>{
+      try {await net.respond(it.id,true);}
+      catch(e) {tip((e&&e.message)||"초대를 다시 확인해 주세요.");dismissedInvite=it.id;drawInvite(null);Promise.resolve(net.refresh()).catch(()=>{});}
+    },"accept-invite");
+    yes.innerHTML=IC.ok;yes.setAttribute("aria-label","수락");
+    const no=button("","lb-small",async()=>{
+      dismissedInvite=it.id;drawInvite(null);
+      try {await net.respond(it.id,false);} catch(e) {tip((e&&e.message)||"초대가 끝났어요.");}
+    },"decline-invite");
+    no.innerHTML=IC.no;no.setAttribute("aria-label","거절");
+    el.append(picture(faceOf(it.fromPet)),element("b","",it.fromName),yes,no);
+    inviteEl=el;mountInvite();
   }
   document.addEventListener("visibilitychange",()=>{if(!document.hidden) quietNext=true;});      // 돌아와서 받는 첫 기보는 소리 없이
   window.addEventListener("pagehide",()=>{try{net&&net.disconnect();}catch{}});
@@ -500,7 +549,7 @@
     if(!ready){tip("내 펫 정보를 확인해 주세요.");return;}
     if(!hostMode){friendLobby();return;}
     if(host?.apiBase && host.authenticated?.()!==false) {      // 로그인한 계정: 내 친구 목록·접속 상태 → 초대
-      connectNet().then(()=>{if(!online && !sheetView) friendList();}).catch(e=>tip((e&&e.message)||"친구 대기실에 연결할 수 없어요."));
+      connectNet().then(()=>{if(!online && !sheetView) showLobby();}).catch(e=>tip((e&&e.message)||"친구 대기실에 연결할 수 없어요."));
       return;
     }
     if(typeof host?.openFriendLobby==="function")Promise.resolve().then(()=>host.openFriendLobby()).catch(()=>tip("친구 대기실에 연결할 수 없어요."));      // 로그인 안내 등은 앱이 보여 줌

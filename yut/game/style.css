@@ -207,16 +207,24 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .ask-btn.ask-fr:active{box-shadow:0 1px 0 #ddd6c4}.ask-btn.ask-ai:active{box-shadow:0 1px 0 #4331AE}
 
 /* 반응 (킬킬·아놔·대박): 온라인 판에서만 · 아래 왼쪽 단추 → 친구 화면 아래 오른쪽에 작은 말풍선이 뿅 */
-.react{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:42;display:flex;gap:6px}
-.react button{height:32px;padding:0 12px;border-radius:16px;background:#fffdf7eb;color:#5a5446;font:900 14px/1 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 2px 8px #5b4a2a26;transition:transform .12s,opacity .2s}
-.react button:active,.react button.sent{transform:scale(.9)}
-.react button.sent{animation:rsent .28s cubic-bezier(.3,1.7,.5,1)}
-@keyframes rsent{from{transform:scale(.8)}to{transform:none}}
-.react button:disabled{opacity:.45}
-.bubs{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 4px);z-index:43;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:6px;pointer-events:none}
-.bub{display:flex;align-items:center;gap:5px;padding:4px 11px 4px 5px;border-radius:16px 16px 4px 16px;background:#fff;box-shadow:0 0 0 2px var(--c),0 4px 12px #0002;font:900 15px/1 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#4b3e27;transform-origin:100% 100%;animation:bubin .46s cubic-bezier(.3,1.8,.5,1) both,bubout .3s ease-in 1.9s forwards}
+.react{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:42;display:grid;grid-template-columns:repeat(3,auto);gap:6px}
+.react button{height:34px;padding:0 12px;border-radius:17px;background:#fffdf7eb;color:#5a5446;font:900 14px/1 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 2px 8px #5b4a2a26;transition:transform .08s,opacity .2s;touch-action:manipulation}
+.react button:active{transform:scale(.88)}
+.react button.sent{animation:rsent .22s cubic-bezier(.3,1.9,.5,1)}
+@keyframes rsent{from{transform:scale(.78)}to{transform:none}}
+.react.spent button{opacity:.4}
+.react button.no{animation:rno .26s linear}
+@keyframes rno{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.bubs{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 4px);z-index:43;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:5px;pointer-events:none}
+.bub{display:flex;align-items:center;gap:5px;padding:4px 11px 4px 5px;border-radius:16px 16px 4px 16px;background:#fff;box-shadow:0 0 0 2px var(--c),0 4px 12px #0002;font:900 15px/1 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#4b3e27;transform-origin:100% 100%;animation:bubin .26s cubic-bezier(.3,2,.5,1) both,bubout .26s ease-in 1.4s forwards}
 .bub img{width:26px;height:26px;object-fit:contain}
-@keyframes bubin{from{opacity:0;transform:translateY(10px) scale(.2)}60%{opacity:1;transform:translateY(-3px) scale(1.12)}to{transform:none}}
+.bub b{display:inline-block}
+.bub.k-dd b{animation:trem .09s linear 8}
+.bub.k-jb b{animation:plead .5s ease-in-out 2}
+.bub.k-bl{animation:bubin .2s cubic-bezier(.3,2,.5,1) both,bubout .26s ease-in 1.4s forwards}
+@keyframes trem{25%{transform:translateX(-1.5px) rotate(-4deg)}75%{transform:translateX(1.5px) rotate(4deg)}}
+@keyframes plead{50%{transform:scale(1.14)}}
+@keyframes bubin{from{opacity:0;transform:translateY(12px) scale(.2)}55%{opacity:1;transform:translateY(-3px) scale(1.14)}to{transform:none}}
 @keyframes bubout{to{opacity:0;transform:translateY(-8px) scale(.9)}}
 
 /* 시작 연출: 3·2·1 → 순서 룰렛(딩딩딩딩 · 띵!) → 1·2·3·4번 */

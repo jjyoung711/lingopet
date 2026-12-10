@@ -79,6 +79,7 @@ export function createNetwork(options = {}) {
     refresh: () => { known = null; return poll(); },
     invite: (friendId) => command('invite', { friendId }),
     respond: (inviteId, accept) => command('respond', { inviteId, accept }),
+    start: () => command('start'),
     act: (values) => command('act', values),
     again: () => command('again'),
     leave: () => command('leave'),

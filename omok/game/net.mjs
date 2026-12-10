@@ -81,6 +81,7 @@ export function createNetwork(options = {}) {
     invite: (friendId) => command('invite', { friendId }),
     respond: (inviteId, accept) => command('respond', { inviteId, accept }),
     cancel: () => command('cancel'),
+    start: () => command('start'),
     move: (row, col) => command('move', { row, col }),
     again: () => command('again'),
     leave: () => command('leave'),

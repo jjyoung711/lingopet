@@ -682,27 +682,36 @@ async function introRun(state, serial) {
   if (intro.el === el) clearIntro();
 }
 
-/* ── 반응 (킬킬·아놔·대박): 누르면 같은 판 친구 화면 오른쪽 아래에 작은 말풍선이 뿅 (소리는 살짝 작게) ──
-   서버를 거치지 않고 실시간 방송으로 · 받는 쪽은 방 식구가 보낸 것만, 정해진 세 가지 말만 보여 줌 */
-const REACTS = { kk: '킬킬', an: '아놔', db: '대박' };
-let reactCh = null, reactRoom = '', reactSent = 0;
-const reactSeen = new Map();
-function reactSound(k) {      // 작고 짧은 '뿅' (킬킬 = 도도 · 아놔 = 내려옴 · 대박 = 올라감)
-  const seq = k === 'kk' ? [[880, 0], [1100, .07]] : k === 'an' ? [[520, 0], [380, .1]] : [[600, 0], [820, .07], [1180, .14]];
-  for (const [f, d] of seq) setTimeout(() => bell(f, .07, .13), d * 1000);
+/* ── 반응 (킬킬·아놔·대박·ㄷㄷ·제발·빨리): 누르면 같은 판 친구 화면 오른쪽 아래에 작은 말풍선이 팟 (소리는 살짝 작게) ──
+   서버를 거치지 않고 실시간 방송으로 · 받는 쪽은 방 식구가 보낸 것만, 정해진 여섯 가지 말만 보여 줌
+   · 한 차례(턴)에 5번까지 연타 · 내가 보낸 것도 내 화면에 바로 뜸 (보내졌는지 확인) */
+const REACTS = { kk: '킬킬', an: '아놔', db: '대박', dd: 'ㄷㄷ', jb: '제발', bl: '빨리' };
+const REACT_MAX = 5;
+let reactCh = null, reactRoom = '', reactTurnIdx = -2, reactTurnNo = 0, reactLeft = REACT_MAX, reactSoundAt = 0;
+const reactSeen = new Map();      // 보낸 사람 → { no: 차례 번호, n: 이번 차례에 받은 수 }
+function reactSound(k) {      // 작고 짧은 소리 — 연타할 때는 한 음만 (킬킬 = 도도 · 아놔 = 내려옴 · 대박 = 올라감 · ㄷㄷ = 떨림 · 제발 = 간절 · 빨리 = 재촉)
+  const t = performance.now(), quick = t - reactSoundAt < 260; reactSoundAt = t;
+  const seq = { kk: [[880, 0], [1100, .06]], an: [[520, 0], [380, .08]], db: [[600, 0], [820, .06], [1180, .12]], dd: [[700, 0], [640, .045], [700, .09], [640, .135]], jb: [[500, 0], [560, .1]], bl: [[700, 0], [900, .04], [1150, .08]] }[k] || [[880, 0]];
+  for (const [f, d] of quick ? seq.slice(0, 1) : seq) setTimeout(() => bell(f, .06, .12), d * 1000);
 }
 function showReact(msg, mine = false) {      // mine = 내가 보낸 것도 내 화면에 (보내졌는지 확인)
   const room = snapshot?.room, from = msg && typeof msg.from === 'string' ? msg.from : '', k = msg?.k;
   if (!room?.state || !REACTS[k] || (from === snapshot?.self?.id && !mine)) return;
   const i = room.state.players.findIndex(p => p.id === from); if (i < 0) return;
-  const now = performance.now(); if (now - (reactSeen.get(from) || 0) < 500) return; reactSeen.set(from, now);
-  const box = $('#bubs'); while (box.children.length >= 4) box.firstElementChild.remove();
-  const el = document.createElement('div'); el.className = 'bub'; el.style.setProperty('--c', COLORS[i]);
+  if (!mine) {      // 받는 쪽 안전장치: 한 사람이 한 차례에 보낼 수 있는 수(두 배까지는 차례가 바뀌는 시간차로 봐줌)
+    const r = reactSeen.get(from) || { no: reactTurnNo, n: 0 }; if (r.no !== reactTurnNo) { r.no = reactTurnNo; r.n = 0; }
+    if (++r.n > REACT_MAX * 2) return; reactSeen.set(from, r);
+  }
+  const box = $('#bubs'); while (box.children.length >= 6) box.firstElementChild.remove();
+  const el = document.createElement('div'); el.className = 'bub k-' + k; el.style.setProperty('--c', COLORS[i]);
   el.innerHTML = img(petAt(room.state.players, i)) + '<b>' + REACTS[k] + '</b>';
-  box.appendChild(el); setTimeout(() => el.remove(), 2300);
+  box.appendChild(el); setTimeout(() => el.remove(), 1700);
   reactSound(k);
 }
+function paintReact() { $('#react').classList.toggle('spent', reactLeft <= 0); }
 function reactSync() {
+  const ti = shown && shown.phase !== 'over' ? shown.turn : -1;
+  if (ti !== reactTurnIdx) { reactTurnIdx = ti; reactTurnNo++; reactLeft = REACT_MAX; paintReact(); }      // 차례가 바뀌면 5번 다시
   const want = mode === 'online' && !!host?.channel && !!snapshot?.connected && !!snapshot.room?.state ? snapshot.room.id : '';
   $('#react').hidden = !want;
   if (want === reactRoom) return;
@@ -716,14 +725,18 @@ function reactSync() {
     } catch { /* 반응만 안 됨 */ }
   })();
 }
-$('#react').addEventListener('click', e => {
-  const b = e.target.closest('button[data-k]'); if (!b || !reactCh || !snapshot?.self?.id) return;
-  const now = performance.now(); if (now - reactSent < 900) return; reactSent = now;
-  unlockAudio(); b.classList.remove('sent'); void b.offsetWidth; b.classList.add('sent');
+function fireReact(b) {
+  if (!b || !reactCh || !snapshot?.self?.id) return;
+  if (reactLeft <= 0) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); return; }      // 이번 차례 5번을 다 씀 — 단추가 살짝 흔들림
+  reactLeft--; paintReact(); unlockAudio();
+  b.classList.remove('sent'); void b.offsetWidth; b.classList.add('sent');
   const payload = { k: b.dataset.k, from: snapshot.self.id };
   reactCh.send({ type: 'broadcast', event: 'r', payload }).catch(() => {});
-  showReact(payload, true);      // 내 말풍선도 내 화면에
-});
+  showReact(payload, true);      // 내 말풍선도 내 화면에 바로
+  try { navigator.vibrate?.(8); } catch { /* 지원 안 함 */ }
+}
+$('#react').addEventListener('pointerdown', e => { const b = e.target.closest('button[data-k]'); if (b) { e.preventDefault(); fireReact(b); } });      // 손가락이 닿는 순간 (연타가 빠르게)
+$('#react').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b && e.detail === 0) fireReact(b); });      // 키보드
 window.__yutDispose = () => { const c = reactCh; reactCh = null; reactRoom = ''; if (c) { try { host?.dropChannel?.(c); } catch { /* 무시 */ } } };
 window.addEventListener('pagehide', () => window.__yutDispose());
 
