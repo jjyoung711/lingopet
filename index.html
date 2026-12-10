@@ -28730,9 +28730,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const id = `toeic:${GAME[part]}:${sess}:${++seq}`;
       try {
         if (ok) { try { Cheer.hit({ game: GAME[part], app: 'en' }); } catch (e) { /* 무시 */ } return Pet.judge(id + ':r', 'right', GAME[part], GNAME[part], 1); }
-        const r = Pet.judge(id + ':p', 'wrong', GAME[part], GNAME[part]);      // 오답 기록(통계)은 그대로
-        Pet.judge(id + ':c', 'bonus', GAME[part], GNAME[part], 1);      // 푼 문제마다 코인 1 (틀려도)
-        return r;
+        return Pet.judge(id + ':p', 'wrong', GAME[part], GNAME[part]);      // 틀리면 코인 없음 (오답 기록만)
       } catch (e) { return null; }
     }
 
