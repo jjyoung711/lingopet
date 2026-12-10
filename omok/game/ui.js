@@ -257,9 +257,18 @@
       const best=engine.chooseAI(game);if(best)place(best.row,best.col);
     },480);
   }
+  const PRIZE_WIN=50, PRIZE_LOSE=10;      // 이기면 50코인 · 지면 10코인 (무승부·기권·다시 열어 본 판은 없음) — 앱이 하루 10판까지만 줌
+  function payout() {
+    if(!game || !ended() || game.paid) return;
+    game.paid=true;
+    if(game.draw || game.forfeit || !(mode==="ai"||mode==="online")) return;
+    const amount=game.winner===mySide?PRIZE_WIN:PRIZE_LOSE;
+    try { game.coins=Math.max(0,Number(host&&host.reward&&host.reward("g"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),amount))||0); } catch { game.coins=0; }
+  }
   function showResult() {
     if(!game || !ended()) return;
     clearTimeout(resultTimer);
+    payout();
     const result=game.draw?"무승부":game.winner===mySide?"승리":"패배";
     const header=openSheet("result",result,"result");header.className="sr-only";
     header.querySelector("button").remove();
@@ -269,6 +278,7 @@
         picture(portrait(sidePet(game.winner),game.winner),"","result-pet"));
     }
     body.append(element("p","result-copy",game.draw?"225곳에 모두 놓았어요.":game.forfeit?oppName+"님이 나갔어요":owner(game.winner)+" 승리"));
+    if(game.coins>0) {const c=element("p","result-coin");c.append(element("i"),document.createTextNode("+"+game.coins));body.append(c);}
     if(mode==="online") {
       const oppAgreed=!!(room?.view?.again&&room.view.again[1-room.seat]);
       const again=oppGone?null:button(againSent?"기다리는 중":"한 판 더","action"+(oppAgreed&&!againSent?" hot":""),askAgain,"rematch");
@@ -412,6 +422,7 @@
     if(ended()) {
       if(resultFor!==curGames) {
         resultFor=curGames;clearTimeout(resultTimer);
+        if(restoring) game.paid=true;      // 이미 끝나 있던 판을 다시 열었을 때는 코인을 또 주지 않음
         resultTimer=setTimeout(()=>{if(game&&ended()&&!dialog.open)showResult();},restoring?250:950);
       } else if(sheetView==="result") showResult();
     }

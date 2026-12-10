@@ -18981,8 +18981,11 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const PRACTICE_COINS = 150, PKEY = 'lp-farm-practice';
     const subs = new Set();
     let uid = '', view = null, offset = 0, pend = null, busy = false, loadedAt = 0, practice = null, retryT = 0, cached = false, nonce = 0;
+    const opt = [], failSubs = new Set(), OPT_TYPES = new Set(['till', 'water', 'plantBed', 'harvestBed']);      // 서버 확인을 기다리는 밭일 줄 (화면엔 이미 반영됨)
+    let draining = false, drainP = null, stuck = false;      // stuck = 연결이 끊겨 확정 못 하는 중 ('확인 중' 표시)
     const emit = () => { subs.forEach((f) => { try { f(); } catch (e) { /* 무시 */ } }); };
-    const VK = () => 'lp-farm-view:' + uid, OK = () => 'lp-farm-pend:' + uid;
+    const VK = () => 'lp-farm-view:' + uid, OK = () => 'lp-farm-pend:' + uid, QK = () => 'lp-farm-queue:' + uid;
+    const saveQ = () => { if (!uid) return; if (opt.length) LS.set(QK(), opt.map((o) => ({ cmd: o.cmd, op: o.op || null }))); else LS.del(QK()); };
     const opUid = () => { try { return 'f-' + crypto.randomUUID(); } catch (e) { return 'f-' + Date.now().toString(36) + (++nonce).toString(36) + Math.random().toString(36).slice(2, 10); } };
     const dayKey = (t) => new Date(t).toISOString().slice(0, 10);
     const tz = () => { const m = -new Date().getTimezoneOffset(); return Number.isInteger(m) && m >= -840 && m <= 840 ? m : 0; };      // 내 시간대 (UTC보다 몇 분 빠른지): 물주기는 내 자정부터 하루
@@ -19001,10 +19004,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function sync() {      // 계정이 바뀌었으면 메모리·기록을 그 계정 것으로
       const u = (typeof Cloud !== 'undefined' && Cloud.farm && Cloud.farm.uid()) || '';
       if (u === uid && (u || practice)) return;
-      uid = u; view = null; pend = null; offset = 0; loadedAt = 0; cached = false; clearTimeout(retryT); retryT = 0;
+      uid = u; view = null; pend = null; offset = 0; loadedAt = 0; cached = false; stuck = false; opt.length = 0; clearTimeout(retryT); retryT = 0;
       if (uid) {
         const v = LS.get(VK()); if (v && v.state && Array.isArray(v.state.cells) && v.state.cells.length === 50) { view = v; cached = true; offset = Number(v.offset) || 0; }
         const p = LS.get(OK()); if (p && p.id && p.cmd) { pend = p; arm(); }
+        const q = LS.get(QK()); if (Array.isArray(q)) q.forEach((o) => { if (o && o.cmd && OPT_TYPES.has(o.cmd.type)) opt.push({ cmd: o.cmd, op: o.op && o.op.id ? o.op : null, tries: 0 }); });      // 닫기 전에 못 보낸 밭일도 이어서 보냄
+        if (opt.length) setTimeout(() => drain(), 0);
       } else {
         const p = LS.get(PKEY);
         practice = p && p.state && p.state.version === 1 && p.state.cells && p.state.cells.length === 50 ? p : { state: F.create({ coins: PRACTICE_COINS }) };
@@ -19049,19 +19054,60 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     async function settle() {
       if (!pend || !uid) return null;
       busy = true;
-      try { return await send(pend, null); } finally { busy = false; }
+      let r; try { r = await send(pend, null); } finally { busy = false; }
+      if (!pend && opt.length) drain();
+      return r;
+    }
+    /* 밭일(갈기·심기·물주기·캐기)은 누르는 즉시 화면에 반영하고, 서버 확인은 줄을 세워 하나씩 뒤에서 보냄 (서버가 느려도 기다리지 않음) */
+    function overlay(st, t) {
+      if (!opt.length) return st;
+      let cur = Object.assign({}, st, { version: 1 });
+      for (const o of opt) { try { cur = F.apply(cur, o.cmd, { now: Math.max(t, cur.lastActionAt || 0), tz: o.cmd.tz }); } catch (e) { /* 안 맞는 일은 건너뜀 */ } }
+      return Object.assign(cur, { coins: st.coins });
+    }
+    function drain() {
+      if (draining) return drainP;
+      draining = true;
+      drainP = (async () => {
+        try {
+          while (opt.length && uid) {
+            if (busy) { await new Promise((r) => setTimeout(r, 100)); continue; }
+            const head = opt[0];
+            if (pend && !(head.op && head.op.id === pend.id)) { busy = true; try { await send(pend, null); } finally { busy = false; } if (pend) break; continue; }      // 먼저 확정 못 한 이전 요청부터
+            if (!view || cached) { busy = true; try { await load(); } catch (e) { /* 마지막으로 본 밭 기준으로 보내 봄 */ } finally { busy = false; } if (!view) { arm(); break; } }
+            if (!head.op) { head.op = { id: opUid(), cmd: head.cmd, ver: view.version, t: Date.now() }; pend = head.op; LS.set(OK(), head.op); saveQ(); }
+            busy = true; let r; try { r = await send(head.op, view.state); } finally { busy = false; }
+            if (!r.ok && r.pending) break;      // 연결이 없음: 줄은 그대로 두고 15초마다·다시 켜질 때 이어서 보냄
+          }
+        } finally { draining = false; emit(); }
+      })();
+      return drainP;
+    }
+    function runOpt(cmd) {
+      if (opt.length >= 30) return { ok: false, err: 'busy' };
+      cmd = Object.assign({}, cmd, { tz: tz() });
+      const s = snap(); if (!s) return { ok: false, err: 'net' };
+      let next; try { next = F.apply(Object.assign({}, s.st, { coins: s.coins, version: 1 }), cmd, { now: Math.max(s.now, s.st.lastActionAt || 0), tz: cmd.tz }); } catch (e) { return { ok: false, err: code(e) }; }
+      opt.push({ cmd, op: null, tries: 0 }); saveQ(); emit(); drain();
+      return { ok: true, before: s.st, after: next, cmd, optimistic: true };
     }
     async function send(op, before) {
       try {
         const res = await call({ action: 'cmd', opId: op.id, ver: op.ver, cmd: op.cmd, quote: op.quote });
         const prev = before || (view && view.state) || null;
-        pend = null; LS.del(OK()); clearTimeout(retryT); retryT = 0;
+        pend = null; LS.del(OK()); clearTimeout(retryT); retryT = 0; stuck = false;
+        if (opt.length && opt[0].op && opt[0].op.id === op.id) { opt.shift(); saveQ(); }      // 확인된 밭일은 줄에서 빼고, 서버가 준 밭으로 바꿈 (같은 일을 두 번 겹쳐 그리지 않게 한 번에)
         accept(res);
         return { ok: true, before: prev, after: res.state, delta: res.delta | 0, cmd: res.cmd || op.cmd, replay: !!res.replay };
       } catch (e) {
         const c = e.code || 'net';
-        if (c === 'net' || c === 'login') { arm(); emit(); return { ok: false, err: c, pending: true }; }      // 결과를 아직 모름 → 같은 번호 유지
-        pend = null; LS.del(OK()); clearTimeout(retryT); retryT = 0;
+        if (c === 'net' || c === 'login') { stuck = true; arm(); emit(); return { ok: false, err: c, pending: true }; }      // 결과를 아직 모름 → 같은 번호 유지
+        pend = null; LS.del(OK()); clearTimeout(retryT); retryT = 0; stuck = false;
+        if (opt.length && opt[0].op && opt[0].op.id === op.id) {      // 줄 맨 앞 밭일이 거절됨: 다른 기기에서 밭이 바뀐 거면(stale) 새 밭 기준으로 두 번까지 다시, 아니면 버리고 알림
+          const h = opt[0];
+          if (c === 'stale' && (h.tries | 0) < 2) { h.tries = (h.tries | 0) + 1; h.op = null; } else { opt.shift(); failSubs.forEach((f) => { try { f(c, h.cmd); } catch (x) { /* 무시 */ } }); }
+          saveQ();
+        }
         if (e.view) accept(e.view); else emit();
         return { ok: false, err: c };
       }
@@ -19083,11 +19129,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       practice = { state: next }; LS.set(PKEY, practice); emit();
       return { ok: true, before, after: next, delta: next.coins - before.coins, cmd };
     }
-    async function run(cmd, opt) {
+    async function run(cmd, opts) {
+      if (live() && OPT_TYPES.has(cmd.type)) return runOpt(cmd);
+      if (live() && (opt.length || draining)) { try { await drain(); } catch (e) { /* 무시 */ } }      // 사고팔기는 앞선 밭일이 서버에 다 확인된 뒤에
       if (busy) return { ok: false, err: 'busy' };
       cmd = Object.assign({}, cmd, { tz: tz() });
       busy = true;
-      try { return live() ? await runLive(cmd, opt) : runPractice(cmd, opt); } finally { busy = false; }
+      try { return live() ? await runLive(cmd, opts) : runPractice(cmd, opts); } finally { busy = false; }
     }
 
     /* 화면이 그릴 모양: 로그인·연습이 같은 모양 */
@@ -19096,8 +19144,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       const t = nowMs();
       if (uid) {
         if (!view) return null;
-        const st = view.state, q = view.quote || null;
-        return { live: true, st, quote: q, hist: view.history || [], coins: Pet.S && Pet.S.coins ? Pet.S.coins.balance | 0 : 0, now: t, totals: view.totals || { sales: 0, spent: 0 }, stale: cached, pend: pend ? pend.cmd : null };
+        const st = overlay(view.state, t), q = view.quote || null;
+        return { live: true, st, quote: q, hist: view.history || [], coins: Pet.S && Pet.S.coins ? Pet.S.coins.balance | 0 : 0, now: t, totals: view.totals || { sales: 0, spent: 0 }, stale: cached, pend: pend && (stuck || !opt.length) ? pend.cmd : null };
       }
       const q = practiceQuote(t);
       return { live: false, st: practice.state, quote: q, hist: practiceHist(t), coins: practice.state.coins, now: t, totals: null, stale: false, pend: null };
@@ -19118,7 +19166,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     document.addEventListener('visibilitychange', () => { if (!document.hidden && uid && pend && !busy) settle(); });
     return {
       live, sync, snap, load, run, settle, touch, quotaInfo, quoteFresh, nowMs, dayKey, practiceQuote, tz,
-      pend: () => pend, busy: () => busy, stale: () => cached || !view,
+      pend: () => pend, busy: () => busy, queued: () => opt.length, onFail(f) { failSubs.add(f); return () => failSubs.delete(f); }, stale: () => cached || !view,
       on(f) { subs.add(f); return () => subs.delete(f); },
       resetPractice() { if (uid) return false; practice = { state: F.create({ coins: PRACTICE_COINS }) }; LS.set(PKEY, practice); emit(); return true; },
       PRACTICE_COINS,
@@ -19666,12 +19714,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
 
           /* ── 갱신: 상태가 바뀌면 · 시간이 지나면 ── */
           const offSub = C.on(() => { if (alive) paint(); });
+          const offFail = C.onFail((err) => { if (!alive) return; paint(); if (err === 'busy') return; toast(MSG[err] != null ? MSG[err] : 'Try again.'); try { Sound.error(); } catch (e) { /* 무시 */ } });      // 서버가 거절한 밭일: 화면을 서버 기준으로 되돌리고 알림
           const tick = setInterval(() => { if (!alive) return; if (!hold) paint(); if (tipI >= 0 && !tip.hidden) { const t = tipText(tipI); if (t && tip.innerHTML !== t) tip.innerHTML = t; } }, 2000);
-          const poll = setInterval(() => { if (alive && C.live() && !document.hidden && !C.busy() && !C.pend()) C.load().catch(() => { /* 무시 */ }); }, 45000);
-          const vis = () => { if (!document.hidden && alive) { paint(); if (C.live() && !C.busy()) { if (C.pend()) C.settle(); else C.load().catch(() => { /* 무시 */ }); } } };
+          const poll = setInterval(() => { if (alive && C.live() && !document.hidden && !C.busy() && !C.pend() && !C.queued()) C.load().catch(() => { /* 무시 */ }); }, 45000);
+          const vis = () => { if (!document.hidden && alive) { paint(); if (C.live() && !C.busy()) { if (C.pend()) C.settle(); else if (!C.queued()) C.load().catch(() => { /* 무시 */ }); } } };
           document.addEventListener('visibilitychange', vis);
           const onRez = () => place(true); window.addEventListener('resize', onRez);
-          Screen.end = () => { alive = false; seq++; clearInterval(tick); clearInterval(poll); clearTimeout(tipT); clearTimeout(toastT); clearTimeout(fxT); clearTimeout(homeT); offSub(); document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', onRez); };
+          Screen.end = () => { alive = false; seq++; clearInterval(tick); clearInterval(poll); clearTimeout(tipT); clearTimeout(toastT); clearTimeout(fxT); clearTimeout(homeT); offSub(); offFail(); document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', onRez); };
 
           if (!C.snap()) { land.classList.add('wait'); }
           paint(); place(true);
@@ -27695,15 +27744,35 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     /* ───────── 낱말 (미리 띄어 쓴 낱말 그대로 · '长#2' = 같은 글자의 다른 뜻) ───────── */
     const PUNCT = /^[^\p{L}\p{N}]+$/u;
     const shown = (t) => String(t).split('#')[0];
+    /* 제목도 본문과 같은 조각으로 눌러 저장 (si === 't') — 자료에 'tt'가 있으면 그대로, 없으면(Daily News) 그날 사전의 낱말과 맞는 만큼만 나눔 */
+    function titleArr(a) {
+      if (a.tt) return a.tt;
+      const D = a.dict || {};
+      if (!D._kb) { const kb = {}; for (const k of Object.keys(D)) { const b = shown(k); if (!(b in kb) || k.indexOf('#') < 0) kb[b] = k; } Object.defineProperty(D, '_kb', { value: kb, enumerable: false }); }
+      const kb = D._kb, out = []; let plain = '';
+      const flush = () => { if (plain) { out.push(plain); plain = ''; } };
+      String(a.title || '').split(/(\s+)/).forEach((chunk) => {
+        if (!chunk || /^\s+$/.test(chunk)) { flush(); if (chunk) out.push(' '); return; }
+        let i = 0, prev = false;
+        while (i < chunk.length) {
+          let hit = '';
+          if (!PUNCT.test(chunk[i])) for (let j = Math.min(chunk.length, i + 10); j > i; j--) { const sub = chunk.slice(i, j); if (kb[sub] && (j - i > 1 || prev || !C.eojeol)) { hit = sub; break; } }
+          if (hit) { flush(); out.push(kb[hit]); i += hit.length; prev = true; } else { plain += chunk[i]; i++; prev = false; }
+        }
+        flush();
+      });
+      return (a.tt = out);
+    }
     function toks(a, si) {
-      if (!a._t) a._t = [];
-      return a._t[si] || (a._t[si] = a.s[si].map((t) => (PUNCT.test(t) ? { t } : { t: shown(t), k: t })));
+      if (!a._t) a._t = {};
+      return a._t[si] || (a._t[si] = (si === 't' ? titleArr(a) : a.s[si]).map((t) => (PUNCT.test(t) ? { t } : { t: shown(t), k: t })));
     }
     const look = (a, k) => { const e = a.dict && a.dict[k]; return e ? { rd: e[0] || '', mean: e[1] || '' } : null; };
     const text = (a, si) => a.s[si].map(shown).join('');
     const sylCount = (s) => (String(s).match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3]/g) || []).length;      // 섀도잉: 말한 길이가 너무 짧은지 볼 때 (한자·가나·한글 글자 수)
     /* 줄은 낱말 사이에서만 바뀜 (낱말 안에서 끊기지 않게 · 문장부호로 줄이 시작하지 않게) — <wbr> */
     const brk = (arr, html) => arr.map((x, i) => (C.wbr && i && !PUNCT.test(x.t) ? '<wbr>' : '') + html(x, i)).join('');
+    const titleHTML = (a) => brk(toks(a, 't'), (x, xi) => (x.k ? `<span class="en-w" data-s="t" data-x="${xi}">${X(x.t)}</span>` : X(x.t)));
     const sentHTML = (a, si) => brk(toks(a, si), (x) => X(x.t));
     /* 웜업: 읽기 전에 모국어로 한두 줄 요지 (한·일·중 → 한국어, 토픽 → 영어) — 단추를 누르면 펼침 */
     const newsMeta = (a) => { const src = a.sources.join(' · ');      // Daily News: 날짜 · 곳 · 출처(원문 링크) 옆에 웜업 단추
@@ -27943,7 +28012,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (!A) { Shell.go(Levels); return; }
           try { AudioHub.prefetch(C.voice, A.s.slice(0, 3).map((_, j) => text(A, j))); } catch (e) { /* 무시 */ }      // 268단계: 처음 세 문장 소리 파일을 미리
           const wrap = el('article', 'en-read hk-read', `
-            <header class="en-head"><h1 class="en-ttl" lang="${C.textLang}">${X(A.title)}</h1><button class="en-spk" type="button" aria-label="Listen to the whole text" aria-pressed="false">${IC.spk}${IC.stop}</button></header>
+            <header class="en-head"><h1 class="en-ttl" lang="${C.textLang}">${titleHTML(A)}</h1><button class="en-spk" type="button" aria-label="Listen to the whole text" aria-pressed="false">${IC.spk}${IC.stop}</button></header>
             ${A.sources && A.sources.length ? newsMeta(A) : wuHTML(A)}
             ${isFolk(L) ? `<figure class="hk-fig"><img src="${folkImg(A.n)}" alt="" draggable="false"></figure>` : ''}
             <div class="en-body" lang="${C.textLang}">${bodyHTML(A)}</div>
@@ -27952,6 +28021,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
           if (unseen) unseen(); unseen = seenWatch(v, A);
           wrap.querySelector('.en-spk').addEventListener('click', () => { Sound.tap(); if (play) stopRead(); else readAll(); });
           wuBind(wrap, () => studyEv('right', K + '-wu', K + '-wu:' + A.id));
+          wrap.querySelector('.en-ttl').addEventListener('click', (e) => { const w = e.target.closest('.en-w'); if (w) word(w); });
           wrap.querySelector('.en-body').addEventListener('click', (e) => {
             const tr = e.target.closest('.en-tr'); if (tr) { Sound.tap(); const ko = tr.closest('.en-s').querySelector('.en-ko'), on = ko.hidden; ko.hidden = !on; tr.classList.toggle('on', on); tr.setAttribute('aria-expanded', String(on)); if (on) studyEv('right', K + '-tr', K + '-tr:' + A.id + ':' + tr.dataset.i); return; }
             const w = e.target.closest('.en-w'); if (w) { word(w); return; }
@@ -28011,7 +28081,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         const btn = v.querySelector('.en-spk'); if (btn) { btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); }
       }
       function word(w) {
-        const si = +w.dataset.s, t = toks(A, si)[+w.dataset.x]; if (!t) return;
+        const si = w.dataset.s === 't' ? 't' : +w.dataset.s, t = toks(A, si)[+w.dataset.x]; if (!t) return;
         stopRead();
         v.querySelectorAll('.en-w.on').forEach((x) => x.classList.remove('on')); w.classList.add('on');
         const e = look(A, t.k);
@@ -29423,7 +29493,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     };
     let ov = null, back0 = 0;
     const profile = () => ({ name: (typeof Rank !== 'undefined' && Rank.mine().nick) || Pet.S.dog?.name || '내 펫', pet: Pet.S.dog?.breed || 'maltese' });
-    const bridge = { getProfile: profile, soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov, openFriendLobby: () => friends(), apiBase: API, getToken: () => Cloud.yutToken(), authenticated: authed };
+    /* 한 판이 끝나면 코인: 이기면 50 · 지면 10 (게임이 금액을 넘김) — 윷놀이·고스톱처럼 하루 10판까지만 */
+    const reward = (id, amount) => { try { const k = 'omok:day:' + new Date().toISOString().slice(0, 10), n = +(Pet.kv.get(k) || 0); if (n >= 10) return 0; const r = Pet.judge('omok:' + id, 'bonus', 'omok', 'Omok', amount); if (r && r.ok) { Pet.kv.set(k, n + 1); return amount; } } catch (e) { /* 무시 */ } return 0; };
+    const bridge = { getProfile: profile, soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov, reward, openFriendLobby: () => friends(), apiBase: API, getToken: () => Cloud.yutToken(), authenticated: authed };
     window.LingoPetOmok = bridge;
     function close(byUser) { if (!ov) return; const d = ov; ov = null; try { d.close(); } catch (e) { /* 무시 */ } d.remove(); drawInvite(); if (net) net.refresh().catch(() => {}); if (byUser && app.dataset.screen !== 'room') Shell.go(Room, {}); }
     function back() { const t = Date.now(); if (t - back0 < 400) return; back0 = t; try { const w = ov?.querySelector('iframe')?.contentWindow; if (w && typeof w.__omokBack === 'function') { w.__omokBack(); return; } } catch (e) { /* 무시 */ } close(true); }
