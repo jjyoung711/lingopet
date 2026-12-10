@@ -4328,7 +4328,7 @@ svg.il.zv image{image-rendering:auto}
 .gt-btns .cta{font-size:15px;padding:14px 8px;line-height:1.2}
 .gt-btns .cta.dim{opacity:.5}
 /* 사진 모아 보기 · 학생 자세히 */
-.gd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:4px 0 12px}
+.gd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,150px));justify-content:center;gap:10px;margin:4px 0 12px}      /* 사진이 한두 장이어도 가운데 */
 .gd-fig{margin:0}.gd-fig .gp-pic{aspect-ratio:1;height:auto;--gw:110px}.gd-fig figcaption{display:flex;flex-direction:column;gap:1px;margin-top:4px}.gd-fig figcaption b{font:900 14px/1.2 var(--font-ui)}.gd-fig figcaption small{font:700 11px/1.3 var(--font-ui);color:#6B7672}
 .gd-go{display:inline-flex;align-items:center;gap:6px}.gd-go .gd-ic{width:26px;height:30px}
 .gd-big{display:block;width:180px;height:180px;margin:6px auto 0;background-repeat:no-repeat}
@@ -4395,7 +4395,8 @@ svg.il.zv image{image-rendering:auto}
 .gf-cl2{-webkit-mask-image:linear-gradient(transparent 48%,#000 70%);mask-image:linear-gradient(transparent 48%,#000 70%);animation:gf-cl2 2.2s linear both}
 @keyframes gf-cl2{from{transform:scale(1.3) translateX(10%)}to{transform:scale(1.3) translateX(-12%)}}
 @media (prefers-reduced-motion:reduce){.gf-cl2{animation:none}}
-.pr-room.gd-empty .rm-card{left:10px;right:64px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 18px);padding:12px}
+.pr-room.gd-empty .rm-card .gd-cbtn .cta,.pr-room.gd-empty .rm-card .gd-cbtn .ghost{white-space:nowrap;font-size:17px;padding-left:8px;padding-right:8px}
+.pr-room.gd-empty .rm-card{left:62px;right:62px;top:0;bottom:0;margin:auto;height:fit-content;padding:12px}      /* 졸업·비행 중 카드: 화면 정중앙 (양쪽 둥근 단추 줄을 피해 좌우 64px씩) */
 .pr-room.gd-empty .pr-bar{visibility:hidden}
 @media (max-height:700px){.gd-cph{width:84px;height:84px;--gw:84px}.pr-room.gd-empty .rm-card b{font-size:16px}}
 
@@ -6124,7 +6125,7 @@ body.du-on #subbar .pnum{display:none}
 .app[data-vaway] .logo .pr-state{display:none!important}
 .pr-empty .pr-xp,.pr-empty .pr-gift{display:none!important}
 .pr-mv{position:absolute;left:6px;top:50px;z-index:3;display:flex;align-items:center;gap:5px;height:42px;padding:0 13px 0 10px;border:0;border-radius:21px;background:rgba(255,255,255,.94);color:#1E9F7A;font:900 14px/1 var(--font-ui);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pr-mv svg{width:20px;height:20px}
+.pr-mv svg{width:22px;height:22px}
 .pr-mv:active{transform:scale(.94)}
 .pr-empty .pk-away-card,.pr-empty .pr-gauges{display:none!important}
 .join-map{left:auto;right:10px;top:6px;z-index:5}
@@ -12518,6 +12519,16 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
               wrap.querySelectorAll('.j-sp').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
               fill();
             }));
+            /* 동물 줄·품종 칸을 좌우로 쓸면 이웃 동물로 (왼쪽으로 쓸면 다음 · 오른쪽으로 쓸면 앞). 앱 전체의 '왼쪽으로 밀면 뒤로'는 여기서 쓰지 않음 */
+            { let sx = 0, sy = 0, on = false, swiped = false; const sps = () => [...wrap.querySelectorAll('.j-sp')];
+              const go = (d) => { const bs = sps(), i = bs.findIndex((x) => x.getAttribute('aria-selected') === 'true') + d; if (i >= 0 && i < bs.length) bs[i].click(); };
+              [wrap.querySelector('.j-species'), wrap.querySelector('.j-breeds')].forEach((el) => {
+                if (!el) return; el.style.touchAction = 'pan-y';
+                el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button !== 0) return; sx = e.clientX; sy = e.clientY; on = true; });
+                el.addEventListener('pointerup', (e) => { if (!on) return; on = false; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; setTimeout(() => { swiped = false; }, 350); go(dx < 0 ? 1 : -1); } });
+                el.addEventListener('pointercancel', () => { on = false; });
+                el.addEventListener('click', (e) => { if (swiped && e.target.closest && e.target.closest('.j-breed')) { e.stopPropagation(); e.preventDefault(); } }, true);      // 쓸고 난 뒤에는 품종이 골라지지 않게
+              }); }
             fill();
             tapBtn(btn, () => {                                                    // 82단계: 꺼진 단추는 눌러도 아무 반응이 없어 '안 된다'고 느낌 → 고를 곳을 알려 줌
               if (!(st.breed && spOfId(st.breed) === st.sp)) {
@@ -13805,14 +13816,13 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!(cell.width > 0) || !(cell.height > 0)) return false;
       const actor = window.LingoPetFeedingFrames.mount(room.spr, art);
       const bowlParent = spot.el.parentNode, fillParent = fill?.parentNode;
-      const behindBowl = spot.type === 'bowl' && plan.feet < spot.floor - Math.max(4,spot.ry) &&
-        plan.bodyOverlap > 1 && room.furnF;
+      const behindBowl = spot.type === 'bowl' && !!room.furn;
       if (behindBowl) {
-        // One existing bowl, with ordinary depth ordering for a pet standing
-        // on its far side. Its camera position and size stay exactly where set.
+        // 먹는 동안 펫이 그릇 앞에 그려짐 (그릇이 앞이면 햄스터 몸이 그릇 뒤로 가려져 먹는 모습이 안 보임).
+        // 그릇의 자리와 크기는 그대로, 겹치는 순서만 바꾸고 끝나면 원래 층으로 되돌림
         room.feedProp = spot.el;
-        room.furnF.append(spot.el);
-        if (fill) room.furnF.append(fill);
+        room.furn.append(spot.el);
+        if (fill) room.furn.append(fill);
       }
       const tongue = art.kind === 'water' ? feedingTongue(room.fx) : null;
       const adornments = [[room.body.querySelector('.pa-l:not(.none)'), 'head'],
@@ -13911,7 +13921,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       // Ignore tiny fractional edge samples, but never accept a pose in
       // which the torso or paws cross the opaque fixture.
       if (!plan || (plan.bodyWallOverlap ?? plan.bodyOverlap) >= 3) return false;
-      if (spot.type === 'nozzle') return (plan.solidOverlap ?? plan.overlap) < 5 && (plan.visiblePropFraction ?? 1) > .89;
+      if (spot.type === 'nozzle') return (plan.solidOverlap ?? plan.overlap) < 130 && (plan.visiblePropFraction ?? 1) > .80;
       const shell = plan.solidOverlap ?? plan.overlap, visible = plan.visiblePropFraction ?? 1;
       // A lop ear or long cheek can project over the back of an intact bowl
       // in this camera angle, while the feet and muzzle remain collision-free.
@@ -18709,7 +18719,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       door: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h8A1.5 1.5 0 0 1 16 5.5V20M3 20h18M12.5 12h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      move: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h12M11 7l5 5-5 5M20 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      move: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6h16v8.9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 18.5z" fill="#DDA865" stroke="#A56E2E" stroke-width="1.4" stroke-linejoin="round"/><rect x="2.4" y="5" width="19.2" height="4.6" rx="1.3" fill="#EEC283" stroke="#A56E2E" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.8 5h4.4v6.4H9.8z" fill="#F7E7C0" stroke="#A56E2E" stroke-width="1.1" stroke-linejoin="round"/><rect x="8.2" y="14.2" width="7.6" height="2.3" rx="1.15" fill="#8B5A22"/></svg>',
       paw: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.2" fill="currentColor"/><circle cx="5.5" cy="11" r="2.1" fill="currentColor"/><circle cx="9.3" cy="6.7" r="2.1" fill="currentColor"/><circle cx="14.7" cy="6.7" r="2.1" fill="currentColor"/><circle cx="18.5" cy="11" r="2.1" fill="currentColor"/></svg>',
     };
     const ZOOMS = [1, 1.7, 2.6, 4];
@@ -19207,7 +19217,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const nowMs = () => (uid ? Date.now() + offset : Date.now());
 
     async function call(body) {
-      const C = Cloud.farm, tok = await C.token();
+      const C = Cloud.farm; let tok = ''; try { tok = await Promise.race([C.token(), new Promise((r) => setTimeout(() => r(null), 8000))]); } catch (e) { tok = ''; }
+      if (tok === null) { const n = new Error('net'); n.code = 'net'; throw n; }      // 로그인 확인이 멈추면 '연결 없음'으로
       if (!tok) { const e = new Error('login'); e.code = 'login'; throw e; }
       const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
       let r, j = null;
@@ -19220,6 +19231,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
     function accept(v) {      // 서버가 알려 준 밭 · 시세 · 합계를 받아 둠 (코인은 여기서 한 번만 지갑에 반영)
       if (!v || !v.state || !uid) return;
+      if (view && Number.isFinite(+v.version) && Number.isFinite(+view.version) && +v.version < +view.version) return;      // 늦게 도착한 옛 응답(느린 '상태 확인')이 방금 산 것·방금 한 일을 되돌리지 않게
       view = v; offset = (Number(v.now) || Date.now()) - Date.now(); cached = false; loadedAt = Date.now();
       LS.set(VK(), Object.assign({}, v, { offset }));
       try { Pet.farmSettle(v.net, uid); } catch (e) { /* 무시 */ }
@@ -19304,7 +19316,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       else if (cached) { try { await load(); } catch (e) { /* 연결이 없으면 마지막으로 본 밭 기준으로 보내 보고, 확정 못 하면 '확인 중'으로 남음 */ } }
       const op = { id: opUid(), cmd, ver: view.version, t: Date.now() };
       if (cmd.type === 'sell' && cmd.channel === 'market') op.quote = { dayKey: opt && opt.quote && opt.quote.dayKey, price: opt && opt.quote && opt.quote.price };
-      if (cmd.type === 'buy') { try { await Cloud.farm.flush(); } catch (e) { /* 무시: 서버가 저장된 지갑과 대조 */ } }
+      if (cmd.type === 'buy') { try { await Promise.race([Cloud.farm.flush(), new Promise((r) => setTimeout(r, 6000))]); } catch (e) { /* 무시: 서버가 저장된 지갑과 대조 */ } }      // 저장이 너무 늦어도 6초 뒤엔 그대로 진행
       pend = op; LS.set(OK(), op);
       return send(op, view.state);
     }
@@ -19318,6 +19330,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     async function run(cmd, opts) {
       if (live() && OPT_TYPES.has(cmd.type)) return runOpt(cmd);
       if (live() && (opt.length || draining)) { try { await drain(); } catch (e) { /* 무시 */ } }      // 사고팔기는 앞선 밭일이 서버에 다 확인된 뒤에
+      if (busy) { const until = Date.now() + 15000; while (busy && Date.now() < until) await new Promise((r) => setTimeout(r, 120)); }      // 뒤에서 확인 중인 일이 끝나길 기다림 (바로 포기하지 않음)
       if (busy) return { ok: false, err: 'busy' };
       cmd = Object.assign({}, cmd, { tz: tz() });
       busy = true;
@@ -19655,7 +19668,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!r.ok && (r.pending || r.err === 'net' || r.err === 'login' || r.err === 'pending')) abort = true;      // 연결이 없으면 남은 것도 멈춤
         if (queued <= 0) { queued = 0; spend = 0; extra = {}; abort = false; }
         if (!alive || !wrap.isConnected) return;
-        if (!r.ok && r.err !== 'skip') { if (r.err === 'coins') H.refuse(buy, { why: 'coins' }); else { try { Sound.error(); } catch (e) { /* 무시 */ } H.say(MSG[r.err] != null ? MSG[r.err] : 'Please try again.', 'warn'); } }
+        if (!r.ok && r.err !== 'skip') { if (r.err === 'coins') H.refuse(buy, { why: 'coins' }); else { try { Sound.error(); } catch (e) { /* 무시 */ } H.say(r.err === 'busy' ? 'Please try again.' : MSG[r.err] != null ? MSG[r.err] : 'Please try again.', 'warn'); } }
         paint();
       }
       function fill() {
@@ -30218,7 +30231,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   (() => {
     const DENY = ['toeic-p5', 'toeic-rc', 'home', 'merge', 'syllable', 'hg-syllable', 'connect', 'hg-connect', 'rain', 'swipe', 'hg-swipe', 'quest', 'beat', 'hg-beat', 'say', 'hg-say', 'be-say', 'be-match', 'be-swipe', 'walk', 'swipe-test', 'ko-be-learn', 'ja-be-learn', 'zh-be-learn', 'ko-be-test', 'ja-be-test', 'zh-be-test', 'en-shadow', 'hsk-shadow', 'topik-shadow', 'jlpt-shadow'];      // 232단계: 카드 더미(Learn Expressions·Test Yourself)에서 왼쪽으로 밀어도 나가지 않게
     const HG_OK = ['units', 'acts', 'intro', 'intro-play', 'pron', 'pron-lesson', 'sounds', 'review', 'result', 'stats', 'f6-listen', 'f6-read', 'story'];
-    const NO = 'input, textarea, select, canvas, [contenteditable], [data-noswipe], .pt, .wc-card, .jamo, .tile, [draggable="true"], .sw';
+    const NO = 'input, textarea, select, canvas, [contenteditable], [data-noswipe], .pt, .wc-card, .jamo, .tile, [draggable="true"], .sw, .j-species, .j-breeds';
     let st = null;
     const allowed = () => {
       const b = document.getElementById('btnBack'); if (!b || b.hidden || b.offsetParent === null) return false;

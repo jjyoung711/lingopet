@@ -393,11 +393,12 @@
         const visiblePropFraction = propArea > 0 ? clamp(1 - propOcclusion / propArea, 0, 1) : 1;
         // Small uncovered samples handle antialiasing and sampling at a curved edge.
         const bodyClear = bodyWallOverlap < 3;
-        const headClear = nozzle ? solidOverlap < 5 : (solidOverlap < 8 && visiblePropFraction > .64) ||
+        const headClear = nozzle ? solidOverlap < 130 :      // 짧은 급수기 꼭지: 얼굴이 받침 앞에 살짝 겹쳐도 됨 (펫이 앞에 그려짐)
+          (solidOverlap < 8 && visiblePropFraction > .64) ||
           (faceCoreOverlap < 7 && visiblePropFraction > .70) ||
           (faceCoreOverlap < 1.25 && visiblePropFraction > .66);
         const penalty = bodyClear && headClear
-          ? Math.max(0, .76 - visiblePropFraction) * 115 + bodyOverlap * .018 + overlap * .011
+          ? Math.max(0, .76 - visiblePropFraction) * 115 + bodyOverlap * .018 + overlap * .011 + (nozzle ? solidOverlap * .25 : 0)
           : 1e5 + Math.max(0, bodyWallOverlap - .8) * 90 + Math.max(0, faceCoreOverlap - 2) * 34 +
             Math.max(0, solidOverlap - 8) * (nozzle ? 12 : .38) +
             Math.max(0, .74 - visiblePropFraction) * 230 + bodyOverlap * .13 + overlap * .065;
