@@ -8795,7 +8795,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     mess: { everyH: 5.7, extraPerHour: 10.5, max: 3, sp: ['dog'] },      // 205단계: 볼일도 30% 느리게 (4시간 → 5.7시간마다, 시간당 15 → 10.5)   // 35단계: 강아지는 활동 4시간마다 오줌·똥 하나(최대 3). 치우기 전까지 하나마다 펫 위생·방 청결이 시간당 15씩 더 떨어짐
     revive: { price: 100, gauge: 50 },
     grad: { price: 200, xpMax: 140, step: 10, adultAt: 70, colors: ['navy', 'pink', 'black', 'whiteNavy', 'whitePink'], seats: 20, window: [1, 5, 9, 13, 17], windowFirst: ['yorkie'] },      // 171단계: 14일 생존 성장 · 서울 유학
-    walk: { price: 10, aff: 20, colors: ['mint'], bag: 10, poo: 20, fpoo: 50 },      // 153단계: 목줄 10코인(한 번 사면 모든 펫이 계속) · 똥봉투 1장 10코인 · 똥 줍기 +20코인      // 80단계: 산책 목줄 20코인 · 산책 5번 · 산책을 끝내면 애정도 +20   // 61단계: Revival Bible — 100코인, 부활하면 밥·물·위생·애정 50 (방 청결은 50 이상으로)
+    walk: { price: 10, aff: 20, colors: ['mint'], bag: 10, poo: 20, fpoo: 50, perDay: 3 },      // 153단계: 목줄 10코인(한 번 사면 모든 펫이 계속) · 똥봉투 1장 10코인 · 똥 줍기 +20코인      // 80단계: 산책 목줄 20코인 · 산책 5번 · 산책을 끝내면 애정도 +20   // 61단계: Revival Bible — 100코인, 부활하면 밥·물·위생·애정 50 (방 청결은 50 이상으로)
     deathAfterZeroH: 48,         // 31단계: 배고픔·갈증·청결(펫+방 둘 다 0)·애정 중 하나라도 0인 채로 48시간(이틀, 정지 기간 제외) → 무지개다리(무덤)
     endAtZero: false,             // false: 0이 되어도 펫이 떠나지 않고 'Critical'로 남음 (8 활동 시간이면 0이 되므로 끔). true로 바꾸면 예전처럼 사망·가출
     findPet: { goal: 10, minStats: 30, graceHours: 6 },
@@ -8812,6 +8812,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const ACC = Object.fromEntries(C.acc.map((x) => [x.id, x.toy ? Object.assign({}, x, { name: ITEM[x.id].name, price: ITEM[x.id].price }) : x]));      // 156단계
     const clamp = (v) => Math.max(0, Math.min(100, v));
     const dayKey = (ms) => { const d = new Date(ms); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    /* 산책은 펫마다 하루에 C.walk.perDay번(3번)까지 — walkN = { d: 날짜, n: 횟수 } · 예전 저장(walkDay만 있음)은 그날 1번으로 셈 */
+    const walksToday = (D, now) => { const k = dayKey(now); return D.walkN && D.walkN.d === k ? D.walkN.n : D.walkDay === k ? 1 : 0; };
     const push = (arr, x, max) => { arr.unshift(x); if (arr.length > max) arr.length = max; };
     const rate = C.decayPerHour / HR;
 
@@ -9021,7 +9023,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       for (const k of ['food', 'water', 'clean']) wait[k] = last[k] && now - last[k] < C.careCooldownHours * HR ? last[k] + C.careCooldownHours * HR : 0;
       return { status, endAt, food: v.food, water: v.water, petClean: v.petClean, roomClean: v.roomClean, clean, cleanPct, aff: v.aff, low, label: label(Math.round(low)),      // 상태 이름은 화면에 보이는 숫자(반올림) 기준: 50%로 보이면 Good
         
-        wait, walked: !!(D.walkDay && D.walkDay === dayKey(now)), rub: D.rub || 0, rubLeft: Math.max(0, C.affection.rubDayMax - (D.rubDay && D.rubDay.d === dayKey(now) ? D.rubDay.n : 0)), mess: (D.mess || []).length + (status === 'home' ? messTimes(D, now, pauses).length : 0), deathAt: status === 'home' && C.deathAfterZeroH ? deathAt(D, pauses) : 0,
+        wait, walked: walksToday(D, now) >= (C.walk.perDay || 3), walkLeft: Math.max(0, (C.walk.perDay || 3) - walksToday(D, now)), rub: D.rub || 0, rubLeft: Math.max(0, C.affection.rubDayMax - (D.rubDay && D.rubDay.d === dayKey(now) ? D.rubDay.n : 0)), mess: (D.mess || []).length + (status === 'home' ? messTimes(D, now, pauses).length : 0), deathAt: status === 'home' && C.deathAfterZeroH ? deathAt(D, pauses) : 0,
         roomLeft: Math.max(0, C.room.capPer6h - sumWin(D.roomLog, now)), roomNext: nextWin(D.roomLog, now),
         dust: dustNeeded(v.roomClean), paused: pauses.some((p) => now >= p.from && now < p.to), grace: (D.graceUntil || 0) > now ? D.graceUntil : 0,
         start: startOf(D), asleep: status === 'home' && !clockAt(now, startOf(D)).awake, wakeAt: clockAt(now, startOf(D)).wakeAt, sleepAt: clockAt(now, startOf(D)).sleepAt };
@@ -9430,9 +9432,10 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         if (!walkId || S.walks[walkId]) return { ok: false, why: 'done' };
         if (!D || D.status !== 'home' || D.id !== petId) return { ok: false, why: 'away' };
         if (!S.leash.own) return { ok: false, why: 'leash' };
-        if (D.walkDay === dayKey(now)) return { ok: false, why: 'today' };      // 산책은 펫마다 하루에 한 번 (모든 동물 같음)
+        const wn = walksToday(D, now);
+        if (wn >= (W.perDay || 3)) return { ok: false, why: 'today' };      // 산책은 펫마다 하루에 3번까지 (모든 동물 같음)
         if (S.walkPend && S.walkPend.walkId === walkId) S.walkPend = null;
-        D.walkDay = dayKey(now);
+        D.walkDay = dayKey(now); D.walkN = { d: dayKey(now), n: wn + 1 };
         S.walks[walkId] = now; const ks = Object.keys(S.walks); if (ks.length > 60) ks.sort((a, b) => S.walks[a] - S.walks[b]).slice(0, ks.length - 60).forEach((k) => delete S.walks[k]);
         const before = D.aff; D.aff = clamp(D.aff + W.aff); const g = D.aff - before;
         push(S.careLog, { t: now, a: 'went for a walk' }, 120);
@@ -20481,12 +20484,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         }
       })();
     }
-    /* ── 준비: 목줄 · 똥봉투 사기 (하루에 한 번만 산책) ── */
+    /* ── 준비: 목줄 · 똥봉투 사기 (산책은 하루에 3번까지) ── */
     function prep(note) {
       stop(); v.classList.add('scroll');
       const D = Pet.S && Pet.S.dog, vw = Pet.view && Pet.view();
       if (!D || !vw || vw.status !== 'home') { v.replaceChildren(h('section', 'walk-prep', `<p class="mi-empty">Your pet can't go for a walk right now.</p><button class="cta" type="button">Back</button>`)); v.querySelector('.cta').addEventListener('click', () => leave()); return; }
-      if (vw.walked) { walkedToday(D); return; }      // 산책은 펫마다 하루에 한 번
+      if (vw.walked) { walkedToday(D); return; }      // 산책은 펫마다 하루에 3번까지
       const own = Pet.leashes().own, bal = Pet.S.coins.balance, W = PET_CONFIG.walk, bags = Pet.bags();
       let pend = Pet.walkPend(); if (pend && pend.petId !== D.id) { Pet.pendClear(); pend = null; }      // 다른 펫의 산책은 이어 가지 않음
       const sec = h('section', 'walk-prep');
