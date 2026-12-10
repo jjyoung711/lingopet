@@ -6407,6 +6407,12 @@ body.du-on #subbar .pnum{display:none}
 .omok-art{width:3.25em;height:3.25em;flex:none;display:grid;place-items:center}
 .omok-art img{width:100%;height:100%;object-fit:contain}
 </style>
+<style>
+.lingocard-art{position:relative;width:3.25em;height:3.25em;flex:none}
+.lingocard-art img{position:absolute;top:2%;width:58%;aspect-ratio:504/704;object-fit:cover;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.2);border:2px solid #fff}
+.lingocard-art img:first-child{left:4%;transform:rotate(-9deg)}
+.lingocard-art img:last-child{right:4%;top:8%;transform:rotate(8deg)}
+</style>
 <!-- LingoPet paw jewel box v1 -->
 <link rel="stylesheet" href="assets/paw-jewel-box/viewer.css">
 <script src="assets/paw-jewel-box/viewer.js"></script>
@@ -7552,6 +7558,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       try { const Y = window.LingoPetYut; if (Y && Y.isOpen && Y.isOpen()) { Y.back(); return true; } } catch (e) { /* 무시 */ }      // 279단계: 윷놀이 중 뒤로 = 게임 종료 단추
       try { const GS = window.LingoPetGoStop; if (GS && GS.isOpen && GS.isOpen()) { GS.back(); return true; } } catch (e) { /* 무시 */ }      // 300단계: 고스톱 중 뒤로 = 게임 안의 뒤로
       try { const OM = window.LingoPetOmok; if (OM && OM.isOpen && OM.isOpen()) { OM.back(); return true; } } catch (e) { /* 무시 */ }      // 오목 중 뒤로 = 게임 안의 뒤로
+      try { const LC = window.LingoPetLingoCard; if (LC && LC.isOpen && LC.isOpen()) { LC.back(); return true; } } catch (e) { /* 무시 */ }      // 링고 카드 중 뒤로 = 게임 안의 뒤로
       { const ob = overlay(); if (ob) { ob.click(); return true; } }
       if (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) { MainMenu.close(); return true; }
       if (typeof Settings !== 'undefined' && Settings.isOpen()) { Settings.close(); return true; }
@@ -29485,6 +29492,8 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         gc.addEventListener('click', () => { Sound.tap(); GoStopHost.open(GoStopHost.live()); }); wrap.appendChild(gc); }      // 친구와 하던 판이 있으면 그 판으로      // 300단계: 고스톱 (맞고) — 윷놀이와 같은 목록·카드
       { const oc = h('button', 'tile-card hub-card omok-card', `<span class="omok-art" aria-hidden="true"><img src="omok/game/assets/ui/omok-menu.webp" alt=""></span><span class="tx"><b>오목</b></span><span class="go">${ICON.go}</span>`); oc.type = 'button';
         oc.addEventListener('click', () => { Sound.tap(); OmokHost.open(OmokHost.live() ? { online: true } : undefined); }); wrap.appendChild(oc); }      // 오목 — 윷놀이·고스톱과 같은 목록·카드
+      { const lc = h('button', 'tile-card hub-card lingocard-card', `<span class="lingocard-art" aria-hidden="true"><img src="pc/series-01/maltese/adult/s2-05.webp" alt=""><img src="pc/series-01/ragdoll/adult/s2-02.webp" alt=""></span><span class="tx"><b>링고 카드 한판</b></span><span class="go">${ICON.go}</span>`); lc.type = 'button';
+        lc.addEventListener('click', () => { Sound.tap(); LingoCardHost.open(LingoCardHost.live() ? { online: true } : undefined); }); wrap.appendChild(lc); }      // 링고 카드 한판 — 윷놀이·고스톱·오목과 같은 목록·카드
       { const hc = h('button', 'tile-card hub-card hail-card', `<span class="hail-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>한글 우박</b></span><span class="go">${ICON.go}</span>`); hc.type = 'button'; hc.addEventListener('click', () => { Sound.tap(); Shell.go(Hail.Lobby); }); wrap.appendChild(hc); }      // 293단계
       v.appendChild(wrap);
     },
@@ -29642,6 +29651,74 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       ov.append(f); document.body.append(ov); ov.showModal(); f.focus();
     }
     async function friends() { if (!authed()) { toast('로그인이 필요해요.'); return; } toast('친구 대국을 준비하고 있어요.'); }
+    return { open, close, back, boot: () => boot(), live: () => live(), get isOpen() { return !!ov; } };
+  })();
+  /* 링고 카드 한판 게임 창 — 오목과 같은 전체 화면 dialog + iframe. 내 펫·이름은 getProfile(), 내 포토카드는 getCards() (AI 대전 덱 · 친구 대전은 서버가 클라우드 저장본으로) · 휴대폰 뒤로 = 게임 안의 뒤로 */
+  const LingoCardHost = (() => {
+    let boot = () => {}, live = () => false;      // 친구 대국 연결 코드가 있으면 아래에서 채움
+    const API = "https://adswurfrdfyvkktdxgoo.supabase.co";
+    let net = null, acct = null, snap = null, card = null, joining = false, retryAt = 0, rang = null;
+    const authed = () => !!(Cloud.user && Cloud.user.id);
+    function toast(m) {
+      let t = document.querySelector('.yut-host-status');
+      if (!t) { t = document.createElement('div'); t.className = 'yut-host-status'; t.setAttribute('role', 'status'); document.body.append(t); }
+      t.textContent = m; clearTimeout(t._timer); t._timer = setTimeout(() => t.remove(), 3400);
+    }
+    /* 친구와 하던 판(또는 기다리는 초대)이 있는지 → 링고 카드 칸을 누르면 그 판으로 */
+    live = () => {
+      const r = snap && snap.connected && snap.room; if (!r) return false;
+      if (Date.now() - Date.parse(r.updated) > 20 * 60000) return false;
+      return r.status === 'playing' || (r.status === 'finished' && (r.members || []).length > 1) || (r.status === 'lobby' && ((r.waiting || []).length > 0 || (r.members || []).length > 1));      // 대기실에 둘 이상 앉아 있어도 이어서
+    };
+    /* 받은 초대 카드 (위쪽) · 수락하면 대국 창이 하던 판으로 열림 · 게임 창이 열려 있으면 창 안에서 받음 */
+    function drawInvite() {
+      const it = snap && snap.connected && snap.invites && snap.invites[0];
+      if (ov || !it) { card?.remove(); card = null; return; }
+      if (card && card.dataset.id === it.id) return;
+      card?.remove();
+      const c = document.createElement('aside'); c.className = 'yut-host-invite lingocard-invite'; c.dataset.id = it.id; c.setAttribute('aria-label', '링고 카드 초대'); c.setAttribute('aria-live', 'polite');
+      if (document.querySelector('.yut-host-invite:not(.lingocard-invite)')) c.style.top = 'calc(max(14px,env(safe-area-inset-top)) + 128px)';      // 다른 게임 초대 카드와 겹치지 않게
+      const tx = document.createElement('strong'); tx.textContent = `${it.fromName}님의 링고 카드 초대`;
+      const yes = document.createElement('button'); yes.type = 'button'; yes.textContent = '수락';
+      const no = document.createElement('button'); no.type = 'button'; no.textContent = '거절';
+      yes.addEventListener('click', async () => { if (joining) return; joining = true; try { await net.respond(it.id, true); open({ online: true }); } catch (e) { toast(e.message || '초대를 다시 확인해 주세요.'); net.refresh().catch(() => {}); } finally { joining = false; } });
+      no.addEventListener('click', async () => { try { await net.respond(it.id, false); } catch (e) { net.refresh().catch(() => {}); } });      // 이미 끝난 초대면 카드만 사라짐
+      c.append(tx, yes, no); document.body.append(c); card = c;
+      if (rang !== it.id && Sound.sfxOn !== false) { rang = it.id; const a = new Audio('yut/game/assets/audio/invite.wav'); a.volume = .5; a.play().catch(() => {}); }
+    }
+    async function refresh() {
+      const id = (Cloud.user && Cloud.user.id) || null;
+      if (id !== acct) { const old = net; net = null; snap = null; acct = id; retryAt = 0; old?.disconnect(); drawInvite(); }
+      if (!id || document.hidden || net || Date.now() < retryAt) return;
+      try {
+        const { createNetwork } = await import('./lingocard/game/net.mjs');
+        if (acct !== id || net) return;
+        const n = createNetwork({ base: API, getToken: () => Cloud.yutToken(), pollMs: 12000, fastMs: 12000, onChange: (x) => { if (n !== net) return; snap = x; drawInvite(); }, onError: () => {} });
+        net = n; await n.connect(profile());
+      } catch (e) { net?.disconnect(); net = null; snap = null; retryAt = Date.now() + 10000; }
+    }
+    boot = () => {
+      if (!API) return;
+      Cloud.onChange(refresh); window.addEventListener('focus', refresh); document.addEventListener('visibilitychange', refresh);
+      setInterval(refresh, 4000); refresh();
+    };
+    let ov = null, back0 = 0;
+    const profile = () => ({ name: (typeof Rank !== 'undefined' && Rank.mine().nick) || Pet.S.dog?.name || '내 펫', pet: Pet.S.dog?.breed || 'maltese' });
+    /* 한 판이 끝나면 코인: 1위(공동 포함) 50 · 나머지 10 (게임이 금액을 넘김) — 오목처럼 하루 10판까지만 */
+    const reward = (id, amount) => { try { const k = 'lingocard:day:' + new Date().toISOString().slice(0, 10), n = +(Pet.kv.get(k) || 0); if (n >= 10) return 0; const r = Pet.judge('lingocard:' + id, 'bonus', 'lingocard', 'LingoCard', amount); if (r && r.ok) { Pet.kv.set(k, n + 1); return amount; } } catch (e) { /* 무시 */ } return 0; };
+    const cards = () => { try { const A = Pet.S.album; return A && Array.isArray(A.cards) ? A.cards.map((c) => ({ n: c.n, m: c.m, rarity: c.rarity, breed: c.breed, st: c.st })) : []; } catch (e) { return []; } };      // 내 소장 포토카드 (덱 슬롯 배정은 게임의 rules.ownedDeck)
+    const bridge = { getProfile: profile, getCards: cards, soundOn: () => Sound.sfxOn !== false, close: () => close(true), back: () => back(), isOpen: () => !!ov, reward, openFriendLobby: () => friends(), apiBase: API, getToken: () => Cloud.yutToken(), authenticated: authed };
+    window.LingoPetLingoCard = bridge;
+    function close(byUser) { if (!ov) return; const d = ov; ov = null; try { d.close(); } catch (e) { /* 무시 */ } d.remove(); drawInvite(); if (net) net.refresh().catch(() => {}); if (byUser && app.dataset.screen !== 'room') Shell.go(Room, {}); }
+    function back() { const t = Date.now(); if (t - back0 < 400) return; back0 = t; try { const w = ov?.querySelector('iframe')?.contentWindow; if (w && typeof w.__lingocardBack === 'function') { w.__lingocardBack(); return; } } catch (e) { /* 무시 */ } close(true); }
+    function open(opts) {
+      if (ov) return;
+      ov = document.createElement('dialog'); ov.className = 'yut-host-game lingocard-host'; ov.setAttribute('aria-label', '링고 카드 한판');
+      const f = document.createElement('iframe'); f.title = '링고 카드 한판'; f.src = 'lingocard/game/index.html?host=1' + (opts && opts.online ? '&online=1' : '');
+      ov.addEventListener('cancel', (e) => { e.preventDefault(); back(); });
+      ov.append(f); document.body.append(ov); ov.showModal(); f.focus();
+    }
+    async function friends() { if (!authed()) { toast('로그인이 필요해요.'); return; } toast('친구 대전을 준비하고 있어요.'); }
     return { open, close, back, boot: () => boot(), live: () => live(), get isOpen() { return !!ov; } };
   })();
   let yutReady;
@@ -37608,6 +37685,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
     setupYut().catch(e => console.warn('윷놀이 연결', e));
     GoStopHost.boot();      // 300단계: 고스톱 초대 받기
     OmokHost.boot();      // 오목 초대 받기
+    LingoCardHost.boot();      // 링고 카드 초대 받기
     Shell.go(Start);      // 26단계: 시작 화면 → 펫 방
     const hot = window.claude && window.claude.hot;
     if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ music: Sound.musicOn }));
