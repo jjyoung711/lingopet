@@ -497,3 +497,26 @@ dialog::backdrop{background:#34302455}
 /* 7단계: 지금 / 더 모으면 위아래로 */
 .tt-cmp{flex-direction:column;gap:4px}
 .tt-cmp .arr{transform:rotate(90deg)}
+/* 1단계 화면 보기: 숫자 뜻 ①~④ */
+.tseats{width:100%}
+.tmh{position:relative}
+.tmk{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e0603a;color:#fff;font:900 11px/1 system-ui,sans-serif;font-style:normal;box-shadow:0 1px 3px #0003}
+.tmh>.tmk{position:absolute;right:-9px;top:-11px;opacity:0;transform:scale(.4);transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.4);z-index:2}
+.tmh>.tmk.on{opacity:1;transform:none}
+.tpw{display:inline-flex;gap:3px}
+.tlegend{list-style:none;margin:0;padding:0;display:grid;gap:5px;width:min(100%,360px)}
+.tlegend li{display:flex;align-items:center;gap:7px;font:800 13px/1.35 system-ui,sans-serif;color:#5a5446;word-break:keep-all;opacity:.2;transition:opacity .3s}
+.tlegend li.on{opacity:1}
+.tlegend .tmk{flex:none}
+.tlegend .tcr{flex:none;display:inline-grid;width:18px;height:18px;color:#F5B81C}
+.tlegend .tcr svg{width:100%;height:100%}
+.s1 .talbum{padding:8px 6px 6px}
+/* 1단계 번호: 숫자 바로 앞에 (겹치지 않게) */
+.seat .tmk,.slot .oth .tmk{width:15px;height:15px;font-size:10px;flex:none;opacity:0;transform:scale(.4);transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.4)}
+.seat .tmk.on,.slot .oth .tmk.on{opacity:1;transform:none}
+.seat>.tmk{margin-right:-2px}
+.seat .kn .tgap{width:4px}
+.slot .oth{align-items:center}
+.tt-def{display:flex;align-items:center;gap:6px;font-size:12.5px!important;color:#7a7465!important}
+.tt-def b.gray{padding:2px 8px;border-radius:99px;background:#5f6b63;color:#fff!important;font-size:12px}
+.slot .oth i.tmk{display:inline-grid;place-items:center;padding:0;border-radius:50%;background:#e0603a;color:#fff;font:900 10px/1 system-ui,sans-serif}
