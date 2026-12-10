@@ -10332,9 +10332,37 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       });
       return true;
     }
+    /* 공용 물건: 진열장·유료 보석함은 한 동물 방에서 사면 다른 동물 방에도 같은 테마로 놓임 (무료 · 코인 변화 없음)
+       · 진열장은 빈 칸으로 (전시품은 동물마다 달라서 옮기지 않음) · 보석함은 기본(무료) 것만 있을 때 바꿔 줌 · 직접 산 보석함이 있으면 그대로 */
+    function shareItems(S, h, sp) {
+      if (typeof FURN_PRE === 'undefined' || !FURN_PRE[sp]) return false;
+      const M = HM(S), pre = FURN_PRE[sp]; let ch = false;
+      for (const o in M) {
+        if (o === sp || !M[o] || !M[o].items) continue;
+        const src = M[o].items;
+        for (const id in src) {
+          const f = FURN[id], r = src[id]; if (!f || !r || f.free) continue;
+          if (f.line === 'displaycabinet') {
+            const nid = `${pre}.displaycabinet.${f.cabTheme}`, nf = FURN[nid]; if (!nf || nf.retired || h.items[nid]) continue;
+            h.items[nid] = { sp, slot: r.slot ? freeSlot(h, nf) : null, at: r.at || Date.now(), u: 1, shared: 1, shelf: Array(6).fill(null) }; ch = true;
+          } else if (f.line === 'jewelbox') {
+            const nid = `${pre}.jewelbox.${f.jewelTheme}`, nf = FURN[nid]; if (!nf || nf.retired || h.items[nid]) continue;
+            const mine = Object.keys(h.items).filter((x) => FURN[x] && FURN[x].line === 'jewelbox');
+            if (mine.some((x) => !FURN[x].free)) continue;
+            const old = mine.map((x) => h.items[x]).find((x) => x.slot) || null;
+            mine.forEach((x) => { delete h.items[x]; });
+            const slot = old && nf.slots.includes(old.slot) && HOME_SLOTS[nf.sp][old.slot] && !conflicts(h, nf, old.slot).length ? old.slot : (r.slot ? freeSlot(h, nf) : null);
+            const rec = { sp, slot, at: r.at || Date.now(), u: 1, shared: 1 }; if (old && slot === old.slot && old.pos) rec.pos = old.pos.slice();
+            h.items[nid] = rec; ch = true;
+          }
+        }
+      }
+      return ch;
+    }
     /* 선물 가구: S.gifts[이름] = 받은 때 → 이 동물의 집에 없으면 넣어 줌 (무료 · 비어 있는 앞쪽 자리, 없으면 보관함) */
     function syncGifts(S, h, sp) {
       let ch = sp === 'hamster' && !!window.LingoPetHamsterCare && window.LingoPetHamsterCare.starter(h, FURN, Date.now());      // 햄스터 돌봄: 급수기·사료그릇이 하나도 없으면 무료 기본 것을 한 번만 마련 (home.hamsterCareSetup = 1)
+      ch = shareItems(S, h, sp) || ch;      // 공용 물건(진열장·유료 보석함)은 다른 동물 방에도 같이
       if (!Village.isFirst(S)) return ch;      // 선물 가구는 첫 집에만 (새 집마다 되풀이해 받지 않음) · 햄스터 기본 급수·급식은 새 집에도
       const G = S.gifts; if (!G || typeof FURN_PRE === 'undefined') return ch;
       for (const k in G) { const id = `${FURN_PRE[sp]}.gift.${k}`, f = FURN[id]; if (!f || h.items[id]) continue; h.items[id] = { sp, slot: freeSlot(h, f), at: G[k], gift: 1, auto: 1 }; ch = true; }
