@@ -247,3 +247,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .rp .ord.on{animation:ordin .4s cubic-bezier(.3,1.9,.5,1) both}
 @keyframes ordin{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.intro .cd.pop{animation-duration:.001ms!important;animation-fill-mode:forwards}}
+
+/* 시작 화면 제목 글씨 — 링고카드와 같은 글씨체: 빨강→주황 그라데이션 입체 글자 + 반짝이 (윷놀이·고스톱·오목·한글 우박 공통) */
+.ask-title{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto;line-height:1.04;letter-spacing:-.06em;font-weight:900;font-size:0;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif}
+.ask-title span{display:block;font-size:clamp(52px,17vw,84px);white-space:nowrap}
+.ask-title .l1{background:linear-gradient(180deg,#ff8f87,#ef5f6a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #cf4757) drop-shadow(0 7px 8px rgba(120,60,40,.16))}
+.ask-title .l2{background:linear-gradient(180deg,#ffc35c,#f39a1e 75%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #d47c14) drop-shadow(0 7px 8px rgba(120,60,40,.16))}
+.ask-title::before,.ask-title::after{content:"";position:absolute;background:#f8c430;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.ask-title::before{left:-14px;top:14%;width:16px;height:16px}
+.ask-title::after{right:-14px;top:52%;width:22px;height:22px}

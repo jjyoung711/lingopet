@@ -75,7 +75,7 @@ dialog::backdrop{background:#34302455}
 #app[data-screen="start"]{justify-content:center}
 .toolbar .turn-label{font:900 15px/1 system-ui,sans-serif;color:#41533e;white-space:nowrap;margin-left:4px}
 .toolbar .turn-label.mine{color:#c2552f}
-.tut-open{height:40px;padding:0 15px;border-radius:20px;background:#fffdf7e6;box-shadow:0 2px 8px #5b4a2a22;color:#5a5446;font-size:14px;font-weight:900}
+.tut-open{width:40px;height:40px;padding:0;border-radius:50%;line-height:1;display:grid;place-items:center;background:#fffdf7e6;box-shadow:0 2px 8px #5b4a2a22;color:#5a5446;font-size:22px;font-weight:900}
 .tut-open:active{transform:scale(.95)}
 .tut-open.new{animation:tutping 1.6s ease-in-out 3}
 @keyframes tutping{50%{box-shadow:0 0 0 7px #f5b81c44,0 2px 8px #5b4a2a22}}

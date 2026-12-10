@@ -1,0 +1,272 @@
+// 고스톱 — 그림으로 배우는 튜토리얼 8단계 ('?' 단추에서 엶 · 글씨는 짧은 말만, 실제 카드 그림으로)
+//   · 한 화면 = 한 단계 · 위로 밀면 다음, 아래로 밀면 이전 · 단추·점(●)으로도 이동
+//   · 단계에 들어가면 짧은 움직임 한 번 → 멈춰도 뜻이 남게 마지막 모습을 화면에 둠 (모션 감소면 바로 마지막 모습)
+//   · 카드 그림은 게임과 같은 cards/MM-S.webp (월 MM · 칸 S) — 규칙은 engine.mjs와 같게 (광 3장 3점 · 열끗·띠 5장 1점 · 피 10장 1점 · 7점부터 고/스톱)
+
+const PET = (p) => `../../yut/game/assets/pets/${p}.webp`;
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const ID = (m, s) => `${String(m).padStart(2, '0')}-${s}`;
+const card = (m, s, cls = '') => h('div', 'gt-card ' + cls, `<img src="cards/${ID(m, s)}.webp" alt="" draggable="false">`);
+const back = (cls = '') => h('div', 'gt-card back ' + cls, '<img src="cards/back.webp" alt="" draggable="false">');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
+const I = {
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.6 9.4l6.5-.8z" fill="#f5b81c" stroke="#d98f0a" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>',
+  hand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="2.6"/><path d="M12 14.5V9M9.6 11.4L12 9l2.4 2.4" stroke-linecap="round"/></svg>',
+  flip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="11" height="16" rx="2.6"/><path d="M19 8v4a3 3 0 0 1-3 3h-2M16.3 12.6L14 15l2.3 2.4"/></svg>',
+};
+const pt = (n, cls = '') => `<b class="gt-pt ${cls}">${n}</b>`;
+
+/* 한 단계 = { title, cap, build(ctx) → { el, run() } } — ctx.alive()는 이 단계가 아직 화면에 있는지 */
+const STEPS = [
+  { title: '이렇게 생겼어요', cap: '카드 10장씩 나눠 가져요', build(c) {
+    const el = h('div', 'gt-board');
+    c.fit(el, Math.min(c.cw * 0.9, (c.W - 62) / 5, (c.H - 100) / 3.52));
+    const opp = h('div', 'gt-seat opp', `<img class="gt-pet" src="${PET('ragdoll')}" alt=""><div class="gt-hand"></div>`);
+    for (let i = 0; i < 5; i++) opp.querySelector('.gt-hand').append(back('mini'));
+    const mid = h('div', 'gt-mid');
+    const floor = h('div', 'gt-floor'); [[3, 2], [8, 3], [11, 3], [5, 1]].forEach(([m, s]) => floor.append(card(m, s)));
+    const deck = h('div', 'gt-deck'); deck.append(back('d3'), back('d2'), back('d1'));
+    mid.append(floor, deck);
+    const me = h('div', 'gt-seat me', `<img class="gt-pet" src="${PET('maltese')}" alt=""><div class="gt-hand"></div>`);
+    [[1, 3], [6, 1], [9, 4], [12, 2], [7, 3]].forEach(([m, s]) => me.querySelector('.gt-hand').append(card(m, s, 'mini')));
+    const tag = (t, cls) => h('span', 'gt-tag ' + cls, t);
+    opp.append(tag('상대', 'tg-opp')); floor.append(tag('바닥', 'tg-fl')); deck.append(tag('더미', 'tg-dk')); me.append(tag('내 패', 'tg-me'));
+    el.append(opp, mid, me);
+    return { el, async run() {
+      const zones = [opp, floor, deck, me];
+      for (const z of zones) { if (!c.alive()) return; z.classList.add('hi'); await c.wait(520); z.classList.remove('hi'); z.classList.add('seen'); }
+    } };
+  } },
+
+  { title: '같은 꽃이면 짝!', cap: '두 장 모두 가져와요', build(c) {
+    const el = h('div', 'gt-pairs');
+    c.fit(el, Math.min(c.cw * 1.45, (c.W - 44) / 2.35, (c.H - 82) / 3.14));
+    const mk = (hm, hs, fm, fs, good) => {
+      const row = h('div', 'gt-pair ' + (good ? 'good' : 'bad'));
+      const a = card(hm, hs, 'hand'), b = card(fm, fs, 'floor');
+      const mark = h('span', 'gt-mark ' + (good ? 'ok' : 'no'), good ? I.ok : I.no);
+      row.append(a, b, mark); return { row, a, b, mark };
+    };
+    const A = mk(1, 3, 1, 1, true), B = mk(1, 3, 5, 1, false);
+    el.append(A.row, B.row);
+    return { el, async run() {
+      for (const P of [A, B]) {
+        if (!c.alive()) return;
+        P.a.classList.add('lift'); await c.wait(380);
+        if (P.row.classList.contains('good')) { P.a.classList.add('join'); P.b.classList.add('pull'); } else P.a.classList.add('nudge');
+        await c.wait(520);
+        P.row.classList.add('done'); await c.wait(520);
+        if (P.row.classList.contains('bad')) P.a.classList.remove('nudge');
+        P.a.classList.remove('lift');
+      }
+    } };
+  } },
+
+  { title: '짝이 없으면', cap: '바닥에 내려놓아요', build(c) {
+    const el = h('div', 'gt-drop');
+    c.fit(el, Math.min(c.cw * 1.2, (c.W - 42) / 4, (c.H - 88) / 3.14));
+    const floor = h('div', 'gt-floor wide'); [[3, 2], [8, 3], [11, 3]].forEach(([m, s]) => floor.append(card(m, s)));
+    const slot = h('div', 'gt-slot'); floor.append(slot);
+    const hand = card(5, 3, 'hand');
+    const mark = h('span', 'gt-mark no', I.no);
+    const arrow = h('span', 'gt-arrow', I.up);
+    el.append(floor, h('div', 'gt-handrow', ''), mark);
+    el.querySelector('.gt-handrow').append(hand, arrow);
+    return { el, async run() {
+      if (!c.alive()) return;
+      await c.wait(500); mark.classList.add('on'); await c.wait(700);
+      await c.fly(hand, slot, 650); if (!c.alive()) return;
+      slot.replaceWith(hand); hand.style.transform = ''; arrow.remove(); mark.classList.remove('on'); el.classList.add('done');
+    } };
+  } },
+
+  { title: '한 장 더 뒤집어요', cap: '더미 맨 위 카드로 또 짝 찾기', build(c) {
+    const el = h('div', 'gt-flipstep');
+    c.fit(el, Math.min(c.cw * 1.15, (c.W - 78) / 4, (c.H - 134) / 2.4));
+    const steps = h('div', 'gt-nums', `<span class="n1">${I.hand}<i>1</i></span><span class="n2">${I.flip}<i>2</i></span>`);
+    const mid = h('div', 'gt-midrow');
+    const deck = h('div', 'gt-deck solo'); deck.append(back('d3'), back('d2'));
+    const flipper = h('div', 'gt-flip'); flipper.innerHTML = '<div class="gt-flipin"><div class="face b"><img src="cards/back.webp" alt="" draggable="false"></div><div class="face f"><img src="cards/' + ID(7, 3) + '.webp" alt="" draggable="false"></div></div>';
+    deck.append(flipper);
+    const floor = h('div', 'gt-floor'); [[7, 1], [2, 2], [10, 3]].forEach(([m, s]) => floor.append(card(m, s)));
+    mid.append(deck, floor);
+    const tray = h('div', 'gt-tray'); tray.append(h('span', 'gt-tray-ic', I.ok));
+    el.append(steps, mid, tray);
+    return { el, async run() {
+      if (!c.alive()) return;
+      steps.classList.add('s1'); await c.wait(700); steps.classList.remove('s1'); steps.classList.add('s2'); await c.wait(300);
+      flipper.classList.add('turn'); await c.wait(700);
+      const target = floor.children[0]; await c.fly(flipper, target, 600); if (!c.alive()) return;
+      el.classList.add('pair'); await c.wait(500);
+      const pair = [flipper, target];
+      await Promise.all(pair.map((n, k) => c.fly(n, tray, 600, 0.55, k ? 22 : -22))); if (!c.alive()) return;
+      tray.classList.add('got');
+    } };
+  } },
+
+  { title: '카드는 네 종류', cap: '모을수록 점수!', build(c) {
+    const el = h('div', 'gt-kinds');
+    c.fit(el, Math.min(c.cw, (c.H - 94) / 4.15));
+    const ROWS = [
+      { name: '광', ex: [1, 1], need: 3, score: 3, cls: 'k-g' },
+      { name: '열끗', ex: [2, 1], need: 5, score: 1, cls: 'k-a' },
+      { name: '띠', ex: [1, 2], need: 5, score: 1, cls: 'k-r' },
+      { name: '피', ex: [1, 3], need: 10, score: 1, cls: 'k-p' },
+    ];
+    const rows = ROWS.map((r) => {
+      const row = h('div', 'gt-kind ' + r.cls);
+      const dots = h('div', 'gt-dots'); for (let i = 0; i < r.need; i++) dots.append(h('i', ''));
+      row.append(card(r.ex[0], r.ex[1], 'ex'), h('b', 'gt-kn', r.name), dots, h('span', 'gt-eq', pt(r.score + '점')));
+      return row;
+    });
+    el.append(...rows);
+    return { el, async run() {
+      for (const row of rows) {
+        if (!c.alive()) return;
+        row.classList.add('on'); const ds = [...row.querySelectorAll('.gt-dots i')];
+        for (const d of ds) { d.classList.add('f'); await c.wait(ds.length > 6 ? 55 : 110); if (!c.alive()) return; }
+        row.classList.add('full'); await c.wait(220);
+      }
+    } };
+  } },
+
+  { title: '보너스 점수', cap: '세 장을 모두 모으면 +점수', build(c) {
+    const SET = [
+      { name: '홍단', cards: [[1, 2], [2, 2], [3, 2]], p: '+3', cls: 'rd' },
+      { name: '초단', cards: [[4, 2], [5, 2], [7, 2]], p: '+3', cls: 'gr' },
+      { name: '청단', cards: [[6, 2], [9, 2], [10, 2]], p: '+3', cls: 'bl' },
+      { name: '고도리', cards: [[2, 1], [4, 1], [8, 2]], p: '+5', cls: 'bd' },
+    ];
+    const el = h('div', 'gt-bonus');
+    c.fit(el, Math.min(c.cw, (c.H - 94) / 4.15));
+    const rows = SET.map((s) => {
+      const row = h('div', 'gt-bset ' + s.cls); row.append(h('b', 'gt-bn', s.name));
+      const cs = h('div', 'gt-bc'); s.cards.forEach(([m, k]) => cs.append(card(m, k, 'ex'))); row.append(cs, h('span', 'gt-eq', pt(s.p, 'big')));
+      return row;
+    });
+    el.append(...rows);
+    return { el, async run() {
+      for (const r of rows) { if (!c.alive()) return; r.classList.add('on'); await c.wait(520); }
+    } };
+  } },
+
+  { title: '7점이 되면?', cap: '고 or 스톱을 골라요', build(c) {
+    const el = h('div', 'gt-gs');
+    const big = h('div', 'gt-seven', `${pt('7', 'huge')}<span>점</span>`);
+    const row = h('div', 'gt-gsrow');
+    const go = h('div', 'gt-gsbox go', `<button type="button" tabindex="-1" aria-hidden="true">고</button><i>${I.play}${I.play}</i><span>더 해요</span><em>점수 쑥 ↑ 하지만 위험!</em>`);
+    const st = h('div', 'gt-gsbox st', `<button type="button" tabindex="-1" aria-hidden="true">스톱</button><i>${I.stop}</i><span>끝! 점수 받기</span><em>${I.star.repeat(3)}</em>`);
+    row.append(go, st); el.append(big, row);
+    return { el, async run() {
+      if (!c.alive()) return;
+      big.classList.add('pop'); await c.wait(600); go.classList.add('on'); await c.wait(600); st.classList.add('on');
+    } };
+  } },
+
+  { title: '해 볼까요?', cap: '같은 꽃 짝을 눌러요', build(c) {
+    const el = h('div', 'gt-try');
+    c.fit(el, Math.min(c.cw * 1.05, (c.W - 42) / 4, (c.H - 104) / 3.96));
+    const floor = h('div', 'gt-floor'); const F = [[2, 2], [5, 1], [9, 3], [11, 1]].map(([m, s]) => { const n = card(m, s); floor.append(n); return n; });
+    const hand = h('div', 'gt-hand big');
+    const H = [[8, 4], [5, 3], [12, 4], [6, 3]].map(([m, s]) => { const n = card(m, s, 'tap'); n.tabIndex = 0; hand.append(n); return n; });
+    const tray = h('div', 'gt-tray'); tray.append(h('span', 'gt-tray-ic', I.ok));
+    const bravo = h('div', 'gt-bravo', I.star.repeat(3));
+    el.append(floor, bravo, tray, hand);
+    let done = false, wrong = 0;
+    const pick = async (n) => {
+      if (done) return;
+      if (n !== H[1]) {
+        wrong++; n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake');
+        const x = h('span', 'gt-mark no on', I.no); n.append(x); setTimeout(() => x.remove(), 650);
+        if (wrong >= 2) { H[1].classList.add('hint'); F[1].classList.add('hint'); }
+        return;
+      }
+      done = true; H.forEach((k) => k.classList.remove('hint')); F.forEach((k) => k.classList.remove('hint'));
+      await c.fly(n, F[1], 450);
+      await Promise.all([n, F[1]].map((k, j) => c.fly(k, tray, 600, 0.55, j ? 22 : -22)));
+      tray.classList.add('got'); bravo.classList.add('on'); el.classList.add('won');
+    };
+    H.forEach((n) => { n.addEventListener('click', () => pick(n)); n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(n); } }); });
+    return { el, async run() { /* 직접 하는 단계 — 처음엔 올바른 칸이 반짝 */ if (!c.alive()) return; await c.wait(900); if (c.alive() && !done) { H[1].classList.add('peek'); setTimeout(() => H[1].classList.remove('peek'), 900); } } };
+  } },
+];
+
+export function openGoStopTutorial(root, { onClose } = {}) {
+  let cur = -1, token = 0, closing = false;
+  const N = STEPS.length;
+  root.hidden = false; root.className = 'gtut'; root.replaceChildren();
+  const cw = () => Math.max(46, Math.min(84, innerWidth * 0.2, (innerHeight - 330) / 3.3));
+  const size = () => root.style.setProperty('--cw', Math.round(cw()) + 'px');
+  size(); addEventListener('resize', size);
+
+  const top = h('header', 'gt-top');
+  const dots = h('div', 'gt-dotsbar'); dots.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < N; i++) dots.append(h('i', ''));
+  const replay = h('button', 'gt-ic', I.replay); replay.type = 'button'; replay.setAttribute('aria-label', '다시 보기');
+  const close = h('button', 'gt-ic', I.close); close.type = 'button'; close.setAttribute('aria-label', '닫기');
+  top.append(dots, h('span', 'gt-sp'), replay, close);
+  const page = h('main', 'gt-page'); page.tabIndex = 0;
+  const head = h('h2', 'gt-title'); const stage = h('div', 'gt-stage'); const cap = h('p', 'gt-cap');
+  page.append(head, stage, cap);
+  const bot = h('footer', 'gt-bot');
+  const prev = h('button', 'gt-nav', I.up); prev.type = 'button'; prev.setAttribute('aria-label', '이전');
+  const next = h('button', 'gt-nav main', I.down); next.type = 'button'; next.setAttribute('aria-label', '다음');
+  bot.append(prev, next);
+  const sr = h('p', 'sr'); sr.setAttribute('aria-live', 'polite');
+  root.append(top, page, bot, sr);
+
+  const ctx = (t) => ({
+    W: Math.max(240, (stage.clientWidth || innerWidth - 28)), H: Math.max(200, stage.clientHeight || innerHeight - 230), cw: cw(),
+    fit(el, px) { el.style.setProperty('--cw', Math.max(34, Math.round(px)) + 'px'); },
+    alive: () => t === token && !closing,
+    wait: (ms) => (reduced() ? Promise.resolve() : sleep(ms)),
+    async fly(el, to, ms = 600, scale = 1, ox = 0) {
+      if (!el.isConnected || !to.isConnected) return;
+      const a = el.getBoundingClientRect(), b = to.getBoundingClientRect();
+      const dx = b.left + b.width / 2 + ox - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+      const prev0 = getComputedStyle(el).transform; const from = prev0 && prev0 !== 'none' ? prev0 : 'none';
+      let tx = 0, ty = 0; try { if (from !== 'none') { const m = new DOMMatrix(from); tx = m.m41; ty = m.m42; } } catch { /* 처음 위치 */ }
+      const to_ = `translate(${tx + dx}px,${ty + dy}px) scale(${scale})`;      // 이미 옮겨진 만큼에 더해서 (두 번째 이동도 제자리로)
+      if (reduced() || !el.animate) { el.style.transform = to_; return; }
+      const an = el.animate([{ transform: from }, { transform: to_ }], { duration: ms, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'forwards' });
+      try { await an.finished; } catch { return; }
+      el.style.transform = to_; an.cancel();
+    },
+  });
+
+  function show(i, dir = 1) {
+    i = Math.max(0, Math.min(N - 1, i)); if (i === cur) return;
+    const first = cur < 0; cur = i; const t = ++token;
+    const S = STEPS[i], built = S.build(ctx(t));
+    head.textContent = S.title; cap.textContent = S.cap || ''; sr.textContent = `${i + 1} / ${N}. ${S.title}. ${S.cap || ''}`;
+    stage.replaceChildren(built.el); stage.dataset.step = String(i);
+    page.classList.remove('in-up', 'in-down'); void page.offsetWidth; if (!first && !reduced()) page.classList.add(dir > 0 ? 'in-up' : 'in-down');
+    dots.querySelectorAll('i').forEach((d, k) => { d.className = k === i ? 'on' : k < i ? 'past' : ''; });
+    prev.disabled = i === 0; prev.style.visibility = i === 0 ? 'hidden' : '';
+    const last = i === N - 1; next.innerHTML = last ? I.ok : I.down; next.setAttribute('aria-label', last ? '끝' : '다음'); next.classList.toggle('done', last);
+    requestAnimationFrame(() => { if (t === token) built.run().catch(() => {}); });
+  }
+  const go = (d) => { const j = cur + d; if (j < 0) return; if (j >= N) { end(true); return; } show(j, d); };
+  function end(done) { if (closing) return; closing = true; token++; removeEventListener('resize', size); root.hidden = true; root.replaceChildren(); if (onClose) onClose(!!done); }
+
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  close.addEventListener('click', () => end(false));
+  replay.addEventListener('click', () => { const i = cur; cur = -1; show(i); });
+  root.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } else if (e.key === 'Escape') end(false); });
+  /* 위아래로 쓸어 넘기기 (카드를 누르는 연습 단계의 톡 누르기는 그대로) */
+  let y0 = 0, x0 = 0, down = false;
+  page.addEventListener('pointerdown', (e) => { y0 = e.clientY; x0 = e.clientX; down = true; });
+  page.addEventListener('pointerup', (e) => { if (!down) return; down = false; const dy = e.clientY - y0, dx = e.clientX - x0; if (Math.abs(dy) > 52 && Math.abs(dy) > Math.abs(dx) * 1.4) go(dy < 0 ? 1 : -1); });
+  page.addEventListener('pointercancel', () => { down = false; });
+  show(0); try { page.focus({ preventScroll: true }); } catch { /* 무시 */ }
+  return { close: () => end(false), go: (i) => show(i), get step() { return cur; }, N };
+}

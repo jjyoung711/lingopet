@@ -535,9 +535,16 @@ function zoomGroup(p, g) {
   const line = g === 3 ? `피 ${pi}장${pts ? ` · ${pts}점` : ''}` : `${GROUP_NAME[g]} ${cs.length}장${pts ? ` · ${pts}점` : ''}`;
   sheet(`<div class="zoomrow">${cs.map((c) => `<figure><img src="${IMG(c)}" alt="${LABEL(c)}">${G.kind(c, V.cup) === 'D' ? '<figcaption>×2</figcaption>' : ''}</figure>`).join('')}</div><p class="sumline">${line}</p>`);
 }
-$('#help').onclick = () => {
-  sheet(`<h3>점수</h3><table class="rules"><tr><td>광</td><td>3장 3점 (비광 포함 2점) · 4장 4점 · 5장 15점</td></tr><tr><td>열끗</td><td>5장 1점, 한 장마다 +1 · 고도리(2·4·8월 새) +5</td></tr><tr><td>띠</td><td>5장 1점, 한 장마다 +1 · 홍단·초단·청단 각 +3</td></tr><tr><td>피</td><td>10장 1점, 한 장마다 +1 · 쌍피는 2장</td></tr><tr><td>고·스톱</td><td>7점부터 · 스톱 = (점수 + 고 횟수) × 배수</td></tr><tr><td>배수</td><td>3고부터 ×2씩 · 흔들기·폭탄 · 광박 · 피박 · 열끗 7장 · 고박 각 ×2</td></tr></table>`);
+/* '?' = 그림으로 배우는 튜토리얼 (tutorial.mjs) — 처음 온 사람에게는 단추가 톡톡 알려 줌 */
+let gtut = null;
+$('#help').onclick = async () => {
+  if (gtut) return;
+  const mod = await import('./tutorial.mjs');
+  let root = document.getElementById('gtut'); if (!root) { root = document.createElement('div'); root.id = 'gtut'; document.body.appendChild(root); }
+  gtut = mod.openGoStopTutorial(root, { onClose: (done) => { gtut = null; if (done) writeSetting('tut', '1'); $('#help').classList.remove('new'); } });
+  window.__gtut = gtut;      // 확인용
 };
+if (readSetting('tut', '') !== '1') $('#help').classList.add('new');
 function endSheet() {
   if (ONLINE) { endSheetNet(); return; }
   const res = S.result, me = res.winner === ME, nag = res.ending === 'nagari';
@@ -572,7 +579,7 @@ $('#exit').onclick = goBack;
 function showEntry() {
   document.querySelectorAll('.entry').forEach((x) => x.remove());
   const el = document.createElement('div'); el.className = 'entry'; el.id = 'entry';
-  el.innerHTML = `<img class="ask-art" src="../../yut/game/assets/ask-gostop.webp" alt="고스톱 한 판?"><div class="ask-row">${host?.apiBase ? `<button class="ask-btn ask-fr" id="ask-friend" type="button" aria-label="친구와 하기">${IC.team}</button>` : ''}<button class="ask-btn ask-ai" id="ask-ai" type="button" aria-label="AI와 하기">${IC.ai}</button></div>`;
+  el.innerHTML = `<h1 class="ask-title" aria-label="고스톱 한 판?"><span class="l1">고스톱</span><span class="l2">한 판?</span></h1><div class="ask-row">${host?.apiBase ? `<button class="ask-btn ask-fr" id="ask-friend" type="button" aria-label="친구와 하기">${IC.team}</button>` : ''}<button class="ask-btn ask-ai" id="ask-ai" type="button" aria-label="AI와 하기">${IC.ai}</button></div>`;
   document.body.appendChild(el);
   el.querySelector('#ask-friend')?.addEventListener('click', () => { if (host?.lobby) host.lobby(); });
   el.querySelector('#ask-ai').addEventListener('click', () => { el.remove(); newRound(); });

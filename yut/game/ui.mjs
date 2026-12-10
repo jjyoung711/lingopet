@@ -561,7 +561,7 @@ function drawSheet() {
   if (sheetView === 'pick') return;
   if (mode === 'online') { lobbySheet(); return; }
   sheetView = 'setup';
-  sheet('<div class="ask-box"><img class="ask-art" src="./assets/ask-yut.webp" alt="윷놀이 한 판?"><div class="ask-row">'
+  sheet('<div class="ask-box"><h1 class="ask-title" aria-label="윷놀이 한 판?"><span class="l1">윷놀이</span><span class="l2">한 판?</span></h1><div class="ask-row">'
     + (onlineReady() ? '<button class="ask-btn ask-fr" type="button" id="ask-friend" aria-label="친구와 하기">' + IC.team + '</button>' : '')
     + '<button class="ask-btn ask-ai" type="button" id="ask-ai" aria-label="AI와 하기">' + IC.ai + '</button></div></div>', 'center');      // 301: 고스톱과 같은 시작 화면 (왼쪽 친구 · 오른쪽 AI)
 }
