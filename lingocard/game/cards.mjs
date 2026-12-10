@@ -1,4 +1,4 @@
-// 링고 카드 한판 — 카드·아이콘·소리 (게임 화면과 튜토리얼이 같이 씀)
+// 링고카드 — 카드·아이콘·소리 (게임 화면과 튜토리얼이 같이 씀)
 //   그림은 앱에 이미 있는 것만: 포토카드(pc/series-01) · 별(pc/rarity-star.webp) · 펫 얼굴(yut/game/assets/pets) · 소리(yut/game/assets/audio)
 import * as R from './rules.mjs';
 
@@ -26,6 +26,10 @@ export const IC = {
   exit: svg('<path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/>', 2.4),
   replay: svg('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>', 2.4),
   up: svg('<path d="M12 20V5M6 11l6-6 6 6"/>', 2.6),
+  take: svg('<path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/>', 2.6),
+  meld: svg('<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.6-3h4.8L16 7"/><circle cx="12" cy="13.5" r="3.4"/>', 2.2),
+  crown: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V8l4.5 4L12 5l4.5 7L21 8v10z" fill="currentColor"/></svg>',
+  eye: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/>', 2),
 };
 export const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 /* 카드 한 장: 사진 + 장면 배지(아이콘·글자) + 별 */
@@ -42,14 +46,11 @@ export function cardEl(c, cls = '') {
 export function sceneBadge(s) {
   const el = document.createElement('span'); el.className = 'sc sc-' + s; el.innerHTML = SCENE_IC[s] + R.SCENE_KO[s]; return el;
 }
-/* 짝 예상 점수 (화면에 보이는 것만으로): 같은 장면 1 + 별 합 4면 1 + 내 앨범에 없던 장면이면 1 */
-export function expect(view, seat, a, b) {
-  if (!a || !b || a.s !== b.s) return null;
-  const have = view.seats[seat].album.some((p) => p.a.s === a.s);
-  const star = a.r + b.r === 4 ? 1 : 0, first = have ? 0 : 1;
-  return { pair: 1, star, first, total: 1 + star + first };
+/* 작은 알약: 장면 색 + 별 수 (남이 가져간 사진 표시용) */
+export function pill(c) {
+  const el = document.createElement('i'); el.className = 'pill sc-' + c.s; el.textContent = c.r;
+  el.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성'); return el;
 }
-
 /* 소리: 앱 설정을 따름. 찰칵은 짧은 합성음 (파일 없음) */
 let AC = null;
 const audio = {};
@@ -87,12 +88,10 @@ export async function fly(layer, c, from, to, { ms = 520, scale = 0.5, delay = 0
   if (!keep) el.remove();
   return el;
 }
-export function popPoints(layer, at, sc, label) {
+export function popPoints(layer, at, label, chips = []) {
   const el = document.createElement('div'); el.className = 'pts';
   el.style.left = Math.max(90, Math.min(window.innerWidth - 90, at.left + at.width / 2)) + 'px'; el.style.top = Math.max(110, at.top + at.height / 2) + 'px';
-  const chips = [];
-  if (sc) { chips.push('같은 장면 +1'); if (sc.star) chips.push('별 4 +1'); if (sc.first) chips.push('첫 장면 +1'); }
-  el.innerHTML = `<b>${label != null ? esc(label) : '+' + (sc ? sc.total : 0)}</b>${chips.length ? '<span>' + chips.map((x) => '<i>' + x + '</i>').join('') + '</span>' : ''}`;
+  el.innerHTML = `<b>${esc(label)}</b>${chips.length ? '<span>' + chips.map((x) => '<i>' + esc(x) + '</i>').join('') + '</span>' : ''}`;
   layer.appendChild(el); setTimeout(() => el.remove(), 1400);
   return el;
 }

@@ -1,8 +1,9 @@
-// 링고 카드 한판 — 게임 화면 (시작 · AI 2~4인 · 친구 대기실(2~4인) · 판 · 결과). 규칙은 rules.mjs, 튜토리얼은 tutorial.mjs
+// 링고카드 — 게임 화면 (시작 · AI 2~4인 · 친구 대기실(2~4인) · 판 · 결과). 규칙은 rules.mjs(v3), 튜토리얼은 tutorial.mjs
 //   · AI 대전: 판 전체를 이 화면이 가짐 (rules.createMatch) · 친구 대전: 서버가 판을 가지고 내 좌석 화면(view)만 받음
 //   · 화면은 언제나 view 하나로 그림 (render) · 새 턴(view.log)은 하나씩 움직여 보여 준 뒤 최종 view로 맞춤
+//   · 내 턴: 진열대 사진을 누름 → 가져오기 · 붙이기(+점수) · 정리 가운데 하나. 같은 장면 내 사진은 저절로 골라지고, 눌러서 빼거나 넣을 수 있음
 import * as R from './rules.mjs';
-import { PET, IC, SCENE_IC, cardEl, expect, Snd, reduced, wait, fly, popPoints, esc } from './cards.mjs';
+import { PET, IC, SCENE_IC, cardEl, pill, Snd, reduced, wait, fly, popPoints, esc } from './cards.mjs';
 import { openTutorial } from './tutorial.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -15,9 +16,12 @@ const save = (k, v) => { try { localStorage.setItem('lingopet.lingocard.' + k, v
 const dialog = $('sheet'), body = $('sheet-body'), fx = $('fx');
 let me = { name: '나', pet: 'maltese' }, ready = !hostMode, sound = saved('sound') !== 'off';
 Snd.on = () => { if (!sound) return false; try { return !host || host.soundOn?.() !== false; } catch (e) { return false; } };
+const SEATC = ['#e0785c', '#4a8fd0', '#4f9a6e', '#9a6ad6'];      // 자리 색 (참가자 칸 · 앨범의 별 수)
+const AI_K = 12;      // AI가 한 수마다 가정해 보는 횟수
 
 /* ── 판 상태 ── */
-let mode = '', local = null, view = null, sel = null, busy = false, shownN = 0, aiTimer = 0, gid = '', paidFor = '', resultFor = '', coins = 0, sheetView = '';
+let mode = '', local = null, view = null, busy = false, shownN = 0, aiTimer = 0, gid = '', paidFor = '', resultFor = '', coins = 0, sheetView = '';
+let selShelf = null, selManual = false; const selHand = new Set();
 let net = null, online = false, room = null, linkDown = false, nudgeAt = 0, noEnterUntil = 0, lobbyKey = '', lobbyHad = false, inviteEl = null, dismissed = '';
 
 function tip(t) { const n = $('notice'); n.textContent = t; clearTimeout(tip.t); tip.t = setTimeout(() => { n.textContent = ''; }, 2200); }
@@ -51,42 +55,49 @@ function screen(name) {
   $('turn-label').hidden = name !== 'match';
   $('back').hidden = name === 'start' && !hostMode;
 }
+function clearSel() { selShelf = null; selHand.clear(); selManual = false; }
 function toStart() {
   clearTimeout(aiTimer); aiTimer = 0;
   if (online) { online = false; room = null; noEnterUntil = Date.now() + 4000; const n = net; if (n) Promise.race([n.leave(), wait(2500)]).catch(() => {}); }
-  mode = ''; local = null; view = null; sel = null; busy = false; shownN = 0;
+  mode = ''; local = null; view = null; busy = false; shownN = 0; clearSel();
   if (dialog.open) { sheetView = ''; dialog.close(); }
   fx.replaceChildren(); screen('start'); mountInvite();
 }
 
 /* ── 그리기 ── */
-const mySeat = () => (view ? view.me : 0);
 const myTurn = () => !!view && view.phase === 'play' && view.cur === view.me;
 function seatName(v, i) { const x = v.seats[i]; return i === v.me ? (x.name || me.name) : x.ai ? 'AI' : x.name; }
-function sizes() {      // 카드 크기: 폭(진열 4장 · 손패 3장)과 높이(위 막대·참가자·더미·앨범·여백을 뺀 곳) 가운데 작은 쪽
-  const W = Math.min(window.innerWidth, 560) - 20, H = window.innerHeight;
-  const sw = Math.min(104, Math.floor((W - 12 - 21) / 4)), hw = Math.min(128, Math.floor((W - 20 - 30) / 3));
-  const free = H - 64 - 62 - 56 - 76 - 70;      // 위 막대 · 참가자 · 더미 줄 · 앨범 · 여백
-  const k = Math.max(0.55, Math.min(1, free / (sw * 1.397 + hw * 1.397 + 30)));
+function sizes() {      // 카드 크기: 폭(진열 4장 · 손패 3~6장)과 높이(위 막대·참가자·단추 줄·앨범·여백을 뺀 곳) 가운데 작은 쪽
+  const W = Math.min(window.innerWidth, 560) - 20, H = window.innerHeight, nh = Math.max(3, view ? view.hand.length : 3);
+  const sw = Math.min(104, Math.floor((W - 12 - 21) / 4)), hw = Math.min(118, Math.floor((W - 8 - 6 * (nh - 1)) / nh));
+  const free = H - 64 - 70 - 56 - 84 - 70;
+  const k = Math.max(0.55, Math.min(1, free / (sw * 1.397 + Math.min(hw, 118) * 1.397 + 30)));
   $('match').style.setProperty('--sw', Math.max(54, Math.floor(sw * k)) + 'px');
-  $('match').style.setProperty('--hw', Math.max(64, Math.floor(hw * k)) + 'px');
+  $('match').style.setProperty('--hw', Math.max(46, Math.floor(hw * Math.min(1, k * 1.05))) + 'px');
 }
-window.addEventListener('resize', () => { if (view) sizes(); });
+window.addEventListener('resize', () => { if (view) { sizes(); } });
 function render(v, ev) {
   view = v; sizes();
+  const albums = v.seats.map((x) => x.album), T = R.tally(albums), K = R.kingsOf(T), tot = R.totalsOf(albums);
   const seats = $('seats'); seats.style.setProperty('--n', v.n); seats.replaceChildren();
   v.seats.forEach((x, i) => {
     const el = document.createElement('div');
     el.className = 'seat' + (i === v.cur ? ' on' : '') + (i === v.me ? ' me' : '') + (x.left ? ' left' : '') + (ev && ev.seat === i && ev.pts ? ' pop' : '');
-    el.dataset.seat = i;
+    el.dataset.seat = i; el.style.setProperty('--sc', SEATC[i]);
     el.append(img(PET(x.pet)));
     const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = seatName(v, i);
-    const sc = document.createElement('b'); sc.className = 'sc'; sc.textContent = x.score;
+    const sc = document.createElement('b'); sc.className = 'sc'; sc.textContent = tot[i].total;
     el.append(nm, sc);
+    if (i !== v.me) {      // 남의 손: 진열대에서 가져간 사진(공개)은 알약으로, 나머지는 장수만
+      const kn = document.createElement('span'); kn.className = 'kn';
+      x.known.forEach((c) => kn.append(pill(c)));
+      const hid = x.hand - x.known.length; if (hid > 0) { const h = document.createElement('i'); h.className = 'hid'; h.textContent = hid; h.setAttribute('aria-label', '안 보이는 사진 ' + hid + '장'); kn.append(h); }      // 뒷면 카드 모양 + 장 수 ('+3'은 점수처럼 보여서)
+      el.append(kn);
+    }
     if (x.ai && mode === 'ai') { const a = document.createElement('i'); a.className = 'ai'; a.textContent = 'AI'; el.append(a); }
     if (x.left) { const g = document.createElement('i'); g.className = 'gone'; g.innerHTML = IC.exit; el.append(g); }
-    if (i === v.cur && v.phase === 'play') { const t = document.createElement('span'); t.className = 'tn'; t.textContent = R.turnNo(v, i) + '/' + R.TURNS; el.append(t); }
-    el.setAttribute('aria-label', seatName(v, i) + ' ' + x.score + '점' + (x.left ? ', 나감' : '') + (i === v.cur ? ', 차례' : ''));
+    const crowns = K.filter((k) => k === i).length;
+    el.setAttribute('aria-label', seatName(v, i) + ' ' + tot[i].total + '점' + (crowns ? ', 장면 왕 ' + crowns : '') + (x.left ? ', 나감' : '') + (i === v.cur ? ', 차례' : ''));
     seats.append(el);
   });
   /* 진열대: 남은 카드는 왼쪽으로 미끄러지고(FLIP) 새 카드는 오른쪽에서 */
@@ -94,32 +105,40 @@ function render(v, ev) {
   shelf.replaceChildren();
   v.shelf.forEach((c) => {
     const el = cardEl(c, ev && ev.add && ev.add.id === c.id && !reduced() ? 'enter' : '');
+    el.tabIndex = 0; el.setAttribute('role', 'button');
     el.addEventListener('click', () => pickShelf(c.id));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickShelf(c.id); } });
     shelf.append(el);
   });
   if (!reduced()) for (const el of shelf.children) {
     const x0 = before.get(el.dataset.id); if (x0 == null) continue;
     const dx = x0 - el.getBoundingClientRect().left; if (Math.abs(dx) > 1) el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3,.7,.3,1)' });
   }
-  $('pool').querySelector('b').textContent = v.pool; $('pool').hidden = false;
+  $('pool').querySelector('b').textContent = v.pool;
   $('discard').querySelector('b').textContent = v.discard.count;
   $('mydeck').querySelector('b').textContent = v.seats[v.me].deck;
-  /* 내 앨범: 네 장면 칸 (짝 수) */
+  /* 내 앨범: 장면마다 내 별 합(큰 숫자) · 남들의 별 합(자리 색) · 혼자 1등이면 왕관 */
   const album = $('album'); album.replaceChildren();
-  for (const s of R.SCENES) {
-    const pairs = v.seats[v.me].album.filter((p) => p.a.s === s);
-    const el = document.createElement('div'); el.className = 'slot sc-' + s + (pairs.length ? ' has' : '') + (ev && ev.seat === v.me && ev.kind === 'pair' && ev.hand.s === s ? ' flash' : '');
-    el.dataset.s = s; el.setAttribute('aria-label', R.SCENE_KO[s] + ' ' + pairs.length + '쌍');
-    el.innerHTML = `<span class="ic">${SCENE_IC[s]}</span>`;
-    pairs.slice(-2).forEach((p) => { const m = document.createElement('span'); m.className = 'mini'; m.append(img(cardEl(p.a).querySelector('.art').src)); el.append(m); });
-    if (pairs.length > 2) { const c = document.createElement('b'); c.className = 'cnt'; c.textContent = '×' + pairs.length; el.append(c); }
+  R.SCENES.forEach((s, k) => {
+    const mine = T[v.me], el = document.createElement('div');
+    el.className = 'slot sc-' + s + (mine.ct[s] ? ' has' : '') + (K[k] === v.me ? ' king' : '') + (ev && ev.seat === v.me && ev.kind === 'meld' && ev.shelf.s === s ? ' flash' : '');
+    el.dataset.s = s;
+    el.innerHTML = `<span class="ic">${SCENE_IC[s]}</span>${K[k] === v.me ? '<i class="crown">' + IC.crown + '</i>' : ''}<b class="my"><img src="../../pc/rarity-star.webp" alt="">${mine.st[s]}</b>`;
+    const others = document.createElement('span'); others.className = 'oth';
+    v.seats.forEach((x, i) => { if (i === v.me) return; const o = document.createElement('i'); o.style.setProperty('--sc', SEATC[i]); o.textContent = T[i].st[s]; if (K[k] === i) o.className = 'king'; others.append(o); });
+    el.append(others);
+    el.setAttribute('aria-label', R.SCENE_KO[s] + ', 내 별 ' + mine.st[s] + (K[k] === v.me ? ', 장면 왕' : '') + ', 다른 사람 ' + v.seats.map((x, i) => (i === v.me ? null : T[i].st[s])).filter((x) => x != null).join(' '));
     album.append(el);
-  }
+  });
+  album.classList.toggle('complete', tot[v.me].complete > 0);
   /* 손패 */
   const hand = $('hand'); hand.replaceChildren(); hand.classList.toggle('wait', !myTurn() || busy);
-  if (sel && !v.hand.some((c) => c.id === sel)) sel = null;
+  for (const id of [...selHand]) if (!v.hand.some((c) => c.id === id)) selHand.delete(id);
+  if (selShelf && !v.shelf.some((c) => c.id === selShelf)) clearSel();
+  const pub = new Set(v.seats[v.me].known.map((c) => c.id));
   v.hand.forEach((c) => {
-    const el = cardEl(c, (ev && ev.seat === v.me && ev.drew && ev.drew.id === c.id && !reduced() ? 'draw' : '') + (c.id === sel ? ' sel' : ''));
+    const el = cardEl(c, (ev && ev.seat === v.me && ((ev.drew && ev.drew.id === c.id) || (ev.kind === 'take' && ev.shelf.id === c.id)) && !reduced() ? 'draw' : ''));
+    if (pub.has(c.id)) { const e = document.createElement('i'); e.className = 'pub'; e.innerHTML = IC.eye; el.append(e); }
     el.tabIndex = 0; el.setAttribute('role', 'button');
     el.addEventListener('click', () => pickHand(c.id));
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickHand(c.id); } });
@@ -131,51 +150,65 @@ function render(v, ev) {
   else { lab.textContent = seatName(v, v.cur) + ' ' + R.turnNo(v, v.cur) + '/' + R.TURNS; lab.classList.remove('mine'); }
   paintPick();
 }
-/* 손패를 고르면: 같은 장면 진열 카드만 밝게 + 예상 점수 · 정리 단추 (진열대 맨 왼쪽과 함께 버림) */
+/* 고른 것 표시 + 단추 세 개 (진열대 사진을 골랐을 때만 보임) */
 function paintPick() {
-  const shelf = $('shelf'), tidy = $('tidy'), can = myTurn() && !busy && !!sel;
-  shelf.classList.toggle('picking', can);
-  const h = can && view.hand.find((c) => c.id === sel);
-  [...shelf.children].forEach((el, i) => {
-    el.classList.remove('can', 'out'); el.querySelector('.exp')?.remove();
-    if (!h) return;
-    const c = view.shelf.find((x) => x.id === el.dataset.id), e = expect(view, view.me, h, c);
-    if (e) { el.classList.add('can'); const b = document.createElement('b'); b.className = 'exp'; b.textContent = '+' + e.total; el.append(b); el.setAttribute('aria-label', el.getAttribute('aria-label').replace(/, 예상.*$/, '') + ', 예상 ' + e.total + '점'); }
-    if (i === 0) el.classList.add('out');
-  });
-  [...$('hand').children].forEach((el) => el.classList.toggle('sel', el.dataset.id === sel));
-  tidy.hidden = !can;
-  tidy.innerHTML = IC.tidy + '<span>정리</span>';
+  const can = myTurn() && !busy, shelf = $('shelf'), acts = $('acts');
+  shelf.classList.toggle('mine', can);
+  const tc = can && selShelf ? view.shelf.find((c) => c.id === selShelf) : null;
+  [...shelf.children].forEach((el) => el.classList.toggle('sel', !!tc && el.dataset.id === selShelf));
+  [...$('hand').children].forEach((el) => el.classList.toggle('sel', can && selHand.has(el.dataset.id)));
+  acts.hidden = !tc; $('pool').classList.toggle('dimmed', !!tc); $('discard').classList.toggle('dimmed', !!tc);
+  if (!tc) return;
+  const picked = view.hand.filter((c) => selHand.has(c.id)), same = picked.length > 0 && picked.every((c) => c.s === tc.s);
+  const take = $('act-take'), meld = $('act-meld'), tidy = $('act-tidy');
+  take.innerHTML = IC.take + '<span>가져오기</span>'; take.disabled = view.hand.length >= R.HAND_MAX;
+  meld.innerHTML = IC.meld + '<span>붙이기</span>' + (same ? '<b>+' + R.groupPoints(picked.length + 1) + '</b>' : ''); meld.disabled = !same;
+  meld.setAttribute('aria-label', same ? `붙이기, ${picked.length + 1}장 ${R.groupPoints(picked.length + 1)}점` : '붙이기');
+  tidy.innerHTML = IC.tidy + '<span>정리</span>'; tidy.classList.toggle('off', picked.length !== 1);
+}
+function pickShelf(id) {
+  if (!view || view.phase !== 'play') return;
+  if (!myTurn()) { tip(seatName(view, view.cur) + ' 차례예요'); return; }
+  if (busy) return;
+  if (selShelf === id) { clearSel(); paintPick(); return; }
+  const tc = view.shelf.find((c) => c.id === id); if (!tc) return;
+  const picked = view.hand.filter((c) => selHand.has(c.id));
+  const keep = selManual && picked.length > 0 && (picked.every((c) => c.s === tc.s) || picked.length === 1);      // 내가 직접 고른 것(일부만 붙이기 · 정리할 한 장)은 그대로
+  selShelf = id;
+  if (!keep) { selHand.clear(); view.hand.forEach((c) => { if (c.s === tc.s) selHand.add(c.id); }); selManual = false; }
+  try { Snd.play('clack', 0.25); } catch (e) { /* 무시 */ }
+  paintPick();
 }
 function pickHand(id) {
   if (!view || view.phase !== 'play') return;
   if (!myTurn()) { tip(seatName(view, view.cur) + ' 차례예요'); return; }
   if (busy) return;
-  sel = sel === id ? null : id; try { Snd.play('clack', 0.25); } catch (e) { /* 무시 */ }
+  if (selHand.has(id)) selHand.delete(id); else selHand.add(id);
+  selManual = true; try { Snd.play('clack', 0.2); } catch (e) { /* 무시 */ }
   paintPick();
 }
-function pickShelf(id) {
-  if (!myTurn() || busy || !sel) return;
-  const h = view.hand.find((c) => c.id === sel), c = view.shelf.find((x) => x.id === id);
-  if (!expect(view, view.me, h, c)) { tip('같은 장면을 골라 주세요'); return; }
-  commit({ kind: 'pair', hand: sel, shelf: id });
-}
-$('tidy').addEventListener('click', () => { if (myTurn() && !busy && sel) commit({ kind: 'tidy', hand: sel }); });
+$('act-take').addEventListener('click', () => { if (myTurn() && !busy && selShelf) commit({ kind: 'take', shelf: selShelf, hand: [] }); });
+$('act-meld').addEventListener('click', () => { if (myTurn() && !busy && selShelf) commit({ kind: 'meld', shelf: selShelf, hand: [...selHand] }); });
+$('act-tidy').addEventListener('click', () => {
+  if (!myTurn() || busy || !selShelf) return;
+  if (selHand.size !== 1) { tip('버릴 내 사진 1장을 골라 주세요'); return; }
+  commit({ kind: 'tidy', shelf: selShelf, hand: [...selHand] });
+});
 
 /* ── 한 턴 확정 (매 턴 한 번만) ── */
 async function commit(a) {
   if (busy) return;
-  busy = true; paintPick(); $('hand').classList.add('wait');
-  const v0 = view, t0 = v0.turn;
+  busy = true; $('acts').hidden = true; $('hand').classList.add('wait');
+  const t0 = view.turn;
   if (mode === 'ai') {
-    const r = R.act(local, mySeat(), a);
-    if (!r.ok) { busy = false; tip('다시 골라 주세요'); render(view); return; }
-    sel = null;
+    const r = R.act(local, view.me, a);
+    if (!r.ok) { busy = false; tip(r.why === 'full' ? '손에는 6장까지만 들 수 있어요' : '다시 골라 주세요'); render(view); return; }
+    clearSel();
     await show(R.viewFor(local, 0));
     busy = false; render(view); runAI(); maybeResult();
     return;
   }
-  try { await net.act(a.kind, a.hand, a.shelf || '', t0); sel = null; }
+  try { await net.act(a.kind, a.hand, a.shelf, t0); clearSel(); }
   catch (e) { busy = false; tip((e && e.message) || '잠시 뒤에 다시 해 주세요.'); Promise.resolve(net.refresh()).catch(() => {}); render(view); }
 }
 /* 새 view: 지난번 뒤에 생긴 턴(log)을 하나씩 움직여 보여 주고, 끝에 진짜 view로 맞춤 */
@@ -194,58 +227,58 @@ function show(next, { quiet = false } = {}) {
 }
 /* 한 턴을 화면 view에 적용 (공개된 것만) — 최종 view가 오면 그것으로 덮음 */
 function step(v, e) {
-  const n = JSON.parse(JSON.stringify(v));
+  const n = JSON.parse(JSON.stringify(v)), st = n.seats[e.seat], mine = e.seat === n.me, ids = new Set(e.hand.map((c) => c.id));
   n.shelf = n.shelf.filter((c) => c.id !== e.shelf.id); if (e.add) n.shelf.push(e.add);
   n.pool = Math.max(0, n.pool - (e.add ? 1 : 0));
-  const st = n.seats[e.seat];
-  if (e.kind === 'pair') { st.album.push({ a: e.hand, b: e.shelf, pts: e.pts, bonus: e.bonus }); st.score += e.pts; }
-  else { n.discard.count += 2; n.discard.top = [e.hand, e.shelf]; }
-  if (e.drew) st.deck = Math.max(0, st.deck - 1);
-  if (e.seat === n.me) { n.hand = n.hand.filter((c) => c.id !== e.hand.id); if (e.drew && e.drew !== true) n.hand.push(e.drew); }
+  st.known = st.known.filter((c) => !ids.has(c.id)); st.hand -= e.hand.length;
+  if (mine) n.hand = n.hand.filter((c) => !ids.has(c.id));
+  if (e.kind === 'take') { st.known.push(e.shelf); st.hand += 1; if (mine) n.hand.push(e.shelf); }
+  else if (e.kind === 'meld') { st.album.push({ cards: e.hand.concat([e.shelf]), pts: e.pts }); st.score += e.pts; }
+  else { n.discard.count += 1 + e.hand.length; n.discard.top = e.hand.concat([e.shelf]).slice(-2); }
+  if (e.drew) { st.deck = Math.max(0, st.deck - 1); st.hand += 1; if (mine && e.drew !== true) n.hand.push(e.drew); }
   n.turn = e.n; n.cur = (n.first + n.turn) % n.n;
   return n;
 }
+const rectOf = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
 async function animate(v, e) {
   const name = seatName(v, e.seat), seatEl = $('seats').querySelector(`[data-seat="${e.seat}"]`);
-  const shelfEl = $('shelf').querySelector(`[data-id="${e.shelf.id}"]`), mine = e.seat === v.me;
-  const handEl = mine ? $('hand').querySelector(`[data-id="${e.hand.id}"]`) : null;
-  const text = e.kind === 'pair' ? `${name} ${R.SCENE_KO[e.hand.s]} 짝 +${e.pts}` + (e.bonus ? ` (같은 장면 1${e.bonus.star ? ', 별 합 4 1' : ''}${e.bonus.first ? ', 첫 장면 1' : ''})` : '') : `${name} 정리`;
-  say(text);
+  const shelfEl = $('shelf').querySelector(`[data-id="${e.shelf.id}"]`), mine = e.seat === v.me, size = e.hand.length + 1;
+  say(e.kind === 'take' ? `${name} ${R.SCENE_KO[e.shelf.s]} ${e.shelf.r}성 가져오기` : e.kind === 'meld' ? `${name} ${R.SCENE_KO[e.shelf.s]} ${size}장 붙이기 +${e.pts}` : `${name} 정리`);
   if (reduced() || !shelfEl || !seatEl) return;
-  const sr = shelfEl.getBoundingClientRect(), chip = seatEl.getBoundingClientRect();
-  let hr = handEl ? handEl.getBoundingClientRect() : null;
-  if (!mine) {      // 상대 손패: 참가자 칸에서 나와 진열 카드 위로
-    const from = { left: chip.left + chip.width / 2 - sr.width / 2, top: chip.top, width: sr.width, height: sr.height };
-    const to = { left: sr.left, top: sr.top + sr.height * 0.35, width: sr.width, height: sr.height };
-    const el = await fly(fx, e.hand, from, to, { ms: 420, scale: 1, keep: true });
-    hr = { left: to.left, top: to.top, width: to.width, height: to.height }; el.remove();
+  const sr = rectOf(shelfEl), chip = rectOf(seatEl);
+  if (e.kind === 'take') {
+    const hand = rectOf($('hand')), to = mine ? { left: hand.left + hand.width - sr.width * 0.6, top: hand.top, width: sr.width, height: sr.height } : chip;
+    shelfEl.style.visibility = 'hidden';
+    await fly(fx, e.shelf, sr, to, { ms: 460, scale: mine ? 0.9 : 0.3 });
+    Snd.play('clack', 0.3);
+    return;
   }
-  if (handEl) handEl.style.visibility = 'hidden';
+  let from = e.hand.map((c, i) => { const el = mine ? $('hand').querySelector(`[data-id="${c.id}"]`) : null; if (el) { const r = rectOf(el); el.style.visibility = 'hidden'; return r; } return { left: chip.left + chip.width / 2 - sr.width / 2 + (i - (e.hand.length - 1) / 2) * 16, top: chip.top, width: sr.width, height: sr.height }; });
+  if (!mine) {      // 상대 손패: 참가자 칸에서 나와 진열대 사진 옆으로 모였다가 함께 감
+    const near = e.hand.map((c, i) => ({ left: sr.left + (i - (e.hand.length - 1) / 2) * 18, top: sr.top + sr.height * 0.4, width: sr.width, height: sr.height }));
+    const els = await Promise.all(e.hand.map((c, i) => fly(fx, c, from[i], near[i], { ms: 380, scale: 1, keep: true })));
+    await wait(160); els.forEach((x) => x.remove()); from = near;
+  }
   shelfEl.style.visibility = 'hidden';
-  let target;
-  if (e.kind === 'pair') {
-    const slot = mine ? $('album').querySelector(`[data-s="${e.hand.s}"]`) : null;
-    target = (slot || seatEl).getBoundingClientRect();
-  } else target = $('discard').getBoundingClientRect();
-  const hfrom = { left: hr.left, top: hr.top, width: sr.width, height: sr.width * 704 / 504 };
-  await Promise.all([fly(fx, e.hand, hfrom, target, { ms: 560, scale: 0.35 }), fly(fx, e.shelf, sr, target, { ms: 560, scale: 0.35, delay: 60 })]);
-  if (e.kind === 'pair') {
+  const slot = e.kind === 'meld' && mine ? $('album').querySelector(`[data-s="${e.shelf.s}"]`) : null;
+  const target = e.kind === 'meld' ? rectOf(slot || seatEl) : rectOf($('discard'));
+  await Promise.all(e.hand.map((c, i) => fly(fx, c, from[i], target, { ms: 540, scale: 0.3, delay: i * 50 })).concat([fly(fx, e.shelf, sr, target, { ms: 540, scale: 0.3, delay: e.hand.length * 50 })]));
+  if (e.kind === 'meld') {
     Snd.shutter();
     if (mine) { const f = document.createElement('div'); f.className = 'flash-shot'; document.body.append(f); setTimeout(() => f.remove(), 400); }
-    popPoints(fx, target, e.bonus ? { total: e.pts, ...e.bonus } : null);
+    popPoints(fx, target, '+' + e.pts, [size + '장']);
   } else Snd.play('clack', 0.35);
 }
 
 /* ── AI 대전 ── */
-function aiNames(n) { return ['AI', 'AI', 'AI'].slice(0, n - 1); }
 function startAI(n) {
   if (!ready) return;
   closeSheet(); clearTimeout(aiTimer);
   const pets = R.shuffle(R.BREEDS.filter((b) => b !== me.pet)).slice(0, n - 1);
-  const seats = [{ id: 'me', name: me.name, pet: me.pet }].concat(pets.map((p, i) => ({ name: aiNames(n)[i], pet: p, ai: true })));
+  const seats = [{ id: 'me', name: me.name, pet: me.pet }].concat(pets.map((p) => ({ name: 'AI', pet: p, ai: true })));
   let cards = []; try { cards = (host && host.getCards && host.getCards()) || []; } catch (e) { cards = []; }
   local = R.createMatch({ seats, decks: [R.ownedDeck(me.pet, cards)].concat(pets.map((p) => R.freeDeck(p))), pool: R.poolDeck(n), gid: 'ai' + Date.now().toString(36) });
-  mode = 'ai'; online = false; sel = null; busy = false; shownN = 0; coins = 0;
+  mode = 'ai'; online = false; busy = false; shownN = 0; coins = 0; clearSel();
   screen('match'); view = null; render(R.viewFor(local, 0)); gid = local.gid;
   say('내 사진 3장, 진열대 4장');
   runAI();
@@ -256,15 +289,15 @@ function runAI() {
   busy = true; paintPick(); $('hand').classList.add('wait');
   aiTimer = setTimeout(async () => {
     if (mode !== 'ai' || !local || local.phase !== 'play') return;
-    const seat = R.current(local), mv = R.botMove(local, seat);
+    const seat = R.current(local), mv = R.botMove(local, seat, Math.random, { k: AI_K });
     if (mv) R.act(local, seat, mv);
     await show(R.viewFor(local, 0));
     busy = false;
     if (local.phase === 'play' && R.current(local) !== 0) runAI(); else { render(view); maybeResult(); }
-  }, 650);
+  }, 700);
 }
 
-/* ── 결과 ── */
+/* ── 결과: 참가자별 합계(묶음 + 왕 + 완성) · 장면 왕 · 내 묶음 ── */
 const PRIZE_WIN = 50, PRIZE_REST = 10;
 function maybeResult() {
   if (!view || view.phase !== 'over' || resultFor === view.gid + mode) return;
@@ -288,29 +321,32 @@ function showResult() {
   else if (win && r.tie === 'joint') head.innerHTML = '<h2>공동 1위</h2>';
   else head.append(img('../../omok/game/assets/ui/' + (win ? 'victory' : 'defeat') + '.webp'));
   body.append(head);
-  const order = v.seats.map((x, i) => i).sort((a, b) => (v.seats[b].left ? -1 : 0) - (v.seats[a].left ? -1 : 0) || r.scores[b] - r.scores[a]);
+  const order = v.seats.map((x, i) => i).sort((a, b) => (v.seats[a].left ? 1 : 0) - (v.seats[b].left ? 1 : 0) || r.scores[b] - r.scores[a]);
   const ol = document.createElement('ol'); ol.className = 'rank';
   let place = 0, last = null;
   order.forEach((i, k) => {
-    const x = v.seats[i]; if (r.scores[i] !== last) { place = k + 1; last = r.scores[i]; }
+    const x = v.seats[i], p = r.parts[i]; if (r.scores[i] !== last) { place = k + 1; last = r.scores[i]; }
     const li = document.createElement('li'); li.className = (i === v.me ? 'me' : '') + (r.winners.includes(i) ? ' win' : '') + (x.left ? ' left' : '');
     li.innerHTML = `<span class="pl">${x.left ? '–' : place}</span>`;
     li.append(img(PET(x.pet)));
-    const b = document.createElement('b'); b.textContent = seatName(v, i); li.append(b);
-    if (r.winners.includes(i)) { const c = document.createElement('i'); c.className = 'crown'; li.append(c); }
-    if (x.left) { const g = document.createElement('i'); g.className = 'gone'; g.innerHTML = IC.exit; g.style.cssText = 'width:16px;height:16px;color:#8a8576'; li.append(g); }
+    const mid = document.createElement('span'); mid.className = 'mid';
+    const b = document.createElement('b'); b.textContent = seatName(v, i);
+    const sm = document.createElement('small');
+    sm.innerHTML = `<i>묶음 ${p.meld}</i>` + r.kings.map((kk, si) => (kk === i ? `<i class="kg sc-${R.SCENES[si]}">${IC.crown}+${R.KING}</i>` : '')).join('') + (p.complete ? `<i class="cp">완성 +${p.complete}</i>` : '');
+    mid.append(b, sm); li.append(mid);
+    if (x.left) { const g = document.createElement('i'); g.className = 'gone'; g.innerHTML = IC.exit; g.style.cssText = 'position:static;width:16px;height:16px'; li.append(g); }
     const s = document.createElement('span'); s.className = 'v'; s.textContent = r.scores[i]; li.append(s);
-    li.setAttribute('aria-label', seatName(v, i) + ' ' + r.scores[i] + '점' + (r.winners.includes(i) ? (r.tie === 'joint' ? ', 공동 1위' : r.tie === 'draw' ? ', 무승부' : ', 1위') : ''));
+    li.setAttribute('aria-label', seatName(v, i) + ' ' + r.scores[i] + '점, 묶음 ' + p.meld + ', 장면 왕 ' + p.king + ', 완성 ' + p.complete + (r.winners.includes(i) ? (r.tie === 'joint' ? ', 공동 1위' : r.tie === 'draw' ? ', 무승부' : ', 1위') : ''));
     ol.append(li);
   });
   body.append(ol);
   const mine = v.seats[v.me].album;
   if (mine.length) {
-    const g = document.createElement('div'); g.className = 'mypairs'; g.setAttribute('aria-label', '내 짝');
+    const g = document.createElement('div'); g.className = 'mypairs'; g.setAttribute('aria-label', '내 묶음');
     for (const p of mine) {
       const d = document.createElement('div'); d.className = 'mypair';
-      const two = document.createElement('span'); two.className = 'two'; two.append(cardEl(p.a), cardEl(p.b));
-      const sm = document.createElement('small'); sm.innerHTML = `<b>+${p.pts}</b> ${p.bonus && p.bonus.star ? '별4 ' : ''}${p.bonus && p.bonus.first ? '첫 장면' : ''}`;
+      const two = document.createElement('span'); two.className = 'two'; p.cards.forEach((c) => two.append(cardEl(c)));
+      const sm = document.createElement('small'); sm.innerHTML = `${p.cards.length}장 <b>+${p.pts}</b>`;
       d.append(two, sm); g.append(d);
     }
     body.append(g);
@@ -377,7 +413,7 @@ function onNet(snap) {
 function enterOnline(rm) {
   if (dialog.open) { sheetView = ''; dialog.close(); }
   lobbyKey = ''; lobbyHad = false; drawInvite(null);
-  online = true; mode = 'online'; room = rm; local = null; sel = null; busy = false; coins = 0;
+  online = true; mode = 'online'; room = rm; local = null; busy = false; coins = 0; clearSel();
   screen('match'); view = null; shownN = 0;
   show(rm.view, { quiet: true }).then(maybeResult);
 }

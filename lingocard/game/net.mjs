@@ -1,4 +1,4 @@
-// 링고 카드 한판 친구 대전 연결 — 오목(omok/game/net.mjs)과 같은 방식, 링고 카드 전용 함수·방 (2~4인)
+// 링고카드 친구 대전 연결 — 오목(omok/game/net.mjs)과 같은 방식, 링고카드 전용 함수·방 (2~4인)
 //   · 확인(폴링) = PostgREST 함수 lingocard_state (무료) · 바뀐 게 없으면 지문만 · 명령 = Edge Function 'lingocard'
 //   · 화면이 가려지면 확인을 멈추고, 다시 보이면 이어서 (접속 끊김 표시는 윷놀이 쪽이 맡음)
 const KEY = 'sb_publishable_IHh7-T02JcP-I2s1k5eP8w_FK9Oo_Zl';
@@ -82,7 +82,7 @@ export function createNetwork(options = {}) {
     respond: (inviteId, accept) => command('respond', { inviteId, accept }),
     cancel: (friendId) => command('cancel', { friendId }),
     start: () => command('start'),
-    act: (kind, hand, shelf, turn) => command('act', { kind, hand, shelf, turn }),
+    act: (kind, hand, shelf, turn) => command('act', { kind, hand: Array.isArray(hand) ? hand : hand ? [hand] : [], shelf, turn }),      // kind = take · meld · tidy
     nudge: (turn) => command('nudge', { turn }),
     again: () => command('again'),
     leave: () => command('leave'),
