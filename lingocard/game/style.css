@@ -232,7 +232,8 @@ dialog::backdrop{background:#34302455}
 .trow .card{--cw:inherit;width:var(--cw)}
 .trow.hi,.talbum.hi{background:#fff3d6;box-shadow:0 0 0 3px #f3b54a}
 .trow[data-tag]::before,.talbum[data-tag]::before{content:attr(data-tag);position:absolute;left:50%;top:-11px;transform:translateX(-50%);padding:1px 8px;border-radius:9px;background:#f3b54a;color:#fff;font:900 11px/1.5 system-ui,sans-serif;opacity:0;transition:opacity .3s;white-space:nowrap;z-index:1}
-.trow.hi::before,.talbum.hi::before{opacity:1}
+.s1 .trow[data-tag]::before,.s1 .talbum[data-tag]::before{opacity:1;background:#c9c2b0}
+.trow.hi::before,.talbum.hi::before{opacity:1;background:#f3b54a!important}
 .talbum{position:relative;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;border-radius:16px;transition:background .3s,box-shadow .3s}
 .tbadges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .tbadges .sc{--cw:84px;display:flex;align-items:center;gap:2px;padding:2px 6px 2px 3px;border-radius:99px;background:var(--scc);color:#fff;font:900 calc(var(--cw)*.13)/1.1 system-ui,sans-serif}
@@ -289,3 +290,30 @@ dialog::backdrop{background:#34302455}
 .seats[style*="--n: 3"] .seat img,.seats[style*="--n: 4"] .seat img{grid-row:1;width:30px;height:30px}
 .seats[style*="--n: 3"] .seat .sc,.seats[style*="--n: 4"] .seat .sc{grid-row:1;grid-column:2;justify-self:end}
 .seats[style*="--n: 3"] .seat .nm,.seats[style*="--n: 4"] .seat .nm{grid-row:2;grid-column:1/3;font-size:11px;text-align:center}
+
+/* 튜토리얼 3단계: 4가 되는 예 · 안 되는 예 */
+.tsmall{flex-direction:column;gap:6px}
+.tex{display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;border-radius:14px;background:#f4f1e7}
+.tex .trow{padding:2px}
+.tex .eqn{font:900 18px/1 system-ui,sans-serif;color:#3d3b34;min-width:86px}
+.tex .res{font:900 15px/1 system-ui,sans-serif;padding:5px 10px;border-radius:12px;background:#fff;white-space:nowrap}
+.tex.yes .res{color:#e0603a}
+.tex.no .res{color:#8a8576}
+/* 튜토리얼 5단계: 더미 이름 · 정리 표시 · 순서 */
+.pile small{font:800 10px/1 system-ui,sans-serif;color:#9a9381;white-space:nowrap}
+.tut .pile{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:5px;row-gap:4px}
+.tut .pile small{grid-column:1/3;text-align:center}
+.thand .pile.mine{top:auto;bottom:40px}
+.pile.discard.hit i{animation:slotflash .6s ease}
+.ttidy{display:flex;align-items:center;gap:4px;height:36px;padding:0 12px 0 9px;border-radius:18px;background:#e6e1d4;color:#8a8576;font:900 14px/1 system-ui,sans-serif;transition:background .3s,color .3s}
+.ttidy svg{width:18px;height:18px}
+.ttidy.on{background:#5f6b63;color:#fff}
+.card.fresh{box-shadow:0 0 0 3px #43b06f,0 6px 14px #5b4a2a33}
+.card.fresh::before{content:"NEW";position:absolute;left:50%;bottom:24%;transform:translateX(-50%);z-index:2;padding:1px 5px;border-radius:7px;background:#43b06f;color:#fff;font:900 9px/1.4 system-ui,sans-serif}
+.tsteps{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:5px;counter-reset:st}
+.tsteps li{counter-increment:st;display:flex;align-items:center;gap:8px;font:800 14px/1.3 system-ui,sans-serif;color:#b5af9f;transition:color .3s}
+.tsteps li::before{content:counter(st);width:22px;height:22px;flex:none;border-radius:50%;background:#e6e1d4;color:#fff;display:grid;place-items:center;font:900 12px/1 system-ui,sans-serif;transition:background .3s}
+.tsteps li.on{color:#3d3b34}
+.tsteps li.on::before{background:#5f6b63}
+.tsteps li b{color:#e0603a}
+.s5 .tpiles{margin-bottom:12px}

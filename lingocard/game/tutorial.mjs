@@ -55,7 +55,7 @@ export function openTutorial(root, { onClose }) {
         for (const el of [o.hd, o.sh, o.al]) { if (t()) return; [o.hd, o.sh, o.al].forEach((x) => x.classList.toggle('hi', x === el)); await wait(900); }
         if (!t()) [o.hd, o.sh, o.al].forEach((x) => x.classList.remove('hi'));
       },
-      end(o) { [o.hd, o.sh, o.al].forEach((x) => x.classList.remove('hi')); },
+      end(o) { [o.hd, o.sh, o.al].forEach((x) => x.classList.remove('hi')); },      // 이름표(내 사진·진열대·내 앨범)는 늘 보임
       text: '내 손패 3장, 공용 진열대 4장, 비어 있는 내 앨범. 장면은 간식, 목욕, 낮잠, 놀이.',
     },
     { // 2. 같은 장면을 붙여요
@@ -78,26 +78,32 @@ export function openTutorial(root, { onClose }) {
       end(o) { o.a.el.style.visibility = o.b.el.style.visibility = 'hidden'; fillSlot(o.al, 'bath', [o.a, o.b]); o.c.el.classList.add('dim'); },
       text: '손패 목욕 1성 말티즈와 진열대 목욕 3성 랙돌. 펫이 달라도 장면이 같으면 짝. 같은 장면 +1.',
     },
-    { // 3. 별을 더해서 4를 만들어요
+    { // 3. 별을 더해서 4를 만들어요 — 같은 장면 짝의 별 합이 정확히 4면 +1 (아래 두 줄: 4가 되는 예 · 안 되는 예)
       build(pg) {
         const a = P('bath', 1, 'maltese'), b = P('bath', 3, 'ragdoll');
         const st = h('div', 'tstage s3');
         const big = row([a, b], 'eq', 92);
         const sum = h('div', 'tsum', '<span class="n">1 + 3 = 4</span><b class="bonus">별 보너스 +1</b>');
+        const ex = (x, y, sb) => {      // 점수는 실제 규칙 함수로 계산
+          const s0 = R.buildState({ seats: SEATS2, hands: [[x], []], shelf: [y], albums: [[[P('bath', 2, 'golden'), P('bath', 2, 'pom')]], []] });
+          const sc = R.pairScore(s0, 0, s0.hands[0][0], s0.shelf[0]);
+          const line = h('div', 'tex ' + (sc.star ? 'yes' : 'no'));
+          line.append(row([x, y], '', 40), h('span', 'eqn', `${x.r} + ${y.r} = ${x.r + y.r}`), h('b', 'res', sc.star ? '별 +1' : sb));
+          return line;
+        };
         const small = h('div', 'tsmall');
-        const c = P('play', 2, 'golden'), d = P('play', 2, 'hamster');
-        small.append(row([c, d], '', 44), h('span', '', '2 + 2도 4'));
+        small.append(ex(P('bath', 2, 'shihtzu'), P('bath', 2, 'korshort')), ex(P('bath', 1, 'lop'), P('bath', 1, 'hamster'), '별 0'));
         st.append(big, sum, small); pg.stage.append(st);
-        pg.cap.textContent = '같은 장면이면 별 합이 달라도 붙일 수 있어요';
+        pg.cap.textContent = '별 합이 4가 아니어도 짝은 돼요';
         return { big, sum, small };
       },
       async play(o, t) {
         o.sum.classList.remove('on'); o.small.classList.remove('on'); o.big.classList.remove('meet');
         await wait(300); if (t()) return; o.big.classList.add('meet'); await wait(700); if (t()) return;
-        o.sum.classList.add('on'); say('1 더하기 3은 4, 별 보너스 +1'); await wait(900); if (t()) return; o.small.classList.add('on');
+        o.sum.classList.add('on'); say('1 더하기 3은 4, 별 보너스 +1'); await wait(900); if (t()) return; o.small.classList.add('on'); say('2 더하기 2도 4라서 별 +1. 1 더하기 1은 2라서 별 보너스는 없지만 짝은 돼요');
       },
       end(o) { o.big.classList.add('meet'); o.sum.classList.add('on'); o.small.classList.add('on'); },
-      text: '방금 목욕 짝은 1성과 3성. 1 + 3 = 4, 별 보너스 +1. 2 + 2도 4. 같은 장면이면 별 합이 달라도 붙일 수 있어요.',
+      text: '같은 장면 짝의 별을 더해서 정확히 4면 별 보너스 +1. 1 + 3 = 4, 2 + 2 = 4는 +1. 1 + 1 = 2는 보너스가 없지만 짝은 돼요.',
     },
     { // 4. 처음 모은 장면은 한 점 더
       build(pg) {
@@ -125,44 +131,47 @@ export function openTutorial(root, { onClose }) {
       end(o) { o.a.el.style.visibility = o.b.el.style.visibility = 'hidden'; fillSlot(o.al, 'bath', [o.a, o.b]); o.line.classList.add('on'); o.two.classList.add('on'); },
       text: '빈 목욕 칸에 짝이 들어가요. 내 첫 목욕 +1. 같은 장면 1 + 별 합 4 보너스 1 + 내 첫 장면 1 = 3점. 이미 목욕이 있으면 2성 + 2성은 2점.',
     },
-    { // 5. 정리하면 새 사진이 와요
+    { // 5. 정리하면 새 사진이 와요 — ① 내 사진 1장 + 진열대 맨 왼쪽 → 버림(0점) ② 새 사진이 오른쪽에 ③ 내 덱에서 1장
       build(pg) {
         const shelf = [P('nap', 3, 'sloth'), P('snack', 1, 'panda'), P('play', 1, 'capybara'), P('nap', 2, 'giraffe')], hand = [P('bath', 2, 'maltese'), P('snack', 3, 'pom'), P('play', 2, 'lop')];
         const add = P('bath', 1, 'red_panda'), drew = P('nap', 1, 'yorkie');
         const st = h('div', 'tstage s5');
         const sh = row(shelf, '', 54), mid = h('div', 'tpiles');
-        const pool = h('span', 'pile pool', '<i></i><b>27</b>'), disc = h('span', 'pile discard', '<i></i><b>0</b>');
-        const zero = h('b', 'tzero', '0점'); mid.append(pool, zero, disc);
-        const hd = row(hand, '', 66), deck = h('span', 'pile mine', '<i></i><b>12</b>');
+        const pool = h('span', 'pile pool', '<i></i><b>27</b><small>새 사진</small>'), disc = h('span', 'pile discard', '<i></i><b>0</b><small>버림</small>');
+        const tidy = h('span', 'ttidy', IC.tidy + '<b>정리</b>'); mid.append(pool, tidy, disc);
+        const hd = row(hand, '', 66), deck = h('span', 'pile mine', '<i></i><b>12</b><small>내 덱</small>');
         const hw = h('div', 'thand'); hw.append(hd, deck);
-        st.append(sh, mid, hw); pg.stage.append(st);
-        pg.cap.textContent = '짝이 있어도 정리할 수 있어요';
-        return { shelf, hand, add, drew, sh, hd, pool, disc, deck, zero };
+        const steps = h('ol', 'tsteps', '<li>내 사진 1장 + 맨 왼쪽 사진 → 버림 <b>0점</b></li><li>새 사진이 오른쪽에</li><li>내 덱에서 1장</li>');
+        st.append(sh, mid, hw); pg.stage.append(st); pg.extra.append(steps);
+        pg.cap.textContent = '짝이 없을 때 써요';
+        return { shelf, hand, add, drew, sh, hd, pool, disc, deck, tidy, steps };
       },
       async play(o, t) {
+        const li = [...o.steps.children]; li.forEach((x) => x.classList.remove('on'));
         await wait(400); if (t()) return;
         const pick = o.hand[0], left = o.shelf[0];
-        pick.el.classList.add('sel'); left.el.classList.add('out'); await wait(800); if (t()) return;
+        pick.el.classList.add('sel'); left.el.classList.add('out'); o.tidy.classList.add('on'); li[0].classList.add('on'); await wait(1000); if (t()) return;
         const to = rect(o.disc);
         const [r1, r2] = [rect(pick.el), rect(left.el)];
         pick.el.style.visibility = left.el.style.visibility = 'hidden';
         await Promise.all([fly(layer, pick, r1, to, { scale: 0.3 }), fly(layer, left, r2, to, { scale: 0.3, delay: 60 })]); if (t()) return;
-        Snd.play('clack', 0.3); o.disc.querySelector('b').textContent = '2'; o.zero.classList.add('on'); say('정리 0점');
-        await wait(500); if (t()) return;
+        Snd.play('clack', 0.3); o.disc.querySelector('b').textContent = '2'; o.disc.classList.add('hit'); say('내 사진 1장과 맨 왼쪽 사진이 버림으로, 0점');
+        await wait(600); if (t()) return;
         const before = [...o.sh.children].map((e) => rect(e).left);
         left.el.remove();
         [...o.sh.children].forEach((e, i) => { const dx = before[i + 1] - rect(e).left; if (!reduced()) e.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,.7,.3,1)' }); });
-        await wait(500); if (t()) return;
-        const ne = cardEl(o.add, 'enter'); o.sh.append(ne); o.pool.querySelector('b').textContent = '26'; say('남은 셋이 왼쪽으로, 새 사진이 오른쪽에');
-        await wait(700); if (t()) return;
-        pick.el.remove(); const de = cardEl(o.drew, 'draw'); o.hd.append(de); o.deck.querySelector('b').textContent = '11'; say('내 덱에서 한 장');
+        await wait(450); if (t()) return;
+        const ne = cardEl(o.add, 'enter fresh'); o.sh.append(ne); o.pool.querySelector('b').textContent = '26'; li[1].classList.add('on'); say('새 사진이 오른쪽에');
+        await wait(900); if (t()) return;
+        pick.el.remove(); const de = cardEl(o.drew, 'draw fresh'); o.hd.append(de); o.deck.querySelector('b').textContent = '11'; li[2].classList.add('on'); say('내 덱에서 한 장');
       },
       end(o) {
         const pick = o.hand[0], left = o.shelf[0];
-        left.el.remove(); pick.el.remove(); o.sh.append(cardEl(o.add)); o.hd.append(cardEl(o.drew));
-        o.disc.querySelector('b').textContent = '2'; o.pool.querySelector('b').textContent = '26'; o.deck.querySelector('b').textContent = '11'; o.zero.classList.add('on');
+        left.el.remove(); pick.el.remove(); o.sh.append(cardEl(o.add, 'fresh')); o.hd.append(cardEl(o.drew, 'fresh'));
+        o.disc.querySelector('b').textContent = '2'; o.pool.querySelector('b').textContent = '26'; o.deck.querySelector('b').textContent = '11'; o.tidy.classList.add('on');
+        [...o.steps.children].forEach((x) => x.classList.add('on'));
       },
-      text: '고른 내 사진과 진열대 맨 왼쪽 사진이 0점으로 버림 더미에. 남은 셋이 왼쪽으로, 공용 덱 한 장이 오른쪽에, 내 덱에서 한 장.',
+      text: '짝이 없을 때는 정리해요. 내 사진 1장과 진열대 맨 왼쪽 사진을 버리고 0점. 새 사진이 오른쪽에 오고, 내 덱에서 1장 받아요. 짝이 있어도 정리할 수 있어요.',
     },
     { // 6. 직접 짝을 찾아볼까요?
       build(pg) {
