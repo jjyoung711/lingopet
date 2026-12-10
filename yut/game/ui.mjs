@@ -691,9 +691,9 @@ function reactSound(k) {      // 작고 짧은 '뿅' (킬킬 = 도도 · 아놔 
   const seq = k === 'kk' ? [[880, 0], [1100, .07]] : k === 'an' ? [[520, 0], [380, .1]] : [[600, 0], [820, .07], [1180, .14]];
   for (const [f, d] of seq) setTimeout(() => bell(f, .07, .13), d * 1000);
 }
-function showReact(msg) {
+function showReact(msg, mine = false) {      // mine = 내가 보낸 것도 내 화면에 (보내졌는지 확인)
   const room = snapshot?.room, from = msg && typeof msg.from === 'string' ? msg.from : '', k = msg?.k;
-  if (!room?.state || !REACTS[k] || from === snapshot?.self?.id) return;
+  if (!room?.state || !REACTS[k] || (from === snapshot?.self?.id && !mine)) return;
   const i = room.state.players.findIndex(p => p.id === from); if (i < 0) return;
   const now = performance.now(); if (now - (reactSeen.get(from) || 0) < 500) return; reactSeen.set(from, now);
   const box = $('#bubs'); while (box.children.length >= 4) box.firstElementChild.remove();
@@ -720,7 +720,9 @@ $('#react').addEventListener('click', e => {
   const b = e.target.closest('button[data-k]'); if (!b || !reactCh || !snapshot?.self?.id) return;
   const now = performance.now(); if (now - reactSent < 900) return; reactSent = now;
   unlockAudio(); b.classList.remove('sent'); void b.offsetWidth; b.classList.add('sent');
-  reactCh.send({ type: 'broadcast', event: 'r', payload: { k: b.dataset.k, from: snapshot.self.id } }).catch(() => {});
+  const payload = { k: b.dataset.k, from: snapshot.self.id };
+  reactCh.send({ type: 'broadcast', event: 'r', payload }).catch(() => {});
+  showReact(payload, true);      // 내 말풍선도 내 화면에
 });
 window.__yutDispose = () => { const c = reactCh; reactCh = null; reactRoom = ''; if (c) { try { host?.dropChannel?.(c); } catch { /* 무시 */ } } };
 window.addEventListener('pagehide', () => window.__yutDispose());
