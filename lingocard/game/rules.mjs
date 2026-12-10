@@ -1,11 +1,20 @@
-// 링고 카드 한판 — 규칙 엔진 (순수 함수 · 게임 화면 · 튜토리얼 · 서버(supabase/functions/lingocard)가 같은 파일을 씀)
-// 규칙 v2 (2~4인): 같은 장면 짝 +1 · 별 합 4 +1 · 내 앨범 첫 장면 +1 · 각자 6턴 · 진열대 4장
+// 링고카드 — 규칙 엔진 (순수 함수 · 게임 화면 · 튜토리얼 · 서버(supabase/functions/lingocard)가 같은 파일을 씀)
+// 규칙 v3 (2~4인 · "모아서 한 번에 붙이기"): 내 턴에 하나만
+//   · 가져오기 take  — 진열대 사진 1장을 내 손으로 (손패 최대 6장 · 가져간 사진은 모두가 봄)
+//   · 붙이기  meld  — 진열대 사진 1장 + 같은 장면 내 사진 1장 이상을 한 묶음으로 앨범에. 묶음 장수 2·3·4·5장 = 1·3·6·10점
+//   · 정리    tidy  — 내 사진 1장 + 진열대 사진 1장을 버림
+//   턴이 끝나면 진열대를 채우고(새 사진은 맨 오른쪽) 내 덱에서 1장. 각자 8턴.
+//   끝나면: 장면마다 앨범의 별 합이 혼자 가장 많은 사람 = 장면 왕 +3 · 네 장면을 모두 모은 사람 +3
 //   · 매치용 카드 ID(p0-03, c17 …)는 섞은 뒤에 붙임 → ID만 보고는 무슨 카드인지 알 수 없음. 포토카드 정의 ID(m)·소장 번호(own)와는 따로
-export const RULES = 2;
+//   · 설계 근거(모의 대전): test/design_sim.mjs · design_sim2.mjs — 생각하는 쪽 승률이 예전 규칙 51% → 78%
+export const RULES = 3;
 export const SCENES = ['snack', 'bath', 'nap', 'play'];
 export const SCENE_KO = { snack: '간식', bath: '목욕', nap: '낮잠', play: '놀이' };
 export const STARS = [1, 2, 2, 3];      // 장면마다 1성 1장 · 2성 2장 · 3성 1장 → 16장
-export const TURNS = 6, HAND = 3, SHELF = 4;
+export const TURNS = 8, HAND = 3, HAND_MAX = 6, SHELF = 4, KING = 3, COMPLETE = 3;
+export const TABLE = [0, 0, 1, 3, 6, 10, 15, 21];      // 묶음 장수 → 점수 (한 장 더 붙일 때마다 +2, +3, +4 …)
+export const groupPoints = (n) => TABLE[Math.max(0, Math.min(n | 0, TABLE.length - 1))];
+export const poolSets = (n) => (n <= 3 ? 2 : 3);      // 공용 덱: 2·3인 32장 · 4인 48장 → 끝까지 진열대 4장
 
 /* 포토카드 시리즈 LP01 정의 (build/pc/photocards.js와 같은 순서 — 그림 파일 번호 = 순서 + 1) */
 export const TIERS = {
@@ -63,10 +72,10 @@ export function ownedDeck(breed, owned) {
   });
   return deck;
 }
-/* 공용 덱: 2인 16장(1세트) · 3·4인 32장(2세트). 그림의 펫은 장마다 무작위 */
+/* 공용 덱. 그림의 펫은 장마다 무작위 */
 export function poolDeck(n, rng = Math.random) {
   const out = [];
-  for (let k = 0; k < (n === 2 ? 1 : 2); k++) for (const s of SCENES) STARS.forEach((r, i) => out.push({ s, r, m: FREE[s][i], b: BREEDS[Math.floor(rng() * BREEDS.length)], st: r < 3 && rng() < 0.3 ? 'baby' : 'adult' }));      // 아기 그림은 1·2성만
+  for (let k = 0; k < poolSets(n); k++) for (const s of SCENES) STARS.forEach((r, i) => out.push({ s, r, m: FREE[s][i], b: BREEDS[Math.floor(rng() * BREEDS.length)], st: r < 3 && rng() < 0.3 ? 'baby' : 'adult' }));      // 아기 그림은 1·2성만
   return out;
 }
 const composition = (list) => { const c = {}; for (const x of list) { const k = x.s + x.r; c[k] = (c[k] || 0) + 1; } return c; };
@@ -80,7 +89,7 @@ function checkDeck(list, sets) {
 export function createMatch({ seats, decks, pool, rng = Math.random, first = null, gid = '' }) {
   const n = seats.length;
   if (n < 2 || n > 4 || decks.length !== n) throw new Error('seats');
-  decks.forEach((d) => checkDeck(d, 1)); checkDeck(pool, n === 2 ? 1 : 2);
+  decks.forEach((d) => checkDeck(d, 1)); checkDeck(pool, poolSets(n));
   const cards = {};
   const mk = (prefix, list) => shuffle(list, rng).map((c, i) => { const id = prefix + String(i).padStart(2, '0'); cards[id] = c; return id; });
   const dk = decks.map((d, i) => mk('p' + i + '-', d));
@@ -88,10 +97,10 @@ export function createMatch({ seats, decks, pool, rng = Math.random, first = nul
   const hands = dk.map((d) => d.splice(0, HAND));
   const shelf = pl.splice(0, SHELF);
   return { v: RULES, gid: String(gid || ''), n, seats: seats.map((s) => ({ id: s.id || null, name: String(s.name || '친구'), pet: String(s.pet || 'maltese'), ai: !!s.ai, left: false, auto: false })),
-    cards, decks: dk, hands, pool: pl, shelf, discard: [], albums: seats.map(() => []), scores: seats.map(() => 0),
-    first: Number.isInteger(first) ? ((first % n) + n) % n : Math.floor(rng() * n), turn: 0, phase: 'play', last: null, result: null };
+    cards, decks: dk, hands, pool: pl, shelf, discard: [], albums: seats.map(() => []), scores: seats.map(() => 0), known: seats.map(() => []),
+    first: Number.isInteger(first) ? ((first % n) + n) % n : Math.floor(rng() * n), turn: 0, phase: 'play', last: null, log: [], result: null };
 }
-/* 정해 둔 카드로 판 만들기 (튜토리얼·시험용 — 섞지 않음). parts = { seats, hands:[[card…]…], shelf:[card…], decks, pool, albums:[[[a,b]…]…] } */
+/* 정해 둔 카드로 판 만들기 (튜토리얼·시험용 — 섞지 않음). parts = { seats, hands:[[card…]…], shelf:[card…], decks, pool, albums:[[[card…]…]…], known:[[손패 번호…]…] } */
 export function buildState(parts) {
   const cards = {}; let k = 0;
   const id = (c, p) => { const i = p + String(k++).padStart(2, '0'); cards[i] = c; return i; };
@@ -99,38 +108,30 @@ export function buildState(parts) {
   const s = { v: RULES, gid: parts.gid || 'practice', n, seats: parts.seats.map((x) => ({ id: x.id || null, name: x.name || '', pet: x.pet || 'maltese', ai: !!x.ai, left: false, auto: false })), cards,
     hands: parts.hands.map((h, i) => h.map((c) => id(c, 'p' + i + '-'))), shelf: parts.shelf.map((c) => id(c, 'c')),
     decks: (parts.decks || parts.seats.map(() => [])).map((d, i) => d.map((c) => id(c, 'p' + i + '-'))), pool: (parts.pool || []).map((c) => id(c, 'c')),
-    discard: [], albums: parts.seats.map(() => []), scores: parts.seats.map(() => 0), first: parts.first || 0, turn: parts.turn || 0, phase: 'play', last: null, result: null };
-  (parts.albums || []).forEach((al, i) => al.forEach(([a, b]) => {
-    const ia = id(a, 'p' + i + '-'), ib = id(b, 'c'), sc = pairScore(s, i, ia, ib);
-    s.albums[i].push({ a: ia, b: ib, pts: sc.total, bonus: { pair: sc.pair, star: sc.star, first: sc.first } }); s.scores[i] += sc.total;
-  }));
+    discard: [], albums: parts.seats.map(() => []), scores: parts.seats.map(() => 0), known: parts.seats.map(() => []), first: parts.first || 0, turn: parts.turn || 0, phase: 'play', last: null, log: [], result: null };
+  (parts.albums || []).forEach((al, i) => al.forEach((g) => { const ids = g.map((c, j) => id(c, j === g.length - 1 ? 'c' : 'p' + i + '-')), pts = groupPoints(ids.length); s.albums[i].push({ cards: ids, pts }); s.scores[i] += pts; }));
+  (parts.known || []).forEach((ks, i) => ks.forEach((j) => s.known[i].push(s.hands[i][j])));
   return s;
 }
 
 export const current = (s) => (s.first + s.turn) % s.n;
-/* 그 좌석이 끝낸 턴 수 · 지금(또는 다음) 턴 번호 1~6 */
+/* 그 좌석이 끝낸 턴 수 · 지금(또는 다음) 턴 번호 1~8 */
 export function turnsDone(s, seat) { const off = ((seat - s.first) % s.n + s.n) % s.n; return s.turn > off ? Math.floor((s.turn - off - 1) / s.n) + 1 : 0; }
 export const turnNo = (s, seat) => Math.min(TURNS, turnsDone(s, seat) + 1);
-export const scenesOf = (s, seat) => { const out = []; for (const p of s.albums[seat]) { const sc = s.cards[p.a].s; if (!out.includes(sc)) out.push(sc); } return out; };
 
-/* 짝 점수: 같은 장면 +1 · 별 합이 정확히 4면 +1 · 이번 판 내 앨범에 처음 붙이는 장면이면 +1. 장면이 다르면 null (짝이 아님) */
-export function pairScore(s, seat, handId, shelfId) {
-  const a = s.cards[handId], b = s.cards[shelfId];
-  if (!a || !b || a.s !== b.s) return null;
-  const star = a.r + b.r === 4 ? 1 : 0, first = s.albums[seat].some((p) => s.cards[p.a].s === a.s) ? 0 : 1;
-  return { pair: 1, star, first, total: 1 + star + first };
+/* ── 점수 ── albums[좌석] = 묶음들, 묶음.cards = 카드({s, r}) 배열 (화면의 view도 같은 모양이라 같은 함수를 씀) */
+export const albumsOf = (s) => s.albums.map((al) => al.map((g) => ({ cards: g.cards.map((id) => s.cards[id]), pts: g.pts })));
+export function tally(albums) {      // 좌석마다 장면별 별 합(st)·장수(ct)
+  return albums.map((al) => { const st = { snack: 0, bath: 0, nap: 0, play: 0 }, ct = { snack: 0, bath: 0, nap: 0, play: 0 }; for (const g of al) for (const c of g.cards) { st[c.s] += c.r; ct[c.s]++; } return { st, ct }; });
 }
-/* 지금 할 수 있는 행동: 짝(손패 × 같은 장면 진열 카드) + 정리(손패 아무 장 + 진열대 맨 왼쪽) */
-export function options(s, seat) {
-  const pairs = [], tidy = [];
-  if (s.phase !== 'play' || current(s) !== seat) return { pairs, tidy };
-  for (const h of s.hands[seat]) {
-    for (const t of s.shelf) { const sc = pairScore(s, seat, h, t); if (sc) pairs.push({ kind: 'pair', hand: h, shelf: t, pts: sc.total, bonus: sc }); }
-    if (s.shelf.length) tidy.push({ kind: 'tidy', hand: h, shelf: s.shelf[0] });
-  }
-  return { pairs, tidy };
+/* 장면 왕: 그 장면 별 합이 혼자 가장 많은 좌석 (0이거나 동점이면 -1 = 왕 없음) */
+export function kingsOf(T) {
+  return SCENES.map((sc) => { const v = T.map((x) => x.st[sc]), top = Math.max(...v); if (top <= 0) return -1; const who = []; v.forEach((x, i) => { if (x === top) who.push(i); }); return who.length === 1 ? who[0] : -1; });
 }
-
+export function totalsOf(albums) {
+  const T = tally(albums), K = kingsOf(T);
+  return albums.map((al, i) => { const meld = al.reduce((a, g) => a + g.pts, 0), king = K.filter((k) => k === i).length * KING, complete = SCENES.every((sc) => T[i].ct[sc] > 0) ? COMPLETE : 0; return { meld, king, complete, total: meld + king + complete }; });
+}
 /* 순위: 나간 좌석은 우승 자격 없음 · 2인 동점 = 무승부 · 3·4인 최고점 동점 = 그 사람들만 공동 1위 (튜토리얼도 이 함수를 씀) */
 export function standings(scores, left = [], n = scores.length) {
   const ok = scores.map((_, i) => !left[i]);
@@ -139,37 +140,58 @@ export function standings(scores, left = [], n = scores.length) {
   return { winners, tie: winners.length > 1 ? (n === 2 ? 'draw' : 'joint') : null };
 }
 function finish(s, ending) {
+  const A = albumsOf(s), parts = totalsOf(A), scores = parts.map((p) => p.total);
   let r;
   if (ending === 'forfeit') r = { winners: s.seats.map((x, i) => (!x.left && !x.ai ? i : -1)).filter((i) => i >= 0).slice(0, 1), tie: null };
-  else r = standings(s.scores, s.seats.map((x) => x.left), s.n);
-  s.phase = 'over'; s.result = { ending, scores: s.scores.slice(), winners: r.winners, tie: r.tie };
+  else r = standings(scores, s.seats.map((x) => x.left), s.n);
+  s.phase = 'over'; s.result = { ending, scores, parts, kings: kingsOf(tally(A)), winners: r.winners, tie: r.tie };
 }
 
-/* 한 턴 확정: 두 카드 이동 · 득점 · 진열대 보충(왼쪽으로 당기고 새 카드는 맨 오른쪽) · 내 덱에서 한 장 · 턴 증가 — 마지막 턴에도 보충까지 한 뒤 끝 */
+/* 지금 할 수 있는 행동: 붙이기(진열대 카드마다 같은 장면 손패 전부) · 가져오기(손패가 6장 미만일 때) · 정리 */
+export function options(s, seat) {
+  const melds = [], takes = [];
+  if (s.phase !== 'play' || current(s) !== seat) return { melds, takes, tidy: false };
+  const hand = s.hands[seat];
+  for (const t of s.shelf) {
+    const g = hand.filter((id) => s.cards[id].s === s.cards[t].s);
+    if (g.length) melds.push({ kind: 'meld', shelf: t, hand: g, pts: groupPoints(g.length + 1) });
+    if (hand.length < HAND_MAX) takes.push({ kind: 'take', shelf: t });
+  }
+  return { melds, takes, tidy: hand.length > 0 && s.shelf.length > 0 };
+}
+
+/* 한 턴 확정: 카드 이동 · 득점 · 진열대 보충(왼쪽으로 당기고 새 카드는 맨 오른쪽) · 내 덱에서 한 장 · 턴 증가 — 마지막 턴에도 보충까지 한 뒤 끝 */
 export function act(s, seat, a) {
   if (s.phase !== 'play') return { ok: false, why: 'over' };
   if (current(s) !== seat) return { ok: false, why: 'turn' };
-  const hand = s.hands[seat], hi = hand.indexOf(a && a.hand);
-  if (hi < 0) return { ok: false, why: 'hand' };
-  let ti, pts = 0, bonus = null;
-  if (a.kind === 'pair') {
-    ti = s.shelf.indexOf(a.shelf);
-    if (ti < 0) return { ok: false, why: 'shelf' };
-    const sc = pairScore(s, seat, a.hand, a.shelf);
-    if (!sc) return { ok: false, why: 'scene' };
-    pts = sc.total; bonus = { pair: sc.pair, star: sc.star, first: sc.first };
-  } else if (a.kind === 'tidy') {
-    if (!s.shelf.length) return { ok: false, why: 'shelf' };
-    ti = 0;
+  const hand = s.hands[seat], kind = a && a.kind, ti = s.shelf.indexOf(a && a.shelf);
+  if (ti < 0) return { ok: false, why: 'shelf' };
+  const tc = s.cards[a.shelf];
+  let used = [], pts = 0;
+  if (kind === 'take') { if (hand.length >= HAND_MAX) return { ok: false, why: 'full' }; }
+  else if (kind === 'meld') {
+    let ids = Array.isArray(a.hand) && a.hand.length ? a.hand : hand.filter((id) => s.cards[id].s === tc.s);      // 고르지 않으면 같은 장면 손패 전부
+    ids = ids.filter((id, i) => ids.indexOf(id) === i);
+    if (!ids.length) return { ok: false, why: 'scene' };
+    for (const id of ids) { if (!hand.includes(id)) return { ok: false, why: 'hand' }; if (s.cards[id].s !== tc.s) return { ok: false, why: 'scene' }; }
+    used = ids.slice(); pts = groupPoints(used.length + 1);
+  } else if (kind === 'tidy') {
+    const id = Array.isArray(a.hand) ? a.hand[0] : a.hand;
+    if (!hand.includes(id)) return { ok: false, why: 'hand' };
+    used = [id];
   } else return { ok: false, why: 'kind' };
-  const h = hand.splice(hi, 1)[0], t = s.shelf.splice(ti, 1)[0];
-  if (a.kind === 'pair') { s.albums[seat].push({ a: h, b: t, pts, bonus }); s.scores[seat] += pts; }
-  else s.discard.push(h, t);
+  s.shelf.splice(ti, 1);
+  for (const id of used) { hand.splice(hand.indexOf(id), 1); const k = s.known[seat].indexOf(id); if (k >= 0) s.known[seat].splice(k, 1); }
+  if (kind === 'take') { hand.push(a.shelf); s.known[seat].push(a.shelf); }
+  else if (kind === 'meld') { s.albums[seat].push({ cards: used.concat([a.shelf]), pts }); s.scores[seat] += pts; }
+  else if (!s.sim) s.discard.push(...used, a.shelf);
   const add = s.pool.length ? s.pool.shift() : null; if (add) s.shelf.push(add);
-  const drew = s.decks[seat].length ? s.decks[seat].shift() : null; if (drew) hand.push(drew);
+  const drew = hand.length < HAND_MAX && s.decks[seat].length ? s.decks[seat].shift() : null; if (drew) hand.push(drew);
   s.turn += 1;
-  s.last = { n: s.turn, seat, kind: a.kind, hand: h, shelf: t, pts, bonus, add, drew, auto: !!a.auto };
-  s.log = (s.log || []).concat([s.last]).slice(-12);      // 화면이 차례대로 보여 줄 최근 턴들 (AI·대신 둔 턴이 이어져도)
+  if (!s.sim) {
+    s.last = { n: s.turn, seat, kind, hand: used, shelf: a.shelf, pts, add, drew, auto: !!a.auto };
+    s.log = (s.log || []).concat([s.last]).slice(-12);      // 화면이 차례대로 보여 줄 최근 턴들 (AI·대신 둔 턴이 이어져도)
+  }
   if (s.turn >= s.n * TURNS) finish(s, 'normal');
   return { ok: true, event: s.last };
 }
@@ -183,44 +205,91 @@ export function leave(s, seat) {
   return true;
 }
 
-/* AI: 예상 점수가 가장 높은 짝(같으면 그중 무작위) · 쉬움이면 가능한 짝 중 무작위 · 짝이 없으면 손패를 골라 정리 */
-export function botMove(s, seat, rng = Math.random, easy = false) {
-  const { pairs, tidy } = options(s, seat);
-  if (pairs.length) {
-    const top = easy ? pairs : pairs.filter((p) => p.pts === Math.max(...pairs.map((x) => x.pts)));
-    const p = top[Math.floor(rng() * top.length)];
-    return { kind: 'pair', hand: p.hand, shelf: p.shelf };
+/* ── AI ──
+   simpleMove: k장이 모일 때까지 모았다가 붙임 (끝이 가까우면 있는 대로) — 쉬운 상대 · 끝까지 두어 보기의 기본 수
+   botMove: 자기 손패와 공개된 것만 보고, 가려진 카드를 여러 가지로 가정해 끝까지 두어 본 뒤 가장 많이 이기는 수 (남의 손패·덱 순서는 보지 않음) */
+export function simpleMove(s, seat, rng = Math.random, k = 3) {
+  const hand = s.hands[seat], by = {};
+  for (const id of hand) (by[s.cards[id].s] = by[s.cards[id].s] || []).push(id);
+  const left = TURNS - turnsDone(s, seat);      // 이번 턴을 포함해 남은 내 턴
+  let best = null, take = null;
+  for (const t of s.shelf) {
+    const c = s.cards[t], g = by[c.s];
+    if (g) { const v = (g.length + 1) * 10 + c.r; if (!best || v > best.v) best = { v, size: g.length + 1, shelf: t, hand: g }; }
+    const tv = (g ? g.length : 0) * 10 + c.r + rng() * 0.5; if (!take || tv > take.v) take = { v: tv, shelf: t };
   }
-  if (!tidy.length) return null;
-  const have = scenesOf(s, seat);
-  const keep = (id) => { const c = s.cards[id]; return (have.includes(c.s) ? 0 : 2) + (c.r === 2 ? 1 : 0); };      // 첫 장면 보너스가 남은 장면 · 2성(별 합 4가 쉬움)은 아낌
-  const low = Math.min(...tidy.map((t) => keep(t.hand))), pick = tidy.filter((t) => keep(t.hand) === low);
-  return { kind: 'tidy', hand: pick[Math.floor(rng() * pick.length)].hand };
+  if (best && (best.size >= k || left <= 2)) return { kind: 'meld', shelf: best.shelf, hand: best.hand.slice() };
+  if (hand.length < HAND_MAX && take) return { kind: 'take', shelf: take.shelf };
+  if (best) return { kind: 'meld', shelf: best.shelf, hand: best.hand.slice() };
+  if (!hand.length || !s.shelf.length) return null;
+  let junk = hand[0], jv = 1e9;      // 정리: 혼자뿐인 장면의 별 낮은 사진
+  for (const id of hand) { const c = s.cards[id], v = by[c.s].length * 10 + c.r; if (v < jv) { jv = v; junk = id; } }
+  return { kind: 'tidy', hand: [junk], shelf: s.shelf[Math.floor(rng() * s.shelf.length)] };
+}
+const simCopy = (s) => ({ sim: true, v: s.v, n: s.n, cards: s.cards, seats: s.seats, decks: s.decks.map((x) => x.slice()), hands: s.hands.map((x) => x.slice()), pool: s.pool.slice(), shelf: s.shelf.slice(), discard: [],
+  albums: s.albums.map((x) => x.slice()), scores: s.scores.slice(), known: s.known.map((x) => x.slice()), first: s.first, turn: s.turn, phase: s.phase, result: null });
+function imagine(s, me, rng) {      // 내가 모르는 것(남의 가려진 손패 · 모든 덱 순서)을 가능한 한 가지로 정함 — 남이 진열대에서 가져간 사진은 알고 있음
+  const d = simCopy(s);
+  d.pool = shuffle(d.pool, rng); d.decks[me] = shuffle(d.decks[me], rng);
+  for (let i = 0; i < d.n; i++) if (i !== me) {
+    const kn = d.hands[i].filter((id) => d.known[i].includes(id)), hidden = d.hands[i].filter((id) => !d.known[i].includes(id));
+    const all = shuffle(hidden.concat(d.decks[i]), rng);
+    d.hands[i] = kn.concat(all.slice(0, hidden.length)); d.decks[i] = all.slice(hidden.length);
+  }
+  return d;
+}
+export function botMove(s, seat, rng = Math.random, opts = {}) {
+  if (s.phase !== 'play' || current(s) !== seat) return null;
+  const K = opts.k == null ? 8 : opts.k, o = options(s, seat), hand = s.hands[seat];
+  if (opts.easy || K <= 0) return simpleMove(s, seat, rng, opts.easy ? 2 : 3);
+  const cand = o.melds.map((m) => ({ kind: 'meld', shelf: m.shelf, hand: m.hand.slice() })).concat(o.takes.map((t) => ({ kind: 'take', shelf: t.shelf })));
+  if (o.tidy) {      // 정리 후보: 가장 덜 아까운 손패 + 진열대 카드마다
+    const cnt = {}; for (const id of hand) cnt[s.cards[id].s] = (cnt[s.cards[id].s] || 0) + 1;
+    let junk = hand[0], jv = 1e9; for (const id of hand) { const c = s.cards[id], v = cnt[c.s] * 10 + c.r; if (v < jv) { jv = v; junk = id; } }
+    for (const t of s.shelf) cand.push({ kind: 'tidy', hand: [junk], shelf: t });
+  }
+  if (!cand.length) return null;
+  if (cand.length === 1) return cand[0];
+  const tot = cand.map(() => 0);
+  for (let k = 0; k < K; k++) {
+    const d0 = imagine(s, seat, rng);
+    for (let i = 0; i < cand.length; i++) {
+      const d = simCopy(d0);
+      act(d, seat, cand[i]);
+      let guard = 0;
+      while (d.phase === 'play' && guard++ < 64) { const c = current(d), mv = simpleMove(d, c, rng, 3); if (!mv || !act(d, c, mv).ok) break; }
+      if (d.phase === 'play') finish(d, 'normal');
+      const sc = d.result.scores, top = Math.max(...sc), w = sc.filter((x) => x === top).length, rest = Math.max(...sc.filter((_, j) => j !== seat));
+      tot[i] += (sc[seat] === top ? 1 / w : 0) + 0.02 * (sc[seat] - rest);
+    }
+  }
+  let b = 0; for (let i = 1; i < cand.length; i++) if (tot[i] > tot[b] + 1e-9) b = i;
+  return cand[b];
 }
 
-/* 한 좌석이 볼 수 있는 것만: 공개 상태(진열대·앨범·버림 더미·점수·장수) + 내 손패. 남의 손패·덱·공용 덱은 장수만 */
+/* 한 좌석이 볼 수 있는 것만: 공개 상태(진열대·앨범·버림 더미·점수·장수·진열대에서 가져간 사진) + 내 손패. 남의 가려진 손패·덱·공용 덱은 장수만 */
 export function viewFor(s, seat) {
   const card = (id) => (id ? Object.assign({ id }, s.cards[id]) : null);
-  const L = s.last;
-  const ev = (e) => ({ n: e.n, seat: e.seat, kind: e.kind, hand: card(e.hand), shelf: card(e.shelf), pts: e.pts, bonus: e.bonus, add: card(e.add), drew: e.drew ? (e.seat === seat ? card(e.drew) : true) : null, auto: !!e.auto });
+  const ev = (e) => ({ n: e.n, seat: e.seat, kind: e.kind, hand: e.hand.map(card), shelf: card(e.shelf), pts: e.pts, add: card(e.add), drew: e.drew ? (e.seat === seat ? card(e.drew) : true) : null, auto: !!e.auto });
   return {
-    v: s.v, gid: s.gid, n: s.n, me: seat, first: s.first, turn: s.turn, cur: s.phase === 'play' ? current(s) : -1, phase: s.phase,
+    v: s.v, gid: s.gid, n: s.n, me: seat, first: s.first, turn: s.turn, turns: TURNS, cur: s.phase === 'play' ? current(s) : -1, phase: s.phase,
     seats: s.seats.map((x, i) => ({ name: x.name, pet: x.pet, ai: x.ai, left: x.left, auto: x.auto, score: s.scores[i], hand: s.hands[i].length, deck: s.decks[i].length,
-      album: s.albums[i].map((p) => ({ a: card(p.a), b: card(p.b), pts: p.pts, bonus: p.bonus })) })),
+      known: s.known[i].map(card), album: s.albums[i].map((g) => ({ cards: g.cards.map(card), pts: g.pts })) })),
     shelf: s.shelf.map(card), pool: s.pool.length, discard: { count: s.discard.length, top: s.discard.slice(-2).map(card) },
     hand: seat >= 0 && s.hands[seat] ? s.hands[seat].map(card) : [],
-    last: L ? ev(L) : null, log: (s.log || []).map(ev),
+    last: s.last ? ev(s.last) : null, log: (s.log || []).map(ev),
     result: s.result,
   };
 }
 
-/* 카드 보존 검사: 매치 ID로 서로 다른 카드는 한 곳에만 · 전체 48/80/96장 */
+/* 카드 보존 검사: 매치 ID로 서로 다른 카드는 한 곳에만 · 전체 = 인원×16 + 공용 덱 */
 export function audit(s) {
   const seen = new Map();
   const put = (id, where) => { if (seen.has(id)) throw new Error('card twice: ' + id + ' ' + seen.get(id) + '/' + where); if (!s.cards[id]) throw new Error('unknown card ' + id); seen.set(id, where); };
   s.decks.forEach((d, i) => d.forEach((id) => put(id, 'deck' + i))); s.hands.forEach((h, i) => h.forEach((id) => put(id, 'hand' + i)));
   s.pool.forEach((id) => put(id, 'pool')); s.shelf.forEach((id) => put(id, 'shelf')); s.discard.forEach((id) => put(id, 'discard'));
-  s.albums.forEach((al, i) => al.forEach((p) => { put(p.a, 'album' + i); put(p.b, 'album' + i); }));
+  s.albums.forEach((al, i) => al.forEach((g) => g.cards.forEach((id) => put(id, 'album' + i))));
+  s.known.forEach((kn, i) => kn.forEach((id) => { if (!s.hands[i].includes(id)) throw new Error('known card not in hand ' + id); }));
   const total = Object.keys(s.cards).length;
   if (seen.size !== total) throw new Error('card lost: ' + seen.size + '/' + total);
   return total;
