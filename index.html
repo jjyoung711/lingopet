@@ -13943,24 +13943,12 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       try {
         artwork = await prepareFeedingArt(kind);
         if (!alive()) return;
-        // Both cups on the paired fixture are empty. Fill the requested side
-        // when reachable, or use its other cup when furniture blocks the way.
-        let cup = food;
-        let spot = roomFeedingSpot(cup);
+        // 밥은 밥 칸, 물은 물 칸 — 막혀도 반대쪽 칸으로 바꾸지 않음 (같은 칸에 밥과 물이 같이 담기던 문제)
+        const cup = food;
+        const spot = roomFeedingSpot(cup);
         if (!spot) return;
         let plan = await planFeeding(artwork,spot);
         if (!alive()) return;
-        const preferredFits = feedingSpace(plan,spot);
-        if (!preferredFits || plan.gap > 8) {
-          const other = roomFeedingSpot(!cup);
-          if (other && other.el === spot.el && Math.abs(other.cx - spot.cx) > 3) {
-            const alternate = await planFeeding(artwork,other);
-            if (!alive()) return;
-            if (feedingSpace(alternate,other) && (!preferredFits || alternate.gap + 3 < plan.gap)) {
-              cup = !cup; spot = other; plan = alternate;
-            }
-          }
-        }
         if (!feedingSpace(plan,spot)) { note('Move the bowl a little so your pet can stand beside it.'); return; }
         feedingPhase(kind,'pour');
         await clearPour(spot,life,-plan.facing);
