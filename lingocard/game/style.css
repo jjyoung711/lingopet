@@ -81,12 +81,13 @@ dialog::backdrop{background:#34302455}
 @keyframes tutping{50%{box-shadow:0 0 0 7px #f5b81c44,0 2px 8px #5b4a2a22}}
 .start{position:absolute;inset:0;display:grid;place-items:center;background:#fbf8f0;overflow:hidden}
 .start::before{content:"";position:absolute;width:min(70vw,300px);aspect-ratio:.716;border-radius:18px;background:#fff;box-shadow:-70px 18px 0 -6px #f6e6d8,70px 18px 0 -6px #e3eef3;transform:rotate(-4deg);opacity:.5;pointer-events:none}
-.lc-title{position:relative;display:flex;justify-content:center;align-items:baseline;line-height:1;letter-spacing:-.06em;font-weight:900;font-size:0}
-.lc-title span{display:block}
-.lc-title .t1{font-size:clamp(54px,19vw,92px);background:linear-gradient(180deg,#ff8f87,#ef5f6a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #cf4757) drop-shadow(0 7px 8px rgba(120,60,40,.16))}
-.lc-title .t2{font-size:clamp(54px,19vw,92px);background:linear-gradient(180deg,#ffc35c,#f39a1e 75%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #d47c14) drop-shadow(0 7px 8px rgba(120,60,40,.16))}
-.lc-title::after{content:"";position:absolute;right:-18px;top:46%;width:22px;height:22px;background:#f8c430;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.lc-title::before{content:"";position:absolute;left:-20px;top:12%;width:16px;height:16px;background:#f8c430;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.lc-title{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto;line-height:1.04;letter-spacing:-.06em;font-weight:900;font-size:0;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif}
+.lc-title span{display:block;font-size:clamp(52px,17vw,84px);white-space:nowrap}
+.lc-title .t1{background:linear-gradient(180deg,#ff8f87,#ef5f6a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #cf4757) drop-shadow(0 7px 8px rgba(120,60,40,.16))}
+.lc-title .t2{background:linear-gradient(180deg,#ffc35c,#f39a1e 75%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #d47c14) drop-shadow(0 7px 8px rgba(120,60,40,.16))}
+.lc-title::before,.lc-title::after{content:"";position:absolute;background:#f8c430;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.lc-title::before{left:-14px;top:14%;width:16px;height:16px}
+.lc-title::after{right:-14px;top:52%;width:22px;height:22px}
 /* 카드 */
 .card{--cw:84px;position:relative;width:var(--cw);aspect-ratio:504/704;border-radius:calc(var(--cw)*.11);background:#fff;box-shadow:0 2px 0 #00000012,0 4px 12px #5b4a2a1f;overflow:hidden;flex:none;user-select:none;-webkit-user-select:none;transition:transform .16s ease,opacity .2s,box-shadow .16s,filter .2s}
 .card .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -644,6 +645,14 @@ dialog::backdrop{background:#34302455}
 @media(prefers-reduced-motion:reduce){.slot .goal.reveal,.rest.late,.pile .nxc,.intro .glr{animation:none}}
 /* 튜토리얼: 덱 위 사진 · 남은 손패 · 비밀 목표 */
 .s8v .zneg{color:#c4402f}
+.s8v .zeye{display:inline-grid;width:26px;height:26px;color:#8a8372}
+.s8v .zeye svg{width:100%;height:100%}
+.s9w{gap:8px;align-content:start}
+.s9w .tzoom{padding:6px 12px 5px;gap:4px}
+.s9w .tzoom .teq{padding:2px 6px}
+.twhy{display:grid;gap:5px;padding:8px 14px;border-radius:14px;background:#fff;opacity:.15;transition:opacity .3s}
+.twhy.on{opacity:1}
+.twhy p{margin:0;font:800 12.5px/1.4 system-ui,sans-serif;color:#5a5446;word-break:keep-all}
 .s8v .zgoal{display:inline-flex;align-items:center;gap:6px;color:var(--scc)}
 .s8v .zgoal svg{width:30px;height:30px}
 .s8v .zgoal svg:first-child{color:#f5b81c}
