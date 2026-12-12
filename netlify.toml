@@ -1,6 +1,7 @@
 # LingoPet: 이미 완성된 정적 파일이라 빌드 없이 그대로 배포
+# source/ 는 소스 보관용이라 배포(공개 사이트)에서 뺌
 # Netlify 크레딧 아끼기: 커밋 메시지에 [deploy]가 있을 때만 실제 배포 (나머지 푸시는 GitHub에만 저장되고 Netlify는 건너뜀)
 [build]
   publish = "."
-  command = ""
+  command = "rm -rf source"
   ignore = "git log -1 --pretty=%B | grep -qF '[deploy]' && exit 1 || exit 0"
