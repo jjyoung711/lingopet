@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8f0">
+  <title>오목 · LingoPet</title>
+  <link rel="stylesheet" href="ui.css">
+  <script defer src="assets/pets/manifest.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <main id="app" data-screen="lobby">
+    <nav class="toolbar" aria-label="게임 메뉴">
+      <button id="own-pet" class="pet-button" type="button" title="미리보기에서 내 펫 고르기"><img id="own-face" alt=""><span>내 펫</span></button>
+      <button id="back" class="tool-button" type="button" aria-label="시작 화면으로" title="시작 화면으로" hidden></button>
+      <span class="toolbar-spacer"></span>
+      <button id="rules" class="tool-button" type="button" aria-label="놀이 방법" title="놀이 방법">?</button>
+      <button id="sound" class="tool-button" type="button"></button>
+    </nav>
+    <section id="lobby" class="lobby" aria-label="오목 시작">
+      <div class="ask-box">
+        <h1 class="ask-title" aria-label="오목 한 판?"><span class="l1">오목</span><span class="l2">한 판?</span></h1>
+        <div class="ask-row">
+          <button class="ask-btn ask-fr" id="go-friend" type="button" aria-label="친구 초대" title="친구 초대"></button>
+          <button class="ask-btn ask-ai" id="go-ai" type="button" aria-label="AI와 하기" title="AI와 하기"></button>
+        </div>
+      </div>
+    </section>
+    <section id="match" class="match" aria-label="오목 대국" hidden>
+      <header class="match-title"><h1 id="game-title" tabindex="-1">오목</h1><span id="match-kind">AI 대국</span></header>
+      <div id="seats" class="seats" aria-label="대국자"></div>
+      <div class="board" id="board">
+        <div class="points" id="points" role="grid" aria-label="15 곱하기 15 오목판" aria-rowcount="15" aria-colcount="15"></div>
+      </div>
+      <div class="turn-bar">
+        <p id="turn" aria-live="polite" aria-atomic="true"></p>
+        <span id="move-counter"></span>
+      </div>
+      <button id="show-result" class="action" type="button" hidden>결과 보기</button>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="dialog-title"><div id="sheet-body"></div></dialog>
+  <p id="notice" class="notice" role="status" aria-live="polite"></p>
+</body>
+</html>

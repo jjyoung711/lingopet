@@ -1,0 +1,1336 @@
+{
+  "name": "링고펫 고스톱",
+  "version": "1.0",
+  "rules": "simulation/rules_ko.md",
+  "players": 2,
+  "deckSize": 48,
+  "width": 1400,
+  "height": 2200,
+  "webSize": [
+    350,
+    550
+  ],
+  "back": {
+    "image": "cards/back.png",
+    "web": "web/back.webp"
+  },
+  "cards": [
+    {
+      "id": "01-1",
+      "engineIndex": 0,
+      "month": 1,
+      "slot": 1,
+      "monthNameKo": "송학",
+      "category": "gwang",
+      "categoryKo": "광",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "해와 두루미",
+      "pets": [
+        {
+          "id": "white_poodle",
+          "nameKo": "화이트 푸들",
+          "stage": "young"
+        },
+        {
+          "id": "capybara",
+          "nameKo": "카피바라",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/01-1.png",
+      "web": "web/01-1.webp",
+      "altKo": "1월 송학, 광"
+    },
+    {
+      "id": "01-2",
+      "engineIndex": 1,
+      "month": 1,
+      "slot": 2,
+      "monthNameKo": "송학",
+      "category": "tti",
+      "categoryKo": "홍단",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": "홍단",
+      "captureModes": null,
+      "motifKo": "홍단",
+      "pets": [
+        {
+          "id": "panda",
+          "nameKo": "판다",
+          "stage": "young"
+        },
+        {
+          "id": "greyhound",
+          "nameKo": "이탈리안 그레이하운드",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/01-2.png",
+      "web": "web/01-2.webp",
+      "altKo": "1월 송학, 홍단"
+    },
+    {
+      "id": "01-3",
+      "engineIndex": 2,
+      "month": 1,
+      "slot": 3,
+      "monthNameKo": "송학",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "송학",
+      "pets": [],
+      "image": "cards/01-3.png",
+      "web": "web/01-3.webp",
+      "altKo": "1월 송학, 피"
+    },
+    {
+      "id": "01-4",
+      "engineIndex": 3,
+      "month": 1,
+      "slot": 4,
+      "monthNameKo": "송학",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "송학",
+      "pets": [],
+      "image": "cards/01-4.png",
+      "web": "web/01-4.webp",
+      "altKo": "1월 송학, 피"
+    },
+    {
+      "id": "02-1",
+      "engineIndex": 4,
+      "month": 2,
+      "slot": 1,
+      "monthNameKo": "매조",
+      "category": "yeolkkeut",
+      "categoryKo": "열끗",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": true,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "매화 가지와 새",
+      "pets": [
+        {
+          "id": "korshort",
+          "nameKo": "코리안 쇼트헤어",
+          "stage": "young"
+        },
+        {
+          "id": "minirex",
+          "nameKo": "미니렉스 토끼",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/02-1.png",
+      "web": "web/02-1.webp",
+      "altKo": "2월 매조, 열끗"
+    },
+    {
+      "id": "02-2",
+      "engineIndex": 5,
+      "month": 2,
+      "slot": 2,
+      "monthNameKo": "매조",
+      "category": "tti",
+      "categoryKo": "홍단",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": "홍단",
+      "captureModes": null,
+      "motifKo": "홍단",
+      "pets": [
+        {
+          "id": "maltese",
+          "nameKo": "말티즈",
+          "stage": "young"
+        },
+        {
+          "id": "ragdoll",
+          "nameKo": "랙돌",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/02-2.png",
+      "web": "web/02-2.webp",
+      "altKo": "2월 매조, 홍단"
+    },
+    {
+      "id": "02-3",
+      "engineIndex": 6,
+      "month": 2,
+      "slot": 3,
+      "monthNameKo": "매조",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "매조",
+      "pets": [],
+      "image": "cards/02-3.png",
+      "web": "web/02-3.webp",
+      "altKo": "2월 매조, 피"
+    },
+    {
+      "id": "02-4",
+      "engineIndex": 7,
+      "month": 2,
+      "slot": 4,
+      "monthNameKo": "매조",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "매조",
+      "pets": [],
+      "image": "cards/02-4.png",
+      "web": "web/02-4.webp",
+      "altKo": "2월 매조, 피"
+    },
+    {
+      "id": "03-1",
+      "engineIndex": 8,
+      "month": 3,
+      "slot": 1,
+      "monthNameKo": "벚꽃",
+      "category": "gwang",
+      "categoryKo": "광",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "꽃놀이 장막",
+      "pets": [],
+      "image": "cards/03-1.png",
+      "web": "web/03-1.webp",
+      "altKo": "3월 벚꽃, 광"
+    },
+    {
+      "id": "03-2",
+      "engineIndex": 9,
+      "month": 3,
+      "slot": 2,
+      "monthNameKo": "벚꽃",
+      "category": "tti",
+      "categoryKo": "홍단",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": "홍단",
+      "captureModes": null,
+      "motifKo": "홍단",
+      "pets": [
+        {
+          "id": "pom",
+          "nameKo": "포메라니안",
+          "stage": "young"
+        },
+        {
+          "id": "jrt",
+          "nameKo": "잭 러셀 테리어",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/03-2.png",
+      "web": "web/03-2.webp",
+      "altKo": "3월 벚꽃, 홍단"
+    },
+    {
+      "id": "03-3",
+      "engineIndex": 10,
+      "month": 3,
+      "slot": 3,
+      "monthNameKo": "벚꽃",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "벚꽃",
+      "pets": [],
+      "image": "cards/03-3.png",
+      "web": "web/03-3.webp",
+      "altKo": "3월 벚꽃, 피"
+    },
+    {
+      "id": "03-4",
+      "engineIndex": 11,
+      "month": 3,
+      "slot": 4,
+      "monthNameKo": "벚꽃",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "벚꽃",
+      "pets": [],
+      "image": "cards/03-4.png",
+      "web": "web/03-4.webp",
+      "altKo": "3월 벚꽃, 피"
+    },
+    {
+      "id": "04-1",
+      "engineIndex": 12,
+      "month": 4,
+      "slot": 1,
+      "monthNameKo": "흑싸리",
+      "category": "yeolkkeut",
+      "categoryKo": "열끗",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": true,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "초승달과 두견새",
+      "pets": [
+        {
+          "id": "sloth",
+          "nameKo": "나무늘보",
+          "stage": "young"
+        },
+        {
+          "id": "red_panda",
+          "nameKo": "레서판다",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/04-1.png",
+      "web": "web/04-1.webp",
+      "altKo": "4월 흑싸리, 열끗"
+    },
+    {
+      "id": "04-2",
+      "engineIndex": 13,
+      "month": 4,
+      "slot": 2,
+      "monthNameKo": "흑싸리",
+      "category": "tti",
+      "categoryKo": "초단",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": "초단",
+      "captureModes": null,
+      "motifKo": "초단",
+      "pets": [
+        {
+          "id": "british",
+          "nameKo": "브리티시 쇼트헤어",
+          "stage": "young"
+        },
+        {
+          "id": "golden",
+          "nameKo": "골든 리트리버",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/04-2.png",
+      "web": "web/04-2.webp",
+      "altKo": "4월 흑싸리, 초단"
+    },
+    {
+      "id": "04-3",
+      "engineIndex": 14,
+      "month": 4,
+      "slot": 3,
+      "monthNameKo": "흑싸리",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "흑싸리",
+      "pets": [],
+      "image": "cards/04-3.png",
+      "web": "web/04-3.webp",
+      "altKo": "4월 흑싸리, 피"
+    },
+    {
+      "id": "04-4",
+      "engineIndex": 15,
+      "month": 4,
+      "slot": 4,
+      "monthNameKo": "흑싸리",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "흑싸리",
+      "pets": [],
+      "image": "cards/04-4.png",
+      "web": "web/04-4.webp",
+      "altKo": "4월 흑싸리, 피"
+    },
+    {
+      "id": "05-1",
+      "engineIndex": 16,
+      "month": 5,
+      "slot": 1,
+      "monthNameKo": "난초",
+      "category": "yeolkkeut",
+      "categoryKo": "열끗",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "붓꽃밭의 굽은 판자다리",
+      "pets": [
+        {
+          "id": "capybara",
+          "nameKo": "카피바라",
+          "stage": "young"
+        },
+        {
+          "id": "hamster",
+          "nameKo": "골든햄스터",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/05-1.png",
+      "web": "web/05-1.webp",
+      "altKo": "5월 난초, 열끗"
+    },
+    {
+      "id": "05-2",
+      "engineIndex": 17,
+      "month": 5,
+      "slot": 2,
+      "monthNameKo": "난초",
+      "category": "tti",
+      "categoryKo": "초단",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": "초단",
+      "captureModes": null,
+      "motifKo": "초단",
+      "pets": [
+        {
+          "id": "greyhound",
+          "nameKo": "이탈리안 그레이하운드",
+          "stage": "young"
+        },
+        {
+          "id": "yorkie",
+          "nameKo": "요크셔테리어",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/05-2.png",
+      "web": "web/05-2.webp",
+      "altKo": "5월 난초, 초단"
+    },
+    {
+      "id": "05-3",
+      "engineIndex": 18,
+      "month": 5,
+      "slot": 3,
+      "monthNameKo": "난초",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "난초",
+      "pets": [],
+      "image": "cards/05-3.png",
+      "web": "web/05-3.webp",
+      "altKo": "5월 난초, 피"
+    },
+    {
+      "id": "05-4",
+      "engineIndex": 19,
+      "month": 5,
+      "slot": 4,
+      "monthNameKo": "난초",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "난초",
+      "pets": [],
+      "image": "cards/05-4.png",
+      "web": "web/05-4.webp",
+      "altKo": "5월 난초, 피"
+    },
+    {
+      "id": "06-1",
+      "engineIndex": 20,
+      "month": 6,
+      "slot": 1,
+      "monthNameKo": "모란",
+      "category": "yeolkkeut",
+      "categoryKo": "열끗",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "모란과 나비",
+      "pets": [
+        {
+          "id": "minirex",
+          "nameKo": "미니렉스 토끼",
+          "stage": "young"
+        },
+        {
+          "id": "giraffe",
+          "nameKo": "기린",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/06-1.png",
+      "web": "web/06-1.webp",
+      "altKo": "6월 모란, 열끗"
+    },
+    {
+      "id": "06-2",
+      "engineIndex": 21,
+      "month": 6,
+      "slot": 2,
+      "monthNameKo": "모란",
+      "category": "tti",
+      "categoryKo": "청단",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": "청단",
+      "captureModes": null,
+      "motifKo": "청단",
+      "pets": [
+        {
+          "id": "ragdoll",
+          "nameKo": "랙돌",
+          "stage": "young"
+        },
+        {
+          "id": "chihuahua",
+          "nameKo": "치와와",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/06-2.png",
+      "web": "web/06-2.webp",
+      "altKo": "6월 모란, 청단"
+    },
+    {
+      "id": "06-3",
+      "engineIndex": 22,
+      "month": 6,
+      "slot": 3,
+      "monthNameKo": "모란",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "모란",
+      "pets": [],
+      "image": "cards/06-3.png",
+      "web": "web/06-3.webp",
+      "altKo": "6월 모란, 피"
+    },
+    {
+      "id": "06-4",
+      "engineIndex": 23,
+      "month": 6,
+      "slot": 4,
+      "monthNameKo": "모란",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "모란",
+      "pets": [],
+      "image": "cards/06-4.png",
+      "web": "web/06-4.webp",
+      "altKo": "6월 모란, 피"
+    },
+    {
+      "id": "07-1",
+      "engineIndex": 24,
+      "month": 7,
+      "slot": 1,
+      "monthNameKo": "홍싸리",
+      "category": "yeolkkeut",
+      "categoryKo": "열끗",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "싸리와 멧돼지",
+      "pets": [
+        {
+          "id": "jrt",
+          "nameKo": "잭 러셀 테리어",
+          "stage": "young"
+        },
+        {
+          "id": "siamese",
+          "nameKo": "샴",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/07-1.png",
+      "web": "web/07-1.webp",
+      "altKo": "7월 홍싸리, 열끗"
+    },
+    {
+      "id": "07-2",
+      "engineIndex": 25,
+      "month": 7,
+      "slot": 2,
+      "monthNameKo": "홍싸리",
+      "category": "tti",
+      "categoryKo": "초단",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": "초단",
+      "captureModes": null,
+      "motifKo": "초단",
+      "pets": [
+        {
+          "id": "red_panda",
+          "nameKo": "레서판다",
+          "stage": "young"
+        },
+        {
+          "id": "lop",
+          "nameKo": "롭이어 토끼",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/07-2.png",
+      "web": "web/07-2.webp",
+      "altKo": "7월 홍싸리, 초단"
+    },
+    {
+      "id": "07-3",
+      "engineIndex": 26,
+      "month": 7,
+      "slot": 3,
+      "monthNameKo": "홍싸리",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "홍싸리",
+      "pets": [],
+      "image": "cards/07-3.png",
+      "web": "web/07-3.webp",
+      "altKo": "7월 홍싸리, 피"
+    },
+    {
+      "id": "07-4",
+      "engineIndex": 27,
+      "month": 7,
+      "slot": 4,
+      "monthNameKo": "홍싸리",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "홍싸리",
+      "pets": [],
+      "image": "cards/07-4.png",
+      "web": "web/07-4.webp",
+      "altKo": "7월 홍싸리, 피"
+    },
+    {
+      "id": "08-1",
+      "engineIndex": 28,
+      "month": 8,
+      "slot": 1,
+      "monthNameKo": "공산",
+      "category": "gwang",
+      "categoryKo": "광",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "보름달과 억새 언덕",
+      "pets": [],
+      "image": "cards/08-1.png",
+      "web": "web/08-1.webp",
+      "altKo": "8월 공산, 광"
+    },
+    {
+      "id": "08-2",
+      "engineIndex": 29,
+      "month": 8,
+      "slot": 2,
+      "monthNameKo": "공산",
+      "category": "yeolkkeut",
+      "categoryKo": "열끗",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": true,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "기러기 떼",
+      "pets": [
+        {
+          "id": "golden",
+          "nameKo": "골든 리트리버",
+          "stage": "young"
+        },
+        {
+          "id": "djungarian",
+          "nameKo": "정글리안 햄스터",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/08-2.png",
+      "web": "web/08-2.webp",
+      "altKo": "8월 공산, 열끗"
+    },
+    {
+      "id": "08-3",
+      "engineIndex": 30,
+      "month": 8,
+      "slot": 3,
+      "monthNameKo": "공산",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "공산",
+      "pets": [],
+      "image": "cards/08-3.png",
+      "web": "web/08-3.webp",
+      "altKo": "8월 공산, 피"
+    },
+    {
+      "id": "08-4",
+      "engineIndex": 31,
+      "month": 8,
+      "slot": 4,
+      "monthNameKo": "공산",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "공산",
+      "pets": [],
+      "image": "cards/08-4.png",
+      "web": "web/08-4.webp",
+      "altKo": "8월 공산, 피"
+    },
+    {
+      "id": "09-1",
+      "engineIndex": 32,
+      "month": 9,
+      "slot": 1,
+      "monthNameKo": "국화",
+      "category": "yeolkkeut",
+      "categoryKo": "국진",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": [
+        "yeolkkeut",
+        "doublePi"
+      ],
+      "motifKo": "수(寿) 자가 있는 국화 술잔",
+      "pets": [
+        {
+          "id": "hamster",
+          "nameKo": "골든햄스터",
+          "stage": "young"
+        },
+        {
+          "id": "shihtzu",
+          "nameKo": "시추",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/09-1.png",
+      "web": "web/09-1.webp",
+      "altKo": "9월 국화, 국진 · 획득 시 열끗 또는 쌍피"
+    },
+    {
+      "id": "09-2",
+      "engineIndex": 33,
+      "month": 9,
+      "slot": 2,
+      "monthNameKo": "국화",
+      "category": "tti",
+      "categoryKo": "청단",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": "청단",
+      "captureModes": null,
+      "motifKo": "청단",
+      "pets": [
+        {
+          "id": "yorkie",
+          "nameKo": "요크셔테리어",
+          "stage": "young"
+        },
+        {
+          "id": "white_poodle",
+          "nameKo": "화이트 푸들",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/09-2.png",
+      "web": "web/09-2.webp",
+      "altKo": "9월 국화, 청단"
+    },
+    {
+      "id": "09-3",
+      "engineIndex": 34,
+      "month": 9,
+      "slot": 3,
+      "monthNameKo": "국화",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "국화",
+      "pets": [],
+      "image": "cards/09-3.png",
+      "web": "web/09-3.webp",
+      "altKo": "9월 국화, 피"
+    },
+    {
+      "id": "09-4",
+      "engineIndex": 35,
+      "month": 9,
+      "slot": 4,
+      "monthNameKo": "국화",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "국화",
+      "pets": [],
+      "image": "cards/09-4.png",
+      "web": "web/09-4.webp",
+      "altKo": "9월 국화, 피"
+    },
+    {
+      "id": "10-1",
+      "engineIndex": 36,
+      "month": 10,
+      "slot": 1,
+      "monthNameKo": "단풍",
+      "category": "yeolkkeut",
+      "categoryKo": "열끗",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "단풍 아래 사슴 자리에 선 기린",
+      "pets": [
+        {
+          "id": "giraffe",
+          "nameKo": "기린",
+          "stage": "young"
+        },
+        {
+          "id": "panda",
+          "nameKo": "판다",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/10-1.png",
+      "web": "web/10-1.webp",
+      "altKo": "10월 단풍, 열끗"
+    },
+    {
+      "id": "10-2",
+      "engineIndex": 37,
+      "month": 10,
+      "slot": 2,
+      "monthNameKo": "단풍",
+      "category": "tti",
+      "categoryKo": "청단",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": "청단",
+      "captureModes": null,
+      "motifKo": "청단",
+      "pets": [
+        {
+          "id": "chihuahua",
+          "nameKo": "치와와",
+          "stage": "young"
+        },
+        {
+          "id": "korshort",
+          "nameKo": "코리안 쇼트헤어",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/10-2.png",
+      "web": "web/10-2.webp",
+      "altKo": "10월 단풍, 청단"
+    },
+    {
+      "id": "10-3",
+      "engineIndex": 38,
+      "month": 10,
+      "slot": 3,
+      "monthNameKo": "단풍",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "단풍",
+      "pets": [],
+      "image": "cards/10-3.png",
+      "web": "web/10-3.webp",
+      "altKo": "10월 단풍, 피"
+    },
+    {
+      "id": "10-4",
+      "engineIndex": 39,
+      "month": 10,
+      "slot": 4,
+      "monthNameKo": "단풍",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "단풍",
+      "pets": [],
+      "image": "cards/10-4.png",
+      "web": "web/10-4.webp",
+      "altKo": "10월 단풍, 피"
+    },
+    {
+      "id": "11-1",
+      "engineIndex": 40,
+      "month": 11,
+      "slot": 1,
+      "monthNameKo": "오동",
+      "category": "gwang",
+      "categoryKo": "광",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "오동과 봉황",
+      "pets": [
+        {
+          "id": "siamese",
+          "nameKo": "샴",
+          "stage": "young"
+        },
+        {
+          "id": "maltese",
+          "nameKo": "말티즈",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/11-1.png",
+      "web": "web/11-1.webp",
+      "altKo": "11월 오동, 광"
+    },
+    {
+      "id": "11-2",
+      "engineIndex": 41,
+      "month": 11,
+      "slot": 2,
+      "monthNameKo": "오동",
+      "category": "pi",
+      "categoryKo": "쌍피",
+      "piValue": 2,
+      "fixedDoublePi": true,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "오동 쌍피 무늬",
+      "pets": [],
+      "image": "cards/11-2.png",
+      "web": "web/11-2.webp",
+      "altKo": "11월 오동, 쌍피"
+    },
+    {
+      "id": "11-3",
+      "engineIndex": 42,
+      "month": 11,
+      "slot": 3,
+      "monthNameKo": "오동",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "오동",
+      "pets": [],
+      "image": "cards/11-3.png",
+      "web": "web/11-3.webp",
+      "altKo": "11월 오동, 피"
+    },
+    {
+      "id": "11-4",
+      "engineIndex": 43,
+      "month": 11,
+      "slot": 4,
+      "monthNameKo": "오동",
+      "category": "pi",
+      "categoryKo": "피",
+      "piValue": 1,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "오동",
+      "pets": [],
+      "image": "cards/11-4.png",
+      "web": "web/11-4.webp",
+      "altKo": "11월 오동, 피"
+    },
+    {
+      "id": "12-1",
+      "engineIndex": 44,
+      "month": 12,
+      "slot": 1,
+      "monthNameKo": "비",
+      "category": "gwang",
+      "categoryKo": "비광",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": true,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "우산 쓴 인물과 개구리",
+      "pets": [
+        {
+          "id": "lop",
+          "nameKo": "롭이어 토끼",
+          "stage": "young"
+        },
+        {
+          "id": "pom",
+          "nameKo": "포메라니안",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/12-1.png",
+      "web": "web/12-1.webp",
+      "altKo": "12월 비, 비광"
+    },
+    {
+      "id": "12-2",
+      "engineIndex": 45,
+      "month": 12,
+      "slot": 2,
+      "monthNameKo": "비",
+      "category": "yeolkkeut",
+      "categoryKo": "열끗",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "비 제비",
+      "pets": [
+        {
+          "id": "djungarian",
+          "nameKo": "정글리안 햄스터",
+          "stage": "young"
+        },
+        {
+          "id": "sloth",
+          "nameKo": "나무늘보",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/12-2.png",
+      "web": "web/12-2.webp",
+      "altKo": "12월 비, 열끗"
+    },
+    {
+      "id": "12-3",
+      "engineIndex": 46,
+      "month": 12,
+      "slot": 3,
+      "monthNameKo": "비",
+      "category": "tti",
+      "categoryKo": "비띠",
+      "piValue": 0,
+      "fixedDoublePi": false,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "비띠",
+      "pets": [
+        {
+          "id": "shihtzu",
+          "nameKo": "시추",
+          "stage": "young"
+        },
+        {
+          "id": "british",
+          "nameKo": "브리티시 쇼트헤어",
+          "stage": "baby"
+        }
+      ],
+      "image": "cards/12-3.png",
+      "web": "web/12-3.webp",
+      "altKo": "12월 비, 비띠"
+    },
+    {
+      "id": "12-4",
+      "engineIndex": 47,
+      "month": 12,
+      "slot": 4,
+      "monthNameKo": "비",
+      "category": "pi",
+      "categoryKo": "쌍피",
+      "piValue": 2,
+      "fixedDoublePi": true,
+      "isRainBright": false,
+      "isGodori": false,
+      "ribbonSet": null,
+      "captureModes": null,
+      "motifKo": "번개와 북",
+      "pets": [],
+      "image": "cards/12-4.png",
+      "web": "web/12-4.webp",
+      "altKo": "12월 비, 쌍피"
+    }
+  ],
+  "roster": {
+    "maltese": {
+      "name": "말티즈",
+      "baby": "11-1",
+      "young": "02-2"
+    },
+    "greyhound": {
+      "name": "이탈리안 그레이하운드",
+      "baby": "01-2",
+      "young": "05-2"
+    },
+    "shihtzu": {
+      "name": "시추",
+      "baby": "09-1",
+      "young": "12-3"
+    },
+    "pom": {
+      "name": "포메라니안",
+      "baby": "12-1",
+      "young": "03-2"
+    },
+    "golden": {
+      "name": "골든 리트리버",
+      "baby": "04-2",
+      "young": "08-2"
+    },
+    "yorkie": {
+      "name": "요크셔테리어",
+      "baby": "05-2",
+      "young": "09-2"
+    },
+    "jrt": {
+      "name": "잭 러셀 테리어",
+      "baby": "03-2",
+      "young": "07-1"
+    },
+    "chihuahua": {
+      "name": "치와와",
+      "baby": "06-2",
+      "young": "10-2"
+    },
+    "white_poodle": {
+      "name": "화이트 푸들",
+      "baby": "09-2",
+      "young": "01-1"
+    },
+    "korshort": {
+      "name": "코리안 쇼트헤어",
+      "baby": "10-2",
+      "young": "02-1"
+    },
+    "british": {
+      "name": "브리티시 쇼트헤어",
+      "baby": "12-3",
+      "young": "04-2"
+    },
+    "siamese": {
+      "name": "샴",
+      "baby": "07-1",
+      "young": "11-1"
+    },
+    "ragdoll": {
+      "name": "랙돌",
+      "baby": "02-2",
+      "young": "06-2"
+    },
+    "minirex": {
+      "name": "미니렉스 토끼",
+      "baby": "02-1",
+      "young": "06-1"
+    },
+    "lop": {
+      "name": "롭이어 토끼",
+      "baby": "07-2",
+      "young": "12-1"
+    },
+    "hamster": {
+      "name": "골든햄스터",
+      "baby": "05-1",
+      "young": "09-1"
+    },
+    "djungarian": {
+      "name": "정글리안 햄스터",
+      "baby": "08-2",
+      "young": "12-2"
+    },
+    "giraffe": {
+      "name": "기린",
+      "baby": "06-1",
+      "young": "10-1"
+    },
+    "sloth": {
+      "name": "나무늘보",
+      "baby": "12-2",
+      "young": "04-1"
+    },
+    "capybara": {
+      "name": "카피바라",
+      "baby": "01-1",
+      "young": "05-1"
+    },
+    "panda": {
+      "name": "판다",
+      "baby": "10-1",
+      "young": "01-2"
+    },
+    "red_panda": {
+      "name": "레서판다",
+      "baby": "04-1",
+      "young": "07-2"
+    }
+  }
+}

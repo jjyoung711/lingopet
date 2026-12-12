@@ -1,0 +1,22 @@
+.yut-host-game { position:fixed; inset:0; box-sizing:border-box; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; border:0; padding:0; background:#fbf7ee; }
+.yut-host-game iframe { display:block; width:100%; height:100%; border:0; }
+.yut-host-invite,.yut-host-status { position:fixed; z-index:2147483600; left:50%; transform:translateX(-50%); background:#fff8e8; color:#332b24; padding:12px 16px; border-radius:16px; box-shadow:0 4px 24px #4b35222b; max-width:min(94vw,480px); font:600 14px/1.45 system-ui,sans-serif; }
+.yut-host-invite { top:max(14px,env(safe-area-inset-top)); display:flex; align-items:center; gap:8px; width:max-content; box-sizing:border-box; }
+.yut-host-invite strong { overflow-wrap:anywhere; }
+.yut-host-invite button,.yut-friend-state button { border:0; border-radius:10px; padding:8px 12px; background:#26705f; color:#fff; font:inherit; white-space:nowrap; cursor:pointer; }
+.yut-host-invite button:last-child { color:#544438; background:#f0e6d6; }
+.yut-host-status { bottom:max(24px,env(safe-area-inset-bottom)); }
+.yut-friend-state { display:flex; flex-wrap:wrap; align-items:center; gap:3px 6px; margin-top:3px; }
+.yut-friend-state small { font:600 10px/1.1 system-ui,sans-serif; color:#675e55; }
+.yut-friend-state small::before { content:''; display:inline-block; width:6px; height:6px; border-radius:100%; margin-right:3px; background:#aea59d; }
+.yut-friend-state[data-online=true] small::before { background:#348167; }
+.yut-friend-state button { font-size:10px; padding:3px 7px; }
+.yut-friend-state button[hidden] { display:none; }
+.hub .hub-card.yut-menu .hb-big { background:linear-gradient(160deg,#F5B942,#E08A1E); }      /* 링고펫: 다른 메뉴 카드와 같은 모양 (아이콘 색만) */
+.yut-card-art { width:3.25em; height:3.25em; flex:none; display:grid; place-items:center; background:center/contain no-repeat url(game/assets/board.webp); }
+.yut-card-art img { width:63%; height:63%; object-fit:contain; }
+
+/* 링고펫 275: 친구 줄 — 상태 글자 없이 점만 (온라인 초록) · 단추는 '윷놀이' */
+.yut-friend-state small{font-size:0}
+.yut-friend-state small::before{width:8px;height:8px;margin:0}
+.yut-friend-state button{font-size:11px;padding:4px 9px;border-radius:12px}

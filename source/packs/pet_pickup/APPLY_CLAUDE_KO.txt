@@ -1,0 +1,41 @@
+링고펫 집과 마당에 현재 키우는 펫을 손으로 들어 다른 자리에 놓는 기능을 연결해 줘. ZIP 안의 실제 펫 그림, 손 그림과 재생 코드를 사용해 줘. LingoPet_Pet_Pickup_Demo.html을 열면 22종의 유아기·성인기로 직접 해볼 수 있어.
+
+그림
+
+• assets/pet-pickup/을 같은 경로에 복사하고 pickup.js를 일반 script로 로드해. manifest.json에 22종의 baby와 adult가 들어 있어. 앱의 young도 adult 그림을 가리켜. 모아나는 white_poodle이야.
+• 44개 시트에는 기존 대기 그림 한 컷과 새로 그린 여섯 컷이 있어. brace는 무게를 모으는 자세, lift는 발이 떨어지는 순간, carryA·carryB는 손에 안겨 눈을 깜빡이고 발을 살짝 움직이는 두 자세, reach는 발을 바닥으로 뻗는 자세, land는 착지 자세야.
+• hands.webp에는 손 내밀기, 몸 아래로 넣기, 받쳐 들기, 놓아주기 그림이 들어 있어. 손바닥은 펫 뒤에, 같은 그림에서 따 낸 엄지는 펫 앞에 그려. hands/ 폴더의 네 파일은 각각 투명 PNG 원화야. 손 위치는 얼굴이나 머리에 고정하지 말고 프레임별 belly 좌표를 사용해. 착지 순간에는 feet 위치가 바닥과 맞아야 해. 기본 렌더러가 이 두 지점을 보간해.
+
+기존 방과 마당에 연결
+
+• 입양한 실제 품종 ID와 Baby.stage()로 해당 시트를 읽어. 저장본에 있는 앱의 기존 별칭만 정규화해. 원래 앱에서 걷기나 표정에 사용하던 DOM은 유지하고, 손 안에 있는 동안 그 내부 그림만 잠시 숨겨. 무늬가 있는 견종도 ZIP의 원래 방향을 사용해.
+• 예시의 getFeet와 placeAndSave는 현재 화면에 연결할 두 함수야. 전자는 무대 왼쪽 위를 원점으로 한 발 위치를 0~1의 x, y로 돌려주고, 후자는 새 위치에 기존 펫을 놓은 뒤 현재 펫·장소에 저장해. floorClamp는 기존 방 또는 마당에서 밟을 수 있는 바닥과 펫의 폭을 반영해. 키와 위치는 CSS 픽셀 및 실제 무대 경계 기준이야.
+
+  const pickupArt = window.LingoPetPickup;
+  const actor = await pickupArt.load(petId, Baby.stage());
+  const controller = pickupArt.mountOverlay({
+    stage: stageElement,
+    handle: existingPetElement,
+    visual: existingPetElement.querySelector('.rm-flip'),
+    actor,
+    getPosition: getFeet,
+    getPetHeight: getVisiblePetHeight,
+    constrain: floorClamp,
+    canStart: canLiftCurrentPet,
+    freeze: stopCurrentPetMovement,
+    onPlace: placeAndSave,
+    resume: resumeAfterPickup,
+    depth: petDepthAt
+  });
+
+• 집은 Room의 E.stage, E.dog, E.flip을 사용해. 현재 쓰다듬기 wirePointer, 잠 깨우기, 먹이기, 목욕 등을 확인해. 짧게 누르거나 꾹 누르기 전에 손가락을 문지르면 기존 동작이 이어져야 해. 약 0.29초 제자리에 누른 뒤 실제로 들어 올리는 순간 freeze에서 진행 중인 걷기와 쓰다듬기 입력 추적을 정리해. 원래 펫이 걷거나 돌봄 동작으로 이동하는 동안에도 getPosition은 실제 보이는 발 위치를 읽어야 해.
+• 집에서 가로 위치는 stopWalk()/curX() 및 E.dog의 기존 위치와 함께 갱신해. 세로는 무대 좌표와 실제 바닥 기준선을 변환해. 착지 후에는 펫 본체와 그림자, 터치 영역, 착용 장식이 같은 새 자리를 쓰도록 해. 방 안의 기존 가구 레이어 순서와 돌봄 장소의 접촉점을 유지해.
+• 마당은 Picnic의 Scene에서 st.stage, st.pet.el과 내부 .rm-flip을 연결해. 시작할 때 현재 이동을 정지시키고, 놀이기구 동작이나 가구 편집 중에는 기존 제스처가 우선해. onPlace에서 setPet(x * st.W, y * st.H)를 사용해. 가구 앞뒤 순서는 평소 setPet의 발 깊이와 동일하게 계산해. st.g.top 아래의 바닥 경계를 사용해. 수면·졸업 화면이나 친구의 공간 등 사용자가 위치를 바꿀 수 없는 화면에는 붙이지 마.
+• 새 위치는 원래 펫의 프로필/계정, 개체 ID와 장소별로 저장하고 새로 들어왔을 때 복원해. 같은 펫이 성장하면 마지막 자리를 이어받아. 데모의 localStorage는 데모용이므로 실제 앱에서는 기존 저장·동기화 흐름에 넣어. 기기 회전이나 작은 화면에서는 정규화한 위치를 해당 바닥 경계로 다시 제한해. 손을 놓기 전에는 영구 위치를 기록하지 않아.
+• 펫을 바꾸거나 화면을 떠날 때 controller.destroy()를 호출해. 탭이 숨겨지거나 터치가 취소되면 원래 위치로 돌아가고 손이 사라져. 펫/장면을 빠르게 바꿨을 때 늦게 로드된 이전 시트가 붙지 않게 화면 토큰을 확인해. 새 JS, JSON, WebP를 앱의 기존 오프라인 자산 목록에도 반영해.
+• 다른 장면 엔진에서도 쓸 수 있도록 attach와 draw를 따로 제공해. 데모가 실제 사용 예야. 기기의 동작 줄이기 설정은 자동 적용돼. 키보드는 스페이스·엔터로 들어 올리고 방향키로 이동한 뒤 같은 키로 내려놓아. Esc는 취소야.
+
+확인할 동작
+
+• 햄스터는 손바닥에 쏙 들어가고 기린은 긴 목 아래의 몸통을 받쳐야 해. 손에 든 동안 몸을 바닥에 세운 자세로 끌지 마. 유아기는 각 품종의 원래 쪽쪽이와 기저귀, 성인기는 원래 체형으로 표시해.
+• 착지 완료·취소·도중 화면 전환을 나눠 확인하고, 빠르게 두 번 들기·두 번째 손가락·짧게 쓰다듬기·다시 열었을 때 자리 복원까지 확인해 줘. PETS.webp에서 모든 펫이 안긴 모습을 비교할 수 있어.

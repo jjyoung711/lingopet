@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>피크닉 가구 도감 · 링고펫</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183c36;--muted:#536961;--accent:#146b62;--line:#c8d5ca;--paper:#fbfaf4;--sand:#f5e6c9;--ground:#efdfc2;--serif:"Hedvig Letters Serif","AppleMyungjo","Batang",Georgia,serif}
+html{min-height:100%;background:var(--paper);color:var(--ink)}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-synthesis:none;line-height:1.45}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3c7eaf;outline-offset:4px}
+main{max-width:1180px;margin:auto;padding:clamp(12px,3.5vw,45px) clamp(14px,4.3vw,56px) 45px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:#51c4cb;min-height:clamp(155px,23vw,240px);box-shadow:0 1px 0 #17372612}
+.hero img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#073c41bd 0%,#004e5538 50%,transparent 80%)}
+h1{color:#fff;margin:0;position:absolute;left:clamp(20px,4.8%,55px);bottom:clamp(18px,4vw,41px);font:700 clamp(28px,5.2vw,56px)/1.1 var(--serif);letter-spacing:-.075em;text-shadow:0 2px 12px #003a3840}
+h1 span{display:block;margin-bottom:.52em;font:650 13px/1.1 "Malgun Gothic",system-ui,sans-serif;letter-spacing:.05em}
+.filters{display:flex;gap:18px 34px;align-items:flex-end;flex-wrap:wrap;margin:26px 0 22px}
+label,.field-label{display:block;margin-bottom:6px;font-weight:650;font-size:13px;color:var(--muted)}
+.destination{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:13px;background:#edeFE7}
+.destination button{border:0;background:none;border-radius:9px;padding:8px clamp(11px,2.1vw,24px);min-height:38px;font-weight:650;color:var(--muted);white-space:nowrap}
+.destination button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 1px 4px #18453725}
+.select-wrap{display:flex;align-items:center;gap:5px}
+select,.step{height:46px;border:1px solid var(--line);border-radius:12px;background:#fff}
+select{min-width:min(195px,47vw);padding:0 30px 0 13px;font-weight:640;cursor:pointer}
+.step{width:42px;color:var(--accent);font:400 25px/1 Arial,sans-serif;display:grid;place-items:center}
+.step:hover,.step:focus-visible,.close:hover{background:#eef4e9}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
+.item{border:1px solid #d4dbc9;background:white;text-align:left;border-radius:16px;padding:0;display:grid;align-content:start;overflow:hidden}
+.item:hover .art .asset,.item:focus-visible .art .asset{transform:scale(1.045)}
+.art{min-width:0;position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1 / 1;background:radial-gradient(ellipse at 50% 34%,#fff6df 5%,var(--ground) 100%);overflow:hidden}
+.art .asset{width:84%;height:84%;object-fit:contain;transition:transform .15s}
+.caption{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:12px 13px;color:var(--ink);font-size:clamp(13px,1.5vw,16px);font-weight:680;word-break:keep-all}
+.free{font-size:11px;font-weight:650;border-radius:30px;background:#e9efe5;color:#4b684b;padding:2px 8px}
+.fire-box{position:relative;width:81%;aspect-ratio:1}
+.fire-base{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+.fire-blaze{position:absolute;left:10.6%;top:-12.7%;width:76.8%;height:82.3%;background:url("effects/campfire-blaze.webp") 0 0 /400% 400% no-repeat;animation:blaze 1.333s steps(1,end) infinite}
+@keyframes blaze{0%{background-position:0.000% 0.000%}6.25%{background-position:33.333% 0.000%}12.5%{background-position:66.667% 0.000%}18.75%{background-position:100.000% 0.000%}25%{background-position:0.000% 33.333%}31.25%{background-position:33.333% 33.333%}37.5%{background-position:66.667% 33.333%}43.75%{background-position:100.000% 33.333%}50%{background-position:0.000% 66.667%}56.25%{background-position:33.333% 66.667%}62.5%{background-position:66.667% 66.667%}68.75%{background-position:100.000% 66.667%}75%{background-position:0.000% 100.000%}81.25%{background-position:33.333% 100.000%}87.5%{background-position:66.667% 100.000%}93.75%{background-position:100.000% 100.000%}100%{background-position:0 0}}
+.note{color:var(--muted);font-size:13px;padding:calc(1em + 5px) 0;margin:0}
+dialog{width:min(550px,calc(100% - 28px));padding:0;border:1px solid #d3dacd;border-radius:19px;color:var(--ink);background:var(--paper);box-shadow:0 20px 70px #10251e60}
+dialog::backdrop{background:#102b2bc4}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:15px}
+.dialog-head p{font-size:12px;margin:0 0 4px;color:var(--muted)}h2{margin:0;font-size:21px;letter-spacing:-.035em}
+.close{border:1px solid var(--line);border-radius:12px;background:white;min-height:40px;padding:0 13px;font-weight:600}
+body[data-place="camp"]{--accent:#384f6c;--ground:#cbdacb}
+body[data-place="camp"] .art{background:radial-gradient(ellipse at 50% 34%,#e9f0e5 5%,var(--ground) 100%)}
+body[data-place="camp"] .hero{background:#253b63}
+body[data-place="camp"] .hero::after{background:linear-gradient(90deg,#10213b94,transparent 75%)}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{gap:13px;margin:19px 0}.hero{border-radius:18px}}
+@media(max-width:575px){.filters{display:grid;align-items:start}.destination{width:max-content}.step{width:44px}select{min-width:180px}.item{border-radius:12px}.caption{padding:10px}.hero img{object-position:50% 12%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head><body><main>
+<header class="hero"><img id="backdrop" src="backgrounds/beach.webp" alt=""><h1><span>링고펫</span>피크닉 가구 도감</h1></header>
+<section class="filters" aria-label="장소와 테마 선택">
+<div><span class="field-label" id="place-label">장소</span><div class="destination" role="group" aria-labelledby="place-label"><button type="button" data-place="beach" aria-pressed="true">바닷가</button><button type="button" data-place="camp" aria-pressed="false">산속 캠핑장</button></div></div>
+<div><label for="theme">가구 테마</label><div class="select-wrap"><select id="theme" name="theme"></select><button class="step" data-delta="-1" aria-label="이전 테마" title="이전 테마">‹</button><button class="step" data-delta="1" aria-label="다음 테마" title="다음 테마">›</button></div></div>
+</section>
+<div id="cards" class="grid" aria-label="선택한 가구" aria-live="polite"></div>
+<p class="note">가구를 누르면 큰 그림으로 볼 수 있어요.</p>
+<noscript>도감을 열려면 브라우저에서 자바스크립트를 허용해 주세요.</noscript>
+</main>
+<dialog id="zoom" aria-labelledby="large-name"><div class="dialog-head"><div><p id="large-set"></p><h2 id="large-name"></h2></div><button id="close" class="close" type="button">닫기</button></div><div id="large-art" class="art"></div></dialog>
+<script>
+'use strict';
+const catalog={"themes":[{"id":"basic","name":"베이직"},{"id":"modern","name":"모던 시티"},{"id":"gothic","name":"고딕"},{"id":"baroque","name":"바로크"},{"id":"dancheong","name":"단청 한옥"},{"id":"royal","name":"클래식 로열"},{"id":"princess","name":"공주"},{"id":"space","name":"우주"},{"id":"brick_pop","name":"블록 팝"},{"id":"cozy_cabin","name":"숲속 오두막"},{"id":"pure_white","name":"퓨어 화이트"},{"id":"jungle_haven","name":"정글"},{"id":"default","name":"낡은 방"},{"id":"oak","name":"오크"},{"id":"ribbon","name":"리본 궁전"},{"id":"lavender","name":"라벤더 드림"},{"id":"forest","name":"숲속 코티지"},{"id":"moon","name":"달 기지"}],"items":{"beach":[{"file":"parasol","name":"비치 파라솔"},{"file":"mat-set","name":"비치발리볼과 돗자리"},{"file":"chair","name":"천 접이식 비치 의자"},{"file":"sandcastle","name":"모래성 세트"}],"camp":[{"file":"chair","name":"캠핑 의자"},{"file":"rack","name":"X자 조리도구 걸이"},{"file":"tent","name":"낮잠 텐트"},{"free":true,"name":"모닥불"}]}};
+const themeList=[{id:'red',name:'기존 빨강'},...catalog.themes];
+const placeLabels={beach:'바닷가',camp:'산속 캠핑장'};
+const themeMenu=document.querySelector('#theme');
+const cards=document.querySelector('#cards');
+const dialog=document.querySelector('#zoom');
+let place='beach';
+let selected='basic';
+let lastTrigger=null;
+
+for(const item of themeList){
+  themeMenu.add(new Option(item.name,item.id));
+}
+function image(src,cls){
+  const item=document.createElement('img');
+  item.alt='';
+  item.className=cls;
+  item.src=src;
+  item.draggable=false;
+  return item;
+}
+function artFor(item){
+  if(!item.free)return image('furniture/'+place+'/'+selected+'/'+item.file+'.png','asset');
+  const base=document.createElement('span');
+  base.className='fire-box';
+  const hearth = selected === 'red' ? 'effects/campfire-base.webp' : 'furniture/camp/'+selected+'/hearth.png';
+  base.append(image(hearth,'fire-base'));
+  const blaze=document.createElement('span');
+  blaze.className='fire-blaze';
+  base.append(blaze);
+  return base;
+}
+function zoom(item,trigger){
+  lastTrigger=trigger;
+  document.querySelector('#large-name').textContent=item.name;
+  document.querySelector('#large-set').textContent=placeLabels[place]+' · '+themeList.find(t=>t.id===selected).name+(item.free?' · 기본 제공':'');
+  document.querySelector('#large-art').replaceChildren(artFor(item));
+  dialog.showModal();
+  document.querySelector('#close').focus();
+}
+function makeCard(item){
+  const card=document.createElement('button');
+  card.type='button';card.className='item';card.setAttribute('aria-haspopup','dialog');
+  const art=document.createElement('span');
+  art.className='art';
+  art.append(artFor(item));
+  const caption=document.createElement('span');
+  caption.className='caption';caption.textContent=item.name;
+  if(item.free){
+    const badge=document.createElement('span');badge.className='free';badge.textContent='기본 제공';
+    caption.append(badge);
+  }
+  card.append(art,caption);
+  card.onclick=()=>zoom(item,card);
+  return card;
+}
+function display(nextPlace,nextTheme){
+  place=Object.hasOwn(placeLabels,nextPlace)?nextPlace:'beach';
+  selected=themeList.some(t=>t.id===nextTheme)?nextTheme:'basic';
+  document.body.dataset.place=place;themeMenu.value=selected;
+  for(const tab of document.querySelectorAll('.destination button'))tab.setAttribute('aria-pressed',String(tab.dataset.place===place));
+  document.querySelector('#backdrop').src='backgrounds/'+place+'.webp';
+  cards.replaceChildren(...catalog.items[place].map(makeCard));
+}
+function fromHash(){
+  const [p,t]=location.hash.slice(1).split('/');
+  display(p,t);
+}
+function go(p,t){
+  const next='#'+p+'/'+t;
+  if(location.hash!==next)location.hash=next;
+}
+for(const tab of document.querySelectorAll('.destination button'))tab.onclick=()=>go(tab.dataset.place,selected);
+themeMenu.onchange=()=>go(place,themeMenu.value);
+for(const btn of document.querySelectorAll('.step'))btn.onclick=()=>{
+  const i=themeList.findIndex(theme=>theme.id===selected);
+  go(place,themeList[(i+Number(btn.dataset.delta)+themeList.length)%themeList.length].id);
+};
+document.querySelector('#close').onclick=()=>dialog.close();
+dialog.addEventListener('click',event=>{if(event.target===dialog){const b=dialog.getBoundingClientRect();if(event.clientX<b.left||event.clientY<b.top||event.clientX>b.right||event.clientY>b.bottom)dialog.close();}});
+dialog.addEventListener('close',()=>{if(lastTrigger?.isConnected)lastTrigger.focus();});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</body></html>

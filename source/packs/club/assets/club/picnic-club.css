@@ -1,0 +1,35 @@
+.pk-club .pk-room{background:#262b4d;isolation:isolate}
+.pk-club .club-backdrop{position:absolute;inset:-16px;background:center/cover no-repeat url("background.webp");filter:blur(15px) brightness(.6) saturate(.85);pointer-events:none}
+.pk-club .club-safe{position:absolute;inset:var(--hud,60px) 0 calc(63px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;container-type:size}
+.pk-club .club-field{position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:900/660;max-width:calc(100cqh * 1.363636);touch-action:manipulation}
+.pk-club canvas,.pk-club .club-hits{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pk-club .club-hits{pointer-events:none;z-index:1}
+.pk-club .club-hit{position:absolute;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;min-width:0;min-height:0;background:transparent;border:0;padding:0;cursor:pointer;border-radius:9px}
+.pk-club .club-hit:focus-visible{outline:3px solid #ffef94;outline-offset:-3px}
+.pk-club.pk-editing .club-hit{outline:2px dashed #fff9;outline-offset:-2px;cursor:grab;touch-action:none}
+.pk-club .club-pet{position:absolute;z-index:2;touch-action:none;cursor:grab;background:transparent;border:0;padding:0;min-width:0;min-height:0;border-radius:34%}
+.pk-club .club-pet:focus-visible{outline:2px solid #ffef94}
+.pk-club.club-carrying .club-field,.pk-club.club-carrying .club-pet{cursor:grabbing}
+.pk-club .club-lift{z-index:3;pointer-events:none}
+.pk-club .club-pet[hidden],.pk-club .club-lift[hidden]{display:none}
+.pk-club .club-stage-status{position:absolute;z-index:12;bottom:8%;left:50%;transform:translateX(-50%);background:#22233ae6;color:#fff;border-radius:12px;padding:6px 11px;max-width:92%;width:max-content;text-align:center;pointer-events:none;font-weight:700}
+.pk-club .club-stage-status:empty{display:none}
+.pk-club .club-controls{position:absolute;z-index:14;left:50%;top:8px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;max-width:94%}
+.pk-club .club-controls:empty{display:none}
+.pk-club .club-action{border:0;border-radius:16px;padding:7px 12px;color:#25352d;background:#fff;font:700 14px/1.3 var(--font-ui);min-height:38px;cursor:pointer}
+.pk-club .club-play svg{width:23px;height:23px}
+.pk-club .club-sh-empty{font:500 14px/1.5 var(--font-ui);color:#53615b;margin:14px}
+.pk-club .club-sh-grid .pk-sh-it{min-height:50px}
+.pk-club .club-center{position:absolute;z-index:13;left:50%;top:50%;transform:translate(-50%,-50%);max-width:90%;border-radius:18px;padding:12px;background:#252541df;text-align:center;color:#fff;font:600 15px/1.4 var(--font-ui)}
+.pk-club .club-center button{display:block;margin:8px auto 0}
+.pk-club .club-center[hidden]{display:none}
+@media (max-width:440px){.pk-club .pk-tools{gap:5px}.pk-club .pk-tool{width:37px;height:37px}.pk-club .pk-hud{gap:4px;padding-inline:8px}}
+
+/* 링고펫 300단계: 세로 화면 = 클럽이 화면 가득 (위는 천장색, 아래 단추 뒤는 바닥색이 이어짐) */
+.pk-club.club-tall .club-backdrop{inset:0;filter:none;background:linear-gradient(to bottom,#48458F 0,#48458F var(--hud,60px),#7666B9 var(--hud,60px),#7666B9 100%)}
+.pk-club.club-tall .club-field{width:100%;height:100%;aspect-ratio:auto;max-width:none}
+
+.pk-club .club-hit.club-held{outline:2px dashed #fff9;outline-offset:-2px;cursor:grabbing}
+.pk-club .club-controls.club-at{transform:translate(-50%,-100%)}
+.pk-club .club-controls .club-action{display:inline-flex;align-items:center;gap:5px;color:#33403C}
+.pk-club .club-controls .club-action svg{width:18px;height:18px}

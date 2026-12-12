@@ -1,0 +1,2726 @@
+{
+  "profile": "lingopet-matgo-1",
+  "seed_start": 20261206,
+  "rules": "rules_ko.md",
+  "summary": {
+    "games": 50,
+    "endings": {
+      "stop": 48,
+      "chongtong": 1,
+      "nagari": 1
+    },
+    "seat_wins": {
+      "1": 28,
+      "0": 21
+    },
+    "starter_wins": 18,
+    "turn_min": 0,
+    "turn_max": 20,
+    "turn_mean": 16.92,
+    "turn_median": 18.0,
+    "turn_total": 846,
+    "state_checks": 896,
+    "event_occurrences": {
+      "blank_play": 23,
+      "bomb": 15,
+      "chongtong": 1,
+      "cup_animal": 6,
+      "cup_double": 37,
+      "decision": 78,
+      "forced_stop": 18,
+      "go": 30,
+      "jjok": 13,
+      "opening_triple_capture": 5,
+      "pi_cards_transferred": 77,
+      "pi_unavailable": 8,
+      "ppeok": 35,
+      "self_ppeok": 14,
+      "shake": 16,
+      "stop": 30,
+      "sweep": 11,
+      "take_ppeok": 16,
+      "target_choice": 56,
+      "ttadak": 4
+    },
+    "targeted_checks": 20
+  },
+  "targeted_checks_passed": [
+    "ppeok_defers_all_three",
+    "self_ppeok_takes_two",
+    "ttadak_and_sweep_stack",
+    "one_double_pays_combined_ttadak_and_sweep",
+    "last_turn_suppresses_ttadak_and_sweep",
+    "jjok_surrenders_whole_double",
+    "opponent_ppeok_still_pays_on_last",
+    "opening_triple_no_ppeok_bonus",
+    "bomb_four_and_two_blanks",
+    "cup_transferred_remains_double",
+    "cup_exactly_one_category",
+    "five_gwang_15",
+    "rain_three_gwang_2",
+    "three_gwang_3",
+    "four_gwang_4",
+    "godori_no_dec_bird",
+    "dec_ribbon_excluded",
+    "all_ribbon_sets",
+    "physical_counts",
+    "stacked_multipliers"
+  ],
+  "rounds": [
+    {
+      "seed": 20261206,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 20,
+      "score": 10,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 6,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 3,
+          "ribbon": 4,
+          "pi": 13,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 9,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 6,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 21,
+      "events": {
+        "cup_double": 1,
+        "decision": 2,
+        "forced_stop": 1,
+        "go": 1,
+        "jjok": 2,
+        "pi_cards_transferred": 2,
+        "shake": 1,
+        "sweep": 1
+      }
+    },
+    {
+      "seed": 20261207,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 16,
+      "score": 56,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 2,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 13,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 3,
+          "ribbon": 7,
+          "pi": 17,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 0,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 1,
+          "pi": 7,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        1,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 17,
+      "events": {
+        "blank_play": 2,
+        "bomb": 2,
+        "cup_double": 1,
+        "decision": 2,
+        "go": 1,
+        "pi_cards_transferred": 2,
+        "shake": 1,
+        "stop": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261208,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 20,
+      "score": 22,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 1,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 3,
+          "pi": 8,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 21,
+          "gwang": 4,
+          "gwang_score": 4,
+          "animal": 3,
+          "ribbon": 7,
+          "pi": 20,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 21,
+      "events": {
+        "blank_play": 4,
+        "bomb": 2,
+        "cup_double": 1,
+        "decision": 2,
+        "forced_stop": 1,
+        "go": 1,
+        "jjok": 1,
+        "pi_cards_transferred": 6,
+        "ppeok": 2,
+        "self_ppeok": 1,
+        "take_ppeok": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261209,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 19,
+      "score": 20,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 0,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 4,
+          "ribbon": 2,
+          "pi": 7,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 18,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 3,
+          "ribbon": 7,
+          "pi": 19,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        2
+      ],
+      "cup_mode": "D",
+      "state_checks": 20,
+      "events": {
+        "cup_double": 1,
+        "decision": 3,
+        "forced_stop": 1,
+        "go": 2,
+        "pi_cards_transferred": 3,
+        "ppeok": 2,
+        "self_ppeok": 1,
+        "take_ppeok": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261210,
+      "starter": 0,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 11,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 7,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 2,
+          "ribbon": 4,
+          "pi": 13,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 0,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 1,
+          "pi": 4,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 12,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "stop": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261211,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 20,
+      "score": 17,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 15,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 4,
+          "ribbon": 7,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 3,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 4,
+          "ribbon": 3,
+          "pi": 12,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        2,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 21,
+      "events": {
+        "blank_play": 2,
+        "bomb": 1,
+        "cup_double": 1,
+        "decision": 3,
+        "forced_stop": 1,
+        "go": 2,
+        "opening_triple_capture": 1,
+        "pi_cards_transferred": 1,
+        "pi_unavailable": 1,
+        "sweep": 1
+      }
+    },
+    {
+      "seed": 20261212,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 18,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 4,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 2,
+          "ribbon": 3,
+          "pi": 10,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 7,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 6,
+          "pi": 13,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 19,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "pi_cards_transferred": 1,
+        "ppeok": 1,
+        "shake": 1,
+        "stop": 1,
+        "take_ppeok": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261213,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 15,
+      "score": 20,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 0,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 4,
+          "pi": 5,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 9,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 4,
+          "ribbon": 4,
+          "pi": 13,
+          "godori": 5,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 16,
+      "events": {
+        "cup_double": 1,
+        "decision": 2,
+        "go": 1,
+        "pi_cards_transferred": 2,
+        "ppeok": 1,
+        "self_ppeok": 1,
+        "shake": 1,
+        "stop": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261214,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 14,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 2,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 2,
+          "ribbon": 3,
+          "pi": 4,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 7,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 3,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": null,
+      "state_checks": 15,
+      "events": {
+        "decision": 1,
+        "pi_cards_transferred": 3,
+        "ppeok": 2,
+        "self_ppeok": 1,
+        "stop": 1,
+        "take_ppeok": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261215,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 16,
+      "score": 10,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 10,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 6,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 0,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 1,
+          "ribbon": 2,
+          "pi": 7,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 17,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "opening_triple_capture": 1,
+        "stop": 1
+      }
+    },
+    {
+      "seed": 20261216,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 16,
+      "score": 7,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 1,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 3,
+          "pi": 10,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 7,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 4,
+          "ribbon": 5,
+          "pi": 13,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 17,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "jjok": 1,
+        "pi_cards_transferred": 2,
+        "ppeok": 1,
+        "stop": 1,
+        "take_ppeok": 1
+      }
+    },
+    {
+      "seed": 20261217,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 19,
+      "score": 12,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 5,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 5,
+          "pi": 10,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 10,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 5,
+          "ribbon": 4,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        2
+      ],
+      "cup_mode": null,
+      "state_checks": 20,
+      "events": {
+        "decision": 3,
+        "forced_stop": 1,
+        "go": 2,
+        "jjok": 1,
+        "pi_cards_transferred": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261218,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 12,
+      "score": 22,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 0,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 1,
+          "ribbon": 2,
+          "pi": 3,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 10,
+          "gwang": 4,
+          "gwang_score": 4,
+          "animal": 2,
+          "ribbon": 3,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 13,
+      "events": {
+        "cup_double": 1,
+        "decision": 2,
+        "go": 1,
+        "pi_cards_transferred": 1,
+        "ppeok": 1,
+        "stop": 1,
+        "take_ppeok": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261219,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 13,
+      "score": 40,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 0,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 4,
+          "ribbon": 1,
+          "pi": 6,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 10,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 6,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 6
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "A",
+      "state_checks": 14,
+      "events": {
+        "blank_play": 1,
+        "bomb": 1,
+        "cup_animal": 1,
+        "decision": 1,
+        "pi_unavailable": 1,
+        "stop": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261220,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 18,
+      "score": 10,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 4,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 3,
+          "ribbon": 3,
+          "pi": 10,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 10,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 6,
+          "ribbon": 5,
+          "pi": 11,
+          "godori": 5,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "A",
+      "state_checks": 19,
+      "events": {
+        "cup_animal": 1,
+        "decision": 1,
+        "pi_cards_transferred": 1,
+        "ppeok": 1,
+        "stop": 1,
+        "take_ppeok": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261221,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 18,
+      "score": 22,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 11,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 7,
+          "pi": 17,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 4,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 6,
+          "ribbon": 1,
+          "pi": 6,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 19,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "pi_cards_transferred": 2,
+        "ppeok": 2,
+        "self_ppeok": 1,
+        "stop": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261222,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 16,
+      "score": 208,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 1,
+        "gwang_bak": 0,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 0,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 1,
+          "ribbon": 0,
+          "pi": 3,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 23,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 5,
+          "ribbon": 7,
+          "pi": 22,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        3
+      ],
+      "cup_mode": "D",
+      "state_checks": 17,
+      "events": {
+        "blank_play": 1,
+        "bomb": 1,
+        "cup_double": 1,
+        "decision": 4,
+        "go": 3,
+        "opening_triple_capture": 1,
+        "pi_cards_transferred": 2,
+        "ppeok": 1,
+        "stop": 1,
+        "take_ppeok": 1
+      }
+    },
+    {
+      "seed": 20261223,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 16,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 7,
+          "gwang": 4,
+          "gwang_score": 4,
+          "animal": 6,
+          "ribbon": 5,
+          "pi": 6,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 1,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 5,
+          "pi": 9,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "A",
+      "state_checks": 17,
+      "events": {
+        "cup_animal": 1,
+        "decision": 1,
+        "shake": 1,
+        "stop": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261224,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 16,
+      "score": 8,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 4,
+          "gwang": 4,
+          "gwang_score": 4,
+          "animal": 3,
+          "ribbon": 3,
+          "pi": 8,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 8,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 1,
+          "ribbon": 5,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 17,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "pi_cards_transferred": 2,
+        "stop": 1,
+        "sweep": 1,
+        "target_choice": 1,
+        "ttadak": 1
+      }
+    },
+    {
+      "seed": 20261225,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 18,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 7,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 3,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 4,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 4,
+          "pi": 7,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 19,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "shake": 1,
+        "stop": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261226,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 20,
+      "score": 9,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 5,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 6,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 9,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 4,
+          "ribbon": 4,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "A",
+      "state_checks": 21,
+      "events": {
+        "cup_animal": 1,
+        "decision": 1,
+        "forced_stop": 1,
+        "pi_cards_transferred": 1,
+        "sweep": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261227,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 19,
+      "score": 7,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 5,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 4,
+          "ribbon": 5,
+          "pi": 10,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 7,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 4,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 20,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "forced_stop": 1,
+        "jjok": 1,
+        "pi_cards_transferred": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261228,
+      "starter": 0,
+      "winner": 1,
+      "ending": "chongtong",
+      "turns": 0,
+      "score": 5,
+      "multipliers_as_powers_of_two": {},
+      "players": [
+        {
+          "base": 0,
+          "gwang": 0,
+          "gwang_score": 0,
+          "animal": 0,
+          "ribbon": 0,
+          "pi": 0,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 0,
+          "gwang": 0,
+          "gwang_score": 0,
+          "animal": 0,
+          "ribbon": 0,
+          "pi": 0,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": null,
+      "state_checks": 1,
+      "events": {
+        "chongtong": 1
+      }
+    },
+    {
+      "seed": 20261229,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 18,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 1
+      },
+      "players": [
+        {
+          "base": 7,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 2,
+          "ribbon": 5,
+          "pi": 6,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 11,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 4,
+          "ribbon": 4,
+          "pi": 20,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 19,
+      "events": {
+        "cup_double": 1,
+        "decision": 2,
+        "go": 1,
+        "stop": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261230,
+      "starter": 0,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 19,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 7,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 3,
+          "ribbon": 5,
+          "pi": 13,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 5,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 5,
+          "pi": 12,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": null,
+      "state_checks": 20,
+      "events": {
+        "decision": 1,
+        "forced_stop": 1,
+        "pi_cards_transferred": 1,
+        "shake": 1,
+        "sweep": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261231,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 20,
+      "score": 16,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 14,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 4,
+          "ribbon": 6,
+          "pi": 18,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 1,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 4,
+          "ribbon": 4,
+          "pi": 10,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        2,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 21,
+      "events": {
+        "cup_double": 1,
+        "decision": 3,
+        "forced_stop": 1,
+        "go": 2,
+        "pi_cards_transferred": 1,
+        "sweep": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261232,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 18,
+      "score": 11,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 6,
+          "gwang": 4,
+          "gwang_score": 4,
+          "animal": 6,
+          "ribbon": 3,
+          "pi": 9,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 11,
+          "gwang": 0,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 6,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 19,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "shake": 1,
+        "stop": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261233,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 19,
+      "score": 40,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 2,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 6,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 5,
+          "ribbon": 3,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 10,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 5,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 20,
+      "events": {
+        "blank_play": 2,
+        "bomb": 1,
+        "cup_double": 1,
+        "decision": 1,
+        "forced_stop": 1,
+        "pi_unavailable": 1,
+        "shake": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261234,
+      "starter": 0,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 19,
+      "score": 28,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 1
+      },
+      "players": [
+        {
+          "base": 7,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 4,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 10,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 4,
+          "ribbon": 6,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 20,
+      "events": {
+        "blank_play": 2,
+        "bomb": 1,
+        "cup_double": 1,
+        "decision": 2,
+        "forced_stop": 1,
+        "go": 1,
+        "pi_cards_transferred": 3,
+        "ppeok": 1,
+        "sweep": 1,
+        "take_ppeok": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261235,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 19,
+      "score": 18,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 1
+      },
+      "players": [
+        {
+          "base": 10,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 4,
+          "ribbon": 5,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 9,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 4,
+          "ribbon": 5,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        1,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 20,
+      "events": {
+        "blank_play": 2,
+        "bomb": 1,
+        "cup_double": 1,
+        "decision": 2,
+        "forced_stop": 1,
+        "go": 1,
+        "pi_cards_transferred": 6,
+        "ppeok": 2,
+        "self_ppeok": 1,
+        "sweep": 1,
+        "take_ppeok": 1,
+        "target_choice": 1,
+        "ttadak": 1
+      }
+    },
+    {
+      "seed": 20261236,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 20,
+      "score": 30,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 5,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 6,
+          "ribbon": 4,
+          "pi": 12,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 15,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 2,
+          "ribbon": 6,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 21,
+      "events": {
+        "blank_play": 2,
+        "bomb": 1,
+        "cup_double": 1,
+        "decision": 1,
+        "forced_stop": 1,
+        "pi_cards_transferred": 1,
+        "pi_unavailable": 1,
+        "shake": 1,
+        "target_choice": 2,
+        "ttadak": 1
+      }
+    },
+    {
+      "seed": 20261237,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 16,
+      "score": 8,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 8,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 2,
+          "ribbon": 6,
+          "pi": 6,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 6,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 1,
+          "pi": 14,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "A",
+      "state_checks": 17,
+      "events": {
+        "cup_animal": 1,
+        "decision": 1,
+        "jjok": 1,
+        "pi_cards_transferred": 1,
+        "shake": 1,
+        "stop": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261238,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 18,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 1
+      },
+      "players": [
+        {
+          "base": 8,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 6,
+          "ribbon": 6,
+          "pi": 10,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 7,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 1,
+          "ribbon": 3,
+          "pi": 13,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        1,
+        0
+      ],
+      "cup_mode": "A",
+      "state_checks": 19,
+      "events": {
+        "cup_animal": 1,
+        "decision": 2,
+        "go": 1,
+        "jjok": 1,
+        "pi_cards_transferred": 3,
+        "ppeok": 1,
+        "self_ppeok": 1,
+        "stop": 1
+      }
+    },
+    {
+      "seed": 20261239,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 20,
+      "score": 17,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 15,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 5,
+          "ribbon": 7,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 4,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 3,
+          "pi": 13,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        2,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 21,
+      "events": {
+        "cup_double": 1,
+        "decision": 3,
+        "forced_stop": 1,
+        "go": 2
+      }
+    },
+    {
+      "seed": 20261240,
+      "starter": 0,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 17,
+      "score": 112,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 1,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 13,
+          "gwang": 4,
+          "gwang_score": 4,
+          "animal": 5,
+          "ribbon": 4,
+          "pi": 17,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 0,
+          "gwang": 0,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 4,
+          "pi": 6,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        1,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 18,
+      "events": {
+        "blank_play": 2,
+        "bomb": 1,
+        "cup_double": 1,
+        "decision": 2,
+        "go": 1,
+        "pi_cards_transferred": 1,
+        "pi_unavailable": 1,
+        "ppeok": 1,
+        "stop": 1,
+        "take_ppeok": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261241,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 17,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 0,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 3,
+          "pi": 7,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 13,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 4,
+          "ribbon": 5,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 18,
+      "events": {
+        "cup_double": 1,
+        "decision": 2,
+        "go": 1,
+        "opening_triple_capture": 1,
+        "pi_cards_transferred": 1,
+        "ppeok": 1,
+        "stop": 1,
+        "take_ppeok": 1
+      }
+    },
+    {
+      "seed": 20261242,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 18,
+      "score": 7,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 6,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 3,
+          "ribbon": 2,
+          "pi": 13,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 7,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 6,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 19,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "pi_cards_transferred": 2,
+        "ppeok": 2,
+        "self_ppeok": 1,
+        "stop": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261243,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 14,
+      "score": 40,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 10,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 4,
+          "ribbon": 5,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 0,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 2,
+          "pi": 5,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 15,
+      "events": {
+        "blank_play": 1,
+        "bomb": 1,
+        "cup_double": 1,
+        "decision": 1,
+        "pi_cards_transferred": 3,
+        "ppeok": 1,
+        "self_ppeok": 1,
+        "stop": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261244,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 16,
+      "score": 10,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 0,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 4,
+          "pi": 7,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 10,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 1,
+          "ribbon": 4,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 17,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "stop": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261245,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 19,
+      "score": 168,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 1,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 1
+      },
+      "players": [
+        {
+          "base": 9,
+          "gwang": 0,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 6,
+          "pi": 13,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 20,
+          "gwang": 5,
+          "gwang_score": 15,
+          "animal": 4,
+          "ribbon": 2,
+          "pi": 14,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        1,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 20,
+      "events": {
+        "cup_double": 1,
+        "decision": 3,
+        "forced_stop": 1,
+        "go": 2,
+        "jjok": 1,
+        "pi_cards_transferred": 4,
+        "ppeok": 2,
+        "self_ppeok": 1,
+        "shake": 2,
+        "take_ppeok": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261246,
+      "starter": 0,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 16,
+      "score": 11,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 0,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 3,
+          "pi": 8,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 11,
+          "gwang": 4,
+          "gwang_score": 4,
+          "animal": 3,
+          "ribbon": 3,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 17,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "pi_cards_transferred": 2,
+        "ppeok": 1,
+        "self_ppeok": 1,
+        "stop": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261247,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 19,
+      "score": 12,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 2,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 3,
+          "pi": 10,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 11,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 6,
+          "pi": 15,
+          "godori": 0,
+          "ribbon_sets": 3
+        }
+      ],
+      "go_calls": [
+        0,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 20,
+      "events": {
+        "cup_double": 1,
+        "decision": 2,
+        "forced_stop": 1,
+        "go": 1,
+        "ppeok": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261248,
+      "starter": 0,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 15,
+      "score": 26,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 13,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 6,
+          "ribbon": 6,
+          "pi": 10,
+          "godori": 5,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 2,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 1,
+          "ribbon": 3,
+          "pi": 9,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": null,
+      "state_checks": 16,
+      "events": {
+        "blank_play": 1,
+        "bomb": 1,
+        "decision": 1,
+        "pi_cards_transferred": 1,
+        "pi_unavailable": 1,
+        "stop": 1,
+        "target_choice": 2,
+        "ttadak": 1
+      }
+    },
+    {
+      "seed": 20261249,
+      "starter": 1,
+      "winner": 1,
+      "ending": "stop",
+      "turns": 19,
+      "score": 38,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 1,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 3,
+          "gwang": 3,
+          "gwang_score": 3,
+          "animal": 1,
+          "ribbon": 4,
+          "pi": 9,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 18,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 7,
+          "ribbon": 5,
+          "pi": 18,
+          "godori": 5,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        1
+      ],
+      "cup_mode": "D",
+      "state_checks": 20,
+      "events": {
+        "cup_double": 1,
+        "decision": 2,
+        "forced_stop": 1,
+        "go": 1,
+        "jjok": 2,
+        "pi_cards_transferred": 6,
+        "ppeok": 2,
+        "self_ppeok": 1,
+        "sweep": 1,
+        "take_ppeok": 1
+      }
+    },
+    {
+      "seed": 20261250,
+      "starter": 0,
+      "winner": null,
+      "ending": "nagari",
+      "turns": 20,
+      "score": 0,
+      "multipliers_as_powers_of_two": {},
+      "players": [
+        {
+          "base": 4,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 4,
+          "ribbon": 5,
+          "pi": 12,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 12,
+          "gwang": 4,
+          "gwang_score": 4,
+          "animal": 4,
+          "ribbon": 5,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        2
+      ],
+      "cup_mode": "D",
+      "state_checks": 21,
+      "events": {
+        "cup_double": 1,
+        "decision": 2,
+        "go": 2,
+        "jjok": 1,
+        "pi_cards_transferred": 2,
+        "pi_unavailable": 1,
+        "ppeok": 1,
+        "sweep": 2,
+        "take_ppeok": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261251,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 14,
+      "score": 14,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 7,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 2,
+          "ribbon": 3,
+          "pi": 14,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 0,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 4,
+          "pi": 0,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 15,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "pi_cards_transferred": 3,
+        "pi_unavailable": 1,
+        "ppeok": 3,
+        "self_ppeok": 2,
+        "stop": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261252,
+      "starter": 0,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 13,
+      "score": 64,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 1,
+        "three_plus_go": 0,
+        "gwang_bak": 1,
+        "pi_bak": 1,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 8,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 3,
+          "ribbon": 5,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 0,
+          "gwang": 0,
+          "gwang_score": 0,
+          "animal": 3,
+          "ribbon": 3,
+          "pi": 3,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": null,
+      "state_checks": 14,
+      "events": {
+        "blank_play": 1,
+        "bomb": 1,
+        "decision": 1,
+        "pi_cards_transferred": 1,
+        "shake": 1,
+        "stop": 1,
+        "target_choice": 2
+      }
+    },
+    {
+      "seed": 20261253,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 18,
+      "score": 7,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 7,
+          "gwang": 3,
+          "gwang_score": 2,
+          "animal": 4,
+          "ribbon": 6,
+          "pi": 12,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 2,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 2,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": null,
+      "state_checks": 19,
+      "events": {
+        "decision": 1,
+        "jjok": 1,
+        "opening_triple_capture": 1,
+        "pi_cards_transferred": 2,
+        "ppeok": 2,
+        "stop": 1,
+        "take_ppeok": 1
+      }
+    },
+    {
+      "seed": 20261254,
+      "starter": 0,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 19,
+      "score": 10,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 10,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 6,
+          "pi": 16,
+          "godori": 0,
+          "ribbon_sets": 0
+        },
+        {
+          "base": 2,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 3,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 20,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "forced_stop": 1,
+        "shake": 1,
+        "target_choice": 1
+      }
+    },
+    {
+      "seed": 20261255,
+      "starter": 1,
+      "winner": 0,
+      "ending": "stop",
+      "turns": 16,
+      "score": 7,
+      "multipliers_as_powers_of_two": {
+        "shake_bomb": 0,
+        "three_plus_go": 0,
+        "gwang_bak": 0,
+        "pi_bak": 0,
+        "seven_animals": 0,
+        "go_bak": 0
+      },
+      "players": [
+        {
+          "base": 7,
+          "gwang": 1,
+          "gwang_score": 0,
+          "animal": 2,
+          "ribbon": 6,
+          "pi": 11,
+          "godori": 0,
+          "ribbon_sets": 3
+        },
+        {
+          "base": 2,
+          "gwang": 2,
+          "gwang_score": 0,
+          "animal": 5,
+          "ribbon": 2,
+          "pi": 10,
+          "godori": 0,
+          "ribbon_sets": 0
+        }
+      ],
+      "go_calls": [
+        0,
+        0
+      ],
+      "cup_mode": "D",
+      "state_checks": 17,
+      "events": {
+        "cup_double": 1,
+        "decision": 1,
+        "shake": 1,
+        "stop": 1,
+        "target_choice": 2
+      }
+    }
+  ]
+}

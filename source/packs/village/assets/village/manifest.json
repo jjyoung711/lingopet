@@ -1,0 +1,189 @@
+{
+  "version": 2,
+  "relativeTo": "ZIP root",
+  "themes": [
+    {
+      "id": "default",
+      "name": "낡은 집",
+      "catalogName": "낡은 방",
+      "catalogNameEn": "Old Room",
+      "image": "assets/houses/default.png"
+    },
+    {
+      "id": "basic",
+      "name": "베이직",
+      "catalogName": "베이직",
+      "catalogNameEn": "Basic",
+      "image": "assets/houses/basic.png"
+    },
+    {
+      "id": "modern",
+      "name": "모던 시티",
+      "catalogName": "모던 시티",
+      "catalogNameEn": "Modern City",
+      "image": "assets/houses/modern.png"
+    },
+    {
+      "id": "pure_white",
+      "name": "퓨어 화이트",
+      "catalogName": "퓨어 화이트",
+      "catalogNameEn": "Pure White",
+      "image": "assets/houses/pure_white.png"
+    },
+    {
+      "id": "oak",
+      "name": "코지 오크",
+      "catalogName": "코지 오크",
+      "catalogNameEn": "Cozy Oak",
+      "image": "assets/houses/oak.png"
+    },
+    {
+      "id": "cozy_cabin",
+      "name": "숲속 오두막",
+      "catalogName": "숲속 오두막",
+      "catalogNameEn": "Cozy Cabin",
+      "image": "assets/houses/cozy_cabin.png"
+    },
+    {
+      "id": "forest",
+      "name": "숲속 코티지",
+      "catalogName": "숲속 코티지",
+      "catalogNameEn": "Forest Cottage",
+      "image": "assets/houses/forest.png"
+    },
+    {
+      "id": "jungle_haven",
+      "name": "정글",
+      "catalogName": "정글",
+      "catalogNameEn": "Jungle Haven",
+      "image": "assets/houses/jungle_haven.png"
+    },
+    {
+      "id": "dancheong",
+      "name": "단청 한옥",
+      "catalogName": "단청 한옥",
+      "catalogNameEn": "Hanok Palace",
+      "image": "assets/houses/dancheong.png"
+    },
+    {
+      "id": "gothic",
+      "name": "고딕",
+      "catalogName": "고딕",
+      "catalogNameEn": "Gothic",
+      "image": "assets/houses/gothic.png"
+    },
+    {
+      "id": "baroque",
+      "name": "바로크",
+      "catalogName": "바로크",
+      "catalogNameEn": "Baroque",
+      "image": "assets/houses/baroque.png"
+    },
+    {
+      "id": "royal",
+      "name": "클래식 로열",
+      "catalogName": "클래식 로열",
+      "catalogNameEn": "Classic Royal",
+      "image": "assets/houses/royal.png"
+    },
+    {
+      "id": "princess",
+      "name": "공주",
+      "catalogName": "공주",
+      "catalogNameEn": "Princess",
+      "image": "assets/houses/princess.png"
+    },
+    {
+      "id": "ribbon",
+      "name": "리본 궁전",
+      "catalogName": "리본 궁전",
+      "catalogNameEn": "Ribbon Palace",
+      "image": "assets/houses/ribbon.png"
+    },
+    {
+      "id": "lavender",
+      "name": "라벤더 드림",
+      "catalogName": "라벤더 드림",
+      "catalogNameEn": "Lavender Dream",
+      "image": "assets/houses/lavender.png"
+    },
+    {
+      "id": "space",
+      "name": "우주",
+      "catalogName": "우주",
+      "catalogNameEn": "Space",
+      "image": "assets/houses/space.png"
+    },
+    {
+      "id": "moon",
+      "name": "달 기지",
+      "catalogName": "달 기지",
+      "catalogNameEn": "Moon Station",
+      "image": "assets/houses/moon.png"
+    },
+    {
+      "id": "brick_pop",
+      "name": "블록 팝",
+      "catalogName": "블록 팝",
+      "catalogNameEn": "Brick Pop",
+      "image": "assets/houses/brick_pop.png"
+    }
+  ],
+  "starterTheme": "default",
+  "assetPixels": [
+    512,
+    512
+  ],
+  "anchor": "bottom-center",
+  "transparentBottomPaddingPx": 6,
+  "initialHousePrice": 0,
+  "additionalHousePrice": 50,
+  "map": {
+    "background": "assets/map/island.webp",
+    "width": 1254,
+    "height": 1254,
+    "button": "assets/map/map-icon.png",
+    "placementZones": "assets/map/ground-zones.json",
+    "placementMask": "assets/map/ground-mask.png",
+    "suggestedPositions": "assets/map/suggested-plots.json",
+    "recommendedHouseWidthRatio": 0.084,
+    "maximumHouseWidthRatio": 0.089,
+    "minimumCenterSeparationChebyshev": 0.094
+  },
+  "exterior": {
+    "room": "living room",
+    "count": "deliberately placed furniture instances",
+    "catalogThemePrecedence": [
+      "cabTheme",
+      "jewelTheme",
+      "style"
+    ],
+    "empty": "default",
+    "winner": "highest count",
+    "tie": "current exterior if tied, otherwise first tied id in themes order"
+  },
+  "verifiedSourceCommit": "4eefd924b772d541169fc7f18df51ee9bf373430",
+  "picnic": {
+    "destinations": [
+      "yard",
+      "beach",
+      "camp",
+      "club"
+    ],
+    "dataSource": "existing account picnic collection",
+    "entranceHouse": "current pet residence",
+    "onPetMove": "switch entrance and return house together",
+    "onHomePurchaseOrView": "keep entrance at current residence",
+    "movePrice": 0,
+    "preserve": [
+      "outdoor ownership",
+      "placed furniture and coordinates",
+      "stored furniture",
+      "scene settings",
+      "visit and history",
+      "reward state"
+    ],
+    "activeTripReturn": "current pet residence",
+    "interiorFurniture": "stays with its house"
+  }
+}

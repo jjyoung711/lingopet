@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>발바닥 보석함 · LingoPet</title>
+  <link rel="stylesheet" href="assets/paw-jewel-box/viewer.css">
+  <style>
+    :root { color-scheme: light; --ink: #302f29; --font-ui: Nunito, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-ui); color: var(--ink); background: #f8f6ef; }
+    main { width: min(1120px, 100%); margin: auto; padding: clamp(28px, 6vw, 76px) clamp(18px, 4.6vw, 62px) 62px; }
+    .preview-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .wordmark { color: #64725b; font-size: 16px; font-weight: 850; letter-spacing: -.025em; }
+    h1 { font-size: clamp(32px, 5.4vw, 60px); line-height: 1.13; letter-spacing: -.065em; margin: 10px 0 12px; }
+    .lead { color: #55564d; line-height: 1.65; font-size: clamp(14px, 1.7vw, 17px); margin: 0; word-break: keep-all; }
+    .sound { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; white-space: nowrap; color: #51594c; cursor: pointer; min-height: 44px; }
+    input { accent-color: #48694d; }
+    .sound input { width: 17px; height: 17px; }
+    .level-controls { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(14px, 3vw, 34px); padding: 16px clamp(18px, 3vw, 32px); border-radius: 19px; background: #e9ecdf; }
+    .level-controls label { font-weight: 780; font-size: 15px; color: #3e4b3e; }
+    .level-controls input { width: 100%; margin: 0; height: 36px; cursor: pointer; }
+    .rank { display: flex; align-items: center; min-width: 152px; justify-content: end; gap: 8px; color: #334332; }
+    .rank strong { font-size: 15px; font-weight: 780; }
+    .rank-icon { width: 34px; height: 34px; flex: none; background: url(rank/paws.webp) no-repeat 0 0 / 500% 400%; }
+    .themes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+    .theme { border: 0; border-radius: 18px; background: var(--card); color: #33362d; display: flex; align-items: center; flex-direction: column; gap: 4px; padding: 14px 8px 15px; min-width: 0; font: inherit; cursor: pointer; transition: transform 150ms ease, box-shadow 150ms ease; -webkit-tap-highlight-color: transparent; }
+    .theme img { display: block; width: 100%; height: clamp(96px, 10.6vw, 135px); object-fit: contain; padding: 5px 4px; }
+    .theme span { font-size: clamp(13px, 1.35vw, 16px); font-weight: 760; line-height: 1.4; }
+    @media (hover: hover) { .theme:hover { transform: translateY(-3px); box-shadow: 0 5px 14px rgb(62 49 29 / 10%); } }
+    .theme:active { transform: scale(.98); }
+    .theme:focus-visible, input:focus-visible { outline: 3px solid #326249; outline-offset: 3px; }
+    @media (max-width: 920px) { .themes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 620px) {
+      main { padding-top: 25px; }
+      .preview-head { align-items: start; gap: 7px; margin-bottom: 17px; }
+      .sound { min-height: 30px; }
+      .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 17px; }
+      .theme { padding: 8px 3px 11px; border-radius: 14px; }
+      .theme img { height: clamp(71px, 17vw, 100px); }
+      .level-controls { grid-template-columns: 1fr auto; gap: 0 10px; padding: 10px 17px 5px; }
+      .level-controls input { grid-column: 1 / -1; grid-row: 2; }
+      .rank { min-width: 0; }
+      .rank-icon { width: 29px; height: 29px; }
+    }
+    @media (max-width: 360px) { .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (prefers-reduced-motion: reduce) { .theme { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="preview-head">
+      <div>
+        <span class="wordmark" lang="en">LingoPet</span>
+        <h1>발바닥 보석함</h1>
+        <p class="lead">레벨을 고르고 보석함을 열어 보세요. 모은 보석을 누르면 이름을 볼 수 있어요.</p>
+      </div>
+      <label class="sound"><input id="sound" type="checkbox" checked>효과음</label>
+    </header>
+    <div class="level-controls">
+      <label for="level">미리보기 레벨</label>
+      <input id="level" type="range" min="1" max="20" step="1" value="1">
+      <output class="rank" for="level"><i class="rank-icon" aria-hidden="true"></i><strong id="rank-text"></strong></output>
+    </div>
+    <section class="themes" aria-label="테마별 보석함"></section>
+    <noscript>이 미리보기를 열려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  </main>
+  <script src="assets/paw-jewel-box/viewer.js"></script>
+  <script type="application/json" id="layout-data">{"modern":[[13,41.4],[87,41.4],[90,79.4],[10,79.4]],"gothic":[[12.6,43.2],[87.4,43.2],[90.5,79.4],[9.5,79.4]],"baroque":[[12.6,42.2],[87.4,42.2],[90.5,77.8],[9.5,77.8]],"dancheong":[[12.8,39.5],[87.2,39.5],[90.7,78.4],[9.3,78.4]],"royal":[[13,40.8],[87,40.8],[90,78.5],[10,78.5]],"princess":[[12.7,40.8],[87.3,40.8],[90.2,78.2],[9.8,78.2]],"space":[[12,41.5],[88.5,41.5],[92,79],[8,79]],"brick_pop":[[11.5,41.5],[88.5,41.5],[92,77.5],[8,77.5]],"cozy_cabin":[[11.5,41.5],[88.5,41.5],[92,78.5],[8,78.5]],"pure_white":[[12,42],[88,42],[91.5,79],[8,79]],"jungle_haven":[[12,40.5],[88.5,40.5],[91,78],[8.5,78]],"default":[[11.5,40.5],[89,40.5],[92,79],[8.5,79]],"oak":[[13,41],[87,41],[90,77.7],[10,77.7]],"forest":[[12.6,39.5],[87.4,39.5],[90.5,77.0],[9.5,77.0]],"ribbon":[[13,42],[87,42],[90.4,79],[9.6,79]],"lavender":[[12.9,42],[87.1,42],[90.3,78.6],[9.7,78.6]],"moon":[[12.3,38.3],[87.7,38.3],[91,76.3],[9,76.3]],"basic":[[12,42.2],[88,42.2],[91.5,79.1],[8.5,79.1]]}</script>
+  <script>
+    const themes = [
+      ['basic', '베이직', '#eee9dc'], ['modern', '모던 시티', '#e1e9e7'], ['gothic', '고딕', '#eae3ec'],
+      ['baroque', '바로크', '#efe3de'], ['dancheong', '한옥 궁궐', '#e6eadf'], ['royal', '클래식 로열', '#e4e6ec'],
+      ['princess', '프린세스', '#f2e4e6'], ['space', '우주', '#e4e7ee'], ['brick_pop', '브릭 팝', '#ede9da'],
+      ['cozy_cabin', '포근한 통나무집', '#ece5da'], ['pure_white', '퓨어 화이트', '#eae8e2'], ['jungle_haven', '정글 정원', '#e0e9dc'],
+      ['default', '오래된 방', '#e9e6de'], ['oak', '포근한 오크', '#ede5d7'], ['forest', '숲속 코티지', '#e5eadb'],
+      ['ribbon', '리본 궁전', '#f1e2e4'], ['lavender', '라벤더 드림', '#eae5f1'], ['moon', '달 기지', '#e6e8ec']
+    ];
+    const tiers = 'Pebble Stone Bronze Silver Gold Platinum Crystal Amber Jade Pearl Garnet Amethyst Topaz Opal Aquamarine Sapphire Emerald Ruby Onyx Diamond'.split(' ');
+    const layouts = JSON.parse(document.querySelector('#layout-data').textContent);
+    const level = document.querySelector('#level');
+    const sound = document.querySelector('#sound');
+    const rankIcon = document.querySelector('.rank-icon');
+    const rankText = document.querySelector('#rank-text');
+    const gallery = document.querySelector('.themes');
+    let audio;
+
+    function displayRank() {
+      const i = level.valueAsNumber - 1;
+      rankIcon.style.backgroundPosition = (i % 5 * 25) + '% ' + (Math.floor(i / 5) * 100 / 3) + '%';
+      rankText.textContent = 'Lv. ' + (i + 1) + ' · ' + tiers[i];
+      level.setAttribute('aria-valuetext', (i + 1) + '레벨 ' + tiers[i]);
+    }
+
+    function latch(opening) {
+      if (!sound.checked) return;
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      try {
+        if (!audio) audio = new Audio();
+        if (audio.state === 'suspended') audio.resume().catch(() => {});
+        const t = audio.currentTime;
+        const hit = (offset, hz, volume) => {
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+          const start = t + offset;
+          oscillator.type = 'triangle';
+          oscillator.frequency.setValueAtTime(hz, start);
+          oscillator.frequency.exponentialRampToValueAtTime(hz * 0.4, start + 0.027);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(volume, start + 0.002);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.045);
+          oscillator.connect(gain);
+          gain.connect(audio.destination);
+          oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+          oscillator.start(start);
+          oscillator.stop(start + 0.05);
+        };
+        hit(0, opening ? 1180 : 950, 0.095);
+        hit(0.031, opening ? 770 : 600, 0.055);
+      } catch {}
+    }
+
+    level.addEventListener('input', displayRank);
+    displayRank();
+    for (const [theme, name, color] of themes) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'theme';
+      button.style.setProperty('--card', color);
+      button.dataset.theme = theme;
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-label', name + ' 보석함 열기');
+      const image = document.createElement('img');
+      image.src = 'assets/paw-jewel-box/art/' + theme + '-closed.webp';
+      image.alt = '';
+      image.draggable = false;
+      const label = document.createElement('span');
+      label.textContent = name;
+      button.append(image, label);
+      button.addEventListener('click', () => window.LingoPetPawBox.open({
+        theme, level: level.valueAsNumber, previousLevel: level.valueAsNumber - 1,
+        layout: layouts[theme], tiers, trigger: button, click: latch
+      }));
+      gallery.append(button);
+    }
+  </script>
+</body>
+</html>

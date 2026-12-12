@@ -1,0 +1,21 @@
+.wardrobe-switch{display:flex;justify-content:center;gap:.5rem;margin:0 0 12px}
+.wardrobe-switch .ghost[aria-pressed=true],.wardrobe-item[aria-pressed=true]{outline:2px solid var(--mint,#22ad93);outline-offset:-2px}
+.wardrobe-preview{display:flex;gap:14px;align-items:center;justify-content:center;margin:6px auto 12px}
+.wardrobe-preview svg{display:block;width:82px;height:82px}
+.outfit-grid{gap:8px}
+.wardrobe-item{cursor:pointer;text-align:center}
+.wardrobe-item img{display:block;object-fit:contain;width:100%;height:64px}
+.wardrobe-item small{display:block;font-size:.75rem}
+
+/* LingoPet 274: 300 coins per outfit */
+.wardrobe-item.locked{cursor:default}
+.wardrobe-item.locked img{opacity:.92}
+.wardrobe-item .buy.short{background:#F1EDE4;box-shadow:0 3px 0 #DDD5C6;color:#9A8F7E}
+.wardrobe-item .buy.nope{animation:bw-nope .4s}
+
+/* LingoPet 298: 안 산 옷 입어 보기 */
+.wardrobe-item.locked .wr-try{display:grid;place-items:center;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wardrobe-item.locked .wr-try:active img{transform:scale(.94)}
+.wardrobe-item.locked.trying{box-shadow:0 0 0 3px #2FC09A}
+
+.outfit-grid.still .tile-card,.outfit-grid.still .tile-card *{animation:none!important}

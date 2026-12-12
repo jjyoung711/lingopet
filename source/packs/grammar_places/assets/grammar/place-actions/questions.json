@@ -1,0 +1,105 @@
+{
+  "id": "place-actions",
+  "title": "에서",
+  "questions": [
+    {
+      "id": "school",
+      "place": "학교",
+      "placeCard": "학교에서",
+      "wordArtId": "b19-1",
+      "correct": "한국어를 공부해요.",
+      "other": "약을 사요.",
+      "sentence": "학교에서 한국어를 공부해요."
+    },
+    {
+      "id": "hospital",
+      "place": "병원",
+      "placeCard": "병원에서",
+      "wordArtId": "b19-2",
+      "correct": "의사를 만나요.",
+      "other": "영화를 봐요.",
+      "sentence": "병원에서 의사를 만나요."
+    },
+    {
+      "id": "pharmacy",
+      "place": "약국",
+      "placeCard": "약국에서",
+      "wordArtId": "b19-3",
+      "correct": "약을 사요.",
+      "other": "밥을 먹어요.",
+      "sentence": "약국에서 약을 사요."
+    },
+    {
+      "id": "library",
+      "place": "도서관",
+      "placeCard": "도서관에서",
+      "wordArtId": "b19-4",
+      "correct": "책을 읽어요.",
+      "other": "옷을 사요.",
+      "sentence": "도서관에서 책을 읽어요."
+    },
+    {
+      "id": "post_office",
+      "place": "우체국",
+      "placeCard": "우체국에서",
+      "wordArtId": "b19-5",
+      "correct": "박스를 사요.",
+      "other": "운동해요.",
+      "sentence": "우체국에서 박스를 사요."
+    },
+    {
+      "id": "restaurant",
+      "place": "식당",
+      "placeCard": "식당에서",
+      "wordArtId": "b19-6",
+      "correct": "밥을 먹어요.",
+      "other": "책을 사요.",
+      "sentence": "식당에서 밥을 먹어요."
+    },
+    {
+      "id": "cinema",
+      "place": "영화관",
+      "placeCard": "영화관에서",
+      "wordArtId": "b19-7",
+      "correct": "영화를 봐요.",
+      "other": "한국어를 공부해요.",
+      "sentence": "영화관에서 영화를 봐요."
+    },
+    {
+      "id": "bookstore",
+      "place": "서점",
+      "placeCard": "서점에서",
+      "wordArtId": "b19-8",
+      "correct": "책을 사요.",
+      "other": "의사를 만나요.",
+      "sentence": "서점에서 책을 사요."
+    },
+    {
+      "id": "park",
+      "place": "공원",
+      "placeCard": "공원에서",
+      "wordArtId": "b19-9",
+      "correct": "운동해요.",
+      "other": "박스를 사요.",
+      "sentence": "공원에서 운동해요."
+    },
+    {
+      "id": "office",
+      "place": "회사",
+      "placeCard": "회사에서",
+      "wordArtId": "b20-1",
+      "correct": "일해요.",
+      "other": "약을 사요.",
+      "sentence": "회사에서 일해요."
+    },
+    {
+      "id": "department_store",
+      "place": "백화점",
+      "placeCard": "백화점에서",
+      "wordArtId": "b20-2",
+      "correct": "옷을 사요.",
+      "other": "의사를 만나요.",
+      "sentence": "백화점에서 옷을 사요."
+    }
+  ]
+}

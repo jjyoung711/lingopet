@@ -1,0 +1,20 @@
+{
+  "title": "Pawstep Night",
+  "track": "club-loop.ogg",
+  "fallback": "../../Club_Music.mp3",
+  "durationSeconds": 32.8205,
+  "bpm": 117,
+  "beatsPerBar": 4,
+  "bars": 16,
+  "secondsPerBeat": 0.512821,
+  "firstDownbeatSeconds": 0,
+  "key": "E minor",
+  "sampleRateHz": 48000,
+  "channels": 2,
+  "loopStartSample": 0,
+  "loopEndSampleExclusive": 1575385,
+  "loopStartSeconds": 0,
+  "loopEndSeconds": 32.8205,
+  "defaultGain": 0.5,
+  "instrumental": true
+}

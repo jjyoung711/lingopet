@@ -1,0 +1,326 @@
+{
+  "id": "place-motion",
+  "title": "에 가요/와요",
+  "cardSize": {
+    "width": 704,
+    "height": 528
+  },
+  "atlas": {
+    "name": "LingoPet_Places_28.png",
+    "columns": 4,
+    "rows": 7,
+    "cellWidth": 512,
+    "cellHeight": 384,
+    "order": "row-major"
+  },
+  "cards": [
+    {
+      "id": "school_go",
+      "place": "학교",
+      "placeId": "school",
+      "wordArtId": "b19-1",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "학교에 가요",
+      "file": "school_go.webp",
+      "alt": "한 사람이 학교 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "school_come",
+      "place": "학교",
+      "placeId": "school",
+      "wordArtId": "b19-1",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "학교에 와요",
+      "file": "school_come.webp",
+      "alt": "한 사람이 학교 쪽으로 걸어가고, 학교에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "hospital_go",
+      "place": "병원",
+      "placeId": "hospital",
+      "wordArtId": "b19-2",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "병원에 가요",
+      "file": "hospital_go.webp",
+      "alt": "한 사람이 병원 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "hospital_come",
+      "place": "병원",
+      "placeId": "hospital",
+      "wordArtId": "b19-2",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "병원에 와요",
+      "file": "hospital_come.webp",
+      "alt": "한 사람이 병원 쪽으로 걸어가고, 병원에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "pharmacy_go",
+      "place": "약국",
+      "placeId": "pharmacy",
+      "wordArtId": "b19-3",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "약국에 가요",
+      "file": "pharmacy_go.webp",
+      "alt": "한 사람이 약국 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "pharmacy_come",
+      "place": "약국",
+      "placeId": "pharmacy",
+      "wordArtId": "b19-3",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "약국에 와요",
+      "file": "pharmacy_come.webp",
+      "alt": "한 사람이 약국 쪽으로 걸어가고, 약국에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "library_go",
+      "place": "도서관",
+      "placeId": "library",
+      "wordArtId": "b19-4",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "도서관에 가요",
+      "file": "library_go.webp",
+      "alt": "한 사람이 도서관 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "library_come",
+      "place": "도서관",
+      "placeId": "library",
+      "wordArtId": "b19-4",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "도서관에 와요",
+      "file": "library_come.webp",
+      "alt": "한 사람이 도서관 쪽으로 걸어가고, 도서관에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "post_office_go",
+      "place": "우체국",
+      "placeId": "post_office",
+      "wordArtId": "b19-5",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "우체국에 가요",
+      "file": "post_office_go.webp",
+      "alt": "한 사람이 우체국 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "post_office_come",
+      "place": "우체국",
+      "placeId": "post_office",
+      "wordArtId": "b19-5",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "우체국에 와요",
+      "file": "post_office_come.webp",
+      "alt": "한 사람이 우체국 쪽으로 걸어가고, 우체국에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "restaurant_go",
+      "place": "식당",
+      "placeId": "restaurant",
+      "wordArtId": "b19-6",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "식당에 가요",
+      "file": "restaurant_go.webp",
+      "alt": "한 사람이 식당 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "restaurant_come",
+      "place": "식당",
+      "placeId": "restaurant",
+      "wordArtId": "b19-6",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "식당에 와요",
+      "file": "restaurant_come.webp",
+      "alt": "한 사람이 식당 쪽으로 걸어가고, 식당에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "cinema_go",
+      "place": "영화관",
+      "placeId": "cinema",
+      "wordArtId": "b19-7",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "영화관에 가요",
+      "file": "cinema_go.webp",
+      "alt": "한 사람이 영화관 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "cinema_come",
+      "place": "영화관",
+      "placeId": "cinema",
+      "wordArtId": "b19-7",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "영화관에 와요",
+      "file": "cinema_come.webp",
+      "alt": "한 사람이 영화관 쪽으로 걸어가고, 영화관에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "bookstore_go",
+      "place": "서점",
+      "placeId": "bookstore",
+      "wordArtId": "b19-8",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "서점에 가요",
+      "file": "bookstore_go.webp",
+      "alt": "한 사람이 서점 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "bookstore_come",
+      "place": "서점",
+      "placeId": "bookstore",
+      "wordArtId": "b19-8",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "서점에 와요",
+      "file": "bookstore_come.webp",
+      "alt": "한 사람이 서점 쪽으로 걸어가고, 서점에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "park_go",
+      "place": "공원",
+      "placeId": "park",
+      "wordArtId": "b19-9",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "공원에 가요",
+      "file": "park_go.webp",
+      "alt": "한 사람이 공원 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "park_come",
+      "place": "공원",
+      "placeId": "park",
+      "wordArtId": "b19-9",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "공원에 와요",
+      "file": "park_come.webp",
+      "alt": "한 사람이 공원 쪽으로 걸어가고, 공원에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "office_go",
+      "place": "회사",
+      "placeId": "office",
+      "wordArtId": "b20-1",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "회사에 가요",
+      "file": "office_go.webp",
+      "alt": "한 사람이 회사 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "office_come",
+      "place": "회사",
+      "placeId": "office",
+      "wordArtId": "b20-1",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "회사에 와요",
+      "file": "office_come.webp",
+      "alt": "한 사람이 회사 쪽으로 걸어가고, 회사에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "department_store_go",
+      "place": "백화점",
+      "placeId": "department_store",
+      "wordArtId": "b20-2",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "백화점에 가요",
+      "file": "department_store_go.webp",
+      "alt": "한 사람이 백화점 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "department_store_come",
+      "place": "백화점",
+      "placeId": "department_store",
+      "wordArtId": "b20-2",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "백화점에 와요",
+      "file": "department_store_come.webp",
+      "alt": "한 사람이 백화점 쪽으로 걸어가고, 백화점에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "bank_go",
+      "place": "은행",
+      "placeId": "bank",
+      "wordArtId": "b20-3",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "은행에 가요",
+      "file": "bank_go.webp",
+      "alt": "한 사람이 은행 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "bank_come",
+      "place": "은행",
+      "placeId": "bank",
+      "wordArtId": "b20-3",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "은행에 와요",
+      "file": "bank_come.webp",
+      "alt": "한 사람이 은행 쪽으로 걸어가고, 은행에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "sports_center_go",
+      "place": "스포츠 센터",
+      "placeId": "sports_center",
+      "wordArtId": "b20-4",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "스포츠 센터에 가요",
+      "file": "sports_center_go.webp",
+      "alt": "한 사람이 스포츠 센터 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "sports_center_come",
+      "place": "스포츠 센터",
+      "placeId": "sports_center",
+      "wordArtId": "b20-4",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "스포츠 센터에 와요",
+      "file": "sports_center_come.webp",
+      "alt": "한 사람이 스포츠 센터 쪽으로 걸어가고, 스포츠 센터에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    },
+    {
+      "id": "market_go",
+      "place": "시장",
+      "placeId": "market",
+      "wordArtId": "b20-5",
+      "verb": "go",
+      "target": "에 가요",
+      "sentence": "시장에 가요",
+      "file": "market_go.webp",
+      "alt": "한 사람이 시장 쪽으로 걸어가고 도착 지점은 비어 있어요."
+    },
+    {
+      "id": "market_come",
+      "place": "시장",
+      "placeId": "market",
+      "wordArtId": "b20-5",
+      "verb": "come",
+      "target": "에 와요",
+      "sentence": "시장에 와요",
+      "file": "market_come.webp",
+      "alt": "한 사람이 시장 쪽으로 걸어가고, 시장에 먼저 와 있는 친구가 손을 들어 맞이해요."
+    }
+  ]
+}

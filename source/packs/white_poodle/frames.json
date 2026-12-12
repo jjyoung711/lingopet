@@ -1,0 +1,737 @@
+{
+  "baby": {
+    "sourceSheets": {
+      "face": {
+        "file": "png/baby/face.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "idle",
+          "happy",
+          "dirty",
+          "hungry",
+          "thirsty",
+          "lonely",
+          "sad",
+          "tired",
+          "blink",
+          "tiltLeft",
+          "tiltRight",
+          "love"
+        ]
+      },
+      "meals": {
+        "file": "png/baby/meals.png",
+        "columns": 4,
+        "rows": 2,
+        "cell": 512,
+        "frames": [
+          "eatReady",
+          "eatLower",
+          "eatBite",
+          "eatChew",
+          "drinkReady",
+          "drinkReach",
+          "drinkLap",
+          "drinkSwallow"
+        ]
+      },
+      "care": {
+        "file": "png/baby/care.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "wet",
+          "foam",
+          "scrubA",
+          "scrubB",
+          "rinse",
+          "shake",
+          "towel",
+          "clean",
+          "yawn",
+          "lieDown",
+          "curlSleep",
+          "wakeStretch"
+        ]
+      },
+      "motion": {
+        "file": "png/baby/motion.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "walkR1",
+          "walkR2",
+          "walkR3",
+          "walkR4",
+          "bellyUp",
+          "roll",
+          "crouch",
+          "standTwo",
+          "scratch",
+          "sneeze",
+          "stretch",
+          "sniff"
+        ]
+      },
+      "rest": {
+        "file": "png/baby/rest.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "sleepSettle",
+          "sleepIn",
+          "sleepOut",
+          "wake",
+          "waitA",
+          "waitB",
+          "waveHello",
+          "waitTail",
+          "runA",
+          "runB",
+          "investigate",
+          "donut"
+        ]
+      },
+      "performance": {
+        "file": "png/baby/performance.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "muscle",
+          "win",
+          "pomLeft",
+          "pomRight",
+          "cheerJump",
+          "fist",
+          "clap",
+          "highFive",
+          "djA",
+          "djB",
+          "rideA",
+          "rideB"
+        ]
+      },
+      "play": {
+        "file": "png/baby/play.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "watchBall",
+          "chaseBall",
+          "noseBall",
+          "catchBall",
+          "carryBall",
+          "dropBall",
+          "pat",
+          "nuzzle",
+          "duck",
+          "rope",
+          "disc",
+          "bone"
+        ]
+      },
+      "extras": {
+        "file": "png/baby/extras.png",
+        "columns": 4,
+        "rows": 2,
+        "cell": 512,
+        "frames": [
+          "fishPlush",
+          "chaseFree",
+          "catchFree",
+          "lookUp",
+          "djC",
+          "djD",
+          "pomLow",
+          "pomHigh"
+        ]
+      },
+      "outdoor": {
+        "file": "png/baby/outdoor.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "airSniff",
+          "lowerSniff",
+          "groundSniff",
+          "endSniff",
+          "turnStart",
+          "turnSide",
+          "turnBack",
+          "turnEnd"
+        ]
+      },
+      "park": {
+        "file": "png/baby/park.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "poopStart",
+          "poopLower",
+          "poopSquat",
+          "poopEnd",
+          "peeStart",
+          "peeLift",
+          "peeHold",
+          "peeEnd",
+          "jumpLoad",
+          "jumpUp",
+          "jumpDown",
+          "jumpLand"
+        ]
+      }
+    },
+    "runtimeFrameOrder": [
+      "idle",
+      "happy",
+      "dirty",
+      "hungry",
+      "thirsty",
+      "lonely",
+      "sad",
+      "tired",
+      "blink",
+      "tiltLeft",
+      "tiltRight",
+      "love",
+      "eatReady",
+      "eatLower",
+      "eatBite",
+      "eatChew",
+      "drinkReady",
+      "drinkReach",
+      "drinkLap",
+      "drinkSwallow",
+      "wet",
+      "foam",
+      "scrubA",
+      "scrubB",
+      "rinse",
+      "shake",
+      "towel",
+      "clean",
+      "yawn",
+      "lieDown",
+      "curlSleep",
+      "wakeStretch",
+      "walkR1",
+      "walkR2",
+      "walkR3",
+      "walkR4",
+      "bellyUp",
+      "roll",
+      "crouch",
+      "standTwo",
+      "scratch",
+      "sneeze",
+      "stretch",
+      "sniff",
+      "sleepSettle",
+      "sleepIn",
+      "sleepOut",
+      "wake",
+      "waitA",
+      "waitB",
+      "waveHello",
+      "waitTail",
+      "runA",
+      "runB",
+      "investigate",
+      "donut",
+      "muscle",
+      "win",
+      "pomLeft",
+      "pomRight",
+      "cheerJump",
+      "fist",
+      "clap",
+      "highFive",
+      "djA",
+      "djB",
+      "rideA",
+      "rideB",
+      "watchBall",
+      "chaseBall",
+      "noseBall",
+      "catchBall",
+      "carryBall",
+      "dropBall",
+      "pat",
+      "nuzzle",
+      "duck",
+      "rope",
+      "disc",
+      "bone",
+      "fishPlush",
+      "chaseFree",
+      "catchFree",
+      "lookUp",
+      "djC",
+      "djD",
+      "pomLow",
+      "pomHigh",
+      "walkL1",
+      "walkL2",
+      "walkL3",
+      "walkL4"
+    ],
+    "walkRows": [
+      "walk1 walk2 walk3 walk4 walk1 walk2",
+      "airSniff lowerSniff groundSniff groundSniff lowerSniff endSniff",
+      "poopStart poopLower poopSquat poopSquat poopLower poopEnd",
+      "peeStart peeLift peeHold peeHold peeLift peeEnd",
+      "jumpLoad jumpUp jumpUp jumpDown jumpLand jumpLoad",
+      "turnStart turnSide turnBack turnBack turnSide turnEnd"
+    ],
+    "bakedProps": {
+      "ball": [
+        "watchBall",
+        "chaseBall",
+        "noseBall",
+        "catchBall",
+        "carryBall",
+        "dropBall"
+      ],
+      "bone": [
+        "bone"
+      ],
+      "duck": [
+        "duck"
+      ],
+      "rope": [
+        "rope"
+      ],
+      "disc": [
+        "disc"
+      ],
+      "donut": [
+        "donut"
+      ],
+      "fish": [
+        "fishPlush"
+      ],
+      "turntable": [
+        "djA",
+        "djB",
+        "djC",
+        "djD"
+      ],
+      "pompoms": [
+        "pomLeft",
+        "pomRight",
+        "pomLow",
+        "pomHigh"
+      ]
+    }
+  },
+  "young": {
+    "sourceSheets": {
+      "face": {
+        "file": "png/young/face.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "idle",
+          "happy",
+          "dirty",
+          "hungry",
+          "thirsty",
+          "lonely",
+          "sad",
+          "tired",
+          "blink",
+          "tiltLeft",
+          "tiltRight",
+          "love"
+        ]
+      },
+      "meals": {
+        "file": "png/young/meals.png",
+        "columns": 4,
+        "rows": 2,
+        "cell": 512,
+        "frames": [
+          "eatReady",
+          "eatLower",
+          "eatBite",
+          "eatChew",
+          "drinkReady",
+          "drinkReach",
+          "drinkLap",
+          "drinkSwallow"
+        ]
+      },
+      "care": {
+        "file": "png/young/care.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "wet",
+          "foam",
+          "scrubA",
+          "scrubB",
+          "rinse",
+          "shake",
+          "towel",
+          "clean",
+          "yawn",
+          "lieDown",
+          "curlSleep",
+          "wakeStretch"
+        ]
+      },
+      "motion": {
+        "file": "png/young/motion.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "walkR1",
+          "walkR2",
+          "walkR3",
+          "walkR4",
+          "bellyUp",
+          "roll",
+          "crouch",
+          "standTwo",
+          "scratch",
+          "sneeze",
+          "stretch",
+          "sniff"
+        ]
+      },
+      "rest": {
+        "file": "png/young/rest.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "sleepSettle",
+          "sleepIn",
+          "sleepOut",
+          "wake",
+          "waitA",
+          "waitB",
+          "waveHello",
+          "waitTail",
+          "runA",
+          "runB",
+          "investigate",
+          "donut"
+        ]
+      },
+      "performance": {
+        "file": "png/young/performance.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "muscle",
+          "win",
+          "pomLeft",
+          "pomRight",
+          "cheerJump",
+          "fist",
+          "clap",
+          "highFive",
+          "djA",
+          "djB",
+          "rideA",
+          "rideB"
+        ]
+      },
+      "play": {
+        "file": "png/young/play.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "watchBall",
+          "chaseBall",
+          "noseBall",
+          "catchBall",
+          "carryBall",
+          "dropBall",
+          "pat",
+          "nuzzle",
+          "duck",
+          "rope",
+          "disc",
+          "bone"
+        ]
+      },
+      "extras": {
+        "file": "png/young/extras.png",
+        "columns": 4,
+        "rows": 2,
+        "cell": 512,
+        "frames": [
+          "fishPlush",
+          "chaseFree",
+          "catchFree",
+          "lookUp",
+          "djC",
+          "djD",
+          "pomLow",
+          "pomHigh"
+        ]
+      },
+      "outdoor": {
+        "file": "png/young/outdoor.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "airSniff",
+          "lowerSniff",
+          "groundSniff",
+          "endSniff",
+          "turnStart",
+          "turnSide",
+          "turnBack",
+          "turnEnd"
+        ]
+      },
+      "park": {
+        "file": "png/young/park.png",
+        "columns": 4,
+        "rows": 3,
+        "cell": 512,
+        "frames": [
+          "poopStart",
+          "poopLower",
+          "poopSquat",
+          "poopEnd",
+          "peeStart",
+          "peeLift",
+          "peeHold",
+          "peeEnd",
+          "jumpLoad",
+          "jumpUp",
+          "jumpDown",
+          "jumpLand"
+        ]
+      }
+    },
+    "runtimeFrameOrder": [
+      "idle",
+      "happy",
+      "dirty",
+      "hungry",
+      "thirsty",
+      "lonely",
+      "sad",
+      "tired",
+      "blink",
+      "tiltLeft",
+      "tiltRight",
+      "love",
+      "eatReady",
+      "eatLower",
+      "eatBite",
+      "eatChew",
+      "drinkReady",
+      "drinkReach",
+      "drinkLap",
+      "drinkSwallow",
+      "wet",
+      "foam",
+      "scrubA",
+      "scrubB",
+      "rinse",
+      "shake",
+      "towel",
+      "clean",
+      "yawn",
+      "lieDown",
+      "curlSleep",
+      "wakeStretch",
+      "walkR1",
+      "walkR2",
+      "walkR3",
+      "walkR4",
+      "bellyUp",
+      "roll",
+      "crouch",
+      "standTwo",
+      "scratch",
+      "sneeze",
+      "stretch",
+      "sniff",
+      "sleepSettle",
+      "sleepIn",
+      "sleepOut",
+      "wake",
+      "waitA",
+      "waitB",
+      "waveHello",
+      "waitTail",
+      "runA",
+      "runB",
+      "investigate",
+      "donut",
+      "muscle",
+      "win",
+      "pomLeft",
+      "pomRight",
+      "cheerJump",
+      "fist",
+      "clap",
+      "highFive",
+      "djA",
+      "djB",
+      "rideA",
+      "rideB",
+      "watchBall",
+      "chaseBall",
+      "noseBall",
+      "catchBall",
+      "carryBall",
+      "dropBall",
+      "pat",
+      "nuzzle",
+      "duck",
+      "rope",
+      "disc",
+      "bone",
+      "fishPlush",
+      "chaseFree",
+      "catchFree",
+      "lookUp",
+      "djC",
+      "djD",
+      "pomLow",
+      "pomHigh",
+      "walkL1",
+      "walkL2",
+      "walkL3",
+      "walkL4"
+    ],
+    "walkRows": [
+      "walk1 walk2 walk3 walk4 walk1 walk2",
+      "airSniff lowerSniff groundSniff groundSniff lowerSniff endSniff",
+      "poopStart poopLower poopSquat poopSquat poopLower poopEnd",
+      "peeStart peeLift peeHold peeHold peeLift peeEnd",
+      "jumpLoad jumpUp jumpUp jumpDown jumpLand jumpLoad",
+      "turnStart turnSide turnBack turnBack turnSide turnEnd"
+    ],
+    "bakedProps": {
+      "ball": [
+        "watchBall",
+        "chaseBall",
+        "noseBall",
+        "catchBall",
+        "carryBall",
+        "dropBall"
+      ],
+      "bone": [
+        "bone"
+      ],
+      "duck": [
+        "duck"
+      ],
+      "rope": [
+        "rope"
+      ],
+      "disc": [
+        "disc"
+      ],
+      "donut": [
+        "donut"
+      ],
+      "fish": [
+        "fishPlush"
+      ],
+      "turntable": [
+        "djA",
+        "djB",
+        "djC",
+        "djD"
+      ],
+      "pompoms": [
+        "pomLeft",
+        "pomRight",
+        "pomLow",
+        "pomHigh"
+      ]
+    }
+  },
+  "graduation": {
+    "departureSourceOrder": [
+      "luggageA",
+      "luggageB",
+      "luggageC",
+      "boardWalk",
+      "boardStep",
+      "peek",
+      "wave",
+      "portrait",
+      "framed"
+    ],
+    "runtimeTravelOrder": [
+      "luggageC",
+      "boardStep",
+      "peek",
+      "wave",
+      "portrait",
+      "luggageA",
+      "luggageB",
+      "framed"
+    ],
+    "classColumns": [
+      "navy",
+      "pink",
+      "black",
+      "whiteNavy",
+      "whitePink"
+    ],
+    "classRows": [
+      "listen",
+      "prepare",
+      "type",
+      "finish",
+      "framed in column 0"
+    ],
+    "destination": "Seoul",
+    "classAction": "Typing on a laptop"
+  },
+  "cards": {
+    "order": [
+      "hello",
+      "dream",
+      "bubble",
+      "snack",
+      "towel",
+      "smile",
+      "curious",
+      "win",
+      "muscle",
+      "jump",
+      "love",
+      "walk"
+    ],
+    "rows": 2,
+    "cols": 3,
+    "cell": 512,
+    "runtimeTemplate": "pc/white_poodle/{baby|adult}-{01..12}.webp"
+  }
+}

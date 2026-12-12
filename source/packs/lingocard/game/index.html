@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8f0">
+  <title>링고카드 · LingoPet</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" data-screen="start">
+    <nav class="toolbar" aria-label="게임 메뉴">
+      <button id="back" class="tool-button" type="button" aria-label="뒤로"></button>
+      <span id="turn-label" class="turn-label" aria-live="polite"></span>
+      <span class="toolbar-spacer"></span>
+      <button id="tut-open" class="tut-open" type="button" aria-label="튜토리얼">?</button>
+      <button id="sound" class="tool-button" type="button"></button>
+    </nav>
+    <section id="start" class="start" aria-label="링고카드 시작">
+      <div class="ask-box">
+        <h1 class="lc-title" aria-label="링고카드 한 판?"><span class="t1">링고카드</span><span class="t2">한 판?</span></h1>
+        <div class="ask-row">
+          <button class="ask-btn ask-fr" id="go-friend" type="button" aria-label="친구 추가" title="친구 추가"></button>
+          <button class="ask-btn ask-ai" id="go-ai" type="button" aria-label="AI" title="AI"></button>
+        </div>
+      </div>
+    </section>
+    <section id="match" class="match" aria-label="링고카드 판" hidden>
+      <div id="seats" class="seats" aria-label="참가자"></div>
+      <div id="tbar" class="tbar" aria-hidden="true"><b></b></div>
+      <div class="table">
+        <div id="shelf" class="shelf" aria-label="진열대"></div>
+        <div class="piles">
+          <span class="pile pool" id="pool" role="button" tabindex="0" aria-label="공용 덱 — 남은 사진 보기"><i></i><b></b><span class="nx" id="next"></span></span>
+          <div id="acts" class="acts" hidden>
+            <button id="act-take" class="act take" type="button"></button>
+            <button id="act-meld" class="act meld" type="button"></button>
+            <button id="act-tidy" class="act tidy" type="button"></button>
+          </div>
+          <span class="pile discard" id="discard" aria-label="버림 더미"><i></i><b></b></span>
+        </div>
+      </div>
+      <div id="album" class="album" aria-label="내 앨범"></div>
+      <div class="hand-wrap">
+        <span class="rest" id="rest" aria-live="off"><i></i><b></b></span>
+        <div id="hand" class="hand" aria-label="내 손패"></div>
+        <span class="pile mine" id="mydeck" aria-label="내 덱"><i></i><b></b></span>
+      </div>
+      <p id="sr" class="sr-only" aria-live="polite"></p>
+    </section>
+  </main>
+  <section id="tut" class="tut" aria-label="튜토리얼" hidden></section>
+  <dialog id="sheet"><div id="sheet-body"></div></dialog>
+  <div id="fx" class="fx" aria-hidden="true"></div>
+  <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  <script type="module" src="ui.mjs"></script>
+</body>
+</html>
