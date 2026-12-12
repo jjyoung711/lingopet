@@ -14702,7 +14702,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const toyGain = (id) => PetCore.toyGain(id, SP.id), toyTier = (id) => PetCore.tierOf(PetCore.ITEM[id], SP.id);
     const usable = it => canPlayToy(it, SP.id);
     function invPaint() {
-      const S = Pet.S, cnt = (it) => S.inv[it.id] || 0, mine = PET_CONFIG.items.filter((it) => it.kind === 'toy' && S.inv[it.id] !== undefined && (usable(it) || it.sp)).sort((a, b) => (usable(a) ? 0 : 1) - (usable(b) ? 0 : 1));
+      const S = Pet.S, cnt = (it) => S.inv[it.id] || 0, mine = PET_CONFIG.items.filter((it) => it.kind === 'toy' && S.inv[it.id] !== undefined && usable(it));      // 다른 동물 전용 장난감은 목록에서 아예 뺌 (동물을 바꾸면 그 동물이 쓸 수 있는 것만 보임)
       const list = E.inv.querySelector('.iv-list'), tip = E.inv.querySelector('.iv-tip');
       if (!mine.length) {
         tip.textContent = 'No toys yet.';
