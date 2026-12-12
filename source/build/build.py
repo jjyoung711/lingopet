@@ -121,7 +121,7 @@ rep("""  /* ───────── 첫 화면 ───────── *
     const posOf = (st) => (st && st.kb > 0 ? st.kb | 0 : 0);
     let pos = posOf(history.state), unwinding = false, fresh = false, safeT = 0;
     if (pos > 0) { unwinding = true; try { history.go(-pos); } catch (e) { unwinding = false; } }      // 새로 고침 전에 넣어 둔 칸이 남아 있으면 처음 칸으로 (한 번만)
-    const OVERLAYS = [['.cab-sheet', '.cab-x'], ['.hl-ask', '.hl-no'], ['.hl-quit', '.hl-quit-no'], ['.hl-end', '.hl-exit'], ['.hl-game', '.hl-x'], ['.pk-pick', '.pk-x'], ['.qs-sheet', '.qs-x, .qs-shade'], ['.pr-inv:not([hidden])', '.iv-grip'], ['.fm-bg', '.fm-x']];      // 293: 한글 우박      // 289단계: 펫 방 위에 뜨는 창(피크닉 고르기·퀘스트·장난감) — 뒤로 = 창 닫기
+    const OVERLAYS = [['.cab-sheet', '.cab-x'], ['.hl-ask', '.hl-no'], ['.hl-quit', '.hl-quit-no'], ['.hl-end', '.hl-exit'], ['.hl-game', '.hl-x'], ['.pk-pick', '.pk-x'], ['.qs-sheet', '.qs-x, .qs-shade'], ['.pr-inv:not([hidden])', '.iv-grip'], ['.fm-bg', '.fm-x'], ['.pc-zoom:not(.out)', '.pz-ok']];      // 293: 한글 우박      // 289단계: 펫 방 위에 뜨는 창(피크닉 고르기·퀘스트·장난감) — 뒤로 = 창 닫기
     const overlay = () => { for (const [s, x] of OVERLAYS) { const el = document.querySelector(s), b = el && el.querySelector(x); if (b) return b; } return null; };
     const menuOpen = () => !!overlay() || (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) || (typeof Settings !== 'undefined' && Settings.isOpen());
     const canBack = () => menuOpen() || !$('btnBack').hidden;

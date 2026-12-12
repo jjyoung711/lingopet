@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const W=900,H0=660,FL0=.459;let H=H0,FL=FL0,K=1;
+  const CLUB_V=.79,CLUB_YOUNG=1.4;      // 323: 피크닉 펫 틀 안에서 몸이 차지하는 비율(아기 햄스터로 맞춤) · 청년은 아기보다 1.4배 (캠핑장에서 잰 비율)
   const fy=v=>v<=FL0?v*FL/FL0:FL+(v-FL0)*(1-FL)/(1-FL0);      // 원래(660) 무대의 높이 비율 → 지금 무대 (벽·바닥 경계 FL 기준)
   function setHeight(h){H=Math.round(Math.max(H0,Math.min(2400,Number(h)||H0)));const hb=Math.max(H0,H*.72);FL=FL0*hb/H;K=1+.32*Math.min(1,(H-H0)/440);return H;}
   const families=['mirrorball','stage','machine','pole','roulette'];
@@ -54,8 +55,10 @@
   }
 
   function petScale(name,breed,age,frames){
-    const group=breed.group,base=group==='hamster'?81:group==='rabbit'?108:group==='cat'?113:122;
-    const h=(name==='giraffe'?151:base)*(age==='baby'?.80:1)*K,idle=frames.idle.rect;
+    /* 323: 바닷가·캠핑장과 같은 크기 — 피크닉과 같은 식(무대 높이 × 0.3 · 기준 폭 × 0.15, 모든 동물 같음)에 보이는 몸 비율을 곱함
+       (예전: 햄스터 81·토끼 108·고양이 113·강아지 122 × 폭 기준 → 햄스터가 바닷가보다 훨씬 작았음) */
+    const frame=Math.min(.3*H,.15*Math.max(W,.8*H));
+    const h=frame*CLUB_V*(age==='baby'?1:CLUB_YOUNG),idle=frames.idle.rect;
     return Math.min(h/idle[3],h*1.62/idle[2]);
   }
   function floorColor(bg){
@@ -317,17 +320,34 @@
         return true;
       }catch(e){if(revision===ticket){ready=false;onError(e);notify();}throw e;}
     }
+    /* 323: 잭팟 머신 릴이 돌 때 '디로로로록' (그림 속 릴 칸이 넘어가는 순간마다 째깍, 릴이 하나씩 설 때 '록') · 미러볼 켜고 끌 때 딸깍(+켤 때 반짝) */
+    let reelT=[];
+    function stopReelSound(){reelT.forEach(clearTimeout);reelT=[];}
+    const SND=()=>options.sound||(typeof Sound!=='undefined'?Sound:null);      // 앱의 소리 (picnic-club.js가 넘겨줌)
+    function sfx(fn){try{const S=SND();if(S)fn(S);}catch(e){}}
+    function reelSound(){
+      stopReelSound();const S0=SND();if(!S0||!S0.roll)return;
+      const ticks=[];
+      for(let k=0;k<3;k++){const end=1.12+.37*k;for(let n=1;n<=12;n++)ticks.push({t:1.02+end*(1-Math.pow(1-n/12,1/2.35)),stop:n===12});}      // reelPanel과 같은 곡선: 12칸이 점점 느리게
+      ticks.sort((a,b)=>a.t-b.t);
+      let last=-1,n=0;
+      for(const x of ticks){if(!x.stop&&x.t-last<.035)continue;last=x.t;const i=n++;
+        reelT.push(setTimeout(()=>{if(destroyed)return;sfx(S=>{if(x.stop){if(S.ratchet)S.ratchet();}else S.roll(4+(i%9)*2);});},Math.round(x.t*1000)));}
+    }
     function activate(key){
       if(!ready||destroyed)return false;
       const item=findItem(room,key);if(!item)return false;
+      stopReelSound();
       if(item.fam==='roulette'){cancel();options.onRoulette?.(item,room);return true;}
       let origin=latest?.foot||pos;
       if(active)origin={x:clamp(origin.x,.075,.935),y:clamp(origin.y,fy(.49),.966)};
       active={item,origin:copy(origin),start:clock()};selected=item.id;reward=null;rewardPending=false;rewardError=false;actionCount++;noticeSeq++;
       if(item.fam==='mirrorball'){
         const on=!mirrors[item.id];mirrors[item.id]=on;mirrorCache[item.id]=on;
+        sfx(S=>{if(S.click)S.click(on);if(on&&S.twinkle)setTimeout(()=>sfx(T=>T.twinkle()),90);});
         try{options.settings?.setMirror?.(on,item.id);}catch(e){onError(e);}
       }
+      if(item.fam==='machine')reelSound();
       if(item.fam==='machine'){let jp=null;try{jp=options.wallet?.spin?!!options.wallet.spin():null;}catch(e){jp=false;}active.win=jp===true;      // 잭팟 30%: 이길 때만 코인 (지갑이 정함)
         if(jp===false){claimSeq++;reward={awarded:false,amount:0,day:'',balance};rewardPending=false;noticeSeq++;}}
       flushClaim();      // 앞의 잭팟이 아직 지급 전이면 지금 바로 지급 (코인을 잃지 않게)
@@ -355,6 +375,7 @@
       return null;
     }
     function cancel(){
+      stopReelSound();
       if(!ready||!active)return;
       pos={x:clamp(latest.foot.x,.07,.94),y:clamp(latest.foot.y,fy(.52),.96)};
       stop();redraw();
@@ -388,7 +409,7 @@
       room.items=placed(options.furniture,room.theme,layout);redraw();
     }
     function setPetHidden(value){petHidden=!!value;redraw();}
-    return {select,activate,hit,snapshot,redraw,cancel,landAt,platformAt,setPetHidden,setPositions,get room(){return room;},destroy(){flushClaim();destroyed=true;ready=false;revision++;stop();}};
+    return {select,activate,hit,snapshot,redraw,cancel,landAt,platformAt,setPetHidden,setPositions,get room(){return room;},destroy(){flushClaim();stopReelSound();destroyed=true;ready=false;revision++;stop();}};
   }
   const api={width:W,get height(){return H;},get floor(){return FL;},fy,setHeight,durations,ageKey,bind,sample,draw,create};
   if(typeof window!=='undefined')window.LingoPetClub=api;

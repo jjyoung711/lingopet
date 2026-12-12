@@ -523,7 +523,7 @@
         const fitH = () => baseH();      // 302: 놀이 중에도 펫 몸집은 땅에서와 같게 (기구 크기에 맞춰 줄이지 않음)
         const near = () => { const [gx, gy] = [bx.gx + bx.sz * 0.36 * (st.pet.x < bx.gx ? -1 : 1), Math.min(st.H * 0.985, bx.gy + 4)]; return [Math.min(st.W - 20, Math.max(20, gx)), gy]; };
         expr('normal');
-        if (kind !== 'display') { let r = null; try { r = Pet.picnicAff(); } catch (e) { r = null; } if (r && r.ok && r.gain > 0) affPop(); }      // 298단계: 가구와 놀면 애정도 +1 (하루 3번)
+        { let r = null; try { r = Pet.picnicAff(st.dest); } catch (e) { r = null; } if (r && r.ok && r.gain > 0) affPop(); }      // 298·323단계: 어떤 가구든 누르면 애정도 +1 (장소마다 하루 3번)
         if (kind === 'play') { await playEquip(bx, ok, scene); return; }      // 298단계: 트램폴린·그네·미끄럼틀
         if (kind === 'display') { try { Sound.tap(); } catch (e) { /* 무시 */ } const it = st.layer.querySelector(`.pk-it[data-id="${id}"]`); if (it) { it.classList.remove('pk-bop'); void it.offsetWidth; it.classList.add('pk-bop'); } return; }
         if (kind === 'birdVisit') {
@@ -569,7 +569,7 @@
           const data = await player.prepare(pet.pid, Baby.stage() === 'baby' ? 'baby' : 'young');
           if (!ok()) return;
           if (data?.clips[key]) {
-            const flat = st.dest === 'beach', [nx, ny] = flat ? [fx0, fy0] : near(), direction = bx.gx >= nx ? 1 : -1, edge = key === 'pool' && data.poolMode === 'edge';
+            const flat = st.dest === 'beach', [nx, ny] = flat ? [fx0, fy0] : near(), direction = bx.gx >= nx ? 1 : -1, edge = false;      // 323: 햄스터·토끼·기린도 풀장 안에 뛰어들어 놂 (예전 'edge' = 밖에서 앞발로 물만 튀김 → 놀지 않는 것처럼 보였음)
             const H0 = baseH(), H1 = H2;
             /* 302: 작은 동물(햄스터 등)은 튜브 안이 아니라 튜브 바깥 옆에 서서 앞발로 물을 첨벙 — 앞쪽 벽 뒤로 숨어 벽을 뚫은 것처럼 보이지 않게 */
             const half = (((v.bounds && v.bounds[2] - v.bounds[0]) || 0.9) / 2) * bx.sz, pw = H0 * (st.pet.ar || 1);

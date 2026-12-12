@@ -366,7 +366,7 @@
         if(dead||buildSeq!==local||!live())return;
         const wallet=makeWallet();
         if(!wallet||typeof wallet.claim!=='function'||typeof wallet.read!=='function')throw Error('A club wallet is required');
-        ctrl=api.create(canvas,{furniture,pets,image:picture,wallet,onRoulette:openRoulette,settings:{getMirror:id=>!!scene().mirrors?.[id],
+        ctrl=api.create(canvas,{furniture,pets,image:picture,wallet,sound:Sound,onRoulette:openRoulette,settings:{getMirror:id=>!!scene().mirrors?.[id],
           setMirror:(value,id)=>{const r=Pet.clubMirror(id,value);if(r?.ok===false)throw Error('Mirror setting not saved');}},
           beatTime:()=>!audio.paused?audio.currentTime:null,onChange:status,
           onError:()=>{if(!dead)notify('Could not sync the club. Try again when connected.');}});

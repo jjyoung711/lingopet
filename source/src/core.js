@@ -740,13 +740,15 @@
         return { ok: true, gain: Math.round(g * 10) / 10, value: D.aff, tier: tier.id };
       },
       /* 298단계: 피크닉 장소의 가구와 놀면 애정도 +1 (하루 3번까지) */
-      picnicAff(S, now, pauses) {
+      picnicAff(S, now, pauses, place) {      // 323단계: 장소마다(마당·바닷가·캠핑장) 하루 3번씩 — 어느 가구든 올라가든 옆에 서든 +1
         settle(S, now, pauses);
         const D = S.dog; if (!D) return { ok: false, why: 'none' };
         const k = dayKey(now); if (!D.pkAff || D.pkAff.d !== k) D.pkAff = { d: k, n: 0 };
-        if (D.pkAff.n >= 3) return { ok: false, why: 'daycap' };
-        const before = D.aff; D.aff = clamp(D.aff + 1); D.pkAff.n++;
-        return { ok: true, gain: Math.round((D.aff - before) * 10) / 10, left: 3 - D.pkAff.n };
+        const by = D.pkAff.by || (D.pkAff.by = {}), p = typeof place === 'string' && place ? place : '';
+        const used = p ? (by[p] || 0) : D.pkAff.n;
+        if (used >= 3) return { ok: false, why: 'daycap' };
+        const before = D.aff; D.aff = clamp(D.aff + 1); D.pkAff.n++; if (p) by[p] = used + 1;
+        return { ok: true, gain: Math.round((D.aff - before) * 10) / 10, left: 3 - (used + 1) };
       },
       /* 298단계: 친구가 내 펫을 쓰다듬음 (친구 방 구경 중) — 한 번에 +5 · 서버에서 받은 횟수만큼 (같은 묶음 op는 한 번만) */
       friendPat(S, n, now, pauses, op) {

@@ -192,6 +192,7 @@
             bag.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(-50%,-160%) scale(.9)', opacity: 0 }], { duration: 520, delay: 200, easing: 'ease-in', fill: 'forwards' });
             if (r.ok) {
               const pl = h('span', 'wk-plus', `${coinIc()}<b>+${r.gain}</b>`); pl.style.left = px + 'px'; pl.style.top = (py - 20) + 'px'; UI.appendChild(pl);
+              { const W0 = UI.clientWidth, w = pl.offsetWidth, ph = pl.offsetHeight; if (W0 && w) pl.style.left = Math.min(W0 - w / 2 - 8, Math.max(w / 2 + 8, px)) + 'px'; if (ph) pl.style.top = Math.max(ph * 2.7 + 8, py - 20) + 'px'; }      // 323: 친구 펫 똥(+50)이 화면 끝에 있어도 숫자가 잘리지 않게 (떠오르는 끝자리까지 화면 안)
               try { Sound.coinDing ? Sound.coinDing(0) : Sound.cash(); setTimeout(() => { try { Sound.coinFinale ? Sound.coinFinale() : null; } catch (e) { /* 무시 */ } }, 160); } catch (e) { /* 무시 */ }
               window.__pooPicked = (window.__pooPicked || 0) + 1;
             }

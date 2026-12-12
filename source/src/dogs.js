@@ -7,7 +7,7 @@
   const SPECIES = {
     dog: { id: 'dog', label: 'Dog', ko: '강아지', pet: 'puppy', Pet: 'Puppy', pets: 'puppies', food: 'Dog Food', shampoo: 'Dog Shampoo', toy: 'Bone Toy', toyShort: 'Bone', collar: 'Collar', hi: 'Woof!', ideas: ['콩이', '보리', '초코', 'Mochi', 'Max'] },
     cat: { id: 'cat', label: 'Cat', ko: '고양이', pet: 'kitten', Pet: 'Kitten', pets: 'kittens', food: 'Cat Food', shampoo: 'Cat Grooming Foam', toy: 'Fish Toy', toyShort: 'Fish', collar: 'Collar', hi: 'Meow!', ideas: ['나비', '치즈', '구름', 'Luna', 'Leo'] },
-    hamster: { id: 'hamster', label: 'Hamster', ko: '햄스터', pet: 'hamster', Pet: 'Hamster', pets: 'hamsters', food: 'Hamster Food', shampoo: 'Bathing Sand', toy: 'Chew Stick', toyShort: 'Stick', collar: 'Ribbon', hi: 'Squeak!', ideas: ['도토리', '땅콩', '호두', 'Peanut', 'Nugget'] },
+    hamster: { id: 'hamster', label: 'Hamster', ko: '햄스터', pet: 'hamster', Pet: 'Hamster', pets: 'hamsters', food: 'Hamster Food', shampoo: 'Hamster Shampoo', toy: 'Chew Stick', toyShort: 'Stick', collar: 'Ribbon', hi: 'Squeak!', ideas: ['도토리', '땅콩', '호두', 'Peanut', 'Nugget'] },
     rabbit: { id: 'rabbit', label: 'Rabbit', ko: '토끼', pet: 'bunny', Pet: 'Bunny', pets: 'bunnies', food: 'Rabbit Food', shampoo: 'Bunny Dry Shampoo', toy: 'Carrot Toy', toyShort: 'Carrot', collar: 'Ribbon', hi: 'Hop hop!', ideas: ['당근', '솜이', '달이', 'Bun', 'Cotton'] },
     /* 80단계: 기린·나무늘보 = Other Animals. 방·가구·돌봄 도구·목욕 방법은 강아지 것을 함께 씀(id 'dog'), 목록에서는 따로 보임(key 'other') */
     other: { id: 'dog', key: 'other', label: 'Other Animals', ko: '다른 동물', pet: 'pet', Pet: 'Pet', pets: 'pets', food: 'Pet Food', shampoo: 'Pet Shampoo', toy: 'Bone Toy', toyShort: 'Bone', collar: 'Collar', hi: 'Hello!', ideas: ['콩이', '보리', '초코', 'Mochi', 'Max'] },

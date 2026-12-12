@@ -81,7 +81,7 @@ async def main():
         await pg.click('.sh-tabs button[data-k="mine"]'); await pg.wait_for_timeout(300); print('   ', await pg.inner_text('.mi-other'))
         await mod(pg, "S.dog.breed = 'pom'"); await room(pg)
         ok(len(await placed_in_room(pg)) == len(exp), '   back to a dog (another breed): the dog home is still there', await placed_in_room(pg))
-        for spn, br, names in [('hamster', 'djungarian', ['Galaxy Wheel', 'Bathing Sand']), ('rabbit', 'lop', ['Basic Hay Feeder', 'Bunny Dry Shampoo'])]:
+        for spn, br, names in [('hamster', 'djungarian', ['Galaxy Wheel', 'Hamster Shampoo']), ('rabbit', 'lop', ['Basic Hay Feeder', 'Bunny Dry Shampoo'])]:
             await mod(pg, f"S.dog.breed = '{br}'"); await room(pg)
             await pg.screenshot(path=f'shots/h6_{spn}_empty.png')
             await shop(pg, 'furniture'); a = await pg.eval_on_selector_all('.sh-tier', 'els => els.map(e => e.title.split(" · ")[0])')

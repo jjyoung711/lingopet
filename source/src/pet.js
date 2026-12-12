@@ -262,7 +262,7 @@
       care(k, op) { const r = PetCore.care(S, k, now(), pauses(), op); if (r.ok) commit('care', k); return r; },
       bond(kind, op) { const r = PetCore.bond(S, kind, now(), pauses(), op); if (r.ok) commit('care', kind); return r; },
       rub(ms, op) { const r = PetCore.rub(S, ms, now(), pauses(), op); if (r.ok) commit('care', 'rub'); return r; },
-      picnicAff() { if (!S.dog) return { ok: false }; const r = PetCore.picnicAff(S, now(), pauses()); if (r.ok) commit('care', 'picnic'); return r; },      // 298단계: 피크닉 가구 놀이 +1 (하루 3번)
+      picnicAff(place) { if (!S.dog) return { ok: false }; const r = PetCore.picnicAff(S, now(), pauses(), place); if (r.ok) commit('care', 'picnic'); return r; },      // 298단계: 피크닉 가구 놀이 +1 (하루 3번)
       spot(place, p) {      // 299단계: 펫을 들어 놓은 자리 (장소마다 · 펫 기록에 저장 → 계정 동기화 · 자라도 그대로) [x, y] = 무대 비율 (펫 상자 가운데 · 바닥)
         const D = S.dog; if (!D || !place) return null;
         if (p === undefined) { const q = D.spot && D.spot[place]; return Array.isArray(q) && q.length === 2 && q.every((n) => Number.isFinite(n)) ? q : null; }
@@ -1100,28 +1100,39 @@
   /* ═════════ 230단계: 처음 한 번 둘러보기 — 크레파스 동그라미 + 화살표 + 한 줄 명령어. 아무 데나 누르면 다음 (1분 안에) ═════════ */
   const Tour = (() => {
     const KEY = 'lp-tour';
+    /* 323단계: 화면 위치 순서대로 모든 아이콘 (위 줄 왼→오 · 게이지 · 왼쪽 줄 · 오른쪽 줄 · 문 · 펫 · 아래 줄 · 선물). 안 보이는 단추는 건너뜀 */
     const STEPS = [
-      ['.it[data-k="food"]', 'Feed your pet'],
-      ['.it[data-k="water"]', 'Give water'],
-      ['.rm-ent.bath', 'Wash your pet'],      // 화장실 문 (벽)
-      ['.it[data-k="clean"]', 'Clean your room'],
-      ['.rm-dog', 'Rub your pet ♥'],
-      ['.it[data-k="toys"]', 'Toys ♥'],
-      ['.pr-xp', 'Fill XP for a surprise'],
-      ['.pr-rank', 'Check your friends'],
-      ['.quest-cta', 'Complete quests'],
-      ['.pr-hud > .pr-nav button[data-k="shop"]', 'Buy food, toys & furniture'],      // 둘러보기 2판: 상점
-      ['.rm-ent.front', 'Walks & picnics'],      // 현관문: 산책 · 피크닉 (마당·바닷가·캠핑)
-      ['.album-cta', 'Visit daily = photo card'],
-      ['#btnMenu', 'Pick your music in Settings'],      // 244단계
+      ['h1.logo .pr-state', "Your pet's mood"],
+      ['.pr-hud > .korea-cta', 'Graduates study in Seoul'],
+      ['.pr-hud > .pr-map:not(.join-map)', 'Village: buy & move houses'],
+      ['.pr-hud > .streak-cta', 'Study streak & stats'],
+      ['#btnMe', 'Your coins'],
+      ['#btnMenu', 'Settings & music'],
+      ['.pr-g.food', 'Food'],
+      ['.pr-g.water', 'Water'],
+      ['.pr-g.clean', 'Clean: bath + room'],
+      ['.pr-g.aff', 'Love: play & rub'],
+      ['.pr-xp', 'XP: grow up & graduate'],
+      ['.pr-rank', 'Leaderboard & friends'],
+      ['.pr-farm', 'Potato farm: grow & sell'],
+      ['.quest-cta', 'Daily quests = XP'],
+      ['.pr-hud > .pr-nav button[data-k="shop"]', 'Shop: food, toys & furniture'],
+      ['.album-cta', 'Photocards: 1 a day'],
       ['.study-main.in-room', 'Study to earn coins'],
+      ['.rm-ent.front', 'Walks & picnics'],
+      ['.rm-ent.bath', 'Bathroom: wash your pet'],
+      ['.rm-dog', 'Rub your pet ♥'],
+      ['.it[data-k="food"]', 'Feed'],
+      ['.it[data-k="water"]', 'Give water'],
+      ['.it[data-k="clean"]', 'Clean the room'],
+      ['.it[data-k="toys"]', 'Toys ♥'],
       ['.pr-gift', 'Open your gift!'],
     ];
     const KEY2 = 'lp-tour2';      // 둘러보기 2판(상점·피크닉 추가): 예전 둘러보기를 본 사람도 처음 들어올 때 전체를 한 번 더
     let el = null, i = -1, list = [], after = null, waitT = 0;
     const get = (k) => { try { return localStorage.getItem(k) === '1'; } catch (e) { return true; } };
     const seen = () => get(KEY2);
-    const blocked = () => !!document.querySelector('.ig, .ia-sheet, .skh, .pm, .gift-fly, .pr-gift.opening');      // 설치 안내·Streak 알림·선물 열기 같은 다른 창이 있으면 기다림
+    const blocked = () => !!document.querySelector('.ig, .ia-sheet, .skh, .pm, .gift-fly, .pr-gift.opening, .pc-zoom, .dh, .al-ask');      // 323: 오늘의 포토카드·출석 축하·알림 묻기 창이 닫힌 뒤에 시작      // 설치 안내·Streak 알림·선물 열기 같은 다른 창이 있으면 기다림
     const vis = (sel) => { const t = document.querySelector(sel); return t && t.offsetParent !== null && t.getBoundingClientRect().width > 0; };
     function start(fn) {
       if (el) return; after = fn; clearTimeout(waitT); const t0 = Date.now();
@@ -1152,6 +1163,7 @@
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2, rx = r.width / 2 + pad + 9, ry = r.height / 2 + pad + 9;
       P[0].setAttribute('d', oval(cx, cy, rx, ry, -2.3, 1.04, 0.012));      // 230단계: 한 바퀴만 (끝이 살짝 겹치게)
       cap.classList.remove('on'); cap.textContent = txt;
+      el.classList.toggle('lo', cy < H * 0.5);      // 323: 점·Skip은 동그라미 반대쪽 (위 줄 아이콘을 가리지 않게)
       const cw = cap.offsetWidth, ch = cap.offsetHeight, below = cy < H * 0.48, gap = 78;
       const left = Math.max(16, Math.min(W - 16 - cw, cx - cw / 2)), top = below ? Math.min(H - ch - 40, cy + ry + gap) : Math.max(56, cy - ry - gap - ch);
       cap.style.left = left + 'px'; cap.style.top = top + 'px';
@@ -1642,7 +1654,7 @@
       if (!E || !E.room) return;
       const hud = E.room.querySelector('.pr-hud'); if (!hud || !hud.offsetHeight) return;
       let y = 48 - 10;      // 첫 칸 = 위 48px (오른쪽 줄: 퀘스트 · 상점 · 앨범 · 서류가방 순서)
-      hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.streak-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
+      hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.streak-cta):not(.korea-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
       /* Streak 불꽃: 맨 위 줄, 코인 칸 바로 왼쪽 (코인 숫자가 길어져도 안 겹치게 칸 위치를 재서 맞춤) */
       const sb = hud.querySelector(':scope > .streak-cta'), chip = document.getElementById('btnMe');
       if (sb && chip && chip.offsetWidth && sb.offsetWidth) {
@@ -1650,6 +1662,9 @@
         sb.style.right = 'auto'; sb.style.left = Math.round(c.left - 4 - sb.offsetWidth - h.left) + 'px'; sb.style.top = Math.round(c.top + (c.height - sb.offsetHeight) / 2 - h.top) + 'px';
         const mp = hud.querySelector(':scope > .pr-map:not(.join-map)');      // 마을지도 = 불꽃 바로 왼쪽
         if (mp && mp.offsetWidth) { mp.style.left = Math.round(c.left - 4 - sb.offsetWidth - 2 - mp.offsetWidth - h.left) + 'px'; mp.style.top = Math.round(c.top + (c.height - mp.offsetHeight) / 2 - h.top) + 'px'; }
+        const kr = hud.querySelector(':scope > .korea-cta');      // 졸업한 펫이 있으면: 한국(서울 교실) = 마을지도 바로 왼쪽 (오른쪽 줄에서 뺌)
+        if (kr && !kr.hidden && kr.offsetWidth) { const right = mp && mp.offsetWidth ? parseFloat(mp.style.left) : c.left - 4 - sb.offsetWidth - h.left; kr.style.right = 'auto'; kr.style.left = Math.round(right - 2 - kr.offsetWidth) + 'px'; kr.style.top = Math.round(c.top + (c.height - kr.offsetHeight) / 2 - h.top) + 'px'; }
+        { const lg = document.querySelector('h1.logo'), ap = document.getElementById('app'); if (lg && ap) { const xs = [kr, mp, sb].filter((e) => e && !e.hidden && e.offsetWidth).map((e) => e.getBoundingClientRect().left); ap.style.setProperty('--logo-max', xs.length ? Math.max(56, Math.round(Math.min(...xs) - lg.getBoundingClientRect().left - 6)) + 'px' : 'none'); } }      // 323: 긴 이름은 … 로 줄여 위 줄 아이콘(한국·지도·불꽃)과 겹치지 않게
       }
     }
     function wireFurn() {
