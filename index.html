@@ -20091,9 +20091,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function when(t, now) { const a = new Date(now), b = new Date(t); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); const n = Math.round((b - a) / SrsCore.DAY); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
     function pill(id, now) {
       const r = data().words[id], st = SrsCore.status(r, now);
-      if (st === 'due') return '<span class="pr-pill due">Review due</span>';
+      if (st === 'due') return '';      // 복습일·복습 표시는 화면에 안 보임 (복습 일정 자체는 그대로 저장되어 문제 고르는 데 쓰임)
       if (st === 'today') return '<span class="pr-pill today">Practiced today</span>';
-      if (st === 'scheduled') return `<span class="pr-pill sched">Review ${when(r.next, now)}</span>`;
+      if (st === 'scheduled') return '';
       if (st === 'started') return '<span class="pr-pill">Started</span>';
       return '<span class="pr-pill new">New</span>';
     }
@@ -20184,21 +20184,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     }
 
     /* 목차 카드: 복습할 단어 수 */
-    function tocBadges(grid) {
-      const cards = [...grid.children];
-      const draw = () => {
-        const now = Pet.now(), D = data();
-        cards.forEach((card, i) => {
-          const tp = TOPICS[i]; if (!tp) return;
-          const due = tp.words.filter((w) => SrsCore.status(D.words[idOf(tp, w)], now) === 'due').length;
-          let b = card.querySelector('.sr-badge'); if (!b) { b = h('span', 'sr-badge'); card.appendChild(b); }
-          b.className = 'sr-badge' + (due ? ' due' : '');
-          b.textContent = due ? `Review ${due}` : '';
-          b.hidden = !due;
-        });
-      };
-      live(grid, draw);
-    }
+    function tocBadges(grid) { grid.querySelectorAll('.sr-badge').forEach((b) => b.remove()); }      // 단원 카드의 'Review N' 배지는 안 보임
     /* 단원 화면의 단어 카드: 단어 상태 (New · Practiced today · Review …) */
     function decorate(cards, tp) {
       const draw = () => {
@@ -20213,16 +20199,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       live(cards, draw);
     }
     /* 단원 화면 위쪽 한 줄 안내: 복습할 단어가 있을 때만 */
-    function unitNote(wrap, tp) {
-      const p = h('p', 'sr-unit'); p.hidden = true;
-      wrap.insertBefore(p, wrap.firstElementChild.nextSibling);
-      live(p, () => {
-        const now = Pet.now(), D = data();
-        const due = tp.words.filter((w) => SrsCore.status(D.words[idOf(tp, w)], now) === 'due').length;
-        p.hidden = !due;
-        p.innerHTML = due ? `<i class="due">${due} review due</i>` : '';
-      });
-    }
+    function unitNote() {}      // 단원 화면의 'N review due' 안내도 안 보임
 
     /* My Progress: 단어 복습 요약 */
     function progressCard() {
