@@ -1,0 +1,85 @@
+/* ───────── 내 섬마을 ───────── */
+/* 홈 왼쪽 줄: 경험치 막대 → 리더보드 → 지도 → 연속 학습 (--lc = 리더보드 자리) */
+.pr-hud{--lcs:52px}
+.pr-map{position:absolute;left:6px;top:calc(var(--lc) + var(--lcs));z-index:3;width:42px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-map img{width:34px;height:34px;object-fit:contain;display:block;pointer-events:none}
+.pr-map:active{transform:scale(.94)}
+.pr-hud > .study-cta.streak-cta.in-room{top:calc(var(--lc) + var(--lcs) * 2)}
+@media (max-height:640px){.pr-hud{--lcs:48px}}
+.app.vm-on .top{}
+/* 지도 화면 */
+.vm{display:flex;flex-direction:column;gap:10px;padding:8px 10px 18px;width:100%;max-width:560px;margin:0 auto;box-sizing:border-box}
+.vm-wrap{position:relative;width:100%}
+.vm-view{position:relative;width:100%;aspect-ratio:1;overflow:auto;border-radius:20px;background:#72cccf;box-shadow:inset 0 0 0 1px rgba(40,60,50,.12);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+.vm-view::-webkit-scrollbar{display:none}
+.vm-stage{position:relative;width:100%;aspect-ratio:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vm.placing .vm-stage{cursor:crosshair}
+.vm-island{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
+.vm-houses{position:absolute;inset:0;pointer-events:none}
+.vm-pin{position:absolute;width:8.9%;aspect-ratio:1;transform:translate(-50%,-100%);padding:0;border:0;background:none;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.vm-pin > img{width:94.4%;height:94.4%;margin:0 2.8%;display:block;object-fit:contain;pointer-events:none;transition:transform .12s}
+.vm-pin:active > img{transform:scale(.94)}
+.vm-pin.on > img{filter:drop-shadow(1px 0 0 #fff7d4) drop-shadow(-1px 0 0 #fff7d4) drop-shadow(0 1px 0 #fff7d4) drop-shadow(0 2px 2px rgba(33,76,47,.7))}
+.vm-badge{position:absolute;left:50%;bottom:-9%;width:34%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 2px #2FC09A,0 1px 3px rgba(0,0,0,.3);overflow:hidden;display:block}
+.vm-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.vm.placing .vm-pin{pointer-events:none}
+.vm-ghost{position:absolute;width:8.4%;aspect-ratio:1;transform:translate(-50%,-100%);opacity:.5;filter:drop-shadow(0 0 3px #fcffce);touch-action:none;pointer-events:auto;z-index:2000}
+.vm-ghost.bad{opacity:.4;filter:grayscale(1) drop-shadow(0 0 3px #ff9d8f)}
+.vm-ghost[hidden]{display:none}
+.vm-note{min-height:20px;margin:0;font:700 14px/1.3 var(--font-ui);color:#2B3A36;text-align:center;opacity:0;transition:opacity .15s}
+.vm-note.on{opacity:1}
+.vm-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.vm-chips::-webkit-scrollbar{display:none}
+.vm-chip{position:relative;flex:0 0 auto;width:54px;height:54px;padding:3px;border:0;border-radius:14px;background:#F1F5F4;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vm-chip img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.vm-chip.on{background:#DDF3EA;box-shadow:0 0 0 2px #2FC09A}
+.vm-chip i{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#2FC09A;color:#fff;display:grid;place-items:center}
+.vm-chip i svg{width:11px;height:11px}
+.vm-chip:active{transform:scale(.94)}
+.vm-card{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:#F6F9F8}
+.vm-card[hidden]{display:none}
+.vc-img{width:64px;height:64px;object-fit:contain;flex:0 0 auto}
+.vc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vc-tx b{font:800 16px/1.25 var(--font-ui);color:#2B3A36}
+.vc-res{display:inline-flex;align-items:center;gap:4px;font:800 12px/1 var(--font-ui);color:#1E9F7A}
+.vc-res svg{width:13px;height:13px}
+.vc-b{display:flex;flex-direction:column;gap:6px}
+.vc-b button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 12px;border:0;border-radius:12px;background:#2FC09A;color:#fff;font:800 14px/1 var(--font-ui);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vc-b button svg{width:18px;height:18px}
+.vc-b .vc-mv{background:#fff;color:#1E9F7A;box-shadow:inset 0 0 0 2px #BFEAD9}
+.vc-b .vc-mv[aria-disabled=true]{opacity:.5}
+.vc-b button:active{transform:scale(.95)}
+.vm-act{display:flex;justify-content:center}
+.vm-buy,.vp-ok{min-height:48px;padding:0 20px;border:0;border-radius:16px;background:#FF8A5B;color:#fff;font:900 16px/1 var(--font-ui);box-shadow:0 3px 0 #D96A3E;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vm-buy,.vp-ok{display:inline-flex;align-items:center;justify-content:center;gap:8px}.vm-pr{display:inline-flex;align-items:center;gap:4px}.vm-pr b{font:inherit}.vm-pr .coin{display:inline-grid;width:22px;height:22px}.vm-pr .coin svg{width:100%;height:100%;display:block}
+.vc-b .vc-go{min-width:46px;padding:0 10px}.vc-b .vc-go svg{width:22px;height:22px}
+.vc-b .vc-go.vis{padding:0 12px}.vc-b .vc-go.vis svg{width:18px;height:18px}
+.vm-buy:active,.vp-ok:active{transform:translateY(2px);box-shadow:0 1px 0 #D96A3E}
+.vp-ok:disabled{background:#CBD3D1;box-shadow:0 3px 0 #AEB8B5;cursor:default}
+.vm-mv{display:flex;justify-content:center;gap:12px;margin:10px 0 2px}.vm-mv[hidden]{display:none}.vm-mv button{width:64px;height:46px;border:0;border-radius:14px;background:#F1F5F4;color:#2B3A36;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.vm-mv button svg{width:24px;height:24px}.vm-mv button:active{transform:scale(.92)}.vm-mv button:disabled{opacity:.4}
+.vm-place{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.vm-place .vp-ok{min-width:220px;white-space:nowrap}
+.vm-place button:not(.vp-ok){width:46px;height:46px;flex:0 0 auto;border:0;border-radius:14px;background:#F1F5F4;color:#2B3A36;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vm-place button svg{width:22px;height:22px}
+.vm-place button:not(.vp-ok):active{transform:scale(.92)}
+/* 이사 확인 */
+.vm-dlg{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
+.vm-dlg-sh{position:absolute;inset:0;background:rgba(20,30,26,.42)}
+.vm-dlg-box{position:relative;max-width:340px;width:100%;padding:20px 18px 16px;border-radius:22px;background:#fff;box-shadow:0 12px 40px -10px rgba(0,0,0,.5);text-align:center}
+.vm-dlg-box p{margin:0 0 16px;font:800 17px/1.45 var(--font-ui);color:#2B3A36;word-break:keep-all}
+.vm-dlg-btns{display:flex;gap:10px;justify-content:center}
+.vm-dlg-btns button{min-height:46px;border:0;border-radius:14px;cursor:pointer;font:900 16px/1 var(--font-ui);-webkit-tap-highlight-color:transparent}
+.vm-dlg-btns .no{width:54px;background:#F1F5F4;color:#2B3A36;display:grid;place-items:center;padding:0}
+.vm-dlg-btns .no svg{width:22px;height:22px}
+.vm-dlg-btns .yes{flex:1;background:#2FC09A;color:#fff}
+.vm-dlg-btns button:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.vm-pin > img,.vm-note{transition:none}}
+/* 펫이 살지 않는 집: 펫·게이지·돌봄 단추·먼지 없이 꾸미기만 */
+.pr-empty .rm-dog,.pr-empty .pr-bar,.pr-empty .pr-gauges,.pr-empty .pr-vac,.pr-empty .pr-palm,.pr-empty .rm-fx,.pr-empty .pr-clock,.pr-empty .pr-sleep,.pr-empty .pr-debris,.pr-empty [data-dust]{display:none!important}
+.app[data-vaway] .logo .pr-state{display:none!important}
+.pr-empty .pr-xp,.pr-empty .pr-gift{display:none!important}
+.pr-mv{position:absolute;left:6px;top:50px;z-index:3;display:flex;align-items:center;gap:5px;height:42px;padding:0 13px 0 10px;border:0;border-radius:21px;background:rgba(255,255,255,.94);color:#1E9F7A;font:900 14px/1 var(--font-ui);box-shadow:0 2px 8px -3px rgba(40,30,20,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-mv svg{width:22px;height:22px}
+.pr-mv:active{transform:scale(.94)}
+.pr-empty .pk-away-card,.pr-empty .pr-gauges{display:none!important}
+.join-map{left:auto;right:10px;top:6px;z-index:5}

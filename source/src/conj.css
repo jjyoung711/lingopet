@@ -1,0 +1,226 @@
+/* 127단계: Conjugation Practice */
+.hub-card.conj .hb-big{background:#8E6BF2;font-size:22px}
+.cj-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:110px}
+.cj-col h3{margin:0 2px 8px;font:900 14px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2,#6B7873)}
+.cj-col h3 .cj-mark{display:inline-block;padding:3px 8px 2px;border-radius:6px;color:#2E3A36;background:linear-gradient(100deg,transparent 2%,var(--hl) 4%,var(--hl) 96%,transparent 98%)}      /* 287단계: 형광펜 */
+.cj-col h3 .cj-mark.w{--hl:#FFE27A}
+.cj-col h3 .cj-mark.e{--hl:#DCD2FF}
+.cj-list{display:flex;flex-direction:column;gap:10px}
+.cj-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 12px 12px;border-radius:20px;border:3px solid var(--line,#E3E8EE);background:#fff;cursor:pointer;font:700 14px/1.25 var(--font-ui);color:var(--ink,#26303A);transition:border-color .15s,background .15s,transform .15s}
+.cj-opt:active{transform:scale(.98)}
+.cj-opt b{font:900 17px/1.2 var(--font-ui)}.cj-opt small{color:var(--ink-2,#6B7873);font-weight:700;font-size:12px}
+.cj-opt .cj-art{display:flex;gap:4px;margin-bottom:4px}.cj-opt .cj-art>span{width:34px;height:34px;display:grid;place-items:center}.cj-opt .cj-art .wa,.cj-opt .cj-art img,.cj-opt .cj-art svg{max-width:34px;max-height:34px}
+.cj-end{display:inline-block;margin-bottom:4px;padding:6px 9px;border-radius:12px;background:#F1ECFF;color:#5B3CC4;font:900 15px var(--font-ko)}
+.cj-ck{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;border:3px solid #C9D3DC;background:#fff}
+.cj-opt.on{border-color:#2FC09A;background:#E7F8F2}
+.cj-opt.on .cj-ck{border-color:#2FC09A;background:#2FC09A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.rv-go.ready{animation:cj-pulse 1.4s ease-in-out infinite}
+@keyframes cj-pulse{50%{transform:scale(1.05)}}
+/* 규칙 */
+.cj-rules{padding-bottom:120px}
+.cj-card{background:#fff;border:2px solid var(--line,#E3E8EE);border-radius:20px;padding:10px 10px 6px;margin:0 0 10px}
+.cj-card p{margin:0 0 4px;font:600 15px/1.35 var(--font-ui);color:var(--ink-2,#4C5A55)}
+.cj-card h3{margin:0 0 2px;font:900 18px/1.3 var(--font-ui);color:var(--ink,#26303A)}
+.cj-card.rule.hae{border-color:#C9B8FF}.cj-card.rule.a{border-color:#FFD08A}.cj-card.rule.eo{border-color:#9CD8FF}.cj-card.merge{background:#FFFBF1;border-color:#FFE3A6;padding-top:6px}
+.cj-ex{display:block;width:100%;margin:4px 0;padding:8px 8px 8px 10px;border:0;border-radius:14px;background:var(--soft,#F4F6F8);cursor:pointer;text-align:left;font:700 14px var(--font-ui);color:var(--ink,#26303A)}
+.cj-ln{display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(4px,1.6vw,8px);min-width:0}
+.cj-w{display:inline-flex;align-items:center;flex:none}
+.cj-pc{display:inline-flex;align-items:center;padding:6px 10px;border-radius:12px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.08);font:900 21px/1.1 var(--font-ko);white-space:nowrap}
+.cj-pc.e{background:#F1ECFF;color:#5B3CC4;margin-left:3px;overflow:hidden;box-sizing:border-box}
+.cj-dr{position:relative;display:inline-block;overflow:visible;max-width:3.2em;color:#8A95A0}
+.cj-dr::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;height:3px;margin-top:-1px;border-radius:2px;background:#E5484D;transform:scaleX(0);transform-origin:left center}
+.cj-eq{font:900 18px var(--font-ui);color:#9AA6B2}
+.cj-out{font:900 25px var(--font-ko);color:#127A5E;white-space:nowrap;flex:none}
+.cj-eq{flex:none}
+.cj-note{display:block;margin:4px 0 0 2px;font:900 22px/1.2 var(--font-ko);color:#5B6672;letter-spacing:.02em}
+.cj-spk{margin-left:auto;width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:#E7F8F2;color:#2FC09A}.cj-spk svg{width:18px;height:18px}
+.cj-ex .cj-out,.cj-ex .cj-eq{opacity:0}
+.cj-ex .cj-pc.e{opacity:0;max-width:0;padding-left:0;padding-right:0;margin-left:0}
+.cj-ex.play .cj-pc.st{animation:cj-in .4s var(--d,0s) both}
+.cj-ex.play .cj-dr::after{animation:cj-strike .6s calc(var(--d,0s) + .7s) ease-out both}
+.cj-ex.play .cj-dr{animation:cj-drop .9s calc(var(--d,0s) + 1.7s) ease-in both}
+.cj-ex.play .cj-pc.e{animation:cj-attach .6s calc(var(--d,0s) + 2.6s) cubic-bezier(.3,1.4,.5,1) both}
+.cj-ex.play .cj-eq{animation:cj-fade .3s calc(var(--d,0s) + 3.15s) both}
+.cj-ex.play .cj-out{animation:cj-boom .5s calc(var(--d,0s) + 3.3s) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes cj-in{from{opacity:0;transform:translateY(6px)}}
+@keyframes cj-strike{to{transform:scaleX(1)}}
+@keyframes cj-drop{0%{max-width:3.2em;opacity:1;transform:none}60%{opacity:.4;transform:translateY(10px) rotate(8deg)}100%{max-width:0;opacity:0;transform:translateY(18px) rotate(12deg)}}
+@keyframes cj-attach{0%{opacity:0;max-width:0;padding-left:0;padding-right:0;margin-left:0;transform:translateX(34px)}40%{opacity:.3}100%{opacity:1;max-width:5em;padding-left:var(--pe,10px);padding-right:var(--pe,10px);margin-left:3px;transform:none}}
+@keyframes cj-fade{to{opacity:1}}
+@keyframes cj-boom{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cj-ex .cj-out,.cj-ex .cj-eq{opacity:1}.cj-ex .cj-pc.e{opacity:1;max-width:none;padding:6px 10px;margin-left:3px}.cj-ex .cj-dr{display:none}.cj-ex.play *{animation:none!important}}
+/* 게임 */
+.cj-game{display:flex;flex-direction:column;height:100%;padding:4px 14px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box}
+.cj-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cj-bar{flex:1;height:10px;border-radius:99px;background:var(--soft,#EEF1F4);overflow:hidden}.cj-bar i{display:block;height:100%;background:#8E6BF2;border-radius:inherit;transition:width .4s}
+.cj-cnt{font:800 14px var(--font-ui);color:var(--ink-2,#6B7873)}
+.cj-stage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0}
+.cj-pic{width:120px;height:120px;display:grid;place-items:center}.cj-pic .wa,.cj-pic img,.cj-pic svg{max-width:120px;max-height:120px;width:120px;height:120px}
+.cj-mean{margin:0;font:800 18px var(--font-ui);color:var(--ink-2,#5B6672)}
+.cj-hint{min-height:22px;font:700 15px var(--font-ui);color:#D9455B;text-align:center}
+.cj-card-slot{min-height:92px;display:grid;place-items:center;transition:opacity .2s}.cj-card-slot.gone{opacity:0}
+.cj-verb{display:flex;align-items:baseline;padding:14px 22px;border-radius:22px;background:#fff;border:3px solid #8E6BF2;box-shadow:0 8px 0 #E0D6FF;font:900 40px/1 var(--font-ko);color:var(--ink,#26303A);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;z-index:3}
+.cj-verb .da{color:#B8C2CC;margin-left:2px}
+.cj-verb.lift{cursor:grabbing;box-shadow:0 14px 24px -8px rgba(90,60,190,.45)}
+.cj-verb.drop{opacity:0}
+.cj-pop{position:absolute;inset:auto 0 0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:4}
+.cj-merge{display:flex;gap:4px;font:900 40px var(--font-ko)}
+.cj-merge span{padding:8px 14px;border-radius:18px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.cj-merge .a{animation:cj-ma .55s both}.cj-merge .b{background:#F1ECFF;color:#5B3CC4;animation:cj-mb .55s both}
+@keyframes cj-ma{from{transform:translateX(-40px);opacity:0}}@keyframes cj-mb{from{transform:translateX(40px);opacity:0}}
+.cj-res{display:none;font:900 56px var(--font-ko);color:#127A5E;padding:10px 26px;border-radius:26px;background:#E7F8F2;box-shadow:0 0 0 8px rgba(47,192,154,.15)}
+.cj-pop.done .cj-merge{display:none}.cj-pop.done .cj-res{display:block;animation:cj-boom .5s cubic-bezier(.3,1.6,.5,1) both}
+.cj-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.cj-box{min-height:96px;border-radius:22px;border:3px dashed #B9A6F7;background:#F7F3FF;font:900 26px var(--font-ko);color:#5B3CC4;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.cj-box.hot{transform:scale(1.07);background:#EDE5FF;border-style:solid}
+.cj-box.ok{background:#E7F8F2;border:3px solid #2FC09A;color:#127A5E}
+.cj-box.no{animation:cj-shake .4s;border-color:#F08A9A;background:#FFF0F2;color:#D9455B}
+@keyframes cj-shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.cj-fin{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 14px 30px}
+.cj-fin h2{margin:6px 0 0;font:900 30px var(--font-ui)}.cj-fin .sub{margin:0;color:var(--ink-2,#5B6672);font:700 15px var(--font-ui)}
+.cj-list-done{width:100%;display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.cj-row{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 12px;border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 2px var(--line,#E3E8EE) inset;text-align:left;cursor:pointer;font:700 16px var(--font-ko);color:var(--ink,#26303A)}
+.cj-row b{font:900 20px var(--font-ko);color:#127A5E}.cj-row small{grid-column:1/4;font:700 12px var(--font-ui);color:var(--ink-2,#6B7873);margin-top:-4px}.cj-row .cj-spk{grid-row:1/3;grid-column:4}
+.cj-fin .btns{display:flex;gap:10px;margin-top:6px}
+@media (max-width:350px){.cj-pc{font-size:18px;padding:5px 8px}.cj-out{font-size:21px}.cj-ex.play .cj-pc.e{--pe:8px}.cj-note{font-size:19px}}
+
+/* 230단계: 아요·어요·해요 상자마다 색 (배우기 카드와 같은 색: 아요 주황 · 어요 파랑 · 해요 보라) */
+.cj-box{border:0;box-shadow:0 5px 0 var(--bs,#C9B8FF)}
+.cj-box[data-k="a"]{--bs:#FFC46B;background:#FFF0D9;color:#B35C00}
+.cj-box[data-k="eo"]{--bs:#8CCBFF;background:#E2F2FF;color:#1B67B0}
+.cj-box[data-k="hae"]{--bs:#BBA6FF;background:#F0EAFF;color:#5B3CC4}
+.cj-box.hot{border:0;filter:saturate(1.25) brightness(.97);box-shadow:0 5px 0 var(--bs),0 0 0 4px var(--bs)}
+.cj-box.ok{border:0;background:#E7F8F2;color:#127A5E;box-shadow:0 5px 0 #2FC09A}
+.cj-box.no{border:0;background:#FFF0F2;color:#D9455B;box-shadow:0 5px 0 #F08A9A}
+.cj-box:active{transform:translateY(3px);box-shadow:0 2px 0 var(--bs)}
+
+/* 230단계: '다' 빠지는 동작 1초쯤 느리게 (줄 긋기 .6s → 잠깐 멈춤 → .9s 동안 떨어짐) · 어미 조각도 상자와 같은 색 */
+.cj-pc.e.k-a{background:#FFF0D9;color:#B35C00}
+.cj-pc.e.k-eo{background:#E2F2FF;color:#1B67B0}
+.cj-pc.e.k-hae{background:#F0EAFF;color:#5B3CC4}
+
+/* 234단계: 이에요(주황) · 예요(초록) — 상자·조각·합쳐지는 조각 모두 같은 색 */
+.cj-box[data-k="i"]{--bs:#FFC46B;background:#FFF0D9;color:#B35C00}
+.cj-box[data-k="ye"]{--bs:#7FD9B8;background:#E3F8EF;color:#0F7A57}
+.cj-pc.e.k-i,.cj-merge .b.k-i{background:#FFF0D9;color:#B35C00}
+.cj-pc.e.k-ye,.cj-merge .b.k-ye{background:#E3F8EF;color:#0F7A57}
+.cj-card.rule.k-i{border-color:#FFD08A}.cj-card.rule.k-ye{border-color:#9FE3C8}
+.cj-last{font-weight:900}.cj-last.k-i{color:#D9771F}.cj-last.k-ye{color:#0F9B6C}
+.cj-rules .cj-card.rule h3{margin-bottom:6px}
+/* 동사 카드처럼 천천히: 명사 → (잠깐) → 어미가 와서 붙음 → = → 합쳐진 말 */
+.cj-ex.cp.play .cj-pc.st{animation:cj-in .5s var(--d,0s) both}
+.cj-ex.cp.play .cj-pc.e{animation:cj-attach .8s calc(var(--d,0s) + 1.3s) cubic-bezier(.3,1.4,.5,1) both}
+.cj-ex.cp.play .cj-eq{animation:cj-fade .4s calc(var(--d,0s) + 2.4s) both}
+.cj-ex.cp.play .cj-out{animation:cj-boom .6s calc(var(--d,0s) + 2.7s) cubic-bezier(.3,1.6,.5,1) both}
+/* 235단계: 이 아니에요(주황) · 가 아니에요(초록) — 받침 있음 = 주황, 없음 = 초록 (이에요·예요와 같은 짝) */
+.cj-box[data-k="ni"]{--bs:#FFC46B;background:#FFF0D9;color:#B35C00}
+.cj-box[data-k="ga"]{--bs:#7FD9B8;background:#E3F8EF;color:#0F7A57}
+.cj-box.lg{font-size:21px;padding:0 6px;line-height:1.15}
+.cj-pc.e.k-ni,.cj-merge .b.k-ni{background:#FFF0D9;color:#B35C00}
+.cj-pc.e.k-ga,.cj-merge .b.k-ga{background:#E3F8EF;color:#0F7A57}
+.cj-card.rule.k-ni{border-color:#FFD08A}.cj-card.rule.k-ga{border-color:#9FE3C8}
+.cj-last.k-ni{color:#D9771F}.cj-last.k-ga{color:#0F9B6C}
+.cj-ex.cp .cj-ln{flex-wrap:wrap;row-gap:6px}
+.cj-ex.cp.long.play .cj-pc.e{animation-name:cj-attach2}
+@keyframes cj-attach2{0%{opacity:0;max-width:0;padding-left:0;padding-right:0;margin-left:0;transform:translateX(34px)}40%{opacity:.3}100%{opacity:1;max-width:8em;padding-left:var(--pe,10px);padding-right:var(--pe,10px);margin-left:3px;transform:none}}
+.cj-merge span{white-space:nowrap}.cj-res{white-space:nowrap}
+.cj-rules .rv-foot.solo{justify-content:center}.cj-rules .rv-foot.solo .rv-go{flex:1;max-width:340px}
+/* 236단계: 이 있어요·없어요(주황) · 가 있어요·없어요(초록) */
+.cj-box[data-k="c"]{--bs:#FFC46B;background:#FFF0D9;color:#B35C00}
+.cj-box[data-k="v"]{--bs:#7FD9B8;background:#E3F8EF;color:#0F7A57}
+.cj-pc.e.k-c,.cj-merge .b.k-c{background:#FFF0D9;color:#B35C00}
+.cj-pc.e.k-v,.cj-merge .b.k-v{background:#E3F8EF;color:#0F7A57}
+.cj-card.rule.k-c{border-color:#FFD08A}.cj-card.rule.k-v{border-color:#9FE3C8}
+.cj-last.k-c{color:#D9771F}.cj-last.k-v{color:#0F9B6C}
+.cj-box.swap{animation:cj-swap .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cj-swap{0%{transform:scale(.85)}100%{transform:none}}
+/* 248단계: 이에요·아니에요·있어요 예시 — 합쳐진 말은 처음부터 둘째 줄 자리를 잡아 둠 (어미가 붙는 동안 줄이 바뀌며 툭 끊기던 것) */
+.cj-ex.cp .cj-ln{flex-wrap:wrap;row-gap:8px}
+.cj-ex.cp .cj-out{flex:1 1 calc(100% - 46px);min-width:0}
+.cj-ex.cp .cj-spk{margin-left:6px}
+/* 269단계: 활용 애니메이션 (규칙 카드·게임 공통) — '다' 지우기 → (ㅂ→우) → 어미 → 합쳐짐 */
+.cja-ex{display:flex;align-items:center;gap:6px}
+.cja{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0;flex:1}
+.cja-row{display:inline-flex;align-items:center;flex:none}
+.cja-c{display:inline-flex;align-items:center;padding:6px 10px;border-radius:12px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.08);font:900 21px/1.1 var(--font-ko);white-space:nowrap;color:var(--ink,#26303A)}
+.cja-c.e{margin-left:3px;overflow:hidden;box-sizing:border-box}
+.cja-c.e.k-a{background:#FFF0D9;color:#B35C00}.cja-c.e.k-eo{background:#E2F2FF;color:#1B67B0}.cja-c.e.k-hae{background:#F0EAFF;color:#5B3CC4}
+.cja-c.e.k-eul{background:#FFF0D9;color:#B35C00}.cja-c.e.k-l{background:#E3F8EF;color:#0F7A57}
+.cja-c.e.jm{padding-left:7px;padding-right:7px}
+.cja-l{display:inline-block;transition:color .25s}.cja-l.hot{color:#E8833A}
+.cja-dr{position:relative;display:inline-block;color:#8A95A0;overflow:visible}
+.cja-dr::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;height:3px;margin-top:-1px;border-radius:2px;background:#E5484D;transform:scaleX(0);transform-origin:left center;transition:transform .55s ease-out}
+.cja-dr.x::after{transform:scaleX(1)}
+.cja-eq{opacity:0;flex:none;font:900 18px var(--font-ui);color:#9AA6B2}
+.cja-out{opacity:0;flex:none;font:900 25px var(--font-ko);color:#127A5E;white-space:nowrap}
+.cja-ghost{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:900 21px/1 var(--font-ko);color:#E8833A;pointer-events:none;z-index:2;white-space:nowrap}
+.cja-ghost.jm{color:#E5484D}
+.cja-ghost.k-a,.cja-ghost.k-eul{color:#B35C00}.cja-ghost.k-eo{color:#1B67B0}.cja-ghost.k-l{color:#0F7A57}
+.cja-ex .cj-spk{margin-left:auto}
+.cj-card.rule.k-eul{border-color:#FFD08A}.cj-card.rule.k-l{border-color:#9FE3C8}
+/* 게임: 크게 · 다 끝나면 합쳐진 말만 */
+.cja.big{justify-content:center;flex:none}
+.cja.big .cja-c,.cja.big .cja-ghost{font-size:36px}.cja.big .cja-c{padding:8px 14px;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.cja.big.long .cja-c,.cja.big.long .cja-ghost{font-size:27px}
+.cja.big .cja-eq,.cja.big .cja-out{display:none}
+.cj-pop.done .cja{display:none}
+.cj-box[data-k="eul"]{--bs:#FFC46B;background:#FFF0D9;color:#B35C00}
+.cj-box[data-k="l"]{--bs:#7FD9B8;background:#E3F8EF;color:#0F7A57}
+.cj-verb.lg{font-size:32px;padding:14px 18px}.cj-verb.xl{font-size:26px;padding:12px 16px}
+@media (max-width:350px){.cja-c,.cja-ghost{font-size:18px;padding:5px 8px}.cja-out{font-size:21px}.cja.big .cja-c,.cja.big .cja-ghost{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.cja-out,.cja-eq{opacity:1}}
+.cja .cja-c.e{opacity:0}.cja .cja-c.e.on{opacity:1}
+
+.cj-card h3 .cj-sl{display:inline-block;margin:0 .7em;font-style:normal;font-weight:700;color:#AAB4BE;transform:skewX(-8deg)}      /* 297단계: 두 규칙 사이 비스듬한 작대기 */
+/* 298단계: 함께 연습할 수 있는 짝 — 반짝 · 안 되는 것은 흐리게 */
+.cj-opt.fit:not(.on){border-color:#9FE3CF;box-shadow:0 0 0 0 rgba(47,192,154,.45)}
+.cj-opt.fit .cj-end{background:linear-gradient(100deg,#EDE7FF 30%,#fff 45%,#EDE7FF 60%) 0 0/250% 100%;animation:cj-shine 2.4s ease-in-out infinite}
+.cj-opt.glint{animation:cj-glint 1.1s ease 2}
+.cj-opt.nofit{opacity:.38;filter:grayscale(.5)}
+.cj-opt.nofit:active{opacity:.6}
+@keyframes cj-glint{0%{box-shadow:0 0 0 0 rgba(47,192,154,.55)}70%{box-shadow:0 0 0 12px rgba(47,192,154,0)}100%{box-shadow:0 0 0 0 rgba(47,192,154,0)}}
+@keyframes cj-shine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.cj-opt.glint,.cj-opt.fit .cj-end{animation:none}}
+/* 300단계: 장소 문법 (에 가요/와요 · 에서) */
+.pl-game .cj-stage{justify-content:center}
+.pl-slot{min-height:0}
+.pl-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 10px 12px;border-radius:22px;background:#fff;box-shadow:0 8px 0 #E0D6FF,0 2px 10px rgba(60,40,140,.08);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:box-shadow .15s}
+.pl-card b{font:900 30px/1.1 var(--font-ko);color:var(--ink,#26303A)}
+.pl-card img{display:block;width:min(78vw,330px);height:auto;aspect-ratio:704/528;border-radius:14px;pointer-events:none;-webkit-user-drag:none}
+.pl-card.at{padding:14px 22px 16px}
+.pl-card .pl-art{display:grid;place-items:center;width:132px;height:132px}
+.pl-card .pl-art .wa,.pl-card .pl-art img,.pl-card .pl-art svg{width:132px;height:132px;max-width:132px;max-height:132px}
+.pl-card.lift{cursor:grabbing;box-shadow:0 14px 24px -8px rgba(90,60,190,.45)}
+.pl-card.picked{box-shadow:0 8px 0 #BBA6FF,0 0 0 4px #BBA6FF}
+.pl-card.drop{opacity:0}
+.pl-boxes{margin-top:10px}
+.pl-box{min-height:84px;font-size:24px;padding:6px 8px}
+.pl-box.lg{font-size:19px;line-height:1.25}
+.pl-game .pl-box[data-k]{--bs:#BBA6FF;background:#F0EAFF;color:#5B3CC4}
+.pl-game.motion .pl-box[data-k="go"]{--bs:#8CCBFF;background:#E2F2FF;color:#1B67B0}
+.pl-game.motion .pl-box[data-k="come"]{--bs:#FFC46B;background:#FFF0D9;color:#B35C00}
+.pl-game .pl-box.ok{background:#E7F8F2;color:#127A5E;box-shadow:0 5px 0 #2FC09A}
+.pl-game .pl-box.no{background:#FFF0F2;color:#D9455B;box-shadow:0 5px 0 #F08A9A}
+.pl-pop .cj-res{font-size:40px;white-space:nowrap}
+.pl-intro .pl-ex{display:flex;flex-direction:column;align-items:center;gap:8px}
+.pl-intro .pl-ex img{width:min(84vw,360px);height:auto;border-radius:14px}
+.pl-intro .pl-say{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;cursor:pointer;font:800 18px/1.35 var(--font-ko);color:var(--ink,#26303A)}
+.pl-intro .pl-say b{font-size:22px;color:#127A5E}
+.pl-intro .pl-say svg{width:22px;height:22px;color:#8E6BF2;margin-top:2px}
+.pl-intro .pl-card.mini{cursor:default;box-shadow:0 6px 0 #E0D6FF}
+.pl-how{margin:0 0 2px;text-align:center;font:900 18px/1.3 var(--font-ui);color:var(--ink,#26303A)}
+.pl-demo{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:340px;margin:0 auto;box-sizing:border-box;pointer-events:none}
+.pl-demo .pl-dcard{cursor:default;padding:10px 18px 12px}
+.pl-demo .pl-dcard b{font-size:24px}
+.pl-demo .pl-card .pl-art,.pl-demo .pl-card .pl-art .wa,.pl-demo .pl-card .pl-art img,.pl-demo .pl-card .pl-art svg{width:92px;height:92px;max-width:92px;max-height:92px}
+.pl-dboxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;box-sizing:border-box}
+.pl-dboxes .pl-box{display:grid;place-items:center;text-align:center;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.pl-demo .pl-box{min-height:64px;font-size:19px;cursor:default;transition:background .2s,color .2s,box-shadow .2s}
+.pl-demo .pl-box.lg{font-size:16px}
+.pl-hand{position:absolute;left:0;top:0;width:34px;height:34px;opacity:0;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.pl-hand svg{width:100%;height:100%;display:block}
+.pl-intro .pl-say.on b{animation:cj-boom .5s cubic-bezier(.3,1.6,.5,1) both}
+.pl-ex.at .pl-say{opacity:0;pointer-events:none;transition:opacity .12s}      /* 에서 예시: 카드를 칸에 넣은 뒤에야 정답 문장이 나옴 (자리는 미리 잡아 둠) */
+.pl-ex.at .pl-say.on{opacity:1;pointer-events:auto}
+@media (max-height:700px){.pl-card img{width:min(70vw,280px)}.pl-card b{font-size:24px}.pl-box{min-height:70px}}
+@media (prefers-reduced-motion:reduce){.pl-pop.done .cj-res{animation:none}.pl-intro .pl-say.on b{animation:none}}

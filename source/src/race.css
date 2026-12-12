@@ -1,0 +1,15 @@
+/* 300단계: 대전 경주 게이지 (모든 대전 게임 공통) */
+.rg{--pw:30px;position:relative;height:calc(var(--pw) + 14px);pointer-events:none}
+.rg-t{--p:0;position:absolute;left:calc(var(--pw) / 2);right:calc(var(--pw) / 2 + 4px);bottom:9px;height:6px;border-radius:3px;background:#E6EAEE}
+.rg-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p) * 100%);border-radius:3px;background:#FFB7CB;transition:width .45s cubic-bezier(.3,1.2,.5,1)}
+.rg-fin{position:absolute;right:-5px;bottom:-5px;width:6px;height:calc(var(--pw) + 8px);border-radius:2px;background:repeating-linear-gradient(180deg,#2B3440 0 5px,#fff 5px 10px);box-shadow:0 0 0 1.5px #2B3440}
+.rg-me{position:absolute;bottom:3px;left:calc(var(--p) * 100%);width:var(--pw);height:var(--pw);margin-left:calc(var(--pw) / -2);z-index:2;transition:left .45s cubic-bezier(.3,1.2,.5,1)}
+.rg-pet{display:grid;place-items:end center;width:100%;height:100%}
+.rg-pet>*{width:100%!important;height:100%!important;max-width:none}
+.rg-me.run .rg-pet{animation:rg-run .45s ease}
+.rg-me.fin .rg-pet{animation:rg-fin .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rg-run{30%{transform:translateY(-6px) rotate(-6deg)}65%{transform:translateY(0) rotate(3deg)}}
+@keyframes rg-fin{40%{transform:translateY(-12px) scale(1.2)}}
+.rg-ops i{--q:0;position:absolute;top:100%;left:calc(var(--q) * 100%);width:12px;height:9px;margin:1px 0 0 -6px;background:#7CC6EE;clip-path:polygon(50% 0,100% 100%,0 100%);transition:left .45s ease}
+.rg-ops i.fin{background:#3FA7DE}
+@media (prefers-reduced-motion:reduce){.rg-fill,.rg-me,.rg-ops i{transition:none}.rg-me.run .rg-pet,.rg-me.fin .rg-pet{animation:none}}

@@ -1,0 +1,77 @@
+/* ── 글자를 줄이고 그림·버튼으로 (머리줄 · My Page · 내 펫 방 · 가게) ── */
+.logo .mark{display:none}
+.me-chip{padding:0 12px 0 8px}
+/* My Page 위쪽: 닉네임 + 그림 탭 */
+.my-who .tx{justify-content:center}
+.my-tabs.ic button{display:grid;place-items:center;min-height:50px;padding:4px 0}
+.my-tabs.ic svg{width:32px;height:32px;display:block;transition:transform .15s}
+.my-tabs.ic button[aria-selected="false"] svg{opacity:.55;filter:saturate(.6)}
+.my-tabs.ic button[aria-selected="true"] svg{transform:scale(1.08)}
+/* 이름 + 기분 얼굴 */
+.pr-state{display:grid;place-items:center;width:30px;height:30px;padding:0;background:none!important}
+.pr-state svg{width:28px;height:28px;display:block}
+.pr-state.crit svg{animation:nudge 1.2s ease infinite}
+/* 게이지: 한 줄에 4개, 그림 + 막대만 */
+.pr-gauges{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pr-g,.pr-g:is(button){grid-template-columns:22px 1fr;gap:6px;min-height:38px;padding:7px 8px}
+.pr-g svg{width:22px;height:22px}
+.pr-g .tr{height:10px}
+.pr-g em,.pr-g .lb{display:none}
+.pr-g.low{animation:nudge 1.4s ease infinite}
+@media (max-width:370px){.pr-g,.pr-g:is(button){grid-template-columns:18px 1fr;gap:4px;padding:6px 6px}.pr-g svg{width:18px;height:18px}}
+/* 돌봄 버튼: 그림만, 크게 */
+.pr-bar .it{justify-content:center;min-height:56px;padding:6px 2px}
+.pr-bar .it>svg{width:36px;height:34px}
+.pr-bar .it span{display:none}
+/* 알림: 방 그림 아래쪽에 잠깐 떠오르는 말풍선 (자리를 차지하지 않음) */
+.pr-stage .pr-msg{position:absolute;left:50%;bottom:10px;z-index:40;width:max-content;max-width:calc(100% - 24px);min-height:0;padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 8px 20px -10px rgba(38,48,58,.5);transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.pr-stage .pr-msg.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.pr-stage .pr-msg:empty{display:none}
+/* 청결 창: 몸 · 방 = 그림 + 막대 + 그림 버튼 */
+.pr-pop{flex-direction:column;gap:10px;padding:14px 46px 14px 14px}
+.pr-pop .x{position:absolute;top:6px;right:6px;width:36px;height:36px;min-height:0}
+.pr-pc{grid-template-columns:30px 1fr 64px;gap:10px}
+.pr-pc .pi svg{width:30px;height:30px;display:block}
+.pr-pc .tr{height:10px}
+.pr-pc button{display:grid;place-items:center;min-height:44px;padding:4px;border-bottom-width:4px;border-radius:14px}
+.pr-pc button>svg{width:34px;height:32px}
+.pr-pc button .ok{color:var(--mint-deep,#1F9E7D)}.pr-pc button .ok svg{width:22px;height:22px}
+.pr-pc button .wt{display:flex;align-items:center;gap:3px;font:900 12px/1 var(--font-ui);color:var(--muted)}.pr-pc button .wt svg{width:15px;height:15px}
+.pr-pc button:disabled{opacity:1;background:#F6F8F9}
+/* 처음 한 번 보는 돌봄 안내: 그림으로 */
+.pr-tut{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;padding:12px}
+.pr-tut .tg{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.1)}
+.pr-tut .ics{display:flex;gap:3px}.pr-tut .ics svg{width:24px;height:24px;display:block}
+.pr-tut .dn,.pr-tut .up,.pr-tut .cd{display:flex;align-items:center;gap:3px;font:900 15px/1 var(--font-ui);white-space:nowrap}
+.pr-tut .dn{color:#FFB4AC}.pr-tut .up{color:#8EF0CF}.pr-tut .cd{color:#FFE29A}
+.pr-tut .dn svg,.pr-tut .cd svg{width:16px;height:16px}
+.pr-tut .ok{display:grid;place-items:center;width:52px;min-height:40px;padding:0}.pr-tut .ok svg{width:24px;height:24px}
+/* 가게: 설명 없이 그림 · 이름 · 가진 개수 · 동전 값 */
+.sh-item .desc{display:none}
+.sh-item .have{align-self:center;padding:3px 9px;border-radius:99px;background:#F1F4F5;font:900 13px/1 var(--font-ui);color:var(--ink-2)}
+/* 등급 가구: 종류마다 한 줄, Basic → Classic → Lovely → Galaxy */
+.sh-lines{display:flex;flex-direction:column;gap:14px}
+.sh-line h4{margin:0 0 6px 4px;font:900 14px/1.1 var(--font-ui);color:var(--ink-2)}
+.sh-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sh-tier{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:5px 5px 6px;border-radius:16px}
+.sh-tier .tier-art{display:flex;align-items:flex-end;justify-content:center;width:100%;height:74px;padding:4px;box-sizing:border-box;border-radius:12px;background:#F3F5EE}
+.sh-tier.t2 .tier-art{background:#F6EEE3}.sh-tier.t3 .tier-art{background:#FDEDF2}.sh-tier.t4 .tier-art{background:#EFEDFA}
+.sh-tier .tier-art img{display:block;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(80,60,30,.15))}
+.sh-tier .buy{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:38px;padding:0 2px;border:0;border-radius:12px;background:#FFC94D;box-shadow:0 3px 0 #E3A12A;color:#5A3B00;font:900 15px/1 var(--font-ui);cursor:pointer}
+.sh-tier .buy .coin{width:15px;height:15px}.sh-tier .buy .coin svg{width:100%;height:100%;display:block}
+.sh-tier .buy:active{transform:translateY(2px);box-shadow:0 1px 0 #E3A12A}
+.sh-tier .buy.short{background:#F1EDE4;box-shadow:0 3px 0 #DDD5C6;color:#9A8F7E}
+.sh-tier .buy.nope{animation:nope .34s ease}
+.sh-tier .st-in,.sh-tier .pl{display:grid;place-items:center;width:100%;min-height:38px;border-radius:12px;cursor:pointer}
+.sh-tier .st-in{border:0;background:#E3F8EF;color:var(--mint-deep,#1F9E7D)}.sh-tier .st-in svg{width:20px;height:20px}
+.sh-tier .pl{border:2px solid var(--mint,#2FC09A);border-bottom-width:4px;background:#fff;color:var(--mint-deep,#1F9E7D)}.sh-tier .pl svg{width:22px;height:22px}
+.sh-tier.placed{box-shadow:inset 0 0 0 2px var(--mint,#2FC09A)}
+.sh-tier.pop{animation:sh-new .6s cubic-bezier(.3,1.5,.5,1)}@keyframes sh-new{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}      /* 산 카드: 제자리에서 커지며 나타남 (방 가구용 f-new를 쓰면 위·왼쪽으로 튀었음) */
+@media (max-width:360px){.sh-tiers{gap:4px}.sh-tier{padding:4px 3px 5px}.sh-tier .tier-art{height:62px}.sh-tier .buy{font-size:13px}}
+/* 방의 그림 가구 */
+.f-item img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 2px rgba(80,60,30,.18))}
+.f-item.f-rug img{filter:none}
+.f-item.img.full-f img,.f-item.img.full-w img{animation:f-bob .5s ease-out}
+@keyframes f-bob{0%,100%{transform:none}40%{transform:translateY(-4px) scale(1.04)}}
+.mi-art img,.slot-art img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.sh-art img{display:block;max-width:100%;max-height:100%;object-fit:contain}

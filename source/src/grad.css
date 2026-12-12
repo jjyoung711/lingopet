@@ -1,0 +1,189 @@
+/* 171단계: 졸업 — 생존 XP 바 · 학사모/한국 버튼 · 벽 사진 · 항공권 창 · 비행 · 강의실 (GRAD_ON일 때만 쓰임) */
+.gd-ic{display:block;width:100%;height:100%;background-repeat:no-repeat}
+.study-cta.grad-cta .sc-ic,.study-cta.korea-cta .sc-ic{padding:5px}
+.study-cta.grad-cta .sc-ic{box-shadow:0 0 0 3px #F5C542,0 3px 10px -2px rgba(160,110,0,.6);animation:gd-cap 2.4s ease-in-out infinite}
+@keyframes gd-cap{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-6deg)}}
+/* XP 바: 게이지 줄 바로 아래 한 줄 (오른쪽 버튼 줄은 비움) */
+.pr-xp{position:absolute;left:0;right:56px;top:43px;height:18px;display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:9px;background:rgba(255,255,255,.88);box-shadow:0 2px 6px -3px rgba(40,30,20,.4);font-family:var(--font-ui)}
+.pr-xp .xs{flex:none;font:900 10px/1 var(--font-ui);color:#7A5B12}
+.pr-xp[data-stage="adult"] .xs{color:#1E7A5F}
+.pr-xp .xt{position:relative;flex:1;height:5px;border-radius:3px;background:#E3E8EB;overflow:hidden}
+.pr-xp .xt i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#FFC94D,#FF9F43);transition:width .6s}
+.pr-xp[data-stage="adult"] .xt i{background:linear-gradient(90deg,#5BD6B0,#2FC09A)}
+.pr-xp .xt u{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(60,70,80,.55)}
+.pr-xp .xn{flex:none;font:900 10px/1 var(--font-ui);font-style:normal;color:#2B3A36;font-variant-numeric:tabular-nums}
+.pr-room.gd-empty .pr-gauges,.pr-room.gd-empty .pr-xp{visibility:hidden}
+/* 벽에 걸린 졸업사진 */
+.pr-grads{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:absolute;z-index:1;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 5px rgba(60,40,20,.35))}
+.pr-grads.gp-lift{z-index:6;transform:scale(1.1);filter:drop-shadow(0 10px 12px rgba(60,40,20,.4));transition:transform .12s;cursor:grabbing}
+.pr-grads .gp-pic,.gd-fig .gp-pic,.gt-photo,.gd-cph{display:block;position:relative;width:100%;height:100%;background-repeat:no-repeat}
+.gp-nm{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:5px;background:#FFF7E6;color:#5A3D12;font:900 calc(var(--gw,90px) * .11)/1.25 var(--font-ui);box-shadow:0 1px 2px rgba(80,50,20,.35)}
+.gp-n{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#FF6B57;color:#fff;font:900 12px/22px var(--font-ui);box-shadow:0 0 0 2px #fff}
+.gd-toast{position:absolute;left:50%;top:30%;z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:18px;background:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);animation:gd-pop .5s cubic-bezier(.3,1.6,.5,1) both;max-width:88%}
+.gd-toast .gd-ic{width:40px;height:40px;flex:none}.gd-toast b{font:900 16px/1.3 var(--font-ui);color:#1F2E2A}
+.gd-toast.out{opacity:0;transition:opacity .4s}
+@keyframes gd-pop{0%{transform:translateX(-50%) scale(.5);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+/* 창 공통 */
+.gd-ov{position:fixed;inset:0;z-index:9000;background:rgba(18,26,24,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:gd-fade .2s both}
+.gd-ov.out{opacity:0;transition:opacity .2s}
+@keyframes gd-fade{from{opacity:0}to{opacity:1}}
+.gd-card{position:relative;width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow:auto;background:#FFFDF8;border-radius:24px;padding:18px 16px 16px;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);text-align:center;font-family:var(--font-ui);color:#1F2A27}
+.gd-card h2{margin:4px 0 10px;font:900 22px/1.2 var(--font-ui);display:flex;align-items:center;justify-content:center;gap:6px}
+.gd-card h2 .gd-ic{width:34px;height:34px}
+.gd-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#EEF1EF;font:700 26px/40px var(--font-ui);color:#4A5552;cursor:pointer;padding:0;z-index:2}
+/* 항공권 창 */
+.gt-top{display:flex;align-items:center;justify-content:center;gap:12px}
+.gt-photo{width:118px;height:118px;flex:none;--gw:118px}
+.gt-tk{display:flex;flex-direction:column;align-items:center;gap:2px}.gt-tk .gd-ic{width:92px;height:68px}.gt-tk b{font:900 14px/1.2 var(--font-ui);color:#2D5BB8}
+.gt-q{margin:12px 4px 8px;font:700 19px/1.3 var(--font-ui)}
+.gt-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+.gt-sum div{background:#F3F6F4;border-radius:12px;padding:6px 4px}.gt-sum dt{font:800 11px/1.2 var(--font-ui);color:#6B7672}.gt-sum dd{margin:3px 0 0;font:900 17px/1.2 var(--font-ui);display:flex;align-items:center;justify-content:center;gap:3px}
+.gt-sum dd .coin,.gt-sum dd svg{width:18px;height:18px}
+.gt-jk{margin:4px 0 8px;padding:8px;border-radius:16px;background:#F6F3FB}
+.gt-jk>b{display:block;font:900 14px/1.2 var(--font-ui);margin-bottom:6px}.gt-jk>b small{font-weight:800;color:#2FA07F;margin-left:4px}
+.gt-jrow{display:flex;align-items:center;justify-content:center;gap:10px}
+.gt-prev{width:92px;height:92px;flex:none;background-repeat:no-repeat}
+.gt-sw{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.gt-sw button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;background:linear-gradient(90deg,var(--s) 0 22%,var(--b) 22% 78%,var(--s) 78%);box-shadow:0 0 0 2px #D5D9DD}
+.gt-sw button[aria-checked="true"]{box-shadow:0 0 0 3px #2FC09A,0 3px 8px -2px rgba(0,0,0,.35);transform:scale(1.08)}
+.gt-cn{display:block;margin-top:4px;font:800 12px/1.2 var(--font-ui);color:#5B6663}
+.gt-need{margin:4px 0;color:#C0392B;font:900 15px/1.3 var(--font-ui)}
+.gt-need.nope{animation:j-nope .4s}
+.gt-btns{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:8px}
+.gt-btns .ghost{border:2px solid #D6DEDA;border-radius:16px;background:#fff;font:900 16px/1 var(--font-ui);color:#3E4946;cursor:pointer;padding:14px 6px}
+.gt-btns .cta{font-size:15px;padding:14px 8px;line-height:1.2}
+.gt-btns .cta.dim{opacity:.5}
+/* 사진 모아 보기 · 학생 자세히 */
+.gd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,150px));justify-content:center;gap:10px;margin:4px 0 12px}      /* 사진이 한두 장이어도 가운데 */
+.gd-fig{margin:0}.gd-fig .gp-pic{aspect-ratio:1;height:auto;--gw:110px}.gd-fig figcaption{display:flex;flex-direction:column;gap:1px;margin-top:4px}.gd-fig figcaption b{font:900 14px/1.2 var(--font-ui)}.gd-fig figcaption small{font:700 11px/1.3 var(--font-ui);color:#6B7672}
+.gd-go{display:inline-flex;align-items:center;gap:6px}.gd-go .gd-ic{width:26px;height:30px}
+.gd-big{display:block;width:180px;height:180px;margin:6px auto 0;background-repeat:no-repeat}
+.gd-meta{margin:0;font:800 14px/1.3 var(--font-ui);color:#5B6663}.gd-act{margin:4px 0 10px;font:700 14px/1.35 var(--font-ui);color:#2B5F50}
+/* 방 가운데 카드 (서울로 간 뒤) */
+.gd-cph{width:110px;height:110px;margin:0 auto 6px;--gw:110px}
+.gd-cbtn{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gd-cbtn .ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid #D6DEDA;border-radius:16px;background:#fff;font:900 16px/1 var(--font-ui);color:#2B3A36;cursor:pointer;padding:12px}
+.gd-cbtn .ghost .gd-ic{width:22px;height:26px}
+/* ── 비행 ── */
+.gf{position:fixed;inset:0;z-index:9200;background:#0B1C2E;overflow:hidden;touch-action:none}
+.gf.out{opacity:0;transition:opacity .35s}
+.gf-blur{position:absolute;inset:-8%;filter:blur(22px) brightness(.85);background-repeat:no-repeat;transition:background-position .4s}
+.gf-st{position:absolute;left:50%;top:50%;width:min(100vw,calc(100dvh - 150px),720px);aspect-ratio:1;transform:translate(-50%,-50%);overflow:hidden;border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.gf-sc{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}
+.gf-sc.on{opacity:1}
+.gf-sc i{position:absolute;display:block;background-repeat:no-repeat}
+.gf-bg{inset:0}
+.gf-pl{will-change:transform}
+.gf-pl.gf-board-plane{width:100%;aspect-ratio:488/283;left:18%;top:35.5%}
+.gf-pet{width:27%;aspect-ratio:1;will-change:transform}
+.gf-walk{left:16.5%;top:64%}
+.gf-climb{left:26.5%;top:64%}
+.gf-climb.still{transform:translate(30%,-22%)}
+.gf-pan{animation:gf-pan 2.2s linear both}
+.gf-sc.on .gf-pan{animation-play-state:running}
+@keyframes gf-pan{from{transform:scale(1.15) translateX(4%)}to{transform:scale(1.15) translateX(-4%)}}
+.gf-pan2{animation:gf-pan2 2.2s linear both}
+@keyframes gf-pan2{from{transform:scale(1.08) translate(2%,-2%)}to{transform:scale(1.08) translate(-2%,2%)}}
+.gf-cl{width:40%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(2px)}
+.gf-sc.sky.on .gf-cl{animation:gf-cloud 1.6s linear infinite}
+.gf-cl.c1{top:14%;left:100%}.gf-cl.c2{top:58%;left:100%;animation-delay:-.6s!important;width:55%}.gf-cl.c3{top:80%;left:100%;animation-delay:-1.1s!important}
+@keyframes gf-cloud{from{transform:translateX(0)}to{transform:translateX(-360%)}}
+.gf-pl.gf-cruise-plane{width:55%;aspect-ratio:488/246;left:10%;top:48%}
+.gf-cz{position:absolute;inset:0;transform-origin:49.4% 48.9%}
+.gf-glass{position:absolute;inset:0;overflow:hidden}
+.gf-face{position:absolute}
+.gf-sheen{inset:0;background:linear-gradient(125deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 42%,rgba(255,255,255,0) 54%,rgba(255,255,255,0) 62%,rgba(255,255,255,.16) 68%,rgba(255,255,255,0) 74%);pointer-events:none}
+.gf-pl.gf-approach-plane{width:42%;aspect-ratio:488/246;left:22%;top:20%}
+.gf-pl.gf-land-plane{width:62%;aspect-ratio:488/273;left:19%;top:50%}
+.gf-pl.gf-land-plane.still{transform:translate(18%,0)}
+.gf-sh{width:46%;height:4%;left:27%;top:81.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0));opacity:0}
+.gf-dust{width:14%;aspect-ratio:1.6;top:77%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,240,.95),rgba(255,250,240,0));opacity:0}
+.gf-dust.d1{left:38%}.gf-dust.d2{left:48%}.gf-dust.d3{left:66%}
+.gf-msg{position:absolute;left:50%;bottom:6%;transform:translateX(-50%) scale(.6);margin:0;padding:10px 18px;border-radius:18px;background:rgba(255,255,255,.94);color:#1F2E2A;font:900 clamp(18px,5.2vw,26px)/1.25 var(--font-ui);white-space:nowrap;opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.gf-msg.on{opacity:1;transform:translateX(-50%) scale(1)}
+.gf-skip{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;z-index:3;min-width:84px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(255,255,255,.92);color:#1F2E2A;font:900 16px/44px var(--font-ui);cursor:pointer;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.gf-pan,.gf-pan2,.gf-sc.sky.on .gf-cl,.study-cta.grad-cta .sc-ic{animation:none}}
+/* ── 한국: 20석 강의실 ── */
+.gc{padding:6px 0 18px}
+.gc-head{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px}
+.gc-head .icon-btn{width:44px;height:44px;font:900 26px/1 var(--font-ui)}
+.gc-head .icon-btn[disabled]{opacity:.3}
+.gc-cls{font:900 18px/1.2 var(--font-ui);min-width:130px;text-align:center}
+.gc-room{position:relative;width:min(100%,calc(100dvh - 210px));aspect-ratio:1;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.gc-bg{position:absolute;inset:0;background:url(grad/campus.webp) 0 0/100% 100% no-repeat}
+.gc-owl{position:absolute;background-repeat:no-repeat;pointer-events:none}
+.gc-seat{position:absolute;padding:0;border:0;background:none;overflow:hidden;cursor:pointer}
+.gc-pet{position:absolute;left:0;top:0;width:100%;background-repeat:no-repeat;transform-origin:50% 92%;animation:gc-breathe 3s ease-in-out infinite}
+@keyframes gc-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.014)}}
+.gc-nm{position:absolute;transform:translateX(-50%);max-width:16%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 5px;border-radius:6px;background:rgba(255,255,255,.88);color:#3C2A14;font:900 clamp(8px,2.3vw,12px)/1.25 var(--font-ui);pointer-events:none}
+.gc-tip{margin:10px 0 0;text-align:center;font:700 13px/1.3 var(--font-ui);color:#6B7672}
+@media (prefers-reduced-motion:reduce){.gc-pet{animation:none}}
+.gf-cl2{-webkit-mask-image:linear-gradient(transparent 48%,#000 70%);mask-image:linear-gradient(transparent 48%,#000 70%);animation:gf-cl2 2.2s linear both}
+@keyframes gf-cl2{from{transform:scale(1.3) translateX(10%)}to{transform:scale(1.3) translateX(-12%)}}
+@media (prefers-reduced-motion:reduce){.gf-cl2{animation:none}}
+.pr-room.gd-empty .rm-card .gd-cbtn .cta,.pr-room.gd-empty .rm-card .gd-cbtn .ghost{white-space:nowrap;font-size:17px;padding-left:8px;padding-right:8px}
+.pr-room.gd-empty .rm-card{left:62px;right:62px;top:0;bottom:0;margin:auto;height:fit-content;padding:12px}      /* 졸업·비행 중 카드: 화면 정중앙 (양쪽 둥근 단추 줄을 피해 좌우 64px씩) */
+.pr-room.gd-empty .pr-bar{visibility:hidden}
+@media (max-height:700px){.gd-cph{width:84px;height:84px;--gw:84px}.pr-room.gd-empty .rm-card b{font-size:16px}}
+
+/* 190단계: 졸업 연습 (숨김 모드) */
+.gy-badge{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:8000;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:30px;padding:0 10px 0 4px;border:2px solid #fff;border-radius:999px;background:#FFE58A;box-shadow:0 3px 8px rgba(60,40,0,.25);font:800 13px/1 var(--font-ui);color:#6B4A00;cursor:pointer}
+.gy-badge .gy-bi{width:24px;height:24px}
+.gy-ov{position:fixed;inset:0;z-index:9500;background:rgba(18,26,24,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.gy-card{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 18px 16px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.gy-card .gy-ic{width:64px;height:64px}
+.gy-card h3{margin:0;font:800 21px/1.2 var(--font-ui);color:#1E2B28}
+.gy-card p{margin:0;font:600 15px/1.4 var(--font-ui);color:#4A5552}
+.gy-card small{margin-top:-4px;font:600 13px/1.3 var(--font-ui);color:#7A8582}
+.gy-card .cta{width:100%;min-height:52px}
+.gy-card .cta[disabled]{opacity:.45}
+.gy-card .gy-no,.gy-card .gy-again,.gy-card .gy-out{width:100%;min-height:46px;border:2px solid #DDE3E1;border-radius:16px;background:#fff;font:800 16px/1 var(--font-ui);color:#3C4744;cursor:pointer}
+.gy-card .gy-out{border-color:#F2C9C4;color:#B5483B}
+
+/* 191단계: 좌석 누르면 콩 */
+.gc-seat.gc-hop{animation:me-bark .55s cubic-bezier(.3,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){.gc-seat.gc-hop{animation:none}}
+
+/* 192단계: 교실 = 화면 가득, 테두리 없이. 세로를 꽉 채우고 옆으로 밀어 보기 · 반 이동은 아래 떠 있는 알약 */
+.app[data-screen="campus"] .view{padding:0!important;overflow:hidden!important;margin:0 calc(-1 * max(18px,env(safe-area-inset-right))) calc(-1 * max(14px,env(safe-area-inset-bottom))) calc(-1 * max(18px,env(safe-area-inset-left)))}      /* 앱 여백까지 덮어 가장자리 끝까지 */
+.gc{position:relative;height:100%;min-height:0}
+.gc-sc{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:url(grad/floor.webp) 0 0/100% auto repeat-y}
+.gc-sc::-webkit-scrollbar{display:none}
+.gc-sc .gc-room{width:100%;height:auto;aspect-ratio:1200/1904;margin:0;border-radius:0;box-shadow:none;container-type:inline-size}
+.gc-nm{max-width:22%;font-size:clamp(11px,3cqw,22px);padding:2px 7px;border-radius:8px}
+.gc-head{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:3;transform:translateX(-50%);margin:0;padding:4px;gap:6px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(40,25,5,.3)}
+.gc-head .icon-btn{width:40px;height:40px;border-radius:50%}
+.gc-cls{font-size:16px;min-width:118px}
+
+/* 193단계: 비행기표 밑 가격 (동전 + 200) */
+.gt-tk .gt-price{display:inline-flex;align-items:center;gap:6px;font:900 26px/1 var(--font-ui);color:#3C2A14}
+.gt-tk .gt-price svg,.gt-tk .gt-price img,.gt-tk .gt-price .coin{width:26px;height:26px}
+/* 298단계: 개발자(연습) 모드 도구 — 코인 10,000 · 아기/청년 · 펫 바꾸기 */
+.gy-card{max-height:88dvh;overflow:auto}
+.gy-dev{display:flex;gap:8px;width:100%;justify-content:center}
+.gy-dev button{display:flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;border:0;border-radius:14px;background:#F3F5F7;font:800 14px/1 var(--font-ui);color:#34424f;cursor:pointer}
+.gy-dev .gy-coin{background:#FFF4D6;color:#8a5a00}.gy-dev .coin,.gy-dev .coin svg{width:18px;height:18px}
+.gy-pets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.gy-pet{aspect-ratio:1;border:0;border-radius:14px;background:#F3F5F7;display:grid;place-items:center;padding:2px;cursor:pointer}
+.gy-pet.on{box-shadow:0 0 0 2.5px #2FC09A;background:#E8FBF5}.gy-pf{width:92%;height:92%}
+/* 300단계: 졸업 액자 18종 — 바탕색·초상(마스크 안) 위에 액자 그림 */
+.gfr{position:relative;display:block;background:none!important}
+.gfr-in{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.gfr-pt{position:absolute;background-repeat:no-repeat}
+.gfr-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.gfr .gp-nm{z-index:2}
+.gd-fig .gd-chf{display:block;margin:6px auto 0;padding:7px 12px;border:0;border-radius:14px;background:#FFF1D6;color:#8A5A12;font:800 12.5px/1.1 var(--font-ui);cursor:pointer}
+.gd-fig .gd-chf:active{transform:scale(.96)}
+.gfp .gd-card{max-width:460px}
+.gfp-big{width:min(62vw,240px);aspect-ratio:1;margin:2px auto 10px;--gw:min(62vw,240px)}
+.gfp-big .gp-pic{width:100%;height:100%}
+.gfp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:0 0 10px}
+.gfp-it{position:relative;aspect-ratio:1;padding:4px;border:0;border-radius:14px;background:#F6F1E6;cursor:pointer}
+.gfp-it img,.gfp-it .gfp-wood{display:block;width:100%;height:100%;object-fit:contain}
+.gfp-it .gfp-wood{background-repeat:no-repeat}
+.gfp-it.on{background:#E4F1E2;box-shadow:inset 0 0 0 3px #3CC4A0}
+.gfp-it.cur::after{content:"";position:absolute;right:-3px;top:-3px;width:18px;height:18px;border-radius:50%;background:#3CC4A0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 0 0 2px #fff}
+.gfp-need{margin:0 0 8px;text-align:center;color:#D9604A;font:800 14px/1.3 var(--font-ui)}
+.gfp-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.gfp-go .coin,.gfp-go svg{width:20px;height:20px}
+.gfp-go.short{opacity:.6}

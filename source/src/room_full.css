@@ -1,0 +1,166 @@
+/* ── 펫 방: 화면 전체 (벽지·바닥 층 + 가구·펫 칸 + 떠 있는 정보·도구) ── */
+.app[data-screen="room"] .view{position:static;overflow:visible}
+.app[data-screen="room"] .top{position:relative;z-index:30}
+.app[data-screen="room"] .top,.app[data-screen="room"] .titlebar{pointer-events:none}      /* 맨 위 줄 빈 자리는 통과 → 코인 옆 Streak 불꽃이 눌림 */
+.app[data-screen="room"] .titlebar > *{pointer-events:auto}
+.app[data-screen="room"] .logo{flex:0 1 auto;margin-right:auto;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px -3px rgba(40,30,20,.4)}
+.app[data-screen="room"] .logo .pr-state{width:24px;height:24px;flex:none}
+.app[data-screen="room"] .logo .pr-state svg{width:24px;height:24px}
+.room.pr.full{position:static;flex:1;padding:0;gap:0}
+.pr-room{position:absolute;inset:0;z-index:1;overflow:hidden;background:#E8DAC2;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pr-room.bath3{touch-action:none}
+.pr-wall,.pr-floorl{position:absolute;left:0;right:0;background-repeat:no-repeat;pointer-events:none;z-index:0}
+.pr-wall{top:0;height:61%;background-position:center bottom;background-size:cover;background-color:#E8DAC2}
+.pr-floorl{top:61%;bottom:0;background-position:center top;background-size:cover;background-color:#AD8960}
+.pr-floorl::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(rgba(60,40,20,.2),transparent)}
+.pr-room .pr-stage{position:absolute;left:0;top:22%;width:100%;height:58%;aspect-ratio:auto;margin:0;padding:0;border-radius:0;overflow:visible;background:none;z-index:2}
+.pr-room .pr-stage.bathing{background:none}
+.pr-room .rm-fx{overflow:visible}
+.pr-room .rm-dog{max-height:none}
+.pr-win{position:absolute;left:50%;top:9.5%;height:27.2%;width:30%;transform:translateX(-50%);z-index:0;pointer-events:none}
+.pr-win svg{display:block;width:100%;height:100%}
+/* 위: 게이지 4개 한 줄 (그림 + 퍼센트 + 짧은 막대) + 작은 이동 버튼 */
+.pr-hud{position:absolute;left:10px;right:10px;top:var(--hud,70px);z-index:20;pointer-events:none}
+.pr-hud>*{pointer-events:auto}
+.pr-room .pr-gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.pr-room .pr-g,.pr-room .pr-g:is(button){display:flex;align-items:center;gap:5px;min-width:0;min-height:38px;padding:4px 7px;border:0;border-radius:13px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px -3px rgba(40,30,20,.4)}
+.pr-room .pr-g>svg{flex:none;width:23px;height:23px}
+.pr-g .gv{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pr-room .pr-g em{display:block;font:900 13px/1 var(--font-ui);font-style:normal;color:var(--ink);text-align:left;font-variant-numeric:tabular-nums}
+.pr-room .pr-g .gv .tr{display:block;flex:none;width:100%;height:5px;min-height:5px;border-radius:99px;background:#E1E6EA;overflow:hidden}
+.pr-room .pr-g.low em{color:#D2483D}.pr-room .pr-g.mid em{color:#A46A00}
+@media (max-width:350px){.pr-room .pr-g>svg{width:19px;height:19px}.pr-room .pr-g{padding:4px 5px;gap:3px}.pr-room .pr-g em{font-size:12px}}
+.pr-nav{position:absolute;right:0;top:48px;display:flex;flex-direction:column;gap:8px}
+.pr-nav button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 3px 8px -3px rgba(40,30,20,.5);cursor:pointer}
+.pr-nav button svg{width:27px;height:27px;display:block}
+.pr-nav button[aria-current]{box-shadow:0 0 0 2.5px var(--mint,#2FC09A),0 3px 8px -3px rgba(40,30,20,.5)}
+.pr-nav button:active{transform:scale(.94)}
+.pr-nav button.todo::after{content:"";position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:#FF5A4D;box-shadow:0 0 0 2px #fff}
+/* 아래: 떠 있는 도구 줄 · 단계 패널 · 알림 */
+.pr-room .pr-bar,.pr-room .pr-panel{position:absolute;left:8px;right:8px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 2px);z-index:25;border-radius:22px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px -8px rgba(40,30,20,.55)}
+.pr-room .pr-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:6px}
+.pr-room .pr-bar .it{min-height:50px;padding:4px 0;border-radius:14px}
+.pr-room .pr-bar .it>svg{width:32px;height:30px}
+.pr-room .pr-panel{padding:8px;background:rgba(255,255,255,.94);box-shadow:0 6px 16px -8px rgba(40,30,20,.55)}
+.pr-room .pr-bar[hidden],.pr-room .pr-panel[hidden]{display:none}
+.pr-room .pr-msg{position:absolute;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 80px);z-index:26;width:max-content;max-width:calc(100% - 24px);min-height:0;margin:0;padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 8px 20px -10px rgba(38,48,58,.5);transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.pr-room .pr-msg.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.pr-room .pr-msg:empty{display:none}
+.pr-room .pr-msg svg{width:15px;height:15px;vertical-align:-2px}
+.pr-room .pr-pop,.pr-room .pr-tut{position:absolute;left:10px;right:64px;top:calc(var(--hud,70px) + 48px);z-index:28}
+.pr-room .pr-tut{z-index:27}
+/* 청소: 청소기 방향 · 먼지떨이 */
+.pr-vac.flip svg{transform:scaleX(-1)}
+.pr-duster{position:absolute;z-index:9;width:52px;height:52px;margin:-10px 0 0 -26px;pointer-events:none;transition:left .32s ease,top .32s ease;filter:drop-shadow(0 4px 5px rgba(0,0,0,.2))}
+.pr-duster svg{display:block;width:100%;height:100%}
+.pr-duster.dusting svg{animation:duster .12s ease-in-out infinite alternate}
+@keyframes duster{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.pt.puffp .puff{display:block;width:9px;height:9px;border-radius:50%;background:rgba(190,175,150,.85)}
+/* 목욕 3단계 */
+.b3-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 40px;gap:6px;align-items:stretch}
+.b3-step{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;row-gap:4px;align-items:center;min-height:50px;padding:6px 8px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:#fff;font:900 14px/1 var(--font-ui);color:var(--ink);text-align:left;cursor:pointer}
+.b3-step .ic{grid-row:span 2;width:28px;height:28px}.b3-step .ic svg{display:block;width:100%;height:100%}
+.b3-step .pg{height:5px;border-radius:9px;background:#E3E8EC;overflow:hidden}
+.b3-step .pg i{display:block;height:100%;width:0;border-radius:9px;background:var(--mint,#2FC09A);transition:width .15s}
+.b3-step .ck{position:absolute;top:-7px;right:-5px;width:20px;height:20px;border-radius:50%;background:var(--mint,#2FC09A);color:#fff;display:none;place-items:center;box-shadow:0 0 0 2px #fff}
+.b3-step .ck svg{width:13px;height:13px}
+.b3-step:disabled{opacity:.45;cursor:default}
+.b3-step.on{border-color:var(--mint,#2FC09A);background:#F1FCF8}
+.b3-step.next{border-color:#FFB21E;background:#FFF8E6;animation:nudge 1.2s ease infinite}
+.b3-step.done{opacity:1;border-color:#BFE9DC;background:#F1FCF8;color:var(--mint-deep,#1F9E7D)}
+.b3-step.done .ck{display:grid}
+.b3-x{width:40px;height:auto;min-height:50px}
+.b3-tool{position:absolute;z-index:9;width:78px;height:78px;margin:-39px 0 0 -39px;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}
+.b3-tool[hidden]{display:none}
+.b3-tool.glide{transition:left .38s cubic-bezier(.3,1.2,.5,1),top .38s cubic-bezier(.3,1.2,.5,1)}
+.b3-tool>svg{display:block;width:100%;height:100%}
+.b3-tool:not(.held)>svg{animation:bob 1.4s ease-in-out infinite}
+.b3-tool.scrub.held>svg{animation:b3-rub .16s linear infinite alternate}
+.b3-tool.dry.flip>svg{transform:scaleX(-1)}
+.b3-tool.dry.held>svg{animation:none}
+@keyframes b3-rub{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.b3-water{position:absolute;left:50%;top:74%;width:50px;height:170px;margin-left:-30px;opacity:0;background:repeating-linear-gradient(180deg,rgba(120,195,250,.9) 0 13px,rgba(120,195,250,.25) 13px 20px);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 9px);mask-image:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 9px);border-radius:0 0 40% 40%}
+.b3-tool.held .b3-water{opacity:1;animation:b3-rain .22s linear infinite}
+@keyframes b3-rain{from{background-position:0 0}to{background-position:0 20px}}
+.foam.wash{transition:transform .5s ease-in,opacity .5s;transform:translateY(34px) scale(.6);opacity:0}
+.rm-dog.wet .pet-spr{filter:brightness(calc(1 - .13*var(--wet,0))) saturate(calc(1 - .28*var(--wet,0))) contrast(calc(1 + .1*var(--wet,0)))}
+.wetdrop{position:absolute;width:7px;height:10px;margin:-5px 0 0 -3px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:rgba(125,195,250,.9);animation:wetdrip 1.1s ease-in infinite}
+@keyframes wetdrip{0%{transform:translateY(-3px);opacity:0}25%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.rm-hop.blown{animation:b3-blown .18s linear infinite alternate}
+@keyframes b3-blown{from{transform:translateX(-1px) rotate(-.6deg)}to{transform:translateX(1px) rotate(.6deg)}}
+.rm-hop.fluff{animation:b3-fluff .5s cubic-bezier(.3,1.6,.5,1) 2}
+@keyframes b3-fluff{0%,100%{transform:none}45%{transform:translateY(-10px) scale(1.06)}}
+.pt.bubp .bub{display:block;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 28%,rgba(215,240,255,.85) 60%,rgba(170,220,250,.9));box-shadow:0 0 0 1px rgba(140,200,240,.7)}
+.pt.windp .wind{display:block;width:26px;height:3px;border-radius:3px;background:rgba(255,255,255,.95);box-shadow:0 0 4px rgba(150,200,240,.8)}
+.pt.spark.big{font-size:24px;color:#FFD23E;text-shadow:0 0 6px rgba(255,220,100,.9)}
+@media (prefers-reduced-motion:reduce){.b3-tool>svg,.rm-hop.blown,.rm-hop.fluff,.b3-step.next{animation:none!important}}
+/* 가게·연속 학습 화면 위쪽: 작은 그림 탭만 */
+.my-top{gap:8px}
+.my-tabs.ic button{min-height:42px}
+.my-tabs.ic svg{width:27px;height:27px}
+/* 33단계(00:31): 방으로 돌아올 때 화면이 튀던 것 — 화면 바뀔 때의 밀려 들어오기(transform)가 방의 기준 상자를 잠깐 바꿔서
+   첫 0.45초 동안 방이 머리줄 아래로 내려가 작게 그려졌다가 원래 자리로 튐. 방은 밀지 않고 제자리에서 부드럽게 나타남 */
+.app[data-screen="room"] .view.enter,.app[data-screen="visit"] .view.enter{animation:room-in .26s ease-out both}      /* 230단계: 친구 방도 밀려 들어오지 않고 제자리에서 나타남 (밀리는 동안 방이 테두리 안에 갇혀 보이던 것) */
+@keyframes room-in{from{opacity:0}to{opacity:1}}
+/* 228단계: 기본 벽의 구멍 — 바깥이 보이고 바람이 솔솔 (새 벽지를 사면 사라짐) */
+.pr-hole{display:none;position:absolute;left:22%;top:30%;width:30%;aspect-ratio:1.2;pointer-events:none;z-index:1}
+.pr-room.drafty .pr-hole{display:block}
+.ph-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(80,55,30,.35))}
+.ph-cloud{animation:ph-cloud 14s linear infinite}
+@keyframes ph-cloud{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+.ph-wind{position:absolute;left:62%;top:6%;width:170%;height:90%;overflow:visible;fill:none;stroke:rgba(255,255,255,.95);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(120,170,210,.7))}
+.ph-wind path{stroke-dasharray:46 260;stroke-dashoffset:300;animation:ph-gust 3.2s ease-in infinite}
+.ph-wind path:nth-child(2){animation-delay:.9s}.ph-wind path:nth-child(3){animation-delay:1.8s}
+@keyframes ph-gust{0%{stroke-dashoffset:300;opacity:0}15%{opacity:1}80%{opacity:.9}100%{stroke-dashoffset:-10;opacity:0}}
+.ph-leaf{position:absolute;left:55%;top:40%;width:12px;height:7px;border-radius:0 70% 0 70%;background:#7BBF4E;box-shadow:inset -2px -1px 0 #5E9E38;opacity:0;animation:ph-leaf 5.5s ease-in-out infinite}
+.ph-leaf.l2{width:10px;height:6px;background:#E3A84A;box-shadow:inset -2px -1px 0 #C2852A;animation-delay:2.7s;animation-duration:6.2s}
+@keyframes ph-leaf{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}50%{transform:translate(120px,40px) rotate(220deg)}85%{opacity:1}100%{opacity:0;transform:translate(230px,130px) rotate(460deg)}}
+@media (prefers-reduced-motion:reduce){.ph-cloud,.ph-wind path,.ph-leaf{animation:none}.ph-leaf{opacity:0}}
+
+/* 229단계: 기본 벽(낡은 방) 그림에 창이 그려져 있음 → 고양이 방의 따로 그린 창은 감춤 (벽지를 바꾸면 다시) */
+.pr-room.drafty .pr-win{display:none}
+/* 229단계: 바닥 쓰레기 = PNG 한 장 (위치·흡입 움직임은 바깥 .pr-dust, 크기·기울기는 안쪽 img). 흰 그림자 없음 */
+.pr-stage .pr-dust,.pr-stage[data-dirt] .pr-dust{width:auto;filter:none;line-height:0}
+.pr-dust img{display:block;width:calc(var(--w,30px) * var(--k,1) * var(--d,1) * var(--rs,1));max-width:none;height:auto;pointer-events:none;-webkit-user-drag:none}
+.pr-stage .pr-wdust{width:13%;max-width:72px}
+.pr-stage .pr-wdust img{display:block;width:100%;height:auto;pointer-events:none}
+/* 229단계: 샤워기 = PNG 한 장, 정사각형 그대로. 누르는 동안만 분사면(sprayCenter 0.406, 0.626)에서 물이 아래로 */
+.b3-tool.rinse{width:96px;height:96px;margin:-48px 0 0 -48px}
+.b3-tool>img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.b3-tool:not(.held)>img{animation:bob 1.4s ease-in-out infinite}
+.b3-tool.rinse .b3-water{left:40.6%;top:62.6%;width:34px;margin-left:-17px}
+.b3-step .ic img{display:block;width:100%;height:100%;object-fit:contain}
+.pr-stage .pr-dust>svg{display:block;width:calc(30px * var(--k,1) * var(--rs,1))}
+
+/* 230단계: 처음 둘러보기 — 크레파스 동그라미 · 화살표 · 한 줄 */
+.tour{position:fixed;inset:0;z-index:9000;opacity:0;transition:opacity .25s;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tour.on{opacity:1}
+.tour-hole{position:fixed;box-shadow:0 0 0 200vmax rgba(18,22,28,.62);transition:left .35s cubic-bezier(.3,.9,.3,1),top .35s cubic-bezier(.3,.9,.3,1),width .35s,height .35s,border-radius .35s;pointer-events:none}
+.tour-svg{position:fixed;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tc{fill:none;stroke:#FFD43B;stroke-linecap:round;stroke-linejoin:round}
+.tc.o{stroke-width:5}.tc.a,.tc.ah{stroke-width:4.5}
+.tour-cap{position:fixed;margin:0;white-space:nowrap;font:900 clamp(22px,6.6vw,28px)/1.2 var(--font-ui);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) rotate(-1.5deg);transition:opacity .25s .3s,transform .3s .3s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.tour-cap.on{opacity:1;transform:rotate(-1.5deg)}
+.tour-dots{position:fixed;left:50%;top:calc(24px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:6px;pointer-events:none}
+.tour-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}.tour-dots i.done{background:rgba(255,212,59,.55)}.tour-dots i.on{background:#FFD43B}
+.tour-skip{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;border:0;border-radius:99px;padding:9px 16px;background:rgba(255,255,255,.16);color:#fff;font:800 15px/1 var(--font-ui);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.tour-hole{transition:none}.tc{transition:none!important;stroke-dashoffset:0!important}}
+/* 298단계: 물·먹이·샴푸가 없을 때 = 글자 없이 펫 숍 아이콘 하나가 톡 (누르면 가게 돌봄 칸) */
+.pr-msg:has(.tshop-ic){padding:0!important;background:none!important;box-shadow:none!important}
+.pr-msg .tshop.tshop-ic{width:58px;height:58px;min-height:0;margin:0;padding:0;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(38,48,58,.22);display:grid;place-items:center;animation:tshop-pop .5s cubic-bezier(.2,1.6,.4,1)}
+.pr-msg .tshop.tshop-ic svg.uic{width:40px;height:40px;vertical-align:0}
+.pr-msg .tshop.tshop-ic:active{transform:scale(.92)}
+@keyframes tshop-pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12)}100%{transform:none;opacity:1}}
+/* 298단계: 막대를 누르면 채우는 단추가 반짝 (빛 테두리가 두 번 퍼지고 별 두 개가 톡톡) */
+.pr-room .pr-g:is(button){cursor:pointer;-webkit-tap-highlight-color:transparent}.pr-room .pr-g:is(button):active{transform:scale(.95)}
+.pr-bar .it.care-hint{position:relative;z-index:2;animation:care-bob .5s cubic-bezier(.3,1.6,.5,1) var(--hd,0ms) 3}
+.pr-bar .it.care-hint::before{content:"";position:absolute;inset:-3px;border-radius:16px;pointer-events:none;box-shadow:0 0 0 0 rgba(255,201,60,.9),0 0 14px rgba(255,201,60,.9);animation:care-ring .8s ease-out var(--hd,0ms) 3}
+.pr-bar .it.care-hint::after{content:"✦";position:absolute;top:-6px;right:2px;color:#FFC93C;font:900 15px/1 var(--font-ui);text-shadow:-18px 30px 0 #FFC93C;pointer-events:none;animation:care-star .8s ease-in-out var(--hd,0ms) 3;opacity:0}
+.rm-dog.care-hint .pet-body{animation:care-pet .6s ease-in-out 3}
+.rm-dog.care-hint::after{content:"♥";position:absolute;left:50%;top:-4%;color:#FF6B8B;font:900 22px/1 var(--font-ui);transform:translateX(-50%);pointer-events:none;animation:care-heart .9s ease-out 3}
+@keyframes care-bob{40%{transform:translateY(-7px) scale(1.08)}}
+@keyframes care-ring{0%{box-shadow:0 0 0 0 rgba(255,201,60,.95),0 0 16px rgba(255,201,60,.9)}100%{box-shadow:0 0 0 12px rgba(255,201,60,0),0 0 0 rgba(255,201,60,0)}}
+@keyframes care-star{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+@keyframes care-pet{50%{filter:drop-shadow(0 0 10px rgba(255,107,139,.85))}}
+@keyframes care-heart{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.pr-bar .it.care-hint,.pr-bar .it.care-hint::before,.pr-bar .it.care-hint::after,.rm-dog.care-hint .pet-body,.rm-dog.care-hint::after{animation:none}.pr-bar .it.care-hint{box-shadow:0 0 0 3px #FFC93C}}

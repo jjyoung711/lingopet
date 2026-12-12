@@ -1,0 +1,386 @@
+{
+"dog/house-2": [
+229,
+264
+],
+"dog/house-4": [
+232,
+254
+],
+"dog/house-3": [
+237,
+247
+],
+"dog/house-1": [
+215,
+233
+],
+"dog/bed-4": [
+224,
+212
+],
+"dog/bed-2": [
+254,
+216
+],
+"dog/bed-3": [
+246,
+189
+],
+"dog/bed-1": [
+220,
+147
+],
+"dog/bowls-4": [
+233,
+184
+],
+"dog/bowls-3": [
+235,
+173
+],
+"dog/bowls-2": [
+231,
+144
+],
+"dog/bowls-1": [
+232,
+100
+],
+"dog/toybox-4": [
+221,
+221
+],
+"dog/toybox-2": [
+216,
+214
+],
+"dog/toybox-3": [
+238,
+181
+],
+"dog/toybox-1": [
+200,
+167
+],
+"dog/rug-3": [
+241,
+189
+],
+"dog/rug-2": [
+239,
+172
+],
+"dog/rug-4": [
+239,
+160
+],
+"dog/rug-1": [
+229,
+148
+],
+"dog/lamp-4": [
+162,
+265
+],
+"dog/lamp-3": [
+174,
+263
+],
+"dog/lamp-2": [
+213,
+261
+],
+"dog/lamp-1": [
+125,
+255
+],
+"cat/house-4": [
+252,
+230
+],
+"cat/house-2": [
+231,
+232
+],
+"cat/house-3": [
+236,
+231
+],
+"cat/house-1": [
+218,
+193
+],
+"cat/bed-4": [
+210,
+208
+],
+"cat/bed-2": [
+243,
+186
+],
+"cat/bed-3": [
+249,
+183
+],
+"cat/bed-1": [
+221,
+138
+],
+"cat/tower-3": [
+245,
+273
+],
+"cat/tower-4": [
+211,
+270
+],
+"cat/tower-2": [
+228,
+260
+],
+"cat/tower-1": [
+183,
+235
+],
+"cat/scratcher-4": [
+227,
+195
+],
+"cat/scratcher-2": [
+247,
+185
+],
+"cat/scratcher-1": [
+198,
+176
+],
+"cat/scratcher-3": [
+250,
+167
+],
+"cat/bowls-4": [
+242,
+173
+],
+"cat/bowls-3": [
+248,
+140
+],
+"cat/bowls-2": [
+233,
+133
+],
+"cat/bowls-1": [
+231,
+102
+],
+"cat/toy-4": [
+229,
+228
+],
+"cat/toy-2": [
+224,
+228
+],
+"cat/toy-3": [
+229,
+238
+],
+"cat/toy-1": [
+154,
+213
+],
+"hamster/house-2": [
+237,
+244
+],
+"hamster/house-4": [
+239,
+225
+],
+"hamster/house-3": [
+237,
+228
+],
+"hamster/house-1": [
+228,
+194
+],
+"hamster/wheel-2": [
+224,
+255
+],
+"hamster/wheel-3": [
+226,
+259
+],
+"hamster/wheel-4": [
+231,
+251
+],
+"hamster/wheel-1": [
+209,
+240
+],
+"hamster/bottle-2": [
+179,
+276
+],
+"hamster/bottle-3": [
+174,
+275
+],
+"hamster/bottle-4": [
+171,
+263
+],
+"hamster/bottle-1": [
+155,
+248
+],
+"hamster/bowl-4": [
+224,
+179
+],
+"hamster/bowl-2": [
+211,
+166
+],
+"hamster/bowl-3": [
+223,
+181
+],
+"hamster/bowl-1": [
+209,
+148
+],
+"hamster/tunnel-2": [
+242,
+184
+],
+"hamster/tunnel-3": [
+245,
+176
+],
+"hamster/tunnel-1": [
+230,
+167
+],
+"hamster/tunnel-4": [
+238,
+164
+],
+"hamster/sandbath-4": [
+240,
+210
+],
+"hamster/sandbath-2": [
+244,
+201
+],
+"hamster/sandbath-3": [
+237,
+181
+],
+"hamster/sandbath-1": [
+229,
+141
+],
+"rabbit/house-4": [
+245,
+239
+],
+"rabbit/house-2": [
+242,
+237
+],
+"rabbit/house-3": [
+231,
+227
+],
+"rabbit/house-1": [
+216,
+193
+],
+"rabbit/bed-4": [
+222,
+210
+],
+"rabbit/bed-2": [
+250,
+195
+],
+"rabbit/bed-3": [
+236,
+191
+],
+"rabbit/bed-1": [
+218,
+138
+],
+"rabbit/hay-4": [
+228,
+204
+],
+"rabbit/hay-2": [
+219,
+197
+],
+"rabbit/hay-3": [
+226,
+191
+],
+"rabbit/hay-1": [
+201,
+158
+],
+"rabbit/tunnel-2": [
+234,
+184
+],
+"rabbit/tunnel-3": [
+245,
+169
+],
+"rabbit/tunnel-4": [
+233,
+156
+],
+"rabbit/tunnel-1": [
+222,
+146
+],
+"rabbit/bowls-4": [
+238,
+155
+],
+"rabbit/bowls-2": [
+239,
+139
+],
+"rabbit/bowls-3": [
+246,
+137
+],
+"rabbit/bowls-1": [
+232,
+107
+],
+"rabbit/litter-2": [
+240,
+184
+],
+"rabbit/litter-4": [
+243,
+172
+],
+"rabbit/litter-3": [
+244,
+159
+],
+"rabbit/litter-1": [
+222,
+133
+]
+}

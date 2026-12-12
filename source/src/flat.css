@@ -1,0 +1,50 @@
+/* ═════════ 228단계: 테두리 줄이기 — 눌러야 할 과제처럼 보이지 않게, 눈이 편하게 ═════════
+   · 카드·버튼의 회색 테두리와 아래 두꺼운 선(3D 받침)을 없애고, 아주 옅은 바탕색으로만 구분
+   · 누를 수 있는 것은 누르는 순간 살짝 작아지고(눌림) 손을 떼면 톡 튀어 오름 → 테두리 없이도 '눌리는 것'으로 느껴짐
+   · 주요 단추(민트 cta)와 코인 버튼은 그대로 (한 화면에 하나뿐인 다음 행동) */
+:root{--soft:#F4F6F7;--soft-2:#ECF0F2}
+@keyframes flat-tap{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:none}}
+/* 카드 */
+.tile-card,.gcard,.sw2-card{border:0!important;border-bottom-width:0!important;background:var(--soft);box-shadow:none}
+.tile-card:active,.gcard:active{transform:scale(.97);border-bottom-width:0!important}
+.tile-card.sh-care:active{transform:none}
+.tile-card.tap,.gcard.tap,.ghost.tap,.icon-btn.tap,.it.tap,.be-t.tap{animation:flat-tap .32s ease-out}
+.sh-item:active{border-bottom-width:0}
+/* 머리줄·작은 단추: 테두리 없이 아이콘만 */
+.icon-btn{border:0!important;background:transparent;box-shadow:none}
+.icon-btn:active{transform:scale(.9);background:var(--soft)}
+.me-chip{border:0!important;background:var(--soft)}
+/* 보조 단추(ghost): 글씨만, 누르면 톡 */
+.ghost{border:0!important;background:var(--soft);color:var(--ink-2)}
+.ghost:active{transform:scale(.95)}
+/* 방 아래 돌봄 줄: 테두리 안의 테두리 없이 아이콘만 */
+.it{border:0!important;background:transparent}
+.pr-room .pr-bar .it:active,.it:active{transform:scale(.9)}
+.pr-room .pr-bar{gap:2px;padding:4px 6px;background:rgba(255,255,255,.96);box-shadow:0 2px 8px -3px rgba(40,30,20,.4)}      /* 228단계: 위 게이지 칸과 같은 흰색 (바닥 위에서도 또렷하게) */
+/* 음절 상자(한국어·일본어·중국어): 회색 선 대신 옅은 바탕 */
+.be-t{border:0!important;background:#EEF3F1;box-shadow:none}
+.be-t.on,.be-tiles.all .be-t{background:#DDF5EC}
+/* 단어 넘기기 · 말하기 카드 */
+.sw2-card{background:transparent;padding-top:4px}
+.sw-play{border:0!important;background:var(--soft)}
+/* 허브 카드 오른쪽 초록 화살표 → 연한 화살표 */
+.go{background:none!important;box-shadow:none!important;color:#B4BEC5!important}
+.hub-card .go svg{stroke:currentColor}
+/* 퀘스트 · 명예의 전당: 그림자·테두리 대신 옅은 바탕 */
+.qs-it,.qs-lang{box-shadow:none;background:#FFFDF7}
+.rk-row{border-color:transparent!important;box-shadow:none;background:var(--soft)}
+.rk-row.me{box-shadow:none;background:#E8F8F2}
+.rk-row.t1{background:linear-gradient(90deg,#FFF1B8,#FFFBEA)}.rk-row.t2{background:linear-gradient(90deg,#EEF2F6,#F8FAFC)}.rk-row.t3{background:linear-gradient(90deg,#FBE3CE,#FFF8F2)}
+/* 상점 카드 안의 수량·꼬리표: 테두리 없이 */
+.sh-item .earn{border:0}
+/* 단원 범위 고르기 */
+.rv-unit{border:0!important;background:var(--soft)}
+/* 명예의 전당: 카드 그림자·테두리 없이 */
+.rk-me,.rk-hall{box-shadow:none}
+.rk-mepaw{box-shadow:none;background:rgba(255,255,255,.75)}
+.rk-join{border:0!important;background:var(--soft)}
+.rk-hint{border:0;background:rgba(255,255,255,.6)}
+.rk-visit,.rk-yes,.rk-myrank{box-shadow:none}
+/* 그림 게임 글자 조각: 테두리 대신 그림자 하나 (끌 수 있는 조각) */
+.sy-tile{border:0!important;box-shadow:0 3px 9px -3px rgba(40,50,60,.32)}
+.sy-slot{border-width:2px}

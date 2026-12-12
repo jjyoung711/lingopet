@@ -1,0 +1,87 @@
+/* ── Word Connect (사천성) ── */
+.wc{display:flex;flex-direction:column;gap:8px;padding:6px 0 16px}
+.wc-head{display:flex;flex-direction:column;gap:8px}
+.wc-ins{margin:0;display:flex;flex-direction:column;gap:2px}
+.wc-ins b{font:900 19px/1.2 var(--font-ui);color:var(--ink)}
+.wc-stats{display:flex;align-items:center;gap:8px;min-height:32px;font:800 13.5px/1 var(--font-ui);color:var(--ink-2)}
+.wc-time{padding:7px 11px;border-radius:99px;background:#F1F4F6;font-variant-numeric:tabular-nums;color:var(--ink)}
+.wc-round{color:var(--muted)}
+.wc-combo{padding:6px 10px;border-radius:99px;background:linear-gradient(135deg,#FFD45E,#FFA928);color:#6B3B00;font:900 13px/1 var(--font-ui);opacity:0;transform:scale(.6);pointer-events:none}
+.wc-combo.on{animation:wc-combo 1.5s cubic-bezier(.3,1.5,.5,1) forwards}
+.wc-left{margin-left:auto;padding:7px 12px;border-radius:99px;background:var(--mint-soft,#E3F7F1);color:var(--mint-deep,#1F9E7D);white-space:nowrap}
+.wc-left b{font-weight:900;font-size:16px;margin-right:2px}
+/* 보드: 밝은 바탕 + 둘레 통로 (연결선이 돌아가는 길) */
+.wc-board{position:relative;width:100%;min-height:200px;border-radius:22px;background:#FBF7EF;box-shadow:inset 0 0 0 2px #EFE6D6}
+.wc.finished .wc-board{background:none;box-shadow:none}
+.wc-msg{min-height:22px;margin:0;text-align:center;font:900 15px/1.4 var(--font-ui);color:var(--ink-2);opacity:0;transition:opacity .2s}
+.wc-msg.show{opacity:1}.wc-msg.warn{color:#C2563C}.wc-msg.info{color:var(--mint-deep,#1F9E7D)}
+.wc.finished .wc-msg,.wc.finished .wc-btns{display:none}
+.wc-btns{display:flex;justify-content:center;gap:10px}
+.wc-btns button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px}
+.wc-btns svg{width:20px;height:20px}
+/* 카드: 뒷면(모두 같은 무늬) ↔ 앞면(그림 + 한국어). 같은 단어라고 색·표시가 따로 있지는 않음
+   .wc-card(자리) > .wc-sh(흔들기·뿅·들어 올리기) > .wc-in(뒤집기) > 앞·뒷면 */
+.wc-card{position:absolute;padding:0;border:0;background:none;cursor:pointer;z-index:1;perspective:800px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wc-card.moving{transition:left .42s cubic-bezier(.4,0,.2,1),top .42s cubic-bezier(.4,0,.2,1)}
+.wc-sh{display:block;width:100%;height:100%;transition:transform .14s cubic-bezier(.3,1.4,.5,1)}
+.wc-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .34s cubic-bezier(.3,.8,.3,1)}
+.wc-card.up .wc-in{transform:none}
+.wc-face{position:absolute;inset:0;display:block;border-radius:14px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.wc-back{transform:rotateY(180deg);display:grid;place-items:center;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.22) 0 16%,transparent 17%),radial-gradient(circle,rgba(255,255,255,.16) 1.5px,transparent 2px) 0 0/12px 12px,linear-gradient(150deg,#5ED1B6,#2FB394);box-shadow:0 4px 0 #23977C,0 7px 12px -8px rgba(20,80,60,.6)}
+.wc-back i{display:block;width:30%;aspect-ratio:1;border-radius:30%;background:rgba(255,255,255,.9);transform:rotate(45deg)}
+.wc-back i::after{content:"";display:block;width:44%;height:44%;margin:28%;border-radius:50%;background:#7FDEC6}
+.wc-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;padding:4px;box-sizing:border-box;border-radius:14px;background:linear-gradient(#FFFFFF,#FFFBF3);box-shadow:inset 0 0 0 1.5px #EADFCB,0 4px 0 #E6D8BF,0 7px 12px -8px rgba(90,70,40,.5)}
+.wc-pic{display:flex;align-items:center;justify-content:center;width:100%;flex:none;overflow:hidden}
+.wc-pic .emo{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:inherit}
+.wc-pic svg{display:block;height:100%;width:auto;max-width:100%}
+.wc-txt{display:block;max-width:100%;text-align:center;font-family:var(--font-ko);font-weight:900;color:var(--ink);line-height:1.2;word-break:keep-all;overflow-wrap:normal}
+.wc-card.brk .wc-txt{word-break:break-all}
+.wc-card:active:not(.up) .wc-sh{transform:translateY(2px)}
+.wc-card.sel{z-index:3}
+.wc-card.sel .wc-sh{transform:translateY(-3px) scale(1.07)}
+.wc-card.sel .wc-tile{box-shadow:inset 0 0 0 3px var(--mint,#2FC09A),0 4px 0 #9ED9C7,0 10px 16px -8px rgba(31,158,125,.55);background:#F4FFFB}
+.wc-card:focus-visible{outline:none}.wc-card:focus-visible .wc-face{box-shadow:0 0 0 3px #fff,0 0 0 6px #5B8DEF}
+.wc-card.shake{z-index:3}.wc-card.shake .wc-sh{animation:wc-shake .42s ease-in-out}.wc-card.shake .wc-tile{box-shadow:inset 0 0 0 3px #F2A08A,0 4px 0 #E9C2B5}
+.wc-card.blocked .wc-sh{animation:wc-nudge .45s ease-in-out}.wc-card.blocked .wc-tile{box-shadow:inset 0 0 0 3px #C9B79A,0 4px 0 #E6D8BF}
+.wc-card.hint{z-index:3}.wc-card.hint .wc-sh{animation:wc-hint .9s ease-in-out 2}.wc-card.hint .wc-back,.wc-card.hint .wc-tile{box-shadow:0 0 0 3px #FFB21E,0 0 14px 2px rgba(255,178,30,.55)}
+.wc-card.hit{z-index:4;pointer-events:none}.wc-card.hit .wc-tile{box-shadow:inset 0 0 0 3px #FFB21E,0 0 0 4px rgba(255,178,30,.25),0 4px 0 #F3D597}
+.wc-card.pop .wc-sh{animation:wc-pop .43s cubic-bezier(.4,0,.6,1) forwards}
+.wc-card.gone{visibility:hidden}
+.wc-card.deal .wc-sh{animation:wc-deal .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,0ms)}
+.wc.shuffling .wc-card:not(.gone) .wc-sh{animation:wc-wobble .5s ease-in-out}
+.wc.peeking .wc-card{cursor:default}
+.wc-spark{position:absolute;z-index:6;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:2px;background:#FFD45E;transform:rotate(45deg);pointer-events:none;animation:wc-spark .6s ease-out forwards}
+.wc-spark:nth-child(even){background:#7FDEC6;border-radius:50%}
+@keyframes wc-deal{from{opacity:0;transform:translateY(12px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes wc-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes wc-nudge{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes wc-hint{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.05)}}
+@keyframes wc-wobble{0%,100%{transform:none}30%{transform:rotate(-4deg) scale(.96)}70%{transform:rotate(3deg) scale(.98)}}
+@keyframes wc-pop{0%{transform:none}35%{transform:translateY(-9px) scale(1.1)}100%{transform:translateY(-4px) scale(.12);opacity:0}}
+@keyframes wc-spark{from{opacity:1;transform:translate(0,0) rotate(45deg) scale(1)}to{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(45deg) scale(.4)}}
+@keyframes wc-combo{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.12)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.wc-in{transition:none}.wc-card.deal .wc-sh,.wc-card.shake .wc-sh,.wc-card.hint .wc-sh,.wc.shuffling .wc-card .wc-sh{animation:none}}
+/* 끝 화면 */
+.wc-done{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0 4px;animation:slide-in .4s cubic-bezier(.2,.8,.3,1) both}
+.wc-done h2{margin:0;font:900 26px/1.15 var(--font-ui);text-align:center}
+.wc-done .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+
+/* 단원 화면의 게임 카드 그림: 같은 단어 두 장 */
+.mode .ic .d5{position:relative;width:60px;height:50px}
+.d5 i{position:absolute;width:22px;height:18px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1.5px #EADFCB,0 2px 0 #E6D8BF;display:grid;place-items:center;font:900 10px/1 var(--font-ko);font-style:normal;color:var(--ink)}
+.d5 .a{left:30px;top:26px;box-shadow:inset 0 0 0 2px #FFB21E,0 2px 0 #F3D597}.d5 .b{left:4px;top:26px;color:#B9AE9C}.d5 .c{left:30px;top:4px;color:#B9AE9C}.d5 .d{left:4px;top:4px;box-shadow:inset 0 0 0 2px #FFB21E,0 2px 0 #F3D597}
+
+.wc.empty .wc-board,.wc.empty .wc-btns,.wc.empty .wc-stats{display:none}
+.wc.empty .wc-msg{margin-top:30px;font-size:17px;color:var(--ink-2)}
+
+/* 74단계: 사천성 끝까지 → BONUS +10 */
+.wc-bonus{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 10px;animation:wcb-pop .6s cubic-bezier(.3,1.7,.5,1) both}
+.wc-bonus b{font:900 30px/1 var(--font-ui);color:#F2A500;letter-spacing:.04em;text-shadow:0 2px 0 #FFF3C4,0 4px 10px rgba(242,165,0,.35);animation:wcb-glow 1.2s ease-in-out 3}
+.wc-bonus span{padding:4px 12px;border-radius:999px;background:#FFE58A;font:900 20px/1 var(--font-ui);color:#7A5410}
+@keyframes wcb-pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}@keyframes wcb-glow{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.wc-bonus,.wc-bonus b{animation:none}}
+
+/* 78단계: Earn Bonus 10 coins */
+.wc-earn{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 9px 3px 4px;border-radius:999px;background:linear-gradient(180deg,#FFE680,#FFC52E);box-shadow:0 2px 0 #E0A000;font:900 12px/1 var(--font-ui);color:#6B4A00;white-space:nowrap;vertical-align:middle}
+.wc-earn i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C8 0 22%,#FFCB2E 45%,#E39B00 100%);box-shadow:inset 0 0 0 1.5px #D08A00}
+.wc-ins .wc-earn{align-self:flex-start;width:fit-content;margin:4px 0 0}

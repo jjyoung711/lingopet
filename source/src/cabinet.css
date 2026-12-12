@@ -1,0 +1,46 @@
+/* 295단계: 진열장 — 방에서는 일반 가구보다 뒤 (벽지·바닥 위 · 러그 위 · 가구 층 아래), 전시품은 진열장과 한 상자 */
+.pr-cabl{position:absolute;inset:0;z-index:2;pointer-events:none}
+.f-item.f-cab{aspect-ratio:512/640}
+.f-item.f-cab .cab-pic,.cab-box .cab-pic{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.cab-ex{position:absolute;inset:0;pointer-events:none}
+.cab-it{position:absolute;display:block;max-width:none;object-fit:fill;pointer-events:none;-webkit-user-select:none;user-select:none}
+.f-item.f-cab.lift{filter:drop-shadow(0 10px 14px rgba(40,25,10,.3))}
+/* 편집창: 같은 2 × 3 칸을 크게 */
+.cab-sheet{max-height:92vh}
+.cab-view{display:flex;justify-content:center;padding:4px 0 10px}
+.cab-box{position:relative;width:min(78vw,340px,calc((92vh - 220px) * .8));aspect-ratio:512/640}
+.cab-cells{position:absolute;inset:0}
+.cab-cell{position:absolute;display:grid;place-items:center;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:scale(1.12);transform-origin:50% 60%;transition:box-shadow .15s,background-color .15s}
+.cab-cell:active{background:rgba(255,255,255,.22)}
+.cab-cell.sel{box-shadow:0 0 0 3px #2FC09A,0 0 0 6px rgba(47,192,154,.25);background:rgba(47,192,154,.1)}
+.cab-cell.target{box-shadow:inset 0 0 0 2px rgba(47,192,154,.75);background:rgba(47,192,154,.08);animation:cab-pulse 1.1s ease-in-out infinite}
+@keyframes cab-pulse{50%{background:rgba(47,192,154,.18)}}
+.cab-plus{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.78);color:#8A9AA6;box-shadow:0 1px 4px rgba(60,40,20,.18)}
+.cab-plus svg{width:20px;height:20px}
+.cab-tools{display:flex;justify-content:center;gap:10px;padding:2px 0 8px}
+.cab-t{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:76px;padding:9px 10px 8px;border:0;border-radius:16px;background:#F3F6F8;color:#3E4A54;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.cab-t:active{transform:scale(.94)}
+.cab-t svg{width:24px;height:24px}
+.cab-t b{font:800 13px/1 var(--font-ui)}
+.cab-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;padding:2px 0 8px}
+.cab-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 9px;border:0;border-radius:18px;background:#F3F6F8;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.cab-opt:active{transform:scale(.95)}
+.cab-opt.here{background:#EAF7F2}
+.cab-oart{display:block;width:72px}
+.cab-oart img,.cab-oart svg{display:block;width:100%;height:auto}
+.cab-opt b{font:800 12.5px/1.2 var(--font-ui);color:#3E4A54;text-align:center}
+.cab-none{margin:4px 0 10px;text-align:center;font:800 14px/1.3 var(--font-ui);color:var(--muted,#9AA4AE)}
+.mi-cab{position:absolute;top:6px;left:6px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(40,30,20,.2);cursor:pointer}
+.mi-cab svg{width:20px;height:20px}
+.f-item.f-cab.cab-drop{filter:drop-shadow(0 0 10px rgba(47,192,154,.95)) drop-shadow(0 0 3px rgba(47,192,154,.9))}
+
+/* 298단계: 조각상을 누르면 진열장 칸마다 표시 (점선 · 차례로 톡 · 숨쉬듯 빛남 · 빈칸 +) → 들어갈 칸은 진하게 · 놓으면 쏘옥 */
+.cab-hints{position:absolute;inset:0;pointer-events:none;z-index:3}
+.cab-slot{position:absolute;box-sizing:border-box;border-radius:14%;border:2px dashed rgba(47,192,154,.9);background:rgba(47,192,154,.13);opacity:0;transform:scale(.6);animation:cab-slot-in .34s cubic-bezier(.2,1.6,.4,1) var(--d,0ms) forwards,cab-slot-glow 1.1s ease-in-out calc(var(--d,0ms) + .34s) infinite}
+.cab-slot.full{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.14)}
+.cab-slot:not(.full)::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;color:#2FC09A;font:900 clamp(11px,2.6vw,20px)/1 var(--font-ui,system-ui)}
+.cab-slot.on{animation:none;opacity:1;transform:scale(1.06);border-style:solid;border-color:#2FC09A;background:rgba(47,192,154,.3);box-shadow:0 0 0 4px rgba(47,192,154,.25),0 0 14px rgba(47,192,154,.6)}
+@keyframes cab-slot-in{to{opacity:1;transform:scale(1)}}
+@keyframes cab-slot-glow{0%,100%{box-shadow:0 0 0 0 rgba(47,192,154,0)}50%{box-shadow:0 0 0 4px rgba(47,192,154,.22)}}
+.cab-fly{position:fixed;z-index:9999;pointer-events:none;transform-origin:0 0;object-fit:contain;will-change:transform}
+@media (prefers-reduced-motion:reduce){.cab-slot{animation:none;opacity:1;transform:none}}

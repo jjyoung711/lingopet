@@ -1,0 +1,54 @@
+/* ───────── 간격 반복 표시 ───────── */
+.pr-dots{display:inline-flex;gap:4px;vertical-align:middle}
+.pr-dots i{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #CFE9E0}
+.pr-dots i.on{background:var(--mint);border-color:var(--mint-deep)}
+.pr-dots i.pop{animation:hop .52s cubic-bezier(.3,1.5,.5,1) both}
+.pr-pill{display:inline-block;padding:3px 8px 2px;border-radius:999px;background:#F1F3F5;color:var(--ink-2);font:800 11.5px/1.3 var(--font-ui);white-space:nowrap}
+.pr-pill.new{background:#EEF4FF;color:#3D6BC4}
+.pr-pill.due{background:#FFF0DD;color:#B4620B}
+.pr-pill.today{background:var(--mint-soft);color:var(--mint-deep)}
+.pr-pill.sched{background:#F4F1FB;color:#6E5AA8}
+.pr-st{display:block;margin-top:4px}
+/* 게임 위쪽: 진행 막대 옆 Practice k of 3 */
+.sr-cur{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sr-cur[hidden]{display:none}
+.sr-cur small{font:900 11px/1 var(--font-ui);color:var(--mint-deep);white-space:nowrap}
+.sr-cur.fill small{color:#6E5AA8}
+.sr-cur.fill .pr-dots{display:none}
+.sr-cur .pr-dots i{width:11px;height:11px}
+/* 목차 카드 배지 */
+.toc-card{position:relative}
+.sr-badge{position:absolute;top:8px;right:8px;padding:4px 9px 3px;border-radius:999px;font:900 12px/1.2 var(--font-ui);background:var(--mint-soft);color:var(--mint-deep);box-shadow:0 0 0 2px #fff}
+.sr-badge[hidden]{display:none}
+.sr-badge.due{background:#FFE7C7;color:#B4620B}
+/* 단원 화면 안내 */
+.sr-unit{margin:-6px 0 12px;font:800 13.5px/1.4 var(--font-ui);color:var(--ink-2)}
+.sr-unit b{color:var(--mint-deep)}.sr-unit i.due{font-style:normal;color:#B4620B}
+/* 음절 게임: 틀렸을 때 보여 주는 정답 */
+.sy-slot.fix .sy-chip{background:#FFF4E0;border-color:#F2B76B;color:#B4620B;animation:hop .52s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+/* 소나기: 카드 아래 동그라미 + 위쪽 진행 막대 */
+.rn-dots{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);display:flex;gap:3px;padding:2px 4px;border-radius:999px;background:#fff;pointer-events:none}
+.rn-dots i{width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid #CFE9E0}
+.rn-dots i.on{background:var(--mint);border-color:var(--mint-deep)}
+.rn-dots i.pop{animation:hop .52s cubic-bezier(.3,1.5,.5,1) both}
+.rn-dots.fill{display:none}
+.rn-word.en .rn-dots,.rn-word.landed .rn-dots{opacity:0;transition:opacity .2s}
+.sr-rain{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.sr-rain .bar{flex:1}
+/* 끝 화면 요약 */
+.sr-sum{width:100%;display:flex;flex-direction:column;gap:10px;text-align:left}
+.sr-note{margin:0;text-align:center;font:800 14px/1.3 var(--font-ui);color:var(--muted)}
+.pr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pr-list li{display:flex;align-items:center;gap:10px;padding:2px 0}
+.pr-list .thumb{width:44px;flex:none;border-radius:10px;--tint:#F1F5F4}
+.pr-list b{font:800 18px/1.2 var(--font-ko)}
+.pr-list small{flex:1;font:800 13px/1.2 var(--font-ui);color:var(--muted)}
+.pr-list em{font:900 12.5px/1 var(--font-ui);font-style:normal;color:var(--red-deep)}
+.pr-when{margin:8px 0 2px;font:900 13px/1.2 var(--font-ui);color:#6E5AA8}
+.pr-when:first-of-type{margin-top:0}
+.sr-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sr-chips li{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:#F6F8F9}
+.sr-chips .thumb{width:30px;flex:none;border-radius:50%;aspect-ratio:1}
+.sr-chips b{font:800 15px/1 var(--font-ko)}
+.pr-st .pr-pill{font:800 11.5px/1.3 var(--font-ui);color:var(--ink-2)}
+.pr-st .pr-pill.new{color:#3D6BC4}.pr-st .pr-pill.due{color:#B4620B}.pr-st .pr-pill.today{color:var(--mint-deep)}.pr-st .pr-pill.sched{color:#6E5AA8}

@@ -1,0 +1,132 @@
+/* ── 게임 카드(정사각형 2열)와 게임별 동작 아이콘 — 한글·어휘가 같은 파일을 씀 (호스트 CSS와 한글 그림자 루트 CSS 양쪽에 들어감) ── */
+.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:520px;margin:0 auto}
+.gcard{position:relative;aspect-ratio:1/1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 8px 9px;border-radius:22px;border:2px solid var(--line,#E6E9EC);border-bottom-width:5px;background:#fff;color:var(--ink,#26303A);font-family:inherit;text-align:center;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+.gcard:active{transform:translateY(2px);border-bottom-width:3px}
+.gcard:disabled{opacity:.5;cursor:default}
+.gcard:focus-visible{outline:3px solid rgba(47,192,154,.45);outline-offset:2px}
+.gcard b{flex:none;font:900 clamp(14.5px,4.3vw,18px)/1.12 var(--font-ui,inherit);letter-spacing:-.01em}
+.gcard .gd{flex:none;font:700 clamp(11px,3.1vw,13px)/1.25 var(--font-ui,inherit);color:var(--muted,#8A94A0);max-width:100%}
+.gcard .gs{position:absolute;top:8px;right:8px;display:none;width:22px;height:22px;border-radius:50%;place-items:center;background:var(--mint,#2FC09A);color:#fff}
+.gcard .gs svg{width:13px;height:13px}
+.gcard[data-s="2"] .gs{display:grid}
+.gcard[data-s="1"] .gs{display:block;width:10px;height:10px;top:12px;right:12px;background:#FFB02E}.gcard[data-s="1"] .gs svg{display:none}
+.g-h{margin:18px 0 10px;font:900 20px/1.2 var(--font-ui,inherit)}
+/* 아이콘 무대: 카드 너비의 절반쯤. 안의 수치는 em (무대 크기에 맞춰 같이 커짐) */
+.ga{position:relative;flex:none;width:min(46%,96px);aspect-ratio:1/1;border-radius:18px;background:var(--mint-soft,#E6F7F1);overflow:hidden;font-size:clamp(9px,2.9vw,12px);font-family:var(--font-ko,inherit);font-weight:800;line-height:1;color:var(--ink,#26303A);pointer-events:none}
+.ga *{animation-play-state:paused}
+.ga.ga-on *{animation-play-state:running}
+.ga i,.ga span{position:absolute;display:grid;place-items:center;font-style:normal}
+.ga .tl{width:2.5em;height:2.5em;border-radius:.6em;background:#fff;border:.14em solid #D9DEE2;border-bottom-width:.3em;font-size:1em}
+.ga .bx{width:2.5em;height:2.5em;border-radius:.6em;border:.14em dashed #A9DCCB;background:rgba(255,255,255,.6)}
+/* 자모 게임: 자모가 모여 글자가 됨 */
+.ga-jamo .j{font-size:2.3em;font-weight:700}
+.ga-jamo .j1{left:.25em;top:.3em;animation:ga-j1 3.2s ease-in-out infinite}
+.ga-jamo .j2{right:.25em;top:.5em;animation:ga-j2 3.2s ease-in-out infinite}
+.ga-jamo .j3{left:1.2em;bottom:.25em;animation:ga-j3 3.2s ease-in-out infinite}
+.ga-jamo .res{inset:0;font-size:4.2em;font-weight:800;color:var(--mint-deep,#1E9C7C);opacity:0;animation:ga-jr 3.2s ease-in-out infinite}
+@keyframes ga-j1{0%,12%{transform:none;opacity:1}46%{transform:translate(.75em,.62em) scale(.8);opacity:1}54%,92%{transform:translate(.75em,.62em) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ga-j2{0%,18%{transform:none;opacity:1}46%{transform:translate(-.72em,.5em) scale(.8);opacity:1}54%,92%{transform:translate(-.72em,.5em) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ga-j3{0%,24%{transform:none;opacity:1}46%{transform:translate(.28em,-.62em) scale(.8);opacity:1}54%,92%{transform:translate(.28em,-.62em) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ga-jr{0%,46%{opacity:0;transform:scale(.6)}58%{opacity:1;transform:scale(1.12)}66%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+/* 음절 게임: 음절 하나가 빈 칸으로 끌려 들어감 */
+.ga-syl .bx.b1{left:1.25em;top:1em}.ga-syl .bx.b2{right:1.25em;top:1em}
+.ga-syl .tl.t1{left:1.25em;top:1em}
+.ga-syl .tl.t2{right:1.25em;top:1em;transform:translate(-1.1em,3.1em) rotate(-8deg);animation:ga-s2 3s cubic-bezier(.4,.1,.3,1) infinite}
+.ga-syl .tl.t3{left:.9em;bottom:.7em;transform:rotate(7deg);opacity:.9}
+@keyframes ga-s2{0%,16%{transform:translate(-1.1em,3.1em) rotate(-8deg);box-shadow:none}26%{transform:translate(-1.1em,2.9em) rotate(0) scale(1.1);box-shadow:0 .5em .7em -.3em rgba(38,48,58,.4)}52%{transform:translate(0,0) scale(1.1);box-shadow:0 .5em .7em -.3em rgba(38,48,58,.4)}60%,90%{transform:none;box-shadow:none;border-color:var(--mint,#2FC09A);background:#E6F7F1}100%{transform:translate(-1.1em,3.1em) rotate(-8deg)}}
+/* 사천성(Word Connect): 같은 단어 두 장이 선으로 이어지고 사라짐 */
+.ga-con .tl{width:2.9em;height:2.2em;font-size:.95em}
+.ga-con .c1{left:.7em;top:.8em}.ga-con .c2{right:.7em;top:.8em}.ga-con .c3{left:.7em;bottom:.8em}.ga-con .c4{right:.7em;bottom:.8em}
+.ga-con .c1,.ga-con .c4{animation:ga-c 3.2s ease-in-out infinite}
+.ga-con .ln{left:50%;top:50%;width:4.2em;height:.28em;margin:-.14em 0 0 -2.1em;border-radius:.2em;background:var(--mint,#2FC09A);transform:rotate(36deg) scaleX(0);animation:ga-cl 3.2s ease-in-out infinite}
+@keyframes ga-c{0%,22%{border-color:#D9DEE2;background:#fff;transform:none;opacity:1}32%,58%{border-color:var(--mint,#2FC09A);background:#E6F7F1;transform:scale(1.06);opacity:1}70%,90%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ga-cl{0%,32%{transform:rotate(36deg) scaleX(0);opacity:1}48%,58%{transform:rotate(36deg) scaleX(1);opacity:1}68%,100%{transform:rotate(36deg) scaleX(1);opacity:0}}
+/* Word Rain: 단어가 떨어지고, 치면 사라짐 */
+.ga-rain .tl{width:3em;height:2em;font-size:.95em}
+.ga-rain .r1{left:.7em;top:-2.2em;animation:ga-r1 3.4s linear infinite}
+.ga-rain .r2{right:.6em;top:-2.2em;animation:ga-r2 3.4s linear infinite}
+.ga-rain .fl{left:.6em;right:.6em;bottom:.7em;height:.26em;border-radius:.2em;background:#A9DCCB}
+@keyframes ga-r1{0%{transform:translateY(0);opacity:1}55%{transform:translateY(5.6em);opacity:1;border-color:#D9DEE2;background:#fff}62%{transform:translateY(6em) scale(1.12);border-color:var(--mint,#2FC09A);background:#E6F7F1;opacity:1}72%,100%{transform:translateY(6em) scale(.3);opacity:0}}
+@keyframes ga-r2{0%,30%{transform:translateY(0);opacity:1}100%{transform:translateY(5.2em);opacity:1}}
+/* Letter Game · Listen: 소리를 듣고 블록 고르기 */
+.ga-pick .sp{left:50%;top:.7em;width:2.6em;height:2.6em;margin-left:-1.3em;border-radius:50%;background:var(--mint,#2FC09A);color:#fff}
+.ga-pick .sp svg{width:1.5em;height:1.5em}
+.ga-pick .sp::after{content:"";position:absolute;inset:-.2em;border-radius:50%;border:.16em solid var(--mint,#2FC09A);opacity:0;animation:ga-wave 3s ease-out infinite}
+.ga-pick .tl{width:2.3em;height:2.3em;bottom:.8em}
+.ga-pick .p1{left:.5em}.ga-pick .p2{left:50%;margin-left:-1.15em;animation:ga-pk 3s ease-in-out infinite}.ga-pick .p3{right:.5em}
+@keyframes ga-wave{0%,8%{transform:scale(1);opacity:.7}40%,100%{transform:scale(1.55);opacity:0}}
+@keyframes ga-pk{0%,44%{border-color:#D9DEE2;background:#fff;transform:none;color:inherit}54%{transform:scale(.92)}62%,92%{border-color:var(--mint-deep,#1E9C7C);background:var(--mint,#2FC09A);color:#fff;transform:scale(1.08)}100%{border-color:#D9DEE2;background:#fff;transform:none;color:inherit}}
+/* Sort: 글자가 바구니로 */
+.ga-sort .bk{bottom:.7em;width:2.7em;height:1.9em;border-radius:.3em .3em .8em .8em;border:.16em solid #A9DCCB;border-top-width:.3em;background:rgba(255,255,255,.7);font-size:.9em;color:var(--muted,#8A94A0)}
+.ga-sort .k1{left:.8em}.ga-sort .k2{right:.8em}
+.ga-sort .tl{left:50%;top:.6em;margin-left:-1.25em;animation:ga-so 3s cubic-bezier(.4,.1,.3,1) infinite}
+@keyframes ga-so{0%,18%{transform:none;opacity:1}55%{transform:translate(1.75em,2.6em) scale(.8);opacity:1}66%,90%{transform:translate(1.75em,3.5em) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+/* Build & Read: 받침이 블록 아래로 들어가 글자가 됨 */
+.ga-bread .tl.m{left:50%;top:1em;width:3.6em;height:3.6em;margin-left:-1.8em;font-size:1.2em}
+.ga-bread .m .a{animation:ga-ba 3.2s ease-in-out infinite}
+.ga-bread .m .b{opacity:0;color:var(--mint-deep,#1E9C7C);animation:ga-bb 3.2s ease-in-out infinite}
+.ga-bread .pc{left:50%;bottom:.4em;margin-left:-.5em;font-size:1.9em;font-weight:700;animation:ga-bp 3.2s ease-in-out infinite}
+@keyframes ga-ba{0%,48%{opacity:1}56%,92%{opacity:0}100%{opacity:1}}
+@keyframes ga-bb{0%,48%{opacity:0;transform:scale(.8)}58%{opacity:1;transform:scale(1.12)}66%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ga-bp{0%,20%{transform:none;opacity:1}48%{transform:translateY(-1.5em) scale(.8);opacity:1}56%,92%{transform:translateY(-1.5em) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+.ga-bread .m i{inset:0}
+/* 움직임 줄이기: 핵심 장면을 멈춘 그림으로 */
+@media (prefers-reduced-motion:reduce){
+  .ga *,.ga *::after{animation:none!important}
+  .ga-jamo .j{opacity:.28}.ga-jamo .res{opacity:1}
+  .ga-syl .tl.t2{transform:translate(-.5em,1.5em) scale(1.08);box-shadow:0 .5em .7em -.3em rgba(38,48,58,.4)}
+  .ga-con .ln{transform:rotate(36deg) scaleX(1)}.ga-con .c1,.ga-con .c4{border-color:var(--mint,#2FC09A);background:#E6F7F1}
+  .ga-rain .r1{transform:translateY(4.2em)}.ga-rain .r2{transform:translateY(2.4em)}
+  .ga-pick .p2{border-color:var(--mint-deep,#1E9C7C);background:var(--mint,#2FC09A);color:#fff}
+  .ga-sort .tl{transform:translate(.9em,1.3em) scale(.9)}
+  .ga-bread .pc{transform:translateY(-.7em)}
+}
+
+/* 좁은 휴대폰(320px): 두 열을 유지하면서 안의 내용이 잘리지 않게 */
+@media (max-width:359px){.ggrid{gap:10px}.gcard{padding:7px 6px 6px;gap:3px;border-radius:18px}.ga{width:42%}.gcard b{font-size:14px}.gcard .gd{font-size:10.5px;line-height:1.2}}
+
+/* Say It on the Beat 아이콘 (한글 화면에서도 보이게 여기에도) */
+.ga-beat .c{width:17%;height:17%;border-radius:.35em;background:#fff;border:.12em solid #C9D3D9;animation:ga-beat 2s linear infinite;animation-delay:calc(var(--n) * .25s)}
+@keyframes ga-beat{0%,11%{background:var(--mint,#2FC49A);border-color:var(--mint-deep,#1F9E7D);transform:scale(1.22)}12.5%,100%{background:#fff;border-color:#C9D3D9;transform:none}}
+
+/* 56단계: Say the Word — 스피커에서 물결(듣기) → 낱말 → 마이크가 빨개지며 퍼짐(말하기). 한글 화면(그림자 DOM)에도 들어가도록 이 파일에 */
+.ga-say .sp{left:.45em;top:.55em;width:1.95em;height:1.95em;border-radius:50%;background:#3FA9F5;color:#fff;animation:ga-sp 3.2s ease-in-out infinite}
+.ga-say .sp svg{width:58%;height:58%}
+.ga-say .wv{left:1.75em;top:.55em;width:1.95em;height:1.95em;border:.16em solid #3FA9F5;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;opacity:0;transform:rotate(45deg) scale(.4);animation:ga-wv 3.2s ease-out infinite}
+.ga-say .w2{animation-delay:.28s}
+.ga-say .w{right:.4em;top:.45em;width:2.25em;height:2.25em;font-size:1em;opacity:0;animation:ga-sw 3.2s ease-in-out infinite}
+.ga-say .m{left:50%;bottom:.4em;width:2.35em;height:2.35em;margin-left:-1.175em;border-radius:50%;background:#C9D2D9;color:#fff;animation:ga-mc 3.2s ease-in-out infinite}
+.ga-say .m svg{width:56%;height:56%}
+.ga-say .rg{left:50%;bottom:.4em;width:2.35em;height:2.35em;margin-left:-1.175em;border-radius:50%;background:rgba(229,72,77,.35);opacity:0;animation:ga-rg 3.2s ease-out infinite}
+@keyframes ga-sp{0%,38%{transform:scale(1.08);opacity:1}48%,92%{transform:scale(.9);opacity:.5}100%{transform:scale(1.08);opacity:1}}
+@keyframes ga-wv{0%{opacity:0;transform:rotate(45deg) scale(.4)}8%{opacity:1}34%{opacity:0;transform:rotate(45deg) scale(1.25)}100%{opacity:0;transform:rotate(45deg) scale(1.25)}}
+@keyframes ga-sw{0%,10%{opacity:0;transform:scale(.6)}18%{opacity:1;transform:scale(1.12)}24%,90%{opacity:1;transform:none}100%{opacity:0;transform:scale(.9)}}
+@keyframes ga-mc{0%,44%{background:#C9D2D9;transform:scale(1)}52%{background:#E5484D;transform:scale(1.14)}60%,86%{background:#E5484D;transform:scale(1.04)}94%,100%{background:#C9D2D9;transform:scale(1)}}
+@keyframes ga-rg{0%,50%{opacity:0;transform:scale(.9)}56%{opacity:.9;transform:scale(1)}84%,100%{opacity:0;transform:scale(1.75)}}
+/* 52단계: Picture Match — 문장 칸이 그림 칸으로 */
+.ga-bm .pc{right:8%;width:40%;height:34%;border-radius:.45em;background:#DDEFFC;border:.12em dashed #8FB6E8}.ga-bm .p1{top:10%}.ga-bm .p2{bottom:10%}
+.ga-bm .tl{left:6%;top:14%;width:auto;height:auto;padding:.35em .5em;font-size:.95em;animation:ga-bm 3s ease-in-out infinite}
+@keyframes ga-bm{0%,15%{transform:translate(0,0)}55%,80%{transform:translate(118%,0);border-color:#2FC09A;background:#E6F7F1}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.ga-say .w{opacity:1}.ga-say .m{background:#E5484D}.ga-bm .tl{transform:translate(118%,0)}}
+
+/* 66단계: 음절 칸 (Basic Expressions · 한글 Word Cards · Word Swipe 공용) */
+.be-tiles{--ts:48px;width:100%;display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:max(18px,calc(var(--ts) * .55));margin-top:10px}      /* 200단계: 띄어쓰기를 분명하게 (낱말 사이 = 칸 너비의 약 반) */
+.be-w{display:flex;align-items:flex-end;gap:4px}
+.be-t{width:var(--ts);height:var(--ts);padding:0;border-radius:calc(var(--ts) * .24);border:2px solid #D7E0E6;border-bottom-width:4px;background:#fff;color:var(--ink,#1F2A30);font:800 calc(var(--ts) * .56)/1 var(--font-ko);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.be-t:active{transform:translateY(2px)}
+.be-t.hit{animation:be-hit .45s ease-out}
+@keyframes be-hit{0%{background:#E3FAF2;border-color:#2FC09A;transform:scale(1.08)}100%{background:#fff;border-color:#D7E0E6;transform:none}}
+.be-p{font:800 calc(var(--ts) * .5)/1 var(--font-ko);color:#9AA6AE;font-style:normal;margin-left:-1px;padding-bottom:4px}
+.be-t.on,.be-tiles.all .be-t{background:#E3FAF2;border-color:#2FC09A}
+.be-spk.big{width:58px;height:58px;padding:0;border-radius:50%;border:0;background:var(--mint,#2FC09A);color:#fff;box-shadow:0 4px 0 var(--mint-deep,#1F9E7D);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.be-spk.big svg{width:28px;height:28px}
+.be-spk.big:active{transform:translateY(2px);box-shadow:0 2px 0 var(--mint-deep,#1F9E7D)}
+.be-spk.big.on{background:#25A886}
+
+/* 78단계: 보너스 코인 표시 (카드 오른쪽 위 금색 알약) */
+.gbonus{position:absolute;top:7px;right:7px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 4px;border-radius:999px;background:linear-gradient(180deg,#FFE680,#FFC52E);box-shadow:0 2px 0 #E0A000,0 3px 8px rgba(224,160,0,.3);font:900 11.5px/1 var(--font-ui,inherit);color:#6B4A00;letter-spacing:.01em;animation:gb-bob 2.4s ease-in-out infinite}
+.gbonus i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C8 0 22%,#FFCB2E 45%,#E39B00 100%);box-shadow:inset 0 0 0 1.5px #D08A00}
+@keyframes gb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.gcard[disabled] .gbonus{filter:grayscale(1);opacity:.55;animation:none}
+@media (max-width:359px){.gbonus{top:5px;right:5px;font-size:10px;padding:2px 6px 2px 3px}.gbonus i{width:12px;height:12px}}
+@media (prefers-reduced-motion:reduce){.gbonus{animation:none}}

@@ -1,0 +1,17 @@
+
+/* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
+.fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
+.fin-coins .fc-row{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:14px;background:#FFF8E1;border:2px solid #FBE3A3;font:800 15px/1.25 var(--font-ui,system-ui,sans-serif);color:var(--ink,#26303A)}
+.fin-coins .fc-row.lost{background:#FFF1EF;border-color:#F8CFC9}
+.fin-coins .fc-ic{flex:none;width:26px;height:26px;display:grid;place-items:center}
+.fin-coins .fc-ic svg{width:100%;height:100%;display:block}
+.fin-coins .fc-row.lost .fc-ic{filter:grayscale(.6) opacity(.65)}
+.fin-coins .fc-l{flex:1;text-align:left}
+.fin-coins .fc-n{min-width:2.6em;text-align:right;font-size:18px;font-variant-numeric:tabular-nums;color:#B7790A}
+.fin-coins .fc-row.lost .fc-n{color:#D8574A}
+.fin-coins .fc-n.tick{animation:fc-tick .2s ease-out}
+@keyframes fc-tick{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
+.fc-fly{position:fixed;left:0;top:0;width:26px;height:26px;z-index:97;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 2px 3px rgba(150,100,0,.28))}
+.fc-fly svg{width:100%;height:100%;display:block}
+.fc-spk{position:fixed;left:0;top:0;width:15px;height:15px;z-index:97;pointer-events:none;background:#FFD54A;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@media (prefers-reduced-motion:reduce){.fin-coins .fc-n.tick{animation:none}}

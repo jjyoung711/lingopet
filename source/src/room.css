@@ -1,0 +1,45 @@
+/* ───────── 강아지 방 배경 ───────── */
+.rm-stage{background:#FFF4E6}
+.rm-wall{position:absolute;left:0;right:0;top:0;height:62.5%;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(to bottom,transparent calc(100% - 8px),#D9A066 calc(100% - 8px)),
+    linear-gradient(to bottom,transparent 70%,#E9C196 70%,#E9C196 calc(70% + 6px),transparent calc(70% + 6px)),
+    linear-gradient(to bottom,transparent calc(70% + 6px),#F7DFC2 calc(70% + 6px)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect width='28' height='56' fill='%23FFF1DF'/%3E%3Cg fill='%23F6DCC0'%3E%3Ccircle cx='42' cy='16' r='3.4'/%3E%3Ccircle cx='38.2' cy='10.6' r='1.5'/%3E%3Ccircle cx='42' cy='9' r='1.5'/%3E%3Ccircle cx='45.8' cy='10.6' r='1.5'/%3E%3Ccircle cx='14' cy='44' r='3.4'/%3E%3Ccircle cx='10.2' cy='38.6' r='1.5'/%3E%3Ccircle cx='14' cy='37' r='1.5'/%3E%3Ccircle cx='17.8' cy='38.6' r='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 56px,
+    #FFF8EE}
+.rm-wall::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:calc(30% - 6px);background:repeating-linear-gradient(90deg,transparent 0 54px,rgba(201,150,100,.28) 54px 56px)}
+.rm-floor{z-index:0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Crect width='160' height='48' fill='%23EBC899'/%3E%3Crect x='0' y='0' width='80' height='24' fill='%23E7C290'/%3E%3Crect x='40' y='24' width='80' height='24' fill='%23EFCEA3'/%3E%3Cpath d='M0 23.4h160M0 47.4h160' stroke='%23D3A774' stroke-width='1.4'/%3E%3Cpath d='M80 0v24M0 0v24M40 24v24M120 24v24' stroke='%23D3A774' stroke-width='1.4'/%3E%3C/svg%3E") 0 0/160px 48px}
+.rm-floor::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(rgba(150,100,50,.16),transparent)}
+.rm-bunt{position:absolute;left:0;right:0;top:0;height:12%;max-height:58px;z-index:1;pointer-events:none}
+.rm-bunt svg{display:block;width:100%;height:100%}
+.rm-win{top:6%;right:4%;width:33%;max-width:200px;z-index:1}
+.rm-pic{top:12%;left:5%;width:16%;max-width:92px;z-index:1}
+.rm-pic .fr{display:grid;place-items:end center;aspect-ratio:5/6;border-radius:8px;background:#DDF3EA;border:5px solid #D9A066;box-shadow:inset 0 0 0 3px #FFFFFF,0 3px 0 rgba(150,100,50,.18);overflow:hidden}
+.rm-pic .fr svg{display:block;width:92%!important;height:auto!important;margin-bottom:-6%}
+.rm-shelf{position:absolute;top:10%;left:25%;width:31%;max-width:180px;z-index:1;pointer-events:none}
+.rm-shelf svg,.rm-sign svg,.rm-basket svg,.rm-rug svg,.rm-mat svg{display:block;width:100%;height:auto}
+.rm-sign{position:absolute;top:42%;left:6%;width:21%;max-width:124px;z-index:1;pointer-events:none}
+.rm-plant{bottom:31%;right:2%;width:13%;max-width:84px;z-index:1}
+.rm-basket{position:absolute;bottom:32%;right:16%;width:14%;max-width:92px;z-index:1;pointer-events:none}
+.rm-bed{left:2%;bottom:29%;width:31%;max-width:180px;z-index:1}
+.rm-bed2{left:1%;bottom:27%;width:35%;max-width:200px;z-index:1}
+.rm-rug{bottom:3%;width:80%;height:18%;background:none;box-shadow:none;border-radius:0;z-index:1}
+.rm-rug svg{height:100%}
+.rm-mat{position:absolute;bottom:3%;width:21%;max-width:112px;height:7%;z-index:2;pointer-events:none}
+.rm-mat svg{height:100%}
+.rm-mat.food{left:1%}.rm-mat.water{right:1%}
+.rm-stage.away .rm-shelf{display:none}
+.rm-stage.bathing :is(.rm-wall,.rm-floor,.rm-bunt,.rm-win,.rm-pic,.rm-shelf,.rm-sign,.rm-plant,.rm-basket,.rm-rug,.rm-mat,.rm-bed,.rm-bed2){display:none}
+@media (min-width:700px){.rm-shelf{left:28%}.rm-sign{top:44%}}
+/* 목욕할 때만 보이는 욕실 소품 */
+.rm-bd{display:none;position:absolute;z-index:1;pointer-events:none}
+.rm-bd svg{display:block;width:100%;height:auto}
+.rm-stage.bathing .rm-bd{display:block}
+.rm-stage.bathing{background:
+  linear-gradient(to bottom,transparent 0 60%,#C9E2F0 60% 61.5%,#E3F1FA 61.5% 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23EAF6FB'/%3E%3Cpath d='M0 39.2h40M39.2 0v40' stroke='%23FFFFFF' stroke-width='1.6'/%3E%3C/svg%3E") 0 0/40px 40px}
+.rm-bd.towel{left:5%;top:40%;width:16%;max-width:90px}
+.rm-bd.shelf{right:5%;top:42%;width:22%;max-width:120px}
+.rm-bd.shower{right:30%;top:0;width:15%;max-width:84px;opacity:.9}
+.rm-bd.duck{right:18%;bottom:6%;width:13%;max-width:72px}

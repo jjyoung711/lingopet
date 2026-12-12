@@ -1,0 +1,86 @@
+/* ═════════ 256단계: 중국어 HSK Reading (영어 읽기와 같은 모양 · 목록만 표처럼) ═════════ */
+/* 급수 카드: 어휘 급수 카드와 같은 모양 */
+/* 급수: 낮은 급수부터 세로 한 줄 — 작은 그림 + 급수 이름(굵지 않게) + 화살표 */
+.hk-levels{padding:4px 0 16px}
+.hk-lvs .hk-row{height:auto;min-height:68px;padding:8px 6px 8px 4px;gap:14px}
+.hk-lth{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--tint,#F3F4F6);overflow:hidden}
+.hk-lth svg{width:46px;height:46px;display:block}
+.hk-ll{flex:1;min-width:0;font:600 19px/1.2 var(--font-ui);color:var(--ink);letter-spacing:.01em;white-space:nowrap}
+/* 목록: 하얀 바탕에 제목 줄 10개 · 줄 사이 연한 회색 선(양 끝은 흐려짐) · 오른쪽 끝 체크(읽음) / 화살표(안 읽음) */
+.hk-list{display:flex;flex-direction:column;gap:10px;padding:6px 0 16px}
+.hk-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hk-rows li{position:relative}
+.hk-rows li+li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#E4E8EC 14%,#E4E8EC 86%,transparent);pointer-events:none}
+.hk-row{display:flex;align-items:center;gap:12px;width:100%;height:var(--hk-row,54px);padding:0 6px 0 4px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent;border-radius:12px;transition:background-color .15s,transform .12s;animation:hk-in .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+.hk-row:active{background:#F4F1FF;transform:scale(.985)}
+.hk-no{flex:none;width:26px;text-align:right;font:800 13px/1 var(--font-ui);color:#B5BDC5;font-variant-numeric:tabular-nums}
+.hk-tt{flex:1;min-width:0;font:800 19px/1.25 var(--font-zh);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.hk-mk{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#7B5CE6}
+.hk-mk svg{width:20px;height:20px}
+.hk-row.read .hk-mk{background:#E4F6EC;color:#21A266}
+.hk-mk.todo{background:#F1ECFF}.hk-row.read .hk-mk.shad,.hk-mk.shad{background:#FFE9E2;color:#E8684A}.hk-mk.shad svg{width:17px;height:17px}.hk-mk.todo svg{width:17px;height:17px}
+.hk-row.next .hk-mk,.hk-fcard.next .hk-fmk{animation:hk-nudge 1.5s ease-in-out .6s 3}
+@keyframes hk-nudge{0%,55%,100%{transform:none}25%{transform:translateX(4px)}}
+.hk-row.read .hk-mk svg{width:17px;height:17px}
+.hk-row.read .hk-tt{color:#5C6770}
+.hk-rows[data-dir="l"] .hk-row{animation-name:hk-l}.hk-rows[data-dir="r"] .hk-row{animation-name:hk-r}
+@keyframes hk-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hk-l{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes hk-r{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+/* 쪽 번호 */
+.hk-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.hk-pager:empty{display:none}
+.hk-pg{min-width:36px;height:36px;padding:0 10px;border:0;border-radius:18px;background:none;font:800 15px/1 var(--font-ui);color:#8A949E;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s,transform .12s}
+.hk-pg:active{transform:scale(.9)}
+.hk-pg.on{background:#EDE7FF;color:#5B3FD0}
+/* 읽기: 한자는 조금 크게 */
+.hk-read .en-ttl{font-size:27px;letter-spacing:.02em}
+.hk-read .en-body{font-size:23px;line-height:1.75;letter-spacing:.03em}
+.hk-read .en-ko{letter-spacing:0}
+.hk-pop .en-pw,.hk-voc .en-vh b{letter-spacing:.03em}
+.en-pl.hk-py{font:700 17px/1 var(--font-ui);color:#7B5CE6}
+.en-pl.hk-py::before,.en-pl.hk-py::after{content:none}
+.hk-sh .en-sh-s{font-size:30px;letter-spacing:.04em}
+/* 중국어 첫 화면의 Reading 카드 (阅读) — 영어 표지와 같은 보라 */
+.hub-card.rd .hb-big{background:linear-gradient(160deg,#F27C9C,#D9507A)}
+.hub-card.zh-rd .hb-big{font-family:var(--font-zh)}
+/* 한자 줄바꿈: 낱말 사이(<wbr>)에서만 — keep-all이라 낱말 안에서는 끊기지 않음 */
+.hk-read .en-body,.hk-sh .en-sh-s{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.hk-lvs li[hidden]{display:none!important}
+/* Daily News (가장 높은 급수 다음) */
+.hk-news .hk-lth{color:#5B6B7A}
+.hk-news .hk-lth svg{width:30px;height:30px}
+.hk-newsl .hk-dt{width:46px;text-align:left;font:800 12.5px/1.1 var(--font-ui);color:#9AA4AE}
+.hk-newsl .hk-rows{--hk-row:60px}
+.hk-newsl .hk-tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:17px}
+.hk-empty{display:grid;place-items:center;padding:30px 0;list-style:none}
+/* 전래동화 (토픽 1급 앞) — 그림 카드 20장 · 위의 TOPIK 3 | TOPIK 6 */
+.hk-folk .hk-lth img{width:100%;height:100%;object-fit:cover;display:block}
+.hk-folkl{display:flex;flex-direction:column;gap:14px;padding:4px 0 18px}
+.hk-fseg{align-self:center;display:flex;gap:2px;padding:4px;border-radius:999px;background:#F3F0FA}
+.hk-fseg button{border:0;background:none;padding:9px 18px;border-radius:999px;font:800 15px/1 var(--font-ui);color:#8A849C;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s,transform .12s}
+.hk-fseg button:active{transform:scale(.94)}
+.hk-fseg button[aria-selected="true"]{background:#fff;color:#5B3FD0;box-shadow:0 1px 4px rgba(60,40,120,.12)}
+.hk-fgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.hk-fgrid>.en-load{grid-column:1/-1}
+.hk-fcard{position:relative;display:flex;flex-direction:column;gap:7px;width:100%;padding:0;border:0;background:none;text-align:center;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent;animation:hk-in .32s ease-out both;animation-delay:calc(var(--i,0) * 22ms);transition:transform .12s}
+.hk-fcard:active{transform:scale(.96)}
+.hk-fpic{display:block;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#FFF4E6}
+.hk-fpic img{width:100%;height:100%;object-fit:cover;display:block}
+.hk-ft{font:700 16px/1.3 var(--font-ui);word-break:keep-all}
+.hk-fcard.read .hk-ft{color:#5C6770}
+.hk-fmk{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E4F6EC;color:#21A266}
+.hk-fmk svg{width:16px;height:16px}
+.hk-fmk.shad{background:#FFE9E2;color:#E8684A}
+.hk-fmk.todo{background:rgba(255,255,255,.92);color:#7B5CE6;box-shadow:0 1px 4px rgba(60,40,120,.18)}
+.hk-fig{margin:0 0 18px;border-radius:20px;overflow:hidden;aspect-ratio:3/2;background:#FFF4E6}
+.hk-fig img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 300단계: 리딩 목록 — 다 들으면 받을 30코인 (모든 언어) */
+.rd-coin{flex:none;display:inline-flex;align-items:center;gap:3px;margin-right:4px;align-self:center;font:900 12.5px/1 var(--font-ui,system-ui);color:#B07A0A;font-style:normal}
+.rd-coin>i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe68a,#f5b81c 60%,#d98f0a);box-shadow:inset 0 -1.5px #b9770a}
+.en-marks{align-items:center}
+.hk-fcard .rd-coin{position:absolute;left:6px;top:6px;padding:3px 6px;border-radius:10px;background:#fff}
+
+/* 목록 화면 전체에서 좌우로 쓸어 쪽 넘기기 (위아래 스크롤은 그대로) */
+.hk-list{touch-action:pan-y;min-height:100%}

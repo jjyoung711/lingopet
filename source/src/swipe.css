@@ -1,0 +1,85 @@
+/* ───────── 단어 넘기기 ───────── */
+.sw{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:contain;margin:0 -6px;border-radius:22px}
+.sw-track{position:absolute;left:0;right:0;top:0;will-change:transform;transform:translate3d(0,0,0)}
+.sw-card{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 8px 34px;box-sizing:border-box}
+.sw-art{width:min(94%,calc((var(--sw-h,600px) - 230px) * 4 / 3),520px);pointer-events:none}
+.sw-word{display:flex;align-items:center;gap:12px;margin-top:6px}
+.sw-word b{font:800 clamp(36px,10vw,54px)/1.1 var(--font-ko);color:var(--ink);letter-spacing:-.01em}
+.sw-play{width:42px;height:42px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid var(--line);border-bottom-width:4px;background:#fff;color:var(--mint-deep);cursor:pointer}
+.sw-play svg{width:21px;height:21px}
+.sw-play.on{background:var(--mint-soft);border-color:#BFE8DA}
+.sw-play:active{transform:translateY(2px);border-bottom-width:2px}
+.sw-en{margin:0;font:800 16px/1.3 var(--font-ui);color:var(--muted);text-align:center}
+.sw-tap{display:inline-flex;align-items:center;gap:8px;padding:10px 16px 9px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:900 15px/1 var(--font-ui);cursor:pointer;box-shadow:0 6px 16px -8px rgba(38,48,58,.6)}
+.sw-tap[hidden]{display:none}
+.sw-tap svg{width:18px;height:18px}
+.sw-pos{position:absolute;top:8px;right:10px;z-index:3;padding:6px 11px 5px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(38,48,58,.08);font:800 13px/1 var(--font-ui);color:var(--muted);pointer-events:none}
+.sw-pos b{color:var(--ink)}
+.sw-hint{position:absolute;left:50%;bottom:6px;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:800 12px/1 var(--font-ui);color:var(--muted);pointer-events:none;transition:opacity .3s}
+.sw-hint.gone{opacity:0}
+.sw-chev{width:12px;height:12px;border-left:3px solid currentColor;border-top:3px solid currentColor;transform:rotate(45deg);animation:sw-up 1.6s ease-in-out 3}
+@keyframes sw-up{0%,100%{translate:0 3px;opacity:.5}50%{translate:0 -3px;opacity:1}}
+.sw-start{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:opacity .25s}
+.sw-start.gone{opacity:0;pointer-events:none}
+.sw-start p{margin:0;font:800 13px/1.3 var(--font-ui);color:var(--muted)}
+.sw-go{display:inline-flex;align-items:center;gap:10px;padding:16px 26px 15px}
+.sw-go svg{width:22px;height:22px}
+/* 단원 화면 카드 그림 */
+.sw-mode{border-color:#CFE0FF;background:linear-gradient(135deg,#F2F7FF,#FFFFFF 70%)}
+.sw-mode .ic{display:grid;place-items:center;background:#E6F0FF}
+/* 단원 화면 Learn Words 그림: 카드 더미 — 앞 카드가 오른쪽, 다음엔 왼쪽으로 넘어감 (화살표 없음) */
+.sw-demo{position:relative;display:block;width:38px;height:50px}
+.sw-demo i{position:absolute;inset:0;border-radius:9px}
+.sw-demo i.c2{background:#BFD7FF;transform:translate(6px,2px) rotate(9deg)}
+.sw-demo i.c1{background:#fff;box-shadow:0 0 0 2.5px #4C8DF6;transform-origin:50% 100%;transform:rotate(-4deg);animation:sw-lr 3.4s cubic-bezier(.4,0,.3,1) infinite}
+.sw-demo i.c1::before{content:"";position:absolute;left:6px;right:6px;top:7px;height:22px;border-radius:5px;background:#FFD49A}
+.sw-demo i.c1::after{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:4px;border-radius:2px;background:#BFD7FF}
+@keyframes sw-lr{0%,18%{transform:rotate(-4deg);opacity:1}32%{transform:translateX(24px) rotate(15deg);opacity:1}40%{transform:translateX(36px) rotate(22deg);opacity:0}41%{transform:translate(6px,2px) rotate(9deg);opacity:0}52%,68%{transform:rotate(-4deg);opacity:1}82%{transform:translateX(-24px) rotate(-17deg);opacity:1}90%{transform:translateX(-36px) rotate(-24deg);opacity:0}91%{transform:translate(6px,2px) rotate(9deg);opacity:0}100%{transform:rotate(-4deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sw-demo i.c1,.sw-chev{animation:none}}
+/* 25단계: 마지막 다음 → 처음으로 (Study again) */
+.sw-again{position:absolute;left:50%;top:38%;z-index:4;display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--ink,#26303A);color:#fff;box-shadow:0 10px 24px -10px rgba(38,48,58,.6);
+  transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.sw-again.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.sw-again b{font:900 20px/1 var(--font-ui);white-space:nowrap}
+.sw-spark{color:#FFD23E;font-size:20px;line-height:1}
+.sw-again.on .sw-spark{animation:sw-spark .9s ease-out}
+@keyframes sw-spark{0%{transform:scale(.4) rotate(-40deg)}50%{transform:scale(1.35) rotate(15deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.sw-again,.sw-again.on .sw-spark{transition:opacity .2s;animation:none}}
+
+/* 66단계: 음절 칸 + 아래 큰 스피커 */
+.sw-card .be-tiles{margin-top:6px;max-width:440px}
+.sw-card .sw-en{margin-top:2px}
+.sw-card .sw-play{margin-top:4px}
+
+/* 73단계: 끝까지 넘기면 코인 1개 */
+.sw-done{position:absolute;left:50%;top:18%;z-index:6;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;border:2px solid #F2C14E;box-shadow:0 10px 22px -12px rgba(0,0,0,.35);transform:translate(-50%,-8px) scale(.9);opacity:0;pointer-events:none}
+.sw-done b{font:900 16px/1 var(--font-ui);color:#7A5410;white-space:nowrap}
+.sw-done .sw-coin svg{width:22px;height:22px;display:block}
+.sw-done.on{animation:sw-done 1.9s ease both}
+@keyframes sw-done{0%{opacity:0;transform:translate(-50%,-8px) scale(.85)}12%{opacity:1;transform:translate(-50%,0) scale(1.06)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.sw-done.on{animation:none;opacity:1;transform:translate(-50%,0)}}
+
+/* 230단계: 라운드 점 · 첫 화면 방향 안내 · 끝 화면 */
+.sw-rd{display:inline-flex;gap:4px;margin-right:8px;vertical-align:1px}
+.sw-rd i{width:7px;height:7px;border-radius:50%;background:#DCE2E8}
+.sw-rd i.done{background:#9FE1CB}.sw-rd i.on{background:var(--ink,#26303A)}
+.sw-how{display:flex;gap:12px;width:min(340px,88%)}
+.sw-how .hw{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 14px;border-radius:22px;background:#fff;box-shadow:0 10px 26px -18px rgba(38,48,58,.6)}
+.sw-how .hw b{font:900 17px/1.1 var(--font-ui);white-space:nowrap}
+.sw-how .hw-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.sw-how .hw-ic svg{width:26px;height:26px}
+.sw-how .hw-ar{width:34px;height:34px}
+.sw-how .hw-ar svg{width:100%;height:100%}
+.sw-how .l{color:#D9771F}.sw-how .l .hw-ic{background:#F2994A}.sw-how .l .hw-ar{transform:scaleX(-1);animation:hw-l 1.2s ease-in-out infinite}
+.sw-how .r{color:#1F9E7C}.sw-how .r .hw-ic{background:#2FC09A}.sw-how .r .hw-ar{animation:hw-r 1.2s ease-in-out infinite}
+@keyframes hw-l{50%{translate:-7px 0}}
+@keyframes hw-r{50%{translate:7px 0}}
+.sw-fin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;transform:scale(.92);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.sw-fin[hidden]{display:none}
+.sw-fin.on{opacity:1;transform:none}
+.sw-fin-ic{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:#2FC09A;color:#fff;box-shadow:0 14px 30px -16px rgba(47,192,154,.9)}
+.sw-fin-ic svg{width:48px;height:48px}
+.sw-fin b{font:900 28px/1.1 var(--font-ui);color:var(--ink,#26303A)}
+.sw-re{display:inline-flex;align-items:center;gap:8px;padding:14px 26px}
+.sw-re svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.sw-how .hw-ar{animation:none}}

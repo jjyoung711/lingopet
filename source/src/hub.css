@@ -1,0 +1,116 @@
+/* ═════════ 통합 앱: 홈 · 메뉴 · 코인 안내 · 문제 타이머 · 한글 앱 자리 ═════════ */
+.view.hg-view{padding:0;overflow:hidden}
+.hg-host{display:block;flex:1;min-height:0;height:100%}
+.app[data-screen="hangul"][data-hg="rain"]{max-width:860px}
+.hub,.hub-list{display:flex;flex-direction:column;gap:12px;padding:12px 0 24px}
+.hub-hi{margin:4px 2px 2px;font:900 20px/1.3 var(--font-ui)}
+.hub-card,.hub-pet{display:flex;align-items:center;gap:14px;padding:16px;text-align:left;width:100%;cursor:pointer;animation:rise .45s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+.hub-card .tx,.hub-pet .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.hub-card b,.hub-pet b{font:900 19px/1.15 var(--font-ui)}
+.hub-card .tx span,.hub-pet .tx span{font:700 13.5px/1.35 var(--font-ui);color:var(--ink-2)}
+.hub-card small{font:800 12px/1.2 var(--font-ui);color:var(--muted)}
+.hub-card .go,.hub-pet .go{flex:none;color:var(--muted)}
+.hb-big{flex:none;width:66px;height:66px;border-radius:18px;display:grid;place-items:center;font:800 24px/1 var(--font-ko);color:#fff;background:var(--mint);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.hub-card.vocab .hb-big{background:#4C8DF6}
+.hub-pet{background:#FFF9EE}
+.me-av.big{width:56px;height:56px}
+.hub-mode{margin:2px 4px;font:700 12.5px/1.4 var(--font-ui);color:var(--muted);text-align:center}
+.hb-art{flex:none;display:grid;grid-template-columns:repeat(2,32px);gap:4px}
+.hb-th{width:32px;height:32px;border-radius:9px;background:#F4F1EC;display:grid;place-items:center;overflow:hidden}
+.hb-th .emo,.hb-th svg{width:100%;height:100%;display:block}
+/* 메뉴 */
+.mm-wrap{position:fixed;inset:0;z-index:60;background:rgba(38,48,58,.18);display:flex;justify-content:flex-end;align-items:flex-start;padding:calc(max(14px,env(safe-area-inset-top)) + 46px) max(14px,env(safe-area-inset-right)) 0 14px}
+.mm{width:min(260px,100%);display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:18px;background:#fff;box-shadow:0 18px 40px -16px rgba(38,48,58,.5);animation:pop .22s cubic-bezier(.3,1.4,.5,1)}
+.mm-row{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:none;font:900 16px/1 var(--font-ui);color:var(--ink);cursor:pointer;text-align:left}
+.mm-row:hover,.mm-row:focus-visible{background:#F1F5F4}
+.mm-row svg{width:24px;height:24px;flex:none;color:var(--ink-2)}
+.mm-sw{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;font:900 15px/1 var(--font-ui);color:var(--ink-2);border-top:1px solid var(--line)}
+.sw-b{min-width:58px;min-height:32px;border-radius:999px;border:0;font:900 13px/1 var(--font-ui);cursor:pointer;background:#E3E8EC;color:var(--ink-2)}
+.sw-b[aria-checked="true"]{background:var(--mint);color:#fff}
+/* 코인 안내 */
+.coin-msg{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 50px);z-index:70;transform:translate(-50%,-8px);opacity:0;pointer-events:none;padding:8px 14px;border-radius:999px;background:#26303A;color:#fff;font:900 14px/1.2 var(--font-ui);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);transition:opacity .2s,transform .2s}
+.coin-msg.show{opacity:1;transform:translate(-50%,0)}
+.coin-msg.minus{background:#B7372C}
+.coin-msg.soft{background:#2F6F5E}      /* 205단계: 틀렸을 때 격려 (빨간색 대신) */
+/* 문제 제한 시간 */
+.q-timer{height:5px;border-radius:99px;background:#EEF1F3;overflow:hidden;margin:2px 0}
+.q-timer i{display:block;height:100%;width:100%;border-radius:99px;background:#8CC6FA;transition:background .3s}
+.q-timer.late i{background:#EE6A60}
+.q-timer.off{visibility:hidden}
+.subbar .q-timer{flex:1 1 100%;order:9}
+.subbar:has(.q-timer){flex-wrap:wrap;row-gap:6px}
+/* 머리줄 */
+#btnMenu{flex:none}
+.top .tools:empty{display:none}
+/* ── 홈의 펫샵 가게 (입양) ── */
+.hub-shop{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:6px 0 2px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:rise .45s cubic-bezier(.2,.8,.3,1) both}
+.shop-art{position:relative;display:block;width:min(230px,66%);aspect-ratio:6/5;transform-origin:73% 72%;transition:transform .2s}
+.hub-shop:active .shop-art{transform:scale(.97)}
+.shop-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.shop-svg.front{pointer-events:none}
+.shop-pets{position:absolute;left:18.33%;top:46%;width:35.83%;height:34%;display:flex;align-items:flex-end;justify-content:center;gap:0;overflow:hidden;padding-bottom:5%;box-sizing:border-box}
+.pet-mini{position:relative;display:block;height:60%;flex:none}
+.shop-pets .pet-mini:nth-child(1){margin-right:-5%}
+.shop-pets .pet-mini:nth-child(2){height:72%;z-index:1}
+.shop-pets .pet-mini:nth-child(3){height:46%;margin-left:-3%;z-index:2}
+.shop-door{transform-box:fill-box;transform-origin:0 50%;transition:transform .38s cubic-bezier(.3,.7,.4,1)}
+.shop-sign{transform-box:fill-box;transform-origin:50% 0;animation:shop-sway 2.6s ease-in-out infinite alternate}
+@keyframes shop-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.shop-cap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.shop-cap b{font:900 19px/1.15 var(--font-ui);color:var(--ink)}
+.shop-cap span{font:700 13px/1.35 var(--font-ui);color:var(--ink-2)}
+.hub-shop.entering .shop-door{transform:scaleX(.14)}
+.hub-shop.entering .shop-art{transform:scale(2.4);opacity:0;transition:transform .5s .3s cubic-bezier(.5,0,.8,.4),opacity .25s .55s}
+.hub-shop.entering .shop-cap{opacity:0;transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.shop-sign{animation:none}}
+/* 입양 첫 화면: 가게 안 진열창 (줄무늬 차양) */
+.j-hero.shop-in{position:relative;padding-top:30px}
+.j-awning{position:absolute;left:0;right:0;top:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 30'%3E%3Cpath d='M0 0h26v16a13 13 0 0 1-26 0z' fill='%23FF8FB1'/%3E%3Cpath d='M26 0h26v16a13 13 0 0 1-26 0z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/52px 30px;filter:drop-shadow(0 2px 0 rgba(245,108,151,.35))}
+
+.mm-sep{display:block;height:1px;margin:4px 10px;background:var(--line)}
+/* 설정 화면: 켜기·끄기는 오른쪽에 맞춘 토글 스위치 */
+.sheet .row > span{flex:1}
+.sheet input.sw{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:52px;height:30px;margin:0 0 0 auto;border-radius:99px;background:#D5DCE1;cursor:pointer;transition:background .2s}
+.sheet input.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sheet input.sw:checked{background:var(--mint,#2FC09A)}
+.sheet input.sw:checked::after{transform:translateX(22px)}
+.sheet input.sw:focus-visible{outline:3px solid var(--mint,#2FC09A);outline-offset:2px}
+.sheet input.vol{flex:0 1 220px}
+
+/* 127단계: 게임별 총복습 */
+.rv-card .rv-ic{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#FFE2A8,#FFC37A);color:#8A4B00}
+.rv-card .rv-ic svg{width:34px;height:34px}
+.hub-list .rv-sub{margin-top:18px}
+.rv-lead{margin:-4px 2px 12px;color:var(--ink-2,#5B6672);font:600 15px/1.4 var(--font-ui)}
+.rv-wrap{display:flex;flex-direction:column;gap:6px;padding-bottom:110px}
+.rv-quick{display:flex;justify-content:flex-end;margin:-4px 0 4px}
+.rv-all{border:2px solid var(--line,#DCE3EA);background:#fff;border-radius:999px;padding:7px 14px;font:800 14px var(--font-ui);color:var(--ink,#26303A);cursor:pointer}
+.rv-all.on{border-color:#2FC09A;background:#E7F8F2;color:#127A5E}
+.rv-list{position:relative;display:flex;flex-direction:column;gap:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.rv-unit{position:relative;display:grid;grid-template-columns:30px 54px 1fr auto;align-items:center;gap:10px;min-height:62px;padding:8px 14px;margin:3px 0;border-radius:18px;background:#fff;border:2px solid var(--line,#E3E8EE);cursor:pointer;transition:background .15s,border-color .15s,border-radius .15s,margin .15s}
+.rv-unit b{font:900 20px var(--font-ui);color:var(--ink,#26303A)}
+.rv-en{display:flex;flex-direction:column;font:700 15px/1.2 var(--font-ui);color:var(--ink,#26303A)}.rv-en small{font-weight:600;color:var(--ink-2,#6B7873);font-size:13px}
+.rv-n{font:800 13px var(--font-ui);color:var(--ink-2,#6B7873);background:var(--soft,#F1F4F7);border-radius:999px;padding:4px 9px}
+.rv-dot{width:22px;height:22px;border-radius:50%;border:3px solid #C9D3DC;background:#fff;justify-self:center;transition:all .15s}
+.rv-unit.on{background:#E7F8F2;border-color:#2FC09A;margin:0;border-radius:0}
+.rv-unit.on.first{border-top-left-radius:18px;border-top-right-radius:18px;margin-top:3px}
+.rv-unit.on.last{border-bottom-left-radius:18px;border-bottom-right-radius:18px;margin-bottom:3px}
+.rv-unit.on:not(.first){border-top-color:transparent}
+.rv-unit.on .rv-dot{border-color:#2FC09A;background:#2FC09A;box-shadow:inset 0 0 0 3px #fff}
+.rv-unit.on.first .rv-dot,.rv-unit.on.last .rv-dot{background:#2FC09A;box-shadow:none}
+.rv-unit.on .rv-n{background:#fff;color:#127A5E}
+.rv-foot{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -6px 18px -10px rgba(0,0,0,.25)}
+.rv-sum{flex:1;display:flex;flex-direction:column;font:700 14px var(--font-ui);color:var(--ink-2,#5B6672)}.rv-sum b{font:900 20px var(--font-ui);color:var(--ink,#26303A)}
+.rv-go{min-width:132px;min-height:54px;font-size:19px}
+.rv-go:disabled{opacity:.45}
+
+/* 276단계: 시간 막대 + 받을 코인 (2 → 1 → 0) */
+.q-timer-w{display:flex;align-items:center;gap:7px;margin:2px 0}
+.q-timer-w .q-timer{flex:1;margin:0;height:6px;order:0}
+.q-timer-w .q-timer i{transition:none}
+.q-timer-w.off{visibility:hidden}
+.subbar .q-timer-w{flex:1 1 100%;order:9}
+.q-coin{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:900 11.5px/1 var(--font-ui,system-ui);color:#7A4E00;background:radial-gradient(circle at 35% 30%,#FFE58A,#F5B81C 62%,#D99410);box-shadow:inset 0 -1.5px #B9770A}
+.q-coin[data-n="0"]{color:#8A939B;background:#E3E7EA;box-shadow:inset 0 -1.5px #C7CDD2}
+.q-coin.drop{animation:qcoin .45s ease}
+@keyframes qcoin{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-10deg)}100%{transform:scale(1)}}

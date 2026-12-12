@@ -1,0 +1,44 @@
+/* 강아지: 기분·움직임 (그림 + 덧그린 눈·입) */
+.dog{overflow:visible;--spd:1}
+.dog .lids,.dog .e-happy,.dog .e-sad,.dog .m-calm,.dog .m-sad,.dog .dirt,.dog .sick,.dog .p-ball,.dog .p-bone,.dog .collar{display:none}
+.dog .lids{display:inline;opacity:0;animation:d-blink calc(5s * var(--spd)) infinite}
+.dog.happy .lids,.dog.bliss .lids,.dog.sad .lids{animation:none;opacity:0}
+.dog.sleep .lids{animation:none;opacity:1}
+.dog.happy .e-happy,.dog.bliss .e-happy{display:inline}
+.dog.sad .e-sad,.dog.sad .m-sad{display:inline}
+.dog.calm .m-calm{display:inline}
+.dog.dirty .dirt,.dog.sick .sick,.dog.ball .p-ball,.dog.bone .p-bone,.dog.collar .collar{display:inline}
+.dog.ball .m-calm,.dog.ball .m-sad,.dog.bone .m-calm,.dog.bone .m-sad,.dog.happy .m-calm,.dog.bliss .m-calm,.dog.pant .m-calm{display:none}
+.dog .tail,.dog .dogall{transform-box:view-box}
+.dog .tail{animation:d-wag calc(1.2s * var(--spd)) ease-in-out infinite alternate}
+.dog.wag .tail,.dog.happy .tail,.dog.bliss .tail{animation-duration:calc(.16s * var(--spd))}
+.dog.sad .tail{animation:d-droop 2.6s ease-in-out infinite alternate}
+.dog .dogall{animation:d-breathe calc(2.8s * var(--spd)) ease-in-out infinite}
+.dog.tilt .dogall{animation:d-tilt 1.2s ease-in-out}
+.dog.bliss .dogall{animation:d-bliss .5s ease-in-out infinite alternate}
+.dog.sad .dogall{animation:d-sadbreathe 3.6s ease-in-out infinite}
+.dog .stink{animation:d-stink 1.6s ease-in-out infinite}
+.dog.walk .dogall{animation:d-walk calc(.36s * var(--spd)) ease-in-out infinite}
+.dog.run .dogall{animation:d-walk calc(.2s * var(--spd)) ease-in-out infinite}
+.dog.eat .dogall{animation:d-eat calc(.36s * var(--spd)) ease-in-out infinite alternate}
+.dog.down .dogall{animation:d-chew .3s ease-in-out infinite alternate}
+.dog.head-only .tail,.dog.head-only .shadow,.dog.head-only .dirt,.dog.head-only .collar{display:none}
+.dog.head-only .dogall,.dog.head-only .tail{animation:none}
+.dog.head-only{overflow:hidden}
+@keyframes d-wag{from{transform:rotate(calc(var(--wag) * -1))}to{transform:rotate(var(--wag))}}
+@keyframes d-droop{from{transform:rotate(calc(var(--wag) * -1.4))}to{transform:rotate(calc(var(--wag) * -1.1))}}
+@keyframes d-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.018)}}
+@keyframes d-sadbreathe{0%,100%{transform:translateY(1.5%) scale(1,.985)}50%{transform:translateY(1.5%) scale(1,.975)}}
+@keyframes d-blink{0%,93%,100%{opacity:0}95%,97%{opacity:1}}
+@keyframes d-tilt{0%,100%{transform:none}30%,70%{transform:rotate(-4deg)}}
+@keyframes d-bliss{from{transform:rotate(-1.5deg) scale(1.01)}to{transform:rotate(1.5deg) scale(1.01)}}
+@keyframes d-stink{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-3%);opacity:.4}}
+@keyframes d-walk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3.5%) rotate(-2deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-3.5%) rotate(2deg)}}
+@keyframes d-eat{from{transform:rotate(6deg) translateY(2%)}to{transform:rotate(9deg) translateY(3%)}}
+@keyframes d-chew{from{transform:translateY(4%) scale(1.02,.94)}to{transform:translateY(4.5%) scale(1.02,.92) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.dog .tail,.dog .dogall,.dog .lids{animation:none!important}}
+/* 고양이·토끼 꼬리: 강아지처럼 빨리 흔들지 않고 천천히 살랑 (꼬리 그림이 따로 없는 펫은 그대로) */
+.dog[data-sp=cat] .tail{animation-duration:calc(2.4s * var(--spd))}
+.dog[data-sp=cat].wag .tail,.dog[data-sp=cat].happy .tail,.dog[data-sp=cat].bliss .tail{animation-duration:calc(.8s * var(--spd))}
+.dog[data-sp=rabbit] .tail{animation-duration:calc(1.6s * var(--spd))}
+.dog[data-sp=rabbit].wag .tail,.dog[data-sp=rabbit].happy .tail,.dog[data-sp=rabbit].bliss .tail{animation-duration:calc(.22s * var(--spd))}

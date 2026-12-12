@@ -1,0 +1,201 @@
+/* ═════════ 247단계: English — Today's Reading ═════════ */
+.ja-lc.en .ja-flag{background:linear-gradient(160deg,#8C6CF2,#6142D6);font-family:var(--font-ui)}
+/* 첫 화면: 분야 10개 (Vocabulary 분야 단추와 같은 카드, 정사각형) */
+.en-home{display:flex;flex-direction:column;gap:14px;padding:6px 0 28px}
+.en-home .h-title{margin:4px 0 0}
+/* 252단계: 10개가 한 화면에 다 들어오게 — 그림 높이(--en-art)는 화면 높이에 맞춰 JS가 정함 */
+.en-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.en-cats .toc-card{aspect-ratio:auto;display:flex;flex-direction:column;min-width:0}
+.en-cats .toc-art{flex:none;height:var(--en-art,96px);min-height:0;display:block}
+.en-cats .toc-art .thumb{aspect-ratio:auto!important;width:100%;height:100%;display:grid;place-items:center}
+.en-cats .toc-art .thumb{overflow:hidden}
+.en-cats .toc-art .thumb .emo{width:100%;height:var(--en-art,96px);display:block}
+.en-cats .toc-art .thumb .emo>svg.il{display:block;width:100%;height:100%}
+.en-cats .toc-cap{flex:none;padding:7px 12px 9px}
+.en-cats .toc-cap b{font:900 17px/1.1 var(--font-ui);letter-spacing:-.01em;white-space:nowrap}
+.en-voc-card{display:flex;align-items:center;gap:16px;padding:16px 18px;margin-top:4px}
+.en-voc-card .rv-ic{background:linear-gradient(135deg,#DCD2FF,#B9A6FA);color:#5B3FD0}
+.en-voc-card .rv-ic svg{width:30px;height:30px}
+.en-voc-card .tx{flex:1}.en-voc-card .tx b{font:900 20px/1.15 var(--font-ui)}
+.en-vn{flex:none;min-width:30px;height:30px;padding:0 9px;border-radius:99px;background:#fff;display:grid;place-items:center;font:900 14px/1 var(--font-ui);color:#5B3FD0}
+.en-load{flex:1;display:grid;place-items:center;min-height:240px}
+.en-dot{width:34px;height:34px;border-radius:50%;border:4px solid #E6E9EC;border-top-color:#8C6CF2;animation:en-spin .8s linear infinite}
+@keyframes en-spin{to{transform:rotate(360deg)}}
+.en-retry svg{width:18px;height:18px}
+/* 목록 */
+.en-list{display:flex;flex-direction:column;gap:10px;padding:8px 0 28px}
+.en-item{display:flex;align-items:center;gap:12px;width:100%;padding:16px 16px 15px;border:0;border-radius:20px;background:var(--soft,#F4F6F7);text-align:left;color:var(--ink);cursor:pointer;animation:rise .4s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * 40ms);transition:transform .12s}
+.en-item:active{transform:scale(.98)}
+.en-item .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.en-item b{font:800 17px/1.3 var(--font-ui);letter-spacing:-.005em}
+.en-item small{font:700 12.5px/1 var(--font-ui);color:var(--muted,#9AA4AE)}
+.en-marks{flex:none;display:flex;gap:6px}
+.en-mk{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E6EAED;color:#B4BEC5}
+.en-mk svg{width:15px;height:15px}
+.en-mk.r.on{background:#2FC09A;color:#fff}.en-mk.r.todo{background:#DDF5EE;color:#1E9C7B}.en-mk.next{animation:hk-nudge 1.5s ease-in-out .6s 3}.en-mk.s.on{background:#F07B5E;color:#fff}
+/* 읽기 */
+.en-read{display:flex;flex-direction:column;gap:6px;padding:6px 6px 26px}
+.en-head{display:flex;align-items:flex-start;gap:12px}
+.en-ttl{flex:1;margin:2px 0 0;font:900 25px/1.22 var(--font-ui);letter-spacing:-.015em;color:var(--ink)}
+.en-spk{flex:none;position:relative;width:48px;height:48px;border:0;border-radius:50%;background:var(--soft,#F4F6F7);color:var(--ink-2,#56616C);display:grid;place-items:center;cursor:pointer;transition:transform .12s,background-color .2s,color .2s}
+.en-spk svg{width:24px;height:24px;grid-area:1/1}
+.en-spk svg:last-child{display:none}
+.en-spk.on{background:#8C6CF2;color:#fff}
+.en-spk.on svg:first-child{display:none}.en-spk.on svg:last-child{display:block}
+.en-spk:active{transform:scale(.92)}
+.en-meta{display:flex;flex-wrap:wrap;gap:2px 10px;margin:2px 0 14px;font:700 13px/1.45 var(--font-ui);color:var(--muted,#9AA4AE)}
+.en-meta span:nth-child(2)::before{content:"·";margin-right:10px}
+.en-src{flex-basis:100%;color:var(--muted,#9AA4AE);text-decoration:none}
+.en-body{font:500 20px/1.7 var(--font-ui);letter-spacing:.003em;color:var(--ink);text-align:left;-webkit-hyphens:none;hyphens:none}
+/* 254단계: 문장 = 네모 상자 (빈 곳을 누르면 읽음) · 아이콘은 오른쪽 아래 끝 */
+.en-s{display:block;position:relative;margin:0 0 10px;padding:12px 14px 34px;border-radius:16px;background:#F6F7F9;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s,transform .12s}
+.en-s:active{background:#EFF1F4}
+.en-s.on{background:#F3EEFF}
+.en-w{border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s}
+.en-w.on{background:#FFE9A8;color:#3A2A00}
+.en-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:14px}
+.en-sspk{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 0 0 2px;padding:0;border:0;border-radius:50%;background:none;color:#C5CDD3;vertical-align:middle;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s,transform .12s}
+.en-sspk svg{width:17px;height:17px}
+.en-sspk:active{transform:scale(.88)}
+.en-s.on .en-sspk{color:#8C6CF2}
+.en-go{display:inline-flex;align-items:center;gap:6px;padding:10px 4px 10px 10px;border:0;background:none;font:800 15px/1 var(--font-ui);color:#6142D6;cursor:pointer}
+.en-go svg{width:17px;height:17px;transition:transform .2s}
+.en-go:active svg{transform:translateX(4px)}
+/* 낱말 사전 카드 (아래) */
+.en-pop{position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex;justify-content:center;pointer-events:none}
+.en-pop-in{pointer-events:auto}
+.en-pop-in{width:min(560px,100%);margin:0 auto;padding:16px 20px max(18px,env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#fff;box-shadow:0 -10px 34px -14px rgba(20,26,32,.38);animation:sheet-in .26s cubic-bezier(.2,.8,.3,1) both}
+.en-pop.out .en-pop-in{animation:en-down .18s ease-in both}
+@keyframes en-down{to{transform:translateY(100%)}}
+.en-ph,.en-vh{display:flex;align-items:center;gap:8px}
+.en-pw,.en-vh b{font:900 26px/1.15 var(--font-ui);color:var(--ink)}
+.en-pl{font:700 15px/1 var(--font-ui);color:var(--muted,#9AA4AE)}
+.en-pl::before{content:"("}.en-pl::after{content:")"}
+.en-pspk{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:#6142D6;cursor:pointer}
+.en-pspk svg{width:22px;height:22px}
+.en-pspk:active{transform:scale(.9)}
+.en-pp{margin:6px 0 2px;font:800 13px/1.2 var(--font-ui);font-style:italic;color:var(--muted,#9AA4AE)}
+.en-pd{margin:0;font:600 17px/1.45 var(--font-ui);color:var(--ink)}
+.en-pe{margin:6px 0 0;font:500 16px/1.45 var(--font-ui);font-style:italic;color:var(--ink-2,#56616C)}
+.en-psave{position:absolute;top:16px;right:18px;display:inline-flex;align-items:center;gap:6px;margin:0;padding:9px 14px 9px 10px;border:0;border-radius:99px;background:var(--soft,#F4F6F7);font:800 14px/1 var(--font-ui);color:var(--ink-2,#56616C);cursor:pointer}
+.en-psave svg{width:16px;height:16px}
+.en-psave span{display:inline-flex;align-items:center;gap:6px}
+.en-psave .b,.en-psave.on .a{display:none}.en-psave.on .b{display:inline-flex}
+.en-psave.on{background:#EDE7FF;color:#5B3FD0}
+.en-psave.pop{animation:flat-tap .35s ease-out}
+/* 저장 버튼: 엄지가 닿기 쉬운 단어 상자 오른쪽 위 */
+.en-pop-in{position:relative}
+.en-pop-in:has(.en-psave) .en-ph{padding-right:112px}
+/* My Vocabulary */
+.en-voc{display:flex;flex-direction:column;gap:10px;padding:8px 0 28px}
+.en-vw{padding:14px 16px 12px;border-radius:20px;background:var(--soft,#F4F6F7);animation:rise .4s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * 35ms);transition:opacity .2s,transform .2s}
+.en-vw.gone{opacity:0;transform:translateX(-24px)}
+.en-vh b{font-size:22px}
+.en-vdel{margin-left:auto;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;color:#8C6CF2;cursor:pointer}
+.en-vdel svg{width:22px;height:22px}
+.en-vsrc{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding:0;border:0;background:none;text-align:left;font:700 13px/1.3 var(--font-ui);color:#6142D6;cursor:pointer}
+.en-vsrc small{font:700 11.5px/1 var(--font-ui);color:var(--muted,#9AA4AE)}
+.en-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:60px 0;color:#C9CFD5}
+.en-empty svg{width:54px;height:54px}
+.en-empty p{margin:0;font:800 15px/1 var(--font-ui);color:var(--muted,#9AA4AE)}
+/* Shadowing */
+.en-sh{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:4px 0 18px}
+.en-sh .sw2-top{width:100%}
+.en-sh-mid{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0;padding:0 6px}
+.en-sh-s{margin:0;max-width:520px;text-align:center;font:800 27px/1.4 var(--font-ui);letter-spacing:-.01em;color:var(--ink)}
+.en-bad{color:#D9534F;text-decoration:underline 2px rgba(217,83,79,.5);text-underline-offset:4px}
+.en-sh-st{min-height:28px;margin:0;display:flex;align-items:center;justify-content:center;font:800 18px/1.2 var(--font-ui);color:var(--ink-2,#56616C)}
+.en-sh-st svg{width:26px;height:26px;color:#8C6CF2;animation:bob 1s ease-in-out infinite}
+.en-sh[data-ph="rec"] .en-sh-st{color:#E5484D}
+.en-sh[data-ph="retry"] .en-sh-st{color:#C77A12;animation:en-shake .35s}
+.en-ok{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#2FC09A;color:#fff;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.en-ok svg{width:24px;height:24px;color:#fff;animation:none}
+.en-sh-res{display:flex;gap:12px;animation:sw2-pop .35s both}
+.en-sh-res[hidden]{display:none}
+.en-sc{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:124px;padding:12px 14px;border-radius:18px;background:var(--soft,#F4F6F7)}
+.en-sc span{font:800 11px/1.2 var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#9AA4AE);text-align:center}
+.en-sc b{font:900 38px/1 var(--font-ui);color:#1FA37C}
+.en-sc.lv-b b{color:#2E8FE0}.en-sc.lv-c b{color:#E08A1F}.en-sc.lv-d b{color:#D9534F}
+.en-sh-ctl{display:flex;align-items:center;gap:26px}
+.en-sh-ctl .icon-btn{width:50px;height:50px;border-radius:50%;color:var(--ink-2,#56616C)}
+.en-sh-ctl .icon-btn svg{width:24px;height:24px}
+.en-sh[data-ph="listen"] .sw3-mb,.en-sh[data-ph="wait"] .sw3-mb{background:#C9D2D9}
+.en-sh[data-ph="rec"] .sw3-mb{background:#E5484D;transform:scale(1.04)}
+.en-sh[data-ph="rec"] .sw2-ring{animation:sw2-ring 1.1s ease-out infinite}
+.en-sh[data-ph="retry"] .sw3-mb,.en-sh[data-ph="result"] .sw3-mb{background:#3D7BF7}
+.en-sh[data-ph="retry"] .sw2-ring{background:rgba(61,123,247,.22);animation:sw2-ring 1.4s ease-out infinite}
+.en-sh-wave{height:30px;display:flex;align-items:center;justify-content:center;visibility:hidden}
+.en-sh[data-ph="rec"] .en-sh-wave,.en-sh[data-ph="wait"] .en-sh-wave{visibility:visible}
+.en-sh-wave.voice .sw3-wave i{opacity:1;animation-name:sw3-w2;animation-duration:.42s}
+.en-sh[data-ph="wait"] .sw3-wave i{background:#9AA4AE;animation-play-state:paused}
+.en-sh-intro,.en-sh-done{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 20px;background:#fff;text-align:center}
+.en-sh-intro[hidden],.en-sh-done[hidden],.en-sh:not([data-ph="intro"]) .en-sh-intro{display:none}
+.en-sh-t{margin:0;font:900 24px/1.25 var(--font-ui);color:var(--ink)}
+.en-sh-done h2{margin:0;font:900 30px/1.1 var(--font-ui)}
+.en-avg{display:flex;gap:12px}
+.en-avg .en-sc{min-width:140px}
+.en-fin-pet{display:block;width:120px;height:120px;animation:hop .7s cubic-bezier(.3,1.5,.5,1) 2 both}
+.en-fin-pet svg,.en-fin-pet img{width:100%;height:100%}
+.en-sh-done .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.en-sh-done .fin-sum{margin:0;font:800 15px/1 var(--font-ui);color:var(--muted,#9AA4AE)}
+.view:has(> .en-sh){position:relative}
+@media (prefers-reduced-motion:reduce){.en-item,.en-vw,.en-fin-pet{animation:none}}
+@keyframes en-shake{20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.en-tr{display:inline-grid;place-items:center;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#C5CDD3;vertical-align:middle;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s,transform .12s}
+.en-tr span{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1.6px solid currentColor;font:800 11.5px/1 var(--font-ko);letter-spacing:0}
+.en-tr:active{transform:scale(.88)}
+.en-tr.on{color:#8C6CF2}
+.en-ko{display:block;margin:4px 0 2px;font:600 16px/1.55 var(--font-ko);color:#6B7681;letter-spacing:0}
+.en-ko[hidden]{display:none}
+.en-pd.ko{font:700 18px/1.45 var(--font-ko)}
+.en-acts{position:absolute;right:6px;bottom:3px;display:flex;align-items:center;gap:0;white-space:nowrap}      /* 254단계: '가'(번역) + 스피커 = 상자 오른쪽 아래 끝 */
+.en-acts .en-sspk,.en-acts .en-tr{width:34px;height:32px;margin:0;border-radius:10px}
+.en-acts .en-sspk{pointer-events:none}
+.en-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.en-hrow .h-title{margin:0;min-width:0}
+.en-voc-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;height:48px;padding:0 14px;border:0;border-radius:16px;background:#EDE7FF;color:#5B3FD0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.en-voc-btn svg{width:24px;height:24px}
+.en-voc-btn b{font:900 17px/1 var(--font-ui)}
+.en-voc-btn:active{transform:scale(.92)}
+/* 263단계: English 첫 화면 = By Level · By Genre / 레벨 1·2·3 (세로 한 줄) */
+.en-by{display:flex;flex-direction:column;gap:12px}
+.en-by .hb-big svg{width:34px;height:34px;display:block}
+.en-by .en-by-lv .hb-big{background:#7B5CE6}
+.en-by .en-by-cat .hb-big{background:#F2A93B}
+.en-by .go svg{width:22px;height:22px}
+.en-lvs .en-lvn{font:900 24px/1 var(--font-ui);color:#fff;background:var(--tint)}
+.en-lvs .hk-ll small{display:block;margin-top:4px;font:700 12.5px/1 var(--font-ui);color:#8A949C}
+
+/* 웜업: 읽기 전 모국어 한두 줄 요지 (출처 옆 단추 → 펼침) */
+.en-srow{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.en-srow .en-src{flex-basis:auto}
+.en-wurow{margin:-2px 0 12px}
+.en-wu{display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 9px;border:0;border-radius:99px;background:#FFF1DC;color:#B8610E;font:800 13px/1 var(--font-ui);cursor:pointer;transition:transform .12s}
+.en-wu:active{transform:scale(.95)}
+.en-wu svg{width:15px;height:15px}
+.en-wu.on{background:#FFE0B0}
+.en-wub{margin:0 0 16px;padding:12px 15px;border-radius:16px;background:#FFF7EC;font:600 16px/1.62 var(--font-ui);color:var(--ink,#1F2A33);word-break:keep-all;animation:sheet-in .22s ease-out both}
+.en-wub[hidden]{display:none}
+/* 269단계: English 홈의 단어장 카드 (다른 언어 홈과 같은 모양) */
+.en-vcard .hb-big{background:#7B5CE6}.en-vcard .hb-big svg{width:30px;height:30px;color:#fff}
+.en-voc-n{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:15px;display:grid;place-items:center;background:#EDE7FF;color:#5B3FD0;font:900 15px/1 var(--font-ui);margin-right:4px}
+/* 271단계: Journal */
+.en-by .en-by-jr .hb-big{background:#2E6FD6}
+.en-jchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 4px;scrollbar-width:none}.en-jchips::-webkit-scrollbar{display:none}
+.en-jchip{flex:none;padding:8px 14px;border:0;border-radius:999px;background:#F2F4F7;color:#4B5563;font:800 14px/1 var(--font-ui);cursor:pointer;white-space:nowrap}
+.en-jchip[aria-pressed="true"]{background:var(--c,#26303A);color:#fff}
+.en-jitem .tx b{font:800 16px/1.3 var(--font-ui);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.en-jitem small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px}
+.en-jf{font-style:normal;font-weight:900;color:var(--c)}
+.en-jn{font-style:italic;color:#4B5563}
+.en-jempty{margin:30px 0;text-align:center;font:800 16px var(--font-ui);color:#9AA6B2}
+.en-jmeta .en-jau{flex-basis:100%;order:3;font-size:12px;color:#6B7280}
+.en-jmeta .en-src i{font-style:italic}
+.en-jmeta .en-jau::before,.en-jmeta .en-jau::after{display:none!important;content:none!important}
+/* 275단계: My Vocabulary = 제목 줄 오른쪽 아이콘 (숫자는 작은 점) */
+.icon-btn.en-voc-tool{position:relative;color:#5B3FD0}
+.icon-btn.en-voc-tool svg{width:22px;height:22px}
+.icon-btn.en-voc-tool .en-voc-n{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 5px;margin:0;border-radius:9px;font-size:10.5px;background:#5B3FD0;color:#fff}
+
+/* Journal: 좌우로 쓸어 분야 넘기기 (위아래 스크롤은 그대로) */
+.en-jlist{touch-action:pan-y;min-height:60vh}

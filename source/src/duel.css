@@ -1,0 +1,79 @@
+/* ═════════ 298단계: 친구 대전 (2~4명) ═════════ */
+/* 게임 카드 오른쪽 위 친구 단추 (윷놀이 구석 단추와 같은 색) */
+.gcard .du-vs{position:absolute;top:6px;right:6px;z-index:2;width:34px;height:34px;border-radius:50%;background:#f1eee3;color:#4d5a46;display:grid;place-items:center;box-shadow:0 2px 0 #ddd6c4;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gcard .du-vs svg{width:22px;height:22px}.gcard .du-vs:active{transform:translateY(2px);box-shadow:none}
+/* 대기실 */
+.du-room{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 14px 28px;min-height:calc(100dvh - 120px);background:#E3F1FA}
+.du-seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:440px}
+.du-seat{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;border:0;background:none;padding:0;font:800 12.5px/1.2 var(--font-ui,system-ui);color:#3a4a58}
+.du-seat b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-seat .du-fig{position:relative;width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 #cfe1ee;animation:du-in .4s cubic-bezier(.2,1.6,.4,1)}
+.du-seat.me .du-fig{box-shadow:0 0 0 3px #2FC09A,0 3px 0 #cfe1ee}
+.du-seat.empty{width:70px;height:70px;justify-self:center;border-radius:50%;border:2.5px dashed #9fc0d6;color:#6a8ea8;display:grid;place-items:center;cursor:pointer}
+.du-seat.empty svg{width:26px;height:26px}.du-seat.empty:disabled{opacity:.5;cursor:default}
+.du-host{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:24px;height:24px}.du-host svg{width:100%;height:100%}
+.du-pf{width:86%;height:86%}
+.du-go{width:82px;height:82px;border:0;border-radius:50%;background:#2FC09A;color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #1E9C7B;cursor:pointer}
+.du-go svg{width:40px;height:40px;margin-left:4px}.du-go:disabled{background:#b9cdd8;box-shadow:0 5px 0 #9fb3be;cursor:default}
+.du-go:not(:disabled){animation:du-pulse 1.4s ease-in-out infinite}.du-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #1E9C7B}
+.du-frs{display:grid;gap:6px;width:100%;max-width:440px}
+.du-frs.pulse{animation:du-shake .45s ease}
+.du-fr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:16px;background:#f4f1e7}
+.du-fr .du-fig{width:40px;height:40px;flex:none;display:grid;place-items:center;overflow:hidden}
+.du-fr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 15px/1.2 var(--font-ui,system-ui);color:#3a4434}
+.du-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#b8b4a6}.du-dot.on{background:#3f9a63}.du-dot.busy{background:#E0A21B}
+.du-plus{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:#485e48;color:#fff;display:grid;place-items:center;cursor:pointer}
+.du-plus svg{width:20px;height:20px}.du-plus:disabled{background:#cfccc0;cursor:default}
+.du-fr.in .du-plus{background:#2FC09A}.du-fr.wait .du-plus{animation:du-pulse 1s ease-in-out infinite}
+.du-none{display:grid;place-items:center;padding:18px 0;color:#9fb3be}.du-none svg{width:44px;height:44px}
+/* 초대 받음 */
+.du-ask{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:rgba(30,40,55,.32);animation:du-fade .2s ease}
+.du-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 24px 16px;border-radius:28px;background:#fff;box-shadow:0 14px 40px rgba(20,40,60,.25);font:800 15px/1.2 var(--font-ui,system-ui);color:#405060;animation:du-in .35s cubic-bezier(.2,1.6,.4,1)}
+.du-who{display:flex;align-items:center;gap:10px}
+.du-who .du-fig{width:72px;height:72px;border-radius:50%;background:#E3F1FA;display:grid;place-items:center;overflow:hidden}
+.du-game{width:64px;height:64px;display:grid;place-items:center}.du-game .ga{width:100%}
+.du-row{display:flex;gap:16px;margin-top:4px}
+.du-yes,.du-no,.du-exit{width:56px;height:56px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.du-yes{background:#2FC09A;color:#fff;box-shadow:0 4px 0 #1E9C7B}.du-no,.du-exit{background:#F3F5F7;color:#8A96A3;box-shadow:0 4px 0 #DCE2E7}
+.du-yes svg,.du-no svg,.du-exit svg{width:26px;height:26px}
+/* 3 · 2 · 1 */
+.du-count{position:fixed;inset:0;z-index:380;display:grid;place-items:center;background:rgba(227,241,250,.94)}
+.du-count b{font:900 120px/1 var(--font-ui,system-ui);color:#2B3440;animation:du-cnt .8s ease forwards}
+/* 위: 서로의 펫 (진행만큼 둥근 띠) */
+.du-bar{position:fixed;top:calc(env(safe-area-inset-top) + 62px);right:8px;z-index:90;display:flex;gap:6px;pointer-events:none}
+.du-b{position:relative;width:40px;height:40px;border-radius:50%;background:conic-gradient(#2FC09A var(--f,0deg),#dfe7ec 0);display:grid;place-items:center}
+.du-b .du-fig{width:33px;height:33px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
+.du-b.me{box-shadow:0 0 0 2px #fff,0 0 0 4px #2FC09A}.du-b.gone{opacity:.35}
+.du-b.done{background:#FFC93C}
+.du-fin{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#2FC09A;color:#fff;display:grid;place-items:center}.du-fin svg{width:12px;height:12px}
+.du-first{position:fixed;left:50%;top:22%;z-index:395;transform:translateX(-50%);display:grid;place-items:center;pointer-events:none;animation:du-first 2.6s ease forwards}
+.du-first .du-fig{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.du-first i{position:absolute;top:-30px;width:48px;height:48px}.du-first i svg{width:100%;height:100%}
+/* 결과 */
+.du-end{position:fixed;inset:0;z-index:390;display:grid;place-items:center;background:rgba(227,241,250,.9);animation:du-fade .25s ease}
+.du-endc{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(92vw,360px);animation:du-in .45s cubic-bezier(.2,1.6,.4,1)}
+.du-res{width:min(62vw,240px);height:auto}
+.du-status{margin:0;text-align:center;font:800 17px/1.3 var(--font-ui,system-ui);color:#34424f}
+.du-end.win .du-res{animation:du-in .5s cubic-bezier(.2,1.6,.4,1),du-spin 1.2s ease .5s}
+.du-rank{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:6px}
+.du-rank li{display:grid;grid-template-columns:26px 42px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:16px;background:#fff;font:800 14px/1.2 var(--font-ui,system-ui);color:#34424f}
+.du-rank li.me{box-shadow:0 0 0 2px #2FC09A}
+.du-rank li>b{text-align:center;font-size:16px;color:#E0A21B}
+.du-rank .du-fig{width:40px;height:40px;display:grid;place-items:center}
+.du-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-rank em{font-style:normal;font-variant-numeric:tabular-nums;color:#5a6b78}.du-rank em svg{width:18px;height:18px;color:#9fb3be}
+.du-coin{display:flex;align-items:center;gap:6px;margin:0;font:900 26px/1 var(--font-ui,system-ui);color:#B07A0A}
+.du-coin i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe68a,#f5b81c 60%,#d98f0a);box-shadow:inset 0 -2px #b9770a}
+@keyframes du-in{from{transform:scale(.6);opacity:0}}
+@keyframes du-fade{from{opacity:0}}
+@keyframes du-pulse{50%{transform:scale(1.06)}}
+@keyframes du-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes du-cnt{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.15)}60%{transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+@keyframes du-first{0%{opacity:0;transform:translateX(-50%) scale(.4)}15%{opacity:1;transform:translateX(-50%) scale(1.1)}25%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
+@keyframes du-spin{30%{transform:scale(1.2) rotate(-8deg)}60%{transform:scale(1) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.du-go,.du-fr.wait .du-plus,.du-first,.du-count b{animation:none!important}}
+
+/* 300단계: 대전 경주 게이지 — 진행 숫자(1/10) 자리 아래 한 줄 · 게임판을 가리지 않게 흐름 안에 둠 */
+.du-race{flex:none;width:100%;margin:2px 0 0}
+.du-race.du-fix{position:fixed;left:12px;right:12px;width:auto;top:calc(env(safe-area-inset-top) + 58px);z-index:90;margin:0}
+body.du-on #subbar .pnum{display:none}

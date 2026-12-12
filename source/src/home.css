@@ -1,0 +1,51 @@
+/* ── 펫의 집: 기본 배경(SVG) → 러그 → 먼지 → 가구 → 펫 → 효과 → 도구 → UI ── */
+.pr-bg svg{display:block;width:100%;height:100%}
+.pr-rug{position:absolute;inset:0;z-index:1;pointer-events:none}
+.pr-furn{position:absolute;inset:0;z-index:3;pointer-events:none}
+.f-item{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
+.f-item.f-wall{transform:translate(-50%,-50%)}
+.f-item svg{display:block;width:100%;height:auto}
+.f-item .fill-f,.f-item .fill-w,.sh-art .fill-f,.sh-art .fill-w,.mi-art .fill-f,.mi-art .fill-w{display:none}
+.f-item.full-f .fill-f,.f-item.full-w .fill-w{display:inline;animation:f-pour .35s ease-out}
+@keyframes f-pour{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.f-item.new{animation:f-new .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes f-new{from{opacity:0;transform:translate(-50%,-100%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+/* 위생 효과: 거품 · 모래 · 가루 */
+.foam.sand{border-radius:40%;background:radial-gradient(circle at 40% 35%,#FFF4D6 0 25%,#EBD3A0 60%,#D9BC82 100%);box-shadow:none}
+.foam.powder{background:radial-gradient(circle at 40% 35%,#fff 0 35%,#FCEAF1 70%,#F6D5E2 100%);box-shadow:none;opacity:.92}
+.rm-foam.dust-off .foam{transition:transform .7s ease-in,opacity .7s;transform:translateY(40px);opacity:0}
+.sponge svg{width:100%;height:100%}
+/* ── Pet Shop: 분류 탭 · 가구 카드 · My Items ── */
+.sh-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:#F6F0E4}
+.sh-tabs button{min-height:40px;border:0;border-radius:10px;background:transparent;font:900 13.5px/1.1 var(--font-ui);color:var(--ink-2);cursor:pointer}
+.sh-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 6px -2px rgba(38,48,58,.25)}
+.sh-art{display:flex;align-items:flex-end;justify-content:center;width:100%;height:92px;padding:6px 8px;border-radius:16px;background:#F7F3EC;box-sizing:border-box}
+.sh-art svg{display:block;max-width:100%;max-height:100%;width:auto;height:100%}
+.sh-art.wide svg{width:100%;height:auto}
+.sh-item .price{display:inline-flex;align-items:center;gap:4px;font:900 14px/1 var(--font-ui);color:var(--ink-2)}
+.sh-item .price svg{width:16px;height:16px}
+.sh-item .st{display:inline-block;padding:5px 10px;border-radius:99px;font:900 12.5px/1.1 var(--font-ui)}
+.sh-item .st.owned{background:#EEF3F6;color:var(--ink-2)}
+.sh-item .st.placed{background:var(--mint-soft,#E3F7F1);color:var(--mint-deep,#1F9E7D)}
+.sh-item .buy em{font-style:normal;margin-left:2px}
+.sh-item .pl,.sh-item .mv{width:100%;min-height:42px}
+.mi-list{display:flex;flex-direction:column;gap:10px}
+.mi-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px #EEF1F3}
+.mi-art{flex:none;display:flex;align-items:flex-end;justify-content:center;width:64px;height:52px}
+.mi-art svg{max-width:100%;max-height:100%;width:auto;height:100%}
+.mi-row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mi-row .tx b{font:900 15px/1.2 var(--font-ui)}
+.mi-row .tx small{font:800 12.5px/1.2 var(--font-ui);color:var(--muted)}
+.mi-row .tx small.on{color:var(--mint-deep,#1F9E7D)}
+.mi-b{display:flex;gap:6px;flex:none}
+.mi-b button{min-height:40px;padding:8px 12px;font-size:14px}
+.mi-empty,.mi-other{margin:4px 2px;font:700 13.5px/1.45 var(--font-ui);color:var(--ink-2);text-align:center}
+.mi-other{font-size:12.5px;color:var(--muted)}
+.slot-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.slot-opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:52px;padding:10px 14px;border:0;border-radius:16px;background:#F6F8F9;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 2px #E8EDF0}
+.slot-opt b{font:900 15px/1.2 var(--font-ui)}
+.slot-opt small{font:800 12.5px/1.2 var(--font-ui);color:var(--muted)}
+.slot-opt.free small{color:var(--mint-deep,#1F9E7D)}
+.slot-opt.swap small{color:#B86A2B}
+.slot-opt[disabled]{opacity:.55;cursor:default}
+.shop-msg button{margin-left:6px;padding:5px 10px;border-radius:10px;border:0;background:var(--mint);color:#fff;font:900 12.5px/1 var(--font-ui);cursor:pointer}

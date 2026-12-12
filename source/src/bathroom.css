@@ -1,0 +1,50 @@
+/* 300단계: 화장실 */
+/* 아래 줄: 먹이 · 물 · 욕조 · 청소기 · 하트 (다섯 칸) */
+.pr-room .rm-bar.pr-bar{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pr-room .pr-bar .it>img.bt-ic{width:36px;height:34px;object-fit:contain;display:block;pointer-events:none}
+.bth{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:100%;padding:4px 0 calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.bth-stage{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:800/560;border-radius:18px;overflow:hidden;background:#EEF4F6;box-shadow:0 6px 18px -12px rgba(30,45,60,.45)}
+.bth-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;outline:none}
+.bth-cv:focus-visible{box-shadow:inset 0 0 0 3px #7EC8E3}
+.bth-dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none}
+.bth.loading .bth-dot{display:block}
+.bth.loading .bth-cv{opacity:0}
+.bth-cv{transition:opacity .25s}
+.bth-bar{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:92px;padding:0 16px}
+.bth-ph{font:900 20px/1.2 var(--font-ui);color:var(--ink,#22303A);min-height:24px}
+.bth-ph:empty{min-height:0}
+.bth-pg{display:block;width:min(260px,70%);height:10px;border-radius:99px;background:#E4EBEF;overflow:hidden}
+.bth-pg[hidden]{display:none}
+.bth-pg i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#7EC8E3,#5BB6D6);transition:width .12s linear}
+.bth-btns{display:flex;align-items:center;gap:10px}
+.bth-go{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px}
+.bth-go[hidden]{display:none}
+.bth-go .bth-sh{display:inline-flex;width:28px;height:28px}
+.bth-go .bth-sh svg{width:100%;height:100%}
+.bth-go .bth-n{font:800 13px/1 var(--font-ui);opacity:.85}
+.bth-go.empty .bth-n{opacity:.6}
+.bth-x{width:48px;height:48px}
+.bth-x[hidden]{display:none}
+.bth-msg{margin:0;min-height:22px;text-align:center;font:800 15px/1.3 var(--font-ui);color:var(--muted,#7A8790)}
+.bth-msg.ok{color:#2FA77F;font-size:20px;animation:bthPop .5s ease-out}
+.bth-msg .tshop{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:14px;background:#FFF4E2;cursor:pointer}
+.bth-msg .tshop svg{width:26px;height:26px}
+@keyframes bthPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.bth-msg.ok{animation:none}}
+.bth-deco svg{width:24px;height:24px}
+.bth-shop .tier-art img{width:100%;height:100%;object-fit:contain}
+.bth-shop .bth-wall .tier-art img,.bth-shop .bth-floor .tier-art img{object-fit:cover;border-radius:10px}
+/* 화장실: 화면 전체 · 테두리 없음 (펫 방처럼 위 머리줄과 아래 단추만 떠 있음) */
+.app[data-screen="bathroom"] .view,.app[data-screen="bathroom"] .view.scroll{position:static;overflow:visible}
+.app[data-screen="bathroom"] .top{position:relative;z-index:30}
+.app[data-screen="bathroom"] .logo{flex:0 1 auto;margin-right:auto;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px -3px rgba(40,30,20,.4)}
+.bth{position:static;flex:1;min-height:0;padding:0;gap:0}
+.bth .bth-stage{position:absolute;inset:0;z-index:1;width:auto;max-width:none;margin:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.bth .bth-bar{position:absolute;left:0;right:0;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 26px);z-index:5;height:112px;min-height:0;justify-content:flex-end;pointer-events:none}
+.bth .bth-bar>*{pointer-events:auto}
+.bth .bth-ph:not(:empty){padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.9);box-shadow:0 2px 6px -3px rgba(30,45,60,.35)}
+.bth .bth-pg{box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.bth .bth-msg{position:absolute;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));z-index:5;pointer-events:none}
+.bth .bth-msg>*{pointer-events:auto}
+.bth .bth-msg:not(:empty){margin:0 auto;width:max-content;max-width:90%;padding:2px 12px;border-radius:99px;background:rgba(255,255,255,.88)}
+.app[data-screen="bathroom"] .view.enter{animation:room-in .26s ease-out both}      /* 화장실도 방처럼 옆으로 밀려 들어오지 않고 제자리에서 나타남 (밀리는 동안 화면이 테두리 안에 갇혔다가 끝나면 전체 화면으로 튀던 것) */

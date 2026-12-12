@@ -1,0 +1,267 @@
+/* 133단계: 일본어 */
+.ja-lang{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.ja-lc{display:flex;align-items:center;gap:16px;padding:18px 18px;min-height:96px}
+.ja-lc .tx{flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}.ja-lc .tx b{font:900 22px/1.15 var(--font-ui)}.ja-lc .tx span{font:700 16px/1.2 var(--font-ko);color:var(--muted,#7C8790)}
+.ja-flag{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font:900 32px/1 var(--font-ko);color:#fff}
+.ja-lc.ko .ja-flag{background:linear-gradient(160deg,#4C8DF6,#2F6FD8)}
+.ja-lc.ex .ja-flag{background:linear-gradient(160deg,#2FC2A6,#14A38B)}.ja-lc.ex .ja-flag svg{width:36px;height:36px}.ja-lc.ja .ja-flag{background:linear-gradient(160deg,#F2786B,#D8473E)}
+.ja-lc.last{border-color:#B9CCE8}
+.ja-hub .h-title span,.ja-sc .h-title span{font-family:var(--font-ko);color:#D8473E}
+.ja-note{margin:4px 2px 0;padding:10px 12px;border-radius:14px;background:#FFF5E8;color:#8A5A1E;font:700 13px/1.45 var(--font-ui)}
+.ja-sc{margin:0 0 18px}
+.ja-sample{margin:-2px 0 10px;font:700 20px/1.3 var(--font-ko);color:#B3BCC4;letter-spacing:.06em}
+.ja-acts{display:flex;flex-direction:column;gap:8px}
+.ja-act{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px;text-align:left}
+.ja-act .tx{display:flex;flex-direction:column;gap:2px}.ja-act .tx b{font:800 16px/1.2 var(--font-ui)}.ja-act .tx span{font:600 13px/1.3 var(--font-ui);color:var(--muted,#7C8790)}
+.ja-aic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#FDECEA;color:#D8473E}.ja-aic svg{width:24px;height:24px}
+.ja-kata .ja-aic,.ja-sc.kata .ja-aic{background:#EAF1FF;color:#2F6FD8}
+.ja-ok{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#16B38A;color:#fff;font:900 14px/1 var(--font-ui)}
+.ja-credit{margin:8px 0 18px;font:600 11.5px/1.4 var(--font-ui);color:#9AA4AE;text-align:center}
+.ja-cards{display:flex;flex-direction:column;height:100%;gap:8px;box-sizing:border-box;padding-bottom:8px}
+.ja-stage{position:relative;flex:1;min-height:320px;overflow:hidden;touch-action:none}
+.ja-pg{position:absolute;inset:0;display:flex;transition:transform .38s cubic-bezier(.3,.7,.3,1),opacity .38s}
+.ja-card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;border-radius:26px;background:#fff;border:2px solid #E3E8EC;border-bottom-width:6px;cursor:pointer;position:relative}
+.ja-card:active{transform:translateY(2px)}
+.ja-big{font:800 clamp(110px,34vw,160px)/1 var(--font-ko);color:#1F2A30}
+.ja-ro{font:900 26px/1.1 var(--font-ui);color:#D8473E;letter-spacing:.04em}
+.ja-ex{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:8px;padding:10px 16px;border-radius:18px;background:#F6F9FC}
+.ja-emo{font-size:40px;line-height:1.1}.ja-ex span[lang]{font:800 22px/1.2 var(--font-ko);color:#1F2A30}.ja-ex small{font:700 13px/1.2 var(--font-ui);color:#2F6FD8}
+.ja-spk{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#F1F4F7;color:#55606B}.ja-spk svg{width:22px;height:22px}
+.ja-swipe{margin:0;text-align:center;font:800 13px/1 var(--font-ui);color:#9AA4AE}
+.ja-card.be img{max-width:100%;max-height:34vh;border-radius:18px}
+.ja-be-ja{font:800 clamp(28px,8vw,38px)/1.2 var(--font-ko);color:#1F2A30;text-align:center}
+.ja-rd{font:700 16px/1.2 var(--font-ko);color:#8A95A0}
+.ja-card.be .ja-ro{font-size:18px}
+.ja-be-en{font:800 16px/1.3 var(--font-ui);color:#2F6FD8;text-align:center}.ja-be-sit{font:600 13px/1.35 var(--font-ui);color:var(--muted,#7C8790);text-align:center}
+.ja-end{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.ja-end h3{margin:0;font:900 26px/1.2 var(--font-ui)}.ja-end .btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+.ja-ls{display:flex;flex-direction:column;align-items:center;gap:16px}
+.ja-play{display:flex;align-items:center;gap:10px;margin-top:10px;padding:14px 24px;border:0;border-radius:99px;background:#D8473E;color:#fff;font:900 18px/1 var(--font-ui);box-shadow:0 5px 0 #A9322B;cursor:pointer}
+.ja-play svg{width:26px;height:26px}.ja-play:active{transform:translateY(3px);box-shadow:0 2px 0 #A9322B}
+.ja-pm .ja-play span{font-family:var(--font-ko)}
+.ja-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px}
+.ja-o{height:112px;border-radius:24px;border:2px solid #E3E8EC;border-bottom-width:6px;background:#fff;font:800 58px/1 var(--font-ko);color:#1F2A30;cursor:pointer}
+.ja-o.right,.ja-pic.right{border-color:#16B38A;background:#E9F8F2;color:#118A69}.ja-o.wrong,.ja-pic.wrong{border-color:#F2B3B5;background:#FFF1F1;color:#C9383D;opacity:.7}
+.ja-msg{min-height:22px;margin:0;font:800 16px/1.3 var(--font-ui);color:#55606B;text-align:center}.ja-msg.ok{color:#118A69}.ja-msg.no{color:#C9383D}
+.ja-done{text-align:center}.ja-done h2{margin:20px 0 6px;font:900 30px/1.1 var(--font-ui)}.ja-done .btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+.ja-pics{display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px}
+.ja-pic{padding:6px;border-radius:20px;border:2px solid #E3E8EC;border-bottom-width:5px;background:#fff;cursor:pointer}.ja-pic img{display:block;width:100%;max-height:22vh;object-fit:contain;border-radius:14px}
+.ja-wr{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ja-rows{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.ja-row{min-width:40px;height:40px;border-radius:12px;border:2px solid #E3E8EC;background:#fff;font:800 19px/1 var(--font-ko);color:#55606B;cursor:pointer}.ja-row.on{border-color:#D8473E;background:#FDECEA;color:#D8473E}
+.ja-wtop{display:flex;align-items:center;gap:12px}.ja-wk{font:800 40px/1 var(--font-ko)}.ja-wro{font:900 20px/1 var(--font-ui);color:#D8473E}
+.ja-pad{width:min(82vw,330px);aspect-ratio:1;border-radius:22px;background:#fff;border:2px solid #E3E8EC;border-bottom-width:5px;overflow:hidden}
+.ja-pad svg{display:block;width:100%;height:100%;touch-action:none}
+.ja-grid rect{fill:#FCFCFD;stroke:none}.ja-grid path{stroke:#E8EDF2;stroke-width:.8;stroke-dasharray:2.5 2.5;fill:none}
+.ja-guide path{fill:none;stroke:#D7DDE3;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.ja-guide path.hint{animation:ja-hint 1s ease-in-out 2}
+@keyframes ja-hint{50%{stroke:#F5A3A0}}
+.ja-good path{fill:none;stroke:#1F2A30;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.ja-good{transform-origin:50% 50%}
+.ja-demo path{fill:none;stroke:#D8473E;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.ja-ink{fill:none;stroke:#2F6FD8;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.ja-wmsg{margin:0;min-height:20px;font:800 15px/1.35 var(--font-ui);color:#55606B;text-align:center}.ja-wmsg.ok{color:#118A69}.ja-wmsg.no{color:#C9383D}
+.ja-wbtns{display:flex;gap:10px}
+/* 141단계: Picture Match 소리 단추에 뜻(영어)도 */
+.ja-play .ja-pt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left}
+.ja-pm .ja-play .ja-pt .t{font:900 20px/1.2 var(--font-ko)}
+.ja-pm .ja-play .ja-pt .e{font:700 14.5px/1.25 var(--font-ui);opacity:.9}
+/* 142단계: 표현 카드 = 그림 + 음절(가나) 칸 + 읽는 법 + 뜻 + 상황 */
+.ja-card.jt-card{cursor:default}.ja-card.jt-card:active{transform:none}
+.jt-card .jt-pic{display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;max-width:100%}
+.jt-card .jt-pic:active{transform:scale(.985)}
+.jt-card .be-tiles{margin:6px 0 2px}
+.jt-card button.ja-spk{border:0;cursor:pointer}
+.ja-card.jt-card{min-width:0;width:100%;box-sizing:border-box;overflow:hidden}
+.jt-card .be-tiles{--ts:26px;min-width:0;max-width:100%}
+/* 143단계: Picture Match 그림 밑에 뜻 (작고 연한 회색) */
+.ja-pic .ja-pic-en{display:block;margin:2px 0 1px;font:600 12px/1.25 var(--font-ui);color:#B3BCC4;text-align:center}
+.ja-pic.right .ja-pic-en,.ja-pic.wrong .ja-pic-en{color:inherit;opacity:.75}
+.ja-card.jt-card{cursor:pointer}.ja-card.jt-card:active{transform:translateY(2px)}      /* 144단계: 카드 전체가 소리 단추 */
+/* 145단계: 히라가나·가타카나 행 목차 */
+.ja-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.ja-rw{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:11px 14px 12px;border-radius:18px;border:2px solid #E3E8EC;border-bottom-width:4px;background:#fff;text-align:left;cursor:pointer;color:var(--ink,#1F2A30);-webkit-tap-highlight-color:transparent}
+.ja-rw:active{transform:translateY(2px);border-bottom-width:2px}
+.ja-rw b{font:900 19px/1.1 var(--font-ko)}
+.ja-sc.hira .ja-rw b{color:#C9433B}.ja-sc.kata .ja-rw b{color:#2F6FD8}
+.ja-rw span{font:700 14px/1.2 var(--font-ko);color:#9AA6AE;letter-spacing:.04em}
+.ja-rw.done{border-color:#BDE7D7;background:#F3FBF8}
+.ja-rw .ja-ok{top:12px;transform:none;right:10px;width:22px;height:22px;font-size:12px;font-style:normal}
+.ja-endok{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#16B38A;color:#fff;font:900 28px/1 var(--font-ui)}
+.ja-end h3[lang="ja"]{font-family:var(--font-ko)}
+.ja-endk{margin:-4px 0 4px;font:800 24px/1.2 var(--font-ko);color:#8A95A0;letter-spacing:.08em}
+.ja-end .cta span[lang="ja"]{font-family:var(--font-ko)}
+/* 150단계: 한 바퀴 끝 — 모은 코인이 지갑으로 (연출만) */
+.ja-cards{position:relative}
+.ja-pass{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:ja-pass-in .25s ease-out both}
+.ja-pass.out{animation:ja-pass-out .3s ease-in both}
+.ja-pass-c{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 26px 18px;border-radius:26px;background:#fff;box-shadow:0 18px 40px -16px rgba(31,42,48,.45);min-width:240px}
+.ja-pass-c b{font:900 22px/1.2 var(--font-ko);color:#1F2A30;text-align:center}
+.ja-pass-coins{width:100%}.ja-pass-coins .fin-coins{margin:4px auto 2px}
+.ja-pass-again{font:800 13px/1 var(--font-ui);color:#7C8790}
+@keyframes ja-pass-in{from{opacity:0}to{opacity:1}}@keyframes ja-pass-out{to{opacity:0}}
+@media (prefers-color-scheme: dark){.ja-pass{background:rgba(20,22,24,.5)}.ja-pass-c{background:#2A2E33}.ja-pass-c b{color:#EEF1F3}}
+.ja-swipe.cap{color:#C98A1B}
+.ja-note:not([hidden]){display:flex;align-items:flex-start;gap:8px}
+.ja-note>span{flex:1}
+.ja-nx{flex:none;width:30px;height:30px;margin:-4px -4px 0 0;border-radius:50%;border:0;background:rgba(138,90,30,.12);color:#8A5A1E;font:900 18px/1 var(--font-ui);cursor:pointer}
+/* 227단계: 중국어 Vocabulary (HSK 1~6) — 한자 크게, 병음은 아래 작게 */
+:root{--font-zh:"Nunito","Noto Sans SC","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+/* 227단계: 중국어 글자는 어느 화면이든 같은 글꼴·같은 굵기 (Noto Sans SC 700 한 가지, 가짜 굵게 없음) */
+:lang(zh):not(:lang(zh-Latn)){font-family:var(--font-zh)!important;font-synthesis:none}
+svg.il.zv image{image-rendering:auto}
+.zv-w{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 2px;cursor:pointer}
+.zv-w .zv-hz{font:900 clamp(40px,12vw,60px)/1.1 var(--font-zh);color:var(--ink);letter-spacing:.04em;text-align:center}
+.zv-w .zv-py{font:700 clamp(15px,4.4vw,19px)/1.2 var(--font-ui);color:var(--muted)}
+.sw-card .zv-w{align-self:stretch;width:100%}
+.wc-txt .zv-w{margin:0;gap:0;cursor:inherit}
+.wc-txt .zv-w .zv-hz{font-size:1em;letter-spacing:0}
+.wc-txt .zv-w .zv-py{font-size:.5em;font-weight:700}
+.sy-meaning .zv-rv{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.sy-meaning .zv-rv b{font:900 26px/1.2 var(--font-zh);color:var(--ink)}
+.sy-meaning .zv-rv i{font:700 15px/1.2 var(--font-ui);font-style:normal;color:var(--muted)}
+.sy-meaning .zv-en{display:block;margin-top:2px}
+.sy-tile[lang="zh-Hans"],.sd-tile[lang="zh-Hans"]{font-family:var(--font-zh)}
+.bw-en .zv-hint{display:block;margin-top:4px;font:700 13px/1.3 var(--font-ui);color:var(--muted)}
+.py-say .sw2-ko[lang="zh-Hans"]{font-family:var(--font-zh);font-weight:900;letter-spacing:.04em}
+.py-say .sw2-en .zv-py{display:block;font:700 clamp(15px,4.4vw,19px)/1.2 var(--font-ui);color:var(--muted)}
+.py-say .sw2-en .zv-py+span{display:block;margin-top:2px}
+.zv-wait{grid-column:1/-1;display:flex;justify-content:center;padding:30px 0}
+.zv-err{grid-column:1/-1;display:flex;justify-content:center;padding:24px 0}
+.toc-card.zv-deck.busy{opacity:.6;pointer-events:none}
+.toc-card.zv-deck.fail{animation:shake .35s}
+.hub-card.zh-voc .hb-big{font-family:var(--font-zh)}
+/* 228단계: 중국어 음절 상자 — 한국어·일본어 카드처럼 상자마다 그 음절 소리 */
+.zt.be-tiles{margin:6px 0 2px;align-items:flex-start;letter-spacing:0;white-space:normal}
+.zt .be-w{gap:6px;align-items:flex-start}
+.zt .be-t{font-weight:700}
+.zt-py .be-t{width:auto;min-width:var(--ts);padding:0 calc(var(--ts) * .2);font:800 calc(var(--ts) * .46)/1 var(--font-ui)}
+.zt-flat{font:900 clamp(32px,10vw,46px)/1.15 var(--font-ui);color:var(--ink)}
+.zv-card{cursor:pointer}
+.sw-card .zv-card .zt{width:100%;max-width:440px}
+.sw2-card{position:relative}
+.sw2-cspk{position:absolute;right:12px;bottom:10px;width:34px;height:34px;padding:0;border:0;background:none;color:#C3CBD1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sw2-cspk svg{width:22px;height:22px}
+.sw2-cspk:active{color:#9AA3AB;transform:scale(.94)}
+.py-say .sw2-ko{white-space:normal;overflow:visible}
+
+/* 229단계: 일본어·중국어 그림 게임 — 다 맞히면 남은 글자·빈 자리 표시를 치워 두 줄 뜻과 겹치지 않게 */
+.sd.rv .sd-tile.spare,.sd.rv .sd-ghost{opacity:0!important;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.sd.rv .sy-meaning{position:relative;z-index:3}
+.sy-meaning .zv-rv i{font:700 17px/1.2 var(--font-ui)}
+
+/* 229단계: 세 언어 첫 화면 아이콘 색 = 같은 종류 같은 색 (글자 초록 · 표현 주황 · 단어 파랑 · 활용 보라) */
+.hub-card.ja-let .hb-big,.hub-card.hangul .hb-big{background:var(--mint)}
+.hub-card.ja-be .hb-big,.hub-card.basic .hb-big{background:#F29B38}
+.hub-card.vocab .hb-big{background:#4C8DF6}
+.hub-card .hb-big[lang^="zh"],.hub-card .hb-big[lang="ja"]{font-size:24px}
+
+/* 229단계: 그림 게임 정답 아래 병음·뜻 가운데 정렬 */
+.sy-meaning{text-align:center}
+
+/* 229단계: 넘기기 안내 = 위로 둥둥 뜨는 화살표 + 'Swipe' (설명 문장 없음). 한 번 넘기면 사라짐 — 한국어·일본어·중국어 공통 */
+.up-hint{display:inline-flex;flex-direction:column;align-items:center;gap:5px;font:800 12.5px/1 var(--font-ui);color:#9AA4AE;pointer-events:none;transition:opacity .3s;animation:up-float 1.5s ease-in-out infinite}
+.up-hint b{font-weight:800}
+.up-hint .up-chev{width:13px;height:13px;border-left:3px solid currentColor;border-top:3px solid currentColor;transform:rotate(45deg)}
+.up-hint.gone{opacity:0;animation:none}
+@keyframes up-float{0%,100%{translate:0 3px}50%{translate:0 -7px}}
+.sw-hint.up-hint{display:flex}
+@media (prefers-reduced-motion:reduce){.up-hint{animation:none}}
+
+/* 229단계: Revival Bible 카드 = 다른 Care 카드와 같은 틀 (그림 크기·간격 같게, 단추는 맨 아래 → 옆 카드 단추와 같은 높이) */
+.sh-bible.sq{padding:14px 10px 12px;gap:6px}
+.sh-bible.sq .sh-ic{width:62px;height:62px}
+.sh-bible.sq > .buy.rv{margin-top:auto}
+.sh-bible.sq > .buy.rv ~ .earn{margin-top:0}
+
+
+/* 229단계: 일본어·중국어 복습 단원 목록 — 긴 단원 이름도 한 줄 */
+.rv-unit.wide{grid-template-columns:30px minmax(0,1fr) auto}
+.rv-unit.wide .rv-en{display:none}
+.rv-unit.wide b{min-width:0;white-space:nowrap;overflow:hidden;font-size:19px;line-height:1.25}
+
+/* 229단계: 입양 선물 상자 (방 바닥) */
+.pr-gift{position:absolute;z-index:8;width:calc(21% * var(--rs,1));max-width:calc(96px * var(--rs,1));aspect-ratio:1;transform:translate(-50%,-100%);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;animation:gift-in .7s cubic-bezier(.3,1.4,.5,1) both}
+.pr-gift svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 92%}
+.pr-gift:not(.opening) svg{animation:gift-wob 2.6s ease-in-out infinite}
+.pr-gift .gb-lid{transform-box:fill-box;transform-origin:50% 100%}
+.pr-gift.opening svg{animation:gift-shake .5s ease-in-out}
+.pr-gift.open .gb-lid{animation:gift-lid .55s cubic-bezier(.2,.8,.3,1) forwards}
+.pr-gift.gone{transition:opacity .35s;opacity:0}
+@keyframes gift-in{from{opacity:0;transform:translate(-50%,-180%)}to{opacity:1;transform:translate(-50%,-100%)}}
+@keyframes gift-wob{0%,68%,100%{transform:rotate(0)}74%{transform:rotate(-7deg)}80%{transform:rotate(6deg)}86%{transform:rotate(-4deg)}92%{transform:rotate(2deg)}}
+@keyframes gift-shake{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-10deg) scale(1.04)}40%{transform:rotate(9deg) scale(1.06)}60%{transform:rotate(-7deg)}80%{transform:rotate(5deg)}}
+@keyframes gift-lid{to{transform:translate(4%,-90%) rotate(-28deg);opacity:0}}
+.gift-fly{position:fixed;z-index:96;width:38px;height:38px;margin:-19px 0 0 -19px;pointer-events:none;display:grid;place-items:center}
+.gift-fly svg,.gift-fly img{width:100%;height:100%;display:block}
+.bump{animation:it-bump .16s ease-out}
+@keyframes it-bump{50%{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){.pr-gift svg,.pr-gift{animation:none!important}}
+
+/* 229단계: Learn Words = 카드 더미. 오른쪽 = 알아요(✓, 빠짐) · 왼쪽 = 다시(↺, 맨 뒤로) */
+.sw.deck .sw-track{inset:0;transform:none!important}
+.sw.deck .sw-card{top:0;background:#fff;border-radius:22px;will-change:transform;transition:transform .32s cubic-bezier(.25,.9,.35,1)}      /* 230단계: 뒤 카드가 앞으로 올 때 툭 커지지 않고 부드럽게 */
+.sw.deck .sw-card[hidden]{display:none}
+.sw.deck .sw-card.on{z-index:3}
+.sw.deck .sw-card.next{z-index:2;transform:scale(.94) translateY(14px);pointer-events:none;box-shadow:0 1px 0 #E8ECF0,0 6px 16px -10px rgba(38,48,58,.35)}
+.sw.deck .sw-card.next>*{visibility:hidden}      /* 300단계: 뒤 카드는 빈 카드로만 (글자·그림이 반투명하게 비쳐 잔상처럼 보이지 않게) */
+.sw-mark{position:absolute;top:18%;z-index:4;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;pointer-events:none;opacity:0}
+.sw-mark svg{width:34px;height:34px}
+.sw-mark.yes{right:7%;background:#2FC09A;opacity:clamp(0,var(--dx,0),1)}
+.sw-mark.no{left:7%;background:#F2994A;opacity:clamp(0,calc(var(--dx,0) * -1),1)}
+.sw-hint.lr-hint{left:0;right:0;bottom:12px;transform:none;flex-direction:row;justify-content:space-between;padding:0 16px}
+.lr-hint .lr{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px -8px rgba(38,48,58,.5)}
+.lr-hint .lr svg{width:22px;height:22px}
+.lr-hint .l{background:#F2994A;animation:lr-l 1.4s ease-in-out infinite}
+.lr-hint .r{background:#2FC09A;animation:lr-r 1.4s ease-in-out infinite}
+@keyframes lr-l{50%{translate:-9px 0}}
+@keyframes lr-r{50%{translate:9px 0}}
+@media (prefers-reduced-motion:reduce){.lr-hint .lr{animation:none}}
+
+/* 230단계: 중국어 한자 위에 그 글자 병음 (상자·타일 안에서 같이 움직임) · 문장 끝 。은 옆에 붙여 상자들이 가운데 */
+.zr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;pointer-events:none}
+.zr-p{font:800 max(10px,.34em)/1.15 var(--font-ui);color:#D8473E;letter-spacing:0;white-space:nowrap;margin-bottom:.1em}
+.zr-h{font-family:var(--font-zh);line-height:1}
+.be-t .zr-h{font-size:.9em}
+.zr-w{display:inline-flex;align-items:flex-end;gap:.06em}
+.be-w{position:relative}
+.be-w>.be-p{position:absolute;left:100%;bottom:0;margin-left:1px}
+
+/* 230단계: Learn Expressions 카드 더미 (Learn Words와 같은 모양) */
+.be-sw{gap:8px;padding:24px 14px 30px}
+.be-sw .jt-pic img{display:block;max-width:100%;max-height:max(130px,calc(var(--sw-h,600px) - 330px));border-radius:18px;margin:0 auto}
+.be-sw .be-tiles{margin:4px 0 0}
+.be-sw .ja-ro{font-size:18px}
+.be-sw .sw-play{margin-top:2px}
+
+/* 231단계: Test Yourself — 앞은 그림만 (정답 자리는 비워 두어 뒤집어도 그림이 움직이지 않음) · 누르면 뒤집혀 음절 칸·뜻·소리 · 오른쪽으로만 */
+.ty .sw-card:not(.shown)>:not(.sw-art):not(.jt-pic):not(.sw-mark):not(.ty-flip){visibility:hidden}
+.ty .sw-card:not(.shown){cursor:pointer}
+.ty .sw-card:not(.shown) .jt-pic{pointer-events:none}
+.ty-flip{position:absolute;left:50%;bottom:30px;width:58px;height:58px;margin-left:-29px;border-radius:50%;display:grid;place-items:center;background:#EEF4FF;color:#4C8DF6;pointer-events:none;animation:ty-pulse 1.6s ease-in-out infinite}
+.ty-flip svg{width:30px;height:30px}
+.ty .sw-card.shown .ty-flip{display:none}
+@keyframes ty-pulse{50%{transform:scale(1.08)}}
+.ty .sw-card.flip{animation:ty-flip .33s linear}
+@keyframes ty-flip{0%{transform:perspective(900px) rotateY(0);animation-timing-function:ease-in}49.9%{transform:perspective(900px) rotateY(90deg)}50.1%{transform:perspective(900px) rotateY(-90deg);animation-timing-function:ease-out}100%{transform:perspective(900px) rotateY(0)}}      /* 옆면에서 반대쪽으로 이어 돌아 끝까지 한 방향으로 뒤집힘 (예전: 90°까지 갔다가 되돌아옴) */
+.ty-mode{border-color:#CFE0FF;background:linear-gradient(135deg,#F2F7FF,#FFFFFF 70%)}
+.ty-mode .ic{display:grid;place-items:center;background:#E6F0FF}
+.ty-mode .ic svg{width:34px;height:34px}
+@media (prefers-reduced-motion:reduce){.ty-flip,.ty .sw-card.flip{animation:none}}
+/* 232단계: Test Yourself 오른쪽 아래 → 단추 (누르면 다음 카드) */
+.ty-next{position:absolute;right:14px;bottom:14px;z-index:4;width:54px;height:54px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#2FC09A;color:#fff;box-shadow:0 4px 0 #1F9E7D;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ty-next svg{width:28px;height:28px}
+.ty-next:active{transform:translateY(3px);box-shadow:0 1px 0 #1F9E7D}
+.sw-fin:not([hidden])~.ty-next{display:none}
+
+/* 239단계: Test Yourself 아이콘 — 작은 카드가 뒤집힘 (앞: 그림 → 뒤: 음절 칸) */
+.ty-demo{position:relative;display:block;width:30px;height:40px;perspective:140px}
+.ty-cd{position:absolute;inset:0;transform-style:preserve-3d;animation:ty-cd 3.4s ease-in-out infinite}
+.ty-cd>i{position:absolute;inset:0;display:grid;place-items:center;border-radius:7px;background:#fff;box-shadow:0 0 0 2.5px #4C8DF6;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ty-cd>i.b{transform:rotateY(180deg);background:#F2F7FF}
+.ty-mode .ic .ty-cd svg,.ty-cd svg{width:24px;height:24px}
+@keyframes ty-cd{0%,32%{transform:rotateY(0)}48%,82%{transform:rotateY(180deg)}98%,100%{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.ty-cd{animation:none}}
+.toc-card.zv-deck .toc-cap b{font-size:clamp(19px,5.6vw,23px);white-space:nowrap}      /* 247단계: 한 단어 제목이 카드 안에 다 들어가게 */
+
+.sw.deck .sw-card.next.up{transform:none;box-shadow:none}.sw.deck .sw-card.next.up>*{visibility:visible}      /* 300단계: 앞 카드가 날아가기 시작하면 다음 카드가 제자리·제 모습으로 */
+.ty .sw-card.next.up:not(.shown)>:not(.sw-art):not(.jt-pic):not(.sw-mark):not(.ty-flip){visibility:hidden}

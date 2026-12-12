@@ -1,0 +1,27 @@
+/* ── 펫 표정 시트: 한 칸만 (3열×2행 → 300% 200%) ── */
+.pet-spr{position:absolute;display:block;background-repeat:no-repeat;background-size:300% 200%;pointer-events:none}
+.pet-head{display:block;width:100%;height:100%;background-repeat:no-repeat}
+.pet-head.sleep{filter:saturate(.55) brightness(1.04)}
+/* 방: 틀 = normal 칸의 캐릭터 크기. 숨쉬기·걷기는 몸 전체(발 가운데 기준) */
+.rm-dog .pet-body{position:absolute;inset:0;transform-origin:50% 100%;animation:pb-breathe calc(2.8s * var(--spd,1)) ease-in-out infinite}
+.pet-acc{position:absolute;overflow:visible;pointer-events:none;display:none}
+.rm-dog.collar .pet-acc{display:block}
+.pet-acc .acc-l,.rm-dog[data-expr=lonely] .pet-acc .acc-n{display:none}
+.rm-dog[data-expr=lonely] .pet-acc .acc-l{display:inline}
+.pet-body.walk{animation:pb-walk calc(.36s * var(--spd,1)) ease-in-out infinite}
+.pet-body.run{animation:pb-walk calc(.2s * var(--spd,1)) ease-in-out infinite}
+.pet-body.eat,.pet-body.down{animation:pb-eat calc(.36s * var(--spd,1)) ease-in-out infinite alternate}
+.pet-body.tilt{animation:pb-tilt 1.2s ease-in-out}
+.pet-body.perk{animation:pb-perk .5s ease-out}
+.pet-body.bliss{animation:pb-bliss .45s ease-in-out infinite alternate}
+@keyframes pb-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.02)}}
+@keyframes pb-walk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3%) rotate(-1.2deg)}75%{transform:translateY(-3%) rotate(1.2deg)}}
+@keyframes pb-eat{from{transform:rotate(0)}to{transform:rotate(2.5deg) translateY(1.5%)}}
+@keyframes pb-tilt{0%,100%{transform:rotate(0)}40%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}}
+@keyframes pb-perk{0%,100%{transform:scale(1,1)}35%{transform:scale(1.04,.96)}70%{transform:scale(.98,1.03)}}
+@keyframes pb-bliss{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.rm-dog .pet-body{animation:none!important}}
+.pet-fig{overflow:hidden}
+.pet-fig.pick{transform-origin:50% 100%;animation:jump .55s cubic-bezier(.3,1.4,.5,1)}
+.j-art:has(.pet-fig){min-height:0;overflow:hidden}
+.j-art .pet-fig{width:100%;height:100%;min-height:0}

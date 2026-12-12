@@ -1,0 +1,2 @@
+  /* make_walk.py: 산책 목줄(위 행 그림만)·공원 */
+  const WALK_ART = {"leash": {"img": "img/walk_leash.webp", "size": [1057, 228], "rects": {"coral": [0, 0, 211, 228], "sky": [211, 0, 212, 228], "mint": [423, 0, 211, 228], "lavender": [634, 0, 211, 228], "gold": [845, 0, 212, 228]}, "color": {"coral": "#E1615B", "sky": "#65AEDC", "mint": "#5DC187", "lavender": "#A77DD0", "gold": "#F5B52D"}}, "park": {"img": "img/walk_park.webp", "size": [2172, 724], "path": [0.696, 0.907]}};
