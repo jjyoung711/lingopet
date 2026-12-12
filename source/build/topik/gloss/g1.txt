@@ -1,0 +1,157 @@
+// 조각|기본형(같으면 비움)|English meaning
+저||I, me (polite)
+는||(topic particle) as for ~
+은||(topic particle) as for ~
+이||(subject particle)
+가||(subject particle)
+을||(object particle)
+를||(object particle)
+에||at, in, to, on (place/time particle)
+에서||at, in (where something happens); from
+에게||to (a person)
+와||and, with
+과||and, with
+하고||and, with (spoken)
+도||also, too
+까지||to, until
+씩||each, at a time
+쯤||about, around
+입니다|이다|is, am, are (formal)
+이고|이다|is ~, and
+마이클||Michael (name)
+미국||the United States
+왔습니다|오다|came (formal)
+지금||now
+서울||Seoul
+한국어||Korean (language)
+배웁니다|배우다|learn (formal)
+한국||Korea
+음식||food
+아주||very
+좋아합니다|좋아하다|like (formal)
+만나서|만나다|(because I) met you
+반갑습니다|반갑다|(I am) glad to see you
+우리||we, our
+가족||family
+네||four (before a counter)
+명||people (counter)
+아버지||father
+회사원||office worker
+어머니||mother
+선생님||teacher
+형||older brother (of a male)
+대학생||college student
+고등학생||high school student
+주말||weekend
+같이||together
+산책||walk, stroll
+합니다|하다|do (formal)
+오늘||today
+날씨||weather
+좋습니다|좋다|is good (formal)
+하늘||sky
+맑고|맑다|is clear, and
+바람||wind
+시원합니다|시원하다|is cool, refreshing (formal)
+그래서||so, therefore
+친구||friend
+공원||park
+갔습니다|가다|went (formal)
+사람||person, people
+많았습니다|많다|there were many (formal)
+사진||photo
+찍었습니다|찍다|took (a photo) (formal)
+토요일||Saturday
+시장||market
+갑니다|가다|go (formal)
+과일||fruit
+채소||vegetable
+많습니다|많다|there are many (formal)
+값||price
+싸고|싸다|is cheap, and
+신선합니다|신선하다|is fresh (formal)
+어제||yesterday
+사과||apple
+바나나||banana
+샀습니다|사다|bought (formal)
+정말||really
+맛있었습니다|맛있다|was delicious (formal)
+제||my (polite)
+방||room
+작습니다|작다|is small (formal)
+침대||bed
+책상||desk
+있습니다|있다|there is, have (formal)
+위||top, on
+컴퓨터||computer
+창문||window
+커서|크다|because it is big
+밝습니다|밝다|is bright (formal)
+지난||last, past
+집||house, home
+맛있는|맛있다|delicious
+불고기||bulgogi (grilled marinated beef)
+만들었습니다|만들다|made (formal)
+밥||rice, meal
+먹고|먹다|eat, and
+영화||movie
+봤습니다|보다|watched, saw (formal)
+재미있었습니다|재미있다|was fun, interesting (formal)
+다음||next
+요리||cooking, dish
+할|하다|will do
+겁니다|것이다|(will) — future/guess ending (formal)
+학교||school
+앞||front
+커피숍||coffee shop
+수업||class
+끝나고|끝나다|ends, and then
+거기||there
+자주||often
+그||that
+조용하고|조용하다|is quiet, and
+커피||coffee
+맛있습니다|맛있다|is delicious (formal)
+보통||usually
+숙제||homework
+가끔||sometimes
+이야기||talk, story
+동생||younger sibling
+생일||birthday
+열||ten (before a counter)
+살||years old
+되었습니다|되다|became (formal)
+케이크||cake
+사|사다|buy (and)
+오셨습니다|오다|came (honorific, formal)
+책||book
+선물했습니다|선물하다|gave as a present (formal)
+좋아했습니다|좋아하다|liked (formal)
+매일||every day
+버스||bus
+타고|타다|ride, take (and)
+삼십||thirty
+분||minute(s)
+걸립니다|걸리다|takes (time) (formal)
+아침||morning
+자리||seat
+없을|없다|(when there) is not
+때||time, when
+음악||music
+들으면|듣다|if/when (I) listen
+시간||time
+빨리||quickly, fast
+육||six
+개월||months
+배웠습니다|배우다|learned (formal)
+조금||a little
+어렵지만|어렵다|is difficult, but
+재미있습니다|재미있다|is fun, interesting (formal)
+한||one (before a counter)
+공부합니다|공부하다|study (formal)
+드라마||drama (TV series)
+봅니다|보다|watch, see (formal)
+내년||next year
+여행||trip, travel
+가고|가다|go (and); want to go
+싶습니다|싶다|want to (formal)

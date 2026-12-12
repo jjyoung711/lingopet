@@ -1,0 +1,80 @@
+// TOPIK 6 · 11–20 (직접 쓴 글)
+# 지식의 저주
+어떤 분야·에 정통한 사람·은 초보자·의 입장·을 헤아리기 어려워한다.|People who are well versed in a field find it hard to put themselves in a beginner's shoes.
+이미 알고 있는 것·을 모르던 상태·로 되돌아가 생각하기·가 쉽지 않기 때문·이다.|This is because it is not easy to think back to a state of not knowing what one already knows.
+이를 흔히 지식·의 저주·라고 부른다.|This is commonly called the curse of knowledge.
+전문가·의 설명·이 오히려 이해하기 어려운 까닭·도 여기·에 있다.|This is also why experts' explanations can actually be hard to understand.
+좋은 교사·는 자신·의 지식·을 학습자·의 눈높이·에 맞추어 풀어낼 줄 안다.|Good teachers know how to unpack their knowledge at the learner's level.
+결국 소통·의 핵심·은 아는 것·을 덜어 내고 상대·의 자리·에 서 보는 데 있다.|In the end, the key to communication lies in setting aside what you know and standing in the other person's place.
+
+# 느림의 가치
+속도·가 경쟁력·이 된 시대·에 느림·은 종종 게으름·으로 오해받는다.|In an age when speed is competitiveness, slowness is often mistaken for laziness.
+그러나 천천히 걷고 천천히 먹는 일·은 삶·을 음미하는 방식·이기·도 하다.|However, walking slowly and eating slowly are also ways of savoring life.
+빠르게 지나칠 때·는 보이지 않던 풍경·이 느린 걸음·에서 비로소 눈·에 들어온다.|Scenery that was invisible when passing quickly finally comes into view at a slow pace.
+일·에서·도 서두르다 보면 오히려 실수·가 늘어 시간·을 더 허비하게 된다.|In work too, rushing can actually increase mistakes and waste more time.
+느림·은 멈춤·이 아니라 방향·을 확인하는 시간·이라 할 수 있다.|Slowness can be called not a stop but a time to check one's direction.
+때로·는 속도·를 늦추는 용기·가 더 멀리 가는 힘·이 된다.|Sometimes the courage to slow down becomes the power to go further.
+
+# 인공지능과 창작
+인공지능·이 그림·을 그리고 소설·을 쓰는 시대·가 열렸다.|An era in which artificial intelligence draws pictures and writes novels has begun.
+불과 몇 초 만·에 그럴듯한 작품·이 만들어지자 예술계·는 큰 충격·에 빠졌다.|As plausible works were created in just a few seconds, the art world fell into great shock.
+일각·에서·는 창작·의 고유한 가치·가 훼손될 것·이라고 우려한다.|Some worry that the unique value of creation will be damaged.
+반면 인공지능·을 새로운 도구·로 받아들여 표현·의 폭·을 넓히는 예술가들·도 있다.|On the other hand, some artists accept AI as a new tool and broaden the range of expression.
+문제·는 기존 작품·을 학습한 결과물·의 저작권·을 어떻게 볼 것인가·이다.|The issue is how to view the copyright of results that learned from existing works.
+기술·의 발전·에 걸맞은 사회적 합의·가 시급히 요구된다.|A social consensus that matches technological development is urgently required.
+
+# 소비와 정체성
+현대 사회·에서 소비·는 단순히 필요·를 채우는 행위·를 넘어선다.|In modern society, consumption goes beyond simply meeting needs.
+사람들·은 무엇·을 사느냐·를 통해 자신·이 어떤 사람·인지 드러내려 한다.|People try to reveal what kind of person they are through what they buy.
+친환경 제품·을 고르는 것·은 환경·을 생각하는 가치관·의 표현·이 되기·도 한다.|Choosing eco-friendly products can also be an expression of values that care for the environment.
+이러한 경향·은 기업·의 마케팅 전략·에·도 큰 영향·을 미치고 있다.|This trend also has a great influence on companies' marketing strategies.
+그러나 소비·로·만 정체성·을 확인하려 할 때 끝없는 욕구·에 시달릴 위험·이 있다.|However, when trying to confirm identity only through consumption, there is a risk of suffering endless desires.
+진정한 자아·는 소유·보다 경험·과 관계 속·에서 형성된다는 점·을 기억할 필요·가 있다.|We need to remember that the true self is formed through experiences and relationships rather than possessions.
+
+# 갈등의 순기능
+갈등·은 흔히 피해야 할 부정적인 것·으로 여겨진다.|Conflict is often regarded as something negative to be avoided.
+그러나 적절히 관리된 갈등·은 조직·을 발전시키는 원동력·이 되기·도 한다.|However, well-managed conflict can also become a driving force for developing an organization.
+서로 다른 의견·이 부딪히는 과정·에서 미처 생각하지 못한 문제·가 드러나기 때문·이다.|This is because problems no one had thought of come to light in the process of different opinions clashing.
+모두·가 같은 의견·만 내는 집단·은 오히려 잘못된 결정·을 내리기 쉽다.|A group in which everyone only gives the same opinion is actually prone to making wrong decisions.
+중요한 것·은 갈등·을 감정 싸움·이 아닌 생산적인 토론·으로 이끄는 것·이다.|What matters is leading conflict into productive debate rather than emotional fights.
+이를 위해서·는 상대·의 의견·을 존중하는 문화·가 먼저 자리 잡아야 한다.|For this, a culture of respecting others' opinions must take root first.
+
+# 도시와 고독
+현대 도시·는 수많은 사람·으로 붐비지만 그 속·의 개인·은 오히려 외롭다.|Modern cities are crowded with countless people, yet individuals within them are lonelier.
+이웃·의 얼굴·조차 모른 채 살아가는 것·이 당연한 일·이 되었다.|Living without even knowing your neighbors' faces has become normal.
+고독·은 단순한 감정·을 넘어 건강·을 해치는 요인·으로 지목되고 있다.|Loneliness is being identified as a factor that harms health, beyond being a simple emotion.
+일부 국가·에서·는 고독 문제·를 담당하는 정부 부처·를 두기·도 했다.|Some countries have even set up a government ministry in charge of loneliness.
+지역 공동체·를 되살리려는 다양한 시도·도 이어지고 있다.|Various attempts to revive local communities are also continuing.
+결국 도시·의 고독·을 해결하는 열쇠·는 사람·과 사람·을 잇는 관계·에 있다.|In the end, the key to solving urban loneliness lies in relationships that connect people.
+
+# 표준화된 시험의 한계
+표준화된 시험·은 많은 학생·을 공정하게 평가하는 데 유용하다.|Standardized tests are useful for evaluating many students fairly.
+같은 조건·에서 같은 문제·를 풀게 함·으로써 객관성·을 확보할 수 있기 때문·이다.|This is because objectivity can be secured by having students solve the same problems under the same conditions.
+그러나 시험 점수·가 학생·의 능력·을 모두 보여 주지·는 못한다.|However, test scores cannot show all of a student's abilities.
+창의성·이나 협동심 같은 역량·은 객관식 문제·로 측정하기 어렵다.|Competencies like creativity or teamwork are hard to measure with multiple-choice questions.
+점수 경쟁·이 심해지면 교육·이 시험 준비·에·만 치우칠 위험·도 있다.|If score competition intensifies, there is a risk that education will lean only toward test preparation.
+다양한 평가 방식·을 함께 활용해야 학생·을 온전히 이해할 수 있다.|Only by using various assessment methods together can students be understood fully.
+
+# 전통의 재해석
+전통·은 과거·에 머물러 있는 것·이 아니라 시대·에 따라 새롭게 해석된다.|Tradition does not stay in the past but is newly interpreted according to the times.
+최근 한복·을 일상복·으로 바꾼 디자인·이 젊은 층·의 큰 호응·을 얻었다.|Recently, designs that turned hanbok into everyday clothes gained a great response from young people.
+국악·과 현대 음악·을 결합한 공연·도 세계 무대·에서 주목받고 있다.|Performances combining traditional Korean music and modern music are also attracting attention on the world stage.
+이러한 시도·는 전통·을 박제된 유물·이 아닌 살아 있는 문화·로 만든다.|Such attempts make tradition a living culture rather than a stuffed relic.
+물론 지나친 변형·이 전통·의 본질·을 훼손한다는 비판·도 있다.|Of course, there is also criticism that excessive change damages the essence of tradition.
+전통·의 정신·을 지키면서 형식·을 새롭게 하는 균형·이 무엇·보다 중요하다.|The balance of keeping the spirit of tradition while renewing its form is more important than anything.
+
+# 정보 과잉 시대
+우리·는 하루·에·도 수많은 정보·에 노출되며 살아간다.|We live exposed to countless pieces of information every day.
+정보·가 많아질수록 더 현명한 판단·을 할 수 있을 것 같지만 현실·은 그렇지 않다.|It seems that more information would allow wiser judgment, but reality is otherwise.
+너무 많은 정보·는 오히려 선택·을 어렵게 만들고 피로감·을 높인다.|Too much information actually makes choices harder and increases fatigue.
+게다가 검증되지 않은 정보·가 빠르게 퍼지면서 혼란·이 커지기·도 한다.|Moreover, confusion grows as unverified information spreads quickly.
+따라서 필요한 정보·를 골라내고 출처·를 확인하는 능력·이 무엇·보다 중요해졌다.|Therefore, the ability to select necessary information and check its source has become more important than anything.
+정보·의 양·보다 질·을 따지는 태도·가 정보 과잉 시대·를 살아가는 지혜·이다.|An attitude that weighs quality over quantity of information is the wisdom for living in an age of information overload.
+
+# 휴식의 기술
+많은 사람·이 쉬는 동안·에·도 일·에 대한 생각·을 멈추지 못한다.|Many people can't stop thinking about work even while resting.
+휴대폰·으로 업무 연락·을 확인하다 보면 몸·은 쉬어도 마음·은 쉬지 못한다.|When checking work messages on the phone, the body may rest but the mind cannot.
+진정한 휴식·은 일·과·의 연결·을 잠시 끊는 데서 시작된다.|True rest begins with briefly cutting the connection with work.
+산책·이나 명상·처럼 머리·를 비우는 활동·이 도움·이 될 수 있다.|Activities that clear the mind, like walking or meditation, can help.
+잘 쉬는 사람·이 일·도 더 잘한다는 연구 결과·도 적지 않다.|There are also quite a few research findings that people who rest well also work better.
+휴식·은 게으름·이 아니라 더 나은 내일·을 위한 준비·이다.|Rest is not laziness but preparation for a better tomorrow.

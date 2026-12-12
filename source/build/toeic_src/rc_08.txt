@@ -1,0 +1,320 @@
+// Part 6 · 7 — 8
+
+=== 6 | advertisement
+~~~ Advertisement
+Grand Opening — Willow Street Dental Care
+
+Willow Street Dental Care is now open and accepting new patients! Our friendly team {1} general checkups, teeth cleaning, and cosmetic treatments for patients of all ages.
+
+We are open six days a week, {2} early morning and evening appointments for busy professionals. {3}
+
+During our opening month, new patients will receive a free whitening treatment with their first {4}. Call 555-0190 or book online today.
+Q:
++ provides
+- provide
+- providing
+- is provided
+# 주어 team(단수) + 목적어 → provides
+Q:
++ with
+- among
+- along
+- since
+# ~을 갖추고 (with + 명사구)
+Q:
++ Most major insurance plans are accepted.
+- The building was built in 1972.
+- Dentists recommend brushing twice a day.
+- Willow Street is closed to traffic on Sundays.
+# 진료 안내 → 보험 안내가 자연스러움
+Q:
++ visit
+- visitor
+- visited
+- visiting
+# 소유격 their first + 명사
+
+=== 6 | memo
+~~~ Memo
+To: All Employees
+From: Marisol Vega, IT Department
+Date: November 18
+Re: Password update
+
+For security reasons, all employees must change their computer passwords by November 30. Your new password must be at least twelve characters long and {1} both letters and numbers.
+
+To change your password, press Ctrl+Alt+Delete and select "Change a password." {2}, you will be locked out of the system on December 1.
+
+{3} If you need help, please contact the IT help desk at extension 300. We are available {4} 8 A.M. to 6 P.M. on weekdays.
+Q:
++ include
+- includes
+- including
+- included
+# must 뒤 be와 나란히 → 동사원형 include
+Q:
++ Otherwise
+- Therefore
+- Similarly
+- For example
+# 바꾸지 않으면 잠김 → Otherwise
+Q:
++ Please do not use the same password as before.
+- Our department hired two new technicians.
+- Computers will be replaced next year.
+- The office will be closed on December 25.
+# 비밀번호 규칙 안내의 마무리로 자연스러움
+Q:
++ from
+- since
+- between
+- at
+# from A to B
+
+=== 7 | notice
+~~~ Notice
+Lost and Found — Carver Community Center
+
+Items found in the community center are kept at the front desk for 30 days. After that, unclaimed items are donated to local charities.
+
+To claim an item, you must describe it in detail and show a photo ID. Valuable items, such as wallets and phones, are stored in a locked cabinet and can only be returned by the center manager.
+
+The front desk is open Monday through Saturday, 8 A.M. to 8 P.M.
+Q: How long are found items kept?
++ For 30 days
+- For one week
+- For six months
+- Until the end of the year
+# kept ... for 30 days
+Q: What happens to items that are not claimed?
++ They are given to charities.
+- They are thrown away.
+- They are sold.
+- They are sent to the police.
+# 지역 자선 단체에 기부
+Q: What is required to claim an item?
++ Identification with a photo
+- A receipt for the item
+- A fee
+- An appointment with the manager
+# 사진이 있는 신분증
+
+=== 7 | e-mail
+~~~ E-mail
+To: Carmen Ruiz
+From: Teodor Novak
+Date: September 22
+Subject: Translation project
+
+Dear Ms. Ruiz,
+
+Thank you for agreeing to translate our product manual into Spanish. The manual is about 40 pages long. I have attached the English version as a Word document.
+
+We would like to receive the translation by October 15 so that it can be printed in time for the product launch in November. If you need more time, please let me know as soon as possible.
+
+As agreed, our payment will be $0.10 per word, paid within two weeks of receiving your invoice.
+
+Best regards,
+Teodor Novak
+Q: What is Ms. Ruiz going to do?
++ Translate a document
+- Write a product manual
+- Print some materials
+- Attend a product launch
+# 제품 설명서를 스페인어로 번역
+Q: Why is the October 15 deadline important?
++ The manual must be printed before a product launch.
+- Mr. Novak is going on vacation.
+- The price will increase after that date.
+- The manual is being updated.
+# 11월 출시에 맞춰 인쇄해야 함
+Q: How will Ms. Ruiz be paid?
++ Based on the number of words
+- By the hour
+- With a single fixed fee
+- Before she starts the project
+# 단어당 $0.10
+
+=== 7 | online chat
+~~~ Online chat
+Rita Bose [4:02 P.M.]: Pablo, is the quarterly report ready to send to the board?
+Pablo Diaz [4:04 P.M.]: Almost. I'm waiting for the sales figures from the Busan office.
+Rita Bose [4:05 P.M.]: They were supposed to arrive this morning.
+Pablo Diaz [4:06 P.M.]: I know. I called them an hour ago, and they said there was a problem with their system.
+Rita Bose [4:07 P.M.]: The board meeting is tomorrow at nine. We can't wait much longer.
+Pablo Diaz [4:09 P.M.]: If I don't have the numbers by six, I'll send the report with last month's figures and a note.
+Q: What is the report waiting for?
++ Information from another office
+- Approval from the board
+- A signature from Ms. Bose
+- A new computer system
+# 부산 사무소의 판매 수치
+Q: At 4:05 P.M., what does Ms. Bose imply when she writes, "They were supposed to arrive this morning"?
++ The figures are late.
+- She sent the figures already.
+- The meeting has been moved.
+- The office will close early.
+# 오전에 왔어야 했는데 아직 안 옴
+Q: What will Mr. Diaz do if the figures do not arrive by 6 P.M.?
++ Use older data in the report
+- Cancel the board meeting
+- Fly to the Busan office
+- Ask Ms. Bose to call Busan
+# 지난달 수치와 메모를 넣어 보냄
+
+=== 7 | article
+~~~ Article
+Fenwick Mills Turns 100
+
+FENWICK (May 30) — Fenwick Mills, one of the oldest textile companies in the country, will celebrate its 100th anniversary next month. The company was founded in 1926 by brothers Thomas and Henry Fenwick, who started with just four weaving machines in a small barn.
+
+Today, the company employs more than 600 people and sells its fabrics in 30 countries. [1] Although it now uses modern equipment, it still keeps one of its original machines on display in the factory lobby. [2]
+
+To mark the anniversary, Fenwick Mills will open its factory to the public for guided tours on June 14 and 15. [3] Visitors will be able to see how fabric is made from start to finish. [4] Tours are free, but space is limited, so registration is required.
+Q: What is the article mainly about?
++ A company's anniversary celebration
+- The sale of a textile company
+- New equipment at a factory
+- The retirement of a company founder
+# 100주년
+Q: What is indicated about Fenwick Mills?
++ It began with very little equipment.
+- It is located in 30 countries.
+- It was founded by three brothers.
+- It no longer uses its original barn.
+# 직조기 네 대로 시작
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Each visitor will also receive a small piece of fabric woven on that day."
+- [1]
+- [2]
+- [3]
++ [4]
+# 견학 내용(천 만드는 과정 보기) 바로 뒤에 기념품 안내
+Q: What must people do to join a tour?
++ Register in advance
+- Pay a small fee
+- Be a company employee
+- Visit on a weekday
+# 등록 필요
+
+=== 7 | memo
+~~~ Memo
+To: Restaurant Staff
+From: Chef Andre Lucas
+Date: March 1
+Re: New spring menu
+
+Our new spring menu will begin on Friday, March 14. It includes six new dishes, and several popular winter dishes will be removed.
+
+All servers must attend a tasting session on Wednesday, March 12, at 3 P.M., before the dinner shift. During the session, you will try each new dish and learn about the ingredients, so you can answer guests' questions about them.
+
+Printed copies of the new menu will be available in the staff room on March 10.
+Q: What is the purpose of the memo?
++ To prepare staff for a menu change
+- To announce a new restaurant opening
+- To hire new servers
+- To change the dinner schedule
+# 봄 메뉴 준비
+Q: Why should servers attend the tasting session?
++ To learn about the new dishes
+- To vote for their favorite dish
+- To practice cooking
+- To meet new kitchen staff
+# 손님 질문에 답할 수 있도록 재료를 배움
+Q: When will printed menus be available?
++ March 10
+- March 1
+- March 12
+- March 14
+# 3월 10일 직원실
+
+=== 7 | review
+~~~ Online review
+Brio Smart Thermostat ★★★☆☆
+Reviewed by Darren W.
+
+I installed the Brio thermostat in my apartment last month. Installation was easy and took less than half an hour, even though I'm not good with tools. The mobile app is also simple to use, and I like being able to turn on the heat before I get home.
+
+However, the "learning" feature, which is supposed to adjust the temperature based on my schedule, has not worked well. It often turns the heat down while I'm still at home. I contacted customer support, and they told me a software update would fix the problem next month.
+
+Overall, it's a good product, but I'd wait for the update before buying.
+Q: What does the reviewer say about the installation?
++ It was quick and easy.
+- It required a professional.
+- It took several hours.
+- It damaged his wall.
+# 30분도 안 걸리고 쉬움
+Q: What problem does the reviewer describe?
++ A feature does not work as expected.
+- The mobile app crashes.
+- The device is too expensive.
+- The heat will not turn on.
+# 학습 기능이 제대로 안 됨
+Q: What does the reviewer recommend?
++ Waiting until a problem is fixed
+- Buying a different brand
+- Calling customer support first
+- Using the device without the app
+# 업데이트를 기다렸다가 사라
+
+=== 7 | e-mail+e-mail
+~~~ E-mail 1
+To: Front Desk, Alder Hotel
+From: Kim Foster
+Date: July 2
+Subject: Reservation 6619
+
+Hello,
+
+I have a reservation for a standard room from July 15 to July 18. I'm traveling with my two children, and I'd like to know whether it is possible to add a rollaway bed to the room.
+
+I'd also like to know whether your pool will be open during our stay. My children are very excited about swimming.
+
+Thank you,
+Kim Foster
+~~~ E-mail 2
+To: Kim Foster
+From: Front Desk, Alder Hotel
+Date: July 3
+Subject: RE: Reservation 6619
+
+Dear Ms. Foster,
+
+Thank you for choosing the Alder Hotel. Unfortunately, our standard rooms are too small for a rollaway bed. However, we can move you to a family suite, which has two queen beds and a sofa bed, for an additional $30 per night.
+
+Our outdoor pool is open daily from 8 A.M. to 8 P.M. Please note that the pool will be closed for cleaning on the morning of July 16 until noon.
+
+Please let us know if you would like to change your room.
+
+Best regards,
+Martin Lee
+Front Desk Manager
+Q: Why did Ms. Foster write to the hotel?
++ To ask about her upcoming stay
+- To cancel a reservation
+- To complain about a room
+- To book a restaurant table
+# 추가 침대와 수영장 문의
+Q: What does Mr. Lee suggest?
++ Changing to a larger room
+- Staying at another hotel
+- Arriving one day earlier
+- Bringing a portable bed
+# 패밀리 스위트로 변경
+Q: How much more would the suggested room cost for Ms. Foster's entire stay?
++ $90
+- $30
+- $60
+- $120
+# 3박 × $30
+Q: When will the pool be unavailable during Ms. Foster's stay?
++ On the morning of July 16
+- On the evening of July 15
+- All day on July 17
+- On the afternoon of July 18
+# 7월 16일 오전 청소
+Q: What is indicated about the family suite?
++ It has more than two beds.
+- It has a private pool.
+- It includes breakfast.
+- It is on the top floor.
+# 퀸 침대 두 개 + 소파 침대

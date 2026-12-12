@@ -1,0 +1,369 @@
+// Part 6 · 7 — 7
+
+=== 6 | notice
+~~~ Notice
+Annual Shareholders' Meeting
+
+The annual meeting of shareholders of Torvik Industries will be held on Thursday, May 22, at 10 A.M. at the Lindell Hotel. All shareholders of record as of April 1 are {1} to attend.
+
+At the meeting, shareholders will vote on the election of three directors. They will also hear a report from the chief executive officer on the company's {2} during the past year.
+
+Shareholders who cannot attend in person may vote online. {3} Instructions for online voting {4} in the enclosed packet.
+Q:
++ eligible
+- eligibly
+- eligibility
+- elect
+# be동사 보어 → 형용사 (be eligible to: ~할 자격이 있다)
+Q:
++ performance
+- perform
+- performer
+- performed
+# 소유격 company's 뒤 명사
+Q:
++ Online voting will close at midnight on May 21.
+- The Lindell Hotel offers free parking to guests.
+- Three new factories opened last year.
+- Shareholders receive a dividend every quarter.
+# 온라인 투표 안내가 이어지는 흐름
+Q:
++ are included
+- include
+- including
+- has included
+# 안내문은 들어 있는 것 + 복수 주어 → are included
+
+=== 6 | e-mail
+~~~ E-mail
+To: Patricia Wells
+From: Daniel Huang
+Date: October 2
+Subject: Thank you
+
+Dear Ms. Wells,
+
+Thank you for taking the time to meet with me yesterday to discuss the marketing coordinator position. I enjoyed learning more about your team and the {1} you are planning for next year.
+
+{2}, I was excited to hear about the plans to expand into online video advertising. As I mentioned, I created several video campaigns {3} my time at Lumen Media.
+
+{4} Please let me know if you need any additional information from me.
+
+Sincerely,
+Daniel Huang
+Q:
++ projects
+- projected
+- projecting
+- projector
+# 관사 the 뒤 명사 (계획 중인 프로젝트들)
+Q:
++ In particular
+- However
+- Otherwise
+- In contrast
+# 특히 ~이 흥미로웠다 → In particular
+Q:
++ during
+- while
+- when
+- as soon as
+# 명사구 my time 앞 → 전치사 during
+Q:
++ I am confident that my experience would be valuable to your team.
+- Lumen Media is located in the city center.
+- Video advertising has become less popular.
+- I will be on vacation next month.
+# 면접 감사 편지의 마무리 → 자신감 표현
+
+=== 7 | memo
+~~~ Memo
+To: All Staff
+From: Building Services
+Date: January 20
+Subject: Elevator maintenance
+
+The elevators on the east side of the building will be out of service on Saturday, January 25, from 7 A.M. to 6 P.M. for annual maintenance. The west elevators will operate as usual.
+
+Employees working on Saturday should use the west entrance, which is closest to the west elevators. Please note that the freight elevator will also be unavailable during this time, so no deliveries will be accepted on Saturday.
+Q: What is the purpose of the memo?
++ To announce a maintenance schedule
+- To introduce a new building entrance
+- To change weekend working hours
+- To request feedback on the elevators
+# 엘리베이터 정기 점검 안내
+Q: What are employees working on Saturday advised to do?
++ Use a particular entrance
+- Work from home
+- Arrive before 7 A.M.
+- Take the stairs
+# 서쪽 입구를 쓰라
+Q: What is stated about deliveries?
++ They will not be accepted on Saturday.
+- They must use the west elevators.
+- They will arrive before 7 A.M.
+- They are handled by Building Services.
+# 화물 엘리베이터도 멈춰서 배달을 안 받음
+
+=== 7 | text message chain
+~~~ Text-message chain
+Nina Shah (12:15 P.M.): Are we still meeting the Harper Group at 2?
+Leo Grant (12:16 P.M.): Yes, but they asked to meet at their office instead of ours.
+Nina Shah (12:17 P.M.): Oh, that's across town. We'll need to leave by 1:15.
+Leo Grant (12:18 P.M.): I booked a car for 1:10.
+Nina Shah (12:19 P.M.): Perfect. Did you print the proposal?
+Leo Grant (12:20 P.M.): Not yet. I'll do it right after lunch.
+Q: What change has been made to the meeting?
++ Its location
+- Its time
+- Its participants
+- Its topic
+# 우리 사무실 대신 그쪽 사무실
+Q: At 12:19 P.M., what does Ms. Shah mean when she writes, "Perfect"?
++ She is pleased that transportation has been arranged.
+- She likes the new meeting time.
+- She has finished the proposal.
+- She enjoyed lunch.
+# 차를 1시 10분에 예약했다는 말에 대한 반응
+Q: What will Mr. Grant do after lunch?
++ Print a document
+- Call the Harper Group
+- Book a car
+- Revise a proposal
+# 점심 후 제안서 출력
+
+=== 7 | advertisement
+~~~ Advertisement
+Now Leasing: Parkview Office Suites
+
+Located in the heart of Westbury's business district, Parkview Office Suites offers modern office spaces for small and medium-sized businesses.
+
+- Suites from 50 to 300 square meters
+- Shared reception area and meeting rooms
+- Underground parking for tenants
+- Ten-minute walk to Westbury Station
+
+Leases of one, two, or three years are available. Businesses that sign a three-year lease before March 31 will receive their first two months rent-free. To arrange a tour, call our leasing office at 555-0166.
+Q: Who is the advertisement intended for?
++ Business owners looking for office space
+- People looking for apartments
+- Visitors to Westbury
+- Construction companies
+# 중소기업용 사무실 임대
+Q: What is NOT mentioned as a feature of Parkview Office Suites?
++ A fitness center
+- Meeting rooms
+- Parking
+- A reception area
+# 피트니스 센터는 없음
+Q: How can a business receive free rent?
++ By signing a long lease before a certain date
+- By touring the building
+- By referring another business
+- By paying for a year in advance
+# 3월 31일 전 3년 계약 시 두 달 무료
+
+=== 7 | e-mail
+~~~ E-mail
+To: Jun Takahashi
+From: Ellen Murphy
+Date: August 12
+Subject: Article draft
+
+Hi Jun,
+
+I've read the draft of your article about the city's new bike lanes. It's well written, and the interviews with local cyclists are excellent. [1]
+
+However, the article is about 300 words too long for the space we have in Sunday's paper. [2] Could you shorten the section on the history of the project? Readers will be more interested in how the lanes affect them now. [3]
+
+Please send me the revised version by Thursday at noon so that it can go to the copy editors. [4]
+
+Thanks,
+Ellen
+Q: Who most likely is Ms. Murphy?
++ A newspaper editor
+- A professional cyclist
+- A city official
+- A bike shop owner
+# 일요일 신문 지면을 관리
+Q: What does Ms. Murphy ask Mr. Takahashi to do?
++ Make an article shorter
+- Interview more cyclists
+- Add historical information
+- Take photographs
+# 300단어 줄여 달라
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "I especially liked the quote from the woman who rides to work every day."
++ [1]
+- [2]
+- [3]
+- [4]
+# 자전거 이용자 인터뷰를 칭찬한 문장 바로 뒤
+
+=== 7 | article
+~~~ Article
+Dalton Hospital Opens New Children's Wing
+
+DALTON (February 18) — Dalton General Hospital opened its new children's wing on Tuesday. The two-story building has 40 patient rooms, a play area, and a garden that patients can visit with their families.
+
+The wing was designed with input from former patients and their parents. Each room has a sofa bed so that a parent can stay overnight, and large windows let in natural light.
+
+The $30 million project was funded partly by the Dalton Children's Fund, which raised $8 million from local businesses and residents over four years.
+Q: What is the article about?
++ A new section of a hospital
+- A new children's museum
+- A fund-raising event
+- A change in hospital rules
+# 새 어린이 병동
+Q: What is mentioned about the patient rooms?
++ They allow parents to stay overnight.
+- They are shared by two patients.
+- They face the garden.
+- They have televisions.
+# 소파 침대가 있어 부모가 밤새 머물 수 있음
+Q: How much money did the Dalton Children's Fund raise?
++ $8 million
+- $30 million
+- $40 million
+- $4 million
+# raised $8 million
+
+=== 7 | web page
+~~~ Web page
+Kestrel Airlines — Baggage Policy
+
+Carry-on bags
+Each passenger may bring one carry-on bag (maximum 8 kg) and one small personal item, such as a purse or laptop bag.
+
+Checked bags
+Economy passengers may check one bag of up to 23 kg for free. A second bag costs $40. Business class passengers may check two bags for free.
+
+Overweight bags
+Bags weighing between 23 and 32 kg are charged $60. Bags over 32 kg will not be accepted.
+
+Fees are lower when paid online at least 24 hours before departure.
+Q: How many checked bags can a business class passenger bring for free?
++ Two
+- One
+- Three
+- None
+# Business class: two bags free
+Q: What happens to a bag that weighs 35 kg?
++ It will not be accepted.
+- It will cost $60.
+- It will cost $40.
+- It will be checked for free.
+# 32kg 넘으면 받지 않음
+Q: How can passengers pay less in baggage fees?
++ By paying online in advance
+- By flying business class only on weekends
+- By using a laptop bag
+- By arriving early at the airport
+# 출발 24시간 전 온라인 결제 시 저렴
+
+=== 7 | e-mail+invoice
+~~~ E-mail
+To: billing@clearpointcleaning.com
+From: Sofia Marino, Brightside Dental
+Date: June 4
+Subject: Invoice 3307
+
+Hello,
+
+I have received invoice 3307 for May. According to our contract, your team cleans our office every Monday, Wednesday, and Friday. However, the invoice lists four extra cleanings. We did not request any additional service in May.
+
+Please send a corrected invoice. Once I receive it, I will pay the full amount right away.
+
+Regards,
+Sofia Marino
+Office Manager
+~~~ Invoice
+Clearpoint Cleaning — Invoice 3307
+Customer: Brightside Dental
+Service period: May 1–31
+| Service | Visits | Rate | Amount |
+| Regular cleaning (Mon/Wed/Fri) | 13 | $80 | $1,040 |
+| Extra cleaning | 4 | $80 | $320 |
+| Total | | | $1,360 |
+Payment due: June 15
+Q: Why did Ms. Marino write the e-mail?
++ To point out a billing error
+- To cancel a cleaning contract
+- To request extra cleaning
+- To change the cleaning schedule
+# 요청하지 않은 추가 청소가 청구됨
+Q: How often does Clearpoint Cleaning regularly clean Brightside Dental's office?
++ Three times a week
+- Once a week
+- Every day
+- Twice a month
+# 월·수·금
+Q: What will Ms. Marino do after receiving a corrected invoice?
++ Pay it immediately
+- Sign a new contract
+- Call the cleaning team
+- Request a discount
+# 바로 전액 지불
+Q: How much should the corrected total most likely be?
++ $1,040
+- $1,360
+- $320
+- $1,120
+# 추가 청소 $320을 빼면 $1,040
+Q: When is the payment due?
++ June 15
+- June 4
+- May 31
+- May 1
+# Payment due: June 15
+
+=== 7 | article+e-mail
+~~~ Article
+Downtown Market Hall to Add Evening Hours
+
+CEDARVILLE (April 3) — Starting in May, the Cedarville Market Hall will stay open until 9 P.M. on Fridays and Saturdays, three hours later than its current closing time. Market manager Owen Price said the change is a response to requests from shoppers who work during the day.
+
+The market hall has 45 vendors selling produce, cheese, baked goods, and prepared foods. Vendors are not required to stay open late, but Mr. Price expects most to take part. "Several vendors have already told me they plan to offer special dinner menus," he said.
+~~~ E-mail
+To: Owen Price
+From: Beatriz Santos, Santos Cheese Shop
+Date: April 10
+Subject: Evening hours
+
+Dear Mr. Price,
+
+I read about the new evening hours in the newspaper. My shop would be happy to participate on Fridays. However, I will be unable to stay open late on Saturdays because I sell at the farmers market in Lakeside early on Sunday mornings.
+
+I would also like to offer cheese tastings on Friday evenings. Is there an area of the hall where I could set up a small table?
+
+Best regards,
+Beatriz Santos
+Q: Why is the Market Hall changing its hours?
++ Shoppers asked for later hours.
+- More vendors have joined the market.
+- A new restaurant opened nearby.
+- The building was renovated.
+# 낮에 일하는 쇼핑객들의 요청
+Q: What is the Market Hall's current closing time on Fridays?
++ 6 P.M.
+- 9 P.M.
+- 5 P.M.
+- 8 P.M.
+# 9시는 지금보다 3시간 늦음 → 현재 6시
+Q: What is indicated about the vendors?
++ They can choose whether to stay open late.
+- They must offer dinner menus.
+- They will pay higher rent.
+- They all sell produce.
+# 늦게까지 열 의무는 없음
+Q: Why will Ms. Santos not stay open late on Saturdays?
++ She works at another market on Sunday mornings.
+- Her shop is closed on weekends.
+- She has a dinner event on Saturdays.
+- Her employees cannot work late.
+# 일요일 아침 일찍 Lakeside 장터
+Q: What does Ms. Santos ask Mr. Price about?
++ Space for a tasting table
+- The rent for her shop
+- Advertising in the newspaper
+- Hiring additional staff
+# 시식 테이블을 놓을 공간

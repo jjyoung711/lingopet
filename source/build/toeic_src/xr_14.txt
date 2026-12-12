@@ -1,0 +1,19 @@
+// rc_14 해설
+provided|장갑, 쓰레기봉투, 물은 제공됩니다.|will be ___: 물품은 '제공되는' 대상 → 과거분사 provided.|providing은 능동, provide는 be 뒤에 못 오고, provider는 '제공자'(사람·회사)예요.
+Some areas along the river|더러워져도 괜찮은 옷과 신발을 입으세요. (강가 일부는 진흙이 많을 수 있습니다.)|옷과 신발이 더러워질 수 있다는 안내 → 그 이유(진흙)를 덧붙이는 흐름이에요.|공원 개장 연도, 사무실 휴무, 철물점 쓰레기봉투 판매(이미 제공됨)는 맞지 않아요.
+moved|비가 많이 오면 행사는 같은 시간 일요일로 옮겨집니다.|will be ___ to Sunday: 행사는 '옮겨지는' 대상 → moved.|moving은 능동, move는 be 뒤에 못 오고, movement는 명사예요.
+largest|자원봉사자가 60명쯤 될 것으로 예상하는데, 그러면 역대 가장 큰 청소 행사가 됩니다.|our ___ cleanup ever: 소유격 + ever(역대)와 어울리는 최상급 → largest.|larger는 비교급(than 필요), large는 원급, largely는 부사예요.
+New opening hours|Westfield Mall will open one hour earlier, at 9 A.M., Monday through Saturday.|개장 시간 변경 공지예요.|새 푸드코트, 일요일 세일, 걷기 동호회가 주제가 아니에요.
+9 A.M.|open one hour earlier, at 9 A.M., Monday through Saturday|토요일도 Monday through Saturday에 포함 → 9시.|10시는 푸드코트, 11시는 일요일, 7시는 걷기 이용 시간이에요.
+Its opening time will not change|The food court will continue to open at 10 A.M. every day.|continue to → 바뀌지 않아요.|9시 개장, 일요일 휴무, 7시 개장(걷기 시간)은 틀려요.
+A projector will not start|The projector in Room B isn't turning on.|프로젝터가 켜지지 않아요.|고객 지각, 방 예약 중복, 케이블 분실은 문제가 아니에요(케이블은 꽂혀 있음).
+Using a different room|Room C is free this morning. Why don't you move there?|C실로 옮기라는 제안이에요.|고객 전화, 케이블 구매, 회의 연기는 제안하지 않았어요.
+Report a problem|I'll put in a repair request for Room B.|수리 요청 → 문제를 보고해요.|고객 맞이, 직접 수리, B실 예약은 아니에요.
+To invite an applicant to an interview|would like to invite you to an interview|면접 초대 이메일이에요.|채용 확정, 포트폴리오 요청(이미 받음), 일정 재조정은 아니에요.
+Choose an interview time|Please reply with the time that works best for you on either day.|편한 시간을 골라 답장해 달라고 해요.|포트폴리오 재전송, 전화, 온라인 시험은 요청하지 않았어요.
+A laptop|will include a short design exercise, so please bring a laptop|노트북을 가져오세요.|인쇄 이력서, 추천서, 종이 디자인 샘플은 요구하지 않았어요.
+A safety check|Our basic tune-up includes brake and gear adjustment, tire inflation, and a safety check.|기본 정비에 안전 점검이 포함돼요.|전체 청소($15)와 체인 교체($25)는 추가 옵션이고, 새 타이어는 없어요(공기 주입만).
+$60|광고: Price: $45 / Add a full cleaning for $15 / 이메일: a basic tune-up and a full cleaning|$45 + $15 = $60.|$45는 기본만, $70은 체인 교체 추가, $85는 모두 더한 값이에요.
+The shop is closed on Mondays|광고: Open Tuesday through Sunday / 이메일: drop it off on Monday morning|두 문서 연계: 월요일은 영업일이 아니에요.|청소는 제공하고, 보통 2일이면 끝나며, 마감은 6시예요.
+It is about as long as most tune-ups|광고: Most tune-ups are completed within two days. / 이메일: drop it off on Monday ~ pick it up on Wednesday|월~수 = 약 2일 → 보통 정비 기간과 비슷해요.|더 짧다, 추가 요금, 예약 필요는 언급되지 않았어요.
+On Pine Street|Bring your bike to 77 Pine Street.|파인가 77번지.|사무실 근처, 시내, 쇼핑몰이라는 말은 없어요.

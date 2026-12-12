@@ -1,0 +1,38 @@
+// rc_05 해설
+upgrade|서비스를 개선할 네트워크 업그레이드에 대해 알려 드리고자 합니다.|an ___ to our network: 관사 an 뒤 명사 자리 → upgrade(업그레이드, 명사). an upgrade to = ~의 개선.|upgraded는 과거분사, upgrades of는 복수라 an과 안 맞고, upgrading to는 -ing라 an 뒤에 어색해요.
+To reduce the impact|인터넷이 1~3시까지 최대 2시간 끊길 수 있습니다. 고객 불편을 줄이기 위해 작업을 한밤중으로 잡았습니다.|한밤중에 작업하는 '이유' → To reduce the impact on our customers.|In spite of this delay(지연에도 불구하고), As a result of the high cost(높은 비용 때문에), Instead of the original plan(원래 계획 대신)은 한밤중 작업의 이유로 맞지 않아요.
+You do not need to do|(미리 준비하실 것은 없습니다.) 작업이 끝나면 다운로드 속도가 빨라질 것입니다.|공사 안내 뒤 → 고객이 할 일이 없다는 안심 문장이 자연스러워요.|새 사무실 개점, 옛 장비 반송, 내년 요금 인상은 흐름과 관계가 없어요.
+contact|4월 23일 이후 문제가 있으면 지원팀에 연락하세요.|please + 동사원형(명령문) → contact.|contacting·contacted·to contact는 please 뒤 명령문 동사 자리에 못 와요.
+without|물을 채우고 커피 없이 한 번 작동시키세요. 제조 과정의 먼지가 제거됩니다.|먼지를 씻어 내는 첫 작동 → 커피 '없이' without.|within(~이내), among(~사이에), beside(~옆에)는 뜻이 맞지 않아요.
+firmly|뚜껑을 단단히 닫고 시작 버튼을 누르세요.|Close the lid ___: 동사(close)를 꾸미는 부사 → firmly.|firm은 형용사·명사, firmness는 명사, firmer는 비교급 형용사예요.
+The coffee will stay warm|(커피는 보온판에서 최대 2시간 따뜻하게 유지됩니다.) 최상의 결과를 위해 한 달에 한 번 청소하세요.|커피를 내린 다음 단계의 안내 → 보온 기능 설명이 자연스러워요.|회사 역사, 원두 냉장 보관, 오후의 차 이야기는 사용 설명서 흐름과 맞지 않아요.
+that|이렇게 하면 커피 맛에 영향을 줄 수 있는 물때가 쌓이는 것을 막아 줍니다.|선행사 mineral buildup(사물) + 뒤에 동사(can affect) → 주격 관계대명사 that.|what은 선행사가 있으면 못 오고, who는 사람, whose는 뒤에 명사가 와야 해요.
+To announce a community|The town of Elmwood will hold a free recycling event|마을 무료 재활용 행사 공지예요.|쓰레기 수거일 변경, 봉사자 모집, 컴퓨터 가게 광고는 아니에요.
+Tires|Paint, chemicals, and tires will not be accepted.|NOT 문제: 받지 않는 품목 = 타이어.|배터리, TV, 종이 문서는 가져올 수 있는 품목이에요.
+Proof of where they live|Proof of Elmwood residency, such as a driver's license, is required.|residency(거주) → where they live.|영수증, 신청서, 상자는 요구하지 않았어요(상자는 '최대 3상자' 제한만 있음).
+The refrigerator will be emptied|The kitchen refrigerator will be cleaned out this Friday at 4 P.M. Any food left inside ~ will be thrown away|cleaned out → emptied(비워지다).|새 냉장고 배달, 점심 제공, 주방 조기 폐쇄는 언급되지 않았어요.
+Their names and the date|Please label your food with your name and the date.|이름과 날짜를 적어요.|부서 번호, 재료 목록, 유통 기한 경고는 아니에요.
+It will be done on a regular|Going forward, the refrigerator will be cleaned every Friday afternoon.|every Friday → 정기적으로(on a regular basis).|청소 업체, 마지막 청소, 직원 요청은 나오지 않아요.
+A printer cannot be used|The printer on our floor is out of toner again.|토너가 없어 프린터를 쓸 수 없어요.|회의 취소, 계약서 오류, 비품실 잠김은 문제가 아니에요(비품실은 '비어' 있음).
+There is no toner in|Sam: There should be some in the supply closet. → Hannah: I checked. It's empty.|비품실에 토너가 있을 거라는 말에 '비었다' → 토너가 없다는 뜻.|종이, 회의실, 디자인 부서와는 관계없어요.
+Print the documents soon|The design printer is a little slow, so start now.|프린터가 느리니 지금 시작하라 → 서둘러 인쇄하라는 조언.|회의 취소, 직접 토너 주문(Ito 씨가 주문함), 종이 요청은 아니에요.
+The reopening of a museum|The Bayside Maritime Museum reopened to the public on Saturday after a two-year ~ renovation.|박물관 재개관 기사예요.|새 배 건조, 조선소 채용 박람회, 입장료 변경은 주제가 아니에요.
+It includes recorded|The new gallery features tools, photographs, and recorded interviews with former shipyard workers.|녹음 인터뷰가 있어요.|1,400만 달러는 전체 보수 비용, 학교 단체용은 '교실', 카페는 별도 시설이에요.
+[2]|The new gallery features ~ recorded interviews with former shipyard workers. [2]|넣을 문장 '그 노동자 몇 명이 개관식에 와서 추억을 나눴다'의 the workers = 바로 앞의 former shipyard workers.|[1]은 관장 인용 뒤라 workers가 아직 나오지 않았고, [3]·[4]는 카페와 입장료 이야기예요.
+$24|Admission is $12 for adults and free for children under 12.|어른 2명 × $12 = $24, 8세 아이는 무료 → $24.|$12는 어른 1명, $36은 아이까지 $12로 계산, $30은 근거 없는 금액이에요.
+Submit a budget request|Please submit your department's budget request for next year by October 10.|예산 요청서를 내라는 메모예요.|교육 참석, 인트라넷 업데이트, 재무 직원 채용은 요청하지 않았어요.
+It will not be accepted|Requests submitted in the old format will be returned.|반려된다 → 받아 주지 않는다.|더 쉽다는 말은 없고, 인트라넷에서 받는 건 '새' 템플릿이에요.
+When a request is more|Any request for an increase of more than 5 percent must include a written explanation.|5% 넘게 늘리는 요청에는 서면 설명이 필요해요.|늦은 제출, 신입 직원, 새 템플릿 사용은 조건이 아니에요.
+It offers Chinese classes|Learn Spanish, French, Japanese, or Korean|NOT 문제: 중국어는 목록에 없어요.|소규모 수업, 주말 수업, 온라인 수업은 모두 나와요.
+A test to determine|Free placement test to find your level|placement test → 수준을 알아보는 시험.|첫 주 수업, 교재, 개인 레슨은 무료로 나오지 않아요.
+By registering before|Register before December 31 and save 15 percent on your first term.|12월 31일 전 등록 시 15% 할인.|온라인 수강, 친구 동반, 두 학기 결제는 할인 조건이 아니에요.
+He received the wrong items|the package contained two gray towels and one gray bath mat (파란 수건 대신 회색 수건이 옴)|주문과 다른 물건을 받았어요.|미도착, 과다 청구, 주문 취소는 아니에요.
+Exchange some items|I would like to exchange the gray towels for the blue ones I ordered.|회색 수건을 파란 수건으로 교환하고 싶어요.|전액 환불, 추가 주문, 주소 변경은 원하지 않아요.
+On January 28|영수증: Order date: January 28|주문일은 영수증에 있어요.|2월 2일은 받은 날(이메일의 yesterday), 2월 3일은 이메일 날짜예요.
+$18.00|Bath towel — Blue — 2 — $36.00|2장에 $36 → 1장 $18.|$36은 2장 값, $22는 매트, $5는 배송비예요.
+Mr. Lucas will not have to pay|Free return shipping on all exchanges within 30 days.|교환 반송 무료 → 돈을 내지 않아도 돼요.|매장 방문, 30일 이상 소요, 새 주문 번호는 언급되지 않았어요.
+To find people to give|Call for Speakers ~ We are looking for speakers to lead 45-minute sessions|발표자 모집 공고예요.|새 컨벤션홀 광고, 판매 업체 모집, 수상자 발표가 아니에요.
+Free admission and a meal|Selected speakers ~ will receive free admission to the forum and lunch.|무료 입장 + 점심(meal).|현금, 호텔, 부스는 제공하지 않아요.
+Marketing|공고: topics such as marketing, hiring, and managing finances / 이메일: "Social Media on a Small Budget", grown our online following|두 문서 연계: SNS로 고객을 모으는 내용 = 마케팅.|채용, 재무 관리, 매장 디자인과는 관계없어요.
+She meets the experience|공고: at least five years of experience owning or managing a small business / 이메일: I have owned Delgado Flowers ~ for seven years.|두 문서 연계: 7년 운영 → 5년 이상 조건 충족.|이전 발표 경험, 2호점 계획은 없고, 8월 25일에 보내서 마감(31일) 전이에요.
+September 20|Selected speakers will be notified by September 20|선정 통보 = 9월 20일까지.|8월 25일은 이메일 날짜, 8월 31일은 지원 마감, 11월 6일은 포럼 날짜예요.

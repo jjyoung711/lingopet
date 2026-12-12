@@ -1,0 +1,51 @@
+// TOPIK 1 warm-up — number|1–2 English sentences giving the gist before reading
+1|Michael introduces himself. You will learn where he is from, what he is doing in Seoul, and what he likes.
+2|The writer introduces a family of four: what each person does and what they do together on weekends.
+3|A sunny, cool day: the writer goes to a busy park with a friend and takes pictures.
+4|The writer describes shopping at a market on Saturdays, where fruit and vegetables are cheap and fresh.
+5|A short description of the writer's small but bright room and the things in it.
+6|Last weekend the writer visited a friend who cooked bulgogi; next weekend it is the writer's turn.
+7|A quiet coffee shop in front of school is the writer's favorite place to study and chat after class.
+8|The writer's younger sibling turns ten. Find out what gifts the family gave.
+9|The writer takes a crowded bus to school every day and shares how the time passes quickly.
+10|The writer has studied Korean for six months and talks about study habits and a dream for next year.
+11|The writer describes a typical morning, from waking up to walking to school.
+12|The writer introduces a friend, Yuna, from China who sings well.
+13|The 24-hour convenience store in front of the writer's house and why it is so convenient.
+14|A rainy, chilly school day, and a hint about tomorrow's weather.
+15|The writer introduces a big, beautiful school in Seoul and its cheap, tasty cafeteria.
+16|A shopping trip to a department store: the writer finds a bag but does not buy it. Why?
+17|The writer calls Mom, talks for a long time, and plans to visit home during vacation.
+18|The writer's weekly exercise routine and how exercise makes them feel.
+19|The writer chooses a birthday present for a friend who loves books.
+20|Lunch at a restaurant with a friend: who ordered what and how it tasted.
+21|A park full of trees, flowers and puppies where the writer walks in the evening.
+22|The writer sends a package to a younger sibling. Notice what is inside and when it will arrive.
+23|Summer vacation plans: a train trip to Busan to see the sea.
+24|The writer's hobby is cooking, and friends love the food.
+25|A kind shopkeeper at the neighborhood fruit shop and what the writer bought there.
+26|A new bakery near school has become popular. Find out why.
+27|The writer watches a Korean movie with a friend and has dinner afterward.
+28|The writer's class has twelve students from many countries who study Korean together.
+29|The writer explains who is who in a family photo.
+30|The writer takes a walk after dinner and explains why it feels good.
+31|Mom makes a Korean breakfast, and today it is kimchi stew.
+32|The writer goes every day to the big, quiet school library.
+33|The writer introduces a tall younger brother who loves soccer.
+34|Shopping at a busy market with Mom, which is cheaper than the supermarket.
+35|A cold winter day with snow, a snowman and warm tea.
+36|The writer describes an apartment home on the tenth floor.
+37|The writer introduces Ms. Kim, a kind Korean teacher who sings well.
+38|Friends celebrate the writer's birthday with a cake, a song and flowers.
+39|The writer takes the bus from a stop in front of the house and explains the daily ride.
+40|How the writer spends a relaxing Saturday without school.
+41|A warm spring day at a park full of flowers.
+42|The writer's subway commute to work: fast and comfortable, but crowded in the morning.
+43|A trip to a department store with Mom and a cold-noodle lunch afterward.
+44|The writer goes to a busy bank and opens an account with help from a kind clerk.
+45|On Mom's birthday, the writer buys roses at the flower shop near home.
+46|The writer describes a blue bag and everything carried in it every day.
+47|The writer introduces Nabi, a white cat that sleeps a lot.
+48|A weekend train trip to Busan to see the sea and eat fish.
+49|The writer cooks dinner for the family today.
+50|The writer describes autumn and explains why it is their favorite season.

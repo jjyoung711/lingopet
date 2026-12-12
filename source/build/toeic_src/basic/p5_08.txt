@@ -1,0 +1,123 @@
+// Part 5 · 동사 2 · 준동사 · 비교
+Ms. Ward is considering ___ a second location in the suburbs.|opening|to open|open|opened|준동사|consider + 동명사
+The company decided ___ its prices next month.|to raise|raising|raise|raised|준동사|decide + to부정사
+Mr. Dale finished ___ the budget report late last night.|writing|to write|write|written|준동사|finish + 동명사
+The manager agreed ___ the deadline by one week.|to extend|extending|extend|extended|준동사|agree + to부정사
+We look forward to ___ you at the conference.|seeing|see|seen|have seen|준동사|look forward to + 동명사
+Employees should avoid ___ personal calls during work hours.|making|to make|make|made|준동사|avoid + 동명사
+The new software enables users ___ reports more quickly.|to create|creating|create|created|준동사|enable A to do
+Ms. Cho plans ___ the company's office in Vancouver next month.|to visit|visiting|visit|visited|준동사|plan + to부정사
+The customer requested that the package ___ by Friday.|be delivered|is delivered|delivers|delivering|동사|request that + (should) 동사원형 수동
+Please remember ___ the door when you leave.|to lock|locking|lock|locked|준동사|remember to do (잊지 말고 ~하다)
+Mr. Ito is used to ___ long hours during the busy season.|working|work|worked|works|준동사|be used to + 동명사 (~에 익숙하다)
+The manager had the technician ___ the printer.|repair|to repair|repairing|repaired|준동사|have + 사람 + 동사원형 (사역)
+Ms. Haley had her car ___ at the garage on Monday.|serviced|service|servicing|to service|준동사|have + 사물 + 과거분사 (사역 수동)
+The goal of the program is ___ customer loyalty.|to increase|increase|increased|increases|준동사|be동사 보어 → to부정사
+___ the deadline, the team worked through the weekend.|To meet|Meet|Met|Meets|준동사|목적 '~하기 위해' → To meet
+The documents ___ by the lawyer are on your desk.|reviewed|reviewing|review|reviews|준동사|명사 수식 + 검토된 → 과거분사
+The woman ___ at the front desk is the new receptionist.|sitting|sat|sits|to sit|준동사|명사 수식 + 앉아 있는 → 현재분사
+___ in 1950, the hotel is one of the oldest in the city.|Built|Building|Build|To build|준동사|분사구문: 호텔은 지어진 것 → 과거분사
+___ the report, Ms. Lee noticed several errors.|While reviewing|While reviewed|While review|While to review|준동사|접속사 + 분사: Ms. Lee가 검토하는 → 현재분사
+The museum has an exhibit ___ the history of the city.|showing|shown|shows|to showing|준동사|명사 수식 + 보여 주는 → 현재분사
+The results were very ___ to the research team.|encouraging|encouraged|encourage|encouragement|준동사|결과가 기운을 북돋움 → 현재분사 형용사
+The staff were ___ to hear about the new bonus system.|excited|exciting|excite|excitement|준동사|사람의 감정 → 과거분사
+The new policy is ___ to many employees.|confusing|confused|confuse|confusion of|준동사|정책이 혼란을 줌 → 현재분사 형용사
+It is difficult ___ a parking space downtown.|to find|finding of|find|found|준동사|It is 형용사 to do (가주어)
+The company is seeking ways ___ costs.|to reduce|reducing of|reduce|reduced|준동사|ways to do (~할 방법)
+Mr. Black stopped ___ to the store after it raised its prices.|going|to going|go|gone|준동사|stop + 동명사 (~하는 것을 그만두다)
+Ms. Ramos was the first employee ___ the award twice.|to win|winning of|won|wins|준동사|the first + 명사 + to부정사
+The team spent three weeks ___ the new website.|designing|to design|design|designed|준동사|spend + 시간 + -ing
+The manager let the interns ___ early on Friday.|leave|to leave|leaving|left|준동사|let + 목적어 + 동사원형
+Thank you for ___ our survey.|completing|complete|completed|to complete|준동사|전치사 for + 동명사
+The applicants were asked ___ a writing test.|to take|taking|take|taken|준동사|be asked to do
+The company is committed to ___ its carbon emissions.|reducing|reduce|reduced|reduction of|준동사|be committed to + 동명사
+Ms. Okafor is responsible for ___ new clients.|attracting|attract|attracted|attracts|준동사|전치사 for + 동명사
+The board refused ___ the merger proposal.|to approve|approving|approve|approved|준동사|refuse + to부정사
+We apologize for ___ any inconvenience.|causing|cause|caused|to cause|준동사|전치사 for + 동명사
+The guide suggested ___ the museum early in the morning.|visiting|to visit|visit|visited|준동사|suggest + 동명사
+The new store is expected ___ fifty new jobs.|to create|creating|create|created|준동사|be expected to do
+The workers were busy ___ the shelves before the store opened.|stocking|to stock|stock|stocked|준동사|be busy -ing
+The proposal is worth ___ in more detail.|discussing|to discuss|discuss|discussed|준동사|be worth -ing
+The manager wants all employees ___ the new safety rules.|to follow|following|follow|followed|준동사|want A to do
+The company's sales were ___ than last year's.|higher|high|highest|highly|비교|than 앞 → 비교급
+This is the ___ hotel in the city.|largest|larger|large|most large|비교|the + 최상급
+The new model is ___ expensive than the old one.|less|least|lesser|little|비교|than 앞 → less
+The second presentation was ___ more interesting than the first.|much|very|many|more|비교|비교급 강조 → much
+Of the five applicants, Ms. Silva is the ___ qualified for the job.|most|more|much|very|비교|다섯 명 중 → 최상급 the most
+The new office is twice as ___ as the old one.|large|larger|largest|largely|비교|as + 원급 + as
+Our prices are as ___ as those of our competitors.|low|lower|lowest|lowly|비교|as + 원급 + as
+The more you practice, the ___ you will become.|better|good|best|well|비교|the 비교급, the 비교급
+This year's sales were the ___ in the company's history.|highest|higher|high|highly|비교|the + 최상급
+The new camera is ___ smaller than last year's model.|even|very|so|too|비교|비교급 강조 → even
+Of all the candidates, Mr. Lee has the ___ experience.|most|more|much|many|비교|of all ~ → 최상급 the most
+The bus is ___ than the train but takes longer.|cheaper|cheap|cheapest|more cheap|비교|than 앞 → 비교급
+The meeting room on the third floor is ___ than this one.|bigger|big|biggest|more big|비교|than 앞 → 비교급
+Ms. Kim works ___ than anyone else in the office.|harder|hard|hardest|more hardly|비교|than 앞 → 비교급 부사
+The new branch is ___ the most profitable in the region.|by far|far from|so far|as far|비교|최상급 강조 → by far
+The company's profits this quarter were the ___ they have ever been.|lowest|lower|low|lowly|비교|the + 최상급
+The bridge will be completed ___ than originally planned.|earlier|early|earliest|more early|비교|than 앞 → 비교급
+The second option is ___ than the first.|more affordable|affordabler|most affordable|affordable|비교|than 앞 → more + 긴 형용사
+This is one of the ___ popular restaurants in town.|most|more|much|very|비교|one of the + 최상급 + 복수명사
+The new process is ___ efficient as the old one.|as|so|more|most|비교|as + 원급 + as
+The company has ___ employees than it did five years ago.|more|most|much|many|비교|than 앞 + 복수 명사 → more
+There is ___ traffic on the highway today than usual.|less|fewer|least|little|비교|불가산 traffic + than → less
+There were ___ complaints this month than last month.|fewer|less|least|little|비교|가산 복수 complaints + than → fewer
+The museum is ___ crowded on weekdays than on weekends.|less|least|fewer|lesser|비교|than 앞 → less crowded
+The new design is similar to the old one but ___ colorful.|more|most|much|many|비교|비교급 more + 형용사
+The report was finished ___ than we expected.|faster|fast|fastest|more fast|비교|than 앞 → 비교급 부사
+The airline has been ___ on time this year than last year.|more often|most often|oftener of|much often|비교|than 앞 → 비교급
+Ms. Bell is ___ experienced than her colleagues.|more|much|most|very|비교|than 앞 → more experienced
+The new tablet is the ___ of the three models.|lightest|lighter|light|most light|비교|of the three → 최상급
+The store's prices are ___ higher than they were last year.|slightly|slight|slighter|slightest|비교|비교급 higher를 꾸밈 → 부사
+The second floor is ___ quieter than the first floor.|much|many|very|more|비교|비교급 강조 → much
+Prices are expected to rise ___ next year.|further|farther away|furthest of|far more of|비교|더 (정도) → further
+The project took ___ longer than anyone had expected.|far|very|so|too|비교|비교급 강조 → far
+The ___ the order, the larger the discount.|bigger|big|biggest|more big|비교|the 비교급, the 비교급
+The online store is open ___ than the physical store.|longer|long|longest|more long|비교|than 앞 → 비교급
+This model is ___ reliable than any other model on the market.|more|most|much|very|비교|비교급 than any other
+Mr. Russo has been with the company ___ than any other employee.|longer|long|longest|most long|비교|비교급 than any other
+The company was founded in 1990 and ___ in Chicago.|is headquartered|headquarter|headquartering|has headquarter|동사|be headquartered in (본사가 ~에 있다)
+The manager ___ to the staff about the new schedule yesterday.|spoke|speaks|has spoken|will speak|동사|yesterday → 과거
+Each department ___ its own budget.|manages|manage|managing|are managed|동사|Each + 단수 → 단수 동사
+The list of participants ___ been updated.|has|have|having|are|동사|주어 The list(단수) → has
+A number of employees ___ asked for flexible hours.|have|has|is|was|동사|A number of + 복수 → 복수 동사
+The new guidelines ___ to all departments last week.|were sent|sent|have sent|sending|동사|지침은 보내진 것 + last week
+The factory ___ operating since 1985.|has been|is|was|have been|동사|since + 과거 → 현재완료 (단수)
+The training materials ___ prepared by the HR department.|were|was|is|has|동사|주어 materials(복수) + 수동
+Ms. Kim, together with her team, ___ the award.|received|have received|receive|are receiving|동사|together with는 수에 영향 없음 → 단수 주어 과거
+Every one of the seats ___ already taken.|was|were|are|have been|동사|Every one of + 복수명사 → 단수 동사
+The cost of living ___ risen sharply in the past year.|has|have|having|is|동사|주어 cost(단수) → has
+The furniture in the lobby ___ replaced last year.|was|were|have been|are|동사|furniture(불가산) → 단수
+Many of the products ___ made in Korea.|are|is|was|has been|동사|Many of + 복수 → 복수
+The data ___ that sales are improving.|show|shows of|showing|to show|동사|data(복수 취급) → show
+Ms. Lin ___ the company for ten years by next March.|will have led|has led|leads|led|동사|by next March → 미래완료
+The new CEO ___ the company's direction since she arrived.|has changed|changes|will change|changing|동사|since + 과거 → 현재완료
+The office ___ by a cleaning crew every evening.|is cleaned|cleans|cleaning|has cleaned|동사|사무실은 청소되는 것 → 수동
+I ___ the report to you as soon as it is ready.|will send|sent|have sent|was sending|동사|as soon as(미래) + 주절 미래
+The hotel guests ___ breakfast when the fire alarm rang.|were eating|eat|have eaten|will eat|동사|과거 순간 진행 → 과거진행
+The package ___ to the wrong address last week.|was sent|sent|has sent|sends|동사|소포는 보내지는 것 + last week
+Our company ___ its fiftieth anniversary next year.|will celebrate|celebrated|has celebrated|celebrating|동사|next year → 미래
+The new employees ___ how to use the system by their supervisor.|were shown|showed|have shown|showing|동사|직원은 보여 받는 쪽 → 수동
+When Mr. Kwan arrived, the meeting ___ already ended.|had|has|have|is|동사|도착(과거)보다 먼저 → 과거완료
+The store ___ closed for renovations since last week.|has been|is|was|had|동사|since → 현재완료
+The supervisor demanded that the error ___ immediately.|be corrected|is corrected|corrects|correcting|동사|demand that + (should) 동사원형 수동
+The construction crew ___ the road by the end of next week.|will have repaired|has repaired|repaired|repairs|동사|by the end of next week → 미래완료
+The new product line ___ well since it was launched.|has sold|sells|sold|will sell|동사|since → 현재완료
+The parcels ___ in the storage room until they are picked up.|will be kept|kept|have kept|keeping|동사|소포는 보관되는 것 + until(미래)
+The CEO ___ the new strategy at next week's meeting.|will outline|outlined|has outlined|outlining|동사|next week → 미래
+The number of visitors ___ every summer.|increases|increase|increasing|are increased|동사|The number of → 단수 동사
+The seminar ___ by over two hundred people last year.|was attended|attended|has attended|attends|동사|세미나는 참석받는 것 + last year
+The chef ___ in Paris before he opened his own restaurant.|had trained|has trained|trains|is training|동사|개업(과거)보다 먼저 → 과거완료
+Ms. Osei ___ in charge of the marketing team since January.|has been|is|was|had been|동사|since January → 현재완료
+The airline ___ more flights to Asia next spring.|will add|added|has added|adding|동사|next spring → 미래
+The broken chairs ___ by the maintenance staff tomorrow.|will be removed|will remove|removed|have removed|동사|의자는 치워지는 것 + tomorrow
+The interview ___ about thirty minutes.|will last|will be lasted|lasting|lasted by|동사|last는 자동사 (수동 불가)
+The company ___ to change its name next year.|is planning|plans to|planning|is planned|동사|be planning to (계획 중)
+The proposal ___ carefully by the committee next week.|will be reviewed|reviewed|will review|has reviewed|동사|제안서는 검토되는 것 + next week
+The price of the ticket ___ a free drink.|includes|include|including|is included|동사|단수 주어 + 목적어 → 능동
+The restaurant ___ a new chef last month.|hired|hires|has hired|hiring|동사|last month → 과거
+Since the new road opened, traffic ___ much lighter.|has been|was|is being|had been|동사|Since + 과거 → 현재완료
+The supplier ___ us that the order will arrive late.|has informed|has announced|has said|has told to|동사|inform + 사람 + that
+Our team ___ the project before the director returned.|had completed|has completed|completes|will complete|동사|returned(과거)보다 먼저 → 과거완료
+If the shipment ___ late, we will contact the customer.|arrives|will arrive|arrived|arriving|동사|조건절 현재
+The new policy requires that each employee ___ a security badge.|wear|wears|wore|wearing|동사|require that + (should) 동사원형

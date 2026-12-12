@@ -1,0 +1,7 @@
+LingoPet Mandarin guided lessons and pronunciation lookup
+
+Syllable recordings by Chen Wang with Hugo Lopez and Nicolas Vion (audio-cmn). CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0/
+Word recordings by Yue Tan (Shtooka Project), processed by Hugo Lopez. CC BY-SA 3.0 US. https://creativecommons.org/licenses/by-sa/3.0/us/
+Source and track naming: https://github.com/hugolpz/audio-cmn . Core additions use the original 64k MP3 recordings; lookup additions use the original 24k-abr MP3s. Audio bytes are unmodified and packaged by first letter as base64 JSON. The matching credits are reachable from the app’s sound charts. Existing LingoPet recordings and illustrations are reused in place.
+
+Searchable Pinyin spellings and example Han characters are derived from Unicode 17.0.0 Unihan kMandarin and kTGH. The selected example is from the 2013 Table of General Standard Chinese Characters and uses its preferred Mainland reading where two values exist. Only entries with a matching syllable recording were included. The index is not a complete list of polyphonic, dialectal, or literary readings. Data: https://github.com/unicode-org/unicodetools/tree/main/unicodetools/data/ucd/17.0.0/Unihan . The Unicode License v3 is included in pinyin/unicode-LICENSE.txt.

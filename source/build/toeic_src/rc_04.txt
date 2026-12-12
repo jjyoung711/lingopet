@@ -1,0 +1,337 @@
+// Part 6 · 7 — 4
+
+=== 6 | article
+~~~ Article
+Northfield Gets Its First Electric Buses
+
+NORTHFIELD (June 3) — The city of Northfield introduced six electric buses on Monday as part of its plan to reduce air pollution. The new buses are quieter than the diesel buses they {1}, and they produce no exhaust.
+
+Mayor Linda Shaw rode one of the buses on its first trip. "Residents have been asking for cleaner public transportation for years," she said. {2}
+
+The city plans to replace its entire fleet of forty buses by 2030. Funding for the project comes {3} from a national clean-energy grant. Riders will not see any change in {4}, which will remain $2 per trip.
+Q:
++ replace
+- replaced by
+- replacing
+- replacement
+# 관계절 안 동사 자리 (주어 they) → replace
+Q:
++ "Today, we are finally delivering on that request."
+- "The city council will meet again next month."
+- "Diesel fuel prices rose sharply last year."
+- "I have lived in Northfield for twenty years."
+# 주민의 요청 → 오늘 드디어 응답한다는 흐름
+Q:
++ mainly
+- main
+- mainland
+- maintain
+# 동사 comes를 꾸밈 → 부사 (주로)
+Q:
++ fares
+- fairs
+- fees of
+- fines
+# 버스 요금 = fares
+
+=== 6 | e-mail
+~~~ E-mail
+To: Workshop Participants
+From: Lucia Ferrante
+Date: September 8
+Subject: Tomorrow's workshop
+
+Dear Participants,
+
+Thank you for {1} for tomorrow's workshop on effective presentations. The workshop will begin at 9:30 A.M. in Room 210 of the Darrow Business Center.
+
+Please bring a laptop if you have one. {2} you will practice creating slides during the second half of the session. If you do not have a laptop, one {3} for you.
+
+{4} I look forward to meeting you all.
+
+Best regards,
+Lucia Ferrante
+Q:
++ registering
+- register
+- registered
+- registers
+# 전치사 for 뒤 동명사
+Q:
++ Because
+- Although
+- Unless
+- Whereas
+# 노트북을 가져오라는 이유 → Because
+Q:
++ will be provided
+- will provide
+- provided
+- providing
+# 노트북은 제공되는 것 + 미래 → 미래 수동
+Q:
++ Coffee and light snacks will be served during the break.
+- Our next workshop will focus on writing skills.
+- The business center was renovated last year.
+- Slides should not contain too much text.
+# 마지막 안내 사항 → 휴식 시간 다과
+
+=== 7 | notice
+~~~ Notice
+Clearwater Park — Trail Closure
+
+The Ridge Trail will be closed from October 6 to October 20 while workers repair a damaged bridge. Hikers can use the River Trail, which connects to the same parking area and offers similar views.
+
+All other trails in Clearwater Park will remain open. Visitors are reminded that dogs must be kept on a leash at all times.
+
+For updates, visit www.clearwaterpark.org or call the visitor center at 555-0177.
+Q: Why will the Ridge Trail be closed?
++ A bridge needs repairs.
+- A new parking area is being built.
+- The weather has been dangerous.
+- Wildlife has been seen on the trail.
+# 망가진 다리 수리
+Q: What is suggested about the River Trail?
++ It is an alternative to the Ridge Trail.
+- It will also be closed in October.
+- It does not allow dogs.
+- It is the longest trail in the park.
+# 같은 주차장으로 이어지고 비슷한 경치 → 대체 길
+Q: What are visitors reminded to do?
++ Keep dogs on a leash
+- Call before visiting
+- Park only in marked areas
+- Stay on the River Trail
+# 개는 늘 목줄
+
+=== 7 | text message chain
+~~~ Text-message chain
+Marco Silva (8:40 A.M.): Are you coming to the office today? The heating system isn't working.
+Dina Patel (8:42 A.M.): I'm on the train now. How cold is it?
+Marco Silva (8:43 A.M.): Pretty cold. Most people are wearing their coats.
+Dina Patel (8:45 A.M.): Has anyone called building maintenance?
+Marco Silva (8:46 A.M.): Yes, someone is coming at ten.
+Dina Patel (8:47 A.M.): In that case, I'll work from the café across the street until then.
+Q: What is the problem at the office?
++ The heating is not working.
+- The Internet is down.
+- The train is delayed.
+- The café is closed.
+# 난방 고장
+Q: At 8:43 A.M., what does Mr. Silva mean when he writes, "Pretty cold"?
++ The office is uncomfortable.
+- The weather outside is nice.
+- He forgot his coat.
+- He prefers the café.
+# 많은 사람이 외투를 입을 만큼 추움
+Q: What will Ms. Patel most likely do?
++ Work somewhere else for a while
+- Call building maintenance
+- Go back home
+- Buy a heater
+# 10시까지 길 건너 카페에서 일함
+
+=== 7 | letter
+~~~ Letter
+Hollis & Reed Publishing
+220 King Street
+Boston, MA 02110
+
+March 2
+
+Ms. Clara Jensen
+14 Orchard Lane
+Salem, MA 01970
+
+Dear Ms. Jensen,
+
+Thank you for sending us your manuscript, A Year by the Sea. Our editors enjoyed reading it, and we would like to publish it next spring.
+
+Enclosed you will find two copies of our standard contract. Please read it carefully, sign both copies, and return one to us in the envelope provided. If you have questions about any of the terms, feel free to call me.
+
+Once we receive the signed contract, your editor, Mr. Paul Chen, will contact you to discuss the next steps.
+
+Sincerely,
+Nora Hollis
+Senior Editor
+Q: Why did Ms. Hollis write the letter?
++ To offer to publish a book
+- To reject a manuscript
+- To request changes to a story
+- To invite a writer to an event
+# 내년 봄에 출판하고 싶다고 알림
+Q: What is Ms. Jensen asked to do?
++ Sign and send back a document
+- Call Mr. Chen immediately
+- Visit the publisher's office
+- Send another copy of her manuscript
+# 계약서 두 부에 서명 후 한 부 반송
+Q: Who most likely is Mr. Chen?
++ An editor at Hollis & Reed
+- Ms. Jensen's lawyer
+- A bookstore owner
+- A fellow writer
+# your editor, Mr. Paul Chen
+
+=== 7 | article
+~~~ Article
+Local Bakery Wins National Award
+
+ASHTON (August 15) — Crumb & Co., a small bakery on Ashton's Main Street, has won first prize in the National Bread Competition. Owner Felipe Ortega entered his olive and rosemary loaf, which beat more than 300 entries from across the country.
+
+Mr. Ortega opened the bakery eight years ago after working as a chef in several hotels. [1] He still arrives at 4 A.M. every day to bake. [2]
+
+Since the award was announced, the bakery has been busier than ever. [3] "We sold out of the olive loaf by 9 A.M. on Saturday," said Mr. Ortega. To meet demand, he plans to hire two more bakers. [4]
+Q: What is the article mainly about?
++ A bakery's success in a competition
+- The opening of a new bakery
+- A shortage of baking ingredients
+- A cooking class for children
+# 전국 대회 1등
+Q: What is indicated about Mr. Ortega?
++ He used to work in hotels.
+- He started baking eight months ago.
+- He judges bread competitions.
+- He plans to open a second store.
+# 여러 호텔에서 요리사로 일함
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Customers have been lining up outside the door before it opens."
+- [1]
+- [2]
++ [3]
+- [4]
+# 상 받은 뒤 더 바빠졌다는 문장 바로 뒤
+Q: What does Mr. Ortega plan to do?
++ Hire additional staff
+- Enter another competition
+- Change his opening hours
+- Move to a larger building
+# 제빵사 두 명 더 채용
+
+=== 7 | form
+~~~ Form
+Westfield Medical Center — Patient Feedback
+
+Date of visit: May 21
+Department: Physical Therapy
+
+| Question | Rating (1–5) |
+| How easy was it to make an appointment? | 4 |
+| How long did you wait before your appointment? | 2 |
+| How helpful was your therapist? | 5 |
+| How clean was the facility? | 5 |
+
+Comments: My therapist, Ms. Hayes, was excellent, and my shoulder feels much better. However, I waited almost forty minutes past my appointment time. Please consider adding more staff at the front desk.
+
+Name (optional): Ben Carver
+Q: What department did Mr. Carver visit?
++ Physical therapy
+- Dentistry
+- Emergency care
+- Eye care
+# Department: Physical Therapy
+Q: What did Mr. Carver rate lowest?
++ The waiting time
+- The cleanliness
+- His therapist
+- Making an appointment
+# 대기 시간 2점
+Q: What does Mr. Carver suggest?
++ Hiring more front desk staff
+- Extending the opening hours
+- Offering online appointments
+- Moving the therapy department
+# 접수 직원을 늘려 달라
+
+=== 7 | e-mail
+~~~ E-mail
+To: Amir Haddad
+From: Kelsey Moore
+Date: December 1
+Subject: Holiday party
+
+Hi Amir,
+
+I'm organizing this year's holiday party, and I'd like your help. Last year you took great photos at the summer picnic. Would you be willing to take pictures at the party on December 19?
+
+The party will be at the Lantern Room, the same place as last year. It starts at 6 P.M., but I'd ask you to arrive around 5:30 to take some photos of the decorations before guests arrive.
+
+Let me know if you're available. Of course, you'll have plenty of time to enjoy the food, too!
+
+Kelsey
+Q: What is the purpose of the e-mail?
++ To ask a coworker to take photographs
+- To invite a coworker to a picnic
+- To book a room for a party
+- To thank a coworker for a gift
+# 파티 사진을 찍어 달라는 부탁
+Q: What is suggested about Mr. Haddad?
++ He took pictures at a previous company event.
+- He organized last year's holiday party.
+- He works at the Lantern Room.
+- He cannot attend the party.
+# 여름 소풍 때 사진을 잘 찍음
+Q: What time is Mr. Haddad asked to arrive?
++ At 5:30 P.M.
+- At 5:00 P.M.
+- At 6:00 P.M.
+- At 6:30 P.M.
+# around 5:30
+
+=== 7 | web page+e-mail
+~~~ Web page
+Sunrise Tours — Day Trips from Lisbon
+
+Coastal Villages Tour
+Visit three fishing villages and enjoy a seafood lunch. Departs daily at 8 A.M. Price: €65
+
+Sintra Palaces Tour
+Explore two historic palaces and the town of Sintra. Departs Tuesday, Thursday, and Saturday at 9 A.M. Price: €80 (palace entrance fees included)
+
+Wine Country Tour
+Visit two family-owned vineyards with tastings. Departs Friday and Sunday at 10 A.M. Price: €90. Participants must be 18 or older.
+
+All tours include hotel pickup and an English-speaking guide. Book at least 24 hours in advance.
+~~~ E-mail
+To: info@sunrisetours.com
+From: Hyejin Park
+Date: July 8
+Subject: Booking
+
+Hello,
+
+I would like to book a tour for my family on Thursday, July 10. There will be four of us: my husband, me, and our two children, ages 9 and 12. We are interested in history, so we would like to see some old buildings. We are staying at the Hotel Avenida.
+
+Could you also tell me whether lunch is included?
+
+Thank you,
+Hyejin Park
+Q: Which tour departs every day?
++ Coastal Villages Tour
+- Sintra Palaces Tour
+- Wine Country Tour
+- None of the tours
+# Departs daily
+Q: What is included in all tours?
++ Transportation from the hotel
+- A seafood lunch
+- Entrance fees
+- Wine tastings
+# 모든 투어에 호텔 픽업
+Q: Which tour will Ms. Park most likely book?
++ Sintra Palaces Tour
+- Coastal Villages Tour
+- Wine Country Tour
+- A private tour
+# 목요일 출발 + 역사적 건물
+Q: Why would the Wine Country Tour not be suitable for Ms. Park's family?
++ Her children are too young.
+- It is too expensive.
+- It does not include a guide.
+- It departs too early.
+# 18세 이상만 참가
+Q: How much would the tour cost for Ms. Park's family if each person pays the listed price?
++ €320
+- €260
+- €360
+- €240
+# €80 × 4명

@@ -1,0 +1,176 @@
+{
+  "id": "zh.hsk3.02",
+  "level": 3,
+  "topicNumber": 2,
+  "nameKo": "학습·성취",
+  "nameEn": "Learning",
+  "words": [
+    {
+      "id": "zh.hsk.65b9-6cd5",
+      "rank": 1,
+      "hanzi": "方法",
+      "pinyin": "fāngfǎ",
+      "en": "method",
+      "ko": "방법",
+      "image": "zv/art/h3/02-01.webp",
+      "pictureDescriptionEn": "Step-by-step picture instructions for tying a knot.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e86-89e3",
+      "rank": 2,
+      "hanzi": "了解",
+      "pinyin": "liǎojiě",
+      "en": "to understand; to learn about",
+      "ko": "이해하다, 알아보다",
+      "image": "zv/art/h3/02-02.webp",
+      "pictureDescriptionEn": "Learner examining how a mechanism works.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.52aa-529b",
+      "rank": 3,
+      "hanzi": "努力",
+      "pinyin": "nǔlì",
+      "en": "to make an effort",
+      "ko": "노력하다",
+      "image": "zv/art/h3/02-03.webp",
+      "pictureDescriptionEn": "Student practicing hard with effort sweat mark.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6ce8-610f",
+      "rank": 4,
+      "hanzi": "注意",
+      "pinyin": "zhùyì",
+      "en": "to pay attention",
+      "ko": "주의를 기울이다",
+      "image": "zv/art/h3/02-04.webp",
+      "pictureDescriptionEn": "Student focuses intently on caution sign.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8bed-8a00",
+      "rank": 5,
+      "hanzi": "语言",
+      "pinyin": "yǔyán",
+      "en": "language",
+      "ko": "언어",
+      "image": "zv/art/h3/02-05.webp",
+      "pictureDescriptionEn": "Different people exchanging speech bubbles around globe.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7b80-5355",
+      "rank": 6,
+      "hanzi": "简单",
+      "pinyin": "jiǎndān",
+      "en": "simple",
+      "ko": "간단하다",
+      "image": "zv/art/h3/02-06.webp",
+      "pictureDescriptionEn": "Simple puzzle with just two pieces.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.63d0-9ad8",
+      "rank": 7,
+      "hanzi": "提高",
+      "pinyin": "tígāo",
+      "en": "to improve; to raise",
+      "ko": "높이다, 향상시키다",
+      "image": "zv/art/h3/02-07.webp",
+      "pictureDescriptionEn": "Student improves from lower to higher stair.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5bb9-6613",
+      "rank": 8,
+      "hanzi": "容易",
+      "pinyin": "róngyì",
+      "en": "easy",
+      "ko": "쉽다",
+      "image": "zv/art/h3/02-08.webp",
+      "pictureDescriptionEn": "A student solves a simple maze and smiles.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b36-4"
+    },
+    {
+      "id": "zh.hsk.660e-767d",
+      "rank": 9,
+      "hanzi": "明白",
+      "pinyin": "míngbai",
+      "en": "to understand clearly",
+      "ko": "이해하다, 분명하다",
+      "image": "zv/art/h3/02-09.webp",
+      "pictureDescriptionEn": "Student finally sees answer, bright lightbulb.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.96be",
+      "rank": 10,
+      "hanzi": "难",
+      "pinyin": "nán",
+      "en": "difficult",
+      "ko": "어렵다",
+      "image": "zv/art/h3/02-10.webp",
+      "pictureDescriptionEn": "A student struggles with a complicated maze.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b36-3"
+    },
+    {
+      "id": "zh.hsk.6c34-5e73",
+      "rank": 11,
+      "hanzi": "水平",
+      "pinyin": "shuǐpíng",
+      "en": "level of ability",
+      "ko": "수준, 실력",
+      "image": "zv/art/h3/02-11.webp",
+      "pictureDescriptionEn": "Skill gauge with three levels marked.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6210-7ee9",
+      "rank": 12,
+      "hanzi": "成绩",
+      "pinyin": "chéngjì",
+      "en": "grades; results",
+      "ko": "성적, 성과",
+      "image": "zv/art/h3/02-12.webp",
+      "pictureDescriptionEn": "Graded paper with stars beside student.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.56de-7b54",
+      "rank": 13,
+      "hanzi": "回答",
+      "pinyin": "huídá",
+      "en": "to answer",
+      "ko": "대답하다",
+      "image": "zv/art/h3/02-13.webp",
+      "pictureDescriptionEn": "Student answers a raised question, pointing to solution.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8ba4-771f",
+      "rank": 14,
+      "hanzi": "认真",
+      "pinyin": "rènzhēn",
+      "en": "serious; diligent",
+      "ko": "성실하다, 진지하다",
+      "image": "zv/art/h3/02-14.webp",
+      "pictureDescriptionEn": "Careful diligent student checking work.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.9875",
+      "rank": 15,
+      "hanzi": "页",
+      "pinyin": "yè",
+      "en": "page",
+      "ko": "쪽, 페이지",
+      "image": "zv/art/h3/02-15.webp",
+      "pictureDescriptionEn": "One page turning in an open book.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

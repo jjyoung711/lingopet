@@ -1,0 +1,33 @@
+// rc_11 해설
+checked out|손님이 체크아웃한 후 객실 청소 직원이 214호에서 은색 시계를 발견했습니다.|after you ___: 과거 이야기(found) + 주어 you + 능동 → checked out.|check out은 현재라 시제가 안 맞고, checking out은 동사가 아니며, had been checked out은 수동이라 '당신이 체크아웃되었다'가 돼요.
+free of|저희가 무료로 우편 발송해 드리겠습니다.|free of charge = 무료로. 통째로 외우세요.|free from to·without of는 전치사가 겹친 틀린 형태이고, instead는 '대신에'예요.
+We will need your mailing|(우편 주소와 시계에 대한 간단한 설명이 필요합니다.) 다시 뵙기를 기대합니다.|시계를 우편으로 보내 주겠다 → 그러려면 주소와 확인용 설명이 필요하다는 흐름이에요.|식당 영업시간, 객실 전망, 체크아웃 시간은 분실물 안내 흐름과 관계없어요.
+welcoming|세이브리즈 인에서 다시 모시기를 기대합니다.|look forward to + -ing → welcoming.|welcome은 동사원형이라 틀리고, welcomed·welcomes는 to 뒤에 못 와요.
+instead|다음 주부터 모든 물품 요청은 제게 이메일로 보내는 대신 온라인 요청 양식으로 제출해야 합니다.|___ of e-mailing: instead of = ~대신에.|because of는 '~때문에'라 뜻이 반대가 되고, rather는 rather than, despite는 of가 없어야 해요.
+processed|요청은 매주 화요일과 목요일에 처리됩니다.|will be ___: 요청은 '처리되는' 대상 → processed.|processing은 능동, process는 be 뒤에 못 오고, processes는 3인칭이에요.
+Urgent requests should be marked|물품은 보통 영업일 2일 안에 도착합니다. (급한 요청은 양식에 '급함'이라고 표시하세요.)|정해진 처리 일정 → 급할 때의 예외 안내가 자연스럽게 이어져요.|창고 페인트, 프린터 교체, 파란 펜 선호는 흐름과 관계없어요.
+completely|물품이 완전히 떨어지기 전에 미리 주문하세요.|before you ___ run out: 동사(run out)를 꾸미는 부사 → completely.|complete는 형용사·동사, completion은 명사, completes는 동사예요.
+Older residents|help residents aged 60 and older|60세 이상 = 나이 든 주민.|소상공인, 대학생, 신입 회계사는 대상이 아니에요.
+On Wednesday afternoons|every Wednesday in March from 1 P.M. to 4 P.M.|3월 매주 수요일 오후 1~4시.|평일 매일, 주말 아침, 한 달에 한 번은 틀려요.
+Last year's tax return|Bring all tax documents from the past year and a copy of last year's tax return.|작년 세금 신고서 사본을 가져와요.|무료라 비용이 없고, 진단서나 컴퓨터는 필요 없어요.
+To invite her to speak|Would you be willing to give the opening talk on June 10?|개회 강연을 부탁해요.|논문 검토, 연구직 제안, 기부 요청이 아니에요.
+He read an article she wrote|I recently read your article on protecting wetlands|그녀의 글을 읽었어요.|강연 참석, 동료 추천, TV는 언급되지 않았어요.
+Free conference meals|We would cover your travel and hotel costs and offer a speaker's fee of $1,000.|NOT 문제: 식사는 언급되지 않았어요.|강연료, 교통비, 호텔비는 모두 제공해요.
+Buy some milk|Are you still at the store? We're out of milk at the café.|가게에 있으면 우유를 사 달라는 거예요.|카페 열기, 온라인 주문, 가게 문 닫기는 부탁하지 않았어요.
+He cannot buy exactly what was|Fatima: Six cartons ~ → Diego: They only have four of the large ones.|6개가 필요한데 큰 것은 4개뿐 → 요청대로는 살 수 없다는 뜻이에요.|가게 마감, 가격, 이미 충분히 샀다는 뜻이 아니에요.
+Deliver the milk to the café|I'll drop them off on my way home.|집에 가는 길에 카페에 내려 줄 거예요.|다른 가게, 공급업체 전화, 곧장 귀가는 아니에요.
+For repairs|Engineers will replace the bridge's road surface and repair its supporting cables.|도로면 교체와 케이블 수리 → 보수.|축제, 점검만, 새 도로 건설은 아니에요.
+Offer additional ferry service|the city will run extra ferry trips across the river during morning and evening rush hours|출퇴근 시간 페리 추가 운행.|임시 다리, 버스 요금 인하, Union 다리 폐쇄는 언급되지 않았어요.
+[3]|To help, the city will run extra ferry trips across the river during morning and evening rush hours. [3]|넣을 문장 '폐쇄 기간 페리표는 반값이다'는 페리 추가 운행 이야기 바로 뒤에 와야 해요.|[1]·[2]는 Union 다리와 대중교통 권장, [4]는 보행자 이야기 뒤라 페리와 이어지지 않아요.
+People walking or riding bicycles|Pedestrians and cyclists will still be able to cross the Morrow Bridge on a protected walkway.|보행자와 자전거 이용자.|버스, 응급 차량, 배달 트럭은 언급되지 않았어요.
+Clothing and banners|T-shirts with club logo / Race banners|티셔츠(옷)와 현수막.|운동화, 대회 티켓, 물병은 주문하지 않았어요.
+$62.00|Club discount (10%) — −$62.00|할인액 = $62.|$40은 디자인비, $9는 티셔츠 단가, $55.80은 잘못 계산한 값이에요.
+It must be made when the items|Payment is due at pickup.|찾을 때 결제 → 수령 시 결제.|선결제, 할부, 5월 2일 전 결제는 아니에요.
+People with library cards|six study rooms ~ that can be reserved by library card holders|도서관 카드 소지자.|직원 전용, 18세 미만 전용, 유료 예약은 아니에요.
+Three hours|Rooms may be reserved for up to three hours per day.|하루 최대 3시간.|1시간, 6시간(정원 6명에서 만든 함정), 1주(미리 예약 가능 기간)는 틀려요.
+Drinks with lids|Food is not permitted in the study rooms, but covered drinks are allowed.|covered drinks → 뚜껑 있는 음료.|간식, 식사는 음식이라 금지이고, 반려동물은 언급되지 않았어요.
+Four|the council will select four artists|4명 선발.|Three는 요구 사진 수, Two는 Mensah 씨가 낸 사진 수예요.
+Money for supplies and their work|Each selected artist will receive $3,000 for materials and payment.|재료비와 작업비로 3,000달러.|미술 수업, 갤러리 공간, 여행은 아니에요.
+He meets the residency requirement|이메일: Artists must live in Maple Valley or a neighboring town. / 양식: Riverton (neighboring town)|두 문서 연계: 이웃 도시 거주 → 조건 충족.|시내 거주(아님), 도서관 벽화 경력, 이미 선정(4월 10일 발표)은 틀려요.
+He did not include enough photos|이메일: include at least three photos / 양식: Photos of previous work attached: 2|두 문서 연계: 3장 이상 필요한데 2장만 냈어요.|마감 위반, 사유 건물, 설명 누락은 문제가 아니에요(도서관은 공공 건물).
+In the summer|painting will take place in June and July|6~7월 = 여름.|2월은 이메일 날짜, 3월은 마감, 4월은 발표예요.

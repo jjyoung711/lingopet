@@ -1,0 +1,121 @@
+// Part 5 · 접속사 · 대명사 · 관계사
+___ the weather improves, the outdoor concert will be canceled.|Unless|If|Because|Since|접속사|날씨가 좋아지지 '않으면' 취소 → Unless
+The meeting was rescheduled ___ several team members were traveling.|because|because of|due to|despite|접속사|절(주어+동사) 앞 이유 → because
+___ the product is popular, it is often out of stock.|Because|Although|Unless|Whereas|접속사|인기가 많아서 자주 품절 → 이유
+Please turn off all equipment ___ you leave the laboratory.|before|during|prior|until then|접속사|절 앞 시간 → before
+___ Ms. Tran was on vacation, Mr. Bell handled her clients.|While|During|Meanwhile|Throughout|접속사|절 앞 '~하는 동안' → While
+The project will be finished on time ___ no further problems arise.|provided that|in case of|unless|so that|접속사|~라는 조건이면 → provided that
+___ the hotel is expensive, it is always fully booked.|Although|Because|Despite|In spite of|접속사|절 앞 양보 → Although
+We will send you the tickets ___ we receive your payment.|as soon as|as well as|so as|as much as|접속사|~하자마자 → as soon as
+Bring an umbrella ___ it rains during the tour.|in case|in case of|so that|even|접속사|~할 경우에 대비해 + 절 → in case
+The manager asked ___ anyone had seen the missing file.|whether|that|what|which|접속사|~인지 아닌지 → whether
+The new system is faster ___ easier to use.|and|but also|nor|or neither|접속사|faster and easier (둘을 나란히)
+Customers can pay either online ___ in the store.|or|and|nor|but|접속사|either A or B
+Neither the manager ___ her assistant was available to answer questions.|nor|or|and|but|접속사|neither A nor B
+The report was not only detailed ___ also easy to understand.|but|and|so|yet|접속사|not only A but also B
+Both the sales team ___ the design team will attend the meeting.|and|or|nor|with|접속사|both A and B
+___ you have completed the form, please return it to the front desk.|Once|Unless|Although|Whether|접속사|일단 ~하면 → Once
+The store will be closed ___ the renovations are complete.|until|by|during|since then|접속사|절 앞 '~할 때까지' → until
+Ms. Diaz worked late ___ she could finish the report on time.|so that|so as|in order|such that|접속사|~하기 위해 + 절 → so that
+The airline will refund your ticket ___ the flight is canceled.|if|unless|whether or|even so|접속사|조건 → if
+___ the price is high, the quality of the product is excellent.|Although|Despite|However|Because|접속사|절 앞 양보 → Although
+The event was so popular ___ tickets sold out in an hour.|that|than|then|which|접속사|so ~ that (너무 ~해서)
+Mr. Chen will join the meeting ___ his flight arrives on time.|if|unless|despite|whereas|접속사|조건 → if
+The company hired more staff ___ demand had increased.|since|since then|due|owing|접속사|이유 접속사 since + 절
+Sales in Europe rose, ___ sales in Asia fell slightly.|whereas|despite|nevertheless|unless|접속사|대조 접속사 whereas + 절
+___ he joined the company, Mr. Kim has led three major projects.|Since|For|During|While|접속사|~한 이래로 + 현재완료 → Since
+Please let us know ___ you will attend the dinner.|whether|that|what|which|접속사|참석할지 '여부' → whether
+The printer is not working, ___ please use the one on the third floor.|so|but|or|yet|접속사|그래서 → so
+The product is affordable ___ reliable, which makes it popular.|as well as|as soon as|so that|even though|접속사|A as well as B (B뿐 아니라 A도)
+___ the deadline is next week, the team has already finished.|Even though|Even|Despite|In spite of|접속사|절 앞 양보 → Even though
+Employees may leave early ___ they have finished their work.|as long as|as far|as much|so long|접속사|~하는 한 → as long as
+The new branch opened ___ the company had planned.|as|so|such as|unlike|접속사|계획했던 '대로' → as (절 앞)
+___ the shipment arrives, we will contact you immediately.|As soon as|As well as|So that|Even if|접속사|도착하자마자
+It is unclear ___ the merger will be approved.|whether|what|which|who|접속사|합병이 승인될지 '여부' → whether
+The seminar was informative, ___ it was a little too long.|although|despite|because of|so that|접속사|양보 → although
+The office will be painted ___ employees are on holiday.|while|during|meanwhile|throughout|접속사|절 앞 '~하는 동안' → while
+Mr. Ruiz was late ___ his train was delayed.|because|because of|due to|so|접속사|절 앞 이유 → because
+___ you need help, please contact the front desk.|If|Unless|Although|Whereas|접속사|조건 → If
+The prices are reasonable, and the service is excellent, ___.|too|either|neither|also not|접속사|긍정문 끝 '~도' → too
+The training session will start ___ everyone has arrived.|after|after that|afterward|later|접속사|절 앞 시간 → after
+Ms. Kaur asked ___ the report could be finished by Friday.|if|that|what|which|접속사|~인지 → if
+The company will grow ___ it continues to innovate.|as long as|as soon|so long|as far|접속사|~하는 한 → as long as
+The hotel is near the beach, ___ makes it popular with families.|which|what|that|it|관계사|앞 절 전체를 받는 계속적 용법 → which
+The manager, ___ office is on the fifth floor, will interview you.|whose|who|whom|which|관계사|뒤에 명사(office) → 소유격 whose
+Candidates ___ have experience in sales are preferred.|who|which|whose|whom|관계사|사람 선행사 + 주어 자리 → who
+The report ___ you requested is attached to this e-mail.|that|who|what|whose|관계사|사물 선행사 + 목적어 자리 → that
+The city ___ the conference will be held is known for its museums.|where|which|what|when|관계사|장소 선행사 + 완전한 절 → where
+This is the day ___ the new store will open.|when|which|where|what|관계사|시간 선행사 + 완전한 절 → when
+___ you need is a good night's sleep before the exam.|What|That|Which|Whatever it|관계사|선행사 없는 '~하는 것' → What
+Employees ___ wish to attend the workshop should register by Friday.|who|whom|whose|which|관계사|사람 + 주어 자리 → who
+The consultant with ___ we worked last year has retired.|whom|who|which|that|관계사|전치사 뒤 사람 → whom
+The supplier ___ prices are the lowest will receive the contract.|whose|who|which|whom|관계사|뒤에 명사(prices) → whose
+The new software, ___ was released last month, has many useful features.|which|that|what|who|관계사|계속적 용법(콤마) 사물 → which
+Please give the package to ___ answers the door.|whoever|whomever|whichever|however|관계사|주어 자리 '누구든' → whoever
+You may choose ___ color you prefer.|whichever|whoever|whenever|wherever|관계사|명사 color 앞 '어느 ~든' → whichever
+The building in ___ our office is located was built in 1920.|which|that|where|what|관계사|전치사 뒤 사물 → which (that은 전치사 뒤 불가)
+Ms. Park is the person ___ I spoke to about the job.|whom|whose|which|what|관계사|사람 목적어 → whom
+We are looking for someone ___ can speak Japanese.|who|whom|whose|which|관계사|사람 + 주어 자리 → who
+The museum, ___ attracts thousands of visitors, is closed on Mondays.|which|what|that|where|관계사|계속적 용법 사물 주어 → which
+___ wants to join the trip should sign up by Friday.|Anyone who|Whoever who|Those|Who that|관계사|'~하는 사람 누구나' → Anyone who
+The reason ___ he left the company is unknown.|why|which|what|how|관계사|reason 뒤 → why
+Ms. Hall will give the award to ___ sells the most this month.|whoever|whomever|whatever|wherever|관계사|동사 sells의 주어 → whoever
+The client called to confirm the order, but ___ forgot to give the address.|she|her|hers|herself|대명사|주어 자리 → she
+Mr. Wu asked his assistant to send the files to ___ by noon.|him|he|his|himself|대명사|전치사 뒤 목적격 → him
+The employees completed the project by ___.|themselves|them|their|they|대명사|by oneself (스스로) → themselves
+Our company values the opinions of ___ customers.|its|it's|itself|it|대명사|단수 company → 소유격 its
+Ms. Gray prefers to make travel arrangements ___.|herself|her|hers|she|대명사|강조·재귀 → herself
+Each of the participants will receive ___ own certificate.|his or her|their of|them|its own|대명사|each → his or her own
+Please read the instructions and follow ___ carefully.|them|it|they|their|대명사|instructions(복수) → them
+The new laptop is lighter than ___ we used before.|the one|one|ones|the ones of|대명사|단수 laptop을 가리키는 the one
+The marketing team presented ___ ideas to the board.|its|it's|it|itself|대명사|team(하나의 집단) → its
+If you have any questions, please ask ___ of our staff members.|one|ones|it|that|대명사|one of + 복수명사
+Mr. Allen and ___ will lead the training session.|I|me|my|mine|대명사|주어 자리 → I
+These documents are ___, not Mr. Kim's.|mine|my|me|myself|대명사|소유대명사 → mine
+The sales figures for this year are higher than ___ for last year.|those|that|these|them|대명사|복수 figures를 대신 → those
+Ms. Kim and her colleagues introduced ___ to the new clients.|themselves|they|their|theirs|대명사|주어와 목적어가 같음 → 재귀대명사
+___ of the two candidates is qualified for the position.|Neither|None|Nobody|Each other|대명사|둘 중 아무도 → Neither
+The firm hired three interns, and ___ of them speaks Spanish.|each|every|all|both|대명사|each of them + 단수 동사 speaks
+The customer left ___ umbrella in the lobby.|her|hers|she|herself|대명사|명사 앞 소유격 → her
+The suppliers delivered the materials ___ to the construction site.|themselves|them|their|theirs|대명사|강조 '직접' → themselves
+Visitors should keep ___ belongings with them at all times.|their|them|they|theirs|대명사|명사 belongings 앞 소유격
+___ who wish to volunteer should contact Ms. Lee.|Those|Them|These|Their|대명사|those who (~하는 사람들)
+Some of the rooms have a sea view, and ___ face the garden.|others|another|other|the other one|대명사|나머지 중 일부(복수) → others
+The two companies agreed to help ___ during the project.|each other|one other|one|other|대명사|서로 → each other
+We received many applications, but ___ were qualified.|few|little|a little|much|대명사|가산 복수 → few
+The company has two offices; one is in Seoul, and ___ is in Busan.|the other|another|others|other|대명사|둘 중 나머지 하나 → the other
+Please make sure ___ is turned off before you leave.|everything|every|each one of|anything else|대명사|단수 동사 is + '모든 것'
+Ms. Novak did not bring ___ laptop, so she borrowed mine.|her|hers|she|herself|대명사|명사 laptop 앞 소유격
+The hotel offers a free shuttle, ___ is very convenient for guests.|which|what|it|that|관계사|앞 절 전체를 받는 계속적 용법 → which
+The director thanked everyone ___ had worked on the project.|who|whom|whose|which|관계사|사람 + 주어 자리 → who
+I will send the files to Ms. Ito, ___ is in charge of the project.|who|whom|which|that|관계사|계속적 용법 사람 주어 → who (that은 콤마 뒤 불가)
+The company ___ products we sell is based in Germany.|whose|who|which|whom|관계사|뒤에 명사(products) → whose
+The conference room, ___ seats fifty people, is available on Friday.|which|where|what|who|관계사|계속적 용법 사물 주어 → which
+The month ___ sales are highest is usually December.|when|which|where|what|관계사|시간 선행사 + 완전한 절 → when
+This is the hotel ___ we stayed last year.|where|which|what|whose|관계사|장소 + 완전한 절 → where
+The manager explained ___ the new system works.|how|what|which|whose|관계사|방법 '어떻게' + 완전한 절 → how
+The documents ___ were signed yesterday are in the safe.|that|who|what|whose|관계사|사물 + 주어 자리 → that
+We will accept ___ offer is the most reasonable.|whichever|whoever|whatever it|wherever|관계사|명사 offer 앞 '어느 ~든' → whichever
+The workshop will be held ___ there are enough participants.|provided that|unless|in case of|so that|접속사|~라는 조건이면 → provided that
+___ the store is small, it has a wide selection of products.|Though|Despite|However|Because of|접속사|절 앞 양보 → Though
+The concert will go ahead ___ it rains.|even if|even|despite|unless of|접속사|비가 오더라도 + 절 → even if
+Ms. Ford will start her new job ___ she returns from Paris.|after|afterward|later than|then|접속사|절 앞 시간 → after
+The meeting ended early, ___ allowed everyone to go home sooner.|which|what|it|this|관계사|앞 절 전체 → which
+___ the new manager arrived, sales have increased by twenty percent.|Since|After that|For|By|접속사|~한 이후로 + 현재완료 → Since
+The museum is closed today; ___, it will reopen tomorrow.|however|although|despite|unless|접속사|두 문장을 잇는 부사 → however
+The bus was late; ___, many employees missed the start of the meeting.|as a result|because|due to|although|접속사|결과를 잇는 부사구 → as a result
+Mr. Lee is an excellent engineer; ___, he is a talented designer.|moreover|whereas|unless|although|접속사|추가 → moreover
+Please arrive early; ___, you may not get a good seat.|otherwise|unless|if not then|despite|접속사|그렇지 않으면 → otherwise
+The company did not meet its sales goal; ___, it made a profit.|nevertheless|because|furthermore|so that|접속사|그럼에도 불구하고 → nevertheless
+Ms. Yoon speaks three languages, ___ Spanish and Portuguese.|including|included|includes|include|전치사|~을 포함하여 + 명사 → including
+The office will be closed for two days, ___ Monday and Tuesday.|namely|such|likely|nearly|접속사|즉 → namely
+The manager was satisfied ___ the results of the survey.|with|by|to|for|전치사|be satisfied with
+The new chairs are comfortable ___ inexpensive.|yet|nor|so|either|접속사|하지만 (and yet) — 대조를 잇는 yet
+Every employee, ___ position, must attend the safety training.|regardless of|regardless|in spite|instead|전치사|직책에 상관없이 → regardless of
+___ the fact that it was raining, the event was well attended.|Despite|Although|Even though|Because|전치사|the fact that절은 명사구 → Despite
+The order was shipped ___ the customer requested.|as|unlike|such as|so|접속사|요청한 '대로' + 절 → as
+The team will finish the project ___ Friday or Monday.|either|both|neither|whether|접속사|either A or B
+Mr. Kwon is ___ a skilled engineer that he was hired immediately.|such|so|too|very|접속사|such a + 명사 + that (명사 앞 such)
+The test was ___ difficult that few people passed.|so|such|too|very|접속사|so + 형용사 + that
+The cafeteria is open to staff ___ visitors.|as well as|as soon as|as long as|as far as|접속사|A as well as B
+The new rules apply to all employees ___ their job title.|regardless of|despite of|in case|even though|전치사|명사구 앞 '~에 관계없이'

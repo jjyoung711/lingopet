@@ -1,0 +1,31 @@
+// p5_13 해설 (실전 혼합 5)
+later|고객 미팅은 더 늦은 시간으로 옮겨졌다.|a ___ time: 형용사 비교급 → later(더 늦은).|lately는 부사(최근에), latest of는 형태가 틀리고, lateness는 명사예요.
+oversaw|Petersen 씨는 새 지점의 채용 과정을 총괄했다.|주어 뒤 과거 동사 + 목적어 → oversaw(oversee의 과거).|oversee는 시제·수가 맞지 않고, overseeing은 동사가 아니며, overseen은 과거분사라 혼자 동사가 못 돼요.
+strategically|그 창고는 고속도로 근처 전략적인 위치에 있다.|is ___ located: 과거분사를 꾸미는 부사 → strategically.|strategic은 형용사, strategy는 명사, strategize는 동사예요.
+decision|아시아로 진출하겠다는 이사회의 결정은 투자자들에게 칭찬받았다.|소유격 뒤 + to부정사 → 명사 decision.|decide는 동사, decisive는 형용사, decided는 과거분사예요.
+in case|환불을 요청해야 할 경우에 대비해 영수증을 모두 보관하세요.|in case + 절 = ~할 경우에 대비해.|in case of는 명사가 와야 하고, so that은 '~하도록', even은 부사예요.
+introduced|팀장은 새 팀원들을 부서의 다른 사람들에게 소개했다.|주어 뒤 과거 동사 + 목적어 → introduced.|introduction은 명사, introductory는 형용사, introducing은 동사가 아니에요.
+clearly|그 상점의 반품 정책은 영수증 뒷면에 명확히 설명되어 있다.|is ___ explained: 부사 → clearly.|clear는 형용사, clarity·clearness는 명사예요.
+ways|세미나는 고객 서비스를 개선하는 방법에 초점을 맞출 것이다.|focus on ___ to improve: 명사 + to부정사 → ways(방법들).|way of는 뒤에 -ing가 와야 하고, wayward(제멋대로인), wayside(길가)는 뜻이 맞지 않아요.
+fast|새 복사기는 예전 것보다 두 배 빠르게 인쇄한다.|twice as ___ as → 원급 fast(부사도 fast).|faster·fastest는 as ~ as에 못 오고, fastly는 없는 단어예요.
+more|축제 주최 측은 작년보다 더 많은 방문객을 예상한다.|___ visitors than → more.|most는 최상급, much·many는 원급이라 than과 안 맞아요.
+as|Grady 씨는 임시 조수로 채용되었다.|as + 자격 = ~로서.|like는 '~처럼', such는 such as로 써야 하고, for as는 형태가 틀려요.
+faster|새 절차로 승인 과정이 더 빨라질 것이다.|make + 목적어 + 형용사(비교급) → faster.|fastly·more fastly는 없는 형태이고, fastest of는 최상급 형태가 틀려요.
+hold|멤버십 카드를 가진 고객은 무료 배송을 받는다.|선행사 Customers(복수) + who + 복수 동사 → hold.|holds는 단수 동사, holding은 동사가 아니고, held by는 수동 형태예요.
+publication|연례 보고서 발간이 일주일 늦어졌다.|The ___ of: 관사와 of 사이 → 명사 publication.|publish는 동사, publicly는 부사, published는 과거분사예요.
+raises|그 항공사는 연휴 기간에 가격을 올린다.|목적어(its prices)가 있으니 타동사 raise → raises.|rises·arises는 자동사라 목적어를 못 받고, raising은 동사가 아니에요.
+were taught|훈련생들은 어제 새 소프트웨어 사용법을 배웠다.|teach A B의 수동: A were taught B. 훈련생은 '배우는' 쪽.|taught·have taught는 능동이라 '훈련생이 가르쳤다'가 되고, teaching은 동사가 아니에요.
+admired|Rowe 씨는 세심함으로 존경받는다.|is ___ for: 수동 → admired(존경받는).|admiring은 능동, admiration은 명사, admirable은 '존경할 만한'(형용사)이라 for 앞에서 뜻이 어색해요.
+unanimously|그 제안은 위원회에서 만장일치로 부결되었다.|was ___ rejected: 부사 → unanimously.|unanimous는 형용사, unanimity·unanimousness는 명사예요.
+in|그 회사의 첫 매장은 1998년에 문을 열었다.|연도 앞 → in.|on은 날짜·요일, at은 시각, by는 마감이에요.
+meet|가이드는 정문에서 방문객들을 만날 것이다.|will + 동사원형 → meet.|meeting·met·meets는 will 뒤에 못 와요.
+although|회의는 생산적이었지만 예정보다 늦게 끝났다.|대조 + 뒤에 절 → although.|despite·because of는 전치사라 절이 못 오고, so that은 목적이에요.
+aim|우리 목표는 모든 주문을 48시간 안에 배송하는 것이다.|Our ___ is to do: 소유격 뒤 명사 → aim(목표).|aimed·aiming은 분사, aimless는 형용사(목적 없는)예요.
+by|도서관 책은 반납 기한까지 반납하세요.|return(한 번 하는 동작) + 마감 → by.|until은 계속 상태, since는 '~이후로', during은 '~동안'이에요.
+excellent|새 식당은 개업 이후 훌륭한 평가를 받아 왔다.|___ reviews: 형용사 → excellent.|excellently는 부사, excellence는 명사, excel은 동사예요.
+rewarded|그 회사는 특별 세일로 고객들의 충성에 보답했다.|reward A for B = B에 대해 A에게 보상하다. 주어 뒤 동사 → rewarded.|rewarding은 동사가 아니고, reward to·rewards to는 to가 붙어 구조가 깨져요.
+while|모든 방문객은 실험실에 있는 동안 보안경을 써야 한다.|while (they are) in the laboratory: 접속사 while 뒤 '주어 + be'가 생략된 형태.|during은 명사가 와야 하고(during the visit), meanwhile은 부사, throughout은 전치사예요.
+several|보고서에는 판매 추세를 보여 주는 차트가 여러 개 있다.|___ charts: 복수 명사 앞 → several.|severe, severity, severely는 철자 함정이에요.
+directly|CEO는 기자들의 질문에 직접적으로 답했다.|완전한 문장 끝 → 부사 directly.|direct는 형용사·동사, direction은 명사, directed는 과거분사예요.
+famous|그 빵집은 개업 이후로 크루아상으로 유명했다.|has been ___ for: 보어 형용사 → famous.|fame은 명사, famously는 부사, famed by는 for와 맞지 않는 형태예요.
+small|워크숍 참가자들은 작은 그룹으로 나뉘었다.|___ groups: 형용사 → small.|smallest of는 형태가 틀리고, smally는 없는 단어, smallness는 명사예요.

@@ -1,0 +1,244 @@
+{
+  "week": "2026-11-22",
+  "label": "November 22–28, 2026",
+  "articles": [
+    {
+      "cat": "entertainment",
+      "title": "A Taiwanese City Turns Purple for BTS",
+      "date": "2026-11-22",
+      "dateText": "November 22",
+      "place": "Kaohsiung, Taiwan",
+      "sources": [
+        "Yonhap News Agency",
+        "Taiwan News",
+        "Kaohsiung Times"
+      ],
+      "url": "https://en.yna.co.kr/view/AEN20261119004700315",
+      "phrases": [
+        "harbor bridge"
+      ],
+      "sentences": [
+        "BTS played the last of three shows in Kaohsiung on Sunday.",
+        "The city lit its harbor bridge purple, the color of the band’s fans.",
+        "People who couldn’t get tickets gathered outside the stadium to listen.",
+        "Across three shows, the crowds inside and outside totaled more than 290,000.",
+        "The city even named a shuttle bus route 613 for the band’s June 13 debut."
+      ]
+    },
+    {
+      "cat": "nature",
+      "title": "Meet Hope, a Rare Blue Parrot",
+      "date": "2026-11-24",
+      "dateText": "November 24",
+      "place": "São Paulo, Brazil",
+      "sources": [
+        "Reuters"
+      ],
+      "url": "https://www.reuters.com/business/environment/brazil-zoo-hails-birth-spixs-macaw-chick-boost-species-recovery-2026-11-24/",
+      "phrases": [
+        "São Paulo",
+        "Spix’s macaw",
+        "cut down"
+      ],
+      "sentences": [
+        "São Paulo Zoo introduced a rare baby parrot named Hope.",
+        "She is a Spix’s macaw, the blue parrot that inspired the movie Rio.",
+        "When Hope struggled to hatch in October, keepers helped her out of her shell.",
+        "Her species nearly disappeared because people cut down forests and trapped the birds.",
+        "The zoo hopes chicks like Hope can help rebuild the population."
+      ]
+    },
+    {
+      "cat": "culture",
+      "title": "A Million Lamps Light Up Varanasi",
+      "date": "2026-11-24",
+      "dateText": "November 24",
+      "place": "Varanasi, India",
+      "sources": [
+        "Reuters",
+        "The Times of India"
+      ],
+      "url": "https://www.reutersconnect.com/item/dev-deepawali-in-varanasi/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMkNVT0FOTzhEOQ",
+      "phrases": [
+        "Dev Deepawali",
+        "oil lamps",
+        "Ganges River",
+        "lit up"
+      ],
+      "sentences": [
+        "People in Varanasi celebrated Dev Deepawali, the Hindu festival of the gods.",
+        "They lit more than a million oil lamps across the city.",
+        "Rows of tiny flames lined the steps leading down to the Ganges River.",
+        "Above the water, 2,100 drones formed images of the Hindu god Shiva.",
+        "Fireworks lit up the sky as songs honoring Shiva played along the river."
+      ]
+    },
+    {
+      "cat": "science",
+      "title": "What Happened to the Asteroid NASA Hit?",
+      "date": "2026-11-25",
+      "dateText": "November 25",
+      "place": "Europe",
+      "sources": [
+        "European Space Agency",
+        "Reuters"
+      ],
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
+      "phrases": [
+        "close-up view",
+        "sports stadium"
+      ],
+      "sentences": [
+        "In 2022, NASA deliberately crashed a spacecraft into an asteroid called Dimorphos.",
+        "The goal was to see whether a spacecraft could change an asteroid’s path.",
+        "Four years later, Europe’s Hera spacecraft sent back a close-up view.",
+        "The crash had left a crater the size of a sports stadium.",
+        "The pictures also showed hundreds of boulders floating nearby."
+      ]
+    },
+    {
+      "cat": "sports",
+      "title": "One Goal Wins South America’s Biggest Club Final",
+      "date": "2026-11-28",
+      "dateText": "November 28",
+      "place": "Montevideo, Uruguay",
+      "sources": [
+        "Reuters"
+      ],
+      "url": "https://www.reuters.com/sports/soccer/palmeiras-beat-estudiantes-1-0-win-fourth-copa-libertadores-title-2026-11-28/",
+      "phrases": [
+        "Copa Libertadores",
+        "Ramón Sosa",
+        "Carlos Miguel",
+        "bicycle kick",
+        "held on"
+      ],
+      "sentences": [
+        "Brazil’s Palmeiras faced Argentina’s Estudiantes in the Copa Libertadores final.",
+        "Neither team scored before halftime.",
+        "In the 52nd minute, Ramón Sosa put Palmeiras ahead.",
+        "Five minutes later, goalkeeper Carlos Miguel saved a spectacular bicycle kick.",
+        "Palmeiras held on to win 1–0 and lift the trophy for the fourth time."
+      ]
+    },
+    {
+      "cat": "economy",
+      "title": "Black Friday Shoppers Set an Online Record",
+      "date": "2026-11-27",
+      "dateText": "November 27",
+      "place": "United States",
+      "sources": [
+        "Reuters",
+        "Adobe Analytics"
+      ],
+      "url": "https://new.streetinsider.com/Reuters/US%2BBlack%2BFriday%2Bonline%2Bspend%2Brises%2B11%25%2Bto%2Ba%2Bnew%2Bhigh%2Bof%2B%2413.1%2Bbillion/27409568.html",
+      "phrases": [
+        "Black Friday",
+        "video games",
+        "stock up on",
+        "cleaning supplies",
+        "pet products",
+        "physical stores"
+      ],
+      "sentences": [
+        "Americans spent a record $13.1 billion online on Black Friday.",
+        "That was 11 percent more than a year earlier.",
+        "Electronics and video games were among the biggest sellers.",
+        "Shoppers also used discounts to stock up on cleaning supplies and pet products.",
+        "Meanwhile, visits to physical stores fell by about 2 percent."
+      ]
+    },
+    {
+      "cat": "society",
+      "title": "Australia Makes Social Media Companies Responsible for Online Harm",
+      "date": "2026-11-25",
+      "dateText": "November 25",
+      "place": "Australia",
+      "sources": [
+        "Reuters",
+        "ABC News"
+      ],
+      "url": "https://www.reuters.com/legal/litigation/australia-passes-law-forcing-internet-platforms-take-down-harmful-content-2026-11-25/",
+      "phrases": [
+        "social media",
+        "take steps",
+        "take effect",
+        "up to"
+      ],
+      "sentences": [
+        "Australia passed a new law to make the internet safer.",
+        "Social media companies must take steps to protect users from harmful content.",
+        "The law also allows people to sue companies for harm they suffer online.",
+        "Companies that break the rules could face fines of up to 5 percent of their global revenue.",
+        "The new law will take effect in a year."
+      ]
+    },
+    {
+      "cat": "health",
+      "title": "Global Measles Deaths Fall to a Record Low",
+      "date": "2026-11-27",
+      "dateText": "November 27",
+      "place": "Worldwide",
+      "sources": [
+        "World Health Organization",
+        "Reuters"
+      ],
+      "url": "https://www.who.int/news/item/27-11-2026-historic-low-in-measles-deaths--but-immunization-gaps-threaten-progress",
+      "phrases": [
+        "World Health Organization",
+        "record low"
+      ],
+      "sentences": [
+        "The World Health Organization reported that measles deaths had reached a record low.",
+        "An estimated 72,000 people died from the disease in 2025.",
+        "That was a 91 percent drop from 2000.",
+        "The WHO estimates that vaccines have saved over 60 million lives since then.",
+        "Still, about 29 million children missed one or both vaccine doses in 2025."
+      ]
+    },
+    {
+      "cat": "politics",
+      "title": "EU Leaders Delay a Decision on Ukraine Aid",
+      "date": "2026-11-26",
+      "dateText": "November 26–27",
+      "place": "Brussels, Belgium",
+      "sources": [
+        "Associated Press",
+        "Government of Finland"
+      ],
+      "url": "https://apnews.com/article/europe-budget-ukraine-2028-summit-costa-fd025046850b824b2e62def18408c6b6",
+      "phrases": [
+        "European Union",
+        "how much"
+      ],
+      "sentences": [
+        "European Union leaders met in Brussels to discuss a new loan for Ukraine.",
+        "The proposal would give Ukraine €45 billion in 2027.",
+        "That would cover about two-thirds of the extra money Ukraine expects to need.",
+        "Leaders also disagreed over how much the EU should spend in its next budget.",
+        "They left without a deal and agreed to resume talks in December."
+      ]
+    },
+    {
+      "cat": "odd",
+      "title": "A Famous Cat Skips Her Own Statue Ceremony",
+      "date": "2026-11-22",
+      "dateText": "November 22",
+      "place": "Dorchester, United Kingdom",
+      "sources": [
+        "BBC",
+        "UPI",
+        "Dorset Echo"
+      ],
+      "url": "https://www.upi.com/amp/Odd_News/2026/11/23/britiain-susie-cat-statue-dorchester-england/8391795459498/",
+      "phrases": [],
+      "sentences": [
+        "An English town unveiled a bronze statue of a local cat named Susie.",
+        "She became famous for wandering into shops, pubs, and supermarkets.",
+        "Local artists even created a book about her adventures.",
+        "Dozens of people stood in the rain to celebrate the unveiling of her statue.",
+        "Ironically, Susie skipped her own ceremony and stayed dry inside a nearby supermarket."
+      ]
+    }
+  ]
+}

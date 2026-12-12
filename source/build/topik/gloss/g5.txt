@@ -1,0 +1,184 @@
+// TOPIK 1~6 (21–30)
+강아지||puppy
+우체국||post office
+소포||package, parcel
+보냈습니다|보내다|sent (formal)
+옷||clothes
+도착합니다|도착하다|arrives (formal)
+여름||summer
+부산||Busan
+기차||train
+기다려집니다|기다려지다|(I) look forward to (formal)
+취미||hobby
+친구들||friends
+학생들||students
+만듭니다|만들다|make (formal)
+맛있게|맛있다|deliciously
+아저씨||mister, middle-aged man
+딸기||strawberry
+개||(counter for things)
+오천||five thousand
+원||won (Korean currency)
+이었습니다|이다|was (formal)
+달고|달다|sweet, and
+생겼습니다|생기다|(was) newly opened (formal)
+크림빵||cream bread
+제일||the most
+영화관||movie theater
+열두||twelve (before a counter)
+이것||this (thing)
+가운데||middle, center
+안경||glasses
+작년||last year
+걷습니다|걷다|walk (formal)
+좋아집니다|좋아지다|get better (formal)
+빌려서|빌리다|borrow, and then
+탄|타다|(after) riding
+맛있었어요|맛있다|was delicious (polite)
+야경||night view
+놓고|놓다|leaving (something)
+내렸어요|내리다|got off (polite)
+역||station
+물어보니까|물어보다|when (I) asked
+분실물||lost item
+센터||center
+보라고|보다|(told me) to try
+내릴|내리다|(when) getting off
+확인할|확인하다|will check
+요가||yoga
+배우고|배우다|learning
+힘들었어요|힘들다|was hard (polite)
+가볍고|가볍다|light, and
+자요|자다|sleep (polite)
+추천하고|추천하다|recommend
+미용실||hair salon
+잘랐어요|자르다|cut (polite past)
+미용사||hairdresser
+조금만||just a little
+잘라|자르다|cut
+달라고|달다|(asked) to give/do for me
+짧아졌어요|짧아지다|became short (polite)
+속상했지만|속상하다|was upset, but
+어울린다고|어울리다|(said it) suits
+조용해서|조용하다|is quiet, so
+공부하기||studying (noun form)
+만들어요|만들다|make (polite)
+마시면서|마시다|while drinking
+공부하면|공부하다|if/when (I) study
+많지|많다|many (with 않다: not many)
+않아요|않다|not (polite)
+재료||ingredient
+구하기||getting, obtaining (noun form)
+괜찮았어요|괜찮다|was okay (polite)
+초대해서|초대하다|invite, and then
+놀이공원||amusement park
+왔어요|오다|came (polite)
+약속||plan, appointment
+바꿨어요|바꾸다|changed (polite)
+아쉬웠지만|아쉽다|was a shame, but
+였어요|이다|was (polite)
+떨어뜨려서|떨어뜨리다|dropped, so
+깨졌어요|깨지다|broke (polite)
+가니까|가다|when (I) went
+수리비||repair cost
+비쌌어요|비싸다|was expensive (polite)
+살까|사다|(whether) to buy
+고민했어요|고민하다|worried, wondered (polite)
+밖에||only (with negative)
+고치기||fixing (noun form)
+케이스||case
+첫||first
+월급||monthly pay
+받았어요|받다|received (polite)
+부모님||parents
+드렸어요|드리다|gave (honorific, polite)
+스카프||scarf
+기뻐하셨어요|기뻐하다|were glad (honorific)
+남은|남다|remaining
+저축하기||saving (noun form)
+추워요|춥다|is cold (polite)
+두꺼운|두껍다|thick
+코트||coat
+장갑||gloves
+샀어요|사다|bought (polite)
+국물||soup, broth
+기다려져요|기다려지다|(I) look forward to (polite)
+// TOPIK 1~2 (31–40)
+김치찌개||kimchi stew
+큽니다|크다|is big, tall (formal)
+읽습니다|읽다|read (formal)
+조용합니다|조용하다|is quiet (formal)
+남동생||younger brother
+키||height
+쌉니다|싸다|is cheap (formal)
+춥습니다|춥다|is cold (formal)
+눈사람||snowman
+마십니다|마시다|drink (formal)
+거실||living room
+텔레비전||television
+김||Kim (family name)
+부릅니다|부르다|sing (formal)
+불렀습니다|부르다|sang (formal)
+주었습니다|주다|gave (formal)
+행복한|행복하다|happy
+정류장||(bus) stop
+듣습니다|듣다|listen (formal)
+만납니다|만나다|meet (formal)
+쉽니다|쉬다|rest (formal)
+낡았어요|낡다|was worn out (polite)
+걸어요|걷다|walk (polite)
+바꾸니까|바꾸다|since (I) changed
+즐거워졌어요|즐거워지다|became fun (polite)
+결혼식||wedding
+신부||bride
+끝난|끝나다|(after it) ended
+오랜만||a long time (since)
+대학교||university
+반가웠어요|반갑다|was glad to see (polite)
+행복하게|행복하다|happily
+살면|살다|if (one) lives
+잃은|잃다|lost
+적||(-ㄴ 적이 있다) experience of having done
+잘못||wrongly, by mistake
+타서|타다|took (a ride), so
+한국말||Korean (language)
+못해서|못하다|couldn't do (well), so
+걱정했어요|걱정하다|worried (polite)
+감사해요|감사하다|am grateful (polite)
+일해요|일하다|work (polite)
+걸려서|걸리다|caught (a cold), so
+아파요|아프다|hurts (polite)
+나고|나다|(a fever) comes on, and
+기침||cough
+쉬라고|쉬다|(told me) to rest
+좋아해요|좋아하다|like (polite)
+매웠어요|맵다|was spicy (polite)
+없으면|없다|if there isn't
+베트남||Vietnam
+린||Linh (name)
+경영학||business administration
+공부해요|공부하다|study (polite)
+잘해서|잘하다|is good at, so
+줘요|주다|do for (me) (polite)
+도우면서|돕다|while helping
+즐겁게|즐겁다|happily, enjoyably
+지내요|지내다|get along, live (polite)
+가려고|가다|plan to go
+산||mountain
+올라갈|올라가다|will climb
+비행기표||plane ticket
+벌써||already
+먹은|먹다|(after) eating
+산책했어요|산책하다|took a walk (polite)
+가로등||streetlight
+켜진|켜지다|turned on, lit
+노는|놀다|playing
+하니까|하다|since (I) did
+좋아졌어요|좋아지다|got better (polite)
+듣기||listening
+괜찮은데|괜찮다|is okay, but
+쓰기||writing
+어려워요|어렵다|is difficult (polite)
+작문||composition
+고쳐|고치다|correct, fix
+부탁했어요|부탁하다|asked (a favor) (polite)

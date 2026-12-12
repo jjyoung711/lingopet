@@ -1,0 +1,37 @@
+// rc_07 해설
+eligible|4월 1일 기준 등록된 모든 주주는 참석할 자격이 있습니다.|are ___ to attend: be eligible to do = ~할 자격이 있다. be 뒤 보어 형용사예요.|eligibly는 부사, eligibility는 명사, elect는 동사(선출하다)예요.
+performance|주주들은 지난 한 해 회사 실적에 대한 CEO 보고를 듣는다.|the company's ___: 소유격 뒤 명사 → performance(실적).|perform은 동사, performer는 '공연자', performed는 과거분사예요.
+Online voting will close|직접 오지 못하는 주주는 온라인으로 투표할 수 있습니다. (온라인 투표는 5월 21일 자정에 마감됩니다.)|온라인 투표 안내 → 투표 마감 시각이 이어지는 게 자연스러워요.|호텔 주차, 신규 공장, 분기 배당은 투표 안내 흐름과 관계없어요.
+are included|온라인 투표 방법은 동봉한 안내 책자에 들어 있습니다.|주어 Instructions(복수) + '포함되어 있는' 수동 → are included.|include는 능동이라 목적어가 필요하고, including은 동사가 아니며, has included는 단수 능동이에요.
+projects|어제 시간을 내 주셔서 감사합니다. 팀과 내년 계획 중인 프로젝트에 대해 알게 되어 좋았습니다.|the ___ you are planning: 관사 뒤 명사 → projects.|projected·projecting은 분사, projector는 '프로젝터'예요.
+In particular|특히 온라인 동영상 광고로 확장하려는 계획을 듣고 신이 났습니다.|팀과 프로젝트 전반 → 그중 '특히' 동영상 광고 → In particular.|However·In contrast는 대조, Otherwise는 '그렇지 않으면'이라 맞지 않아요.
+during|말씀드렸듯이 Lumen Media에 있는 동안 동영상 캠페인을 여러 개 만들었습니다.|___ my time: 명사구 앞 전치사 → during.|while·when·as soon as는 접속사라 뒤에 '주어 + 동사'가 필요해요.
+I am confident that my experience|(제 경험이 팀에 도움이 될 거라 확신합니다.) 추가 정보가 필요하면 알려 주세요.|면접 감사 이메일의 마무리 → 자기 강점 어필이 자연스러워요.|전 직장 위치, 동영상 광고 인기 하락(지원 동기와 모순), 다음 달 휴가는 맞지 않아요.
+To announce a maintenance|The elevators on the east side ~ will be out of service ~ for annual maintenance.|엘리베이터 정기 점검 일정 안내예요.|새 출입구 소개, 주말 근무 시간 변경, 의견 요청이 아니에요.
+Use a particular entrance|Employees working on Saturday should use the west entrance|서쪽 출입구를 이용하라 → 특정 출입구.|재택근무, 7시 전 출근, 계단 이용은 권하지 않았어요.
+They will not be accepted|no deliveries will be accepted on Saturday|토요일 배송은 받지 않아요.|서쪽 엘리베이터 이용, 7시 전 도착 같은 말은 없어요.
+Its location|they asked to meet at their office instead of ours (우리 사무실 대신 그쪽 사무실에서)|장소가 바뀌었어요.|시간(2시 그대로), 참석자, 주제는 바뀌지 않았어요.
+She is pleased that transportation|Leo: I booked a car for 1:10. → Nina: Perfect.|1시 15분 전에 떠나야 하는데 1시 10분 차를 예약 → 이동 수단 준비에 만족.|새 회의 시간, 제안서 완성, 점심과는 관계없어요.
+Print a document|Did you print the proposal? — Not yet. I'll do it right after lunch.|점심 직후 제안서를 인쇄해요.|전화, 차량 예약(이미 함), 제안서 수정은 아니에요.
+Business owners looking|Parkview Office Suites offers modern office spaces for small and medium-sized businesses.|사무실을 찾는 사업체 대상 광고예요.|아파트, 관광객, 건설사는 대상이 아니에요.
+A fitness center|Suites / Shared reception area and meeting rooms / Underground parking / Ten-minute walk|NOT 문제: 피트니스 센터는 목록에 없어요.|회의실, 주차, 리셉션은 모두 나와요.
+By signing a long lease|Businesses that sign a three-year lease before March 31 will receive their first two months rent-free.|3년 계약(긴 계약) + 3월 31일 전.|투어, 추천, 1년 선납은 조건이 아니에요.
+A newspaper editor|the space we have in Sunday's paper / so that it can go to the copy editors|일요일 신문 지면, 교열 담당자에게 넘김 → 신문사 편집자예요.|사이클 선수, 시 공무원, 자전거 가게 주인을 나타내는 단서는 없어요.
+Make an article shorter|the article is about 300 words too long ~ Could you shorten the section on the history|300단어 길어서 줄여 달라고 했어요.|인터뷰 추가, 역사 추가(오히려 줄여야 함), 사진은 요청하지 않았어요.
+[1]|It's well written, and the interviews with local cyclists are excellent. [1]|넣을 문장 '매일 자전거로 출근하는 여성의 인용이 특히 좋았다'는 바로 앞 '자전거 이용자 인터뷰가 훌륭하다'를 구체적으로 칭찬해요.|[2]·[3]은 분량을 줄이라는 지적, [4]는 마감 안내 뒤라 칭찬이 어울리지 않아요.
+A new section of a hospital|Dalton General Hospital opened its new children's wing|wing = 건물의 별관(구역).|어린이 박물관, 모금 행사, 병원 규칙 변경이 아니에요.
+They allow parents to stay|Each room has a sofa bed so that a parent can stay overnight|소파 침대로 부모가 밤새 머물 수 있어요.|2인실, 정원 쪽 방향, TV는 언급되지 않았어요(큰 창문만 나옴).
+$8 million|the Dalton Children's Fund, which raised $8 million from local businesses and residents|기금이 모은 돈 = 800만 달러.|$30M은 전체 사업비, 40은 병실 수, 4는 모금 기간(4년)이에요.
+Two|Business class passengers may check two bags for free.|비즈니스석은 2개 무료.|One은 이코노미, Three나 None은 해당되지 않아요.
+It will not be accepted|Bags over 32 kg will not be accepted.|35kg은 32kg 초과 → 받지 않아요.|$60은 23~32kg, $40은 두 번째 가방 요금이에요.
+By paying online in advance|Fees are lower when paid online at least 24 hours before departure.|24시간 전 온라인 결제 시 더 저렴.|주말 비즈니스석, 노트북 가방, 일찍 도착은 할인 조건이 아니에요.
+To point out a billing error|the invoice lists four extra cleanings. We did not request any additional service|요청하지 않은 추가 청소 4회가 청구서에 있어요 → 청구 오류.|계약 해지, 추가 청소 요청(반대), 일정 변경이 아니에요.
+Three times a week|your team cleans our office every Monday, Wednesday, and Friday|월·수·금 = 일주일에 3번.|주 1회, 매일, 한 달에 2번은 틀려요.
+Pay it immediately|Once I receive it, I will pay the full amount right away.|right away → immediately.|새 계약, 청소팀 전화, 할인 요청은 아니에요.
+$1,040|이메일: four extra cleanings ~ We did not request / 청구서: Regular cleaning $1,040 + Extra cleaning $320 = $1,360|두 문서 연계: 잘못된 추가 청소 $320을 빼면 $1,040.|$1,360은 현재(잘못된) 총액, $320은 추가 청소 금액, $1,120은 근거 없는 금액이에요.
+June 15|Payment due: June 15|청구서에 결제 기한이 적혀 있어요.|6월 4일은 이메일 날짜, 5월 1일·31일은 서비스 기간이에요.
+Shoppers asked for later|the change is a response to requests from shoppers who work during the day|낮에 일하는 쇼핑객들의 요청 때문이에요.|상인 증가, 근처 식당 개업, 건물 보수는 이유가 아니에요.
+6 P.M.|will stay open until 9 P.M. on Fridays and Saturdays, three hours later than its current closing time|9시가 지금보다 3시간 늦은 것 → 현재 마감 = 6시. 계산 문제예요.|9시는 바뀐 뒤의 시간, 5시와 8시는 잘못 계산한 값이에요.
+They can choose whether|Vendors are not required to stay open late|늦게까지 열 의무가 없다 → 선택할 수 있다.|저녁 메뉴는 일부 상인이 '계획'한 것이고, 임대료 인상이나 모두 농산물 판매는 아니에요.
+She works at another market|I sell at the farmers market in Lakeside early on Sunday mornings.|일요일 아침 다른 시장에서 팔아서 토요일 밤에 늦게까지 못 열어요.|주말 휴무, 토요일 저녁 행사, 직원 문제는 이유가 아니에요.
+Space for a tasting table|Is there an area of the hall where I could set up a small table?|시식용 작은 테이블 놓을 공간을 물었어요.|임대료, 신문 광고, 직원 채용은 묻지 않았어요.

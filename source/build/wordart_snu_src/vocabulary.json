@@ -1,0 +1,1994 @@
+{
+ "course": "SNU Korean+",
+ "layout": "sheets_only",
+ "canvas_px": [
+  2048,
+  2048
+ ],
+ "add_count": 123,
+ "replace_image_count": 6,
+ "lessons": [
+  {
+   "unit": "4-2",
+   "items": [
+    {
+     "korean": "학교",
+     "english": "school",
+     "order": 1,
+     "atlas": {
+      "path": "sheets/4-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/4-2/01_school.png"
+    },
+    {
+     "korean": "병원",
+     "english": "hospital",
+     "order": 2,
+     "atlas": {
+      "path": "sheets/4-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/4-2/02_hospital.png"
+    },
+    {
+     "korean": "약국",
+     "english": "pharmacy",
+     "order": 3,
+     "atlas": {
+      "path": "sheets/4-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/4-2/03_pharmacy.png"
+    },
+    {
+     "korean": "도서관",
+     "english": "library",
+     "order": 4,
+     "atlas": {
+      "path": "sheets/4-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/4-2/04_library.png"
+    },
+    {
+     "korean": "우체국",
+     "english": "post office",
+     "order": 5,
+     "atlas": {
+      "path": "sheets/4-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/4-2/05_post_office.png"
+    },
+    {
+     "korean": "식당",
+     "english": "restaurant",
+     "order": 6,
+     "atlas": {
+      "path": "sheets/4-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/4-2/06_restaurant.png"
+    },
+    {
+     "korean": "영화관",
+     "english": "movie theater",
+     "order": 7,
+     "atlas": {
+      "path": "sheets/4-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/4-2/07_movie_theater.png"
+    },
+    {
+     "korean": "서점",
+     "english": "bookstore",
+     "order": 8,
+     "atlas": {
+      "path": "sheets/4-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/4-2/08_bookstore.png"
+    },
+    {
+     "korean": "공원",
+     "english": "park",
+     "order": 9,
+     "atlas": {
+      "path": "sheets/4-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/4-2/09_park.png"
+    },
+    {
+     "korean": "회사",
+     "english": "company; workplace",
+     "order": 10,
+     "atlas": {
+      "path": "sheets/4-2/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/4-2/10_company.png"
+    },
+    {
+     "korean": "백화점",
+     "english": "department store",
+     "order": 11,
+     "atlas": {
+      "path": "sheets/4-2/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/4-2/11_department_store.png"
+    },
+    {
+     "korean": "은행",
+     "english": "bank",
+     "order": 12,
+     "atlas": {
+      "path": "sheets/4-2/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/4-2/12_bank.png"
+    },
+    {
+     "korean": "스포츠 센터",
+     "english": "sports center",
+     "order": 13,
+     "atlas": {
+      "path": "sheets/4-2/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/4-2/13_sports_center.png"
+    },
+    {
+     "korean": "시장",
+     "english": "market",
+     "order": 14,
+     "atlas": {
+      "path": "sheets/4-2/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/4-2/14_market.png"
+    }
+   ]
+  },
+  {
+   "unit": "5-1",
+   "items": [
+    {
+     "korean": "맛있다",
+     "english": "to be delicious",
+     "order": 1,
+     "atlas": {
+      "path": "sheets/5-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/01_delicious.png"
+    },
+    {
+     "korean": "맛없다",
+     "english": "to taste bad",
+     "order": 2,
+     "atlas": {
+      "path": "sheets/5-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/02_bad_tasting.png"
+    },
+    {
+     "korean": "재미있다",
+     "english": "to be fun or interesting",
+     "order": 3,
+     "atlas": {
+      "path": "sheets/5-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/03_interesting.png"
+    },
+    {
+     "korean": "재미없다",
+     "english": "to be boring",
+     "order": 4,
+     "atlas": {
+      "path": "sheets/5-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/5-1/04_boring.png"
+    },
+    {
+     "korean": "많다",
+     "english": "to be many or much",
+     "order": 5,
+     "atlas": {
+      "path": "sheets/5-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/5-1/05_numerous.png"
+    },
+    {
+     "korean": "비싸다",
+     "english": "to be expensive",
+     "order": 6,
+     "atlas": {
+      "path": "sheets/5-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/5-1/06_expensive.png"
+    },
+    {
+     "korean": "싸다",
+     "english": "to be inexpensive",
+     "order": 7,
+     "atlas": {
+      "path": "sheets/5-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/07_inexpensive.png"
+    },
+    {
+     "korean": "좋다",
+     "english": "to be good",
+     "order": 8,
+     "atlas": {
+      "path": "sheets/5-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/08_good.png"
+    },
+    {
+     "korean": "친절하다",
+     "english": "to be kind",
+     "order": 9,
+     "atlas": {
+      "path": "sheets/5-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/09_kind.png"
+    },
+    {
+     "korean": "깨끗하다",
+     "english": "to be clean",
+     "order": 10,
+     "atlas": {
+      "path": "sheets/5-1/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/10_clean.png"
+    },
+    {
+     "korean": "비빔밥",
+     "english": "bibimbap (rice mixed with vegetables)",
+     "order": 11,
+     "atlas": {
+      "path": "sheets/5-1/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/11_bibimbap.png"
+    },
+    {
+     "korean": "삼겹살",
+     "english": "grilled pork belly",
+     "order": 12,
+     "atlas": {
+      "path": "sheets/5-1/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/12_samgyeopsal.png"
+    },
+    {
+     "korean": "불고기",
+     "english": "bulgogi (marinated sliced beef)",
+     "order": 13,
+     "atlas": {
+      "path": "sheets/5-1/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/5-1/13_bulgogi.png"
+    },
+    {
+     "korean": "김밥",
+     "english": "gimbap (seaweed rice rolls)",
+     "order": 14,
+     "atlas": {
+      "path": "sheets/5-1/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/5-1/14_gimbap.png"
+    },
+    {
+     "korean": "냉면",
+     "english": "naengmyeon (cold noodles)",
+     "order": 15,
+     "atlas": {
+      "path": "sheets/5-1/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/5-1/15_naengmyeon.png"
+    },
+    {
+     "korean": "갈비탕",
+     "english": "galbitang (beef short rib soup)",
+     "order": 16,
+     "atlas": {
+      "path": "sheets/5-1/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/16_galbitang.png"
+    },
+    {
+     "korean": "떡볶이",
+     "english": "tteokbokki (spicy rice cakes)",
+     "order": 17,
+     "atlas": {
+      "path": "sheets/5-1/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/17_tteokbokki.png"
+    },
+    {
+     "korean": "김치",
+     "english": "kimchi",
+     "order": 18,
+     "atlas": {
+      "path": "sheets/5-1/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/18_kimchi.png"
+    },
+    {
+     "korean": "김치찌개",
+     "english": "kimchi jjigae (kimchi stew)",
+     "order": 19,
+     "atlas": {
+      "path": "sheets/5-1/sheet_03.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-1/19_kimchi_jjigae.png"
+    }
+   ]
+  },
+  {
+   "unit": "5-2",
+   "items": [
+    {
+     "korean": "메뉴",
+     "english": "menu",
+     "order": 1,
+     "atlas": {
+      "path": "sheets/5-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-2/01_menu.png"
+    },
+    {
+     "korean": "햄버거",
+     "english": "hamburger",
+     "order": 2,
+     "atlas": {
+      "path": "sheets/5-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-2/02_hamburger.png"
+    },
+    {
+     "korean": "콜라",
+     "english": "cola",
+     "order": 3,
+     "atlas": {
+      "path": "sheets/5-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-2/03_cola.png"
+    },
+    {
+     "korean": "사이다",
+     "english": "lemon-lime soda",
+     "order": 4,
+     "atlas": {
+      "path": "sheets/5-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/5-2/04_lemon_lime_soda.png"
+    },
+    {
+     "korean": "피자",
+     "english": "pizza",
+     "order": 5,
+     "atlas": {
+      "path": "sheets/5-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/5-2/05_pizza.png"
+    },
+    {
+     "korean": "스파게티",
+     "english": "spaghetti",
+     "order": 6,
+     "atlas": {
+      "path": "sheets/5-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/5-2/06_spaghetti.png"
+    },
+    {
+     "korean": "한자어 숫자",
+     "english": "Sino-Korean numbers",
+     "order": 7,
+     "atlas": {
+      "path": "sheets/5-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/5-2/07_sino_korean_numbers.png"
+    }
+   ]
+  },
+  {
+   "unit": "6-1",
+   "items": [
+    {
+     "korean": "월요일",
+     "english": "Monday",
+     "order": 1,
+     "atlas": {
+      "path": "sheets/6-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/01_monday.png"
+    },
+    {
+     "korean": "화요일",
+     "english": "Tuesday",
+     "order": 2,
+     "atlas": {
+      "path": "sheets/6-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/02_tuesday.png"
+    },
+    {
+     "korean": "수요일",
+     "english": "Wednesday",
+     "order": 3,
+     "atlas": {
+      "path": "sheets/6-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/03_wednesday.png"
+    },
+    {
+     "korean": "목요일",
+     "english": "Thursday",
+     "order": 4,
+     "atlas": {
+      "path": "sheets/6-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-1/04_thursday.png"
+    },
+    {
+     "korean": "금요일",
+     "english": "Friday",
+     "order": 5,
+     "atlas": {
+      "path": "sheets/6-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-1/05_friday.png"
+    },
+    {
+     "korean": "토요일",
+     "english": "Saturday",
+     "order": 6,
+     "atlas": {
+      "path": "sheets/6-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-1/06_saturday.png"
+    },
+    {
+     "korean": "일요일",
+     "english": "Sunday",
+     "order": 7,
+     "atlas": {
+      "path": "sheets/6-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/07_sunday.png"
+    },
+    {
+     "korean": "평일",
+     "english": "weekday",
+     "order": 8,
+     "atlas": {
+      "path": "sheets/6-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/08_weekday.png"
+    },
+    {
+     "korean": "주말",
+     "english": "weekend",
+     "order": 9,
+     "atlas": {
+      "path": "sheets/6-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/09_weekend.png"
+    },
+    {
+     "korean": "지난주",
+     "english": "last week",
+     "order": 10,
+     "atlas": {
+      "path": "sheets/6-1/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/10_last_week.png"
+    },
+    {
+     "korean": "이번 주",
+     "english": "this week",
+     "order": 11,
+     "atlas": {
+      "path": "sheets/6-1/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/11_this_week.png"
+    },
+    {
+     "korean": "다음 주",
+     "english": "next week",
+     "order": 12,
+     "atlas": {
+      "path": "sheets/6-1/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/12_next_week.png"
+    },
+    {
+     "korean": "어제",
+     "english": "yesterday",
+     "order": 13,
+     "atlas": {
+      "path": "sheets/6-1/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-1/13_yesterday.png"
+    },
+    {
+     "korean": "오늘",
+     "english": "today",
+     "order": 14,
+     "atlas": {
+      "path": "sheets/6-1/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-1/14_today.png"
+    },
+    {
+     "korean": "내일",
+     "english": "tomorrow",
+     "order": 15,
+     "atlas": {
+      "path": "sheets/6-1/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-1/15_tomorrow.png"
+    },
+    {
+     "korean": "아침",
+     "english": "morning",
+     "order": 16,
+     "atlas": {
+      "path": "sheets/6-1/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/16_morning.png"
+    },
+    {
+     "korean": "점심",
+     "english": "lunchtime; lunch",
+     "order": 17,
+     "atlas": {
+      "path": "sheets/6-1/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/17_lunchtime.png"
+    },
+    {
+     "korean": "저녁",
+     "english": "evening",
+     "order": 18,
+     "atlas": {
+      "path": "sheets/6-1/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-1/18_evening.png"
+    }
+   ]
+  },
+  {
+   "unit": "6-2",
+   "items": [
+    {
+     "korean": "일월",
+     "english": "January",
+     "order": 1,
+     "atlas": {
+      "path": "sheets/6-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/01_january.png"
+    },
+    {
+     "korean": "이월",
+     "english": "February",
+     "order": 2,
+     "atlas": {
+      "path": "sheets/6-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/02_february.png"
+    },
+    {
+     "korean": "삼월",
+     "english": "March",
+     "order": 3,
+     "atlas": {
+      "path": "sheets/6-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/03_march.png"
+    },
+    {
+     "korean": "사월",
+     "english": "April",
+     "order": 4,
+     "atlas": {
+      "path": "sheets/6-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-2/04_april.png"
+    },
+    {
+     "korean": "오월",
+     "english": "May",
+     "order": 5,
+     "atlas": {
+      "path": "sheets/6-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-2/05_may.png"
+    },
+    {
+     "korean": "유월",
+     "english": "June",
+     "order": 6,
+     "atlas": {
+      "path": "sheets/6-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-2/06_june.png"
+    },
+    {
+     "korean": "칠월",
+     "english": "July",
+     "order": 7,
+     "atlas": {
+      "path": "sheets/6-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/07_july.png"
+    },
+    {
+     "korean": "팔월",
+     "english": "August",
+     "order": 8,
+     "atlas": {
+      "path": "sheets/6-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/08_august.png"
+    },
+    {
+     "korean": "구월",
+     "english": "September",
+     "order": 9,
+     "atlas": {
+      "path": "sheets/6-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/09_september.png"
+    },
+    {
+     "korean": "시월",
+     "english": "October",
+     "order": 10,
+     "atlas": {
+      "path": "sheets/6-2/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/10_october.png"
+    },
+    {
+     "korean": "십일월",
+     "english": "November",
+     "order": 11,
+     "atlas": {
+      "path": "sheets/6-2/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/11_november.png"
+    },
+    {
+     "korean": "십이월",
+     "english": "December",
+     "order": 12,
+     "atlas": {
+      "path": "sheets/6-2/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/12_december.png"
+    },
+    {
+     "korean": "월",
+     "english": "month (calendar unit)",
+     "order": 13,
+     "atlas": {
+      "path": "sheets/6-2/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-2/13_month.png"
+    },
+    {
+     "korean": "일",
+     "english": "day (calendar date)",
+     "order": 14,
+     "atlas": {
+      "path": "sheets/6-2/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-2/14_day.png"
+    },
+    {
+     "korean": "며칠",
+     "english": "what date; how many days",
+     "order": 15,
+     "atlas": {
+      "path": "sheets/6-2/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-2/15_what_date.png"
+    },
+    {
+     "korean": "구경하다",
+     "english": "to look around or sightsee",
+     "order": 16,
+     "atlas": {
+      "path": "sheets/6-2/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/16_look_around.png"
+    },
+    {
+     "korean": "등산하다",
+     "english": "to hike in the mountains",
+     "order": 17,
+     "atlas": {
+      "path": "sheets/6-2/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/17_hike.png"
+    },
+    {
+     "korean": "빨래하다",
+     "english": "to do the laundry",
+     "order": 18,
+     "atlas": {
+      "path": "sheets/6-2/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/18_do_laundry.png"
+    },
+    {
+     "korean": "사진을 찍다",
+     "english": "to take a picture",
+     "order": 19,
+     "atlas": {
+      "path": "sheets/6-2/sheet_03.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/19_take_a_picture.png"
+    },
+    {
+     "korean": "산책하다",
+     "english": "to take a walk",
+     "order": 20,
+     "atlas": {
+      "path": "sheets/6-2/sheet_03.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/20_take_a_walk.png"
+    },
+    {
+     "korean": "쇼핑하다",
+     "english": "to go shopping",
+     "order": 21,
+     "atlas": {
+      "path": "sheets/6-2/sheet_03.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/6-2/21_go_shopping.png"
+    },
+    {
+     "korean": "청소하다",
+     "english": "to clean",
+     "order": 22,
+     "atlas": {
+      "path": "sheets/6-2/sheet_03.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/6-2/22_clean_up.png"
+    }
+   ]
+  },
+  {
+   "unit": "7-1",
+   "items": [
+    {
+     "korean": "일어나다",
+     "english": "to get up",
+     "order": 1,
+     "atlas": {
+      "path": "sheets/7-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-1/01_get_up.png"
+    },
+    {
+     "korean": "세수하다",
+     "english": "to wash one's face",
+     "order": 2,
+     "atlas": {
+      "path": "sheets/7-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-1/02_wash_face.png"
+    },
+    {
+     "korean": "이를 닦다",
+     "english": "to brush one's teeth",
+     "order": 3,
+     "atlas": {
+      "path": "sheets/7-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-1/03_brush_teeth.png"
+    },
+    {
+     "korean": "화장하다",
+     "english": "to put on makeup",
+     "order": 4,
+     "atlas": {
+      "path": "sheets/7-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/7-1/04_put_on_makeup.png"
+    },
+    {
+     "korean": "옷을 입다",
+     "english": "to get dressed",
+     "order": 5,
+     "atlas": {
+      "path": "sheets/7-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/7-1/05_get_dressed.png"
+    },
+    {
+     "korean": "샤워하다",
+     "english": "to take a shower",
+     "order": 6,
+     "atlas": {
+      "path": "sheets/7-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/7-1/06_take_a_shower.png"
+    },
+    {
+     "korean": "요리하다",
+     "english": "to cook",
+     "order": 7,
+     "atlas": {
+      "path": "sheets/7-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-1/07_cook.png"
+    },
+    {
+     "korean": "이야기하다",
+     "english": "to talk",
+     "order": 8,
+     "atlas": {
+      "path": "sheets/7-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-1/08_talk.png"
+    },
+    {
+     "korean": "빨리",
+     "english": "quickly",
+     "order": 9,
+     "atlas": {
+      "path": "sheets/7-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-1/09_quickly.png"
+    },
+    {
+     "korean": "천천히",
+     "english": "slowly",
+     "order": 10,
+     "atlas": {
+      "path": "sheets/7-1/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-1/10_slowly.png"
+    },
+    {
+     "korean": "조금",
+     "english": "a little",
+     "order": 11,
+     "atlas": {
+      "path": "sheets/7-1/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-1/11_a_little.png"
+    },
+    {
+     "korean": "많이",
+     "english": "a lot",
+     "order": 12,
+     "atlas": {
+      "path": "sheets/7-1/sheet_02.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-1/12_a_lot.png"
+    },
+    {
+     "korean": "일찍",
+     "english": "early",
+     "order": 13,
+     "atlas": {
+      "path": "sheets/7-1/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/7-1/13_early.png"
+    },
+    {
+     "korean": "늦게",
+     "english": "late",
+     "order": 14,
+     "atlas": {
+      "path": "sheets/7-1/sheet_02.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/7-1/14_late.png"
+    }
+   ]
+  },
+  {
+   "unit": "7-2",
+   "items": [
+    {
+     "korean": "수업이 끝나다",
+     "english": "class ends",
+     "order": 1,
+     "atlas": {
+      "path": "sheets/7-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-2/01_class_ends.png"
+    },
+    {
+     "korean": "시험이 끝나다",
+     "english": "the exam ends",
+     "order": 2,
+     "atlas": {
+      "path": "sheets/7-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-2/02_exam_ends.png"
+    },
+    {
+     "korean": "여행하다",
+     "english": "to travel",
+     "order": 3,
+     "atlas": {
+      "path": "sheets/7-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-2/03_travel.png"
+    },
+    {
+     "korean": "캠핑을 하다",
+     "english": "to go camping",
+     "order": 4,
+     "atlas": {
+      "path": "sheets/7-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/7-2/04_camp.png"
+    },
+    {
+     "korean": "축구하다",
+     "english": "to play soccer",
+     "order": 5,
+     "atlas": {
+      "path": "sheets/7-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/7-2/05_play_soccer.png"
+    },
+    {
+     "korean": "농구하다",
+     "english": "to play basketball",
+     "order": 6,
+     "atlas": {
+      "path": "sheets/7-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/7-2/06_play_basketball.png"
+    },
+    {
+     "korean": "야구하다",
+     "english": "to play baseball",
+     "order": 7,
+     "atlas": {
+      "path": "sheets/7-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-2/07_play_baseball.png"
+    },
+    {
+     "korean": "수영하다",
+     "english": "to swim",
+     "order": 8,
+     "atlas": {
+      "path": "sheets/7-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-2/08_swim.png"
+    },
+    {
+     "korean": "테니스 치다",
+     "english": "to play tennis",
+     "order": 9,
+     "atlas": {
+      "path": "sheets/7-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-2/09_play_tennis.png"
+    },
+    {
+     "korean": "골프 치다",
+     "english": "to play golf",
+     "order": 10,
+     "atlas": {
+      "path": "sheets/7-2/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/7-2/10_play_golf.png"
+    }
+   ]
+  },
+  {
+   "unit": "8-1",
+   "items": [
+    {
+     "korean": "맑다",
+     "english": "to be clear or sunny",
+     "order": 1,
+     "atlas": {
+      "path": "sheets/8-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-1/01_clear_sky.png"
+    },
+    {
+     "korean": "흐리다",
+     "english": "to be cloudy",
+     "order": 2,
+     "atlas": {
+      "path": "sheets/8-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-1/02_cloudy.png"
+    },
+    {
+     "korean": "비가 오다",
+     "english": "to rain",
+     "order": 3,
+     "atlas": {
+      "path": "sheets/8-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-1/03_rain.png"
+    },
+    {
+     "korean": "눈이 오다",
+     "english": "to snow",
+     "order": 4,
+     "atlas": {
+      "path": "sheets/8-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/8-1/04_snow.png"
+    },
+    {
+     "korean": "따뜻하다",
+     "english": "to be warm",
+     "order": 5,
+     "atlas": {
+      "path": "sheets/8-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/8-1/05_warm.png"
+    },
+    {
+     "korean": "시원하다",
+     "english": "to be pleasantly cool",
+     "order": 6,
+     "atlas": {
+      "path": "sheets/8-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/8-1/06_cool.png"
+    },
+    {
+     "korean": "봄",
+     "english": "spring",
+     "order": 7,
+     "atlas": {
+      "path": "sheets/8-1/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-1/07_spring.png"
+    },
+    {
+     "korean": "여름",
+     "english": "summer",
+     "order": 8,
+     "atlas": {
+      "path": "sheets/8-1/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-1/08_summer.png"
+    },
+    {
+     "korean": "가을",
+     "english": "autumn",
+     "order": 9,
+     "atlas": {
+      "path": "sheets/8-1/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-1/09_autumn.png"
+    },
+    {
+     "korean": "겨울",
+     "english": "winter",
+     "order": 10,
+     "atlas": {
+      "path": "sheets/8-1/sheet_02.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-1/10_winter.png"
+    }
+   ]
+  },
+  {
+   "unit": "8-2",
+   "items": [
+    {
+     "korean": "춥다",
+     "english": "to be cold",
+     "order": 1,
+     "atlas": {
+      "path": "sheets/8-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-2/01_cold.png"
+    },
+    {
+     "korean": "덥다",
+     "english": "to be hot",
+     "order": 2,
+     "atlas": {
+      "path": "sheets/8-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 0,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-2/02_hot.png"
+    },
+    {
+     "korean": "어렵다",
+     "english": "to be difficult",
+     "order": 3,
+     "atlas": {
+      "path": "sheets/8-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 0,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-2/03_difficult.png"
+    },
+    {
+     "korean": "쉽다",
+     "english": "to be easy",
+     "order": 4,
+     "atlas": {
+      "path": "sheets/8-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/8-2/04_easy.png"
+    },
+    {
+     "korean": "무겁다",
+     "english": "to be heavy",
+     "order": 5,
+     "atlas": {
+      "path": "sheets/8-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 683,
+       "w": 682,
+       "h": 682
+      }
+     },
+     "extract_to": "images/8-2/05_heavy.png"
+    },
+    {
+     "korean": "가볍다",
+     "english": "to be light in weight",
+     "order": 6,
+     "atlas": {
+      "path": "sheets/8-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 683,
+       "w": 683,
+       "h": 682
+      }
+     },
+     "extract_to": "images/8-2/06_light.png"
+    },
+    {
+     "korean": "맵다",
+     "english": "to be spicy",
+     "order": 7,
+     "atlas": {
+      "path": "sheets/8-2/sheet_01.png",
+      "rect": {
+       "x": 0,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-2/07_spicy.png"
+    },
+    {
+     "korean": "무섭다",
+     "english": "to be scary",
+     "order": 8,
+     "atlas": {
+      "path": "sheets/8-2/sheet_01.png",
+      "rect": {
+       "x": 683,
+       "y": 1365,
+       "w": 682,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-2/08_scary.png"
+    },
+    {
+     "korean": "귀엽다",
+     "english": "to be cute",
+     "order": 9,
+     "atlas": {
+      "path": "sheets/8-2/sheet_01.png",
+      "rect": {
+       "x": 1365,
+       "y": 1365,
+       "w": 683,
+       "h": 683
+      }
+     },
+     "extract_to": "images/8-2/09_cute.png"
+    }
+   ]
+  }
+ ],
+ "replacements": [
+  {
+   "korean": "짜다",
+   "english": "to be salty",
+   "order": 1,
+   "atlas": {
+    "path": "sheets/replace/sheet_01.png",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 683,
+     "h": 683
+    }
+   },
+   "extract_to": "images/replace/01_salty.png"
+  },
+  {
+   "korean": "여기",
+   "english": "here (near the speaker)",
+   "order": 2,
+   "atlas": {
+    "path": "sheets/replace/sheet_01.png",
+    "rect": {
+     "x": 683,
+     "y": 0,
+     "w": 682,
+     "h": 683
+    }
+   },
+   "extract_to": "images/replace/02_here.png"
+  },
+  {
+   "korean": "저기",
+   "english": "over there (away from both people)",
+   "order": 3,
+   "atlas": {
+    "path": "sheets/replace/sheet_01.png",
+    "rect": {
+     "x": 1365,
+     "y": 0,
+     "w": 683,
+     "h": 683
+    }
+   },
+   "extract_to": "images/replace/03_over_there.png"
+  },
+  {
+   "korean": "거기",
+   "english": "there (near the listener)",
+   "order": 4,
+   "atlas": {
+    "path": "sheets/replace/sheet_01.png",
+    "rect": {
+     "x": 0,
+     "y": 683,
+     "w": 683,
+     "h": 682
+    }
+   },
+   "extract_to": "images/replace/04_there_by_you.png"
+  },
+  {
+   "korean": "실례합니다",
+   "english": "excuse me",
+   "order": 5,
+   "atlas": {
+    "path": "sheets/replace/sheet_01.png",
+    "rect": {
+     "x": 683,
+     "y": 683,
+     "w": 682,
+     "h": 682
+    }
+   },
+   "extract_to": "images/replace/05_excuse_me.png"
+  },
+  {
+   "korean": "아르바이트하다",
+   "english": "to work a part-time job",
+   "order": 6,
+   "atlas": {
+    "path": "sheets/replace/sheet_01.png",
+    "rect": {
+     "x": 1365,
+     "y": 683,
+     "w": 683,
+     "h": 682
+    }
+   },
+   "extract_to": "images/replace/06_work_part_time.png"
+  }
+ ]
+}

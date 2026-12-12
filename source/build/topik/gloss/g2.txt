@@ -1,0 +1,519 @@
+// TOPIK 2~4 (1–10)
+도서관||library
+아홉||nine (before a counter)
+시||o'clock
+부터||from
+저녁||evening
+문||door
+엽니다|열다|opens (formal)
+번||time(s)
+다섯||five (before a counter)
+권||volume(s) (counter for books)
+빌릴|빌리다|(to) borrow
+수||way, possibility (in -ㄹ 수 있다: can)
+빌린|빌리다|borrowed
+주일||week(s)
+안||inside, within
+돌려주어야|돌려주다|must give back
+먹으면|먹다|if (you) eat
+됩니다|되다|is OK, works (formal)
+궁금한|궁금하다|curious, wondering
+것||thing, what
+있으면|있다|if there is, if you have
+1층||first floor
+안내||information, guidance
+데스크||desk
+물어보세요|물어보다|please ask
+지난주||last week
+처음으로||for the first time
+지하철||subway
+탔어요|타다|rode, took (polite)
+지하철역||subway station
+너무||too, so
+길||way, road
+잃어버렸어요|잃어버리다|lost (polite)
+그때||then, at that time
+어떤||some, a certain
+할머니||grandmother, elderly woman
+친절하게|친절하다|kindly
+가르쳐|가르치다|teach, show
+주셨어요|주다|gave, did for me (honorific polite)
+빠르고|빠르다|is fast, and
+깨끗해서|깨끗하다|because it is clean
+편했어요|편하다|was comfortable, convenient (polite)
+이제||now
+혼자서||by oneself
+잘||well
+탈|타다|(to) ride
+있어요|있다|there is; can (polite)
+민수|Minsu|Minsu (name)
+씨||Mr./Ms. (polite title)
+지냈어요|지내다|have been (doing) (polite)
+주||week
+파티||party
+하려고|하다|intending to do
+해요|하다|do (polite)
+여섯||six (before a counter)
+괜찮으면|괜찮다|if it's okay
+꼭||surely, be sure to
+주세요|주다|please (do for me)
+그럼||then, in that case
+답장||reply
+기다릴게요|기다리다|I'll wait (polite)
+김치||kimchi
+만들었어요|만들다|made (polite)
+먼저||first
+배추||napa cabbage
+소금||salt
+절이고|절이다|salt (pickle), and
+깨끗하게|깨끗하다|cleanly
+씻었어요|씻다|washed (polite)
+그다음||next, after that
+고춧가루||red pepper powder
+마늘||garlic
+넣고|넣다|put in, and
+섞었어요|섞다|mixed (polite)
+처음||first, beginning
+어려웠지만|어렵다|was difficult, but
+재미있었어요|재미있다|was fun (polite)
+께서||(honorific subject particle)
+만든|만들다|made
+달||month
+근처||nearby area
+로||to, toward; as; by
+이사할|이사하다|(will) move house
+거예요|것이다|will (polite future)
+사는|살다|living, (where I) live
+멀어요|멀다|is far (polite)
+마다||every, each
+이나||as many/much as
+타야|타다|have to ride
+새||new
+걸어서|걷다|on foot, by walking
+십||ten
+이면||if it is
+돼요|되다|is enough, works (polite)
+이사한|이사하다|having moved
+후||after
+친구들||friends
+초대하고|초대하다|invite (and); want to invite
+싶어요|싶다|want to (polite)
+머리||head
+아프고|아프다|hurts, and
+났어요|나다|came out; (fever) developed (polite)
+병원||hospital, clinic
+갔어요|가다|went (polite)
+의사||doctor
+감기||cold (illness)
+라고||(quotation) that it is
+하셨어요|하다|said, did (honorific polite)
+약||medicine
+푹||deeply, soundly
+쉬면|쉬다|if (you) rest
+괜찮아질|괜찮아지다|(will) get better
+일찍||early
+자려고|자다|intending to sleep
+이번||this (time)
+좋을|좋다|will be good
+한강|Hangang|the Han River
+가기|가다|going (noun form)
+했어요|하다|did, decided (polite)
+자전거||bicycle
+치킨||(fried) chicken
+먹을|먹다|(will) eat
+강||river
+보면서|보다|while looking at
+산책하고|산책하다|take a walk (and); want to walk
+왔으면|오다|if (it) came; I hope it comes
+좋겠어요|좋다|it would be nice (polite)
+편의점||convenience store
+아르바이트||part-time job
+일||work
+힘들지만|힘들다|is hard, but
+돈||money
+모을|모으다|(to) save, collect
+있어서|있다|because (I) can / there is
+좋아요|좋다|is good (polite)
+손님||customer, guest
+많을|많다|(when there) are many
+바빠요|바쁘다|is busy (polite)
+하지만||but, however
+사장님||boss, owner
+친절하세요|친절하다|is kind (honorific polite)
+모아서|모으다|by saving, after saving
+방학||school vacation
+제주도|Jeju-do|Jeju Island
+동네||neighborhood
+살기|살다|living (noun form)
+큰|크다|big
+산책하기|산책하다|taking walks (noun form)
+옆||side, next to
+빵집||bakery
+빵||bread
+사요|사다|buy (polite)
+사람들||people
+모두||all
+친절해요|친절하다|is kind (polite)
+월요일||Monday
+금요일||Friday
+들어요|듣다|take (a class), listen (polite)
+오전||morning, a.m.
+시작해서|시작하다|starts and (then)
+오후||afternoon, p.m.
+끝나요|끝나다|ends (polite)
+반||class
+여러||various, many
+나라||country
+학생들||students
+재미있게|재미있다|in a fun way
+주셔서|주다|because (the teacher) does for us (honorific)
+즐거워요|즐겁다|is enjoyable (polite)
+학기||semester
+3급||level 3
+바쁜|바쁘다|busy
+직장인들||office workers
+거르는|거르다|skipping (a meal)
+경우||case
+많다|많다|there are many
+먹지|먹다|eat (with 않다: not eat)
+않으면|않다|if (you) don't
+집중하기|집중하다|concentrating (noun form)
+어렵다|어렵다|is difficult
+또한||also, moreover
+점심||lunch
+많이||a lot
+먹게|먹다|(end up) eating
+되기|되다|becoming (noun form)
+한다|하다|does (plain)
+전문가들||experts
+간단하게라도|간단하다|even if simply
+먹는|먹다|eating
+좋다고|좋다|that it is good
+말한다|말하다|say (plain)
+우유||milk
+나||or; I (casual)
+처럼||like, as
+준비하기|준비하다|preparing (noun form)
+쉬운|쉽다|easy
+시작해|시작하다|start
+보자|보다|let's try (doing)
+요즘||these days
+쓰지|쓰다|use (with 않다: not use)
+않는|않다|not ~ing
+물건||thing, item
+인터넷||internet
+으로||by, with; to
+파는|팔다|selling
+늘고|늘다|increasing
+있다|있다|there is; is ~ing (plain)
+중고||used, second-hand
+거래||trade, deal
+하면|하다|if (you) do
+아낄|아끼다|(to) save
+있고|있다|can, and
+환경||environment
+도움||help
+된다|되다|becomes, is (plain)
+그런데||but, by the way
+의||'s, of
+상태||condition
+다른|다르다|different
+직접||in person, directly
+확인하는|확인하다|checking
+좋다|좋다|is good (plain)
+보내는|보내다|sending
+조심해야|조심하다|must be careful
+입사한|입사하다|joined (a company)
+지||since (time passed)
+되었다|되다|has become, it has been (plain)
+익숙하지|익숙하다|used to (with 않다: not used to)
+않아서|않다|because (it was) not
+실수||mistake
+했다|하다|did (plain)
+그때마다||each time
+옆자리||the seat next to (me)
+선배||senior (colleague)
+도와주었다|도와주다|helped (plain)
+덕분에||thanks to (that)
+처리할|처리하다|(to) handle
+있게|있다|(so as to) be able to
+새로운|새롭다|new
+직원||employee
+오면|오다|if (someone) comes
+도와주고|도와주다|help (and); want to help
+싶다|싶다|want to (plain)
+걷기|걷다|walking (noun form)
+누구나||anyone
+쉽게|쉽다|easily
+있는|있다|that can; existing
+운동||exercise
+이다|이다|is (plain)
+특별한|특별하다|special
+장비||equipment
+필요||need, necessity
+없고|없다|there is no, and
+들지|들다|cost (with 않다: not cost)
+않는다|않다|does not (plain)
+하루||a day
+걸으면|걷다|if (you) walk
+건강||health
+된다고|되다|(they say) it becomes
+특히||especially
+스트레스||stress
+줄이는|줄이다|reducing
+데||in (doing), for
+효과||effect
+엘리베이터||elevator
+대신||instead
+계단||stairs
+이용하는|이용하다|using
+좋은|좋다|good
+방법||way, method
+매년||every year
+가을||autumn
+지역||area, region
+축제||festival
+열린다|열리다|is held (plain)
+가면|가다|if (you) go
+신선한|신선하다|fresh
+싸게|싸다|cheaply
+주스||juice
+맛볼|맛보다|(to) taste
+아이들||children
+따기|따다|picking (noun form)
+체험||experience, hands-on activity
+좋아한다|좋아하다|like (plain)
+올해||this year
+함께||together
+볼|보다|(to) try; see
+생각||thought, plan
+자기|자다|sleeping (noun form)
+전||before
+휴대폰||cell phone
+보는|보다|looking at
+밝은|밝다|bright
+빛||light
+잠||sleep
+방해한다|방해하다|disturbs (plain)
+늦게||late
+잠들고|잠들다|fall asleep, and
+피곤함||tiredness
+느끼게|느끼다|(come to) feel
+자려면|자다|if (you) want to sleep
+멀리||far away
+두는|두다|keeping, putting
+읽거나|읽다|read, or
+조용한|조용하다|quiet
+들어|듣다|listen
+아파트||apartment
+일주일||a week
+두||two (before a counter)
+분리수거||recycling collection
+종이||paper
+플라스틱||plastic
+유리||glass
+따로||separately
+나누어서|나누다|by dividing
+버려야|버리다|must throw away
+헷갈렸지만|헷갈리다|was confusing, but
+익숙해졌다|익숙해지다|became used to (plain)
+쓰레기||trash
+나누면|나누다|if (you) separate
+다시||again
+쓸|쓰다|(to) use
+자원||resource
+많아진다|많아지다|increases (plain)
+작은|작다|small
+습관||habit
+지키는|지키다|protecting, keeping
+혼자||alone
+무서웠지만|무섭다|was scary, but
+곧||soon
+자유로움||freedom
+느꼈다|느끼다|felt (plain)
+싶은|싶다|(that I) want to
+곳||place
+마음대로||as one likes
+갈|가다|(to) go
+좋았다|좋다|was good (plain)
+여행지||travel destination
+만난|만나다|met
+나누었다|나누다|shared, exchanged (plain)
+통해||through
+자신||oneself
+대해||about
+더||more
+알게|알다|(come to) know
+모습||appearance, form
+바뀌고|바뀌다|changing
+빌리는|빌리다|borrowing
+뿐만||not only
+아니라|아니다|but (also); it is not
+다양한|다양하다|various
+프로그램||program
+운영한다|운영하다|operates, runs (plain)
+위한|위하다|for
+동화||children's story
+읽기|읽다|reading (noun form)
+어른들||adults
+강의||lecture
+대부분||most
+무료||free (of charge)
+라서||because it is
+참여할|참여하다|(to) participate
+가까운|가깝다|nearby
+관심||interest
+찾아보는|찾아보다|looking for
+어떨까|어떻다|how about it?
+많은|많다|many
+배달||delivery
+시켜|시키다|order
+먹는다|먹다|eat (plain)
+주문하면|주문하다|if (you) order
+편하게|편하다|comfortably
+받을|받다|(to) receive
+그러나||however
+대체로||generally
+짜고|짜다|is salty, and
+기름진|기름지다|greasy
+편||side (in -는 편이다: tend to)
+일회용||disposable
+그릇||bowl, container
+나와서|나오다|because (it) comes out
+늘어난다|늘어나다|increases (plain)
+요리해서|요리하다|by cooking
+최근||recently
+1인||one-person
+가구||household
+빠르게|빠르다|quickly
+늘어나고|늘어나다|increasing
+결혼||marriage
+하거나|하다|do, or
+하지|하다|do (with 않다: not do)
+많아진|많아지다|having increased
+주요||main
+원인||cause
+이에||to this, accordingly
+따라|따르다|according to
+소량||small quantity
+포장||packaging
+식품||food product
+가전제품||home appliance
+인기||popularity
+끌고|끌다|drawing, attracting
+반면||on the other hand
+지내는|지내다|spending (time), living
+길어져|길어지다|becoming longer
+외로움||loneliness
+느끼는|느끼다|feeling
+적지|적다|few (with 않다: not few)
+않다|않다|not (plain)
+때문에||because of
+이웃||neighbor
+식사하는|식사하다|having a meal
+모임||gathering, group
+생겨나기|생겨나다|appearing (noun form)
+사회적||social
+더욱||even more
+필요한|필요하다|necessary
+시점||point in time
+코로나||COVID
+이후||after, since
+일하는|일하다|working
+재택근무||working from home
+크게||greatly, widely
+확산되었다|확산되다|spread (plain)
+출퇴근||commute
+없어져서|없어지다|because (it) disappeared
+개인||individual, personal
+늘었다는|늘다|that (it) increased
+장점||advantage
+생활||life, daily life
+경계||boundary
+흐려진다는|흐려지다|that (it) becomes blurred
+단점||disadvantage
+지적된다|지적되다|is pointed out (plain)
+동료들||colleagues
+얼굴||face
+보지|보다|see (with 못하다: cannot see)
+못해|못하다|cannot, unable
+소통||communication
+어렵다는|어렵다|that (it) is difficult
+의견||opinion
+며칠만||only a few days
+출근하는|출근하다|going to work
+방식||way, style
+각||each
+회사||company
+상황||situation
+맞는|맞다|fitting, suitable
+근무||work, duty
+형태||form, type
+찾기|찾다|finding (noun form)
+위해||in order to
+노력하고|노력하다|trying, making an effort
+대형||large
+마트||(super)market
+늘어나면서|늘어나다|as (it) increased
+전통||tradition, traditional
+찾는|찾다|visiting, looking for
+줄어들었다|줄어들다|decreased (plain)
+이를||this (object)
+해결하기|해결하다|solving (noun form)
+시도||attempt
+주차장||parking lot
+만들고|만들다|make, and
+카드||card
+결제||payment
+있도록|있다|so that (one) can
+바꾸었다|바꾸다|changed (plain)
+젊은|젊다|young
+상인들||merchants
+개성||individuality, uniqueness
+가게||shop
+열면서|열다|as (they) opened
+분위기||atmosphere
+달라졌다|달라지다|changed (plain)
+구경하러|구경하다|to look around
+오는|오다|coming
+관광객||tourist
+많아졌다|많아지다|increased (plain)
+명소||famous place, attraction
+태어나고|태어나다|being born
+사용하는|사용하다|using
+상당수||a considerable number
+쓰고|쓰다|use, and
+버려진다|버려지다|is thrown away (plain)
+버려진|버려지다|discarded
+분해되는|분해되다|decomposing
+수백||hundreds
+년||year(s)
+걸린다고|걸리다|(they say) it takes
+바다||sea
+흘러간|흘러가다|having flowed
+해양||marine
+생물||living things
+피해||damage, harm
+준다|주다|gives (plain)
+컵||cup
+장바구니||shopping bag
+일부||some, part
+카페||café
+가져오면|가져오다|if (you) bring
+음료||drink
+가격||price
+할인해|할인하다|discount
+실천||practice, action
+모이면|모이다|if (they) gather
+힘||power, strength
+될|되다|(can) become
+사이||between, among
+독서||reading
+얻고|얻다|gaining
+같은|같다|the same; like
+읽고|읽다|read, and
+모여서|모이다|gather and
+나누는|나누다|sharing
+읽을|읽다|(when) reading
+몰랐던|모르다|(that I) didn't know
+내용||content

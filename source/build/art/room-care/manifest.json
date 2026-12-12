@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "pathBase": "project-root",
+  "room": {
+    "wallId": "wall-default",
+    "floorId": "floor-default",
+    "wall": {
+      "path": "deco/wall-default.webp",
+      "pixels": [
+        960,
+        832
+      ]
+    },
+    "floor": {
+      "path": "deco/floor-default.webp",
+      "pixels": [
+        960,
+        768
+      ]
+    },
+    "windowSillInWall": [
+      0.288,
+      0.646
+    ]
+  },
+  "shower": {
+    "path": "art/room-care/shower-head.png",
+    "pixels": [
+      256,
+      256
+    ],
+    "coordinateSpace": "normalized, x right and y down from top left of the full PNG",
+    "nozzles": [
+      [
+        0.2627,
+        0.6212
+      ],
+      [
+        0.3136,
+        0.6663
+      ],
+      [
+        0.3579,
+        0.6071
+      ],
+      [
+        0.4078,
+        0.6564
+      ],
+      [
+        0.4504,
+        0.5964
+      ],
+      [
+        0.5045,
+        0.6438
+      ],
+      [
+        0.5451,
+        0.5907
+      ]
+    ],
+    "sprayCenter": [
+      0.406,
+      0.626
+    ],
+    "fallDirection": [
+      0,
+      1
+    ]
+  },
+  "debris": {
+    "pixels": [
+      192,
+      128
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "sprites": [
+      {
+        "id": "dust-tuft",
+        "nameKo": "솜뭉치 먼지",
+        "group": "dust",
+        "path": "art/room-care/debris/dust-tuft.png",
+        "cssWidthAt390": 31
+      },
+      {
+        "id": "fur-wisp",
+        "nameKo": "옅은 털 한 줌",
+        "group": "dust",
+        "path": "art/room-care/debris/fur-wisp.png",
+        "cssWidthAt390": 31
+      },
+      {
+        "id": "blue-lint",
+        "nameKo": "회청색 보풀",
+        "group": "dust",
+        "path": "art/room-care/debris/blue-lint.png",
+        "cssWidthAt390": 26
+      },
+      {
+        "id": "loose-hairs",
+        "nameKo": "흩어진 털 몇 가닥",
+        "group": "dust",
+        "path": "art/room-care/debris/loose-hairs.png",
+        "cssWidthAt390": 42
+      },
+      {
+        "id": "frayed-yarn",
+        "nameKo": "엉킨 세이지색 실밥",
+        "group": "dust",
+        "path": "art/room-care/debris/frayed-yarn.png",
+        "cssWidthAt390": 29
+      },
+      {
+        "id": "dust-streak",
+        "nameKo": "쓸린 잿빛 먼지",
+        "group": "dust",
+        "path": "art/room-care/debris/dust-streak.png",
+        "cssWidthAt390": 35
+      },
+      {
+        "id": "biscuit-crumbs",
+        "nameKo": "과자 부스러기",
+        "group": "crumbs",
+        "path": "art/room-care/debris/biscuit-crumbs.png",
+        "cssWidthAt390": 24
+      },
+      {
+        "id": "kibble-bits",
+        "nameKo": "부서진 사료",
+        "group": "crumbs",
+        "path": "art/room-care/debris/kibble-bits.png",
+        "cssWidthAt390": 25
+      },
+      {
+        "id": "bread-crust",
+        "nameKo": "빵껍질 조각",
+        "group": "crumbs",
+        "path": "art/room-care/debris/bread-crust.png",
+        "cssWidthAt390": 28
+      },
+      {
+        "id": "dry-leaf",
+        "nameKo": "마른 잎",
+        "group": "crumbs",
+        "path": "art/room-care/debris/dry-leaf.png",
+        "cssWidthAt390": 33
+      },
+      {
+        "id": "oat-flakes",
+        "nameKo": "흩어진 귀리 조각",
+        "group": "crumbs",
+        "path": "art/room-care/debris/oat-flakes.png",
+        "cssWidthAt390": 24
+      },
+      {
+        "id": "seed-hulls",
+        "nameKo": "해바라기씨 껍질",
+        "group": "crumbs",
+        "path": "art/room-care/debris/seed-hulls.png",
+        "cssWidthAt390": 29
+      },
+      {
+        "id": "tissue",
+        "nameKo": "구겨진 휴지",
+        "group": "litter",
+        "path": "art/room-care/debris/tissue.png",
+        "cssWidthAt390": 32
+      },
+      {
+        "id": "cardboard",
+        "nameKo": "뜯긴 골판지",
+        "group": "litter",
+        "path": "art/room-care/debris/cardboard.png",
+        "cssWidthAt390": 34
+      },
+      {
+        "id": "wrapper",
+        "nameKo": "빈 과자 봉지",
+        "group": "litter",
+        "path": "art/room-care/debris/wrapper.png",
+        "cssWidthAt390": 34
+      },
+      {
+        "id": "paper-scrap",
+        "nameKo": "말린 종잇조각",
+        "group": "litter",
+        "path": "art/room-care/debris/paper-scrap.png",
+        "cssWidthAt390": 30
+      },
+      {
+        "id": "wood-chip",
+        "nameKo": "부러진 나뭇조각",
+        "group": "litter",
+        "path": "art/room-care/debris/wood-chip.png",
+        "cssWidthAt390": 32
+      },
+      {
+        "id": "fabric-scrap",
+        "nameKo": "해진 천 조각",
+        "group": "litter",
+        "path": "art/room-care/debris/fabric-scrap.png",
+        "cssWidthAt390": 32
+      }
+    ],
+    "tiers": [
+      {
+        "tier": 0,
+        "minRoomClean": 80,
+        "pool": [
+          "loose-hairs",
+          "fur-wisp",
+          "dust-streak",
+          "oat-flakes",
+          "biscuit-crumbs"
+        ]
+      },
+      {
+        "tier": 1,
+        "minRoomClean": 60,
+        "pool": [
+          "dust-tuft",
+          "fur-wisp",
+          "blue-lint",
+          "frayed-yarn",
+          "loose-hairs",
+          "biscuit-crumbs",
+          "kibble-bits",
+          "oat-flakes"
+        ]
+      },
+      {
+        "tier": 2,
+        "minRoomClean": 30,
+        "pool": [
+          "dust-tuft",
+          "blue-lint",
+          "dust-streak",
+          "biscuit-crumbs",
+          "kibble-bits",
+          "bread-crust",
+          "dry-leaf",
+          "seed-hulls",
+          "paper-scrap",
+          "wood-chip",
+          "tissue"
+        ]
+      },
+      {
+        "tier": 3,
+        "minRoomClean": 0,
+        "pool": [
+          "dust-tuft",
+          "frayed-yarn",
+          "dust-streak",
+          "dry-leaf",
+          "seed-hulls",
+          "bread-crust",
+          "tissue",
+          "cardboard",
+          "wrapper",
+          "paper-scrap",
+          "wood-chip",
+          "fabric-scrap"
+        ]
+      }
+    ],
+    "wallDustPool": [
+      "dust-tuft",
+      "dust-streak",
+      "blue-lint"
+    ]
+  },
+  "artVersion": 2
+}

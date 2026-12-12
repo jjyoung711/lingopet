@@ -1,0 +1,121 @@
+// p5_04 해설 (전치사)
+in|세미나는 금요일에 대강당에서 열릴 것이다.|건물·방처럼 '안'에서 열리는 장소 → in the auditorium. (in + 공간 내부)|on은 표면 위(on the table), at the는 the가 겹쳐 'at the the main auditorium'이 되고, to는 방향(~로)이라 '열리다'와 맞지 않아요.
+by|모든 보고서는 목요일 오후 5시까지 제출되어야 한다.|submit(한 번 하는 동작) + 마감 시점 → by(~까지). 마감일 문제의 단골 정답이에요.|until은 '그때까지 계속'(stay until 5)이라 한 번의 동작과 안 맞고, since는 '~이후로', during은 '~동안' + 기간 명사예요.
+throughout|그 상점은 연휴 기간 내내 문을 열 것이다.|throughout + 기간 = ~내내. remain open과 잘 어울려요.|among(셋 이상 사이에서), between(둘 사이), across from(~맞은편에)은 장소 표현이라 기간 명사와 안 맞아요.
+since|Lopez 씨는 2018년부터 그 회사에서 일해 왔다.|has worked(현재완료) + 과거 시점(2018) → since.|for는 기간(for five years), from은 from A to B로 써요. during은 '~동안' + 사건·기간 명사라 연도 하나와 안 맞아요.
+because of|폭설 때문에 회의가 취소되었다.|빈칸 뒤가 명사구(the heavy snowstorm) → 전치사 because of(~때문에).|because는 접속사라 뒤에 '주어 + 동사'가 와야 하고, although(비록 ~지만)도 접속사예요. despite of는 틀린 표현이에요(despite 또는 in spite of).
+Despite|재료비 상승에도 불구하고 회사는 가격을 그대로 유지했다.|명사구(the rising cost) 앞 + '~에도 불구하고' → 전치사 Despite.|Although는 접속사라 뒤에 '주어 + 동사'가 필요하고, Even은 부사, However는 접속부사라 명사구를 이끌지 못해요.
+during|발표 중에는 휴대폰을 사용하지 마세요.|during + 명사(the presentation) = ~동안.|while은 접속사라 주어 + 동사가 와야 하고(while he is speaking), meanwhile은 부사, when도 접속사예요.
+between|새 사무실은 우체국과 은행 사이에 있다.|between A and B = A와 B 사이에. 뒤의 and가 결정적 단서!|among은 셋 이상 사이, through는 '~을 통과하여', along은 '~을 따라'예요.
+in|우리 회사는 20개국이 넘는 나라에 사무실이 있다.|나라·도시 같은 넓은 지역 앞 → in.|on은 표면, at은 특정 지점(at the station), to는 방향이라 '~에 사무실이 있다'와 맞지 않아요.
+within|소포는 영업일 기준 3~5일 이내에 도착할 것이다.|within + 기간 = ~이내에.|until·by는 뒤에 시점이 와야 하고(by Friday), since는 '~이후로'라 기간과 안 맞아요.
+to|Okoye 씨는 지난달 선임 매니저로 승진했다.|be promoted to + 직위 = ~로 승진하다.|for, at, with는 promote와 함께 '~로 승진하다'라는 뜻을 만들지 못해요.
+from|박물관은 매일 오전 9시부터 오후 6시까지 연다.|from A to B = A부터 B까지. 뒤의 to가 단서예요.|between은 between A and B로 써야 하고, since는 '~이후로 지금까지', by는 '~까지(마감)'예요.
+to|할인은 빨간 태그가 붙은 상품에만 적용된다.|apply to = ~에 적용되다.|for, with, at은 apply와 '~에 적용되다'라는 뜻을 만들지 못해요. (apply for는 '~에 지원하다')
+for|직원들은 매년 2주의 유급 휴가를 받을 자격이 있다.|be eligible for + 명사 = ~을 받을 자격이 있다. (be eligible to do도 가능)|to 뒤에는 동사원형이 와야 하고, with·of는 eligible과 쓰지 않아요.
+within|그 호텔은 컨벤션 센터에서 걸어갈 수 있는 거리에 있어 편리하다.|within walking distance of = ~에서 걸어갈 수 있는 거리에. 통째로 외우세요.|around(주변에), among(~사이에), beyond(~너머에)는 walking distance와 이 표현을 만들지 못해요. beyond는 오히려 '걸어갈 수 없는'이 돼요.
+after|모든 선택지를 신중히 검토한 후 결정이 내려졌다.|'신중히 검토한 뒤에 결정' → after.|before(전에)는 논리가 반대이고, until(~까지 계속), since(~이후로 지금까지)는 과거 시제 문장과 안 맞아요.
+for|회의실은 매주 월요일 마케팅 팀을 위해 예약되어 있다.|reserve A for B = B를 위해 A를 예약하다.|to, of, at은 reserved와 '~을 위해'라는 뜻을 만들지 못해요.
+at|가이드는 박물관 입구에서 일행을 만날 것이다.|만나는 '지점' → at the entrance.|on은 표면, to는 방향, of는 소속이라 '입구에서'가 안 돼요.
+until|콘서트는 추후 공지가 있을 때까지 연기되었다.|until further notice = 추후 공지가 있을 때까지. 공지문 단골 표현이에요.|by는 마감 시점, since는 '~이후로', within은 '~이내에'라 further notice와 어울리지 않아요.
+on|새 정책은 1월 1일에 시행된다.|날짜 앞 → on (on January 1).|in은 월·연도(in January), at은 시각(at 9), by the는 '~까지' + the가 붙어 날짜와 안 맞아요.
+on|기차는 궂은 날씨에도 정시에 도착했다.|on time = 정시에.|at time은 쓰지 않고, by time·to time도 틀린 표현이에요. (in time = 늦지 않게, 시간 안에)
+by|그 회사의 이익은 작년에 15% 증가했다.|증감의 '폭' → by. increase by 15% = 15%만큼 증가.|to는 '최종 수치'(increase to $5M), at·on은 증가 폭을 나타내지 못해요.
+in|매출은 3분기에 사상 최고치를 기록했다.|분기·월·연도 같은 기간 → in the third quarter.|at은 시각, on은 날짜·요일, to는 방향이에요.
+due to|선적은 항구에서 생긴 문제 때문에 지연되었다.|명사구(a problem) 앞 + 이유 → 전치사 due to.|because는 접속사, so that은 '~하도록'(목적 접속사), in case는 '~할 경우에 대비해'(접속사)라 명사구를 못 받아요.
+for|Wong 씨는 모든 신입 직원 교육을 책임진다.|be responsible for = ~을 책임지다.|of, to, with는 responsible과 '~을 담당하다'라는 뜻을 만들지 못해요.
+on|도서관은 이력서 작성 같은 주제에 대한 무료 워크숍을 연다.|주제·내용 → on(~에 관한). a workshop on ~.|in, at, to는 '~에 관한'이라는 뜻이 아니에요.
+behind|주차장은 건물 뒤 서쪽에 있다.|behind = ~뒤에.|beside of는 of가 붙어 틀리고(beside), across는 '가로질러'(across from이 '맞은편'), among은 셋 이상 사이예요.
+at|기조연설은 오전 10시 정각에 시작된다.|시각 앞 → at.|on은 날짜·요일, in은 월·연도, by는 '~까지(마감)'라 시작 시각과 안 맞아요.
+until|감독관은 이번 주 말까지 자리를 비울 것이다.|be away(계속되는 상태) + 끝나는 시점 → until.|by는 한 번 하는 동작의 마감, since는 '~이후로', within은 기간과 써요.
+by|고객은 현금이나 신용카드로 결제할 수 있다.|pay by cash/credit card = ~로 결제하다(수단).|with by·in by는 전치사가 겹쳐 틀리고, on은 결제 수단과 쓰지 않아요. (in cash도 가능하지만 credit card와 함께 묶으려면 by)
+for|그 워크숍은 프로그래밍을 처음 배우는 사람들을 위해 만들어졌다.|be designed for + 대상 = ~을 위해 고안되다.|to는 be designed to do(~하도록), with, by는 '~을 위해'라는 뜻이 아니에요.
+to|Kim 씨는 다음 주 고객 미팅을 위해 도쿄로 출장을 갈 것이다.|travel to + 장소 = ~로 가다(방향).|at, on, of는 이동의 방향을 나타내지 못해요.
+by|그 제안은 7대 2의 투표로 승인되었다.|by a vote of = ~의 표결로(수단).|of, from, at은 '~로(방법)'라는 뜻이 아니에요.
+for|CEO는 직원들의 노고에 감사했다.|thank A for B = B에 대해 A에게 감사하다.|to, with, on은 thank와 '~에 대해'라는 뜻을 만들지 못해요.
+to|저희는 업계 최고의 서비스를 제공하는 데 전념합니다.|be committed to -ing = ~하는 데 전념하다. 여기서 to는 전치사라 뒤에 -ing가 와요.|for, on, in은 committed와 쓰지 않아요.
+upon|지원서는 인사부에 요청하면 받을 수 있다.|upon request = 요청 시에. 공지문 단골 표현이에요.|in, at, to는 request와 '요청하면'이라는 뜻을 만들지 못해요.
+for|그 빵집은 사워도우 빵으로 유명하다.|be famous for = ~로 유명하다.|with, of, about은 famous와 쓰지 않아요. (be famous as + 자격)
+under|보수 공사는 예산 내에서 끝났다.|under budget = 예산보다 적게(예산 내로).|below of·beneath to는 전치사가 겹쳐 틀리고, down은 '아래로'라 budget과 이 표현을 만들지 못해요.
+with|새 관리자는 회사 소프트웨어에 익숙하다.|be familiar with + 대상 = ~에 익숙하다.|to는 be familiar to + 사람(~에게 친숙하다)으로 주어가 반대이고, for·in은 familiar와 쓰지 않아요.
+at|우리 팀은 내일 아침 고객사 사무실에서 만날 것이다.|만나는 지점 → at the client's office.|in to는 전치사가 겹쳐 틀리고, on은 표면, for는 '~을 위해'예요.
+to|그 회사는 지역 어린이 병원에 1만 달러를 기부했다.|donate A to B = B에 A를 기부하다.|of, with, on은 기부 대상을 나타내지 못해요.
+from|투어 가격에는 호텔에서 출발하는 교통편이 포함된다.|출발점 → from the hotel.|of는 소속, since는 시간 표현, between은 between A and B가 필요해요.
+around|그 공장은 수요를 맞추기 위해 24시간 가동한다.|around the clock = 24시간 내내.|over, across, through는 the clock과 이 관용 표현을 만들지 못해요.
+with|모든 객실에는 초고속 인터넷이 갖춰져 있다.|be equipped with = ~을 갖추다.|by는 행위자, of·for는 equipped와 쓰지 않아요.
+on|공휴일 때문에 사무실은 월요일에 문을 닫는다.|요일 앞 → on Monday.|in은 월·연도, at은 시각, for the는 the가 붙어 요일 앞에 쓸 수 없어요.
+into|보고서는 세 개의 주요 부분으로 나뉘어 있다.|divide A into B = A를 B로 나누다.|in to는 띄어 쓴 형태라 틀리고, onto는 '~위로', among은 '~사이에'예요.
+from|그 축제는 전 세계에서 방문객을 끌어모은다.|from all over the world = 전 세계에서(출처).|of, since, by는 출신·출처를 나타내지 못해요.
+In|Grant 씨가 없는 동안 Lee 씨가 회의를 진행할 것이다.|in the absence of = ~이 없을 때.|On, At, By는 the absence of와 이 표현을 만들지 못해요.
+to|명시된 가격은 예고 없이 바뀔 수 있다.|be subject to + 명사 = ~될 수 있다, ~의 대상이다. subject to change는 필수 암기!|for, of, on은 subject와 이 뜻을 만들지 못해요.
+for|Bauer 씨는 거의 20년 동안 그 회사에 있었다.|현재완료 + 기간(nearly twenty years) → for.|since는 시점(since 2005), during은 '사건 명사', while은 접속사라 주어 + 동사가 필요해요.
+on|새 매장은 메인가와 엘름가 모퉁이에 문을 열 것이다.|on the corner = 길모퉁이에. (거리 이름 앞에도 on Main Street)|in·to·along은 the corner of A and B와 쓰지 않아요.
+with|인턴들은 선임 직원들과 긴밀히 일할 것이다.|work closely with = ~와 긴밀히 일하다.|to, by, among은 '~와 함께'라는 뜻이 아니에요.
+from among|Carter 씨는 가장 유능한 후보자들 가운데서 선발되었다.|from among + 복수 명사 = ~ 가운데서. chosen from among이 자연스러워요.|between to는 전치사가 겹쳐 틀리고, along(~을 따라), toward(~쪽으로)는 '~ 중에서'가 아니에요.
+superior to|우리 제품의 품질은 경쟁사 어느 제품보다 뛰어나다.|superior는 than이 아니라 to를 써요: superior to(~보다 우수한).|superior than은 틀린 비교 표현, more superior는 superior가 이미 비교 뜻이라 중복, superior of도 틀린 전치사예요.
+from|보스턴행 기차는 4번 승강장에서 출발한다.|depart from = ~에서 출발하다.|of, by, to는 출발 지점을 나타내지 못해요. to는 오히려 목적지예요.
+by|지원서는 이메일로 보내 주세요.|by e-mail = 이메일로(수단). 관사 없이 써요.|with는 도구(with a pen), on은 by 대신 쓰지 않고, through by는 전치사가 겹쳐 틀려요.
+since|그 건물은 지난봄부터 공사 중이다.|has been(현재완료) + 과거 시점(last spring) → since.|for는 기간, from now는 '지금부터'라 미래, during은 '~동안'이라 현재완료와 시점 표현이 맞지 않아요.
+about|가이드 투어는 약 2시간 걸린다.|about + 숫자 = 약, 대략.|above all은 '무엇보다도', around of·almost of는 of가 붙어 틀려요.
+at|방문객은 보안 데스크에서 체크인해야 한다.|특정 지점 → at the desk. check in at ~.|in, on, to는 '~에서 체크인하다'의 지점을 나타내지 못해요.
+to|새 모델은 작년 버전과 비슷하다.|be similar to = ~와 비슷하다.|with·from은 similar와 쓰지 않고, as는 the same as에서 써요.
+Because of|금융 분야 경력 덕분에 Price 씨는 컨설턴트로 채용되었다.|명사구(his experience) 앞 + 이유 → Because of.|Because는 접속사라 주어 + 동사가 필요하고, Since then(그 이후로)과 As though(마치 ~처럼)는 뜻이 맞지 않아요.
+outside|그 회사 본사는 시 외곽에 있다.|outside + 장소 명사 = ~의 바깥에(전치사).|outdoors는 부사(야외에서), outer는 형용사(바깥쪽의), outward는 형용사·부사(바깥쪽으로)라 the city 앞에 전치사로 못 와요.
+in|그 박물관의 소장품에는 3,000점이 넘는 그림이 있다.|in its collection = 소장품 안에.|on, at, to는 '소장품 중에'라는 뜻을 만들지 못해요.
+of|Park 씨는 회사의 해외 영업을 담당한다.|in charge of = ~을 책임지는.|for, on, to는 in charge와 쓰지 않아요.
+between|학회는 6월 12일에서 14일 사이에 열린다.|between A and B. 뒤의 and가 결정적 단서예요.|from은 from A to B, among은 셋 이상, during은 기간 명사 하나와 써요.
+on|영업시간은 공휴일에 달라질 수 있다.|특정한 날(holidays) → on.|at, in, to는 '공휴일에'를 나타내지 못해요. (at Christmas처럼 명절 시기에 at을 쓰는 경우는 있어요)
+with|호텔 로비는 체크인을 기다리는 손님들로 붐볐다.|be crowded with = ~로 붐비다.|by는 행위자, of·from은 crowded와 쓰지 않아요.
+to|그 항공사는 학생과 노인에게 할인을 제공한다.|offer A to B = B에게 A를 제공하다.|at, with, from은 할인의 '대상'을 나타내지 못해요.
+between|새 다리는 두 마을 사이의 이동 시간을 줄일 것이다.|two towns(둘) → between.|among은 셋 이상, through는 '~을 통과하여', across from은 '맞은편'이에요.
+in|관리자는 회의 전에 예산을 자세히 검토했다.|in detail = 자세히.|on, with, at은 detail과 이 표현을 만들지 못해요.
+in|그 회사는 새 회계사를 채용하는 중이다.|be in the process of -ing = ~하는 중이다.|on, at, under는 the process of와 이 표현을 만들지 못해요.
+upon|결제를 받는 즉시 확인 이메일을 보내 드립니다.|upon -ing = ~하자마자. upon receiving은 토익 빈출이에요.|on to는 전치사가 겹쳐 틀리고, in·at은 '~하자마자'라는 뜻이 없어요.
+on|교육은 고객 서비스 능력에 초점을 맞출 것이다.|focus on = ~에 초점을 맞추다.|in, at, to는 focus와 쓰지 않아요.
+between|여객선은 섬과 본토 사이를 매시간 운항한다.|between A and B. and가 단서예요.|among은 셋 이상, across from은 '맞은편', along은 '~을 따라'예요.
+in|보너스는 정규 급여에 추가로 지급된다.|in addition to = ~에 더하여.|on, at, by는 addition과 이 표현을 만들지 못해요.
+in|사무용품은 프린터 옆 캐비닛 안에 보관되어 있다.|캐비닛 '안'에 → in the cabinet.|on to, at to, by in은 전치사 두 개가 겹친 틀린 형태예요.
+before|모든 승객은 버스에 타기 전에 표를 보여 줘야 한다.|before -ing = ~하기 전에. 탑승 전에 표를 보여 주는 순서예요.|until(~까지 계속), during(~동안 + 명사), since(~이후로)는 표를 보여 주는 시점과 논리가 맞지 않아요.
+for|그 회사는 훌륭한 고객 서비스로 유명하다.|be known for = ~로 알려져 있다(이유·특징).|as for는 '~에 관해서는', by for는 전치사가 겹쳐 틀리고, be known to는 '~에게 알려지다'로 대상이 사람이에요.
+across from|그 식당은 기차역 바로 맞은편에 있다.|across from = ~의 맞은편에.|across of·across to는 틀린 결합이고, cross from은 cross가 동사라 전치사로 못 써요.
+over|지난 6개월 동안 가격이 급격히 올랐다.|over the past + 기간 = 지난 ~동안(현재완료와 함께).|on·at은 기간과 쓰지 않고, by는 '~까지'라 the past six months와 안 맞아요.
+to|새 법은 직원이 50명 넘는 모든 사업체에 적용된다.|apply to = ~에 적용되다.|for(apply for = 지원하다), on, at은 '~에 적용되다'가 아니에요.
+in|Martin 씨는 국제 무역법 전문가다.|an expert in + 분야 = ~ 분야의 전문가.|at to는 전치사가 겹쳐 틀리고, for·with는 expert와 분야를 연결하지 못해요.
+in|이름이 불릴 때까지 로비에서 기다려 주세요.|로비 '안'에서 기다림 → in the lobby.|at to는 겹친 형태, on은 표면, into는 '~안으로 들어가는 움직임'이라 wait(머무름)와 안 맞아요.
+for|영화제는 열흘 동안 열릴 것이다.|for + 기간(ten days) = ~동안.|since는 시점, by는 마감, until은 끝나는 시점과 써요.
+in|새 절차는 오늘부로 시행 중이다.|be in effect = 시행 중이다. (take effect = 시행되다)|on, at, under는 effect와 이 표현을 만들지 못해요.
+on|Fisher 씨가 팀 전체를 대표해 발언할 것이다.|on behalf of = ~을 대표하여.|in, at, for는 behalf of와 쓰지 않아요.
+to|상은 판매 실적이 가장 좋은 직원에게 수여될 것이다.|award A to B = B에게 A를 수여하다 → be awarded to + 사람.|for는 이유(for excellence), at, by는 수여 대상이 아니에요.
+with|소프트웨어 업데이트는 프로그램의 모든 버전과 호환된다.|be compatible with = ~와 호환되다.|to, for, by는 compatible과 쓰지 않아요.
+to|그 호텔은 모든 투숙객에게 무료 아침을 제공한다.|offer A to B = B에게 A를 제공하다.|at, on, from은 제공 대상을 나타내지 못해요.
+from|Gomez 씨는 어제 아파서 결근했다.|be absent from = ~에 결석·결근하다.|of, at, on은 absent와 쓰지 않아요.
+to|지원 마감일이 5월 31일로 연장되었다.|extend A to + 새 날짜 = ~로 연장하다(바뀐 결과).|by는 '~만큼'(by two weeks) 또는 '~까지'(마감), at은 시각, on to는 전치사가 겹쳐 틀려요.
+in|그 회사는 신기술에 대거 투자하기로 했다.|invest in = ~에 투자하다.|on, to, at은 invest와 쓰지 않아요.
+At|회의가 끝날 무렵 관리자는 질문에 답했다.|at the end of = ~의 끝에. (in the end = 결국)|In the end of는 틀린 표현이고, On, To는 the end of와 쓰지 않아요.
+by|그 건물은 유명한 건축가가 설계했다.|수동태(was designed) + 행위자 → by.|from(출처), with(도구), of(소속)는 행위자를 나타내지 못해요.
+of|그 상점에는 아웃도어 장비가 다양하게 있다.|a wide selection of = 다양한 ~.|for, in, on은 selection과 이 표현을 만들지 못해요.
+to|그 회사는 한 달에 한 번 고객들에게 소식지를 보낸다.|send A to B = B에게 A를 보내다.|for(~을 위해), at, with는 받는 사람을 나타내지 못해요.
+on|연료 가격은 항공권 가격에 직접적인 영향을 준다.|have an effect on = ~에 영향을 미치다.|to, at, with는 effect와 이 뜻으로 쓰지 않아요.
+of|세미나는 모든 회원에게 무료다.|free of charge = 무료로.|from, with, for는 charge와 이 표현을 만들지 못해요. (for free는 따로 쓰는 표현)
+on|Ng 씨는 목요일까지 출장으로 싱가포르에 있을 것이다.|on business = 업무차, 출장으로.|in, at은 business와 이 뜻을 만들지 못하고, for to는 전치사가 겹쳐 틀려요.
+in|두 회사는 합병 가능성을 두고 협상 중이다.|be in negotiations = 협상 중이다.|on, at은 negotiations와 쓰지 않고, under to는 겹친 형태예요. (under negotiation은 '협상 중인' 대상)
+on|구내식당은 1층에 있다.|층 → on the ground floor.|in, at, to는 층 앞에 쓰지 않아요.
+outside|쇼핑객들은 개점 전에 가게 밖에 줄을 섰다.|outside + 장소 = ~ 밖에(전치사).|out은 out of가 필요하고, outward는 '바깥쪽으로', outdoors는 부사라 the store 앞에 못 와요.
+of|프로젝트 팀은 엔지니어 5명과 디자이너 2명으로 구성된다.|consist of = ~로 구성되다.|in(consist in = ~에 있다), with, by는 구성원을 나타내지 못해요.
+at|기조연설자는 두 시간 일찍 공항에 도착했다.|arrive at + 지점(공항·역·건물) = ~에 도착하다.|arrive to는 틀린 결합이고, in to는 겹친 형태, on은 표면이에요. (arrive in + 도시·나라)
+Upon|요청하면 호텔이 유아용 침대를 제공할 수 있다.|upon request = 요청 시에.|Along(~을 따라), Within(~이내), Toward(~쪽으로)는 request와 이 뜻을 만들지 못해요.
+to|자세한 지시는 사용자 설명서를 참고하세요.|refer to = ~을 참고하다.|for, on, at은 refer와 이 뜻으로 쓰지 않아요.
+over|그 회사 매출은 지난 10년 동안 꾸준히 늘었다.|over the last + 기간 = 지난 ~동안.|on, at은 기간과 쓰지 않고, in to는 겹친 형태예요.
+on|Hale 씨는 지금 휴가 중이며 월요일에 돌아온다.|on vacation = 휴가 중인.|in, at, for는 vacation과 이 표현을 만들지 못해요.
+under|12세 미만 어린이는 어른과 동반해야 한다.|under the age of = ~세 미만.|below of는 of가 겹쳐 틀리고, beneath는 '물리적으로 아래', lower는 형용사·동사라 전치사 자리에 못 와요.
+except|가격에는 배송비를 제외한 모든 세금이 포함된다.|except + 명사 = ~을 제외하고.|except for of·besides of는 전치사가 겹쳐 틀리고, unless(~하지 않으면)는 접속사예요.
+among|관리자는 세 명의 조수에게 일을 나눠 주었다.|셋 이상(three assistants) 사이에 나눔 → among.|between of는 겹친 형태(between은 둘), through(~을 통해), along(~을 따라)은 뜻이 맞지 않아요.
+based on|마케팅 계획은 고객 의견을 바탕으로 수정되었다.|based on = ~을 바탕으로.|base on은 분사 형태가 틀리고, basis of는 on the basis of로 써야 하며, based in은 '~에 본사를 둔'(based in Seoul)이에요.
+along|그 호텔은 강을 따라 있어 경치가 아름답다.|along + 길·강 = ~을 따라.|among은 셋 이상 사이, across of·alongside of는 of가 붙어 틀려요.
+with|새 약은 식사와 함께 복용해야 한다.|with meals = 식사와 함께.|by, along, among은 '~와 함께 먹다'의 뜻이 아니에요.
+in spite of|궂은 날씨에도 불구하고 축제는 대성공이었다.|명사구 앞 '~에도 불구하고' → in spite of.|in spite는 of가 빠졌고, instead(대신에)는 부사, in case(~할 경우를 대비해)는 접속사예요.
+for|은행은 국경일 때문에 문을 닫는다.|이유·목적 for: closed for the holiday(휴일이라 휴무).|by, to는 이유를 나타내지 못하고, until to는 전치사가 겹쳐 틀려요.
+at|Shah 씨는 30세에 부서장으로 임명되었다.|at the age of = ~세에.|in, on, by는 the age of와 쓰지 않아요.
+for|항공사는 지연에 대해 사과했다.|apologize for + 이유 = ~에 대해 사과하다.|to는 apologize to + 사람이고, of는 쓰지 않으며, about to는 '막 ~하려는'이라 뜻이 달라요.
+by|그 문서는 양측이 서명해야 한다.|수동태(be signed) + 행위자 → by.|with(도구), from(출처), of는 행위자가 아니에요.
+at|회사의 새 로고는 기자 회견에서 공개되었다.|행사(conference, meeting) → at a press conference.|in to는 겹친 형태이고, on·by는 행사에서 일어난 일을 나타내지 못해요.

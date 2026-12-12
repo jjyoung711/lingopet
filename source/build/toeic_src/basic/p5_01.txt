@@ -1,0 +1,144 @@
+// Part 5 · 품사 1 — 모두 새로 쓴 문장
+The ___ of the new branch office has been postponed until next spring.|opening|open|opened|openly|품사|관사 the와 전치사 of 사이 → 명사
+Ms. Alvarez spoke ___ about the need for better training programs.|passionately|passionate|passion|passions|품사|동사 spoke를 꾸밈 → 부사
+All employees must submit their expense reports in a ___ manner.|timely|time|timing|timed|품사|명사 manner 앞 → 형용사
+The marketing team worked ___ to finish the campaign before the deadline.|tirelessly|tireless|tire|tired|품사|동사 worked를 꾸밈 → 부사
+Customers have expressed strong ___ for the redesigned packaging.|approval|approve|approved|approving|품사|형용사 strong 뒤 목적어 자리 → 명사
+The hotel is ___ located in the heart of the city.|centrally|central|center|centers|품사|수동태 is located 사이 → 부사
+Please read the safety instructions ___ before operating the machine.|carefully|careful|care|cares|품사|동사구 read ~ instructions를 꾸밈 → 부사
+The new software is ___ with most older computer systems.|compatible|compatibility|compatibly|compatibilities|품사|be동사 뒤 보어 → 형용사
+Mr. Tanaka is responsible for the ___ of all incoming shipments.|inspection|inspect|inspected|inspector|품사|the ~ of 사이 → 명사 (사람 inspector는 의미 안 맞음)
+The conference room is ___ booked on Monday mornings.|usually|usual|usualness|more usual|품사|be동사와 과거분사 사이 → 부사
+Sales of electric bicycles increased ___ during the summer months.|significantly|significant|significance|signify|품사|자동사 increased 뒤 → 부사
+Our ___ to customer satisfaction has earned us several awards.|commitment|commit|committed|committing|품사|소유격 Our 뒤 → 명사
+The director gave a ___ presentation on the company's future plans.|detailed|detail|detailing|details|품사|명사 presentation 앞 → 형용사
+Applicants should have ___ experience in project management.|extensive|extend|extensively|extension|품사|명사 experience 앞 → 형용사
+The factory has become much more ___ since the new equipment was installed.|productive|product|production|productively|품사|more + 형용사 비교급 (become의 보어)
+The city council will make a ___ on the parking proposal next week.|decision|decide|decisive|decisively|품사|관사 a + 명사
+Ms. Okafor ___ recommended Mr. Lindqvist for the supervisor position.|strongly|strong|strength|strengthen|품사|동사 recommended를 꾸밈 → 부사
+The ___ of the merger will be announced at a press conference.|details|detailed|detailing|detail on|품사|the ~ of 사이, 동사 will be → 명사
+Visitors are asked to remain ___ during the performance.|quiet|quietly|quietness|quieten|품사|remain + 형용사 보어
+The firm's financial advisors provide ___ guidance to small businesses.|reliable|rely|reliably|reliability|품사|명사 guidance 앞 → 형용사
+The budget report was completed ___ than expected.|sooner|soon|soonest|more soon|품사|than 앞 → 비교급
+Ms. Park's ___ in three languages makes her an ideal tour guide.|fluency|fluent|fluently|fluencies in|품사|소유격 뒤 주어 자리 → 명사
+The new policy applies ___ to full-time staff.|only|alone|lone|lonely|품사|전치사구 to full-time staff를 한정 → 부사 only
+Pemberton Bakery is known for its ___ customer service.|friendly|friend|friendship|friendlily|품사|명사 앞 형용사 (friendly는 형용사)
+The renovation of the lobby is ___ complete.|nearly|near|nearer|nearness|품사|형용사 complete를 꾸밈 → 부사 nearly(거의)
+The airline apologized for the ___ caused by the weather.|inconvenience|inconvenient|inconveniently|inconvenienced|품사|the ~ caused 사이 → 명사
+Employees who wish to work ___ must obtain approval from their manager.|remotely|remote|remoteness|remoter|품사|동사 work를 꾸밈 → 부사
+The museum's newest exhibit has attracted ___ attention from the media.|considerable|consider|considerably|consideration|품사|명사 attention 앞 → 형용사
+Mr. Hughes was ___ chosen to lead the regional sales team.|unanimously|unanimous|unanimity|unanimousness|품사|수동태 was chosen 사이 → 부사
+To ensure ___, all documents must be reviewed by two editors.|accuracy|accurate|accurately|accurateness of|품사|ensure의 목적어 → 명사
+The company's profits rose ___ after the launch of its mobile app.|sharply|sharp|sharpen|sharpness|품사|자동사 rose 뒤 → 부사
+Ms. Ruiz has been ___ involved in community projects for years.|actively|active|activity|activate|품사|have been과 과거분사 사이 → 부사
+The ___ of the survey suggest that customers want longer store hours.|results|resulting|resulted|resultant|품사|the ~ of 사이, 동사 suggest(복수) → 명사 복수
+Our technicians are ___ trained to repair all major appliance brands.|fully|full|fullness|fuller|품사|과거분사 trained를 꾸밈 → 부사
+The board approved the plan after a ___ review of the costs.|thorough|thoroughly|thoroughness|thoroughgoing on|품사|관사와 명사 사이 → 형용사
+Ticket holders may enter the stadium ___ two hours before the game.|beginning|begin|began|beginner|품사|분사구 beginning ~ (시작하여)
+Ms. Chen made several ___ to the draft contract.|revisions|revise|revised|revising|품사|several + 복수 명사
+The instructions were written ___ so that anyone could follow them.|clearly|clear|clarity|clearness|품사|수동태 were written 뒤 → 부사
+Montrose Hardware's prices are ___ lower than those of its competitors.|generally|general|generalize|generality|품사|비교급 lower를 꾸밈 → 부사
+The ___ manager will hold interviews for the open positions on Friday.|hiring|hire|hires|to hire|품사|복합명사 hiring manager(채용 담당자)
+Many residents were ___ about the proposed highway expansion.|concerned|concerning|concern|concerns|품사|감정을 느끼는 사람 → 과거분사 concerned
+The results of the clinical trial were ___ encouraging.|highly|high|height|heighten|품사|형용사 encouraging을 꾸밈 → 부사 highly(매우)
+Please make sure your password is ___ to guess.|difficult|difficulty|difficulties|difficultly|품사|be동사 보어 → 형용사
+The guide spoke ___ enough for everyone in the group to hear.|loudly|loud|loudness|louden|품사|동사 spoke를 꾸밈, enough 앞 → 부사
+The ___ of the bridge took nearly three years.|construction|construct|constructive|constructed|품사|the ~ of 사이 주어 → 명사
+Fenwick Industries is a ___ supplier of medical equipment.|leading|lead|leads|leader|품사|명사 supplier 앞 → 형용사 leading(선도적인)
+New employees will receive ___ from their team leaders during the first week.|guidance|guide|guided|guiding|품사|receive의 목적어 → 명사 (guide는 가산명사라 관사 필요)
+The CEO's speech was ___ received by the shareholders.|warmly|warm|warmth|warmer|품사|수동태 was received 사이 → 부사
+The two companies have agreed to share research data ___.|freely|freedom|freeing|frees|품사|문장 끝에서 동사 share를 꾸밈 → 부사
+Ms. Byrne is ___ to answer any questions about the new benefits plan.|available|availability|avail|availably|품사|be동사 보어 → 형용사
+The store will be closed ___ for inventory next Tuesday.|temporarily|temporary|temporariness|temporaries|품사|be closed를 꾸밈 → 부사
+Mr. Osei's ___ suggestion saved the company thousands of dollars.|creative|create|creation|creatively|품사|소유격과 명사 사이 → 형용사
+Attendance at the annual meeting is ___ for all department heads.|mandatory|mandate|mandated by|mandatorily|품사|be동사 보어 → 형용사
+The packaging is made ___ from recycled materials.|entirely|entire|entirety|entireness|품사|be made from 사이 → 부사
+The ___ number of applications surprised the hiring committee.|unexpected|unexpectedly|expect|expectation|품사|명사 number 앞 → 형용사
+Mr. Grant has been an ___ member of the finance committee since 2019.|active|actively|activity|action|품사|관사 an과 명사 사이 → 형용사
+Customers can track their orders ___ through our website.|easily|easy|ease|easier|품사|동사 track을 꾸밈 → 부사
+The manager praised the team for its ___ to detail.|attention|attentive|attend|attentively|품사|its 뒤 명사 (attention to detail)
+Prices for raw materials have remained ___ stable this year.|relatively|relative|relation|relate|품사|형용사 stable을 꾸밈 → 부사
+The ___ of the old warehouse is scheduled for March.|demolition|demolish|demolished|demolishing|품사|the ~ of 사이 → 명사
+Please handle the glass display cases ___.|cautiously|cautious|caution|cautions|품사|동사 handle을 꾸밈 → 부사
+The award recognizes ___ achievements in environmental design.|outstanding|outstand|outstandingly|outstands|품사|명사 achievements 앞 → 형용사
+Mr. Diaz's report provided a ___ analysis of market trends.|comprehensive|comprehend|comprehension|comprehensively|품사|관사와 명사 사이 → 형용사
+The new printer is ___ faster than the old one.|considerably|considerable|consider|consideration|품사|비교급 faster를 꾸밈 → 부사
+Lunch will be provided to all ___ at the training session.|participants|participate|participation|participatory|품사|all + 사람 복수 명사
+The courier service guarantees ___ delivery within the city.|same-day|same-days|samely|sameness|품사|명사 delivery 앞 복합 형용사
+The hotel's rooftop restaurant offers ___ views of the harbor.|spectacular|spectacle|spectacularly|spectacles|품사|명사 views 앞 → 형용사
+Company vehicles must be returned ___ after each use.|promptly|prompt|prompted|promptness|품사|수동태 뒤 → 부사
+Ms. Kowalski is known for her ___ approach to problem solving.|innovative|innovate|innovation|innovatively|품사|소유격과 명사 사이 → 형용사
+The training manual has been ___ updated to reflect the new procedures.|recently|recent|recency|more recent|품사|has been과 과거분사 사이 → 부사
+There has been a ___ increase in online orders since January.|steady|steadily|steadiness|steadied|품사|관사와 명사 사이 → 형용사
+The ___ of our products is tested at every stage of production.|durability|durable|durably|duration|품사|the ~ of 사이 → 명사 (내구성)
+The festival organizers were ___ pleased with the turnout.|extremely|extreme|extremity|extremes|품사|형용사 pleased를 꾸밈 → 부사
+Please ensure that all equipment is stored ___ at the end of the day.|properly|proper|property|propriety|품사|수동태 is stored 뒤 → 부사
+The ___ of the annual report is the responsibility of the communications team.|preparation|prepare|prepared|preparatory|품사|the ~ of 사이 → 명사
+Shoppers can choose from a ___ selection of organic produce.|wide|width|widely|widen|품사|관사와 명사 사이 → 형용사
+The consultant's suggestions were ___ helpful to our team.|exceptionally|exceptional|exception|except|품사|형용사 helpful을 꾸밈 → 부사
+All job candidates will be evaluated ___ on their qualifications.|solely|sole|soles|solitude|품사|수동태와 전치사구 사이 → 부사
+Ms. Ahmed received a ___ bonus for exceeding her sales targets.|generous|generosity|generously|generousness|품사|관사와 명사 사이 → 형용사
+The ___ for the design contest is May 15.|deadline|deadlines|deadly|dead|품사|the + 단수 명사, 동사 is
+Because of ___ demand, the concert has added a second show.|overwhelming|overwhelm|overwhelmingly|overwhelms|품사|전치사 of 뒤 명사 demand를 꾸밈 → 형용사
+The team leader ___ reminded everyone about the change in schedule.|repeatedly|repeated|repeat|repetition|품사|동사 reminded를 꾸밈 → 부사
+Our online catalog is updated on a ___ basis.|weekly|week|weeks|weekend's|품사|on a ~ basis 사이 → 형용사 weekly
+The construction crew completed the work ___ of schedule.|ahead|head|heading|headed|품사|ahead of schedule (예정보다 빨리)
+Mr. Rossi is an ___ accountant with over twenty years of experience.|experienced|experience|experiencing|experiences|품사|명사 accountant 앞 → 형용사 experienced
+The ___ of the parking lot will create more spaces for visitors.|expansion|expand|expansive|expanded|품사|the ~ of 사이 → 명사
+The two proposals are ___ different in their approach.|fundamentally|fundamental|fundamentals|foundation|품사|형용사 different를 꾸밈 → 부사
+Employees are encouraged to make ___ use of the fitness center.|regular|regularly|regularity|regulate|품사|make ~ use of 사이 → 형용사
+The hotel staff responded ___ to the guest's complaint.|courteously|courteous|courtesy|courtesies|품사|자동사 responded 뒤 → 부사
+The museum is closed for ___ until further notice.|renovations|renovate|renovated|renovates|품사|전치사 for 뒤 → 명사
+Several investors have shown ___ in the start-up's new app.|interest|interesting|interested|interestingly|품사|shown의 목적어 → 명사
+The new trains run more ___ than the old ones.|quietly|quiet|quietness|quieter|품사|more + 부사 (동사 run을 꾸밈)
+Please allow ___ time for your package to arrive.|sufficient|suffice|sufficiently|sufficiency|품사|명사 time 앞 → 형용사
+The survey was conducted ___ online.|exclusively|exclusive|exclusion|exclude|품사|수동태 뒤 전치사구를 꾸밈 → 부사
+The company is seeking a ___ individual to manage its social media accounts.|motivated|motivate|motivation|motivates|품사|관사와 명사 사이, 의욕 있는 사람 → motivated
+Ms. Lee's ___ was essential to the success of the product launch.|leadership|led|leads|leading|품사|소유격 뒤 주어 → 명사 (리더십)
+The water pipes were ___ damaged during the storm.|severely|severe|severity|sever|품사|수동태 사이 → 부사
+Mr. Fischer will give a ___ demonstration of the software.|brief|briefly|briefing|briefs|품사|관사와 명사 사이 → 형용사
+The ___ of the merger surprised industry analysts.|announcement|announce|announced|announcer|품사|the ~ of 사이 → 명사
+Store managers must keep inventory records ___ up to date.|accurately|accurate|accuracy|accuracies|품사|목적격보어 앞에서 동사구를 꾸밈 → 부사
+Our firm specializes in ___ solutions for small businesses.|affordable|afford|affordably|affordability|품사|명사 solutions 앞 → 형용사
+The orchestra's performance received ___ reviews.|favorable|favor|favorably|favorite of|품사|명사 reviews 앞 → 형용사
+Ms. Gupta was ___ promoted to regional director.|recently|recent|recentness|most recent|품사|수동태 사이 → 부사
+The ___ between the two departments has improved significantly.|cooperation|cooperate|cooperative|cooperatively|품사|the ~ between 사이 주어 → 명사
+The tour includes a ___ lunch at a local restaurant.|complimentary|compliment|complimented|complimenting|품사|관사와 명사 사이 → 형용사 (무료의)
+The engineers worked ___ with the design team.|closely|close|closure|closeness|품사|동사 worked를 꾸밈 → 부사 closely(긴밀히)
+Delivery times may vary ___ on your location.|depending|depend|dependent|dependence|품사|분사 depending on (~에 따라)
+The new manager has made ___ changes to the scheduling system.|several|severe|severity|severally|품사|복수 명사 앞 수량 형용사
+The library's collection of rare books is ___ valuable.|extraordinarily|extraordinary|extra|extraordinariness|품사|형용사 valuable을 꾸밈 → 부사
+Mr. Kim's ___ to the project included designing the logo.|contributions|contribute|contributed|contributory|품사|소유격 뒤 명사, 동사 included
+Please speak ___ when leaving a voice message.|clearly|clear|clarity|clearer|품사|동사 speak를 꾸밈 → 부사
+The project was completed with ___ assistance from the IT department.|minimal|minimally|minimize|minimum of|품사|명사 assistance 앞 → 형용사
+Ms. Novak's research has been ___ cited in medical journals.|widely|wide|width|widen|품사|has been과 과거분사 사이 → 부사
+The ___ office will be located on the third floor.|administrative|administer|administratively|administers|품사|명사 office 앞 → 형용사
+The quality of the product is ___ important to our customers.|equally|equal|equality|equalize|품사|형용사 important를 꾸밈 → 부사
+The airline has introduced several ___ features on its website.|helpful|help|helpfully|helpfulness|품사|명사 features 앞 → 형용사
+All payments must be made ___ within thirty days.|electronically|electronic|electronics|electron|품사|수동태 뒤 → 부사
+The marketing director's ___ was approved by the board.|proposal|propose|proposed|proposing|품사|소유격 뒤 주어 → 명사
+Visitors should dress ___ for the outdoor tour.|appropriately|appropriate|appropriation|appropriateness|품사|동사 dress를 꾸밈 → 부사
+The restaurant has a ___ atmosphere that attracts families.|relaxed|relax|relaxing to|relaxation|품사|관사와 명사 사이 → 형용사
+The ___ of new staff members will be completed by the end of the month.|orientation|orient|oriented|orienting|품사|the ~ of 사이 → 명사
+Ms. Silva handled the client's complaint ___.|professionally|professional|profession|professionalism|품사|문장 끝, 동사 handled를 꾸밈 → 부사
+The company has grown ___ over the past decade.|rapidly|rapid|rapidity|rapids|품사|자동사 grown 뒤 → 부사
+The board members held a ___ discussion about the budget.|lengthy|length|lengthen|lengthily|품사|관사와 명사 사이 → 형용사
+The new security system is ___ effective at preventing theft.|remarkably|remarkable|remark|remarks|품사|형용사 effective를 꾸밈 → 부사
+Mr. Patel expressed his ___ for the team's hard work.|appreciation|appreciate|appreciative|appreciatively|품사|소유격 his 뒤 → 명사
+The new apartment complex is ___ located near the subway station.|conveniently|convenient|convenience|convene|품사|수동태 사이 → 부사
+The workshop will provide ___ tips for public speaking.|practical|practice|practically|practicality|품사|명사 tips 앞 → 형용사
+Our company values ___ and honesty in all its business dealings.|integrity|integral|integrate|integrally|품사|values의 목적어, and honesty와 나란히 → 명사
+Ms. Wright ___ declined the job offer from the competitor.|politely|polite|politeness|politer|품사|동사 declined를 꾸밈 → 부사
+The ___ plan includes a new entrance and a larger lobby.|architectural|architects|architecturally|architected|품사|명사 plan 앞 → 형용사
+Production costs have been reduced ___ thanks to automation.|dramatically|dramatic|drama|dramatize|품사|수동태 뒤 → 부사
+The ___ of the shipment was delayed by a customs inspection.|arrival|arrive|arriving|arrived|품사|the ~ of 사이 → 명사
+The applicant's résumé was ___ impressive.|particularly|particular|particularity|particulars|품사|형용사 impressive를 꾸밈 → 부사
+The company offers a ___ benefits package to all full-time employees.|competitive|compete|competition|competitively|품사|관사와 명사 사이 → 형용사
+Please inform your supervisor ___ if you will be absent.|immediately|immediate|immediacy|immediateness|품사|동사구를 꾸밈 → 부사
+The ___ of the factory has created two hundred new jobs.|relocation|relocate|relocated|relocating|품사|the ~ of 사이 → 명사
+The city's public transportation system is ___ reliable.|surprisingly|surprising|surprise|surprised|품사|형용사 reliable을 꾸밈 → 부사
+The editor made ___ corrections to the manuscript.|minor|minorly|minority|minors|품사|명사 corrections 앞 → 형용사
+Mr. Abara spoke ___ of his former colleagues at the retirement party.|fondly|fond|fondness|fonder|품사|동사 spoke를 꾸밈 → 부사
+The new regulations will be ___ enforced starting next month.|strictly|strict|strictness|stricter|품사|수동태 사이 → 부사
+The ___ of the two companies took nearly a year to complete.|negotiations|negotiate|negotiable|negotiated|품사|the ~ of 사이 주어 → 명사
+Ms. Varga answered every question ___ and confidently.|calmly|calm|calmness|calmer|품사|and confidently와 나란히 → 부사

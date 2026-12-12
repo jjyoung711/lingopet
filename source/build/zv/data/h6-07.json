@@ -1,0 +1,178 @@
+{
+  "id": "zh.hsk6.07",
+  "level": 6,
+  "topicNumber": 7,
+  "nameKo": "자연·생태·에너지",
+  "nameEn": "Ecology",
+  "words": [
+    {
+      "id": "zh.hsk.751f-6001",
+      "rank": 1,
+      "hanzi": "生态",
+      "pinyin": "shēngtài",
+      "en": "ecology",
+      "ko": "생태",
+      "image": "zv/art/h6/07-01.webp",
+      "pictureDescriptionEn": "Living ecosystem with tree fish bird and water interdependent.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.77f3-6cb9",
+      "rank": 2,
+      "hanzi": "石油",
+      "pinyin": "shíyóu",
+      "en": "petroleum",
+      "ko": "석유",
+      "image": "zv/art/h6/07-02.webp",
+      "pictureDescriptionEn": "Oil derrick and drop of crude petroleum.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5c9b",
+      "rank": 3,
+      "hanzi": "岛",
+      "pinyin": "dǎo",
+      "en": "island",
+      "ko": "섬",
+      "image": "zv/art/h6/07-03.webp",
+      "pictureDescriptionEn": "Small island surrounded by water.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.80fd-6e90",
+      "rank": 4,
+      "hanzi": "能源",
+      "pinyin": "néngyuán",
+      "en": "energy resources",
+      "ko": "에너지 자원, 에너지원",
+      "image": "zv/art/h6/07-04.webp",
+      "pictureDescriptionEn": "Wind sun and fuel illustrating energy sources.",
+      "artSource": "new-illustration",
+      "senseHintEn": "A source from which energy is obtained.",
+      "senseHintKo": "에너지를 얻는 원천이에요."
+    },
+    {
+      "id": "zh.hsk.7535-529b",
+      "rank": 5,
+      "hanzi": "电力",
+      "pinyin": "diànlì",
+      "en": "electric power",
+      "ko": "전력",
+      "image": "zv/art/h6/07-05.webp",
+      "pictureDescriptionEn": "Power lines carrying electricity from grid.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.80fd-91cf",
+      "rank": 6,
+      "hanzi": "能量",
+      "pinyin": "néngliàng",
+      "en": "energy",
+      "ko": "에너지, 에너지의 양",
+      "image": "zv/art/h6/07-06.webp",
+      "pictureDescriptionEn": "Energy stored in a charged battery powering a light.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The energy available to do work.",
+      "senseHintKo": "일을 할 수 있는 에너지의 양이에요."
+    },
+    {
+      "id": "zh.hsk.91d1-5c5e",
+      "rank": 7,
+      "hanzi": "金属",
+      "pinyin": "jīnshǔ",
+      "en": "metal",
+      "ko": "금속",
+      "image": "zv/art/h6/07-07.webp",
+      "pictureDescriptionEn": "Shiny metal ingots.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5faa-73af",
+      "rank": 8,
+      "hanzi": "循环",
+      "pinyin": "xúnhuán",
+      "en": "to circulate; cycle",
+      "ko": "순환하다",
+      "image": "zv/art/h6/07-08.webp",
+      "pictureDescriptionEn": "Water evaporates rains and returns in a cycle.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5929-7136",
+      "rank": 9,
+      "hanzi": "天然",
+      "pinyin": "tiānrán",
+      "en": "natural",
+      "ko": "천연의, 자연 그대로의",
+      "image": "zv/art/h6/07-09.webp",
+      "pictureDescriptionEn": "Untouched natural spring flowing from rock.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.707e-96be",
+      "rank": 10,
+      "hanzi": "灾难",
+      "pinyin": "zāinàn",
+      "en": "disaster",
+      "ko": "재난",
+      "image": "zv/art/h6/07-10.webp",
+      "pictureDescriptionEn": "Storm damage to houses, non-graphic natural disaster.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5730-8d28",
+      "rank": 11,
+      "hanzi": "地质",
+      "pinyin": "dìzhì",
+      "en": "geology",
+      "ko": "지질",
+      "image": "zv/art/h6/07-11.webp",
+      "pictureDescriptionEn": "Rock strata and geologist's hammer.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.539f-6599",
+      "rank": 12,
+      "hanzi": "原料",
+      "pinyin": "yuánliào",
+      "en": "raw material",
+      "ko": "원료",
+      "image": "zv/art/h6/07-12.webp",
+      "pictureDescriptionEn": "Raw material logs and ore before processing.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.71c3-6599",
+      "rank": 13,
+      "hanzi": "燃料",
+      "pinyin": "ránliào",
+      "en": "fuel",
+      "ko": "연료",
+      "image": "zv/art/h6/07-13.webp",
+      "pictureDescriptionEn": "Fuel for energy, coal and firewood.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.53d1-7535",
+      "rank": 14,
+      "hanzi": "发电",
+      "pinyin": "fādiàn",
+      "en": "to generate electricity",
+      "ko": "전기를 생산하다",
+      "image": "zv/art/h6/07-14.webp",
+      "pictureDescriptionEn": "Generator turbine producing electricity.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.571f-58e4",
+      "rank": 15,
+      "hanzi": "土壤",
+      "pinyin": "tǔrǎng",
+      "en": "soil",
+      "ko": "토양",
+      "image": "zv/art/h6/07-15.webp",
+      "pictureDescriptionEn": "Rich brown soil cross-section with plant roots.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

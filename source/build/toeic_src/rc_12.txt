@@ -1,0 +1,283 @@
+// Part 6 · 7 — 12
+
+=== 6 | e-mail
+~~~ E-mail
+To: Store Managers
+From: Yuki Sato, Regional Director
+Date: August 20
+Subject: Back-to-school promotion
+
+Dear Store Managers,
+
+Our back-to-school promotion will run from August 25 to September 7. During this period, all backpacks, notebooks, and art supplies will be 20 percent off. Please make sure these items are {1} displayed near the store entrance.
+
+Signs for the promotion were shipped to your stores yesterday. {2}, please contact the warehouse at 555-0102.
+
+Last year's promotion was very successful, and we expect even {3} sales this year. {4}
+
+Best,
+Yuki Sato
+Q:
++ prominently
+- prominent
+- prominence
+- prominences
+# 과거분사 displayed를 꾸밈 → 부사 (눈에 잘 띄게)
+Q:
++ If they have not arrived by Friday
+- Because they are very large
+- Although they were expensive
+- Once they are put away
+# 표지판이 금요일까지 안 오면 창고에 연락
+Q:
++ higher
+- high
+- highest
+- highly
+# even + 비교급
+Q:
++ Please schedule additional staff for the first weekend of the promotion.
+- Our company was founded twenty years ago.
+- Art supplies are made in several countries.
+- The warehouse is closed on Sundays.
+# 매출 증가 예상 → 직원을 더 배치하라는 지시
+
+=== 6 | notice
+~~~ Notice
+Community Garden Plots Available
+
+The Fairview Community Garden has ten plots available for the coming season. Each plot measures 3 meters by 4 meters and can be rented for $40 per year. Water and basic tools are {1} in the rental fee.
+
+Plots will be assigned on a first-come, first-served basis. {2} To apply, fill out a form at the Fairview Recreation Center.
+
+Gardeners are expected to keep their plots free of weeds and to attend at least two volunteer workdays during the season. Plots that are not {3} cared for may be given to someone on the {4} list.
+Q:
++ included
+- including
+- include
+- inclusion
+# be included in (~에 포함되다)
+Q:
++ Last year, all plots were rented within a week.
+- Tomatoes grow best in full sun.
+- The recreation center has a swimming pool.
+- Weeds can be removed by hand.
+# 선착순이니 서두르라는 근거
+Q:
++ properly
+- proper
+- property
+- propriety
+# 과거분사 cared for를 꾸밈 → 부사
+Q:
++ waiting
+- wait
+- waited
+- waits
+# waiting list (대기자 명단)
+
+=== 7 | notice
+~~~ Notice
+Holiday Schedule — Branford Post Office
+
+The Branford Post Office will be closed on Thursday, November 27, for the holiday. On Friday, November 28, the office will be open from 9 A.M. to 1 P.M. only.
+
+Regular hours (Monday–Friday, 8 A.M. to 6 P.M.; Saturday, 9 A.M. to 12 P.M.) will resume on Saturday, November 29. The self-service kiosk in the lobby will be available at all times.
+Q: What is the purpose of the notice?
++ To announce changes to opening hours
+- To introduce a new kiosk
+- To explain new postage rates
+- To advertise holiday gifts
+# 휴일 운영 시간 안내
+Q: What will the post office's hours be on November 28?
++ 9 A.M. to 1 P.M.
+- 8 A.M. to 6 P.M.
+- 9 A.M. to 12 P.M.
+- It will be closed.
+# 금요일은 9시~1시만
+Q: What is indicated about the kiosk?
++ It can be used even when the office is closed.
+- It will be removed after the holiday.
+- It is located outside the building.
+- It is only for picking up packages.
+# 항상 이용 가능
+
+=== 7 | e-mail
+~~~ E-mail
+To: Erik Johansson
+From: Lena Ortiz, Ortiz Landscaping
+Date: April 2
+Subject: Spring service
+
+Dear Mr. Johansson,
+
+Thank you for renewing your lawn care service with Ortiz Landscaping for another year. Our crew will begin weekly visits on Tuesday, April 15, and will continue through the end of October.
+
+This season, we are also offering a new service: planting and caring for flower beds. Because you are a returning customer, you can add this service at a 25 percent discount.
+
+If you would like to change your visit day, please let me know by April 10.
+
+Sincerely,
+Lena Ortiz
+Q: What is the purpose of the e-mail?
++ To confirm a service and mention a new one
+- To request payment for last year
+- To cancel a contract
+- To apply for a job
+# 서비스 갱신 확인 + 새 서비스 소개
+Q: How often will the crew visit Mr. Johansson's home?
++ Once a week
+- Twice a week
+- Once a month
+- Every day
+# weekly visits
+Q: Why can Mr. Johansson receive a discount?
++ He has used the company before.
+- He is renewing early.
+- He referred a neighbor.
+- He has a large garden.
+# 재이용 고객
+Q: What is indicated about Ortiz Landscaping?
++ It recently started offering a new type of service.
+- It works all year round.
+- It was founded last year.
+- It only works on Tuesdays.
+# 꽃밭 가꾸기 새 서비스
+
+=== 7 | online chat
+~~~ Online chat
+Jamal Price [9:30 A.M.]: Hi Olga, is the new intern starting today?
+Olga Ivanova [9:31 A.M.]: Yes, she should be here at ten. Do you have her computer ready?
+Jamal Price [9:33 A.M.]: The computer is set up, but her e-mail account won't be active until this afternoon.
+Olga Ivanova [9:34 A.M.]: That's OK. She'll spend the morning on the building tour and safety training.
+Jamal Price [9:35 A.M.]: Great. I'll send her the login details by two.
+Olga Ivanova [9:36 A.M.]: Thanks, Jamal.
+Q: Who most likely is Mr. Price?
++ A member of the IT staff
+- The new intern
+- A safety trainer
+- A tour guide
+# 컴퓨터와 이메일 계정을 준비
+Q: At 9:34 A.M., what does Ms. Ivanova mean when she writes, "That's OK"?
++ The intern will not need e-mail in the morning.
+- The computer does not need to be set up.
+- The intern can start tomorrow instead.
+- She can lend the intern her own account.
+# 오전엔 견학과 안전 교육
+Q: What will Mr. Price do this afternoon?
++ Send login information
+- Lead a building tour
+- Interview the intern
+- Order a new computer
+# 2시까지 로그인 정보 전송
+
+=== 7 | article
+~~~ Article
+Tech Firm to Open Office in Riverside
+
+RIVERSIDE (July 22) — Novaline Software, a fast-growing company that makes scheduling apps for hospitals, will open an office in downtown Riverside this fall. The office is expected to employ about 150 people within two years.
+
+"We chose Riverside because of its excellent university and its lower office rents compared with larger cities," said CEO Tomas Ek. [1] The company has already signed a lease for two floors of the Harbor Tower. [2]
+
+Local leaders welcomed the news. [3] Mayor Joan Pike said the jobs would help keep young graduates in the area. [4] Novaline plans to begin hiring in September.
+Q: What is the article mainly about?
++ A company's plan to open a new office
+- The opening of a new hospital
+- A change in office rents
+- A new university program
+# 리버사이드에 새 사무실
+Q: What is one reason Novaline chose Riverside?
++ Office space is less expensive there.
+- The CEO grew up there.
+- It has many hospitals.
+- It offered tax benefits.
+# 큰 도시보다 임대료가 낮음
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Many of the university's computer science students leave the city after graduating to find work."
+- [1]
+- [2]
+- [3]
++ [4]
+# 젊은 졸업생을 지역에 머물게 한다는 말 바로 뒤에 그 배경 설명
+Q: When will Novaline start hiring?
++ In September
+- In July
+- In two years
+- This winter
+# 9월부터 채용
+
+=== 7 | memo
+~~~ Memo
+To: All Employees
+From: Wellness Committee
+Date: February 3
+Re: Step challenge
+
+Our second annual step challenge will begin on March 1 and run for four weeks. Employees can join individually or in teams of up to five people. Each participant will receive a free step counter to wear during the challenge.
+
+The team with the highest average number of steps per person will win lunch at Bella Cucina. Individual prizes will also be awarded to the top three walkers.
+
+To sign up, e-mail the Wellness Committee by February 20.
+Q: What is the memo about?
++ A fitness competition
+- A new company cafeteria
+- A change in insurance
+- A charity walk
+# 걸음 수 챌린지
+Q: What will each participant receive?
++ A device for counting steps
+- A gift card
+- A lunch voucher
+- A T-shirt
+# 무료 만보기
+Q: How will the winning team be decided?
++ By the average steps of its members
+- By the total number of members
+- By a vote of employees
+- By the speed of its members
+# 1인당 평균 걸음 수
+
+=== 7 | text message chain+schedule
+~~~ Text-message chain
+Ines Moreau (7:50 A.M.): Morning, Paul. Are you speaking at the 10 o'clock session today?
+Paul Grant (7:52 A.M.): No, I switched with Dr. Kim. I'm in the afternoon now.
+Ines Moreau (7:53 A.M.): Oh, the printed program still shows you at ten.
+Paul Grant (7:55 A.M.): The online version was updated last night. I'll ask the organizers to post a notice at the entrance.
+Ines Moreau (7:56 A.M.): Good idea. I'll come to your talk after lunch.
+~~~ Schedule
+Day 2 Program — Urban Planning Forum (printed version)
+| Time | Speaker | Topic |
+| 9:00 A.M. | Laura Chen | Green Rooftops |
+| 10:00 A.M. | Paul Grant | Smart Traffic Lights |
+| 11:00 A.M. | Omar Haddad | Affordable Housing |
+| 1:30 P.M. | Dr. Sun-hee Kim | Public Parks |
+| 3:00 P.M. | Maria Lopez | Bike Lanes |
+Q: Why does Ms. Moreau contact Mr. Grant?
++ To ask about the time of his talk
+- To invite him to lunch
+- To request a copy of his slides
+- To ask for directions
+# 10시 세션 발표자인지 확인
+Q: What problem does Ms. Moreau mention?
++ The printed program is out of date.
+- A session has been canceled.
+- The online program is missing.
+- A speaker is ill.
+# 인쇄본은 아직 10시로 표시
+Q: What will Mr. Grant do?
++ Ask organizers to display a notice
+- Print new programs himself
+- Change his topic
+- Speak at 10 A.M. after all
+# 입구에 공지를 붙여 달라고 요청
+Q: What time will Mr. Grant most likely speak?
++ At 1:30 P.M.
+- At 10:00 A.M.
+- At 11:00 A.M.
+- At 3:00 P.M.
+# Dr. Kim과 바꿈 → Dr. Kim의 1시 30분
+Q: Which topic will be presented at 10:00 A.M.?
++ Public Parks
+- Smart Traffic Lights
+- Green Rooftops
+- Bike Lanes
+# 10시에는 Dr. Kim의 공원 발표

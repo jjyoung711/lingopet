@@ -1,0 +1,3128 @@
+{
+  "version": 1,
+  "canvas": [
+    512,
+    512
+  ],
+  "coordinates": "normalized, top-left; pet positions are ground contact points",
+  "families": {
+    "trampoline": {
+      "name": {
+        "ko": "트램폴린",
+        "en": "Trampoline"
+      }
+    },
+    "swing": {
+      "name": {
+        "ko": "그네",
+        "en": "Swing"
+      }
+    },
+    "slide": {
+      "name": {
+        "ko": "미끄럼틀",
+        "en": "Slide"
+      }
+    }
+  },
+  "themes": [
+    {
+      "id": "basic",
+      "name": {
+        "ko": "베이직",
+        "en": "Basic"
+      },
+      "tier": 1
+    },
+    {
+      "id": "modern",
+      "name": {
+        "ko": "모던 시티",
+        "en": "Modern City"
+      },
+      "tier": 2
+    },
+    {
+      "id": "gothic",
+      "name": {
+        "ko": "고딕",
+        "en": "Gothic"
+      },
+      "tier": 3
+    },
+    {
+      "id": "baroque",
+      "name": {
+        "ko": "바로크",
+        "en": "Baroque"
+      },
+      "tier": 4
+    },
+    {
+      "id": "dancheong",
+      "name": {
+        "ko": "단청 한옥",
+        "en": "Hanok Palace"
+      },
+      "tier": 3
+    },
+    {
+      "id": "royal",
+      "name": {
+        "ko": "클래식 로열",
+        "en": "Classic Royal"
+      },
+      "tier": 2
+    },
+    {
+      "id": "princess",
+      "name": {
+        "ko": "공주",
+        "en": "Princess"
+      },
+      "tier": 3
+    },
+    {
+      "id": "space",
+      "name": {
+        "ko": "우주",
+        "en": "Space"
+      },
+      "tier": 4
+    },
+    {
+      "id": "brick_pop",
+      "name": {
+        "ko": "블록 팝",
+        "en": "Brick Pop"
+      },
+      "tier": 3
+    },
+    {
+      "id": "cozy_cabin",
+      "name": {
+        "ko": "숲속 오두막",
+        "en": "Cozy Cabin"
+      },
+      "tier": 2
+    },
+    {
+      "id": "pure_white",
+      "name": {
+        "ko": "퓨어 화이트",
+        "en": "Pure White"
+      },
+      "tier": 2
+    },
+    {
+      "id": "jungle_haven",
+      "name": {
+        "ko": "정글",
+        "en": "Jungle Haven"
+      },
+      "tier": 4
+    },
+    {
+      "id": "default",
+      "name": {
+        "ko": "낡은 방",
+        "en": "Old Room"
+      },
+      "tier": 2
+    },
+    {
+      "id": "oak",
+      "name": {
+        "ko": "오크",
+        "en": "Cozy Oak"
+      },
+      "tier": 2
+    },
+    {
+      "id": "ribbon",
+      "name": {
+        "ko": "리본 궁전",
+        "en": "Ribbon Palace"
+      },
+      "tier": 3
+    },
+    {
+      "id": "lavender",
+      "name": {
+        "ko": "라벤더 드림",
+        "en": "Lavender Dream"
+      },
+      "tier": 3
+    },
+    {
+      "id": "forest",
+      "name": {
+        "ko": "숲속 코티지",
+        "en": "Forest Cottage"
+      },
+      "tier": 2
+    },
+    {
+      "id": "moon",
+      "name": {
+        "ko": "달 기지",
+        "en": "Moon Station"
+      },
+      "tier": 4
+    }
+  ],
+  "items": [
+    {
+      "id": "yard.basic.trampoline",
+      "theme": "basic",
+      "fam": "trampoline",
+      "tier": 1,
+      "themeName": {
+        "ko": "베이직",
+        "en": "Basic"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.382812,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/basic/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.382812,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.548828,
+          0.357422,
+          0.109375
+        ]
+      }
+    },
+    {
+      "id": "yard.basic.swing",
+      "theme": "basic",
+      "fam": "swing",
+      "tier": 1,
+      "themeName": {
+        "ko": "베이직",
+        "en": "Basic"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.21875,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/basic/swing.png",
+        "frame": "art/basic/swing-frame.png",
+        "seat": "art/basic/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.21875,
+          0.947266,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.390625
+          ],
+          [
+            0.621094,
+            0.390625
+          ]
+        ],
+        "seatY": 0.785156,
+        "seatW": 0.324219,
+        "seatH": 0.094405,
+        "rope": "#a76d3e",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.basic.slide",
+      "theme": "basic",
+      "fam": "slide",
+      "tier": 1,
+      "themeName": {
+        "ko": "베이직",
+        "en": "Basic"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.314453,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/basic/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.314453,
+          0.947266,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.822695
+          ],
+          [
+            0.245059,
+            0.714629
+          ],
+          [
+            0.268316,
+            0.599395
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.410324
+          ],
+          [
+            0.484375,
+            0.466545
+          ],
+          [
+            0.543945,
+            0.542887
+          ],
+          [
+            0.597656,
+            0.631064
+          ],
+          [
+            0.658203,
+            0.713916
+          ],
+          [
+            0.748047,
+            0.772504
+          ],
+          [
+            0.801457,
+            0.802094
+          ],
+          [
+            0.860496,
+            0.811562
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.modern.trampoline",
+      "theme": "modern",
+      "fam": "trampoline",
+      "tier": 2,
+      "themeName": {
+        "ko": "모던 시티",
+        "en": "Modern City"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.0625,
+        0.363281,
+        0.9375,
+        0.90625
+      ],
+      "art": {
+        "base": "art/modern/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.0625,
+          0.363281,
+          0.9375,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.527344,
+          0.353516,
+          0.105469
+        ]
+      }
+    },
+    {
+      "id": "yard.modern.swing",
+      "theme": "modern",
+      "fam": "swing",
+      "tier": 2,
+      "themeName": {
+        "ko": "모던 시티",
+        "en": "Modern City"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.208984,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/modern/swing.png",
+        "frame": "art/modern/swing-frame.png",
+        "seat": "art/modern/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.208984,
+          0.947266,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.392578
+          ],
+          [
+            0.621094,
+            0.392578
+          ]
+        ],
+        "seatY": 0.787109,
+        "seatW": 0.324219,
+        "seatH": 0.090591,
+        "rope": "#83816b",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.modern.slide",
+      "theme": "modern",
+      "fam": "slide",
+      "tier": 2,
+      "themeName": {
+        "ko": "모던 시티",
+        "en": "Modern City"
+      },
+      "ground": [
+        0.500977,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.316406,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/modern/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.316406,
+          0.949219,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224859,
+            0.826602
+          ],
+          [
+            0.245479,
+            0.712676
+          ],
+          [
+            0.268787,
+            0.597441
+          ]
+        ],
+        "chute": [
+          [
+            0.426568,
+            0.411961
+          ],
+          [
+            0.481445,
+            0.467996
+          ],
+          [
+            0.549805,
+            0.544086
+          ],
+          [
+            0.605469,
+            0.631973
+          ],
+          [
+            0.664062,
+            0.714551
+          ],
+          [
+            0.731445,
+            0.772945
+          ],
+          [
+            0.803092,
+            0.802437
+          ],
+          [
+            0.86226,
+            0.811875
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.gothic.trampoline",
+      "theme": "gothic",
+      "fam": "trampoline",
+      "tier": 3,
+      "themeName": {
+        "ko": "고딕",
+        "en": "Gothic"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.367188,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/gothic/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.367188,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.539062,
+          0.34375,
+          0.107422
+        ]
+      }
+    },
+    {
+      "id": "yard.gothic.swing",
+      "theme": "gothic",
+      "fam": "swing",
+      "tier": 3,
+      "themeName": {
+        "ko": "고딕",
+        "en": "Gothic"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.072266,
+        0.203125,
+        0.927734,
+        0.90625
+      ],
+      "art": {
+        "base": "art/gothic/swing.png",
+        "frame": "art/gothic/swing-frame.png",
+        "seat": "art/gothic/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.072266,
+          0.203125,
+          0.927734,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.402344
+          ],
+          [
+            0.621094,
+            0.402344
+          ]
+        ],
+        "seatY": 0.78125,
+        "seatW": 0.324219,
+        "seatH": 0.10108,
+        "rope": "#957a9e",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.gothic.slide",
+      "theme": "gothic",
+      "fam": "slide",
+      "tier": 3,
+      "themeName": {
+        "ko": "고딕",
+        "en": "Gothic"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.050781,
+        0.275391,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/gothic/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.050781,
+          0.275391,
+          0.949219,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.223281,
+            0.82334
+          ],
+          [
+            0.243945,
+            0.707461
+          ],
+          [
+            0.267305,
+            0.590273
+          ]
+        ],
+        "chute": [
+          [
+            0.42543,
+            0.37759
+          ],
+          [
+            0.479492,
+            0.437521
+          ],
+          [
+            0.529297,
+            0.518902
+          ],
+          [
+            0.584961,
+            0.6129
+          ],
+          [
+            0.642578,
+            0.701221
+          ],
+          [
+            0.712891,
+            0.763676
+          ],
+          [
+            0.802773,
+            0.795219
+          ],
+          [
+            0.86207,
+            0.805312
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.baroque.trampoline",
+      "theme": "baroque",
+      "fam": "trampoline",
+      "tier": 4,
+      "themeName": {
+        "ko": "바로크",
+        "en": "Baroque"
+      },
+      "ground": [
+        0.499023,
+        0.90625
+      ],
+      "bounds": [
+        0.058594,
+        0.363281,
+        0.939453,
+        0.90625
+      ],
+      "art": {
+        "base": "art/baroque/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.058594,
+          0.363281,
+          0.939453,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.542969,
+          0.339844,
+          0.101562
+        ]
+      }
+    },
+    {
+      "id": "yard.baroque.swing",
+      "theme": "baroque",
+      "fam": "swing",
+      "tier": 4,
+      "themeName": {
+        "ko": "바로크",
+        "en": "Baroque"
+      },
+      "ground": [
+        0.500977,
+        0.90625
+      ],
+      "bounds": [
+        0.058594,
+        0.201172,
+        0.943359,
+        0.90625
+      ],
+      "art": {
+        "base": "art/baroque/swing.png",
+        "frame": "art/baroque/swing-frame.png",
+        "seat": "art/baroque/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.058594,
+          0.201172,
+          0.943359,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.412109
+          ],
+          [
+            0.621094,
+            0.412109
+          ]
+        ],
+        "seatY": 0.787109,
+        "seatW": 0.324219,
+        "seatH": 0.091544,
+        "rope": "#b58742",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.baroque.slide",
+      "theme": "baroque",
+      "fam": "slide",
+      "tier": 4,
+      "themeName": {
+        "ko": "바로크",
+        "en": "Baroque"
+      },
+      "ground": [
+        0.500977,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.292969,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/baroque/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.292969,
+          0.949219,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224859,
+            0.820723
+          ],
+          [
+            0.245479,
+            0.706152
+          ],
+          [
+            0.268787,
+            0.59418
+          ]
+        ],
+        "chute": [
+          [
+            0.426568,
+            0.39232
+          ],
+          [
+            0.463867,
+            0.450582
+          ],
+          [
+            0.52832,
+            0.529695
+          ],
+          [
+            0.583008,
+            0.621074
+          ],
+          [
+            0.646484,
+            0.706934
+          ],
+          [
+            0.725586,
+            0.767648
+          ],
+          [
+            0.803092,
+            0.798312
+          ],
+          [
+            0.86226,
+            0.808125
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.dancheong.trampoline",
+      "theme": "dancheong",
+      "fam": "trampoline",
+      "tier": 3,
+      "themeName": {
+        "ko": "단청 한옥",
+        "en": "Hanok Palace"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.375,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/dancheong/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.375,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.550781,
+          0.355469,
+          0.117188
+        ]
+      }
+    },
+    {
+      "id": "yard.dancheong.swing",
+      "theme": "dancheong",
+      "fam": "swing",
+      "tier": 3,
+      "themeName": {
+        "ko": "단청 한옥",
+        "en": "Hanok Palace"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.076172,
+        0.201172,
+        0.923828,
+        0.90625
+      ],
+      "art": {
+        "base": "art/dancheong/swing.png",
+        "frame": "art/dancheong/swing-frame.png",
+        "seat": "art/dancheong/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.076172,
+          0.201172,
+          0.923828,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.427734
+          ],
+          [
+            0.621094,
+            0.427734
+          ]
+        ],
+        "seatY": 0.785156,
+        "seatW": 0.324219,
+        "seatH": 0.094405,
+        "rope": "#bc9353",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.dancheong.slide",
+      "theme": "dancheong",
+      "fam": "slide",
+      "tier": 3,
+      "themeName": {
+        "ko": "단청 한옥",
+        "en": "Hanok Palace"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.300781,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/dancheong/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.300781,
+          0.947266,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.818789
+          ],
+          [
+            0.245059,
+            0.70877
+          ],
+          [
+            0.268316,
+            0.592227
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.398867
+          ],
+          [
+            0.463867,
+            0.456387
+          ],
+          [
+            0.530273,
+            0.534492
+          ],
+          [
+            0.585938,
+            0.624707
+          ],
+          [
+            0.649414,
+            0.709473
+          ],
+          [
+            0.725586,
+            0.769414
+          ],
+          [
+            0.801457,
+            0.799687
+          ],
+          [
+            0.860496,
+            0.809375
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.royal.trampoline",
+      "theme": "royal",
+      "fam": "trampoline",
+      "tier": 2,
+      "themeName": {
+        "ko": "클래식 로열",
+        "en": "Classic Royal"
+      },
+      "ground": [
+        0.499023,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.363281,
+        0.945312,
+        0.90625
+      ],
+      "art": {
+        "base": "art/royal/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.363281,
+          0.945312,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.535156,
+          0.341797,
+          0.109375
+        ]
+      }
+    },
+    {
+      "id": "yard.royal.swing",
+      "theme": "royal",
+      "fam": "swing",
+      "tier": 2,
+      "themeName": {
+        "ko": "클래식 로열",
+        "en": "Classic Royal"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.068359,
+        0.201172,
+        0.931641,
+        0.90625
+      ],
+      "art": {
+        "base": "art/royal/swing.png",
+        "frame": "art/royal/swing-frame.png",
+        "seat": "art/royal/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.068359,
+          0.201172,
+          0.931641,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.423828
+          ],
+          [
+            0.621094,
+            0.423828
+          ]
+        ],
+        "seatY": 0.783203,
+        "seatW": 0.324219,
+        "seatH": 0.098219,
+        "rope": "#bc9d61",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.royal.slide",
+      "theme": "royal",
+      "fam": "slide",
+      "tier": 2,
+      "themeName": {
+        "ko": "클래식 로열",
+        "en": "Classic Royal"
+      },
+      "ground": [
+        0.5,
+        0.908203
+      ],
+      "bounds": [
+        0.052734,
+        0.310547,
+        0.947266,
+        0.908203
+      ],
+      "art": {
+        "base": "art/royal/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.310547,
+          0.947266,
+          0.908203
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.82334
+          ],
+          [
+            0.245059,
+            0.714609
+          ],
+          [
+            0.268316,
+            0.600684
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.407367
+          ],
+          [
+            0.467773,
+            0.464145
+          ],
+          [
+            0.535156,
+            0.541242
+          ],
+          [
+            0.59082,
+            0.630293
+          ],
+          [
+            0.65332,
+            0.713965
+          ],
+          [
+            0.737305,
+            0.773133
+          ],
+          [
+            0.801457,
+            0.803016
+          ],
+          [
+            0.860496,
+            0.812578
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.princess.trampoline",
+      "theme": "princess",
+      "fam": "trampoline",
+      "tier": 3,
+      "themeName": {
+        "ko": "공주",
+        "en": "Princess"
+      },
+      "ground": [
+        0.499023,
+        0.90625
+      ],
+      "bounds": [
+        0.058594,
+        0.363281,
+        0.939453,
+        0.90625
+      ],
+      "art": {
+        "base": "art/princess/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.058594,
+          0.363281,
+          0.939453,
+          0.90625
+        ],
+        "mat": [
+          0.498047,
+          0.539062,
+          0.345703,
+          0.113281
+        ]
+      }
+    },
+    {
+      "id": "yard.princess.swing",
+      "theme": "princess",
+      "fam": "swing",
+      "tier": 3,
+      "themeName": {
+        "ko": "공주",
+        "en": "Princess"
+      },
+      "ground": [
+        0.499023,
+        0.90625
+      ],
+      "bounds": [
+        0.078125,
+        0.203125,
+        0.919922,
+        0.90625
+      ],
+      "art": {
+        "base": "art/princess/swing.png",
+        "frame": "art/princess/swing-frame.png",
+        "seat": "art/princess/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.078125,
+          0.203125,
+          0.919922,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.425781
+          ],
+          [
+            0.621094,
+            0.425781
+          ]
+        ],
+        "seatY": 0.783203,
+        "seatW": 0.324219,
+        "seatH": 0.099173,
+        "rope": "#c38391",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.princess.slide",
+      "theme": "princess",
+      "fam": "slide",
+      "tier": 3,
+      "themeName": {
+        "ko": "공주",
+        "en": "Princess"
+      },
+      "ground": [
+        0.5,
+        0.908203
+      ],
+      "bounds": [
+        0.052734,
+        0.302734,
+        0.947266,
+        0.908203
+      ],
+      "art": {
+        "base": "art/princess/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.302734,
+          0.947266,
+          0.908203
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.822031
+          ],
+          [
+            0.245059,
+            0.710059
+          ],
+          [
+            0.268316,
+            0.592871
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.40082
+          ],
+          [
+            0.481445,
+            0.45834
+          ],
+          [
+            0.545898,
+            0.536445
+          ],
+          [
+            0.598633,
+            0.62666
+          ],
+          [
+            0.661133,
+            0.711426
+          ],
+          [
+            0.74707,
+            0.771367
+          ],
+          [
+            0.801457,
+            0.801641
+          ],
+          [
+            0.860496,
+            0.811328
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.space.trampoline",
+      "theme": "space",
+      "fam": "trampoline",
+      "tier": 4,
+      "themeName": {
+        "ko": "우주",
+        "en": "Space"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.375,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/space/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.375,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.546875,
+          0.351562,
+          0.109375
+        ]
+      }
+    },
+    {
+      "id": "yard.space.swing",
+      "theme": "space",
+      "fam": "swing",
+      "tier": 4,
+      "themeName": {
+        "ko": "우주",
+        "en": "Space"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.050781,
+        0.226562,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/space/swing.png",
+        "frame": "art/space/swing-frame.png",
+        "seat": "art/space/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.050781,
+          0.226562,
+          0.949219,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.402344
+          ],
+          [
+            0.621094,
+            0.402344
+          ]
+        ],
+        "seatY": 0.785156,
+        "seatW": 0.324219,
+        "seatH": 0.094405,
+        "rope": "#9788be",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.space.slide",
+      "theme": "space",
+      "fam": "slide",
+      "tier": 4,
+      "themeName": {
+        "ko": "우주",
+        "en": "Space"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.3125,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/space/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.3125,
+          0.947266,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.820723
+          ],
+          [
+            0.245059,
+            0.709395
+          ],
+          [
+            0.268316,
+            0.601348
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.408687
+          ],
+          [
+            0.460938,
+            0.465094
+          ],
+          [
+            0.524414,
+            0.541687
+          ],
+          [
+            0.588867,
+            0.630156
+          ],
+          [
+            0.650391,
+            0.713281
+          ],
+          [
+            0.710938,
+            0.772062
+          ],
+          [
+            0.801457,
+            0.80175
+          ],
+          [
+            0.860496,
+            0.81125
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.brick_pop.trampoline",
+      "theme": "brick_pop",
+      "fam": "trampoline",
+      "tier": 3,
+      "themeName": {
+        "ko": "블록 팝",
+        "en": "Brick Pop"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.369141,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/brick_pop/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.369141,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.542969,
+          0.349609,
+          0.109375
+        ]
+      }
+    },
+    {
+      "id": "yard.brick_pop.swing",
+      "theme": "brick_pop",
+      "fam": "swing",
+      "tier": 3,
+      "themeName": {
+        "ko": "블록 팝",
+        "en": "Brick Pop"
+      },
+      "ground": [
+        0.500977,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.257812,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/brick_pop/swing.png",
+        "frame": "art/brick_pop/swing-frame.png",
+        "seat": "art/brick_pop/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.257812,
+          0.949219,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.402344
+          ],
+          [
+            0.621094,
+            0.400391
+          ]
+        ],
+        "seatY": 0.783203,
+        "seatW": 0.324219,
+        "seatH": 0.098219,
+        "rope": "#496b8f",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.brick_pop.slide",
+      "theme": "brick_pop",
+      "fam": "slide",
+      "tier": 3,
+      "themeName": {
+        "ko": "블록 팝",
+        "en": "Brick Pop"
+      },
+      "ground": [
+        0.500977,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.314453,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/brick_pop/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.314453,
+          0.949219,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224859,
+            0.816816
+          ],
+          [
+            0.245479,
+            0.704844
+          ],
+          [
+            0.268787,
+            0.586348
+          ]
+        ],
+        "chute": [
+          [
+            0.426568,
+            0.410324
+          ],
+          [
+            0.467773,
+            0.466545
+          ],
+          [
+            0.525391,
+            0.542887
+          ],
+          [
+            0.584961,
+            0.631064
+          ],
+          [
+            0.651367,
+            0.713916
+          ],
+          [
+            0.740234,
+            0.772504
+          ],
+          [
+            0.803092,
+            0.802094
+          ],
+          [
+            0.86226,
+            0.811562
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.cozy_cabin.trampoline",
+      "theme": "cozy_cabin",
+      "fam": "trampoline",
+      "tier": 2,
+      "themeName": {
+        "ko": "숲속 오두막",
+        "en": "Cozy Cabin"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.371094,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/cozy_cabin/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.371094,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.539062,
+          0.355469,
+          0.105469
+        ]
+      }
+    },
+    {
+      "id": "yard.cozy_cabin.swing",
+      "theme": "cozy_cabin",
+      "fam": "swing",
+      "tier": 2,
+      "themeName": {
+        "ko": "숲속 오두막",
+        "en": "Cozy Cabin"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.259766,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/cozy_cabin/swing.png",
+        "frame": "art/cozy_cabin/swing-frame.png",
+        "seat": "art/cozy_cabin/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.259766,
+          0.947266,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.400391
+          ],
+          [
+            0.621094,
+            0.400391
+          ]
+        ],
+        "seatY": 0.787109,
+        "seatW": 0.324219,
+        "seatH": 0.092498,
+        "rope": "#a77851",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.cozy_cabin.slide",
+      "theme": "cozy_cabin",
+      "fam": "slide",
+      "tier": 2,
+      "themeName": {
+        "ko": "숲속 오두막",
+        "en": "Cozy Cabin"
+      },
+      "ground": [
+        0.500977,
+        0.908203
+      ],
+      "bounds": [
+        0.052734,
+        0.298828,
+        0.949219,
+        0.908203
+      ],
+      "art": {
+        "base": "art/cozy_cabin/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.298828,
+          0.949219,
+          0.908203
+        ],
+        "steps": [
+          [
+            0.224859,
+            0.824004
+          ],
+          [
+            0.245479,
+            0.712676
+          ],
+          [
+            0.268787,
+            0.595488
+          ]
+        ],
+        "chute": [
+          [
+            0.426568,
+            0.397547
+          ],
+          [
+            0.473633,
+            0.455437
+          ],
+          [
+            0.542969,
+            0.534047
+          ],
+          [
+            0.598633,
+            0.624844
+          ],
+          [
+            0.661133,
+            0.710156
+          ],
+          [
+            0.746094,
+            0.770484
+          ],
+          [
+            0.803092,
+            0.800953
+          ],
+          [
+            0.86226,
+            0.810703
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.pure_white.trampoline",
+      "theme": "pure_white",
+      "fam": "trampoline",
+      "tier": 2,
+      "themeName": {
+        "ko": "퓨어 화이트",
+        "en": "Pure White"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.380859,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/pure_white/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.380859,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.550781,
+          0.355469,
+          0.109375
+        ]
+      }
+    },
+    {
+      "id": "yard.pure_white.swing",
+      "theme": "pure_white",
+      "fam": "swing",
+      "tier": 2,
+      "themeName": {
+        "ko": "퓨어 화이트",
+        "en": "Pure White"
+      },
+      "ground": [
+        0.5,
+        0.908203
+      ],
+      "bounds": [
+        0.052734,
+        0.220703,
+        0.947266,
+        0.908203
+      ],
+      "art": {
+        "base": "art/pure_white/swing.png",
+        "frame": "art/pure_white/swing-frame.png",
+        "seat": "art/pure_white/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.220703,
+          0.947266,
+          0.908203
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.394531
+          ],
+          [
+            0.621094,
+            0.394531
+          ]
+        ],
+        "seatY": 0.787109,
+        "seatW": 0.324219,
+        "seatH": 0.094405,
+        "rope": "#afa89e",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.pure_white.slide",
+      "theme": "pure_white",
+      "fam": "slide",
+      "tier": 2,
+      "themeName": {
+        "ko": "퓨어 화이트",
+        "en": "Pure White"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.308594,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/pure_white/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.308594,
+          0.947266,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.82334
+          ],
+          [
+            0.245059,
+            0.710059
+          ],
+          [
+            0.268316,
+            0.591562
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.405414
+          ],
+          [
+            0.461914,
+            0.462191
+          ],
+          [
+            0.53125,
+            0.539289
+          ],
+          [
+            0.583984,
+            0.62834
+          ],
+          [
+            0.640625,
+            0.712012
+          ],
+          [
+            0.713867,
+            0.77118
+          ],
+          [
+            0.801457,
+            0.801063
+          ],
+          [
+            0.860496,
+            0.810625
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.jungle_haven.trampoline",
+      "theme": "jungle_haven",
+      "fam": "trampoline",
+      "tier": 4,
+      "themeName": {
+        "ko": "정글",
+        "en": "Jungle Haven"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.066406,
+        0.363281,
+        0.933594,
+        0.90625
+      ],
+      "art": {
+        "base": "art/jungle_haven/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.066406,
+          0.363281,
+          0.933594,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.537109,
+          0.351562,
+          0.117188
+        ]
+      }
+    },
+    {
+      "id": "yard.jungle_haven.swing",
+      "theme": "jungle_haven",
+      "fam": "swing",
+      "tier": 4,
+      "themeName": {
+        "ko": "정글",
+        "en": "Jungle Haven"
+      },
+      "ground": [
+        0.499023,
+        0.90625
+      ],
+      "bounds": [
+        0.050781,
+        0.224609,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/jungle_haven/swing.png",
+        "frame": "art/jungle_haven/swing-frame.png",
+        "seat": "art/jungle_haven/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.050781,
+          0.224609,
+          0.947266,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.378906
+          ],
+          [
+            0.621094,
+            0.378906
+          ]
+        ],
+        "seatY": 0.78125,
+        "seatW": 0.324219,
+        "seatH": 0.10108,
+        "rope": "#a38748",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.jungle_haven.slide",
+      "theme": "jungle_haven",
+      "fam": "slide",
+      "tier": 4,
+      "themeName": {
+        "ko": "정글",
+        "en": "Jungle Haven"
+      },
+      "ground": [
+        0.500977,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.287109,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/jungle_haven/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.287109,
+          0.949219,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224859,
+            0.826582
+          ],
+          [
+            0.245479,
+            0.712656
+          ],
+          [
+            0.268787,
+            0.601348
+          ]
+        ],
+        "chute": [
+          [
+            0.426568,
+            0.38741
+          ],
+          [
+            0.494701,
+            0.446229
+          ],
+          [
+            0.542969,
+            0.526098
+          ],
+          [
+            0.597656,
+            0.61835
+          ],
+          [
+            0.65918,
+            0.705029
+          ],
+          [
+            0.735352,
+            0.766324
+          ],
+          [
+            0.803092,
+            0.797281
+          ],
+          [
+            0.86226,
+            0.807187
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.default.trampoline",
+      "theme": "default",
+      "fam": "trampoline",
+      "tier": 2,
+      "themeName": {
+        "ko": "낡은 방",
+        "en": "Old Room"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.369141,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/default/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.369141,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.539062,
+          0.355469,
+          0.109375
+        ]
+      }
+    },
+    {
+      "id": "yard.default.swing",
+      "theme": "default",
+      "fam": "swing",
+      "tier": 2,
+      "themeName": {
+        "ko": "낡은 방",
+        "en": "Old Room"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.050781,
+        0.228516,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/default/swing.png",
+        "frame": "art/default/swing-frame.png",
+        "seat": "art/default/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.050781,
+          0.228516,
+          0.949219,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.412109
+          ],
+          [
+            0.621094,
+            0.412109
+          ]
+        ],
+        "seatY": 0.785156,
+        "seatW": 0.324219,
+        "seatH": 0.093451,
+        "rope": "#988367",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.default.slide",
+      "theme": "default",
+      "fam": "slide",
+      "tier": 2,
+      "themeName": {
+        "ko": "낡은 방",
+        "en": "Old Room"
+      },
+      "ground": [
+        0.500977,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.316406,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/default/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.316406,
+          0.949219,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224859,
+            0.816836
+          ],
+          [
+            0.245479,
+            0.709414
+          ],
+          [
+            0.268787,
+            0.598086
+          ]
+        ],
+        "chute": [
+          [
+            0.426568,
+            0.411961
+          ],
+          [
+            0.476562,
+            0.467996
+          ],
+          [
+            0.538086,
+            0.544086
+          ],
+          [
+            0.594727,
+            0.631973
+          ],
+          [
+            0.662109,
+            0.714551
+          ],
+          [
+            0.754883,
+            0.772945
+          ],
+          [
+            0.803092,
+            0.802437
+          ],
+          [
+            0.86226,
+            0.811875
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.oak.trampoline",
+      "theme": "oak",
+      "fam": "trampoline",
+      "tier": 2,
+      "themeName": {
+        "ko": "오크",
+        "en": "Cozy Oak"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.375,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/oak/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.375,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.548828,
+          0.355469,
+          0.107422
+        ]
+      }
+    },
+    {
+      "id": "yard.oak.swing",
+      "theme": "oak",
+      "fam": "swing",
+      "tier": 2,
+      "themeName": {
+        "ko": "오크",
+        "en": "Cozy Oak"
+      },
+      "ground": [
+        0.499023,
+        0.90625
+      ],
+      "bounds": [
+        0.050781,
+        0.230469,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/oak/swing.png",
+        "frame": "art/oak/swing-frame.png",
+        "seat": "art/oak/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.050781,
+          0.230469,
+          0.947266,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.400391
+          ],
+          [
+            0.621094,
+            0.400391
+          ]
+        ],
+        "seatY": 0.785156,
+        "seatW": 0.324219,
+        "seatH": 0.095358,
+        "rope": "#b48b59",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.oak.slide",
+      "theme": "oak",
+      "fam": "slide",
+      "tier": 2,
+      "themeName": {
+        "ko": "오크",
+        "en": "Cozy Oak"
+      },
+      "ground": [
+        0.5,
+        0.908203
+      ],
+      "bounds": [
+        0.052734,
+        0.314453,
+        0.947266,
+        0.908203
+      ],
+      "art": {
+        "base": "art/oak/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.314453,
+          0.947266,
+          0.908203
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.827246
+          ],
+          [
+            0.245059,
+            0.715273
+          ],
+          [
+            0.268316,
+            0.601348
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.410641
+          ],
+          [
+            0.482422,
+            0.467047
+          ],
+          [
+            0.542969,
+            0.543641
+          ],
+          [
+            0.594727,
+            0.632109
+          ],
+          [
+            0.654297,
+            0.715234
+          ],
+          [
+            0.742188,
+            0.774016
+          ],
+          [
+            0.801457,
+            0.803703
+          ],
+          [
+            0.860496,
+            0.813203
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.ribbon.trampoline",
+      "theme": "ribbon",
+      "fam": "trampoline",
+      "tier": 3,
+      "themeName": {
+        "ko": "리본 궁전",
+        "en": "Ribbon Palace"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.365234,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/ribbon/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.365234,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.496094,
+          0.539062,
+          0.351562,
+          0.109375
+        ]
+      }
+    },
+    {
+      "id": "yard.ribbon.swing",
+      "theme": "ribbon",
+      "fam": "swing",
+      "tier": 3,
+      "themeName": {
+        "ko": "리본 궁전",
+        "en": "Ribbon Palace"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.212891,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/ribbon/swing.png",
+        "frame": "art/ribbon/swing-frame.png",
+        "seat": "art/ribbon/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.212891,
+          0.947266,
+          0.90625
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.410156
+          ],
+          [
+            0.621094,
+            0.408203
+          ]
+        ],
+        "seatY": 0.779297,
+        "seatW": 0.324219,
+        "seatH": 0.103941,
+        "rope": "#c78595",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.ribbon.slide",
+      "theme": "ribbon",
+      "fam": "slide",
+      "tier": 3,
+      "themeName": {
+        "ko": "리본 궁전",
+        "en": "Ribbon Palace"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.304688,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/ribbon/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.304688,
+          0.947266,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.820098
+          ],
+          [
+            0.245059,
+            0.709414
+          ],
+          [
+            0.268316,
+            0.595488
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.402141
+          ],
+          [
+            0.477539,
+            0.459289
+          ],
+          [
+            0.536133,
+            0.536891
+          ],
+          [
+            0.589844,
+            0.626523
+          ],
+          [
+            0.647461,
+            0.710742
+          ],
+          [
+            0.727539,
+            0.770297
+          ],
+          [
+            0.801457,
+            0.800375
+          ],
+          [
+            0.860496,
+            0.81
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.lavender.trampoline",
+      "theme": "lavender",
+      "fam": "trampoline",
+      "tier": 3,
+      "themeName": {
+        "ko": "라벤더 드림",
+        "en": "Lavender Dream"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.375,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/lavender/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.375,
+          0.947266,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.542969,
+          0.355469,
+          0.109375
+        ]
+      }
+    },
+    {
+      "id": "yard.lavender.swing",
+      "theme": "lavender",
+      "fam": "swing",
+      "tier": 3,
+      "themeName": {
+        "ko": "라벤더 드림",
+        "en": "Lavender Dream"
+      },
+      "ground": [
+        0.5,
+        0.908203
+      ],
+      "bounds": [
+        0.052734,
+        0.232422,
+        0.947266,
+        0.908203
+      ],
+      "art": {
+        "base": "art/lavender/swing.png",
+        "frame": "art/lavender/swing-frame.png",
+        "seat": "art/lavender/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.232422,
+          0.947266,
+          0.908203
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.400391
+          ],
+          [
+            0.621094,
+            0.400391
+          ]
+        ],
+        "seatY": 0.789062,
+        "seatW": 0.324219,
+        "seatH": 0.092498,
+        "rope": "#ac8ebc",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.lavender.slide",
+      "theme": "lavender",
+      "fam": "slide",
+      "tier": 3,
+      "themeName": {
+        "ko": "라벤더 드림",
+        "en": "Lavender Dream"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.320312,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/lavender/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.320312,
+          0.947266,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.824004
+          ],
+          [
+            0.245059,
+            0.714629
+          ],
+          [
+            0.268316,
+            0.59875
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.415234
+          ],
+          [
+            0.478516,
+            0.470898
+          ],
+          [
+            0.538086,
+            0.546484
+          ],
+          [
+            0.59375,
+            0.633789
+          ],
+          [
+            0.654297,
+            0.71582
+          ],
+          [
+            0.741211,
+            0.773828
+          ],
+          [
+            0.801457,
+            0.803125
+          ],
+          [
+            0.860496,
+            0.8125
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.forest.trampoline",
+      "theme": "forest",
+      "fam": "trampoline",
+      "tier": 2,
+      "themeName": {
+        "ko": "숲속 코티지",
+        "en": "Forest Cottage"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.058594,
+        0.363281,
+        0.941406,
+        0.90625
+      ],
+      "art": {
+        "base": "art/forest/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.058594,
+          0.363281,
+          0.941406,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.542969,
+          0.351562,
+          0.113281
+        ]
+      }
+    },
+    {
+      "id": "yard.forest.swing",
+      "theme": "forest",
+      "fam": "swing",
+      "tier": 2,
+      "themeName": {
+        "ko": "숲속 코티지",
+        "en": "Forest Cottage"
+      },
+      "ground": [
+        0.5,
+        0.908203
+      ],
+      "bounds": [
+        0.052734,
+        0.208984,
+        0.947266,
+        0.908203
+      ],
+      "art": {
+        "base": "art/forest/swing.png",
+        "frame": "art/forest/swing-frame.png",
+        "seat": "art/forest/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.208984,
+          0.947266,
+          0.908203
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.398438
+          ],
+          [
+            0.621094,
+            0.398438
+          ]
+        ],
+        "seatY": 0.787109,
+        "seatW": 0.324219,
+        "seatH": 0.093451,
+        "rope": "#899065",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.forest.slide",
+      "theme": "forest",
+      "fam": "slide",
+      "tier": 2,
+      "themeName": {
+        "ko": "숲속 코티지",
+        "en": "Forest Cottage"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.052734,
+        0.308594,
+        0.947266,
+        0.90625
+      ],
+      "art": {
+        "base": "art/forest/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.052734,
+          0.308594,
+          0.947266,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.224484,
+            0.81293
+          ],
+          [
+            0.245059,
+            0.705508
+          ],
+          [
+            0.268316,
+            0.592227
+          ]
+        ],
+        "chute": [
+          [
+            0.425754,
+            0.405414
+          ],
+          [
+            0.484375,
+            0.462191
+          ],
+          [
+            0.548828,
+            0.539289
+          ],
+          [
+            0.604492,
+            0.62834
+          ],
+          [
+            0.665039,
+            0.712012
+          ],
+          [
+            0.749023,
+            0.77118
+          ],
+          [
+            0.801457,
+            0.801063
+          ],
+          [
+            0.860496,
+            0.810625
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yard.moon.trampoline",
+      "theme": "moon",
+      "fam": "trampoline",
+      "tier": 4,
+      "themeName": {
+        "ko": "달 기지",
+        "en": "Moon Station"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.070312,
+        0.363281,
+        0.929688,
+        0.90625
+      ],
+      "art": {
+        "base": "art/moon/trampoline.png"
+      },
+      "rig": {
+        "bounds": [
+          0.070312,
+          0.363281,
+          0.929688,
+          0.90625
+        ],
+        "mat": [
+          0.5,
+          0.546875,
+          0.345703,
+          0.113281
+        ]
+      }
+    },
+    {
+      "id": "yard.moon.swing",
+      "theme": "moon",
+      "fam": "swing",
+      "tier": 4,
+      "themeName": {
+        "ko": "달 기지",
+        "en": "Moon Station"
+      },
+      "ground": [
+        0.499023,
+        0.908203
+      ],
+      "bounds": [
+        0.074219,
+        0.201172,
+        0.923828,
+        0.908203
+      ],
+      "art": {
+        "base": "art/moon/swing.png",
+        "frame": "art/moon/swing-frame.png",
+        "seat": "art/moon/swing-seat.png"
+      },
+      "rig": {
+        "bounds": [
+          0.074219,
+          0.201172,
+          0.923828,
+          0.908203
+        ],
+        "pivots": [
+          [
+            0.378906,
+            0.425781
+          ],
+          [
+            0.621094,
+            0.425781
+          ]
+        ],
+        "seatY": 0.787109,
+        "seatW": 0.324219,
+        "seatH": 0.093451,
+        "rope": "#8d99bd",
+        "maxAngle": 0.37
+      }
+    },
+    {
+      "id": "yard.moon.slide",
+      "theme": "moon",
+      "fam": "slide",
+      "tier": 4,
+      "themeName": {
+        "ko": "달 기지",
+        "en": "Moon Station"
+      },
+      "ground": [
+        0.5,
+        0.90625
+      ],
+      "bounds": [
+        0.050781,
+        0.296875,
+        0.949219,
+        0.90625
+      ],
+      "art": {
+        "base": "art/moon/slide.png"
+      },
+      "rig": {
+        "bounds": [
+          0.050781,
+          0.296875,
+          0.949219,
+          0.90625
+        ],
+        "steps": [
+          [
+            0.223281,
+            0.824004
+          ],
+          [
+            0.243945,
+            0.711367
+          ],
+          [
+            0.267305,
+            0.597441
+          ]
+        ],
+        "chute": [
+          [
+            0.42543,
+            0.395594
+          ],
+          [
+            0.453125,
+            0.453484
+          ],
+          [
+            0.53125,
+            0.532094
+          ],
+          [
+            0.588867,
+            0.622891
+          ],
+          [
+            0.649414,
+            0.708203
+          ],
+          [
+            0.734375,
+            0.768531
+          ],
+          [
+            0.802773,
+            0.799
+          ],
+          [
+            0.86207,
+            0.80875
+          ]
+        ]
+      }
+    }
+  ]
+}

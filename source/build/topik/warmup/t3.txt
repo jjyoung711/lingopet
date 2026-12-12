@@ -1,0 +1,51 @@
+// TOPIK 3 warm-up — number|1–2 English sentences giving the gist before reading
+1|Why breakfast matters for busy office workers, and what experts suggest when you have no time.
+2|More people buy and sell used goods online. Read about the benefits and what to watch out for.
+3|Six months into a new job, the writer thanks a senior coworker who helped through every mistake.
+4|Walking is a free, easy exercise. The passage explains how it helps your body and mind.
+5|A local apple festival every autumn, with cheap apples, apple treats and apple picking for kids.
+6|Looking at your phone before bed disturbs sleep. Find the simple tip for sleeping better.
+7|How recycling works in the writer's apartment and why separating trash matters.
+8|The writer's first solo trip: fear turns into freedom, and the trip teaches something about themselves.
+9|Neighborhood libraries are becoming community spaces with programs for children and adults.
+10|Delivery food is convenient, but it raises concerns about health and disposable containers.
+11|A notice about an elevator inspection in an apartment. Check the date, the hours and what residents should do.
+12|The writer buys a first used car. Notice the advantages and the one worry.
+13|A thank-you letter from a student to the teacher who helped them learn Korean.
+14|Weather affects our mood. The passage suggests ways to feel better on gloomy days.
+15|A trip to a traditional market with a friend, full of street food and a generous shop owner.
+16|The writer manages a busy schedule with a daily to-do list ordered by importance.
+17|The writer takes a nephew to the zoo on Children's Day.
+18|Korea's fast delivery culture, which surprises many foreigners, and its hidden costs for delivery workers.
+19|The writer volunteers monthly, serving lunch to elderly people at a welfare center.
+20|Comfortable new sneakers make walking a pleasure, and the writer sets a new walking goal.
+21|A notice about a campus tour for new students. Check what it includes and how to sign up.
+22|Noise from upstairs keeps the writer awake, so they go and talk to the neighbors. The cause is a surprise.
+23|A yearly health checkup shows the writer needs more exercise, so they make small daily changes.
+24|The pros and cons of online shopping, with advice for avoiding bad purchases.
+25|An introduction to the jjimjilbang, Korea's unique place to relax, sweat and chat.
+26|The writer's nervous but warm first day at a new job.
+27|Korea's rainy season: when it comes, what makes it inconvenient, and how to prepare.
+28|A district office is recruiting weekend volunteers to deliver lunch boxes to elderly people living alone.
+29|The writer breaks a late-night phone habit and sees real changes in daily life.
+30|Yunnori, a traditional game Korean families play on Lunar New Year, and how it works.
+31|A notice that the library will close for a few days. Find out how to return books and what you can still use.
+32|The writer's first hike with coworkers: hard work, but a beautiful view at the top.
+33|Secondhand trading apps are useful, but meeting strangers in person requires care.
+34|The writer volunteers at a neighborhood festival and grows closer to the neighbors.
+35|The writer finally organizes more than ten thousand phone photos.
+36|The writer listens to a friend who is worried about the future and offers simple advice.
+37|Tips for using Seoul's convenient public transportation, including transfers and rush hour.
+38|Traditional holiday foods: tteokguk for Lunar New Year and songpyeon for Chuseok, and the stories behind them.
+39|Simple habits that help you sleep well.
+40|A lost-and-found notice about a black wallet left in the student cafeteria.
+41|A notice about an elevator inspection this Thursday. Check the time and what to do if you need help.
+42|More people are raising pets. The passage reminds readers that pets bring comfort but also responsibility.
+43|The good and bad sides of taking classes online.
+44|A family kimjang day: making winter kimchi together with relatives.
+45|The writer joins a badminton club and enjoys exercising and making friends.
+46|A summer vacation on Jeju Island with clear seas, a coastal drive and fresh seafood.
+47|Studying in cafés is popular, but it can cause problems for café owners.
+48|An apartment sharing board where neighbors give away things they no longer need.
+49|Calling a taxi with an app: why it is convenient and what problems it can create.
+50|The writer's first cooking class at a community center and a stew that turned out a little salty.

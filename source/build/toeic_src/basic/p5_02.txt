@@ -1,0 +1,112 @@
+// Part 5 · 동사 1 (시제·태·수 일치·형태)
+The quarterly sales meeting ___ next Thursday at 10 A.M.|will be held|was held|has held|holding|동사|next Thursday(미래) + 회의는 열리는 것 → 미래 수동
+Since 2015, Delmar Logistics ___ its fleet of delivery trucks by forty percent.|has expanded|expands|will expand|expanding|동사|Since + 과거 시점 → 현재완료
+The new branch manager ___ to the Seoul office last month.|was transferred|transferred to|is transferring|transfers|동사|last month(과거) + 사람이 옮겨진 것 → 과거 수동
+Each of the applicants ___ an interview with the hiring committee.|has had|have had|having|have|동사|Each of ~ → 단수 동사
+All visitors ___ to sign in at the front desk.|are required|requiring|requires|has required|동사|방문객은 요구받는 쪽 → 수동태 (복수 주어)
+By the time the shipment arrives, the warehouse ___ more space.|will have cleared|has cleared|clears|cleared|동사|By the time + 현재(미래 의미) → 미래완료
+Mr. Bradley ___ the company for over thirty years before he retired.|had worked for|works for|has worked for|will work for|동사|은퇴(과거) 이전부터 → 과거완료
+The results of the customer survey ___ next week.|will be released|released|have released|will release|동사|결과는 발표되는 것 + next week → 미래 수동
+If the weather ___ good, the company picnic will be held outdoors.|is|will be|was|being|동사|조건 부사절은 현재로 미래를 나타냄
+The keynote speaker ___ by the conference chair at 9:00 A.M.|will be introduced|will introduce|introducing|has introduced|동사|연사는 소개받는 쪽 → 수동
+Ms. Hoffman ___ the report before she left the office yesterday.|had finished|finishes|has finished|will finish|동사|left(과거)보다 먼저 → 과거완료
+The marketing department ___ a new advertising campaign every spring.|launches|launch|is launched|launching|동사|every spring(습관) + 단수 주어 → 현재 단수
+Our office ___ closed on national holidays.|is|are|be|being|동사|주어 Our office 단수 → is
+The company's annual report ___ several important changes in management.|describes|describe|describing|are described|동사|주어 report 단수, 목적어 있음 → 능동 단수
+Payment ___ within fourteen days of receiving the invoice.|must be made|must make|has made|making|동사|지불은 되는 것 → 조동사 + 수동
+Ms. Kang ___ at the conference when the fire alarm went off.|was speaking|speaks|has spoken|will speak|동사|과거 특정 순간 진행 중 → 과거진행
+The new safety guidelines ___ effective on July 1.|will become|became|have become|becoming|동사|미래 날짜 → 미래
+The board of directors ___ to approve the budget at tomorrow's meeting.|is expected|expects|expecting|has expected|동사|이사회가 예상되는 대상 → be expected to
+Neither the manager nor the assistants ___ aware of the schedule change.|were|was|is|being|동사|neither A nor B → B(assistants)에 수 일치
+The software update ___ automatically every night at midnight.|is installed|installs|install|installing|동사|업데이트는 설치되는 것 (목적어 없음) → 수동
+Mr. Lim suggested that the meeting ___ until Friday.|be postponed|is postponed|postpones|postponing|동사|suggest that + (should) 동사원형
+The number of online shoppers ___ steadily over the past five years.|has increased|have increased|increase|increasing|동사|The number of → 단수 + over the past → 현재완료
+Several new restaurants ___ in the downtown area recently.|have opened|has opened|opening|opens|동사|복수 주어 + recently → 현재완료
+The training sessions ___ in Room 204 until the renovation is complete.|will take place|took place|taking place|have taken place|동사|until ~ is complete(미래) → 미래
+Ms. Ortiz ___ as head of research since last October.|has served|serves|is serving|served|동사|since last October → 현재완료
+The factory ___ 5,000 units per day when it is running at full capacity.|produces|producing|produce|is produced|동사|일반적 사실 + 단수 주어 → 현재
+All luggage ___ before passengers board the plane.|is screened|screens|screening|has screened|동사|짐은 검사받는 것 → 수동
+The contract ___ by both parties before the project can begin.|must be signed|must sign|signing|has signed|동사|계약서는 서명되는 것 → 수동
+Our sales figures ___ much better this quarter than last quarter.|are|is|be|being|동사|주어 figures 복수 → are
+The guest speaker's flight ___, so the lecture will start late.|has been delayed|delayed|has delayed|delaying|동사|항공편은 지연되는 것 → 현재완료 수동
+Mr. Ward ___ his presentation when the projector stopped working.|was giving|gives|has given|will give|동사|과거 순간 진행 중 → 과거진행
+Customers who ___ online receive a ten percent discount.|order|orders|ordering|ordered by|동사|관계절 주어 who = Customers(복수) → order
+The museum ___ three new galleries since it reopened in May.|has added|adds|added to|is adding|동사|since + 과거 → 현재완료
+The director wants the report ___ by Wednesday.|completed|completing|complete it|to completing|동사|want + 목적어 + 과거분사(수동 의미)
+When the new manager ___, she will meet with each team individually.|arrives|will arrive|arrived|arriving|동사|시간 부사절은 현재로 미래를 나타냄
+Last year, the company ___ a record profit.|reported|reports|has reported|will report|동사|Last year → 과거
+The documents ___ to your home address within three business days.|will be mailed|will mail|mailing|have mailed|동사|서류는 보내지는 것 → 미래 수동
+Ms. Petrov ___ in the accounting department before she moved to sales.|had worked|has worked|works|is working|동사|옮긴 것(과거)보다 먼저 → 과거완료
+The renovation plans ___ by the city council last week.|were approved|approved|have approved|approving|동사|last week + 계획은 승인되는 것 → 과거 수동
+The company ___ its new headquarters next year.|will open|opened|has opened|opening|동사|next year → 미래
+A team of engineers ___ the bridge for structural damage at the moment.|is inspecting|inspect|are inspected|inspected|동사|at the moment + 주어 A team(단수) → 현재진행 단수
+The chef recommends that each dish ___ immediately after cooking.|be served|is served|serves|serving|동사|recommend that + (should) 동사원형 수동
+The free shuttle bus ___ every fifteen minutes from the airport.|departs|depart|departing|is departed|동사|시간표·일정 + 단수 주어 → 현재
+The new employees ___ to complete the online training by Friday.|have been asked|have asked|asking|asks|동사|신입 사원은 요청받는 쪽 → 수동
+Ms. Bello has already ___ the hotel reservations for the trip.|made|make|making|makes|동사|has already + 과거분사
+The price of the tickets ___ lunch and a guided tour.|includes|include|including|are included|동사|주어 price 단수 + 목적어 → 능동 단수
+Next month, the store ___ its hours on weekends.|will extend|extended|has extended|extending|동사|Next month → 미래
+Applications ___ after the deadline will not be considered.|received|receiving|receive|are received|동사|명사 수식 분사: 받아진 지원서 → 과거분사
+The CEO ___ to retire at the end of the year.|plans|plan|planning|is planned|동사|주어 단수 + to부정사 → plans
+Water ___ at 100 degrees Celsius at sea level.|boils|boil|is boiled|boiling|동사|일반적 사실 → 현재 단수
+The printer on the second floor ___ for two days.|has been broken|is breaking|broke|has broken|동사|for two days(지속 상태) → 현재완료 수동
+The supplier ___ the order if we confirm it by noon.|will ship|shipped|ships it|has shipped|동사|if절(현재) + 주절은 미래
+Some of the furniture ___ damaged during the move.|was|were|are|have been|동사|Some of + 불가산명사(furniture) → 단수
+All of the seats for the concert ___ sold out.|have been|has been|is|being|동사|All of + 복수명사 → 복수
+Our team ___ on the new design for several weeks now.|has been working|works|worked|will work|동사|for several weeks now → 현재완료진행
+Ms. Duval asked that the files ___ to her office.|be sent|are sent|sent by|sending|동사|ask that + (should) 동사원형 수동
+The workshop ___ to anyone interested in photography.|is open|opens to|opening|are open|동사|be open to (~에게 열려 있다)
+The CFO ___ the financial report before it was sent to the board.|had reviewed|reviews|has reviewed|will review|동사|보내진 것(과거)보다 먼저 → 과거완료
+By next June, Ms. Choi ___ at the firm for ten years.|will have worked|has worked|worked|works|동사|By next June → 미래완료
+The broken window ___ yesterday afternoon.|was repaired|repaired|has repaired|repairs|동사|창문은 수리되는 것 + yesterday → 과거 수동
+Everyone in the department ___ invited to the holiday party.|is|are|were being|have been|동사|Everyone → 단수
+The airline ___ passengers to arrive two hours before international flights.|advises|advise|is advised|advising|동사|주어 airline 단수 + 목적어 → 능동 단수
+The building's elevators ___ every six months.|are inspected|inspect|inspecting|is inspected|동사|엘리베이터는 점검받는 것, 복수 → are inspected
+If you ___ any questions, please contact our help desk.|have|had|will have|having|동사|조건절 현재 (명령문 주절)
+The new product line ___ to customers at the trade show next month.|will be presented|presented|was presenting|presents|동사|next month + 제품은 소개되는 것 → 미래 수동
+Mr. Ivanov ___ his car to work since the new train line opened.|has not driven|does not drive|did not drive|will not drive|동사|since + 과거 시점 → 현재완료
+The council members ___ the proposal for over two hours yesterday.|discussed|discuss|have discussed|discussing|동사|yesterday → 과거
+Tickets for the event can ___ online or at the box office.|be purchased|purchase|purchased|purchasing|동사|조동사 can + be + 과거분사 (표는 구매되는 것)
+The interns ___ a tour of the facility on their first day.|were given|gave|have given|giving|동사|인턴은 투어를 받은 쪽 → 수동 (4형식 수동)
+The proposal ___ several weeks ago, but no decision has been made.|was submitted|submitted|has submitted|is submitted|동사|ago → 과거 + 제안서는 제출되는 것
+Ms. Tran ___ to lead the project because of her experience.|was selected|selected|selecting|has selected|동사|사람이 선택된 것 → 수동
+The new software will allow employees ___ their schedules online.|to manage|managing|manage|managed|동사|allow + 목적어 + to부정사
+The bank ___ on Saturdays from 9 A.M. to noon.|is open|be open|open|opening|동사|단수 주어 + be open
+The project manager ___ the team about the deadline twice this week.|has reminded|reminds|remind|reminding|동사|this week(아직 진행 중인 기간) → 현재완료
+Many of the participants ___ the workshop very useful.|found|finding|was found|has found|동사|복수 주어 + find + 목적어 + 형용사
+The quarterly newsletter ___ to all subscribers by e-mail.|is sent|sends|sending|are sent|동사|뉴스레터는 보내지는 것, 단수 → is sent
+The managers ___ the new policy at their meeting last Monday.|discussed|discuss|have discussed|will discuss|동사|last Monday → 과거
+Construction of the new stadium ___ by the end of next year.|will be completed|completed|has completed|completes|동사|건설은 완료되는 것 + 미래
+The restaurant ___ a five-star rating from food critics last year.|received|receives|has received|receiving|동사|last year → 과거
+Please ___ the attached form and return it by Friday.|complete|completes|completing|completed|동사|명령문 → 동사원형
+Ms. Russo ___ the report when her computer suddenly shut down.|was editing|edits|has edited|edit|동사|과거 순간에 진행 중 → 과거진행
+The training video ___ by more than five hundred employees so far.|has been watched|has watched|watched|is watching|동사|so far + 영상은 시청되는 것 → 현재완료 수동
+It is important that every employee ___ the safety course.|complete|completes|completed|completing|동사|It is important that + (should) 동사원형
+The local library ___ free computer classes every Tuesday.|offers|offer|offering|is offered|동사|습관 + 단수 주어 → 현재 단수
+The equipment ___ carefully before it was shipped.|had been packed|has packed|packs|was packing|동사|shipped(과거)보다 먼저, 수동 → 과거완료 수동
+The hotel ___ a new spa and fitness center last spring.|added|adds|has added|adding|동사|last spring → 과거
+The company's policy ___ that all overtime be approved in advance.|requires|require|requiring|is required|동사|주어 policy 단수 + that절 목적어 → 능동
+These figures ___ carefully before the report is published.|should be checked|should check|checking|have checked|동사|수치는 확인되는 것 → 조동사 수동
+Our new website ___ users to compare prices easily.|enables|enable|enabling|is enabled|동사|단수 주어 + 목적어 → 능동 단수
+The president of the company, along with two vice presidents, ___ the factory tomorrow.|will visit|visit|are visiting|have visited|동사|along with는 수 일치에 영향 없음 + tomorrow
+Ms. Wu has ___ the company's top salesperson for three consecutive years.|been named|named|naming|been naming|동사|사람이 지명된 것 → 현재완료 수동
+The concert ___ due to heavy rain.|was canceled|canceled|cancels|has canceled|동사|콘서트는 취소되는 것 → 수동
+The office supplies ___ every Monday morning.|are delivered|deliver|delivering|is delivered|동사|사무용품은 배달되는 것, 복수 → are delivered
+The marketing team ___ the survey results when the director arrived.|was analyzing|analyzes|has analyzed|will analyze|동사|과거 순간 진행 → 과거진행
+Mr. Garcia ___ in Tokyo for three years before joining our company.|had lived|lives|has lived|is living|동사|입사(과거)보다 먼저 → 과거완료
+The new rules will ___ to all departments starting next month.|apply|applies|applied|applying|동사|조동사 will + 동사원형
+Most of the information ___ from public records.|was gathered|were gathered|gathered|gathering|동사|Most of + 불가산 information → 단수 수동
+The store manager insisted that the shelves ___ every evening.|be restocked|are restocked|restock|restocking|동사|insist that(요구) + (should) 동사원형 수동
+Our company ___ environmentally friendly products for over two decades.|has produced|produces|produced by|producing|동사|for over two decades → 현재완료
+The employees ___ about the new parking rules in yesterday's memo.|were informed|informed|have informed|informing|동사|직원은 통보받는 쪽 + yesterday → 과거 수동
+The festival ___ thousands of visitors to the town each summer.|attracts|attract|attracting|is attracted|동사|주어 festival 단수 + 목적어 → 능동 단수
+The two companies ___ a partnership agreement next week.|will sign|signed|have signed|signing|동사|next week → 미래
+The building permit ___ before construction can start.|must be obtained|must obtain|obtaining|has obtained|동사|허가는 받아지는 것 → 조동사 수동
+Mr. Ahn ___ the job offer yesterday after careful consideration.|accepted|accepts|accepting|was accepted|동사|과거 사건, 목적어 있음 → 능동 과거
+The number of complaints ___ since the new manager took over.|has decreased|have decreased|decreasing|decrease|동사|The number of → 단수 + since → 현재완료
+The research findings ___ in a medical journal next month.|will be published|published|will publish|have published|동사|next month + 연구 결과는 게재되는 것
+Ms. Kerr ___ her team to submit ideas for the new campaign.|encouraged|encouraging|was encouraged|encourage|동사|단수 주어 과거 + 목적어 → 능동 과거
+Every invoice ___ a reference number.|contains|contain|containing|are contained|동사|Every + 단수 → 단수 동사
+The broken elevator ___ by the time the guests arrived.|had been fixed|has fixed|fixes|was fixing|동사|도착(과거)보다 먼저 + 수리되는 것 → 과거완료 수동
+The new branch ___ more customers than we expected.|has attracted|have attracted|attract|attracting|동사|단수 주어 + 현재까지의 결과 → 현재완료 단수
+Our sales representatives ___ customers in five countries.|serve|serves|serving|is served|동사|복수 주어 + 목적어 → serve

@@ -1,0 +1,83 @@
+{
+  "canvas": [
+    512,
+    512
+  ],
+  "units": "normalized-top-left",
+  "items": {
+    "pool": {
+      "sprite": "pool.png",
+      "ground": [
+        0.5,
+        0.7988
+      ],
+      "bounds": [
+        0.0449,
+        0.1973,
+        0.957,
+        0.8008
+      ],
+      "petFoot": [
+        0.5,
+        0.5552
+      ],
+      "effectOrigin": [
+        0.5,
+        0.4707
+      ],
+      "front": "pool-front.png"
+    },
+    "sandbox": {
+      "sprite": "sandbox.png",
+      "ground": [
+        0.498,
+        0.7422
+      ],
+      "bounds": [
+        0.043,
+        0.2559,
+        0.9551,
+        0.7441
+      ],
+      "petFoot": [
+        0.498,
+        0.5376
+      ],
+      "effectOrigin": [
+        0.498,
+        0.4692
+      ],
+      "front": "sandbox-front.png"
+    },
+    "statue": {
+      "sprite": "statue.png",
+      "ground": [
+        0.499,
+        0.957
+      ],
+      "bounds": [
+        0.084,
+        0.041,
+        0.916,
+        0.959
+      ]
+    },
+    "birdhouse": {
+      "sprite": "birdhouse.png",
+      "ground": [
+        0.501,
+        0.9551
+      ],
+      "bounds": [
+        0.2246,
+        0.0449,
+        0.7793,
+        0.957
+      ],
+      "entrance": [
+        0.5046,
+        0.3782
+      ]
+    }
+  }
+}

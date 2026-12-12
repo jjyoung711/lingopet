@@ -1,0 +1,186 @@
+// Part 6 · 7 — 14
+
+=== 6 | e-mail
+~~~ E-mail
+To: All Volunteers
+From: Mia Kovac, Event Coordinator
+Date: April 28
+Subject: River cleanup
+
+Dear Volunteers,
+
+Thank you for signing up for this Saturday's river cleanup. We will meet at the north entrance of Willow Park at 8 A.M. Gloves, trash bags, and water will be {1}.
+
+Please wear clothes and shoes that you do not mind getting dirty. {2} If it rains heavily, the event will be {3} to Sunday at the same time.
+
+We expect about sixty volunteers, which would make this our {4} cleanup ever. See you on Saturday!
+
+Mia
+Q:
++ provided
+- providing
+- provide
+- provider
+# be + 과거분사 (제공되다)
+Q:
++ Some areas along the river can be muddy.
+- The park was opened in 1962.
+- Our office is closed on Fridays.
+- Trash bags are sold at the hardware store.
+# 더러워져도 되는 옷을 입으라는 이유
+Q:
++ moved
+- moving
+- move
+- movement
+# be moved to (~로 옮겨지다)
+Q:
++ largest
+- larger
+- large
+- largely
+# our + 최상급 + ever
+
+=== 7 | notice
+~~~ Notice
+Attention, Shoppers
+
+Starting Monday, June 2, Westfield Mall will open one hour earlier, at 9 A.M., Monday through Saturday. Sunday hours will remain 11 A.M. to 6 P.M.
+
+The food court will continue to open at 10 A.M. every day. Mall walkers are welcome to use the corridors from 7 A.M. on weekdays.
+Q: What is the notice mainly about?
++ New opening hours
+- A new food court
+- A sale on Sunday
+- A walking club
+# 1시간 일찍 개장
+Q: What time will the mall open on Saturdays?
++ 9 A.M.
+- 10 A.M.
+- 11 A.M.
+- 7 A.M.
+# 월~토 오전 9시
+Q: What is indicated about the food court?
++ Its opening time will not change.
+- It will open at 9 A.M.
+- It will close on Sundays.
+- It is open from 7 A.M.
+# 계속 오전 10시
+
+=== 7 | text message chain
+~~~ Text-message chain
+Lucy Tran (10:05 A.M.): The projector in Room B isn't turning on.
+Ken Adams (10:06 A.M.): Did you check the power cable?
+Lucy Tran (10:08 A.M.): Yes, it's plugged in. The light doesn't come on at all.
+Ken Adams (10:09 A.M.): Room C is free this morning. Why don't you move there?
+Lucy Tran (10:10 A.M.): Good idea. The client arrives at 10:30, so I have time.
+Ken Adams (10:11 A.M.): I'll put in a repair request for Room B.
+Q: What problem does Ms. Tran have?
++ A projector will not start.
+- A client is late.
+- A room is already booked.
+- A cable is missing.
+# 프로젝터가 켜지지 않음
+Q: At 10:09 A.M., what does Mr. Adams suggest?
++ Using a different room
+- Calling the client
+- Buying a new cable
+- Postponing the meeting
+# C실로 옮기라
+Q: What will Mr. Adams do?
++ Report a problem
+- Meet the client
+- Fix the projector himself
+- Reserve Room B
+# 수리 요청을 넣음
+
+=== 7 | e-mail
+~~~ E-mail
+To: Olivia Reed
+From: Hamid Sadeghi
+Date: March 14
+Subject: Interview
+
+Dear Ms. Reed,
+
+Thank you for applying for the position of graphic designer at Nexa Studio. We were impressed by your portfolio and would like to invite you to an interview.
+
+Interviews will be held on March 20 and 21. Please reply with the time that works best for you on either day. The interview will last about one hour and will include a short design exercise, so please bring a laptop.
+
+We look forward to meeting you.
+
+Sincerely,
+Hamid Sadeghi
+Creative Director
+Q: Why did Mr. Sadeghi write the e-mail?
++ To invite an applicant to an interview
+- To offer Ms. Reed a job
+- To request a portfolio
+- To reschedule a meeting
+# 면접 초대
+Q: What is Ms. Reed asked to do?
++ Choose an interview time
+- Send another portfolio
+- Call the studio
+- Complete an online test
+# 편한 시간을 회신
+Q: What should Ms. Reed bring to the interview?
++ A laptop
+- A printed résumé
+- References
+- Design samples on paper
+# 디자인 과제 때문에 노트북
+
+=== 7 | advertisement+e-mail
+~~~ Advertisement
+City Cycle Repair — Spring Tune-Up Special
+
+Get your bike ready for spring! Our basic tune-up includes brake and gear adjustment, tire inflation, and a safety check. Price: $45.
+
+Add a full cleaning for $15, or replace your chain for $25 (parts included).
+
+Most tune-ups are completed within two days. Bring your bike to 77 Pine Street. Open Tuesday through Sunday, 10 A.M. to 6 P.M.
+~~~ E-mail
+To: info@citycyclerepair.com
+From: Grant Wilson
+Date: April 6
+Subject: Tune-up
+
+Hello,
+
+I saw your spring special and would like to get a basic tune-up and a full cleaning for my bike. I work during the week, so I'd like to drop it off on Monday morning on my way to the office and pick it up on Wednesday evening.
+
+Is that possible?
+
+Thanks,
+Grant Wilson
+Q: What is included in the basic tune-up?
++ A safety check
+- A full cleaning
+- A new chain
+- A new tire
+# 안전 점검 포함
+Q: How much will Mr. Wilson most likely pay for the services he wants?
++ $60
+- $45
+- $70
+- $85
+# 기본 $45 + 청소 $15
+Q: What problem is there with Mr. Wilson's plan?
++ The shop is closed on Mondays.
+- The shop does not offer cleaning.
+- The work takes more than a week.
+- The shop closes at 5 P.M.
+# 화요일부터 일요일까지만 영업
+Q: What is suggested about the repair time Mr. Wilson wants?
++ It is about as long as most tune-ups take.
+- It is shorter than the shop allows.
+- It would cost extra.
+- It requires an appointment.
+# 대부분 이틀 안에 끝남
+Q: Where is City Cycle Repair located?
++ On Pine Street
+- Near Mr. Wilson's office
+- Downtown
+- In a shopping mall
+# 77 Pine Street

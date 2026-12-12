@@ -1,0 +1,378 @@
+// Part 6 · 7 — 3
+
+=== 6 | e-mail
+~~~ E-mail
+To: Jorge Medina
+From: Customer Care, Pinewood Electronics
+Date: February 11
+Subject: Your repair request
+
+Dear Mr. Medina,
+
+We have received the laptop that you sent to our repair center. Our technicians have {1} the problem as a faulty battery. Because your laptop is still under warranty, the repair will be done at no cost to you.
+
+{2} We expect to return the laptop to you by February 20. You will receive an e-mail with a tracking number as soon as it {3}.
+
+Thank you for choosing Pinewood Electronics. We appreciate your {4} in our products.
+Q:
++ identified
+- identifying
+- identity
+- identifiable
+# have + 과거분사 (현재완료)
+Q:
++ The replacement battery has already been ordered.
+- Our technicians are trained in several countries.
+- Please send us a copy of your receipt.
+- Laptops are our most popular product.
+# 수리 진행 상황 → 반환 날짜 안내로 이어짐
+Q:
++ ships
+- will ship
+- shipped
+- shipping
+# 시간 부사절(as soon as)은 현재로 미래를 나타냄
+Q:
++ confidence
+- confident
+- confidently
+- confide
+# 소유격 your 뒤 명사 (신뢰)
+
+=== 6 | notice
+~~~ Notice
+Notice to All Tenants
+
+Please be aware that the water in the Brennan Building will be shut off on Saturday, July 19, from 8 A.M. to 2 P.M. During this time, plumbers will replace the main water pipe, {1} has been leaking for several weeks.
+
+We recommend that tenants fill containers with water {2} the shutoff. {3}
+
+We apologize for any inconvenience and thank you for your {4}.
+
+Building Management
+Q:
++ which
+- who
+- where
+- what
+# 앞의 명사 pipe를 받는 계속적 용법 → which
+Q:
++ before
+- during
+- among
+- across
+# 단수 전에 물을 받아 두라는 뜻 → before
+Q:
++ Restrooms on the first floor of the parking garage will remain open.
+- The building was constructed in 1985.
+- Rent payments are due on the first of each month.
+- New tenants will move in next week.
+# 단수 중 이용할 수 있는 시설 안내가 자연스러움
+Q:
++ understanding
+- understand
+- understood
+- understandably
+# 소유격 your 뒤 명사
+
+=== 7 | e-mail
+~~~ E-mail
+To: All Employees
+From: Priyanka Das, Human Resources
+Date: November 4
+Subject: Flu shots
+
+Free flu shots will be offered in the employee lounge on Wednesday, November 12, from 10 A.M. to 3 P.M. Nurses from Valley Health Clinic will be on site to give the shots.
+
+Employees who wish to receive a shot should sign up on the list posted outside the HR office by November 10. Please bring your employee ID card.
+
+Family members are not eligible for this program, but they may visit Valley Health Clinic and receive a 50 percent discount by showing your employee ID.
+Q: What is the e-mail mainly about?
++ A health service for employees
+- A change in insurance coverage
+- The opening of a new clinic
+- A training session for nurses
+# 무료 독감 예방 주사
+Q: What should employees do by November 10?
++ Add their names to a list
+- Visit Valley Health Clinic
+- Pay a small fee
+- Submit a medical form
+# 명단에 이름을 적어야 함
+Q: What is stated about family members?
++ They can get a discount at a clinic.
+- They can receive free shots at the office.
+- They must sign up by November 12.
+- They need their own ID cards.
+# 클리닉에서 50% 할인
+
+=== 7 | online chat
+~~~ Online chat
+Ava Romero [10:21 A.M.]: Hi, I ordered a desk lamp from your store last week, but it arrived with a cracked base.
+Store Assistant [10:22 A.M.]: I'm sorry to hear that. Could you give me your order number?
+Ava Romero [10:23 A.M.]: Sure, it's 88213.
+Store Assistant [10:25 A.M.]: Thank you. I can send you a replacement today, or I can issue a full refund.
+Ava Romero [10:26 A.M.]: I'd prefer a new one. Do I need to return the broken lamp?
+Store Assistant [10:27 A.M.]: No, you can keep it or throw it away.
+Q: Why is Ms. Romero contacting the store?
++ An item she received was damaged.
+- She wants to order another lamp.
+- Her order has not arrived yet.
+- She was charged the wrong price.
+# 받침이 깨진 채 도착
+Q: What does Ms. Romero decide to do?
++ Get a replacement
+- Ask for a refund
+- Exchange the lamp for a desk
+- Pick up the lamp at the store
+# I'd prefer a new one
+Q: What is indicated about the broken lamp?
++ It does not need to be sent back.
+- It must be returned within a week.
+- It can be repaired at the store.
+- It will be picked up by a courier.
+# 돌려보낼 필요 없음
+
+=== 7 | advertisement
+~~~ Advertisement
+Greenleaf Catering
+
+Planning a business lunch, a wedding, or a family celebration? Let Greenleaf Catering take care of the food!
+
+- Menus for groups of 10 to 500 people
+- Vegetarian and gluten-free options
+- Professional servers available
+- Free tasting for events of 100 guests or more
+
+We have served the Millbrook area for over fifteen years. Call us at 555-0148 or visit www.greenleafcatering.com to request a quote. Orders should be placed at least two weeks in advance.
+Q: What kind of business is Greenleaf Catering?
++ A food service company
+- A wedding planner
+- A farm
+- A restaurant supply store
+# 행사 음식을 맡는 회사
+Q: What is offered for large events?
++ A free tasting
+- Free delivery
+- A discount on servers
+- A free cake
+# 100명 이상 행사는 무료 시식
+Q: What is suggested about ordering from Greenleaf Catering?
++ Customers should plan ahead.
+- Orders must be placed online.
+- Prices are the same for all events.
+- Only businesses can order.
+# 최소 2주 전에 주문
+
+=== 7 | memo
+~~~ Memo
+To: Warehouse Staff
+From: Kenji Watanabe, Operations Manager
+Date: August 2
+Subject: New scanning devices
+
+Next Monday, we will begin using new handheld scanners to track inventory. The new devices are lighter than our current ones and have batteries that last a full shift. [1]
+
+Training sessions will be held this Thursday and Friday at 7 A.M. and 3 P.M. [2] Each session will last about forty-five minutes. Please sign up for one session with your shift supervisor.
+
+The old scanners should be returned to the equipment room by Monday morning. [3] If you have any questions, please contact me at extension 402. [4]
+Q: What is the memo mainly about?
++ The introduction of new equipment
+- A change in work shifts
+- The hiring of new staff
+- A problem with inventory records
+# 새 스캐너 도입
+Q: What is mentioned about the new scanners?
++ Their batteries last longer.
+- They cost less than the old ones.
+- They were designed by staff members.
+- They can only be used on Mondays.
+# 한 근무 시간 내내 가는 배터리
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Sessions are scheduled at these times so that both day and night shift workers can attend."
+- [1]
++ [2]
+- [3]
+- [4]
+# 교육 시간(아침 7시·오후 3시)을 말한 바로 뒤
+Q: What should employees do with their old scanners?
++ Return them by a certain time
+- Give them to their supervisor
+- Keep them as backups
+- Recycle them at home
+# 월요일 아침까지 장비실에 반납
+
+=== 7 | review
+~~~ Online review
+Harbor Light Hotel ★★★★☆
+Reviewed by Melissa K.
+
+I stayed at the Harbor Light Hotel for three nights while attending a conference downtown. The location was perfect—just a five-minute walk from the convention center. My room was clean and quiet, and the view of the harbor was beautiful.
+
+The only disappointment was the breakfast. It was included in the room rate, but the choices were limited, and the coffee was cold on two of the three mornings.
+
+The staff were friendly and helpful. When I needed to print documents for my presentation, the front desk did it for me at no charge. I would definitely stay here again.
+Q: Why did the reviewer stay at the hotel?
++ To attend a conference
+- To go on vacation
+- To visit family
+- To interview for a job
+# 시내 학회 참석
+Q: What did the reviewer dislike?
++ The breakfast
+- The view
+- The location
+- The staff
+# 아침 식사가 실망스러움
+Q: What is indicated about the front desk staff?
++ They printed materials for the reviewer.
+- They upgraded the reviewer's room.
+- They offered a discount.
+- They recommended a restaurant.
+# 발표 자료를 무료로 출력
+
+=== 7 | schedule
+~~~ Schedule
+Kenmore Art Center — Spring Workshops
+
+| Workshop | Day | Time | Fee |
+| Watercolor Basics | Monday | 6:00–8:00 P.M. | $60 |
+| Portrait Drawing | Wednesday | 6:30–8:30 P.M. | $75 |
+| Pottery for Beginners | Saturday | 10:00 A.M.–1:00 P.M. | $90 |
+| Digital Photography | Thursday | 7:00–9:00 P.M. | $70 |
+
+All workshops run for six weeks, beginning the week of April 7. Materials are included in the fee, except for Digital Photography, for which participants must bring their own cameras. Members of the Kenmore Art Center receive a 10 percent discount.
+Q: Which workshop takes place on a weekend?
++ Pottery for Beginners
+- Watercolor Basics
+- Portrait Drawing
+- Digital Photography
+# 토요일 = 주말
+Q: What must Digital Photography participants provide?
++ Their own equipment
+- A membership card
+- A portfolio of photos
+- An extra fee for materials
+# 자기 카메라를 가져와야 함
+Q: How much would a member pay for Portrait Drawing?
++ $67.50
+- $75.00
+- $60.00
+- $70.00
+# $75의 10% 할인 → $67.50
+
+=== 7 | e-mail+e-mail
+~~~ E-mail 1
+To: Rachel Novak
+From: Simon Okafor
+Date: April 3
+Subject: Office move
+
+Hi Rachel,
+
+As you know, our team will move to the fourth floor on April 18. The movers will pack the large furniture, but each person is responsible for packing the items on his or her own desk. Boxes will be delivered to our area on April 14.
+
+Could you send a reminder to the team? Also, please ask everyone to label their boxes with their name and new desk number. The new seating chart is attached.
+
+Thanks,
+Simon
+~~~ E-mail 2
+To: Simon Okafor
+From: Rachel Novak
+Date: April 4
+Subject: RE: Office move
+
+Hi Simon,
+
+I sent the reminder this morning. Two people have already asked whether the movers can also pack their computers. I told them that the IT department will handle all computers and monitors on April 17.
+
+Also, I noticed that the seating chart lists Mr. Ferrell at desk 4-12, but he left the company last month. Should I give that desk to our new intern, Mina Choi?
+
+Rachel
+Q: What is the purpose of the first e-mail?
++ To ask for help preparing for a move
+- To announce a new team member
+- To request new office furniture
+- To schedule a meeting with movers
+# 사무실 이전 준비를 부탁
+Q: When will boxes be delivered?
++ On April 14
+- On April 3
+- On April 17
+- On April 18
+# Boxes will be delivered on April 14
+Q: What are employees asked to write on their boxes?
++ Their names and desk numbers
+- The date of the move
+- A list of the contents
+- The floor number only
+# 이름과 새 책상 번호
+Q: According to the second e-mail, who will move the computers?
++ The IT department
+- The movers
+- Each employee
+- Ms. Novak
+# IT 부서가 4월 17일에 처리
+Q: What problem does Ms. Novak point out?
++ The seating chart includes a former employee.
+- Some desks are missing from the chart.
+- The intern has not arrived yet.
+- The move date has been changed.
+# 퇴사한 Mr. Ferrell이 배치표에 있음
+
+=== 7 | job posting+e-mail
+~~~ Job posting
+Assistant Store Manager — Cobalt Outdoor Gear, Riverside Location
+
+Cobalt Outdoor Gear is looking for an assistant store manager for our busy Riverside store. Responsibilities include supervising a team of eight sales associates, managing inventory, and handling customer concerns.
+
+Requirements:
+- At least two years of retail management experience
+- Strong communication skills
+- Availability to work weekends
+- Knowledge of camping or hiking equipment is a plus
+
+To apply, send your résumé to hiring@cobaltgear.com by March 15.
+~~~ E-mail
+To: hiring@cobaltgear.com
+From: Tyler Brooks
+Date: March 9
+Subject: Assistant Store Manager position
+
+Dear Hiring Manager,
+
+I am writing to apply for the assistant store manager position at your Riverside store. For the past three years, I have been a shift supervisor at Peak Sporting Goods, where I lead a team of six employees. I also have a lot of experience with outdoor equipment, as I have been a hiking guide every summer since college.
+
+I am available to work any day of the week. My résumé is attached.
+
+Sincerely,
+Tyler Brooks
+Q: What is one responsibility of the position?
++ Supervising sales staff
+- Designing outdoor products
+- Leading hiking tours
+- Hiring a store manager
+# 영업 직원 8명 감독
+Q: What is NOT listed as a requirement?
++ A college degree
+- Retail management experience
+- Good communication skills
+- Weekend availability
+# 학위는 요건에 없음
+Q: How many people does Mr. Brooks currently supervise?
++ Six
+- Two
+- Three
+- Eight
+# lead a team of six employees
+Q: What qualification mentioned in the job posting as a plus does Mr. Brooks have?
++ Knowledge of outdoor equipment
+- Experience in a large store
+- A degree in business
+- Experience managing inventory
+# 여름마다 하이킹 가이드 → 장비 지식
+Q: What is suggested about Mr. Brooks's application?
++ It was sent before the deadline.
+- It did not include a résumé.
+- It was sent to the wrong address.
+- It is for a different store location.
+# 3월 9일에 보냄, 마감 3월 15일

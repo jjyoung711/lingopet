@@ -1,0 +1,33 @@
+// rc_08 해설
+provides|저희 친절한 팀은 모든 연령의 환자에게 정기 검진, 스케일링, 미용 치료를 제공합니다.|주어 team(단수) + 목적어 → provides.|provide는 복수 동사, providing은 동사가 아니고, is provided는 수동이라 목적어를 못 가져요.
+with|저희는 주 6일 문을 열며, 바쁜 직장인을 위한 이른 아침과 저녁 예약도 있습니다.|___ early morning and evening appointments: '~을 갖추고, ~와 함께' → with.|among(~사이에), along(~을 따라), since(~이후로)는 뜻이 맞지 않아요.
+Most major insurance plans|(대부분의 주요 보험을 받습니다.) 개원 기념 달에는 신규 환자에게 무료 미백을 해 드립니다.|진료 시간 안내 뒤 → 치과 이용 정보(보험)가 이어지는 게 자연스러워요.|건물 준공 연도, 양치 권장, 일요일 도로 통제는 치과 광고 흐름과 관계없어요.
+visit|신규 환자는 첫 방문 시 무료 미백 치료를 받습니다.|their first ___: 소유격 + 형용사 뒤 명사 → visit(방문).|visitor는 '방문객'(사람), visited·visiting은 분사예요.
+include|새 비밀번호는 최소 12자이고 문자와 숫자를 모두 포함해야 합니다.|must be ~ and ___: 조동사 must에 이어지는 동사원형 → include.|includes는 3인칭, including·included는 must 뒤에 올 수 없어요.
+Otherwise|비밀번호를 바꾸세요. 그렇지 않으면 12월 1일에 시스템이 잠깁니다.|안 바꾸면 잠긴다 → Otherwise(그렇지 않으면).|Therefore(따라서), Similarly(마찬가지로), For example(예를 들어)은 경고의 흐름을 만들지 못해요.
+Please do not use the same|(이전과 같은 비밀번호는 쓰지 마세요.) 도움이 필요하면 헬프데스크에 연락하세요.|비밀번호 변경 안내 중 → 새 비밀번호 규칙이 이어지는 게 자연스러워요.|신규 기술자 채용, 컴퓨터 교체, 성탄절 휴무는 흐름과 관계없어요.
+from|저희는 평일 오전 8시부터 오후 6시까지 근무합니다.|from A to B. 뒤의 to가 단서예요.|since는 '~이후로', between은 and와 짝, at은 시각 하나예요.
+For 30 days|Items found in the community center are kept at the front desk for 30 days.|30일 보관.|일주일, 6개월, 연말까지는 언급되지 않았어요.
+They are given to charities|After that, unclaimed items are donated to local charities.|donated → given to charities.|폐기, 판매, 경찰 인계는 아니에요.
+Identification with a photo|you must describe it in detail and show a photo ID|photo ID → 사진이 있는 신분증.|영수증, 수수료, 관리자 약속은 요구하지 않았어요(관리자는 귀중품 반환만 담당).
+Translate a document|Thank you for agreeing to translate our product manual into Spanish.|매뉴얼을 스페인어로 번역해요.|매뉴얼 작성, 인쇄, 출시 행사 참석은 그녀의 일이 아니에요.
+The manual must be printed|by October 15 so that it can be printed in time for the product launch in November|11월 출시 전에 인쇄해야 해서요.|휴가, 가격 인상, 매뉴얼 업데이트는 이유가 아니에요.
+Based on the number of words|our payment will be $0.10 per word|단어당 10센트 → 단어 수 기준.|시급, 고정 금액, 선불이 아니에요(청구서 받고 2주 안에 지급).
+Information from another office|I'm waiting for the sales figures from the Busan office.|부산 사무소의 매출 수치를 기다려요.|이사회 승인, Bose 씨 서명, 새 컴퓨터 시스템을 기다리는 게 아니에요.
+The figures are late|Pablo: I'm waiting for the sales figures ~ → Rita: They were supposed to arrive this morning.|오늘 아침에 왔어야 했다 → 늦었다는 뜻이에요.|그녀가 보냈다, 회의 연기, 조기 퇴근과는 관계없어요.
+Use older data in the report|I'll send the report with last month's figures and a note.|지난달 수치 → older data.|회의 취소, 부산 출장, Bose 씨에게 전화 부탁은 하지 않아요.
+A company's anniversary|Fenwick Mills ~ will celebrate its 100th anniversary next month.|창립 100주년 기념 기사예요.|매각, 새 장비, 창업자 은퇴는 주제가 아니에요.
+It began with very little|who started with just four weaving machines in a small barn|작은 헛간에서 직조기 4대로 시작했어요.|30개국은 '판매' 국가, 창업자는 두 형제(three 아님), 헛간 이야기는 나오지 않아요.
+[4]|Visitors will be able to see how fabric is made from start to finish. [4]|넣을 문장 '방문객은 그날 짠 천 조각도 받는다'는 공장 견학에서 천 만드는 과정을 본다는 문장 뒤에 와야 해요.|[1]·[2]는 회사 현황, [3]은 투어 일정 발표 직후라 '그날 짠 천'이 아직 연결되지 않아요.
+Register in advance|Tours are free, but space is limited, so registration is required.|미리 등록해야 해요.|투어는 무료이고, 직원만 가능하다거나 평일만이라는 말은 없어요(6월 14~15일).
+To prepare staff for a menu change|Our new spring menu will begin on Friday, March 14.|새 봄 메뉴 준비 안내예요.|새 매장, 서버 채용, 저녁 일정 변경이 아니에요.
+To learn about the new dishes|you will try each new dish and learn about the ingredients, so you can answer guests' questions|새 요리를 맛보고 재료를 배우기 위해서예요.|투표, 요리 실습, 주방 직원 소개는 아니에요.
+March 10|Printed copies of the new menu will be available in the staff room on March 10.|3월 10일.|3월 1일은 메모 날짜, 12일은 시식, 14일은 메뉴 시작일이에요.
+It was quick and easy|Installation was easy and took less than half an hour|30분도 안 걸리고 쉬웠어요.|전문가 필요, 몇 시간 소요, 벽 손상은 틀려요.
+A feature does not work|the "learning" feature ~ has not worked well. It often turns the heat down while I'm still at home.|학습 기능이 제대로 안 돼요.|앱은 '쓰기 쉽다'고 했고, 가격이나 난방이 안 켜지는 문제는 없어요.
+Waiting until a problem|I'd wait for the update before buying.|업데이트(문제 해결)를 기다리라고 해요.|다른 브랜드, 먼저 고객 지원 전화, 앱 없이 사용은 권하지 않았어요.
+To ask about her upcoming|whether it is possible to add a rollaway bed / whether your pool will be open during our stay|다가올 숙박에 대해 문의해요.|예약 취소, 객실 불만, 식당 예약이 아니에요.
+Changing to a larger room|we can move you to a family suite, which has two queen beds and a sofa bed|더 큰 패밀리 스위트로 옮기기를 제안해요.|다른 호텔, 하루 일찍 도착, 간이침대 지참은 제안하지 않았어요.
+$90|이메일 1: from July 15 to July 18 / 이메일 2: an additional $30 per night|두 문서 연계: 15~18일 = 3박 × $30 = $90.|$30은 1박, $60은 2박, $120은 4박으로 잘못 센 값이에요.
+On the morning of July 16|the pool will be closed for cleaning on the morning of July 16 until noon|16일 오전(정오까지) 청소로 휴장.|15일 저녁, 17일 종일, 18일 오후는 언급되지 않았어요.
+It has more than two beds|a family suite, which has two queen beds and a sofa bed|퀸 침대 2개 + 소파 침대 = 침대가 2개보다 많아요.|전용 수영장, 조식 포함, 꼭대기 층은 나오지 않아요.

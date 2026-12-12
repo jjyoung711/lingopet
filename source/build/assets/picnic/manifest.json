@@ -1,0 +1,779 @@
+{
+  "schemaVersion": 1,
+  "pathConvention": "All PNG and JSON paths in this file resolve relative to assets/picnic/manifest.json. Follow the yard manifest’s own path conventions inside the original yard package.",
+  "units": {
+    "sprite": "Ground, bounds, effect and interaction points are fractions of the original untrimmed 512×512 sprite canvas. Origin top left; right and down are positive. Bounds are [left,top,right,bottom]. Front layers share the exact base rectangle.",
+    "world": "First-use placement ground is relative to the visible play stage. Scale a full square sprite from widthOfVisibleStage. Map its ground to the world point. Align the pet silhouette at its foot, preserving its aspect ratio within maxVisiblePetSize (fraction of furniture canvas). All layers, touches and drag use the same stage transform. Keep the furniture footprint and the active pet visible after resizing.",
+    "groundPlacement": "The full backgrounds have a clear ground from y ≈ .34. On new scenes allow free placement on visible ground. Resolve stage-specific ground limit through the same background fitting transform; clamp the object footprint and interaction area as needed.",
+    "imageRoles": "baseImage is the placed sprite, frontImage is the optional foreground drawn over the pet. shopImage is the inventory thumbnail. The mat set uses a distinct shop composite and a separate live ballImage."
+  },
+  "actionIcon": "icons/picnic.png",
+  "pickerOrder": [
+    "yard",
+    "beach",
+    "camp"
+  ],
+  "visit": {
+    "maxMinutes": 60,
+    "affectionNaturalLossMultiplier": 0.8
+  },
+  "colors": {
+    "red": {
+      "ko": "빨강",
+      "en": "Red"
+    },
+    "blue": {
+      "ko": "파랑",
+      "en": "Blue"
+    },
+    "green": {
+      "ko": "초록",
+      "en": "Green"
+    },
+    "black": {
+      "ko": "검정",
+      "en": "Black"
+    }
+  },
+  "destinations": {
+    "yard": {
+      "name": {
+        "ko": "마당",
+        "en": "Yard"
+      },
+      "background": "../yard/background.png",
+      "sourceManifest": "../yard/manifest.json",
+      "sellableCount": 72
+    },
+    "beach": {
+      "name": {
+        "ko": "바닷가",
+        "en": "Beach"
+      },
+      "background": "beach/background.png",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "families": {
+        "parasol": {
+          "name": {
+            "ko": "비치 파라솔",
+            "en": "Beach Parasol"
+          },
+          "priceFromRoom": {
+            "style": "basic",
+            "speciesLine": "dog",
+            "item": "house"
+          },
+          "suggestedPlacement": {
+            "ground": [
+              0.24,
+              0.59
+            ],
+            "widthOfVisibleStage": 0.3
+          },
+          "interaction": {
+            "kind": "shade_rest",
+            "petFoot": [
+              0.7,
+              0.916
+            ],
+            "maxVisiblePetSize": [
+              0.26,
+              0.32
+            ],
+            "drawOrder": [
+              "sprite",
+              "pet"
+            ]
+          },
+          "variants": {
+            "red": {
+              "id": "beach.red.parasol",
+              "baseImage": "beach/red/parasol.png",
+              "shopImage": "beach/red/parasol.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0508,
+                0.0508,
+                0.9492,
+                0.9492
+              ]
+            },
+            "blue": {
+              "id": "beach.blue.parasol",
+              "baseImage": "beach/blue/parasol.png",
+              "shopImage": "beach/blue/parasol.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0527,
+                0.0508,
+                0.9453,
+                0.9492
+              ]
+            },
+            "green": {
+              "id": "beach.green.parasol",
+              "baseImage": "beach/green/parasol.png",
+              "shopImage": "beach/green/parasol.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0527,
+                0.0508,
+                0.9473,
+                0.9492
+              ]
+            },
+            "black": {
+              "id": "beach.black.parasol",
+              "baseImage": "beach/black/parasol.png",
+              "shopImage": "beach/black/parasol.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0527,
+                0.0508,
+                0.9473,
+                0.9492
+              ]
+            }
+          }
+        },
+        "mat": {
+          "name": {
+            "ko": "비치발리볼과 돗자리",
+            "en": "Beach Volleyball & Mat"
+          },
+          "priceFromRoom": {
+            "style": "basic",
+            "speciesLine": "dog",
+            "item": "bed"
+          },
+          "suggestedPlacement": {
+            "ground": [
+              0.34,
+              0.86
+            ],
+            "widthOfVisibleStage": 0.3
+          },
+          "interaction": {
+            "kind": "rest_or_volley",
+            "petFoot": [
+              0.43,
+              0.562
+            ],
+            "maxVisiblePetSize": [
+              0.34,
+              0.39
+            ],
+            "drawOrder": [
+              "sprite",
+              "pet",
+              "ball"
+            ],
+            "ball": {
+              "startOnMat": [
+                0.8,
+                0.56
+              ],
+              "anchorOnBall": [
+                0.5,
+                0.95
+              ],
+              "canvasWidth": 0.2,
+              "contactOnMat": [
+                0.6,
+                0.5
+              ],
+              "idleRule": "Draw exactly one ball. Move the same layer during play, then return it to startOnMat. The composite storeSprite is for the shop and inventory only."
+            }
+          },
+          "variants": {
+            "red": {
+              "id": "beach.red.mat",
+              "baseImage": "beach/red/mat.png",
+              "shopImage": "beach/red/mat-set.png",
+              "ground": [
+                0.5,
+                0.6426
+              ],
+              "bounds": [
+                0.0508,
+                0.3555,
+                0.9492,
+                0.6426
+              ],
+              "ballImage": "beach/red/volleyball.png"
+            },
+            "blue": {
+              "id": "beach.blue.mat",
+              "baseImage": "beach/blue/mat.png",
+              "shopImage": "beach/blue/mat-set.png",
+              "ground": [
+                0.5,
+                0.6406
+              ],
+              "bounds": [
+                0.0508,
+                0.3574,
+                0.9492,
+                0.6406
+              ],
+              "ballImage": "beach/blue/volleyball.png"
+            },
+            "green": {
+              "id": "beach.green.mat",
+              "baseImage": "beach/green/mat.png",
+              "shopImage": "beach/green/mat-set.png",
+              "ground": [
+                0.5,
+                0.6465
+              ],
+              "bounds": [
+                0.0508,
+                0.3516,
+                0.9492,
+                0.6465
+              ],
+              "ballImage": "beach/green/volleyball.png"
+            },
+            "black": {
+              "id": "beach.black.mat",
+              "baseImage": "beach/black/mat.png",
+              "shopImage": "beach/black/mat-set.png",
+              "ground": [
+                0.5,
+                0.6465
+              ],
+              "bounds": [
+                0.0508,
+                0.3535,
+                0.9492,
+                0.6465
+              ],
+              "ballImage": "beach/black/volleyball.png"
+            }
+          }
+        },
+        "chair": {
+          "name": {
+            "ko": "천 접이식 비치 의자",
+            "en": "Folding Beach Chair"
+          },
+          "priceFromRoom": {
+            "style": "basic",
+            "speciesLine": "dog",
+            "item": "bed"
+          },
+          "suggestedPlacement": {
+            "ground": [
+              0.71,
+              0.69
+            ],
+            "widthOfVisibleStage": 0.23
+          },
+          "interaction": {
+            "kind": "sit",
+            "petFoot": [
+              0.45,
+              0.605
+            ],
+            "maxVisiblePetSize": [
+              0.45,
+              0.43
+            ],
+            "drawOrder": [
+              "sprite",
+              "pet"
+            ]
+          },
+          "variants": {
+            "red": {
+              "id": "beach.red.chair",
+              "baseImage": "beach/red/chair.png",
+              "shopImage": "beach/red/chair.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.082,
+                0.0508,
+                0.916,
+                0.9492
+              ]
+            },
+            "blue": {
+              "id": "beach.blue.chair",
+              "baseImage": "beach/blue/chair.png",
+              "shopImage": "beach/blue/chair.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0664,
+                0.0508,
+                0.9316,
+                0.9492
+              ]
+            },
+            "green": {
+              "id": "beach.green.chair",
+              "baseImage": "beach/green/chair.png",
+              "shopImage": "beach/green/chair.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0859,
+                0.0508,
+                0.9141,
+                0.9492
+              ]
+            },
+            "black": {
+              "id": "beach.black.chair",
+              "baseImage": "beach/black/chair.png",
+              "shopImage": "beach/black/chair.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0781,
+                0.0508,
+                0.9219,
+                0.9492
+              ]
+            }
+          }
+        },
+        "sandcastle": {
+          "name": {
+            "ko": "모래성 세트",
+            "en": "Sandcastle Set"
+          },
+          "priceFromRoom": {
+            "style": "basic",
+            "speciesLine": "hamster",
+            "item": "sandbath"
+          },
+          "suggestedPlacement": {
+            "ground": [
+              0.76,
+              0.9
+            ],
+            "widthOfVisibleStage": 0.21
+          },
+          "interaction": {
+            "kind": "dig",
+            "petFoot": [
+              0.235,
+              0.928
+            ],
+            "maxVisiblePetSize": [
+              0.33,
+              0.36
+            ],
+            "drawOrder": [
+              "sprite",
+              "pet",
+              "sand-effect"
+            ],
+            "effectOrigin": [
+              0.39,
+              0.911
+            ],
+            "effectSequence": {
+              "manifest": "../yard/effects/animations.json",
+              "key": "sand-kick",
+              "clip": "burst"
+            }
+          },
+          "variants": {
+            "red": {
+              "id": "beach.red.sandcastle",
+              "baseImage": "beach/red/sandcastle.png",
+              "shopImage": "beach/red/sandcastle.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0703,
+                0.0508,
+                0.9277,
+                0.9492
+              ]
+            },
+            "blue": {
+              "id": "beach.blue.sandcastle",
+              "baseImage": "beach/blue/sandcastle.png",
+              "shopImage": "beach/blue/sandcastle.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0703,
+                0.0508,
+                0.9277,
+                0.9492
+              ]
+            },
+            "green": {
+              "id": "beach.green.sandcastle",
+              "baseImage": "beach/green/sandcastle.png",
+              "shopImage": "beach/green/sandcastle.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0703,
+                0.0508,
+                0.9277,
+                0.9492
+              ]
+            },
+            "black": {
+              "id": "beach.black.sandcastle",
+              "baseImage": "beach/black/sandcastle.png",
+              "shopImage": "beach/black/sandcastle.png",
+              "ground": [
+                0.5,
+                0.9492
+              ],
+              "bounds": [
+                0.0742,
+                0.0508,
+                0.9238,
+                0.9492
+              ]
+            }
+          }
+        }
+      },
+      "sellableCount": 16
+    },
+    "camp": {
+      "name": {
+        "ko": "캠핑장",
+        "en": "Campground"
+      },
+      "background": "camp/background.png",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "families": {
+        "chair": {
+          "name": {
+            "ko": "캠핑 의자",
+            "en": "Camp Chair"
+          },
+          "priceFromRoom": {
+            "style": "basic",
+            "speciesLine": "dog",
+            "item": "bed"
+          },
+          "suggestedPlacement": {
+            "ground": [
+              0.23,
+              0.83
+            ],
+            "widthOfVisibleStage": 0.24
+          },
+          "interaction": {
+            "kind": "sit",
+            "petFoot": [
+              0.4982,
+              0.5641
+            ],
+            "maxVisiblePetSize": [
+              0.54,
+              0.48
+            ],
+            "pose": "seated",
+            "drawOrder": [
+              "sprite",
+              "pet",
+              "front"
+            ],
+            "seatSurface": [
+              [
+                0.2103,
+                0.4448
+              ],
+              [
+                0.7915,
+                0.6076
+              ]
+            ]
+          },
+          "variants": {
+            "red": {
+              "id": "camp.red.chair",
+              "baseImage": "camp/red/chair.png",
+              "shopImage": "camp/red/chair.png",
+              "ground": [
+                0.4982,
+                0.897
+              ],
+              "frontImage": "camp/red/chair-front.png"
+            },
+            "blue": {
+              "id": "camp.blue.chair",
+              "baseImage": "camp/blue/chair.png",
+              "shopImage": "camp/blue/chair.png",
+              "ground": [
+                0.4982,
+                0.897
+              ],
+              "frontImage": "camp/blue/chair-front.png"
+            },
+            "green": {
+              "id": "camp.green.chair",
+              "baseImage": "camp/green/chair.png",
+              "shopImage": "camp/green/chair.png",
+              "ground": [
+                0.4982,
+                0.897
+              ],
+              "frontImage": "camp/green/chair-front.png"
+            },
+            "black": {
+              "id": "camp.black.chair",
+              "baseImage": "camp/black/chair.png",
+              "shopImage": "camp/black/chair.png",
+              "ground": [
+                0.4982,
+                0.897
+              ],
+              "frontImage": "camp/black/chair-front.png"
+            }
+          }
+        },
+        "rack": {
+          "name": {
+            "ko": "X자 조리도구 걸이",
+            "en": "Camp Kitchen Rack"
+          },
+          "priceFromRoom": {
+            "style": "basic",
+            "speciesLine": "dog",
+            "item": "lamp"
+          },
+          "suggestedPlacement": {
+            "ground": [
+              0.76,
+              0.61
+            ],
+            "widthOfVisibleStage": 0.28
+          },
+          "interaction": {
+            "kind": "inspect",
+            "petFoot": [
+              0.946,
+              0.7652
+            ],
+            "maxVisiblePetSize": [
+              0.34,
+              0.46
+            ],
+            "pose": "standing-facing-item",
+            "drawOrder": [
+              "sprite",
+              "pet"
+            ],
+            "lookAt": [
+              0.3628,
+              0.5199
+            ]
+          },
+          "variants": {
+            "red": {
+              "id": "camp.red.rack",
+              "baseImage": "camp/red/rack.png",
+              "shopImage": "camp/red/rack.png",
+              "ground": [
+                0.5,
+                0.7693
+              ]
+            },
+            "blue": {
+              "id": "camp.blue.rack",
+              "baseImage": "camp/blue/rack.png",
+              "shopImage": "camp/blue/rack.png",
+              "ground": [
+                0.5,
+                0.7693
+              ]
+            },
+            "green": {
+              "id": "camp.green.rack",
+              "baseImage": "camp/green/rack.png",
+              "shopImage": "camp/green/rack.png",
+              "ground": [
+                0.5,
+                0.7693
+              ]
+            },
+            "black": {
+              "id": "camp.black.rack",
+              "baseImage": "camp/black/rack.png",
+              "shopImage": "camp/black/rack.png",
+              "ground": [
+                0.5,
+                0.7693
+              ]
+            }
+          }
+        },
+        "tent": {
+          "name": {
+            "ko": "낮잠 텐트",
+            "en": "Nap Tent"
+          },
+          "priceFromRoom": {
+            "style": "basic",
+            "speciesLine": "dog",
+            "item": "house"
+          },
+          "suggestedPlacement": {
+            "ground": [
+              0.25,
+              0.56
+            ],
+            "widthOfVisibleStage": 0.32
+          },
+          "interaction": {
+            "kind": "nap",
+            "petFoot": [
+              0.5,
+              0.7642
+            ],
+            "maxVisiblePetSize": [
+              0.46,
+              0.25
+            ],
+            "pose": "sleeping",
+            "drawOrder": [
+              "sprite",
+              "pet",
+              "front"
+            ],
+            "floorSurface": [
+              [
+                0.2742,
+                0.6767
+              ],
+              [
+                0.7274,
+                0.7945
+              ]
+            ]
+          },
+          "variants": {
+            "red": {
+              "id": "camp.red.tent",
+              "baseImage": "camp/red/tent.png",
+              "shopImage": "camp/red/tent.png",
+              "ground": [
+                0.5,
+                0.8438
+              ],
+              "frontImage": "camp/red/tent-front.png"
+            },
+            "blue": {
+              "id": "camp.blue.tent",
+              "baseImage": "camp/blue/tent.png",
+              "shopImage": "camp/blue/tent.png",
+              "ground": [
+                0.5,
+                0.8438
+              ],
+              "frontImage": "camp/blue/tent-front.png"
+            },
+            "green": {
+              "id": "camp.green.tent",
+              "baseImage": "camp/green/tent.png",
+              "shopImage": "camp/green/tent.png",
+              "ground": [
+                0.5,
+                0.8438
+              ],
+              "frontImage": "camp/green/tent-front.png"
+            },
+            "black": {
+              "id": "camp.black.tent",
+              "baseImage": "camp/black/tent.png",
+              "shopImage": "camp/black/tent.png",
+              "ground": [
+                0.5,
+                0.8438
+              ],
+              "frontImage": "camp/black/tent-front.png"
+            }
+          }
+        }
+      },
+      "sellableCount": 12,
+      "defaultProps": [
+        {
+          "id": "camp.default.campfire",
+          "name": {
+            "ko": "모닥불",
+            "en": "Campfire"
+          },
+          "baseImage": "camp/campfire.png",
+          "ground": [
+            0.5,
+            0.95
+          ],
+          "price": 0,
+          "preplaced": true,
+          "movable": true,
+          "suggestedPlacement": {
+            "ground": [
+              0.56,
+              0.84
+            ],
+            "widthOfVisibleStage": 0.18
+          },
+          "interaction": {
+            "kind": "watch_fire",
+            "pose": "rest_facing_fire",
+            "besideRing": {
+              "choose": [
+                "left",
+                "right"
+              ],
+              "footY": 0.9,
+              "gapFromVisibleRing": 0.12,
+              "addHalfPetVisibleWidth": true
+            },
+            "drawOrder": [
+              "sprite",
+              "pet"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

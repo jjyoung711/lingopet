@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "anchorCoordinates": "normalized, from top left",
+  "sequences": {
+    "sparrow": {
+      "image": "sparrow.png",
+      "frameSize": [
+        256,
+        208
+      ],
+      "columns": 4,
+      "rows": 1,
+      "facing": "right",
+      "anchor": [
+        0.5,
+        0.58
+      ],
+      "clips": {
+        "fly": {
+          "frames": [
+            0,
+            1,
+            2,
+            1
+          ],
+          "frameMs": [
+            110,
+            70,
+            110,
+            70
+          ],
+          "loop": true
+        },
+        "perched": {
+          "frames": [
+            3
+          ],
+          "loop": false
+        },
+        "enter": {
+          "frames": [
+            3
+          ],
+          "loop": false,
+          "useEntranceOcclusion": true
+        }
+      }
+    },
+    "water-splash": {
+      "image": "water-splash.png",
+      "frameSize": [
+        256,
+        176
+      ],
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "clips": {
+        "burst": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            80,
+            100,
+            100,
+            120
+          ],
+          "loop": false
+        }
+      }
+    },
+    "sand-kick": {
+      "image": "sand-kick.png",
+      "frameSize": [
+        256,
+        176
+      ],
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "clips": {
+        "burst": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            80,
+            100,
+            100,
+            120
+          ],
+          "loop": false
+        }
+      }
+    }
+  }
+}

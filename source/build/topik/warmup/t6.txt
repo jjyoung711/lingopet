@@ -1,0 +1,51 @@
+// TOPIK 6 warm-up — number|1–2 English sentences giving the gist before reading
+1|Modern society treats efficiency as the highest value. The passage argues that chasing efficiency everywhere makes us lose something important.
+2|Gene editing and AI bring huge possibilities, but the passage insists ethical reflection must keep pace with progress.
+3|Does the language we speak shape how we see the world? The passage uses color words and honorifics as examples.
+4|Traditional Korean art values empty space and silence, which give depth rather than emptiness.
+5|Does economic growth always make people happier? The passage explores the limits of income as a source of happiness.
+6|History is never a neutral copy of the past; it depends on who records it and from what point of view.
+7|Tearing down old neighborhoods drove residents away. Urban regeneration tries to revive cities while keeping their communities.
+8|Empathy is valued, but it has limits: we empathize more with people like ourselves, which can lead to bias.
+9|The climate crisis is already here. The passage weighs individual action against the need for systemic change.
+10|Burnout comes from long-term excessive stress. It is not a sign of weakness but a structural problem.
+11|The "curse of knowledge": experts struggle to see things from a beginner's point of view.
+12|In an age that prizes speed, slowness is a way to savor life and notice what we usually miss.
+13|AI can now draw and write in seconds. The passage asks what remains unique about human creativity.
+14|People express their identity through what they buy, but the passage warns about the limits of that.
+15|Conflict, when handled well, can surface hidden problems and help an organization grow.
+16|Cities are crowded, yet people are lonelier than ever. Loneliness is now seen as a serious social issue.
+17|Standardized tests are fair and objective, but they cannot measure every kind of ability.
+18|Tradition is reinterpreted for each era, as seen in modern hanbok and fusion performances of traditional music.
+19|Too much information can make decisions harder. The passage discusses how to choose what to take in.
+20|True rest means briefly disconnecting from work, not just stopping your body.
+21|Technology's convenience comes at a hidden cost, such as losing skills we no longer practice.
+22|Forgetting is not just a failure of memory; it is an important function that helps the brain work.
+23|Has the age of experts ended? The passage considers the internet's challenge to expert authority.
+24|AI and automation will eliminate some jobs and create others. The passage looks at how work will change.
+25|The blank space in traditional Korean painting is intentional, inviting viewers to use their imagination.
+26|People reject unfair offers even at a cost to themselves, showing a deep sense of fairness.
+27|Korean words like jeong and han are hard to translate because they carry a culture's shared emotions.
+28|Bright city lights at night have created light pollution, harming both ecosystems and people.
+29|Recommendation algorithms feed us only what we already like. The passage looks at the risks of living in a bubble.
+30|Life is full of uncertainty. The passage suggests learning to live with it rather than trying to control everything.
+31|Our obsession with speed weakens patience and deep thinking. The passage reconsiders the value of slowness.
+32|Technology has improved life, but some advances bring unpredictable risks that call for ethical limits.
+33|Is changing language a sign of decay or natural evolution? The passage examines both views.
+34|Resilience, the strength to recover after hardship, matters for individuals and communities alike.
+35|Digital posts and photos rarely disappear, which raises questions about the right to be forgotten.
+36|Competition can motivate, but too much breeds anxiety. The passage highlights the value of cooperation.
+37|Silence in conversation is often awkward, but it can be a time to truly listen and reflect.
+38|Cities are trying to coexist with nature by creating spaces for wildlife.
+39|What is real success? The passage argues that wealth and status alone cannot explain a satisfying life.
+40|Collective intelligence, such as online encyclopedias, shows the power of many people working together.
+41|We reach for our phones at the first sign of boredom, but boredom can spark creativity.
+42|Specialist jargon helps experts communicate but can become a wall for the public.
+43|We now outsource memory to machines. The passage weighs the benefits against what we might lose.
+44|Some people repair and treasure old things for the time and memories they hold, resisting throwaway culture.
+45|Many great discoveries began by chance. The passage explains why openness to the unexpected matters.
+46|Social media invites us to compare our lives with others' highlight reels. The passage asks how to stop.
+47|A new idea treats a city's sounds as a landscape to be designed, not just noise to be reduced.
+48|We naturally choose the easy path, but struggling through the hard path is often how we grow.
+49|Education should shift from finding the right answer quickly to asking good questions.
+50|Public spaces where anyone can gather are shrinking or becoming commercial. The passage explains why they matter.

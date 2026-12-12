@@ -1,0 +1,1343 @@
+{
+ "grid": [
+  3,
+  3
+ ],
+ "order": "left to right, top to bottom",
+ "reuse": {
+  "오": "b13-5"
+ },
+ "batches": [
+  {
+   "batch": "01",
+   "title": "직업 ①",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b01-1",
+     "ko": "선생님",
+     "en": "teacher",
+     "draw": "a friendly teacher standing beside a green chalkboard, holding a pointer"
+    },
+    {
+     "cell": 2,
+     "id": "b01-2",
+     "ko": "학생",
+     "en": "student",
+     "draw": "a school student wearing a backpack and holding a book"
+    },
+    {
+     "cell": 3,
+     "id": "b01-3",
+     "ko": "대학생",
+     "en": "college student",
+     "draw": "a young adult student with a tote bag and a laptop under one arm, a small campus building behind"
+    },
+    {
+     "cell": 4,
+     "id": "b01-4",
+     "ko": "기자",
+     "en": "reporter",
+     "draw": "a news reporter holding a microphone and a notepad"
+    },
+    {
+     "cell": 5,
+     "id": "b01-5",
+     "ko": "의사",
+     "en": "doctor",
+     "draw": "a doctor in a white coat with a stethoscope"
+    },
+    {
+     "cell": 6,
+     "id": "b01-6",
+     "ko": "간호사",
+     "en": "nurse",
+     "draw": "a nurse in light blue scrubs holding a clipboard"
+    },
+    {
+     "cell": 7,
+     "id": "b01-7",
+     "ko": "경찰",
+     "en": "police officer",
+     "draw": "a friendly police officer in a simple blue uniform and cap, saluting (no badge text)"
+    },
+    {
+     "cell": 8,
+     "id": "b01-8",
+     "ko": "요리사",
+     "en": "cook",
+     "draw": "a chef in a white chef hat and apron holding a frying pan"
+    },
+    {
+     "cell": 9,
+     "id": "b01-9",
+     "ko": "회사원",
+     "en": "office worker",
+     "draw": "an office worker in a shirt and tie with an ID lanyard, carrying a briefcase"
+    }
+   ]
+  },
+  {
+   "batch": "02",
+   "title": "직업 ② · 사람",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b02-1",
+     "ko": "배우",
+     "en": "actor",
+     "draw": "an actor on a small stage under a spotlight, holding a comedy mask and a tragedy mask"
+    },
+    {
+     "cell": 2,
+     "id": "b02-2",
+     "ko": "가수",
+     "en": "singer",
+     "draw": "a singer singing into a microphone with a few music notes around"
+    },
+    {
+     "cell": 3,
+     "id": "b02-3",
+     "ko": "프로그래머",
+     "en": "programmer",
+     "draw": "a programmer typing on a laptop, the screen showing coloured lines of code (no readable text)"
+    },
+    {
+     "cell": 4,
+     "id": "b02-4",
+     "ko": "운동선수",
+     "en": "athlete",
+     "draw": "an athlete in sportswear running, with a gold medal around the neck"
+    },
+    {
+     "cell": 5,
+     "id": "b02-5",
+     "ko": "가이드",
+     "en": "guide",
+     "draw": "a tour guide in a cap holding up a small plain flag and pointing the way"
+    },
+    {
+     "cell": 6,
+     "id": "b02-6",
+     "ko": "아이",
+     "en": "child",
+     "draw": "a small smiling child waving hello"
+    },
+    {
+     "cell": 7,
+     "id": "b02-7",
+     "ko": "아빠",
+     "en": "dad",
+     "draw": "a dad carrying his small child on his shoulders"
+    },
+    {
+     "cell": 8,
+     "id": "b02-8",
+     "ko": "사람",
+     "en": "person",
+     "draw": "one ordinary adult person standing and smiling, plain casual clothes, nothing in the hands"
+    },
+    {
+     "cell": 9,
+     "id": "b02-9",
+     "ko": "사라 씨",
+     "en": "Ms. Sarah",
+     "draw": "a friendly young woman waving hello, with a blank name tag on her shirt"
+    }
+   ]
+  },
+  {
+   "batch": "03",
+   "title": "교실 ①",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b03-1",
+     "ko": "교실",
+     "en": "classroom",
+     "draw": "a small classroom scene: a chalkboard, a teacher desk and two student desks with chairs"
+    },
+    {
+     "cell": 2,
+     "id": "b03-2",
+     "ko": "창문",
+     "en": "window",
+     "draw": "a window with curtains and blue sky behind the glass"
+    },
+    {
+     "cell": 3,
+     "id": "b03-3",
+     "ko": "책상",
+     "en": "desk",
+     "draw": "a wooden study desk with one drawer"
+    },
+    {
+     "cell": 4,
+     "id": "b03-4",
+     "ko": "의자",
+     "en": "chair",
+     "draw": "a simple wooden chair"
+    },
+    {
+     "cell": 5,
+     "id": "b03-5",
+     "ko": "컴퓨터",
+     "en": "computer",
+     "draw": "a desktop computer: monitor, keyboard and mouse"
+    },
+    {
+     "cell": 6,
+     "id": "b03-6",
+     "ko": "시계",
+     "en": "clock",
+     "draw": "a round wall clock with simple tick marks instead of numbers"
+    },
+    {
+     "cell": 7,
+     "id": "b03-7",
+     "ko": "가방",
+     "en": "bag",
+     "draw": "a school backpack"
+    },
+    {
+     "cell": 8,
+     "id": "b03-8",
+     "ko": "책",
+     "en": "book",
+     "draw": "one closed book with a ribbon bookmark (blank cover)"
+    },
+    {
+     "cell": 9,
+     "id": "b03-9",
+     "ko": "공책",
+     "en": "notebook",
+     "draw": "a spiral notebook with a blank cover"
+    }
+   ]
+  },
+  {
+   "batch": "04",
+   "title": "교실 ② · 물건",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b04-1",
+     "ko": "연필",
+     "en": "pencil",
+     "draw": "a yellow pencil with a pink eraser tip"
+    },
+    {
+     "cell": 2,
+     "id": "b04-2",
+     "ko": "볼펜",
+     "en": "ballpoint pen",
+     "draw": "a blue ballpoint pen with a clip"
+    },
+    {
+     "cell": 3,
+     "id": "b04-3",
+     "ko": "지우개",
+     "en": "eraser",
+     "draw": "a white eraser in a blue paper sleeve with a few eraser crumbs"
+    },
+    {
+     "cell": 4,
+     "id": "b04-4",
+     "ko": "필통",
+     "en": "pencil case",
+     "draw": "a zip pencil case, half open, with pencils and a ruler peeking out"
+    },
+    {
+     "cell": 5,
+     "id": "b04-5",
+     "ko": "가위",
+     "en": "scissors",
+     "draw": "a pair of scissors with coloured handles"
+    },
+    {
+     "cell": 6,
+     "id": "b04-6",
+     "ko": "테이프",
+     "en": "tape",
+     "draw": "a roll of clear sticky tape in a tape dispenser"
+    },
+    {
+     "cell": 7,
+     "id": "b04-7",
+     "ko": "휴대폰",
+     "en": "cell phone",
+     "draw": "a smartphone showing colourful app icons (no text)"
+    },
+    {
+     "cell": 8,
+     "id": "b04-8",
+     "ko": "카메라",
+     "en": "camera",
+     "draw": "a camera with a large lens"
+    },
+    {
+     "cell": 9,
+     "id": "b04-9",
+     "ko": "라디오",
+     "en": "radio",
+     "draw": "a retro radio with an antenna and two dials"
+    }
+   ]
+  },
+  {
+   "batch": "05",
+   "title": "집 ①",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b05-1",
+     "ko": "집",
+     "en": "house",
+     "draw": "a cosy house with a red roof, a door, two windows and a chimney"
+    },
+    {
+     "cell": 2,
+     "id": "b05-2",
+     "ko": "방",
+     "en": "room",
+     "draw": "a tidy room corner: floor, two walls, a window, a rug and a small lamp"
+    },
+    {
+     "cell": 3,
+     "id": "b05-3",
+     "ko": "부엌",
+     "en": "kitchen",
+     "draw": "a small kitchen scene: stove with a pot, sink and cabinets"
+    },
+    {
+     "cell": 4,
+     "id": "b05-4",
+     "ko": "화장실",
+     "en": "bathroom",
+     "draw": "a small bathroom scene: toilet, sink and mirror"
+    },
+    {
+     "cell": 5,
+     "id": "b05-5",
+     "ko": "침대",
+     "en": "bed",
+     "draw": "a bed with a pillow and a blanket"
+    },
+    {
+     "cell": 6,
+     "id": "b05-6",
+     "ko": "텔레비전",
+     "en": "television",
+     "draw": "a flat-screen TV on a low stand, the screen showing a simple landscape"
+    },
+    {
+     "cell": 7,
+     "id": "b05-7",
+     "ko": "노트북",
+     "en": "laptop",
+     "draw": "an open laptop computer"
+    },
+    {
+     "cell": 8,
+     "id": "b05-8",
+     "ko": "에어컨",
+     "en": "air conditioner",
+     "draw": "a wall-mounted air conditioner blowing cool air, with a small snowflake"
+    },
+    {
+     "cell": 9,
+     "id": "b05-9",
+     "ko": "세탁기",
+     "en": "washing machine",
+     "draw": "a front-loading washing machine with a few soap bubbles"
+    }
+   ]
+  },
+  {
+   "batch": "06",
+   "title": "집 ② · 생활용품",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b06-1",
+     "ko": "냉장고",
+     "en": "refrigerator",
+     "draw": "a two-door refrigerator, one door slightly open showing food inside"
+    },
+    {
+     "cell": 2,
+     "id": "b06-2",
+     "ko": "샤워",
+     "en": "shower",
+     "draw": "a shower head spraying water, with a little steam"
+    },
+    {
+     "cell": 3,
+     "id": "b06-3",
+     "ko": "비누",
+     "en": "soap",
+     "draw": "a bar of soap on a soap dish with bubbles"
+    },
+    {
+     "cell": 4,
+     "id": "b06-4",
+     "ko": "휴지",
+     "en": "tissue",
+     "draw": "a roll of toilet tissue next to a tissue box with one tissue sticking out"
+    },
+    {
+     "cell": 5,
+     "id": "b06-5",
+     "ko": "우산",
+     "en": "umbrella",
+     "draw": "an open umbrella with a few raindrops"
+    },
+    {
+     "cell": 6,
+     "id": "b06-6",
+     "ko": "약",
+     "en": "medicine",
+     "draw": "a medicine bottle with capsules and tablets beside it (no text)"
+    },
+    {
+     "cell": 7,
+     "id": "b06-7",
+     "ko": "공",
+     "en": "ball",
+     "draw": "a soccer ball"
+    },
+    {
+     "cell": 8,
+     "id": "b06-8",
+     "ko": "요요",
+     "en": "yo-yo",
+     "draw": "a yo-yo with its string"
+    },
+    {
+     "cell": 9,
+     "id": "b06-9",
+     "ko": "옷",
+     "en": "clothes",
+     "draw": "clothes together: a T-shirt, a pair of trousers and a dress on hangers"
+    }
+   ]
+  },
+  {
+   "batch": "07",
+   "title": "옷 · 몸 · 탈것",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b07-1",
+     "ko": "모자",
+     "en": "hat",
+     "draw": "a baseball cap"
+    },
+    {
+     "cell": 2,
+     "id": "b07-2",
+     "ko": "바지",
+     "en": "pants",
+     "draw": "a pair of blue jeans"
+    },
+    {
+     "cell": 3,
+     "id": "b07-3",
+     "ko": "이",
+     "en": "tooth",
+     "draw": "one clean white tooth with a small sparkle"
+    },
+    {
+     "cell": 4,
+     "id": "b07-4",
+     "ko": "코",
+     "en": "nose",
+     "draw": "a simple friendly face in close-up with the nose clearly highlighted by a soft glow"
+    },
+    {
+     "cell": 5,
+     "id": "b07-5",
+     "ko": "귀",
+     "en": "ear",
+     "draw": "a simple friendly face seen from the side with the ear clearly highlighted by a soft glow"
+    },
+    {
+     "cell": 6,
+     "id": "b07-6",
+     "ko": "손",
+     "en": "hand",
+     "draw": "an open hand, palm facing forward, five fingers"
+    },
+    {
+     "cell": 7,
+     "id": "b07-7",
+     "ko": "기차",
+     "en": "train",
+     "draw": "a train: a locomotive pulling two carriages on a short piece of track"
+    },
+    {
+     "cell": 8,
+     "id": "b07-8",
+     "ko": "차",
+     "en": "car, tea",
+     "draw": "two things side by side: a small car and a cup of hot tea (the word has both meanings)"
+    },
+    {
+     "cell": 9,
+     "id": "b07-9",
+     "ko": "나무",
+     "en": "tree",
+     "draw": "a leafy green tree"
+    }
+   ]
+  },
+  {
+   "batch": "08",
+   "title": "장소 · 자연",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b08-1",
+     "ko": "회사",
+     "en": "company",
+     "draw": "a modern office building with rows of windows"
+    },
+    {
+     "cell": 2,
+     "id": "b08-2",
+     "ko": "카페",
+     "en": "café",
+     "draw": "a café shopfront with a striped awning and a coffee-cup sign (no text)"
+    },
+    {
+     "cell": 3,
+     "id": "b08-3",
+     "ko": "영화관",
+     "en": "movie theater",
+     "draw": "a cinema: a big screen, a few red seats and a box of popcorn"
+    },
+    {
+     "cell": 4,
+     "id": "b08-4",
+     "ko": "은행",
+     "en": "bank",
+     "draw": "a bank building with columns and a coin symbol above the door (no text)"
+    },
+    {
+     "cell": 5,
+     "id": "b08-5",
+     "ko": "나라",
+     "en": "country",
+     "draw": "a globe on a stand with a small plain flag pinned on it"
+    },
+    {
+     "cell": 6,
+     "id": "b08-6",
+     "ko": "고향",
+     "en": "hometown",
+     "draw": "a cosy little village: a few houses, hills and a tree, with a small heart above"
+    },
+    {
+     "cell": 7,
+     "id": "b08-7",
+     "ko": "바다",
+     "en": "sea",
+     "draw": "a sea scene: blue waves, a strip of beach and a sun"
+    },
+    {
+     "cell": 8,
+     "id": "b08-8",
+     "ko": "꽃",
+     "en": "flower",
+     "draw": "a pink flower with a stem and two leaves"
+    },
+    {
+     "cell": 9,
+     "id": "b08-9",
+     "ko": "달",
+     "en": "moon",
+     "draw": "a glowing crescent moon with two small stars"
+    }
+   ]
+  },
+  {
+   "batch": "09",
+   "title": "마실 것 · 음식 ①",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b09-1",
+     "ko": "음료수",
+     "en": "drink",
+     "draw": "three drinks together: a soda can, a bottle and a cup with a straw (no text)"
+    },
+    {
+     "cell": 2,
+     "id": "b09-2",
+     "ko": "차",
+     "en": "tea",
+     "draw": "a cup of hot green tea with a small teapot"
+    },
+    {
+     "cell": 3,
+     "id": "b09-3",
+     "ko": "우유",
+     "en": "milk",
+     "draw": "a glass of milk beside a plain milk carton"
+    },
+    {
+     "cell": 4,
+     "id": "b09-4",
+     "ko": "주스",
+     "en": "juice",
+     "draw": "a glass of orange juice with a straw and an orange slice"
+    },
+    {
+     "cell": 5,
+     "id": "b09-5",
+     "ko": "물",
+     "en": "water",
+     "draw": "a clear glass of water"
+    },
+    {
+     "cell": 6,
+     "id": "b09-6",
+     "ko": "커피",
+     "en": "coffee",
+     "draw": "a cup of hot coffee on a saucer with steam"
+    },
+    {
+     "cell": 7,
+     "id": "b09-7",
+     "ko": "빵",
+     "en": "bread",
+     "draw": "a loaf of bread and a bread roll"
+    },
+    {
+     "cell": 8,
+     "id": "b09-8",
+     "ko": "샌드위치",
+     "en": "sandwich",
+     "draw": "a triangle sandwich with lettuce, ham and cheese"
+    },
+    {
+     "cell": 9,
+     "id": "b09-9",
+     "ko": "음식",
+     "en": "food",
+     "draw": "a meal on a tray: a bowl of rice, a bowl of soup and three small side dishes"
+    }
+   ]
+  },
+  {
+   "batch": "10",
+   "title": "과일 · 채소",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b10-1",
+     "ko": "과일",
+     "en": "fruit",
+     "draw": "a basket of mixed fruit"
+    },
+    {
+     "cell": 2,
+     "id": "b10-2",
+     "ko": "사과",
+     "en": "apple",
+     "draw": "a red apple with a leaf"
+    },
+    {
+     "cell": 3,
+     "id": "b10-3",
+     "ko": "딸기",
+     "en": "strawberry",
+     "draw": "a strawberry"
+    },
+    {
+     "cell": 4,
+     "id": "b10-4",
+     "ko": "수박",
+     "en": "watermelon",
+     "draw": "a whole watermelon with one cut slice in front"
+    },
+    {
+     "cell": 5,
+     "id": "b10-5",
+     "ko": "바나나",
+     "en": "banana",
+     "draw": "a bunch of two bananas"
+    },
+    {
+     "cell": 6,
+     "id": "b10-6",
+     "ko": "포도",
+     "en": "grapes",
+     "draw": "a bunch of purple grapes"
+    },
+    {
+     "cell": 7,
+     "id": "b10-7",
+     "ko": "자두",
+     "en": "plum",
+     "draw": "a dark red plum with a leaf, and one cut half showing the stone"
+    },
+    {
+     "cell": 8,
+     "id": "b10-8",
+     "ko": "토마토",
+     "en": "tomato",
+     "draw": "a red tomato with a green stem"
+    },
+    {
+     "cell": 9,
+     "id": "b10-9",
+     "ko": "오이",
+     "en": "cucumber",
+     "draw": "a green cucumber with two cut slices"
+    }
+   ]
+  },
+  {
+   "batch": "11",
+   "title": "음식 ②",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b11-1",
+     "ko": "고기",
+     "en": "meat",
+     "draw": "a juicy grilled steak on a wooden board"
+    },
+    {
+     "cell": 2,
+     "id": "b11-2",
+     "ko": "치즈",
+     "en": "cheese",
+     "draw": "a wedge of yellow cheese with holes"
+    },
+    {
+     "cell": 3,
+     "id": "b11-3",
+     "ko": "피자",
+     "en": "pizza",
+     "draw": "a slice of pizza with stretchy cheese"
+    },
+    {
+     "cell": 4,
+     "id": "b11-4",
+     "ko": "과자",
+     "en": "snack",
+     "draw": "cookies and crackers on a small plate"
+    },
+    {
+     "cell": 5,
+     "id": "b11-5",
+     "ko": "라면",
+     "en": "ramen",
+     "draw": "a bowl of ramen noodles with an egg and chopsticks"
+    },
+    {
+     "cell": 6,
+     "id": "b11-6",
+     "ko": "밥",
+     "en": "rice, meal",
+     "draw": "a bowl of steamed white rice with a spoon and chopsticks beside it"
+    },
+    {
+     "cell": 7,
+     "id": "b11-7",
+     "ko": "찌개",
+     "en": "stew",
+     "draw": "a Korean stew bubbling in a black earthenware pot, with tofu and green onion"
+    },
+    {
+     "cell": 8,
+     "id": "b11-8",
+     "ko": "요리",
+     "en": "cooking",
+     "draw": "cooking in progress: a frying pan with vegetables on a stove, a ladle and a pot beside it (no person)"
+    },
+    {
+     "cell": 9,
+     "id": "b11-9",
+     "ko": "짜다",
+     "en": "salty",
+     "draw": "a person making a puckered too-salty face after tasting soup, a salt shaker beside the bowl"
+    }
+   ]
+  },
+  {
+   "batch": "12",
+   "title": "동물 ①",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b12-1",
+     "ko": "개",
+     "en": "dog",
+     "draw": "a happy dog sitting"
+    },
+    {
+     "cell": 2,
+     "id": "b12-2",
+     "ko": "토끼",
+     "en": "rabbit",
+     "draw": "a white rabbit"
+    },
+    {
+     "cell": 3,
+     "id": "b12-3",
+     "ko": "여우",
+     "en": "fox",
+     "draw": "an orange fox with a bushy tail"
+    },
+    {
+     "cell": 4,
+     "id": "b12-4",
+     "ko": "사자",
+     "en": "lion",
+     "draw": "a lion with a big mane"
+    },
+    {
+     "cell": 5,
+     "id": "b12-5",
+     "ko": "하마",
+     "en": "hippo",
+     "draw": "a hippo"
+    },
+    {
+     "cell": 6,
+     "id": "b12-6",
+     "ko": "코끼리",
+     "en": "elephant",
+     "draw": "an elephant"
+    },
+    {
+     "cell": 7,
+     "id": "b12-7",
+     "ko": "곰",
+     "en": "bear",
+     "draw": "a brown bear"
+    },
+    {
+     "cell": 8,
+     "id": "b12-8",
+     "ko": "돼지",
+     "en": "pig",
+     "draw": "a pink pig"
+    },
+    {
+     "cell": 9,
+     "id": "b12-9",
+     "ko": "새",
+     "en": "bird",
+     "draw": "a small bird perched on a twig"
+    }
+   ]
+  },
+  {
+   "batch": "13",
+   "title": "숫자 ①",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b13-1",
+     "ko": "하나",
+     "en": "one",
+     "draw": "the digit 1 as a big, friendly, rounded number on a pastel rounded-square tile"
+    },
+    {
+     "cell": 2,
+     "id": "b13-2",
+     "ko": "둘",
+     "en": "two",
+     "draw": "the digit 2 in the same tile style, a different pastel colour"
+    },
+    {
+     "cell": 3,
+     "id": "b13-3",
+     "ko": "셋",
+     "en": "three",
+     "draw": "the digit 3 in the same tile style, a different pastel colour"
+    },
+    {
+     "cell": 4,
+     "id": "b13-4",
+     "ko": "넷",
+     "en": "four",
+     "draw": "the digit 4 in the same tile style, a different pastel colour"
+    },
+    {
+     "cell": 5,
+     "id": "b13-5",
+     "ko": "다섯",
+     "en": "five",
+     "draw": "the digit 5 in the same tile style, a different pastel colour"
+    },
+    {
+     "cell": 6,
+     "id": "b13-6",
+     "ko": "여섯",
+     "en": "six",
+     "draw": "the digit 6 in the same tile style, a different pastel colour"
+    },
+    {
+     "cell": 7,
+     "id": "b13-7",
+     "ko": "일곱",
+     "en": "seven",
+     "draw": "the digit 7 in the same tile style, a different pastel colour"
+    },
+    {
+     "cell": 8,
+     "id": "b13-8",
+     "ko": "여덟",
+     "en": "eight",
+     "draw": "the digit 8 in the same tile style, a different pastel colour"
+    },
+    {
+     "cell": 9,
+     "id": "b13-9",
+     "ko": "아홉",
+     "en": "nine",
+     "draw": "the digit 9 in the same tile style, a different pastel colour"
+    }
+   ]
+  },
+  {
+   "batch": "14",
+   "title": "숫자 ② · 동물 ② · 기타",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b14-1",
+     "ko": "열",
+     "en": "ten",
+     "draw": "the number 10 as big, friendly, rounded digits on a pastel rounded-square tile (same style as a number-tile set)"
+    },
+    {
+     "cell": 2,
+     "id": "b14-2",
+     "ko": "몇",
+     "en": "how many",
+     "draw": "a child counting a small pile of apples on the fingers, with a question mark above"
+    },
+    {
+     "cell": 3,
+     "id": "b14-3",
+     "ko": "원",
+     "en": "Korean currency (won)",
+     "draw": "Korean won money: a few silver coins and a banknote, each showing only the ₩ symbol"
+    },
+    {
+     "cell": 4,
+     "id": "b14-4",
+     "ko": "비싸다",
+     "en": "expensive",
+     "draw": "a sparkling diamond ring in a display box with a big price tag covered in coin symbols, and a shocked face beside it"
+    },
+    {
+     "cell": 5,
+     "id": "b14-5",
+     "ko": "게",
+     "en": "crab",
+     "draw": "a red crab"
+    },
+    {
+     "cell": 6,
+     "id": "b14-6",
+     "ko": "나비",
+     "en": "butterfly",
+     "draw": "a colourful butterfly"
+    },
+    {
+     "cell": 7,
+     "id": "b14-7",
+     "ko": "직업",
+     "en": "job",
+     "draw": "three job symbols together: a chef hat, a stethoscope and a briefcase"
+    },
+    {
+     "cell": 8,
+     "id": "b14-8",
+     "ko": "노래",
+     "en": "song",
+     "draw": "music notes flowing out of a pair of headphones (no person)"
+    },
+    {
+     "cell": 9,
+     "id": "b14-9",
+     "ko": "이야기",
+     "en": "story",
+     "draw": "an open storybook with a tiny castle and stars rising from its pages"
+    }
+   ]
+  },
+  {
+   "batch": "15",
+   "title": "위치 ①",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b15-1",
+     "ko": "앞",
+     "en": "front",
+     "draw": "a small orange kitten sitting IN FRONT OF a closed cardboard box"
+    },
+    {
+     "cell": 2,
+     "id": "b15-2",
+     "ko": "뒤",
+     "en": "back, behind",
+     "draw": "the same kitten peeking out from BEHIND the closed cardboard box"
+    },
+    {
+     "cell": 3,
+     "id": "b15-3",
+     "ko": "옆",
+     "en": "side, next to",
+     "draw": "the same kitten sitting right NEXT TO the closed cardboard box, side by side"
+    },
+    {
+     "cell": 4,
+     "id": "b15-4",
+     "ko": "위",
+     "en": "top, on",
+     "draw": "the same kitten sitting ON TOP OF the closed cardboard box"
+    },
+    {
+     "cell": 5,
+     "id": "b15-5",
+     "ko": "아래",
+     "en": "below, under",
+     "draw": "the cardboard box on a wall shelf, and the same kitten on the floor BELOW it, looking up"
+    },
+    {
+     "cell": 6,
+     "id": "b15-6",
+     "ko": "밑",
+     "en": "under, bottom",
+     "draw": "the same kitten hiding directly UNDER a small table, the cardboard box on the table"
+    },
+    {
+     "cell": 7,
+     "id": "b15-7",
+     "ko": "안",
+     "en": "inside",
+     "draw": "the same kitten sitting INSIDE the open cardboard box, only its head and paws showing"
+    },
+    {
+     "cell": 8,
+     "id": "b15-8",
+     "ko": "밖",
+     "en": "outside",
+     "draw": "the open, empty cardboard box, and the same kitten clearly OUTSIDE it, walking away"
+    },
+    {
+     "cell": 9,
+     "id": "b15-9",
+     "ko": "누구",
+     "en": "who",
+     "draw": "a grey silhouette of an unknown person with a big question mark above"
+    }
+   ]
+  },
+  {
+   "batch": "16",
+   "title": "위치 ② · 말 ①",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b16-1",
+     "ko": "여기",
+     "en": "here",
+     "draw": "a child pointing down at a red map pin that is right at their own feet"
+    },
+    {
+     "cell": 2,
+     "id": "b16-2",
+     "ko": "거기",
+     "en": "there",
+     "draw": "the same child pointing at a red map pin that is a few steps away"
+    },
+    {
+     "cell": 3,
+     "id": "b16-3",
+     "ko": "저기",
+     "en": "over there",
+     "draw": "the same child pointing with a stretched arm at a tiny red map pin far away on a distant hill"
+    },
+    {
+     "cell": 4,
+     "id": "b16-4",
+     "ko": "왼쪽",
+     "en": "left",
+     "draw": "a bold rounded arrow pointing to the LEFT side of the picture"
+    },
+    {
+     "cell": 5,
+     "id": "b16-5",
+     "ko": "오른쪽",
+     "en": "right",
+     "draw": "the same bold rounded arrow, pointing to the RIGHT side of the picture"
+    },
+    {
+     "cell": 6,
+     "id": "b16-6",
+     "ko": "우리",
+     "en": "we, our",
+     "draw": "three friends with their arms around each other, smiling"
+    },
+    {
+     "cell": 7,
+     "id": "b16-7",
+     "ko": "드라마",
+     "en": "TV drama",
+     "draw": "a TV screen showing two characters in a romantic scene, a box of tissues beside the TV"
+    },
+    {
+     "cell": 8,
+     "id": "b16-8",
+     "ko": "아주",
+     "en": "very",
+     "draw": "a happy person stretching both arms out as wide as possible, with sparkle lines (so much!)"
+    },
+    {
+     "cell": 9,
+     "id": "b16-9",
+     "ko": "너무",
+     "en": "too, so",
+     "draw": "an ice-cream cone with far too many scoops, toppling over, and a surprised face beside it"
+    }
+   ]
+  },
+  {
+   "batch": "17",
+   "title": "동사 ①",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b17-1",
+     "ko": "보다",
+     "en": "to see, to watch",
+     "draw": "a person watching a movie screen with wide, interested eyes"
+    },
+    {
+     "cell": 2,
+     "id": "b17-2",
+     "ko": "읽다",
+     "en": "to read",
+     "draw": "a person reading an open book"
+    },
+    {
+     "cell": 3,
+     "id": "b17-3",
+     "ko": "먹다",
+     "en": "to eat",
+     "draw": "a person eating a meal with a spoon"
+    },
+    {
+     "cell": 4,
+     "id": "b17-4",
+     "ko": "마시다",
+     "en": "to drink",
+     "draw": "a person drinking a glass of water"
+    },
+    {
+     "cell": 5,
+     "id": "b17-5",
+     "ko": "사다",
+     "en": "to buy",
+     "draw": "a person paying at a shop counter and holding a shopping bag"
+    },
+    {
+     "cell": 6,
+     "id": "b17-6",
+     "ko": "만나다",
+     "en": "to meet",
+     "draw": "two friends meeting and waving at each other"
+    },
+    {
+     "cell": 7,
+     "id": "b17-7",
+     "ko": "전화하다",
+     "en": "to call",
+     "draw": "a person talking on a smartphone"
+    },
+    {
+     "cell": 8,
+     "id": "b17-8",
+     "ko": "좋아하다",
+     "en": "to like",
+     "draw": "a person hugging a teddy bear with small hearts floating around"
+    },
+    {
+     "cell": 9,
+     "id": "b17-9",
+     "ko": "공부하다",
+     "en": "to study",
+     "draw": "a student studying alone at a desk with a book and a pencil"
+    }
+   ]
+  },
+  {
+   "batch": "18",
+   "title": "동사 ② · 표현",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b18-1",
+     "ko": "배우다",
+     "en": "to learn",
+     "draw": "a student listening to a teacher at a chalkboard, a light bulb above the student"
+    },
+    {
+     "cell": 2,
+     "id": "b18-2",
+     "ko": "일하다",
+     "en": "to work",
+     "draw": "a person working at an office desk with a laptop and papers"
+    },
+    {
+     "cell": 3,
+     "id": "b18-3",
+     "ko": "아르바이트하다",
+     "en": "to work part-time",
+     "draw": "a young person in a café apron and cap serving a cup of coffee over the counter"
+    },
+    {
+     "cell": 4,
+     "id": "b18-4",
+     "ko": "운동하다",
+     "en": "to exercise",
+     "draw": "a person jogging in sportswear with a small dumbbell in each hand"
+    },
+    {
+     "cell": 5,
+     "id": "b18-5",
+     "ko": "네.",
+     "en": "Yes.",
+     "draw": "a person nodding with a smile and a thumbs-up, a green check mark beside them"
+    },
+    {
+     "cell": 6,
+     "id": "b18-6",
+     "ko": "아니요.",
+     "en": "No.",
+     "draw": "a person shaking their head with arms crossed in an X, a red X mark beside them"
+    },
+    {
+     "cell": 7,
+     "id": "b18-7",
+     "ko": "아니에요.",
+     "en": "No, it isn't.",
+     "draw": "a person politely waving one hand \"no\" while pointing at a picture card of an apple that has a small red X on it"
+    },
+    {
+     "cell": 8,
+     "id": "b18-8",
+     "ko": "그래.",
+     "en": "Okay.",
+     "draw": "a relaxed, smiling person making an OK hand sign"
+    },
+    {
+     "cell": 9,
+     "id": "b18-9",
+     "ko": "왜요?",
+     "en": "Why?",
+     "draw": "a puzzled person tilting their head and shrugging, two question marks above"
+    }
+   ]
+  },
+  {
+   "batch": "19",
+   "title": "남은 것 (+ 선택: 브라질)",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b19-1",
+     "ko": "뭐 해요?",
+     "en": "What are you doing?",
+     "draw": "one person peeking curiously over the shoulder of a friend who is drawing at a desk, a question mark above"
+    },
+    {
+     "cell": 2,
+     "id": "b19-2",
+     "ko": "브라질",
+     "en": "Brazil",
+     "draw": "the national flag of Brazil, waving on a short pole, accurate official design and colours (the band across the globe may be left plain white)"
+    }
+   ]
+  },
+  {
+   "batch": "20",
+   "title": "나라 (선택)",
+   "cells": [
+    {
+     "cell": 1,
+     "id": "b20-1",
+     "ko": "프랑스",
+     "en": "France",
+     "draw": "the national flag of France, waving on a short pole, accurate official design and colours"
+    },
+    {
+     "cell": 2,
+     "id": "b20-2",
+     "ko": "몽골",
+     "en": "Mongolia",
+     "draw": "the national flag of Mongolia, waving on a short pole, accurate official design and colours"
+    },
+    {
+     "cell": 3,
+     "id": "b20-3",
+     "ko": "러시아",
+     "en": "Russia",
+     "draw": "the national flag of Russia, waving on a short pole, accurate official design and colours"
+    },
+    {
+     "cell": 4,
+     "id": "b20-4",
+     "ko": "중국",
+     "en": "China",
+     "draw": "the national flag of China, waving on a short pole, accurate official design and colours"
+    },
+    {
+     "cell": 5,
+     "id": "b20-5",
+     "ko": "한국",
+     "en": "Korea",
+     "draw": "the national flag of South Korea (Taegeukgi), waving on a short pole, accurate official design and colours"
+    },
+    {
+     "cell": 6,
+     "id": "b20-6",
+     "ko": "일본",
+     "en": "Japan",
+     "draw": "the national flag of Japan, waving on a short pole, accurate official design and colours"
+    },
+    {
+     "cell": 7,
+     "id": "b20-7",
+     "ko": "베트남",
+     "en": "Vietnam",
+     "draw": "the national flag of Vietnam, waving on a short pole, accurate official design and colours"
+    },
+    {
+     "cell": 8,
+     "id": "b20-8",
+     "ko": "말레이시아",
+     "en": "Malaysia",
+     "draw": "the national flag of Malaysia, waving on a short pole, accurate official design and colours"
+    },
+    {
+     "cell": 9,
+     "id": "b20-9",
+     "ko": "미국",
+     "en": "the United States",
+     "draw": "the national flag of the United States, waving on a short pole, accurate official design and colours"
+    }
+   ]
+  }
+ ]
+}

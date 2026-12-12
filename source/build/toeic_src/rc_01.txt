@@ -1,0 +1,295 @@
+// Part 6 · 7 — 모두 새로 쓴 글 (가상의 회사·사람)
+
+=== 6 | email
+~~~ E-mail
+To: All Staff
+From: Dana Whitfield, Facilities Manager
+Date: March 3
+Subject: Parking garage repairs
+
+Dear Staff,
+
+Beginning on Monday, March 10, the east section of our parking garage will be closed for {1}. The work is expected to take about two weeks. During this time, employees who normally park in the east section {2} to use the visitor lot on Fenner Street.
+
+{3} We will send an update if the schedule changes.
+
+We apologize for the inconvenience and thank you for your {4}.
+
+Dana Whitfield
+Q:
++ repairs
+- repaired
+- repairing
+- repairer
+# 전치사 for 뒤 명사 자리 (수리를 위해)
+Q:
++ will be asked
+- asked
+- were asking
+- had asked
+# 앞으로의 일(Beginning on Monday) + 직원은 요청받는 쪽 → 미래 수동
+Q:
++ Shuttle buses will run between the lot and our building every ten minutes.
+- The east section was built more than twenty years ago.
+- Visitors are always welcome to tour our facilities.
+- Please submit your parking permit application by Friday.
+# 다른 주차장을 쓰는 직원을 위한 안내가 이어지는 것이 자연스러움
+Q:
++ patience
+- patient
+- patiently
+- patients
+# 소유격 your 뒤 명사, '인내심' = patience
+
+=== 6 | notice
+~~~ Notice
+Greenfield Public Library
+
+The Greenfield Public Library is pleased to announce that our new digital media lab will open to the public on April 5. The lab {1} ten computers with the latest design and video-editing software. Library members may reserve a computer for up to two hours per day.
+
+To make a reservation, visit the front desk or use our online booking system. {2}, first-time users must attend a short orientation session. These sessions are held every Saturday at 10 A.M.
+
+{3} Staff will be available to answer questions and provide basic instruction. We look forward {4} you in the lab!
+Q:
++ features
+- featuring
+- to feature
+- featured
+# 문장의 동사 자리, 주어 The lab 단수 → features
+Q:
++ However
+- Similarly
+- Therefore
+- In other words
+# 예약 방법을 안내한 뒤 '그런데, 처음 쓰는 사람은' → 대조
+Q:
++ No prior experience with the software is necessary.
+- The library will be closed on national holidays.
+- Our book sale raised over $2,000 last year.
+- Members can borrow up to five books at a time.
+# 다음 문장(직원이 기초를 알려 줌)과 이어지는 내용
+Q:
++ to seeing
+- to see
+- seeing
+- for seeing
+# look forward to + 동명사
+
+=== 6 | letter
+~~~ Letter
+Rosalind Park
+48 Harbor View Road
+Port Ellis, NS B3K 2L9
+
+Dear Ms. Park,
+
+Thank you for your recent order from Brightwell Kitchenware. Unfortunately, the blue ceramic mixing bowl you ordered is {1} out of stock. Our supplier has informed us that new stock will arrive in approximately three weeks.
+
+{2} We can ship the rest of your order now and send the bowl as soon as it arrives. Alternatively, you may choose a similar bowl in green, which is available {3}.
+
+Please let us know which option you prefer by replying to this letter or calling our customer service line. {4} the inconvenience, we have added a 15 percent discount code to your account.
+
+Sincerely,
+Marcus Ebeling
+Customer Service Team
+Q:
++ currently
+- current
+- currency
+- currents
+# be동사와 형용사구 out of stock 사이 → 부사
+Q:
++ You have two options.
+- Your payment has been refunded in full.
+- The bowl is our best-selling product.
+- We have received your complaint.
+# 뒤에 두 가지 선택(지금 배송 / 다른 색)이 나옴
+Q:
++ immediately
+- previously
+- rarely
+- hardly
+# 품절인 파란색과 달리 초록색은 '바로' 구할 수 있음
+Q:
++ To make up for
+- In spite of
+- Instead of
+- Because
+# '불편을 보상하기 위해' 할인 코드를 줌
+
+=== 7 | text message chain
+~~~ Text-message chain
+Lucas Fernandes (9:12 A.M.): Hi Priya, are you already at the convention center?
+Priya Raman (9:14 A.M.): Yes, I'm setting up our booth now. Why?
+Lucas Fernandes (9:15 A.M.): I'm stuck in traffic on Route 9. I don't think I'll get there before ten.
+Priya Raman (9:16 A.M.): No problem. The doors don't open until 10:30.
+Lucas Fernandes (9:17 A.M.): Great. Did the boxes of brochures arrive?
+Priya Raman (9:19 A.M.): Only two of the three. I'll call the shipping company.
+Lucas Fernandes (9:20 A.M.): Thanks. I have a few extra copies in my car, just in case.
+Q: Why does Mr. Fernandes contact Ms. Raman?
++ To say that he will be late
+- To ask for directions to the convention center
+- To cancel a meeting
+- To request a list of visitors
+# 교통 체증으로 10시 전에 못 간다고 알림
+Q: At 9:16 A.M., what does Ms. Raman mean when she writes, "No problem"?
++ There is still enough time before the event begins.
+- She can drive to pick him up.
+- She has already found the brochures.
+- The booth is not needed today.
+# 바로 뒤: 문은 10시 30분에야 열림
+Q: What will Ms. Raman most likely do next?
++ Contact a shipping company
+- Print more brochures
+- Move to a different booth
+- Drive to Route 9
+# I'll call the shipping company
+
+=== 7 | advertisement
+~~~ Advertisement
+Kestrel Coworking — Now Open in Midtown!
+
+Need a quiet place to work? Kestrel Coworking offers flexible desk space for freelancers, remote workers, and small teams.
+
+Memberships include:
+- 24-hour access with a personal key card
+- High-speed Internet and printing
+- Free coffee and tea
+- Use of meeting rooms (up to 5 hours per month)
+
+Day passes are available for $25. Monthly memberships start at $190. Sign up before June 30 and receive your first month at half price.
+
+Visit us at 210 Larkin Avenue or book a free tour at www.kestrelcowork.com.
+Q: What is being advertised?
++ A shared office space
+- An Internet service provider
+- A coffee shop
+- A printing company
+# 프리랜서·원격 근무자를 위한 책상 공간
+Q: What is NOT included in a membership?
++ A private parking space
+- Use of meeting rooms
+- Printing services
+- Free beverages
+# 주차 공간은 혜택 목록에 없음
+Q: How can new members save money?
++ By signing up before a certain date
+- By buying a day pass
+- By booking a tour online
+- By bringing a friend
+# 6월 30일 전에 가입하면 첫 달 반값
+
+=== 7 | memo
+~~~ Memo
+To: Customer Support Team
+From: Helena Marsh, Support Director
+Date: October 14
+Re: New ticket system
+
+As you know, we will switch to the new customer ticket system, HelpTrack, on November 1. To prepare, every team member must complete a 90-minute online training course by October 28. You can find the course link on the company intranet under "Training."
+
+During the first week after the switch, two specialists from HelpTrack will be in our office to answer questions. They will be located in Conference Room B from 9 A.M. to 5 P.M.
+
+Please note that the old system will remain available in read-only mode until December 31. After that date, all old tickets will be stored in the archive.
+Q: What is the purpose of the memo?
++ To prepare staff for a change in software
+- To announce the hiring of new specialists
+- To request feedback on a training course
+- To explain a new customer refund policy
+# 11월 1일 새 티켓 시스템 전환 준비
+Q: By when must the training be completed?
++ October 28
+- October 14
+- November 1
+- December 31
+# by October 28
+Q: According to the memo, what will happen after December 31?
++ Old tickets will be moved to an archive.
+- The HelpTrack specialists will leave.
+- A new training course will begin.
+- Conference Room B will be renovated.
+# 12월 31일 이후 옛 티켓은 보관소로
+
+=== 7 | article
+~~~ Article
+Riverside Market Celebrates 50 Years
+
+PORT ELLIS (May 2) — Riverside Market, the city's oldest farmers market, will celebrate its fiftieth anniversary this Saturday. The market began in 1976 with just eight vendors selling vegetables from the backs of their trucks. Today, more than 120 vendors sell everything from fresh bread to handmade furniture.
+
+Saturday's celebration will feature live music, cooking demonstrations, and a photo exhibit showing the market's history. [1] Market manager Teresa Bowen said that many of the original vendors' families still sell at the market. [2]
+
+"We have grown a lot, but we are still a family," Ms. Bowen said. [3] The celebration runs from 8 A.M. to 3 P.M. [4] Admission is free.
+Q: What is the article mainly about?
++ The anniversary of a local market
+- The opening of a new furniture store
+- A change in a market's location
+- A cooking competition
+# 50주년 기념 행사 소개
+Q: How many vendors were at the market when it began?
++ Eight
+- Fifty
+- Seventy-six
+- One hundred twenty
+# began in 1976 with just eight vendors
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "The Lin family, for example, has sold apples there since the very first day."
+- [1]
++ [2]
+- [3]
+- [4]
+# 원래 상인 가족이 아직 판다는 문장 바로 뒤의 예시
+
+=== 7 | e-mail+schedule
+~~~ E-mail
+To: Owen Fraser
+From: Mina Cho
+Date: August 18
+Subject: Visit to the Dalton plant
+
+Hi Owen,
+
+Thank you for agreeing to show our new quality inspectors around the Dalton plant next week. I have attached the schedule for their visit. As you can see, they will spend most of Tuesday with you.
+
+One change: Ms. Albers, who was going to lead the safety session, will be at a conference that day. Could you lead that session instead? You can use her slides, which I will forward to you tomorrow.
+
+Also, the group will need lunch for six people. Please order it from the plant cafeteria.
+
+Thanks,
+Mina
+~~~ Schedule
+Visit of New Quality Inspectors — Tuesday, August 26
+| Time | Activity | Leader |
+| 9:00 A.M. | Welcome and plant overview | Owen Fraser |
+| 10:00 A.M. | Safety session | Greta Albers |
+| 11:30 A.M. | Production line tour | Owen Fraser |
+| 12:30 P.M. | Lunch | — |
+| 1:30 P.M. | Testing laboratory visit | Ravi Menon |
+Q: Why did Ms. Cho write the e-mail?
++ To give details about a visit
+- To invite Mr. Fraser to a conference
+- To ask for a new safety policy
+- To report a problem with a production line
+# 신입 검사관 방문 일정과 부탁 사항
+Q: What does Ms. Cho ask Mr. Fraser to do?
++ Lead a session in place of a coworker
+- Attend a conference with Ms. Albers
+- Prepare slides for a meeting
+- Hire new quality inspectors
+# Could you lead that session instead?
+Q: In the e-mail, the word "forward" in paragraph 2 is closest in meaning to
++ send
+- improve
+- advance
+- promote
+# 슬라이드를 '전달하다' = send
+Q: At what time will Mr. Fraser lead a session that was originally assigned to someone else?
++ At 10:00 A.M.
+- At 9:00 A.M.
+- At 11:30 A.M.
+- At 1:30 P.M.
+# 일정표: 10시 안전 교육 = Albers 담당
+Q: How many people will most likely have lunch?
++ Six
+- Two
+- Three
+- Twelve
+# lunch for six people

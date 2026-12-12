@@ -1,0 +1,33 @@
+// rc_06 해설
+extra|12명 정도 올 예정이라 창고에 있는 회의실 여분 의자도 필요합니다.|the room's ___ chairs: 소유격과 명사 사이 형용사 → extra(여분의).|extremely는 부사, extent는 명사(정도), extend는 동사예요.
+delivered|1시 45분에 커피와 물이 배달되도록 준비해 주시겠어요?|arrange for A to be ___: 커피·물은 '배달되는' 대상 → 수동 to be delivered.|delivering은 능동, deliver는 be 뒤에 못 오고, delivery는 명사예요.
+That way, everything will|(그러면 손님이 도착할 때 모든 게 준비되어 있을 거예요.) 고객들은 그날 아침 토론토에서 비행기로 옵니다.|회의(2시) 15분 전에 음료를 준비하는 이유를 설명하는 문장이에요.|다음 주 부재(회의를 하는데 모순), 새 프로젝터, 창고 위치는 흐름과 맞지 않아요.
+available|그 시간에 회의실을 쓸 수 있는지 알려 주세요.|the room is ___: be 뒤 보어 형용사 → available.|availability는 명사, avail은 동사·명사, availably는 거의 쓰지 않는 부사예요.
+allows|도서관은 회원이 가정용 공구를 빌릴 수 있게 하는 프로그램을 시작했다.|a program that ___ members to: 관계절 동사 + 선행사 program(단수) + 목적어 → allows.|allow는 복수 동사, allowing은 동사가 아니고, is allowed는 수동이라 목적어 members를 못 가져요.
+For them|많은 사람이 작은 작업 하나에만 공구가 필요해요. 그런 사람들에게는 공구를 사는 게 말이 안 되죠.|them = 앞의 Many people → '그 사람들에게는'.|Instead(대신에), In addition(게다가), On the other hand(반면에)는 '그들에게 사는 건 비합리적'이라는 연결을 만들지 못해요.
+The program has been more|(프로그램은 예상보다 인기가 많았습니다.) 지금까지 200명 넘는 회원이 이용했습니다.|뒤 문장의 '200명 이상 이용'이 인기의 근거 → 바로 앞에 인기 이야기가 와야 해요.|온라인 책 연장, 사다리 반입 금지(빌려주는 물건인데 모순), 월요일 휴관은 흐름과 관계없어요.
+expand|도서관은 내년에 지역 철물점의 기부로 소장 공구를 늘리고 싶어 한다.|hope to + 동사원형 → expand.|expansion은 명사, expansive는 형용사, expanded는 과거분사예요.
+A temporary service change|the Green Line will not run between Central Station and Harbor Street this weekend|이번 주말만 운행 중단 → 일시적 서비스 변경.|새 노선, 요금 인상, 분실물 정책은 주제가 아니에요.
+Plan for a longer trip|Please allow an extra twenty minutes for your trip.|20분 더 잡으라 → 이동 시간이 길어질 것에 대비.|미리 표 구매, 다른 역 이용, 자가용 출근은 권하지 않았어요.
+On Monday morning|Regular service will resume on Monday, March 10, at 5 A.M.|월요일 오전 5시 재개.|토요일·일요일은 공사 기간이고, 금요일 밤은 언급되지 않았어요.
+To provide a price|The estimated cost is $2,400, which includes materials and labor.|지붕 수리 견적을 주는 이메일이에요.|점검은 이미 토요일에 했고, 대금 청구나 지연 사과가 아니에요.
+Repairing only part of the roof|We recommend replacing the damaged section rather than the entire roof.|손상된 부분만 교체 → 일부만 수리.|지붕 전체 교체는 권하지 않았고, 새 굴뚝이나 내년까지 기다리기는 나오지 않아요.
+It will expire after a certain|This estimate is valid for 30 days.|30일 유효 → 일정 기간 후 만료.|재료비 포함(includes materials), 이메일로 보냄, 작업은 4월 28일 주에 가능해요.
+One of the samples is|the red is much darker than in the catalog|빨간색 샘플이 카탈로그보다 훨씬 어두워요 → 색이 틀림.|샘플은 오늘 아침 제때 왔고, 공급업체 폐업이나 주문 취소는 없어요.
+The red sample is not acceptable|Mei: the red is much darker ~ → Kevin: The client specifically asked for a bright red.|고객은 밝은 빨강을 원했으니 어두운 빨강은 쓸 수 없다는 뜻이에요.|파란색 선호, 고객 변심, 카탈로그 수정을 말한 게 아니에요.
+Contact the supplier|Should I ask the supplier for a different shade? — Please do.|공급업체에 다른 색조를 요청할 거예요.|고객 방문, 초록 원단 주문, 카탈로그 수정은 하지 않아요.
+A local food delivery|Harvest Box, a start-up based in Kingsley, is changing the way people buy groceries.|지역 식료품 배달 회사 기사예요.|새 농산물 시장, 요리 대회, 가격 변화는 주제가 아니에요.
+It sells a limited range|Instead of offering thousands of products ~ Harvest Box sells only fresh fruit, vegetables, and bread from farms within 100 kilometers|수천 개 대신 근처 농장의 신선 식품만 → 제한된 지역 상품.|주말 배송, 최저가, 자체 농장은 언급되지 않았어요.
+[2]|Founder Julia Mendes says this keeps the food fresher and reduces waste. [2]|넣을 문장 '포장되지 않은 음식은 푸드뱅크에 기부한다'는 '낭비를 줄인다'의 구체적인 방법이에요.|[1]은 포장 시점 설명 직후라 낭비 이야기가 아직 없고, [3]·[4]는 회사 성장 이야기예요.
+Serve customers in more|Ms. Mendes plans to expand to two nearby cities next year.|근처 두 도시로 확장 → 더 많은 도시의 고객.|상품 추가, 식당 개업, 새 창업자 채용은 계획이 아니에요(창고는 이미 옮김).
+A screen stops working|The display screen turns off after about five minutes of use.|화면이 5분 뒤 꺼져요.|벨트는 계속 움직이고, 소음이나 더위는 언급되지 않았어요.
+On the second floor|Location: Second floor, cardio area|2층 유산소 운동 구역.|1층, 웨이트실, 안내 데스크 근처가 아니에요.
+The treadmill was marked|"Out of order" sign placed on machine.|'고장' 표지판 → 사용 불가로 표시.|기술자는 7월 11일 예정이라 즉시 수리가 아니고, 환불이나 구역 폐쇄는 없어요.
+To notify someone of an award|you have been chosen to receive the Harrow Foundation Scholarship|장학금 수여 통지 편지예요.|기부 요청, 지원 권유, 등록금 변경 설명이 아니에요.
+Money for school materials|provide $1,500 for books and supplies|books and supplies → school materials.|여름 일자리, 무료 숙소, 노트북은 제공하지 않아요.
+Return a signed form|please sign the enclosed form and return it by July 15|서명한 양식을 7월 15일까지 반송.|만찬은 8월 2일이고, 성적 제출이나 비용 지불은 요구하지 않았어요.
+To share information about|The schedule of volunteer shifts is below.|자원봉사 근무표와 안내를 전하는 이메일이에요.|경기 결과, 기부 요청, 주자 모집이 아니에요.
+At a tent near the start line|check in at the blue tent near the start line|출발선 근처 파란 텐트에서 체크인.|접수처, 급수대, 결승선은 근무 장소일 뿐 체크인 장소가 아니에요.
+Hot weather is expected|Because the forecast calls for hot weather, the water stations will need extra help.|더운 날씨 예보 때문이에요.|봉사자 취소, 출발 시간 변경, 주자 증가는 이유로 나오지 않아요.
+Water station 2|Water station 1 — Grace, Omar / Water station 2 — Ken|급수대 2는 1명(Ken)뿐이에요.|급수대 1은 2명이라 더 많고, 둘 다 같은 수나 0명이 아니에요.
+At 7:45 A.M.|이메일: Please arrive fifteen minutes before your shift begins / 일정표: Finish line 8:00–11:00 A.M. — Tara|두 문서 연계: Tara의 근무 8시 → 15분 전 = 7시 45분.|8시는 근무 시작, 6시 15분은 접수처 조, 7시 15분은 급수대 조의 도착 시간이에요.

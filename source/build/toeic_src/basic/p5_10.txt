@@ -1,0 +1,108 @@
+// Part 5 · 섞어서 2
+The ___ of the new shopping mall is expected to boost the local economy.|construction|construct|constructive|constructed|품사|the ~ of 사이 주어 → 명사
+Mr. Daly has ___ agreed to speak at the graduation ceremony.|kindly|kind|kindness|kinder|품사|has와 과거분사 사이 → 부사
+The museum is closed on Mondays ___ on national holidays.|and|but|yet|so|접속사|월요일 그리고 공휴일 → and
+Ms. Ng will ___ the department while Mr. Cole is away.|supervise|supervision|supervisor|supervisory|어휘|조동사 뒤 동사원형 (감독하다)
+The shipment ___ yesterday, but it has not been unpacked yet.|arrived|arrives|has arrived|arriving|동사|yesterday → 과거
+Please ___ that your name is spelled correctly on the form.|check|checks|checking|checked|동사|명령문 → 동사원형
+The company is proud ___ its record of customer satisfaction.|of|for|with|about to|전치사|be proud of
+The new trainees will spend the morning ___ the factory.|touring|tour|toured|to touring|준동사|spend + 시간 + -ing
+Ms. Sanchez ___ the company's first female president in 2015.|became|becomes|has become|becoming|동사|in 2015 → 과거
+The theater offers ___ seating for groups of ten or more.|reserved|reserve|reserving|reservation|품사|명사 seating 앞 → 과거분사 형용사 (지정석)
+The new procedures are designed to make the office more ___.|efficient|efficiently|efficiency|efficiencies|품사|make + 목적어 + more + 형용사
+The finance department will ___ your request within three days.|process|procession|processor|procedural|어휘|조동사 뒤 동사원형 (처리하다)
+The city's population has grown ___ in recent years.|rapidly|rapid|rapidity|rapids|품사|자동사 grown 뒤 → 부사
+The new employee handbook is ___ on the company intranet.|available|availability|avail|availably|품사|be동사 보어 → 형용사
+The airline lost my suitcase, so I filed a ___.|complaint|complain|complained|complaining|품사|관사 a + 명사
+___ the bad weather, the flight left on time.|Despite|Although|Because|Even though|전치사|명사구 앞 양보 → Despite
+Our customer service team responds to all inquiries ___ 24 hours.|within|until|since|by the|전치사|기간 안에 → within
+The management team is ___ reviewing the company's hiring policies.|currently|current|currency|currents|품사|be동사와 현재분사 사이 → 부사
+All employees must complete the online ethics course ___ the end of the month.|by|until|since|during|전치사|마감 → by
+The supplier offered to replace the ___ parts free of charge.|defective|defect|defectively|defection|품사|명사 parts 앞 → 형용사
+The meeting was postponed ___ the director could attend.|so that|so as|in order|such|접속사|~할 수 있도록 + 절 → so that
+The store has a large ___ of camping equipment.|inventory|invention|investment|inventor|어휘|재고·물품 = inventory
+Mr. Byrne is the person ___ handles all customer refunds.|who|whom|whose|which|관계사|사람 + 주어 자리 → who
+The new phone is popular ___ its long battery life.|because of|because|since then|so that|전치사|명사구 앞 이유 → because of
+The company plans to hire twenty ___ workers this summer.|seasonal|season|seasonally|seasoning|품사|명사 workers 앞 → 형용사
+The parking lot is ___ to customers only.|restricted|restriction|restrict|restrictive|품사|be restricted to (~로 제한되다)
+The ___ of the meeting was to plan the holiday party.|purpose|purposely|purposeful|purposes of|품사|the ~ of 사이 주어 → 명사
+Mr. Lim ___ the presentation slides before the meeting.|prepared|preparing|preparation|prepares to|동사|과거 사실 + 목적어 → prepared
+Please call the help desk if you have ___ logging in.|difficulty|difficult|difficultly|difficulties of|품사|have difficulty -ing (~하는 데 어려움이 있다)
+The firm's lawyers are ___ the contract carefully.|reviewing|reviewed|review|reviews|동사|be동사 + -ing (진행형)
+The new store will employ ___ fifty people.|approximately|approximate|approximation|approximating|품사|숫자 앞 → 부사 (약)
+The hotel's restaurant is open ___ guests and the public.|to both|both of|for both of|to either|전치사|be open to both A and B
+The manager will ___ the results of the survey at the next meeting.|discuss|discuss about|discussion|discussing about|어휘|discuss는 전치사 없이 목적어
+The tour will ___ approximately three hours.|take|make|spend|bring|어휘|시간이 걸리다 = take
+The company offers excellent ___ for career advancement.|opportunities|opportune|opportunely|opportunism|품사|형용사 excellent 뒤 → 명사
+Ms. Akers ___ her colleagues for their support.|thanked|thanks to|thankful|thanking|동사|thank A for B (과거)
+The meeting was so long ___ several people left early.|that|than|which|what|접속사|so ~ that
+The new rules will ___ all employees, including managers.|affect|effect|affection|effective|어휘|영향을 주다 = affect (동사)
+Applications will not be accepted ___ the deadline.|after|afterward|later|since then|전치사|명사 앞 '~ 이후' → after
+The CEO thanked the staff ___ the company's successful year.|for|to|of|on|전치사|thank A for B
+The library ___ more than 50,000 books.|contains|contain|containing|is contained|동사|단수 주어 + 목적어 → contains
+The cafeteria offers ___ meals for employees with dietary restrictions.|special|specially|specialty|specialize|품사|명사 meals 앞 → 형용사
+The new branch manager comes ___ recommended by her former employer.|highly|high|height|higher|품사|과거분사 recommended를 꾸밈 → 부사
+The construction noise was ___ for the residents.|annoying|annoyed|annoy|annoyance|품사|소음이 짜증 나게 함 → 현재분사 형용사
+Employees ___ to submit their vacation requests one month in advance.|are asked|ask|asking|has asked|동사|직원은 요청받는 쪽 → 수동
+The manager asked for a ___ of the project's costs.|breakdown|breakup|breakout|breakthrough|어휘|비용 내역 = breakdown
+The hotel offers rooms with ___ views of the lake.|stunning|stunned|stun|stunningly|품사|명사 views 앞 → 형용사
+Mr. Ortiz has worked for the company ___ he graduated.|since|for|during|by|접속사|~한 이래로 + 현재완료 → since
+The train was ___ crowded that we had to stand.|so|such|too|very|접속사|so + 형용사 + that
+The company provides free ___ for employees who work late.|transportation|transport to|transported|transporting|품사|형용사 free 뒤 → 명사
+The two firms have formed a ___ to develop new products.|partnership|partner of|partnered|partnering|품사|관사 a + 명사
+The store will ___ extend its hours during the holidays.|temporarily|temporary|temporariness|temporaries|품사|조동사와 동사 사이 → 부사
+Please arrive ___ time for the training session.|on|in to|at|by|전치사|on time (정시에)
+The company's newest model is ___ better than its competitors' products.|considerably|considerable|consider|considerate|품사|비교급 better를 꾸밈 → 부사
+The customer was ___ with the speed of the delivery.|delighted|delightful|delight|delighting|품사|사람의 감정 → 과거분사
+The board is expected to ___ a decision by Friday.|reach|arrive|get to|come|어휘|reach a decision (결정을 내리다)
+Ms. Webb's application was the most ___ of all the candidates.|impressive|impressed|impression|impress|품사|the most + 형용사
+The company ___ a new recycling program last spring.|introduced|introduces|has introduced|introducing|동사|last spring → 과거
+The new copier is easy to use and ___ to maintain.|inexpensive|inexpensively|expense|expensively|품사|easy to use와 나란히 → 형용사
+The annual report will be ___ on the company website.|posted|posting|post|posts|동사|be + 과거분사 (게시되다)
+The hiring committee will meet ___ Tuesday to review applications.|on|in|at|for|전치사|요일 앞 → on
+The firm has ___ its goal of reducing energy use by twenty percent.|achieved|achieve|achievement|achieving|동사|has + 과거분사
+Ms. Kang ___ teaches a business writing course at the local college.|occasionally|occasional|occasion|occasioned|품사|동사 teaches를 꾸밈 → 부사
+The hotel was ___ booked because of the music festival.|fully|full|fullness|fuller|품사|수동태 사이 → 부사
+The two candidates have very ___ backgrounds.|different|differently|difference|differ|품사|명사 backgrounds 앞 → 형용사
+The ___ of our products is guaranteed for one year.|quality|qualify|qualified|qualifying|품사|the ~ of 사이 주어 → 명사
+We will ___ your order as soon as payment is received.|ship|shipment|shipping|shipped|동사|조동사 will + 동사원형
+The guide explained the history of the castle ___.|in detail|in details|on detail|with detailed|전치사|in detail (자세히)
+The new restaurant is ___ to open in early April.|scheduled|schedule|scheduling|schedules|동사|be scheduled to
+Ms. Liu is ___ for organizing the company's annual retreat.|responsible|response|responsibility|responsibly|품사|be responsible for
+Several customers have ___ about the slow service.|complained|complaint|complaining|complains|동사|have + 과거분사
+The firm's newest office is ___ the river from the old one.|across|cross|crossing|crossed|전치사|across the river from (강 건너편에)
+The marketing team created a ___ campaign for the product launch.|successful|success|successfully|succeed|품사|관사와 명사 사이 → 형용사
+The research team will publish ___ findings next month.|its|it's|their of|itself|대명사|단수 team → its
+The hotel ___ for its excellent service and comfortable rooms.|is known|knows|is knowing|has known|동사|be known for
+Our sales representatives travel ___ throughout the region.|frequently|frequent|frequency|frequents|품사|동사 travel을 꾸밈 → 부사
+The board approved the ___ to build a new warehouse.|proposal|propose|proposed|proposing|품사|the + 명사 (approved의 목적어)
+The new manager quickly gained the ___ of her employees.|respect|respectful|respectfully|respective|품사|the ~ of 사이 → 명사
+Tickets for the concert were ___ sold out by noon.|almost|most|mostly of|utmost|어휘|거의 = almost
+Mr. Hahn will ___ the new branch in Daegu.|manage|management|manager|managerial|어휘|조동사 뒤 동사원형
+Employees are encouraged to take ___ of the free training courses.|advantage|advance|advantageous|advancement|어휘|take advantage of (~을 이용하다)
+The meeting will be held in the conference room ___ the second floor.|on|in|at|to|전치사|층 → on
+The new software has made our work ___ faster.|much|very|many|more|비교|비교급 강조 → much
+Ms. Fischer has a ___ knowledge of tax law.|thorough|thoroughly|thoroughness|through|품사|관사와 명사 사이 → 형용사
+The airline ___ an apology to passengers for the delay.|issued|issuing|issue to|issues of|동사|과거 사실 + 목적어 → issued
+The company's profits have risen ___ for the past three years.|steadily|steady|steadiness|steadied|품사|자동사 risen 뒤 → 부사
+The museum is ___ located in the city center.|centrally|central|center|centralize|품사|수동태 사이 → 부사
+The design was accepted ___ only one small revision.|with|within|without of|despite of|전치사|with + 변경 사항 (~을 반영하여)
+The team leader will ___ the tasks among the team members.|divide|division|divisive|divided by|어휘|divide A among B
+Mr. Owens was ___ to see so many people at his retirement party.|surprised|surprising|surprise|surprisingly|품사|사람의 감정 → 과거분사
+The restaurant ___ local ingredients whenever possible.|uses|use|using|is used|동사|단수 주어 + 목적어 → uses
+The workshop provides ___ advice for small business owners.|practical|practically|practice|practitioner|품사|명사 advice 앞 → 형용사
+The company's new policy ___ effect next Monday.|will take|took|has taken|taking|동사|next Monday → 미래
+The manager asked us to keep the information ___.|confidential|confidentially|confidence|confide|품사|keep + 목적어 + 형용사
+Ms. Gill is ___ to receive the employee of the year award.|likely|like|liking|likeness|어휘|be likely to
+The new trains will make the commute ___ for many residents.|easier|easily|ease|easiest of|비교|make + 목적어 + 비교급 형용사
+The ___ of the company's new CEO was announced yesterday.|appointment|appoint|appointed|appointing|품사|the ~ of 사이 주어 → 명사
+Visitors must register at the front desk ___ entering the building.|before|until|since|during|전치사|~하기 전에 + 동명사
+The hotel guests can enjoy free coffee ___ the day.|throughout|among|between|along|전치사|하루 내내 → throughout
+The new parking rules have been ___ received by employees.|well|good|better of|best of|품사|과거분사 received를 꾸밈 → 부사
+The store sells a ___ selection of imported cheeses.|large|largely|largeness|enlarge|품사|관사와 명사 사이 → 형용사
+Ms. Yamamoto speaks English ___.|fluently|fluent|fluency|fluencies|품사|문장 끝, 동사 speaks를 꾸밈 → 부사
+The documents should be stored in a ___ location.|secure|securely|security|secured by|품사|관사와 명사 사이 → 형용사
+The company will host a reception ___ the new board members.|for|to|at|by|전치사|reception for (~을 위한 환영회)
+The company ___ its fifth store in the city last month.|opened|opens|has opened|opening|동사|last month → 과거
+The department's budget was ___ reduced this year.|significantly|significant|significance|signify|품사|수동태 사이 → 부사
+The candidates ___ for the position will be contacted next week.|selected|selecting|select|selects|준동사|명사 수식 + 선발된 → 과거분사

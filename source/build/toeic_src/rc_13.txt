@@ -1,0 +1,325 @@
+// Part 6 · 7 — 13
+
+=== 6 | article
+~~~ Article
+Hillside Theater Celebrates 75 Years
+
+The Hillside Theater, one of the oldest {1} theaters in the region, will celebrate its 75th anniversary next month with a series of special performances.
+
+The theater first opened in 1951 with a production of a popular comedy. {2} then, it has staged more than 400 plays and musicals.
+
+{3} The celebration will begin on October 3 with a performance of the same comedy that opened the theater. Tickets are {4} at the box office and online.
+Q:
++ community
+- communal of
+- commune
+- communicate
+# 복합명사 community theaters (지역 극장)
+Q:
++ Since
+- For
+- During
+- Until
+# Since then (그때 이후로)
+Q:
++ Many local actors began their careers on its stage.
+- Musicals are more expensive to produce than plays.
+- Parking near the theater can be difficult.
+- The box office closes at 6 P.M.
+# 극장의 역사 소개를 이어 가는 문장
+Q:
++ available
+- availability
+- avail
+- availably
+# be동사 보어 → 형용사
+
+=== 6 | e-mail
+~~~ E-mail
+To: Gabriel Fox
+From: Tessa Morgan
+Date: December 3
+Subject: Your feedback
+
+Dear Mr. Fox,
+
+Thank you for {1} the time to complete our customer survey after your recent visit to Morgan's Hardware. We are sorry to hear that you had difficulty finding an employee to help you.
+
+We have since added two more employees to our weekend schedule, {2} our busiest time. {3}
+
+As a thank-you for your feedback, I have enclosed a $15 gift card that can be used on your next purchase. We hope to see you again {4}.
+
+Sincerely,
+Tessa Morgan
+Store Manager
+Q:
++ taking
+- take
+- taken
+- to take
+# 전치사 for 뒤 동명사 (take the time)
+Q:
++ which is
+- who is
+- that are
+- what is
+# 앞 내용(주말)을 설명하는 계속적 용법
+Q:
++ We have also placed help buttons in several aisles.
+- Our store first opened in 1987.
+- Most of our customers live nearby.
+- Paint is our best-selling product.
+# 도움을 받기 쉽게 한 조치를 하나 더 소개
+Q:
++ soon
+- lately
+- recently
+- ago
+# 미래 '곧' 다시 뵙기를 → soon
+
+=== 7 | notice
+~~~ Notice
+Coffee Machine Out of Order
+
+The coffee machine in the third-floor break room is not working. A replacement part has been ordered and is expected to arrive on Thursday.
+
+Until the machine is repaired, please use the coffee machine on the second floor. Tea and hot water are still available on the third floor.
+
+We apologize for the inconvenience.
+— Facilities Team
+Q: What is the problem?
++ A machine is broken.
+- A break room is closed.
+- Coffee supplies have run out.
+- The water is not hot.
+# 커피 머신 고장
+Q: What are employees asked to do?
++ Use a machine on another floor
+- Bring coffee from home
+- Report other problems
+- Order a replacement part
+# 2층 커피 머신 이용
+Q: What is still available on the third floor?
++ Tea
+- Coffee
+- Snacks
+- Cold drinks
+# 차와 뜨거운 물
+
+=== 7 | e-mail
+~~~ E-mail
+To: Noah Becker
+From: Sunwoo Lee
+Date: September 9
+Subject: Client visit
+
+Hi Noah,
+
+The clients from Vireo Foods will visit our office next Tuesday to see the new packaging designs. I'd like you to give them a short tour of the design studio after the presentation.
+
+They have a flight at 5 P.M., so the visit must end by 3:30. The presentation starts at 1 P.M. and should take about an hour and a half, which leaves about an hour for the tour and questions.
+
+Could you also book a table for lunch at noon? There will be six of us in total.
+
+Thanks,
+Sunwoo
+Q: What is Mr. Becker asked to do after the presentation?
++ Show the visitors around a studio
+- Drive the visitors to the airport
+- Prepare new packaging designs
+- Lead a question session alone
+# 디자인 스튜디오 견학 안내
+Q: Why must the visit end by 3:30?
++ The visitors have a flight to catch.
+- The studio will close early.
+- Another meeting is scheduled.
+- Ms. Lee has an appointment.
+# 5시 비행기
+Q: What else does Ms. Lee ask Mr. Becker to do?
++ Make a lunch reservation
+- Print the presentation
+- Order new furniture
+- Contact Vireo Foods
+# 정오 점심 예약
+
+=== 7 | text message chain
+~~~ Text-message chain
+Anya Petrov (6:10 P.M.): I'm at the restaurant. Our table is ready, but nobody else is here yet.
+Brian Walsh (6:12 P.M.): Sorry, my bus is running late. I'll be there in fifteen minutes.
+Anya Petrov (6:13 P.M.): What about Carla?
+Brian Walsh (6:14 P.M.): She texted me. She has to stay at the office until seven.
+Anya Petrov (6:15 P.M.): OK. Should I order some appetizers for us?
+Brian Walsh (6:16 P.M.): Sure, go ahead. Anything without mushrooms is fine with me.
+Q: Where is Ms. Petrov?
++ At a restaurant
+- At the office
+- On a bus
+- At home
+# 식당에 도착
+Q: Why will Carla be late?
++ She has to keep working.
+- Her bus is delayed.
+- She forgot the address.
+- She is not feeling well.
+# 7시까지 사무실에 있어야 함
+Q: At 6:16 P.M., what does Mr. Walsh mean when he writes, "Sure, go ahead"?
++ Ms. Petrov can order food now.
+- Ms. Petrov should leave the restaurant.
+- He agrees to meet Carla at the office.
+- He wants to cancel the dinner.
+# 전채 요리를 주문해도 된다는 뜻
+
+=== 7 | article
+~~~ Article
+New Ferry Route Connects Island Towns
+
+SALTMARSH (June 2) — A new ferry route between Saltmarsh and Gull Island began operating on Monday. Before, island residents had to travel through the port of Whitby, which added more than an hour to the trip. [1]
+
+The new ferry makes the crossing in 35 minutes and runs six times a day in each direction. [2] It can carry up to 200 passengers and 30 cars.
+
+Local businesses on Gull Island expect the route to bring more visitors this summer. [3] "Many tourists didn't come before because the trip was too long," said café owner Elise Martin. [4]
+Q: What is the article mainly about?
++ A new transportation service
+- A new café on Gull Island
+- The closing of a port
+- A change in ferry ticket prices
+# 새 페리 노선
+Q: How long does the new ferry crossing take?
++ 35 minutes
+- More than an hour
+- 30 minutes
+- Six hours
+# makes the crossing in 35 minutes
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Tickets cost $12 for adults and $30 for a car with a driver."
+- [1]
++ [2]
+- [3]
+- [4]
+# 운항 정보(시간·횟수) 바로 뒤의 요금 정보
+Q: What do Gull Island businesses expect?
++ An increase in tourists
+- Higher rent
+- Fewer customers
+- More ferry jobs
+# 여름에 방문객이 늘 것
+
+=== 7 | form
+~~~ Form
+Corvin Fitness — Class Registration
+
+Member name: Hannah Ito
+Membership number: 22097
+Phone: 555-0161
+
+| Class | Day | Time | Instructor |
+| Yoga for Beginners | Monday | 7:00 P.M. | S. Patel |
+| Spin | Wednesday | 6:30 A.M. | R. Moss |
+| Pilates | Saturday | 10:00 A.M. | S. Patel |
+
+Payment: Included in membership
+Note: Classes fill quickly. Members who miss two classes without notice will lose their spot.
+Q: How many classes is Ms. Ito registering for?
++ Three
+- Two
+- One
+- Four
+# 표에 세 수업
+Q: Which class takes place in the early morning?
++ Spin
+- Yoga for Beginners
+- Pilates
+- None of them
+# 수요일 오전 6시 30분
+Q: What is stated about missed classes?
++ Members may lose their place after missing two classes without notice.
+- Members must pay a fee for each missed class.
+- Missed classes can be made up on Saturdays.
+- Instructors will call members who miss classes.
+# 연락 없이 두 번 빠지면 자리를 잃음
+
+=== 7 | letter
+~~~ Letter
+Dear Ms. Okonkwo,
+
+We are pleased to inform you that your article, "Water-Saving Methods for Small Farms," has been accepted for publication in the spring issue of Modern Agriculture Review.
+
+Our editor will send you a few suggested changes within the next two weeks. Please review them and return the final version by February 28. The issue will be published on April 15, and you will receive five free copies.
+
+Thank you for your contribution. We hope to see more of your work in the future.
+
+Sincerely,
+Gerald Pratt
+Managing Editor
+Q: What is the main purpose of the letter?
++ To tell a writer that her work will be published
+- To reject an article
+- To invite a writer to a conference
+- To ask a writer to subscribe to a magazine
+# 기사 게재 결정 알림
+Q: What will Ms. Okonkwo receive within two weeks?
++ Suggested changes to her article
+- Five free copies
+- A payment
+- A contract
+# 2주 안에 수정 제안
+Q: When will the issue be published?
++ On April 15
+- On February 28
+- In two weeks
+- In the summer
+# April 15
+
+=== 7 | advertisement+e-mail
+~~~ Advertisement
+Bright Smile Photography — Family Portrait Days
+
+Book a 30-minute family photo session in our studio on Saturday, October 18, or Sunday, October 19. Each session includes:
+- Up to 8 people
+- 10 edited digital photos
+- One 20 x 30 cm printed portrait
+
+Price: $120. Additional people can be added for $10 each. Outdoor sessions in Corbin Park are available for an extra $40. Book by October 10 at www.brightsmilephoto.com.
+~~~ E-mail
+To: bookings@brightsmilephoto.com
+From: Javier Morales
+Date: October 6
+Subject: Family session
+
+Hello,
+
+I would like to book a family portrait session on Sunday, October 19. There will be ten of us, including my parents and my sister's family. We would love to have the photos taken outdoors in Corbin Park if the weather is nice.
+
+Could you tell me what time slots are available that day?
+
+Thank you,
+Javier Morales
+Q: What is included in each session?
++ A printed photograph
+- A photo album
+- Ten printed portraits
+- A park permit
+# 20 x 30 cm 인화 사진 한 장
+Q: Why did Mr. Morales send the e-mail?
++ To make a booking
+- To change an existing appointment
+- To complain about some photos
+- To ask about prices for a wedding
+# 가족 사진 예약
+Q: How much would Mr. Morales's session cost if it is held outdoors?
++ $180
+- $120
+- $140
+- $160
+# $120 + 추가 2명 $20 + 야외 $40
+Q: What is indicated about Mr. Morales's request?
++ It was sent before the booking deadline.
+- It is for a weekday session.
+- It is for fewer than eight people.
+- It requests a studio session only.
+# 10월 6일 → 10월 10일 마감 전
+Q: What does Mr. Morales ask about?
++ Available times
+- Clothing suggestions
+- Payment methods
+- Parking near the park
+# 그날 가능한 시간대

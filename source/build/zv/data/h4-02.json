@@ -1,0 +1,180 @@
+{
+  "id": "zh.hsk4.02",
+  "level": 4,
+  "topicNumber": 2,
+  "nameKo": "직장·조직 운영",
+  "nameEn": "Work",
+  "words": [
+    {
+      "id": "zh.hsk.8ba1-5212",
+      "rank": 1,
+      "hanzi": "计划",
+      "pinyin": "jìhuà",
+      "en": "plan; to plan",
+      "ko": "계획, 계획하다",
+      "image": "zv/art/h4/02-01.webp",
+      "pictureDescriptionEn": "Planning calendar with checklist and pencil.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6d3b-52a8",
+      "rank": 2,
+      "hanzi": "活动",
+      "pinyin": "huódòng",
+      "en": "activity",
+      "ko": "활동, 행사",
+      "image": "zv/art/h4/02-02.webp",
+      "pictureDescriptionEn": "Community group doing an organized activity.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5355-4f4d",
+      "rank": 3,
+      "hanzi": "单位",
+      "pinyin": "dānwèi",
+      "en": "work unit",
+      "ko": "직장, 소속 기관",
+      "image": "zv/art/h4/02-03.webp",
+      "pictureDescriptionEn": "One work unit depicted as a workplace with a team inside.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7ba1-7406",
+      "rank": 4,
+      "hanzi": "管理",
+      "pinyin": "guǎnlǐ",
+      "en": "to manage",
+      "ko": "관리하다",
+      "image": "zv/art/h4/02-04.webp",
+      "pictureDescriptionEn": "Manager coordinating workers with task cards.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4eba-5458",
+      "rank": 5,
+      "hanzi": "人员",
+      "pinyin": "rényuán",
+      "en": "personnel",
+      "ko": "인원, 직원",
+      "image": "zv/art/h4/02-05.webp",
+      "pictureDescriptionEn": "Small group of staff wearing badges.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4efb-52a1",
+      "rank": 6,
+      "hanzi": "任务",
+      "pinyin": "rènwu",
+      "en": "task",
+      "ko": "임무, 과업",
+      "image": "zv/art/h4/02-06.webp",
+      "pictureDescriptionEn": "Assigned task clipped to checklist.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e3e-884c",
+      "rank": 7,
+      "hanzi": "举行",
+      "pinyin": "jǔxíng",
+      "en": "to hold an event",
+      "ko": "개최하다, 거행하다",
+      "image": "zv/art/h4/02-07.webp",
+      "pictureDescriptionEn": "People holding a scheduled meeting.",
+      "artSource": "new-illustration",
+      "senseHintEn": "An event takes place.",
+      "senseHintKo": "행사가 열려요."
+    },
+    {
+      "id": "zh.hsk.76ee-6807",
+      "rank": 8,
+      "hanzi": "目标",
+      "pinyin": "mùbiāo",
+      "en": "goal",
+      "ko": "목표",
+      "image": "zv/art/h4/02-08.webp",
+      "pictureDescriptionEn": "Arrow hits bullseye target.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8d1f-8d23",
+      "rank": 9,
+      "hanzi": "负责",
+      "pinyin": "fùzé",
+      "en": "to be in charge",
+      "ko": "책임지다, 담당하다",
+      "image": "zv/art/h4/02-09.webp",
+      "pictureDescriptionEn": "Responsible person taking charge of a task.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.52a0-5165",
+      "rank": 10,
+      "hanzi": "加入",
+      "pinyin": "jiārù",
+      "en": "to join",
+      "ko": "가입하다, 합류하다",
+      "image": "zv/art/h4/02-10.webp",
+      "pictureDescriptionEn": "New member joins a circle of teammates.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7ecf-9a8c",
+      "rank": 11,
+      "hanzi": "经验",
+      "pinyin": "jīngyàn",
+      "en": "experience",
+      "ko": "경험",
+      "image": "zv/art/h4/02-11.webp",
+      "pictureDescriptionEn": "Seasoned craftsperson showing well-used tools and finished work.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.90e8-95e8",
+      "rank": 12,
+      "hanzi": "部门",
+      "pinyin": "bùmén",
+      "en": "department",
+      "ko": "부서",
+      "image": "zv/art/h4/02-12.webp",
+      "pictureDescriptionEn": "One highlighted department on organization chart.",
+      "artSource": "new-illustration",
+      "senseHintEn": "A division inside one organization.",
+      "senseHintKo": "한 조직 안의 부서예요."
+    },
+    {
+      "id": "zh.hsk.804c-4e1a",
+      "rank": 13,
+      "hanzi": "职业",
+      "pinyin": "zhíyè",
+      "en": "occupation",
+      "ko": "직업",
+      "image": "zv/art/h4/02-13.webp",
+      "pictureDescriptionEn": "Adult with several career tools around them.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8d23-4efb",
+      "rank": 14,
+      "hanzi": "责任",
+      "pinyin": "zérèn",
+      "en": "responsibility",
+      "ko": "책임",
+      "image": "zv/art/h4/02-14.webp",
+      "pictureDescriptionEn": "Worker carefully guards assigned key, duty.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e3e-529e",
+      "rank": 15,
+      "hanzi": "举办",
+      "pinyin": "jǔbàn",
+      "en": "to organize and host",
+      "ko": "(행사를) 열다, 주최하다",
+      "image": "zv/art/h4/02-15.webp",
+      "pictureDescriptionEn": "Organizers set up and host a public event.",
+      "artSource": "new-illustration",
+      "senseHintEn": "An organizer hosts the event.",
+      "senseHintKo": "주최 측이 행사를 개최해요."
+    }
+  ]
+}

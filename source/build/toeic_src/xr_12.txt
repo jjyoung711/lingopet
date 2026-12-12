@@ -1,0 +1,31 @@
+// rc_12 해설
+prominently|이 상품들이 매장 입구 근처에 눈에 잘 띄게 진열되도록 해 주세요.|are ___ displayed: 과거분사를 꾸미는 부사 → prominently(눈에 띄게).|prominent는 형용사, prominence·prominences는 명사예요.
+If they have not arrived by Friday|홍보용 간판은 어제 매장으로 발송되었습니다. 금요일까지 도착하지 않으면 창고로 연락하세요.|창고에 연락할 '조건' → 금요일까지 안 오면.|매우 커서, 비쌌지만, 치워 두면은 창고에 연락할 이유와 연결되지 않아요.
+higher|작년 행사가 매우 성공적이었기에 올해는 더 높은 매출을 기대합니다.|even + 비교급 → higher. even은 비교급을 강조해요.|high는 원급, highest는 최상급, highly는 부사라 even 뒤 비교 구문에 맞지 않아요.
+Please schedule additional staff|(행사 첫 주말에 직원을 추가로 배치해 주세요.)|매출 증가 예상 → 그에 대비한 지시(직원 추가)가 자연스러운 마무리예요.|회사 창립, 미술용품 생산국, 창고 휴무는 흐름과 관계없어요.
+included|물과 기본 도구는 임대료에 포함되어 있습니다.|are ___ in: 수동 '포함되어 있다' → included.|including은 능동 -ing, include는 be 뒤에 못 오고, inclusion은 명사예요.
+Last year, all plots were rented|텃밭은 선착순으로 배정합니다. (작년에는 일주일 만에 모두 대여되었습니다.)|선착순 안내 → 빨리 신청해야 하는 이유를 덧붙이는 흐름이에요.|토마토 재배, 수영장, 잡초 뽑기는 신청 안내 흐름과 맞지 않아요.
+properly|제대로 관리되지 않은 텃밭은 대기 명단의 다른 사람에게 넘어갈 수 있습니다.|not ___ cared for: 과거분사를 꾸미는 부사 → properly.|proper는 형용사, property는 '재산', propriety는 '예의'예요.
+waiting|대기 명단에 있는 사람에게 넘어갈 수 있습니다.|the ___ list: waiting list = 대기 명단(복합명사).|wait은 동사, waited는 과거분사, waits는 3인칭이에요.
+To announce changes to opening|will be closed on Thursday, November 27 ~ On Friday, November 28, ~ 9 A.M. to 1 P.M. only|연휴 운영 시간 변경 공지예요.|키오스크는 원래 있던 것이고, 우편 요금이나 선물 광고는 없어요.
+9 A.M. to 1 P.M.|On Friday, November 28, the office will be open from 9 A.M. to 1 P.M. only.|28일은 9시~1시.|8~6시는 평일 정규, 9~12시는 토요일 정규, 휴무는 27일이에요.
+It can be used even when the office|The self-service kiosk in the lobby will be available at all times.|항상 이용 가능 → 문을 닫아도 쓸 수 있어요.|철거, 건물 밖 위치(로비 안), 택배 수령 전용은 틀려요.
+To confirm a service and mention|Thank you for renewing your lawn care service ~ This season, we are also offering a new service|갱신 확인 + 새 서비스 소개예요.|작년 대금 청구, 계약 해지, 구직이 아니에요.
+Once a week|Our crew will begin weekly visits|weekly = 일주일에 한 번.|주 2회, 월 1회, 매일은 틀려요.
+He has used the company before|Because you are a returning customer, you can add this service at a 25 percent discount.|returning customer = 기존 고객.|조기 갱신, 이웃 추천, 넓은 정원은 할인 이유가 아니에요.
+It recently started offering|This season, we are also offering a new service: planting and caring for flower beds.|이번 시즌 새 서비스(화단 관리) 시작.|연중 작업(4~10월만), 작년 창업, 화요일만 작업은 틀려요.
+A member of the IT staff|The computer is set up, but her e-mail account won't be active until this afternoon. / I'll send her the login details|컴퓨터 설치, 이메일 계정, 로그인 정보 → IT 직원이에요.|인턴 본인, 안전 교육 강사, 투어 가이드라는 단서는 없어요.
+The intern will not need e-mail|Jamal: her e-mail account won't be active until this afternoon. → Olga: That's OK. She'll spend the morning on the building tour and safety training.|오전엔 투어와 교육이라 이메일이 필요 없다는 뜻이에요.|컴퓨터는 이미 설치됐고, 내일 시작이나 계정 빌려주기는 아니에요.
+Send login information|I'll send her the login details by two.|2시까지 로그인 정보를 보내요.|투어, 면접, 컴퓨터 주문은 아니에요.
+A company's plan to open a new office|Novaline Software ~ will open an office in downtown Riverside this fall.|회사의 새 사무실 개설 기사예요.|병원 개원(병원용 앱 회사일 뿐), 임대료 변화, 대학 프로그램은 주제가 아니에요.
+Office space is less expensive|because of its excellent university and its lower office rents|낮은 임대료 → 사무 공간이 더 저렴.|CEO 고향, 병원 수, 세금 혜택은 언급되지 않았어요.
+[4]|Mayor Joan Pike said the jobs would help keep young graduates in the area. [4]|넣을 문장 '많은 컴퓨터공학 졸업생이 일자리를 찾아 도시를 떠난다'는 '졸업생을 지역에 붙잡아 둘 것'의 배경 설명이에요.|[1]·[2]는 회사 측 이야기, [3]은 시장의 발언 전이라 졸업생 이야기와 연결되지 않아요.
+In September|Novaline plans to begin hiring in September.|9월 채용 시작.|7월은 기사 날짜, 2년은 150명 고용 목표 기간, 겨울은 언급되지 않았어요.
+A fitness competition|Our second annual step challenge|걷기 챌린지 = 운동 대회.|구내식당, 보험, 자선 걷기는 아니에요.
+A device for counting steps|Each participant will receive a free step counter|step counter = 걸음 수 세는 기기.|상품권, 점심 쿠폰(우승 팀 상품), 티셔츠는 아니에요.
+By the average steps of its members|The team with the highest average number of steps per person will win|1인당 평균 걸음 수로 정해요.|팀원 수, 투표, 속도는 기준이 아니에요.
+To ask about the time of his talk|Are you speaking at the 10 o'clock session today?|10시 발표가 맞는지 물었어요.|점심 초대, 슬라이드, 길 안내는 아니에요.
+The printed program is out of date|the printed program still shows you at ten / The online version was updated last night|인쇄본은 아직 옛 시간 → 최신이 아니에요.|취소된 세션, 온라인 프로그램 누락, 아픈 연사는 없어요.
+Ask organizers to display a notice|I'll ask the organizers to post a notice at the entrance.|post a notice → display a notice.|직접 인쇄, 주제 변경, 10시 발표는 아니에요.
+At 1:30 P.M.|문자: I switched with Dr. Kim. I'm in the afternoon now. / 일정표: 1:30 P.M. Dr. Sun-hee Kim|두 문서 연계: Kim 박사와 바꿨으니 Kim 박사 자리인 1시 30분.|10시는 원래 시간, 11시·3시는 다른 사람 자리예요.
+Public Parks|문자: I switched with Dr. Kim. / 일정표: Dr. Sun-hee Kim — Public Parks|두 문서 연계: 10시에는 Kim 박사가 발표 → 주제는 Public Parks.|Smart Traffic Lights는 Grant 씨 주제(오후로 이동), Green Rooftops는 9시, Bike Lanes는 3시예요.

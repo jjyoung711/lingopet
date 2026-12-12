@@ -1,0 +1,32 @@
+// rc_09 해설
+report|오전 9시에 본관 안내 데스크로 와 주세요. 제가 마중 나가겠습니다.|Please + 동사원형(명령문) → report. report at/to = ~에 도착을 알리다(출근하다).|reports는 3인칭, reported·reporting은 please 뒤 명령문 동사가 못 돼요.
+In the afternoon, you will attend|첫날 노트북과 출입증을 받고 팀과 점심을 먹습니다. (오후에는 짧은 오리엔테이션에 참석합니다.)|첫날 일정(오전 → 점심)에 이어 '오후' 일정이 오는 흐름이에요.|회사 창립 연도, 퇴사 시 출입증 반납, 조식 시간은 첫날 일정 흐름과 맞지 않아요.
+hesitate|월요일 전에 궁금한 점이 있으면 망설이지 말고 연락하세요.|do not + 동사원형 → hesitate. do not hesitate to = 주저 말고 ~하세요.|hesitation은 명사, hesitant는 형용사, hesitantly는 부사예요.
+working|함께 일하게 되기를 기대합니다.|look forward to + -ing → working. to는 전치사예요.|work는 동사원형이라 틀리고(대표 함정), worked·works도 to 뒤에 못 와요.
+lack|나무는 주로 그늘이 부족한 동네에 심을 예정이다.|neighborhoods that ___ shade: 관계절 동사 + 선행사 neighborhoods(복수) → lack.|lacks는 단수 동사, lacking은 동사가 아니고, lacked by는 수동이라 목적어 shade를 못 가져요.
+In addition|나무는 여름 기온을 몇 도 낮출 수 있다. 게다가 대기 오염을 줄이고 걷기 좋은 거리를 만든다.|장점 1(기온) + 장점 2(오염·보행) → 추가의 In addition.|However는 대조, Instead는 대체, Otherwise는 '그렇지 않으면'이에요.
+City workers will plant|주민은 앞마당에 심을 나무를 무료로 신청할 수 있다. (시 직원이 집주인 비용 없이 심어 준다.)|무료 나무 신청 → 심는 방법 안내가 이어지는 게 자연스러워요.|예산 승인, 나무 수명, 공원 운영 시간은 신청 안내 흐름과 관계없어요.
+can be made|신청은 3월 31일까지 시 웹사이트에서 할 수 있다.|주어 Requests는 '만들어지는' 대상 → 조동사 + 수동 can be made.|can make는 능동이라 목적어가 필요하고, making은 동사가 아니며, have made도 능동이에요.
+People attending a conference|Free shuttle buses ~ during the International Packaging Conference|학회 참석자를 위한 셔틀 안내예요.|호텔 직원, 버스 기사, 컨벤션 센터 직원 대상이 아니에요.
+A conference badge|Attendees must show their conference badge when boarding.|학회 배지.|호텔 키, 버스표, 운전면허증은 요구하지 않아요.
+They can also ride the shuttle|Attendees staying at other hotels may also use the service.|다른 호텔 투숙객도 이용 가능.|요금, 별도 등록, 전용 셔틀은 언급되지 않았어요.
+The usual meeting room is not|Because the library meeting room is being painted, we will meet at Corner Café|도서관 회의실 페인트칠 때문이에요.|영구 폐관, 거리, 초청 연사는 이유가 아니에요.
+A room has been set aside|The café owner has kindly reserved the back room for us.|reserved → set aside(따로 잡아 두다).|11일 휴무, Fuller 씨 소유, 도서관 안은 모두 틀려요.
+Part of a book|we'll focus mostly on the first half of the book|책의 앞부분 = part of a book.|작가 전기, 도서관 행사, 내년 도서 목록이 아니에요.
+There was an accident|He's stuck behind an accident on Highway 4.|고속도로 사고 때문이에요.|길을 잃음, 고장, 창고 폐쇄는 아니에요.
+He wants to know when the truck|Ji-woo: He's stuck behind an accident ~ → Owen: Any idea how long? → He thinks about forty minutes.|얼마나 걸릴지 = 트럭이 언제 올지 묻는 말이에요.|고속도로 길이, 재고 조사 시간, 기사 근속 기간을 물은 게 아니에요.
+Inform a store about|I'll let the store know the shipment will be late.|let the store know → inform a store.|재고 조사는 Clarke 씨가 하고, 창고 운전이나 경찰 신고는 없어요.
+The installation of solar panels|The school board approved the $3.2 million project (태양광 패널 설치)|태양광 패널 설치 사업 승인.|새 학교, 교사 급여, 버스 구매가 아니에요.
+To purchase learning materials|The money saved on energy bills will be used to buy new computers and books.|컴퓨터와 책 → 학습 자료.|지붕 수리, 교사 채용, 학비 인하는 아니에요.
+[1]|the panels are expected to cover about 60 percent of the schools' electricity needs. [1]|넣을 문장 '이것으로 연 40만 달러 넘게 절약할 수 있다'의 This = 전기의 60% 충당. 뒤 문장 '절약한 돈'으로도 자연스럽게 이어져요.|[2]는 이미 절약한 돈의 사용처 뒤, [3]·[4]는 수업 활용 이야기예요.
+A sink is not draining properly|The kitchen sink drains very slowly|싱크대 물이 잘 안 빠져요.|식기세척기는 작동은 하고, 창문이나 난방 문제는 없어요.
+About a week before the request|This started about a week ago. (요청일 3월 4일 기준)|약 일주일 전 시작.|3월 4일은 요청일, 몇 달 전이나 전날은 아니에요.
+She allows workers to enter|Permission to enter when I am not home: Yes|부재 중 출입 허락 = Yes.|연락은 평일 '저녁'이 좋고, 이사 계획이나 이전 요청은 나오지 않아요.
+To invite someone to an orientation|would like to invite you to our next volunteer orientation|봉사자 오리엔테이션 초대 편지예요.|기부 감사, 유급 일자리, 입양 행사 공지가 아니에요.
+Select the tasks he wants|choose the activities you would like to help with|하고 싶은 활동을 고른다 → select the tasks.|입양, 개 산책(고를 활동 중 하나일 뿐), 다른 봉사자 면접은 아니에요.
+Wear suitable shoes|Please wear comfortable clothes and closed-toe shoes.|앞이 막힌 신발 → 알맞은 신발.|준비물, 10시 전 도착, 참석 확인 전화는 요구하지 않았어요.
+It has a separate entrance|includes its own entrance and sound system|its own entrance → separate entrance.|최대 24명(30명 아님), 주말 전용이라는 말은 없고, 보증금 $200이 필요해요.
+Deluxe|웹페이지: Deluxe (4 courses) / 리뷰: everyone chose the four-course menu|두 문서 연계: 4코스 = Deluxe.|Classic은 3코스, Chef's Table은 6코스예요.
+$1,080|리뷰: There were 18 of us / 웹페이지: Deluxe $60 per person|18명 × $60 = $1,080.|$810은 $45×18, $1,530은 $85×18, $960은 $60×16으로 계산한 값이에요.
+The group had more than 15 people|웹페이지: Groups of 16 or more receive a complimentary dessert platter. / 리뷰: 18 of us|두 문서 연계: 18명 ≥ 16명 → 무료 디저트.|휴일 프로모션, 직원 실수, 리뷰 작성은 이유가 아니에요.
+helpful and watchful|the staff were attentive without being intrusive|attentive = 세심하게 신경 쓰는 → helpful and watchful.|nervous(긴장한), quiet(조용한), formal(격식 있는)은 attentive의 뜻이 아니에요.

@@ -1,0 +1,211 @@
+{
+  "id": "zh.hsk1.01",
+  "level": 1,
+  "topicNumber": 1,
+  "nameKo": "사람·자기소개",
+  "nameEn": "People",
+  "words": [
+    {
+      "id": "zh.hsk.662f",
+      "rank": 1,
+      "hanzi": "是",
+      "pinyin": "shì",
+      "en": "to be",
+      "ko": "~이다",
+      "image": "zv/art/h1/01-01.webp",
+      "pictureDescriptionEn": "A student holds up a badge with a portrait that matches their face.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Use it between a person and their identity.",
+      "senseHintKo": "사람과 그 사람의 신분을 이어 줘요."
+    },
+    {
+      "id": "zh.hsk.6211",
+      "rank": 2,
+      "hanzi": "我",
+      "pinyin": "wǒ",
+      "en": "I; me",
+      "ko": "나, 저",
+      "image": "zv/art/h1/01-02.webp",
+      "pictureDescriptionEn": "A girl points to her own chest.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The speaker is pointing at themself.",
+      "senseHintKo": "말하는 사람이 자신을 가리켜요."
+    },
+    {
+      "id": "zh.hsk.4eba",
+      "rank": 3,
+      "hanzi": "人",
+      "pinyin": "rén",
+      "en": "person",
+      "ko": "사람",
+      "image": "zv/art/h1/01-03.webp",
+      "pictureDescriptionEn": "One individual stands alone.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b02-8"
+    },
+    {
+      "id": "zh.hsk.4f60",
+      "rank": 4,
+      "hanzi": "你",
+      "pinyin": "nǐ",
+      "en": "you (singular)",
+      "ko": "너",
+      "image": "zv/art/h1/01-04.webp",
+      "pictureDescriptionEn": "The speaker points to the one person they are addressing.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The speaker addresses one listener.",
+      "senseHintKo": "한 사람에게 직접 말해요."
+    },
+    {
+      "id": "zh.hsk.4ed6",
+      "rank": 5,
+      "hanzi": "他",
+      "pinyin": "tā",
+      "en": "he; him",
+      "ko": "그, 그 남자",
+      "image": "zv/art/h1/01-05.webp",
+      "pictureDescriptionEn": "A girl points out a boy to someone else.",
+      "artSource": "new-illustration",
+      "senseHintEn": "A third person is being pointed out. He is male.",
+      "senseHintKo": "대화에 나온 제3의 남자를 가리켜요.",
+      "spokenEquivalents": [
+        "她",
+        "它"
+      ]
+    },
+    {
+      "id": "zh.hsk.6211-4eec",
+      "rank": 6,
+      "hanzi": "我们",
+      "pinyin": "wǒmen",
+      "en": "we; us",
+      "ko": "우리",
+      "image": "zv/art/h1/01-06.webp",
+      "pictureDescriptionEn": "Three friends point toward themselves.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b16-6",
+      "senseHintEn": "The group includes the speaker.",
+      "senseHintKo": "말하는 사람도 이 무리에 들어가요."
+    },
+    {
+      "id": "zh.hsk.4e2d-56fd",
+      "rank": 7,
+      "hanzi": "中国",
+      "pinyin": "Zhōngguó",
+      "en": "China",
+      "ko": "중국",
+      "image": "zv/art/h1/01-07.webp",
+      "pictureDescriptionEn": "The outline of a country appears in red with its flag.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4ed6-4eec",
+      "rank": 8,
+      "hanzi": "他们",
+      "pinyin": "tāmen",
+      "en": "they; them",
+      "ko": "그들",
+      "image": "zv/art/h1/01-08.webp",
+      "pictureDescriptionEn": "An observer points toward two people at a distance.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The speaker indicates a group over there.",
+      "senseHintKo": "말하는 사람이 저쪽의 여러 사람을 가리켜요.",
+      "spokenEquivalents": [
+        "她们",
+        "它们"
+      ]
+    },
+    {
+      "id": "zh.hsk.5979",
+      "rank": 9,
+      "hanzi": "她",
+      "pinyin": "tā",
+      "en": "she; her",
+      "ko": "그녀, 그 여자",
+      "image": "zv/art/h1/01-09.webp",
+      "pictureDescriptionEn": "A boy points out a girl to someone else.",
+      "artSource": "new-illustration",
+      "senseHintEn": "A third person is being pointed out. She is female.",
+      "senseHintKo": "대화에 나온 제3의 여자를 가리켜요.",
+      "spokenEquivalents": [
+        "他",
+        "它"
+      ]
+    },
+    {
+      "id": "zh.hsk.8c01",
+      "rank": 10,
+      "hanzi": "谁",
+      "pinyin": "shéi/shuí",
+      "en": "who",
+      "ko": "누구",
+      "image": "zv/art/h1/01-10.webp",
+      "pictureDescriptionEn": "A head silhouette has a question mark above it.",
+      "artSource": "existing-wordart",
+      "existingArtId": "wa:b15-9"
+    },
+    {
+      "id": "zh.hsk.4f60-4eec",
+      "rank": 11,
+      "hanzi": "你们",
+      "pinyin": "nǐmen",
+      "en": "you (plural)",
+      "ko": "너희, 여러분",
+      "image": "zv/art/h1/01-11.webp",
+      "pictureDescriptionEn": "The speaker faces two listeners and gestures to both of them.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The speaker addresses more than one listener.",
+      "senseHintKo": "두 사람 이상에게 직접 말해요."
+    },
+    {
+      "id": "zh.hsk.56fd",
+      "rank": 12,
+      "hanzi": "国",
+      "pinyin": "guó",
+      "en": "country",
+      "ko": "나라",
+      "image": "zv/art/h1/01-12.webp",
+      "pictureDescriptionEn": "One territory is highlighted on a map among its neighbors.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5c81",
+      "rank": 13,
+      "hanzi": "岁",
+      "pinyin": "suì",
+      "en": "years old",
+      "ko": "살(나이를 세는 단위)",
+      "image": "zv/art/h1/01-13.webp",
+      "pictureDescriptionEn": "A child shows their age on their fingers beside a birthday cake.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5927-5bb6",
+      "rank": 14,
+      "hanzi": "大家",
+      "pinyin": "dàjiā",
+      "en": "everyone",
+      "ko": "모두, 여러분",
+      "image": "zv/art/h1/01-14.webp",
+      "pictureDescriptionEn": "A group of people all wave together.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Include everyone present.",
+      "senseHintKo": "그 자리에 있는 사람을 모두 가리켜요."
+    },
+    {
+      "id": "zh.hsk.53eb",
+      "rank": 15,
+      "hanzi": "叫",
+      "pinyin": "jiào",
+      "en": "to be called; to call",
+      "ko": "~이라고 불리다, 부르다",
+      "image": "zv/art/h1/01-15.webp",
+      "pictureDescriptionEn": "A person introduces themself by indicating a name badge.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Use it to introduce a name.",
+      "senseHintKo": "이름을 소개할 때 써요.",
+      "depictedSenseEn": "to be called",
+      "depictedSenseKo": "~이라고 불리다"
+    }
+  ]
+}

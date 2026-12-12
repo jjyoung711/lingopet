@@ -1,0 +1,813 @@
+// TOPIK 1~6 (11–20)
+일곱||seven (before a counter)
+일어납니다|일어나다|get up (formal)
+세수||washing one's face
+먹습니다|먹다|eat (formal)
+여덟||eight (before a counter)
+나갑니다|나가다|go out, leave (formal)
+이름||name
+유나|Yuna|Yuna (name)
+중국||China
+노래||song
+잘합니다|잘하다|does well (formal)
+스물네||twenty-four (before a counter)
+물||water
+과자||snack, cookie
+삽니다|사다|buy (formal)
+편합니다|편하다|is convenient (formal)
+친절합니다|친절하다|is kind (formal)
+비||rain
+옵니다|오다|comes; (rain) falls (formal)
+우산||umbrella
+가지고|가지다|with, taking
+와서|오다|because (it) came
+추웠습니다|춥다|was cold (formal)
+따뜻한|따뜻하다|warm
+차||tea; car
+마셨습니다|마시다|drank (formal)
+내일||tomorrow
+맑을|맑다|will be clear
+크고|크다|is big, and
+아름답습니다|아름답다|is beautiful (formal)
+식당||restaurant, cafeteria
+학생||student
+백화점||department store
+가방||bag
+싶었습니다|싶다|wanted to (formal)
+드는|들다|that (I) like (마음에 들다)
+있었습니다|있다|there was (formal)
+비쌌습니다|비싸다|was expensive (formal)
+사기|사다|buying (noun form)
+했습니다|하다|did; decided (formal)
+께||to (honorific of 에게)
+전화||phone call
+건강하십니다|건강하다|is healthy (honorific formal)
+이야기했습니다|이야기하다|talked (formal)
+보고|보다|see (and); want to see, miss
+고향||hometown
+가겠습니다|가다|will go (formal)
+수요일||Wednesday
+수영||swimming
+축구||soccer
+기분||feeling, mood
+그리고||and
+잡니다|자다|sleep (formal)
+선물||present, gift
+서점||bookstore
+가서|가다|go and
+좋아하면|좋아하다|if (they) like
+좋겠습니다|좋다|I hope, it would be nice (formal)
+비빔밥||bibimbap
+냉면||cold noodles
+먹었습니다|먹다|ate (formal)
+나왔습니다|나오다|came out (formal)
+매웠지만|맵다|was spicy, but
+오고|오다|come (and); want to come
+동아리||club
+회원||member
+찾습니다|찾다|look for (formal)
+들어올|들어오다|(can) come in, join
+매주||every week
+목요일||Thursday
+학생회관||student union building
+모입니다|모이다|gather (formal)
+카메라||camera
+없어도|없다|even if (you) don't have
+괜찮습니다|괜찮다|is okay (formal)
+신청해|신청하다|apply, sign up
+떡볶이||tteokbokki (spicy rice cakes)
+봤어요|보다|saw; tried (polite)
+만드는|만들다|making
+찾았어요|찾다|found (polite)
+떡||rice cake
+어묵||fish cake
+고추장||red pepper paste
+맛||taste, flavor
+냈어요|내다|made, produced (polite)
+맛있다고|맛있다|that (it) is delicious
+김밥||gimbap (rice rolls)
+지갑||wallet
+학생증||student ID
+있었어요|있다|there was (polite)
+걱정||worry
+돼서|되다|because (it) became
+전화했어요|전화하다|called (polite)
+다행히||fortunately
+찾아|찾다|find
+찾으러|찾다|to pick up, to find
+소풍||picnic
+꽃||flower
+피어서|피다|because (they) bloomed
+예뻤어요|예쁘다|was pretty (polite)
+게임||game
+오셔서|오다|came (honorific) and
+찍어|찍다|take (a photo)
+하숙집||boarding house
+살아요|살다|live (polite)
+아주머니||middle-aged woman, landlady
+해|하다|do, make
+맛있어서|맛있다|because (it) is delicious
+배웠어요|배우다|learned (polite)
+실례합니다|실례하다|excuse me (formal)
+서울역|Seoul-yeok|Seoul Station
+어떻게||how
+가요|가다|go (polite)
+서||at, from (short for 에서)
+4호선||Line 4
+타세요|타다|take, ride (polite request)
+정거장||stop, station
+이에요|이다|is (polite)
+걸어가면|걸어가다|if (you) walk
+얼마나||how long, how much
+걸려요|걸리다|takes (time) (polite)
+이십||twenty
+새해||new year
+되어서|되다|because (it) became
+세웠어요|세우다|made (plans) (polite)
+운동하려고|운동하다|intending to exercise
+조금씩||little by little
+모으고|모으다|save (and); want to save
+아파서|아프다|because (it) hurts
+치과||dentist
+가야|가다|have to go
+예약했어요|예약하다|made a reservation (polite)
+예약||reservation, appointment
+세||three (before a counter)
+예요|이다|is (polite)
+그날||that day
+끝나서|끝나다|because (it) ends
+괜찮아요|괜찮다|is okay (polite)
+무섭지만|무섭다|is scary, but
+기숙사||dormitory
+룸메이트||roommate
+일본||Japan
+온|오다|who came
+이야기해요|이야기하다|talk (polite)
+먹어요|먹다|eat (polite)
+재미있고|재미있다|is fun, and
+편해요|편하다|is comfortable (polite)
+추석||Chuseok (Korean harvest festival)
+따뜻하게|따뜻하다|warmly
+맞아|맞다|welcome, greet
+송편||songpyeon (half-moon rice cakes)
+먹었어요|먹다|ate (polite)
+명절||(traditional) holiday
+경험할|경험하다|(to) experience
+좋았어요|좋다|was good (polite)
+화요일||Tuesday
+점검||inspection
+까지입니다|까지이다|is until (formal)
+이용할|이용하다|(to) use
+없습니다|없다|there is not; cannot (formal)
+불편하시더라도|불편하다|even if it is inconvenient (honorific)
+이용해|이용하다|use
+주시기|주다|(please) do for us (honorific noun form)
+바랍니다|바라다|we ask, hope (formal)
+여러분||everyone
+양해||understanding
+부탁드립니다|부탁드리다|we ask (humble formal)
+지난달||last month
+중고차||used car
+샀다|사다|bought (plain)
+비싸서|비싸다|because (it) was expensive
+없었다|없다|could not; there was not (plain)
+비교한|비교하다|having compared
+골랐다|고르다|chose (plain)
+생기니까|생기다|since (I) got
+편해졌다|편해지다|became convenient (plain)
+기름값||gas price
+들어서|들다|because (it) costs
+부담스럽다|부담스럽다|is burdensome (plain)
+그동안||all this time
+감사했습니다|감사하다|thank you (for everything) (formal)
+왔을|오다|(when I) came
+한마디||a single word
+못||cannot
+늘었습니다|늘다|improved (formal)
+자유롭게|자유롭다|freely
+이야기할|이야기하다|(to) talk
+앞으로||in the future
+공부하겠습니다|공부하다|will study (formal)
+맑은|맑다|clear, sunny
+날||day
+하게|하다|(come to) do
+반대로||on the contrary
+오거나|오다|comes, or
+흐린|흐리다|cloudy
+우울해지기|우울해지다|becoming depressed (noun form)
+그럴||such (time)
+듣거나|듣다|listen, or
+가벼운|가볍다|light
+바꿀|바꾸다|(to) change
+구경||sightseeing, looking around
+갔다|가다|went (plain)
+가지||kind, sort
+가득했다|가득하다|was full (plain)
+순대||sundae (Korean blood sausage)
+먹었다|먹다|ate (plain)
+주인||owner
+덤||bonus, extra
+주셨다|주다|gave (honorific plain)
+달리|다르다|unlike
+정||affection, warm feelings
+느껴져서|느껴지다|because (it) is felt
+많으면|많다|if there are many
+해야|하다|have to do
+모르겠다|모르다|I don't know (plain)
+목록||list
+순서대로||in order
+적어|적다|write down
+두면|두다|if (you) keep/leave
+편해진다|편해지다|becomes comfortable (plain)
+하나씩||one by one
+끝낼|끝내다|(when I) finish
+때마다||every time
+지운다|지우다|erase (plain)
+훨씬||much (more)
+쓰게|쓰다|(come to) use
+어린이날||Children's Day
+조카||nephew, niece
+데리고|데리다|taking (someone) along
+동물원||zoo
+단위||unit
+많았다|많다|there were many (plain)
+기린||giraffe
+코끼리||elephant
+무척||very
+신기해했다|신기해하다|was amazed (plain)
+종일||all day
+걸어|걷다|walking
+다녀서|다니다|because (I) went around
+다리||leg
+아팠지만|아프다|hurt, but
+즐거웠다|즐겁다|was fun (plain)
+오자고|오다|(saying) let's come
+졸랐다|조르다|pestered, begged (plain)
+유명하다|유명하다|is famous (plain)
+생활용품||household goods
+배달된다|배달되다|is delivered (plain)
+새벽||dawn, early morning
+도착한다|도착하다|arrives (plain)
+외국인들||foreigners
+이런||such, this kind of
+깜짝||with a start
+놀라곤|놀라다|(often) are surprised
+기사||driver, worker
+안전||safety
+복지관||welfare center
+어르신들||elderly people (honorific)
+드리는|드리다|giving (humble)
+어색했지만|어색하다|was awkward, but
+고맙다고|고맙다|that (they) are thankful
+말씀하실|말씀하다|(when they) say (honorific)
+보람||fulfillment, reward
+느낀다|느끼다|feel (plain)
+남||others
+이지만|이다|is, but
+운동화||sneakers
+신던|신다|that I used to wear
+오래되어서|오래되다|because (they) were old
+발||foot
+아팠다|아프다|hurt (plain)
+켤레||pair (of shoes)
+신어|신다|wear (shoes)
+가장||most
+편한|편하다|comfortable
+신으니까|신다|since (I) wear
+걷는|걷다|walking
+즐거워졌다|즐거워지다|became enjoyable (plain)
+바퀴||lap, round
+걸을|걷다|(to) walk
+저렴한|저렴하다|inexpensive
+절판된|절판되다|out-of-print
+우연히||by chance
+발견하는|발견하다|discovering
+운영하며|운영하다|running, while running
+편안한|편안하다|comfortable
+제공한다|제공하다|provides (plain)
+퍼지고|퍼지다|spreading
+아끼는|아끼다|saving
+점심시간||lunchtime
+중||among, during
+기다려지는|기다려지다|looked forward to
+예전||the past, old days
+일반적이었다|일반적이다|was common (plain)
+간단히||simply
+식사하고|식사하다|have a meal, and
+늘었다|늘다|increased (plain)
+활용하려는|활용하다|trying to make use of
+초등학교||elementary school
+숲||forest
+교육||education
+곤충||insect
+관찰하며|관찰하다|observing
+배운다|배우다|learn (plain)
+교실||classroom
+기억한다고|기억하다|(they say) (they) remember
+자연||nature
+뛰어놀면서|뛰어놀다|while running around and playing
+줄어든다|줄어들다|decreases (plain)
+협력하는|협력하다|cooperating
+익히기|익히다|learning, mastering (noun form)
+확대되어야|확대되다|must be expanded
+한다고|하다|(saying) that (one) must
+오르기|오르다|climbing (noun form)
+열량||calories
+소모하는|소모하다|consuming, burning
+근육||muscle
+강화하고|강화하다|strengthen, and
+심장||heart
+튼튼하게|튼튼하다|strongly
+효과적||effective
+재미있는|재미있다|fun
+그려|그리다|draw, paint
+직원들||employees
+참여||participation
+이끌고|이끌다|leading, drawing
+무릎||knee
+약한|약하다|weak
+내려갈|내려가다|(when) going down
+건강한|건강하다|healthy
+버려지는|버려지다|being thrown away
+음식물||food (waste)
+양||amount
+만들거나|만들다|make, or
+먹다|먹다|eat (while ~ing, then)
+남기는|남기다|leaving (over)
+많기|많다|being many (noun form)
+처리||processing, disposal
+들고|들다|cost, and
+줄이기|줄이다|reducing (noun form)
+만큼||as much as
+요리하는|요리하다|cooking
+반찬||side dish
+덜어|덜다|serve (a portion), take some
+남기지|남기다|leave (with 않다)
+첫걸음||first step
+잡았다|잡다|took hold, settled (plain)
+들을|듣다|(able to) listen, take (a class)
+녹화된|녹화되다|recorded
+화면||screen
+공부하다|공부하다|studying (and then)
+보면|보다|if you keep ~ing
+떨어지기|떨어지다|falling (noun form)
+만나지|만나다|meet (with 못하다)
+대면||face-to-face
+몇||a few, some
+캠핑||camping
+즐기는|즐기다|enjoying
+떠나|떠나다|leave
+쉬고|쉬다|rest (and); want to rest
+커졌기|커지다|(because it) grew
+편리한|편리하다|convenient
+용품||supplies, goods
+많아져서|많아지다|because (they) increased
+초보자||beginner
+시작할|시작하다|(to) start
+끼리||among (themselves), together
+하며|하다|doing, while doing
+캠핑장||campsite
+두고|두다|leaving (behind)
+생기고|생기다|arising
+경제적인|경제적이다|economic
+이유||reason
+있지만|있다|there is, but
+일자리||job
+등굣길||the way to school
+지도||guidance; map
+관리||management
+연결되어|연결되다|being connected
+느낌||feeling
+받는다|받다|receive, get (plain)
+한국인||Koreans
+스마트폰||smartphone
+사용||use
+넘는다고|넘다|(they say) (it) exceeds
+편리하게|편리하다|conveniently
+주지만|주다|gives, but
+지나치게||excessively
+사용하면|사용하다|if (you) use
+목||neck
+눈||eye
+피로해지고|피로해지다|get tired, and
+떨어진다|떨어지다|drops (plain)
+꺼|끄다|turn off
+스스로||by oneself
+조절하는|조절하다|controlling
+기르는|기르다|developing, raising
+김장||kimjang (making kimchi for winter)
+겨울||winter
+앞두고|앞두다|ahead of
+담그는|담그다|making (kimchi), pickling
+친척들||relatives
+돕고|돕다|help, and
+생겼다|생기다|arose, developed (plain)
+인정받아|인정받다|being recognized
+유네스코||UNESCO
+인류무형문화유산||Intangible Cultural Heritage of Humanity
+등재되었다|등재되다|was listed (plain)
+만들기|만들다|making (noun form)
+넘어|넘다|going beyond
+공동체||community
+사용하지|사용하다|use (with 않다)
+차량||vehicle
+숙소||lodging
+공유하면|공유하다|if (you) share
+수입||income
+이용자||user
+효율적으로||efficiently
+활용한다는|활용하다|that (it) uses
+긍정적인|긍정적이다|positive
+업계||industry
+갈등||conflict
+제기되고|제기되다|being raised
+발생했을|발생하다|(when) (it) occurred
+책임||responsibility
+누가||who
+질지|지다|whether (one) will bear
+분명하지|분명하다|clear (with 않다)
+잡으려면|잡다|in order to settle
+마련되어야|마련되다|must be prepared
+일어나는|일어나다|getting up
+성공||success
+비결||secret, key
+주장||claim
+집중해서|집중하다|by concentrating
+효율||efficiency
+높아진다는|높아지다|that (it) increases
+타고난|타고나다|innate
+생체||biological
+리듬||rhythm
+다르기|다르다|being different (noun form)
+집중||concentration
+억지로||forcibly
+일어나면|일어나다|if (one) gets up
+피로||fatigue
+쌓일|쌓이다|(may) build up
+꾸준히||steadily
+유지하는|유지하다|maintaining
+의약품||medicine
+화장품||cosmetics
+개발할|개발하다|(when) developing
+동물||animal
+실험||experiment
+이루어지는|이루어지다|being carried out
+확인하기|확인하다|confirming (noun form)
+여겨져|여겨지다|being regarded
+왔다|오다|has been (~ing) (plain)
+고통||pain
+준다는|주다|that (it) gives
+비판||criticism
+끊이지|끊이다|cease (with 않다)
+세포||cell
+모델||model
+이용한|이용하다|using
+대체||substitute, alternative
+개발되고|개발되다|being developed
+국가||country
+법||law
+금지하기|금지하다|banning (noun form)
+생명||life
+존중||respect
+고려하는|고려하다|considering
+어릴|어리다|(when) young
+배워야|배우다|must learn
+잘한다는|잘하다|that (one) is good at
+말||saying, words
+어린이||child
+발음||pronunciation
+익히는|익히다|learning, mastering
+뛰어나다|뛰어나다|is excellent (plain)
+성인||adult
+문법||grammar
+체계적으로||systematically
+전략||strategy
+세울|세우다|(to) make, set up
+많다고|많다|just because (one) is many/old
+포기할|포기하다|(to) give up
+없다|없다|there is no (plain)
+시작하는|시작하다|starting
+시기||time, period
+노출되고|노출되다|being exposed, and
+연습하는|연습하다|practicing
+늦은|늦다|late
+없다는|없다|that there is no
+해당된다|해당되다|applies (plain)
+유명한|유명하다|famous
+길게||long
+줄||line
+선|서다|having stood (in line)
+흔한|흔하다|common
+풍경||scene, scenery
+화제||hot topic
+된|되다|that became
+맛집||popular restaurant
+경험해|경험하다|experience
+싶어|싶다|want to (in 싶어 하다)
+넘게||more than
+기다리는|기다리다|waiting
+마다하지|마다하다|refuse (with 않다: not mind)
+경험||experience
+인증||certification, proof (posting)
+관련||relation
+깊다|깊다|is deep (plain)
+주변||surroundings, nearby
+소음||noise
+혼잡||crowding
+불편||inconvenience
+호소하기|호소하다|complaining (noun form)
+유행||trend
+따르는|따르다|following
+좋지만|좋다|is good, but
+배려하는|배려하다|considerate, caring
+정확하다고|정확하다|that (it) is accurate
+믿는|믿다|believing
+지나면서|지나다|as (time) passes
+왜곡된다|왜곡되다|is distorted (plain)
+나중||later
+원래||original(ly)
+섞이기|섞이다|being mixed (noun form)
+경험한|경험하다|who experienced
+기억하곤|기억하다|(often) remember
+특성||characteristic
+법정||court
+목격자||eyewitness
+진술||testimony
+판단할|판단하다|(when) judging
+중요하게|중요하다|importantly
+고려된다|고려되다|is considered (plain)
+인정하는|인정하다|acknowledging
+오해||misunderstanding
+영상||video
+알릴|알리다|(to) let know, share
+전할|전하다|(to) deliver
+크다|크다|is big (plain)
+방송||broadcast
+다루지|다루다|deal with (with 않다)
+않던|않다|that did not
+주제||topic
+소개된다|소개되다|is introduced (plain)
+조회||views (count)
+자극적인|자극적이다|sensational
+잘못된|잘못되다|wrong
+퍼뜨리는|퍼뜨리다|spreading
+시청자||viewer
+갖추어야|갖추다|must have
+제작자||creator, producer
+책임감||sense of responsibility
+조용히||quietly
+이었다|이다|was (plain)
+소통하는|소통하다|communicating
+변하고|변하다|changing
+강연||lecture, talk
+공연||performance
+열리고|열리다|are held, and
+운영된다|운영되다|is run (plain)
+기기||device
+다루기|다루다|handling (noun form)
+어려운|어렵다|difficult
+이루어진다|이루어지다|is carried out (plain)
+이처럼||like this
+격차||gap
+거듭나고|거듭나다|being reborn
+칭찬||praise
+행동||behavior
+긍정적으로||positively
+변화시키는|변화시키다|changing
+보인다|보이다|shows (plain)
+칭찬하면|칭찬하다|if (you) praise
+아이||child
+두려워하게|두려워하다|(come to) fear
+칭찬하라고|칭찬하다|(telling) to praise
+조언한다|조언하다|advise (plain)
+그래야||only then
+포기하지|포기하다|give up (with 않다)
+도전할|도전하다|(can) take on, challenge
+올바른|올바르다|right, proper
+자존감||self-esteem
+밑거름||foundation
+도로||road
+전기차||electric car
+흔해졌다|흔해지다|became common (plain)
+주행||driving
+배기가스||exhaust gas
+배출하지|배출하다|emit (with 않다)
+않아|않다|because (it) does not
+친환경적||eco-friendly
+연료비||fuel cost
+적게||little
+작다는|작다|that (it) is small
+충전소||charging station
+아직||still, yet
+부족하고|부족하다|is lacking, and
+충전||charging
+걸린다는|걸리다|that (it) takes
+배터리||battery
+생산하는|생산하다|producing
+진정한|진정하다|true
+되려면|되다|in order to become
+해결해야|해결하다|must solve
+정통한|정통하다|well-versed
+입장||position, standpoint
+헤아리기|헤아리다|understanding (noun form)
+어려워한다|어려워하다|find difficult (plain)
+알고|알다|knowing
+모르던|모르다|(that one) didn't know
+되돌아가|되돌아가다|go back
+생각하기|생각하다|thinking (noun form)
+쉽지|쉽다|easy (with 않다)
+않기|않다|(because it) is not
+지식||knowledge
+저주||curse
+부른다|부르다|call (plain)
+전문가||expert
+설명||explanation
+이해하기|이해하다|understanding (noun form)
+교사||teacher
+학습자||learner
+눈높이||eye level, level
+맞추어|맞추다|adjust to
+풀어낼|풀어내다|(to) unpack, explain
+안다|알다|knows (how to) (plain)
+아는|알다|that (one) knows
+내고|내다|put out (and)
+경쟁력||competitiveness
+느림||slowness
+종종||often
+게으름||laziness
+오해받는다|오해받다|is misunderstood (plain)
+걷고|걷다|walk, and
+음미하는|음미하다|savoring
+지나칠|지나치다|(when) passing by
+보이지|보이다|be seen (with 않다)
+느린|느리다|slow
+걸음||step, pace
+들어온다|들어오다|comes in (plain)
+서두르다|서두르다|hurrying (and then)
+늘어|늘다|increase
+허비하게|허비하다|(end up) wasting
+멈춤||stopping
+때로||sometimes
+늦추는|늦추다|slowing down
+용기||courage
+소설||novel
+열렸다|열리다|has opened (plain)
+불과||only, merely
+초||second(s)
+그럴듯한|그럴듯하다|plausible
+작품||work (of art)
+만들어지자|만들어지다|as soon as (it) was made
+예술계||art world
+충격||shock
+빠졌다|빠지다|fell into (plain)
+일각||some quarters
+창작||creation
+고유한|고유하다|unique, inherent
+훼손될|훼손되다|(will) be damaged
+우려한다|우려하다|worry (plain)
+받아들여|받아들이다|accepting
+폭||width, range
+넓히는|넓히다|widening
+예술가들||artists
+학습한|학습하다|that learned
+결과물||result, output
+저작권||copyright
+것인가|것이다|(how) it will be (question)
+걸맞은|걸맞다|fitting, matching
+합의||consensus
+시급히||urgently
+채우는|채우다|filling
+행위||act
+넘어선다|넘어서다|goes beyond (plain)
+사느냐|사다|what (one) buys (question)
+인지|이다|whether (one) is
+드러내려|드러내다|trying to reveal
+고르는|고르다|choosing
+생각하는|생각하다|caring about, thinking
+가치관||values
+기업||company
+마케팅||marketing
+미치고|미치다|having (an effect)
+정체성||identity
+확인하려|확인하다|trying to confirm
+끝없는|끝없다|endless
+시달릴|시달리다|(to) suffer
+위험||risk
+자아||self
+소유||possession
+형성된다는|형성되다|that (it) is formed
+기억할|기억하다|(to) remember
+피해야|피하다|must avoid
+부정적인|부정적이다|negative
+여겨진다|여겨지다|is regarded (plain)
+적절히||appropriately
+관리된|관리되다|managed
+발전시키는|발전시키다|developing
+원동력||driving force
+부딪히는|부딪히다|clashing
+미처||(not) yet
+생각하지|생각하다|think (with 못하다)
+드러나기|드러나다|coming to light (noun form)
+내는|내다|giving out
+집단||group
+결정||decision
+내리기|내리다|making (a decision) (noun form)
+싸움||fight
+아닌|아니다|not
+생산적인|생산적이다|productive
+토론||debate, discussion
+이끄는|이끌다|leading
+존중하는|존중하다|respecting
+잡아야|잡다|must take root
+수많은|수많다|countless
+붐비지만|붐비다|is crowded, but
+외롭다|외롭다|is lonely (plain)
+조차||even
+모른|모르다|not knowing
+당연한|당연하다|natural, obvious
+고독||loneliness
+해치는|해치다|harming
+지목되고|지목되다|being identified
+담당하는|담당하다|in charge of
+정부||government
+부처||ministry
+두기|두다|setting up (noun form)
+되살리려는|되살리다|trying to revive
+이어지고|이어지다|continuing
+해결하는|해결하다|solving
+열쇠||key
+잇는|잇다|connecting
+표준화된|표준화되다|standardized
+공정하게|공정하다|fairly
+평가하는|평가하다|evaluating
+유용하다|유용하다|is useful (plain)
+조건||condition
+풀게|풀다|(having one) solve
+함||doing (noun form of 하다)
+으로써||by, through
+객관성||objectivity
+확보할|확보하다|(to) secure
+점수||score
+못한다|못하다|cannot (plain)
+협동심||spirit of cooperation
+역량||competency
+객관식||multiple-choice
+측정하기|측정하다|measuring (noun form)
+심해지면|심해지다|if (it) intensifies
+준비||preparation
+치우칠|치우치다|(to) lean, be biased
+평가||evaluation
+활용해야|활용하다|must use
+온전히||fully
+이해할|이해하다|(to) understand
+머물러|머무르다|staying
+해석된다|해석되다|is interpreted (plain)
+한복||hanbok (Korean traditional clothes)
+일상복||everyday clothes
+바꾼|바꾸다|that changed
+디자인||design
+층||class, group (of people)
+호응||response
+얻었다|얻다|gained (plain)
+국악||traditional Korean music
+결합한|결합하다|combining
+무대||stage
+박제된|박제되다|stuffed (preserved)
+유물||relic
+살아|살다|living
+변형||transformation
+훼손한다는|훼손하다|that (it) damages
+정신||spirit
+지키면서|지키다|while keeping
+균형||balance
+노출되며|노출되다|being exposed
+살아간다|살아가다|live (plain)
+많아질수록|많아지다|the more (it) increases
+현명한|현명하다|wise
+같지만|같다|seems, but
+현실||reality
+그렇지|그렇다|so (with 않다: not so)
+어렵게|어렵다|difficult(ly)
+피로감||sense of fatigue
+검증되지|검증되다|be verified (with 않다)
+퍼지면서|퍼지다|as (it) spreads
+혼란||confusion
+커지기|커지다|growing (noun form)
+골라내고|골라내다|pick out, and
+출처||source
+중요해졌다|중요해지다|became important (plain)
+따지는|따지다|weighing, considering
+과잉||excess
+멈추지|멈추다|stop (with 못하다)
+연락||contact, message
+확인하다|확인하다|checking (and then)
+쉬어도|쉬다|even if (it) rests
+쉬지|쉬다|rest (with 못하다)
+연결||connection
+잠시||briefly
+끊는|끊다|cutting
+데서||from (doing)
+시작된다|시작되다|begins (plain)
+명상||meditation
+비우는|비우다|emptying
+나은|낫다|better

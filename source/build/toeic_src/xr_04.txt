@@ -1,0 +1,33 @@
+// rc_04 해설
+replace|새 버스는 그것들이 대체하는 디젤 버스보다 조용하다.|the diesel buses (that) they ___: 관계절의 동사 자리, 주어 they(복수) + 현재 → replace. 새 버스가 디젤 버스를 '대체한다'.|replaced by는 수동이라 they 뒤에 be가 필요하고, replacing은 동사가 아니며, replacement는 명사예요.
+"Today, we are finally|시민들은 수년간 더 깨끗한 대중교통을 요청해 왔습니다. ("오늘 마침내 그 요청에 응답하게 됐습니다.")|앞 인용문의 request(요청)를 '그 요청(that request)'으로 받아 이어 가는 문장이에요.|시의회 일정, 디젤 가격, 시장의 거주 기간은 앞 인용문과 이어지지 않아요.
+mainly|이 사업 자금은 주로 국가 청정에너지 보조금에서 나온다.|comes ___ from: 동사(comes)를 꾸미는 부사 → mainly(주로).|main은 형용사, mainland는 '본토'(명사), maintain은 동사예요.
+fares|승객들은 요금 변화를 느끼지 못할 텐데, 요금은 1회 2달러로 유지된다.|버스 '요금' = fare. $2 per trip이 단서예요.|fairs(박람회)는 발음 함정, fees of는 형태가 틀리고, fines는 '벌금'이에요.
+registering|내일 워크숍에 등록해 주셔서 감사합니다.|Thank you for + -ing(전치사 뒤 동명사) → registering.|register는 원형, registered는 과거분사, registers는 3인칭이라 전치사 for 뒤에 못 와요.
+Because|노트북이 있으면 가져오세요. 후반부에 슬라이드 만들기를 연습하기 때문입니다.|노트북을 가져오라는 이유 → Because.|Although는 대조, Unless는 '~하지 않으면', Whereas는 '~인 반면'이라 이유가 되지 않아요.
+will be provided|노트북이 없으면 제공해 드립니다.|one(노트북)은 '제공되는' 대상 + 앞으로의 일 → will be provided.|will provide는 능동이라 목적어가 필요하고, provided는 과거, providing은 동사가 아니에요.
+Coffee and light snacks|(쉬는 시간에 커피와 간단한 간식이 제공됩니다.) 모두 만나기를 기대합니다.|준비물 안내 뒤, 마무리 인사 앞 → 워크숍 당일 안내가 자연스러워요.|다음 워크숍 주제, 센터 보수 공사, 슬라이드 작성 요령은 흐름이 끊겨요.
+A bridge needs repairs|The Ridge Trail will be closed ~ while workers repair a damaged bridge.|훼손된 다리 수리 때문에 폐쇄해요.|주차장 공사, 위험한 날씨, 야생 동물은 언급되지 않았어요.
+It is an alternative|Hikers can use the River Trail, which connects to the same parking area and offers similar views.|Ridge Trail 대신 쓸 수 있는 길 = alternative.|10월 폐쇄는 Ridge Trail이고, 개 금지나 가장 긴 길이라는 말은 없어요.
+Keep dogs on a leash|Visitors are reminded that dogs must be kept on a leash at all times.|reminded가 그대로 나온 문장이에요.|전화 문의는 '업데이트 확인용'이고, 지정 구역 주차나 River Trail에만 머물라는 말은 없어요.
+The heating is not working|The heating system isn't working. (난방이 안 돼요)|사무실 문제 = 난방 고장.|인터넷, 기차 지연, 카페 휴무는 문제가 아니에요.
+The office is uncomfortable|How cold is it? — Pretty cold. Most people are wearing their coats.|사무실이 꽤 추워서 코트를 입고 있다 → 지내기 불편하다는 뜻이에요.|바깥 날씨, 코트를 잊음, 카페 선호와는 관계없어요.
+Work somewhere else|I'll work from the café across the street until then. (그때까지 길 건너 카페에서 일할게요)|10시 수리 전까지 다른 곳에서 일해요.|수리 기사는 이미 불렀고, 집에 가거나 히터를 사지 않아요.
+To offer to publish|we would like to publish it next spring (내년 봄에 출간하고 싶습니다)|원고 출간 제안 편지예요.|거절, 수정 요청, 행사 초대가 아니에요.
+Sign and send back|Please read it carefully, sign both copies, and return one to us|서명 후 한 부를 돌려보내요.|Chen 씨가 '먼저' 연락할 것이고, 사무실 방문이나 원고 재전송은 요구하지 않았어요.
+An editor at Hollis|your editor, Mr. Paul Chen, will contact you|your editor → 출판사의 편집자예요.|변호사, 서점 주인, 동료 작가라는 말은 없어요.
+A bakery's success|Crumb & Co. ~ has won first prize in the National Bread Competition.|빵집의 대회 우승 기사예요.|새 빵집 개업(8년 전 개업), 재료 부족, 어린이 요리 수업은 아니에요.
+He used to work in hotels|Mr. Ortega opened the bakery eight years ago after working as a chef in several hotels.|여러 호텔에서 셰프로 일했어요.|8개월이 아니라 8년 전 개업했고, 심사위원이나 2호점 계획은 없어요(제빵사 2명 채용 계획만 있음).
+[3]|Since the award was announced, the bakery has been busier than ever. [3]|넣을 문장 '개점 전부터 손님이 줄을 선다'는 '수상 이후 더 바빠졌다'의 구체적인 모습이에요.|[1]·[2]는 Ortega 씨의 경력 이야기, [4]는 채용 계획 뒤라 흐름이 맞지 않아요.
+Hire additional staff|To meet demand, he plans to hire two more bakers.|two more bakers → additional staff.|다른 대회 출전, 영업시간 변경, 이전은 계획이 아니에요.
+Physical therapy|Department: Physical Therapy|양식에 진료과가 적혀 있어요.|치과, 응급, 안과는 나오지 않아요.
+The waiting time|How long did you wait before your appointment? — 2|가장 낮은 점수(2점) = 대기 시간.|예약 4점, 치료사 5점, 청결 5점이에요.
+Hiring more front desk|Please consider adding more staff at the front desk.|adding more staff → hiring more front desk staff.|운영 시간 연장, 온라인 예약, 부서 이전은 제안하지 않았어요.
+To ask a coworker to take|Would you be willing to take pictures at the party on December 19?|파티 사진 촬영을 부탁하는 이메일이에요.|소풍은 작년 행사, 장소 예약이나 선물 감사가 목적이 아니에요.
+He took pictures at a previous|Last year you took great photos at the summer picnic.|지난 회사 행사(여름 소풍)에서 사진을 찍었어요.|작년 파티 기획, Lantern Room 근무, 불참은 나오지 않아요.
+At 5:30 P.M.|It starts at 6 P.M., but I'd ask you to arrive around 5:30|손님 오기 전 장식을 찍으려고 5시 30분에 와 달래요.|6시는 파티 시작, 5시와 6시 30분은 나오지 않아요.
+Coastal Villages Tour|Coastal Villages Tour — Departs daily at 8 A.M.|daily = 매일.|Sintra는 화·목·토, Wine Country는 금·일에만 출발해요.
+Transportation from the hotel|All tours include hotel pickup and an English-speaking guide.|hotel pickup → transportation from the hotel.|해산물 점심은 Coastal, 입장료는 Sintra, 와인 시음은 Wine Country만 해당돼요.
+Sintra Palaces Tour|이메일: Thursday, July 10 / interested in history, ~ see some old buildings / 웹페이지: Sintra ~ two historic palaces, Departs Tuesday, Thursday, and Saturday|두 문서 연계: 목요일 출발 + 역사적 건물 → Sintra 투어.|Coastal은 역사 투어가 아니고, Wine Country는 목요일에 없고 18세 이상만 가능하며, 개인 투어는 언급되지 않아요.
+Her children are too young|웹페이지: Participants must be 18 or older. / 이메일: two children, ages 9 and 12|두 문서 연계: 아이들이 9세·12세라 18세 제한에 걸려요.|가격·가이드·출발 시각은 이유로 언급되지 않았어요. 모든 투어에 가이드가 있어요.
+€320|Sintra Palaces Tour Price: €80 / There will be four of us|€80 × 4명 = €320.|€260은 €65×4, €360은 €90×4, €240은 €80×3으로 잘못 계산한 값이에요.

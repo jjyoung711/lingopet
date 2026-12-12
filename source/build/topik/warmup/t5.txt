@@ -1,0 +1,51 @@
+// TOPIK 5 warm-up — number|1–2 English sentences giving the gist before reading
+1|Advertising does more than inform: it creates new desires. The passage asks how to keep control of your own spending.
+2|Sleep is when the brain sorts the day's information and strengthens important memories.
+3|Urban green spaces improve air, cool the city and bring people together, so the passage calls for more of them.
+4|AI translation has improved dramatically. Does that mean learning foreign languages no longer matters?
+5|Korea is aging fast while birth rates fall. The passage looks at the burden on the workforce and possible responses.
+6|Everyone fails, but people respond differently. The passage argues that how you treat failure shapes growth.
+7|Regional dialects carry local life and feeling, and attitudes toward them are changing.
+8|Fair trade pays farmers in developing countries a fair price. Read about its goals and its limits.
+9|Exercise benefits not only the body but also the brain, improving memory and lowering dementia risk.
+10|Digital records are easy to keep but can become unreadable as technology changes. How should we preserve them?
+11|The sharing economy saves money and resources, but it also creates new conflicts and gaps in regulation.
+12|Is getting up early really the secret to success? The passage argues that the right rhythm differs by person.
+13|Animal testing has long been used to ensure human safety, but criticism is growing and alternatives are emerging.
+14|Is childhood the only right time to learn a foreign language? The passage compares children's and adults' strengths.
+15|People line up for hours at restaurants made famous on social media. What drives this trend?
+16|Our memories feel accurate, but they shift and distort over time. The passage explains why.
+17|One-person media gives voice to many people, but it also spreads unverified information.
+18|Libraries are turning from quiet reading rooms into cultural hubs for the community.
+19|Praise motivates children, but praising only results can make them fear failure.
+20|Electric cars are spreading. The passage weighs their environmental benefits against charging and battery issues.
+21|Amid economic uncertainty, more people seek small, certain happiness in daily life.
+22|Remote medical treatment by video could help elderly and rural patients, but concerns about safety remain.
+23|Population decline threatens many rural regions with extinction. What can be done?
+24|As services move online, people who cannot use digital technology, especially the elderly, are being left out.
+25|Food culture reflects a society's history and environment and is a way to confirm identity.
+26|Encouragement of effort works better than praise for being smart. The passage explains why.
+27|Free public Wi-Fi is convenient, but weak security can put personal information at risk.
+28|Keeping a journal helps you see your thoughts and feelings objectively and improve your habits.
+29|Zoos are shifting from showing rare animals to protecting endangered species.
+30|In a fast-changing world, lifelong learning at any age has become essential.
+31|Emotional labor means showing required emotions no matter how you feel. The passage looks at its toll on workers.
+32|Food delivery has caused a sharp rise in disposable waste. Read about the problem and possible solutions.
+33|Climate change is forcing people from their homes. The passage calls for international responsibility toward climate refugees.
+34|Views of aging are changing as people live longer and stay active in later life.
+35|Our online data enables personalized services but also threatens privacy.
+36|Public libraries provide free knowledge to everyone and help close information gaps.
+37|Noise between floors in apartments causes serious conflicts between neighbors. What can help?
+38|AI translation is impressive, but it still struggles with context, culture and nuance.
+39|"Good consumption" means choosing products from ethical companies. Read about its power and its pitfalls.
+40|Leisure is unequally distributed. People who work long hours or earn little have less of it.
+41|Subscriptions are spreading to everyday goods. They are convenient, but forgotten payments can add up.
+42|Urban beekeeping on city rooftops helps honeybees and biodiversity, though some residents worry.
+43|Some schools ban phones in class. The passage presents arguments on both sides.
+44|Empty houses are multiplying in rural areas. Read about the problems and efforts to reuse them.
+45|Many athletes retire young and struggle to find a new career. The passage calls for better support.
+46|Korean speech etiquette, especially honorifics, shows respect and character.
+47|Plant-based meat is gaining popularity. Read about its benefits and the questions it raises.
+48|Writing down your feelings while traveling preserves memories better than photos alone.
+49|Overworked office workers increasingly value work-life balance, including the right to disconnect after hours.
+50|Young merchants are bringing new energy to traditional markets with fresh ideas and social media.

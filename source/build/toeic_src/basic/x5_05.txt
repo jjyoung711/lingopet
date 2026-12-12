@@ -1,0 +1,121 @@
+// p5_05 해설 (접속사·관계사·대명사)
+Unless|날씨가 좋아지지 않으면 야외 콘서트는 취소될 것이다.|날씨가 좋아지면 → 취소 X. '좋아지지 않으면 취소' → Unless(~하지 않으면 = if not).|If는 '좋아지면 취소'라 논리가 거꾸로이고, Because(~때문에)·Since(~이므로)는 '좋아져서 취소된다'가 되어 말이 안 돼요.
+because|팀원 몇 명이 출장 중이어서 회의 일정이 변경되었다.|빈칸 뒤에 '주어 + 동사'(several team members were traveling) → 접속사 because.|because of·due to·despite는 전치사(구)라 뒤에 명사만 와요. 절이 오면 접속사!
+Because|그 제품은 인기가 많아서 자주 품절된다.|인기 많음 → 품절: 원인과 결과 → Because.|Although(~이지만)·Whereas(~인 반면)는 대조라 논리가 안 맞고, Unless(~하지 않으면)도 뜻이 안 맞아요.
+before|실험실을 나가기 전에 모든 장비를 꺼 주세요.|빈칸 뒤 '주어 + 동사'(you leave) → 접속사 before.|during은 전치사(뒤에 명사), prior는 prior to로 써야 하고, until then은 부사구라 절을 이끌 수 없어요.
+While|Tran 씨가 휴가 중인 동안 Bell 씨가 그녀의 고객을 맡았다.|뒤에 '주어 + 동사'(Ms. Tran was) → 접속사 While(~하는 동안).|During·Throughout은 전치사라 명사만 오고, Meanwhile은 부사(그동안에)라 절을 연결하지 못해요.
+provided that|더 이상 문제가 생기지 않는다면 프로젝트는 제때 끝날 것이다.|provided that = ~라면(조건 접속사). 뒤에 절(no further problems arise)이 와요.|in case of는 전치사구라 명사만 오고, unless는 '~하지 않으면'이라 no와 겹쳐 뜻이 반대가 되며, so that은 '~하도록'(목적)이에요.
+Although|그 호텔은 비싸지만 항상 예약이 꽉 찬다.|비싸다 ↔ 꽉 찬다: 대조 + 뒤에 절 → 접속사 Although.|Because는 인과라 어색하고, Despite·In spite of는 전치사라 뒤에 절이 못 와요.
+as soon as|결제를 받는 즉시 표를 보내 드리겠습니다.|as soon as = ~하자마자(시간 접속사).|as well as는 '~뿐만 아니라', so as는 so as to do로 쓰고, as much as는 '~만큼 많이'예요.
+in case|투어 중에 비가 올 경우를 대비해 우산을 가져오세요.|in case + 절 = ~할 경우에 대비해.|in case of는 전치사구라 명사가 와야 하고(in case of rain), so that은 '~하도록', even은 부사라 절을 연결하지 못해요.
+whether|관리자는 누가 없어진 파일을 봤는지 물었다.|ask whether + 절 = ~인지 아닌지 묻다. 빈칸 뒤가 완전한 문장(anyone had seen the file)이에요.|that은 ask 뒤 '질문 내용'으로 쓰지 않고, what·which는 뒤 문장에 빠진 성분이 있어야 해요(이미 완전함).
+and|새 시스템은 더 빠르고 사용하기도 더 쉽다.|faster ___ easier: 비슷한 내용 두 개를 나란히 → and.|but also는 not only와 짝, nor는 neither와 짝이고, or neither는 틀린 결합이에요.
+or|고객은 온라인 또는 매장에서 결제할 수 있다.|either A or B = A 또는 B. 짝꿍 표현!|and는 both와, nor는 neither와, but은 not only와 짝이에요.
+nor|관리자도 그녀의 조수도 질문에 답할 수 없었다.|neither A nor B = A도 B도 아닌.|or는 either와, and는 both와 짝이고, but은 짝이 맞지 않아요.
+but|그 보고서는 자세할 뿐 아니라 이해하기도 쉬웠다.|not only A but also B. also 앞 빈칸은 but!|and, so, yet은 not only와 짝을 이루지 않아요.
+and|영업팀과 디자인팀 모두 회의에 참석할 것이다.|both A and B = A와 B 둘 다.|or는 either, nor는 neither와 짝이고, with는 전치사라 both와 짝을 이루지 않아요.
+Once|양식을 다 작성하면 안내 데스크에 제출해 주세요.|Once + 절 = 일단 ~하면, ~하자마자.|Unless(~하지 않으면), Although(~이지만), Whether(~인지)는 '다 쓰면 제출'이라는 순서를 나타내지 못해요.
+until|보수 공사가 끝날 때까지 매장은 문을 닫는다.|until + 절 = ~할 때까지(계속). be closed는 계속되는 상태예요.|by는 전치사, during은 전치사라 절이 못 오고, since then은 부사구예요.
+so that|Diaz 씨는 보고서를 제때 끝낼 수 있도록 늦게까지 일했다.|so that + 주어 + can/could = ~할 수 있도록(목적).|so as는 so as to do, in order는 in order to do로 써야 하고, such that은 '~할 정도로'라 목적이 아니에요.
+if|항공편이 취소되면 항공사가 표를 환불해 줄 것이다.|조건 '~하면' → if.|unless(~하지 않으면)는 뜻이 반대, whether or는 틀린 형태, even so는 부사구(그렇다 해도)라 절을 이끌지 못해요.
+Although|가격은 비싸지만 제품의 품질은 훌륭하다.|비싸다 ↔ 훌륭하다: 대조 + 뒤에 절 → Although.|Despite는 전치사(명사만), However는 접속부사라 두 절을 연결하지 못하고, Because는 인과라 어색해요.
+that|그 행사는 너무 인기가 많아서 한 시간 만에 표가 매진되었다.|so + 형용사 + that = 너무 ~해서 …하다.|than은 비교급과, then은 '그때', which는 관계대명사라 so와 짝을 이루지 않아요.
+if|Chen 씨는 비행기가 제시간에 도착하면 회의에 참석할 것이다.|조건 → if.|unless(~하지 않으면)는 뜻이 반대, despite는 전치사, whereas(~인 반면)는 대조예요.
+since|수요가 늘었기 때문에 회사는 직원을 더 뽑았다.|since + 절 = ~이므로(이유 접속사).|since then은 부사구, due는 due to, owing은 owing to로 써야 하고 둘 다 명사가 와요.
+whereas|유럽 매출은 올랐지만 아시아 매출은 약간 떨어졌다.|두 절의 대조(rose ↔ fell) → whereas(반면에).|despite는 전치사, nevertheless는 접속부사라 콤마로 절을 연결하지 못하고, unless는 조건이에요.
+Since|입사한 이후 Kim 씨는 세 개의 주요 프로젝트를 이끌었다.|주절이 현재완료(has led) + 뒤에 절 → Since(~한 이후로).|For·During은 전치사, While은 '~하는 동안'이라 현재완료와 맞지 않아요.
+whether|저녁 식사에 참석하실지 알려 주세요.|let us know whether = ~인지 아닌지 알려 주다.|that은 '참석한다는 사실'이라 묻는 뜻이 없고, what·which는 뒤 문장이 불완전해야 해요.
+so|프린터가 작동하지 않으니 3층에 있는 것을 사용하세요.|고장(원인) → 다른 것 사용(결과) → so(그래서).|but(그러나), or(또는), yet(그런데도)은 인과를 나타내지 못해요.
+as well as|그 제품은 저렴할 뿐 아니라 믿을 만해서 인기가 많다.|A as well as B = B뿐만 아니라 A도. affordable과 reliable을 나란히 연결해요.|as soon as(~하자마자), so that(~하도록), even though(~이지만)는 형용사 두 개를 연결하지 못해요.
+Even though|마감이 다음 주인데도 팀은 이미 끝냈다.|대조 + 뒤에 절 → Even though.|Even은 부사, Despite·In spite of는 전치사라 절이 못 와요.
+as long as|일을 끝냈다면 직원들은 일찍 퇴근해도 된다.|as long as = ~하는 한, ~라면(조건).|as far는 as far as(~하는 한, 범위), as much는 as much as(~만큼), so long은 so long as가 되어야 해요.
+as|새 지점은 회사가 계획했던 대로 문을 열었다.|as + 절 = ~대로.|so(그래서), such as(예를 들어 + 명사), unlike(~와 달리, 전치사)는 '계획대로'를 나타내지 못해요.
+As soon as|물건이 도착하는 즉시 바로 연락드리겠습니다.|As soon as + 절 = ~하자마자.|As well as는 '~뿐 아니라', So that은 '~하도록', Even if는 '~하더라도'예요.
+whether|합병이 승인될지는 불확실하다.|It is unclear whether = ~인지 불확실하다. 뒤가 완전한 문장이에요.|what·which·who는 뒤 문장에 빠진 성분이 있어야 하는데, the merger will be approved는 완전한 문장이에요.
+although|세미나는 유익했지만 조금 길었다.|유익 ↔ 길었다: 대조 + 뒤에 절 → although.|despite·because of는 전치사라 절이 못 오고, so that은 목적이에요.
+while|직원들이 휴가 간 동안 사무실 페인트칠을 할 것이다.|뒤에 절(employees are on holiday) → 접속사 while.|during·throughout은 전치사, meanwhile은 부사라 절을 이끌지 못해요.
+because|Ruiz 씨는 기차가 지연되어서 늦었다.|뒤에 절(his train was delayed) + 이유 → because.|because of·due to는 전치사라 명사만 오고, so는 '그래서'라 원인과 결과가 뒤바뀌어요.
+If|도움이 필요하시면 안내 데스크에 연락하세요.|조건 '~하면' → If.|Unless는 '필요하지 않으면'이 되어 반대이고, Although·Whereas는 대조예요.
+too|가격도 적당하고 서비스도 훌륭하다.|긍정문 끝 '~도' → too.|either·neither는 부정문에서 쓰고, also not은 문장 끝에 쓰지 않는 형태예요.
+after|모든 사람이 도착한 뒤 교육이 시작될 것이다.|뒤에 절(everyone has arrived) → 접속사 after.|after that·afterward·later는 부사(구)라 절을 이끌지 못해요.
+if|Kaur 씨는 보고서를 금요일까지 끝낼 수 있는지 물었다.|ask if = ~인지 묻다(= whether).|that은 질문의 뜻이 없고, what·which는 뒤 문장이 불완전해야 해요.
+as long as|혁신을 계속하는 한 회사는 성장할 것이다.|as long as = ~하는 한(조건).|as soon(~하자마자의 일부), so long, as far는 형태가 완성되지 않았어요(as soon as, so long as, as far as).
+which|그 호텔은 해변 근처에 있는데, 그 점이 가족 단위 손님에게 인기 있는 이유다.|콤마 뒤 앞 문장 전체를 받는 관계대명사 → , which.|what은 선행사를 포함해 콤마 뒤에 못 오고, that은 콤마 뒤에 쓰지 않으며, it은 대명사라 두 문장을 연결하지 못해요.
+whose|사무실이 5층에 있는 관리자가 당신을 면접할 것이다.|빈칸 뒤 명사(office) + '관리자의 사무실' → 소유격 관계대명사 whose.|who·whom은 뒤에 명사가 바로 오지 않고, which는 사물 선행사예요.
+who|영업 경력이 있는 지원자를 우대한다.|선행사 Candidates(사람) + 빈칸 뒤 동사(have) → 주격 who.|which는 사물, whose는 뒤에 명사, whom은 목적격이라 동사 앞 주어 자리에 못 와요.
+that|요청하신 보고서를 이 이메일에 첨부했습니다.|선행사 The report(사물) + 뒤 문장에 목적어가 빠짐(you requested ___) → 목적격 that.|who는 사람, what은 선행사를 포함해 앞에 명사가 있으면 못 오고, whose는 뒤에 명사가 와야 해요.
+where|학회가 열릴 도시는 박물관으로 유명하다.|선행사 The city(장소) + 뒤가 완전한 문장(the conference will be held) → 관계부사 where.|which는 뒤 문장이 불완전해야 하고(in which면 가능), what은 선행사가 있으면 못 와요. when은 시간이에요.
+when|이날이 새 매장이 문을 여는 날이다.|선행사 the day(시간) + 뒤가 완전한 문장 → 관계부사 when.|which는 뒤가 불완전해야 하고, where는 장소, what은 선행사가 있으면 못 와요.
+What|당신에게 필요한 건 시험 전날 밤 숙면이다.|'~하는 것' + 뒤에 목적어가 빠짐(you need ___) + 앞에 선행사 없음 → What.|That·Which는 앞에 선행사가 필요하고, Whatever it은 it이 붙어 문장이 깨져요.
+who|워크숍에 참석하고 싶은 직원은 금요일까지 등록해야 한다.|선행사 Employees(사람) + 뒤에 동사(wish) → 주격 who.|whom은 목적격, whose는 뒤에 명사, which는 사물이에요.
+whom|작년에 함께 일한 컨설턴트가 은퇴했다.|전치사(with) 바로 뒤 + 사람 → whom. (with whom)|who는 전치사 뒤에 못 오고, which는 사물, that은 전치사 바로 뒤에 쓸 수 없어요.
+whose|가격이 가장 낮은 공급업체가 계약을 따낼 것이다.|빈칸 뒤 명사(prices) + '공급업체의 가격' → whose.|who·whom 뒤에는 명사가 바로 오지 않고, which도 명사를 바로 이끌지 못해요.
+which|지난달 출시된 새 소프트웨어에는 유용한 기능이 많다.|콤마 뒤 + 사물 선행사 + 뒤에 동사 → , which.|that은 콤마 뒤에 못 쓰고, what은 선행사가 있으면 못 오고, who는 사람이에요.
+whoever|소포는 문을 여는 사람 누구에게나 주세요.|to 뒤 명사절 + 그 안에서 주어 역할(___ answers the door) → whoever(~하는 누구든).|whomever는 목적격이라 주어 자리에 못 오고, whichever는 '어느 것이든', however는 '아무리 ~해도'예요.
+whichever|원하는 색을 아무거나 고르세요.|whichever + 명사(color) = 어느 ~든.|whoever(누구든), whenever(언제든), wherever(어디든)는 color 앞에 쓰지 않아요.
+which|우리 사무실이 있는 건물은 1920년에 지어졌다.|전치사(in) 바로 뒤 + 사물 → which. (in which = where)|that은 전치사 뒤에 못 오고, where는 이미 전치사 뜻을 포함해 in where가 안 되며, what은 선행사가 있으면 못 와요.
+whom|Park 씨는 내가 그 일자리에 대해 이야기한 사람이다.|선행사 사람 + 뒤에 목적어가 빠짐(spoke to ___) → 목적격 whom.|whose는 뒤에 명사, which는 사물, what은 선행사가 있으면 못 와요.
+who|우리는 일본어를 할 수 있는 사람을 찾고 있다.|선행사 someone + 뒤에 조동사·동사(can speak) → 주격 who.|whom은 목적격, whose는 뒤에 명사, which는 사물이에요.
+which|매일 수천 명이 찾는 그 박물관은 월요일에 문을 닫는다.|콤마 + 사물 선행사 + 뒤에 동사(attracts) → , which.|what은 선행사가 있으면 못 오고, that은 콤마 뒤에 못 쓰며, where는 뒤가 완전해야 해요.
+Anyone who|여행에 참여하고 싶은 사람은 금요일까지 신청해야 한다.|동사 wants와 should 두 개 → 주어 + 관계사 구조 필요 → Anyone who(~하는 누구나). (Whoever 혼자도 가능)|Whoever who는 관계사가 겹치고, Those는 복수라 wants와 수가 안 맞고 관계사도 없으며, Who that도 관계사가 겹쳐요.
+why|그가 회사를 떠난 이유는 알려지지 않았다.|the reason + why + 완전한 문장 = ~한 이유.|which는 뒤가 불완전해야 하고, what은 선행사가 있으면 못 오며, how는 the way와 함께 쓰지 않는 것처럼 reason과도 쓰지 않아요.
+whoever|Hall 씨는 이번 달 가장 많이 판 사람에게 상을 줄 것이다.|to 뒤 명사절의 주어 자리(___ sells) → whoever.|whomever는 목적격, whatever는 사물, wherever는 장소예요.
+she|고객이 주문을 확인하려고 전화했지만 주소를 알려 주는 것을 잊었다.|but 뒤 절의 주어 자리(___ forgot) → 주격 she.|her는 목적격·소유격, hers는 소유대명사, herself는 재귀대명사라 주어 자리에 혼자 못 와요.
+him|Wu 씨는 비서에게 정오까지 파일을 자기에게 보내라고 했다.|전치사 to 뒤 목적어 자리 → 목적격 him. (비서가 보내는 대상은 Wu 씨)|he는 주격, his는 소유격, himself는 '비서 자신'을 가리키게 되어 뜻이 달라요.
+themselves|직원들은 스스로 프로젝트를 끝냈다.|by oneself = 혼자서, 스스로 → by themselves.|them·their·they는 by 뒤에서 '스스로'라는 뜻을 만들지 못해요.
+its|우리 회사는 고객의 의견을 소중히 여긴다.|명사(customers) 앞 소유격 자리 + company는 it → its.|it's는 it is의 줄임말, itself는 재귀대명사, it은 소유격이 아니에요.
+herself|Gray 씨는 여행 준비를 직접 하는 것을 선호한다.|문장이 이미 완전하고 '직접, 스스로'를 강조 → 재귀대명사 herself.|her·hers·she는 완전한 문장 끝에 덧붙여 '직접'이라는 뜻을 만들지 못해요.
+his or her|참가자 각자가 자신의 수료증을 받을 것이다.|Each(단수) + 사람 → 소유격 his or her + own.|their of는 형태가 틀리고, them은 목적격이라 명사 앞에 못 오며, its own은 사물·단체용이라 사람에게 쓰지 않아요.
+them|지시 사항을 읽고 꼼꼼히 따라 주세요.|follow의 목적어 자리 + instructions(복수) → them.|it은 단수, they는 주격, their는 소유격이라 목적어 자리에 못 와요.
+the one|새 노트북은 전에 쓰던 것보다 가볍다.|앞의 laptop(단수, 특정한 것)을 받는 대명사 → the one.|one은 '아무 하나'라 '우리가 쓰던 그것'을 가리키기 어렵고, ones는 복수, the ones of는 형태가 틀려요.
+its|마케팅 팀은 이사회에 아이디어를 발표했다.|명사(ideas) 앞 소유격 + team은 단체(it) → its.|it's는 it is, it은 소유격이 아니고, itself는 재귀대명사예요.
+one|질문이 있으시면 저희 직원 중 한 명에게 물어보세요.|one of + 복수 명사 = ~ 중 하나(한 명).|ones는 복수라 'ones of our staff'가 안 되고, it·that은 of + 복수 명사와 '~ 중 하나'를 만들지 못해요.
+I|Allen 씨와 내가 교육을 진행할 것이다.|주어 자리(Mr. Allen and ___ will lead) → 주격 I.|me는 목적격, my는 소유격, mine은 '나의 것'이라 주어 자리에 못 와요.
+mine|이 서류들은 Kim 씨 것이 아니라 내 것이다.|are 뒤 보어 + Mr. Kim's(Kim 씨의 것)와 짝 → 소유대명사 mine(나의 것).|my는 뒤에 명사가 필요하고, me는 목적격, myself는 재귀대명사라 '내 것'이 아니에요.
+those|올해 매출 수치는 작년 수치보다 높다.|앞의 sales figures(복수)를 받는 대명사 → those.|that은 단수 명사를 받고, these는 '이것들'(가까운 것 지시)로 비교 구문에서 쓰지 않으며, them은 목적격이라 than 뒤 비교 대상으로 어색해요.
+themselves|Kim 씨와 동료들은 새 고객들에게 자기소개를 했다.|주어(Ms. Kim and her colleagues)와 목적어가 같은 사람 → 재귀대명사 themselves. introduce oneself = 자기소개하다.|they는 주격, their는 소유격, theirs는 '그들의 것'이라 목적어로 '자기 자신'을 나타내지 못해요.
+Neither|두 후보 중 누구도 그 자리에 적합하지 않다.|of the two(둘) + 단수 동사 is → Neither(둘 다 아님).|None은 셋 이상, Nobody는 of와 함께 쓰지 않고, Each other는 '서로'라 주어 자리에 못 와요.
+each|그 회사는 인턴 세 명을 뽑았는데, 각자 스페인어를 한다.|___ of them + 단수 동사 speaks → each.|every는 of와 함께 쓰지 않고(every one of는 가능), all·both는 복수 동사(speak)를 써요. both는 둘일 때만이에요.
+her|그 고객은 로비에 우산을 두고 갔다.|명사(umbrella) 앞 소유격 자리 → her.|hers는 '그녀의 것'이라 명사 앞에 못 오고, she는 주격, herself는 재귀대명사예요.
+themselves|공급업체들이 자재를 공사 현장에 직접 배달했다.|문장이 완전한 상태에서 '직접, 몸소'를 강조 → themselves.|them은 목적어가 이미 있어 들어갈 자리가 없고, their·theirs는 뒤에 명사가 없거나 뜻이 달라요.
+their|방문객은 항상 소지품을 몸에 지니고 있어야 한다.|명사(belongings) 앞 소유격 → their.|them은 목적격, they는 주격, theirs는 '그들의 것'이라 명사 앞에 못 와요.
+Those|자원봉사를 원하는 사람들은 Lee 씨에게 연락하세요.|Those who = ~하는 사람들. 관계대명사 who의 선행사로 쓰는 대표 표현이에요.|Them은 목적격이라 주어 자리에 못 오고, These는 who와 함께 '~하는 사람들'로 쓰지 않으며, Their는 소유격이에요.
+others|객실 일부는 바다 전망이고, 다른 객실들은 정원을 향해 있다.|Some ~, others ~ = 일부는 ~, 다른 것들은 ~. 동사 face가 복수예요.|another는 단수(또 하나), other는 형용사라 뒤에 명사가 필요하고, the other one은 단수라 face와 수가 안 맞아요.
+each other|두 회사는 프로젝트 기간 동안 서로 돕기로 합의했다.|help each other = 서로 돕다.|one other, one, other는 '서로'라는 뜻을 만들지 못해요.
+few|지원서는 많이 받았지만 자격을 갖춘 사람은 거의 없었다.|셀 수 있는 명사(applications)를 받고 + 복수 동사 were + '거의 없다' → few.|little·a little·much는 셀 수 없는 명사에 써요. a little은 '조금 있다'라 but과 논리도 안 맞아요.
+the other|그 회사는 사무실이 둘인데 하나는 서울에, 나머지 하나는 부산에 있다.|둘 중 하나는 one, 나머지 하나는 the other.|another는 셋 이상 중 '또 하나', others는 복수, other는 형용사라 혼자 주어가 못 돼요.
+everything|나가기 전에 모든 것이 꺼졌는지 확인하세요.|주어 자리 + 단수 동사 is → everything.|every는 뒤에 명사가 필요하고, each one of는 뒤에 명사가 필요하며, anything else는 '그 밖의 무엇이든'이라 뜻이 어색해요.
+her|Novak 씨는 노트북을 가져오지 않아서 내 것을 빌렸다.|명사(laptop) 앞 소유격 → her.|hers는 '그녀의 것'이라 명사 앞에 못 오고, she는 주격, herself는 재귀대명사예요.
+which|그 호텔은 무료 셔틀을 운영하는데, 이는 손님들에게 매우 편리하다.|콤마 뒤 앞 내용을 받는 관계대명사 + 뒤에 동사(is) → , which.|what은 선행사가 있으면 못 오고, it은 접속 기능이 없어 문장이 두 개가 되며, that은 콤마 뒤에 못 써요.
+who|이사는 프로젝트에 참여했던 모든 사람에게 감사했다.|선행사 everyone(사람) + 뒤에 동사(had worked) → 주격 who.|whom은 목적격, whose는 뒤에 명사, which는 사물이에요.
+who|파일을 Ito 씨에게 보낼게요. 그분이 프로젝트 담당이에요.|콤마 + 사람 선행사 + 뒤에 동사(is) → , who.|whom은 목적격, which는 사물, that은 콤마 뒤에 쓸 수 없어요.
+whose|우리가 판매하는 제품을 만드는 회사는 독일에 본사가 있다.|빈칸 뒤 명사(products) + '그 회사의 제품' → whose.|who·whom은 뒤에 명사가 바로 오지 않고, which도 명사를 바로 이끌지 못해요.
+which|50명이 앉을 수 있는 그 회의실은 금요일에 이용 가능하다.|콤마 + 사물 선행사 + 뒤에 동사(seats) → , which.|where는 뒤가 완전한 문장이어야 하고(주어가 없음), what은 선행사가 있으면 못 오며, who는 사람이에요.
+when|매출이 가장 높은 달은 보통 12월이다.|선행사 The month(시간) + 뒤가 완전한 문장(sales are highest) → when.|which는 뒤가 불완전해야 하고, where는 장소, what은 선행사가 있으면 못 와요.
+where|이곳이 우리가 작년에 묵었던 호텔이다.|선행사 the hotel(장소) + 뒤가 완전한 문장(we stayed) → where. (stay는 자동사라 목적어가 필요 없어요)|which는 뒤에 빠진 성분이 있어야 하고(which we stayed at이면 가능), what은 선행사가 있으면 못 오며, whose는 뒤에 명사가 필요해요.
+how|관리자는 새 시스템이 어떻게 작동하는지 설명했다.|explain의 목적어 + 뒤가 완전한 문장(the new system works) → how(어떻게 ~하는지).|what·which는 뒤 문장이 불완전해야 하고, whose는 뒤에 명사가 와야 해요.
+that|어제 서명된 서류들은 금고에 있다.|선행사 documents(사물) + 뒤에 동사(were signed) → 주격 that.|who는 사람, what은 선행사가 있으면 못 오고, whose는 뒤에 명사가 필요해요.
+whichever|가장 합리적인 제안이 무엇이든 받아들일 것이다.|whichever + 명사(offer) = 어느 ~든. accept의 목적어 역할을 해요.|whoever는 사람, whatever it은 it이 붙어 문장이 깨지고, wherever는 장소예요.
+provided that|참가자가 충분하면 워크숍이 열린다.|조건(~라면) + 뒤에 절 → provided that.|unless는 '~하지 않으면'이라 반대, in case of는 전치사구라 절이 못 오고, so that은 목적이에요.
+Though|그 가게는 작지만 상품이 다양하다.|작다 ↔ 다양하다: 대조 + 뒤에 절 → Though.|Despite·Because of는 전치사라 절이 못 오고, However는 접속부사라 두 절을 직접 연결하지 못해요.
+even if|비가 오더라도 콘서트는 예정대로 진행된다.|even if = ~하더라도(양보 접속사).|even은 부사라 절을 연결하지 못하고, despite는 전치사, unless of는 틀린 형태예요.
+after|Ford 씨는 파리에서 돌아온 뒤 새 일을 시작할 것이다.|뒤에 절(she returns) → 접속사 after.|afterward·then은 부사라 절을 이끌지 못하고, later than은 비교 표현이에요.
+which|회의가 일찍 끝나서 모두 더 일찍 집에 갈 수 있었다.|콤마 뒤 앞 문장 전체를 받는 관계대명사 → , which.|what은 콤마 뒤에 못 오고, it·this는 대명사라 접속 기능이 없어요.
+Since|새 관리자가 온 이후로 매출이 20% 늘었다.|주절 현재완료(have increased) + 뒤에 절 → Since.|After that은 부사구, For·By는 전치사라 절을 이끌지 못해요.
+however|박물관은 오늘 문을 닫지만 내일 다시 연다.|세미콜론(;) 뒤 + 콤마 앞 → 접속부사 자리 → however(그러나).|although는 접속사, despite는 전치사, unless도 접속사라 '; ___,' 자리에 못 와요.
+as a result|버스가 늦었고, 그 결과 많은 직원이 회의 시작을 놓쳤다.|원인(버스 지연) → 결과(놓침) + '; ___,' 자리 → as a result.|because는 접속사, due to는 전치사, although는 대조 접속사예요.
+moreover|Lee 씨는 훌륭한 엔지니어이고, 게다가 재능 있는 디자이너이기도 하다.|좋은 점에 좋은 점을 더함 → moreover(게다가).|whereas(반면에), unless(~하지 않으면), although(~이지만)는 접속사이고 뜻도 맞지 않아요.
+otherwise|일찍 오세요. 그렇지 않으면 좋은 자리를 못 잡을 수도 있어요.|'그렇지 않으면' → otherwise(접속부사).|unless는 접속사라 뒤에 절이 바로 와야 하고, if not then은 어색한 형태, despite는 전치사예요.
+nevertheless|그 회사는 판매 목표를 달성하지 못했지만 그럼에도 이익을 냈다.|목표 미달 ↔ 이익: 대조 + '; ___,' 자리 → nevertheless(그럼에도 불구하고).|because와 so that은 접속사이고, furthermore(게다가)는 첨가라 대조가 아니에요.
+including|Yoon 씨는 스페인어와 포르투갈어를 포함해 3개 언어를 한다.|including + 명사 = ~을 포함하여(전치사).|included는 '포함된'(included in), includes·include는 동사라 콤마 뒤에서 명사를 연결하지 못해요.
+namely|사무실은 이틀, 즉 월요일과 화요일에 문을 닫는다.|namely = 즉, 다시 말해(앞의 two days를 구체적으로).|such(그러한), likely(아마), nearly(거의)는 '즉'이라는 뜻이 아니에요.
+with|관리자는 설문 결과에 만족했다.|be satisfied with = ~에 만족하다.|by, to, for는 satisfied와 쓰지 않아요.
+yet|새 의자는 편안하면서도 저렴하다.|형용사 둘을 '~하면서도'로 연결 → yet(그런데도).|nor는 neither와, either는 or와 짝이고, so는 '그래서'라 형용사 둘을 이렇게 잇지 않아요.
+regardless of|직급에 상관없이 모든 직원은 안전 교육에 참석해야 한다.|regardless of + 명사 = ~에 상관없이.|regardless는 of가 빠졌고, in spite는 of가 빠졌으며, instead(대신에)는 뜻이 맞지 않아요.
+Despite|비가 오는데도 그 행사에는 많은 사람이 왔다.|Despite the fact that + 절. the fact가 명사라 전치사 Despite가 와요.|Although·Even though는 접속사라 명사(the fact)를 바로 받지 못하고, Because는 인과예요.
+as|주문품은 고객이 요청한 대로 발송되었다.|as + 절 = ~대로.|unlike(~와 달리)는 전치사, such as(예를 들어)는 명사를 받고, so(그래서)는 뜻이 맞지 않아요.
+either|팀은 금요일이나 월요일에 프로젝트를 끝낼 것이다.|either A or B. 뒤의 or가 단서예요.|both는 and와, neither는 nor와 짝이고, whether는 '~인지'라 or와 쓰더라도 뜻이 맞지 않아요.
+such|Kwon 씨는 아주 유능한 엔지니어라서 바로 채용되었다.|such + a + 형용사 + 명사 + that = 너무 ~한 …라서. 빈칸 뒤에 a skilled engineer(명사구)가 와요.|so는 so + 형용사 + that(관사 없이), too는 too ~ to, very는 that과 짝을 이루지 않아요.
+so|시험이 너무 어려워서 통과한 사람이 거의 없었다.|so + 형용사(difficult) + that.|such는 뒤에 명사구가 필요하고, too는 too ~ to do, very는 that과 짝이 없어요.
+as well as|구내식당은 직원뿐 아니라 방문객에게도 열려 있다.|A as well as B = B뿐 아니라 A도(명사 연결).|as soon as(~하자마자), as long as(~하는 한), as far as(~하는 한, 거리)는 명사 둘을 연결하지 못해요.
+regardless of|새 규정은 직함에 상관없이 모든 직원에게 적용된다.|regardless of + 명사 = ~에 상관없이.|despite of는 틀린 형태, in case(~에 대비해)와 even though(~이지만)는 접속사라 명사구를 못 받아요.

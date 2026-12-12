@@ -1,0 +1,136 @@
+// p5_06 해설 (품사)
+completion|새 지하철 노선이 완공되면 도심 교통량이 줄 것이다.|The ___ of: 관사 The와 전치사 of 사이는 명사 자리 → completion(완공).|complete는 동사·형용사, completely는 부사, completed는 과거분사라 명사 자리에 못 와요.
+finally|Abbott 씨는 마침내 추가 자금 요청을 승인했다.|주어와 동사(approved) 사이 → 동사를 꾸미는 부사 자리 → finally.|final은 형용사, finalize는 동사, finality는 명사라 동사 앞에서 꾸밀 수 없어요.
+delicious|그 빵집의 맛있는 페이스트리는 매일 아침 신선하게 만든다.|소유격(bakery's)과 명사(pastries) 사이 → 명사를 꾸미는 형용사 → delicious.|deliciously는 부사, deliciousness·delicacy는 명사라 명사 앞 수식어 자리에 어색해요.
+overdue|기록을 보니 귀하의 납부가 2주 연체되었습니다.|is + 기간 + ___ → 보어 자리 형용사 overdue(기한이 지난).|overdo(지나치게 하다)는 동사, overdoing은 -ing, overdid는 과거형이라 be 뒤 보어로 못 와요.
+directly|관심 있는 지원자는 회사 웹사이트를 통해 직접 지원해야 한다.|apply(자동사) 뒤 → 동사를 꾸미는 부사 → directly.|direct는 형용사·동사(부사로 쓰기도 하지만 토익 정답은 -ly 부사), direction은 명사, directed는 과거분사예요.
+free|시는 전기차에 무료 주차를 제공한다.|동사 offers와 명사 parking 사이 → 명사를 꾸미는 형용사 → free.|freely는 부사, freedom은 명사, freeing은 -ing라 명사 앞 형용사 자리에 안 맞아요.
+clean|접수 공간을 깨끗하고 정돈된 상태로 유지하세요.|keep + 목적어 + 형용사(목적격 보어). and tidy(형용사)와 나란히 → clean.|cleanly는 부사, cleaning은 -ing, cleanness는 명사라 목적격 보어 형용사 자리에 안 맞아요.
+well|그 워크숍에는 지역 사업주들이 많이 참석했다.|was ___ attended: 과거분사(attended)를 꾸미는 부사 → well. well attended = 참석자가 많은.|good은 형용사, better than은 비교 구문이라 than 뒤에 대상이 필요하고, best of는 형태가 틀려요.
+customers|여러 고객이 매장 영업시간 연장을 문의했다.|Several + 복수 명사 + 동사(have asked) → 주어 자리 명사 customers.|customary는 형용사(관례적인), customize는 동사, customarily는 부사라 주어가 될 수 없어요.
+careful|회사의 성공은 대체로 신중한 계획 덕분이다.|전치사 of 뒤 명사(planning)를 꾸미는 형용사 → careful.|carefully는 부사, care·carefulness는 명사라 명사 앞 형용사 자리에 안 맞아요.
+truly|박물관의 새 전시관은 정말 인상적이다.|is ___ impressive: 형용사(impressive)를 꾸미는 부사 → truly.|true는 형용사, truth는 명사, truthful은 형용사라 형용사를 꾸미지 못해요.
+instruction|설명서는 기기를 설치하는 방법을 알려 준다.|instruction manual = 설명서(복합명사). The ___ manual 자리.|instruct·instructs는 동사, instructively는 부사라 명사 앞에서 복합명사를 만들지 못해요.
+kindly|Liu 씨는 친절하게도 회사 야유회 준비를 자원했다.|주어와 동사(volunteered) 사이 → 부사 kindly.|kind는 형용사, kindness는 명사, kinder는 비교급 형용사예요.
+completely|영화제 기간에 그 호텔은 예약이 완전히 찼다.|was ___ booked: 과거분사를 꾸미는 부사 → completely.|complete는 형용사·동사, completion은 명사, completes는 동사예요.
+memorable|CEO는 연례 만찬에서 기억에 남는 연설을 했다.|a ___ speech: 관사와 명사 사이 형용사 → memorable.|memory는 명사, memorize는 동사, memorably는 부사예요.
+satisfaction|새 휴게실이 생긴 뒤 직원 만족도가 높아졌다.|Employee ___ has increased: 주어 자리 명사 → satisfaction(만족). employee satisfaction은 복합명사예요.|satisfy는 동사, satisfied는 과거분사, satisfactory는 형용사라 주어가 못 돼요.
+enormously|새 제품군은 엄청난 성공을 거두었다.|has been ___ successful: 형용사를 꾸미는 부사 → enormously.|enormous는 형용사, enormity·enormousness는 명사예요.
+business|은행 영업시간은 오전 9시부터 오후 4시까지다.|business hours = 영업시간(복합명사).|busied·busily·businesslike는 hours와 '영업시간'이라는 뜻을 만들지 못해요.
+resignation|Vance 씨의 사직서는 지난주 이사회에서 수리되었다.|소유격(Mr. Vance's) 뒤 + 동사(was accepted) 앞 → 명사 resignation(사직).|resign은 동사, resigned·resigning은 분사라 소유격 뒤 주어 자리에 못 와요.
+accessible|그 소프트웨어는 초보자도 쉽게 쓸 수 있도록 만들어졌다.|to be ___ : be 뒤 보어 형용사 → accessible(이용하기 쉬운).|access는 명사·동사, accessibly는 부사, accessibility는 명사예요.
+confirm|예약 날짜와 시간을 확인해 주세요.|Please 뒤 명령문 → 동사원형 confirm.|confirmation은 명사, confirmed는 과거분사, confirming은 -ing라 명령문 동사가 못 돼요.
+free|50달러 이상 주문은 배송이 무료다.|is 뒤 보어 형용사 → free.|freely는 부사, freedom은 명사, frees는 동사예요.
+pleasantly|직원들은 그 발표에 기분 좋게 놀랐다.|were ___ surprised: 과거분사를 꾸미는 부사 → pleasantly.|pleasant는 형용사, pleasure는 명사, please는 동사예요.
+innovative|그 회사는 혁신적인 제품으로 유명하다.|its ___ products: 소유격과 명사 사이 → 형용사 innovative.|innovation은 명사, innovate는 동사, innovatively는 부사예요.
+patiently|Holt 씨는 직원들에게 새 절차를 참을성 있게 설명했다.|주어와 동사(explained) 사이 → 부사 patiently.|patient는 형용사(명사: 환자), patience는 명사, patients는 '환자들'이에요.
+registration|교육 프로그램 등록은 금요일까지 제출해야 한다.|The ___ for: 관사 뒤 + 동사(must be submitted)의 주어 → 명사 registration.|register는 동사, registered·registering은 분사라 주어 자리에 못 와요.
+deliberate|이사는 의사소통을 개선하려고 의도적인 노력을 기울였다.|a ___ effort: 관사와 명사 사이 → 형용사 deliberate(의도적인).|deliberately는 부사, deliberation은 명사, deliberated는 과거분사예요.
+ideally|새 공원은 강 근처라는 이상적인 위치에 있다.|is ___ located: 과거분사를 꾸미는 부사 → ideally.|ideal은 형용사, idea는 명사, idealize는 동사예요.
+joint|두 부서는 다음 주 합동 회의를 열 것이다.|a ___ meeting: 형용사 자리 → joint(공동의).|jointly는 부사, join은 동사, joined by는 '~이 합류한'이라 명사 앞 자리에 안 맞아요.
+especially|그 마케팅 캠페인은 젊은 층에서 특히 효과적이었다.|was ___ effective: 형용사를 꾸미는 부사 → especially.|special은 형용사, specialty는 명사, specialize는 동사예요.
+valuable|그 박물관은 귀중한 고대 동전 소장품을 갖고 있다.|a ___ collection: 관사와 명사 사이 → 형용사 valuable.|value는 명사·동사, valuably는 부사, valuation은 명사예요.
+seriously|감독관은 안전의 중요성에 대해 진지하게 말했다.|spoke(자동사) 뒤 → 부사 seriously.|serious는 형용사, seriousness는 명사, series는 '시리즈'예요.
+winners|대회 수상자는 웹사이트에 발표될 것이다.|The ___ of: 관사 뒤 명사 자리 + 발표되는 대상(사람) → winners.|win은 동사, winning은 -ing(우승한), won은 과거형이라 주어 명사가 못 돼요.
+comparable|우리 가격은 이 지역 다른 상점들과 비슷하다.|are 뒤 보어 형용사 + to → comparable to(~와 비슷한).|compare는 동사, comparably는 부사, comparison은 명사예요.
+familiar|신입 사원이 우리 절차에 익숙해지려면 시간이 좀 필요할 것이다.|become + 형용사 + with → familiar with.|familiarity는 명사, familiarize는 동사, familiarly는 부사라 become 뒤 보어로 못 와요.
+heavy|일기예보는 이번 주말 폭우를 예상한다.|predicts ___ rain: 명사를 꾸미는 형용사 → heavy. heavy rain = 폭우.|heavily는 부사, heaviness는 명사, heavier than은 비교 대상이 필요해요.
+steadily|회사는 연구 투자를 꾸준히 늘려 왔다.|has ___ increased: 조동사와 과거분사 사이 → 부사 steadily.|steady는 형용사, steadiness는 명사, steadied는 과거분사예요.
+purpose|회의의 목적은 내년 예산을 논의하는 것이다.|The ___ of: 관사와 of 사이 → 명사 purpose.|purposeful은 형용사, purposely는 부사, purposed는 과거분사예요.
+easily|새 책상은 어떤 키에도 맞게 쉽게 조절할 수 있다.|are ___ adjustable: 형용사를 꾸미는 부사 → easily.|easy는 형용사, ease·easiness는 명사예요.
+complimentary|그 호텔은 무료 수건과 세면도구를 제공한다.|명사(towels) 앞 형용사 → complimentary(무료의). 호텔 지문 빈출 단어!|compliment는 명사·동사(칭찬), complimented·complimenting은 분사라 '무료의'라는 뜻이 없어요.
+deep|Diallo 씨는 국제 시장을 깊이 이해하고 있다.|a ___ understanding: 관사와 명사 사이 → 형용사 deep.|deeply는 부사, depth는 명사, deepen은 동사예요.
+slowly|퍼레이드는 메인가를 따라 천천히 진행될 것이다.|will proceed(자동사) 뒤 → 부사 slowly.|slow는 형용사, slowness는 명사, slowed는 과거분사예요.
+loyal|우리의 단골 고객들은 생일에 특별 할인을 받는다.|Our ___ customers: 소유격과 명사 사이 → 형용사 loyal.|loyalty·loyalties는 명사, loyally는 부사예요.
+aware|관리자는 팀이 직면한 어려움을 알고 있다.|is ___ of: be aware of = ~을 알고 있다.|awareness·awarenesses는 명사, awarely는 쓰지 않는 단어예요.
+positively|새 정책은 직원들에게 긍정적으로 받아들여졌다.|has been ___ received: 과거분사를 꾸미는 부사 → positively.|positive는 형용사, positivity·positives는 명사예요.
+establishment|그 회사는 새 연구 센터 설립을 발표했다.|the ___ of: 관사와 of 사이 → 명사 establishment.|establish는 동사, established·establishing은 분사예요.
+much|올해 학회는 작년보다 훨씬 클 것이다.|비교급(larger)을 강조하는 부사 → much(훨씬).|very는 비교급을 꾸미지 못하고(very large는 가능), many는 복수 명사용, more는 larger와 겹쳐요.
+highly|투어 가이드는 지역 역사에 대해 매우 해박했다.|was ___ knowledgeable: 형용사를 꾸미는 부사 → highly(매우).|high는 형용사(부사로는 '높이'), height는 명사, heighten은 동사예요.
+outdated|공장의 낡은 장비는 교체가 필요하다.|소유격(factory's)과 명사(equipment) 사이 → 형용사 outdated(구식의).|outdate는 동사, outdating·outdates는 동사 변화형이라 명사 앞 형용사 자리에 안 맞아요.
+careful|새 기계를 사용할 때는 조심하세요.|be + 형용사 → careful.|carefully는 부사, care·carefulness는 명사라 be 뒤 보어로 '조심하다'가 안 돼요.
+immediately|Yilmaz 씨는 이메일을 받자마자 바로 답장했다.|responded 뒤 + after ~ 앞 → 부사 immediately. immediately after = ~직후에.|immediate는 형용사, immediacy·immediateness는 명사예요.
+wide|그 서점의 다양한 책 구성은 많은 독자를 끌어들인다.|소유격과 명사(selection) 사이 → 형용사 wide. a wide selection = 다양한 종류.|widely는 부사, width는 명사, widen은 동사예요.
+conversion|낡은 건물을 아파트로 바꾸는 데 2년이 걸렸다.|The ___ of: 관사와 of 사이 → 명사 conversion(전환).|convert는 동사, converted는 과거분사, convertible은 형용사·명사(오픈카)라 뜻이 안 맞아요.
+typically|그 식당은 금요일 저녁에 보통 붐빈다.|is ___ busy: 형용사를 꾸미는 부사 → typically.|typical은 형용사, type은 명사, typify는 동사예요.
+thorough|그 회사는 모든 신입 직원에게 철저한 교육을 제공한다.|provides ___ training: 명사를 꾸미는 형용사 → thorough.|thoroughly는 부사, thoroughness는 명사, thoroughfare는 '큰길'이에요.
+very|회의는 매우 생산적이었고 몇 가지 결정이 내려졌다.|was ___ productive: 원급 형용사를 꾸미는 부사 → very.|much는 비교급을 꾸미고, many는 복수 명사용, more of는 형태가 틀려요.
+significantly|새 노트북은 이전 모델보다 훨씬 가볍다.|비교급(lighter)을 꾸미는 부사 → significantly(상당히).|significant는 형용사, significance는 명사, signify는 동사예요.
+historic|투어에는 역사적인 성 방문이 포함된다.|a ___ castle: 관사와 명사 사이 → 형용사 historic(역사적으로 중요한).|history는 명사, historian은 사람(역사가), historically는 부사예요.
+always|Kato 씨는 회의 전에 항상 이메일을 확인한다.|주어와 동사 사이 빈도부사 자리 → always.|all은 '모두'라 동사 앞 빈도부사가 아니고, almost는 '거의'로 almost always처럼 써야 하며, alternate는 형용사·동사예요.
+final|최종 결과는 게시판에 게시될 것이다.|The ___ results: 관사와 명사 사이 → 형용사 final.|finally는 부사, finalize는 동사, finality는 명사예요.
+well|Ochoa 씨는 관리직에 충분한 자격을 갖추고 있다.|is ___ qualified: 과거분사를 꾸미는 부사 → well(충분히).|good은 형용사, goodness는 명사, better of는 형태가 틀려요.
+slowly|박물관 가이드는 모두가 이해할 수 있도록 천천히 말했다.|spoke(자동사) 뒤 → 부사 slowly.|slow는 형용사, slowness는 명사, slower than은 비교 대상이 필요해요.
+punctuality|그 항공사는 항공편의 정시성을 개선했다.|the ___ of: 관사와 of 사이 → 명사 punctuality(시간 엄수).|punctual은 형용사, punctually는 부사, punctuate는 동사(구두점을 찍다)예요.
+slight|엔지니어들은 설계를 약간 변경했다.|a ___ change: 관사와 명사 사이 → 형용사 slight.|slightly는 부사, slightness는 명사, slighted는 과거분사(무시당한)예요.
+completely|사용하기 쉽도록 웹사이트를 완전히 다시 디자인했다.|has been ___ redesigned: 과거분사를 꾸미는 부사 → completely.|complete는 형용사·동사, completion·completeness는 명사예요.
+decision|해외로 확장하겠다는 회사의 결정은 분석가들을 놀라게 했다.|소유격(company's) 뒤 + to부정사의 꾸밈을 받는 명사 → decision. decision to do.|decide는 동사, decisive는 형용사, decided는 과거분사예요.
+required|작업자들은 항상 안전모를 써야 한다.|are ___ to wear: be required to do = ~해야 한다.|require는 동사원형, requirement는 명사, requiring은 능동 -ing라 be 뒤 '요구받다'가 안 돼요.
+terms|합병 조건은 아직 논의 중이다.|The ___ of: 관사와 of 사이 → 명사 terms(조건). 복수 동사 are와도 맞아요.|termed·terming은 분사, terminal은 형용사·명사(터미널)라 뜻이 안 맞아요.
+extremely|방문객들은 박물관 안내서가 매우 유용하다고 느꼈다.|find + 목적어 + 형용사(helpful). 형용사를 꾸미는 부사 → extremely.|extreme은 형용사, extremity·extremes는 명사예요.
+efficiently|새 시스템으로 직원들은 더 효율적으로 일할 수 있다.|work more ___: 동사 work를 꾸미는 부사 → efficiently.|efficient는 형용사, efficiency·efficiencies는 명사예요.
+polite|고객 서비스 담당자는 항상 예의 발라야 한다.|be 뒤 보어 형용사 → polite.|politely는 부사, politeness는 명사, politer than은 비교 대상이 필요해요.
+launch|출판사는 어린 독자를 위한 새 잡지 창간을 발표했다.|the ___ of: 관사와 of 사이 → 명사 launch(출시, 창간).|launched는 과거분사, launching of·launches of는 형태가 어색해 토익 정답이 되지 않아요.
+easily|그 축제는 단연 올해 가장 큰 행사다.|easily + 최상급 = 단연, 의심할 여지 없이 가장 ~한.|easy는 형용사, ease는 명사·동사, easier는 비교급 형용사예요.
+increase|보수 공사로 부동산 가치가 올라갈 것이다.|will 뒤 동사원형 → increase.|increasingly는 부사, increased·increasing은 분사라 will 뒤에 못 와요.
+safety|직원의 안전이 우리의 최우선 과제다.|The ___ of: 관사와 of 사이 → 명사 safety.|safe는 형용사(명사로는 '금고'), safely는 부사, saves는 동사예요.
+very|두 회사는 기업 문화가 매우 다르다.|원급 형용사(different) 앞 → very.|much는 비교급 앞, many는 복수 명사 앞, most of는 '~ 중 대부분'이라 형용사를 꾸미지 못해요.
+brief|프로젝트에 대한 간단한 설명을 제출하세요.|a ___ description: 관사와 명사 사이 → 형용사 brief.|briefly는 부사, briefing은 명사(브리핑), briefness는 명사예요.
+greatly|새 지점장은 직원들에게 크게 존경받는다.|is ___ respected: 과거분사를 꾸미는 부사 → greatly.|great은 형용사, greatness는 명사, greater는 비교급이에요.
+frequent|Ward 씨는 국제 학회에 자주 서는 연사다.|a ___ speaker: 관사와 명사 사이 → 형용사 frequent(잦은).|frequently는 부사, frequency는 명사, frequents는 동사예요.
+considerably|신선한 채소 가격은 계절에 따라 상당히 달라진다.|vary(자동사) 뒤 → 부사 considerably.|considerable은 형용사, consider는 동사, consideration은 명사예요.
+free|박물관은 매달 첫째 일요일에 무료 입장을 제공한다.|offer ___ admission: 명사를 꾸미는 형용사 → free.|freely는 부사, freedom은 명사, frees는 동사예요.
+strong|그 회사는 품질에 대한 확고한 의지를 갖고 있다.|a ___ commitment: 관사와 명사 사이 → 형용사 strong.|strongly는 부사, strength는 명사, strengthen은 동사예요.
+promptly|계약서에 서명해서 즉시 돌려보내야 한다.|완전한 수동태 문장 끝 → 부사 promptly(지체 없이).|prompt는 형용사·동사, prompted는 과거분사, promptness는 명사예요.
+twice as|새 도서관은 지금 도서관보다 두 배 클 것이다.|배수 + as 원급 as: twice as large as.|twice so·two times of·double than은 모두 틀린 비교 형태예요. (two times as large as는 가능하지만 of가 붙으면 틀려요)
+automatically|그 소프트웨어는 데이터 오류를 자동으로 찾아낸다.|주어와 동사(detects) 사이 → 부사 automatically.|automatic은 형용사, automate는 동사, automation은 명사예요.
+growing|유기농 식품 수요 증가가 지역 농가에 도움이 되었다.|The ___ demand: 관사와 명사 사이 → 형용사(현재분사) growing(커지는).|grow는 동사, growth는 명사(growth in demand처럼 써요), grown up은 '다 자란'이라 뜻이 안 맞아요.
+available|호텔 옥상 수영장은 투숙객만 이용할 수 있다.|is ___ to: be available to = ~가 이용할 수 있다.|availability는 명사, avail은 동사·명사, availably는 거의 쓰지 않는 부사예요.
+tenth|그 회사는 지난주 창립 10주년을 기념했다.|its ___ anniversary: 서수 → tenth(열 번째).|ten은 기수라 anniversary 앞에서 '10주년'이 되려면 서수가 필요하고, tens는 복수, tenthly는 부사(열 번째로)예요.
+personally|관리자가 직접 행사를 도울 자원봉사자를 요청했다.|주어와 동사(asked) 사이 → 부사 personally(직접).|personal은 형용사, personality는 명사, personalize는 동사예요.
+emergency|그 다리는 긴급 수리로 폐쇄되었다.|emergency repairs = 긴급 수리(복합명사).|emergencies는 복수라 명사 앞 수식에 쓰지 않고, emerge는 동사, emergently는 부사예요.
+well|Lin 씨의 발표는 잘 짜여 있어서 따라가기 쉬웠다.|was ___ organized: 과거분사를 꾸미는 부사 → well.|good은 형용사, goodness는 명사, better of는 틀린 형태예요.
+development|회사의 새 로고 개발에 몇 달이 걸렸다.|The ___ of: 관사와 of 사이 → 명사 development.|develop은 동사, developed는 과거분사, developer는 '개발자'(사람)라 로고를 만드는 '과정'이 아니에요.
+deeply|여러분의 꾸준한 지지에 깊이 감사드립니다.|are ___ grateful: 형용사를 꾸미는 부사 → deeply.|deep은 형용사, depth는 명사, deepen은 동사예요.
+special|그 항공사는 장애가 있는 승객을 위한 특별 좌석을 제공한다.|offers ___ seating: 명사를 꾸미는 형용사 → special.|specially는 부사, specialness는 명사, specialize는 동사예요.
+successfully|소프트웨어 업데이트가 모든 컴퓨터에 성공적으로 설치되었다.|was ___ installed: 과거분사를 꾸미는 부사 → successfully.|successful은 형용사, success는 명사, succeed는 동사예요.
+rapid|그 회사의 빠른 성장으로 많은 일자리가 생겼다.|소유격과 명사(growth) 사이 → 형용사 rapid.|rapidly는 부사, rapidity는 명사, rapids는 '급류'예요.
+friendliness|호텔 직원들의 친절함 덕분에 즐겁게 머물렀다.|The ___ of: 관사와 of 사이 → 명사 friendliness. (friendly는 -ly지만 형용사!)|friendly는 형용사, friend는 '친구'라 뜻이 안 맞고, friendlier는 비교급 형용사예요.
+hard|마케팅 팀은 새 캠페인을 위해 열심히 일했다.|worked 뒤 '열심히' → hard(부사 = 형용사 모양 같음).|hardly는 '거의 ~않다'라 뜻이 반대, hardness는 명사, harden은 동사예요.
+already|그 회사는 이미 프로젝트 1단계를 끝냈다.|has ___ completed: 현재완료 긍정문 '이미' → already.|all ready는 '모두 준비된', yet은 부정문·의문문에서 쓰고, ever는 '한 번이라도'라 긍정 평서문에 어색해요.
+opened|새로 문을 연 그 식당에 손님이 많이 몰리고 있다.|The newly ___ restaurant: 부사 newly + 과거분사 → newly opened(새로 개업한).|opening은 능동 '여는', opens는 동사, openly는 부사라 newly 뒤에 맞지 않아요.
+valid|모든 승객은 탑승 전에 유효한 표를 제시해야 한다.|a ___ ticket: 관사와 명사 사이 → 형용사 valid.|validly는 부사, validity는 명사, validate는 동사예요.
+comfortably|회의실이 너무 작아서 모두가 편하게 들어가지 못한다.|완전한 문장(hold everyone) 끝 → 부사 comfortably.|comfortable은 형용사, comfort·comforts는 명사·동사예요.
+responsibility|매장 관리자의 책임은 고객 만족을 보장하는 것이다.|The ___ of: 관사와 of 사이 → 명사 responsibility.|responsible은 형용사, responsibly는 부사, respond는 동사예요.
+excellent|그 콘서트홀은 음향이 훌륭하다.|has ___ acoustics: 명사를 꾸미는 형용사 → excellent.|excellently는 부사, excellence는 명사, excel은 동사예요.
+temporarily|Fox 씨는 다음 주 월요일까지 잠시 자리를 비운다.|will be ___ unavailable: 형용사를 꾸미는 부사 → temporarily.|temporary는 형용사, temporariness는 명사, temporaries는 '임시직 직원들'이에요.
+transparent|새 정책으로 채용 과정이 더 투명해질 것이다.|make + 목적어 + 형용사: more ___ → transparent.|transparently는 부사, transparency는 명사, transparence of는 형태가 틀려요.
+widely|그 회사의 연례 보고서는 투자자들에게 널리 칭찬받았다.|was ___ praised: 과거분사를 꾸미는 부사 → widely.|wide는 형용사, width는 명사, widen은 동사예요.
+success|프로젝트의 성공은 모든 부서의 지원에 달려 있다.|The ___ of: 관사와 of 사이 → 명사 success.|succeed는 동사, successful은 형용사, successfully는 부사예요.
+beautifully|그 정원은 자원봉사자들이 아름답게 가꾸고 있다.|is ___ maintained: 과거분사를 꾸미는 부사 → beautifully.|beautiful은 형용사, beauty는 명사, beautify는 동사예요.
+easier|새 시스템으로 우리 일이 훨씬 쉬워졌다.|make + 목적어 + 형용사, much + 비교급 → much easier.|easily는 부사, ease는 명사·동사, easiest of는 최상급이라 much와 짝이 아니에요.
+now|그 미술관은 이제 일반에 공개된다.|is ___ open: be동사와 형용사 사이 부사 → now(이제).|nowadays of·newly of는 of가 붙어 틀리고, new는 형용사라 open을 꾸미지 못해요.
+highly|그 교육은 매우 유익했다.|was ___ informative: 형용사를 꾸미는 부사 → highly.|high는 형용사, height·heights는 명사예요.
+majority|공장 생산량의 대부분은 아시아로 수출된다.|The ___ of: 관사와 of 사이 → 명사 majority(대다수).|major는 형용사, majorly는 부사, majored는 동사 과거형이에요.
+clear|감독관은 팀에 명확한 지시를 내렸다.|gave the team ___ instructions: 명사를 꾸미는 형용사 → clear.|clearly는 부사, clarity·clearness는 명사예요.
+normally|우리 사무실은 보통 주말에 문을 닫는다.|is ___ closed: be동사와 과거분사 사이 → 부사 normally.|normal은 형용사, normalcy는 명사, normalize는 동사예요.
+care|Nam 씨는 고객 불만을 매우 신중하게 처리한다.|with great ___: 전치사 + 형용사 뒤 명사 → care. with care = 신중하게.|careful은 형용사, carefully는 부사, cared는 과거분사예요.
+sale|입장권 판매는 다음 주 월요일 오전 10시에 시작된다.|The ___ of: 관사와 of 사이 → 명사 sale.|sell은 동사, sold는 과거분사, seller는 '판매자'라 '판매가 시작된다'와 맞지 않아요.
+comfortable|새 사무용 가구는 편안하면서 세련되었다.|both ___ and stylish: stylish(형용사)와 나란히 → 형용사 comfortable.|comfortably는 부사, comfort·comforts는 명사예요.
+constantly|그 회사는 비용 절감 방법을 끊임없이 찾고 있다.|is ___ looking: 진행형 사이 → 부사 constantly.|constant는 형용사, constancy는 명사, constants는 '상수들'이에요.
+keynote|학회 기조연설자는 유명한 경제학자였다.|keynote speaker = 기조연설자(복합명사).|keynoted·keynoting·keynotes는 명사 앞에서 이 표현을 만들지 못해요.
+simple|우리 목표는 절차를 최대한 간단하게 만드는 것이다.|make + 목적어 + as 형용사 as possible → simple.|simply는 부사, simplicity는 명사, simplify는 동사예요.
+opening|도서관 개관 시간이 시험 주간 동안 연장되었다.|opening hours = 영업(개관) 시간.|open hours도 쓰지만 토익 정답은 opening hours이고, opened는 '열린', openly는 부사예요.
+strongly|관리자는 그 제안에 강하게 반대했다.|주어와 동사(disagreed) 사이 → 부사 strongly.|strong은 형용사, strength는 명사, stronger는 비교급이에요.
+covered|여행 경비는 회사가 부담한다.|is ___ by: 수동태 → 과거분사 covered.|cover는 동사원형, covering은 능동 -ing, coverage는 명사예요.
+introduction|새 소프트웨어 도입으로 생산성이 향상되었다.|The ___ of: 관사와 of 사이 → 명사 introduction.|introduce는 동사, introductory는 형용사(입문의), introduced는 과거분사예요.
+high|그 회사는 품질 관리에 높은 기준을 유지한다.|maintains ___ standards: 명사를 꾸미는 형용사 → high.|highly는 부사, height는 명사, heighten은 동사예요.
+diligently|직원들은 점검을 준비하려고 부지런히 일했다.|worked(자동사) 뒤 → 부사 diligently.|diligent는 형용사, diligence·diligences는 명사예요.
+particularly|새 박물관 전시는 특히 아이들에게 인기가 많다.|is ___ popular: 형용사를 꾸미는 부사 → particularly.|particular는 형용사, particularity는 명사, particulars는 '세부 사항'이에요.
+portrait|창업자의 초상화가 로비에 걸려 있다.|The ___ of: 관사와 of 사이 + hangs(걸려 있다)의 주어 → 명사 portrait(초상화).|portray는 동사, portrayal of는 '묘사'라 걸 수 있는 물건이 아니고, portraying은 -ing예요.
+gently|유리가 들어 있으니 상자를 조심히 다뤄 주세요.|handle the boxes ___: 동사를 꾸미는 부사 → gently.|gentle은 형용사, gentleness는 명사, gentler는 비교급 형용사예요.
+thoroughly|회사 변호사들이 계약서를 꼼꼼히 검토했다.|완전한 문장 끝 → 부사 thoroughly.|thorough는 형용사, thoroughness는 명사, through는 전치사(~을 통해)예요.
+flexible|그 회사는 부모 직원에게 유연한 근무 시간을 제공한다.|offers ___ working hours: 명사를 꾸미는 형용사 → flexible.|flexibly는 부사, flexibility는 명사, flex는 동사예요.
+widespread|그 영화는 평론가들에게 폭넓은 찬사를 받았다.|received ___ praise: 명사를 꾸미는 형용사 → widespread.|widely는 부사, widen은 동사, widths는 명사예요.
+expertise|지원자의 마케팅 전문성이 면접관들에게 깊은 인상을 남겼다.|소유격(applicant's) 뒤 + 동사(impressed)의 주어 → 명사 expertise.|expert는 '전문가'(사람)라 '~의 전문가가 인상을 줬다'는 어색하고, expertly는 부사, expertness of는 틀린 형태예요.
+quite|새 규정은 초과 근무 수당에 대해 꽤 명확하다.|are ___ clear: 형용사를 꾸미는 부사 → quite(꽤).|quiet(조용한), quit(그만두다), quietly(조용히)는 철자가 비슷한 함정이에요.

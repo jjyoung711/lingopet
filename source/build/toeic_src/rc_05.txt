@@ -1,0 +1,369 @@
+// Part 6 · 7 — 5
+
+=== 6 | letter
+~~~ Letter
+Dear Valued Customer,
+
+Thank you for being a loyal customer of Atlas Home Internet. We are writing to let you know about an {1} to our network that will improve your service.
+
+On the night of April 22, our engineers will install new equipment in your neighborhood. Your Internet service may be unavailable for up to two hours, between 1 A.M. and 3 A.M. {2}, we have scheduled the work for the middle of the night.
+
+{3} Once the work is complete, you should notice faster download speeds. If you experience any problems after April 23, please {4} our support team at 1-800-555-0199.
+
+Sincerely,
+Atlas Home Internet
+Q:
++ upgrade
+- upgraded
+- upgrades of
+- upgrading to
+# 관사 an + 명사
+Q:
++ To reduce the impact on our customers
+- In spite of this delay
+- As a result of the high cost
+- Instead of the original plan
+# 고객 불편을 줄이려고 한밤중에 작업
+Q:
++ You do not need to do anything to prepare.
+- Our new office will open next month.
+- Please return your old equipment by mail.
+- Prices will increase slightly next year.
+# 고객이 따로 준비할 일이 없다는 안내가 자연스러움
+Q:
++ contact
+- contacting
+- contacted
+- to contact
+# please + 동사원형
+
+=== 6 | instructions
+~~~ Instructions
+Setting Up Your Aquila Coffee Maker
+
+Before using your coffee maker for the first time, rinse the water tank and the filter basket with warm water. Then fill the tank with fresh water and run one cycle {1} coffee. This removes any dust from the manufacturing process.
+
+To brew coffee, place a paper filter in the basket and add one tablespoon of ground coffee for each cup. Close the lid {2} and press the start button.
+
+{3} For best results, clean the machine once a month by running a cycle with a mixture of water and vinegar. This prevents mineral buildup {4} can affect the taste of your coffee.
+Q:
++ without
+- within
+- among
+- beside
+# 처음에는 커피 없이 물만 → without
+Q:
++ firmly
+- firm
+- firmness
+- firmer
+# 동사 close를 꾸밈 → 부사
+Q:
++ The coffee will stay warm on the heating plate for up to two hours.
+- Our company has made coffee makers since 1952.
+- Ground coffee should be stored in the refrigerator.
+- Many people prefer tea in the afternoon.
+# 커피 만들기 다음 단계 → 보온 안내가 자연스러움
+Q:
++ that
+- what
+- who
+- whose
+# 앞의 명사 buildup을 받는 주격 관계대명사 → that
+
+=== 7 | notice
+~~~ Notice
+Free Recycling Event — Saturday, May 10
+
+The town of Elmwood will hold a free recycling event at the community center parking lot from 9 A.M. to 1 P.M.
+
+Residents may bring:
+- Old computers and televisions
+- Batteries
+- Paper documents for secure shredding (limit: three boxes)
+
+Paint, chemicals, and tires will not be accepted. Proof of Elmwood residency, such as a driver's license, is required.
+Q: What is the purpose of the notice?
++ To announce a community recycling event
+- To explain new trash collection days
+- To request volunteers for a cleanup
+- To advertise a computer store
+# 무료 재활용 행사
+Q: What is NOT accepted at the event?
++ Tires
+- Batteries
+- Televisions
+- Paper documents
+# 페인트·화학 물질·타이어는 안 받음
+Q: What must residents bring?
++ Proof of where they live
+- A receipt for their items
+- A completed form
+- Their own boxes
+# 거주 증명 필요
+
+=== 7 | e-mail
+~~~ E-mail
+To: Staff
+From: Victor Lam, Office Manager
+Date: June 2
+Subject: Kitchen refrigerator
+
+Hello everyone,
+
+The kitchen refrigerator will be cleaned out this Friday at 4 P.M. Any food left inside at that time will be thrown away, so please take home anything you want to keep.
+
+Going forward, the refrigerator will be cleaned every Friday afternoon. Please label your food with your name and the date. Containers without labels will be removed.
+
+Thank you for helping keep our kitchen clean.
+
+Victor
+Q: What will happen on Friday at 4 P.M.?
++ The refrigerator will be emptied.
+- A new refrigerator will be delivered.
+- A lunch will be served.
+- The kitchen will close early.
+# 냉장고를 비움
+Q: What are employees asked to put on their food?
++ Their names and the date
+- Their department number
+- A list of ingredients
+- An expiration warning
+# 이름과 날짜를 적어 달라
+Q: What is suggested about the cleaning?
++ It will be done on a regular basis.
+- It will be done by a cleaning company.
+- It is happening for the last time.
+- It was requested by employees.
+# 앞으로 매주 금요일
+
+=== 7 | text message chain
+~~~ Text-message chain
+Hannah Ries (3:30 P.M.): The printer on our floor is out of toner again.
+Sam Ito (3:31 P.M.): There should be some in the supply closet.
+Hannah Ries (3:34 P.M.): I checked. It's empty.
+Sam Ito (3:35 P.M.): OK. I'll order more today. In the meantime, you can use the printer in the design department.
+Hannah Ries (3:36 P.M.): Thanks. I need to print the contracts before my 4:30 meeting.
+Sam Ito (3:37 P.M.): The design printer is a little slow, so start now.
+Q: What problem does Ms. Ries mention?
++ A printer cannot be used.
+- A meeting has been canceled.
+- A contract contains errors.
+- The supply closet is locked.
+# 토너가 떨어짐
+Q: At 3:34 P.M., what does Ms. Ries mean when she writes, "It's empty"?
++ There is no toner in the supply closet.
+- The printer has no paper.
+- The meeting room is available.
+- The design department is closed.
+# 비품실에 토너가 없음
+Q: What does Mr. Ito advise Ms. Ries to do?
++ Print the documents soon
+- Cancel her meeting
+- Order toner herself
+- Ask the design department for paper
+# 느리니까 지금 시작하라
+
+=== 7 | article
+~~~ Article
+Bayside Museum Reopens After Two-Year Renovation
+
+BAYSIDE (October 9) — The Bayside Maritime Museum reopened to the public on Saturday after a two-year, $14 million renovation. The museum now has twice as much exhibit space as before, including a new gallery devoted to the history of shipbuilding in the region.
+
+"We wanted to tell more of the stories of the people who built and sailed these ships," said museum director Alan Pierce. [1] The new gallery features tools, photographs, and recorded interviews with former shipyard workers. [2]
+
+The museum has also added a café with views of the harbor and a classroom for school groups. [3] Admission is $12 for adults and free for children under 12. [4]
+Q: What is the article mainly about?
++ The reopening of a museum
+- The construction of a new ship
+- A job fair at a shipyard
+- A change in museum admission prices
+# 2년 공사 뒤 다시 문을 엶
+Q: What is mentioned about the new gallery?
++ It includes recorded interviews.
+- It cost $14 million to build.
+- It is only open to school groups.
+- It is located in a café.
+# 전 조선소 노동자 인터뷰 녹음
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Several of the workers attended the opening and shared their memories with visitors."
+- [1]
++ [2]
+- [3]
+- [4]
+# 노동자 인터뷰를 소개한 문장 바로 뒤
+Q: How much would a family of two adults and one eight-year-old child pay for admission?
++ $24
+- $12
+- $36
+- $30
+# 어른 $12 × 2 + 12세 미만 무료
+
+=== 7 | memo
+~~~ Memo
+To: Department Heads
+From: Grace Hwang, Finance Director
+Date: September 15
+Re: Next year's budget
+
+Please submit your department's budget request for next year by October 10. Use the new spreadsheet template, which you can download from the finance page of the intranet. Requests submitted in the old format will be returned.
+
+When preparing your request, please note that the company expects overall spending to remain at this year's level. Any request for an increase of more than 5 percent must include a written explanation.
+
+The finance team will meet with each department head in late October to review the requests.
+Q: What are department heads asked to do?
++ Submit a budget request
+- Attend a training session
+- Update the intranet
+- Hire new finance staff
+# 내년 예산 요청서 제출
+Q: What is stated about the old format?
++ It will not be accepted.
+- It is easier to use.
+- It can be downloaded from the intranet.
+- It was created last year.
+# 옛 양식으로 내면 돌려보냄
+Q: When must a written explanation be included?
++ When a request is more than 5 percent higher than this year's budget
+- When a request is submitted late
+- When a department has new employees
+- When a request uses the new template
+# 5% 넘게 늘리면 서면 설명 필요
+
+=== 7 | advertisement
+~~~ Advertisement
+Mapleton Language School
+
+Learn Spanish, French, Japanese, or Korean with experienced native-speaking teachers!
+
+- Small classes of no more than eight students
+- Morning, evening, and weekend schedules
+- Free placement test to find your level
+- Online classes available for students outside Mapleton
+
+New terms begin on January 13 and April 7. Register before December 31 and save 15 percent on your first term. Visit us at 48 Hale Street or call 555-0123.
+Q: What is NOT mentioned about Mapleton Language School?
++ It offers Chinese classes.
+- Its classes are small.
+- It has weekend classes.
+- It offers online classes.
+# 중국어는 목록에 없음
+Q: What is offered for free?
++ A test to determine a student's level
+- The first week of classes
+- Textbooks
+- A private lesson
+# 무료 반 배정 시험
+Q: How can students receive a discount?
++ By registering before a certain date
+- By taking classes online
+- By bringing a friend
+- By paying for two terms at once
+# 12월 31일 전 등록 시 15% 할인
+
+=== 7 | e-mail+receipt
+~~~ E-mail
+To: support@tallyhome.com
+From: Owen Lucas
+Date: February 3
+Subject: Order 55190
+
+Hello,
+
+I received my order yesterday, but there seems to be a mistake. I ordered two blue bath towels and one gray bath mat. However, the package contained two gray towels and one gray bath mat. I have attached a copy of my receipt.
+
+I would like to exchange the gray towels for the blue ones I ordered. Please let me know how to return them.
+
+Thank you,
+Owen Lucas
+~~~ Receipt
+Tally Home — Online Order Receipt
+Order number: 55190
+Order date: January 28
+| Item | Color | Quantity | Price |
+| Bath towel | Blue | 2 | $36.00 |
+| Bath mat | Gray | 1 | $22.00 |
+| Shipping | | | $5.00 |
+| Total | | | $63.00 |
+Free return shipping on all exchanges within 30 days.
+Q: Why did Mr. Lucas write the e-mail?
++ He received the wrong items.
+- His order has not arrived.
+- He was charged too much.
+- He wants to cancel his order.
+# 파란 수건 대신 회색 수건이 옴
+Q: What does Mr. Lucas want to do?
++ Exchange some items
+- Get a full refund
+- Order more towels
+- Change his address
+# 회색 수건을 파란 수건으로 교환
+Q: When did Mr. Lucas place his order?
++ On January 28
+- On February 2
+- On February 3
+- On January 30
+# 영수증 Order date: January 28
+Q: How much did one blue towel cost?
++ $18.00
+- $36.00
+- $22.00
+- $5.00
+# 2장에 $36 → 1장 $18
+Q: What is indicated about the exchange?
++ Mr. Lucas will not have to pay to send the towels back.
+- It must be done in a store.
+- It will take more than 30 days.
+- It requires a new order number.
+# 30일 안의 교환은 반송비 무료
+
+=== 7 | announcement+e-mail
+~~~ Announcement
+Call for Speakers — Regional Small Business Forum
+
+The Regional Small Business Forum will take place on November 6 at the Carlisle Convention Hall. We are looking for speakers to lead 45-minute sessions on topics such as marketing, hiring, and managing finances.
+
+Speakers must have at least five years of experience owning or managing a small business. To apply, send a short description of your proposed session and a brief biography to forum@rsbf.org by August 31. Selected speakers will be notified by September 20 and will receive free admission to the forum and lunch.
+~~~ E-mail
+To: forum@rsbf.org
+From: Rosa Delgado
+Date: August 25
+Subject: Speaker application
+
+Dear Forum Organizers,
+
+I would like to lead a session titled "Social Media on a Small Budget." I have owned Delgado Flowers, a flower shop in Carlisle, for seven years. In that time, I have grown our online following from zero to more than 40,000 people, and most of our new customers now find us online.
+
+My biography is attached. I would also be happy to provide examples of our posts during the session.
+
+Best regards,
+Rosa Delgado
+Q: What is the purpose of the announcement?
++ To find people to give presentations
+- To advertise a new convention hall
+- To invite businesses to sell products
+- To announce the winners of an award
+# 발표자 모집
+Q: What will selected speakers receive?
++ Free admission and a meal
+- A cash payment
+- A free hotel room
+- A booth at the forum
+# 무료 입장과 점심
+Q: Which topic does Ms. Delgado's session most likely relate to?
++ Marketing
+- Hiring
+- Managing finances
+- Store design
+# 소셜 미디어 = 마케팅
+Q: What is suggested about Ms. Delgado?
++ She meets the experience requirement.
+- She has spoken at the forum before.
+- She plans to open a second shop.
+- She sent her application late.
+# 7년 운영 → 5년 이상 조건 충족
+Q: By when will Ms. Delgado learn whether she was selected?
++ September 20
+- August 25
+- August 31
+- November 6
+# 선정 결과는 9월 20일까지 통보

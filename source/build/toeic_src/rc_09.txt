@@ -1,0 +1,307 @@
+// Part 6 · 7 — 9
+
+=== 6 | e-mail
+~~~ E-mail
+To: Hiroshi Mori
+From: Clara Benton
+Date: January 15
+Subject: Welcome to Halcyon Software
+
+Dear Mr. Mori,
+
+Welcome to Halcyon Software! We are delighted that you will be joining our engineering team on Monday, January 20. Please {1} at the main reception desk at 9 A.M., where I will meet you.
+
+On your first day, you will receive your laptop and security badge. You will also have lunch with your new team. {2}
+
+Please bring a form of identification and your bank details so that we can set up your salary payments. If you have any questions before Monday, do not {3} to contact me. We look forward to {4} with you.
+
+Clara Benton
+Human Resources
+Q:
++ report
+- reports
+- reported
+- reporting
+# please + 동사원형
+Q:
++ In the afternoon, you will attend a short orientation session.
+- Our company was founded twenty years ago.
+- Please return your badge when you leave the company.
+- The cafeteria serves breakfast until 10 A.M.
+# 첫날 일정 안내가 이어지는 흐름
+Q:
++ hesitate
+- hesitation
+- hesitant
+- hesitantly
+# do not + 동사원형
+Q:
++ working
+- work
+- worked
+- works
+# look forward to + 동명사
+
+=== 6 | article
+~~~ Article
+City to Plant 5,000 Trees
+
+The city of Ashford announced on Wednesday that it will plant 5,000 new trees over the next three years. The trees will be placed along streets and in parks, mainly in neighborhoods that {1} shade.
+
+According to city planners, trees can lower summer temperatures by several degrees. {2}, they help reduce air pollution and make streets more pleasant for walking.
+
+Residents can also request a free tree for their front yard. {3} Requests {4} through the city's Web site until March 31.
+Q:
++ lack
+- lacks
+- lacking
+- lacked by
+# 관계절 주어 that = neighborhoods(복수) → lack
+Q:
++ In addition
+- However
+- Instead
+- Otherwise
+# 장점을 하나 더 → In addition
+Q:
++ City workers will plant the trees at no cost to homeowners.
+- The city's budget was approved last year.
+- Some trees can live for hundreds of years.
+- Parks are closed after sunset.
+# 무료 나무 신청 안내가 이어짐
+Q:
++ can be made
+- can make
+- making
+- have made
+# 신청은 '되는' 것 → 조동사 수동
+
+=== 7 | notice
+~~~ Notice
+Shuttle Service for Conference Attendees
+
+Free shuttle buses will run between the Hotel Marquis and the Elmhurst Convention Center during the International Packaging Conference, October 7–9.
+
+Buses leave the hotel every 20 minutes from 7:00 A.M. to 9:40 A.M. and return from the convention center every 20 minutes from 4:30 P.M. to 7:30 P.M.
+
+Attendees must show their conference badge when boarding. Attendees staying at other hotels may also use the service.
+Q: Who is the notice intended for?
++ People attending a conference
+- Hotel employees
+- Bus drivers
+- Convention center staff
+# 학회 참석자용 셔틀
+Q: What must riders show when boarding?
++ A conference badge
+- A hotel key card
+- A bus ticket
+- A driver's license
+# 학회 배지
+Q: What is stated about guests at other hotels?
++ They can also ride the shuttle.
+- They must pay a fee.
+- They need to register separately.
+- They have their own shuttle.
+# 다른 호텔 투숙객도 이용 가능
+
+=== 7 | e-mail
+~~~ E-mail
+To: Members of the Oakridge Book Club
+From: Diane Fuller
+Date: February 26
+Subject: March meeting
+
+Hello everyone,
+
+Our March meeting will be held on Tuesday, March 11, at 7 P.M. Because the library meeting room is being painted, we will meet at Corner Café on Elm Street instead. The café owner has kindly reserved the back room for us.
+
+We will be discussing The Silent River by Maya Torres. If you haven't finished it yet, don't worry—we'll focus mostly on the first half of the book.
+
+See you there!
+Diane
+Q: Why is the meeting being held at a café?
++ The usual meeting room is not available.
+- The library has closed permanently.
+- The café is closer to most members.
+- A guest speaker asked to meet there.
+# 도서관 회의실 페인트 작업
+Q: What is indicated about the café?
++ A room has been set aside for the group.
+- It will be closed on March 11.
+- It is owned by Ms. Fuller.
+- It is located inside the library.
+# 뒷방을 예약해 둠
+Q: What will the group mainly discuss?
++ Part of a book
+- A new author's biography
+- Plans for a library event
+- A list of books for next year
+# 책의 앞부분 위주
+
+=== 7 | text message chain
+~~~ Text-message chain
+Owen Clarke (9:55 A.M.): I'm at the warehouse, but the delivery truck isn't here yet.
+Ji-woo Han (9:57 A.M.): The driver called. He's stuck behind an accident on Highway 4.
+Owen Clarke (9:58 A.M.): Any idea how long?
+Ji-woo Han (9:59 A.M.): He thinks about forty minutes.
+Owen Clarke (10:00 A.M.): OK. I'll start counting the inventory in the meantime.
+Ji-woo Han (10:01 A.M.): Good idea. I'll let the store know the shipment will be late.
+Q: Why is the delivery truck late?
++ There was an accident on the highway.
+- The driver got lost.
+- The truck broke down.
+- The warehouse was closed.
+# 4번 고속도로 사고 뒤에 갇힘
+Q: At 9:58 A.M., what does Mr. Clarke mean when he writes, "Any idea how long?"
++ He wants to know when the truck will arrive.
+- He is asking about the length of the highway.
+- He wants to know how long the inventory will take.
+- He is asking how long the driver has worked there.
+# 얼마나 늦을지 묻는 말
+Q: What will Ms. Han do next?
++ Inform a store about a delay
+- Count the inventory
+- Drive to the warehouse
+- Call the police
+# 매장에 배송 지연을 알림
+
+=== 7 | article
+~~~ Article
+Solar Panels for Westlake Schools
+
+WESTLAKE (September 4) — All six public schools in Westlake will have solar panels installed on their roofs by the end of next year. The school board approved the $3.2 million project at its meeting on Monday.
+
+Board president Gloria Ames said the panels are expected to cover about 60 percent of the schools' electricity needs. [1] The money saved on energy bills will be used to buy new computers and books. [2]
+
+Students will also benefit in another way. [3] Science teachers plan to use real-time data from the panels in their lessons on renewable energy. [4]
+Q: What did the school board approve?
++ The installation of solar panels
+- The construction of a new school
+- An increase in teachers' salaries
+- The purchase of new buses
+# 태양광 패널 설치
+Q: How will the money saved on energy be used?
++ To purchase learning materials
+- To repair school roofs
+- To hire more teachers
+- To lower student fees
+# 새 컴퓨터와 책 구입
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "This could save the district more than $400,000 a year."
++ [1]
+- [2]
+- [3]
+- [4]
+# 전기의 60%를 감당한다는 말 바로 뒤에 절감액
+
+=== 7 | form
+~~~ Form
+Rosewood Apartments — Maintenance Request
+
+Name: Laura Chen
+Apartment: 12B
+Date: March 4
+Best time to contact: Weekday evenings
+Phone: 555-0134
+
+Problem: The kitchen sink drains very slowly, and water sometimes comes back up when the dishwasher runs. This started about a week ago.
+
+Permission to enter when I am not home: Yes
+Q: What problem does Ms. Chen describe?
++ A sink is not draining properly.
+- A dishwasher will not turn on.
+- A window is broken.
+- The heat is not working.
+# 싱크대 물이 잘 안 빠짐
+Q: When did the problem begin?
++ About a week before the request
+- On March 4
+- Several months ago
+- The day before the request
+# about a week ago
+Q: What is indicated about Ms. Chen?
++ She allows workers to enter her apartment while she is out.
+- She prefers to be contacted in the morning.
+- She is planning to move soon.
+- She has asked for help before.
+# 집에 없을 때 들어가도 됨: Yes
+
+=== 7 | letter
+~~~ Letter
+Dear Mr. Abara,
+
+Thank you for your interest in becoming a volunteer at Clearbrook Animal Shelter. We have reviewed your application and would like to invite you to our next volunteer orientation on Saturday, April 5, from 10 A.M. to noon.
+
+At the orientation, you will tour the shelter, learn about our safety rules, and choose the activities you would like to help with, such as walking dogs, cleaning, or helping at adoption events.
+
+Please wear comfortable clothes and closed-toe shoes. If you cannot attend on April 5, our next orientation will be held on May 3.
+
+Sincerely,
+Gwen Hart
+Volunteer Coordinator
+Q: What is the purpose of the letter?
++ To invite someone to an orientation
+- To thank someone for a donation
+- To offer someone a paid job
+- To announce an adoption event
+# 자원봉사 오리엔테이션 초대
+Q: What will Mr. Abara do at the orientation?
++ Select the tasks he wants to do
+- Adopt an animal
+- Walk several dogs
+- Interview other volunteers
+# 하고 싶은 활동을 고름
+Q: What is Mr. Abara advised to do?
++ Wear suitable shoes
+- Bring his own supplies
+- Arrive before 10 A.M.
+- Call to confirm his attendance
+# 앞이 막힌 신발
+
+=== 7 | web page+review
+~~~ Web page
+Luna Bistro — Private Dining
+
+Host your next celebration in our private dining room! The room seats up to 24 guests and includes its own entrance and sound system.
+
+Set menus:
+| Menu | Price per person |
+| Classic (3 courses) | $45 |
+| Deluxe (4 courses) | $60 |
+| Chef's Table (6 courses) | $85 |
+
+A deposit of $200 is required to reserve the room. Groups of 16 or more receive a complimentary dessert platter.
+~~~ Review
+★★★★★ Perfect for our team dinner
+Reviewed by Paolo G.
+
+We booked Luna Bistro's private room for our company's end-of-year dinner. There were 18 of us, and everyone chose the four-course menu. The food was excellent, especially the lamb, and the staff were attentive without being intrusive. The free desserts at the end were a lovely surprise. Having our own entrance made it easy for people to come and go. Highly recommended.
+Q: What is stated about the private dining room?
++ It has a separate entrance.
+- It seats more than 30 people.
+- It is available only on weekends.
+- It does not require a deposit.
+# own entrance
+Q: Which menu did Paolo's group choose?
++ Deluxe
+- Classic
+- Chef's Table
+- A custom menu
+# 4코스 = Deluxe
+Q: How much did the group pay for food, not including the deposit or drinks?
++ $1,080
+- $810
+- $1,530
+- $960
+# $60 × 18명
+Q: Why did the group receive desserts for free?
++ The group had more than 15 people.
+- It was a holiday promotion.
+- The staff made a mistake.
+- Paolo wrote a review.
+# 16명 이상 무료 디저트
+Q: In the review, the word "attentive" is closest in meaning to
++ helpful and watchful
+- nervous
+- quiet
+- formal
+# 세심하게 챙기는 = attentive

@@ -1,0 +1,133 @@
+.ja-lc.zh .ja-flag { background:linear-gradient(150deg,#16a186,#087858); }
+/* LingoPet 229: hub icon colours come from the app (same as Korean and Japanese) */
+#app[data-screen="zh-hub"] .h-title span { color:#117454; }
+.py-menu, .py-reference { width:100%; max-width:490px; margin-inline:auto; }
+.py-menu .ip-top { width:100%; margin:0 0 14px; }
+.py-menu .h-title { margin:0; white-space:nowrap; }
+.py-menu .ja-toc { grid-template-columns:1fr; }
+.py-menu .py-stage { flex-direction:row; align-items:center; min-height:61px; gap:13px; padding:9px 15px; }
+.py-stage .py-num { flex:none; display:grid; place-items:center; width:35px; height:35px; border-radius:12px; background:#edf2f2; color:#526762; font:900 18px/1 var(--font-ui); }
+.py-menu [aria-current="step"] { border-color:#78c6ac; }
+.py-menu [aria-current="step"] .py-num,.py-stage.done .py-num { color:#0c7053; background:#d9f3e6; }
+.py-stage .py-name { display:flex; flex-direction:column; flex:1; gap:3px; letter-spacing:0; text-align:left; }
+.py-stage .py-name b { color:var(--ink,#25332f); font:900 17px/1.2 var(--font-ui); }
+.py-stage .py-name small { color:#586d65; font:700 14px/1.25 var(--font-ui); }
+.py-stage .py-go { width:17px; height:17px; color:#647b71; }
+.py-stage .py-go svg { width:100%; height:100%; }
+.py-menu .py-stage .ja-ok { position:static; flex:none; }
+.py-ref { gap:14px; }
+.py-reference { color:var(--ink,#26352e); text-align:center; }
+.py-reference button { color:inherit; cursor:pointer; touch-action:manipulation; }
+.py-cell,.py-row-play { border:2px solid #dce6e1; border-bottom-width:4px; border-radius:14px; background:white; min-width:0; min-height:44px; }
+.py-reference button:active,.py-reference button.py-active { border-color:#39a37c; background:#e0f7ea; color:#096b4c; }
+.py-reference button:focus-visible,.py-stage:focus-visible { outline:3px solid #086b54; outline-offset:2px; }
+.py-row-play { display:inline-flex; align-items:center; justify-content:center; padding:5px 9px; gap:3px; background:white; }      /* 247단계: 모음 이름이 옆에 있으니 초록 바탕 없이 */
+.py-row-play svg { width:19px; height:19px; }
+.py-cell b,.py-base b { font:850 clamp(19px,5.2vw,26px)/1.22 var(--font-ui); }
+.py-reference .py-contour { width:35px; height:27px; fill:none; stroke:currentColor; stroke-width:3.2; stroke-linejoin:round; stroke-linecap:round; color:#177954; }
+.py-tone-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:7px 0 15px; }
+.py-tone-grid .py-cell { min-height:102px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
+.py-tone-grid .py-cell b { font-size:29px; }
+.py-tone-grid small { font:750 13px/1.15 var(--font-ui); color:#586c62; }
+.py-matrix { width:100%; table-layout:fixed; border-spacing:3px 4px; }
+.py-matrix thead th { padding:0 0 2px; color:#315748; font:800 14px/1 var(--font-ui); }
+.py-matrix thead .py-contour { width:21px; height:17px; vertical-align:middle; margin-left:3px; }
+.py-matrix th,.py-matrix td { padding:0; }
+.py-matrix button { width:100%; min-height:44px; padding:2px; border-radius:10px; }
+.py-base { flex-direction:column; gap:0; }
+.py-base b { font-size:16px; }
+.py-base svg { width:13px; height:13px; }
+.py-families { display:grid; gap:12px; margin:8px 0; }
+.py-family { display:grid; grid-template-columns:42px repeat(4,minmax(0,1fr)); gap:5px; }
+.py-family .py-cell { padding:4px 1px; }
+.py-example { display:flex; align-items:center; justify-content:center; gap:12px; padding:8px 0 14px; font:800 20px/1.25 var(--font-ui); }
+.py-example button { padding:3px 12px; }
+.py-ref .py-start { display:flex; justify-content:center; width:100%; }
+.py-ref .py-start .cta { min-width:170px; }
+.py-note,.py-credits { margin:0; color:#51635b; font:700 14px/1.4 var(--font-ui); text-align:center; }
+.py-credits { font-size:12px; }
+.py-credits summary { cursor:pointer; padding:6px; }
+.py-credits a { color:#146a50; }
+.py-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.py-quiz .ja-o { height:clamp(74px,14vh,112px); font:850 clamp(26px,8vw,42px)/1.15 var(--font-ui); }
+.py-prompt { margin:0; color:#233d2f; font:850 24px/1.3 var(--font-ui); }
+.py-quiz .py-word-option { display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:18px; }
+.py-word-option .wa { width:75px; height:54px; }
+.py-say .py-spoken { color:#17634e; font:700 14px/1.35 var(--font-ui); }
+.py-say .sw2-ko { font-family:var(--font-ui); }
+.py-say .sw2-en { color:#46584f; }
+.py-say .sw2-intro[hidden],.py-ref [hidden],.py-quiz [hidden] { display:none; }
+@media(max-width:350px) {
+  .py-family { grid-template-columns:38px repeat(4,minmax(0,1fr)); gap:3px; }
+  .py-cell b { font-size:19px; }
+  .py-matrix { border-spacing:2px 4px; }
+}
+.py-menu .ip-top,.py-ref .ip-top,.py-quiz .ip-top { display:flex; align-items:center; gap:12px; width:100%; max-width:490px; color:#4a6155; font:800 14px/1.2 var(--font-ui); }
+.py-menu .ip-bar,.py-ref .ip-bar,.py-quiz .ip-bar { flex:1; height:7px; border-radius:99px; background:#e3eee8; overflow:hidden; }
+.py-menu .ip-bar i,.py-ref .ip-bar i,.py-quiz .ip-bar i { display:block; height:100%; background:#28a982; border-radius:inherit; }
+/* Keep space above vowels for tone marks, including with offline system fonts. */
+.py-stage .py-name small,.py-reference .py-cell b,.py-base b,.py-quiz .ja-o,.py-say .sw2-ko,.py-say .py-spoken {
+  font-family:Nunito,Arial,"DejaVu Sans",sans-serif;
+  line-height:1.4;
+}
+.py-say .sw2-ko { overflow:visible; padding-block:2px; }
+.py-family em { color:#116a50; font-style:normal; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#92d2b8; }
+/* LingoPet 204: more syllables per initial, and tabs for the four groups of finals */
+.py-hint { margin:2px 0 10px; color:#51635b; font:700 14px/1.4 var(--font-ui); text-align:center; }
+.py-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:2px 2px 10px; }
+.py-tabs::-webkit-scrollbar { display:none; }
+.py-tab { flex:0 0 auto; padding:9px 12px; border-radius:999px; border:2px solid #dce6e1; background:white; color:#33463e; font:800 14px/1 var(--font-ui); }
+.py-tab.on { border-color:#2fc09a; background:#effbf6; color:#116a50; }
+.py-tab.done::after { content:' ✓'; color:#2fc09a; }
+.py-more { display:grid; grid-template-columns:42px repeat(4,minmax(0,1fr)); gap:5px; margin-top:-6px; padding:6px 0; border-radius:14px; background:#f1f8f4; }
+.py-more[hidden] { display:none; }
+.py-more-h { display:grid; place-items:center; color:#116a50; font:900 17px/1 var(--font-ui); }
+.py-more .py-cell { padding:4px 1px; }
+.py-more em { color:#116a50; font-style:normal; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#92d2b8; }
+@media (max-width:380px) { .py-more { grid-template-columns:38px repeat(4,minmax(0,1fr)); gap:3px; } }
+
+/* LingoPet 215·216: the initials ruler on top of Vowels 1·2·3 */
+.pyc-top { position:sticky; top:0; z-index:4; margin:0 -4px 12px; padding:10px 8px 10px; border-radius:20px; background:#fff; box-shadow:0 1px 0 #e3ece7,0 8px 18px -12px rgba(20,60,45,.45); }
+.pyc-rwrap { position:relative; }
+.pyc-ruler { display:flex; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; touch-action:pan-x; outline:none;
+  background:linear-gradient(#cfdcd5,#cfdcd5) left calc(100% - 1px)/100% 2px no-repeat; border-radius:12px; }
+.pyc-ruler::-webkit-scrollbar { display:none; }
+.pyc-ruler::before,.pyc-ruler::after { content:""; flex:0 0 calc(50% - 28px); }
+.pyc-ini { position:relative; flex:0 0 56px; height:64px; padding:0 0 14px; border:0; background:
+    linear-gradient(#b9cbc2,#b9cbc2) 50% 100%/2px 12px no-repeat,
+    linear-gradient(#d5e1db,#d5e1db) 0 100%/1.5px 7px no-repeat,
+    linear-gradient(#d5e1db,#d5e1db) 25% 100%/1.5px 6px no-repeat,
+    linear-gradient(#d5e1db,#d5e1db) 75% 100%/1.5px 6px no-repeat;
+  scroll-snap-align:center; color:#8aa197; font:900 22px/1 var(--font-ui); cursor:pointer; transition:color .12s,transform .12s; touch-action:pan-x; }
+.pyc-ini.on { color:#0c7053; transform:scale(1.28); }
+.pyc-ruler:focus-visible .pyc-ini.on { outline:3px solid #086b54; outline-offset:-4px; border-radius:10px; }
+.pyc-needle { position:absolute; left:50%; bottom:0; width:0; height:0; margin-left:-7px; border:7px solid transparent; border-bottom:10px solid #e0574f; border-top:0; pointer-events:none; }
+.pyc-needle::after { content:""; position:absolute; left:-1px; top:10px; width:2px; height:0; }
+@media (prefers-reduced-motion:reduce) { .pyc-ini { transition:none; } }
+
+.py-ref .pyc-top { margin:0 0 12px; }
+.py-cell em,.py-base em { font-style:normal; color:#d2483f; }
+.py-cell.off { display:flex; align-items:center; justify-content:center; border-style:dashed; border-bottom-width:2px; background:transparent; color:#c3d0ca; font:800 18px/1 var(--font-ui); }
+.py-base.off { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:5px 9px; color:#b7c6bf; }
+.py-matrix.ini .py-cell b,.py-matrix.ini .py-base b { font-size:clamp(14px,4vw,20px); }
+.py-matrix.ini .py-cell { padding-inline:1px; }
+/* LingoPet 221: vowel column on the far left when an initial is chosen */
+.py-matrix.ini col.py-vc { width:40px; }
+.py-matrix.ini th.py-v { color:#3b8a6c; font:900 clamp(14px,3.8vw,17px)/1 var(--font-ui); text-align:center; white-space:nowrap; letter-spacing:-.3px; }
+.py-matrix.ini .py-base.off { min-height:44px; font:800 18px/1 var(--font-ui); }
+/* LingoPet 222: the ruler must never be wider than the screen (it scrolls inside itself, the page does not slide sideways) */
+.pyc-top { box-sizing:border-box; width:100%; max-width:100%; min-width:0; align-self:stretch; }
+.pyc-rwrap,.pyc-ruler { width:100%; max-width:100%; min-width:0; }
+.py-ref { min-width:0; max-width:100%; }
+/* LingoPet 223: Vowels 2 group buttons in 2 columns × 2 rows */
+.py-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px 0 12px; }
+.py-tab { width:100%; min-height:44px; padding:10px 8px; white-space:nowrap; }
+/* LingoPet 228: drag the ruler (finger or mouse) — the app moves it, so it also works inside the Claude preview */
+.pyc-ruler,.pyc-ini { touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.pyc-ruler { cursor:grab; }
+.pyc-ruler.drag { scroll-snap-type:none; cursor:grabbing; }
+.pyc-ruler.drag .pyc-ini { transition:none; }
+/* LingoPet 228: the vowel on the left plays on its own */
+.py-matrix.ini th.py-v .py-vbtn { min-width:34px; min-height:34px; padding:4px 6px; border:0; border-radius:10px; background:#EAF6F0; color:#2f8063; font:900 clamp(14px,3.8vw,17px)/1 var(--font-ui); letter-spacing:-.3px; cursor:pointer; }
+.py-matrix.ini th.py-v .py-vbtn:active { transform:scale(.95); background:#d6efe4; }
+.py-matrix.ini th.py-v .py-vbtn.py-active { background:#2FC09A; color:#fff; }

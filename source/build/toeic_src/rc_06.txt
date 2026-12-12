@@ -1,0 +1,322 @@
+// Part 6 · 7 — 6
+
+=== 6 | e-mail
+~~~ E-mail
+To: Nadia Brooks
+From: Ethan Kowalski
+Date: March 19
+Subject: Conference room booking
+
+Hi Nadia,
+
+I'd like to reserve Conference Room A for a client meeting next Thursday from 2 P.M. to 4 P.M. We are expecting about twelve people, so we will need the room's {1} chairs from the storage area as well.
+
+Could you also arrange for coffee and water to be {2} at 1:45? {3} The clients are flying in from Toronto that morning.
+
+Please let me know if the room is {4} at that time. Otherwise, I can move the meeting to Friday.
+
+Thanks,
+Ethan
+Q:
++ extra
+- extremely
+- extent
+- extend
+# 명사 chairs 앞 → 형용사 (여분의)
+Q:
++ delivered
+- delivering
+- deliver
+- delivery
+# be + 과거분사 (배달되다)
+Q:
++ That way, everything will be ready when the guests arrive.
+- I will be out of the office all next week.
+- Our department recently purchased a new projector.
+- The storage area is on the second floor.
+# 1시 45분에 준비하는 이유 → 손님이 도착할 때 준비 완료
+Q:
++ available
+- availability
+- avail
+- availably
+# be동사 보어 → 형용사
+
+=== 6 | article
+~~~ Article
+Riverbend Library Launches Tool-Lending Program
+
+Riverbend Public Library members can now borrow more than books. This month, the library launched a program that {1} members to check out household tools, including drills, ladders, and garden equipment.
+
+"Many people need a tool for just one small project," said librarian Megan Ruiz. "{2}, buying it doesn't make sense." Tools can be borrowed for up to one week.
+
+{3} So far, more than 200 members have used the program. The library hopes to {4} its collection next year with donations from local hardware stores.
+Q:
++ allows
+- allow
+- allowing
+- is allowed
+# 관계절 주어 that = program(단수) + 목적어 → allows
+Q:
++ For them
+- Instead
+- In addition
+- On the other hand
+# '그런 사람들에게는' 사는 것이 맞지 않음
+Q:
++ The program has been more popular than expected.
+- Books can be renewed online.
+- Ladders are not allowed on library property.
+- The library is closed on Mondays.
+# 뒤 문장(200명 넘게 이용)과 이어짐
+Q:
++ expand
+- expansion
+- expansive
+- expanded
+# hope to + 동사원형
+
+=== 7 | notice
+~~~ Notice
+Attention, Passengers
+
+Due to track maintenance, the Green Line will not run between Central Station and Harbor Street this weekend, March 8–9. Free shuttle buses will operate between these stations every ten minutes.
+
+Please allow an extra twenty minutes for your trip. Regular service will resume on Monday, March 10, at 5 A.M.
+
+We thank you for your patience.
+Metro Transit Authority
+Q: What is the notice about?
++ A temporary service change
+- A new train line
+- A fare increase
+- A lost-and-found policy
+# 주말 선로 공사로 운행 중단
+Q: What are passengers advised to do?
++ Plan for a longer trip
+- Buy tickets in advance
+- Use a different station
+- Drive to work
+# 20분 더 여유를 두라
+Q: When will normal service start again?
++ On Monday morning
+- On Saturday morning
+- On Sunday evening
+- On Friday night
+# 3월 10일 월요일 오전 5시
+
+=== 7 | e-mail
+~~~ E-mail
+To: Lisa Grant
+From: Arthur Bell, Bell & Sons Roofing
+Date: April 14
+Subject: Estimate for your roof
+
+Dear Ms. Grant,
+
+Thank you for allowing us to inspect your roof on Saturday. As we discussed, several shingles are damaged, and the area around the chimney is letting in water. We recommend replacing the damaged section rather than the entire roof.
+
+The estimated cost is $2,400, which includes materials and labor. The work would take about two days. We have openings during the week of April 28.
+
+This estimate is valid for 30 days. Please call me if you would like to schedule the work.
+
+Sincerely,
+Arthur Bell
+Q: Why did Mr. Bell send the e-mail?
++ To provide a price for some work
+- To schedule an inspection
+- To request payment for a repair
+- To apologize for a delay
+# 지붕 수리 견적
+Q: What does Mr. Bell recommend?
++ Repairing only part of the roof
+- Replacing the entire roof
+- Installing a new chimney
+- Waiting until next year
+# 전체가 아닌 손상 부분만 교체
+Q: What is indicated about the estimate?
++ It will expire after a certain period.
+- It does not include materials.
+- It was given over the phone.
+- It is for work beginning April 14.
+# 30일 동안 유효
+
+=== 7 | online chat
+~~~ Online chat
+Kevin Shaw [11:02 A.M.]: Hi Mei, did the samples from the fabric supplier arrive?
+Mei Lin [11:04 A.M.]: Yes, this morning. The blue and green ones look great, but the red is much darker than in the catalog.
+Kevin Shaw [11:05 A.M.]: Hmm. The client specifically asked for a bright red.
+Mei Lin [11:07 A.M.]: I know. Should I ask the supplier for a different shade?
+Kevin Shaw [11:08 A.M.]: Please do. And ask how quickly they can send it.
+Mei Lin [11:09 A.M.]: Will do. I'll let you know by this afternoon.
+Q: What problem does Ms. Lin mention?
++ One of the samples is the wrong color.
+- The samples arrived late.
+- The supplier has closed.
+- The client canceled the order.
+# 빨간색이 카탈로그보다 훨씬 어두움
+Q: At 11:05 A.M., what does Mr. Shaw imply when he writes, "The client specifically asked for a bright red"?
++ The red sample is not acceptable.
+- He prefers the blue sample.
+- The client has changed her mind.
+- The catalog needs to be updated.
+# 고객이 밝은 빨강을 원함 → 이 샘플은 안 됨
+Q: What will Ms. Lin do next?
++ Contact the supplier
+- Visit the client
+- Order the green fabric
+- Update the catalog
+# 공급업체에 다른 색을 요청
+
+=== 7 | article
+~~~ Article
+Fresh Approach to Grocery Delivery
+
+Harvest Box, a start-up based in Kingsley, is changing the way people buy groceries. Instead of offering thousands of products like most online grocery stores, Harvest Box sells only fresh fruit, vegetables, and bread from farms within 100 kilometers of the city.
+
+Customers choose a weekly box in one of three sizes. Each box is packed on the morning of delivery. [1] Founder Julia Mendes says this keeps the food fresher and reduces waste. [2]
+
+The company started with just 50 customers two years ago. [3] It now delivers to more than 3,000 households and recently moved into a larger warehouse. [4] Ms. Mendes plans to expand to two nearby cities next year.
+Q: What is the article mainly about?
++ A local food delivery business
+- A new farmers market
+- A cooking competition
+- A change in grocery prices
+# 지역 농산물 배송 스타트업
+Q: What makes Harvest Box different from most online grocery stores?
++ It sells a limited range of local products.
+- It delivers only on weekends.
+- It has the lowest prices.
+- It operates its own farms.
+# 근처 농장의 신선 식품만 판매
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Any food that is not packed is donated to a local food bank."
+- [1]
++ [2]
+- [3]
+- [4]
+# 낭비를 줄인다는 말 바로 뒤의 구체적 방법
+Q: What does Ms. Mendes plan to do?
++ Serve customers in more cities
+- Add more products
+- Open a restaurant
+- Hire a new founder
+# 내년에 근처 두 도시로 확장
+
+=== 7 | form
+~~~ Form
+Westgate Gym — Equipment Problem Report
+
+Date: July 9
+Reported by: Carla Diaz (member #3381)
+Equipment: Treadmill #6
+Location: Second floor, cardio area
+
+Description of problem: The display screen turns off after about five minutes of use. The belt keeps moving, so the machine is still usable, but it is impossible to see your speed or distance.
+
+Staff use only:
+Received by: J. Park
+Action taken: "Out of order" sign placed on machine. Technician scheduled for July 11.
+Q: What problem did Ms. Diaz report?
++ A screen stops working.
+- A belt is broken.
+- A machine is too loud.
+- A room is too hot.
+# 화면이 5분 뒤 꺼짐
+Q: Where is the treadmill located?
++ On the second floor
+- On the first floor
+- In the weight room
+- Near the front desk
+# Second floor, cardio area
+Q: What was done after the report was received?
++ The treadmill was marked as unavailable.
+- The treadmill was repaired immediately.
+- Ms. Diaz received a refund.
+- The cardio area was closed.
+# '고장' 표시를 붙임
+
+=== 7 | letter
+~~~ Letter
+Dear Mr. Fontaine,
+
+Congratulations! On behalf of the selection committee, I am pleased to inform you that you have been chosen to receive the Harrow Foundation Scholarship for the coming academic year. The scholarship will cover your tuition in full and provide $1,500 for books and supplies.
+
+To accept the scholarship, please sign the enclosed form and return it by July 15. You will also be invited to an awards dinner on August 2, where you will meet other recipients and members of the foundation.
+
+We wish you continued success in your studies.
+
+Sincerely,
+Imogen Clarke
+Scholarship Committee Chair
+Q: What is the purpose of the letter?
++ To notify someone of an award
+- To request a donation
+- To invite someone to apply
+- To explain a change in tuition
+# 장학금 수상 알림
+Q: What will the scholarship provide besides tuition?
++ Money for school materials
+- A summer job
+- Free housing
+- A laptop
+# 책과 학용품비 $1,500
+Q: What must Mr. Fontaine do by July 15?
++ Return a signed form
+- Attend a dinner
+- Submit his grades
+- Pay a fee
+# 동봉된 양식에 서명해 반송
+
+=== 7 | e-mail+schedule
+~~~ E-mail
+To: All Volunteers
+From: Brenda Cole, Volunteer Coordinator
+Date: May 28
+Subject: Charity run schedule
+
+Hello volunteers,
+
+Thank you for signing up to help at the Hillcrest Charity Run on June 7. The schedule of volunteer shifts is below. Please arrive fifteen minutes before your shift begins and check in at the blue tent near the start line.
+
+Because the forecast calls for hot weather, the water stations will need extra help. If you are able to switch to a water station shift, please let me know by June 3.
+
+Thank you!
+Brenda
+~~~ Schedule
+Hillcrest Charity Run — Volunteer Shifts
+| Task | Time | Volunteers |
+| Registration desk | 6:30–8:30 A.M. | Anna, Luis, Pat |
+| Water station 1 | 7:30–10:00 A.M. | Grace, Omar |
+| Water station 2 | 7:30–10:00 A.M. | Ken |
+| Finish line | 8:00–11:00 A.M. | Tara, Ben, Ivy |
+| Cleanup | 11:00 A.M.–12:30 P.M. | Sam, Rita |
+Q: What is the purpose of the e-mail?
++ To share information about volunteer duties
+- To announce the results of a race
+- To ask for donations
+- To recruit runners
+# 자원봉사 일정 안내
+Q: Where should volunteers check in?
++ At a tent near the start line
+- At the registration desk
+- At water station 1
+- At the finish line
+# 출발선 근처 파란 텐트
+Q: Why does Ms. Cole ask volunteers to change shifts?
++ Hot weather is expected.
+- Some volunteers canceled.
+- The race will start earlier.
+- More runners have registered.
+# 더운 날씨 예보 → 급수대 일손 필요
+Q: Which water station has the fewest volunteers?
++ Water station 2
+- Water station 1
+- Both have the same number
+- Neither has any volunteers
+# 2번 급수대는 Ken 한 명
+Q: What time should Tara arrive?
++ At 7:45 A.M.
+- At 8:00 A.M.
+- At 6:15 A.M.
+- At 7:15 A.M.
+# 8시 근무 → 15분 전 도착

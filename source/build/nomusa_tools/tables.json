@@ -1,0 +1,1416 @@
+[
+ {
+  "id": "bz-2026-36",
+  "img": "nomusa/tab/bz/2026-36.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "20×2년 기말",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "20×3년 기말",
+     "left": false,
+     "head": true
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "₩950",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "₩1,020",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   250.6,
+   251.6
+  ],
+  "bbox": [
+   46.0,
+   130.62298583984375,
+   548.2755737304688,
+   177.15496826171875
+  ],
+  "txt": [
+   "20×2년 기말 | 20×3년 기말",
+   "₩950 | ₩1,020"
+  ]
+ },
+ {
+  "id": "bz-2026-37",
+  "img": "nomusa/tab/bz/2026-37.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "기간(년)",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 2,
+     "t": "단일금액 ₩1의 현가계수",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 2,
+     "t": "정상연금 ₩1의 현가계수",
+     "left": false,
+     "head": true
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "8%",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "10%",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "8%",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 4,
+     "rs": 1,
+     "cs": 1,
+     "t": "10%",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "5",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "0.68",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "0.62",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "3.99",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 4,
+     "rs": 1,
+     "cs": 1,
+     "t": "3.79",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   114.4,
+   97.0,
+   97.0,
+   97.0,
+   97.0
+  ],
+  "bbox": [
+   46.0,
+   169.02294921875,
+   548.2755737304688,
+   239.32098388671875
+  ],
+  "txt": [
+   "기간(년) | 단일금액 ₩1의 현가계수 | 정상연금 ₩1의 현가계수",
+   "| 8% | 10% | 8% | 10%",
+   "5 | 0.68 | 0.62 | 3.99 | 3.79"
+  ]
+ },
+ {
+  "id": "bz-2026-38",
+  "img": "nomusa/tab/bz/2026-38.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "장부금액(자산)",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "장부금액(부채)",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "공정가치(자산)",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "공정가치(부채)",
+     "left": false,
+     "head": true
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "₩1,800,000",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "₩500,000",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "₩1,600,000",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "₩900,000",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   124.8,
+   125.8,
+   125.8,
+   125.8
+  ],
+  "bbox": [
+   46.0,
+   130.62298583984375,
+   548.2755737304688,
+   177.15496826171875
+  ],
+  "txt": [
+   "장부금액(자산) | 장부금액(부채) | 공정가치(자산) | 공정가치(부채)",
+   "₩1,800,000 | ₩500,000 | ₩1,600,000 | ₩900,000"
+  ]
+ },
+ {
+  "id": "bz-2025-28",
+  "img": "nomusa/tab/bz/2025-28.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "투자안",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "A",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "B",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "C",
+     "left": false,
+     "head": true
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "투자액(억원)",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "200",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "300",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "400",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "수익성지수",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "1.5",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "1.2",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "1.3",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   155.0,
+   115.8,
+   115.8,
+   115.8
+  ],
+  "bbox": [
+   46.0,
+   169.02294921875,
+   548.275634765625,
+   239.32098388671875
+  ],
+  "txt": [
+   "투자안 | A | B | C",
+   "투자액(억원) | 200 | 300 | 400",
+   "수익성지수 | 1.5 | 1.2 | 1.3"
+  ]
+ },
+ {
+  "id": "bz-2024-30",
+  "img": "nomusa/tab/bz/2024-30.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "구분",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "1월",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "2월",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "3월",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 4,
+     "rs": 1,
+     "cs": 1,
+     "t": "4월",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 5,
+     "rs": 1,
+     "cs": 1,
+     "t": "5월",
+     "left": false,
+     "head": true
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "실제 수요(개)",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "680만",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "820만",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "720만",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 4,
+     "rs": 1,
+     "cs": 1,
+     "t": "540만",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 5,
+     "rs": 1,
+     "cs": 1,
+     "t": "590만",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   110.3,
+   78.4,
+   78.4,
+   78.4,
+   78.4,
+   78.4
+  ],
+  "bbox": [
+   46.0,
+   149.822998046875,
+   548.2755737304688,
+   196.35498046875
+  ],
+  "txt": [
+   "구분 | 1월 | 2월 | 3월 | 4월 | 5월",
+   "실제 수요(개) | 680만 | 820만 | 720만 | 540만 | 590만"
+  ]
+ },
+ {
+  "id": "bz-2023-14",
+  "img": "nomusa/tab/bz/2023-14.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "매출액",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "₩3,000,000",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "기초매출채권",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "150,000",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "기말매출채권",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "100,000",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   249.7,
+   252.6
+  ],
+  "bbox": [
+   46.0,
+   130.62298583984375,
+   548.2755126953125,
+   200.92095947265625
+  ],
+  "txt": [
+   "매출액 | ₩3,000,000",
+   "기초매출채권 | 150,000",
+   "기말매출채권 | 100,000"
+  ]
+ },
+ {
+  "id": "bz-2023-16",
+  "img": "nomusa/tab/bz/2023-16.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "기간(년)",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 2,
+     "t": "단일금액 ₩1의 현가계수",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 2,
+     "t": "정상연금 ₩1의 현가계수",
+     "left": false,
+     "head": true
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "8%",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "10%",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "8%",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 4,
+     "rs": 1,
+     "cs": 1,
+     "t": "10%",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "5",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "0.68",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "0.62",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "3.99",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 4,
+     "rs": 1,
+     "cs": 1,
+     "t": "3.79",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   114.4,
+   97.0,
+   97.0,
+   97.0,
+   97.0
+  ],
+  "bbox": [
+   46.0,
+   149.822998046875,
+   548.2755737304688,
+   220.1209716796875
+  ],
+  "txt": [
+   "기간(년) | 단일금액 ₩1의 현가계수 | 정상연금 ₩1의 현가계수",
+   "| 8% | 10% | 8% | 10%",
+   "5 | 0.68 | 0.62 | 3.99 | 3.79"
+  ]
+ },
+ {
+  "id": "bz-2023-22",
+  "img": "nomusa/tab/bz/2023-22.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "총매출액",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "₩10,000",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "총매입액",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "₩7,000",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "매출환입액",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "50",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "매입에누리액",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "80",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "기초재고액",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "200",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "매입운임액",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "20",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "기말재고액",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "250",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   126.1,
+   122.7,
+   137.6,
+   115.9
+  ],
+  "bbox": [
+   46.0,
+   111.4229736328125,
+   548.2755737304688,
+   205.48699951171875
+  ],
+  "txt": [
+   "총매출액 | ₩10,000 | 총매입액 | ₩7,000",
+   "매출환입액 | 50 | 매입에누리액 | 80",
+   "기초재고액 | 200 | 매입운임액 | 20",
+   "기말재고액 | 250 | |"
+  ]
+ },
+ {
+  "id": "bz-2022-20",
+  "img": "nomusa/tab/bz/2022-20.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "월(t)",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "실제 수요량(Dₜ)",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "예측치(Fₜ)",
+     "left": false,
+     "head": true
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "1월",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "200개",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "225개",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "2월",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "240개",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "220개",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "3월",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "300개",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "285개",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "4월",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "270개",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "290개",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   140.7,
+   194.1,
+   167.5
+  ],
+  "bbox": [
+   46.0,
+   130.62298583984375,
+   548.275634765625,
+   248.45294189453125
+  ],
+  "txt": [
+   "월(t) | 실제 수요량(Dₜ) | 예측치(Fₜ)",
+   "1월 | 200개 | 225개",
+   "2월 | 240개 | 220개",
+   "3월 | 300개 | 285개",
+   "4월 | 270개 | 290개"
+  ]
+ },
+ {
+  "id": "si-2025-07",
+  "img": "nomusa/tab/si/2025-07.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "산업분류",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "상시 사용하는 근로자 수",
+     "left": false,
+     "head": true
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "① 산업용 기계 및 장비 수리업",
+     "left": true,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "100명 이하",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "② 건설업",
+     "left": true,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "400명 이하",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "③ 금융 및 보험업",
+     "left": true,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "300명 이하",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "④ 보건업 및 사회복지 서비스업",
+     "left": true,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "500명 이하",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "⑤ 숙박 및 음식점업",
+     "left": true,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "300명 이하",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   268.3,
+   234.0
+  ],
+  "bbox": [
+   46.0,
+   130.62298583984375,
+   548.2755737304688,
+   272.218994140625
+  ],
+  "txt": [
+   "산업분류 | 상시 사용하는 근로자 수",
+   "산업용 기계 및 장비 수리업 | 100명 이하",
+   "건설업 | 400명 이하",
+   "금융 및 보험업 | 300명 이하",
+   "보건업 및 사회복지 서비스업 | 500명 이하",
+   "숙박 및 음식점업 | 300명 이하"
+  ]
+ },
+ {
+  "id": "si-2023-25",
+  "img": "nomusa/tab/si/2023-25.webp",
+  "rows": [
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "사업의 종류",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "매출액(억)",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "보수총액(억)",
+     "left": false,
+     "head": true
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "근로자 수(명)",
+     "left": false,
+     "head": true
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "A",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "150",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "15",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "30",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "B",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "150",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "15",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "40",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "C",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "250",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "15",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "40",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "D",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "250",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "12",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "40",
+     "left": false,
+     "head": false
+    }
+   ],
+   [
+    {
+     "c": 0,
+     "rs": 1,
+     "cs": 1,
+     "t": "E",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 1,
+     "rs": 1,
+     "cs": 1,
+     "t": "300",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 2,
+     "rs": 1,
+     "cs": 1,
+     "t": "12",
+     "left": false,
+     "head": false
+    },
+    {
+     "c": 3,
+     "rs": 1,
+     "cs": 1,
+     "t": "40",
+     "left": false,
+     "head": false
+    }
+   ]
+  ],
+  "widths": [
+   122.9,
+   118.4,
+   128.9,
+   132.0
+  ],
+  "bbox": [
+   46.0,
+   149.822998046875,
+   548.275634765625,
+   291.4189453125
+  ],
+  "txt": [
+   "사업의 종류 | 매출액(억) | 보수총액(억) | 근로자 수(명)",
+   "A | 150 | 15 | 30",
+   "B | 150 | 15 | 40",
+   "C | 250 | 15 | 40",
+   "D | 250 | 12 | 40",
+   "E | 300 | 12 | 40"
+  ]
+ }
+]

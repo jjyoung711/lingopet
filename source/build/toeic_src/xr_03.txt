@@ -1,0 +1,38 @@
+// rc_03 해설
+identified|저희 기술자들이 문제를 배터리 불량으로 확인했습니다.|have ___ the problem: have + 과거분사(현재완료) → identified. identify A as B = A를 B로 확인하다.|identifying은 have 뒤에 못 오고, identity는 명사(신원), identifiable은 형용사라 현재완료를 만들지 못해요.
+The replacement battery|(교체용 배터리는 이미 주문했습니다.) 2월 20일까지 노트북을 돌려드릴 예정입니다.|앞: 배터리 불량 → 무료 수리 / 뒤: 반송 예정일 → 그 사이에 '교체 배터리 주문'이 들어가야 흐름이 이어져요.|기술자 교육 국가, 영수증 요청(보증으로 이미 처리됨), 인기 제품 이야기는 흐름에 맞지 않아요.
+ships|노트북이 발송되는 즉시 추적 번호가 담긴 이메일을 받으실 겁니다.|as soon as는 시간 부사절 → 미래 일이라도 현재시제 → ships.|will ship은 시간 부사절에 쓰지 않고, shipped는 과거, shipping은 동사가 아니에요.
+confidence|저희 제품을 믿어 주셔서 감사합니다.|소유격 your 뒤 명사 자리 → confidence(신뢰). confidence in = ~에 대한 신뢰.|confident는 형용사, confidently는 부사, confide는 동사예요.
+which|그동안 배관공들이 몇 주째 새고 있는 주 수도관을 교체할 것입니다.|콤마 + 사물 선행사(the main water pipe) + 뒤에 동사(has been leaking) → , which.|who는 사람, where는 장소(뒤가 완전해야 함), what은 선행사가 있으면 못 와요.
+before|단수 전에 용기에 물을 받아 두실 것을 권합니다.|물을 미리 받아 두는 시점 → 단수 '전에' before.|during(단수 중에는 물이 안 나옴), among·across는 시간과 쓰지 않아요.
+Restrooms on the first floor|(주차장 1층 화장실은 계속 이용 가능합니다.) 불편을 드려 죄송합니다.|단수 대비 안내 바로 뒤 → 그동안 쓸 수 있는 대안(화장실)을 알려 주는 문장이 자연스러워요.|건물 준공 연도, 월세 납부일, 새 입주자 소식은 단수 안내와 관계없어요.
+understanding|양해해 주셔서 감사합니다.|소유격 your 뒤 명사 자리 → understanding(이해, 양해).|understand는 동사, understood는 과거분사, understandably는 부사예요.
+A health service for employees|Free flu shots will be offered in the employee lounge (직원 휴게실에서 무료 독감 예방 접종)|직원 대상 무료 예방 접종 안내예요.|보험 변경, 새 병원 개원, 간호사 교육은 주제가 아니에요.
+Add their names to a list|Employees who wish to receive a shot should sign up on the list posted outside the HR office by November 10.|sign up on the list → add their names to a list.|병원 방문, 비용 지불(무료), 의료 서류 제출은 요구하지 않았어요.
+They can get a discount|they may visit Valley Health Clinic and receive a 50 percent discount (병원에서 50% 할인)|가족은 사내 접종 대상이 아니지만 병원에서 할인받을 수 있어요.|사내 무료 접종은 직원만, 11월 12일은 접종일, 가족은 직원 ID를 보여 주면 돼요.
+An item she received was|it arrived with a cracked base (받침이 깨진 채 도착)|cracked → damaged로 바꿔 말했어요.|추가 주문, 미배송, 가격 오류가 아니에요.
+Get a replacement|I'd prefer a new one. (새것으로 받고 싶어요)|교체(replacement)와 환불 중 새것을 골랐어요.|환불은 선택하지 않았고, 책상 교환이나 매장 수령은 나오지 않아요.
+It does not need to be sent back|Do I need to return the broken lamp? — No, you can keep it or throw it away.|반품할 필요가 없다고 했어요.|일주일 내 반품, 매장 수리, 택배 수거는 모두 틀려요.
+A food service company|Let Greenleaf Catering take care of the food! (음식은 저희에게 맡기세요)|catering = 출장 음식 서비스.|결혼식은 행사 예시일 뿐 웨딩 플래너가 아니고, 농장이나 식당 용품점도 아니에요.
+A free tasting|Free tasting for events of 100 guests or more (100명 이상 행사는 무료 시식)|큰 행사에 무료 시식을 제공해요.|무료 배송, 서빙 직원 할인, 무료 케이크는 나오지 않아요.
+Customers should plan ahead|Orders should be placed at least two weeks in advance. (최소 2주 전에 주문)|2주 전 주문 → 미리 계획해야 해요.|전화로도 가능하고, 가격은 견적을 받아야 하며, 결혼식·가족 행사도 받으므로 기업 전용이 아니에요.
+The introduction of new equipment|we will begin using new handheld scanners to track inventory (새 휴대용 스캐너 사용 시작)|새 장비 도입 안내예요.|근무 교대 변경, 신규 채용, 재고 기록 문제는 주제가 아니에요.
+Their batteries last longer|have batteries that last a full shift (배터리가 근무 시간 내내 감)|한 교대 내내 가는 배터리 → 더 오래 감.|가격, 직원 설계, 월요일 전용은 언급되지 않았어요.
+[2]|Training sessions will be held this Thursday and Friday at 7 A.M. and 3 P.M. [2]|넣을 문장 '주간·야간 근무자 모두 올 수 있게 이 시간으로 정했다'의 these times = 바로 앞의 7 A.M. and 3 P.M.|[1]은 스캐너 설명 뒤라 these times가 가리킬 시간이 없고, [3]·[4]는 반납과 문의 안내 뒤예요.
+Return them by a certain time|The old scanners should be returned to the equipment room by Monday morning.|by Monday morning → by a certain time.|감독관에게 주기, 예비용 보관, 집에서 재활용은 틀려요.
+To attend a conference|I stayed at the Harbor Light Hotel for three nights while attending a conference downtown.|학회 참석 중 묵었어요.|휴가, 가족 방문, 면접은 나오지 않아요.
+The breakfast|The only disappointment was the breakfast. (유일한 실망은 아침 식사)|선택지가 적고 커피가 식었다고 했어요.|전망(아름다움), 위치(완벽함), 직원(친절함)은 칭찬했어요.
+They printed materials|When I needed to print documents for my presentation, the front desk did it for me at no charge.|발표 자료를 무료로 출력해 줬어요.|객실 업그레이드, 할인, 식당 추천은 언급되지 않았어요.
+Pottery for Beginners|Pottery for Beginners — Saturday|토요일 = 주말.|Watercolor(월), Portrait(수), Digital Photography(목)는 평일이에요.
+Their own equipment|except for Digital Photography, for which participants must bring their own cameras|cameras → equipment로 바꿔 말했어요.|회원 카드, 사진 포트폴리오, 재료비 추가는 요구하지 않았어요.
+$67.50|Portrait Drawing — $75 / Members of the Kenmore Art Center receive a 10 percent discount.|$75의 10% = $7.50 → $75 − $7.50 = $67.50.|$75는 할인 전 가격, $60·$70은 다른 강좌 가격이에요.
+To ask for help preparing|Could you send a reminder to the team? Also, please ask everyone to label their boxes (팀에 알림을 보내고 상자 라벨을 부탁해 달라)|이사 준비를 도와 달라는 이메일이에요.|새 팀원 소개, 가구 요청, 이삿짐센터와 회의는 목적이 아니에요.
+On April 14|Boxes will be delivered to our area on April 14.|상자 배달일 = 4월 14일.|4월 3일은 이메일 날짜, 17일은 컴퓨터 이동일, 18일은 이사일이에요.
+Their names and desk|please ask everyone to label their boxes with their name and new desk number|이름과 새 책상 번호를 적어요.|이사 날짜, 내용물 목록, 층 번호만 적으라는 말은 없어요.
+The IT department|I told them that the IT department will handle all computers and monitors on April 17.|컴퓨터와 모니터는 IT 부서가 담당해요.|이삿짐센터는 큰 가구, 직원은 자기 책상 물품, Novak 씨는 안내만 해요.
+The seating chart includes|the seating chart lists Mr. Ferrell at desk 4-12, but he left the company last month (지난달 퇴사한 사람이 좌석표에 있음)|퇴사자 = former employee.|빠진 책상, 인턴 미도착, 이사 날짜 변경은 언급되지 않았어요.
+Supervising sales staff|Responsibilities include supervising a team of eight sales associates|sales associates → sales staff.|제품 디자인, 하이킹 투어 인솔(그건 Brooks 씨의 여름 경험), 점장 채용은 업무가 아니에요.
+A college degree|Requirements: retail management experience / communication skills / weekends / (plus) camping knowledge|NOT 문제: 대학 학위는 요건 목록에 없어요.|소매 관리 경력, 의사소통 능력, 주말 근무 가능은 모두 요건이에요.
+Six|where I lead a team of six employees (6명의 팀을 이끕니다)|현재 감독하는 인원 = 6명.|Two는 요구 경력 연수, Three는 그의 경력 연수, Eight은 새 직장의 팀원 수예요.
+Knowledge of outdoor equipment|공고: Knowledge of camping or hiking equipment is a plus / 이메일: I also have a lot of experience with outdoor equipment|두 문서 연계: 우대 사항(a plus)인 장비 지식을 갖췄어요.|대형 매장 경력, 경영학 학위, 재고 관리 경험은 이메일에 없어요.
+It was sent before the deadline|공고: send your résumé ~ by March 15 / 이메일 날짜: March 9|3월 9일에 보냈으니 마감(15일) 전이에요.|이력서는 첨부했고, 주소도 맞고, 같은 Riverside 매장에 지원했어요.

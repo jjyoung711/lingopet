@@ -1,0 +1,51 @@
+// TOPIK 4 warm-up — number|1–2 English sentences giving the gist before reading
+1|Single-person households are growing fast in Korea. Read about why, how shopping is changing, and the risk of loneliness.
+2|Working from home spread widely after COVID. The passage weighs freedom against the blurred line between work and life.
+3|Traditional markets are fighting back against big supermarkets with parking, card payments and new ideas.
+4|Single-use plastic harms the ocean for centuries. The passage looks at efforts to cut plastic waste.
+5|Book clubs are popular among office workers because talking about a book deepens understanding and builds connections.
+6|More families have pets, but some owners abandon them. The passage stresses responsibility before adopting.
+7|Some companies hold meetings while walking outside. Find out why this can lead to better ideas.
+8|Shared bikes are spreading in cities. Read about how they work and why they are useful.
+9|Few people write letters by hand anymore, yet a handwritten letter still carries special feelings.
+10|New ways to donate small amounts by phone show that giving is not just for the rich.
+11|Used bookstores are popular again thanks to low prices and the joy of finding rare books.
+12|Office workers' lunch breaks are changing: more people now eat alone and use the time for themselves.
+13|Forest education lets elementary students learn by observing nature, and they remember it longer.
+14|More people take the stairs for their health. Read about the benefits and a word of caution.
+15|Korea throws away a lot of food waste. The passage explains the causes, costs and simple solutions.
+16|Online classes became established after COVID. The passage compares their convenience with their limits.
+17|Camping has boomed in recent years. Find out why it appeals to so many people.
+18|More seniors are working, some for money and many for a sense of purpose.
+19|Koreans use smartphones over five hours a day. The passage covers the problems and ways to cut back.
+20|Kimjang, the tradition of making winter kimchi together, and how the custom is changing today.
+21|Neighborhood bookshops are making a comeback by offering books chosen with care and a unique character.
+22|Fine dust fills the spring sky. Learn how it affects health and how to protect yourself.
+23|Some universities offer a 1,000-won breakfast to help busy students eat in the morning.
+24|Unstaffed stores are spreading quickly. The passage weighs convenience against new problems.
+25|Instead of rushing between sights, more travelers now stay in one place and live like locals.
+26|Fitness apps use goals, alerts and friendly competition to keep people exercising.
+27|Local specialty festivals help both visitors and farmers. The passage gives an apple festival as an example.
+28|Cafés are trying to cut disposable cups with discounts for reusable cups and glasses in the store.
+29|Korean teenagers sleep far less than recommended. Read about the causes and the effects on growth and mood.
+30|K-dramas and K-pop draw many foreigners to learn Korean, and many go on to explore Korean culture.
+31|Small neighborhood bakeries compete with big chains by using local ingredients and their own recipes.
+32|Cities are creating walkable streets. Read about the benefits and the conflicts this can cause.
+33|Many people now grow "companion plants" at home and find comfort in caring for them.
+34|Office workers value work-life balance and use hobbies to relieve stress and gain energy.
+35|Zero-waste shops let customers bring containers and buy only what they need.
+36|Programs that bring younger and older generations together help reduce misunderstanding.
+37|Indoor sports like climbing and Pilates are popular. Read about their advantages and drawbacks.
+38|Local currencies keep money circulating in a region to support small shops, but they have limits.
+39|Children today lack time to play, yet experts say play is essential for growing up.
+40|Online reviews guide many choices, but fake reviews are becoming a serious problem.
+41|Kiosk ordering saves shops money and customers time, but it leaves some elderly people behind.
+42|Eating alone, or "honbap," has become a natural part of Korean culture. Find out what changed.
+43|City dwellers are renting small farms near the city to grow vegetables on weekends.
+44|Webtoons, comics made for scrolling on phones, are booming and spreading worldwide.
+45|More young people are starting their own businesses as getting a job becomes harder.
+46|Buying and selling secondhand clothes is growing. Read about the benefits and things to check.
+47|Dog playgrounds are opening in cities. Find out why they help both dogs and owners.
+48|Night tourism, like visiting palaces and museums after dark, is becoming popular.
+49|Seasonal food is at its tastiest and most nutritious in its own season. Read about examples and benefits.
+50|Some cities have built warm bus stops with heated seats and windbreaks for winter.

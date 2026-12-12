@@ -1,0 +1,310 @@
+// Part 6 · 7 — 11
+
+=== 6 | letter
+~~~ Letter
+Dear Mr. Castillo,
+
+Thank you for your recent stay at the Seabreeze Inn. We hope you enjoyed your visit. We are writing because our housekeeping staff found a silver watch in Room 214 after you {1}.
+
+If the watch belongs to you, please call our front desk at 555-0152. We will be happy to mail it to you {2} charge. {3}
+
+We look forward to {4} you again at the Seabreeze Inn.
+
+Sincerely,
+Rachel Dunn
+Guest Services Manager
+Q:
++ checked out
+- check out
+- checking out
+- had been checked out
+# 시간 부사절 안의 과거 동사 (나간 뒤)
+Q:
++ free of
+- free from to
+- without of
+- instead
+# free of charge (무료로)
+Q:
++ We will need your mailing address and a brief description of the watch.
+- Our restaurant is open until 10 P.M.
+- Room 214 has an ocean view.
+- Checkout time is 11 A.M.
+# 시계를 보내기 위해 필요한 정보 안내
+Q:
++ welcoming
+- welcome
+- welcomed
+- welcomes
+# look forward to + 동명사
+
+=== 6 | memo
+~~~ Memo
+To: All Staff
+From: Owen Fitch, Office Manager
+Date: July 7
+Re: Office supply orders
+
+To control costs, we are changing the way office supplies are ordered. Starting next week, all supply requests must be submitted through the online request form {1} of e-mailing me directly.
+
+Requests will be {2} every Tuesday and Thursday, and supplies will usually arrive within two business days. {3}
+
+Please plan ahead and order supplies before you {4} run out.
+Q:
++ instead
+- because
+- rather
+- despite
+# instead of (~ 대신에)
+Q:
++ processed
+- processing
+- process
+- processes
+# 요청은 처리되는 것 → be processed
+Q:
++ Urgent requests should be marked "rush" on the form.
+- The supply closet will be painted next month.
+- Our printer was replaced last year.
+- Many employees prefer blue pens.
+# 처리 일정 안내 → 급한 요청 방법
+Q:
++ completely
+- complete
+- completion
+- completes
+# 동사 run out을 꾸밈 → 부사
+
+=== 7 | notice
+~~~ Notice
+Free Tax Help for Seniors
+
+Volunteers from the Belmont Accountants' Association will help residents aged 60 and older prepare their tax returns for free. Sessions will be held at the Belmont Senior Center every Wednesday in March from 1 P.M. to 4 P.M.
+
+Appointments are required. Please call the senior center at 555-0118 to schedule one. Bring all tax documents from the past year and a copy of last year's tax return.
+Q: Who can receive help?
++ Older residents
+- Small business owners
+- College students
+- New accountants
+# 60세 이상 주민
+Q: When will the sessions take place?
++ On Wednesday afternoons
+- Every weekday in March
+- On weekend mornings
+- Once a month
+# 3월 매주 수요일 오후
+Q: What should people bring?
++ Last year's tax return
+- A fee for the service
+- A letter from a doctor
+- Their own computer
+# 작년 세금 신고서 사본
+
+=== 7 | e-mail
+~~~ E-mail
+To: Anita Desai
+From: Robert Lyle
+Date: March 3
+Subject: Speaking at our conference
+
+Dear Dr. Desai,
+
+I am the program chair of the Coastal Ecology Conference, which will be held in Portland on June 10–12. I recently read your article on protecting wetlands, and I think our members would find your research very interesting.
+
+Would you be willing to give the opening talk on June 10? The talk would be about 45 minutes, followed by questions. We would cover your travel and hotel costs and offer a speaker's fee of $1,000.
+
+I would appreciate a reply by March 20.
+
+Sincerely,
+Robert Lyle
+Q: Why did Mr. Lyle contact Dr. Desai?
++ To invite her to speak at an event
+- To ask her to review an article
+- To offer her a research job
+- To request a donation
+# 개막 강연 초대
+Q: How did Mr. Lyle learn about Dr. Desai's work?
++ He read an article she wrote.
+- He attended one of her talks.
+- A colleague recommended her.
+- He saw her on television.
+# 습지 보호에 관한 그녀의 글을 읽음
+Q: What is NOT offered to Dr. Desai?
++ Free conference meals
+- Payment for speaking
+- Travel expenses
+- Hotel costs
+# 식사는 언급 없음
+
+=== 7 | text message chain
+~~~ Text-message chain
+Fatima Noor (5:40 P.M.): Are you still at the store? We're out of milk at the café.
+Diego Ruiz (5:41 P.M.): Just leaving. How much do you need?
+Fatima Noor (5:42 P.M.): Six cartons should get us through tomorrow morning.
+Diego Ruiz (5:44 P.M.): They only have four of the large ones.
+Fatima Noor (5:45 P.M.): That's fine. Get those and two small ones.
+Diego Ruiz (5:46 P.M.): Will do. I'll drop them off on my way home.
+Q: What does Ms. Noor ask Mr. Ruiz to do?
++ Buy some milk
+- Open the café tomorrow
+- Order supplies online
+- Close the store
+# 우유가 떨어짐
+Q: At 5:44 P.M., what does Mr. Ruiz imply when he writes, "They only have four of the large ones"?
++ He cannot buy exactly what was requested.
+- The store is about to close.
+- The large cartons are too expensive.
+- He has already bought enough milk.
+# 큰 것 여섯 개를 살 수 없음
+Q: What will Mr. Ruiz do next?
++ Deliver the milk to the café
+- Go to another store
+- Call the supplier
+- Go straight home
+# 집에 가는 길에 갖다줌
+
+=== 7 | article
+~~~ Article
+Morrow Bridge to Close for Repairs
+
+PORT HALE (January 28) — The Morrow Bridge, which carries about 20,000 vehicles a day across the Hale River, will be closed for four months beginning March 1. Engineers will replace the bridge's road surface and repair its supporting cables.
+
+During the closure, drivers will need to use the Union Bridge, about three kilometers to the north. [1] City officials expect heavy traffic and have asked commuters to consider using public transportation. [2]
+
+To help, the city will run extra ferry trips across the river during morning and evening rush hours. [3] Pedestrians and cyclists will still be able to cross the Morrow Bridge on a protected walkway. [4]
+Q: Why will the Morrow Bridge be closed?
++ For repairs
+- For a festival
+- For safety inspections only
+- For the construction of a new road
+# 도로면 교체와 케이블 수리
+Q: What will the city do to reduce traffic problems?
++ Offer additional ferry service
+- Build a temporary bridge
+- Lower bus fares
+- Close the Union Bridge
+# 출퇴근 시간 페리 증편
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Ferry tickets will be half price during the closure."
+- [1]
+- [2]
++ [3]
+- [4]
+# 페리 증편 문장 바로 뒤
+Q: Who will still be able to cross the Morrow Bridge?
++ People walking or riding bicycles
+- Buses only
+- Emergency vehicles only
+- Delivery trucks
+# 보행자와 자전거는 보호 통로로 건널 수 있음
+
+=== 7 | invoice
+~~~ Invoice
+Brightway Printing
+Invoice number: 7782
+Customer: Oak Hill Running Club
+
+| Item | Quantity | Unit price | Amount |
+| T-shirts with club logo | 50 | $9.00 | $450.00 |
+| Race banners | 2 | $65.00 | $130.00 |
+| Design fee | 1 | $40.00 | $40.00 |
+| Subtotal | | | $620.00 |
+| Club discount (10%) | | | −$62.00 |
+| Total | | | $558.00 |
+
+Items will be ready for pickup on May 2. Payment is due at pickup.
+Q: What did the running club order?
++ Clothing and banners
+- Running shoes
+- Race tickets
+- Water bottles
+# 로고 티셔츠와 현수막
+Q: How much was the discount?
++ $62.00
+- $40.00
+- $9.00
+- $55.80
+# 10% 할인 −$62.00
+Q: What is stated about payment?
++ It must be made when the items are collected.
+- It was made in advance.
+- It can be made in installments.
+- It is due before May 2.
+# 찾을 때 지불
+
+=== 7 | web page
+~~~ Web page
+Harmon Public Library — Study Rooms
+
+The library has six study rooms on the second floor that can be reserved by library card holders. Each room seats up to six people and has a whiteboard and a large screen for laptops.
+
+Rooms may be reserved for up to three hours per day. Reservations can be made up to one week in advance online or at the information desk.
+
+If you are more than 15 minutes late, your reservation may be given to someone else. Food is not permitted in the study rooms, but covered drinks are allowed.
+Q: Who can reserve a study room?
++ People with library cards
+- Library staff only
+- Students under 18 only
+- Anyone who pays a fee
+# 도서관 카드 소지자
+Q: What is the maximum time a room can be reserved per day?
++ Three hours
+- One hour
+- Six hours
+- One week
+# 하루 최대 3시간
+Q: What is allowed in the study rooms?
++ Drinks with lids
+- Snacks
+- Hot meals
+- Pets
+# 뚜껑 있는 음료만
+
+=== 7 | e-mail+form
+~~~ E-mail
+To: Applicants
+From: Maple Valley Arts Council
+Date: February 5
+Subject: Summer mural program
+
+Thank you for your interest in the Summer Mural Program. This year, the council will select four artists to paint murals on public buildings in downtown Maple Valley. Each selected artist will receive $3,000 for materials and payment.
+
+To apply, complete the attached form and include at least three photos of your previous work. Applications are due by March 15. Artists must live in Maple Valley or a neighboring town. Selected artists will be announced on April 10, and painting will take place in June and July.
+~~~ Form
+Summer Mural Program Application
+Name: Kofi Mensah
+Town of residence: Riverton (neighboring town)
+Phone: 555-0186
+Proposed location: Side wall of the public library
+Description: A colorful mural showing children reading under a large tree, with animals from local forests.
+Photos of previous work attached: 2
+Q: How many artists will be selected?
++ Four
+- Three
+- Two
+- Ten
+# 네 명 선발
+Q: What will selected artists receive?
++ Money for supplies and their work
+- A free art class
+- A space in a gallery
+- A trip to another town
+# 재료비와 보수로 $3,000
+Q: What is indicated about Mr. Mensah?
++ He meets the residency requirement.
+- He lives in downtown Maple Valley.
+- He has painted murals for the library before.
+- He has already been selected.
+# 이웃 마을 거주 → 조건 충족
+Q: What problem is there with Mr. Mensah's application?
++ He did not include enough photos.
+- He applied after the deadline.
+- He chose a private building.
+- He did not describe his mural.
+# 최소 3장인데 2장
+Q: When will painting take place?
++ In the summer
+- In February
+- In March
+- In April
+# 6월과 7월

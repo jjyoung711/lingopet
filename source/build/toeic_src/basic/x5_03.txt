@@ -1,0 +1,138 @@
+// p5_03 해설
+submit|이달 말까지 출장 영수증을 회계부에 제출하세요.|'영수증을 회계부에 ___'에 맞는 동사는 submit(제출하다)이에요. submit A to B = A를 B에 제출하다.|attend(참석하다), agree(동의하다), occur(발생하다)는 영수증을 목적어로 '~에 보내다'라는 뜻이 안 돼요. agree·occur는 목적어도 바로 못 받아요.
+meet|팀은 프로젝트 마감을 맞추려고 초과 근무를 했다.|meet a deadline = 마감을 지키다(맞추다). 토익 단골 표현이에요.|reach out(손을 뻗다, 연락하다), arrive(도착하다), come(오다)은 deadline과 어울리지 않아요. arrive·come은 목적어도 바로 못 받아요.
+reserve|토요일 테이블을 예약하려는 손님은 미리 전화해야 한다.|reserve a table = 자리를 예약하다.|deserve(~을 받을 만하다), preserve(보존하다), observe(관찰하다, 준수하다)는 철자가 비슷한 함정이에요.
+comply|모든 직원은 새 보안 규정을 따라야 한다.|빈칸 뒤 with가 있으므로 comply with(~을 준수하다)가 정답이에요.|follow, obey, observe도 '따르다'는 뜻이지만 with 없이 목적어를 바로 받아요(follow the rules). 'follow with'는 틀려요.
+expand|그 회사는 내년에 남미로 사업을 확장할 계획이다.|expand A into B = A를 B로 확장하다. operations(사업)와 into가 잘 어울려요.|extend to는 뒤에 to가 붙어 'extend to its operations'가 되어 뜻이 깨지고, enlarge(크기를 키우다)·increase(늘리다)는 into + 지역과 어울리지 않아요.
+conduct|Haddad 씨는 신입 사원 교육을 진행해 달라는 요청을 받았다.|conduct a session = 교육(회의)을 진행하다.|behave(행동하다)는 목적어를 바로 받지 않고, manage to는 to가 겹쳐 'manage to the session'이 되고, perform as는 '~로서 수행하다'라 목적어와 안 맞아요.
+issue|30일 이내에 반품하면 상점은 전액 환불해 준다.|issue a refund = 환불해 주다(환불을 발행하다).|cost(비용이 들다), spend(쓰다), charge(요금을 청구하다)는 a refund와 어울리지 않아요.
+provides|그 호텔은 공항 왕복 셔틀 서비스를 제공한다.|provide + 서비스 = ~을 제공하다. 빈칸 뒤 목적어가 바로 '서비스'예요.|supplies with·furnishes with는 'A(사람)에게 with B'를 주는 구조라 with가 붙으면 'supplies with a service'가 틀리고, equips는 '장비를 갖추다'라 서비스와 안 맞아요.
+assume|Yoon 씨는 6월 1일에 최고재무책임자 직책을 맡을 것이다.|assume a position(role) = 직책을 맡다.|resume(재개하다), consume(소비하다), presume(추정하다)은 철자가 비슷한 함정이에요.
+have|지원자는 최소 3년의 영업 경력이 있어야 한다.|have experience = 경력이 있다.|take(가져가다), make(만들다), give(주다)는 experience와 '경력을 보유하다'라는 뜻을 만들지 못해요.
+compensated|항공사는 지연에 대해 승객들에게 식사 쿠폰으로 보상했다.|compensate A for B = B에 대해 A에게 보상하다. 뒤에 passengers for the delay 구조가 딱 맞아요.|rewarded to는 to가 붙어 틀리고, paid off(빚을 다 갚다), returned(돌려주다)는 'for the delay'와 뜻이 맞지 않아요.
+resolve|기술자들이 최대한 빨리 문제를 해결할 것이다.|resolve a problem = 문제를 해결하다.|dissolve(녹이다), involve(포함하다), evolve(진화하다)는 비슷한 철자 함정이에요.
+review|서명하기 전에 첨부된 문서를 꼼꼼히 검토하세요.|review a document = 문서를 검토하다. 서명 전 확인하는 상황이에요.|revise to는 to가 붙어 틀리고, reveal(드러내다), relieve(덜어 주다)는 문맥과 맞지 않아요.
+postpone|관리자는 회의를 다음 주 화요일로 연기하기로 했다.|postpone A until B = A를 B까지 미루다.|prevent(막다), pretend(~인 척하다)는 뜻이 안 맞고, prolong to는 '연장하다 + to'로 틀린 구조예요.
+reduce|새 소프트웨어는 데이터 입력에 드는 시간을 줄이는 데 도움이 될 것이다.|빈칸 뒤 목적어(the time)가 있으므로 타동사 reduce(줄이다)가 와야 해요.|decline(감소하다), drop down, fall(떨어지다)은 목적어를 바로 받지 않는 자동사예요.
+redeem|고객은 포인트를 상품권이나 할인으로 교환할 수 있다.|redeem points = 포인트를 사용·교환하다. 토익 쇼핑 지문 필수 단어예요.|refund(환불하다), return to(~로 돌아가다), recover(회복하다)는 '포인트를 ~으로 바꾸다'라는 뜻이 안 돼요.
+recruited|그 회사는 경쟁사에서 새 마케팅 이사를 영입했다.|recruit A from B = B에서 A를 채용하다.|resigned(사임했다), retired(은퇴했다), replied(답했다)는 '이사를 데려오다'라는 뜻이 안 되고 목적어도 바로 받지 않아요.
+represent|Novak 씨가 국제 무역 박람회에서 회사를 대표할 것이다.|represent a company = 회사를 대표하다.|present to는 to가 붙어 틀리고, resemble(닮다), replace with(~로 교체하다)는 뜻이 맞지 않아요.
+approved|시는 대중교통을 개선하기 위한 계획을 승인했다.|approve a plan = 계획을 승인하다.|approached(다가갔다), appealed(호소했다)는 뜻이 안 맞고, applied to는 to가 붙어 'applied to a plan'(계획에 지원/적용)으로 뜻이 달라요.
+assist|안내 데스크에서 방문객을 도울 자원봉사자가 필요하다.|assist visitors = 방문객을 돕다.|insist(주장하다), consist(구성되다), persist(지속하다)는 -sist로 끝나는 비슷한 단어 함정이에요.
+expire|그 계약은 갱신되지 않으면 12월 말에 만료된다.|expire = (계약·기한이) 만료되다. 목적어 없이 쓰는 자동사라 at the end of가 바로 와도 돼요.|exceed(초과하다), expose(노출하다), explore(탐험하다)는 목적어가 필요한 타동사이고 뜻도 안 맞아요.
+consider|이사회는 다음 회의에서 그 제안을 검토할 것이다.|consider a proposal = 제안을 고려·검토하다.|concern(관련되다, 걱정시키다), contain(포함하다)은 뜻이 맞지 않고, confirm to는 to가 붙어 틀려요.
+contact|수건이 더 필요하면 안내 데스크에 연락하세요.|contact는 '~에게 연락하다'라는 타동사라 목적어(the front desk)를 바로 받아요.|connect(연결하다), correspond(서신을 주고받다), communicate(소통하다)는 '~와'를 쓰려면 with가 필요해요(communicate with).
+suspend|부품 부족으로 공장은 생산을 중단해야 했다.|suspend production = 생산을 (일시) 중단하다.|suspect(의심하다), suppose(가정하다), suggest(제안하다)는 철자가 비슷한 함정이에요.
+announced|Clarke 씨는 연말에 은퇴하겠다는 뜻을 발표했다.|announce + 내용(her intention) = ~을 발표하다.|pronounced(발음했다)는 뜻이 다르고, informed·notified는 '사람'을 목적어로 받아요(inform A of B). intention을 바로 목적어로 쓸 수 없어요.
+enhance|그 워크숍은 직원들의 의사소통 능력 향상을 목표로 한다.|enhance skills = 능력을 향상하다.|enforce(시행하다), enlist(입대시키다, 협력을 얻다), enroll(등록하다)은 skills와 어울리지 않아요.
+purchased|표는 최대 한 달 전에 미리 구입할 수 있다.|Tickets can be purchased = 표가 구입될 수 있다(수동). purchase = 사다.|paid는 '돈이 지불되다'라 표를 목적어로 쓰려면 paid for가 필요하고, spent는 돈·시간에 쓰며, sold out은 '매진되다'라 up to one month in advance와 뜻이 안 맞아요.
+cover|회사가 학회 출장 경비를 모두 부담할 것이다.|cover expenses = 비용을 부담하다.|recover(회복하다), discover(발견하다), uncover(밝혀내다)는 -cover 함정이에요.
+indicates|설문 조사는 대부분의 고객이 온라인 쇼핑을 선호한다는 것을 보여 준다.|indicate that = ~을 나타내다, 보여 주다. 조사·자료가 주어일 때 자주 써요.|implies to는 to가 붙어 틀리고, insists(주장하다)는 사람이 주어일 때 쓰며, informs는 '사람'을 목적어로 받아요(inform A that).
+implemented|새 관리자는 효율을 높이기 위해 몇 가지 변화를 시행했다.|implement changes = 변화를 실행하다.|complimented(칭찬했다), supplemented(보충했다), complemented(보완했다)는 철자가 비슷한 함정이에요.
+refrain|공연 중에는 휴대폰 사용을 삼가 주세요.|refrain from -ing = ~을 삼가다. 빈칸 뒤 from이 결정적 단서예요.|restrain(억제하다)은 목적어가 필요하고, retain(유지하다), remain(남다)은 from + -ing와 어울리지 않아요.
+open|은행은 계좌를 개설하려면 신분증 두 가지를 요구한다.|open an account = 계좌를 개설하다.|start up(창업하다), begin(시작하다), launch(출시하다)는 account와 함께 쓰지 않아요.
+praised|Ramos 씨는 영업팀의 뛰어난 실적을 칭찬했다.|praise A for B = B에 대해 A를 칭찬하다.|appraised(평가했다), prized(소중히 여겼다), priced(가격을 매겼다)는 for 실적 구조와 뜻이 맞지 않아요.
+host|박물관은 현대 조각 특별전을 열 것이다.|host an exhibit(event) = 전시(행사)를 주최하다.|post(게시하다), boast(자랑하다), toast(건배하다)는 -ost로 끝나는 철자 함정이에요.
+express|모든 자원봉사자에게 감사를 표하고 싶습니다.|express gratitude = 감사를 표하다.|expose(노출하다), explain(설명하다), export(수출하다)는 gratitude와 어울리지 않아요.
+billed|배송비는 신용카드로 청구될 것이다.|bill A to B = A(요금)를 B로 청구하다 → be billed to your credit card.|filled(채워진), paid(지불된), spent(쓰인)는 'to your credit card'와 '청구되다'라는 뜻을 만들지 못해요.
+explored|디자인 팀은 최종 로고를 고르기 전에 여러 아이디어를 검토했다.|explore ideas = 아이디어를 탐색·검토하다.|exploded(폭발했다), exported(수출했다), exposed(노출했다)는 ex- 철자 함정이에요.
+encourages|그 회사는 직원들이 자원봉사에 참여하도록 장려한다.|encourage A to do = A가 ~하도록 장려하다. 뒤에 employees to take part 구조가 딱 맞아요.|engages는 to부정사 구조를 쓰지 않고, enables to·entitles to는 to가 겹쳐 'enables to its employees'처럼 틀려요.
+allow|새 정책은 직원들이 일주일에 이틀 재택근무를 하도록 허용할 것이다.|allow A to do = A가 ~하는 것을 허락하다. 뒤에 employees to work가 와요.|let·make·have는 사역동사라 목적어 뒤에 동사원형이 와야 해요(let employees work). to work와 함께 쓸 수 없어요.
+deliver|호텔 직원이 짐을 객실로 가져다드릴 것이다.|deliver A to B = A를 B로 배달하다.|devote(바치다), derive(끌어내다), depart(출발하다)는 짐을 방으로 가져가는 뜻이 아니에요.
+features|그 식당은 다양한 채식 요리를 선보인다.|feature = ~을 특징으로 하다, 선보이다. 메뉴·행사 소개에 자주 나와요.|figures(계산하다, 생각하다), forms(형성하다), fills(채우다)는 '요리를 제공한다'는 뜻이 안 돼요.
+recognized|Ito 씨는 지역 사회에 기여한 공로를 인정받았다.|be recognized for = ~로 인정(표창)받다.|realized(깨달아진), recovered(회복된), recorded(기록된)는 for 공로와 어울리지 않아요.
+ensure|나가기 전에 모든 불이 꺼졌는지 확인하세요.|ensure that = 반드시 ~하도록 하다(확실히 하다).|assure·reassure는 '사람'을 목적어로 받아요(assure you that). endure(견디다)는 뜻이 안 맞아요.
+released|그 회사는 어제 분기 실적 보고서를 발표했다.|release a report = 보고서를 발표·공개하다.|relieved(덜어 주었다), relied(의존했다), relaxed(긴장을 풀었다)는 re- 철자 함정이에요.
+evaluate|마케팅 팀은 다음 달 캠페인 결과를 평가할 것이다.|evaluate results = 결과를 평가하다.|elevate(높이다), eliminate(없애다), evacuate(대피시키다)는 e- 철자 함정이에요.
+assigns|감독관은 신입 사원마다 멘토를 배정한다.|assign A to B = A를 B에게 배정하다.|assumes(추정하다, 맡다), assures(보장하다), assembles(조립하다)는 to a mentor 구조와 뜻이 맞지 않아요.
+abandoned|그 프로젝트는 자금 부족으로 중단되었다.|abandon a project = 프로젝트를 포기하다 → was abandoned(포기되었다).|abolished to는 to가 붙어 틀리고, absorbed(흡수된), abused(남용된)는 뜻이 맞지 않아요.
+recommend|적어도 15분 일찍 도착하실 것을 권합니다.|recommend that + 주어 + 동사원형 = ~하기를 권하다.|remind는 사람 목적어가 필요하고(remind you that), require of·request to는 전치사가 붙어 that절과 맞지 않아요.
+launched|그 회사는 친환경 세제 제품군을 새로 출시했다.|launch a product line = 제품군을 출시하다.|lunched(점심을 먹었다), landed(착륙했다), lasted(지속되었다)는 철자 함정이에요.
+familiarize|그 교육 프로그램은 신입 사원이 회사 절차에 익숙해지도록 하기 위한 것이다.|familiarize A with B = A에게 B를 익히게 하다. 뒤의 with가 단서예요.|familiar는 형용사라 to 뒤 동사 자리에 못 오고, acquaint to는 전치사가 틀리며(acquaint A with B가 맞음), introduce는 introduce A to B 구조예요.
+applied|Cole 씨는 지역 관리자 자리에 지원했다.|apply for = ~에 지원하다.|appealed(호소했다), applauded(박수 쳤다), appointed(임명했다)는 for a position과 '지원하다'라는 뜻이 안 돼요.
+direct|접수 담당자가 회의실로 안내해 드릴 것이다.|direct A to B = A에게 B로 가는 길을 안내하다.|instruct(지시하다), construct(건설하다)는 뜻이 다르고, conduct to는 to가 겹쳐 'conduct to you to'가 되어 틀려요.
+convert|시의회는 옛 기차역을 박물관으로 바꾸기로 표결했다.|convert A into B = A를 B로 바꾸다(용도 변경). 뒤의 into가 단서예요.|convince(설득하다), convey(전달하다), consult(상의하다)는 into와 함께 '바꾸다'라는 뜻을 만들지 못해요.
+report|직원은 안전 문제를 상사에게 보고해야 한다.|report A to B = A를 B에게 보고하다.|reply·respond는 to + 대상이 바로 와야 하고 목적어를 못 받아요. retain(보유하다)은 뜻이 안 맞아요.
+offers|그 제조사는 모든 제품에 2년 보증을 제공한다.|offer a warranty = 보증을 제공하다.|affords(여유가 있다), orders(주문하다), obtains(얻다)는 제조사가 고객에게 주는 보증과 뜻이 안 맞아요.
+appreciate|웹사이트를 업데이트하는 동안 양해해 주셔서 감사합니다.|appreciate your patience = 기다려 주셔서 감사하다. 안내문 단골 표현이에요.|apprehend(체포하다, 이해하다), approximate(어림잡다), appoint(임명하다)는 app- 철자 함정이에요.
+saves|소프트웨어가 매시간 자동으로 파일을 저장한다.|save files = 파일을 저장하다.|keeps on(계속하다), stays(머무르다), stores up(비축하다)은 '파일을 저장하다'라는 뜻으로 쓰지 않아요.
+announce|위원회는 금요일에 디자인 공모전 수상자를 발표할 것이다.|announce the winners = 수상자를 발표하다.|declare to·proclaim to는 to가 붙어 틀리고, pronounce는 '발음하다' 또는 '선언하다'로 수상자 발표에는 쓰지 않아요.
+establish|그 회사는 내년 봄 리스본에 새 지점을 설립할 것이다.|establish a branch = 지점을 세우다.|estimate(추정하다), estrange(멀어지게 하다), esteem(존경하다)은 철자 함정이에요.
+fill out|양식은 검은색이나 파란색 잉크로 작성하세요.|fill out a form = 양식을 작성하다.|fill up(가득 채우다), fill in with(~로 채우다 + 형태 틀림), fill over(쓰지 않는 표현)는 양식 작성의 뜻이 아니에요.
+change|항공사는 추가 요금 없이 항공편을 더 늦은 시간으로 변경해 줄 것이다.|change A to B = A를 B로 바꾸다.|exchange(교환하다)는 '물건끼리 맞바꾸다', charge(요금을 청구하다), challenge(도전하다)는 뜻이 맞지 않아요.
+congratulated|Dubois 씨는 동료들에게 성공적인 제품 출시를 축하했다.|congratulate A on B = A에게 B를 축하하다. 뒤의 on이 단서예요.|celebrated는 '행사를 기념하다'라 사람을 목적어로 쓰지 않고, complimented to는 to가 틀리며, commemorated(기념했다)도 사람 목적어와 안 맞아요.
+take|새 주차 규정은 3월 1일에 시행된다.|take effect = (법·규정이) 시행되다.|make, have, bring은 effect와 '시행되다'라는 뜻을 만들지 못해요. (have an effect on = ~에 영향을 미치다)
+identify|엔지니어링 팀은 오작동의 원인을 찾아낼 수 있었다.|identify the cause = 원인을 밝혀내다.|identical은 형용사(동일한)라 to 뒤에 못 오고, imitate(모방하다), initiate(시작하다)는 뜻이 맞지 않아요.
+answer|CEO는 발표 후 기자들의 질문에 답할 것이다.|answer는 타동사라 questions를 바로 목적어로 받아요.|reply·respond는 to가 필요하고(reply to questions), react(반응하다)도 to가 필요하며 뜻이 약해요.
+let|회의에 참석하지 못하면 알려 주세요.|let us know = 알려 주다. let + 목적어 + 동사원형(know).|make us know는 '억지로 알게 하다'라 어색하고, allow는 to know가 필요하며, tell us know는 틀린 구조예요.
+received|그 회사는 혁신적인 포장 디자인으로 상을 받았다.|receive an award = 상을 받다.|accepted to는 to가 붙어 틀리고, reached(도달했다), recovered(회복했다)는 award와 어울리지 않아요.
+locate|새 웹사이트 덕분에 고객이 제품을 더 쉽게 찾을 수 있다.|locate = (위치를) 찾다.|allocate(할당하다), relocate(이전하다), dislocate(탈구시키다)는 -locate 함정이에요.
+requires|그 식당은 8명 이상 단체에게 예약을 필수로 한다.|require reservations = 예약을 요구하다(필수로 하다).|requests for는 전치사가 붙어 틀리고, inquires(문의하다), acquires(획득하다)는 뜻이 맞지 않아요.
+arrives|배송 트럭은 매일 오전 6시에 창고에 도착한다.|arrive at + 장소 = ~에 도착하다. 빈칸 뒤 at이 단서예요.|reaches는 전치사 없이 목적어를 받고(reaches the warehouse), gets는 gets to가 필요하며, approaches to는 to가 틀려요.
+focus|교수의 강의는 재생 에너지의 최근 동향에 초점을 맞출 것이다.|focus on = ~에 초점을 맞추다. 빈칸 뒤 on이 단서예요.|concentrate in은 전치사가 틀리고(concentrate on이 맞음), center at도 틀린 결합(center on), point는 '가리키다'로 point on이라고 쓰지 않아요.
+donate|그 회사는 쓰던 컴퓨터를 지역 학교에 기증하기로 했다.|donate A to B = A를 B에 기증하다.|devote(바치다)는 devote A to -ing 구조이고, denote(나타내다), derive(끌어내다)는 뜻이 맞지 않아요.
+interview|채용 위원회는 다음 주에 후보자들을 면접할 것이다.|interview candidates = 후보자를 면접하다.|inspect(점검하다), interrupt(방해하다), intervene(개입하다)은 in- 철자 함정이에요.
+wear|방문객은 건물 안에서 항상 출입증을 착용해야 한다.|wear a badge = 배지(출입증)를 달다. wear는 옷·안경·배지 등 '몸에 걸치다' 전반에 써요.|carry on(계속하다)은 뜻이 다르고, put은 put on이어야 '착용하다'가 되며, hold up(들어 올리다, 지연시키다)은 뜻이 맞지 않아요.
+praised|그 극장은 훌륭한 음향 시스템으로 호평을 받았다.|be praised for = ~로 칭찬받다.|prized(소중히 여겨진), priced(가격이 매겨진), pressed(눌린)는 for 장점과 어울리지 않아요.
+maintain|그 빵집은 높은 품질을 유지하기 위해 신선한 재료만 쓴다.|maintain quality = 품질을 유지하다.|remain(남다)은 자동사라 목적어를 못 받고, retain to는 to가 붙어 틀리고, contain(포함하다)은 뜻이 맞지 않아요.
+moved|그 회사는 작년에 본사를 더 큰 건물로 옮겼다.|move A to B = A를 B로 옮기다(이전하다).|removed(제거했다)는 '없애다', traveled(여행했다)는 목적어를 받지 않고, transported(수송했다)는 물건 운반이라 본사 이전에는 쓰지 않아요.
+exceed|판매 목표를 초과 달성한 직원은 보너스를 받는다.|exceed a target = 목표를 넘어서다.|excess는 명사(초과), excel(뛰어나다)은 excel in으로 쓰는 자동사, exclude(제외하다)는 뜻이 반대예요.
+combine|두 회사는 자원을 합치기로 합의했다.|combine resources = 자원을 결합하다.|compose(구성하다), compete(경쟁하다), compile(편집·수집하다)은 com- 철자 함정이에요. compete는 목적어도 못 받아요.
+charges|도서관은 늦게 반납된 책에 연체료를 부과한다.|charge a fee for = ~에 대해 요금을 부과하다.|costs는 사물이 주어(It costs $5)로 '비용이 들다', pays(지불하다)·spends(쓰다)는 돈을 내는 쪽이라 도서관이 주어일 수 없어요.
+follow|주문을 완료하려면 화면의 안내를 따르세요.|follow instructions = 지시를 따르다.|pursue(추구하다), chase(쫓다), track(추적하다)은 instructions와 어울리지 않아요.
+present|Haas 씨는 월요일에 이사회에 예산안을 발표할 것이다.|present A to B = A를 B에게 제출·발표하다.|prevent(막다), preserve(보존하다)는 뜻이 다르고, preside(사회를 보다)는 preside over로 쓰는 자동사예요.
+conducted|마케팅 부서는 고객 500명을 대상으로 설문 조사를 실시했다.|conduct a survey = 설문 조사를 실시하다.|constructed(건설했다), contacted(연락했다), contracted(계약했다)는 con- 철자 함정이에요.
+specialized|Banda 씨는 10년 넘게 국제법을 전문으로 해 왔다.|specialize in = ~을 전문으로 하다. 빈칸 뒤 in이 단서예요.|specified(명시했다), speculated(추측했다), spectated(관람했다)는 in + 분야와 '전문으로 하다'라는 뜻을 만들지 못해요.
+discontinued|버스 회사는 수요 부족으로 12번 노선 운행을 중단했다.|discontinue service = 서비스를 중단하다.|dismissed(해고했다), discovered(발견했다), discussed(논의했다)는 dis- 철자 함정이에요.
+notified|건물 관리자는 주민들에게 화요일에 단수된다고 통지했다.|notify + 사람 + that = 사람에게 ~을 알리다. 빈칸 뒤에 사람(residents)이 바로 와요.|announced·explained·said는 사람을 바로 목적어로 받지 못해요(announce to residents that, say to residents that).
+equip|회사는 새 지점에 최신 장비를 갖출 것이다.|equip A with B = A에 B를 갖추다. 뒤의 with가 단서예요.|supply to·provide to는 to가 붙어 'A with B' 구조와 안 맞고, furnish into는 쓰지 않는 결합이에요.
+raise|우리 목표는 고객 만족도를 최고 수준으로 끌어올리는 것이다.|raise는 '~을 올리다'라는 타동사라 목적어(customer satisfaction)를 받아요.|rise(오르다)와 arise(생기다)는 자동사라 목적어를 못 받고, arouse(불러일으키다)는 감정·관심에 써요.
+transferred|Herrera 씨는 지난달 마드리드 본사로 전근했다.|transfer to = ~로 전근하다(자동사로도 써요).|transformed(변형했다), translated(번역했다), transmitted(전송했다)는 trans- 철자 함정이에요.
+minimize|새 절차는 보고서의 오류 수를 최소화할 것이다.|will 뒤 동사원형 + 목적어 → minimize(최소화하다). 오류는 줄여야 하니까요.|maximize(최대화하다)는 뜻이 반대이고, minimum은 명사·형용사, minor는 형용사라 동사 자리에 못 와요.
+attributed|그 회사의 성장은 훌륭한 고객 서비스 덕분이라고 할 수 있다.|attribute A to B = A를 B의 덕분(탓)으로 돌리다 → A can be attributed to B.|contributed(기여했다)는 contribute to가 '~에 기여하다'로 주어 방향이 반대예요. distributed(분배된)는 뜻이 다르고, tributed는 없는 단어예요.
+fasten|표시등이 켜져 있는 동안 안전벨트를 매 주세요.|fasten a seat belt = 안전벨트를 매다.|fasten up with는 쓰지 않는 결합이고, lock(잠그다), tie on(묶어 달다)은 안전벨트와 함께 쓰지 않아요.
+appointed|그 회사는 이사회에 새 파트너 두 명을 임명했다.|appoint A to B = A를 B(자리)에 임명하다.|applied(지원했다·적용했다), appealed(호소했다)는 뜻이 다르고, approved of(찬성했다)는 임명의 뜻이 아니에요.
+depend|최종 결정은 안전 점검 결과에 달려 있다.|depend on = ~에 달려 있다.|rely to는 전치사가 틀리고(rely on), count는 count on이 '믿다'이며, base는 be based on 구조로 써야 해요.
+invites|그 회사는 고객들이 온라인 양식으로 의견을 주도록 권한다.|invite A to do = A에게 ~하도록 요청하다. 뒤의 customers to provide가 딱 맞아요.|insists(주장하다)는 that절이나 on을 쓰고, includes(포함하다), inquires(문의하다)는 A to do 구조를 쓰지 않아요.
+lead|가이드가 방문객들을 역사 지구로 안내할 것이다.|lead A through B = A를 이끌고 B를 둘러보다.|leave(떠나다, 남기다), lend(빌려주다), let(허락하다)은 '데리고 다니다'라는 뜻이 아니에요.
+vacated|모든 객실은 퇴실 당일 오전 11시까지 비워야 한다.|vacate a room = 방을 비우다 → must be vacated(비워져야 한다).|vacationed(휴가를 보냈다)는 뜻이 다르고, evacuated to는 to가 붙어 틀리며, vacant는 형용사라 be 뒤에 올 수는 있어도 by 11 A.M.(기한)과 '비우다'라는 동작을 나타내지 못해요.
+raises|그 단체는 지역 예술가를 지원하기 위해 기금을 모은다.|raise funds = 기금을 모으다. 목적어가 있으니 타동사 raise.|rises·arises는 자동사라 목적어를 못 받고, lifts up은 '물리적으로 들어 올리다'예요.
+outlines|그 보고서는 에너지 비용을 줄이는 몇 가지 방법을 간략히 제시한다.|outline ways = 방법의 개요를 설명하다.|outlives(~보다 오래 살다), outweighs(~보다 중요하다), outnumbers(~보다 수가 많다)는 out- 철자 함정이에요.
+replace|Grant 씨가 휴가 중인 동안 Sato 씨가 그녀를 대신할 것이다.|replace + 사람 = ~을 대신하다.|replay(재생하다), repay(갚다), reply(답하다)는 철자가 비슷한 함정이에요.
+widen|시는 차선을 늘리기 위해 다리를 넓힐 계획이다.|to 뒤 동사원형 자리 → widen(넓히다). -en은 '~하게 만들다'라는 동사 꼬리예요.|wider는 형용사 비교급, width는 명사(폭), widely는 부사라 동사 자리에 못 와요.
+permits|박물관은 방문객이 플래시 없이 사진 찍는 것을 허용한다.|permit A to do = A가 ~하도록 허락하다.|admits(입장시키다, 인정하다), commits(저지르다), submits(제출하다)는 -mit 철자 함정이에요.
+oversee|Ferreira 씨는 다음 주부터 회계부를 총괄할 것이다.|oversee a department = 부서를 감독하다.|overlook(간과하다, 내려다보다), overhear(엿듣다), overtake(추월하다)는 over- 함정이에요. 특히 overlook은 '못 보고 넘어가다'라 반대 뜻에 가까워요.
+fulfill|공급업체는 주문을 제때 이행할 수 없었다.|fulfill an order = 주문을 처리·이행하다.|fill up with는 '~로 가득 채우다'라 뜻이 다르고, fulfillment는 명사, full은 형용사라 to 뒤 동사 자리에 못 와요.
+emphasized|관리자는 고객의 요구를 충족하는 것의 중요성을 강조했다.|주어 뒤 동사 자리 + 목적어(the importance) → emphasized(강조했다).|emphasis는 명사, emphatic은 형용사라 동사 자리에 못 오고, empathized(공감했다)는 empathize with로 써요.
+respect|관광객은 현지 관습을 존중할 것을 권고받는다.|respect customs = 관습을 존중하다.|inspect(점검하다), suspect(의심하다), expect(기대하다)는 -spect 철자 함정이에요.
+lessen|그 회사는 환경에 미치는 영향을 줄일 방법을 찾고 있다.|lessen = 줄이다(동사). to 뒤 동사원형 자리예요.|lesson은 발음이 같은 명사(수업), lower down은 쓰지 않는 결합(lower만 쓰면 정답 가능), lessening은 -ing라 to 뒤에 못 와요.
+instructs|항공사는 모든 승객에게 가방을 좌석 아래에 두라고 지시한다.|instruct A to do = A에게 ~하라고 지시하다.|constructs(건설하다), obstructs(막다), destructs(파괴하다)는 -struct 철자 함정이에요.
+met|우리 영업팀은 무역 박람회에서 잠재 고객들을 만났다.|meet + 사람 = ~을 만나다. 과거 met이 목적어 clients를 바로 받아요.|meet with to는 형태가 틀리고, joined to는 to가 붙어 틀리며, gathered(모였다/모았다)는 '고객을 만나다'라는 뜻이 아니에요.
+acquired|그 박물관은 대규모 아시아 미술 소장품을 확보했다.|acquire a collection = 소장품을 획득하다.|required(요구했다), inquired(문의했다), squired(에스코트했다)는 -quire 철자 함정이에요.
+correct|금요일 전에 보고서의 오류를 바로잡아 주세요.|correct errors = 오류를 수정하다.|collect(모으다), connect(연결하다), conduct(수행하다)는 철자가 비슷한 함정이에요.
+expects|그 회사는 6월까지 보수 공사를 마칠 것으로 예상한다.|expect to do = ~할 것으로 예상하다. 빈칸 뒤 to complete가 와요.|expects that은 뒤에 '주어 + 동사'가 와야 하고, anticipates to는 to가 겹쳐 틀리고(anticipate -ing), looks forward는 looks forward to -ing가 되어야 해요.
+introduced|대기 시간을 줄이기 위해 새 절차가 도입되었다.|introduce procedures = 절차를 도입하다 → were introduced.|induced(유도된), deduced(추론된)는 뜻이 다르고, reduced(줄어든)는 '절차가 줄었다'가 되어 뒤 to reduce와 뜻이 엉켜요.
+confirm|재무부는 내일 최종 예산 수치를 확정할 것이다.|confirm figures = 수치를 확정·확인하다.|conform(따르다, to와 씀), confine(가두다), confess(고백하다)는 con- 철자 함정이에요.
+attracted|그 마케팅 캠페인은 많은 신규 고객을 끌어들였다.|attract customers = 고객을 끌어들이다.|distracted(산만하게 했다), extracted(추출했다), subtracted(뺐다)는 -tract 철자 함정이에요.
+guaranteed|여행사는 여행이 취소된 승객에게 전액 환불을 보장했다.|guarantee a refund to = ~에게 환불을 보장하다.|granted to·gave out to는 '동사 + to'를 붙여 a full refund 앞에 to가 와서 구조가 깨지고, guarded(지켰다)는 뜻이 맞지 않아요.
+promoted|Ali 씨는 선임 엔지니어로 승진했다.|be promoted to = ~로 승진하다.|promised(약속받은), prompted(유도된), produced(생산된)는 pro- 철자 함정이에요.
+offer|그 소프트웨어 회사는 24시간 기술 지원을 제공할 것이다.|offer support = 지원을 제공하다.|order(주문하다), occupy(차지하다), oppose(반대하다)는 o- 철자 함정이에요.
+adhere|장비를 사용할 때는 안전 지침을 준수하세요.|adhere to = ~을 지키다. 빈칸 뒤 to가 단서예요.|adopt(채택하다)는 목적어를 바로 받고, adore(아주 좋아하다), adjoin(인접하다)도 to와 쓰지 않아요.
+lower|정부는 소상공인 세금을 낮출 계획이다.|to 뒤 동사원형 + 목적어 taxes → lower(낮추다, 동사).|low는 형용사, lowly는 형용사(비천한), lowness는 명사라 동사 자리에 못 와요.
+reduced|백화점은 연말 세일 동안 가격을 인하했다.|reduce prices = 가격을 낮추다. 목적어 its prices를 바로 받아요.|reduces of는 of가 붙어 틀리고, decreased by는 '~만큼 줄었다'로 뒤에 수치가 와야 하며, declined(감소했다)는 자동사라 목적어를 못 받아요.
+has earned|새 지점장은 공정하다는 평판을 얻었다.|earn a reputation = 평판을 얻다. 토익 빈출 콜로케이션이에요.|has won by·has gained to는 전치사가 붙어 구조가 깨지고, has deserved(받을 만했다)는 '얻었다'는 결과를 나타내지 못해요.
+last|교육은 약 2시간 동안 진행될 것이다.|last = (시간이) 지속되다. will 뒤 동사원형 자리예요.|least(가장 적은), lastly(마지막으로)는 동사가 아니고, lasting은 -ing라 will 뒤에 못 와요.
+announce|새 매장이 문을 열었음을 알려 드리게 되어 기쁩니다.|be pleased to announce that = ~을 알려 드리게 되어 기쁘다. 공지문 단골 표현이에요.|announcement는 명사, inform·notify는 '사람'을 목적어로 받아야 해서 that절을 바로 받지 못해요(inform you that).
+enforces|그 회사는 연체에 대해 엄격한 정책을 시행한다.|enforce a policy = 정책을 시행·집행하다.|endures(견디다), engages(참여시키다), enriches(풍부하게 하다)는 en- 철자 함정이에요.
+distribute|위원회는 그 기금을 여러 지역 사업에 나눠 줄 것이다.|distribute A among B = A를 B 사이에 분배하다.|contribute(기여하다), attribute(~의 탓으로 돌리다)는 뜻이 다르고, retribute는 거의 쓰지 않는 단어예요.
+leave|방문객은 입구에 외투를 맡겨 주시기 바랍니다.|leave A at B = A를 B에 두고 가다(맡기다).|lend(빌려주다), lean(기대다), let(허락하다)은 외투를 맡긴다는 뜻이 아니에요.
+advised|컨설턴트는 회사가 고객 서비스 직원을 더 채용하라고 조언했다.|주어 뒤 동사 자리 → advised. advise that + 주어 + 동사원형(hire).|advice는 명사, advisory는 형용사, advisor는 명사(조언자)라 동사 자리에 못 와요.
+attended|여러 직원이 시간 관리 워크숍에 참석했다.|attend + 행사 = ~에 참석하다. 전치사 없이 바로 목적어를 받아요.|attended to는 '~을 처리했다, 돌봤다'로 뜻이 다르고, attempted(시도했다), attached(붙였다)는 뜻이 맞지 않아요.
+strengthen|새 이사는 해외 협력사들과의 관계를 강화하기를 바란다.|to 뒤 동사원형 + 목적어 relations → strengthen(강화하다).|strong은 형용사, strength는 명사, strongly는 부사라 동사 자리에 못 와요.
+purchases|그 셰프는 지역 농장에서 신선한 채소를 구입한다.|purchase A from B = B에서 A를 사다.|purposes(목적; 동사로는 거의 안 씀), pursues(추구하다), purifies(정화하다)는 pur- 철자 함정이에요.
+achieved|그 회사는 올해 신규 매장 10곳 개점이라는 목표를 달성했다.|achieve a goal = 목표를 달성하다. has 뒤 과거분사 자리예요.|achievement는 명사, archived(보관했다)는 철자 함정, arrived(도착했다)는 자동사라 목적어를 못 받아요.
+finalize|관리자는 모든 요청이 접수되면 일정을 확정할 것이다.|will 뒤 동사원형 + 목적어 → finalize(확정하다). -ize는 동사 꼬리예요.|finally는 부사, final은 형용사, finality는 명사라 동사 자리에 못 와요.
+put|요청 사항을 서면으로 제출해 주세요.|put A in writing = A를 서면으로 작성하다. 정해진 표현이에요.|place on, set up, lay는 in writing과 결합해 '서면으로 하다'라는 뜻을 만들지 못해요.
+owes|그 회사는 성공을 충성 고객 덕분으로 여긴다.|owe A to B = A는 B 덕분이다.|owns(소유하다), earns(벌다), bears(견디다, 지니다)는 to B와 함께 '덕분'이라는 뜻을 만들지 못해요.
+tasked|마케팅 팀은 새 슬로건을 만드는 임무를 맡았다.|be tasked with -ing = ~하는 임무를 맡다. 뒤의 with가 단서예요.|asked는 be asked to do로 쓰고, tested(시험받은), taken(취해진)은 with -ing와 어울리지 않아요.
+informed|항공사는 문자 메시지로 승객들에게 탑승구 변경을 알렸다.|inform + 사람 + about = 사람에게 ~을 알리다. 빈칸 뒤에 사람(passengers)이 바로 와요.|announced·explained·said는 사람을 바로 목적어로 받지 못해요(announce A to 사람).

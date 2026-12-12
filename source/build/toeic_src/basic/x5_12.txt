@@ -1,0 +1,144 @@
+// p5_12 해설 (실전 혼합 4)
+shows|영업 보고서는 온라인 매출이 작년보다 두 배가 되었음을 보여 준다.|주어 report(단수) + that절 목적어 → shows.|show는 복수 동사, showing은 동사가 아니고, is shown은 수동이라 that절을 목적어로 못 가져요.
+recently|Grant 씨는 최근 선임 회계사로 승진했다.|was ___ promoted: 부사 → recently.|recent는 형용사, recency는 명사, more recent는 비교급 형용사예요.
+and|그 호텔은 모든 객실과 로비에서 무료 와이파이를 제공한다.|in all guest rooms ___ the lobby: 장소 추가 → and.|but은 대조, or else는 '그렇지 않으면', so는 결과예요.
+in|모든 휴가 요청은 미리 승인받아야 한다.|in advance = 미리.|on, at, by는 advance와 '미리'라는 뜻을 만들지 못해요.
+how|신입 훈련생들은 기계를 안전하게 작동하는 법을 배울 것이다.|how to do = ~하는 방법.|what to operate는 목적어 the machinery가 이미 있어 안 되고, which는 선택, why는 why to 형태로 쓰지 않아요.
+technical|최신 소프트웨어 업데이트는 여러 기술적 문제를 고친다.|several ___ problems: 형용사 → technical.|technically는 부사, technician은 '기술자', technique는 '기법'이에요.
+exceeded|Morales 씨는 팀의 연간 목표를 초과 달성했다.|has + 과거분사 + 목적어 → exceeded.|excess는 명사, excessive는 형용사, exceeding은 -ing예요.
+sells|박물관 기념품점은 가장 인기 있는 그림의 복제화를 판다.|주어 shop(단수) + 목적어 → sells.|sell은 복수 동사, selling은 동사가 아니고, is sold는 수동이에요.
+still|그 회사는 아직도 자선 행사 자원봉사자를 찾고 있다.|is ___ seeking: 긍정문 '아직도' → still.|yet은 부정·의문문, already of는 형태가 틀리고, ever는 긍정 평서문에 어색해요.
+support|구형 소프트웨어 지원은 다음 달 종료된다.|The ___ of: 관사와 of 사이 → 명사 support.|supportive는 형용사, supported는 과거분사, supporter는 '지지자'예요.
+begin|Kowalski 씨는 월요일 지점장으로서 새 역할을 시작할 것이다.|will + 동사원형 → begin.|beginning은 -ing, began은 과거, beginner는 '초보자'예요.
+so|회의가 너무 유익해서 모두가 끝까지 남았다.|so + 형용사(informative) + that.|such는 명사구가 필요하고, too는 too ~ to, very는 that과 짝이 없어요.
+track|고객은 언제든 온라인으로 주문을 추적할 수 있다.|track an order = 주문을 추적하다.|trace of는 형태가 틀리고, trail(뒤를 밟다), trap(가두다)은 주문과 맞지 않아요.
+special|그 상점은 창립 기념 세일 동안 특별 할인을 제공한다.|___ discounts: 형용사 → special.|specially는 부사, specialty는 명사, specialize는 동사예요.
+whose|이력서가 불완전한 지원자는 고려되지 않는다.|빈칸 뒤 명사(résumés) + '지원자의 이력서' → whose.|who·whom은 뒤에 명사가 바로 오지 않고, which는 사물이에요.
+held|새 관리자는 첫 주에 직원들과 여러 차례 회의를 했다.|hold a meeting = 회의를 열다. during her first week(과거) → held.|hold는 시제가 맞지 않고, holding은 동사가 아니며, holds of는 형태가 틀려요.
+whether|축제는 비가 오든 날이 개든 열린다.|whether A or B = A이든 B이든. rain or shine은 관용 표현이에요.|either는 either A or B로 '둘 중 하나', neither는 nor, both는 and와 짝이에요.
+before|소포는 발송되기 전에 무게를 재야 한다.|뒤에 절(they are shipped) → 접속사 before.|during은 전치사, between·among은 '~사이에'라 절을 이끌지 못해요.
+approximately|그 회사의 연 매출은 약 500만 달러다.|숫자 앞 부사 → approximately.|approximate는 형용사, approximation은 명사, approximating은 -ing예요.
+enthusiastically|CEO의 연설은 직원들에게 열렬한 반응을 얻었다.|was ___ received: 과거분사를 꾸미는 부사 → enthusiastically.|enthusiastic은 형용사, enthusiasm은 명사, enthusiast는 '열성 팬'이에요.
+will ship|공급업체는 영업일 3일 이내에 주문품을 발송할 것이다.|주어 뒤 동사 + 목적어 → will ship.|shipping·to ship은 동사가 아니고, shipped to는 to가 붙어 형태가 틀려요.
+selection|구내식당은 다양한 뜨거운 요리와 차가운 요리를 제공한다.|a ___ of: 관사 뒤 명사 → selection. a selection of = 다양한.|select는 동사, selective는 형용사, selectively는 부사예요.
+reduce|새 정책은 사무실 종이 사용량을 줄이는 데 도움이 될 것이다.|help + 동사원형 → reduce.|reduction은 명사, reduced는 과거분사, reducing of는 형태가 틀려요.
+if|늦게 체크아웃할 계획이면 안내 데스크에 알려 주세요.|조건 → if.|unless는 반대, whether or not은 '~이든 아니든'이라 어색하고, so는 결과예요.
+published|연구 결과는 과학 학술지에 실릴 것이다.|will be ___: 수동 → published.|publishing은 능동, publisher는 '출판사', publication은 명사예요.
+first|Ahn 씨는 온라인 시험을 마친 첫 번째 지원자였다.|the ___ candidate to do: the first + 명사 + to부정사.|firstly는 '첫째로'(부사), firsthand는 '직접', at first는 '처음에는'이라 명사 앞에 못 와요.
+formal|그 회사는 고객 미팅에 대한 정장 복장 규정이 있다.|a ___ dress code: 형용사 → formal.|formally는 부사, formality는 명사, form은 명사·동사예요.
+since|지난주 폭풍으로 피해를 입은 이후 다리는 폐쇄되어 있다.|has been closed + 절(the storm damaged it) → since.|for는 기간, during은 전치사, by는 마감이라 절과 맞지 않아요.
+finished|Nguyen 씨는 어젯밤 발표 슬라이드를 끝냈다.|last night → 과거 finished.|finishes는 현재, has finished는 last night와 못 쓰고, finishing은 동사가 아니에요.
+where|도서관은 학생들이 공부할 수 있는 조용한 장소를 제공한다.|선행사 a quiet place + 뒤가 완전한 문장(students can study) → where.|which는 뒤가 불완전해야 하고, what은 선행사가 있으면 못 오며, who는 사람이에요.
+lower|그 상점 가격은 경쟁사보다 낮다.|___ than → 비교급 lower.|low는 원급, lowest는 최상급, lowly는 '비천한'이에요.
+quickly|엔지니어들은 문제를 고치려고 빠르게 작업하고 있다.|are working ___: 동사를 꾸미는 부사 → quickly.|quick은 형용사, quickness는 명사, quicken은 동사예요.
+covers|보증은 2년간 모든 수리를 보장한다.|주어 warranty(단수) + 목적어 → covers.|cover는 복수 동사, covering은 동사가 아니고, is covered는 수동이에요.
+off|나갈 때 불 끄는 것을 잊지 마세요.|turn off the lights = 불을 끄다.|out of, away, down from은 turn과 '끄다'라는 뜻을 만들지 못해요.
+will launch|마케팅 캠페인은 다음 주 월요일에 시작된다.|next Monday → will launch.|launched는 과거, has launched는 현재완료, launching은 동사가 아니에요.
+on|회의실은 목요일 오후에 이용할 수 없다.|특정 요일의 오후 → on Thursday afternoon.|in은 in the afternoon(요일 없이), at은 시각, for는 기간이에요.
+conveniently|새 아파트는 대학 근처 편리한 곳에 있다.|are ___ located: 부사 → conveniently.|convenient는 형용사, convenience·conveniences는 명사예요.
+encourages|그 항공사는 승객들에게 온라인 체크인을 권장한다.|주어 airline(단수) + 목적어 + to do → encourages.|encourage는 복수 동사, encouraging은 동사가 아니고, encouragement는 명사예요.
+members|위원회 위원들은 화요일에 모인다.|The ___ of + 복수 동사 will meet(사람) → members.|membership of·memberships는 '회원 자격'이라 모일 수 없고, member는 단수라 The member of the committee는 어색해요.
+starting|가이드는 아침 일찍 투어를 시작하라고 권했다.|recommend + -ing.|to start는 recommend 뒤에 쓰지 않고, start·started는 형태가 맞지 않아요.
+provides|그 회사는 직원들에게 노트북과 휴대폰을 지급한다.|provide A with B. 주어 company(단수) → provides.|provide는 복수 동사, providing은 동사가 아니고, provision은 명사예요.
+simpler|새 공정은 예전 것보다 간단하다.|___ than → 비교급 simpler.|simple은 원급, simplest는 최상급, simply는 부사예요.
+to|저희 기술자들이 설치를 도와드릴 수 있습니다.|be available to do = ~할 수 있다. 빈칸 뒤 동사원형(assist).|for·with·by는 전치사라 동사원형 앞에 못 와요.
+because|가수가 아파서 콘서트가 연기되었다.|뒤에 절(the singer was ill) → 접속사 because.|because of·due to·despite는 전치사(구)라 명사만 와요.
+additional|사무실 관리자는 신입 사원용 추가 물품을 주문했다.|___ supplies: 형용사 → additional.|addition은 명사, additionally는 부사, add는 동사예요.
+many|새 지점은 지역에 많은 일자리를 만들 것이다.|___ jobs(셀 수 있는 복수) → many.|much는 셀 수 없는 명사용, a lot은 of가 필요하고(a lot of), plenty도 of가 필요해요.
+for|그 회사는 50년 넘게 영업해 왔다.|현재완료 + 기간(more than fifty years) → for.|since는 시점, during은 '~동안'(사건 명사), from은 from A to B예요.
+presented|Ibrahim 씨는 어제 이사회에 프로젝트 제안서를 발표했다.|yesterday → 과거 presented.|presents는 현재, has presented는 yesterday와 못 쓰고, presenting은 동사가 아니에요.
+postponed|강사가 아파서 교육이 연기되었다.|was ___: 수동 → postponed.|postponing은 능동, postpone은 원형, postponement는 명사예요.
+by|박물관 새 전시관은 지역 건축가가 설계했다.|수동태 + 행위자 → by.|from, with, of는 행위자를 나타내지 못해요.
+also|그 상점은 주말에도 문을 연다.|is ___ open: be동사 뒤 부사 '~도' → also.|too of는 형태가 틀리고, either는 부정문, as well as는 뒤에 명사가 필요해요.
+because|5분밖에 안 걸리니 설문을 작성해 주세요.|뒤에 절(it takes only five minutes) → because.|because of·due to·in case of는 전치사구라 절이 못 와요.
+employs|그 회사는 전 세계적으로 2,000명이 넘는 사람을 고용하고 있다.|주어 company(단수) + 목적어 → employs.|employ는 복수 동사, employing은 동사가 아니고, is employed는 수동이에요.
+responsible|프로젝트 매니저는 팀이 일정대로 가도록 할 책임이 있다.|be responsible for.|responsibility는 명사, responsibly는 부사, responsive는 '반응하는'이에요.
+minutes|회의록이 모든 참석자에게 발송되었다.|The ___ of the meeting = 회의록. 복수 동사 have와도 맞아요.|minute는 단수(1분), minutely(상세히)는 부사, minuteness는 명사예요.
+with both|그 식당은 관광객과 지역 주민 모두에게 인기가 많다.|be popular with + both A and B.|both of with는 순서가 엉켰고, among either는 짝이 안 맞으며, to both of는 popular to가 틀린 결합이에요.
+increased|지난 분기 그 회사의 이익은 8% 늘었다.|last quarter → 과거 increased.|increase는 시제가 맞지 않고, increasing은 동사가 아니며, have increased는 last quarter와 못 써요.
+chosen|Wu 씨는 새 마케팅 팀을 이끌 사람으로 선택되었다.|has been ___: 수동 과거분사 → chosen.|chose는 과거형, choosing은 능동, choice는 명사예요.
+starting at|공항 버스는 오전 6시부터 30분마다 출발한다.|starting at + 시각 = ~부터.|starting on은 날짜 앞, start at은 동사라 문장이 깨지고, started in은 과거분사 + 월·연도예요.
+allow|새 웹사이트로 고객은 휴대폰으로 결제할 수 있게 된다.|allow A to do. 빈칸 뒤 customers to pay가 와요.|let·make·have는 사역동사라 목적어 뒤에 동사원형(pay)이 와야 해요.
+regularly|건물 엘리베이터는 정기적으로 점검받는다.|are inspected ___: 부사 → regularly.|regular는 형용사, regularity는 명사, regulate는 동사예요.
+build|그 회사는 멕시코에 새 공장을 짓겠다는 계획을 발표했다.|plan to + 동사원형 → build.|built는 과거분사, building은 -ing, builder는 '건축업자'예요.
+satisfied|관리자는 팀의 결과에 만족했다.|사람이 감정을 '느끼는' 쪽 → satisfied.|satisfying은 사물, satisfaction은 명사, satisfy는 동사예요.
+reduced|학생은 할인된 가격으로 표를 살 수 있다.|a ___ price: 가격이 '할인된' → 과거분사 reduced.|reducing은 능동, reduce는 동사, reduction은 명사예요.
+because of|공급업체는 배송 지연에 대해 할인을 제시했다.|명사구(the delay) 앞 이유 → because of.|because와 even though는 접속사라 절이 필요하고, so that은 목적이에요.
+instead of|Silva 씨가 국장 대신 학회에 참석할 것이다.|instead of + 명사 = ~대신에.|instead는 부사, rather는 rather than, in place는 of가 필요해요(in place of).
+attend|모든 신입 사원은 이틀간의 오리엔테이션에 참석해야 한다.|must + 동사원형 → attend.|attendance는 명사, attendee는 '참석자', attending은 -ing예요.
+extremely|호텔 직원들은 우리가 머무는 동안 매우 친절했다.|were ___ helpful: 부사 → extremely.|extreme은 형용사, extremity·extremes는 명사예요.
+created|회사의 새 로고는 디자인 전공 학생이 만들었다.|was ___ by: 수동 → created.|creative는 형용사, creation은 명사, creating은 능동이에요.
+without|박물관에서는 플래시 없이 사진을 찍을 수 있다.|without + 명사 = ~없이.|unless는 접속사, except는 '~을 제외하고', nor는 부정 접속사예요.
+upset|Ellis 씨는 자기 차가 견인된 것을 알고 속상했다.|사람이 감정을 '느끼는' 쪽 → upset(형용사, 속상한).|upsetting은 '속상하게 하는'(사물), upsets는 동사, upsettingly는 부사예요.
+will be closed|건물 보수 공사 동안 주차장은 폐쇄될 것이다.|주차장은 '폐쇄되는' 대상 → will be closed.|will close it은 it이 주어 자신이 되어 이상하고, closing은 동사가 아니며, has closed는 능동이에요.
+as|우리 목표는 온라인 쇼핑을 최대한 쉽게 만드는 것이다.|as ~ as possible = 가능한 한 ~하게.|than은 비교급과, so·that은 as ~ as 구문과 짝이 아니에요.
+visited|팀은 지난달 고객사 사무실을 두 번 방문했다.|last month → 과거 visited.|visits는 현재, has visited는 last month와 못 쓰고, visiting은 동사가 아니에요.
+finalize|관리자는 금요일 전에 새 절차를 확정하고 싶어 한다.|want to + 동사원형 → finalize.|final은 형용사, finally는 부사, finality는 명사예요.
+meeting|회의실은 2층에 있다.|meeting room = 회의실(복합명사).|meet은 동사, met은 과거형, meets는 3인칭 동사예요.
+extend|도서관은 시험 주간에 운영 시간을 연장할 것이다.|will + 동사원형 → extend.|extension은 명사, extensive는 형용사, extended는 과거분사예요.
+entitled|회사 직원들은 매장에서 할인을 받을 자격이 있다.|be entitled to + 명사.|entitling은 능동, entitle은 원형, entitlement는 명사예요.
+eloquently|Brooks 씨는 시상식에서 유창하게 연설했다.|spoke(자동사) 뒤 → 부사 eloquently.|eloquent는 형용사, eloquence·eloquences는 명사예요.
+to form|두 회사는 합작 투자를 하기로 합의했다.|agree + to부정사.|forming은 agree 뒤에 쓰지 않고, form·formed는 형태가 맞지 않아요.
+will be finished|수리는 내일 손님이 도착하기 전에 끝날 것이다.|before ~ arrive tomorrow(미래) + 수리는 '끝내지는' 것 → will be finished.|will finish them은 them이 주어 자신이 되어 이상하고, finishing은 동사가 아니며, have finished는 능동이에요.
+to|새 안전 규칙은 모든 공장 근로자에게 적용된다.|apply to = ~에 적용되다.|for, on, at은 apply와 '적용'의 뜻을 만들지 못해요.
+during|사무실은 보수 공사 기간 동안 계속 문을 연다.|during + 명사(the renovation).|while·as는 접속사라 절이 필요하고, meanwhile은 부사예요.
+participant|참가자 각자가 수료증을 받을 것이다.|Each + 단수 명사 → participant.|participate는 동사, participation은 명사(참여), participatory는 형용사예요.
+evaluate|그 회사는 마케팅 전략을 평가하기 위해 컨설턴트를 고용했다.|to + 동사원형 → evaluate.|evaluation은 명사, evaluative는 형용사, evaluator는 '평가자'예요.
+deeply|이사회는 그 제안에 깊은 인상을 받았다.|was ___ impressed: 부사 → deeply.|deep은 형용사, depth는 명사, deepen은 동사예요.
+one|그 상점은 일요일에 한 시간 일찍 문을 닫는다.|one hour earlier = 한 시간 일찍.|ones는 대명사 복수, once는 '한 번', first는 '첫 번째'라 hour 앞 수량이 아니에요.
+inconvenience|항공사는 지연으로 인한 불편에 대해 사과했다.|the ___ caused by: 관사 뒤 명사 → inconvenience.|inconvenient는 형용사, inconveniently는 부사, inconvenienced는 과거분사예요.
+return|고객은 30일 이내에 구매품을 반품할 수 있다.|can + 동사원형 → return.|returning·returned·returns는 조동사 뒤에 못 와요.
+with|CEO는 다음 주 뉴욕에서 투자자들을 만날 것이다.|meet with + 사람 = ~와 만나다(회의).|to, for, at은 meet과 만나는 상대를 연결하지 못해요.
+smaller|새 지점은 본점보다 작다.|___ than → smaller.|small은 원급, smallest는 최상급, smallness는 명사예요.
+conducted|마케팅 팀은 고객 요구를 알아보려고 설문 조사를 실시했다.|conduct a survey. 주어 뒤 동사 → conducted.|conducts to는 to가 붙어 틀리고, conducting은 동사가 아니며, conduction은 '전도'예요.
+optimistic|Lee 씨는 회사의 미래에 대해 낙관적이다.|is ___ about: 보어 형용사 → optimistic.|optimism은 명사, optimistically는 부사, optimist는 '낙관론자'예요.
+on|그 회사는 공급업체가 제때 배송해 주는 것에 의존한다.|rely on = ~에 의존하다.|in, at, for는 rely와 쓰지 않아요.
+took|새 정책은 1월 1일에 시행되었다.|take effect의 과거 → took.|take는 시제가 맞지 않고, taking은 동사가 아니며, has taken by는 형태가 틀려요.
+open|박물관 카페는 방문객만 이용할 수 있다.|be open to = ~에게 열려 있다.|opened by는 행위자가 필요하고, opening은 -ing, openness는 명사예요.
+qualifications|그 일자리의 자격 요건에는 영어와 스페인어 능통이 포함된다.|The ___ for the job include: 복수 주어 명사 → qualifications.|qualify는 동사, qualified·qualifying은 분사예요.
+near|그 호텔은 해변 근처에 있다.|near + 명사 = ~근처에(전치사).|nearly는 '거의', nearby of·nearer of는 of가 붙어 틀려요.
+submitted|보고서는 금요일 정오까지 제출되어야 한다.|must be ___: 수동 → submitted.|submitting은 능동, submit은 원형, submission은 명사예요.
+successfully|Diaz 씨는 교육을 성공적으로 마쳤다.|has ___ completed: 부사 → successfully.|successful은 형용사, success는 명사, succeed는 동사예요.
+truly|그 회사의 성장은 정말 인상적이었다.|has been ___ impressive: 부사 → truly.|true는 형용사, truth는 명사, truthful은 형용사예요.
+to|인턴들은 여러 부서에 배정될 것이다.|be assigned to = ~에 배정되다.|at, for, with는 assigned와 배정 장소를 연결하지 못해요.
+installation|새 장비 설치로 생산이 개선될 것이다.|The ___ of: 관사와 of 사이 → 명사 installation.|install은 동사, installed는 과거분사, installer는 '설치 기사'예요.
+seasonal|그 식당은 지역 농장의 제철 농산물을 쓴다.|___ produce: 형용사 → seasonal.|season은 명사, seasonally는 부사, seasoned by는 '~로 양념된'이에요.
+until|행사가 끝날 때까지 표를 가지고 계세요.|keep(계속 상태) + 끝 시점 → until.|by는 마감, since는 '~이후로', within은 기간과 써요.
+strengthen|그 회사는 온라인 입지를 강화할 계획이다.|plan to + 동사원형 → strengthen.|strength는 명사, strong은 형용사, strongly는 부사예요.
+increasing|전기차 수요 증가가 제조사들을 놀라게 했다.|The ___ demand: 형용사(현재분사) → increasing.|increase는 명사·동사(increase in demand로 써야 함), increasingly는 부사, increased by는 형태가 맞지 않아요.
+fully|새 소프트웨어는 구형 컴퓨터와 완전히 호환된다.|is ___ compatible: 부사 → fully.|full은 형용사, fullness는 명사, fuller는 비교급이에요.
+led|가이드는 일행을 이끌고 구시가지를 돌았다.|주어 뒤 과거 동사 + 목적어 → led(lead의 과거).|leading은 동사가 아니고, lead to·leads to는 to가 붙어 '~로 이어지다'가 돼요.
+receive|호텔 투숙객은 매일 아침 무료 조식을 받는다.|주어 guests(복수) + 목적어 → receive.|receives는 단수 동사, receiving은 동사가 아니고, are received는 수동이에요.
+recognized|그 회사는 혁신적인 디자인으로 인정받는다.|be recognized for = ~로 인정받다.|recognizing은 능동, recognize는 원형, recognition은 명사예요.
+so|신제품이 아주 성공해서 회사는 생산을 늘렸다.|so + 형용사(successful) + that.|such는 명사구가 필요하고, too는 too ~ to, very는 that과 짝이 없어요.
+currently|Tanaka 씨는 현재 신규 직원 채용을 맡고 있다.|is ___ in charge: 부사 → currently.|current는 형용사, currency·currents는 명사예요.
+manage|그 소프트웨어는 기업이 재고를 관리하도록 돕는다.|help + 목적어 + 동사원형 → manage.|management는 명사, manager는 사람, managed by는 수동 형태예요.
+is closed|그 은행은 일요일과 공휴일에 문을 닫는다.|be closed = 문을 닫은 상태다.|closes it은 it이 주어 자신이라 이상하고, closing은 동사가 아니며, has closed it도 형태가 틀려요.
+thousands of|그 축제에는 매년 수천 명의 방문객이 온다.|thousands of + 복수 명사 = 수천의.|thousand of는 s가 빠졌고, thousands는 of가 없으며, a thousands of는 a와 복수가 충돌해요.
+expected|그 건물은 내년 봄까지 완공될 것으로 예상된다.|be expected to do.|expecting은 능동, expectation은 명사, expect는 is 뒤에 못 와요.
+personal|그 회사는 모든 고객에게 개인 편지를 보냈다.|a ___ letter: 형용사 → personal.|personally는 부사, personality는 '성격', personnel은 '직원들'이에요.
+early|관리자는 모두에게 회의에 일찍 오라고 했다.|arrive ___: 부사 → early.|earlier than은 비교 대상이 필요하고, earliest는 최상급, earlier of는 형태가 틀려요.
+steadily|공급업체 가격은 지난 1년간 꾸준히 올랐다.|have increased(자동사) 뒤 → 부사 steadily.|steady는 형용사, steadiness는 명사, steadied는 과거분사예요.
+carries|그 상점은 다양한 유기농 제품을 취급한다.|carry = (상품을) 취급하다. 주어 store(단수) → carries.|carry는 복수 동사, carrying은 동사가 아니고, is carried는 수동이에요.
+develop|교육 프로그램은 직원들이 새 기술을 익히도록 돕는다.|help + 목적어 + 동사원형 → develop.|development는 명사, developed는 과거분사, developing of는 형태가 틀려요.
+stressed|이사는 회의에서 팀워크의 중요성을 강조했다.|주어 뒤 동사 + 목적어 → stressed.|stressful은 형용사, stress는 시제가 맞지 않고, stressing은 동사가 아니에요.
+reliable|그 회사는 거래처를 관리할 믿을 만한 사람을 찾고 있다.|a ___ person: 형용사 → reliable.|rely는 동사, reliance는 명사, reliably는 부사예요.
+once|모두 도착하면 회의를 시작할 것이다.|Once + 절 = 일단 ~하면.|until은 '~때까지'라 회의가 그때까지 시작한다는 뜻이 되고, while은 '~하는 동안', unless는 '~하지 않으면'이에요.
+reviewing|회사 변호사들이 계약 조건을 검토하고 있다.|are ___ + 목적어 → 현재진행 reviewing.|reviewed는 수동이라 목적어를 못 가지고, review·reviews는 are 뒤에 못 와요.
+comfortably|호텔 객실은 편안하게 꾸며져 있다.|are ___ furnished: 부사 → comfortably.|comfortable은 형용사, comfort·comforts는 명사예요.
+make|그 회사는 내일 합병에 관한 발표를 할 것이다.|make an announcement = 발표하다.|do, take는 announcement와 짝이 아니고, give out to는 형태가 틀려요.
+attract|새 쇼핑몰은 많은 쇼핑객을 지역으로 끌어들일 것으로 예상된다.|be expected to + 동사원형 → attract.|attraction은 명사, attractive는 형용사, attractively는 부사예요.
+received|어제 접수된 주문은 오늘 발송될 것이다.|orders가 '접수된' 쪽 → 과거분사 received (본동사는 will be shipped).|receiving은 능동, receive·receives는 동사라 동사가 두 개가 돼요.
+on|우리 사무실은 Bell 빌딩 3층에 있다.|층 → on the third floor.|in, at, to는 층 앞에 쓰지 않아요.
+business|그 상점의 영업시간은 웹사이트에 게시되어 있다.|business hours = 영업시간.|busy는 '바쁜', busily는 부사, businesses of는 형태가 틀려요.
+significantly|그 회사는 에너지 소비를 크게 줄였다.|has ___ reduced: 부사 → significantly.|significant는 형용사, significance는 명사, signify는 동사예요.
+participants|그 워크숍은 참가자 20명으로 제한된다.|twenty ___: 숫자 뒤 복수 명사 → participants.|participate는 동사, participation은 명사(참여), participating은 -ing예요.
+following|마케팅 계획은 이사의 제안에 따라 수정되었다.|following + 명사 = ~에 따라, ~후에(전치사).|followed·follows는 동사, follower는 '추종자'예요.
+earned|새 관리자는 금세 팀의 신뢰를 얻었다.|earn trust = 신뢰를 얻다. 과거 이야기 → earned.|earning은 동사가 아니고, earn은 시제가 안 맞으며, earnings는 '수입'(명사)이에요.
+jointly|두 팀은 프로젝트를 공동으로 진행할 것이다.|work ___: 부사 → jointly.|joint는 형용사, join은 동사, joined는 과거분사예요.
+widely|그 박물관은 현대 미술 소장품으로 널리 알려져 있다.|is ___ known: 부사 → widely.|wide는 형용사, width는 명사, widen은 동사예요.
+sent|Ford 씨는 지난주 여러 회사에 이력서를 보냈다.|last week → 과거 sent.|sends는 현재, has sent는 last week와 못 쓰고, sending은 동사가 아니에요.
+opening|새 지하철 노선 개통으로 시내 교통량이 줄었다.|The ___ of: 관사와 of 사이 → 명사 opening.|open은 형용사·동사, openly는 부사, opener는 '따개'예요.
+immediately|소프트웨어 업데이트는 즉시 설치해야 한다.|should be installed ___: 부사 → immediately.|immediate는 형용사, immediacy·immediateness는 명사예요.
+as well as|그 상점은 현금뿐 아니라 모든 주요 신용카드를 받는다.|A as well as B = B뿐 아니라 A도.|as soon as(~하자마자), so that(~하도록), even if(~하더라도)는 명사 둘을 연결하지 못해요.
+approved|이사회는 긴 논의 끝에 새 예산을 승인했다.|주어 뒤 동사 + 목적어 → approved.|approval은 명사, approving은 동사가 아니고, approve는 시제가 맞지 않아요.

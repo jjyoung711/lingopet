@@ -1,0 +1,180 @@
+{
+  "id": "zh.hsk6.06",
+  "level": 6,
+  "topicNumber": 6,
+  "nameKo": "역사·문화유산·예술",
+  "nameEn": "Heritage",
+  "words": [
+    {
+      "id": "zh.hsk.6587-660e",
+      "rank": 1,
+      "hanzi": "文明",
+      "pinyin": "wénmíng",
+      "en": "civilization",
+      "ko": "문명",
+      "image": "zv/art/h6/06-01.webp",
+      "pictureDescriptionEn": "Ancient civilization with city pottery and writing tablet.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.82f1-96c4",
+      "rank": 2,
+      "hanzi": "英雄",
+      "pinyin": "yīngxióng",
+      "en": "hero",
+      "ko": "영웅",
+      "image": "zv/art/h6/06-02.webp",
+      "pictureDescriptionEn": "Courageous hero helps neighbors to safety.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6f2b-753b",
+      "rank": 3,
+      "hanzi": "漫画",
+      "pinyin": "mànhuà",
+      "en": "comics",
+      "ko": "만화",
+      "image": "zv/art/h6/06-03.webp",
+      "pictureDescriptionEn": "Open comic with panels and speech bubbles.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.56fd-738b",
+      "rank": 4,
+      "hanzi": "国王",
+      "pinyin": "guówáng",
+      "en": "king",
+      "ko": "국왕",
+      "image": "zv/art/h6/06-04.webp",
+      "pictureDescriptionEn": "Crowned king on throne.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6c11-95f4",
+      "rank": 5,
+      "hanzi": "民间",
+      "pinyin": "mínjiān",
+      "en": "folk; among the people",
+      "ko": "민간",
+      "image": "zv/art/h6/06-05.webp",
+      "pictureDescriptionEn": "Folk traditions shared by villagers and storyteller.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.7687-5e1d",
+      "rank": 6,
+      "hanzi": "皇帝",
+      "pinyin": "huángdì",
+      "en": "emperor",
+      "ko": "황제",
+      "image": "zv/art/h6/06-06.webp",
+      "pictureDescriptionEn": "Historical Chinese emperor in imperial robe and ceremonial hat.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.516c-4e3b",
+      "rank": 7,
+      "hanzi": "公主",
+      "pinyin": "gōngzhǔ",
+      "en": "princess",
+      "ko": "공주",
+      "image": "zv/art/h6/06-07.webp",
+      "pictureDescriptionEn": "Princess wearing small crown.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.5927-5e08",
+      "rank": 8,
+      "hanzi": "大师",
+      "pinyin": "dàshī",
+      "en": "master of a craft",
+      "ko": "대가, 거장",
+      "image": "zv/art/h6/06-08.webp",
+      "pictureDescriptionEn": "Master artisan making an intricate pot.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4eea-5f0f",
+      "rank": 9,
+      "hanzi": "仪式",
+      "pinyin": "yíshì",
+      "en": "ceremony",
+      "ko": "의식, 의례",
+      "image": "zv/art/h6/06-09.webp",
+      "pictureDescriptionEn": "Participants in formal ceremony making respectful gestures.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.8457-4f5c",
+      "rank": 10,
+      "hanzi": "著作",
+      "pinyin": "zhùzuò",
+      "en": "authored work",
+      "ko": "저작, 저술한 책",
+      "image": "zv/art/h6/06-10.webp",
+      "pictureDescriptionEn": "Scholar's authored bound volumes with quill.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.6587-732e",
+      "rank": 11,
+      "hanzi": "文献",
+      "pinyin": "wénxiàn",
+      "en": "historical or scholarly documents",
+      "ko": "문헌",
+      "image": "zv/art/h6/06-11.webp",
+      "pictureDescriptionEn": "Historical documents and manuscripts for research.",
+      "artSource": "new-illustration",
+      "senseHintEn": "Documents used as sources for research.",
+      "senseHintKo": "연구 자료로 쓰는 기록 문서예요."
+    },
+    {
+      "id": "zh.hsk.6587-7269",
+      "rank": 12,
+      "hanzi": "文物",
+      "pinyin": "wénwù",
+      "en": "cultural relic",
+      "ko": "문화재, 유물",
+      "image": "zv/art/h6/06-12.webp",
+      "pictureDescriptionEn": "Museum display case containing an ancient artifact.",
+      "artSource": "new-illustration",
+      "senseHintEn": "A surviving physical artifact with cultural value.",
+      "senseHintKo": "남아 있는 물건 자체가 문화적 가치를 지녀요."
+    },
+    {
+      "id": "zh.hsk.9057-5740",
+      "rank": 13,
+      "hanzi": "遗址",
+      "pinyin": "yízhǐ",
+      "en": "historic ruins",
+      "ko": "유적지",
+      "image": "zv/art/h6/06-13.webp",
+      "pictureDescriptionEn": "Stone foundations of archaeological ruins.",
+      "artSource": "new-illustration",
+      "senseHintEn": "The site and physical remains of an earlier settlement.",
+      "senseHintKo": "옛 건물이나 취락의 흔적이 남은 장소예요."
+    },
+    {
+      "id": "zh.hsk.60b2-5267",
+      "rank": 14,
+      "hanzi": "悲剧",
+      "pinyin": "bēijù",
+      "en": "tragedy",
+      "ko": "비극",
+      "image": "zv/art/h6/06-14.webp",
+      "pictureDescriptionEn": "Sad dramatic scene on stage with broken theater mask.",
+      "artSource": "new-illustration"
+    },
+    {
+      "id": "zh.hsk.4e3b-89d2",
+      "rank": 15,
+      "hanzi": "主角",
+      "pinyin": "zhǔjué",
+      "en": "main character",
+      "ko": "주인공, 주역",
+      "image": "zv/art/h6/06-15.webp",
+      "pictureDescriptionEn": "Main protagonist spotlighted among background characters.",
+      "artSource": "new-illustration"
+    }
+  ]
+}

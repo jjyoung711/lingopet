@@ -1,0 +1,375 @@
+// Part 6 · 7 — 2
+
+=== 6 | memo
+~~~ Memo
+To: All Sales Staff
+From: Oliver Grant, Sales Director
+Date: May 6
+Re: Quarterly sales meeting
+
+The quarterly sales meeting will take place on Friday, May 16, in the main conference room. Attendance is {1} for all members of the sales team.
+
+During the meeting, each regional manager will present a summary of last quarter's results. We will also introduce the new commission plan, {2} will take effect in July.
+
+{3} If you have topics you would like to add to the agenda, please send them to my assistant, Ms. Ruiz, by May 12. Lunch will be provided {4} the meeting.
+Q:
++ required
+- requiring
+- requirement
+- requires
+# be동사 보어 → 형용사 역할 과거분사 required (필수인)
+Q:
++ which
+- what
+- who
+- where
+# 앞의 명사 plan을 받는 계속적 용법 관계대명사 → which
+Q:
++ A copy of the agenda will be distributed next week.
+- The commission plan was introduced last year.
+- Ms. Ruiz recently joined the marketing team.
+- Our sales figures have never been higher.
+# 다음 문장(안건에 넣을 주제 보내기)과 자연스럽게 이어짐
+Q:
++ after
+- since
+- among
+- while
+# 명사 앞 '회의가 끝난 뒤' → after (while은 접속사)
+
+=== 6 | advertisement
+~~~ Advertisement
+Summer Internships at Corvella Design
+
+Corvella Design is now accepting applications for its summer internship program. Interns will work {1} with our experienced designers on real client projects. The program runs for ten weeks, from June 9 to August 15.
+
+Applicants should be currently enrolled in a design or architecture program. {2}, they should be comfortable using standard design software. {3}
+
+To apply, please send a résumé, a short cover letter, and three samples of your work to internships@corvella.com. The deadline for applications is April 30. Only {4} applicants will be contacted for an interview.
+Q:
++ closely
+- close
+- closeness
+- closest
+# 동사 work를 꾸밈 → 부사 closely(긴밀히)
+Q:
++ In addition
+- However
+- Otherwise
+- For instance
+# 자격 요건을 하나 더 → In addition
+Q:
++ All interns will receive a weekly payment and a certificate at the end of the program.
+- Our company was founded in Milan more than forty years ago.
+- Clients often ask us to design their company logos.
+- Some of our designers studied architecture abroad.
+# 인턴 조건 안내 다음에 대우(급여·수료증) 안내가 자연스러움
+Q:
++ selected
+- selecting
+- selection
+- select
+# 명사 applicants 앞 '선발된' → 과거분사
+
+=== 7 | notice
+~~~ Notice
+Attention, Library Patrons
+
+Beginning on September 1, the Harlow Public Library will change its hours of operation. The library will open one hour later on weekdays, at 10 A.M., but it will remain open until 9 P.M. on Tuesdays and Thursdays. Weekend hours will not change.
+
+These new hours are the result of a survey of more than 800 library users. Many respondents said that they would visit more often if the library were open in the evening.
+
+The book return box outside the main entrance will remain available twenty-four hours a day.
+Q: What is the purpose of the notice?
++ To announce new opening hours
+- To introduce a new library service
+- To ask patrons to complete a survey
+- To explain why a library will close
+# 9월 1일부터 운영 시간 변경
+Q: What is indicated about the library's weekend hours?
++ They will stay the same.
+- They will be shortened.
+- They will begin at 10 A.M.
+- They will end at 9 P.M.
+# Weekend hours will not change
+Q: Why is the library making the change?
++ Users said they wanted evening hours.
+- The library needs to reduce costs.
+- Fewer people visit in the morning.
+- The staff asked for a new schedule.
+# 설문에서 저녁에 열면 더 자주 오겠다고 답함
+
+=== 7 | e-mail
+~~~ E-mail
+To: Felix Moreau <fmoreau@dunmail.com>
+From: Hana Ishii <hishii@brightlinefitness.com>
+Date: January 9
+Subject: Your membership
+
+Dear Mr. Moreau,
+
+Thank you for being a member of Brightline Fitness for the past year. Your annual membership will expire on January 31. If you renew before January 20, you will receive a free month added to your new membership.
+
+As a reminder, our new swimming pool opened last month. Members can use it at no extra charge, and swimming lessons are available for a small fee.
+
+To renew, simply visit the front desk or log in to your account on our Web site. If you have any questions, please contact me directly.
+
+Sincerely,
+Hana Ishii
+Membership Coordinator
+Q: Why was the e-mail sent?
++ To remind a customer to renew a membership
+- To confirm a swimming lesson
+- To announce the opening of a new gym
+- To request payment for a late fee
+# 회원권 만료 안내 + 갱신 권유
+Q: What will Mr. Moreau receive if he renews by January 20?
++ An extra month of membership
+- A free swimming lesson
+- A discount on his annual fee
+- A new key card
+# a free month added
+Q: What is NOT mentioned as a way to renew?
++ Calling the membership office
+- Visiting the front desk
+- Using the Web site
+- Logging in to an account
+# 전화 갱신은 언급되지 않음
+Q: What is suggested about the swimming pool?
++ It is a recent addition.
+- It is closed in winter.
+- It is only for children.
+- It requires a separate membership.
+# opened last month
+
+=== 7 | text message chain
+~~~ Text-message chain
+Grace Liu (2:05 P.M.): The client from Halden Foods just called. She wants to move tomorrow's meeting to 9 A.M.
+Tom Becker (2:07 P.M.): That's earlier than planned. I have a dentist appointment at 8:30.
+Grace Liu (2:08 P.M.): Can you change it?
+Tom Becker (2:10 P.M.): I'll try. If not, could you lead the first part of the meeting?
+Grace Liu (2:11 P.M.): Sure. I'll start with the budget review.
+Tom Becker (2:12 P.M.): Thanks. I'll be there by 9:45 at the latest.
+Q: What is the problem?
++ A meeting time has been changed.
+- A client has canceled an order.
+- A budget report contains errors.
+- A dentist's office is closed.
+# 고객이 회의를 오전 9시로 옮기고 싶어 함
+Q: At 2:08 P.M., what does Ms. Liu most likely mean when she writes, "Can you change it?"
++ She hopes Mr. Becker can reschedule his appointment.
+- She wants Mr. Becker to call the client.
+- She is asking Mr. Becker to revise a budget.
+- She would like to choose a different room.
+# 바로 앞 치과 예약 이야기 → 그 예약을 옮길 수 있냐는 뜻
+Q: What will Ms. Liu do first at the meeting?
++ Review a budget
+- Introduce a new client
+- Show a product sample
+- Explain a delivery schedule
+# I'll start with the budget review
+
+=== 7 | article
+~~~ Article
+Tidewater Airport to Add New Terminal
+
+GLENPORT (March 12) — Tidewater Airport announced on Monday that it will build a third terminal to handle its growing number of passengers. Last year, the airport served 9.4 million travelers, a 20 percent increase over the year before.
+
+The new terminal will include twelve gates, a larger security area, and a variety of shops and restaurants. Construction is scheduled to begin in May and is expected to take about three years. [1]
+
+Airport director Sandra Klein said that the project will be paid for mostly by airline fees, not by local taxes. [2] "This terminal will make travel easier for everyone in the region," she said. [3]
+
+Some nearby residents have expressed concern about noise during construction. [4] The airport has promised to limit work to daytime hours.
+Q: What is the article mainly about?
++ An airport expansion project
+- A new airline route
+- A change in local taxes
+- A decrease in passenger numbers
+# 세 번째 터미널 건설
+Q: According to the article, how long will construction take?
++ About three years
+- About twelve months
+- About five months
+- About twenty months
+# expected to take about three years
+Q!: In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Airlines that use the terminal will pay a small charge for each departing flight."
+- [1]
++ [2]
+- [3]
+- [4]
+# 비용을 항공사 요금으로 낸다는 문장 바로 뒤에서 설명
+
+=== 7 | invoice
+~~~ Invoice
+Fairbank Office Supply
+Invoice number: 20417
+Date: October 3
+Customer: Marlow Legal Associates
+
+| Item | Quantity | Price |
+| Printer paper (box) | 10 | $280.00 |
+| Black ink cartridges | 6 | $210.00 |
+| Desk organizers | 4 | $60.00 |
+| Delivery | — | Free |
+| Total | | $550.00 |
+
+Payment is due within 30 days. Customers who pay within 10 days receive a 2 percent discount. Thank you for your business!
+Q: What is the most expensive item on the invoice?
++ Printer paper
+- Ink cartridges
+- Desk organizers
+- Delivery
+# 종이 $280이 가장 비쌈
+Q: What is indicated about the delivery?
++ There was no charge for it.
+- It will take 30 days.
+- It was made by Marlow Legal Associates.
+- It cost $60.
+# Delivery — Free
+Q: How can Marlow Legal Associates save money?
++ By paying the invoice quickly
+- By ordering more paper
+- By picking up the items
+- By using a different card
+# 10일 안에 내면 2% 할인
+
+=== 7 | web page
+~~~ Web page
+Rivera Bike Rentals — Frequently Asked Questions
+
+How do I rent a bike?
+You can rent a bike at any of our six stations around the city. Simply scan the code on the bike with our mobile app and start riding.
+
+How much does it cost?
+The first thirty minutes are $2. After that, each additional thirty minutes costs $1.50. Monthly passes are available for $25.
+
+Where can I return a bike?
+Bikes can be returned to any station, not just the one where you rented them.
+
+What if a bike is damaged?
+Please report any problems through the app. Do not try to repair the bike yourself.
+Q: How do customers rent a bike?
++ By using a mobile application
+- By calling the company
+- By visiting a main office
+- By paying a cashier
+# 앱으로 코드를 스캔
+Q: How much would a one-hour ride cost?
++ $3.50
+- $2.00
+- $3.00
+- $4.00
+# 처음 30분 $2 + 다음 30분 $1.50
+Q: What is stated about returning bikes?
++ They can be left at any station.
+- They must be returned within an hour.
+- They must be returned where they were rented.
+- They should be cleaned before return.
+# returned to any station
+
+=== 7 | letter+e-mail
+~~~ Letter
+Dear Ms. Albright,
+
+On behalf of the Westbrook Community Theater, I would like to invite you to join our board of directors. Over the past five years, you have supported our theater as a volunteer and donor, and your experience in finance would be extremely valuable to us.
+
+Board members meet on the first Wednesday of every month at 7 P.M. In addition, each member serves on one of our three committees: fund-raising, programming, or facilities.
+
+Please let me know your decision by June 1. I would be happy to meet with you to discuss the position in more detail.
+
+Sincerely,
+Edward Pham
+Board Chair
+~~~ E-mail
+To: Edward Pham
+From: Lena Albright
+Date: May 22
+Subject: Board invitation
+
+Dear Mr. Pham,
+
+Thank you for your kind letter. I would be honored to join the board. Given my background, I think I would be most useful on the committee that raises money for the theater.
+
+Unfortunately, I travel for work during the first week of each month, so I may miss some meetings. Would it be possible to join by video call when I am away?
+
+Best regards,
+Lena Albright
+Q: Why did Mr. Pham write to Ms. Albright?
++ To invite her to take a leadership role
+- To thank her for attending a play
+- To ask her to volunteer at an event
+- To request a donation
+# 이사회에 들어오라고 초대
+Q: What is indicated about Ms. Albright?
++ She has helped the theater in the past.
+- She is a professional actor.
+- She lives near the theater.
+- She has served on other boards.
+# 자원봉사자·후원자로 도움
+Q: Which committee does Ms. Albright want to join?
++ Fund-raising
+- Programming
+- Facilities
+- Finance
+# 돈을 모으는 위원회 = fund-raising
+Q: What concern does Ms. Albright mention?
++ She may not be able to attend some meetings in person.
+- She does not have enough experience.
+- She cannot respond by June 1.
+- She prefers to meet in the morning.
+# 매달 첫 주 출장 → 일부 회의 불참
+Q: When do board meetings take place?
++ On Wednesday evenings
+- On Monday mornings
+- On the last day of each month
+- Every Friday afternoon
+# 매달 첫 번째 수요일 오후 7시
+
+=== 7 | notice+form
+~~~ Notice
+Lakeside Apartments — Parking Permits
+
+All residents who park in the Lakeside lot must display a new parking permit starting March 1. Permits cost $15 per vehicle per year. Residents may register up to two vehicles.
+
+To receive a permit, complete the attached form and bring it to the management office with your vehicle registration. The office is open Monday to Friday, 9 A.M. to 5 P.M.
+
+Vehicles without a valid permit after March 1 may be towed.
+~~~ Form
+Parking Permit Request
+Name: Daniel Owusu
+Apartment: 4C
+| Vehicle | Make / Model | Color |
+| 1 | Hartley Sedan | Silver |
+| 2 | Brio Scooter | Red |
+| 3 | Atlas Van | White |
+Signature: Daniel Owusu
+Q: What is the purpose of the notice?
++ To inform residents of a new parking requirement
+- To announce a change in the office hours
+- To explain a rent increase
+- To advertise a car service
+# 3월 1일부터 새 주차 허가증 필요
+Q: What must residents bring to the management office?
++ Proof of vehicle registration
+- A copy of their lease
+- A photo of their vehicle
+- Their apartment key
+# vehicle registration을 가져와야 함
+Q: What will most likely happen to vehicles without a permit?
++ They may be removed from the lot.
+- Their owners will pay $15.
+- They will receive a warning letter.
+- They will be parked in a separate area.
+# may be towed (견인)
+Q: What problem is there with Mr. Owusu's form?
++ He listed more vehicles than are allowed.
+- He did not include his apartment number.
+- He forgot to sign it.
+- He did not list the vehicle colors.
+# 최대 2대인데 3대를 적음
+Q: How much will Mr. Owusu most likely pay if two of his vehicles are approved?
++ $30
+- $15
+- $45
+- $60
+# 1대당 $15 × 2대

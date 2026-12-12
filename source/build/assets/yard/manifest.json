@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "basePath": "./",
+  "pathConvention": "All paths in this manifest resolve relative to this manifest. Filenames in anchors.json and animations.json resolve relative to their own JSON file.",
+  "background": {
+    "image": "background.png",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "coordinateConvention": "Furniture anchors and bounds are normalized to the complete 512 by 512 sprite canvas, origin at top-left. World anchor coordinates are normalized to the visible yard stage. Furniture front layers share the base canvas and transform.",
+  "effects": "effects/animations.json",
+  "slots": [
+    {
+      "key": "pool",
+      "nameKo": "튜브 풀장",
+      "nameEn": "Inflatable Pool",
+      "interaction": "splash"
+    },
+    {
+      "key": "sandbox",
+      "nameKo": "모래놀이터",
+      "nameEn": "Sandbox",
+      "interaction": "dig"
+    },
+    {
+      "key": "statue",
+      "nameKo": "조각상",
+      "nameEn": "Garden Statue",
+      "interaction": "display"
+    },
+    {
+      "key": "birdhouse",
+      "nameKo": "새집",
+      "nameEn": "Birdhouse",
+      "interaction": "birdVisit"
+    }
+  ],
+  "suggestedPlacement": {
+    "description": "Starting positions for newly placed items. An empty yard can contain zero items. Ground points correspond to the ground anchors in each theme.",
+    "pool": {
+      "ground": [
+        0.25,
+        0.845
+      ],
+      "canvasWidthFraction": 0.34
+    },
+    "sandbox": {
+      "ground": [
+        0.73,
+        0.8
+      ],
+      "canvasWidthFraction": 0.29
+    },
+    "statue": {
+      "ground": [
+        0.38,
+        0.54
+      ],
+      "canvasWidthFraction": 0.17
+    },
+    "birdhouse": {
+      "ground": [
+        0.785,
+        0.545
+      ],
+      "canvasWidthFraction": 0.2
+    }
+  },
+  "themes": [
+    {
+      "key": "basic",
+      "nameKo": "베이직",
+      "nameEn": "Basic",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/basic/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/basic/pool.png",
+          "front": "items/basic/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/basic/sandbox.png",
+          "front": "items/basic/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/basic/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/basic/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "modern",
+      "nameKo": "모던 시티",
+      "nameEn": "Modern City",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/modern/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/modern/pool.png",
+          "front": "items/modern/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/modern/sandbox.png",
+          "front": "items/modern/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/modern/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/modern/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "gothic",
+      "nameKo": "고딕",
+      "nameEn": "Gothic",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/gothic/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/gothic/pool.png",
+          "front": "items/gothic/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/gothic/sandbox.png",
+          "front": "items/gothic/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/gothic/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/gothic/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "baroque",
+      "nameKo": "바로크",
+      "nameEn": "Baroque",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/baroque/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/baroque/pool.png",
+          "front": "items/baroque/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/baroque/sandbox.png",
+          "front": "items/baroque/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/baroque/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/baroque/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "dancheong",
+      "nameKo": "단청 한옥",
+      "nameEn": "Hanok Palace",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/dancheong/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/dancheong/pool.png",
+          "front": "items/dancheong/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/dancheong/sandbox.png",
+          "front": "items/dancheong/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/dancheong/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/dancheong/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "royal",
+      "nameKo": "클래식 로열",
+      "nameEn": "Classic Royal",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/royal/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/royal/pool.png",
+          "front": "items/royal/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/royal/sandbox.png",
+          "front": "items/royal/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/royal/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/royal/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "princess",
+      "nameKo": "공주",
+      "nameEn": "Princess",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/princess/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/princess/pool.png",
+          "front": "items/princess/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/princess/sandbox.png",
+          "front": "items/princess/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/princess/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/princess/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "space",
+      "nameKo": "우주",
+      "nameEn": "Space",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/space/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/space/pool.png",
+          "front": "items/space/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/space/sandbox.png",
+          "front": "items/space/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/space/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/space/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "brick_pop",
+      "nameKo": "블록 팝",
+      "nameEn": "Brick Pop",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/brick_pop/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/brick_pop/pool.png",
+          "front": "items/brick_pop/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/brick_pop/sandbox.png",
+          "front": "items/brick_pop/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/brick_pop/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/brick_pop/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "cozy_cabin",
+      "nameKo": "숲속 오두막",
+      "nameEn": "Cozy Cabin",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/cozy_cabin/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/cozy_cabin/pool.png",
+          "front": "items/cozy_cabin/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/cozy_cabin/sandbox.png",
+          "front": "items/cozy_cabin/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/cozy_cabin/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/cozy_cabin/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "pure_white",
+      "nameKo": "퓨어 화이트",
+      "nameEn": "Pure White",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/pure_white/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/pure_white/pool.png",
+          "front": "items/pure_white/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/pure_white/sandbox.png",
+          "front": "items/pure_white/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/pure_white/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/pure_white/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "jungle_haven",
+      "nameKo": "정글",
+      "nameEn": "Jungle Haven",
+      "sourceCollection": "FURN_STYLES",
+      "anchors": "items/jungle_haven/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/jungle_haven/pool.png",
+          "front": "items/jungle_haven/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/jungle_haven/sandbox.png",
+          "front": "items/jungle_haven/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/jungle_haven/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/jungle_haven/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "default",
+      "nameKo": "낡은 방",
+      "nameEn": "Old Room",
+      "sourceCollection": "DECO_THEMES",
+      "anchors": "items/default/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/default/pool.png",
+          "front": "items/default/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/default/sandbox.png",
+          "front": "items/default/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/default/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/default/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "oak",
+      "nameKo": "오크",
+      "nameEn": "Cozy Oak",
+      "sourceCollection": "DECO_THEMES",
+      "anchors": "items/oak/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/oak/pool.png",
+          "front": "items/oak/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/oak/sandbox.png",
+          "front": "items/oak/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/oak/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/oak/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "ribbon",
+      "nameKo": "리본 궁전",
+      "nameEn": "Ribbon Palace",
+      "sourceCollection": "DECO_THEMES",
+      "anchors": "items/ribbon/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/ribbon/pool.png",
+          "front": "items/ribbon/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/ribbon/sandbox.png",
+          "front": "items/ribbon/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/ribbon/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/ribbon/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "lavender",
+      "nameKo": "라벤더 드림",
+      "nameEn": "Lavender Dream",
+      "sourceCollection": "DECO_THEMES",
+      "anchors": "items/lavender/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/lavender/pool.png",
+          "front": "items/lavender/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/lavender/sandbox.png",
+          "front": "items/lavender/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/lavender/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/lavender/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "forest",
+      "nameKo": "숲속 코티지",
+      "nameEn": "Forest Cottage",
+      "sourceCollection": "DECO_THEMES",
+      "anchors": "items/forest/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/forest/pool.png",
+          "front": "items/forest/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/forest/sandbox.png",
+          "front": "items/forest/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/forest/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/forest/birdhouse.png"
+        }
+      }
+    },
+    {
+      "key": "moon",
+      "nameKo": "달 기지",
+      "nameEn": "Moon Station",
+      "sourceCollection": "DECO_THEMES",
+      "anchors": "items/moon/anchors.json",
+      "items": {
+        "pool": {
+          "image": "items/moon/pool.png",
+          "front": "items/moon/pool-front.png"
+        },
+        "sandbox": {
+          "image": "items/moon/sandbox.png",
+          "front": "items/moon/sandbox-front.png"
+        },
+        "statue": {
+          "image": "items/moon/statue.png"
+        },
+        "birdhouse": {
+          "image": "items/moon/birdhouse.png"
+        }
+      }
+    }
+  ],
+  "icons": {
+    "sendToYard": "icons/send-to-yard.png"
+  }
+}

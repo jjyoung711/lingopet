@@ -1,0 +1,51 @@
+// TOPIK 2 warm-up — number|1–2 English sentences giving the gist before reading
+1|A notice about using the school library. Check the opening hours, how many books you can borrow, and the rules.
+2|The writer's first subway ride in Seoul: getting lost in a huge station and being helped by a kind elderly woman.
+3|An email inviting a friend to a birthday party. Find out when and where it is.
+4|The writer makes kimchi at a Korean friend's house and explains the steps.
+5|The writer plans to move closer to school. Compare the current commute with the new one.
+6|The writer catches a cold and visits the doctor. Notice the symptoms and the doctor's advice.
+7|Weekend plans with a friend at Hangang Park: bikes, chicken and an evening walk by the river.
+8|The writer works part-time at a convenience store on weekends to save money for a trip.
+9|The writer describes a quiet neighborhood with a big park, a good bakery and kind neighbors.
+10|The writer's weekday Korean class: the schedule, classmates and plans for next semester.
+11|A school photography club is recruiting members. Check when and where they meet.
+12|The writer makes tteokbokki for the first time with a recipe from the internet.
+13|The writer loses a wallet on the bus, but luckily someone finds it.
+14|A spring picnic with classmates in a park full of flowers.
+15|Life in a boarding house near school, where the landlady cooks and students from many countries chat.
+16|A short conversation asking for directions to Seoul Station. Notice the subway line and the walking time.
+17|The writer's New Year's resolutions about exercise, reading and saving money.
+18|A toothache leads the writer to book a dentist appointment. Note the day and time.
+19|The writer describes dorm life with a Japanese roommate.
+20|The writer spends Chuseok with a Korean friend's family and makes songpyeon.
+21|A bike ride and a chicken picnic with friends at Hangang Park.
+22|The writer leaves a bag on the subway and finds it at the lost and found center.
+23|The writer starts yoga for health. Compare how it felt at first and how it feels now.
+24|A haircut turns out much shorter than expected, but the writer comes to like it.
+25|A quiet neighborhood café where the owner bakes her own cakes, perfect for studying.
+26|Missing food from home, the writer cooks a hometown dish for the first time.
+27|Rain cancels a trip to an amusement park, so the friends watch a movie at home instead.
+28|The writer drops a phone, cracks the screen, and must decide whether to fix it or buy a new one.
+29|The writer uses a first paycheck to buy gifts for Mom and Dad.
+30|Coming from a warm country, the writer struggles with Korea's cold winter and learns to enjoy it.
+31|New, comfortable sneakers make the writer's daily walks more fun.
+32|The writer attends a friend's wedding and catches up with university friends.
+33|Soon after arriving in Seoul, the writer got lost and was helped by a kind elderly woman.
+34|The writer works weekend mornings at a bakery and explains what is good about the job.
+35|The writer has a cold, sees a doctor and misses school.
+36|The writer loves Korean food. At first kimchi was too spicy, but now every meal needs it.
+37|The writer introduces Linh, a Vietnamese roommate, and how they help each other.
+38|Summer vacation plans: a trip to Jeju Island with two friends.
+39|An evening walk around the neighborhood lifts the writer's mood.
+40|The writer prepares for next month's Korean exam. What is easy and what is hard?
+41|A package arrives when no one is home. Find out where the driver left it.
+42|The first snow of the year: making a snowman with a younger sibling.
+43|The writer started piano lessons last month and has a goal for the end of the year.
+44|Late and in a rush, the writer gets on the wrong bus. Find out how late the writer was.
+45|Lunar New Year at Grandma's house in the countryside: rice cake soup, a New Year's bow and gift money.
+46|A new bicycle, received as a birthday gift, leads to weekend rides by the Han River.
+47|The writer learns Korean from dramas and tries an expression on a friend.
+48|The writer exchanges a T-shirt that was too small.
+49|A hard but rewarding hike up Bukhansan with friends and the view from the top.
+50|The writer visits a friend's new home for a housewarming party. Notice the gifts they bring.

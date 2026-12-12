@@ -1,0 +1,21 @@
+// 전래동화 TOPIK 6 warm-up — number|1–2 English sentences giving the gist before reading
+1|This classic contrasts two brothers: kind Heungbu, rewarded for healing a swallow, and greedy Nolbu, punished for faking the same good deed. Notice how the story ends in forgiveness rather than revenge.
+2|A starving tiger devours a mother and pursues her children, who escape by praying to heaven. The tale also explains the origin of the sun, the moon and red sorghum stalks.
+3|A good-natured old man with a lump outwits a band of goblins, while his envious neighbor gets exactly what he deserves. Pay attention to how the story uses humor to criticize jealousy.
+4|A woodcutter wins a fairy bride by hiding her winged robe, but the deer's warning about three children proves important. The story ends as a tale of longing between heaven and earth.
+5|A mountain spirit tests an honest woodcutter with gold and silver axes. The contrast with his greedy neighbor delivers a clear lesson about honesty.
+6|A loyal turtle lures a rabbit to the Dragon Palace for its liver, but the rabbit escapes with a bold lie. Notice how the story praises quick thinking in a crisis.
+7|Kongjwi endures endless cruelty from her stepmother, helped by a toad, a black ox, sparrows and a fairy. A lost flower shoe leads to a happy ending, much like Cinderella.
+8|A scholar saves magpie chicks from a snake, and the snake later seeks revenge in the form of a woman. The magpies' self-sacrifice shows the Korean ideal of repaying kindness.
+9|The Jade Emperor separates two lovers who neglected their duties, allowing them to meet only on Chilseok. The tale explains seasonal rain and bald magpies, and reflects on love and responsibility.
+10|A threatened old woman is saved by a chestnut, a turtle, an awl, a millstone and other humble objects. The story celebrates how small, ordinary things can defeat a powerful enemy by working together.
+11|A contrary green frog finally obeys his mother's last wish, with tragic results. The tale explains why "green frog" means a disobedient child in Korean.
+12|Simcheong sells herself as a sacrifice to the sea so that her blind father might see. Her devotion is rewarded in a dramatic reunion at the royal palace.
+13|Two brothers secretly carry rice to each other night after night until they meet under the moon. The story is a classic model of brotherly love and putting others first.
+14|A devoted son's hazelnut scares off goblins and earns him a magic club, while his greedy neighbor is caught and beaten. The same act brings opposite results depending on the heart behind it.
+15|A poor farmer discovers that a pond snail is secretly a fairy who keeps house for him. Their love is tested when a powerful magistrate tries to take her away.
+16|An elderly couple regains their youth at a magic spring, while a greedy old man drinks far too much. The humorous ending warns against excess.
+17|A daughter-in-law's explosive farts nearly destroy her new family's house. Yet the same "flaw" brings the family a fortune, showing that a weakness can become a strength.
+18|A tiger mistakes a dried persimmon for a fearsome creature, and a cattle thief mistakes the tiger for a cow. The tale pokes fun at fear born of misunderstanding.
+19|A lazy man is tricked into becoming an ox and learns the hard way what work means. His return to human form brings a complete change of character.
+20|A tiger repays a traveler's kindness by trying to eat him, and a pine tree and an ox side with the tiger. A clever rabbit's ruling shows how wit can defeat brute strength.
