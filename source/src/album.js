@@ -200,12 +200,48 @@
       unmount() { if (alOff) { alOff(); alOff = null; } const vv = document.getElementById('view'); if (vv) vv.classList.remove('al-view'); },
     };
     /* 크게 보기 (손가락·기울기에 따라 반짝임) */
+    /* 323단계: 포토카드를 그림 파일로 폰에 저장 — 카드 그림 + 별 + 아래 띠(내 펫 이름 · 받은 날짜). 아이폰은 공유 창(사진에 저장), 그 밖에는 내려받기(갤러리 Download) */
+    const SAVE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>';
+    const petNameNow = () => { try { return (Pet.S.dog && Pet.S.dog.name) || ''; } catch (e) { return ''; } };
+    async function cardBlob(c) {
+      const item = Series.describe(c), img = new Image(); img.src = item.file; await img.decode();
+      const W = 1080, cw = W - 120, ch = Math.round(cw * img.naturalHeight / img.naturalWidth), band = 190, H = 60 + ch + band;
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+      const rr = (x, y, w, hh, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+      g.save(); rr(60, 60, cw, ch, 44); g.clip(); g.drawImage(img, 60, 60, cw, ch); g.restore();
+      const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
+      const n = Math.max(1, Math.min(3, +item.rarity || 1));
+      g.font = '900 78px ' + font; g.textBaseline = 'top'; g.lineWidth = 10; g.lineJoin = 'round';
+      for (let k = 0; k < n; k++) { const x = 100 + k * 82; g.strokeStyle = 'rgba(120,80,0,.35)'; g.strokeText('★', x, 92); g.fillStyle = '#FFD23F'; g.fillText('★', x, 92); }
+      const name = petNameNow(), when = dateTx(c.t || Date.now());
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#1F2A44';
+      g.font = '900 64px ' + font; g.fillText(name || 'LingoPet', W / 2, 60 + ch + 96);
+      g.font = '800 40px ' + font; g.fillStyle = '#7A8194'; g.fillText(when + (name ? ' · LingoPet' : ''), W / 2, 60 + ch + 156);
+      return new Promise((res) => cv.toBlob((b) => res(b), 'image/png'));
+    }
+    async function saveCard(c, btn) {
+      if (btn.classList.contains('busy')) return; btn.classList.add('busy');
+      try {
+        const blob = await cardBlob(c); if (!blob) throw new Error('blob');
+        const d = new Date(c.t || Date.now()), ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const nm = (petNameNow() || 'LingoPet').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'LingoPet';
+        const file = new File([blob], `${nm}-${ymd}.png`, { type: 'image/png' });
+        const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        let done = false;
+        if (ios && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); done = true; } catch (e) { if (e && e.name === 'AbortError') { btn.classList.remove('busy'); return; } } }
+        if (!done) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+        try { Sound.chime(); } catch (e) { /* 무시 */ }
+        btn.classList.add('ok'); setTimeout(() => btn.classList.remove('ok'), 1600);
+      } catch (e) { try { Sound.error(); } catch (er) { /* 무시 */ } }
+      btn.classList.remove('busy');
+    }
     function zoom(c, title) {
       if (!c) return;
       const item = Series.describe(c);
       const subtitle = [item.holo ? 'Holographic' : '', c.t ? 'Collected ' + dateTx(c.t) : ''].filter(Boolean).join(' · ');
       const el = h('div', 'pc-zoom', `<div class="pz-shade"></div><div class="pz-box" role="dialog" aria-modal="true" aria-label="${esc(item.title)} photocard">${title ? `<p class="pz-t">${title}</p>` : ''}<div class="pz-card">${cardHTML(c, true)}</div>
-        <p class="pz-sub">${esc(subtitle)}</p><button class="cta pz-ok" type="button">${title ? 'Add to Album' : 'Close'}</button></div>`);
+        <p class="pz-sub">${esc(subtitle)}</p><div class="pz-row"><button class="cta pz-ok" type="button">${title ? 'Add to Album' : 'Close'}</button>${item.file ? `<button class="pz-save" type="button" aria-label="Save to phone">${SAVE_IC}</button>` : ''}</div></div>`);
       document.body.appendChild(el);
       const previous = document.activeElement;
       const card = el.querySelector('.pc');
@@ -217,6 +253,7 @@
       document.addEventListener('keydown', onKey);
       el.querySelector('.pz-shade').addEventListener('click', close);
       el.querySelector('.pz-ok').addEventListener('click', () => { Sound.tap(); close(); });
+      { const sv = el.querySelector('.pz-save'); if (sv) sv.addEventListener('click', () => { Sound.tap(); saveCard(c, sv); }); }      // 323: 폰(갤러리)에 저장 — 펫 이름·날짜를 찍어서
       if (item.holo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const tilt = e => {
           const r = card.getBoundingClientRect();

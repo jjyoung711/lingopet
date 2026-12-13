@@ -3991,6 +3991,9 @@ svg.il.zv image{image-rendering:auto}
 .pr-grads{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:absolute;z-index:1;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 5px rgba(60,40,20,.35))}
 .pr-grads.gp-lift{z-index:6;transform:scale(1.1);filter:drop-shadow(0 10px 12px rgba(60,40,20,.4));transition:transform .12s;cursor:grabbing}
 .pr-grads .gp-pic,.gd-fig .gp-pic,.gt-photo,.gd-cph{display:block;position:relative;width:100%;height:100%;background-repeat:no-repeat}
+.pr-grads{display:grid;grid-template-columns:repeat(var(--gc,1),var(--gw,60px));grid-auto-rows:var(--gw,60px);gap:6px}      /* 323: 졸업생마다 액자 */
+.pr-grads .gp-cell{position:relative;display:block;width:var(--gw,60px);height:var(--gw,60px)}
+.pr-grads[hidden]{display:none}
 .gp-nm{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:5px;background:#FFF7E6;color:#5A3D12;font:900 calc(var(--gw,90px) * .11)/1.25 var(--font-ui);box-shadow:0 1px 2px rgba(80,50,20,.35)}
 .gp-n{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#FF6B57;color:#fff;font:900 12px/22px var(--font-ui);box-shadow:0 0 0 2px #fff}
 .gd-toast{position:absolute;left:50%;top:30%;z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:18px;background:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);animation:gd-pop .5s cubic-bezier(.3,1.6,.5,1) both;max-width:88%}
@@ -4298,6 +4301,11 @@ svg.il.zv image{image-rendering:auto}
 .pz-t{margin:0;color:#fff;font:900 17px/1.3 var(--font-ui);text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.35)}
 .pz-sub{margin:0;color:rgba(255,255,255,.88);font:700 12.5px/1.35 var(--font-ui);text-align:center}
 .pz-ok{min-width:170px}
+.pz-row{display:flex;align-items:center;gap:10px}
+.pz-save{display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:#1F2A44;box-shadow:0 4px 12px -4px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s}
+.pz-save:active{transform:scale(.9)}.pz-save svg{width:26px;height:26px}.pz-save.busy{opacity:.6}
+.pz-save.ok{background:#2EC4A0;color:#fff;animation:pzSaved .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pzSaved{0%{transform:scale(.8)}100%{transform:scale(1)}}
 .pc-zoom.reveal .pz-card{animation:pz-flip 1.05s cubic-bezier(.2,.8,.3,1) both}
 @keyframes pz-flip{0%{transform:perspective(900px) rotateY(200deg) scale(.55);opacity:0}35%{opacity:1}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.pc-holo{animation:none}.pc-zoom.reveal .pz-card{animation:none}}
@@ -17315,16 +17323,17 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       try { Sound.fanfare ? Sound.fanfare() : Sound.pop(); } catch (e) { /* 무시 */ }
       setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3100);
     }
-    /* 벽 사진: 가구·버튼·창문을 가리지 않는 벽 자리 가운데 첫 빈 곳. 가장 최근 졸업생 + 사진 수 */
+    const wallCells = (fin) => fin.map((g) => `<span class="gp-cell">${photo(g)}<span class="gp-nm">${nameOf(g)}</span></span>`).join('');      // 323: 먼저 졸업한 펫부터 왼쪽에
+    /* 벽 사진: 가구·버튼·창문을 가리지 않는 벽 자리 가운데 첫 빈 곳. 졸업생마다 액자 하나 (많으면 작게·여러 줄) */
     function wallPhoto(E, fin) {
       const el = E.room.querySelector('.pr-grads'); if (!el) return;
       let away = false; try { away = typeof Village !== 'undefined' && Village.curId(Pet.S) !== Village.resId(Pet.S); } catch (e) { /* 무시 */ }      // 졸업 액자는 지금 사는 집 벽에만 (이사해도 옛 집·다른 집에는 안 남음 — 집이 아니라 사는 펫을 따라감)
       if (!fin.length || away) { el.hidden = true; return; }
-      const g = fin[fin.length - 1], key = g.gid + '|' + fin.length + '|' + frameId(g);      // 300단계: 액자를 바꾸면 벽에도 바로
+      const key = fin.map((g) => g.gid + ':' + frameId(g)).join('|');      // 300·323단계: 졸업생마다 액자 하나씩 (액자를 바꾸면 벽에도 바로)
       if (el.dataset.k !== key) {
-        el.dataset.k = key; checkMasks([frameId(g)]);
-        el.innerHTML = `${photo(g)}<span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
-        el.setAttribute('aria-label', `Graduation photo of ${g.name}${fin.length > 1 ? `, ${fin.length} photos` : ''}. Open the photo gallery`);
+        el.dataset.k = key; checkMasks(fin.map(frameId)); el.dataset.n = String(fin.length);
+        el.innerHTML = wallCells(fin);
+        el.setAttribute('aria-label', `Graduation photos: ${fin.map((g) => g.name || '').join(', ')}. Open the photo gallery`);
       }
       el.hidden = false; place(E, el);
     }
@@ -17332,20 +17341,26 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!GRAD_ON || !E || !E.room) return;
       const el = E.room.querySelector('.pr-grads'); if (!el) return;
       const fin = (list || []).filter((g) => g && g.breed); if (!fin.length) { el.hidden = true; return; }
-      const g = fin[fin.length - 1], key = (g.name || '') + '|' + fin.length + '|' + frameId(g) + '|' + g.breed;
+      const key = fin.map((g) => (g.name || '') + ':' + frameId(g) + ':' + g.breed).join('|');
       if (el.dataset.k !== key) {
-        el.dataset.k = key; checkMasks([frameId(g)]);
-        el.innerHTML = `${photo(g)}<span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
-        el.setAttribute('aria-label', `Graduation photo of ${g.name || ''}${fin.length > 1 ? `, ${fin.length} photos` : ''}. Open the classroom`);
+        el.dataset.k = key; checkMasks(fin.map(frameId)); el.dataset.n = String(fin.length);
+        el.innerHTML = wallCells(fin);
+        el.setAttribute('aria-label', `Graduation photos: ${fin.map((g) => g.name || '').join(', ')}. Open the classroom`);
       }
       el.hidden = false; place(E, el, pos || '');
     }
     function place(E, el, pos) {
       if (el.classList.contains('gp-lift')) return;
       const room = E.room.getBoundingClientRect(), stage = E.stage.getBoundingClientRect(); if (!stage.width) return;
-      const w = Math.round(Math.max(44, Math.min(68, stage.width * 0.2 * ROOM_S))), hgt = Math.round(w * 1.0);      // 거실 축소(ROOM_S)에 맞춰 벽 사진도 함께
+      const n = Math.max(1, +el.dataset.n || 1), base = Math.round(Math.max(44, Math.min(68, stage.width * 0.2 * ROOM_S))), GAP = 6;      // 거실 축소(ROOM_S)에 맞춰 벽 사진도 함께
+      const fl0 = E.room.querySelector('.pr-floorl'), wallH = (fl0 && fl0.getBoundingClientRect().height ? fl0.getBoundingClientRect().top : stage.top + stage.height * 0.48) - stage.top;
+      let cs = base, cols = n;      // 323: 졸업생 수만큼 — 벽 너비 60% · 벽 높이 45% 안에 가장 크게 들어가는 줄 수
+      for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), sz = Math.min(base, (stage.width * 0.6 - (c - 1) * GAP) / c, (wallH * 0.45 - (r - 1) * GAP) / r); if (c === 1 || sz >= cs - 0.5) { cs = sz; cols = c; } }      // 같은 크기면 옆으로 나란히
+      cs = Math.max(26, Math.floor(cs)); const rows = Math.ceil(n / cols);
+      const w = cols * cs + (cols - 1) * GAP, hgt = rows * cs + (rows - 1) * GAP;
+      el.style.setProperty('--gw', cs + 'px'); el.style.setProperty('--gc', String(cols));
       let sv = null; if (pos !== undefined) sv = pos; else { try { sv = Pet.kv.get('gp:pos'); } catch (e) { sv = null; } }      // 302단계: 옮겨 둔 자리 (친구 방 구경은 그 친구가 옮겨 둔 자리)
-      if (sv) { const [fx, fy] = String(sv).split(',').map(Number); if (isFinite(fx) && isFinite(fy)) { el.style.cssText = `left:${Math.max(0, Math.min(stage.width - w, fx * stage.width)).toFixed(1)}px;top:${Math.max(0, Math.min(stage.height - hgt, fy * stage.height)).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${w}px`; return; } }
+      if (sv) { const [fx, fy] = String(sv).split(',').map(Number); if (isFinite(fx) && isFinite(fy)) { el.style.cssText = `left:${Math.max(0, Math.min(stage.width - w, fx * stage.width)).toFixed(1)}px;top:${Math.max(0, Math.min(stage.height - hgt, fy * stage.height)).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${cs}px;--gc:${cols}`; return; } }
       const hud = [...E.room.querySelectorAll('.pr-gauges')].reduce((m, n) => Math.max(m, n.getBoundingClientRect().bottom), stage.top);      // 207단계: XP는 왼쪽 세로 막대 → 장애물로
       const fl = E.room.querySelector('.pr-floorl'), wallBottom = fl && fl.getBoundingClientRect().height ? fl.getBoundingClientRect().top : stage.top + stage.height * 0.48;
       const obs = [...E.room.querySelectorAll('.f-item[data-id], .pr-win, .pr-hud > .in-room:not([hidden]), .pr-hud > .pr-nav, .study-arrow, .rm-dog, .pr-xp:not([hidden]), .pr-xq:not([hidden]), .vs-tag, .vs-side')].map((n) => n.getBoundingClientRect()).filter((r) => r.width);
@@ -17357,7 +17372,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       }
       const hit = ([l, t]) => obs.reduce((a, r) => a + Math.max(0, Math.min(l + w, r.right) - Math.max(l, r.left)) * Math.max(0, Math.min(t + hgt, r.bottom) - Math.max(t, r.top)), 0);
       const best = cands.find((c) => hit(c) === 0) || cands.sort((a, b) => hit(a) - hit(b))[0] || [stage.left + stage.width * 0.05, top0];
-      el.style.cssText = `left:${(best[0] - stage.left).toFixed(1)}px;top:${(best[1] - stage.top).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${w}px`;
+      el.style.cssText = `left:${(best[0] - stage.left).toFixed(1)}px;top:${(best[1] - stage.top).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${cs}px;--gc:${cols}`;
     }
 
     /* ── 졸업사진 모아 보기 ── */
@@ -17869,12 +17884,48 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       unmount() { if (alOff) { alOff(); alOff = null; } const vv = document.getElementById('view'); if (vv) vv.classList.remove('al-view'); },
     };
     /* 크게 보기 (손가락·기울기에 따라 반짝임) */
+    /* 323단계: 포토카드를 그림 파일로 폰에 저장 — 카드 그림 + 별 + 아래 띠(내 펫 이름 · 받은 날짜). 아이폰은 공유 창(사진에 저장), 그 밖에는 내려받기(갤러리 Download) */
+    const SAVE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>';
+    const petNameNow = () => { try { return (Pet.S.dog && Pet.S.dog.name) || ''; } catch (e) { return ''; } };
+    async function cardBlob(c) {
+      const item = Series.describe(c), img = new Image(); img.src = item.file; await img.decode();
+      const W = 1080, cw = W - 120, ch = Math.round(cw * img.naturalHeight / img.naturalWidth), band = 190, H = 60 + ch + band;
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+      const rr = (x, y, w, hh, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+      g.save(); rr(60, 60, cw, ch, 44); g.clip(); g.drawImage(img, 60, 60, cw, ch); g.restore();
+      const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
+      const n = Math.max(1, Math.min(3, +item.rarity || 1));
+      g.font = '900 78px ' + font; g.textBaseline = 'top'; g.lineWidth = 10; g.lineJoin = 'round';
+      for (let k = 0; k < n; k++) { const x = 100 + k * 82; g.strokeStyle = 'rgba(120,80,0,.35)'; g.strokeText('★', x, 92); g.fillStyle = '#FFD23F'; g.fillText('★', x, 92); }
+      const name = petNameNow(), when = dateTx(c.t || Date.now());
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#1F2A44';
+      g.font = '900 64px ' + font; g.fillText(name || 'LingoPet', W / 2, 60 + ch + 96);
+      g.font = '800 40px ' + font; g.fillStyle = '#7A8194'; g.fillText(when + (name ? ' · LingoPet' : ''), W / 2, 60 + ch + 156);
+      return new Promise((res) => cv.toBlob((b) => res(b), 'image/png'));
+    }
+    async function saveCard(c, btn) {
+      if (btn.classList.contains('busy')) return; btn.classList.add('busy');
+      try {
+        const blob = await cardBlob(c); if (!blob) throw new Error('blob');
+        const d = new Date(c.t || Date.now()), ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const nm = (petNameNow() || 'LingoPet').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'LingoPet';
+        const file = new File([blob], `${nm}-${ymd}.png`, { type: 'image/png' });
+        const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        let done = false;
+        if (ios && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); done = true; } catch (e) { if (e && e.name === 'AbortError') { btn.classList.remove('busy'); return; } } }
+        if (!done) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+        try { Sound.chime(); } catch (e) { /* 무시 */ }
+        btn.classList.add('ok'); setTimeout(() => btn.classList.remove('ok'), 1600);
+      } catch (e) { try { Sound.error(); } catch (er) { /* 무시 */ } }
+      btn.classList.remove('busy');
+    }
     function zoom(c, title) {
       if (!c) return;
       const item = Series.describe(c);
       const subtitle = [item.holo ? 'Holographic' : '', c.t ? 'Collected ' + dateTx(c.t) : ''].filter(Boolean).join(' · ');
       const el = h('div', 'pc-zoom', `<div class="pz-shade"></div><div class="pz-box" role="dialog" aria-modal="true" aria-label="${esc(item.title)} photocard">${title ? `<p class="pz-t">${title}</p>` : ''}<div class="pz-card">${cardHTML(c, true)}</div>
-        <p class="pz-sub">${esc(subtitle)}</p><button class="cta pz-ok" type="button">${title ? 'Add to Album' : 'Close'}</button></div>`);
+        <p class="pz-sub">${esc(subtitle)}</p><div class="pz-row"><button class="cta pz-ok" type="button">${title ? 'Add to Album' : 'Close'}</button>${item.file ? `<button class="pz-save" type="button" aria-label="Save to phone">${SAVE_IC}</button>` : ''}</div></div>`);
       document.body.appendChild(el);
       const previous = document.activeElement;
       const card = el.querySelector('.pc');
@@ -17886,6 +17937,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       document.addEventListener('keydown', onKey);
       el.querySelector('.pz-shade').addEventListener('click', close);
       el.querySelector('.pz-ok').addEventListener('click', () => { Sound.tap(); close(); });
+      { const sv = el.querySelector('.pz-save'); if (sv) sv.addEventListener('click', () => { Sound.tap(); saveCard(c, sv); }); }      // 323: 폰(갤러리)에 저장 — 펫 이름·날짜를 찍어서
       if (item.holo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const tilt = e => {
           const r = card.getBoundingClientRect();

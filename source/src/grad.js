@@ -125,16 +125,17 @@
       try { Sound.fanfare ? Sound.fanfare() : Sound.pop(); } catch (e) { /* 무시 */ }
       setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3100);
     }
-    /* 벽 사진: 가구·버튼·창문을 가리지 않는 벽 자리 가운데 첫 빈 곳. 가장 최근 졸업생 + 사진 수 */
+    const wallCells = (fin) => fin.map((g) => `<span class="gp-cell">${photo(g)}<span class="gp-nm">${nameOf(g)}</span></span>`).join('');      // 323: 먼저 졸업한 펫부터 왼쪽에
+    /* 벽 사진: 가구·버튼·창문을 가리지 않는 벽 자리 가운데 첫 빈 곳. 졸업생마다 액자 하나 (많으면 작게·여러 줄) */
     function wallPhoto(E, fin) {
       const el = E.room.querySelector('.pr-grads'); if (!el) return;
       let away = false; try { away = typeof Village !== 'undefined' && Village.curId(Pet.S) !== Village.resId(Pet.S); } catch (e) { /* 무시 */ }      // 졸업 액자는 지금 사는 집 벽에만 (이사해도 옛 집·다른 집에는 안 남음 — 집이 아니라 사는 펫을 따라감)
       if (!fin.length || away) { el.hidden = true; return; }
-      const g = fin[fin.length - 1], key = g.gid + '|' + fin.length + '|' + frameId(g);      // 300단계: 액자를 바꾸면 벽에도 바로
+      const key = fin.map((g) => g.gid + ':' + frameId(g)).join('|');      // 300·323단계: 졸업생마다 액자 하나씩 (액자를 바꾸면 벽에도 바로)
       if (el.dataset.k !== key) {
-        el.dataset.k = key; checkMasks([frameId(g)]);
-        el.innerHTML = `${photo(g)}<span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
-        el.setAttribute('aria-label', `Graduation photo of ${g.name}${fin.length > 1 ? `, ${fin.length} photos` : ''}. Open the photo gallery`);
+        el.dataset.k = key; checkMasks(fin.map(frameId)); el.dataset.n = String(fin.length);
+        el.innerHTML = wallCells(fin);
+        el.setAttribute('aria-label', `Graduation photos: ${fin.map((g) => g.name || '').join(', ')}. Open the photo gallery`);
       }
       el.hidden = false; place(E, el);
     }
@@ -142,20 +143,26 @@
       if (!GRAD_ON || !E || !E.room) return;
       const el = E.room.querySelector('.pr-grads'); if (!el) return;
       const fin = (list || []).filter((g) => g && g.breed); if (!fin.length) { el.hidden = true; return; }
-      const g = fin[fin.length - 1], key = (g.name || '') + '|' + fin.length + '|' + frameId(g) + '|' + g.breed;
+      const key = fin.map((g) => (g.name || '') + ':' + frameId(g) + ':' + g.breed).join('|');
       if (el.dataset.k !== key) {
-        el.dataset.k = key; checkMasks([frameId(g)]);
-        el.innerHTML = `${photo(g)}<span class="gp-nm">${nameOf(g)}</span>${fin.length > 1 ? `<span class="gp-n">${fin.length}</span>` : ''}`;
-        el.setAttribute('aria-label', `Graduation photo of ${g.name || ''}${fin.length > 1 ? `, ${fin.length} photos` : ''}. Open the classroom`);
+        el.dataset.k = key; checkMasks(fin.map(frameId)); el.dataset.n = String(fin.length);
+        el.innerHTML = wallCells(fin);
+        el.setAttribute('aria-label', `Graduation photos: ${fin.map((g) => g.name || '').join(', ')}. Open the classroom`);
       }
       el.hidden = false; place(E, el, pos || '');
     }
     function place(E, el, pos) {
       if (el.classList.contains('gp-lift')) return;
       const room = E.room.getBoundingClientRect(), stage = E.stage.getBoundingClientRect(); if (!stage.width) return;
-      const w = Math.round(Math.max(44, Math.min(68, stage.width * 0.2 * ROOM_S))), hgt = Math.round(w * 1.0);      // 거실 축소(ROOM_S)에 맞춰 벽 사진도 함께
+      const n = Math.max(1, +el.dataset.n || 1), base = Math.round(Math.max(44, Math.min(68, stage.width * 0.2 * ROOM_S))), GAP = 6;      // 거실 축소(ROOM_S)에 맞춰 벽 사진도 함께
+      const fl0 = E.room.querySelector('.pr-floorl'), wallH = (fl0 && fl0.getBoundingClientRect().height ? fl0.getBoundingClientRect().top : stage.top + stage.height * 0.48) - stage.top;
+      let cs = base, cols = n;      // 323: 졸업생 수만큼 — 벽 너비 60% · 벽 높이 45% 안에 가장 크게 들어가는 줄 수
+      for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), sz = Math.min(base, (stage.width * 0.6 - (c - 1) * GAP) / c, (wallH * 0.45 - (r - 1) * GAP) / r); if (c === 1 || sz >= cs - 0.5) { cs = sz; cols = c; } }      // 같은 크기면 옆으로 나란히
+      cs = Math.max(26, Math.floor(cs)); const rows = Math.ceil(n / cols);
+      const w = cols * cs + (cols - 1) * GAP, hgt = rows * cs + (rows - 1) * GAP;
+      el.style.setProperty('--gw', cs + 'px'); el.style.setProperty('--gc', String(cols));
       let sv = null; if (pos !== undefined) sv = pos; else { try { sv = Pet.kv.get('gp:pos'); } catch (e) { sv = null; } }      // 302단계: 옮겨 둔 자리 (친구 방 구경은 그 친구가 옮겨 둔 자리)
-      if (sv) { const [fx, fy] = String(sv).split(',').map(Number); if (isFinite(fx) && isFinite(fy)) { el.style.cssText = `left:${Math.max(0, Math.min(stage.width - w, fx * stage.width)).toFixed(1)}px;top:${Math.max(0, Math.min(stage.height - hgt, fy * stage.height)).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${w}px`; return; } }
+      if (sv) { const [fx, fy] = String(sv).split(',').map(Number); if (isFinite(fx) && isFinite(fy)) { el.style.cssText = `left:${Math.max(0, Math.min(stage.width - w, fx * stage.width)).toFixed(1)}px;top:${Math.max(0, Math.min(stage.height - hgt, fy * stage.height)).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${cs}px;--gc:${cols}`; return; } }
       const hud = [...E.room.querySelectorAll('.pr-gauges')].reduce((m, n) => Math.max(m, n.getBoundingClientRect().bottom), stage.top);      // 207단계: XP는 왼쪽 세로 막대 → 장애물로
       const fl = E.room.querySelector('.pr-floorl'), wallBottom = fl && fl.getBoundingClientRect().height ? fl.getBoundingClientRect().top : stage.top + stage.height * 0.48;
       const obs = [...E.room.querySelectorAll('.f-item[data-id], .pr-win, .pr-hud > .in-room:not([hidden]), .pr-hud > .pr-nav, .study-arrow, .rm-dog, .pr-xp:not([hidden]), .pr-xq:not([hidden]), .vs-tag, .vs-side')].map((n) => n.getBoundingClientRect()).filter((r) => r.width);
@@ -167,7 +174,7 @@
       }
       const hit = ([l, t]) => obs.reduce((a, r) => a + Math.max(0, Math.min(l + w, r.right) - Math.max(l, r.left)) * Math.max(0, Math.min(t + hgt, r.bottom) - Math.max(t, r.top)), 0);
       const best = cands.find((c) => hit(c) === 0) || cands.sort((a, b) => hit(a) - hit(b))[0] || [stage.left + stage.width * 0.05, top0];
-      el.style.cssText = `left:${(best[0] - stage.left).toFixed(1)}px;top:${(best[1] - stage.top).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${w}px`;
+      el.style.cssText = `left:${(best[0] - stage.left).toFixed(1)}px;top:${(best[1] - stage.top).toFixed(1)}px;width:${w}px;height:${hgt}px;--gw:${cs}px;--gc:${cols}`;
     }
 
     /* ── 졸업사진 모아 보기 ── */
