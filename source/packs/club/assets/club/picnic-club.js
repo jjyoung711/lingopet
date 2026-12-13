@@ -313,8 +313,20 @@
       if(edit){if(previewSuppression===id){previewSuppression=null;return;}selected=id;editControls();return;}
       if(performance.now()<noClickUntil)return;
       if(selected){selected=null;editControls();}
+      /* 12.77.5: 클럽 가구도 누르면 애정도 +1 (마당·바닷가·캠핑장과 같은 규칙: 장소마다 하루 3번) */
+      try{const r=Pet.picnicAff('club');if(r&&r.ok&&r.gain>0)affPop();}catch(_){}
       ctrl.activate(id);
     });
+    function affPop(){
+      try{
+        const e=document.createElement('i');e.className='pk-aff';
+        e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.9A5 5 0 0 1 12 6.1a5 5 0 0 1 8.4 6.8z" fill="#FF6F91"/></svg><b>+1</b>';
+        const fr=field.getBoundingClientRect(),pr=petHandle.hidden?null:petHandle.getBoundingClientRect();
+        e.style.left=(pr?pr.left+pr.width/2-fr.left:fr.width/2)+'px';e.style.top=Math.max(4,(pr?pr.top-fr.top:fr.height*.5)-6)+'px';
+        field.appendChild(e);setTimeout(()=>e.remove(),1500);
+        try{Sound.pop();}catch(_){}
+      }catch(_){}
+    }
     on(hits,'keydown',e=>{
       if(!edit||loading||!live())return;const b=e.target.closest('button[data-id]');if(!b)return;
       const i=records().find(v=>v.id===b.dataset.id);if(!i)return;

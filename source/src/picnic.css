@@ -32,7 +32,7 @@
 .app[data-screen="picnic"] .top{position:relative;z-index:30}
 .pk-scene .pk-room>.pk-hud{top:var(--hud,70px);padding-top:0}
 .pk-scene .pk-room{background:#CFE7F2}
-.pk-stage{position:absolute;inset:0;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;isolation:isolate}
+.pk-stage{position:absolute;inset:0;overflow:hidden;overflow:clip;touch-action:manipulation;-webkit-user-select:none;user-select:none;isolation:isolate}
 .pk-bg{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none;z-index:0}
 .pk-layer{position:absolute;inset:0}      /* 298단계: z-index 없음 — 가구(앞면·풀장 테두리)와 펫이 같은 층에서 앞뒤를 가림 (예전엔 펫이 늘 모든 가구 위) */
 .pk-it{position:absolute;pointer-events:none}

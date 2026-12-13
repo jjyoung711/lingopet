@@ -490,12 +490,20 @@
           pose(s);
           front.g.clearRect(0, 0, eng.size, eng.size); eng.paintFront(front.g, v, art, s);
         }
-        const restore = () => {
+        const restore = (cut) => {
           if (run) run.cancel();
           back.c.remove(); front.c.remove(); sp.remove(); if (baseImg) baseImg.style.opacity = '';
           P.el.classList.remove('pk-yride'); P.el.style.visibility = ''; ['--yr', '--ysx', '--ysy', '--yo'].forEach((n) => P.el.style.removeProperty(n)); body.classList.remove('walk');
           scene.ypState = null;
-          if (st === scene) { const gy = v.rig.bounds[3] - 0.006, [gx0, gyy] = bx.pt([Math.min(0.95, Math.max(0.05, last.x)), Math.max(last.y, gy)]); setPet(cxw(gx0, petW()), Math.min(st.H * 0.99, gyy), baseH(), bx.z + 1); }      // 펫은 그 자리 땅 위로
+          if (st === scene) {
+            const gy = v.rig.bounds[3] - 0.006, [gx0, gyy] = bx.pt([Math.min(0.95, Math.max(0.05, last.x)), Math.max(last.y, gy)]), gx = cxw(gx0, petW()), gY = Math.min(st.H * 0.99, gyy);
+            const [cx0, cy] = bx.pt([last.x, last.y]);
+            /* 12.77.5: 타는 도중에 끊기면(다른 가구를 누름) 높은 데에서 땅으로 '순간이동'하지 않음 — 타던 자리에 두고, 다음 걸음 앞에 뛰어내리게 함 */
+            if (cut === true && !RM_() && gY - cy > baseH() * 0.22) {
+              setPet(cxw(cx0, petW()), cy, baseH(), bx.z + 1);
+              const out = () => hopTo(gx, gY, baseH(), bx.z + 1, cy - baseH() * 0.12); out.z = -1; P.out = out;
+            } else setPet(gx, gY, baseH(), bx.z + 1);      // 펫은 그 자리 땅 위로
+          }
         };
         st.endAction = restore; scene.ypOn = v.id;
         try {
@@ -516,12 +524,18 @@
       /* 가구를 짧게 누름 → 펫이 입구·접근점까지 걸어가서 그 가구의 동작 */
       async function act(id, isBall) {
         const bx = st.boxes[id]; if (!bx) return;
+        if (!bx.v.prop && C.famOf(bx.v).kind === 'display') {      // 12.77.5: 장식(조각상)은 통통 튀기만 — 지금 하던 놀이를 끊지 않음 (풀장에서 놀다가 조각상을 누르면 펫이 튀어나오던 것)
+          { let r = null; try { r = Pet.picnicAff(st.dest); } catch (e) { r = null; } if (r && r.ok && r.gain > 0) affPop(); }
+          try { Sound.tap(); } catch (e) { /* 무시 */ } const it = st.layer.querySelector(`.pk-it[data-id="${id}"]`); if (it) { it.classList.remove('pk-bop'); void it.offsetWidth; it.classList.add('pk-bop'); } return;
+        }
         st.lastAct = Date.now() + 15000;      // 놀이 중에는 저절로 돌아다니지 않음 (돌아다니기가 놀이를 끊지 않게)
         stopYardAction();
         const scene = st;
         const tok = ++st.token, ok = () => st === scene && st.token === tok, v = bx.v, kind = v.prop ? v.kind : C.famOf(v).kind, A = v.prop ? v.act : (C.famOf(v).act || {});
         const fitH = () => baseH();      // 302: 놀이 중에도 펫 몸집은 땅에서와 같게 (기구 크기에 맞춰 줄이지 않음)
-        const near = () => { const [gx, gy] = [bx.gx + bx.sz * 0.36 * (st.pet.x < bx.gx ? -1 : 1), Math.min(st.H * 0.985, bx.gy + 4)]; return [Math.min(st.W - 20, Math.max(20, gx)), gy]; };
+        /* 12.77.5: 서는 자리가 맨 아래 가운데의 Bring Home 단추 밑이면 가구 반대쪽에 섬 (작은 펫이 단추에 다 가려졌음) */
+        const underHome = (x, y) => { try { const hb = st.root.querySelector('.pk-home'); if (!hb) return false; const r = hb.getBoundingClientRect(), s = st.stage.getBoundingClientRect(), pad = baseH() * st.pet.ar * 0.3; return y > r.top - s.top + 6 && x > r.left - s.left - pad && x < r.right - s.left + pad; } catch (e) { return false; } };
+        const near = () => { const gy = Math.min(st.H * 0.995, bx.gy + 4), sd = st.pet.x < bx.gx ? -1 : 1, at = (d) => Math.min(st.W - 20, Math.max(20, bx.gx + bx.sz * 0.36 * d)); return [underHome(at(sd), gy) && !underHome(at(-sd), gy) ? at(-sd) : at(sd), gy]; };      // 12.77.5: 0.985 → 0.995 — 가구를 맨 아래(0.985)에 두면 서는 자리가 가구와 같은 높이가 돼 앞면(풀장 테두리) 뒤로 숨었음. 가구보다 조금 아래에 서야 앞에 그려짐
         expr('normal');
         { let r = null; try { r = Pet.picnicAff(st.dest); } catch (e) { r = null; } if (r && r.ok && r.gain > 0) affPop(); }      // 298·323단계: 어떤 가구든 누르면 애정도 +1 (장소마다 하루 3번)
         if (kind === 'play') { await playEquip(bx, ok, scene); return; }      // 298단계: 트램폴린·그네·미끄럼틀
@@ -587,10 +601,16 @@
               if (!ring) { ring = mk('i', 'pk-ring'); scene.layer.appendChild(ring); }
               const w = pet.h * pet.ar * 1.05; ring.style.cssText = `left:${(pet.x - w / 2).toFixed(1)}px;top:${(py - (pet.h - keepH) - w * 0.09).toFixed(1)}px;width:${w.toFixed(1)}px;height:${(w * 0.18).toFixed(1)}px;z-index:${bx.z + 2};opacity:${Math.min(1, f * 1.4).toFixed(2)}`;
             };
-            const restore = () => {
+            const restore = (cut) => {
               player.stop(host); effects.forEach(node => node.remove());
               pet.el.style.clipPath = ''; if (ring) { ring.remove(); ring = null; }
-              if (st === scene) setPet(nx, ny, H0, flat ? bx.z + 1 : null);      // 해변 모래성: 놀이가 끝나도 펫은 모래성 앞 (예전엔 땅 자리 기준이라 모래성 뒤로 숨음)
+              if (st !== scene) return;
+              /* 12.77.5: 놀이 도중에 끊기면(다른 가구를 누름) 안에 있던 자리에서 곧바로 테두리 밖으로 옮기지 않음(순간이동처럼 보였음) — 그 자리에 두고, 다음 걸음 앞에 뛰어나오게 함 */
+              if (cut === true && !flat && !RM_() && Math.hypot(pet.x - nx, pet.y - ny) > Math.max(10, bx.sz * 0.1)) {
+                const apex = Math.min(ny, pet.y, key === 'pool' ? wl : pet.y) - bx.sz * 0.07, out = () => hopTo(nx, ny, H0, null, apex);
+                out.z = bx.z + 1; pet.out = out; setPet(pet.x, pet.y, pet.h, bx.z + 1); return;
+              }
+              setPet(nx, ny, H0, flat ? bx.z + 1 : null);      // 해변 모래성: 놀이가 끝나도 펫은 모래성 앞 (예전엔 땅 자리 기준이라 모래성 뒤로 숨음)
             };
             await walkTo(nx, ny);
             if (!ok()) return;
@@ -630,7 +650,7 @@
           }
         }
         if (inside) {      // 300단계: 옆까지 걸어간 뒤 뛰어올라 앉기·뛰어들기 (텐트는 입구 앞에서 곧장 안으로) — 나올 때도 같은 길로
-          const door = kind === 'nap' && !!v.front, gy = Math.min(st.H * 0.985, bx.gy + 4), [nx, ny] = door ? [fx0, gy] : near(), zIn = bx.z + 1, apex = fy0 - H2 * 0.22;
+          const door = kind === 'nap' && !!v.front, gy = Math.min(st.H * 0.995, bx.gy + 4), [nx, ny] = door ? [fx0, gy] : near(), zIn = bx.z + 1, apex = fy0 - H2 * 0.22;
           await walkTo(nx, ny); if (!ok()) return;
           if (door) await walkTo(fx0, fy0, H2, zIn); else await hopTo(fx0, fy0, H2, zIn, apex);
           if (!ok()) return;
@@ -691,7 +711,7 @@
           clearTimeout(d.timer); clearTimeout(d.hold); { const el = itEl(d.id); if (el) el.classList.remove('pk-hold'); }
           if (!d.lift) return;                                              // 톡 누르기 → click에서 놀기
           if (!st.edit) { st.noClick = true; setTimeout(() => { if (st) st.noClick = false; }, 450); }      // 꾹 누른 뒤에는 놀기를 하지 않음
-          if (d.moved) { const at = Pet.S.picnic.scene[st.dest].items[d.id]; Pet.picnicMove(d.id, at.x, at.y); drawItems(); unhide(); try { Sound.bounce ? Sound.bounce(0.5) : Sound.tap(); } catch (er) { /* 무시 */ } return; }
+          if (d.moved) { const at = Pet.S.picnic.scene[st.dest].items[d.id]; Pet.picnicMove(d.id, at.x, at.y); drawItems(); unhide(true); try { Sound.bounce ? Sound.bounce(0.5) : Sound.tap(); } catch (er) { /* 무시 */ } return; }
           if (!st.edit) drawItems(); storeTag(d.id);      // 300단계: 꾹 누른 뒤 그대로 떼면 그 가구 위에 Store (이동 단추·보관 상자 없이)
         };
         document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
@@ -745,7 +765,7 @@
       }
       function stopYardAction() {
         if (!st) return;
-        if (st.endAction) st.endAction();
+        if (st.endAction) st.endAction(true);      // true = 도중에 끊김
         st.endAction = null;
       }
       function setEdit(on) {
@@ -787,9 +807,10 @@
         }
         return best;
       }
-      function unhide() {      // 지금 자리가 가구 뒤에 가려져 있으면 보이는 자리로
+      function unhide(walk) {      // 지금 자리가 가구 뒤에 가려져 있으면 보이는 자리로
         if (!st || st.pet.out || st.lifted || st.edit || covered(st.pet.x, st.pet.y) <= 0.3) return;
-        const q = freeSpot(); if (q) setPet(q[0], q[1]);
+        const q = freeSpot(); if (!q) return;
+        if (walk && !RM_()) { st.token++; expr('normal'); walkTo(q[0], q[1]); } else setPet(q[0], q[1]);      // 12.77.5: 가구를 옮긴 뒤에는 걸어서 나옴 (예전엔 순간이동)
       }
       function idle() {      // 가끔 빈 땅으로 몇 걸음 (놀이 중이 아닐 때만)
         if (!st) return;
@@ -813,6 +834,7 @@
             <button class="fo-back pk-home" type="button" aria-label="Bring Home">${IC.back}<span>Bring Home</span></button></div></div>`);
           v.appendChild(sec);
           st = { v: w, dest, root: sec, stage: sec.querySelector('.pk-stage'), bgEl: sec.querySelector('.pk-bg'), layer: sec.querySelector('.pk-layer'), token: 0, edit: false, timers: [], boxes: {}, lastAct: Date.now() };
+          { const sg = st.stage; sg.addEventListener('scroll', () => { if (sg.scrollLeft || sg.scrollTop) { sg.scrollLeft = 0; sg.scrollTop = 0; } }); }      // 12.77.5: 장면이 옆·위로 밀리면 곧바로 제자리 (화면 밖에 걸친 가구 단추가 초점을 받을 때 등) — 밀린 채로는 가구·펫·효과 자리가 어긋남
           st.pet = petEl(); st.layer.parentNode.appendChild(st.pet.el); st.pet.el.style.position = 'absolute';
           geo(); drawItems();
           const start = () => { if (!st) return; geo(); drawItems(); const sp = Pet.spot(dest); if (sp) { const q = pkFloor({ x: sp[0] * st.W, y: sp[1] * st.H }); setPet(q.x, q.y); } else setPet(st.W * 0.5, st.H * Math.min(0.92, st.g.top + 0.42)); unhide(); };      // 299단계: 들어 옮겨 둔 자리

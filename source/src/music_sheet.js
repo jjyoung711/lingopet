@@ -52,7 +52,7 @@
         ${AudioHub.mixable ? `<div class="ms-set mx"><label class="ms-row"><span>Mix with Other Apps</span><input type="checkbox" class="sw mx" aria-label="Mix with other apps"${AudioHub.cfg.mix ? ' checked' : ''}></label></div>` : ''}
         ${PetAlarm.shown() ? `<div class="ms-set al"><label class="ms-row"><span>Pet Alarm</span><input type="checkbox" class="sw al" aria-label="Pet Alarm"${PetAlarm.isOn() ? ' checked' : ''}></label><p class="ms-am" role="status" aria-live="polite"></p></div>` : ''}
         <h4 class="ms-h">Music</h4>
-        <ul class="ms-list" role="radiogroup" aria-label="Music">${AudioHub.TRACKS.map((t) => `<li><button type="button" class="ms-tr" role="radio" data-id="${t.id}"><span class="ic">${ART[t.id]}</span><b>${t.name}</b><span class="ck">${CHECK}</span></button><button type="button" class="ms-pv" data-id="${t.id}" data-n="${t.name}">${PLAY}</button></li>`).join('')}</ul>
+        <ul class="ms-list" role="radiogroup" aria-label="Music">${AudioHub.TRACKS.filter((t) => !t.game).map((t) => `<li><button type="button" class="ms-tr" role="radio" data-id="${t.id}"><span class="ic">${ART[t.id]}</span><b>${t.name}</b><span class="ck">${CHECK}</span></button><button type="button" class="ms-pv" data-id="${t.id}" data-n="${t.name}">${PLAY}</button></li>`).join('')}</ul>
         <h4 class="ms-h">Reward Code</h4>
         <form class="ms-code" autocomplete="off"><input type="text" class="ms-ci" placeholder="Enter a code" aria-label="Reward code" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32"><button type="submit" class="ms-cb">Redeem</button></form>
         <p class="ms-cm" role="status" aria-live="polite"></p>

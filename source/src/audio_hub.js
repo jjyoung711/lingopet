@@ -15,6 +15,12 @@
       { id: 'jazz', name: 'Jazz', tag: 'Swing', file: 'bgm/jazz.mp3', len: 32 * 240 / 116, gain: 0.44 },
       { id: 'kpop', name: 'K-Pop', tag: 'Dance pop', file: 'bgm/kpop.mp3', len: 32 * 240 / 120, gain: 0.42 },      // 228단계: 가사 없는 K-팝풍
       { id: 'kfolk', name: 'K-Folk', tag: 'Arirang', file: 'bgm/kfolk.mp3', len: 32 * 180 / 81, gain: 0.44 },      // 229단계: 본조 아리랑 선율 (가야금·대금·세마치 장단)
+      /* 12.77.5: 게임 전용 배경음악 — 고르는 목록에는 안 나오고(game), 그 게임에 들어가 있는 동안에만 내가 고른 곡 대신 나옴 (build/bgm_src/game_*.py 로 직접 만든 곡) */
+      { id: 'g-yut', name: 'Yut', tag: 'Jajinmori', file: 'bgm/game-yut.mp3', len: 24 * 12 * (60 / 100 / 3), gain: 0.42, game: true },            // 윷놀이: 자진모리장단 · 소금·가야금·장구 (신명 나게)
+      { id: 'g-omok', name: 'Omok', tag: 'Daegeum', file: 'bgm/game-omok.mp3', len: 16 * 240 / 63, gain: 0.46, game: true },                      // 오목: 대금·가야금 (잔잔하고 서정적으로)
+      { id: 'g-lingocard', name: 'LingoCard', tag: 'Space pop', file: 'bgm/game-lingocard.mp3', len: 32 * 240 / 118, gain: 0.38, game: true },    // 링고카드: 스페이스 팝·시티팝
+      { id: 'g-gostop', name: 'Go-Stop', tag: 'Ppongjjak', file: 'bgm/game-gostop.mp3', len: 32 * 240 / 128, gain: 0.40, game: true },            // 고스톱: 흥겨운 뽕짝풍 (아코디언)
+      { id: 'g-hail', name: 'Hangul Hail', tag: 'Arcade', file: 'bgm/game-hail.mp3', len: 32 * 240 / 138, gain: 0.38, game: true },               // 한글 우박: 통통 튀는 오락실풍 (얼음 종소리)
     ];
     const T = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
     /* master = 앱 전체 음량(배경음악·효과음·발음에 모두 곱해짐). 켬/끔 스위치는 없음: 음량 0 = 꺼짐 (bgmOn·sfxOn은 음량에서 따라 나오는 값) */
@@ -25,7 +31,7 @@
       let bgmVol = num(o.bgmVol, DEF.bgmVol), sfxVol = num(o.sfxVol, DEF.sfxVol);
       if (o.bgmOn === false) bgmVol = 0;                          // 예전에 '끔'으로 저장된 값 → 음량 0
       if (o.sfxOn === false) sfxVol = 0;
-      return { track: T[o.track] ? o.track : DEF.track, master: num(o.master, DEF.master), bgmOn: bgmVol > 0, bgmVol, sfxOn: sfxVol > 0, sfxVol, voiceVol: num(o.voiceVol, DEF.voiceVol), mix: o.mix === true };
+      return { track: T[o.track] && !T[o.track].game ? o.track : DEF.track, master: num(o.master, DEF.master), bgmOn: bgmVol > 0, bgmVol, sfxOn: sfxVol > 0, sfxVol, voiceVol: num(o.voiceVol, DEF.voiceVol), mix: o.mix === true };
     }
     function load() {
       let o = null;
@@ -55,8 +61,9 @@
 
     /* ───────── 배경음악: 재생기 하나 ───────── */
     let hidden = false, solo = false, tok = 0, node = null, nodeId = '', t0 = 0, off0 = 0, preview = null, failed = {}, starts = 0;
+    let gameId = '';      // 12.77.5: 지금 들어가 있는 게임의 전용 곡 (없으면 '')
     const bufs = new Map(), loading = {};
-    const want = () => (preview ? preview.id : cfg.track);
+    const want = () => (preview ? preview.id : gameId || cfg.track);      // 미리 듣기 > 게임 전용 곡 > 내가 고른 곡
     const audible = () => !solo && (preview ? true : cfg.bgmOn);     // solo = 리듬 게임이 자기 트랙 하나만 트는 동안
     const voiceLevel = () => cfg.voiceVol * cfg.master;
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -105,7 +112,7 @@
       else {
         const b = failed[id] ? null : await fetchBuf(id);
         if (my !== tok) return;
-        if (!b || !startNode(id, b, at)) { failed[id] = true; if (!preview && cfg.track === id) { Sound.proc(true); } emit(); }      // 음원을 못 불렀으면 조용히 두지 않고 Original로
+        if (!b || !startNode(id, b, at)) { failed[id] = true; if (gameId === id && !preview) { gameId = ''; emit(); sync(); return; } if (!preview && cfg.track === id) { Sound.proc(true); } emit(); }      // 게임 곡을 못 불렀으면 내가 고른 곡으로      // 음원을 못 불렀으면 조용히 두지 않고 Original로
       }
       applyLevels(0); Sound.setBgm({ fade: 1, tc: 0.16 });
       emit();
@@ -355,13 +362,28 @@
       else sync();
     });
     window.addEventListener('pagehide', () => voiceReset());
-    return {
+    /* 12.77.5: 게임에 들어가면 그 게임의 곡으로 — 윷놀이·오목·고스톱·링고카드는 게임 화면(iframe)이 붙어 있는 동안, 한글 우박은 그 화면이 열려 있는 동안 */
+    const GAME_BGM = { yut: 'g-yut', omok: 'g-omok', gostop: 'g-gostop', lingocard: 'g-lingocard' };
+    let gameRaf = 0;
+    const gameScan = () => {
+      gameRaf = 0; let id = '';
+      for (const f of document.getElementsByTagName('iframe')) { const m = /(?:^|\/)(yut|omok|gostop|lingocard)\/game\//.exec(f.getAttribute('src') || ''); if (m && f.isConnected) { id = GAME_BGM[m[1]]; break; } }
+      if (!id) { const a = document.getElementById('app'); if (a && a.dataset.screen === 'hail') id = 'g-hail'; }
+      try { api.game(id); } catch (e) { /* 무시 */ }
+    };
+    const gameWatch = () => { if (!gameRaf) gameRaf = requestAnimationFrame(gameScan); };
+    const gameInit = () => { try { new MutationObserver(gameWatch).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-screen', 'src'] }); gameWatch(); } catch (e) { /* 무시 */ } };
+    if (document.body) gameInit(); else document.addEventListener('DOMContentLoaded', gameInit);
+    const api = {
       TRACKS, get cfg() { return cfg; }, get mixable() { return !!(IOS && navigator.audioSession); }, set, on(f) { subs.add(f); return () => subs.delete(f); },
       /* 저장된 계정 설정을 불러왔을 때 (계정 값이 있으면 그것을 따름) */
       adopt(o) { if (!o || typeof o !== 'object') return; const p = {}; for (const k in o) if (o[k] !== undefined) p[k] = o[k]; const c = clean(Object.assign({}, cfg, p)); if (JSON.stringify(c) === JSON.stringify(cfg)) return; cfg = c; applySession(); try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* 무시 */ } emit(); sync(); },
       kick() { applyLevels(0); sync(); },
       /* 리듬 게임: 평소 배경음악을 멈추고(on) 게임이 끝나면 원래대로(off). 게임의 비트는 Sound.beatOut()으로 따로 남 */
       solo(on) { on = !!on; if (solo === on) return; solo = on; sync(); },
+      /* 12.77.5: 게임 전용 배경음악 — game('g-yut') 로 켜고 game('') 로 내가 고른 곡으로 돌아감 (음량·끔 설정은 그대로 따름) */
+      game(id) { id = id && T[id] && T[id].game && !failed[id] ? id : ''; if (gameId === id) return; gameId = id; if (id) fetchBuf(id).catch(() => {}); sync(); },
+      get gaming() { return gameId; },
       get soloing() { return solo; },
       musicLevel: () => cfg.bgmVol * cfg.master, voiceLevel, beatLevel: () => Sound.beatLevel(), fxLevel: () => Sound.fxGain(),                              // 첫 터치로 소리가 풀린 뒤, 또는 오디오 장치가 새로 만들어진 뒤
       lost() { node = null; bufs.clear(); },
@@ -375,5 +397,6 @@
       /* 예전 이름 (다른 코드가 부름) */
       add() {}, claim() {}, stopAll() { voiceReset(); },
     };
+    return api;
   })();
   window.__audio = AudioHub;                                         // 확인용
