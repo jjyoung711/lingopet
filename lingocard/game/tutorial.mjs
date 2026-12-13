@@ -6,7 +6,8 @@ import * as R from './rules.mjs';
 import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, crumple, popPoints, Snd } from './cards.mjs';
 const kc = (c) => { const k = document.createElement('i'); k.className = 'kc sc-' + c.s; k.innerHTML = `<img src="${ART(c)}" alt=""><b>${c.r}</b>`; return k; };      // 324: 게임 친구 칸과 같은 작은 카드
 
-const P = (s, r, b, m) => ({ s, r, b: b || 'maltese', st: 'adult', m: m || R.FREE[s][r === 1 ? 0 : r === 2 ? 1 : 3] });      // 연습 카드 (펫은 예시 그림)
+const ALT2 = {};      // 324: 2성 예시는 두 그림을 번갈아 (같은 그림 두 장이 나란히 안 보이게)
+const P = (s, r, b, m) => ({ s, r, b: b || 'maltese', st: 'adult', m: m || R.FREE[s][r === 1 ? 0 : r === 2 ? ((ALT2[s] = !ALT2[s]) ? 1 : 2) : 3] });      // 연습 카드 (펫은 예시 그림)
 const TITLES = ['화면 보기', '카드 종류', '내 차례에 할 일', '가져오기', '붙이기', '정리', '모아서 한 번에', '컬러 왕', '네 컬러 모두', '친구 칸 읽기', '앨범 칸 읽기', '카드 더미', '남은 카드는 감점', '지금 붙일까, 더 모을까?', '컬러 왕은 별 싸움', '비밀 목표', '직접 해 볼까요?', `모두 ${R.TURNS}번씩 하면 끝`];      // 324단계: 한 내용 = 한 페이지, 설명은 완전한 문장
 const N = TITLES.length, LAST = N - 1, PRACTICE = TITLES.indexOf('직접 해 볼까요?');
 const SEATS2 = [{ name: '나', pet: 'maltese' }, { name: '친구', pet: 'ragdoll' }];
@@ -46,7 +47,7 @@ function albumSlot(sc, ex) {      // 게임의 앨범 칸과 같은 모양: 큰 
 const S1CAP = ['맨 위는 친구 자리예요. 친구의 점수와 가져간 카드가 보여요.', '가운데는 진열대예요. 모두가 여기서 카드를 가져가요.', '그 아래는 내 앨범이에요. 컬러마다 모은 별이 보여요.', '맨 아래는 내 카드예요. 내 손에 든 카드예요.'];      // 324: 1쪽 설명 (하나씩)
 const TIDY = ['친구 칸을 보면, 친구가 초록 카드를 모으고 있어요.', '진열대에 친구에게 필요한 초록 카드가 있어요.', '정리를 하면 내 카드 한 장과 그 카드를 함께 버릴 수 있어요.', '이제 친구는 그 초록 카드를 가져갈 수 없어요. 정리는 친구를 막을 때 써요.'];      // 324: 정리 쪽 설명 (하나씩)
 const KINGCAP = ['나는 파랑 카드 3장을 붙였어요. 별을 모두 더하면 6개예요.', '친구는 파랑 카드 2장을 붙였어요. 별을 더하면 4개예요.', `별이 더 많은 내가 파랑 왕이에요. 게임이 끝나면 ${R.KING}점을 더 받아요.`, '만약 친구도 별이 6개라면, 둘 다 왕이 아니에요.', `컬러마다 별을 더해서, 가장 많은 사람이 그 컬러의 왕이 돼요.`];      // 324
-const ALLCAP = ['내 앨범의 노랑, 파랑, 보라, 초록 칸에 카드를 한 번씩 붙여 볼까요?', `네 칸에 모두 한 번 이상 붙이면, 게임이 끝날 때 ${R.COMPLETE}점을 더 받아요. 왕이 아니어도 받아요.`];      // 324: 왕과 헷갈리지 않게
+const ALLCAP = ['게임 화면 가운데의 네 칸이 내 앨범이에요. 컬러마다 카드를 한 번씩 붙여 볼까요?', `네 칸을 모두 채우면, 게임이 끝날 때 ${R.COMPLETE}점을 더 받아요. 왕이 아니어도 받아요.`];      // 324: '내 앨범'이 무엇인지 먼저
 const DECKCAP = ['진열대 옆에 카드 더미가 있어요. 숫자는 더미에 남은 카드 장수예요.', '더미 맨 위 카드는 모두에게 보여요. 다음에 진열대로 나올 카드예요.', '누가 진열대에서 카드를 가져가면 빈자리가 생겨요.', '그러면 더미 맨 위 카드가 진열대 맨 오른쪽으로 와요.', '더미를 누르면 남은 카드를 컬러별로 볼 수 있어요.'];      // 324
 const RESTCAP = ['게임이 끝났어요. 내 손에 카드가 3장 남았어요.', `손에 남은 카드는 한 장마다 ${R.REST}점씩 빠져요.`, '게임하는 동안 내 카드 옆의 빨간 숫자가 빠질 점수를 알려 줘요.', '그래서 내 마지막 차례에는 새 카드를 받지 않아요. 끝나기 전에 손에 든 카드를 붙여 두세요.'];
 const GOALCAP = ['게임을 시작하면, 나만 아는 목표 컬러를 하나 받아요.', '목표 표시는 카드 위의 컬러 이름과 똑같아요. 이번 목표는 보라예요.', '목표는 게임하는 동안 화면 맨 위에 계속 보여요.', `게임이 끝났을 때 내가 보라 왕이면 ${R.GOAL}점을 더 받아요.`, '목표는 게임이 끝나면 모두에게 공개돼요.'];
@@ -268,25 +269,31 @@ export function openTutorial(root, { onClose }) {
       end(o) { if (o.extra.el) o.extra.el.remove(); o.me.ln.classList.add('on', 'win'); o.fr.ln.classList.add('on'); o.me.sum.textContent = 6; o.fr.sum.textContent = 4; o.me.got.innerHTML = `<i class="crown">${IC.crown}</i>+${R.KING}`; o.same.textContent = '별이 같으면 왕이 없어요.'; o.same.classList.remove('hit'); o.cap.textContent = KINGCAP[4]; },
       text: `게임이 끝나면 컬러마다 앨범에 붙인 별을 더해요. 별이 가장 많은 사람이 그 컬러의 왕이 되어 ${R.KING}점을 받아요. 별이 같으면 왕이 없어요.`,
     },
-    { // 네 컬러 모두 — 324: 컬러가 하나씩 채워지고 마지막에 +3
+    { // 네 컬러 모두 — 324: 게임 화면 가운데의 '내 앨범' 네 칸이 하나씩 채워지고 마지막에 완성 +3 (게임과 같은 모양)
       build(pg) {
-        const st = h('div', 'tstage s6b');
-        const done = h('section', 'tbonus tb-all on');
-        const ttl = h('h3', '', `네 컬러 모두 <b>+${R.COMPLETE}</b>`); ttl.style.opacity = '0'; done.append(ttl);
-        const al = h('div', 'tall'), slots = [];
-        R.SCENES.forEach((sc, k) => { const sl = h('div', 'tal-s'); sl.append(sceneBadge(sc)); const c = cardEl(P(sc, k === 1 ? 2 : 1 + (k % 3), 'maltese')); const ok = h('i', 'ok', '✓'); sl.append(c, ok); al.append(sl); slots.push({ c, ok }); });
-        done.append(al); st.append(done); pg.stage.append(st);
+        const st = h('div', 'tstage');
+        const cards = R.SCENES.map((sc, k) => P(sc, [1, 2, 1, 2][k], 'maltese'));
+        const hd = row(cards, '', 56); hd.dataset.tag = '붙일 카드'; hd.classList.add('tagged');
+        const al = albumRow({}); al.dataset.tag = '내 앨범'; al.classList.add('tagged', 'tall-al');
+        st.append(hd, al); pg.stage.append(st);
         pg.cap.textContent = ALLCAP[0];
-        return { slots, ttl, cap: pg.cap };
+        return { cards, hd, al, cap: pg.cap };
       },
       async play(o, t) {
-        o.slots.forEach((x) => { x.c.style.opacity = '.12'; x.ok.style.opacity = '0'; }); o.ttl.style.opacity = '0'; o.cap.textContent = ALLCAP[0]; say(ALLCAP[0]);
-        for (const x of o.slots) { await wait(x === o.slots[0] ? 600 : 1120); if (t()) return; x.c.style.opacity = '1'; x.ok.style.opacity = '1'; Snd.play('clack', 0.15); }
+        this.reset(o); o.cap.textContent = ALLCAP[0]; say(ALLCAP[0]); o.al.classList.add('hi');
         await wait(900); if (t()) return;
+        for (const c of o.cards) {
+          const sl = o.al.querySelector(`[data-s="${c.s}"]`), fr = rect(c.el), to = rect(sl);
+          c.el.style.visibility = 'hidden';
+          await fly(layer, c, fr, { left: to.left + to.width / 2 - fr.width * 0.25, top: to.top, width: fr.width, height: fr.height }, { scale: 0.4, ms: 480 }); if (t()) return;
+          setStars(o.al, c.s, c.r); Snd.play('clack', 0.15); await wait(560); if (t()) return;
+        }
+        await wait(400); if (t()) return;
         this.end(o); say(ALLCAP[1]); Snd.shutter();
       },
-      end(o) { o.slots.forEach((x) => { x.c.style.opacity = '1'; x.ok.style.opacity = '1'; }); o.ttl.style.opacity = '1'; o.cap.textContent = ALLCAP[1]; },
-      text: `내 앨범의 노랑, 파랑, 보라, 초록 네 칸에 모두 한 번 이상 붙이면, 게임이 끝날 때 ${R.COMPLETE}점을 더 받아요. 그 컬러의 왕이 아니어도 받아요.`,
+      reset(o) { o.hd.style.visibility = ''; o.cards.forEach((c) => { c.el.style.visibility = ''; }); o.al.classList.remove('complete', 'hi'); o.al.querySelectorAll('.slot').forEach((sl) => { sl.classList.remove('has', 'flash'); sl.querySelector('.my em').textContent = '0'; }); },
+      end(o) { o.cards.forEach((c) => { c.el.style.visibility = 'hidden'; setStars(o.al, c.s, c.r); }); o.hd.style.visibility = 'hidden'; o.al.classList.remove('hi'); o.al.classList.add('complete'); o.cap.textContent = ALLCAP[1]; },
+      text: `게임 화면 가운데의 내 앨범 네 칸(노랑, 파랑, 보라, 초록)에 모두 한 번 이상 붙이면, 게임이 끝날 때 ${R.COMPLETE}점을 더 받아요. 그 컬러의 왕이 아니어도 받아요.`,
     },
     { // 친구 칸 읽기
       build(pg) {

@@ -33,19 +33,19 @@ export const BREEDS = ['maltese', 'pom', 'golden', 'shihtzu', 'greyhound', 'york
 /* 324: 새 1·2성 그림(LP01 다시 그림)의 배경색으로 컬러를 정함 — 그림 번호마다 22종·유아/청년 모두 같은 배경.
    배경이 그 컬러인 것은 그대로, 분홍처럼 맞는 컬러가 없는 그림은 수가 적은 컬러에 넣고 카드 테두리로 컬러를 보여 줌 (컬러마다 별별 3개씩)
    1성: 노랑 04·06·09 · 파랑 08·03(민트) · 보라 02·10 · 초록 07·12 | 분홍 05→보라 · 11→파랑 · 01→초록
-   2성: 노랑 03·08·12 · 파랑 02·07·06 · 보라 04·09 · 초록 10 | 분홍 11→보라 · 01·05→초록
+   2성: 노랑 03·08 · 파랑 02·07 · 보라 04·09 · 초록 10·06(민트) | 비슷한 색으로: 05(딸기)→노랑 · 12→파랑 · 11→보라 · 01→초록
    3성(그림 그대로): 노랑 10·11 · 파랑 01·02·05 · 보라 06·03 · 초록 08 | 04→노랑 · 12→보라 · 07·09→초록 (블록 시리즈) */
 export const SCENE_OF = {
   1: { snack: 'snack', smile: 'snack', muscle: 'snack', win: 'bath', bubble: 'bath', love: 'bath', dream: 'nap', jump: 'nap', towel: 'nap', curious: 'play', walk: 'play', hello: 'play' },
-  2: { bowl: 'snack', trampoline: 'snack', corner: 'snack', bed: 'bath', slide: 'bath', sand: 'bath', swing: 'nap', toybox: 'nap', tug: 'nap', hideout: 'play', water: 'play', pool: 'play' },
+  2: { bowl: 'snack', trampoline: 'snack', pool: 'snack', bed: 'bath', slide: 'bath', corner: 'bath', swing: 'nap', toybox: 'nap', tug: 'nap', hideout: 'play', sand: 'play', water: 'play' },
   3: { versailles: 'snack', 'royal-fountains': 'snack', 'rose-palace': 'snack', starship: 'bath', moonbase: 'bath', 'crystal-ballroom': 'bath', 'lantern-garden': 'nap', saturn: 'nap', 'palace-knight': 'nap', 'brick-playground': 'play', 'brick-fair': 'play', 'brick-castle': 'play' },
 };
-/* 무료 기본 카드 16장의 그림 (STARS 순서: 1성 · 2성 · 2성 · 3성) — 배경이 그 컬러인 그림만 (초록 2성은 한 가지뿐이라 같은 그림 두 장) */
+/* 무료 기본 카드 16장의 그림 (STARS 순서: 1성 · 2성 · 2성 · 3성) — 16장 모두 다른 그림 · 배경이 그 컬러에 가까운 그림 (컬러는 카드 테두리로 분명하게) */
 export const FREE = {
   snack: ['smile', 'bowl', 'trampoline', 'versailles'],
   bath: ['win', 'bed', 'slide', 'starship'],
   nap: ['jump', 'swing', 'toybox', 'lantern-garden'],
-  play: ['curious', 'hideout', 'hideout', 'brick-playground'],
+  play: ['curious', 'hideout', 'sand', 'brick-playground'],
 };
 export const sceneOfCard = (m, r) => (SCENE_OF[r] && Object.prototype.hasOwnProperty.call(SCENE_OF[r], m) ? SCENE_OF[r][m] : null);
 export const artNo = (m, r) => { const i = (TIERS[r] || []).indexOf(m); return i < 0 ? 1 : i + 1; };
