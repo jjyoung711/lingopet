@@ -307,7 +307,7 @@
       walkPend() { return S.walkPend || null; },
       pooWait(o) { const r = PetCore.pooWait(S, o, now()); if (r.ok) commit('leash'); return r; },
       pooPick(walkId) { const r = PetCore.pooPick(S, walkId, now()); if (r.ok) commit('coins', 0); return r; },      // 봉투 1장 · +20코인을 한 번에 저장
-      fpooPick(walkId) { const r = PetCore.fpooPick(S, walkId, now()); if (r.ok) commit('coins', 0); return r; },      // 친구 펫 똥: 봉투 1장 · +50코인을 한 번에 저장
+      fpooPick(walkId) { const r = PetCore.fpooPick(S, walkId, now()); if (r.ok) commit('coins', 0); return r; },      // 친구 펫 똥: 봉투 1장 · +20코인을 한 번에 저장
       fpooDone(walkId) { return !!(S.pooDone && S.pooDone[walkId + ':f']); },
       pendClear() { PetCore.pendClear(S); commit('leash'); },
       walkDone(walkId, petId, leashId) { const r = PetCore.walkDone(S, walkId, petId, leashId, now(), pauses()); if (r.ok) commit('care', 'walk'); return r; },

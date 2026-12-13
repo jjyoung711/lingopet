@@ -3460,18 +3460,22 @@ html.rot-land .rot-hint{display:flex;position:fixed;inset:0;z-index:100000;backg
 @keyframes hp-dog-head{0%,100%{transform:none}16%{transform:rotate(-6deg)}36%{transform:rotate(-6deg)}54%{transform:rotate(4deg)}72%{transform:rotate(-3deg)}88%{transform:rotate(1deg)}}      /* 26단계: 혼자 크게 보이므로 고개는 작게 */
 @keyframes hp-cat-head{0%,100%{transform:none}22%{transform:rotate(6deg) translateY(calc(var(--k) * 5))}44%{transform:rotate(6deg) translateY(calc(var(--k) * 5))}66%{transform:rotate(-4deg) translateY(calc(var(--k) * -2))}84%{transform:rotate(1.5deg)}}
 @keyframes hp-ham-head{0%,100%{transform:none}20%{transform:rotate(-4deg)}45%{transform:rotate(4deg)}70%{transform:rotate(-3deg)}}
-@keyframes hp-wag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-@keyframes hp-sway{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
-@keyframes hp-earw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-@keyframes hp-perk{0%,100%{transform:none}8%{transform:rotate(-10deg)}16%{transform:rotate(8deg)}24%{transform:rotate(-8deg)}32%{transform:none}46%{transform:rotate(7deg)}58%{transform:rotate(-9deg)}68%{transform:rotate(4deg)}78%{transform:none}}
+.hp-rig .hp-ear{transform-origin:50% 100%!important;--lp-e:-.58}
+.hp-pet:is([data-id="lop"],[data-id="golden"],[data-id="shihtzu"]) .hp-ear{transform-origin:50% 0%!important;--lp-e:.25}
+.hp-rig .hp-tail{transform-origin:100% 100%!important;--lp-x:-.56;--lp-y:0}
+.hp-pet:is([data-id="ragdoll"],[data-id="siamese"],[data-id="minirex"],[data-id="lop"]) .hp-tail{--lp-x:0;--lp-y:.56}
+@keyframes hp-wag{from{transform:skew(calc(-14deg * var(--lp-x)),calc(-14deg * var(--lp-y)))}to{transform:skew(calc(14deg * var(--lp-x)),calc(14deg * var(--lp-y)))}}
+@keyframes hp-sway{from{transform:skew(calc(-12deg * var(--lp-x)),calc(-12deg * var(--lp-y)))}to{transform:skew(calc(12deg * var(--lp-x)),calc(12deg * var(--lp-y)))}}
+@keyframes hp-earw{from{transform:skewX(calc(-6deg * var(--lp-e)))}to{transform:skewX(calc(6deg * var(--lp-e)))}}
+@keyframes hp-perk{0%,100%{transform:none}8%{transform:skewX(calc(-10deg * var(--lp-e)))}16%{transform:skewX(calc(8deg * var(--lp-e)))}24%{transform:skewX(calc(-8deg * var(--lp-e)))}32%{transform:none}46%{transform:skewX(calc(7deg * var(--lp-e)))}58%{transform:skewX(calc(-9deg * var(--lp-e)))}68%{transform:skewX(calc(4deg * var(--lp-e)))}78%{transform:none}}
 @keyframes hp-hop{0%,36%{transform:none}42%{transform:scaleY(.94)}54%{transform:translateY(-26%)}64%{transform:translateY(0)}68%{transform:scaleY(.95)}74%,100%{transform:none}}
 @keyframes hp-hop1{0%,100%{transform:none}12%{transform:scaleY(.94)}45%{transform:translateY(-20%)}80%{transform:translateY(0)}88%{transform:scaleY(.96)}}
 @keyframes hp-nib{from{transform:scale(1)}to{transform:scale(1.09,1.06)}}
 @keyframes hp-paw{from{transform:none}to{transform:translateY(calc(var(--k) * -9)) rotate(-5deg)}}
 @keyframes hp-nod{0%,100%{transform:none}35%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}}
 @keyframes hp-breathe{0%,100%{transform:none}50%{transform:scaleY(1.014)}}
-@keyframes hp-tail-idle{0%,58%,100%{transform:none}68%{transform:rotate(-7deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
-@keyframes hp-ear-idle{0%,84%,100%{transform:none}88%{transform:rotate(-7deg)}93%{transform:rotate(5deg)}}
+@keyframes hp-tail-idle{0%,58%,100%{transform:none}68%{transform:skew(calc(-7deg * var(--lp-x)),calc(-7deg * var(--lp-y)))}80%{transform:skew(calc(6deg * var(--lp-x)),calc(6deg * var(--lp-y)))}90%{transform:skew(calc(-3deg * var(--lp-x)),calc(-3deg * var(--lp-y)))}}
+@keyframes hp-ear-idle{0%,84%,100%{transform:none}88%{transform:skewX(calc(-7deg * var(--lp-e)))}93%{transform:skewX(calc(5deg * var(--lp-e)))}}
 @keyframes hp-muz-idle{0%,60%,100%{transform:scale(1)}66%,78%,90%{transform:scale(1.07,1.05)}72%,84%{transform:scale(1)}}
 @keyframes hp-head-idle{0%,70%,100%{transform:none}80%{transform:rotate(-3deg)}90%{transform:rotate(2deg)}}
 .hub-ver{margin:2px 0 0;font:700 10.5px/1 var(--font-ui);color:var(--ink-3,#9AA6B0);text-align:center;letter-spacing:.04em}
@@ -8613,7 +8617,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     mess: { everyH: 5.7, extraPerHour: 10.5, max: 3, sp: ['dog'] },      // 205단계: 볼일도 30% 느리게 (4시간 → 5.7시간마다, 시간당 15 → 10.5)   // 35단계: 강아지는 활동 4시간마다 오줌·똥 하나(최대 3). 치우기 전까지 하나마다 펫 위생·방 청결이 시간당 15씩 더 떨어짐
     revive: { price: 100, gauge: 50 },
     grad: { price: 200, xpMax: 140, step: 10, adultAt: 70, colors: ['navy', 'pink', 'black', 'whiteNavy', 'whitePink'], seats: 20, window: [1, 5, 9, 13, 17], windowFirst: ['yorkie'] },      // 171단계: 14일 생존 성장 · 서울 유학
-    walk: { price: 10, aff: 20, colors: ['mint'], bag: 10, poo: 20, fpoo: 50, perDay: 3 },      // 153단계: 목줄 10코인(한 번 사면 모든 펫이 계속) · 똥봉투 1장 10코인 · 똥 줍기 +20코인      // 80단계: 산책 목줄 20코인 · 산책 5번 · 산책을 끝내면 애정도 +20   // 61단계: Revival Bible — 100코인, 부활하면 밥·물·위생·애정 50 (방 청결은 50 이상으로)
+    walk: { price: 10, aff: 20, colors: ['mint'], bag: 10, poo: 20, fpoo: 20, perDay: 3 },      // 153단계: 목줄 10코인(한 번 사면 모든 펫이 계속) · 똥봉투 1장 10코인 · 똥 줍기 +20코인      // 80단계: 산책 목줄 20코인 · 산책 5번 · 산책을 끝내면 애정도 +20   // 61단계: Revival Bible — 100코인, 부활하면 밥·물·위생·애정 50 (방 청결은 50 이상으로)
     deathAfterZeroH: 48,         // 31단계: 배고픔·갈증·청결(펫+방 둘 다 0)·애정 중 하나라도 0인 채로 48시간(이틀, 정지 기간 제외) → 무지개다리(무덤)
     endAtZero: false,             // false: 0이 되어도 펫이 떠나지 않고 'Critical'로 남음 (8 활동 시간이면 0이 되므로 끔). true로 바꾸면 예전처럼 사망·가출
     findPet: { goal: 10, minStats: 30, graceHours: 6 },
@@ -9226,7 +9230,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         push(S.ledger, { t: now, d: W.poo, w: 'Picked up poop on a walk' }, 200);
         return { ok: true, gain, bags: S.bags, coins: S.coins.balance };
       },
-      /* 산책에서 만난 친구 펫의 똥 치우기 (하나의 작업): 봉투 1장 사용 + 50코인 — 산책 하나에 한 번 (같은 산책의 내 펫 똥과는 따로 셈) */
+      /* 산책에서 만난 친구 펫의 똥 치우기 (하나의 작업): 봉투 1장 사용 + 20코인 (12.77.5: 50 → 20, 내 펫 똥과 합쳐 산책 한 번에 40) — 산책 하나에 한 번 (같은 산책의 내 펫 똥과는 따로 셈) */
       fpooPick(S, walkId, now) {
         upgrade(S); S.pooDone = S.pooDone || {}; const W = C.walk, P = S.walkPend, key = walkId + ':f';
         if (!walkId || S.pooDone[key] || !P || P.walkId !== walkId) return { ok: false, why: 'done' };
@@ -11507,7 +11511,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       walkPend() { return S.walkPend || null; },
       pooWait(o) { const r = PetCore.pooWait(S, o, now()); if (r.ok) commit('leash'); return r; },
       pooPick(walkId) { const r = PetCore.pooPick(S, walkId, now()); if (r.ok) commit('coins', 0); return r; },      // 봉투 1장 · +20코인을 한 번에 저장
-      fpooPick(walkId) { const r = PetCore.fpooPick(S, walkId, now()); if (r.ok) commit('coins', 0); return r; },      // 친구 펫 똥: 봉투 1장 · +50코인을 한 번에 저장
+      fpooPick(walkId) { const r = PetCore.fpooPick(S, walkId, now()); if (r.ok) commit('coins', 0); return r; },      // 친구 펫 똥: 봉투 1장 · +20코인을 한 번에 저장
       fpooDone(walkId) { return !!(S.pooDone && S.pooDone[walkId + ':f']); },
       pendClear() { PetCore.pendClear(S); commit('leash'); },
       walkDone(walkId, petId, leashId) { const r = PetCore.walkDone(S, walkId, petId, leashId, now(), pauses()); if (r.ok) commit('care', 'walk'); return r; },
@@ -20283,7 +20287,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       /* ── 153단계: 똥 줍기 ── 대변이 끝나면 똥이 남고 펫이 기다림 → 봉투로 줍기(+20) 또는 그 자리에서 봉투 사기 / 나중에 이어 하기 */
       const UI = root.querySelector('.wk-ui');
       S.onPooAt = (p) => Pet.pooWait({ walkId, petId: D.id, p, from: S.from, order: S.order || null });      // 똥을 싼 그 순간 저장 (나갔다 와도 그 자리부터)
-      const pooUI = (el, run, fr) => {      // fr = 친구 펫 똥 (+50) · 아니면 내 펫 똥 (+20)
+      const pooUI = (el, run, fr) => {      // fr = 친구 펫 똥 (+20) · 아니면 내 펫 똥 (+20)
         if (!S || S.my !== my || !el) return;
         const ui = h('div', 'wk-pick'); UI.appendChild(ui);                // 펫 위 층: 똥 아래쪽 풀밭에 단추 (펫에 가리지 않게)
         const sx = () => parseFloat(el.style.left) + el.offsetWidth / 2 - S.x, sy = () => parseFloat(el.style.top) + el.offsetHeight / 2;
@@ -20377,7 +20381,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         S = null;
       }
     }
-    /* ── 친구 펫 만남: 산책 중 등록된 친구 펫이 반대쪽에서 걸어옴 → 밝게 인사 → 갑자기 똥 → 내가 치우면 +50코인 ── */
+    /* ── 친구 펫 만남: 산책 중 등록된 친구 펫이 반대쪽에서 걸어옴 → 밝게 인사 → 갑자기 똥 → 내가 치우면 +20코인 ── */
     const FR = { t: 0, list: null };
     async function friendPets() {
       if (Array.isArray(window.__walkFriends)) return window.__walkFriends;      // 확인용
@@ -21493,7 +21497,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     return { open, close, isOpen: () => !!el };
   })();
   /* make_hero.py: 홈 인사 장면의 부위 그림 (몸은 움직이는 부위 밑을 털 색으로 채움) */
-  const HERO_META = {"maltese":{"a":[488,454],"p":{"body":[33,25,460,451,0,0,228,230,226],"head":[136,25,355,281,232,0,228,178,140],"tail":[33,187,148,181,412,0,228,74,90]}},"pom":{"a":[567,434],"p":{"body":[32,32,462,432,0,0,218,231,216],"head":[195,32,296,274,233,0,218,148,137],"ear0":[214,48,87,69,383,0,218,44,34],"ear1":[354,32,78,77,429,0,218,39,38],"tail":[33,108,190,223,470,0,218,95,112]}},"golden":{"a":[523,454],"p":{"body":[26,26,451,451,0,0,228,226,226],"head":[164,26,312,245,228,0,228,156,122],"ear0":[168,110,77,159,386,0,228,38,80],"ear1":[382,79,84,132,426,0,228,42,66],"tail":[26,134,102,154,470,0,228,51,77]}},"shihtzu":{"a":[587,426],"p":{"body":[17,32,473,425,0,0,214,236,212],"head":[144,32,346,279,238,0,214,173,140],"ear0":[144,112,105,231,413,0,214,52,116],"ear1":[404,102,86,175,467,0,214,43,88],"tail":[25,140,146,178,512,0,214,73,89]}},"greyhound":{"a":[448,474],"p":{"body":[63,13,374,473,0,0,238,187,236],"head":[164,13,252,188,189,0,238,126,94],"ear0":[169,23,76,111,317,0,238,38,56],"ear1":[326,13,84,78,357,0,238,42,39],"tail":[73,154,90,127,401,0,238,45,64]}},"korshort":{"a":[545,472],"p":{"body":[64,7,398,470,0,0,237,199,235],"head":[112,7,331,269,201,0,237,166,134],"ear0":[132,37,105,102,369,0,237,52,51],"ear1":[318,7,100,116,423,0,237,50,58],"tail":[64,256,137,128,475,0,237,68,64]}},"ragdoll":{"a":[536,466],"p":{"body":[56,16,415,463,0,0,234,208,232],"head":[119,16,352,270,210,0,234,176,135],"ear0":[151,37,102,110,388,0,234,51,55],"ear1":[367,16,70,107,441,0,234,35,54],"tail":[56,323,111,124,478,0,234,56,62]}},"siamese":{"a":[471,474],"p":{"body":[99,13,321,473,0,0,238,160,236],"head":[113,13,298,253,162,0,238,149,126],"ear0":[112,45,111,118,313,0,238,56,59],"ear1":[296,13,101,118,371,0,238,50,59],"tail":[99,373,93,113,423,0,238,46,56]}},"british":{"a":[429,462],"p":{"body":[79,21,357,461,0,0,232,178,230],"head":[104,21,332,260,180,0,232,166,130],"ear0":[129,43,84,96,348,0,232,42,48],"ear1":[337,21,70,94,392,0,232,35,47]}},"hamster":{"a":[545,472],"p":{"body":[90,13,355,470,0,0,237,178,235],"head":[110,13,335,273,180,0,237,168,136],"ear0":[122,29,89,86,350,0,237,44,43],"ear1":[326,13,78,86,396,0,237,39,43],"paw":[256,305,89,61,437,0,237,44,30],"muz":[280,153,121,85,483,0,237,60,42]}},"djungarian":{"a":[626,446],"p":{"body":[41,35,417,443,0,0,224,208,222],"head":[80,35,378,276,210,0,224,189,138],"ear0":[99,57,106,90,401,0,224,53,45],"ear1":[324,44,72,81,456,0,224,36,40],"paw":[236,318,137,69,494,0,224,68,34],"muz":[280,200,121,81,564,0,224,60,40]}},"lop":{"a":[534,450],"p":{"body":[37,32,453,448,0,0,226,226,224],"head":[134,32,313,244,228,0,226,156,122],"ear0":[88,78,105,348,386,0,226,52,174],"ear1":[369,84,115,282,440,0,226,58,141],"tail":[37,315,64,99,500,0,226,32,50]}},"minirex":{"a":[520,482],"p":{"body":[90,11,353,480,0,0,242,176,240],"head":[161,96,256,210,178,0,242,128,105],"ear0":[110,17,205,177,308,0,242,102,88],"ear1":[249,11,144,162,412,0,242,72,81],"tail":[99,350,65,55,486,0,242,32,28]}}};
+  const HERO_META = {"maltese":{"a":[1021,1036],"p":{"body":[33,25,460,451,3,3,521,460,451],"head":[108,25,383,263,469,3,521,383,263],"tail":[31,195,157,93,858,3,521,157,93]}},"pom":{"a":[1218,1036],"p":{"body":[32,32,462,432,3,3,521,462,432],"head":[175,32,319,261,471,3,521,319,261],"ear0":[208,48,119,35,796,3,521,119,35],"ear1":[328,32,103,38,921,3,521,103,38],"tail":[33,106,182,119,1030,3,521,182,119]}},"golden":{"a":[1035,1036],"p":{"body":[26,26,451,451,3,3,521,451,451],"head":[169,26,297,248,460,3,521,297,248],"ear0":[161,153,85,121,763,3,521,85,121],"ear1":[416,139,52,76,854,3,521,52,76],"tail":[28,133,117,101,912,3,521,117,101]}},"shihtzu":{"a":[1120,1036],"p":{"body":[17,32,473,425,3,3,521,473,425],"head":[164,32,321,269,482,3,521,321,269],"ear0":[142,157,84,144,809,3,521,84,144],"ear1":[430,153,60,126,899,3,521,60,126],"tail":[23,139,149,90,965,3,521,149,90]}},"greyhound":{"a":[979,1036],"p":{"body":[63,13,374,473,3,3,521,374,473],"head":[163,13,250,172,383,3,521,250,172],"ear0":[172,22,121,62,639,3,521,121,62],"ear1":[294,13,116,37,766,3,521,116,37],"tail":[77,160,85,77,888,3,521,85,77]}},"korshort":{"a":[1215,1036],"p":{"body":[64,7,398,470,3,3,521,398,470],"head":[89,29,353,263,407,3,521,353,263],"ear0":[89,37,182,88,766,3,521,182,88],"ear1":[272,7,148,74,954,3,521,148,74],"tail":[68,260,101,73,1108,3,521,101,73]}},"ragdoll":{"a":[1305,1036],"p":{"body":[56,16,415,463,3,3,521,415,463],"head":[56,16,415,239,424,3,521,415,239],"ear0":[104,16,196,104,845,3,521,196,104],"ear1":[301,16,158,60,1047,3,521,158,60],"tail":[55,316,88,164,1211,3,521,88,164]}},"siamese":{"a":[1015,1036],"p":{"body":[99,13,321,473,3,3,521,321,473],"head":[101,27,301,230,330,3,521,301,230],"ear0":[99,45,169,75,637,3,521,169,75],"ear1":[269,13,128,69,812,3,521,128,69],"tail":[80,369,63,118,946,3,521,63,118]}},"british":{"a":[1018,1036],"p":{"body":[79,21,357,461,3,3,521,357,461],"head":[102,44,331,251,366,3,521,331,251],"ear0":[104,43,175,70,703,3,521,175,70],"ear1":[280,21,128,55,884,3,521,128,55]}},"hamster":{"a":[1228,1036],"p":{"body":[90,13,355,470,3,3,521,355,470],"head":[110,28,334,255,364,3,521,334,255],"ear0":[113,27,168,66,704,3,521,168,66],"ear1":[282,13,122,64,878,3,521,122,64],"muz":[280,153,121,85,1006,3,521,121,85],"paw":[256,305,89,61,1133,3,521,89,61]}},"djungarian":{"a":[1412,1036],"p":{"body":[41,35,417,443,3,3,521,417,443],"head":[81,35,377,275,426,3,521,377,275],"ear0":[81,53,188,70,809,3,521,188,70],"ear1":[270,35,133,63,1003,3,521,133,63],"muz":[280,200,121,81,1142,3,521,121,81],"paw":[236,318,137,69,1269,3,521,137,69]}},"lop":{"a":[1196,1036],"p":{"body":[37,32,453,448,3,3,521,453,448],"head":[87,32,384,338,462,3,521,384,338],"ear0":[37,172,172,208,852,3,521,172,208],"ear1":[382,194,108,179,1030,3,521,108,179],"tail":[40,326,46,128,1144,3,521,46,128]}},"minirex":{"a":[1017,1036],"p":{"body":[90,11,353,480,3,3,521,353,480],"head":[131,139,286,178,362,3,521,286,178],"ear0":[103,15,166,154,654,3,521,166,154],"ear1":[269,11,126,135,826,3,521,126,135],"tail":[90,374,53,101,958,3,521,53,101]}}};
   /* ═════════ Home 환영 장면: 강아지·고양이·토끼·햄스터가 반겨 줌 ═════════
      · 그림은 원본 캐릭터(표정 시트) 그대로. 새 그림을 그리지 않고, 원본 한 장을 부위별(머리·귀·꼬리·주둥이·앞발)로 나눠 따로 움직임
        (부위가 움직이면 그 밑은 비워 두므로 겹쳐 보이지 않음). 웃는 얼굴·눈 깜빡임은 표정 시트의 happy 칸으로 바꿔서 보여 줌
@@ -29360,7 +29364,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.4';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.5';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

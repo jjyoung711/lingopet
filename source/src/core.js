@@ -80,7 +80,7 @@
     mess: { everyH: 5.7, extraPerHour: 10.5, max: 3, sp: ['dog'] },      // 205단계: 볼일도 30% 느리게 (4시간 → 5.7시간마다, 시간당 15 → 10.5)   // 35단계: 강아지는 활동 4시간마다 오줌·똥 하나(최대 3). 치우기 전까지 하나마다 펫 위생·방 청결이 시간당 15씩 더 떨어짐
     revive: { price: 100, gauge: 50 },
     grad: { price: 200, xpMax: 140, step: 10, adultAt: 70, colors: ['navy', 'pink', 'black', 'whiteNavy', 'whitePink'], seats: 20, window: [1, 5, 9, 13, 17], windowFirst: ['yorkie'] },      // 171단계: 14일 생존 성장 · 서울 유학
-    walk: { price: 10, aff: 20, colors: ['mint'], bag: 10, poo: 20, fpoo: 50, perDay: 3 },      // 153단계: 목줄 10코인(한 번 사면 모든 펫이 계속) · 똥봉투 1장 10코인 · 똥 줍기 +20코인      // 80단계: 산책 목줄 20코인 · 산책 5번 · 산책을 끝내면 애정도 +20   // 61단계: Revival Bible — 100코인, 부활하면 밥·물·위생·애정 50 (방 청결은 50 이상으로)
+    walk: { price: 10, aff: 20, colors: ['mint'], bag: 10, poo: 20, fpoo: 20, perDay: 3 },      // 153단계: 목줄 10코인(한 번 사면 모든 펫이 계속) · 똥봉투 1장 10코인 · 똥 줍기 +20코인      // 80단계: 산책 목줄 20코인 · 산책 5번 · 산책을 끝내면 애정도 +20   // 61단계: Revival Bible — 100코인, 부활하면 밥·물·위생·애정 50 (방 청결은 50 이상으로)
     deathAfterZeroH: 48,         // 31단계: 배고픔·갈증·청결(펫+방 둘 다 0)·애정 중 하나라도 0인 채로 48시간(이틀, 정지 기간 제외) → 무지개다리(무덤)
     endAtZero: false,             // false: 0이 되어도 펫이 떠나지 않고 'Critical'로 남음 (8 활동 시간이면 0이 되므로 끔). true로 바꾸면 예전처럼 사망·가출
     findPet: { goal: 10, minStats: 30, graceHours: 6 },
@@ -693,7 +693,7 @@
         push(S.ledger, { t: now, d: W.poo, w: 'Picked up poop on a walk' }, 200);
         return { ok: true, gain, bags: S.bags, coins: S.coins.balance };
       },
-      /* 산책에서 만난 친구 펫의 똥 치우기 (하나의 작업): 봉투 1장 사용 + 50코인 — 산책 하나에 한 번 (같은 산책의 내 펫 똥과는 따로 셈) */
+      /* 산책에서 만난 친구 펫의 똥 치우기 (하나의 작업): 봉투 1장 사용 + 20코인 (12.77.5: 50 → 20, 내 펫 똥과 합쳐 산책 한 번에 40) — 산책 하나에 한 번 (같은 산책의 내 펫 똥과는 따로 셈) */
       fpooPick(S, walkId, now) {
         upgrade(S); S.pooDone = S.pooDone || {}; const W = C.walk, P = S.walkPend, key = walkId + ':f';
         if (!walkId || S.pooDone[key] || !P || P.walkId !== walkId) return { ok: false, why: 'done' };

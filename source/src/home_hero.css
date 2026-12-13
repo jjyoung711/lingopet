@@ -48,18 +48,22 @@
 @keyframes hp-dog-head{0%,100%{transform:none}16%{transform:rotate(-6deg)}36%{transform:rotate(-6deg)}54%{transform:rotate(4deg)}72%{transform:rotate(-3deg)}88%{transform:rotate(1deg)}}      /* 26단계: 혼자 크게 보이므로 고개는 작게 */
 @keyframes hp-cat-head{0%,100%{transform:none}22%{transform:rotate(6deg) translateY(calc(var(--k) * 5))}44%{transform:rotate(6deg) translateY(calc(var(--k) * 5))}66%{transform:rotate(-4deg) translateY(calc(var(--k) * -2))}84%{transform:rotate(1.5deg)}}
 @keyframes hp-ham-head{0%,100%{transform:none}20%{transform:rotate(-4deg)}45%{transform:rotate(4deg)}70%{transform:rotate(-3deg)}}
-@keyframes hp-wag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-@keyframes hp-sway{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
-@keyframes hp-earw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-@keyframes hp-perk{0%,100%{transform:none}8%{transform:rotate(-10deg)}16%{transform:rotate(8deg)}24%{transform:rotate(-8deg)}32%{transform:none}46%{transform:rotate(7deg)}58%{transform:rotate(-9deg)}68%{transform:rotate(4deg)}78%{transform:none}}
+.hp-rig .hp-ear{transform-origin:50% 100%!important;--lp-e:-.58}
+.hp-pet:is([data-id="lop"],[data-id="golden"],[data-id="shihtzu"]) .hp-ear{transform-origin:50% 0%!important;--lp-e:.25}
+.hp-rig .hp-tail{transform-origin:100% 100%!important;--lp-x:-.56;--lp-y:0}
+.hp-pet:is([data-id="ragdoll"],[data-id="siamese"],[data-id="minirex"],[data-id="lop"]) .hp-tail{--lp-x:0;--lp-y:.56}
+@keyframes hp-wag{from{transform:skew(calc(-14deg * var(--lp-x)),calc(-14deg * var(--lp-y)))}to{transform:skew(calc(14deg * var(--lp-x)),calc(14deg * var(--lp-y)))}}
+@keyframes hp-sway{from{transform:skew(calc(-12deg * var(--lp-x)),calc(-12deg * var(--lp-y)))}to{transform:skew(calc(12deg * var(--lp-x)),calc(12deg * var(--lp-y)))}}
+@keyframes hp-earw{from{transform:skewX(calc(-6deg * var(--lp-e)))}to{transform:skewX(calc(6deg * var(--lp-e)))}}
+@keyframes hp-perk{0%,100%{transform:none}8%{transform:skewX(calc(-10deg * var(--lp-e)))}16%{transform:skewX(calc(8deg * var(--lp-e)))}24%{transform:skewX(calc(-8deg * var(--lp-e)))}32%{transform:none}46%{transform:skewX(calc(7deg * var(--lp-e)))}58%{transform:skewX(calc(-9deg * var(--lp-e)))}68%{transform:skewX(calc(4deg * var(--lp-e)))}78%{transform:none}}
 @keyframes hp-hop{0%,36%{transform:none}42%{transform:scaleY(.94)}54%{transform:translateY(-26%)}64%{transform:translateY(0)}68%{transform:scaleY(.95)}74%,100%{transform:none}}
 @keyframes hp-hop1{0%,100%{transform:none}12%{transform:scaleY(.94)}45%{transform:translateY(-20%)}80%{transform:translateY(0)}88%{transform:scaleY(.96)}}
 @keyframes hp-nib{from{transform:scale(1)}to{transform:scale(1.09,1.06)}}
 @keyframes hp-paw{from{transform:none}to{transform:translateY(calc(var(--k) * -9)) rotate(-5deg)}}
 @keyframes hp-nod{0%,100%{transform:none}35%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}}
 @keyframes hp-breathe{0%,100%{transform:none}50%{transform:scaleY(1.014)}}
-@keyframes hp-tail-idle{0%,58%,100%{transform:none}68%{transform:rotate(-7deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
-@keyframes hp-ear-idle{0%,84%,100%{transform:none}88%{transform:rotate(-7deg)}93%{transform:rotate(5deg)}}
+@keyframes hp-tail-idle{0%,58%,100%{transform:none}68%{transform:skew(calc(-7deg * var(--lp-x)),calc(-7deg * var(--lp-y)))}80%{transform:skew(calc(6deg * var(--lp-x)),calc(6deg * var(--lp-y)))}90%{transform:skew(calc(-3deg * var(--lp-x)),calc(-3deg * var(--lp-y)))}}
+@keyframes hp-ear-idle{0%,84%,100%{transform:none}88%{transform:skewX(calc(-7deg * var(--lp-e)))}93%{transform:skewX(calc(5deg * var(--lp-e)))}}
 @keyframes hp-muz-idle{0%,60%,100%{transform:scale(1)}66%,78%,90%{transform:scale(1.07,1.05)}72%,84%{transform:scale(1)}}
 @keyframes hp-head-idle{0%,70%,100%{transform:none}80%{transform:rotate(-3deg)}90%{transform:rotate(2deg)}}
 .hub-ver{margin:2px 0 0;font:700 10.5px/1 var(--font-ui);color:var(--ink-3,#9AA6B0);text-align:center;letter-spacing:.04em}

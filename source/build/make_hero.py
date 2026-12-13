@@ -4,6 +4,11 @@
    At rest the layers add up to the original picture (the filled area is 2 px smaller than the part that covers it).
    → hero/<id>.webp (atlas: row 0 normal, row 1 happy) + src/hero_meta.js  HERO_META = { id: { a: [W, H], p: { name: [x, y, w, h, ax, ay0, ay1] } } }
    (x, y, w, h in 512-cell units of the pet's frame; ax/ay atlas px; the atlas is drawn at scale S)"""
+import sys
+# 12.77.5: hero/*.webp 와 src/hero_meta.js 는 '목·어깨 패치'(LingoPet_NeckFix_22x2, 원화 크기 1:1 · 귀/꼬리 skew)로 교체되었다.
+# 이 스크립트를 다시 돌리면 예전 반 크기 시트와 좌표가 다시 생기므로, 일부러 --force 를 줄 때만 실행한다.
+if '--force' not in sys.argv:
+    sys.exit("make_hero.py: 목·어깨 패치 적용본(hero/*.webp, src/hero_meta.js)을 덮어쓰게 됩니다. 정말 다시 만들려면 --force 를 붙이세요.")
 import json, os, re, numpy as np, cv2
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = HERE + '/../src/'

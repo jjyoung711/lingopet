@@ -811,3 +811,12 @@ dialog::backdrop{background:#34302455}
 .s8v .tq-r{flex-wrap:wrap;row-gap:4px}
 .s8v .q-pill .tq-r{flex-direction:column;align-items:flex-start}
 .s8v .q-pill .tq-r .tq-cards{display:flex;gap:3px}
+
+/* 324: 누구 차례인지 한눈에 — 차례인 사람 칸 전체가 자기 자리 색으로 바뀌고, 살짝 작아졌다가 커지며 '뿅' 튀어나옴 (차례인 동안 조금 큰 채로) */
+.seat.on{background:var(--sc,#f3b54a);border-color:var(--sc,#f3b54a);transform:scale(1.04);box-shadow:0 5px 14px -4px var(--sc,#0003),0 0 0 3px #fff;z-index:2}
+.seat.on .nm,.seat.on.me .nm,.seat.on .sc{color:#fff}
+.seat.on img{background:#fff;border-radius:50%}
+.seat.on.turnin{animation:seatin .5s cubic-bezier(.2,.9,.3,1.35) both}
+@keyframes seatin{0%{transform:scale(.86);background:#f1eee4;border-color:transparent}30%{background:var(--sc,#f3b54a);border-color:var(--sc,#f3b54a)}50%{transform:scale(1.09)}100%{transform:scale(1.04)}}
+.seat.on.pop .sc{animation:scpop2 .5s ease}
+@keyframes scpop2{40%{transform:scale(1.6)}}

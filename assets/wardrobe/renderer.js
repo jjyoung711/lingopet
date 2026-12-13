@@ -378,19 +378,30 @@
     const matte = face.getContext('2d', {willReadFrequently:true});
     const clothing = garment.getContext('2d');
     matte.drawImage(base, 0, 0, size, size, 0, 0, size, size);
-    const original = matte.getImageData(0, 0, size, size);
-    const bottom = rig.feetY - rig.pinMargin;
-    const neckline = Array.from({length:size}, (_, x) =>
-      Math.min(bottom, feedingBoundary((x / size - padding) / core, rig)));
-    for (let y = 0; y < size; y++) {
-      const v = (y / size - padding) / core;
-      for (let x = 0, a = y * size * 4 + 3; x < size; x++, a += 4) {
-        if (!original.data[a]) continue;
-        const fraction = (neckline[x] + .016 - v) / .022;
-        original.data[a] *= Math.max(0, Math.min(1, fraction));
+    // LP shoulder rig. Clip the original head, including floppy ears, with
+    // the same unscaled 512-unit path that was used to compile the sheet.
+    if (rig.headPath && typeof Path2D === 'function') {
+      const unit = size * core / (rig.base || 512);
+      matte.save();
+      matte.globalCompositeOperation = 'destination-in';
+      matte.setTransform(unit, 0, 0, unit, size * padding, size * padding);
+      matte.fill(new Path2D(rig.headPath));
+      matte.restore();
+    } else {
+      const original = matte.getImageData(0, 0, size, size);
+      const bottom = rig.feetY - rig.pinMargin;
+      const neckline = Array.from({length:size}, (_, x) =>
+        Math.min(bottom, feedingBoundary((x / size - padding) / core, rig)));
+      for (let y = 0; y < size; y++) {
+        const v = (y / size - padding) / core;
+        for (let x = 0, a = y * size * 4 + 3; x < size; x++, a += 4) {
+          if (!original.data[a]) continue;
+          const fraction = (neckline[x] + .016 - v) / .022;
+          original.data[a] *= Math.max(0, Math.min(1, fraction));
+        }
       }
+      matte.putImageData(original, 0, 0);
     }
-    matte.putImageData(original, 0, 0);
     return {
       draw(ctx, rect, fit, texture, matrix) {
         clothing.clearRect(0, 0, size, size);
@@ -425,7 +436,7 @@
 
     const [cols, rows] = grid;
     const padding = art.padding ?? opts.padding ?? 0;
-    const bowl = !art.nozzle && art.rig?.boundary?.length
+    const bowl = art.rig?.headPath || (!art.nozzle && art.rig?.boundary?.length)
       ? {size, padding, rig:art.rig, frames:art.frames} : null;
     const sheet = {
       size: [size * cols, size * rows],

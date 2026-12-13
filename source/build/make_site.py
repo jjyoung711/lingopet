@@ -131,6 +131,14 @@ def main():
     # 바닷가·산속 캠핑장 18테마 (가구 133상품·파도·모닥불·편지병·꽃게·별똥별·환경음) — 팩의 설치기를 만든 사이트에 그대로 실행 (index.html·sw.js 연결 + assets/picnic-nature/)
     _pn = _SP.run(['python3', '-I', HERE + '/../packs/picnic_nature/runtime/install_picnic.py', OUT], capture_output=True, text=True)
     if _pn.returncode: raise SystemExit('picnic nature: ' + (_pn.stderr or _pn.stdout).strip())
+    # 12.77.5: 목·어깨 패치(LingoPet_NeckFix_22x2) — 패치 설치기(apply.cjs)가 붙이는 캐시 이름 꼬리표를 빌드에서도 똑같이 붙임 (설치기 재검사 '변경 예정 0개')
+    import re as _re
+    import hashlib as _hl
+    _rk = _hl.md5(open(OUT + '/assets/wardrobe/renderer.js', 'rb').read()).hexdigest()[:10]      # 설치기와 같은 지문 형식 (MD5 앞 10자리 — sw.js에서는 캐시 키로만 쓰임)
+    _swt = _re.sub(r"(const V = 'kt-[^']+?)(?:-neck-[a-f0-9]{12})?'", r"\1-neck-1c4250a51021'", _sw.read_text(encoding='utf-8'), count=1)
+    _swt, _n = _re.subn(r'("assets/wardrobe/renderer\.js":")[0-9a-f]{8,64}(")', lambda m: m.group(1) + _rk + m.group(2), _swt)
+    assert _n >= 1, 'neck patch: renderer.js cache key ' + str(_n)      # 공통 목록 + 옷 팩 목록, 두 곳 모두 같은 지문으로
+    _sw.write_text(_swt, encoding='utf-8')
     # 모래 욕조: 보석함 설치기가 붙인 '키보드로 누르기' 블록에 모래 욕조도 포함 (Enter·Space·보조기기 클릭 → tapFurn1 → playSandBath)
     _ih = open(OUT + '/index.html', encoding='utf-8').read()
     _old = """        if (it.jewelTheme) {

@@ -160,7 +160,7 @@
       /* ── 153단계: 똥 줍기 ── 대변이 끝나면 똥이 남고 펫이 기다림 → 봉투로 줍기(+20) 또는 그 자리에서 봉투 사기 / 나중에 이어 하기 */
       const UI = root.querySelector('.wk-ui');
       S.onPooAt = (p) => Pet.pooWait({ walkId, petId: D.id, p, from: S.from, order: S.order || null });      // 똥을 싼 그 순간 저장 (나갔다 와도 그 자리부터)
-      const pooUI = (el, run, fr) => {      // fr = 친구 펫 똥 (+50) · 아니면 내 펫 똥 (+20)
+      const pooUI = (el, run, fr) => {      // fr = 친구 펫 똥 (+20) · 아니면 내 펫 똥 (+20)
         if (!S || S.my !== my || !el) return;
         const ui = h('div', 'wk-pick'); UI.appendChild(ui);                // 펫 위 층: 똥 아래쪽 풀밭에 단추 (펫에 가리지 않게)
         const sx = () => parseFloat(el.style.left) + el.offsetWidth / 2 - S.x, sy = () => parseFloat(el.style.top) + el.offsetHeight / 2;
@@ -254,7 +254,7 @@
         S = null;
       }
     }
-    /* ── 친구 펫 만남: 산책 중 등록된 친구 펫이 반대쪽에서 걸어옴 → 밝게 인사 → 갑자기 똥 → 내가 치우면 +50코인 ── */
+    /* ── 친구 펫 만남: 산책 중 등록된 친구 펫이 반대쪽에서 걸어옴 → 밝게 인사 → 갑자기 똥 → 내가 치우면 +20코인 ── */
     const FR = { t: 0, list: null };
     async function friendPets() {
       if (Array.isArray(window.__walkFriends)) return window.__walkFriends;      // 확인용

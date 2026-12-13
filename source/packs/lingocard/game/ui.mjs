@@ -16,6 +16,7 @@ const save = (k, v) => { try { localStorage.setItem('lingopet.lingocard.' + k, v
 const dialog = $('sheet'), body = $('sheet-body'), fx = $('fx');
 let me = { name: '나', pet: 'maltese' }, ready = !hostMode, sound = saved('sound') !== 'off';
 Snd.on = () => { if (!sound) return false; try { return !host || host.soundOn?.() !== false; } catch (e) { return false; } };
+let turnShown = '', turnAt = 0; const TURN_POP_MS = 520;      // 324: 차례 칸 '뿅' — 이미 보여 준 차례 (판:턴:자리)와 그 시각
 const SEATC = ['#e0785c', '#4a8fd0', '#4f9a6e', '#9a6ad6'];      // 자리 컬러 (참가자 칸 · 앨범의 별 수)
 const AI_K = 12;      // AI가 한 수마다 가정해 보는 횟수
 
@@ -103,7 +104,11 @@ function render(v, ev) {
   const seats = $('seats'); seats.style.setProperty('--n', v.n); seats.replaceChildren();
   v.seats.forEach((x, i) => {
     const el = document.createElement('div');
-    el.className = 'seat' + (i === v.cur ? ' on' : '') + (i === v.me ? ' me' : '') + (x.left ? ' left' : '') + (ev && ev.seat === i && ev.pts ? ' pop' : '');
+    const playing = v.phase === 'play' && !intro.on, turnKey = v.gid + ':' + v.turn + ':' + v.cur, mineNow = i === v.cur && playing;
+    if (mineNow && turnShown !== turnKey) { turnShown = turnKey; turnAt = performance.now(); }      // 324: 차례가 넘어온 순간
+    const since = mineNow ? performance.now() - turnAt : 1e9, popping = since < TURN_POP_MS && !reduced();
+    el.className = 'seat' + (mineNow ? ' on' : '') + (i === v.me ? ' me' : '') + (x.left ? ' left' : '') + (ev && ev.seat === i && ev.pts ? ' pop' : '') + (popping ? ' turnin' : '');
+    if (popping && since > 16) el.style.animationDelay = -Math.round(since) + 'ms';      // '뿅' 하는 도중에 화면을 다시 그려도 이어서 (처음부터 다시 튀거나 뚝 끊기지 않게)
     el.dataset.seat = i; el.style.setProperty('--sc', SEATC[i]);
     el.append(img(PET(x.pet)));
     const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = seatName(v, i);
@@ -521,10 +526,10 @@ async function playIntro(v) {
     g.innerHTML = `<i>${IC.goal}</i>${sceneBadge(v.goal).outerHTML}<b>+${R.GOAL}</b>`;      // 324: 카드 왼쪽 위와 같은 장면 배지 el.classList.add('goal-on'); el.append(g); ding(1046, 0.16, 0.3); ding(1568, 0.1, 0.5); await nap(fast ? 1100 : 1500);
   }
   el.classList.add('out'); await wait(fast || gone() ? 0 : 300);
-  el.remove(); if (gone()) return; intro.el = null; intro.on = false;
+  el.remove(); if (gone()) return; intro.el = null; intro.on = false; turnShown = '';
   goalFlash = v.gid; { const g = document.querySelector('#album .goal'); if (g) { g.classList.remove('reveal'); void g.offsetWidth; g.classList.add('reveal'); } }
 }
-function stopIntro() { intro.tok++; if (intro.el) intro.el.remove(); intro.el = null; intro.on = false; }
+function stopIntro() { intro.tok++; if (intro.el) intro.el.remove(); intro.el = null; intro.on = false; turnShown = ''; }
 
 /* ── 한 턴 15초: 참가자 칸 아래 막대가 줄어듦 (내 차례 = 주황 · 남의 차례 = 그 사람 컬러 · 마지막 5초 빨강) ──
    AI 대전: 내 시간이 끝나면 간단한 수(바로 붙이기 수준)로 대신 둠 · 창을 연 동안은 멈춤
