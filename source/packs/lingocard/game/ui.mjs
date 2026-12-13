@@ -16,7 +16,7 @@ const save = (k, v) => { try { localStorage.setItem('lingopet.lingocard.' + k, v
 const dialog = $('sheet'), body = $('sheet-body'), fx = $('fx');
 let me = { name: '나', pet: 'maltese' }, ready = !hostMode, sound = saved('sound') !== 'off';
 Snd.on = () => { if (!sound) return false; try { return !host || host.soundOn?.() !== false; } catch (e) { return false; } };
-const SEATC = ['#e0785c', '#4a8fd0', '#4f9a6e', '#9a6ad6'];      // 자리 색 (참가자 칸 · 앨범의 별 수)
+const SEATC = ['#e0785c', '#4a8fd0', '#4f9a6e', '#9a6ad6'];      // 자리 컬러 (참가자 칸 · 앨범의 별 수)
 const AI_K = 12;      // AI가 한 수마다 가정해 보는 횟수
 
 /* ── 판 상태 ── */
@@ -118,7 +118,7 @@ function render(v, ev) {
     if (x.ai && mode === 'ai') { const a = document.createElement('i'); a.className = 'ai'; a.textContent = 'AI'; el.append(a); }
     if (x.left) { const g = document.createElement('i'); g.className = 'gone'; g.innerHTML = IC.exit; el.append(g); }
     const crowns = K.filter((k) => k === i).length;
-    el.setAttribute('aria-label', seatName(v, i) + ' ' + tot[i].total + '점' + (crowns ? ', 색 왕 ' + crowns : '') + (x.left ? ', 나감' : '') + (i === v.cur ? ', 차례' : ''));
+    el.setAttribute('aria-label', seatName(v, i) + ' ' + tot[i].total + '점' + (crowns ? ', 컬러 왕 ' + crowns : '') + (x.left ? ', 나감' : '') + (i === v.cur ? ', 차례' : ''));
     seats.append(el);
   });
   /* 진열대: 남은 카드는 왼쪽으로 미끄러지고(FLIP) 새 카드는 오른쪽에서 */
@@ -139,7 +139,7 @@ function render(v, ev) {
   if (sheetView === 'pool') fillPool();
   $('discard').querySelector('b').textContent = v.discard.count;
   $('mydeck').querySelector('b').textContent = v.seats[v.me].deck;
-  /* 내 앨범: 장면마다 내 별 합(큰 숫자) · 남들의 별 합(자리 색) · 혼자 1등이면 왕관 */
+  /* 내 앨범: 장면마다 내 별 합(큰 숫자) · 남들의 별 합(자리 컬러) · 혼자 1등이면 왕관 */
   const album = $('album'); album.replaceChildren();
   R.SCENES.forEach((s, k) => {
     const mine = T[v.me], el = document.createElement('div');
@@ -152,14 +152,14 @@ function render(v, ev) {
     el.append(others);
     { const sum = mine.st[s] + Math.max(0, rv), race = document.createElement('span'); race.className = 'race' + (sum ? '' : ' none'); race.setAttribute('aria-hidden', 'true');      // 왕 순위 막대: 나(왼쪽) 대 가장 센 상대(오른쪽)
       race.style.setProperty('--me', SEATC[v.me]); race.style.setProperty('--rv', SEATC[rival < 0 ? v.me : rival]); race.style.setProperty('--p', sum ? Math.round(100 * mine.st[s] / sum) + '%' : '50%'); el.append(race); }
-    if (v.goal === s) { const gl = document.createElement('i'); gl.className = 'goal' + (K[k] === v.me ? ' hit' : '') + (goalFlash === v.gid ? '' : ' reveal'); gl.innerHTML = IC.goal + '<b>+' + R.GOAL + '</b>'; gl.setAttribute('aria-label', '비밀 목표, 색 왕이 되면 +' + R.GOAL); el.append(gl); el.classList.add('goal'); }
-    el.setAttribute('aria-label', R.SCENE_KO[s] + ', 내 별 ' + mine.st[s] + (K[k] === v.me ? ', 색 왕' : '') + (v.goal === s ? ', 비밀 목표' : '') + ', 다른 사람 ' + v.seats.map((x, i) => (i === v.me ? null : T[i].st[s])).filter((x) => x != null).join(' '));
+    if (v.goal === s) { const gl = document.createElement('i'); gl.className = 'goal' + (K[k] === v.me ? ' hit' : '') + (goalFlash === v.gid ? '' : ' reveal'); gl.innerHTML = IC.goal + '<b>+' + R.GOAL + '</b>'; gl.setAttribute('aria-label', '비밀 목표, 컬러 왕이 되면 +' + R.GOAL); el.append(gl); el.classList.add('goal'); }
+    el.setAttribute('aria-label', R.SCENE_KO[s] + ', 내 별 ' + mine.st[s] + (K[k] === v.me ? ', 컬러 왕' : '') + (v.goal === s ? ', 비밀 목표' : '') + ', 다른 사람 ' + v.seats.map((x, i) => (i === v.me ? null : T[i].st[s])).filter((x) => x != null).join(' '));
     album.append(el);
   });
   album.classList.toggle('complete', tot[v.me].complete > 0);
   { const gc = $('goal-chip'); if (gc) {      // 324: 내 비밀 목표를 게임 내내 위 막대에 (카드와 같은 장면 배지)
     const on = !!v.goal && !intro.on && v.phase === 'play'; gc.hidden = !on;
-    if (on && gc.dataset.g !== v.goal) { gc.dataset.g = v.goal; gc.innerHTML = `<i class="gfl">${IC.goal}</i>${sceneBadge(v.goal).outerHTML}<b>+${R.GOAL}</b>`; gc.setAttribute('aria-label', '내 비밀 목표 ' + R.SCENE_KO[v.goal] + ', 그 색의 왕이 되면 +' + R.GOAL); }
+    if (on && gc.dataset.g !== v.goal) { gc.dataset.g = v.goal; gc.innerHTML = `<i class="gfl">${IC.goal}</i>${sceneBadge(v.goal).outerHTML}<b>+${R.GOAL}</b>`; gc.setAttribute('aria-label', '내 비밀 목표 ' + R.SCENE_KO[v.goal] + ', 그 컬러의 왕이 되면 +' + R.GOAL); }
     gc.classList.toggle('hit', on && K[R.SCENES.indexOf(v.goal)] === v.me); } }
   if (v.goal && v.phase === 'play' && !intro.on) goalFlash = v.gid;      // 목표 표시는 판마다 처음 한 번만 반짝
   /* 공용 덱 맨 위 1장(모두에게 보임) · 손에 남은 사진 = 끝났을 때 −1장당 */
@@ -342,7 +342,7 @@ function runAI() {
   }, 700);
 }
 
-/* ── 결과: 참가자별 합계(묶음 + 왕 + 완성) · 색 왕 · 내 묶음 ── */
+/* ── 결과: 참가자별 합계(묶음 + 왕 + 완성) · 컬러 왕 · 내 묶음 ── */
 const PRIZE_WIN = 50, PRIZE_REST = 10;
 function maybeResult() {
   if (!view || view.phase !== 'over' || resultFor === view.gid + mode) return;
@@ -383,7 +383,7 @@ function showResult() {
     mid.append(b, sm); li.append(mid);
     if (x.left) { const g = document.createElement('i'); g.className = 'gone'; g.innerHTML = IC.exit; g.style.cssText = 'position:static;width:16px;height:16px'; li.append(g); }
     const s = document.createElement('span'); s.className = 'v'; s.textContent = r.scores[i]; li.append(s);
-    li.setAttribute('aria-label', seatName(v, i) + ' ' + r.scores[i] + '점, 묶음 ' + p.meld + ', 색 왕 ' + p.king + ', 완성 ' + p.complete + (p.goal ? ', 목표 +' + p.goal : '') + (p.rest ? ', 손패 ' + p.rest : '') + (r.winners.includes(i) ? (r.tie === 'joint' ? ', 공동 1위' : r.tie === 'draw' ? ', 무승부' : ', 1위') : ''));
+    li.setAttribute('aria-label', seatName(v, i) + ' ' + r.scores[i] + '점, 묶음 ' + p.meld + ', 컬러 왕 ' + p.king + ', 완성 ' + p.complete + (p.goal ? ', 목표 +' + p.goal : '') + (p.rest ? ', 손패 ' + p.rest : '') + (r.winners.includes(i) ? (r.tie === 'joint' ? ', 공동 1위' : r.tie === 'draw' ? ', 무승부' : ', 1위') : ''));
     ol.append(li);
   });
   body.append(ol);
@@ -508,7 +508,7 @@ async function playIntro(v) {
     await nap(900);
   } else { cards[first].classList.add('win'); for (let k = 0; k < n; k++) order(k); await wait(1200); }
   if (v.goal && !gone()) {      // 내 비밀 목표 장면 (나만 봄)
-    const g = document.createElement('div'); g.className = 'glr sc-' + v.goal; g.setAttribute('role', 'img'); g.setAttribute('aria-label', '내 비밀 목표 ' + R.SCENE_KO[v.goal] + ', 그 색의 왕이 되면 +' + R.GOAL);
+    const g = document.createElement('div'); g.className = 'glr sc-' + v.goal; g.setAttribute('role', 'img'); g.setAttribute('aria-label', '내 비밀 목표 ' + R.SCENE_KO[v.goal] + ', 그 컬러의 왕이 되면 +' + R.GOAL);
     g.innerHTML = `<i>${IC.goal}</i>${sceneBadge(v.goal).outerHTML}<b>+${R.GOAL}</b>`;      // 324: 카드 왼쪽 위와 같은 장면 배지 el.classList.add('goal-on'); el.append(g); ding(1046, 0.16, 0.3); ding(1568, 0.1, 0.5); await nap(fast ? 1100 : 1500);
   }
   el.classList.add('out'); await wait(fast || gone() ? 0 : 300);
@@ -517,7 +517,7 @@ async function playIntro(v) {
 }
 function stopIntro() { intro.tok++; if (intro.el) intro.el.remove(); intro.el = null; intro.on = false; }
 
-/* ── 한 턴 15초: 참가자 칸 아래 막대가 줄어듦 (내 차례 = 주황 · 남의 차례 = 그 사람 색 · 마지막 5초 빨강) ──
+/* ── 한 턴 15초: 참가자 칸 아래 막대가 줄어듦 (내 차례 = 주황 · 남의 차례 = 그 사람 컬러 · 마지막 5초 빨강) ──
    AI 대전: 내 시간이 끝나면 간단한 수(바로 붙이기 수준)로 대신 둠 · 창을 연 동안은 멈춤
    친구 대전: 시간이 끝나면 내 화면이 서버에 알림 → 서버가 같은 간단한 수로 둠. 남의 차례도 2초 더 지나면 알림 (끊겼으면 45초 뒤 이탈 → AI) */
 let tKey = '', tSince = 0, tFired = 0, tTick = -1;
