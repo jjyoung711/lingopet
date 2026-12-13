@@ -157,6 +157,10 @@ function render(v, ev) {
     album.append(el);
   });
   album.classList.toggle('complete', tot[v.me].complete > 0);
+  { const gc = $('goal-chip'); if (gc) {      // 324: 내 비밀 목표를 게임 내내 위 막대에 (카드와 같은 장면 배지)
+    const on = !!v.goal && !intro.on && v.phase === 'play'; gc.hidden = !on;
+    if (on && gc.dataset.g !== v.goal) { gc.dataset.g = v.goal; gc.innerHTML = `<i class="gfl">${IC.goal}</i>${sceneBadge(v.goal).outerHTML}<b>+${R.GOAL}</b>`; gc.setAttribute('aria-label', '내 비밀 목표 ' + R.SCENE_KO[v.goal] + ', 그 장면의 왕이 되면 +' + R.GOAL); }
+    gc.classList.toggle('hit', on && K[R.SCENES.indexOf(v.goal)] === v.me); } }
   if (v.goal && v.phase === 'play' && !intro.on) goalFlash = v.gid;      // 목표 표시는 판마다 처음 한 번만 반짝
   /* 공용 덱 맨 위 1장(모두에게 보임) · 손에 남은 사진 = 끝났을 때 −1장당 */
   { const nx = $('next'); nx.replaceChildren(); if (v.next) { const c = v.next, el = document.createElement('span'); el.className = 'nxc sc-' + c.s; el.dataset.id = c.id; el.innerHTML = `<img src="${ART(c)}" alt="" draggable="false"><i class="si">${SCENE_IC[c.s]}</i><b>${c.r}</b>`; nx.append(el); nx.setAttribute('aria-label', '다음에 나올 사진 ' + R.SCENE_KO[c.s] + ' ' + c.r + '성'); } else nx.removeAttribute('aria-label'); nx.hidden = !v.next; }
@@ -176,10 +180,19 @@ function render(v, ev) {
     hand.append(el);
   });
   const lab = $('turn-label');
-  if (v.phase !== 'play') { lab.textContent = ''; lab.classList.remove('mine'); }
-  else if (v.cur === v.me) { lab.textContent = '내 턴 ' + R.turnNo(v, v.me) + '/' + R.TURNS; lab.classList.add('mine'); }
-  else { lab.textContent = seatName(v, v.cur) + ' ' + R.turnNo(v, v.cur) + '/' + R.TURNS; lab.classList.remove('mine'); }
+  if (v.phase !== 'play') { lab.textContent = ''; lab.classList.remove('mine', 'last'); }
+  else {      // 324: 턴 숫자를 크게 · 마지막 라운드는 빨갛게 + 가운데 'Last!' 한 번
+    const no = R.turnNo(v, v.cur), mine = v.cur === v.me;
+    lab.innerHTML = `<span class="who">${esc(mine ? '내 턴' : seatName(v, v.cur))}</span><b>${no}</b><small>/${R.TURNS}</small>`;
+    lab.classList.toggle('mine', mine); lab.classList.toggle('last', no >= R.TURNS);
+    if (no >= R.TURNS && !intro.on && lastFlash !== v.gid) { lastFlash = v.gid; showLast(); }
+  }
   paintPick();
+}
+let lastFlash = null;
+function showLast() {      // 마지막 라운드 시작: 화면 가운데 크게 한 번
+  const el = document.createElement('div'); el.className = 'last-pop'; el.textContent = 'Last!'; el.setAttribute('role', 'status');
+  document.body.append(el); Snd.play('clack', 0.35); setTimeout(() => el.remove(), reduced() ? 1200 : 1700);
 }
 /* 고른 것 표시 + 단추 세 개 (진열대 사진을 골랐을 때만 보임) */
 function paintPick() {
@@ -496,7 +509,7 @@ async function playIntro(v) {
   } else { cards[first].classList.add('win'); for (let k = 0; k < n; k++) order(k); await wait(1200); }
   if (v.goal && !gone()) {      // 내 비밀 목표 장면 (나만 봄)
     const g = document.createElement('div'); g.className = 'glr sc-' + v.goal; g.setAttribute('role', 'img'); g.setAttribute('aria-label', '내 비밀 목표 ' + R.SCENE_KO[v.goal] + ', 그 장면의 왕이 되면 +' + R.GOAL);
-    g.innerHTML = `<i>${IC.goal}</i><span>${SCENE_IC[v.goal]}</span><b>+${R.GOAL}</b>`; el.classList.add('goal-on'); el.append(g); ding(1046, 0.16, 0.3); ding(1568, 0.1, 0.5); await nap(fast ? 1100 : 1500);
+    g.innerHTML = `<i>${IC.goal}</i>${sceneBadge(v.goal).outerHTML}<b>+${R.GOAL}</b>`;      // 324: 카드 왼쪽 위와 같은 장면 배지 el.classList.add('goal-on'); el.append(g); ding(1046, 0.16, 0.3); ding(1568, 0.1, 0.5); await nap(fast ? 1100 : 1500);
   }
   el.classList.add('out'); await wait(fast || gone() ? 0 : 300);
   el.remove(); if (gone()) return; intro.el = null; intro.on = false;

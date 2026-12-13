@@ -688,3 +688,52 @@ dialog::backdrop{background:#34302455}
   .s8v .tq-l .tback{width:24px;height:34px}
   .s8v .tq-lab{font-size:13px}
 }
+
+/* 324: 내 비밀 목표 — 위 막대에 늘 (카드와 같은 장면 배지 · 왕이면 금색) */
+.goal-chip{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 9px 0 7px;border-radius:16px;background:#fff;box-shadow:0 2px 8px #0002;white-space:nowrap}
+.goal-chip[hidden],#app:not([data-screen="match"]) .toolbar .goal-chip{display:none}
+.goal-chip .gfl{display:inline-flex;width:17px;height:17px;color:#f5b81c}.goal-chip .gfl svg{width:100%;height:100%}
+.goal-chip .sc{display:inline-flex;align-items:center;gap:2px;padding:2px 7px 2px 3px;border-radius:99px;background:var(--scc);color:#fff;font:900 12px/1.1 system-ui,sans-serif}
+.goal-chip .sc svg{width:14px;height:14px}
+.goal-chip b{font:900 13px/1 system-ui,sans-serif;color:#e0603a}
+.goal-chip.hit{background:#fff6d8;box-shadow:0 0 0 2px #f5b81c,0 2px 8px #0002}
+.intro .glr .sc{display:inline-flex;align-items:center;gap:4px;padding:5px 14px 5px 7px;border-radius:99px;background:var(--scc);color:#fff;font:900 24px/1.1 system-ui,sans-serif}
+.intro .glr .sc svg{width:30px;height:30px}
+.goal-chip.zg{box-shadow:0 1px 4px #0002}
+.tsame.hit{color:#e0603a;font-size:14px;animation:goalpulse 1s ease-in-out 2}
+.tal-s .card,.tal-s .ok{transition:opacity .4s}
+.tb-all h3{transition:opacity .4s}
+/* 324: 카드 더미·남은 사진·비밀 목표 쪽 */
+.tpilew{justify-content:center;padding:10px 14px}
+.tut .pile.tbigpile{display:inline-flex;align-items:center;gap:8px;font:900 26px/1 system-ui,sans-serif;color:#5d584c}
+.tbigpile>i{width:28px;height:38px}
+.tbigpile .nx{display:inline-flex;transition:transform .3s}
+.tbigpile .nxc{width:44px;height:62px;border-radius:7px}
+.tbigpile .nxc .si{width:16px;height:16px}.tbigpile .nxc .si svg{width:11px;height:11px}
+.tbigpile .nxc>b{position:absolute;right:2px;bottom:1px;font:900 12px/1 system-ui,sans-serif;color:#3d3b34;background:#fffc;border-radius:4px;padding:1px 3px}
+.tscore{display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px/1 system-ui,sans-serif;color:#7a7465}
+.tscore img{width:38px;height:38px;object-fit:contain}
+.tscore b{font:900 34px/1 system-ui,sans-serif;color:#3d3b34;min-width:48px}
+.thandw{position:relative;padding-top:6px}
+.thandw .rest{left:auto;right:6px;top:-8px;z-index:2;font-size:15px}
+.trow .card.dead{filter:grayscale(1) brightness(.85);opacity:.55;transition:filter .3s,opacity .3s}
+.ttbar{display:flex;align-items:center;justify-content:center;min-height:64px;padding:6px;border-radius:16px;transition:background .3s,box-shadow .3s}
+.ttbar.top{background:#efe9da;box-shadow:inset 0 0 0 2px #c9c2b0}
+.tback.big{width:44px;height:60px;border-radius:7px;transition:transform .35s}
+.tback.big.flip{transform:rotateY(90deg)}
+.ttbar .goal-chip{height:40px;padding:0 12px 0 9px;gap:6px}
+.ttbar .goal-chip .gfl{width:22px;height:22px}
+.ttbar .goal-chip .sc{font-size:15px;padding:3px 9px 3px 4px}.ttbar .goal-chip .sc svg{width:17px;height:17px}
+.ttbar .goal-chip b{font-size:16px}
+.goal-chip.pop{animation:crownin .4s cubic-bezier(.2,.9,.3,1.4)}
+.tut .card .sc.zhi{animation:goalpulse 1s ease-in-out infinite;transform-origin:left center}
+/* 324: 턴 숫자 크게 · 마지막 라운드 Last! */
+.toolbar .turn-label{display:inline-flex;align-items:baseline;gap:4px;font:900 14px/1 system-ui,sans-serif}
+.toolbar .turn-label b{font:900 26px/1 system-ui,sans-serif;letter-spacing:-.5px}
+.toolbar .turn-label small{font:800 14px/1 system-ui,sans-serif;opacity:.6}
+.toolbar .turn-label .who{max-width:76px;overflow:hidden;text-overflow:ellipsis}
+.toolbar .turn-label.last b,.toolbar .turn-label.last small{color:#d8432b;opacity:1}
+.last-pop{position:fixed;left:50%;top:44%;z-index:90;transform:translate(-50%,-50%);font:900 64px/1 system-ui,sans-serif;color:#d8432b;letter-spacing:1px;text-shadow:0 3px 0 #fff,0 6px 18px #0003;pointer-events:none;animation:lastpop 1.7s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes lastpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.last-pop{animation:none}}
+@media(max-height:700px){.tut .tstage{gap:8px}.s8v .tzoom{padding:9px 10px 8px;gap:6px}.tut .tq-lab{font-size:13px;line-height:1.3}.tut-cap{font-size:14px;line-height:1.4}}
