@@ -93,7 +93,7 @@ export function openTutorial(root, { onClose }) {
     el.dataset.snt = el.innerHTML;
   };
   const sweep = () => root.querySelectorAll(SNT).forEach(wrapSnt);
-  /* 324: 지금 설명하는 곳 = 빨간 상자 + 그 상자 안에 설명 글씨 (아래 자막 대신 — 눈이 위아래로 오가지 않게) */
+  /* 324: 지금 설명하는 곳 = 빨간 테두리·빨간 바탕 상자 (그림 뒤). 설명 글씨는 모든 쪽에서 제목 바로 아래 */
   const SPOT = '.tut-stage .hi, .tut-stage .zhi, .tut-stage .ttbar.top';
   function spot() {
     const b = built && built[cur]; if (!b) return;
@@ -102,16 +102,13 @@ export function openTutorial(root, { onClose }) {
     const els = cur === PRACTICE ? [] : [...page.querySelectorAll(SPOT)].filter((e) => e.getClientRects().length);
     let sp = page.querySelector(':scope > .tspot');
     if (!els.length) { if (sp) sp.remove(); page.classList.remove('spotting'); return; }
-    let text = (b.cap.textContent || '').trim();
-    if (!text) { const lab = [...page.querySelectorAll('.teq.on .tq-lab')].pop(); text = lab ? lab.textContent.trim() : ''; }
     const pr = page.getBoundingClientRect(); let L = 1e9, T = 1e9, R2 = -1e9, B = -1e9;
     els.forEach((e) => { const r = e.getBoundingClientRect(); L = Math.min(L, r.left); T = Math.min(T, r.top); R2 = Math.max(R2, r.right); B = Math.max(B, r.bottom); });
-    if (!sp) { sp = h('div', 'tspot', '<div class="tspot-tx"></div>'); page.append(sp); }
-    const tx = sp.firstElementChild; if (tx.textContent !== text) tx.textContent = text; tx.hidden = !text;
-    const pad = 8, w = Math.min(pr.width - 16, Math.max(R2 - L + pad * 2, 290));
-    const left = Math.max(8, Math.min(pr.width - w - 8, (L + R2) / 2 - w / 2 - pr.left));
+    if (!sp) { sp = h('div', 'tspot'); page.prepend(sp); }      // 324: 빨간 테두리 + 빨간 바탕 상자를 그림 뒤에 (설명 글씨는 맨 위)
+    const pad = 8, w = Math.min(pr.width - 16, R2 - L + pad * 2);
+    const left = Math.max(8, Math.min(pr.width - w - 8, L - pad - pr.left));
     sp.style.left = left + 'px'; sp.style.width = w + 'px'; sp.style.top = (T - pr.top + page.scrollTop - pad) + 'px';
-    sp.style.setProperty('--h', (B - T + pad * 2) + 'px');
+    sp.style.height = (B - T + pad * 2) + 'px';
     page.classList.add('spotting');
   }
   let sweepT = 0;
@@ -324,7 +321,7 @@ export function openTutorial(root, { onClose }) {
         const ex = example(), st = h('div', 'tstage s7n s8v');
         const a = zbox(); const chip = seatChip(1, ex, true); a.append(chip);
         const r1 = eqRow(a, 'q-sc', (l) => l.append(h('b', 'znum', String(ex.tot[1].total))), (r) => r.append(h('span', 'zpt', '점')), '큰 숫자는 친구의 점수예요.');
-        const r2 = eqRow(a, 'q-pill', (l) => ex.took.forEach((c) => l.append(kc(c))), (r) => { r.append(sceneBadge('nap')); ex.took.forEach((c) => r.append(cardEl(c))); }, '작은 카드는 친구가 진열대에서 가져간 카드예요.');
+        const r2 = eqRow(a, 'q-pill', (l) => ex.took.forEach((c) => l.append(kc(c))), (r) => { const cs = h('span', 'tq-cards'); ex.took.forEach((c) => cs.append(cardEl(c))); r.append(sceneBadge('nap'), cs); }, '작은 카드는 친구가 진열대에서 가져간 카드예요.');
         st.append(a); pg.stage.append(st);
         const hiOf = [chip.querySelector('.sc'), chip.querySelector('.kn')];
         return { rows: [r1, r2], boxes: [a], hiOf };

@@ -385,7 +385,7 @@ dialog::backdrop{background:#34302455}
 .tstack{display:flex}
 .tstack i{width:26px;height:36px;border-radius:5px;background:var(--scc);box-shadow:inset 0 0 0 2px #fff,0 1px 3px #0003;margin-left:-12px}
 .tstack i:first-child{margin-left:0}
-.trung .cnt{font:900 16px/1 system-ui,sans-serif;color:#5a5446}
+.trung .cnt{font:900 16px/1 system-ui,sans-serif;color:#5a5446;white-space:nowrap}
 .trung .pt{font:900 22px/1 system-ui,sans-serif;color:#e0603a;min-width:52px;text-align:right}
 .tcmp{display:flex;gap:10px;opacity:0;transition:opacity .4s}
 .tcmp.on{opacity:1}
@@ -794,15 +794,20 @@ dialog::backdrop{background:#34302455}
 .ask>div,.ask-box,.ask-title,.lc-title{animation:none!important;transition:none!important}
 .sheet:has(.ask-title){animation:none!important;transition:none!important}
 .tall-al.complete::after{content:"완성 +3";position:absolute;right:6px;bottom:-11px;padding:3px 10px;border-radius:10px;background:#43b06f;color:#fff;font:900 13px/1.3 system-ui,sans-serif;animation:crownin .4s cubic-bezier(.2,.9,.3,1.4)}
-/* 324: 튜토리얼 빨간 하이라이트 — 설명하는 곳을 빨갛게 칠하고 그 상자 안에 설명 (아래 자막은 숨김) */
+/* 324: 튜토리얼 빨간 하이라이트 — 설명하는 곳 뒤에 빨간 테두리 + 옅은 빨간 바탕 상자. 설명 글씨는 모든 쪽에서 제목 바로 아래 */
 .tut-page{position:relative}
-.tspot{position:absolute;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;padding-top:var(--h,40px);border-radius:16px;box-shadow:0 0 0 3px #e5484d,0 8px 22px rgba(229,72,77,.28);background:linear-gradient(rgba(229,72,77,.14),rgba(229,72,77,.14)) top/100% var(--h,40px) no-repeat;transition:top .25s ease,left .25s ease,width .25s ease,padding-top .25s ease,background-size .25s ease}
-.tspot-tx{margin:2px 6px 6px;padding:9px 12px;border-radius:12px;background:#e5484d;color:#fff;font:900 16px/1.45 system-ui,sans-serif;text-align:center;word-break:keep-all;text-wrap:balance;box-shadow:0 2px 6px rgba(150,30,30,.25)}
-.tspot-tx[hidden]{display:none}
-.tut-page.spotting .tut-cap{visibility:hidden}
+.tspot{position:absolute;z-index:0;pointer-events:none;border-radius:16px;background:rgba(229,72,77,.16);box-shadow:0 0 0 3px #e5484d;transition:top .25s ease,left .25s ease,width .25s ease,height .25s ease}
+.tut-page>:not(.tspot){position:relative;z-index:1}
+.tut-h{order:-2}
+.tut-cap{order:-1;min-height:3.1em}
 .tut .tut-stage .hi,.tut .tut-stage .trow.hi,.tut .tut-stage .talbum.hi{background:transparent;box-shadow:none}
 .tut .tut-stage .zhi{box-shadow:none;animation:none}
 /* 다시 보기 단추: ↻ 아래 글씨 */
 .tut-ic.tut-replay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:auto;min-width:52px;padding:4px 8px;border-radius:16px}
 .tut-replay svg{width:20px;height:20px}
 .tut-replay span{font:800 11px/1 system-ui,sans-serif;color:#5d584c;white-space:nowrap}
+/* 324: 친구 칸 읽기 — 오른쪽(컬러 + 카드)이 좁은 화면에서 상자 밖으로 나가지 않게 */
+.s8v .teq>*{min-width:0}
+.s8v .tq-r{flex-wrap:wrap;row-gap:4px}
+.s8v .q-pill .tq-r{flex-direction:column;align-items:flex-start}
+.s8v .q-pill .tq-r .tq-cards{display:flex;gap:3px}
