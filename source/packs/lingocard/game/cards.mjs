@@ -7,12 +7,7 @@ export const PET = (id) => ROOT + 'yut/game/assets/pets/' + R.okBreed(id) + '.we
 export const ART = (c) => ROOT + 'pc/series-01/' + R.okBreed(c.b) + '/' + (c.st === 'baby' && c.r < 3 ? 'baby' : 'adult') + '/s' + c.r + '-' + String(R.artNo(c.m, c.r)).padStart(2, '0') + '.webp';
 export const STAR = ROOT + 'pc/rarity-star.webp';
 const svg = (d, w = 2.4) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-export const SCENE_IC = {
-  snack: svg('<path d="M3.5 11.5h17a8.5 7 0 0 1-17 0z" fill="currentColor" stroke="none"/><path d="M8 9c0-1.6 1.6-1.6 1.6-3.2M12.6 9c0-1.6 1.6-1.6 1.6-3.2"/>'),
-  bath: svg('<circle cx="8.5" cy="14.5" r="4.5" fill="currentColor" stroke="none"/><circle cx="16.5" cy="9" r="3.2"/><circle cx="17" cy="17" r="2"/><circle cx="9.5" cy="5.8" r="1.6"/>'),
-  nap: svg('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="currentColor" stroke="none"/><path d="M15 4h4l-4 4h4"/>', 2),
-  play: svg('<circle cx="12" cy="12" r="8.5"/><path d="M4.5 9.8c5 1.6 10 1.6 15 0M9 20c1.3-5.2 1.2-10.6-1.2-15.6"/>', 2.2),
-};
+export const SCENE_IC = { snack: '', bath: '', nap: '', play: '' };      // 324: 테마 그림 없음 — 색만
 export const IC = {
   back: svg('<path d="M15 5l-7 7 7 7"/>', 2.6),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>', 2.6),
@@ -36,7 +31,7 @@ export const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (ch) =>
 /* 카드 한 장: 사진 + 장면 배지(아이콘·글자) + 별 */
 export function cardEl(c, cls = '') {
   const el = document.createElement('div');
-  el.className = 'card r' + c.r + (cls ? ' ' + cls : '');
+  el.className = 'card r' + c.r + ' sc-' + c.s + (cls ? ' ' + cls : '');      // 324: 카드 테두리 = 색
   if (c.id) el.dataset.id = c.id;
   el.dataset.s = c.s; el.dataset.r = c.r;
   el.setAttribute('role', 'img');

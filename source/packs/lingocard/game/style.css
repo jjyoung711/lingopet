@@ -737,3 +737,8 @@ dialog::backdrop{background:#34302455}
 @keyframes lastpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.last-pop{animation:none}}
 @media(max-height:700px){.tut .tstage{gap:8px}.s8v .tzoom{padding:9px 10px 8px;gap:6px}.tut .tq-lab{font-size:13px;line-height:1.3}.tut-cap{font-size:14px;line-height:1.4}}
+/* 324: 장면 테마 → 색깔 카드 — 노랑·파랑·보라·초록, 카드 테두리가 그 색, 배지는 색 이름만 */
+.sc-snack{--scc:#f2b300}
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 calc(var(--cw)*.05) var(--scc,transparent);pointer-events:none}
+.card .sc,.tbadges .sc,.tking .sc,.tk-row>.sc,.tvs>.sc,.tal-s>.sc,.tt-lab .sc,.tq-r>.sc,.pleft>.sc,.goal-chip .sc,.intro .glr .sc,.ttbar .goal-chip .sc{padding-left:.6em;padding-right:.6em}
+.card .sc{left:7%;top:6%}

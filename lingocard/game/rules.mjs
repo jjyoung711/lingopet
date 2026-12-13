@@ -11,7 +11,7 @@
 //   · 설계 근거(모의 대전): test/design_sim.mjs · design_sim2.mjs — 생각하는 쪽 승률이 예전 규칙 51% → 78%
 export const RULES = 5;      // 5: 손패 남은 사진 −1 · 공용 덱 맨 위 공개 · 비밀 목표 장면 +2 (4: 각자 12턴 · 공용 덱 벌 수 늘림) — 서버는 다른 버전으로 하던 방을 닫음
 export const SCENES = ['snack', 'bath', 'nap', 'play'];
-export const SCENE_KO = { snack: '간식', bath: '목욕', nap: '낮잠', play: '놀이' };
+export const SCENE_KO = { snack: '노랑', bath: '파랑', nap: '보라', play: '초록' };      // 324: 장면 테마 대신 색깔 카드 (속 이름 snack·bath·nap·play는 그대로)
 export const STARS = [1, 2, 2, 3];      // 장면마다 1성 1장 · 2성 2장 · 3성 1장 → 16장
 export const TURNS = 12, HAND = 3, HAND_MAX = 6, SHELF = 4, KING = 3, COMPLETE = 3, REST = 1, GOAL = 2;
 export const TURN_MS = 15000;      // 한 턴 15초 — 지나면 간단한 수(바로 붙이기 수준)로 대신 둠 (화면·서버 같은 값)
