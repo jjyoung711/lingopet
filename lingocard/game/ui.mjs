@@ -3,7 +3,7 @@
 //   · 화면은 언제나 view 하나로 그림 (render) · 새 턴(view.log)은 하나씩 움직여 보여 준 뒤 최종 view로 맞춤
 //   · 내 턴: 진열대 사진을 누름 → 가져오기 · 붙이기(+점수) · 정리 가운데 하나. 같은 장면 내 사진은 저절로 골라지고, 눌러서 빼거나 넣을 수 있음
 import * as R from './rules.mjs';
-import { PET, ART, IC, SCENE_IC, STAR, cardEl, pill, sceneBadge, Snd, reduced, wait, fly, popPoints, esc } from './cards.mjs';
+import { PET, ART, IC, SCENE_IC, STAR, cardEl, pill, sceneBadge, Snd, reduced, wait, fly, crumple, popPoints, esc } from './cards.mjs';
 import { openTutorial } from './tutorial.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -111,8 +111,10 @@ function render(v, ev) {
     el.append(nm, sc);
     if (i !== v.me) {      // 남의 손: 진열대에서 가져간 사진(공개)은 알약으로, 나머지는 장수만
       const kn = document.createElement('span'); kn.className = 'kn';
-      x.known.forEach((c) => kn.append(pill(c)));
-      const hid = x.hand - x.known.length; if (hid > 0) { const h = document.createElement('i'); h.className = 'hid'; h.textContent = hid; h.setAttribute('aria-label', '안 보이는 카드 ' + hid + '장'); kn.append(h); }      // 뒷면 카드 모양 + 장 수 ('+3'은 점수처럼 보여서)
+      x.known.forEach((c) => {      // 324: 가져간 카드를 작은 카드 그림으로 (컬러 테두리 + 별 수) — 알약은 너무 작아 못 알아봄
+        const k = document.createElement('i'); k.className = 'kc sc-' + c.s + (ev && ev.kind === 'take' && ev.seat === i && ev.shelf && ev.shelf.id === c.id ? ' new' : '');
+        k.innerHTML = `<img src="${ART(c)}" alt="" draggable="false"><b>${c.r}</b>`; k.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성'); kn.append(k);
+      });
       el.append(kn);
     }
     if (x.ai && mode === 'ai') { const a = document.createElement('i'); a.className = 'ai'; a.textContent = 'AI'; el.append(a); }
@@ -205,10 +207,10 @@ function paintPick() {
   if (!tc) return;
   const picked = view.hand.filter((c) => selHand.has(c.id)), same = picked.length > 0 && picked.every((c) => c.s === tc.s);
   const take = $('act-take'), meld = $('act-meld'), tidy = $('act-tidy');
-  take.innerHTML = IC.take + '<span>가져오기</span>'; take.disabled = view.hand.length >= R.HAND_MAX;
-  meld.innerHTML = IC.meld + '<span>붙이기</span>' + (same ? '<b>+' + R.groupPoints(picked.length + 1) + '</b>' : ''); meld.disabled = !same;
+  take.innerHTML = '<span>가져오기</span>'; take.disabled = view.hand.length >= R.HAND_MAX;
+  meld.innerHTML = '<span>붙이기</span>' + (same ? '<b>+' + R.groupPoints(picked.length + 1) + '</b>' : ''); meld.disabled = !same;
   meld.setAttribute('aria-label', same ? `붙이기, ${picked.length + 1}장 ${R.groupPoints(picked.length + 1)}점` : '붙이기');
-  tidy.innerHTML = IC.tidy + '<span>정리</span>'; tidy.classList.toggle('off', picked.length !== 1);
+  tidy.innerHTML = '<span>정리</span>'; tidy.classList.toggle('off', picked.length !== 1);
 }
 function pickShelf(id) {
   if (!view || view.phase !== 'play') return;
@@ -304,14 +306,21 @@ async function animate(v, e) {
     await wait(160); els.forEach((x) => x.remove()); from = near;
   }
   shelfEl.style.visibility = 'hidden';
+  if (e.kind === 'tidy') {      // 324: 정리 — 두 장이 진열대 자리에 모여 구겨지며 사라짐 (버림 더미 없음)
+    const at = mine ? e.hand.map((c, i) => ({ left: sr.left - sr.width * 0.35 + i * 10, top: sr.top + 6, width: sr.width, height: sr.height })) : from;
+    if (mine) await Promise.all(e.hand.map((c, i) => fly(fx, c, from[i], at[i], { ms: 340, scale: 1, keep: true }).then((x) => x.remove())));
+    Snd.crumple();
+    await Promise.all(e.hand.map((c, i) => crumple(fx, c, at[i], { delay: 40 })).concat([crumple(fx, e.shelf, sr)]));
+    return;
+  }
   const slot = e.kind === 'meld' && mine ? $('album').querySelector(`[data-s="${e.shelf.s}"]`) : null;
-  const target = e.kind === 'meld' ? rectOf(slot || seatEl) : rectOf($('discard'));
+  const target = rectOf(slot || seatEl);
   await Promise.all(e.hand.map((c, i) => fly(fx, c, from[i], target, { ms: 540, scale: 0.3, delay: i * 50 })).concat([fly(fx, e.shelf, sr, target, { ms: 540, scale: 0.3, delay: e.hand.length * 50 })]));
   if (e.kind === 'meld') {
     Snd.shutter();
     if (mine) { const f = document.createElement('div'); f.className = 'flash-shot'; document.body.append(f); setTimeout(() => f.remove(), 400); }
     popPoints(fx, target, '+' + e.pts, [size + '장']);
-  } else Snd.play('clack', 0.35);
+  }
 }
 
 /* ── AI 대전 ── */
@@ -629,7 +638,7 @@ window.__lingocardBack = goBack;
 let tutClose = null;
 function startTutorial() {
   if (tutClose) return;
-  tutClose = openTutorial($('tut'), { onClose: (done) => { tutClose = null; if (done) save('tut', '1'); $('tut-open').classList.remove('new'); screen('start'); $('tut-open').focus({ preventScroll: true }); } });
+  tutClose = openTutorial($('tut'), { onClose: (done, play) => { tutClose = null; if (done) save('tut', '1'); $('tut-open').classList.remove('new'); screen('start'); if (play) { startAI(2); return; } $('tut-open').focus({ preventScroll: true }); } });      // 324: '게임하기' → 바로 AI 대전
 }
 
 /* ── 시작 ── */

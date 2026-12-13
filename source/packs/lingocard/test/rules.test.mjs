@@ -19,7 +19,7 @@ const newGame = (n, seed) => { const rng = rngOf(seed); return R.createMatch({ s
 { const owned = [{ n: 1, m: 'bowl', rarity: 2, breed: 'pom', st: 'baby' }, { n: 2, m: 'bowl', rarity: 2, breed: 'pom', st: 'adult' }, { n: 3, m: 'water', rarity: 2, breed: 'golden', st: 'adult' }, { n: 4, m: 'starship', rarity: 3, breed: 'pom', st: 'adult' },
     { n: 5, m: 'hello', rarity: 1, breed: 'pom', st: 'adult' }, { n: 7, m: 'brick-fair', rarity: 3, breed: 'sloth', st: 'adult' }, { n: 7, m: 'brick-fair', rarity: 3, breed: 'sloth', st: 'adult' }, { n: 8, m: 'dream', rarity: 1, breed: 'dragon', st: 'adult' }, null];
   const d = R.ownedDeck('maltese', owned), own = d.filter((c) => c.own);
-  ok(d.length === 16 && own.length === 3 && own.filter((c) => c.s === 'snack').map((c) => c.own).sort().join() === '2,3' && own.some((c) => c.own === 7 && c.s === 'play' && c.r === 3), 'owned cards slotted (newest first, one slot each, unmapped skipped)', own); }
+  ok(d.length === 16 && own.length === 6 && own.filter((c) => c.s === 'snack').map((c) => c.own).sort().join() === '1,2' && own.some((c) => c.own === 3 && c.s === 'play' && c.r === 2) && own.some((c) => c.own === 7 && c.s === 'play' && c.r === 3) && !own.some((c) => c.own === 8), 'owned cards slotted by art colour (324: every definition has a colour · one slot each · bad breed skipped)', own); }
 // 3. 시작 상태
 for (const [n, total, pool] of [[2, 64, 28], [3, 96, 44], [4, 128, 60]]) {
   const s = newGame(n, 7 + n);

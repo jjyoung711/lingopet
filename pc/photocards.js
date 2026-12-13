@@ -251,6 +251,37 @@
   const stageOf = stage => stage === 'baby' ? 'baby' : 'adult';
   const twoDigits = n => String(n).padStart(2, '0');
 
+  const sceneTitles = {
+    baby: [
+      ["Peekaboo Present","선물 상자에서 쏙"],
+      ["Duckling Splash","오리랑 첨벙"],
+      ["Hello, Little Bee","꿀벌과 눈맞춤"],
+      ["Wish Upon a Cloud","별을 안고 새근새근"],
+      ["Down the Cake Slide","생크림 미끄럼틀"],
+      ["Paper Plane Pals","종이비행기 소풍"],
+      ["Bubble Buddies","비눗방울 속 인사"],
+      ["One More Scoop","아이스크림 한 입"],
+      ["Paper Crane Express","별빛 종이학"],
+      ["Flower Blanket","꽃밭에 발라당"],
+      ["Snuggle Time","이불 속 짝꿍"],
+      ["Rainbow Express","무지개 꼬마 기차"]
+    ],
+    adult: [
+      ["Heart Surprise","하트 속에서 짠"],
+      ["Paper Boat Captain","종이배 선장"],
+      ["Butterfly Kisses","코끝에 나비"],
+      ["Crescent Catnap","초승달에 기대어"],
+      ["Fruit Splash","과일을 와락"],
+      ["Up, Up and Away","하늘 위 하트 풍선"],
+      ["Umbrella Ahoy","우산 타고 첨벙"],
+      ["Rainbow Pawprints","무지개 발도장"],
+      ["Firefly Wishes","반딧불이와 연꽃등"],
+      ["Lucky Me","네잎클로버를 꼭"],
+      ["Love in the Mail","너에게 보내는 편지"],
+      ["Popcorn Party","팝콘이 팡팡"]
+    ]
+  };
+
   function describe(record) {
     const rarity = rarityOf(record);
     const list = config.tiers[rarity - 1];
@@ -262,6 +293,10 @@
     const no = twoDigits(index + 1);
     const key = config.series + '-' + pet + '-' + stage + '-s' + rarity + '-' + no;
     const file = pets.has(pet) ? 'pc/series-01/' + pet + '/' + stage + '/s' + rarity + '-' + no + '.webp' : '';
+    if (rarity === 2) {
+      const [title, ko] = sceneTitles[stage][index];
+      return { rarity, stage, no, key, file, holo:false, ...scene, title, ko };
+    }
     return { rarity, stage, no, key, file, holo:rarity === 3, ...scene };
   }
 

@@ -211,9 +211,10 @@
       const rr = (x, y, w, hh, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
       g.save(); rr(60, 60, cw, ch, 44); g.clip(); g.drawImage(img, 60, 60, cw, ch); g.restore();
       const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
-      const n = Math.max(1, Math.min(3, +item.rarity || 1));
+      const n = Math.max(1, Math.min(3, +item.rarity || 1)); let n0 = n;
       g.font = '900 78px ' + font; g.textBaseline = 'top'; g.lineWidth = 10; g.lineJoin = 'round';
-      for (let k = 0; k < n; k++) { const x = 100 + k * 82; g.strokeStyle = 'rgba(120,80,0,.35)'; g.strokeText('★', x, 92); g.fillStyle = '#FFD23F'; g.fillText('★', x, 92); }
+      if (n < 3 && /pc\/series-01\//.test(item.file || '')) n0 = 0;      // 324: 새 1·2성 그림에는 별이 이미 그려져 있음
+      for (let k = 0; k < n0; k++) { const x = 100 + k * 82; g.strokeStyle = 'rgba(120,80,0,.35)'; g.strokeText('★', x, 92); g.fillStyle = '#FFD23F'; g.fillText('★', x, 92); }
       const name = petNameNow(), when = dateTx(c.t || Date.now());
       g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#1F2A44';
       g.font = '900 64px ' + font; g.fillText(name || 'LingoPet', W / 2, 60 + ch + 96);

@@ -66,6 +66,24 @@ export const Snd = {
       for (const [m, a] of [[1, 1], [2.01, 0.32], [3.97, 0.1]]) { const o = AC.createOscillator(), og = AC.createGain(); o.type = 'sine'; o.frequency.value = freq * m; og.gain.value = a; o.connect(og); og.connect(out); o.start(t); o.stop(t + dur + 0.05); }
     } catch (e) { /* 무시 */ }
   },
+  crumple() {      // 324: 정리 — 종이를 구기는 바스락 소리 (파일 없음: 잡음 조각 여러 개)
+    if (!Snd.on()) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state !== 'running') AC.resume().catch(() => {});
+      const t0 = AC.currentTime + 0.01, out = AC.createGain(), hp = AC.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = 900; out.gain.value = 0.5; hp.connect(out); out.connect(AC.destination);
+      for (let k = 0; k < 14; k++) {
+        const len = Math.floor(AC.sampleRate * (0.012 + Math.random() * 0.03)), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2) * (Math.random() < 0.3 ? 1 : 0.35);
+        const src = AC.createBufferSource(), g = AC.createGain(), bp = AC.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 1800 + Math.random() * 3200; bp.Q.value = 0.8;
+        g.gain.value = 0.25 + Math.random() * 0.45 * (1 - k / 16);
+        src.buffer = buf; src.connect(bp); bp.connect(g); g.connect(hp);
+        src.start(t0 + k * 0.028 + Math.random() * 0.02);
+      }
+    } catch (e) { /* 무시 */ }
+  },
   shutter() {
     if (!Snd.on()) return;
     try {
@@ -80,6 +98,23 @@ export const Snd = {
 };
 export const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* 324: 정리 — 카드가 그 자리에서 구겨지며 사라짐 */
+export async function crumple(layer, c, at, { delay = 0, ms = 620 } = {}) {
+  const el = cardEl(c); el.classList.add('crump');
+  el.style.setProperty('--cw', at.width + 'px'); el.style.left = at.left + 'px'; el.style.top = at.top + 'px';
+  layer.appendChild(el);
+  if (reduced()) { el.remove(); return; }
+  const tw = (Math.random() < 0.5 ? -1 : 1);
+  const an = el.animate([
+    { transform: 'scale(1) rotate(0deg)', borderRadius: '11%', filter: 'none', opacity: 1 },
+    { transform: `scale(.88,.74) rotate(${-7 * tw}deg) skew(${8 * tw}deg,${-5 * tw}deg)`, filter: 'contrast(1.15) brightness(.96)', offset: 0.22 },
+    { transform: `scale(.6,.66) rotate(${12 * tw}deg) skew(${-12 * tw}deg,${9 * tw}deg)`, borderRadius: '38%', filter: 'contrast(1.3) brightness(.9)', offset: 0.5 },
+    { transform: `scale(.34) rotate(${-24 * tw}deg)`, borderRadius: '50%', opacity: 0.95, offset: 0.78 },
+    { transform: `scale(.04) rotate(${40 * tw}deg)`, borderRadius: '50%', opacity: 0 },
+  ], { duration: ms, delay, easing: 'cubic-bezier(.4,.1,.6,1)', fill: 'forwards' });
+  await an.finished.catch(() => {});
+  el.remove();
+}
 /* 한 사진을 A 자리에서 B 자리로 날리기 (WAAPI) — 끝나면 지움 */
 export async function fly(layer, c, from, to, { ms = 520, scale = 0.5, delay = 0, keep = false } = {}) {
   const el = cardEl(c);

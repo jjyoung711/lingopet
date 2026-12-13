@@ -1,12 +1,13 @@
-// 링고카드 — 세로 스와이프 튜토리얼 20단계 (324: 한 페이지에 한 내용 · 완전한 문장) (시작 화면 오른쪽 위 '튜토리얼'에서 엶 · 열 때마다 같은 연습 카드) · 규칙 v3
+// 링고카드 — 세로 스와이프 튜토리얼 18단계 (324: 한 페이지에 한 내용 · 완전한 문장) (시작 화면 오른쪽 위 '튜토리얼'에서 엶 · 열 때마다 같은 연습 카드) · 규칙 v3
 //   · 한 화면 = 한 단계 (세로 스크롤 스냅) · 위로 밀면 다음, 아래로 밀면 이전 · 이전/다음 단추·키보드도
 //   · 점수·합법 행동은 실제 게임과 같은 rules.mjs 함수(act·options·groupPoints·tally·kingsOf·standings)를 부름 · 튜토리얼 상태는 따로 (소장 기록에 손대지 않음)
 //   · 단계에 들어갈 때 짧은 움직임 한 번 → 멈춰도 뜻이 남게 이름표·숫자를 화면에 남김 · 다시 보기(↻) · 모션 감소면 바로 끝 모습
 import * as R from './rules.mjs';
-import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, popPoints, Snd } from './cards.mjs';
+import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, crumple, popPoints, Snd } from './cards.mjs';
+const kc = (c) => { const k = document.createElement('i'); k.className = 'kc sc-' + c.s; k.innerHTML = `<img src="${ART(c)}" alt=""><b>${c.r}</b>`; return k; };      // 324: 게임 친구 칸과 같은 작은 카드
 
 const P = (s, r, b, m) => ({ s, r, b: b || 'maltese', st: 'adult', m: m || R.FREE[s][r === 1 ? 0 : r === 2 ? 1 : 3] });      // 연습 카드 (펫은 예시 그림)
-const TITLES = ['화면 보기', '카드 종류', '내 차례에 할 일', '가져오기', '붙이기', '정리', '모아서 한 번에', '컬러 왕', '네 컬러 모두', '친구 칸 읽기', '앨범 칸 읽기', '카드 더미', '남은 카드는 감점', '지금 붙일까, 더 모을까?', '컬러 왕은 별 싸움', '비밀 목표', '비밀 목표는 왜 있을까요?', '직접 해 볼까요?', `모두 ${R.TURNS}번씩 하면 끝`];      // 324단계: 한 내용 = 한 페이지, 설명은 완전한 문장
+const TITLES = ['화면 보기', '카드 종류', '내 차례에 할 일', '가져오기', '붙이기', '정리', '모아서 한 번에', '컬러 왕', '네 컬러 모두', '친구 칸 읽기', '앨범 칸 읽기', '카드 더미', '남은 카드는 감점', '지금 붙일까, 더 모을까?', '컬러 왕은 별 싸움', '비밀 목표', '직접 해 볼까요?', `모두 ${R.TURNS}번씩 하면 끝`];      // 324단계: 한 내용 = 한 페이지, 설명은 완전한 문장
 const N = TITLES.length, LAST = N - 1, PRACTICE = TITLES.indexOf('직접 해 볼까요?');
 const SEATS2 = [{ name: '나', pet: 'maltese' }, { name: '친구', pet: 'ragdoll' }];
 const PETIMG = (p) => '../../yut/game/assets/pets/' + p + '.webp';
@@ -32,7 +33,7 @@ function example() {      // 나: 파랑 3장(★6)·노랑 2장(★3) · 친구
 function seatChip(i, ex, big) {      // 게임의 참가자 칸과 같은 모양
   const el = h('div', 'seat' + (i === 0 ? ' me on' : '') + (big ? ' big' : '')); el.style.setProperty('--sc', SC2[i]);
   const im = document.createElement('img'); im.src = PETIMG(i === 0 ? 'maltese' : 'ragdoll'); im.alt = ''; el.append(im, h('span', 'nm', i === 0 ? '나' : '친구'), h('b', 'sc', String(ex.tot[i].total)));
-  if (i === 1) { const kn = h('span', 'kn'); ex.took.forEach((c) => kn.append(pill(c))); kn.append(h('i', 'hid', String(ex.hidden))); el.append(kn); }
+  if (i === 1) { const kn = h('span', 'kn'); ex.took.forEach((c) => kn.append(kc(c))); el.append(kn); }
   return el;
 }
 function albumSlot(sc, ex) {      // 게임의 앨범 칸과 같은 모양: 큰 숫자 = 내 별 · 컬러 숫자 = 친구 별 · 왕관
@@ -45,19 +46,19 @@ function albumSlot(sc, ex) {      // 게임의 앨범 칸과 같은 모양: 큰 
 const S1CAP = ['맨 위는 친구 자리예요. 친구의 점수와 가져간 카드가 보여요.', '가운데는 진열대예요. 모두가 여기서 카드를 가져가요.', '그 아래는 내 앨범이에요. 컬러마다 모은 별이 보여요.', '맨 아래는 내 카드예요. 내 손에 든 카드예요.'];      // 324: 1쪽 설명 (하나씩)
 const TIDY = ['친구 칸을 보면, 친구가 초록 카드를 모으고 있어요.', '진열대에 친구에게 필요한 초록 카드가 있어요.', '정리를 하면 내 카드 한 장과 그 카드를 함께 버릴 수 있어요.', '이제 친구는 그 초록 카드를 가져갈 수 없어요. 정리는 친구를 막을 때 써요.'];      // 324: 정리 쪽 설명 (하나씩)
 const KINGCAP = ['나는 파랑 카드 3장을 붙였어요. 별을 모두 더하면 6개예요.', '친구는 파랑 카드 2장을 붙였어요. 별을 더하면 4개예요.', `별이 더 많은 내가 파랑 왕이에요. 게임이 끝나면 ${R.KING}점을 더 받아요.`, '만약 친구도 별이 6개라면, 둘 다 왕이 아니에요.', `컬러마다 별을 더해서, 가장 많은 사람이 그 컬러의 왕이 돼요.`];      // 324
-const ALLCAP = ['노랑, 파랑, 보라, 초록 칸에 한 장씩 붙여 볼까요?', `네 컬러를 모두 채우면, 게임이 끝날 때 ${R.COMPLETE}점을 더 받아요.`];
+const ALLCAP = ['내 앨범의 노랑, 파랑, 보라, 초록 칸에 카드를 한 번씩 붙여 볼까요?', `네 칸에 모두 한 번 이상 붙이면, 게임이 끝날 때 ${R.COMPLETE}점을 더 받아요. 왕이 아니어도 받아요.`];      // 324: 왕과 헷갈리지 않게
 const DECKCAP = ['진열대 옆에 카드 더미가 있어요. 숫자는 더미에 남은 카드 장수예요.', '더미 맨 위 카드는 모두에게 보여요. 다음에 진열대로 나올 카드예요.', '누가 진열대에서 카드를 가져가면 빈자리가 생겨요.', '그러면 더미 맨 위 카드가 진열대 맨 오른쪽으로 와요.', '더미를 누르면 남은 카드를 컬러별로 볼 수 있어요.'];      // 324
 const RESTCAP = ['게임이 끝났어요. 내 손에 카드가 3장 남았어요.', `손에 남은 카드는 한 장마다 ${R.REST}점씩 빠져요.`, '게임하는 동안 내 카드 옆의 빨간 숫자가 빠질 점수를 알려 줘요.', '그래서 내 마지막 차례에는 새 카드를 받지 않아요. 끝나기 전에 손에 든 카드를 붙여 두세요.'];
 const GOALCAP = ['게임을 시작하면, 나만 아는 목표 컬러를 하나 받아요.', '목표 표시는 카드 위의 컬러 이름과 똑같아요. 이번 목표는 보라예요.', '목표는 게임하는 동안 화면 맨 위에 계속 보여요.', `게임이 끝났을 때 내가 보라 왕이면 ${R.GOAL}점을 더 받아요.`, '목표는 게임이 끝나면 모두에게 공개돼요.'];
-const actChip = (k, on) => h('span', 'tact ' + k + (on ? ' on' : ''), IC[k] + '<b>' + { take: '가져오기', meld: '붙이기', tidy: '정리' }[k] + '</b>');
+const actChip = (k, on) => h('span', 'tact ' + k + (on ? ' on' : ''), '<b>' + { take: '가져오기', meld: '붙이기', tidy: '정리' }[k] + '</b>');
 
 const eqRow = (box, cls, left, right, label) => { const r = h('div', 'teq ' + cls); const l = h('span', 'tq-l'), m = h('i', 'tq-eq', '='), rr = h('span', 'tq-r'); left(l); right(rr); r.append(l, m, rr, h('b', 'tq-lab', label)); box.append(r); return r; };
 const zbox = () => h('section', 'tbonus tzoom slim');
 const reveal = {      // 칸을 하나씩 켬 (숫자 읽기·목표 단계 공통)
-  async play(o, t) { o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on')); for (const x of o.rows) { await wait(x === o.rows[0] ? 500 : 2000); if (t()) return; x.classList.add('on'); } },      // 324: 2초에 하나씩
+  async play(o, t) { o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on')); for (const x of o.rows) { await wait(x === o.rows[0] ? 500 : 1600); if (t()) return; x.classList.add('on'); } },      // 324: 2초에 하나씩
   end(o) { o.boxes.forEach((x) => x.classList.add('on')); o.rows.forEach((x) => x.classList.add('on')); },
 };
-const tipBox = (st, cls, ic, title) => { const b = h('section', 'tbonus ttip ' + cls); b.append(h('h3', '', `<i class="tic">${ic}</i>${title}`)); st.append(b); return b; };
+const tipBox = (st, cls, ic, title) => { const b = h('section', 'tbonus ttip ' + cls); if (title) b.append(h('h3', '', `<i class="tic">${ic}</i>${title}`)); st.append(b); return b; };      // 324: 쪽 제목과 겹치는 상자 제목은 안 씀
 const oneOn = { async play(o, t) { o.box.classList.remove('on'); await wait(400); if (!t()) o.box.classList.add('on'); }, end(o) { o.box.classList.add('on'); } };
 
 export function openTutorial(root, { onClose }) {
@@ -67,7 +68,7 @@ export function openTutorial(root, { onClose }) {
   const prog = h('span', 'tut-prog'); prog.setAttribute('aria-live', 'polite');
   const replay = h('button', 'tut-ic', IC.replay); replay.type = 'button'; replay.setAttribute('aria-label', '다시 보기');
   const close = h('button', 'tut-ic', IC.close); close.type = 'button'; close.setAttribute('aria-label', '닫기');
-  top.append(prog, h('span', 'tut-sp'), replay, close);
+  top.append(prog, h('span', 'tut-sp'), close);      // 324: 애니메이션 다시 보기(↻) 단추 없음
   const pages = h('div', 'tut-pages'); pages.tabIndex = 0; pages.setAttribute('aria-label', '튜토리얼 단계');
   const bot = h('footer', 'tut-bot');
   const prev = h('button', 'secondary', '이전'); prev.type = 'button';
@@ -77,6 +78,21 @@ export function openTutorial(root, { onClose }) {
   const layer = h('div', 'fx');
   root.append(top, pages, bot, sr, layer);
   const say = (t) => { sr.textContent = t; };
+  /* 324: 설명 줄바꿈 — 문장마다 한 덩어리(inline-block)로 묶어, 줄이 모자라면 한 단어만 넘어가지 않고 문장 통째로 다음 줄로 */
+  const SNT = '.tut-cap, .tq-lab, .twhy p, .tmsg, .tt-tx';
+  const wrapSnt = (el) => {
+    if (!el || el.dataset.snt === el.innerHTML) return;
+    const html = el.innerHTML.trim();
+    if (!html || /class="snt"/.test(html) || [...el.children].some((c) => !/^(B|I|EM|STRONG)$/.test(c.tagName))) { el.dataset.snt = el.innerHTML; return; }      // 안에 다른 요소(문단·단추)가 있으면 건드리지 않음
+    const parts = html.split(/(?<=[.?!])\s+(?=[^<>]*(?:<|$))/).filter(Boolean);
+    if (parts.length < 2) { el.dataset.snt = el.innerHTML; return; }      // 한 문장은 CSS 줄 고르기만
+    el.innerHTML = parts.map((x) => '<span class="snt">' + x + '</span>').join(' ');
+    el.dataset.snt = el.innerHTML;
+  };
+  const sweep = () => root.querySelectorAll(SNT).forEach(wrapSnt);
+  let sweepT = 0;
+  const mo = new MutationObserver(() => { if (!sweepT) sweepT = requestAnimationFrame(() => { sweepT = 0; sweep(); }); });
+  mo.observe(root, { childList: true, subtree: true, characterData: true });
   const flash = () => { const f = h('div', 'flash-shot'); document.body.append(f); setTimeout(() => f.remove(), 400); };
 
   /* 단계마다: build() = 처음 모습 · play(t) = 움직임 (t()가 참이면 멈춤) · end() = 끝 모습 (모션 감소) */
@@ -94,7 +110,7 @@ export function openTutorial(root, { onClose }) {
         return { rows: [seats, sh, al, hd], cap: pg.cap };
       },
       async play(o, t) {      // 324: 친구 칸 → 진열대 → 내 앨범(별 모으기) → 내 카드, 하나에 2초씩 천천히 (설명 글도 같이 바뀜)
-        for (let k = 0; k < o.rows.length; k++) { if (t()) return; o.rows.forEach((x, i) => x.classList.toggle('hi', i === k)); o.cap.textContent = S1CAP[k]; say(S1CAP[k]); await wait(2000); }
+        for (let k = 0; k < o.rows.length; k++) { if (t()) return; o.rows.forEach((x, i) => x.classList.toggle('hi', i === k)); o.cap.textContent = S1CAP[k]; say(S1CAP[k]); await wait(1600); }
         if (!t()) { o.rows.forEach((x) => x.classList.remove('hi')); o.cap.textContent = S1CAP[0]; }
       },
       end(o) { o.rows.forEach((x) => x.classList.remove('hi')); o.cap.textContent = S1CAP[0]; },
@@ -127,7 +143,7 @@ export function openTutorial(root, { onClose }) {
         pg.cap.textContent = '내 차례에는 가져오기, 붙이기, 정리 가운데 하나만 할 수 있어요.';
         return { cs };
       },
-      async play(o, t) { o.cs.forEach((c) => c.classList.remove('on')); for (const c of o.cs) { await wait(c === o.cs[0] ? 500 : 2000); if (t()) return; o.cs.forEach((x) => x.classList.toggle('on', x === c)); } await wait(2000); if (!t()) o.cs.forEach((x) => x.classList.add('on')); },
+      async play(o, t) { o.cs.forEach((c) => c.classList.remove('on')); for (const c of o.cs) { await wait(c === o.cs[0] ? 500 : 1600); if (t()) return; o.cs.forEach((x) => x.classList.toggle('on', x === c)); } await wait(1600); if (!t()) o.cs.forEach((x) => x.classList.add('on')); },
       end(o) { o.cs.forEach((x) => x.classList.add('on')); },
       text: '내 차례에는 가져오기, 붙이기, 정리 가운데 하나만 할 수 있어요.',
     },
@@ -140,7 +156,7 @@ export function openTutorial(root, { onClose }) {
         const sh = row(shelf, '', 54), hd = row(hand, '', 54);
         sh.dataset.tag = '진열대'; hd.dataset.tag = '내 카드'; sh.classList.add('tagged'); hd.classList.add('tagged');
         st.append(chips, sh, hd); pg.stage.append(st);
-        pg.cap.textContent = '진열대 카드 한 장을 내 손으로 가져와요. 차례가 끝나면 내 덱에서도 한 장을 받아요.';
+        pg.cap.textContent = '진열대 카드 한 장을 내 손으로 가져와요. 차례가 끝나면 새 카드도 한 장 받아요.';
         return { taken, add, sh, hd };
       },
       async play(o, t) {
@@ -152,7 +168,7 @@ export function openTutorial(root, { onClose }) {
         this.end(o); Snd.play('clack', 0.3); say('파랑 별 3개 카드를 내 손으로 가져왔어요. 진열대에는 새 카드가 왔어요.');
       },
       end(o) { if (o.done) return; o.done = true; o.taken.el.remove(); o.hd.append(cardEl(o.taken, 'fresh')); o.sh.append(cardEl(o.add, 'enter')); },
-      text: '가져오기는 진열대 카드 한 장을 내 손으로 가져오는 거예요. 차례가 끝나면 내 덱에서도 카드 한 장을 받아요.',
+      text: '가져오기는 진열대 카드 한 장을 내 손으로 가져오는 거예요. 차례가 끝나면 새 카드도 한 장 받아요.',
     },
     { // 붙이기
       build(pg) {
@@ -195,14 +211,13 @@ export function openTutorial(root, { onClose }) {
       },
       async play(o, t) {
         const cap = (k) => { o.cap.textContent = TIDY[k]; say(TIDY[k]); };
-        o.fr.classList.add('hi'); cap(0); await wait(2000); if (t()) return;
-        o.fr.classList.remove('hi'); o.want.el.classList.add('sel'); cap(1); await wait(2000); if (t()) return;
-        o.tidy.classList.add('on'); o.junk.el.classList.add('sel'); cap(2); await wait(1600); if (t()) return;
-        const out = (c) => { const r = rect(c.el); return { left: window.innerWidth + 30, top: r.top, width: r.width, height: r.height }; };
-        const fr = [o.junk, o.want].map((c) => rect(c.el)), to = [o.junk, o.want].map(out);
+        o.fr.classList.add('hi'); cap(0); await wait(1600); if (t()) return;
+        o.fr.classList.remove('hi'); o.want.el.classList.add('sel'); cap(1); await wait(1600); if (t()) return;
+        o.tidy.classList.add('on'); o.junk.el.classList.add('sel'); cap(2); await wait(1280); if (t()) return;
+        const fr = [o.junk, o.want].map((c) => rect(c.el));      // 324: 두 장이 그 자리에서 구겨지며 사라짐
         [o.junk, o.want].forEach((c) => { c.el.style.visibility = 'hidden'; });
-        await Promise.all([o.junk, o.want].map((c, i) => fly(layer, c, fr[i], to[i], { scale: 0.6, delay: i * 120, ms: 700 }))); if (t()) return;
-        Snd.play('clack', 0.3); this.end(o);
+        Snd.crumple(); await Promise.all([o.junk, o.want].map((c, i) => crumple(layer, c, fr[i], { delay: i * 90 }))); if (t()) return;
+        this.end(o);
       },
       end(o) { if (!o.done) { o.done = true; o.junk.el.remove(); o.want.el.remove(); o.sh.append(cardEl(o.add, 'enter')); } o.fr.classList.remove('hi'); o.tidy.classList.add('on'); o.cap.textContent = TIDY[3]; },
       text: '정리는 내 카드 한 장과 진열대 카드 한 장을 함께 버리는 거예요. 친구가 모으는 컬러의 카드를 진열대에서 치워서, 친구를 막을 때 써요.',
@@ -229,7 +244,7 @@ export function openTutorial(root, { onClose }) {
       build(pg) {
         const mineB = [P('bath', 3, 'maltese'), P('bath', 2, 'maltese'), P('bath', 1, 'maltese')], yoursB = [P('bath', 2, 'ragdoll'), P('bath', 2, 'ragdoll')], extra = P('bath', 2, 'ragdoll');
         const st = h('div', 'tstage s6b');
-        const king = h('section', 'tbonus tb-king on');
+        const king = h('section', 'tbonus tb-king on sc-bath');      // 324: 왕 표시는 그 컬러로
         king.append(h('h3', '', `<i class="crown">${IC.crown}</i>컬러 왕 <b>+${R.KING}</b>`));
         const vs = h('div', 'tvs'); vs.append(sceneBadge('bath'));
         const line = (who, pet, cards) => { const ln = h('div', 'tvl'); ln.append(h('span', 'who', `<img src="${PETIMG(pet)}" alt="">${who}`)); const rw = row(cards, 'mini', 34); ln.append(rw); const sum = h('b', 'sum', `<img src="${STAR}" alt=""><em>0</em>`); ln.append(sum, h('span', 'got')); vs.append(ln); return { ln, rw, sum: sum.querySelector('em'), got: ln.querySelector('.got') }; };
@@ -243,10 +258,10 @@ export function openTutorial(root, { onClose }) {
         const cap = (k) => { o.cap.textContent = KINGCAP[k]; say(KINGCAP[k]); };
         const count = async (el, n) => { for (let i = 1; i <= n; i++) { el.textContent = i; await wait(170); if (t()) return; } };
         this.reset(o);
-        o.me.ln.classList.add('on'); cap(0); await count(o.me.sum, 6); await wait(1000); if (t()) return;
-        o.fr.ln.classList.add('on'); cap(1); await count(o.fr.sum, 4); await wait(1300); if (t()) return;
-        o.me.ln.classList.add('win'); o.me.got.innerHTML = `<i class="crown">${IC.crown}</i>+${R.KING}`; cap(2); Snd.play('clack', 0.2); await wait(2200); if (t()) return;
-        o.fr.rw.append(o.extra.el || (o.extra.el = cardEl(o.extra))); o.fr.sum.textContent = 6; o.me.ln.classList.remove('win'); o.me.got.innerHTML = ''; o.same.textContent = '별이 같으면 왕이 없어요.'; o.same.classList.add('hit'); cap(3); await wait(2600); if (t()) return;
+        o.me.ln.classList.add('on'); cap(0); await count(o.me.sum, 6); await wait(800); if (t()) return;
+        o.fr.ln.classList.add('on'); cap(1); await count(o.fr.sum, 4); await wait(1040); if (t()) return;
+        o.me.ln.classList.add('win'); o.me.got.innerHTML = `<i class="crown">${IC.crown}</i>+${R.KING}`; cap(2); Snd.play('clack', 0.2); await wait(1760); if (t()) return;
+        o.fr.rw.append(o.extra.el || (o.extra.el = cardEl(o.extra))); o.fr.sum.textContent = 6; o.me.ln.classList.remove('win'); o.me.got.innerHTML = ''; o.same.textContent = '별이 같으면 왕이 없어요.'; o.same.classList.add('hit'); cap(3); await wait(2080); if (t()) return;
         this.end(o);
       },
       reset(o) { o.me.ln.classList.remove('on', 'win'); o.fr.ln.classList.remove('on'); o.me.sum.textContent = 0; o.fr.sum.textContent = 0; o.me.got.innerHTML = ''; o.same.textContent = ''; o.same.classList.remove('hit'); if (o.extra.el) o.extra.el.remove(); },
@@ -266,31 +281,30 @@ export function openTutorial(root, { onClose }) {
       },
       async play(o, t) {
         o.slots.forEach((x) => { x.c.style.opacity = '.12'; x.ok.style.opacity = '0'; }); o.ttl.style.opacity = '0'; o.cap.textContent = ALLCAP[0]; say(ALLCAP[0]);
-        for (const x of o.slots) { await wait(x === o.slots[0] ? 600 : 1400); if (t()) return; x.c.style.opacity = '1'; x.ok.style.opacity = '1'; Snd.play('clack', 0.15); }
+        for (const x of o.slots) { await wait(x === o.slots[0] ? 600 : 1120); if (t()) return; x.c.style.opacity = '1'; x.ok.style.opacity = '1'; Snd.play('clack', 0.15); }
         await wait(900); if (t()) return;
         this.end(o); say(ALLCAP[1]); Snd.shutter();
       },
       end(o) { o.slots.forEach((x) => { x.c.style.opacity = '1'; x.ok.style.opacity = '1'; }); o.ttl.style.opacity = '1'; o.cap.textContent = ALLCAP[1]; },
-      text: `노랑, 파랑, 보라, 초록 네 컬러에 모두 한 장 이상 붙이면, 게임이 끝날 때 ${R.COMPLETE}점을 더 받아요.`,
+      text: `내 앨범의 노랑, 파랑, 보라, 초록 네 칸에 모두 한 번 이상 붙이면, 게임이 끝날 때 ${R.COMPLETE}점을 더 받아요. 그 컬러의 왕이 아니어도 받아요.`,
     },
     { // 친구 칸 읽기
       build(pg) {
         const ex = example(), st = h('div', 'tstage s7n s8v');
         const a = zbox(); const chip = seatChip(1, ex, true); a.append(chip);
         const r1 = eqRow(a, 'q-sc', (l) => l.append(h('b', 'znum', String(ex.tot[1].total))), (r) => r.append(h('span', 'zpt', '점')), '큰 숫자는 친구의 점수예요.');
-        const r2 = eqRow(a, 'q-pill', (l) => ex.took.forEach((c) => l.append(pill(c))), (r) => { r.append(sceneBadge('nap')); ex.took.forEach((c) => r.append(cardEl(c))); }, '컬러 숫자는 친구가 진열대에서 가져간 카드예요.');
-        const r3 = eqRow(a, 'q-hid', (l) => l.append(h('i', 'hid', String(ex.hidden))), (r) => { for (let k = 0; k < ex.hidden; k++) r.append(h('i', 'tback')); }, '회색 숫자는 친구 손에 있는 카드의 장수예요.');
+        const r2 = eqRow(a, 'q-pill', (l) => ex.took.forEach((c) => l.append(kc(c))), (r) => { r.append(sceneBadge('nap')); ex.took.forEach((c) => r.append(cardEl(c))); }, '작은 카드는 친구가 진열대에서 가져간 카드예요.');
         st.append(a); pg.stage.append(st);
-        const hiOf = [chip.querySelector('.sc'), chip.querySelector('.kn'), chip.querySelector('.hid')];
-        return { rows: [r1, r2, r3], boxes: [a], hiOf };
+        const hiOf = [chip.querySelector('.sc'), chip.querySelector('.kn')];
+        return { rows: [r1, r2], boxes: [a], hiOf };
       },
       async play(o, t) {
         o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on'));
-        for (let k = 0; k < o.rows.length; k++) { await wait(k ? 2000 : 500); if (t()) return; o.hiOf.forEach((x, i) => x && x.classList.toggle('zhi', i === k)); o.rows[k].classList.add('on'); }
+        for (let k = 0; k < o.rows.length; k++) { await wait(k ? 1600 : 500); if (t()) return; o.hiOf.forEach((x, i) => x && x.classList.toggle('zhi', i === k)); o.rows[k].classList.add('on'); }
         await wait(900); if (!t()) o.hiOf.forEach((x) => x && x.classList.remove('zhi'));
       },
       end(o) { reveal.end(o); o.hiOf.forEach((x) => x && x.classList.remove('zhi')); },
-      text: '친구 칸에서 큰 숫자는 친구의 점수예요. 컬러 숫자는 친구가 진열대에서 가져간 카드고, 회색 숫자는 친구 손에 있는 보이지 않는 카드의 장수예요.',
+      text: '친구 칸에서 큰 숫자는 친구의 점수예요. 작은 카드는 친구가 진열대에서 가져간 카드예요.',
     },
     { // 앨범 칸 읽기
       build(pg) {
@@ -305,7 +319,7 @@ export function openTutorial(root, { onClose }) {
       },
       async play(o, t) {
         o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on'));
-        for (let k = 0; k < o.rows.length; k++) { await wait(k ? 2000 : 500); if (t()) return; o.hiOf.forEach((x, i) => x && x.classList.toggle('zhi', i === k)); o.rows[k].classList.add('on'); }
+        for (let k = 0; k < o.rows.length; k++) { await wait(k ? 1600 : 500); if (t()) return; o.hiOf.forEach((x, i) => x && x.classList.toggle('zhi', i === k)); o.rows[k].classList.add('on'); }
         await wait(900); if (!t()) o.hiOf.forEach((x) => x && x.classList.remove('zhi'));
       },
       end(o) { reveal.end(o); o.hiOf.forEach((x) => x && x.classList.remove('zhi')); },
@@ -327,16 +341,16 @@ export function openTutorial(root, { onClose }) {
       },
       async play(o, t) {
         const cap = (k) => { o.cap.textContent = DECKCAP[k]; say(DECKCAP[k]); };
-        o.pw.classList.add('hi'); cap(0); await wait(2000); if (t()) return;
-        o.pw.classList.remove('hi'); o.nx.classList.add('zhi'); cap(1); await wait(2000); if (t()) return;
+        o.pw.classList.add('hi'); cap(0); await wait(1600); if (t()) return;
+        o.pw.classList.remove('hi'); o.nx.classList.add('zhi'); cap(1); await wait(1600); if (t()) return;
         o.nx.classList.remove('zhi'); o.gone.el.classList.add('sel'); cap(2); await wait(700); if (t()) return;
         { const r = rect(o.gone.el); o.gone.el.style.visibility = 'hidden'; await fly(layer, o.gone, r, { left: r.left, top: -r.height - 40, width: r.width, height: r.height }, { scale: 0.7, ms: 650 }); if (t()) return; o.gone.el.remove(); }
-        await wait(1300); if (t()) return;
+        await wait(1040); if (t()) return;
         cap(3);
         { const fr = rect(o.nx.firstElementChild), last = rect(o.sh.lastElementChild), to = { left: last.left + last.width + 6, top: last.top, width: last.width, height: last.height };
           o.nx.firstElementChild.style.visibility = 'hidden';
           await fly(layer, o.top, { left: fr.left, top: fr.top, width: last.width, height: last.height }, to, { scale: 1, ms: 700 }); if (t()) return; }
-        Snd.play('clack', 0.3); this.end(o); await wait(1800); if (t()) return; o.cap.textContent = DECKCAP[4];
+        Snd.play('clack', 0.3); this.end(o); await wait(1440); if (t()) return; o.cap.textContent = DECKCAP[4];
       },
       end(o) { if (!o.done) { o.done = true; o.gone.el.remove(); o.sh.append(cardEl(o.top, 'enter')); o.nxc(o.nxt); o.cnt.textContent = '23'; } o.pw.classList.remove('hi'); o.nx.classList.remove('zhi'); o.cap.textContent = DECKCAP[3]; },
       text: '진열대 옆 카드 더미의 숫자는 남은 카드 장수예요. 더미 맨 위 카드는 모두에게 보이고, 누가 진열대 카드를 가져가면 그 카드가 진열대 맨 오른쪽으로 와요.',
@@ -354,20 +368,20 @@ export function openTutorial(root, { onClose }) {
       async play(o, t) {
         const cap = (k) => { o.cap.textContent = RESTCAP[k]; say(RESTCAP[k]); };
         o.hand.forEach((c) => c.el.classList.remove('dead')); o.num.textContent = '20'; o.rest.classList.remove('zhi');
-        o.hd.classList.add('hi'); cap(0); await wait(2000); if (t()) return;
+        o.hd.classList.add('hi'); cap(0); await wait(1600); if (t()) return;
         o.hd.classList.remove('hi'); cap(1); await wait(600);
         for (let i = 0; i < o.hand.length; i++) { if (t()) return; const c = o.hand[i]; c.el.classList.add('dead'); popPoints(layer, rect(c.el), '−' + R.REST); o.num.textContent = String(20 - (i + 1) * R.REST); Snd.play('clack', 0.15); await wait(800); }
         await wait(800); if (t()) return;
-        o.rest.classList.add('zhi'); cap(2); await wait(2400); if (t()) return;
+        o.rest.classList.add('zhi'); cap(2); await wait(1920); if (t()) return;
         this.end(o);
       },
       end(o) { o.hand.forEach((c) => c.el.classList.add('dead')); o.num.textContent = String(20 - 3 * R.REST); o.hd.classList.remove('hi'); o.rest.classList.remove('zhi'); o.cap.textContent = RESTCAP[3]; },
-      text: `게임이 끝날 때 손에 남은 카드는 한 장마다 ${R.REST}점씩 빠져요. 그래서 내 마지막 차례에는 내 덱에서 새 카드를 받지 않아요.`,
+      text: `게임이 끝날 때 손에 남은 카드는 한 장마다 ${R.REST}점씩 빠져요. 그래서 내 마지막 차례에는 새 카드를 받지 않아요.`,
     },
     { // 지금 붙일까, 더 모을까?
       build(pg) {
         const st = h('div', 'tstage s7t');
-        const a = tipBox(st, 'tt-wait', IC.meld, '지금 붙일까, 더 모을까?');
+        const a = tipBox(st, 'tt-wait', null, null);
         const cmp = h('div', 'tt-cmp'), now = h('div', 'tt-opt'), more = h('div', 'tt-opt more');
         now.append(row([P('bath', 1), P('bath', 2), P('bath', 2), P('bath', 3)], 'mini', 30), h('b', '', `4장 <em>${R.groupPoints(4)}점</em>`));
         more.append(row([P('bath', 1), P('bath', 2), P('bath', 2), P('bath', 3), P('bath', 1)], 'mini', 30), h('b', '', `5장 <em>${R.groupPoints(5)}점</em>`));
@@ -383,14 +397,14 @@ export function openTutorial(root, { onClose }) {
     { // 컬러 왕은 별 싸움
       build(pg) {
         const st = h('div', 'tstage s7t');
-        const c = tipBox(st, 'tt-king', IC.crown, '컬러 왕은 별 싸움');
-        c.append(row([P('nap', 3), P('nap', 2), P('nap', 1)], 'mini', 34), h('p', '', '같은 컬러면 별 3개 카드부터 모아요.'));
+        const c = tipBox(st, 'tt-king', null, null);      // 324: 상자 안 설명 없음 — 아래 한 줄로 충분
+        c.append(row([P('nap', 3), P('nap', 2), P('nap', 1)], 'mini', 34));
         pg.stage.append(st);
         pg.cap.textContent = '컬러 왕은 별의 합으로 정해져요. 친구가 약한 컬러를 노려 보세요.';
         return { box: c };
       },
       ...oneOn,
-      text: '컬러 왕은 별의 합으로 정해져요. 같은 컬러면 별 3개 카드부터 모으고, 친구가 약한 컬러를 노려 보세요.',
+      text: '컬러 왕은 별의 합으로 정해져요. 친구가 약한 컬러를 노려 보세요.',
     },
     { // 비밀 목표 — 324: 실제 카드와 같은 컬러 표시로, 받기 → 카드와 짝 → 위 막대 → 왕이면 +2 → 공개
       build(pg) {
@@ -406,29 +420,18 @@ export function openTutorial(root, { onClose }) {
       async play(o, t) {
         const cap = (k) => { o.cap.textContent = GOALCAP[k]; say(GOALCAP[k]); };
         this.reset(o); cap(0); await wait(900); if (t()) return;
-        o.back.classList.add('flip'); await wait(350); if (t()) return; o.back.hidden = true; o.chip.hidden = false; o.chip.classList.add('pop'); Snd.play('clack', 0.2); await wait(1500); if (t()) return;
-        o.cr.style.opacity = '1'; o.nap.forEach((c) => c.el.querySelector('.sc').classList.add('zhi')); o.chip.querySelector('.sc').classList.add('zhi'); cap(1); await wait(2600); if (t()) return;
+        o.back.classList.add('flip'); await wait(350); if (t()) return; o.back.hidden = true; o.chip.hidden = false; o.chip.classList.add('pop'); Snd.play('clack', 0.2); await wait(1200); if (t()) return;
+        o.cr.style.opacity = '1'; o.nap.forEach((c) => c.el.querySelector('.sc').classList.add('zhi')); o.chip.querySelector('.sc').classList.add('zhi'); cap(1); await wait(2080); if (t()) return;
         o.nap.forEach((c) => c.el.querySelector('.sc').classList.remove('zhi')); o.chip.querySelector('.sc').classList.remove('zhi');
-        o.bar.classList.add('top'); cap(2); await wait(2400); if (t()) return;
+        o.bar.classList.add('top'); cap(2); await wait(1920); if (t()) return;
         o.bar.classList.remove('top'); o.al.style.opacity = '1'; await wait(500); if (t()) return;
         setStars(o.al, 'nap', 5); const sl = o.al.querySelector('[data-s="nap"]'); sl.classList.add('king'); sl.insertAdjacentHTML('afterbegin', `<i class="crown">${IC.crown}</i>`);
-        o.chip.classList.add('hit'); popPoints(layer, rect(sl), '+' + R.GOAL); Snd.shutter(); cap(3); await wait(2600); if (t()) return;
+        o.chip.classList.add('hit'); popPoints(layer, rect(sl), '+' + R.GOAL); Snd.shutter(); cap(3); await wait(2080); if (t()) return;
         this.end(o);
       },
       reset(o) { o.back.hidden = false; o.back.classList.remove('flip'); o.chip.hidden = true; o.chip.classList.remove('pop', 'hit'); o.cr.style.opacity = '0'; o.al.style.opacity = '0'; o.bar.classList.remove('top'); const sl = o.al.querySelector('[data-s="nap"]'); sl.classList.remove('has', 'king', 'flash'); sl.querySelector('.my em').textContent = '0'; const k = sl.querySelector('.crown'); if (k) k.remove(); },
       end(o) { o.back.hidden = true; o.chip.hidden = false; o.chip.classList.add('hit'); o.cr.style.opacity = '1'; o.al.style.opacity = '1'; o.bar.classList.remove('top'); const sl = o.al.querySelector('[data-s="nap"]'); if (!sl.querySelector('.crown')) { setStars(o.al, 'nap', 5); sl.classList.add('king'); sl.insertAdjacentHTML('afterbegin', `<i class="crown">${IC.crown}</i>`); } o.cap.textContent = GOALCAP[4]; },
       text: `게임을 시작하면 나만 아는 비밀 목표 컬러를 하나 받아요. 목표는 게임하는 동안 화면 맨 위에 보여요. 게임이 끝났을 때 그 컬러의 왕이 되면 ${R.GOAL}점을 더 받아요. 목표는 게임이 끝나면 모두에게 공개돼요.`,
-    },
-    { // 비밀 목표는 왜 있을까요?
-      build(pg) {
-        const st = h('div', 'tstage s7n s8v s9w');
-        const why = h('div', 'twhy');
-        ['사람마다 목표가 달라서, 모두가 한 컬러만 노리다가 서로 막히는 일이 줄어요.', '친구가 자꾸 가져가는 컬러는 친구의 목표일지도 몰라요.', `목표를 못 이뤄도 점수가 깎이지는 않아요. 컬러 왕 ${R.KING}점과는 따로 받아요.`].forEach((t) => why.append(h('p', '', t)));
-        st.append(why); pg.stage.append(st);
-        return { box: why };
-      },
-      ...oneOn,
-      text: `사람마다 목표가 달라서, 모두가 한 컬러만 노리다가 서로 막히는 일이 줄어요. 친구가 자꾸 가져가는 컬러는 친구의 목표일지도 몰라요. 목표를 못 이뤄도 점수가 깎이지는 않아요.`,
     },
     { // 9. 직접 해 보기 — 두 턴에 6점 (가져온 다음 한 번에 붙이기). 실제 규칙 함수로 진행
       build(pg) {
@@ -450,8 +453,8 @@ export function openTutorial(root, { onClose }) {
           });
           const acts = h('div', 'tacts live');
           const opt = tc ? R.options(s, 0).melds.find((m) => m.shelf === o.sel) : null;
-          const bt = h('button', 'act take', IC.take + '<span>가져오기</span>'); bt.type = 'button'; bt.disabled = !tc || o.lock;
-          const bm = h('button', 'act meld', IC.meld + '<span>붙이기</span>' + (opt ? `<b>+${opt.pts}</b>` : '')); bm.type = 'button'; bm.disabled = !opt || o.lock;
+          const bt = h('button', 'act take', '<span>가져오기</span>'); bt.type = 'button'; bt.disabled = !tc || o.lock;
+          const bm = h('button', 'act meld', '<span>붙이기</span>' + (opt ? `<b>+${opt.pts}</b>` : '')); bm.type = 'button'; bm.disabled = !opt || o.lock;
           bt.addEventListener('click', () => move({ kind: 'take', shelf: o.sel })); bm.addEventListener('click', () => move({ kind: 'meld', shelf: o.sel }));
           acts.append(bt, bm);
           const al = albumRow(R.tally(R.albumsOf(s))[0].st); o.al = al;
@@ -512,9 +515,9 @@ export function openTutorial(root, { onClose }) {
         const joint = h('p', 'tjoint', r.tie === 'joint' ? '점수가 같으면 함께 1등이에요.' : '');
         st.append(ring, facts, res, joint); pg.stage.append(st);
         const fin = h('div', 'actions');
-        const done = h('button', 'action', '튜토리얼 완료'); done.type = 'button'; done.id = 'tut-done';
-        const restart = h('button', 'secondary', '처음부터 다시 보기'); restart.type = 'button'; restart.id = 'tut-restart';
-        done.addEventListener('click', () => finish(true)); restart.addEventListener('click', () => goTo(0));
+        const done = h('button', 'action', '게임하기'); done.type = 'button'; done.id = 'tut-done';      // 324: 바로 게임 화면으로
+        const restart = h('button', 'secondary', '처음부터'); restart.type = 'button'; restart.id = 'tut-restart';
+        done.addEventListener('click', () => finish(true, true)); restart.addEventListener('click', () => goTo(0));
         fin.append(restart, done); pg.extra.append(fin);
         return { ring, marker, res, joint };
       },
@@ -544,12 +547,28 @@ export function openTutorial(root, { onClose }) {
     const b = built[i]; b.stage.replaceChildren(); b.cap.replaceChildren(); b.extra.replaceChildren(); layer.replaceChildren();
     state[i] = steps[i].build(b);
   }
+  /* 324: 동화책처럼 — 쪽마다 남는 높이에 맞춰 그림 부분(stage)을 키워 꽉 채움 (작은 화면에서는 줄여서 넘치지 않게) */
+  function fit(i) {
+    const b = built[i]; if (!b) return;
+    const st = b.stage; st.style.zoom = '';
+    const page = b.pg, cs = getComputedStyle(page), gap = parseFloat(cs.rowGap) || 10;
+    const other = [...page.children].filter((c) => c !== st && c.offsetHeight).reduce((a, c) => a + c.offsetHeight + gap, 0);
+    const avail = page.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - other - 8;
+    const h0 = st.getBoundingClientRect().height; if (!h0 || avail <= 0) return;
+    let z = Math.max(0.7, Math.min(2.2, avail / h0));
+    const ok = () => st.scrollWidth <= st.clientWidth + 1 && st.getBoundingClientRect().height <= avail + 2;
+    st.style.zoom = z.toFixed(3);
+    while (z > 0.72 && !ok()) { z -= 0.04; st.style.zoom = z.toFixed(3); }
+    st.style.zoom = (z * 0.97).toFixed(3);      // 애니메이션 중 카드가 늘어날 여유
+  }
+  let fitT = 0; const onResize = () => { clearTimeout(fitT); fitT = setTimeout(() => fit(cur), 150); };
+  window.addEventListener('resize', onResize);
   function enter(i, again = false) {
     if (i === cur && !again) return;
     cur = i; const my = ++tok; const stopped = () => my !== tok || closing;
     prog.textContent = `${i + 1} / ${N}`;
     prev.disabled = i === 0; next.hidden = i === LAST;
-    rebuild(i);
+    rebuild(i); fit(i);
     say(`${i + 1} / ${N} 단계, ${TITLES[i]}. ${steps[i].text}`);
     if (reduced()) { steps[i].end(state[i]); return; }
     Promise.resolve(steps[i].play(state[i], stopped)).catch(() => {});
@@ -560,7 +579,7 @@ export function openTutorial(root, { onClose }) {
     pages.scrollTo({ top: pg.offsetTop, behavior: reduced() ? 'auto' : 'smooth' });
     if (reduced()) enter(i);
   }
-  function finish(done) { if (closing) return; closing = true; tok++; io.disconnect(); root.hidden = true; root.replaceChildren(); onClose(!!done); }
+  function finish(done, play) { if (closing) return; closing = true; tok++; io.disconnect(); mo.disconnect(); window.removeEventListener('resize', onResize); root.hidden = true; root.replaceChildren(); onClose(!!done, !!play); }
   /* 한 번 밀면 한 단계에서 멈춤 (스냅) → 화면 가운데 온 단계를 재생 */
   const io = new IntersectionObserver((ents) => { for (const e of ents) if (e.isIntersecting && e.intersectionRatio > 0.6) enter(+e.target.dataset.i); }, { root: pages, threshold: [0.6] });
   built.forEach((b) => io.observe(b.pg));

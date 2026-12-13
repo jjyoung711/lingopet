@@ -26,23 +26,26 @@ export const TIERS = {
   3: ['starship', 'moonbase', 'saturn', 'rose-palace', 'crystal-ballroom', 'lantern-garden', 'brick-castle', 'brick-playground', 'brick-fair', 'versailles', 'royal-fountains', 'palace-knight'],
 };
 export const TITLES = { hello: '안녕!', dream: '좋은 꿈', bubble: '얌전히 앉기', snack: '조용히 생각하기', towel: '기지개', smile: '활짝 웃기', curious: '고개 갸웃', win: '앞발 들기', muscle: '놀 준비', jump: '깡충 뛰기', love: '눈 깜빡', walk: '사뿐사뿐',
-  water: '물 마시기', bed: '침대에서 낮잠', bowl: '밥그릇에서 먹기', swing: '마당 그네', pool: '마당에서 물장구', sand: '모래 파기', slide: '미끄럼틀 타기', trampoline: '트램펄린 점프', toybox: '장난감 상자와 삑삑이', hideout: '집에서 빼꼼', tug: '터그 장난감 놀이', corner: '좋아하는 자리',
+  water: '하트 속에서 짠', bed: '종이배 선장', bowl: '코끝에 나비', swing: '초승달에 기대어', pool: '과일을 와락', sand: '하늘 위 하트 풍선', slide: '우산 타고 첨벙', trampoline: '무지개 발도장', toybox: '반딧불이와 연꽃등', hideout: '네잎클로버를 꼭', tug: '너에게 보내는 편지', corner: '팝콘이 팡팡',
   starship: '별빛 우주선 선장', moonbase: '달 기지 탐험가', saturn: '토성의 우주 항구', 'rose-palace': '장미 궁전의 공주', 'crystal-ballroom': '수정 궁전 무도회', 'lantern-garden': '등불 정원의 초대', 'brick-castle': '블록 성의 근위병', 'brick-playground': '하늘 블록 놀이터', 'brick-fair': '블록 놀이공원', versailles: '베르사유의 거울의 방', 'royal-fountains': '베르사유의 분수 정원', 'palace-knight': '바로크 궁전의 기사' };
 export const BREEDS = ['maltese', 'pom', 'golden', 'shihtzu', 'greyhound', 'yorkie', 'jrt', 'chihuahua', 'white_poodle', 'korshort', 'ragdoll', 'siamese', 'british', 'lop', 'minirex', 'hamster', 'djungarian', 'giraffe', 'sloth', 'capybara', 'panda', 'red_panda'];
 
-/* 확인된 '정의 ID + 별' → 장면 (그림·제목으로 확인한 것만). 여기 없는 소장 카드는 덱에 끼우지 않음 → 같은 칸은 무료 카드.
-   1성에는 간식·목욕 그림이 없고, 3성은 놀이(블록 놀이터·놀이공원)·목욕(분수 정원)만 확인됨 */
+/* 324: 새 1·2성 그림(LP01 다시 그림)의 배경색으로 컬러를 정함 — 그림 번호마다 22종·유아/청년 모두 같은 배경.
+   배경이 그 컬러인 것은 그대로, 분홍처럼 맞는 컬러가 없는 그림은 수가 적은 컬러에 넣고 카드 테두리로 컬러를 보여 줌 (컬러마다 별별 3개씩)
+   1성: 노랑 04·06·09 · 파랑 08·03(민트) · 보라 02·10 · 초록 07·12 | 분홍 05→보라 · 11→파랑 · 01→초록
+   2성: 노랑 03·08·12 · 파랑 02·07·06 · 보라 04·09 · 초록 10 | 분홍 11→보라 · 01·05→초록
+   3성(그림 그대로): 노랑 10·11 · 파랑 01·02·05 · 보라 06·03 · 초록 08 | 04→노랑 · 12→보라 · 07·09→초록 (블록 시리즈) */
 export const SCENE_OF = {
-  1: { dream: 'nap', muscle: 'play', jump: 'play', walk: 'play' },
-  2: { bowl: 'snack', water: 'snack', pool: 'bath', bed: 'nap', swing: 'play', sand: 'play', slide: 'play', trampoline: 'play', toybox: 'play', tug: 'play' },
-  3: { 'royal-fountains': 'bath', 'brick-playground': 'play', 'brick-fair': 'play' },
+  1: { snack: 'snack', smile: 'snack', muscle: 'snack', win: 'bath', bubble: 'bath', love: 'bath', dream: 'nap', jump: 'nap', towel: 'nap', curious: 'play', walk: 'play', hello: 'play' },
+  2: { bowl: 'snack', trampoline: 'snack', corner: 'snack', bed: 'bath', slide: 'bath', sand: 'bath', swing: 'nap', toybox: 'nap', tug: 'nap', hideout: 'play', water: 'play', pool: 'play' },
+  3: { versailles: 'snack', 'royal-fountains': 'snack', 'rose-palace': 'snack', starship: 'bath', moonbase: 'bath', 'crystal-ballroom': 'bath', 'lantern-garden': 'nap', saturn: 'nap', 'palace-knight': 'nap', 'brick-playground': 'play', 'brick-fair': 'play', 'brick-castle': 'play' },
 };
-/* 무료 기본 카드 16장의 그림 (STARS 순서: 1성 · 2성 · 2성 · 3성) — 맞는 그림이 없는 칸(1성 간식·목욕, 3성 간식·낮잠)은 임시 그림 + 장면 배지 */
+/* 무료 기본 카드 16장의 그림 (STARS 순서: 1성 · 2성 · 2성 · 3성) — 배경이 그 컬러인 그림만 (초록 2성은 한 가지뿐이라 같은 그림 두 장) */
 export const FREE = {
-  snack: ['snack', 'bowl', 'water', 'rose-palace'],
-  bath: ['bubble', 'pool', 'pool', 'royal-fountains'],
-  nap: ['dream', 'bed', 'bed', 'lantern-garden'],
-  play: ['muscle', 'slide', 'swing', 'brick-playground'],
+  snack: ['smile', 'bowl', 'trampoline', 'versailles'],
+  bath: ['win', 'bed', 'slide', 'starship'],
+  nap: ['jump', 'swing', 'toybox', 'lantern-garden'],
+  play: ['curious', 'hideout', 'hideout', 'brick-playground'],
 };
 export const sceneOfCard = (m, r) => (SCENE_OF[r] && Object.prototype.hasOwnProperty.call(SCENE_OF[r], m) ? SCENE_OF[r][m] : null);
 export const artNo = (m, r) => { const i = (TIERS[r] || []).indexOf(m); return i < 0 ? 1 : i + 1; };

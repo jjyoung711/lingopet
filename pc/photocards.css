@@ -140,3 +140,9 @@
     transform: none;
   }
 }
+
+/* LP01 tiers 1 and 2 already contain their original gold stars. */
+.pc-series[data-rarity="1"]:has(.pc-img[src*="pc/series-01/"]) .pc-stars,
+.pc-series[data-rarity="2"]:has(.pc-img[src*="pc/series-01/"]) .pc-stars {
+  display: none;
+}
