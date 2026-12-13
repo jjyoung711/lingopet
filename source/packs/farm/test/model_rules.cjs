@@ -74,12 +74,12 @@ const cost = 1 + 20 / 3 / 10 + 3 * 20 / 3 / 10;
 console.log('감자 1개 비용', cost.toFixed(3), '시세', F.PRICES, '납품', F.COOP_PRICE);
 check('납품가 ≥ 비용 2배', F.COOP_PRICE >= 2 * cost, [F.COOP_PRICE, cost * 2]);
 check('시세 모든 값 ≥ 비용 2배', F.PRICES.every((p) => p >= 2 * cost), F.PRICES);
-check('시세는 8·11·15', JSON.stringify(F.PRICES) === '[8,11,15]', F.PRICES);
+check('시세는 8·9·10·11·12·15', JSON.stringify(F.PRICES) === '[8,9,10,11,12,15]', F.PRICES);      // 323
 const cnt = {}; for (let i = 0; i < 40; i++) { const p = F.priceForSlot(i); cnt[p] = (cnt[p] || 0) + 1; }
-check('바퀴: 8이 30칸 · 11이 8칸 · 15가 2칸', cnt[8] === 30 && cnt[11] === 8 && cnt[15] === 2, cnt);
-check('보통≈2배 · 운 좋음=3배 · 초특급≈4배', Math.abs(8 / cost - 2.18) < .01 && Math.abs(11 / cost - 3) < .01 && Math.abs(15 / cost - 4.09) < .01, [8 / cost, 11 / cost, 15 / cost]);
+check('바퀴: 8×20 · 9×8 · 10×5 · 11×3 · 12×2 · 15×2', cnt[8] === 20 && cnt[9] === 8 && cnt[10] === 5 && cnt[11] === 3 && cnt[12] === 2 && cnt[15] === 2, cnt);      // 323
+check('보통≈2배 · 초특급≈4배', Math.abs(8 / cost - 2.18) < .01 && Math.abs(15 / cost - 4.09) < .01, [8 / cost, 15 / cost]);      // 323
 // 실제 시세 순서로 긴 기간 분포 (서버와 같은 걸음: 10~30칸)
 let slot = 7, tally = {}; for (let d = 1; d <= 20000; d++) { slot = F.advanceSlot(slot, 10 + ((Math.imul(d, 2654435761) >>> 16) % 21)); const p = F.priceForSlot(slot); tally[p] = (tally[p] || 0) + 1; }
 console.log('2만 일 분포', Object.fromEntries(Object.entries(tally).map(([k, v]) => [k, (v / 200).toFixed(1) + '%'])));
-check('2만 일: 8이 70~80% · 11이 15~25% · 15가 3~8%', tally[8] / 20000 > .7 && tally[8] / 20000 < .8 && tally[11] / 20000 > .15 && tally[11] / 20000 < .25 && tally[15] / 20000 > .03 && tally[15] / 20000 < .08, tally);
+check('2만 일: 8이 45~55% · 15가 3~8%', tally[8] / 20000 > .45 && tally[8] / 20000 < .55 && tally[15] / 20000 > .03 && tally[15] / 20000 < .08, tally);      // 323
 console.log('RESULT', ok, '/', ok + bad); process.exit(bad ? 1 : 0);

@@ -252,20 +252,23 @@
 
           /* ── 알림 · 칸 설명 ── */
           function toast(t) { toastEl.textContent = t || ''; toastEl.classList.toggle('on', !!t); clearTimeout(toastT); if (t) toastT = setTimeout(() => { toastEl.classList.remove('on'); }, 2400); }
+          /* 323단계: 말풍선 = 누른 밭 줄(10칸) 가운데에서 뿅. 다 자란 감자가 있을 때만 'Harvest' (다른 상태 글·햄스터 옆 말풍선은 뺌) */
           function tipText(i) {
             const s = C.snap(); if (!s) return '';
-            const c = (hold && hold.set.has(i) ? hold.cells[i] : s.st.cells[i]), x = cellInfo(c, s.now);
-            return `<b>${x.a}</b><span>${x.ms != null ? `Grows in ${dur(x.ms)}` : x.b}</span>`;
+            const z = Math.floor(i / 10) * 10;
+            for (let j = z; j < z + 10 && j < plots.length; j++) { const c = (hold && hold.set.has(j) ? hold.cells[j] : s.st.cells[j]); if (c && F.stage(c, s.now, C.tz()) === 'ready') return '<b>Harvest</b>'; }
+            return '';
           }
           function showTip(i) {
             tipI = i; clearTimeout(tipT);
-            const html = tipText(i); if (!html) { tip.hidden = true; return; }
-            tip.innerHTML = html; tip.hidden = false;
-            const L = land.getBoundingClientRect(), r = plots[i].getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
-            let x = r.left - L.left + r.width / 2 - tw / 2; x = Math.max(4, Math.min(L.width - tw - 4, x));
-            let y = r.top - L.top - th - 4; if (y < 38) y = r.bottom - L.top + 4;
-            tip.style.left = x + 'px'; tip.style.top = y + 'px';
-            tipT = setTimeout(() => { tip.hidden = true; tipI = -1; }, 4500);
+            const html = tipText(i); if (!html) { tip.hidden = true; tipI = -1; return; }
+            tip.innerHTML = html; tip.hidden = false; tip.classList.remove('pop'); void tip.offsetWidth; tip.classList.add('pop');
+            const z = Math.floor(i / 10) * 10, L = land.getBoundingClientRect();
+            let l = Infinity, t = Infinity, rr = -Infinity, bb = -Infinity;
+            for (let j = z; j < z + 10 && j < plots.length; j++) { const r = plots[j].getBoundingClientRect(); l = Math.min(l, r.left); t = Math.min(t, r.top); rr = Math.max(rr, r.right); bb = Math.max(bb, r.bottom); }
+            const tw = tip.offsetWidth, th = tip.offsetHeight;
+            tip.style.left = ((l + rr) / 2 - L.left - tw / 2) + 'px'; tip.style.top = ((t + bb) / 2 - L.top - th / 2) + 'px';
+            tipT = setTimeout(() => { tip.hidden = true; tipI = -1; }, 2600);
           }
 
           /* ── 펫 ── */
@@ -370,7 +373,7 @@
           /* ── 갱신: 상태가 바뀌면 · 시간이 지나면 ── */
           const offSub = C.on(() => { if (alive) paint(); });
           const offFail = C.onFail((err) => { if (!alive) return; paint(); if (err === 'busy') return; toast(MSG[err] != null ? MSG[err] : 'Try again.'); try { Sound.error(); } catch (e) { /* 무시 */ } });      // 서버가 거절한 밭일: 화면을 서버 기준으로 되돌리고 알림
-          const tick = setInterval(() => { if (!alive) return; if (!hold) paint(); if (tipI >= 0 && !tip.hidden) { const t = tipText(tipI); if (t && tip.innerHTML !== t) tip.innerHTML = t; } }, 2000);
+          const tick = setInterval(() => { if (!alive) return; if (!hold) paint(); if (tipI >= 0 && !tip.hidden) { const t = tipText(tipI); if (!t) { tip.hidden = true; tipI = -1; } else if (tip.innerHTML !== t) tip.innerHTML = t; } }, 2000);
           const poll = setInterval(() => { if (alive && C.live() && !document.hidden && !C.busy() && !C.pend() && !C.queued()) C.load().catch(() => { /* 무시 */ }); }, 45000);
           const vis = () => { if (!document.hidden && alive) { paint(); if (C.live() && !C.busy()) { if (C.pend()) C.settle(); else if (!C.queued()) C.load().catch(() => { /* 무시 */ }); } } };
           document.addEventListener('visibilitychange', vis);

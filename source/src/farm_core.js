@@ -31,7 +31,8 @@
       while (slotMemo.day < d) { slotMemo.slot = F.advanceSlot(slotMemo.slot, 10 + ((Math.imul(slotMemo.day + 1, 2654435761) >>> 16) % 21)); slotMemo.day++; }
       return slotMemo.slot;
     }
-    const practiceQuote = (t) => { const d = Math.floor(t / DAY); return { dayKey: dayKey(t), price: F.priceForSlot(slotOf(d)), nextAt: (d + 1) * DAY }; };
+    const devOff = (() => { let v = -1; return () => { if (v >= 0) return v; try { const raw = localStorage.getItem('lp-farm-off'); v = raw == null ? -1 : +raw; if (!(Number.isInteger(v) && v >= 0 && v < 40)) { v = Math.floor(Math.random() * 40); localStorage.setItem('lp-farm-off', String(v)); } } catch (e) { v = 0; } return v; }; })();      // 323: 기기마다 다른 시세 (연습 밭)
+    const practiceQuote = (t) => { const d = Math.floor(t / DAY); return { dayKey: dayKey(t), price: F.priceForSlot((slotOf(d) + devOff()) % 40), nextAt: (d + 1) * DAY }; };
     const practiceHist = (t) => { const out = []; for (let i = 6; i >= 1; i--) { const q = practiceQuote(t - i * DAY); out.push({ dayKey: q.dayKey, price: q.price }); } return out; };
 
     function sync() {      // 계정이 바뀌었으면 메모리·기록을 그 계정 것으로
