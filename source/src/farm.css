@@ -7,6 +7,7 @@
 .pr-farm .fm-bd[hidden]{display:none}
 .pr-farm img{width:34px;height:34px;object-fit:contain;display:block;pointer-events:none}
 .pr-farm:active{transform:scale(.94)}
+.pr-hud > .pr-farm{left:auto;right:1px}      /* 323: 오른쪽 줄 (상점 위) — 위치(top)는 pet.js stackSide가 정함 */
 
 /* 상점: 탭이 7개 → 4열 */
 .shop .sh-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}

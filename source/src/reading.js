@@ -368,6 +368,7 @@
             const s = e.target.closest('.en-s'); if (s) readOne(+s.dataset.i);
           });
           wrap.querySelector('.en-go').addEventListener('click', () => { Sound.tap(); stopRead(); Shell.go(Shadow, A.id); });
+          try { ReadTour.start(); } catch (e) { /* 무시 */ }      // 323: 읽기에 처음 들어온 사람에게 한 번 (크레파스 동그라미)
         });
       }
       function readAll() {

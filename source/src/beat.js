@@ -116,7 +116,7 @@
       try { WordArt.preload(G.words); } catch (e) { /* 무시 */ }      // 단어 소개 카드가 박자에 맞춰 바로 보이게
       v.innerHTML = `<section class="bt" data-phase="intro">
         <div class="bt-intro"><p class="bt-how">${HOW}</p>
-          <ul class="bt-words">${G.words.map((w, i) => `<li><button type="button" class="bt-w" data-i="${i}" aria-label="Listen: ${esc(w.ko)}"><span class="pic">${picOf(w)}</span><b lang="${LG()}">${tp && tp.zv && w.zv ? ZV.rubyWord(w.zv.hanzi, w.zv.pinyin) : esc(w.ko)}</b>${w.en ? `<i>${esc(w.en)}</i>` : ''}</button></li>`).join('')}</ul>
+          <ul class="bt-words">${G.words.map((w, i) => `<li><button type="button" class="bt-w" data-i="${i}" aria-label="Listen: ${esc(w.ko)}"><span class="pic">${picOf(w)}</span><b lang="${LG()}">${tp && tp.zv && w.zv ? ZV.rubyWord(w.zv.hanzi, w.zv.pinyin) : esc(w.ko)}</b></button></li>`).join('')}</ul>      <!-- 323: 영어 뜻은 뺌 -->
           <div class="bt-bonus" role="note" aria-label="Finish to earn ${BEAT_WIN.coins} coins. Get ${Math.round(BEAT_WIN.rate * 100)} percent right.">${BT_SACK}<p><b>Finish: ${BEAT_WIN.coins} coins</b><small>Get ${Math.round(BEAT_WIN.rate * 100)}% right</small></p></div>      <!-- 78단계 -->
           <div class="bt-spd" role="radiogroup" aria-label="Speed">${SPD_IC}${SPEEDS.map((x) => `<button type="button" role="radio" data-s="${x}" aria-checked="${x === spd}" aria-label="${SPD_NAME[x]}">${x}×</button>`).join('')}</div>
           <p class="bt-mic" role="status"></p>${InApp.chip()}
@@ -125,7 +125,7 @@
           <div class="bt-top"><b class="bt-round" aria-live="polite"></b><span class="bt-pips" aria-hidden="true">${Array.from({ length: C.ROUNDS }, () => '<i></i>').join('')}</span><span class="bt-mode"></span></div>
           <div class="bt-dj" aria-hidden="true" hidden><span class="dj-box"><span class="dj-fig"></span><span class="dj-disc"></span></span><span class="dj-notes"></span></div>
           <div class="bt-stage"><div class="bt-grid">${Array.from({ length: C.CARDS }, (_, i) => `<div class="bt-card" data-i="${i}"><span class="pic"></span><b class="lb" lang="${LG()}"></b><i class="mk" aria-hidden="true"></i></div>`).join('')}</div><div class="bt-teach" aria-hidden="true"></div>
-            <div class="bt-pr" hidden aria-live="polite"><b class="pr-t">Practice!</b><p class="pr-s">Feel the beat. Start after “Go!”</p><div class="pr-n" aria-hidden="true"></div></div><b class="bt-go" aria-hidden="true">Go!</b><p class="bt-tut" aria-hidden="true">${TUT_IC}<b>Practice</b></p></div>
+            <div class="bt-pr" hidden aria-live="polite"><b class="pr-t">Practice!</b><p class="pr-s">Feel the beat. Start on “Go!”</p><div class="pr-n" aria-hidden="true"></div></div><b class="bt-go" aria-hidden="true">Go!</b><p class="bt-tut" aria-hidden="true">${TUT_IC}<b>Practice</b></p></div>
           <p class="bt-snd" hidden role="status"><span>The sound stopped.</span><button type="button" class="ghost slim">Turn sound on</button></p>
           <div class="bt-bot"><span class="bt-dots" aria-hidden="true">${'<i></i>'.repeat(8)}</span><button class="bt-pause" type="button" aria-label="Pause">${PAUSE_IC}<span>Pause</span></button></div>
           <div class="bt-ov" hidden role="dialog" aria-modal="true" aria-label="Paused"><b class="ov-t">Paused</b><p class="ov-m"></p><div class="btns"><button class="cta" type="button" data-a="resume">Resume</button><button class="ghost" type="button" data-a="noscore" hidden>Continue without scoring</button><button class="ghost" type="button" data-a="quit">Quit</button></div></div>
@@ -173,9 +173,9 @@
 
     /* ── 시작 전 안내: 채점을 쓸 수 있는지 정확히 알림 ── */
     const MIC_TEXT = {
-      probing: 'Checking the microphone…',
+      probing: '',      // 323: 안내 문장 뺌 (마이크를 쓸 수 있으면 Start만)
       slow: 'Still checking the microphone. You can start now without scoring.',
-      ready: 'Your answers are checked by speech recognition. Allow the microphone when asked.',
+      ready: '',
       none: 'Speech scoring is not available in this browser. Say the words out loud with the beat.',
       starting: 'Waiting for the microphone…',
       not_granted: 'The microphone is not allowed, so answers cannot be checked. You can play without scoring.',
@@ -268,7 +268,7 @@
          (24단계의 노란 연습 라운드는 뺌: 사이 8박이 곧 연습) */
       if (teach) { for (let k = 0; k < C.TEACH * 4; k++) beats.push({ kind: 'teach', r: 0, k, w: k % 4 }); for (let k = 0; k < C.REST; k++) beats.push({ kind: 'rest', r: 0, k }); }
       else for (let k = 0; k < C.LEAD; k++) beats.push({ kind: 'lead', r: r0, k });
-      const goN = Math.max(1, Math.ceil((GO_MIN - 0.02) / G.B));        // 81단계: Go!를 보고 숨 돌릴 시간 → 첫 단어를 놓치지 않게
+      const goN = 0, goW = 0.5;        // 323: Go! = 첫 카드 박 (예전 81단계: Go! 뒤 1박 이상 쉼 → 'Go! 하고 1초 뒤에 시작'이 헷갈림). 첫 카드는 0.5초 일찍 말해도 채점
       for (let r = r0; r < C.ROUNDS; r++) {
         for (let k = 0; k < goN; k++) beats.push({ kind: 'go', r, k });
         for (let i = 0; i < C.CARDS; i++) beats.push({ kind: 'card', r, i, k: i });
@@ -277,11 +277,11 @@
       beats.push({ kind: 'out', r: C.ROUNDS - 1, k: 0 }, { kind: 'out', r: C.ROUNDS - 1, k: 1 });
       const lat = G.audio ? Sound.outLatency() : 0, t0 = now() + 0.35;      // lat: 예약한 소리가 스피커로 나오기까지 → 화면도 그만큼 늦춰 맞춤
       const run = G.run = { soft: true, n: ++G.runs, r0, t0, lat, beats, nextA: 0, shown: -9, bus: null, ctx: null, aoff: 0, hw: null, snd: G.audio ? 'ok' : 'off', lostAt: 0, timer: 0, raf: 0,      // 54단계 soft: 소리가 끊겨도 멈추지 않고 화면 박자로 계속 ('Turn sound on' 단추만 보임)
-        c0: beats.findIndex((b) => b.kind === 'card'), ends: [], paid: new Set(), goAt: -1, prMode: '', goN };
+        c0: beats.findIndex((b) => b.kind === 'card'), ends: [], paid: new Set(), goAt: -1, prMode: '', goN, goW };
       if (G.audio && !audioOn(run)) { run.snd = 'lost'; run.lostAt = now(); }
-      beats.forEach((b, n) => { if (b.kind === 'card') { G.cards.push({ w: G.rounds[b.r][b.i], t: t0 + n * G.B, e: t0 + n * G.B + lat, r: b.r, i: b.i, run: run.n, off: G.mode !== 'score', early: b.i === 0 ? goN * G.B + 0.05 : undefined }); if (b.i === C.CARDS - 1) run.ends.push([b.r, n]); } });
+      beats.forEach((b, n) => { if (b.kind === 'card') { G.cards.push({ w: G.rounds[b.r][b.i], t: t0 + n * G.B, e: t0 + n * G.B + lat, r: b.r, i: b.i, run: run.n, off: G.mode !== 'score', early: b.i === 0 ? goW + 0.05 : undefined }); if (b.i === C.CARDS - 1) run.ends.push([b.r, n]); } });
       sndUI(run);
-      { const from = G.dropFrom != null ? G.dropFrom : (teach ? 0 : null); if (from != null) { const c0 = G.cards.find((c) => c.run === run.n); run.drop = [from, c0.e - goN * G.B + 0.1]; G.dropFrom = null; } }      // 연습·카운트 동안 한 말은 채점하지 않음: 첫 카드 박 + 0.25초 전에 도착한 글자는 버림 (받아쓰기는 말한 뒤 0.3초 넘게 지나야 옴)
+      { const from = G.dropFrom != null ? G.dropFrom : (teach ? 0 : null); if (from != null) { const c0 = G.cards.find((c) => c.run === run.n); run.drop = [from, c0.e - goW + 0.1]; G.dropFrom = null; } }      // 연습·카운트 동안 한 말은 채점하지 않음: 첫 카드 박 + 0.25초 전에 도착한 글자는 버림 (받아쓰기는 말한 뒤 0.3초 넘게 지나야 옴)
       G.phase = 'play'; status(); log('run', { r0, t0: +t0.toFixed(3), audio: !!G.audio });
       run.timer = L.every(tick, 25);
       const loop = () => { if (G === me && G.run === run) { draw(now()); run.raf = requestAnimationFrame(loop); } };
@@ -337,7 +337,7 @@
       const last = (b.kind === 'gap' || b.kind === 'rest') && b.k === C.GAP - 1 || b.kind === 'lead' && b.k === C.LEAD - 1 || b.kind === 'teach' && b.k === C.TEACH * 4 - 1;
       H('kick', at, pos === 0 ? 1 : 0.72);                                                         // 박마다 킥, 마디 첫 박을 강조
       if (pos === 1 || pos === 3) H('clap', at, card ? 0.72 : 0.78);
-      if ((b.kind === 'go' && b.k === 0) || (b.kind === 'teach' && b.k === 0)) H('crash', at, 0.85);           // 81단계: 라운드 시작 = Go! 박           // 라운드·단어 소개의 첫 박
+      if ((b.kind === 'card' && b.i === 0) || (b.kind === 'teach' && b.k === 0)) H('crash', at, 0.85);           // 81단계: 라운드 시작 = Go! 박           // 라운드·단어 소개의 첫 박
       if (count) H('wood', at, pos === 0 ? 0.7 : 0.5);                                             // 세는 박 (연습·다시 시작) — 27단계: 호루라기와 함께 작게
       H('hat', at + 2 * s, card ? 0.58 : 0.62);
       H('hat', at + s, card ? 0.16 : 0.22); H('hat', at + 3 * s, card ? 0.2 : 0.28);                // 16분 잔박 (말하는 구간은 더 작게)
@@ -352,8 +352,8 @@
       /* 27단계: 호루라기로 박을 맞추는 재미 (참고 영상의 느낌을 새로 만든 것) — 세는 박마다 '삑', 라운드 첫 카드(Go!)에 길게 '삐익', 말하는 카드마다 짧게 '삑',
          사이 8박(Practice)은 앞 3박에 '삑삑 삑삑 삑 삐익' 부르기 + 아고고 벨 엇박 + 큰북 */
       if (count) H('whistle', at, pos === 0 ? 0.95 : 0.8);
-      if (b.kind === 'go' && b.k === 0) H('whistleL', at, 0.95);
-      if (card) H('whistle', at, b.i === 0 ? 0.7 : 0.5);
+      if (b.kind === 'card' && b.i === 0) H('whistleL', at, 0.95);      // 323: Go! = 첫 카드
+      else if (card) H('whistle', at, b.i === 0 ? 0.7 : 0.5);
       if (b.kind === 'teach') H('whistle', at, 0.38);
       if (b.kind === 'gap') {
         if (b.k <= 1) { H('whistle', at, 0.85); H('whistle', at + 2 * s, 0.75); }
@@ -420,15 +420,15 @@
         if (run.prMode !== seg) {
           run.prMode = seg;
           E.prN.innerHTML = `<span class="g n${cnt}">${Array.from({ length: cnt }, (_, x) => `<i>${x + 1}</i>`).join('')}</span>`;      // 24단계: 1 2 3 4 5 6 7 8 한 줄
-          E.prS.textContent = seg === 'rest' ? 'Feel the beat. Start after “Go!”' : 'Start after “Go!”';
+          E.prS.textContent = seg === 'rest' ? 'Feel the beat. Start on “Go!”' : 'Start on “Go!”';
         }
         const k = n < 0 ? -1 : b.k, ready = k === cnt - 1;
         E.prT.textContent = ready ? 'Ready?' : seg === 'rest' ? 'Practice!' : 'Get ready';
         E.pr.classList.toggle('ready', ready);
         E.prN.querySelectorAll('i').forEach((el, i) => { el.classList.toggle('on', i === k); el.classList.toggle('done', i < k); });
       }
-      E.cards.forEach((el, i) => el.classList.toggle('next', b.kind === 'go' && i === 0));      // 81단계: Go! 동안 첫 카드를 미리 알려 줌
-      if (n >= 0 && b.kind === 'go' && b.k === 0 && run.goAt !== n) { run.goAt = n; E.go.classList.remove('on'); void E.go.offsetWidth; E.go.classList.add('on'); log('go', { n }); }      // 27단계: 라운드마다 첫 카드에 Go!
+      { const nb = n >= 0 ? run.beats[n + 1] : null, nx = !!nb && nb.kind === 'card' && nb.i === 0; E.cards.forEach((el, i) => el.classList.toggle('next', nx && i === 0)); }      // 323: Ready? 박에 첫 카드를 미리 알려 줌      // 81단계: Go! 동안 첫 카드를 미리 알려 줌
+      if (n >= 0 && b.kind === 'card' && b.i === 0 && run.goAt !== n) { run.goAt = n; E.go.classList.remove('on'); void E.go.offsetWidth; E.go.classList.add('on'); log('go', { n }); }      // 27단계: 라운드마다 첫 카드에 Go!
     }
     /* 단어 소개: 박마다 카드 한 장이 오른쪽에서 들어오고, 앞 카드는 왼쪽으로 나감 */
     function showTeach(b) {
@@ -484,7 +484,7 @@
       stopRun();
       const first = G.cards.find((c) => c.run === run.n && c.r === rr);
       G.cards = G.cards.filter((c) => !(c.run === run.n && c.r >= rr));  // 끝까지 못 간 라운드의 카드는 집계에서 뺌
-      const gw = (run.goN || 1) * G.B, d0 = first && first.t - gw <= t ? first.e - gw - 0.1 : null, d1 = run.drop ? run.drop[0] : null;
+      const gw = run.goW || (run.goN || 1) * G.B, d0 = first && first.t - gw <= t ? first.e - gw - 0.1 : null, d1 = run.drop ? run.drop[0] : null;
       G.resume = { r: rr, drop: d0 != null && d1 != null ? Math.min(d0, d1) : (d0 != null ? d0 : d1), mic: why.indexOf('mic:') === 0 };
       G.phase = 'paused'; status(); log('pause', { why, r: rr });
       if (G.mode === 'score' && !G.resume.mic) earStop();

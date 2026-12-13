@@ -1783,7 +1783,7 @@ button.pr-g:active{transform:translateY(1px)}
 .tour-svg{position:fixed;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .tc{fill:none;stroke:#FFD43B;stroke-linecap:round;stroke-linejoin:round}
 .tc.o{stroke-width:5}.tc.a,.tc.ah{stroke-width:4.5}
-.tour-cap{position:fixed;margin:0;white-space:nowrap;font:900 clamp(22px,6.6vw,28px)/1.2 var(--font-ui);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) rotate(-1.5deg);transition:opacity .25s .3s,transform .3s .3s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.tour-cap{position:fixed;margin:0;white-space:pre-line;text-align:center;max-width:calc(100vw - 32px);font:900 clamp(22px,6.6vw,28px)/1.2 var(--font-ui);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) rotate(-1.5deg);transition:opacity .25s .3s,transform .3s .3s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
 .tour-cap.on{opacity:1;transform:rotate(-1.5deg)}
 .tour-dots{position:fixed;left:50%;top:calc(24px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:calc(100vw - 150px);pointer-events:none}
 .tour-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}.tour-dots i.done{background:rgba(255,212,59,.55)}.tour-dots i.on{background:#FFD43B}
@@ -6139,6 +6139,7 @@ body.du-on #subbar .pnum{display:none}
 .pr-farm .fm-bd[hidden]{display:none}
 .pr-farm img{width:34px;height:34px;object-fit:contain;display:block;pointer-events:none}
 .pr-farm:active{transform:scale(.94)}
+.pr-hud > .pr-farm{left:auto;right:1px}      /* 323: 오른쪽 줄 (상점 위) — 위치(top)는 pet.js stackSide가 정함 */
 
 /* 상점: 탭이 7개 → 4열 */
 .shop .sh-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -7669,7 +7670,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     const posOf = (st) => (st && st.kb > 0 ? st.kb | 0 : 0);
     let pos = posOf(history.state), unwinding = false, fresh = false, safeT = 0;
     if (pos > 0) { unwinding = true; try { history.go(-pos); } catch (e) { unwinding = false; } }      // 새로 고침 전에 넣어 둔 칸이 남아 있으면 처음 칸으로 (한 번만)
-    const OVERLAYS = [['.cab-sheet', '.cab-x'], ['.hl-ask', '.hl-no'], ['.hl-quit', '.hl-quit-no'], ['.hl-end', '.hl-exit'], ['.hl-game', '.hl-x'], ['.pk-pick', '.pk-x'], ['.qs-sheet', '.qs-x, .qs-shade'], ['.pr-inv:not([hidden])', '.iv-grip'], ['.fm-bg', '.fm-x'], ['.pc-zoom:not(.out)', '.pz-ok']];      // 293: 한글 우박      // 289단계: 펫 방 위에 뜨는 창(피크닉 고르기·퀘스트·장난감) — 뒤로 = 창 닫기
+    const OVERLAYS = [['.cab-sheet', '.cab-x'], ['.hl-ask', '.hl-no'], ['.hl-quit', '.hl-quit-no'], ['.hl-end', '.hl-exit'], ['.hl-game', '.hl-x'], ['.pk-pick', '.pk-x'], ['.qs-sheet', '.qs-x, .qs-shade'], ['.pr-inv:not([hidden])', '.iv-grip'], ['.fm-bg', '.fm-x'], ['.pc-zoom:not(.out)', '.pz-ok'], ['.tour.on', '.tour-skip']];      // 293: 한글 우박      // 289단계: 펫 방 위에 뜨는 창(피크닉 고르기·퀘스트·장난감) — 뒤로 = 창 닫기
     const overlay = () => { for (const [s, x] of OVERLAYS) { const el = document.querySelector(s), b = el && el.querySelector(x); if (b) return b; } return null; };
     const menuOpen = () => !!overlay() || (typeof MainMenu !== 'undefined' && MainMenu.isOpen()) || (typeof Settings !== 'undefined' && Settings.isOpen());
     const jewelsOpen = () => !!window.LingoPetPawBox?.isOpen();
@@ -12739,45 +12740,47 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
   })();
 
   /* ═════════ 230단계: 처음 한 번 둘러보기 — 크레파스 동그라미 + 화살표 + 한 줄 명령어. 아무 데나 누르면 다음 (1분 안에) ═════════ */
-  const Tour = (() => {
-    const KEY = 'lp-tour';
-    /* 323단계: 화면 위치 순서대로 모든 아이콘 (위 줄 왼→오 · 게이지 · 왼쪽 줄 · 오른쪽 줄 · 문 · 펫 · 아래 줄 · 선물). 안 보이는 단추는 건너뜀 */
-    const STEPS = [
-      ['h1.logo .pr-state', "Your pet's mood"],
-      ['.pr-hud > .korea-cta', 'Graduates study in Seoul'],
-      ['.pr-hud > .pr-map:not(.join-map)', 'Village: buy & move houses'],
-      ['.pr-hud > .streak-cta', 'Study streak & stats'],
-      ['#btnMe', 'Your coins'],
-      ['#btnMenu', 'Settings & music'],
-      ['.pr-g.food', 'Food'],
-      ['.pr-g.water', 'Water'],
-      ['.pr-g.clean', 'Clean: bath + room'],
-      ['.pr-g.aff', 'Love: play & rub'],
-      ['.pr-xp', 'XP: grow up & graduate'],
-      ['.pr-rank', 'Leaderboard & friends'],
-      ['.pr-farm', 'Potato farm: grow & sell'],
-      ['.quest-cta', 'Daily quests = XP'],
-      ['.pr-hud > .pr-nav button[data-k="shop"]', 'Shop: food, toys & furniture'],
-      ['.album-cta', 'Photocards: 1 a day'],
-      ['.study-main.in-room', 'Study to earn coins'],
-      ['.rm-ent.front', 'Walks & picnics'],
-      ['.rm-ent.bath', 'Bathroom: wash your pet'],
-      ['.rm-dog', 'Rub your pet ♥'],
-      ['.it[data-k="food"]', 'Feed'],
-      ['.it[data-k="water"]', 'Give water'],
-      ['.it[data-k="clean"]', 'Clean the room'],
-      ['.it[data-k="toys"]', 'Toys ♥'],
-      ['.pr-gift', 'Open your gift!'],
-    ];
-    const KEY2 = 'lp-tour2';      // 둘러보기 2판(상점·피크닉 추가): 예전 둘러보기를 본 사람도 처음 들어올 때 전체를 한 번 더
-    let el = null, i = -1, list = [], after = null, waitT = 0;
+  /* 323단계: 화면 위치 순서대로 모든 아이콘 (위 줄 왼→오 · 게이지 · 왼쪽 줄 · 오른쪽 줄 · 문 · 펫 · 아래 줄 · 선물). 안 보이는 단추는 건너뜀 */
+  const ROOM_STEPS = [
+    ['h1.logo .pr-state', "Your pet's mood"],
+    ['.pr-hud > .korea-cta', 'Graduates study in Seoul'],
+    ['.pr-hud > .pr-map:not(.join-map)', 'Village: buy & move houses'],
+    ['.pr-hud > .streak-cta', 'Study streak & stats'],
+    ['#btnMe', 'Your coins'],
+    ['#btnMenu', 'Settings & music'],
+    ['.pr-g.food', 'Food'],
+    ['.pr-g.water', 'Water'],
+    ['.pr-g.clean', 'Clean: bath + room'],
+    ['.pr-g.aff', 'Love: play & rub'],
+    ['.pr-xp', 'XP: grow up & graduate'],
+    ['.pr-rank', 'Leaderboard & friends'],
+    ['.quest-cta', 'Daily quests = XP'],
+    ['.pr-farm', 'Potato farm: plant & dig'],
+    ['.pr-hud > .pr-nav button[data-k="shop"]', 'Dug potatoes? Sell them here!\nFood, toys & furniture too'],      // 323: 감자밭 다음 = 상점에서 팔기
+    ['.album-cta', 'Photocards: 1 a day'],
+    ['.study-main.in-room', 'Study to earn coins'],
+    ['.rm-ent.front', 'Walks & picnics'],
+    ['.rm-ent.bath', 'Bathroom: wash your pet'],
+    ['.rm-dog', 'Rub your pet ♥'],
+    ['.it[data-k="food"]', 'Feed'],
+    ['.it[data-k="water"]', 'Give water'],
+    ['.it[data-k="clean"]', 'Clean the room'],
+    ['.it[data-k="toys"]', 'Toys ♥'],
+    ['.pr-gift', 'Open your gift!'],
+  ];
+  /* 323단계: 둘러보기 만드는 틀 — 방(Tour)·읽기(ReadTour)가 같은 크레파스 동그라미를 씀. cfg = { keys, steps, screen, ready, scroll } */
+  const mkTour = (cfg) => {
+    const KEY = cfg.keys[0];
+    const STEPS = cfg.steps;
+    const KEY2 = cfg.keys[cfg.keys.length - 1];
+    let el = null, i = -1, list = [], after = null, waitT = 0, sc = null, sc0 = 0;
     const get = (k) => { try { return localStorage.getItem(k) === '1'; } catch (e) { return true; } };
     const seen = () => get(KEY2);
     const blocked = () => !!document.querySelector('.ig, .ia-sheet, .skh, .pm, .gift-fly, .pr-gift.opening, .pc-zoom, .dh, .al-ask');      // 323: 오늘의 포토카드·출석 축하·알림 묻기 창이 닫힌 뒤에 시작      // 설치 안내·Streak 알림·선물 열기 같은 다른 창이 있으면 기다림
     const vis = (sel) => { const t = document.querySelector(sel); return t && t.offsetParent !== null && t.getBoundingClientRect().width > 0; };
     function start(fn) {
       if (el) return; after = fn; clearTimeout(waitT); const t0 = Date.now();
-      const go = () => { if (el || seen() || app.dataset.screen !== 'room') return; if (blocked() || !vis('.it[data-k="food"]')) { if (Date.now() - t0 < 180000) waitT = setTimeout(go, 700); return; } open(); };
+      const go = () => { if (el || seen() || (cfg.screen && app.dataset.screen !== cfg.screen) || (cfg.alive && !cfg.alive())) return; if (blocked() || !vis(cfg.ready)) { if (Date.now() - t0 < 180000) waitT = setTimeout(go, 700); return; } open(); };
       waitT = setTimeout(go, 1200);
     }
     function open() {
@@ -12785,9 +12788,15 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       el.addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('.tour-skip')) { finish(); return; } try { Sound.tap(); } catch (er) { /* 무시 */ } next(); });
       document.body.appendChild(el); requestAnimationFrame(() => { if (el) el.classList.add('on'); });
       window.addEventListener('resize', place);
+      sc = cfg.scroll ? (document.getElementById('view') || document.scrollingElement) : null; sc0 = sc ? sc.scrollTop : 0;
       list = STEPS.filter(([sel]) => vis(sel)); i = -1; next();
     }
-    function next() { i++; if (!el) return; if (i >= list.length) { finish(); return; } if (!vis(list[i][0])) { next(); return; } place(); }
+    function next() {
+      i++; if (!el) return; if (i >= list.length) { finish(); return; } if (!vis(list[i][0])) { next(); return; }
+      const t = document.querySelector(list[i][0]), r = t.getBoundingClientRect();
+      if (sc && (r.top < 70 || r.bottom > innerHeight - 70)) { try { t.scrollIntoView({ block: 'center' }); } catch (e) { /* 무시 */ } requestAnimationFrame(() => requestAnimationFrame(place)); return; }      // 323: 화면 밖(아래쪽 Shadowing 단추 등)이면 먼저 보이게 굴림
+      place();
+    }
     /* 손으로 두 번 그린 듯한 동그라미 (조금 삐뚤게, 끝이 겹치게) */
     function oval(cx, cy, rx, ry, a0, turns, wob) {
       const n = 56, pts = [];
@@ -12803,7 +12812,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       Object.assign(hole.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px', borderRadius: Math.min(r.width, r.height) / 2 + pad + 'px' });
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2, rx = r.width / 2 + pad + 9, ry = r.height / 2 + pad + 9;
       P[0].setAttribute('d', oval(cx, cy, rx, ry, -2.3, 1.04, 0.012));      // 230단계: 한 바퀴만 (끝이 살짝 겹치게)
-      cap.classList.remove('on'); cap.textContent = txt;
+      cap.classList.remove('on'); cap.style.left = '0px'; cap.textContent = txt;      // 323: 왼쪽 끝에서 너비를 재야 오른쪽 단추 글이 세 줄로 꺾이지 않음
       el.classList.toggle('lo', cy < H * 0.5);      // 323: 점·Skip은 동그라미 반대쪽 (위 줄 아이콘을 가리지 않게)
       const cw = cap.offsetWidth, ch = cap.offsetHeight, below = cy < H * 0.48, gap = 78;
       const left = Math.max(16, Math.min(W - 16 - cw, cx - cw / 2)), top = below ? Math.min(H - ch - 40, cy + ry + gap) : Math.max(56, cy - ry - gap - ch);
@@ -12823,11 +12832,23 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     function finish() {
       clearTimeout(waitT); try { localStorage.setItem(KEY, '1'); localStorage.setItem(KEY2, '1'); } catch (e) { /* 무시 */ }
       window.removeEventListener('resize', place);
+      if (sc) { try { sc.scrollTo({ top: sc0 }); } catch (e) { sc.scrollTop = sc0; } sc = null; }      // 323: 둘러보기 전 자리로
       if (el) { const e0 = el; el = null; e0.classList.remove('on'); setTimeout(() => e0.remove(), 300); }
       const f = after; after = null; if (f) f();
     }
-    return { want: () => !seen(), start, finish };
-  })();
+    function stop() { clearTimeout(waitT); after = null; if (el) finish(); }      // 화면을 떠나면 그만 (본 것으로 침)
+    return { want: () => !seen(), start, finish, stop };
+  };
+  const Tour = mkTour({ keys: ['lp-tour', 'lp-tour2'], steps: ROOM_STEPS, screen: 'room', ready: '.it[data-k="food"]' });      // 둘러보기 2판 키(lp-tour2): 예전 둘러보기를 본 사람도 한 번 더
+  /* 323단계: 읽기(한중일영)에 처음 들어간 사람 — 글 듣기 · Warm-up · 낱말(뜻·단어장 저장) · 번역 · Shadowing을 위에서 아래 순서로 */
+  const ReadTour = mkTour({ keys: ['lp-tour-read'], screen: null, ready: '.en-read .en-body .en-s', scroll: true, steps: [
+    ['.en-read .en-spk', 'Listen to the whole text'],
+    ['.en-read .en-wu', 'Warm-up: read this first'],
+    ['.en-read .en-body .en-w', 'Tap a word: meaning\n★ = save to My Vocabulary'],
+    ['.en-read .en-body .en-s', 'Tap a sentence to hear it'],
+    ['.en-read .en-body .en-tr', 'Translation'],
+    ['.en-read .en-go', 'Shadowing: listen & say it aloud'],
+  ] });
   const Room = (() => {
     let HY = HYGIENE.dog, homeKey = '';
     const PET_K = 0.8 * ROOM_S;
@@ -13310,7 +13331,9 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
       if (!E || !E.room) return;
       const hud = E.room.querySelector('.pr-hud'); if (!hud || !hud.offsetHeight) return;
       let y = 48 - 10;      // 첫 칸 = 위 48px (오른쪽 줄: 퀘스트 · 상점 · 앨범 · 서류가방 순서)
-      hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.streak-cta):not(.korea-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
+      const col = [...hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.streak-cta):not(.korea-cta)')];
+      { const fm = hud.querySelector(':scope > .pr-farm'); if (fm) { const si = col.findIndex((b) => b.classList.contains('pr-nav')); col.splice(si < 0 ? col.length : si, 0, fm); } }      // 323: 감자밭 = 오른쪽 줄, 상점 바로 위
+      col.forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
       /* Streak 불꽃: 맨 위 줄, 코인 칸 바로 왼쪽 (코인 숫자가 길어져도 안 겹치게 칸 위치를 재서 맞춤) */
       const sb = hud.querySelector(':scope > .streak-cta'), chip = document.getElementById('btnMe');
       if (sb && chip && chip.offsetWidth && sb.offsetWidth) {
@@ -27515,6 +27538,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const s = e.target.closest('.en-s'); if (s) readOne(+s.dataset.i);
           });
           wrap.querySelector('.en-go').addEventListener('click', () => { Sound.tap(); stopRead(); Shell.go(Shadow, A.id); });
+          try { ReadTour.start(); } catch (e) { /* 무시 */ }      // 323: 읽기에 처음 들어온 사람에게 한 번 (크레파스 동그라미)
         });
       }
       /* 전체 듣기: 문장마다 차례로 (사이에 짧은 쉼) · 읽는 문장은 은은하게 칠함 · 같은 단추로 멈춤 */
@@ -28369,6 +28393,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
             const s = e.target.closest('.en-s'); if (s) readOne(+s.dataset.i);
           });
           wrap.querySelector('.en-go').addEventListener('click', () => { Sound.tap(); stopRead(); Shell.go(Shadow, A.id); });
+          try { ReadTour.start(); } catch (e) { /* 무시 */ }      // 323: 읽기에 처음 들어온 사람에게 한 번 (크레파스 동그라미)
         });
       }
       function readAll() {
@@ -36566,7 +36591,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       try { WordArt.preload(G.words); } catch (e) { /* 무시 */ }      // 단어 소개 카드가 박자에 맞춰 바로 보이게
       v.innerHTML = `<section class="bt" data-phase="intro">
         <div class="bt-intro"><p class="bt-how">${HOW}</p>
-          <ul class="bt-words">${G.words.map((w, i) => `<li><button type="button" class="bt-w" data-i="${i}" aria-label="Listen: ${esc(w.ko)}"><span class="pic">${picOf(w)}</span><b lang="${LG()}">${tp && tp.zv && w.zv ? ZV.rubyWord(w.zv.hanzi, w.zv.pinyin) : esc(w.ko)}</b>${w.en ? `<i>${esc(w.en)}</i>` : ''}</button></li>`).join('')}</ul>
+          <ul class="bt-words">${G.words.map((w, i) => `<li><button type="button" class="bt-w" data-i="${i}" aria-label="Listen: ${esc(w.ko)}"><span class="pic">${picOf(w)}</span><b lang="${LG()}">${tp && tp.zv && w.zv ? ZV.rubyWord(w.zv.hanzi, w.zv.pinyin) : esc(w.ko)}</b></button></li>`).join('')}</ul>      <!-- 323: 영어 뜻은 뺌 -->
           <div class="bt-bonus" role="note" aria-label="Finish to earn ${BEAT_WIN.coins} coins. Get ${Math.round(BEAT_WIN.rate * 100)} percent right.">${BT_SACK}<p><b>Finish: ${BEAT_WIN.coins} coins</b><small>Get ${Math.round(BEAT_WIN.rate * 100)}% right</small></p></div>      <!-- 78단계 -->
           <div class="bt-spd" role="radiogroup" aria-label="Speed">${SPD_IC}${SPEEDS.map((x) => `<button type="button" role="radio" data-s="${x}" aria-checked="${x === spd}" aria-label="${SPD_NAME[x]}">${x}×</button>`).join('')}</div>
           <p class="bt-mic" role="status"></p>${InApp.chip()}
@@ -36575,7 +36600,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
           <div class="bt-top"><b class="bt-round" aria-live="polite"></b><span class="bt-pips" aria-hidden="true">${Array.from({ length: C.ROUNDS }, () => '<i></i>').join('')}</span><span class="bt-mode"></span></div>
           <div class="bt-dj" aria-hidden="true" hidden><span class="dj-box"><span class="dj-fig"></span><span class="dj-disc"></span></span><span class="dj-notes"></span></div>
           <div class="bt-stage"><div class="bt-grid">${Array.from({ length: C.CARDS }, (_, i) => `<div class="bt-card" data-i="${i}"><span class="pic"></span><b class="lb" lang="${LG()}"></b><i class="mk" aria-hidden="true"></i></div>`).join('')}</div><div class="bt-teach" aria-hidden="true"></div>
-            <div class="bt-pr" hidden aria-live="polite"><b class="pr-t">Practice!</b><p class="pr-s">Feel the beat. Start after “Go!”</p><div class="pr-n" aria-hidden="true"></div></div><b class="bt-go" aria-hidden="true">Go!</b><p class="bt-tut" aria-hidden="true">${TUT_IC}<b>Practice</b></p></div>
+            <div class="bt-pr" hidden aria-live="polite"><b class="pr-t">Practice!</b><p class="pr-s">Feel the beat. Start on “Go!”</p><div class="pr-n" aria-hidden="true"></div></div><b class="bt-go" aria-hidden="true">Go!</b><p class="bt-tut" aria-hidden="true">${TUT_IC}<b>Practice</b></p></div>
           <p class="bt-snd" hidden role="status"><span>The sound stopped.</span><button type="button" class="ghost slim">Turn sound on</button></p>
           <div class="bt-bot"><span class="bt-dots" aria-hidden="true">${'<i></i>'.repeat(8)}</span><button class="bt-pause" type="button" aria-label="Pause">${PAUSE_IC}<span>Pause</span></button></div>
           <div class="bt-ov" hidden role="dialog" aria-modal="true" aria-label="Paused"><b class="ov-t">Paused</b><p class="ov-m"></p><div class="btns"><button class="cta" type="button" data-a="resume">Resume</button><button class="ghost" type="button" data-a="noscore" hidden>Continue without scoring</button><button class="ghost" type="button" data-a="quit">Quit</button></div></div>
@@ -36623,9 +36648,9 @@ function bootHangul(HROOT, HOSTEL, HUB) {
 
     /* ── 시작 전 안내: 채점을 쓸 수 있는지 정확히 알림 ── */
     const MIC_TEXT = {
-      probing: 'Checking the microphone…',
+      probing: '',      // 323: 안내 문장 뺌 (마이크를 쓸 수 있으면 Start만)
       slow: 'Still checking the microphone. You can start now without scoring.',
-      ready: 'Your answers are checked by speech recognition. Allow the microphone when asked.',
+      ready: '',
       none: 'Speech scoring is not available in this browser. Say the words out loud with the beat.',
       starting: 'Waiting for the microphone…',
       not_granted: 'The microphone is not allowed, so answers cannot be checked. You can play without scoring.',
@@ -36718,7 +36743,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
          (24단계의 노란 연습 라운드는 뺌: 사이 8박이 곧 연습) */
       if (teach) { for (let k = 0; k < C.TEACH * 4; k++) beats.push({ kind: 'teach', r: 0, k, w: k % 4 }); for (let k = 0; k < C.REST; k++) beats.push({ kind: 'rest', r: 0, k }); }
       else for (let k = 0; k < C.LEAD; k++) beats.push({ kind: 'lead', r: r0, k });
-      const goN = Math.max(1, Math.ceil((GO_MIN - 0.02) / G.B));        // 81단계: Go!를 보고 숨 돌릴 시간 → 첫 단어를 놓치지 않게
+      const goN = 0, goW = 0.5;        // 323: Go! = 첫 카드 박 (예전 81단계: Go! 뒤 1박 이상 쉼 → 'Go! 하고 1초 뒤에 시작'이 헷갈림). 첫 카드는 0.5초 일찍 말해도 채점
       for (let r = r0; r < C.ROUNDS; r++) {
         for (let k = 0; k < goN; k++) beats.push({ kind: 'go', r, k });
         for (let i = 0; i < C.CARDS; i++) beats.push({ kind: 'card', r, i, k: i });
@@ -36727,11 +36752,11 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       beats.push({ kind: 'out', r: C.ROUNDS - 1, k: 0 }, { kind: 'out', r: C.ROUNDS - 1, k: 1 });
       const lat = G.audio ? Sound.outLatency() : 0, t0 = now() + 0.35;      // lat: 예약한 소리가 스피커로 나오기까지 → 화면도 그만큼 늦춰 맞춤
       const run = G.run = { soft: true, n: ++G.runs, r0, t0, lat, beats, nextA: 0, shown: -9, bus: null, ctx: null, aoff: 0, hw: null, snd: G.audio ? 'ok' : 'off', lostAt: 0, timer: 0, raf: 0,      // 54단계 soft: 소리가 끊겨도 멈추지 않고 화면 박자로 계속 ('Turn sound on' 단추만 보임)
-        c0: beats.findIndex((b) => b.kind === 'card'), ends: [], paid: new Set(), goAt: -1, prMode: '', goN };
+        c0: beats.findIndex((b) => b.kind === 'card'), ends: [], paid: new Set(), goAt: -1, prMode: '', goN, goW };
       if (G.audio && !audioOn(run)) { run.snd = 'lost'; run.lostAt = now(); }
-      beats.forEach((b, n) => { if (b.kind === 'card') { G.cards.push({ w: G.rounds[b.r][b.i], t: t0 + n * G.B, e: t0 + n * G.B + lat, r: b.r, i: b.i, run: run.n, off: G.mode !== 'score', early: b.i === 0 ? goN * G.B + 0.05 : undefined }); if (b.i === C.CARDS - 1) run.ends.push([b.r, n]); } });
+      beats.forEach((b, n) => { if (b.kind === 'card') { G.cards.push({ w: G.rounds[b.r][b.i], t: t0 + n * G.B, e: t0 + n * G.B + lat, r: b.r, i: b.i, run: run.n, off: G.mode !== 'score', early: b.i === 0 ? goW + 0.05 : undefined }); if (b.i === C.CARDS - 1) run.ends.push([b.r, n]); } });
       sndUI(run);
-      { const from = G.dropFrom != null ? G.dropFrom : (teach ? 0 : null); if (from != null) { const c0 = G.cards.find((c) => c.run === run.n); run.drop = [from, c0.e - goN * G.B + 0.1]; G.dropFrom = null; } }      // 연습·카운트 동안 한 말은 채점하지 않음: 첫 카드 박 + 0.25초 전에 도착한 글자는 버림 (받아쓰기는 말한 뒤 0.3초 넘게 지나야 옴)
+      { const from = G.dropFrom != null ? G.dropFrom : (teach ? 0 : null); if (from != null) { const c0 = G.cards.find((c) => c.run === run.n); run.drop = [from, c0.e - goW + 0.1]; G.dropFrom = null; } }      // 연습·카운트 동안 한 말은 채점하지 않음: 첫 카드 박 + 0.25초 전에 도착한 글자는 버림 (받아쓰기는 말한 뒤 0.3초 넘게 지나야 옴)
       G.phase = 'play'; status(); log('run', { r0, t0: +t0.toFixed(3), audio: !!G.audio });
       run.timer = L.every(tick, 25);
       const loop = () => { if (G === me && G.run === run) { draw(now()); run.raf = requestAnimationFrame(loop); } };
@@ -36787,7 +36812,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       const last = (b.kind === 'gap' || b.kind === 'rest') && b.k === C.GAP - 1 || b.kind === 'lead' && b.k === C.LEAD - 1 || b.kind === 'teach' && b.k === C.TEACH * 4 - 1;
       H('kick', at, pos === 0 ? 1 : 0.72);                                                         // 박마다 킥, 마디 첫 박을 강조
       if (pos === 1 || pos === 3) H('clap', at, card ? 0.72 : 0.78);
-      if ((b.kind === 'go' && b.k === 0) || (b.kind === 'teach' && b.k === 0)) H('crash', at, 0.85);           // 81단계: 라운드 시작 = Go! 박           // 라운드·단어 소개의 첫 박
+      if ((b.kind === 'card' && b.i === 0) || (b.kind === 'teach' && b.k === 0)) H('crash', at, 0.85);           // 81단계: 라운드 시작 = Go! 박           // 라운드·단어 소개의 첫 박
       if (count) H('wood', at, pos === 0 ? 0.7 : 0.5);                                             // 세는 박 (연습·다시 시작) — 27단계: 호루라기와 함께 작게
       H('hat', at + 2 * s, card ? 0.58 : 0.62);
       H('hat', at + s, card ? 0.16 : 0.22); H('hat', at + 3 * s, card ? 0.2 : 0.28);                // 16분 잔박 (말하는 구간은 더 작게)
@@ -36802,8 +36827,8 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       /* 27단계: 호루라기로 박을 맞추는 재미 (참고 영상의 느낌을 새로 만든 것) — 세는 박마다 '삑', 라운드 첫 카드(Go!)에 길게 '삐익', 말하는 카드마다 짧게 '삑',
          사이 8박(Practice)은 앞 3박에 '삑삑 삑삑 삑 삐익' 부르기 + 아고고 벨 엇박 + 큰북 */
       if (count) H('whistle', at, pos === 0 ? 0.95 : 0.8);
-      if (b.kind === 'go' && b.k === 0) H('whistleL', at, 0.95);
-      if (card) H('whistle', at, b.i === 0 ? 0.7 : 0.5);
+      if (b.kind === 'card' && b.i === 0) H('whistleL', at, 0.95);      // 323: Go! = 첫 카드
+      else if (card) H('whistle', at, b.i === 0 ? 0.7 : 0.5);
       if (b.kind === 'teach') H('whistle', at, 0.38);
       if (b.kind === 'gap') {
         if (b.k <= 1) { H('whistle', at, 0.85); H('whistle', at + 2 * s, 0.75); }
@@ -36870,15 +36895,15 @@ function bootHangul(HROOT, HOSTEL, HUB) {
         if (run.prMode !== seg) {
           run.prMode = seg;
           E.prN.innerHTML = `<span class="g n${cnt}">${Array.from({ length: cnt }, (_, x) => `<i>${x + 1}</i>`).join('')}</span>`;      // 24단계: 1 2 3 4 5 6 7 8 한 줄
-          E.prS.textContent = seg === 'rest' ? 'Feel the beat. Start after “Go!”' : 'Start after “Go!”';
+          E.prS.textContent = seg === 'rest' ? 'Feel the beat. Start on “Go!”' : 'Start on “Go!”';
         }
         const k = n < 0 ? -1 : b.k, ready = k === cnt - 1;
         E.prT.textContent = ready ? 'Ready?' : seg === 'rest' ? 'Practice!' : 'Get ready';
         E.pr.classList.toggle('ready', ready);
         E.prN.querySelectorAll('i').forEach((el, i) => { el.classList.toggle('on', i === k); el.classList.toggle('done', i < k); });
       }
-      E.cards.forEach((el, i) => el.classList.toggle('next', b.kind === 'go' && i === 0));      // 81단계: Go! 동안 첫 카드를 미리 알려 줌
-      if (n >= 0 && b.kind === 'go' && b.k === 0 && run.goAt !== n) { run.goAt = n; E.go.classList.remove('on'); void E.go.offsetWidth; E.go.classList.add('on'); log('go', { n }); }      // 27단계: 라운드마다 첫 카드에 Go!
+      { const nb = n >= 0 ? run.beats[n + 1] : null, nx = !!nb && nb.kind === 'card' && nb.i === 0; E.cards.forEach((el, i) => el.classList.toggle('next', nx && i === 0)); }      // 323: Ready? 박에 첫 카드를 미리 알려 줌      // 81단계: Go! 동안 첫 카드를 미리 알려 줌
+      if (n >= 0 && b.kind === 'card' && b.i === 0 && run.goAt !== n) { run.goAt = n; E.go.classList.remove('on'); void E.go.offsetWidth; E.go.classList.add('on'); log('go', { n }); }      // 27단계: 라운드마다 첫 카드에 Go!
     }
     /* 단어 소개: 박마다 카드 한 장이 오른쪽에서 들어오고, 앞 카드는 왼쪽으로 나감 */
     function showTeach(b) {
@@ -36934,7 +36959,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       stopRun();
       const first = G.cards.find((c) => c.run === run.n && c.r === rr);
       G.cards = G.cards.filter((c) => !(c.run === run.n && c.r >= rr));  // 끝까지 못 간 라운드의 카드는 집계에서 뺌
-      const gw = (run.goN || 1) * G.B, d0 = first && first.t - gw <= t ? first.e - gw - 0.1 : null, d1 = run.drop ? run.drop[0] : null;
+      const gw = run.goW || (run.goN || 1) * G.B, d0 = first && first.t - gw <= t ? first.e - gw - 0.1 : null, d1 = run.drop ? run.drop[0] : null;
       G.resume = { r: rr, drop: d0 != null && d1 != null ? Math.min(d0, d1) : (d0 != null ? d0 : d1), mic: why.indexOf('mic:') === 0 };
       G.phase = 'paused'; status(); log('pause', { why, r: rr });
       if (G.mode === 'score' && !G.resume.mic) earStop();
@@ -37466,13 +37491,13 @@ function bootHangul(HROOT, HOSTEL, HUB) {
           <button class="icon-btn sw2-skip" type="button" aria-label="Next word">${NEXT}</button>
         </div>
         <div class="sw3-res" hidden></div>
-        <div class="sw2-intro">${ZH ? '' : '<p class="sw2-how">' + HOW + '</p>'}<p class="sw2-mictx"></p>${InApp.chip()}<div class="btns"><button class="cta sw2-start" type="button" disabled>Start</button><button class="ghost sw2-prac" type="button" hidden>Practice without scoring</button></div></div>
+        <div class="sw2-intro"><p class="sw2-mictx"></p>${InApp.chip()}<div class="btns"><button class="cta sw2-start" type="button" disabled>Start</button><button class="ghost sw2-prac" type="button" hidden>Practice without scoring</button></div></div>
         <div class="sw2-done" hidden></div></section>`;
       const q = (s) => v.querySelector(s);
       G.E = { root: q('.sw2'), ko: q('.sw2-ko'), en: q('.sw2-en'), pic: q('.sw2-pic'), st: q('.sw2-st'), n: q('.sw2-n'), bar: q('.sw2-prog i'), start: q('.sw2-start'), prac: q('.sw2-prac'), mictx: q('.sw2-mictx'), done: q('.sw2-done'), res: q('.sw3-res'), mic: q('.sw3-mic'), part: q('.sw3-part'), live: q('.sw3-live') };
       InApp.wire(v);                                                    // 82단계
       if (!G.words.length) { G.E.mictx.textContent = 'No words here yet.'; G.E.start.hidden = true; return; }
-      paint(); G.E.mictx.textContent = 'Checking speech recognition…';
+      paint(); G.E.mictx.textContent = '';      // 323: 시작 화면은 Start만 (안내 문장 뺌)
       const me = G;
       Ear.probe().then((d) => {
         if (!L || !L.alive || G !== me) return;
@@ -37485,11 +37510,11 @@ function bootHangul(HROOT, HOSTEL, HUB) {
           } catch (err) { d = null; }
         }
         G.ear = !!d;
-        G.E.mictx.textContent = d ? 'Tap the microphone, then allow it when asked.' : 'Speech recognition is unavailable here, so there are no scores. You can still listen and practice saying the words.';
-        G.E.start.disabled = false; G.E.start.textContent = d ? 'Start' : 'Practice'; G.E.prac.hidden = !d;
+        G.E.mictx.textContent = '';
+        G.E.start.disabled = false; G.E.start.textContent = d ? 'Start' : 'Practice'; G.E.prac.hidden = true;
         if (ZH) {
           if (d) { begin(true); return; }
-          G.E.mictx.textContent = 'Microphone scoring unavailable.';
+          G.E.mictx.textContent = '';
           G.E.start.textContent = 'Practice aloud'; G.E.prac.hidden = !tp.alternative; G.E.prac.textContent = 'Listen & choose';
         }
       });
@@ -37567,7 +37592,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       G.tok++; G.E.res.hidden = true; G.E.root.classList.remove('playing');
       setPhase('ready');
       if (!G.scored) { say('Say it out loud, then tap Next', 'turn'); return; }
-      say(G.lang === 'zh' ? '' : retry ? 'Try again: tap the microphone' : 'Your turn: tap the microphone', 'turn');
+      say(G.lang === 'zh' ? '' : retry ? 'Try again: tap to record' : 'Tap the microphone to record', 'turn');
     }
     function micTap() {
       if (!G || !G.scored) return;

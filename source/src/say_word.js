@@ -224,13 +224,13 @@
           <button class="icon-btn sw2-skip" type="button" aria-label="Next word">${NEXT}</button>
         </div>
         <div class="sw3-res" hidden></div>
-        <div class="sw2-intro">${ZH ? '' : '<p class="sw2-how">' + HOW + '</p>'}<p class="sw2-mictx"></p>${InApp.chip()}<div class="btns"><button class="cta sw2-start" type="button" disabled>Start</button><button class="ghost sw2-prac" type="button" hidden>Practice without scoring</button></div></div>
+        <div class="sw2-intro"><p class="sw2-mictx"></p>${InApp.chip()}<div class="btns"><button class="cta sw2-start" type="button" disabled>Start</button><button class="ghost sw2-prac" type="button" hidden>Practice without scoring</button></div></div>
         <div class="sw2-done" hidden></div></section>`;
       const q = (s) => v.querySelector(s);
       G.E = { root: q('.sw2'), ko: q('.sw2-ko'), en: q('.sw2-en'), pic: q('.sw2-pic'), st: q('.sw2-st'), n: q('.sw2-n'), bar: q('.sw2-prog i'), start: q('.sw2-start'), prac: q('.sw2-prac'), mictx: q('.sw2-mictx'), done: q('.sw2-done'), res: q('.sw3-res'), mic: q('.sw3-mic'), part: q('.sw3-part'), live: q('.sw3-live') };
       InApp.wire(v);                                                    // 82단계
       if (!G.words.length) { G.E.mictx.textContent = 'No words here yet.'; G.E.start.hidden = true; return; }
-      paint(); G.E.mictx.textContent = 'Checking speech recognition…';
+      paint(); G.E.mictx.textContent = '';      // 323: 시작 화면은 Start만 (안내 문장 뺌)
       const me = G;
       Ear.probe().then((d) => {
         if (!L || !L.alive || G !== me) return;
@@ -243,11 +243,11 @@
           } catch (err) { d = null; }
         }
         G.ear = !!d;
-        G.E.mictx.textContent = d ? 'Tap the microphone, then allow it when asked.' : 'Speech recognition is unavailable here, so there are no scores. You can still listen and practice saying the words.';
-        G.E.start.disabled = false; G.E.start.textContent = d ? 'Start' : 'Practice'; G.E.prac.hidden = !d;
+        G.E.mictx.textContent = '';
+        G.E.start.disabled = false; G.E.start.textContent = d ? 'Start' : 'Practice'; G.E.prac.hidden = true;
         if (ZH) {
           if (d) { begin(true); return; }
-          G.E.mictx.textContent = 'Microphone scoring unavailable.';
+          G.E.mictx.textContent = '';
           G.E.start.textContent = 'Practice aloud'; G.E.prac.hidden = !tp.alternative; G.E.prac.textContent = 'Listen & choose';
         }
       });
@@ -325,7 +325,7 @@
       G.tok++; G.E.res.hidden = true; G.E.root.classList.remove('playing');
       setPhase('ready');
       if (!G.scored) { say('Say it out loud, then tap Next', 'turn'); return; }
-      say(G.lang === 'zh' ? '' : retry ? 'Try again: tap the microphone' : 'Your turn: tap the microphone', 'turn');
+      say(G.lang === 'zh' ? '' : retry ? 'Try again: tap to record' : 'Tap the microphone to record', 'turn');
     }
     function micTap() {
       if (!G || !G.scored) return;

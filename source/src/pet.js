@@ -1098,45 +1098,47 @@
   })();
 
   /* ═════════ 230단계: 처음 한 번 둘러보기 — 크레파스 동그라미 + 화살표 + 한 줄 명령어. 아무 데나 누르면 다음 (1분 안에) ═════════ */
-  const Tour = (() => {
-    const KEY = 'lp-tour';
-    /* 323단계: 화면 위치 순서대로 모든 아이콘 (위 줄 왼→오 · 게이지 · 왼쪽 줄 · 오른쪽 줄 · 문 · 펫 · 아래 줄 · 선물). 안 보이는 단추는 건너뜀 */
-    const STEPS = [
-      ['h1.logo .pr-state', "Your pet's mood"],
-      ['.pr-hud > .korea-cta', 'Graduates study in Seoul'],
-      ['.pr-hud > .pr-map:not(.join-map)', 'Village: buy & move houses'],
-      ['.pr-hud > .streak-cta', 'Study streak & stats'],
-      ['#btnMe', 'Your coins'],
-      ['#btnMenu', 'Settings & music'],
-      ['.pr-g.food', 'Food'],
-      ['.pr-g.water', 'Water'],
-      ['.pr-g.clean', 'Clean: bath + room'],
-      ['.pr-g.aff', 'Love: play & rub'],
-      ['.pr-xp', 'XP: grow up & graduate'],
-      ['.pr-rank', 'Leaderboard & friends'],
-      ['.pr-farm', 'Potato farm: grow & sell'],
-      ['.quest-cta', 'Daily quests = XP'],
-      ['.pr-hud > .pr-nav button[data-k="shop"]', 'Shop: food, toys & furniture'],
-      ['.album-cta', 'Photocards: 1 a day'],
-      ['.study-main.in-room', 'Study to earn coins'],
-      ['.rm-ent.front', 'Walks & picnics'],
-      ['.rm-ent.bath', 'Bathroom: wash your pet'],
-      ['.rm-dog', 'Rub your pet ♥'],
-      ['.it[data-k="food"]', 'Feed'],
-      ['.it[data-k="water"]', 'Give water'],
-      ['.it[data-k="clean"]', 'Clean the room'],
-      ['.it[data-k="toys"]', 'Toys ♥'],
-      ['.pr-gift', 'Open your gift!'],
-    ];
-    const KEY2 = 'lp-tour2';      // 둘러보기 2판(상점·피크닉 추가): 예전 둘러보기를 본 사람도 처음 들어올 때 전체를 한 번 더
-    let el = null, i = -1, list = [], after = null, waitT = 0;
+  /* 323단계: 화면 위치 순서대로 모든 아이콘 (위 줄 왼→오 · 게이지 · 왼쪽 줄 · 오른쪽 줄 · 문 · 펫 · 아래 줄 · 선물). 안 보이는 단추는 건너뜀 */
+  const ROOM_STEPS = [
+    ['h1.logo .pr-state', "Your pet's mood"],
+    ['.pr-hud > .korea-cta', 'Graduates study in Seoul'],
+    ['.pr-hud > .pr-map:not(.join-map)', 'Village: buy & move houses'],
+    ['.pr-hud > .streak-cta', 'Study streak & stats'],
+    ['#btnMe', 'Your coins'],
+    ['#btnMenu', 'Settings & music'],
+    ['.pr-g.food', 'Food'],
+    ['.pr-g.water', 'Water'],
+    ['.pr-g.clean', 'Clean: bath + room'],
+    ['.pr-g.aff', 'Love: play & rub'],
+    ['.pr-xp', 'XP: grow up & graduate'],
+    ['.pr-rank', 'Leaderboard & friends'],
+    ['.quest-cta', 'Daily quests = XP'],
+    ['.pr-farm', 'Potato farm: plant & dig'],
+    ['.pr-hud > .pr-nav button[data-k="shop"]', 'Dug potatoes? Sell them here!\nFood, toys & furniture too'],      // 323: 감자밭 다음 = 상점에서 팔기
+    ['.album-cta', 'Photocards: 1 a day'],
+    ['.study-main.in-room', 'Study to earn coins'],
+    ['.rm-ent.front', 'Walks & picnics'],
+    ['.rm-ent.bath', 'Bathroom: wash your pet'],
+    ['.rm-dog', 'Rub your pet ♥'],
+    ['.it[data-k="food"]', 'Feed'],
+    ['.it[data-k="water"]', 'Give water'],
+    ['.it[data-k="clean"]', 'Clean the room'],
+    ['.it[data-k="toys"]', 'Toys ♥'],
+    ['.pr-gift', 'Open your gift!'],
+  ];
+  /* 323단계: 둘러보기 만드는 틀 — 방(Tour)·읽기(ReadTour)가 같은 크레파스 동그라미를 씀. cfg = { keys, steps, screen, ready, scroll } */
+  const mkTour = (cfg) => {
+    const KEY = cfg.keys[0];
+    const STEPS = cfg.steps;
+    const KEY2 = cfg.keys[cfg.keys.length - 1];
+    let el = null, i = -1, list = [], after = null, waitT = 0, sc = null, sc0 = 0;
     const get = (k) => { try { return localStorage.getItem(k) === '1'; } catch (e) { return true; } };
     const seen = () => get(KEY2);
     const blocked = () => !!document.querySelector('.ig, .ia-sheet, .skh, .pm, .gift-fly, .pr-gift.opening, .pc-zoom, .dh, .al-ask');      // 323: 오늘의 포토카드·출석 축하·알림 묻기 창이 닫힌 뒤에 시작      // 설치 안내·Streak 알림·선물 열기 같은 다른 창이 있으면 기다림
     const vis = (sel) => { const t = document.querySelector(sel); return t && t.offsetParent !== null && t.getBoundingClientRect().width > 0; };
     function start(fn) {
       if (el) return; after = fn; clearTimeout(waitT); const t0 = Date.now();
-      const go = () => { if (el || seen() || app.dataset.screen !== 'room') return; if (blocked() || !vis('.it[data-k="food"]')) { if (Date.now() - t0 < 180000) waitT = setTimeout(go, 700); return; } open(); };
+      const go = () => { if (el || seen() || (cfg.screen && app.dataset.screen !== cfg.screen) || (cfg.alive && !cfg.alive())) return; if (blocked() || !vis(cfg.ready)) { if (Date.now() - t0 < 180000) waitT = setTimeout(go, 700); return; } open(); };
       waitT = setTimeout(go, 1200);
     }
     function open() {
@@ -1144,9 +1146,15 @@
       el.addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('.tour-skip')) { finish(); return; } try { Sound.tap(); } catch (er) { /* 무시 */ } next(); });
       document.body.appendChild(el); requestAnimationFrame(() => { if (el) el.classList.add('on'); });
       window.addEventListener('resize', place);
+      sc = cfg.scroll ? (document.getElementById('view') || document.scrollingElement) : null; sc0 = sc ? sc.scrollTop : 0;
       list = STEPS.filter(([sel]) => vis(sel)); i = -1; next();
     }
-    function next() { i++; if (!el) return; if (i >= list.length) { finish(); return; } if (!vis(list[i][0])) { next(); return; } place(); }
+    function next() {
+      i++; if (!el) return; if (i >= list.length) { finish(); return; } if (!vis(list[i][0])) { next(); return; }
+      const t = document.querySelector(list[i][0]), r = t.getBoundingClientRect();
+      if (sc && (r.top < 70 || r.bottom > innerHeight - 70)) { try { t.scrollIntoView({ block: 'center' }); } catch (e) { /* 무시 */ } requestAnimationFrame(() => requestAnimationFrame(place)); return; }      // 323: 화면 밖(아래쪽 Shadowing 단추 등)이면 먼저 보이게 굴림
+      place();
+    }
     /* 손으로 두 번 그린 듯한 동그라미 (조금 삐뚤게, 끝이 겹치게) */
     function oval(cx, cy, rx, ry, a0, turns, wob) {
       const n = 56, pts = [];
@@ -1162,7 +1170,7 @@
       Object.assign(hole.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px', borderRadius: Math.min(r.width, r.height) / 2 + pad + 'px' });
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2, rx = r.width / 2 + pad + 9, ry = r.height / 2 + pad + 9;
       P[0].setAttribute('d', oval(cx, cy, rx, ry, -2.3, 1.04, 0.012));      // 230단계: 한 바퀴만 (끝이 살짝 겹치게)
-      cap.classList.remove('on'); cap.textContent = txt;
+      cap.classList.remove('on'); cap.style.left = '0px'; cap.textContent = txt;      // 323: 왼쪽 끝에서 너비를 재야 오른쪽 단추 글이 세 줄로 꺾이지 않음
       el.classList.toggle('lo', cy < H * 0.5);      // 323: 점·Skip은 동그라미 반대쪽 (위 줄 아이콘을 가리지 않게)
       const cw = cap.offsetWidth, ch = cap.offsetHeight, below = cy < H * 0.48, gap = 78;
       const left = Math.max(16, Math.min(W - 16 - cw, cx - cw / 2)), top = below ? Math.min(H - ch - 40, cy + ry + gap) : Math.max(56, cy - ry - gap - ch);
@@ -1182,11 +1190,23 @@
     function finish() {
       clearTimeout(waitT); try { localStorage.setItem(KEY, '1'); localStorage.setItem(KEY2, '1'); } catch (e) { /* 무시 */ }
       window.removeEventListener('resize', place);
+      if (sc) { try { sc.scrollTo({ top: sc0 }); } catch (e) { sc.scrollTop = sc0; } sc = null; }      // 323: 둘러보기 전 자리로
       if (el) { const e0 = el; el = null; e0.classList.remove('on'); setTimeout(() => e0.remove(), 300); }
       const f = after; after = null; if (f) f();
     }
-    return { want: () => !seen(), start, finish };
-  })();
+    function stop() { clearTimeout(waitT); after = null; if (el) finish(); }      // 화면을 떠나면 그만 (본 것으로 침)
+    return { want: () => !seen(), start, finish, stop };
+  };
+  const Tour = mkTour({ keys: ['lp-tour', 'lp-tour2'], steps: ROOM_STEPS, screen: 'room', ready: '.it[data-k="food"]' });      // 둘러보기 2판 키(lp-tour2): 예전 둘러보기를 본 사람도 한 번 더
+  /* 323단계: 읽기(한중일영)에 처음 들어간 사람 — 글 듣기 · Warm-up · 낱말(뜻·단어장 저장) · 번역 · Shadowing을 위에서 아래 순서로 */
+  const ReadTour = mkTour({ keys: ['lp-tour-read'], screen: null, ready: '.en-read .en-body .en-s', scroll: true, steps: [
+    ['.en-read .en-spk', 'Listen to the whole text'],
+    ['.en-read .en-wu', 'Warm-up: read this first'],
+    ['.en-read .en-body .en-w', 'Tap a word: meaning\n★ = save to My Vocabulary'],
+    ['.en-read .en-body .en-s', 'Tap a sentence to hear it'],
+    ['.en-read .en-body .en-tr', 'Translation'],
+    ['.en-read .en-go', 'Shadowing: listen & say it aloud'],
+  ] });
   const Room = (() => {
     let HY = HYGIENE.dog, homeKey = '';
     const PET_K = 0.8 * ROOM_S;
@@ -1654,7 +1674,9 @@
       if (!E || !E.room) return;
       const hud = E.room.querySelector('.pr-hud'); if (!hud || !hud.offsetHeight) return;
       let y = 48 - 10;      // 첫 칸 = 위 48px (오른쪽 줄: 퀘스트 · 상점 · 앨범 · 서류가방 순서)
-      hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.streak-cta):not(.korea-cta)').forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
+      const col = [...hud.querySelectorAll(':scope > .pr-nav, :scope > .study-cta.in-room:not(.streak-cta):not(.korea-cta)')];
+      { const fm = hud.querySelector(':scope > .pr-farm'); if (fm) { const si = col.findIndex((b) => b.classList.contains('pr-nav')); col.splice(si < 0 ? col.length : si, 0, fm); } }      // 323: 감자밭 = 오른쪽 줄, 상점 바로 위
+      col.forEach((b) => { if (b.hidden || !b.offsetHeight) return; y += 10; b.style.top = Math.round(y) + 'px'; y += b.offsetHeight; });
       /* Streak 불꽃: 맨 위 줄, 코인 칸 바로 왼쪽 (코인 숫자가 길어져도 안 겹치게 칸 위치를 재서 맞춤) */
       const sb = hud.querySelector(':scope > .streak-cta'), chip = document.getElementById('btnMe');
       if (sb && chip && chip.offsetWidth && sb.offsetWidth) {
