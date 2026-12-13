@@ -3,6 +3,7 @@
 (function(global) {
   'use strict';
   const W=800,H=560;
+  const PET_K=1.45;      // LingoPet 323: 화장실 펫 1.45배 (너무 작았음)
   const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
   class BathroomScene {
     constructor(canvas, data, baseURL, flow) {
@@ -93,14 +94,12 @@
       ellipse(687,370,69,7,'#65523a1c');prop(i.sink,687,371,150);
       const tubW=335,tubH=tubW*i.tub.height/i.tub.width,tx=221,ty=420-tubH;
       const waterX=tx+tub.waterCenter[0]*tubW,waterY=ty+tub.waterCenter[1]*tubH;
-      const rugX=493,rugY=492;image(i.mat,rugX-125,rugY-24,250,54);
-      if(ph!=='rinse' || !this.pointer) {
-        ellipse(550,191,8,10,'#9c948277');prop(i.head,545,218,52);
-      }
+      const rugX=493,rugY=528;image(i.mat,rugX-150,rugY-29,300,65);      // LingoPet 323: 펫이 커져서 매트도 앞으로·크게 (앞 빈 바닥을 씀)
+      // LingoPet 323: 벽에 걸린 샤워기 헤드는 그리지 않음 (헹굴 때 손가락을 따라오는 샤워기만)
       ellipse(tx+tubW/2,417,tubW*.43,10,'#67523a20');
       image(i.tub,tx,ty,tubW,tubH);image(i.water,tx,ty,tubW,tubH);
       const cell=this.data.actors.cell, crop=variant.frames[f.frame], box=crop.ink;
-      const typical=(stage==='baby'?145:183)*actor.scale;
+      const typical=(stage==='baby'?145:183)*actor.scale*PET_K;
       const swimScale=variant.poolStyle==='edge'?.86:1;
       const imW=typical*(1+.035*Math.sin(Math.PI*f.u));
       const minInk=(box[3]-box[1])*imW;
