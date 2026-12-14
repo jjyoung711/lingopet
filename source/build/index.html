@@ -3083,7 +3083,7 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 /* 255단계: 팁 말풍선 = 연한 연두 + 왼쪽 위 'Tip 전구' 꼬리표 */
 .bubble.tip{background:#E8F7CF;color:#2F4A12;padding-top:11px}
 .bubble.tip::after{border-top-color:#E8F7CF}
-.bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;gap:2px;padding:2px 8px 2px 4px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
+.bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
 .bubble .bub-tip svg{width:15px;height:15px;flex:none}
 /* 264단계: 방 오른쪽 아이콘 줄(Shop · Work for · Walk · Quests · Album · Move)은 이름표 없이 아이콘만 — 누르면 무엇인지 알 수 있음. 간격은 stackSide가 실제 높이로 맞춤 */
 .pr-hud > .pr-nav .nav-tx,.pr-hud > .study-cta.in-room .sc-tx{display:none}
@@ -13109,7 +13109,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       L.later(blinkLoop, 3800 + Math.random() * 3600);
     }
     /* 255단계: 팁(숨은 규칙)은 연두 말풍선 + 왼쪽 위 'Tip 전구' — 평소 말과 다른 것임을 바로 알게 */
-    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg>Tip</span>';
+    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
     function say(t, ms = 2600, tipMode) {
       if (!t) return; const b = E.bubble;
       b.classList.toggle('tip', !!tipMode); b.setAttribute('lang', tipMode ? 'en' : 'ko');
@@ -30123,7 +30123,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.12';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.13';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

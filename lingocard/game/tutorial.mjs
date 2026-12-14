@@ -573,7 +573,7 @@ export function openTutorial(root, { onClose }) {
     const hd = h('h2', 'tut-h'); hd.textContent = title;
     const stage = h('div', 'tut-stage'), cap = h('div', 'tut-cap'), extra = h('div', 'tut-extra');
     pg.append(hd, stage, cap, extra);
-    if (i < LAST) pg.append(h('div', 'tut-cue', IC.up + '<span>Swipe</span>'));      // 324
+    if (i < LAST) pg.append(h('div', 'tut-cue', IC.up));      // 324
     pages.append(pg);
     built.push({ pg, stage, cap, extra });
   });
