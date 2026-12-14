@@ -123,7 +123,7 @@
     /* ── 화면 글자 바꾸기 ── */
     const ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-tag'];
     const NOSCAN = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1, PRE: 1, NOSCRIPT: 1, TITLE: 1, SVG: 1, svg: 1 };
-    let skipSel = '[translate="no"],.nt,[data-nt],.ch-msgs,.en-body,.hk-tt,.hb-big,.ql-ic,.ko-hub .hub-card:not(.yut-menu) .tx b';      // 채팅 글 · 영어 읽기 본문 · 한글 연습 제목은 공부/대화 내용이라 번역하지 않음
+    let skipSel = '[translate="no"],.nt,[data-nt],.ch-msgs,.en-body,.hk-tt,.hb-big,.ql-ic,.ko-hub .hub-card .tx b';      // 채팅 글 · 영어 읽기 본문 · 한글 연습 제목은 공부/대화 내용이라 번역하지 않음
     const skip = (sel) => { skipSel += ',' + sel; };                      // 번역하면 안 되는 곳(공부 내용·친구 글 등)을 CSS 선택자로 더함
     const blocked = (el) => { try { return !!(el && el.closest && el.closest(skipSel)); } catch (e) { return false; } };
     function fixText(n) {

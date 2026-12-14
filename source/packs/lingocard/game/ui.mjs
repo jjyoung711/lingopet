@@ -120,6 +120,8 @@ function render(v, ev) {
         const k = document.createElement('i'); k.className = 'kc sc-' + c.s + (ev && ev.kind === 'take' && ev.seat === i && ev.shelf && ev.shelf.id === c.id ? ' new' : '');
         k.innerHTML = `<img src="${ART(c)}" alt="" draggable="false"><b>${c.r}</b>`; k.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성'); kn.append(k);
       });
+      const hid = Math.max(0, x.hand - x.known.length);      // 가려진 손패: 장수만 (카드 뒷면 + 숫자) — 가져간 카드 말고 내 덱에서 뽑은 카드도 손에 있음
+      if (hid) { const h = document.createElement('i'); h.className = 'hn'; h.setAttribute('aria-label', '손에 든 카드 ' + hid + '장'); h.innerHTML = '<u></u><b>' + hid + '</b>'; kn.append(h); }
       el.append(kn);
     }
     if (x.ai && mode === 'ai') { const a = document.createElement('i'); a.className = 'ai'; a.textContent = 'AI'; el.append(a); }

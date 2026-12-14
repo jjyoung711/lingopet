@@ -823,3 +823,21 @@ dialog::backdrop{background:#34302455}
 
 /* 12.77.6: 앱 언어 English — CSS 안에 박힌 글자 */
 html[data-lang="en"] .album.complete::after,html[data-lang="en"] .tall-al.complete::after{content:"Complete +3"}
+
+/* 친구 칸: 가려진 손패 장수 (카드 뒷면 + 숫자) */
+.seat .kn .hn{display:inline-flex;align-items:center;gap:4px;font-style:normal;color:#7a7465}
+.seat .kn .hn u{display:block;width:17px;height:24px;border-radius:4px;text-decoration:none;background:linear-gradient(135deg,#ffd9c9,#f7b7a3);box-shadow:1.5px 1.5px 0 #e9cdbf,3px 3px 0 #e0c2b3,inset 0 0 0 1.5px #fff}
+.seat .kn .hn b{font:900 13px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.seats[style*="--n: 3"] .seat .kn .hn u,.seats[style*="--n: 4"] .seat .kn .hn u{width:14px;height:20px}
+
+/* 튜토리얼 '친구 칸 읽기': 위쪽 큰 설명(가운데 정렬 · 문장마다 줄 바꿈) + 가려진 카드 장수 줄 */
+.tut-cap.tcap-l{font-size:clamp(20px,5.9vw,25px);font-weight:900;line-height:1.4;color:#3d3b34;padding:0 6px}
+.tut-cap.tcap-l .snt{display:block}
+.tut .hn{display:inline-flex;align-items:center;gap:4px;font-style:normal;color:#7a7465}
+.tut .hn u{display:block;width:17px;height:24px;border-radius:4px;text-decoration:none;background:linear-gradient(135deg,#ffd9c9,#f7b7a3);box-shadow:1.5px 1.5px 0 #e9cdbf,3px 3px 0 #e0c2b3,inset 0 0 0 1.5px #fff}
+.tut .hn b{font:900 13px/1 system-ui,sans-serif}
+.s8v .hn.zhn{gap:8px}
+.s8v .hn.zhn u{width:26px;height:36px}
+.s8v .hn.zhn b{font-size:26px;color:#5d584c}
+.zhb{display:inline-block;width:30px;height:42px;border-radius:5px;background:linear-gradient(135deg,#ffd9c9,#f7b7a3);box-shadow:inset 0 0 0 2px #fff,0 1px 3px #0003}
+.zhb:not(:first-child){margin-left:-12px}

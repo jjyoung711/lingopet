@@ -1,9 +1,9 @@
   /* 대조표 6 — 꾸미기 상점(벽지·바닥·문·마당 놀이기구 이름) · 앨범 · 통계 달력 · 용언 활용 연습 · 중국어·일본어 주제 이름 등 (영어 → 한국어) */
   Lang.add([
     /* 테마 이름이 앞에 붙은 상품 이름 ("Gothic Swing", "Old Room Wallpaper", "Cozy Oak doors") — 앞 테마만 한국어로, 뒤는 다시 사전에서 */
-    ...[['Old Room', '낡은 방'], ['Cozy Oak', '아늑한 오크'], ['Ribbon Palace', '리본 궁전'], ['Lavender Dream', '라벤더 드림'], ['Forest Cottage', '숲속 오두막'], ['Moon Station', '달 기지'],
+    ...[['Old Room', '낡은 방'], ['Cozy Oak', '오크'], ['Ribbon Palace', '리본 궁전'], ['Lavender Dream', '라벤더 드림'], ['Forest Cottage', '머쉬룸'], ['Moon Station', '달 기지'],
       ['Modern City', '모던 시티'], ['Gothic', '고딕'], ['Baroque', '바로크'], ['Hanok Palace', '한옥 궁궐'], ['Classic Royal', '클래식 로열'], ['Brick Pop', '브릭 팝'],
-      ['Cozy Cabin', '아늑한 통나무집'], ['Pure White', '퓨어 화이트'], ['Jungle Haven', '정글 쉼터'], ['Basic', '기본'], ['Princess', '프린세스'], ['Space', '우주']
+      ['Cozy Cabin', '통나무집'], ['Pure White', '퓨어 화이트'], ['Jungle Haven', '정글 헤이븐'], ['Basic', '기본'], ['Princess', '프린세스'], ['Space', '우주']
     ].map(([en, ko]) => [en + ' {0}', ko + ' {0}']),
     ['doors', '문'], ['Wallpaper', '벽지'], ['Floor', '바닥'],
     ['{0} is out at your {1}', '{0}, {1}에 나와 있어요'],
@@ -32,5 +32,6 @@
     /* 통계 달력 (칸마다 읽어 주는 글) */
     ['{0}, streak', '{0}, 연속 달성'], ['{0}: no study', '{0}: 공부 안 함'], ['{0}: {1} in the app, {2} coins earned', '{0}: 앱 사용 {1}, 코인 {2}개 획득'], ['{0}, today', '{0}, 오늘'],
     ['Move {0} Jewel Box', '{0} 보석함 이동'], ['Store {0} Jewel Box', '{0} 보석함 보관'],
+    ['Place {0}', '{0} 설치'], ['Move {0}', '{0} 이동'],
   ], { front: true });
 

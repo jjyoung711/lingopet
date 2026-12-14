@@ -57,7 +57,7 @@
     /* ── 방: XP 바 · 오른쪽 버튼 · 벽의 졸업사진 ── */
     /* 207단계: XP는 왼쪽 세로 막대 (아래에서 위로 참) · 가운데 금 = 청년(70) · 위 = 졸업(140)
        217단계: 게임 체력 칸처럼 14칸(한 칸 = 10 XP)으로 나누고, 숫자 '10 / 140'을 게이지 안에 세로로 */
-    const xpHTML = () => (GRAD_ON ? `<div class="pr-xp v" role="progressbar" aria-valuemin="0" aria-valuemax="${GC.xpMax}" hidden><b class="xl">XP</b><span class="xt"><i></i><u aria-hidden="true"></u><span class="xv" aria-hidden="true"></span></span></div>` : '');      // 302: "N XP to graduation" 글씨는 뺌
+    const xpHTML = () => (GRAD_ON ? `<div class="pr-xp v" role="progressbar" aria-valuemin="0" aria-valuemax="${GC.xpMax}" hidden><b class="xl" translate="no">XP</b><span class="xt"><i></i><u aria-hidden="true"></u><span class="xv" aria-hidden="true"></span></span></div>` : '');      // 302: "N XP to graduation" 글씨는 뺌
     const btnHTML = () => (GRAD_ON ? `<button class="study-cta grad-cta in-room" type="button" hidden><span class="sc-ic">${ICON(0)}</span><span class="sc-tx" aria-hidden="true"><b>Graduate</b></span></button><button class="study-cta korea-cta in-room" type="button" hidden aria-label="Korea: your graduates' classroom in Seoul"><span class="sc-ic">${ICON(1)}</span><span class="sc-tx" aria-hidden="true"><b>Korea</b></span></button>` : '');
     const wallHTML = () => (GRAD_ON ? '<button class="pr-grads" type="button" hidden></button>' : '');
     function wire(E) {

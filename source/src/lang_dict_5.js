@@ -22,7 +22,7 @@
     /* 옷장 */
     ['Accessories', '액세서리'], ['Outfits', '의상'], ['Try on', '입어 보기'], ['Reload outfits', '의상 다시 불러오기'], ['Outfits are unavailable', '의상을 쓸 수 없어요'], ['Outfit image failed to load', '의상 그림을 불러오지 못했어요'],
     /* 피크닉 */
-    ['Open the bottle letter', '유리병 편지 열기'], ['Catch the shooting star', '별똥별 잡기'], ['Campsite', '캠핑장'], ['Furniture theme', '가구 테마'], ['Crab', '게'], ['Crab, 10 coins', '게, 10코인'], ['Goose gift', '거위 선물'], ['Original Red', '오리지널 빨강'],
+    ['Open the bottle letter', '유리병 편지 열기'], ['Catch the shooting star', '별똥별 잡기'], ['Campsite', '캠핑장'], ['Furniture theme', '가구 테마'], ['Crab', '게'], ['Crab, 10 coins', '게, 10코인'], ['Goose gift', '거위 선물'], ['Original Red', '베이직'],
     /* 햄스터 돌봄 */
     ['Plain Food Bowl', '기본 먹이 그릇'], ['A single dish for dry hamster food.', '마른 햄스터 먹이를 담는 접시예요.'], ['Plain Water Bottle', '기본 물병'], ['Could not load care artwork', '돌봄 그림을 불러오지 못했어요'],
       /* 날짜 (짧은 달 이름 + 연도) */

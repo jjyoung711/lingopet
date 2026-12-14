@@ -28,7 +28,7 @@
     },
     {
       "id": "dancheong",
-      "ko": "단청 한옥",
+      "ko": "한옥 궁궐",
       "en": "Hanok Palace"
     },
     {
@@ -48,12 +48,12 @@
     },
     {
       "id": "brick_pop",
-      "ko": "블록 팝",
+      "ko": "브릭 팝",
       "en": "Brick Pop"
     },
     {
       "id": "cozy_cabin",
-      "ko": "숲속 오두막",
+      "ko": "통나무집",
       "en": "Cozy Cabin"
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "id": "jungle_haven",
-      "ko": "정글",
+      "ko": "정글 헤이븐",
       "en": "Jungle Haven"
     },
     {
@@ -88,7 +88,7 @@
     },
     {
       "id": "forest",
-      "ko": "숲속 코티지",
+      "ko": "머쉬룸",
       "en": "Forest Cottage"
     },
     {
@@ -99,7 +99,7 @@
   ],
   "retainedRed": {
     "id": "red",
-    "ko": "기존 빨강",
+    "ko": "베이직",
     "en": "Original Red"
   },
   "destinations": {

@@ -35,7 +35,7 @@ function example() {      // 나: 파랑 3장(★6)·노랑 2장(★3) · 친구
 function seatChip(i, ex, big) {      // 게임의 참가자 칸과 같은 모양
   const el = h('div', 'seat' + (i === 0 ? ' me on' : '') + (big ? ' big' : '')); el.style.setProperty('--sc', SC2[i]);
   const im = document.createElement('img'); im.src = PETIMG(i === 0 ? 'maltese' : 'ragdoll'); im.alt = ''; el.append(im, h('span', 'nm', i === 0 ? '나' : '친구'), h('b', 'sc', String(ex.tot[i].total)));
-  if (i === 1) { const kn = h('span', 'kn'); ex.took.forEach((c) => kn.append(kc(c))); el.append(kn); }
+  if (i === 1) { const kn = h('span', 'kn'); ex.took.forEach((c) => kn.append(kc(c))); if (ex.hidden) kn.append(h('i', 'hn', `<u></u><b>${ex.hidden}</b>`)); el.append(kn); }      // 가려진 손패: 카드 뒷면 + 장수 (게임 친구 칸과 같은 모양)
   return el;
 }
 function albumSlot(sc, ex) {      // 게임의 앨범 칸과 같은 모양: 큰 숫자 = 내 별 · 컬러 숫자 = 친구 별 · 왕관
@@ -45,6 +45,7 @@ function albumSlot(sc, ex) {      // 게임의 앨범 칸과 같은 모양: 큰 
   const oth = h('span', 'oth'), o = h('i', ex.Kg[k] === 1 ? 'king' : '', String(ex.T[1].st[sc])); o.style.setProperty('--sc', SC2[1]); oth.append(o); el.append(oth);
   return el;
 }
+const FRCAP = '친구 칸에는 진열대에서 가져간 카드만 보여요. 덱에서 나온 카드는 장수만 보여요.';
 const S1CAP = ['맨 위는 친구 자리예요. 친구의 점수와 가져간 카드가 보여요.', '가운데는 진열대예요. 모두가 여기서 카드를 가져가요.', '그 아래는 내 앨범이에요. 컬러마다 모은 별이 보여요.', '맨 아래는 내 카드예요. 내 손에 든 카드예요.'];      // 324: 1쪽 설명 (하나씩)
 const TIDY = ['친구 칸을 보면, 친구가 초록 카드를 모으고 있어요.', '진열대에 친구에게 필요한 초록 카드가 있어요.', '정리를 하면 내 카드 한 장과 그 카드를 함께 버릴 수 있어요.', '이제 친구는 그 초록 카드를 가져갈 수 없어요. 정리는 친구를 막을 때 써요.'];      // 324: 정리 쪽 설명 (하나씩)
 const KINGCAP = ['나는 파랑 카드 3장을 붙였어요. 별을 모두 더하면 6개예요.', '친구는 파랑 카드 2장을 붙였어요. 별을 더하면 4개예요.', `별이 더 많은 내가 파랑 왕이에요. 게임이 끝나면 ${R.KING}점을 더 받아요.`, '만약 친구도 별이 6개라면, 둘 다 왕이 아니에요.', `컬러마다 별을 더해서, 가장 많은 사람이 그 컬러의 왕이 돼요.`];      // 324
@@ -322,17 +323,19 @@ export function openTutorial(root, { onClose }) {
         const a = zbox(); const chip = seatChip(1, ex, true); a.append(chip);
         const r1 = eqRow(a, 'q-sc', (l) => l.append(h('b', 'znum', String(ex.tot[1].total))), (r) => r.append(h('span', 'zpt', '점')), '큰 숫자는 친구의 점수예요.');
         const r2 = eqRow(a, 'q-pill', (l) => ex.took.forEach((c) => l.append(kc(c))), (r) => { const cs = h('span', 'tq-cards'); ex.took.forEach((c) => cs.append(cardEl(c))); r.append(sceneBadge('nap'), cs); }, '작은 카드는 친구가 진열대에서 가져간 카드예요.');
+        const r3 = eqRow(a, 'q-hid', (l) => l.append(h('i', 'hn zhn', `<u></u><b>${ex.hidden}</b>`)), (r) => { for (let k = 0; k < ex.hidden; k++) r.append(h('i', 'zhb')); }, '뒷면 카드의 숫자는 덱에서 나온 카드의 장수예요.');
         st.append(a); pg.stage.append(st);
-        const hiOf = [chip.querySelector('.sc'), chip.querySelector('.kn')];
-        return { rows: [r1, r2], boxes: [a], hiOf };
+        pg.cap.classList.add('tcap-l'); pg.cap.textContent = FRCAP;      // 위쪽 큰 설명: 진열대에서 가져간 카드만 보이고 덱에서 나온 카드는 장수만
+        const hiOf = [chip.querySelector('.sc'), [...chip.querySelectorAll('.kc')], chip.querySelector('.hn')];
+        return { rows: [r1, r2, r3], boxes: [a], hiOf };
       },
       async play(o, t) {
         o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on'));
-        for (let k = 0; k < o.rows.length; k++) { await wait(k ? 1600 : 500); if (t()) return; o.hiOf.forEach((x, i) => x && x.classList.toggle('zhi', i === k)); o.rows[k].classList.add('on'); }
-        await wait(900); if (!t()) o.hiOf.forEach((x) => x && x.classList.remove('zhi'));
+        for (let k = 0; k < o.rows.length; k++) { await wait(k ? 1600 : 500); if (t()) return; o.hiOf.forEach((x, i) => [].concat(x || []).forEach((e) => e.classList.toggle('zhi', i === k))); o.rows[k].classList.add('on'); }
+        await wait(900); if (!t()) o.hiOf.forEach((x) => [].concat(x || []).forEach((e) => e.classList.remove('zhi')));
       },
-      end(o) { reveal.end(o); o.hiOf.forEach((x) => x && x.classList.remove('zhi')); },
-      text: '친구 칸에서 큰 숫자는 친구의 점수예요. 작은 카드는 친구가 진열대에서 가져간 카드예요.',
+      end(o) { reveal.end(o); o.hiOf.forEach((x) => [].concat(x || []).forEach((e) => e.classList.remove('zhi'))); },
+      text: `친구 칸에서 큰 숫자는 친구의 점수예요. 작은 카드는 친구가 진열대에서 가져간 카드예요. ${FRCAP}`,
     },
     { // 앨범 칸 읽기
       build(pg) {

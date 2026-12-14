@@ -9,7 +9,7 @@
   const Village = (() => {
     const SPR = 0.084, SEP = 0.094, PRICE = 50, MAPPX = 1254;
     const THEMES = ['default', 'basic', 'modern', 'pure_white', 'oak', 'cozy_cabin', 'forest', 'jungle_haven', 'dancheong', 'gothic', 'baroque', 'royal', 'princess', 'ribbon', 'lavender', 'space', 'moon', 'brick_pop'];      // 외관 18종 (manifest.themes 순서 = 동률일 때 우선순위)
-    const NAME = { basic: '베이직', modern: '모던 시티', pure_white: '퓨어 화이트', default: '낡은 집', oak: '코지 오크', cozy_cabin: '숲속 오두막', forest: '숲속 코티지', jungle_haven: '정글', dancheong: '단청 한옥', gothic: '고딕', baroque: '바로크', royal: '클래식 로열', princess: '공주', ribbon: '리본 궁전', lavender: '라벤더 드림', space: '우주', moon: '달 기지', brick_pop: '블록 팝' };
+    const NAME = { basic: '베이직', modern: '모던 시티', pure_white: '퓨어 화이트', default: '낡은 집', oak: '오크', cozy_cabin: '통나무집', forest: '머쉬룸', jungle_haven: '정글 헤이븐', dancheong: '한옥 궁궐', gothic: '고딕', baroque: '바로크', royal: '클래식 로열', princess: '공주', ribbon: '리본 궁전', lavender: '라벤더 드림', space: '우주', moon: '달 기지', brick_pop: '브릭 팝' };
     const NAME_EN = { basic: 'Basic', modern: 'Modern City', pure_white: 'Pure White', default: 'Old House', oak: 'Cozy Oak', cozy_cabin: 'Cozy Cabin', forest: 'Forest Cottage', jungle_haven: 'Jungle Haven', dancheong: 'Hanok Palace', gothic: 'Gothic', baroque: 'Baroque', royal: 'Classic Royal', princess: 'Princess', ribbon: 'Ribbon Palace', lavender: 'Lavender Dream', space: 'Space', moon: 'Moon Station', brick_pop: 'Brick Pop' };
     const nm = (th) => ((typeof Lang !== 'undefined' && Lang.get() === 'en') ? NAME_EN[th] : NAME[th]) || NAME[th];
     const DIR = 'assets/village/';

@@ -3862,8 +3862,9 @@
   /* ───────── Pet Shop: 지금 키우는 동물에 맞는 상품만 ─────────
      Care(먹이·물·위생, 소모품) · Furniture(가구·생활용품) · Decor(장식) · My Items(산 가구 놓기·보관)
      가구는 한 번만 결제하는 영구 소유품. 사면 빈 추천 자리에 바로 놓이고, 집에 들어가면 보임 */
-  const SHOP_TAB_IC = { care: 'food', furniture: 'bed', toys: 'toys', decor: 'decor', wear: 'hat', farm: 'potato', mine: 'box' };      // 탭은 글자 없이 앱 그림 (ui_icons_shop.js)
-  const SHOP_TABS = [['care', 'Care'], ['furniture', 'Furniture'], ['toys', 'Toys'], ['decor', 'Decor'], ['wear', 'Wear'], ['farm', 'Farm'], ['mine', 'Storage']];      // 298단계: Accessories → Wear · My Items → Storage      // 158단계: 착용하는 것은 모두 Accessories
+  UI_ICON_SRC.stash = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#F7C873"/><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3z" fill="#E59A3C"/><path d="M9.5 12h5" stroke="#8A5A1C" stroke-width="2" stroke-linecap="round"/></svg>');      // 보관 탭: 보관 버튼과 같은 상자 그림
+  const SHOP_TAB_IC = { care: 'food', furniture: 'bed', toys: 'toys', decor: 'decor', wear: 'hat', farm: 'potato', mine: 'stash' };      // 탭은 글자 없이 앱 그림 (ui_icons_shop.js)
+  const SHOP_TABS = [['care', 'Care'], ['toys', 'Toys'], ['furniture', 'Furniture'], ['decor', 'Decor'], ['wear', 'Wear'], ['farm', 'Farm'], ['mine', 'Storage']];      // 298단계: Accessories → Wear · My Items → Storage      // 158단계: 착용하는 것은 모두 Accessories
   /* 자리 고르기: 놓을 수 있는 자리만. 다른 물건이 있으면 그 물건은 보관함으로 */
   const SlotSheet = (() => {
     let el = null;

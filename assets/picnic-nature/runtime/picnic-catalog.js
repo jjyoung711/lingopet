@@ -14,7 +14,7 @@
     const byTheme = new Map(themes.map(t => [t.id, t]));
     const tiers = new Map(data.dest.yard.items.map(v => [v.theme, v.tier]));
     const redName = data.colors.red;
-    const redGroup = {id:'red', ko:'기존 빨강', en:'Original Red'};
+    const redGroup = {id:'red', ko:'베이직', en:'Original Red'};
     const korean = () => false;      // 가게의 장소·테마 이름은 항상 영어
     data.dest.beach.name = {ko:'바닷가', en:'Beach'};
     data.dest.camp.name = {ko:'산속 캠핑장', en:'Campsite'};      // 위쪽 제목줄에 잘리지 않게 짧게

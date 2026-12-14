@@ -10,7 +10,7 @@
     const TRACKS = [
       { id: 'original', name: 'Original', tag: 'Kalimba' },
       { id: 'citypop', name: 'City Pop', tag: 'City pop', file: 'bgm/citypop.mp3', len: 48 * 240 / 108, gain: 0.36 },
-      { id: 'lofi', name: 'Cozy Lo-fi', tag: 'Lo-fi', file: 'bgm/lofi.mp3', len: 32 * 240 / 78, gain: 0.44 },
+      { id: 'lofi', name: 'Lo-Fi', tag: 'Lo-fi', file: 'bgm/lofi.mp3', len: 32 * 240 / 78, gain: 0.44 },
       { id: 'adventure', name: 'Adventure', tag: 'Marimba', file: 'bgm/adventure.mp3', len: 40 * 240 / 104, gain: 0.46 },
       { id: 'jazz', name: 'Jazz', tag: 'Swing', file: 'bgm/jazz.mp3', len: 32 * 240 / 116, gain: 0.44 },
       { id: 'kpop', name: 'K-Pop', tag: 'Dance pop', file: 'bgm/kpop.mp3', len: 32 * 240 / 120, gain: 0.42 },      // 228단계: 가사 없는 K-팝풍

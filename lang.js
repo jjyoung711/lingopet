@@ -123,7 +123,7 @@
     /* ── 화면 글자 바꾸기 ── */
     const ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-tag'];
     const NOSCAN = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1, PRE: 1, NOSCRIPT: 1, TITLE: 1, SVG: 1, svg: 1 };
-    let skipSel = '[translate="no"],.nt,[data-nt],.ch-msgs,.en-body,.hk-tt,.hb-big,.ql-ic,.ko-hub .hub-card:not(.yut-menu) .tx b';      // 채팅 글 · 영어 읽기 본문 · 한글 연습 제목은 공부/대화 내용이라 번역하지 않음
+    let skipSel = '[translate="no"],.nt,[data-nt],.ch-msgs,.en-body,.hk-tt,.hb-big,.ql-ic,.ko-hub .hub-card .tx b';      // 채팅 글 · 영어 읽기 본문 · 한글 연습 제목은 공부/대화 내용이라 번역하지 않음
     const skip = (sel) => { skipSel += ',' + sel; };                      // 번역하면 안 되는 곳(공부 내용·친구 글 등)을 CSS 선택자로 더함
     const blocked = (el) => { try { return !!(el && el.closest && el.closest(skipSel)); } catch (e) { return false; } };
     function fixText(n) {
@@ -234,12 +234,12 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['Close', '닫기'], ['Cancel', '취소'], ['Next', '다음'], ['Back', '뒤로'], ['Start', '시작'], ['Done', '완료'], ['More', '더 보기'], ['Skip', '건너뛰기'], ['OK', '확인'], ['Later', '나중에'], ['Not yet', '아직'],
     ['Save', '저장'], ['Confirm', '확인'], ['Reset', '초기화'], ['Redeem', '받기'], ['Apply', '적용'], ['Move', '이동'], ['Store', '보관'], ['Got it', '알겠어요'], ['Try again', '다시 하기'], ['Please try again.', '다시 시도해 주세요.'],
     ['Settings', '설정'], ['Study', '공부'], ['Menu', '메뉴'], ['Loading...', '불러오는 중…'], ['Loading…', '불러오는 중…'], ['Version', '버전'], ['Level', '레벨'], ['Date', '날짜'], ['Today', '오늘'], ['Review', '복습'], ['Units', '단원'], ['All units', '전체 단원'],
-    ['Album', '앨범'], ['Wallpaper', '벽지'], ['Floor', '바닥'], ['Basic', '기본'], ['Style', '스타일'], ['Tip', '팁'], ['Tip:', '팁:'], ['Good', '좋음'], ['Critical', '위험'], ['Premium', '프리미엄'], ['Mid', '보통'], ['Owned', '보유'], ['Equipped', '착용 중'], ['Wearing', '착용 중'],
+    ['Album', '앨범'], ['Wallpaper', '벽지'], ['Floor', '바닥'], ['Basic', '기본'], ['Style', '스타일'], ['Tip', '팁'], ['Tip:', '팁:'], ['Good', '좋음'], ['Critical', '위험'], ['Premium', '프리미엄'], ['Mid', '보통'], ['Owned', '보유'], ['Equipped', '적용 중'], ['Wearing', '착용 중'],
     ['Bought', '구매함'], ['Changed', '바뀜'], ['Needs care', '돌봄 필요'], ['Revive', '살리기'], ['Adopt', '입양'], ['Walk', '산책'], ['Picnic', '피크닉'], ['Farm', '농장'], ['Storage', '보관함'], ['Care', '돌봄'], ['Wear', '꾸미기'], ['Decor', '꾸미기'], ['Furniture', '가구'],
     ['Cleanliness', '청결'], ['Active time', '활동 시간'], ['Food', '먹이'], ['Water', '물'], ['Toys', '장난감'], ['Toy', '장난감'], ['Pet', '펫'], ['My Pet', '내 펫'], ['My Page', '내 페이지'], ['Animal', '동물'],
     /* 방 꾸미기 · 상점 */
-    ['Modern City', '모던 시티'], ['Gothic', '고딕'], ['Baroque', '바로크'], ['Hanok Palace', '한옥 궁궐'], ['Classic Royal', '클래식 로열'], ['Princess', '프린세스'], ['Space', '우주'], ['Brick Pop', '브릭 팝'], ['Cozy Cabin', '아늑한 통나무집'], ['Pure White', '퓨어 화이트'],
-    ['Jungle Haven', '정글 쉼터'], ['Old Room', '낡은 방'], ['Cozy Oak', '아늑한 오크'], ['Ribbon Palace', '리본 궁전'], ['Lavender Dream', '라벤더 드림'], ['Forest Cottage', '숲속 오두막'], ['Moon Station', '달 기지'],
+    ['Modern City', '모던 시티'], ['Gothic', '고딕'], ['Baroque', '바로크'], ['Hanok Palace', '한옥 궁궐'], ['Classic Royal', '클래식 로열'], ['Princess', '프린세스'], ['Space', '우주'], ['Brick Pop', '브릭 팝'], ['Cozy Cabin', '통나무집'], ['Pure White', '퓨어 화이트'],
+    ['Jungle Haven', '정글 헤이븐'], ['Old Room', '낡은 방'], ['Cozy Oak', '오크'], ['Ribbon Palace', '리본 궁전'], ['Lavender Dream', '라벤더 드림'], ['Forest Cottage', '머쉬룸'], ['Moon Station', '달 기지'],
     ['Scrub', '문지르기'], ['Rinse', '헹구기'], ['Dry', '말리기'], ['Bathroom', '욕실'], ['Pet Shop', '펫 샵'], ['PET SHOP', '펫 샵'], ['Pet Food', '펫 사료'], ['Collar', '목걸이'], ['Pet Bed', '펫 침대'], ['Pet Shampoo', '펫 샴푸'], ['Shampoo', '샴푸'], ['Cat Bed', '고양이 침대'], ['Dog Bed', '강아지 침대'], ['Hamster Bed', '햄스터 침대'], ['Bunny Bed', '토끼 침대'], ['Chew Toy', '씹는 장난감'],
     ['Doors', '문'], ['Wallpapers', '벽지'], ['Floors', '바닥'], ['Wallpaper · Floor', '벽지 · 바닥'], ['Revival Bible', '부활의 성경'], ['Daily Photocard', '오늘의 포토카드'], ['Not enough coins.', '코인이 부족해요.'], ['Buy {2} for {3} coins', '{2} {3}코인에 사기'], ['Buy · {0}', '구매 · {0}'],
     ['You already have this.', '이미 가지고 있어요.'], ['No coins left. Practice to earn more.', '코인이 없어요. 연습하고 더 모아요.'], ['You have {0}', '{0} 보유'], ['Revive for {0} coins', '{0}코인으로 살리기'], ['Earn coins', '코인 벌기'], ['Take off', '벗기'], ['Put on', '입히기'],
@@ -265,7 +265,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['The hamster care artwork could not load. Please try again.', '햄스터 돌봄 그림을 불러오지 못했어요. 다시 시도해 주세요.'], ['Get free bowls', '무료 그릇 받기'], ['Move the bowl a little so your pet can stand beside it.', '펫이 옆에 설 수 있게 그릇을 조금 옮겨 주세요.'], ['The food and drink poses could not load. Please try again.', '먹고 마시는 동작을 불러오지 못했어요. 다시 시도해 주세요.'],
     ['Clean Room', '방 청소'], ['Your room still needs cleaning.', '방을 더 청소해야 해요.'], ['Bath steps', '목욕 순서'], ['Cancel bath', '목욕 취소'], ['The room is already clean.', '방이 이미 깨끗해요.'], ["That's the cleaning limit for now (+35 every 6 hours). More at {0}.", '지금은 청소를 더 할 수 없어요 (6시간마다 +35). {0}에 다시 할 수 있어요.'],
     ['Room {0} · Drag the vacuum over the dust.', '방 {0} · 청소기를 끌어 먼지를 빨아들이세요.'], ['All clean! Tap Done.', '다 깨끗해졌어요! 완료를 누르세요.'], ['Cleaning steps', '청소 순서'], ['Cancel cleaning', '청소 취소'], ['Cleaning canceled. The room is back the way it was.', '청소를 취소했어요. 방이 원래대로 돌아왔어요.'], ['Cleaning canceled.', '청소를 취소했어요.'],
-    ['No toys yet.', '아직 장난감이 없어요.'], ['Drag a toy into the room.', '장난감을 방으로 끌어다 놓으세요.'], ['Drag it up into the room.', '위쪽 방으로 끌어다 놓으세요.'], ['Pet me again tomorrow.', '내일 또 쓰다듬어 주세요.'], ['Your pet has passed away.', '펫이 세상을 떠났어요.'], ['Revive your pet with a Revival Bible.', '부활의 성경으로 펫을 살려요.'],
+    ['No toys yet.', '아직 장난감이 없어요.'], ['Drag a toy into the room.', '장난감을 던져 주세요.'], ['Drag it up into the room.', '위쪽 방으로 끌어다 놓으세요.'], ['Pet me again tomorrow.', '내일 또 쓰다듬어 주세요.'], ['Your pet has passed away.', '펫이 세상을 떠났어요.'], ['Revive your pet with a Revival Bible.', '부활의 성경으로 펫을 살려요.'],
     ['Answer {1} review questions to find {2}.', '복습 문제 {1}개를 풀어 {2}을(를) 찾아요.'], ['Find {0}', '{0} 찾기'], ['Find {2}', '{2} 찾기'], ['You found {2}!', '{2}을(를) 찾았어요!'], ['Find my pet', '내 펫 찾기'], ['Pick up my poop on walks: +20 coins!', '산책할 때 내 똥을 주우면 +20코인!'],
     ['Leave me alone for 2 days and I’ll die… ㅠㅠ', '2일 동안 혼자 두면 나 죽어요… ㅠㅠ'], ['Visit every day for a photo card!', '매일 오면 포토카드를 줘요!'], ['Finish quests to earn XP!', '퀘스트를 끝내면 경험치를 받아요!'], ['Visit at 9am, noon, 6pm, 9pm or midnight for 30 coins!', '오전 9시, 낮 12시, 오후 6시, 9시, 자정에 오면 30코인!'],
     ['Visit friends’ rooms from the Leaderboard!', '순위표에서 친구 방을 놀러 가요!'], ['Food, Water, Cleanliness and Affection go down 12.5 points every hour.', '먹이 · 물 · 청결 · 애정이 한 시간마다 12.5점씩 줄어요.'], ['Feeding, water and cleaning fill the gauge to 100.', '밥 · 물 · 청소로 게이지를 100까지 채워요.'],
@@ -383,7 +383,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['Start again', '다시 시작'], ['Cards', '카드'], ['Listen: {0}', '듣기: {0}'], ['Listen: {1}', '듣기: {1}'], ['Listen:', '듣기:'], ['Next:', '다음:'], ['That is {0} ({1}). Listen again!', '그건 {0}({1})이에요. 다시 들어 보세요!'], ['Audio unavailable. Tap Listen to retry.', '소리를 낼 수 없어요. 듣기를 눌러 다시 해 보세요.'], ['Show the order', '순서 보기'], ['Next letter', '다음 글자'], ['Writing area', '쓰기 영역'], ['Stroke 1 of {0}', '{0}획 중 1획'], ['Great writing!', '글씨가 멋져요!'], ['Stroke {0} of {1}', '{1}획 중 {0}획'],
     ['Start at the beginning of the stroke (watch the order).', '획의 시작점에서 시작하세요 (순서를 보세요).'], ['Follow the gray line, then try again.', '회색 선을 따라가 보고 다시 해 보세요.'], ['All {0} expressions!', '표현 {0}개 모두!'], ['That one is “{0}”. Listen again!', '그건 “{0}”이에요. 다시 들어 보세요!'], ['Previous', '이전'], ['Swipe', '스와이프'],
     /* 음악 이름 */
-    ['Omok', '오목'], ['Yut', '윷놀이'], ['Original', '오리지널'], ['Kalimba', '칼림바'], ['City Pop', '시티 팝'], ['City pop', '시티 팝'], ['Cozy Lo-fi', '아늑한 로파이'], ['Lo-fi', '로파이'], ['Adventure', '모험'], ['Marimba', '마림바'], ['Jazz', '재즈'], ['Swing', '스윙'], ['K-Pop', '케이팝'], ['Dance pop', '댄스 팝'], ['K-Folk', '한국 민요'], ['Arirang', '아리랑'], ['Jajinmori', '자진모리'], ['Daegeum', '대금'], ['Space pop', '스페이스 팝'], ['Go-Stop', '고스톱'], ['Ppongjjak', '뽕짝'], ['Hangul Hail', '한글 우박'], ['Arcade', '아케이드'], ['Mix with Other Apps', '다른 앱과 함께 재생'],
+    ['Omok', '오목'], ['Yut', '윷놀이'], ['Original', '오리지널'], ['Kalimba', '칼림바'], ['City Pop', '시티 팝'], ['City pop', '시티 팝'], ['Cozy Lo-fi', '아늑한 로파이'], ['Lo-fi', '로파이'], ['Adventure', '모험'], ['Marimba', '마림바'], ['Jazz', '재즈'], ['Swing', '스윙'], ['K-Pop', '케이팝'], ['Dance pop', '댄스 팝'], ['K-Folk', '전통'], ['Arirang', '아리랑'], ['Jajinmori', '자진모리'], ['Daegeum', '대금'], ['Space pop', '스페이스 팝'], ['Go-Stop', '고스톱'], ['Ppongjjak', '뽕짝'], ['Hangul Hail', '한글 우박'], ['Arcade', '아케이드'], ['Mix with Other Apps', '다른 앱과 함께 재생'],
     /* 복습 · 통계 */
     ['Practiced today', '오늘 연습함'], ['Started', '시작함'], ['New', '새로'], ['Practice 2 of 3', '연습 3회 중 2회'], ['Question {0} of {1}', '{1}문제 중 {0}번'], ['Review N', '복습 N'], ['N review due', '복습 N개 남음'], ['Word review', '단어 복습'], ['Words learned', '배운 단어'], ['Review due', '복습할 차례'],
     /* 읽기 · 뉴스 분류 */
@@ -438,7 +438,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['Walked today.', '오늘 산책했어요.'], ["Your pet can't go for a walk right now.", '지금은 펫이 산책할 수 없어요.'], ['Go for a walk', '산책 가기'], ['Affection +{!0}', '애정 +{0}'], ['Poop Bag', '똥 봉투'], ['Poop bags', '똥 봉투'], ['Buy a bag · {1}{2}', '봉투 사기 · {1}{2}'], ['Not enough coins for a bag.', '봉투를 살 코인이 부족해요.'], ['Walk complete!', '산책 끝!'], ['Back to my pet', '내 펫에게 돌아가기'], ['Welcome home!', '집에 왔어요!'], ['This walk was already counted.', '이 산책은 이미 기록됐어요.'],
     /* 피크닉 */
     ['Red', '빨강'], ['Blue', '파랑'], ['Green', '초록'], ['Black', '검정'], ['Inflatable Pool', '튜브 수영장'], ['Sandbox', '모래놀이터'], ['Garden Statue', '정원 조각상'], ['Birdhouse', '새집'], ['Trampoline', '트램펄린'], ['Slide', '미끄럼틀'], ['Beach Parasol', '해변 파라솔'], ['Beach Volleyball & Mat', '비치발리볼과 매트'], ['Folding Beach Chair', '접이식 해변 의자'], ['Sandcastle Set', '모래성 세트'], ['Camp Chair', '캠핑 의자'], ['Camp Kitchen Rack', '캠핑 주방 선반'], ['Nap Tent', '낮잠 텐트'], ['Campfire', '캠프파이어'],
-    ['Places', '장소'], ['Yard', '마당'], ['Beach', '해변'], ['Campground', '캠핑장'], ['View Picnic', '피크닉 보기'], ['View', '보기'], ['Bring Home', '집으로 가져가기'], ['Previous place', '이전 장소'], ['Next place', '다음 장소'], ['Go:', '가기:'], ['Volleyball', '배구'], ['Sparrow, 20 coins', '참새, 20코인'], ['Sparrow', '참새'], ['Place', '장소'], ['Time left', '남은 시간'], ['Room', '방'], ['Camp', '캠핑'],
+    ['Places', '장소'], ['Yard', '마당'], ['Beach', '해변'], ['Campground', '캠핑장'], ['View Picnic', '피크닉 보기'], ['View', '보기'], ['Bring Home', '집으로 가져가기'], ['Previous place', '이전 장소'], ['Next place', '다음 장소'], ['Go:', '가기:'], ['Volleyball', '배구'], ['Sparrow, 20 coins', '참새, 20코인'], ['Sparrow', '참새'], ['Place', '설치'], ['Time left', '남은 시간'], ['Room', '방'], ['Camp', '캠핑'],
     /* 졸업 사진 장면 설명 */
     ['Typing on a laptop', '노트북으로 타자 치는 중'], ['Raising a paw to ask a question', '발을 들어 질문하는 중'], ['Reading a book', '책 읽는 중'], ['Taking notes with a pencil', '연필로 필기하는 중'], ['Passing a handout to a friend', '친구에게 유인물을 건네는 중'], ['Looking out the window, ears up', '귀를 쫑긋 세우고 창밖을 보는 중'], ['Nodding along with headphones', '헤드폰을 끼고 고개를 끄덕이는 중'], ['Eating a piece of gimbap', '김밥 한 줄 먹는 중'], ['Following the chalk on the board', '칠판 글씨를 따라가는 중'], ['Studying a chart with a magnifier', '돋보기로 도표를 살펴보는 중'], ['Practicing a presentation', '발표 연습 중'], ['Organizing notes with sticky tabs', '인덱스 스티커로 필기 정리하는 중'], ['Writing with a carrot pen', '당근 펜으로 쓰는 중'], ['Lifting a floppy ear and nodding', '처진 귀를 들고 고개를 끄덕이는 중'], ['Snacking on sunflower seeds', '해바라기씨 간식 먹는 중'], ['Reviewing seed word cards', '씨앗 단어 카드 복습하는 중'], ['Checking the horns in a hand mirror', '손거울로 뿔을 살펴보는 중'], ['Dozing off, then waking up', '꾸벅꾸벅 졸다 깨는 중'],
     /* 연결·카드 맞추기 */
@@ -488,7 +488,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     /* 옷장 */
     ['Accessories', '액세서리'], ['Outfits', '의상'], ['Try on', '입어 보기'], ['Reload outfits', '의상 다시 불러오기'], ['Outfits are unavailable', '의상을 쓸 수 없어요'], ['Outfit image failed to load', '의상 그림을 불러오지 못했어요'],
     /* 피크닉 */
-    ['Open the bottle letter', '유리병 편지 열기'], ['Catch the shooting star', '별똥별 잡기'], ['Campsite', '캠핑장'], ['Furniture theme', '가구 테마'], ['Crab', '게'], ['Crab, 10 coins', '게, 10코인'], ['Goose gift', '거위 선물'], ['Original Red', '오리지널 빨강'],
+    ['Open the bottle letter', '유리병 편지 열기'], ['Catch the shooting star', '별똥별 잡기'], ['Campsite', '캠핑장'], ['Furniture theme', '가구 테마'], ['Crab', '게'], ['Crab, 10 coins', '게, 10코인'], ['Goose gift', '거위 선물'], ['Original Red', '베이직'],
     /* 햄스터 돌봄 */
     ['Plain Food Bowl', '기본 먹이 그릇'], ['A single dish for dry hamster food.', '마른 햄스터 먹이를 담는 접시예요.'], ['Plain Water Bottle', '기본 물병'], ['Could not load care artwork', '돌봄 그림을 불러오지 못했어요'],
       /* 날짜 (짧은 달 이름 + 연도) */
@@ -510,9 +510,9 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   /* 대조표 6 — 꾸미기 상점(벽지·바닥·문·마당 놀이기구 이름) · 앨범 · 통계 달력 · 용언 활용 연습 · 중국어·일본어 주제 이름 등 (영어 → 한국어) */
   Lang.add([
     /* 테마 이름이 앞에 붙은 상품 이름 ("Gothic Swing", "Old Room Wallpaper", "Cozy Oak doors") — 앞 테마만 한국어로, 뒤는 다시 사전에서 */
-    ...[['Old Room', '낡은 방'], ['Cozy Oak', '아늑한 오크'], ['Ribbon Palace', '리본 궁전'], ['Lavender Dream', '라벤더 드림'], ['Forest Cottage', '숲속 오두막'], ['Moon Station', '달 기지'],
+    ...[['Old Room', '낡은 방'], ['Cozy Oak', '오크'], ['Ribbon Palace', '리본 궁전'], ['Lavender Dream', '라벤더 드림'], ['Forest Cottage', '머쉬룸'], ['Moon Station', '달 기지'],
       ['Modern City', '모던 시티'], ['Gothic', '고딕'], ['Baroque', '바로크'], ['Hanok Palace', '한옥 궁궐'], ['Classic Royal', '클래식 로열'], ['Brick Pop', '브릭 팝'],
-      ['Cozy Cabin', '아늑한 통나무집'], ['Pure White', '퓨어 화이트'], ['Jungle Haven', '정글 쉼터'], ['Basic', '기본'], ['Princess', '프린세스'], ['Space', '우주']
+      ['Cozy Cabin', '통나무집'], ['Pure White', '퓨어 화이트'], ['Jungle Haven', '정글 헤이븐'], ['Basic', '기본'], ['Princess', '프린세스'], ['Space', '우주']
     ].map(([en, ko]) => [en + ' {0}', ko + ' {0}']),
     ['doors', '문'], ['Wallpaper', '벽지'], ['Floor', '바닥'],
     ['{0} is out at your {1}', '{0}, {1}에 나와 있어요'],
@@ -541,5 +541,6 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     /* 통계 달력 (칸마다 읽어 주는 글) */
     ['{0}, streak', '{0}, 연속 달성'], ['{0}: no study', '{0}: 공부 안 함'], ['{0}: {1} in the app, {2} coins earned', '{0}: 앱 사용 {1}, 코인 {2}개 획득'], ['{0}, today', '{0}, 오늘'],
     ['Move {0} Jewel Box', '{0} 보석함 이동'], ['Store {0} Jewel Box', '{0} 보석함 보관'],
+    ['Place {0}', '{0} 설치'], ['Move {0}', '{0} 이동'],
   ], { front: true });
 
