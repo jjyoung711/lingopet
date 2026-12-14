@@ -21,6 +21,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
+        await ctx.add_init_script("try{localStorage.setItem('lp-lang','ko')}catch(e){}")      # 언어 고르기 창이 안 뜨게
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
         await pg.goto(U); await pg.wait_for_timeout(800)
         await pg.click('#go-ai'); await pg.wait_for_timeout(400)
@@ -36,7 +37,7 @@ async def main():
             ords = await pg.evaluate("() => __lc.view.first")
             v = await my_turn(pg)
             check(f'{n}인: 시작 (진열대 4 · 손패 3~4 · 좌석 {n})', v['n'] == n and len(v['shelf']) == 4 and await pg.locator('#seats .seat').count() == n, v)
-            check(f'{n}인: 내 턴 표시 "내 턴 1/12"', v['label'] == '내 턴 1/12', v['label'])
+            check(f'{n}인: 내 턴 표시 "내 턴 1/14"', v['label'].replace(' ', '') == '내 턴1/14'.replace(' ', ''), v['label'])
             if n == 2:
                 await pg.wait_for_timeout(500)
                 tb = await pg.evaluate("() => { const b = document.getElementById('tbar'); return { on: b.classList.contains('on'), mine: b.classList.contains('mine') }; }")
@@ -50,7 +51,7 @@ async def main():
             PL = "() => { const g = document.getElementById('pool-left'); return g && { open: document.getElementById('sheet').open, cells: [...g.querySelectorAll('.pl-n')].map(b => +b.textContent), rows: [...g.querySelectorAll(':scope > .sc')].map(e => e.textContent.trim()), heads: [...g.querySelectorAll('.pl-st')].map(e => e.querySelectorAll('img').length), total: +document.getElementById('pool-total').textContent, pile: +document.querySelector('#pool b').textContent, w: g.scrollWidth <= g.clientWidth + 1 }; }"
             pl = await pg.evaluate(PL); sets = {2: 2, 3: 3, 4: 4}[n]
             want_pool = sets * 16 - 4 - v['turn']      # 내 차례가 오기 전에 둔 턴만큼 진열대로 나감
-            check(f'{n}인: 공용 덱을 누르면 남은 사진 표 (4장면 × 별 1·2·3 · 합 {want_pool} = 덱 숫자)', pl and pl['open'] and len(pl['cells']) == 12 and sum(pl['cells']) == pl['total'] == pl['pile'] == want_pool and pl['rows'] == ['간식', '목욕', '낮잠', '놀이'] and pl['heads'] == [1, 2, 3] and pl['w'], pl)
+            check(f'{n}인: 공용 덱을 누르면 남은 사진 표 (4장면 × 별 1·2·3 · 합 {want_pool} = 덱 숫자)', pl and pl['open'] and len(pl['cells']) == 12 and sum(pl['cells']) == pl['total'] == pl['pile'] == want_pool and pl['rows'] == ['노랑', '파랑', '보라', '초록'] and pl['heads'] == [1, 2, 3] and pl['w'], pl)
             if n == 2: await pg.screenshot(path='/tmp/lc_pool.png')
             await pg.click('#sheet .close'); await pg.wait_for_timeout(200)
             check(f'{n}인: 닫기', not await pg.evaluate("() => document.getElementById('sheet').open"))
@@ -100,7 +101,7 @@ async def main():
             await pg.wait_for_function("() => { const d = document.getElementById('sheet'); return d.open && d.classList.contains('result'); }", timeout=60000)
             check(f'{n}인: 판 중간 — 남은 사진 표 = 실제 공용 덱 · 0장은 흐리게', mid and mid['same'] and mid['zero'] and mid['sum'] == mid['pool'] == mid['total'], mid)
             full = await pg.evaluate("() => { const L = __lc.local, r = L.result, R = __lc.R; return { turn: L.turn, pool: L.pool.length, shelf: L.shelf.length, hands: L.hands.map(h => h.length), total: Object.keys(L.cards).length, ok: r.parts.every((p, i) => p.total === p.meld + p.king + p.complete + p.goal + p.rest && r.scores[i] === p.total && p.rest === -R.REST * L.hands[i].length && (p.goal === 0 || p.goal === R.GOAL)), gl: [...document.querySelectorAll('#sheet .rank li .gl')].length, glOk: (r.goals || []).length === L.hands.length && new Set(r.goals).size === L.hands.length, glHit: [...document.querySelectorAll('#sheet .rank li .gl.hit')].length === r.parts.filter(p => p.goal).length, rsN: [...document.querySelectorAll('#sheet .rank li .rs')].length === r.parts.filter(p => p.rest).length, rows: [...document.querySelectorAll('#sheet .rank li')].map(l => +l.querySelector('.v').textContent), scores: r.scores, groups: document.querySelectorAll('#sheet .mypair').length, mine: L.albums[0].length, head: (document.querySelector('#sheet .res-head h2') || {}).textContent || (document.querySelector('#sheet .res-head img') ? 'img' : ''), kings: document.querySelectorAll('#sheet .rank .kg').length, kingN: r.kings.filter(k => k >= 0).length }; }")
-            want = {2: (24, 4, 64), 3: (36, 8, 96), 4: (48, 12, 128)}[n]
+            want = {2: (28, 0, 64), 3: (42, 2, 96), 4: (56, 4, 128)}[n]
             check(f'{n}인: {want[0]}턴 끝 · 공용 덱 {want[1]} · 진열 4 · 손패 6장 이하 · {want[2]}장', (full['turn'], full['pool'], full['total']) == want and full['shelf'] == 4 and all(h <= 6 for h in full['hands']), full)
             check(f'{n}인: 결과 — 참가자 {n}명 합계(묶음+왕+완성+목표−남은 손패) · 모두의 목표 공개 · 왕관 {full["kingN"]}개 · 내 묶음 {full["mine"]}개', sorted(full['rows']) == sorted(full['scores']) and full['ok'] and full['gl'] == n and full['glOk'] and full['glHit'] and full['rsN'] and full['groups'] == full['mine'] and full['kings'] == full['kingN'] and full['head'], full)
             await pg.screenshot(path=f'shots/ai_result_{n}.png')

@@ -11,6 +11,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
+        await ctx.add_init_script("try{localStorage.setItem('lp-lang','ko')}catch(e){}")      # 언어 고르기 창이 안 뜨게
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
         await pg.goto(U); await pg.wait_for_timeout(900)
         box = await pg.evaluate("() => { const r = document.getElementById('tut-open').getBoundingClientRect(); return [r.right, r.top, innerWidth]; }")
@@ -48,7 +49,7 @@ async def main():
         e = ends[6]; check('T2-6. 머리 쓰기 세 가지: 4장 6점 → 5장 10점 · 손 6장·남은 사진 −1점 · 친구 놀이 알약 3개 · 별 싸움', e['tips'] == ['지금 붙일까, 더 모을까?', '친구가 뭘 모으는지 봐요', '장면 왕은 별 싸움'] and e['opts'] == [[4, '6점'], [5, '10점']] and '−1점' in e['warn'] and '6장' in e['warn'] and e['pills'] == ['2', '1', '3'] and e['on'] == 3, e)
         check('T3. 10단계: 튜토리얼 완료 · 처음부터 다시 보기, 다음 단추 숨김', await pg.locator('#tut-done').count() == 1 and await pg.locator('#tut-restart').count() == 1 and await pg.locator('.tut-bot .action').is_hidden())
         joint = await pg.evaluate("() => [...document.querySelectorAll('.trank li')].map(l => [l.querySelector('b').textContent, l.classList.contains('win')])")
-        check('T4. 14·14·12·9 → 앞의 두 사람만 공동 1위 · 각자 12턴', joint == [['14', True], ['14', True], ['12', False], ['9', False]] and await pg.evaluate("() => document.querySelector('.tjoint').textContent") == '공동 1위' and '각자 12턴' in await pg.evaluate("() => document.querySelector('.tfacts').textContent"), joint)
+        check('T4. 14·14·12·9 → 앞의 두 사람만 공동 1위 · 각자 14턴', joint == [['14', True], ['14', True], ['12', False], ['9', False]] and await pg.evaluate("() => document.querySelector('.tjoint').textContent") == '공동 1위' and '각자 14턴' in await pg.evaluate("() => document.querySelector('.tfacts').textContent"), joint)
         await pg.click('#tut-restart'); await pg.wait_for_timeout(1500)
         check('T5. 처음부터 다시 보기 → 1 / 12', await pg.evaluate(PROG) == '1 / 12')
         await pg.wait_for_timeout(500)
@@ -91,6 +92,7 @@ async def main():
         await ctx.close()
         # 모션 감소 · 작은 화면 · 큰 글자
         ctx = await b.new_context(viewport={'width': 320, 'height': 568}, device_scale_factor=2, has_touch=True, is_mobile=True, reduced_motion='reduce')
+        await ctx.add_init_script("try{localStorage.setItem('lp-lang','ko')}catch(e){}")      # 언어 고르기 창이 안 뜨게
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
         await pg.goto(U); await pg.wait_for_timeout(700)
         await pg.add_style_tag(content='html{font-size:125%} .tut-cap,.tmsg,.tline{font-size:19px!important}')

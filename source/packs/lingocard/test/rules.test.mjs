@@ -12,7 +12,7 @@ const newGame = (n, seed) => { const rng = rngOf(seed); return R.createMatch({ s
   for (const s of R.SCENES) ok(d.filter((c) => c.s === s && c.r === 1).length === 1 && d.filter((c) => c.s === s && c.r === 2).length === 2 && d.filter((c) => c.s === s && c.r === 3).length === 1, 'scene ' + s + ' = 1성1 2성2 3성1');
   ok(d.every((c) => R.TIERS[c.r].includes(c.m)), 'free art ids exist in their star tier');
   ok(Object.entries(R.SCENE_OF).every(([r, o]) => Object.keys(o).every((m) => R.TIERS[r].includes(m))), 'scene map uses real definition ids');
-  ok(R.poolDeck(2).length === 32 && R.poolDeck(3).length === 48 && R.poolDeck(4).length === 64, 'pool 32/48/64 (12턴)');
+  ok(R.poolDeck(2).length === 32 && R.poolDeck(3).length === 48 && R.poolDeck(4).length === 64, 'pool 32/48/64 (14턴)');
   ok(R.freeDeck('unknown')[0].b === 'maltese', 'unknown breed → maltese art');
   ok([2, 3, 4, 5, 6, 7].map(R.groupPoints).join() === '1,3,6,10,15,21' && R.groupPoints(1) === 0, '묶음 점수 2~7장 = 1·3·6·10·15·21'); }
 // 2. 소장 카드 끼우기 (확인된 장면+별만 · 한 장은 한 칸만)
@@ -23,7 +23,7 @@ const newGame = (n, seed) => { const rng = rngOf(seed); return R.createMatch({ s
 // 3. 시작 상태
 for (const [n, total, pool] of [[2, 64, 28], [3, 96, 44], [4, 128, 60]]) {
   const s = newGame(n, 7 + n);
-  ok(R.audit(s) === total && s.shelf.length === 4 && s.hands.every((h) => h.length === 3) && s.decks.every((d) => d.length === 13) && s.pool.length === pool && s.v === 5 && s.goals.length === n && new Set(s.goals).size === n && s.goals.every((g) => R.SCENES.includes(g)), n + 'p deal: ' + total + ' cards, shelf 4, hands 3');
+  ok(R.audit(s) === total && s.shelf.length === 4 && s.hands.every((h) => h.length === 3) && s.decks.every((d) => d.length === 13) && s.pool.length === pool && s.v === 6 && s.goals.length === n && new Set(s.goals).size === n && s.goals.every((g) => R.SCENES.includes(g)), n + 'p deal: ' + total + ' cards, shelf 4, hands 3');
 }
 // 4. 행동: 가져오기 · 붙이기 · 정리
 { const mk = () => R.buildState({ seats: seatsN(2), hands: [[C('bath', 1), C('bath', 2), C('nap', 1)], [C('play', 3), C('snack', 1), C('nap', 2)]], shelf: [C('bath', 3), C('bath', 2), C('nap', 1), C('play', 3)],
@@ -84,8 +84,8 @@ for (const [n, total, pool] of [[2, 64, 28], [3, 96, 44], [4, 128, 60]]) {
   ok(mv && s.pool[0] === top && s.goals.join() === goals0.join(), '생각하는 AI는 진짜 판을 바꾸지 않음');
   const bs = R.buildState({ seats: [{}, {}], hands: [[C('nap', 2), C('nap', 1), C('play', 1)], [C('bath', 2), C('snack', 3), C('play', 2)]], shelf: [C('nap', 3), C('bath', 1), C('play', 2), C('snack', 1)], decks: [[C('bath', 1)], [C('nap', 2)]], pool: [C('play', 1)] });
   ok(bs.goals.every((x) => x === null) && R.viewFor(bs, 0).goal === null && R.botMove(bs, 0, rng, { k: 3 }) && R.simpleMove(bs, 0, rng, 3), '목표 없는 판(튜토리얼)도 같은 규칙'); }
-// 6. 끝까지: 24/36/48턴 · 진열대 4 · 카드 보존 · 화면에 가려진 카드 없음
-for (const [n, turns, total, poolLeft] of [[2, 24, 64, 4], [3, 36, 96, 8], [4, 48, 128, 12]]) {
+// 6. 끝까지: 28/42/56턴 · 진열대 4 · 카드 보존 · 화면에 가려진 카드 없음
+for (const [n, turns, total, poolLeft] of [[2, 28, 64, 0], [3, 42, 96, 2], [4, 56, 128, 4]]) {
   for (let seed = 1; seed <= 30; seed++) {
     const s = newGame(n, seed * 31 + n), rng = rngOf(seed), counts = Array(n).fill(0); let t = 0, bad = '';
     while (s.phase === 'play') {
@@ -96,14 +96,14 @@ for (const [n, turns, total, poolLeft] of [[2, 24, 64, 4], [3, 36, 96, 8], [4, 4
       if (v.last.n !== t || hidden.some((id) => txt.includes('"' + id + '"')) || 'cards' in v || 'decks' in v || 'goals' in v || (v.next ? v.next.id !== s.pool[0] : s.pool.length) || v.goal !== s.goals[0] || (s.phase === 'play' && v.result)) bad = 'view leaks';
     }
     const parts = s.result && s.result.parts, fin = parts && parts.every((p, i) => p.total === p.meld + p.king + p.complete + p.goal + p.rest && p.rest === -R.REST * s.hands[i].length && (p.goal === 0 || (s.result.kings[R.SCENES.indexOf(s.goals[i])] === i && p.goal === R.GOAL)) && p.meld === s.scores[i] && s.result.scores[i] === p.total) && s.result.goals.join() === s.goals.join();
-    if (bad || t !== turns || counts.some((c) => c !== 12) || s.pool.length !== poolLeft || R.audit(s) !== total || !fin || s.result.ending !== 'normal') { ok(false, n + 'p full game seed ' + seed, { bad, t, counts, pool: s.pool.length }); break; }
+    if (bad || t !== turns || counts.some((c) => c !== 14) || s.pool.length !== poolLeft || R.audit(s) !== total || !fin || s.result.ending !== 'normal') { ok(false, n + 'p full game seed ' + seed, { bad, t, counts, pool: s.pool.length }); break; }
     if (seed === 30) ok(true, n + 'p full games (' + turns + ' turns, pool ' + poolLeft + ' left)');
   }
 }
 // 7. 화면: 내 손패만 + 남이 가져간 사진은 공개
 { const s = newGame(3, 5); const seat = R.current(s), tk = s.shelf[2]; R.act(s, seat, { kind: 'take', shelf: tk });
   const other = (seat + 1) % 3, v = R.viewFor(s, other);
-  ok(v.seats[seat].known.length === 1 && v.seats[seat].known[0].id === tk && v.seats[seat].hand === 5 && v.hand.length === 3 && v.turns === 12 && v.last.kind === 'take' && v.last.shelf.id === tk && v.last.drew === true, '남이 가져간 사진은 보이고, 덱에서 뽑은 사진은 안 보임', v.last); }
+  ok(v.seats[seat].known.length === 1 && v.seats[seat].known[0].id === tk && v.seats[seat].hand === 5 && v.hand.length === 3 && v.turns === 14 && v.last.kind === 'take' && v.last.shelf.id === tk && v.last.drew === true, '남이 가져간 사진은 보이고, 덱에서 뽑은 사진은 안 보임', v.last); }
 // 7b. 공용 덱에 남은 사진 (장면 × 별): 처음 = 벌 수 × [1, 2, 1] − 진열대 · 끝까지 '덱 장수 = 표의 합' · 진열대에 나온 만큼만 줄어듦 · 순서는 안 보임
 for (const n of [2, 3, 4]) {
   const s = newGame(n, 50 + n), rng = rngOf(90 + n), sets = R.poolSets(n);

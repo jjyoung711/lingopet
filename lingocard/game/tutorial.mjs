@@ -532,7 +532,7 @@ export function openTutorial(root, { onClose }) {
       end() {},
       text: '내 손에는 파랑 카드가 2장 있고, 진열대에도 파랑 카드가 2장 있어요. 두 턴 안에 6점을 만들어 보세요. 진열대 카드를 누른 다음, 가져오기나 붙이기를 골라요.',
     },
-    { // 10. 모두 12번씩 하면 끝
+    { // 10. 모두 14번씩 하면 끝
       build(pg) {
         const st = h('div', 'tstage s7');
         const ring = h('div', 'tseats'); const pets = ['maltese', 'ragdoll', 'pom', 'golden'];

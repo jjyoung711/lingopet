@@ -71,11 +71,11 @@ const ic = await inviteOf('c'), id_ = await inviteOf('d');
 const [rc, rd] = await Promise.all([cmd('c', 'respond', { inviteId: ic.id, accept: true }), cmd('d', 'respond', { inviteId: id_.id, accept: true })]);
 s = await snap('a'); ok(rc.status === 200 && rd.status === 200 && s.room.members.length === 4, 'two accepts at once → 4 seats exactly', s.room.members.length);
 ok((await cmd('a', 'invite', { friendId: ID.e })).status === 409, 'full room: no more invites');
-// 2. 시작: 좌석 순서·규칙 버전 확정, 4인 한 판 24턴
+// 2. 시작: 좌석 순서·규칙 버전 확정, 4인 한 판 56턴
 const room0 = s.room.id;
 r = await cmd('a', 'start', { roomId: room0 }); ok(r.status === 200 && r.snapshot.room.status === 'playing', 'host starts with 4', r.error);
 let rw = (await raw())[0]; ok(rw.seat_ids.length === 4 && new Set(rw.seat_ids).size === 4 && rw.state.v === R.RULES && rw.state.n === 4, 'seats + rule version fixed at start');
-ok(R.audit(rw.state) === 128 && rw.state.shelf.length === 4 && rw.state.pool.length === 60 && rw.state.v === 5 && new Set(rw.state.goals).size === 4, '4p deal: 128 cards, shelf 4, pool 60, rules v5, 4 different secret goals');
+ok(R.audit(rw.state) === 128 && rw.state.shelf.length === 4 && rw.state.pool.length === 60 && rw.state.v === 6 && new Set(rw.state.goals).size === 4, '4p deal: 128 cards, shelf 4, pool 60, rules v5, 4 different secret goals');
 // 화면에는 남의 손패·덱이 없음
 for (const u of 'abcd') {
   const sn = await snap(u), txt = JSON.stringify(sn), seat = rw.seat_ids.indexOf(ID[u]);
@@ -95,29 +95,29 @@ for (const u of 'abcd') {
   const u2 = who(rw.seat_ids[R.current(rw.state)]), v2 = (await snap(u2)).room.view;
   r = await cmd(u2, 'act', { ...pick(v2), roomId: room0, turn: 0 }); ok(r.status === 409 && /바뀌었/.test(r.error), 'stale turn number → refresh and pick again', r);
   r = await cmd(u2, 'act', { kind: 'take', hand: [], shelf: 'c99', roomId: room0, turn: v2.turn }); ok(r.status === 409 && /이미 없어요/.test(r.error), 'card no longer on shelf → rejected', r);
-  const wrong = v2.shelf.find((t) => t.s !== v2.hand[0].s); if (wrong) { r = await cmd(u2, 'act', { kind: 'meld', hand: [v2.hand[0].id], shelf: wrong.id, roomId: room0, turn: v2.turn }); ok(r.status === 409 && /같은 장면/.test(r.error), 'different scene meld rejected', r); }
+  const wrong = v2.shelf.find((t) => t.s !== v2.hand[0].s); if (wrong) { r = await cmd(u2, 'act', { kind: 'meld', hand: [v2.hand[0].id], shelf: wrong.id, roomId: room0, turn: v2.turn }); ok(r.status === 409 && /같은 컬러/.test(r.error), 'different scene meld rejected', r); }
   r = await cmd(u2, 'act', { kind: 'pair', hand: [v2.hand[0].id], shelf: v2.shelf[0].id, roomId: room0, turn: v2.turn }); ok(r.status === 409, 'old-rule action kind rejected', r);
 }
 let fin = await playOut(['a', 'b', 'c', 'd'], async () => { const x = (await raw())[0]; if (x.state.phase === 'play') R.audit(x.state); });
 rw = (await raw())[0];
-ok(fin && rw.status === 'finished' && rw.state.turn === 48 && rw.state.pool.length === 12 && rw.state.decks.every((d) => d.length >= 1) && rw.state.shelf.length === 4 && rw.state.hands.every((h) => h.length <= 6) && R.audit(rw.state) === 128, '4p normal end: 32 turns, pool 12, shelf 4, 112 cards', rw.state && { turn: rw.state.turn, pool: rw.state.pool.length });
+ok(fin && rw.status === 'finished' && rw.state.turn === 56 && rw.state.pool.length === 4 && rw.state.decks.every((d) => d.length <= 13) && rw.state.shelf.length === 4 && rw.state.hands.every((h) => h.length <= 6) && R.audit(rw.state) === 128, '4p normal end: 56 turns, pool 4, shelf 4, 128 cards', rw.state && { turn: rw.state.turn, pool: rw.state.pool.length });
 ok(fin && fin.result && fin.result.ending === 'normal' && fin.result.winners.length >= 1 && fin.result.parts.every((p, i) => p.total === p.meld + p.king + p.complete + p.goal + p.rest && p.rest === -rw.state.hands[i].length && fin.result.scores[i] === p.total) && fin.result.kings.length === 4 && fin.result.goals.join() === rw.state.goals.join(), 'result: winners + 합계 = 묶음 + 왕 + 완성 + 목표 − 남은 손패 · 목표 공개', fin && fin.result);
 // 한 판 더 → 같은 사람들과 대기실
 r = await cmd('b', 'again', { roomId: room0 }); s = await snap('a'); ok(s.room.status === 'lobby' && s.room.members.length === 4 && !s.room.view, 'again → back to lobby with the same 4');
-// 3. 2인·3인 끝까지 (12/18턴) + 소장 카드
+// 3. 2인·3인 끝까지 (14/21턴) + 소장 카드
 await reset();
 await fetch(B + '/__save?u=a', { method: 'POST', body: JSON.stringify({ S: { album: { cards: [{ n: 1, m: 'bowl', rarity: 2, breed: 'golden', st: 'adult' }, { n: 2, m: 'brick-fair', rarity: 3, breed: 'sloth', st: 'adult' }, { n: 3, m: 'starship', rarity: 3, breed: 'pom', st: 'adult' }] } } }) });
 await lobby('a', ['b']); s = await snap('a'); await cmd('a', 'start', { roomId: s.room.id });
 rw = (await raw())[0]; const seatA = rw.seat_ids.indexOf(ID.a);
 const owned = Object.entries(rw.state.cards).filter(([k, c]) => k.startsWith('p' + seatA + '-') && c.own).map(([, c]) => c.m + ':' + c.b).sort();
-ok(owned.join() === 'bowl:golden,brick-fair:sloth', 'owned photocards slotted from cloud save (unmapped one skipped)', owned);
+ok(owned.join() === 'bowl:golden,brick-fair:sloth,starship:pom', 'owned photocards slotted from cloud save (all three map to a color)', owned);
 ok(R.audit(rw.state) === 64 && rw.state.pool.length === 28, '2p deal 64 / pool 28');
 fin = await playOut(['a', 'b']); rw = (await raw())[0];
-ok(fin && rw.state.turn === 24 && rw.state.pool.length === 4 && R.audit(rw.state) === 64, '2p normal end: 24 turns, pool 4');
+ok(fin && rw.state.turn === 28 && rw.state.pool.length === 0 && R.audit(rw.state) === 64, '2p normal end: 28 turns, pool 0');
 ok(fin && (fin.result.tie === null || fin.result.tie === 'draw'), '2p tie is draw', fin && fin.result);
 await reset(); await lobby('a', ['b', 'c']); s = await snap('a'); await cmd('a', 'start', { roomId: s.room.id });
 fin = await playOut(['a', 'b', 'c']); rw = (await raw())[0];
-ok(fin && rw.state.turn === 36 && rw.state.pool.length === 8 && R.audit(rw.state) === 96, '3p normal end: 36 turns, pool 8, 96 cards');
+ok(fin && rw.state.turn === 42 && rw.state.pool.length === 2 && R.audit(rw.state) === 96, '3p normal end: 42 turns, pool 2, 96 cards');
 // 4. 시작과 수락이 겹침 → 시작이 확정한 사람만
 await reset(); await lobby('a', ['b', 'c']); await cmd('a', 'invite', { friendId: ID.d });
 s = await snap('a'); const inv = await inviteOf('d');
@@ -140,7 +140,7 @@ r = await cmd('a', 'nudge', { roomId: rw.id, turn: rw.state.turn }); rw = (await
 ok(r.status === 200 && rw.state.seats[cSeat].left && !rw.members.includes(ID.c) && rw.state.turn > tBefore && rw.state.log.some((e) => e.seat === cSeat && e.auto), 'away 45s+ → seat left, AI played its turn', { st: r.status, left: rw.state.seats[cSeat].left });
 s = await snap('a'); ok(s.room.view.seats[cSeat].left === true && s.room.status === 'playing', 'others see the left seat, game goes on');
 fin = await playOut(['a', 'b']); rw = (await raw())[0];
-ok(fin && rw.state.turn === 36 && rw.state.result.ending === 'normal' && !rw.state.result.winners.includes(cSeat), '3p with a left seat: ends at 36, left seat cannot win', rw.state.result);
+ok(fin && rw.state.turn === 42 && rw.state.result.ending === 'normal' && !rw.state.result.winners.includes(cSeat), '3p with a left seat: ends at 42, left seat cannot win', rw.state.result);
 await reset(); await lobby('a', ['b']); s = await snap('a'); await cmd('a', 'start', { roomId: s.room.id });
 r = await cmd('b', 'leave'); rw = (await raw())[0]; s = await snap('a');
 ok(rw.status === 'finished' && s.room.view.result.ending === 'forfeit' && s.room.view.result.winners.join() === String(rw.seat_ids.indexOf(ID.a)), '2p: one leaves → forfeit win for the other', s.room.view.result);

@@ -131,7 +131,7 @@ async def main():
                     except Exception as e: print('tap note', str(e)[:80])
             await asyncio.sleep(0.6)
         rw = mock('/__room')[0]
-        check('48턴(각자 12턴) 정상 종료 · 공용 덱 12 · 128장 · 규칙 v5', rw['status'] == 'finished' and rw['state']['turn'] == 48 and len(rw['state']['pool']) == 12 and len(rw['state']['cards']) == 128 and rw['state']['v'] == 5, (rw['status'], rw['state']['turn'], len(rw['state']['pool'])))
+        check('56턴(각자 14턴) 정상 종료 · 공용 덱 4 · 128장 · 규칙 v6', rw['status'] == 'finished' and rw['state']['turn'] == 56 and len(rw['state']['pool']) == 4 and len(rw['state']['cards']) == 128 and rw['state']['v'] == 6, (rw['status'], rw['state']['turn'], len(rw['state']['pool'])))
         for k in 'abcd':
             rk = await until(lambda: U[k].fr().evaluate("() => { const d = document.getElementById('sheet'); return d.open && d.classList.contains('result') ? [...d.querySelectorAll('.rank li')].map(l => l.querySelector('.v').textContent) : null; }"), timeout=10000)
             check(f'{k}: 결과 (참가자 4명 점수 = 서버 합계)', rk and sorted(int(x) for x in rk) == sorted(rw['state']['result']['scores']), rk)
