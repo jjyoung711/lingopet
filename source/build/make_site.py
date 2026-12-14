@@ -100,7 +100,11 @@ def main():
     shutil.copytree(HERE + '/../packs/lingocard/game', OUT + '/lingocard/game')      # 303단계: 링고카드 (규칙 엔진·화면·튜토리얼 — 그림·소리는 앱의 포토카드·윷놀이 것을 씀)
     shutil.copytree(HERE + '/../packs/gostop/game', OUT + '/gostop/game')      # 300단계: 고스톱 (판 그림 49 · 확대 그림 49 · 소리 6 · 규칙 엔진)
     shutil.copytree(HERE + '/../packs/yut/game', OUT + '/yut/game')      # 273단계: 윷놀이 (게임 화면·그림·소리)
-    for f in ('host.mjs', 'host.css'): shutil.copy2(HERE + '/../packs/yut/integration/' + f, OUT + '/yut/' + f)      # 272단계: 테마 옷 (catalog·fit·garments·renderer·app)
+    for f in ('host.mjs', 'host.css'): shutil.copy2(HERE + '/../packs/yut/integration/' + f, OUT + '/yut/' + f)
+    # 12.77.6: 앱 언어 — 게임 창(iframe)이 따로 불러 쓰는 lang.js (엔진 + 대조표). 앱 본체에는 같은 파일들이 들어 있음.
+    _ld = HERE + '/../src/'
+    _lf = ['lang.js'] + sorted(os.path.basename(x) for x in glob.glob(_ld + 'lang_dict_*.js'))
+    open(OUT + '/lang.js', 'w', encoding='utf-8').write('\n'.join(open(_ld + x, encoding='utf-8').read() for x in _lf))      # 272단계: 테마 옷 (catalog·fit·garments·renderer·app)
     for f in os.listdir(HERE + '/siteicons'):
         if os.path.isdir(HERE + '/siteicons/' + f): shutil.copytree(HERE + '/siteicons/' + f, OUT + '/icons/' + f)      # 126단계: 펫별 아이콘 (icons/pets/)
         else: shutil.copy2(HERE + '/siteicons/' + f, OUT + '/icons/' + f)

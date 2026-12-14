@@ -1,7 +1,7 @@
 import asyncio, random
 from playwright.async_api import async_playwright
 URL = 'http://127.0.0.1:8766/index.html'; OUT = '/home/claude/hub/test/shots/'
-INIT = "Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true }); try { sessionStorage.setItem('ig-seen', '1'); } catch (e) {}"
+INIT = "Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true }); try { sessionStorage.setItem('ig-seen', '1'); } catch (e) {} window.__langNoAsk = 1;"
 async def bal(pg):
     """the real (saved) coin balance. The number in the header waits during a game and counts up on the end screen (stage 20), so read the label"""
     return int((await pg.get_attribute('#btnMe', 'aria-label')).rsplit(':', 1)[1].strip())

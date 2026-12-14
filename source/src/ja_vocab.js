@@ -137,6 +137,7 @@
     /* ── 화면 ── */
     const thumbs = (ws) => ws.slice(0, 1).map((w) => `<div class="thumb">${artHTML(w.art)}</div>`).join('');
     const back = { topics: () => Shell.go(Topics), sub: (catId) => Shell.go(Sub, catId) };
+    const jname = (o) => ((typeof Lang !== 'undefined' && Lang.get() === 'ko' && o.ko) ? o.ko : o.en);      // 한국어 설정이면 주제 이름도 한국어로
     const Topics = {
       id: 'jv-topics',
       mount(v) {
@@ -145,7 +146,7 @@
         const wrap = h('section', 'toc jv-toc', '<div class="toc-grid"></div>'), grid = wrap.querySelector('.toc-grid');
         wrap.prepend(ReviewCard('ja'));      // 228단계: Review by Game (한국어와 같음)
         D.cats.forEach((c, i) => {
-          const ws = c.decks.flatMap((d) => topic(d).words), card = h('button', 'tile-card toc-card', `<div class="toc-art">${thumbs(ws)}</div><div class="toc-cap"><b>${esc(c.en)}</b></div>`);
+          const ws = c.decks.flatMap((d) => topic(d).words), card = h('button', 'tile-card toc-card', `<div class="toc-art">${thumbs(ws)}</div><div class="toc-cap"><b>${esc(jname(c))}</b></div>`);
           card.type = 'button'; card.dataset.cat = c.id; card.style.setProperty('--tint', TINT[c.decks[0]] || '#EEF2F6'); card.style.setProperty('--i', i);
           card.setAttribute('aria-label', `Topic ${i + 1}, ${c.en}`);
           card.addEventListener('click', () => { Sound.tap(); if (c.decks.length > 1) Shell.go(Sub, c.id); else Shell.go(Modes, topic(c.decks[0])); });
@@ -161,7 +162,7 @@
         v.classList.add('scroll');
         const wrap = h('section', 'toc jv-toc jv-sub', '<div class="toc-grid"></div>'), grid = wrap.querySelector('.toc-grid');
         c.decks.forEach((d, i) => {
-          const tp = topic(d), k = DECK.get(d), card = h('button', 'tile-card toc-card', `<div class="toc-art">${thumbs(tp.words)}</div><div class="toc-cap"><b>${esc(k.en)}</b></div>`);
+          const tp = topic(d), k = DECK.get(d), card = h('button', 'tile-card toc-card', `<div class="toc-art">${thumbs(tp.words)}</div><div class="toc-cap"><b>${esc(jname(k))}</b></div>`);
           card.type = 'button'; card.dataset.deck = d; card.style.setProperty('--tint', tp.tint); card.style.setProperty('--i', i);
           card.setAttribute('aria-label', `${k.en}, ${tp.words.length} words`);
           card.addEventListener('click', () => { Sound.tap(); Shell.go(Modes, tp); });

@@ -48,6 +48,7 @@
         ${nk ? `<div class="ms-set nk"><div class="ms-row nk-row"><span>Nickname</span><b class="nk-v">${eh(nk.nick)}</b>${nk.locked ? '' : `<button type="button" class="nk-edit" aria-label="Change nickname">${PENCIL}</button>`}</div>
           <form class="nk-form" hidden autocomplete="off"><input type="text" class="nk-in" maxlength="14" aria-label="Nickname" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="submit" class="nk-ok" aria-label="Save">${CHECK}</button><button type="button" class="nk-no" aria-label="Cancel">${XIC}</button></form>
           <div class="nk-ask" hidden><b></b><small>Only once</small><button type="button" class="nk-yes" aria-label="Confirm">${CHECK}</button><button type="button" class="nk-back" aria-label="Back">${XIC}</button></div></div>` : ''}
+        <div class="ms-set lg"><div class="ms-row"><span>Language</span><div class="lg-seg nt" translate="no" role="radiogroup" aria-label="Language"><button type="button" role="radio" data-l="en" aria-checked="${Lang.is('en')}">English</button><button type="button" role="radio" data-l="ko" aria-checked="${Lang.is('ko')}">한국어</button></div></div></div>
         <div class="ms-set vol" role="group" aria-label="Volume">${VOL.map(([k, n]) => `<label class="ms-row"><span>${n}</span><input type="range" min="0" max="100" step="1" data-k="${k}" aria-label="${n}"><output data-o="${k}" aria-hidden="true"></output></label>`).join('')}</div>
         ${AudioHub.mixable ? `<div class="ms-set mx"><label class="ms-row"><span>Mix with Other Apps</span><input type="checkbox" class="sw mx" aria-label="Mix with other apps"${AudioHub.cfg.mix ? ' checked' : ''}></label></div>` : ''}
         ${PetAlarm.shown() ? `<div class="ms-set al"><label class="ms-row"><span>Pet Alarm</span><input type="checkbox" class="sw al" aria-label="Pet Alarm"${PetAlarm.isOn() ? ' checked' : ''}></label><p class="ms-am" role="status" aria-live="polite"></p></div>` : ''}
@@ -124,6 +125,7 @@
       el.addEventListener('click', (e) => { if (e.target === el) close(); });
       el.querySelector('.ms-grip').addEventListener('click', close);
       el.querySelector('.ms-x').addEventListener('click', () => { Sound.tap(); close(); });
+      el.querySelectorAll('.lg-seg button').forEach((x) => x.addEventListener('click', () => { if (x.dataset.l === Lang.get()) return; Sound.tap(); Lang.set(x.dataset.l); }));      // 12.77.6: 언어 — 바꾸면 화면을 다시 불러 새 언어로
       el.querySelectorAll('.ms-tr').forEach((b) => b.addEventListener('click', () => {           // 곡 고르기 = 확정 (미리 듣기 중이던 곡이면 끊지 않고 그대로 이어감)
         clearTimeout(pvT); pvT = 0;
         if (AudioHub.previewing && AudioHub.previewing !== b.dataset.id) AudioHub.previewEnd();

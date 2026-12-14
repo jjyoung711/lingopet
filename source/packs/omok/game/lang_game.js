@@ -1,0 +1,28 @@
+/* 오목 — 영어 대조표 (한국어 → English). 앱 언어가 English 일 때 이 게임 창의 한국어가 영어로 보임.
+   [한국어, English] 순서 = 한국어를 영어로만 바꿈. {0} {*0} = 이름·숫자 자리 ({*0} = 공백이 든 이름도 가능) */
+if (window.Lang) Lang.add([
+  ['나가기', 'Exit'], ['닫기', 'Close'], ['시작', 'Start'], ['초대', 'Invite'], ['수락', 'Accept'], ['거절', 'Decline'], ['확인', 'OK'], ['친구', 'Friend'],
+  ['지금 확인해!', 'Check now!'], ['로그인이 필요해요.', 'Please sign in.'], ['인터넷 연결을 확인해 주세요.', 'Please check your internet connection.'],
+  ['잠시 뒤에 다시 해 주세요.', 'Please try again in a moment.'], ['먼저 연결해 주세요.', 'Please connect first.'], ['소리 끄기', 'Turn sound off'], ['소리 켜기', 'Turn sound on'],
+  ['한 판 더', 'Play again'], ['AI와 하기', 'Play the AI'], ['초대를 다시 확인해 주세요.', 'Please check the invitation again.'], ['게임 메뉴', 'Game menu'],
+  ['무승부', 'Draw'], ['시작 화면', 'Start screen'], ['시작 화면으로', 'To the start screen'], ['내 펫 정보를 확인해 주세요.', 'Please check your pet info.'], ['펫 정보를 확인해 주세요', 'Please check your pet info'],
+  ['대기실이 닫혔어요.', 'The waiting room has closed.'], ['친구 대기실에 연결할 수 없어요.', 'Can’t connect to the friend waiting room.'],
+  ['내 펫', 'My pet'], ['미리보기에서 내 펫 고르기', 'Choose my pet in the preview'], ['놀이 방법', 'How to play'],
+  ['오목 시작', 'Start Omok'], ['오목 한 판?', 'Play Omok?'], ['오목', 'Omok'], ['한 판?', 'Play?'], ['친구 초대', 'Invite a friend'], ['오목 대국', 'Omok match'],
+  ['대국자', 'Players'], ['15 곱하기 15 오목판', '15 by 15 Omok board'], ['흑돌', 'Black'], ['백돌', 'White'], ['기본 오목알', 'Default stones'],
+  ['내 펫 선택, {*0}', 'Choose my pet, {0}'], ['내 펫 고르기', 'Choose my pet'], ['친구 펫 고르기', 'Choose your friend’s pet'], ['친구 펫', 'Friend’s pet'], ['펫 선택', 'Choose pet'],
+  ['이 미리보기에서는 한 기기로 초대를 연습하고 둘이 번갈아 둘 수 있어요.', 'In this preview, you can practice invites on one device and take turns playing.'],
+  ['바로 함께 두기', 'Play together now'], ['초대하기', 'Send invite'], ['{*0}의 초대', '{0}’s invitation'], ['의 초대', '’s invitation'],
+  ['친구가 이 기기에서 수락하면 대국이 시작돼요.', 'The match starts when your friend accepts on this device.'], ['초대를 거절했어요.', 'Invitation declined.'],
+  ['승리', 'Victory'], ['패배', 'Defeat'], ['{*0} 승리', '{0} wins'], ['착수', 'Placing stones'], ['키보드', 'Keyboard'],
+  ['같은 편 오목알 다섯 개 이상을 가로, 세로, 대각선으로 이으면 이겨요.', 'Connect five or more of your stones in a row — across, down, or diagonally — to win.'],
+  ['빈 자리를 누르세요. 누른 채 움직이면 뗀 자리에 놓여요.', 'Tap an empty spot. Or press and move — the stone lands where you let go.'],
+  ['방향키로 옮기고 Enter 또는 스페이스바로 놓아요.', 'Move with the arrow keys and place with Enter or the space bar.'],
+  ['대국을 끝낼까요?', 'End the match?'], ['나가면 기권패가 돼요.', 'If you leave, you forfeit.'], ['지금 두던 판이 끝나고 시작 화면으로 돌아가요.', 'This game ends and you go back to the start screen.'],
+  ['계속 두기', 'Keep playing'], ['AI 대국', 'Match vs AI'], ['친구 대국', 'Match with a friend'], ['빈 자리', 'Empty'],
+  ['연결을 확인하고 있어요', 'Checking the connection'], ['AI가 생각하고 있어요', 'The AI is thinking'], ['{*0} 차례', '{0}’s turn'], ['{0}수 · {*1}', '{0} moves · {1}'], ['첫 수', 'First move'],
+  ['225곳에 모두 놓았어요.', 'All 225 spots are filled.'], ['{*0}님이 나갔어요', '{0} left'], ['기다리는 중', 'Waiting'], ['한 판 더, 상대가 기다리고 있어요', 'Play again — your opponent is waiting'],
+  ['놓은 판 보기', 'View the board'], ['결과 보기', 'View result'], ['이미 오목알이 있어요.', 'There is already a stone there.'], ['대국이 끝났어요.', 'The match has ended.'], ['초대가 끝났어요.', 'The invitation has ended.'],
+  ['앱 설정에서 소리를 켜 주세요.', 'Please turn on sound in the app settings.'], ['친구 대국에 연결할 수 없어요.', 'Can’t connect to the friend match.'], ['내 펫의 오목알을 불러올 수 없어요.', 'Can’t load my pet’s stones.'],
+  ['{0}, 빈 자리', '{0}, empty'], ['{0}, 흑돌 {*1}', '{0}, black {1}'], ['{0}, 백돌 {*1}', '{0}, white {1}'],
+]);

@@ -820,3 +820,6 @@ dialog::backdrop{background:#34302455}
 @keyframes seatin{0%{transform:scale(.86);background:#f1eee4;border-color:transparent}30%{background:var(--sc,#f3b54a);border-color:var(--sc,#f3b54a)}50%{transform:scale(1.09)}100%{transform:scale(1.04)}}
 .seat.on.pop .sc{animation:scpop2 .5s ease}
 @keyframes scpop2{40%{transform:scale(1.6)}}
+
+/* 12.77.6: 앱 언어 English — CSS 안에 박힌 글자 */
+html[data-lang="en"] .album.complete::after,html[data-lang="en"] .tall-al.complete::after{content:"Complete +3"}

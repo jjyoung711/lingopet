@@ -87,7 +87,7 @@
       id: 'nomusa',
       mount(v) {
         Shell.title('노무사'); Shell.back(() => Shell.go(Toeic.Exams)); Sound.song('calm');
-        v.classList.add('scroll'); noteTool();
+        v.classList.add('scroll', 'nt'); noteTool();
         const wrap = el('section', 'hk-levels en-lvs nm-hub', '<ul class="hk-rows hk-lvs"></ul>'), ul = wrap.querySelector('ul');
         SUBJ.forEach((s, i) => {
           const n = Seen.of(s.k).size;
@@ -107,7 +107,7 @@
       mount(v, arg) {
         const s = SUBJ.find((x) => x.k === (arg && arg.k)) || SUBJ[0];
         Shell.title(s.name); Shell.back(() => Shell.go(Home)); Sound.song('calm');
-        v.classList.add('scroll'); noteTool();
+        v.classList.add('scroll', 'nt'); noteTool();
         loadingBox(v, [s.k], () => {
           const D = DATA[s.k], seen = Seen.of(s.k), right = Right.of(s.k);
           const wrap = el('section', 'hk-levels en-lvs nm-years', '<ul class="hk-rows hk-lvs"></ul>'), ul = wrap.querySelector('ul');
@@ -195,7 +195,7 @@
         try { CoinFx.restart(); } catch (e) { /* 무시 */ }
         const prog = progressBar(); Shell.sub(prog.el);
         G = { v, arg, items, i: 0, right: 0, misses: [], prog, lock: false };
-        v.classList.add('scroll'); v.replaceChildren(el('section', 'nm-q'));
+        v.classList.add('scroll', 'nt'); v.replaceChildren(el('section', 'nm-q'));
         show();
       }
       function show() {
@@ -260,7 +260,7 @@
       id: 'nomusa-note',
       mount(v) {
         Shell.title('Wrong Answers'); Shell.back(() => Shell.go(Home)); Sound.song('calm');
-        v.classList.add('scroll');
+        v.classList.add('scroll', 'nt');
         const L = Wrong.all();
         if (!L.length) { v.appendChild(el('p', 'tc-empty', '0')); return; }
         const ks = [...new Set(L.map((w) => w.k))];

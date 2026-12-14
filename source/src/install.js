@@ -124,7 +124,7 @@
     const hasV = (l) => { try { return !!(typeof Speech !== 'undefined' && Speech.voice && Speech.voice(l)); } catch (e) { return false; } };
     const auOk = () => hasV('zh') && hasV('ja');
     const seenNotice = () => { try { return localStorage.getItem('lp-notice') === '1'; } catch (e) { return true; } };
-    const lastLang = () => { try { const l = localStorage.getItem('ig-lang'); if (l === 'ko' || l === 'en') return l; } catch (e) { /* 무시 */ } return /^ko/i.test(navigator.language || '') ? 'ko' : 'en'; };
+    const lastLang = () => { if (typeof Lang !== 'undefined' && Lang.get()) return Lang.get(); try { const l = localStorage.getItem('ig-lang'); if (l === 'ko' || l === 'en') return l; } catch (e) { /* 무시 */ } return /^ko/i.test(navigator.language || '') ? 'ko' : 'en'; };
     function render() {
       if (!el) return;
       const box = el.querySelector('.ig-card'), t = w();
@@ -150,12 +150,12 @@
         box.querySelector('.ig-ok').addEventListener('click', () => { Sound.tap(); S = { k: 'menu', i: 0, lang: S.lang, dl: true }; render(); });
       } else if (S.k === 'menu') {
         const showDl = need(), au = auOk();
-        box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button><button class="ig-back ig-lback" type="button" aria-label="${t.back}">‹</button><img class="ig-logo" src="${ICO}" alt="">
+        box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button>${typeof Lang !== 'undefined' ? '' : `<button class="ig-back ig-lback" type="button" aria-label="${t.back}">‹</button>`}<img class="ig-logo" src="${ICO}" alt="">
           <div class="ig-menu">${showDl ? `<button type="button" class="ig-mi dl${S.dl ? ' ok' : ''}" data-k="pick"><span class="ig-mic">${DL_IC}</span><b>${t.mDl}</b><span class="ig-go" aria-hidden="true">›</span></button>` : ''}
             <button type="button" class="ig-mi au${au ? ' ok' : ''}" data-k="audio"><span class="ig-mic">${AU_IC}</span><b>${t.mAu}</b><span class="ig-go" aria-hidden="true">›</span></button></div>
           <button class="cta ig-ok ig-start" type="button">${t.start}</button>`;
         box.querySelectorAll('.ig-mi').forEach((b) => b.addEventListener('click', () => { Sound.tap(); S = { k: b.dataset.k, i: 0, lang: S.lang, dl: S.dl }; render(); }));
-        box.querySelector('.ig-lback').addEventListener('click', () => { Sound.tap(); S = { k: 'lang', i: 0, lang: S.lang }; render(); });
+        const lb = box.querySelector('.ig-lback'); if (lb) lb.addEventListener('click', () => { Sound.tap(); S = { k: 'lang', i: 0, lang: S.lang }; render(); });
         box.querySelector('.ig-start').addEventListener('click', () => { Sound.tap(); close(); });
       } else if (S.k === 'audio') {
         box.innerHTML = `<button class="ig-x" type="button" aria-label="${t.close}">×</button><button class="ig-back ig-lback" type="button" aria-label="${t.back}">‹</button>
@@ -192,8 +192,8 @@
     }
     function open(start) {
       if (el) return;
-      S = { k: start === 'audio' ? 'audio' : 'lang', i: 0, lang: lastLang() };      // 메뉴의 '오디오 개선하기'는 바로 그 안내로      // 226단계: 맨 처음은 English / 한국어 고르기
-      el = h('div', 'ig', '<div class="ig-card" role="dialog" aria-modal="true" aria-label="Install LingoPet" lang="en"></div>');
+      S = { k: start === 'audio' ? 'audio' : (typeof Lang !== 'undefined' ? 'menu' : 'lang'), i: 0, lang: lastLang() };      // 메뉴의 '오디오 개선하기'는 바로 그 안내로      // 226단계: 맨 처음은 English / 한국어 고르기
+      el = h('div', 'ig', '<div class="ig-card" role="dialog" aria-modal="true" aria-label="Install LingoPet" lang="en" translate="no"></div>');
       document.body.appendChild(el); render();
       requestAnimationFrame(() => el && el.classList.add('on'));
     }
@@ -216,24 +216,26 @@
     const pmEsc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const has = () => !!(Pet.S && Pet.S.profile && Pet.S.dog);
     function close() { if (el) { el.remove(); el = null; } code = ''; making = null; }
+    const T = (en, ko) => (typeof Lang !== 'undefined' && Lang.get() === 'ko' ? ko : en);
     function sheet(html) {
-      if (!el) { el = document.createElement('div'); el.className = 'pm'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Move my pet'); el.addEventListener('click', (e) => { if (e.target === el) close(); }); document.body.appendChild(el); }
-      el.innerHTML = `<div class="pm-card"><button class="pm-x" type="button" aria-label="Close">×</button>${html}</div>`;
+      if (!el) { el = document.createElement('div'); el.className = 'pm'; el.setAttribute('translate', 'no'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', T('Move my pet', '펫 옮기기')); el.addEventListener('click', (e) => { if (e.target === el) close(); }); document.body.appendChild(el); }
+      el.innerHTML = `<div class="pm-card"><button class="pm-x" type="button" aria-label="${T('Close', '닫기')}">×</button>${html}</div>`;
       el.querySelector('.pm-x').addEventListener('click', () => { Sound.tap(); close(); });
       return (s) => el.querySelector(s);
     }
     function open() {
       if (has()) { making = Pet.exportCode().then((c) => (code = c)).catch(() => ''); }      // 미리 만들어 둠 → 누르는 순간 바로 복사 (아이폰은 누른 직후에만 복사 허용)
       const D = has() ? Pet.S.dog : null;
-      const q = sheet(`<h3>Move my pet <small>펫 옮기기</small></h3>
-        <ol class="pm-steps"><li><b>Copy my pet</b> on the phone or browser that has your pet. <small>펫이 있는 곳에서 복사</small></li><li>Open LingoPet in the new place. <small>새 곳에서 링고펫 열기</small></li><li>Tap <b>Paste my pet</b> there. <small>거기서 붙여넣기</small></li></ol>
-        ${D ? `<button class="cta pm-copy" type="button">Copy my pet · ${pmEsc(D.name)}</button>` : ''}
-        <button class="${D ? 'pm-sec' : 'cta'} pm-paste" type="button">Paste my pet</button>
+      const q = sheet(`<h3>${T('Move my pet', '펫 옮기기')}</h3>
+        <ol class="pm-steps">${T('<li><b>Copy my pet</b> on the phone or browser that has your pet.</li><li>Open LingoPet in the new place.</li><li>Tap <b>Paste my pet</b> there.</li>',
+          '<li>펫이 있는 폰이나 브라우저에서 <b>펫 복사</b>를 눌러요.</li><li>새 곳에서 링고펫을 열어요.</li><li>거기서 <b>펫 붙여넣기</b>를 눌러요.</li>')}</ol>
+        ${D ? `<button class="cta pm-copy" type="button">${T('Copy my pet', '펫 복사')} · ${pmEsc(D.name)}</button>` : ''}
+        <button class="${D ? 'pm-sec' : 'cta'} pm-paste" type="button">${T('Paste my pet', '펫 붙여넣기')}</button>
         <p class="pm-msg" role="status" aria-live="polite"></p>`);
       const msg = (t, bad) => { const m = q('.pm-msg'); m.textContent = t; m.classList.toggle('bad', !!bad); };
       if (q('.pm-copy')) q('.pm-copy').addEventListener('click', () => {
         Sound.tap();
-        const done = () => { q('.pm-copy').textContent = 'Copied ✓'; msg('Now open LingoPet in the new place and tap “Paste my pet”. · 새 곳에서 붙여넣기를 누르세요.'); };
+        const done = () => { q('.pm-copy').textContent = T('Copied ✓', '복사됐어요 ✓'); msg(T('Now open LingoPet in the new place and tap “Paste my pet”.', '새 곳에서 링고펫을 열고 “펫 붙여넣기”를 누르세요.')); };
         const fail = () => { manualCopy(); };
         if (code && navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(done, fail); return; }
         if (navigator.clipboard && window.ClipboardItem && making) {
@@ -246,32 +248,32 @@
         let txt = '';
         try { if (navigator.clipboard && navigator.clipboard.readText) txt = await navigator.clipboard.readText(); } catch (e) { txt = ''; }
         if (/LINGOPET1:/.test(txt)) { bring(txt); return; }
-        manualPaste(txt ? 'The copied text is not a LingoPet code.' : '');
+        manualPaste(txt ? T('The copied text is not a LingoPet code.', '복사한 글자가 링고펫 코드가 아니에요.') : '');
       });
       function manualCopy() {      // 복사가 막히면: 코드를 보여 주고 직접 길게 눌러 복사
-        const q2 = sheet(`<h3>Copy this code <small>이 글자를 모두 복사하세요</small></h3><textarea class="pm-code" readonly rows="5"></textarea><button class="cta pm-sel" type="button">Select all</button><p class="pm-msg">Long-press the box → Copy. · 상자를 길게 누르고 복사</p>`);
+        const q2 = sheet(`<h3>${T('Copy this code', '이 글자를 모두 복사하세요')}</h3><textarea class="pm-code" readonly rows="5"></textarea><button class="cta pm-sel" type="button">${T('Select all', '모두 선택')}</button><p class="pm-msg">${T('Long-press the box → Copy.', '상자를 길게 누르고 복사를 눌러요.')}</p>`);
         const ta = q2('.pm-code'); ta.value = code || ''; q2('.pm-sel').addEventListener('click', () => { ta.focus(); ta.select(); try { document.execCommand('copy'); } catch (e) { /* 무시 */ } });
       }
     }
     function manualPaste(err) {
-      const q = sheet(`<h3>Paste my pet <small>펫 붙여넣기</small></h3><p class="pm-lead">Long-press the box and tap <b>Paste</b>. <small>상자를 길게 누르고 붙여넣기</small></p>
-        <textarea class="pm-code" rows="5" placeholder="LINGOPET1:…"></textarea><button class="cta pm-go" type="button">Bring my pet</button><p class="pm-msg bad" role="status" aria-live="polite">${err || ''}</p>`);
+      const q = sheet(`<h3>${T('Paste my pet', '펫 붙여넣기')}</h3><p class="pm-lead">${T('Long-press the box and tap <b>Paste</b>.', '상자를 길게 누르고 <b>붙여넣기</b>를 눌러요.')}</p>
+        <textarea class="pm-code" rows="5" placeholder="LINGOPET1:…"></textarea><button class="cta pm-go" type="button">${T('Bring my pet', '펫 가져오기')}</button><p class="pm-msg bad" role="status" aria-live="polite">${err || ''}</p>`);
       q('.pm-go').addEventListener('click', () => { Sound.tap(); bring(q('.pm-code').value); });
     }
     async function bring(txt) {
       const o = await Pet.readCode(txt);
-      if (!o) { manualPaste('This is not a LingoPet code. Copy it again. · 링고펫 코드가 아니에요.'); return; }
-      const nw = o.S.dog ? o.S.dog.name : (o.S.profile && o.S.profile.nick) || 'your pet';
+      if (!o) { manualPaste(T('This is not a LingoPet code. Copy it again.', '링고펫 코드가 아니에요. 다시 복사해 주세요.')); return; }
+      const nw = o.S.dog ? o.S.dog.name : (o.S.profile && o.S.profile.nick) || T('your pet', '내 펫');
       const go = async () => {
-        const q = sheet(`<h3>Bringing ${pmEsc(nw)}…</h3>`);
+        const q = sheet(`<h3>${T('Bringing ' + pmEsc(nw) + '…', pmEsc(nw) + ' 데려오는 중…')}</h3>`);
         const ok = await Pet.importData(o);
-        if (!ok) { sheet(`<h3>Could not save</h3><p class="pm-lead">Please try again. · 다시 해 주세요.</p>`); return; }
-        q('h3').textContent = `Welcome back, ${nw}!`; try { Sound.fanfare(); } catch (e) { /* 무시 */ }
+        if (!ok) { sheet(`<h3>${T('Could not save', '저장하지 못했어요')}</h3><p class="pm-lead">${T('Please try again.', '다시 해 주세요.')}</p>`); return; }
+        q('h3').textContent = T(`Welcome back, ${nw}!`, `${nw}, 어서 와요!`); try { Sound.fanfare(); } catch (e) { /* 무시 */ }
         setTimeout(() => { window.__skipExitSave = true; location.reload(); }, 1200);
       };
       if (has() && Pet.S.dog && !(Pet.S.dog.name === nw && Pet.S.dog.id === (o.S.dog || {}).id)) {
-        const q = sheet(`<h3>Replace the pet here?</h3><p class="pm-lead">This phone has <b>${pmEsc(Pet.S.dog.name)}</b>. Bring <b>${pmEsc(nw)}</b> instead? <small>지금 있는 펫 대신 가져올까요?</small></p>
-          <button class="cta pm-yes" type="button">Bring ${pmEsc(nw)}</button><button class="pm-sec pm-no" type="button">Cancel</button>`);
+        const q = sheet(`<h3>${T('Replace the pet here?', '여기 있는 펫을 바꿀까요?')}</h3><p class="pm-lead">${T('This phone has <b>' + pmEsc(Pet.S.dog.name) + '</b>. Bring <b>' + pmEsc(nw) + '</b> instead?', '이 폰의 펫 <b>' + pmEsc(Pet.S.dog.name) + '</b> 대신 <b>' + pmEsc(nw) + '</b> 데려올까요?')}</p>
+          <button class="cta pm-yes" type="button">${T('Bring ' + pmEsc(nw), pmEsc(nw) + ' 데려오기')}</button><button class="pm-sec pm-no" type="button">${T('Cancel', '취소')}</button>`);
         q('.pm-yes').addEventListener('click', () => { Sound.tap(); go(); }); q('.pm-no').addEventListener('click', () => { Sound.tap(); close(); });
       } else go();
     }

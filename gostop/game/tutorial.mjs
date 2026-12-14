@@ -247,7 +247,7 @@ export function openGoStopTutorial(root, { onClose } = {}) {
     i = Math.max(0, Math.min(N - 1, i)); if (i === cur) return;
     const first = cur < 0; cur = i; const t = ++token;
     const S = STEPS[i], built = S.build(ctx(t));
-    head.textContent = S.title; cap.textContent = S.cap || ''; sr.textContent = `${i + 1} / ${N}. ${S.title}. ${S.cap || ''}`;
+    head.textContent = S.title; cap.textContent = S.cap || ''; { const tr = (x) => (window.Lang && Lang.t ? Lang.t(x) : x); sr.textContent = `${i + 1} / ${N}. ${tr(S.title)}. ${tr(S.cap || '')}`; }
     stage.replaceChildren(built.el); stage.dataset.step = String(i);
     page.classList.remove('in-up', 'in-down'); void page.offsetWidth; if (!first && !reduced()) page.classList.add(dir > 0 ? 'in-up' : 'in-down');
     dots.querySelectorAll('i').forEach((d, k) => { d.className = k === i ? 'on' : k < i ? 'past' : ''; });

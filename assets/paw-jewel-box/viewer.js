@@ -63,7 +63,7 @@
     if (focus) box.slots[index].focus({ preventScroll: true });
     const earned = index < box.level;
     box.detailName.textContent = 'Lv. ' + (index + 1) + ' · ' + box.tiers[index];
-    box.detailState.textContent = earned ? 'Collected' : 'Unlocks at level ' + (index + 1);
+    box.detailState.textContent = earned ? (window.Lang ? Lang.pick({ en: 'Collected', ko: '획득' }) : 'Collected') : 'Unlocks at level ' + (index + 1);
   }
 
   function paint(box, animateFrom) {

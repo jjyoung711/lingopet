@@ -310,7 +310,7 @@
     mount(v, o) {
       const src = o.src || 'ko';
       const zl = src === 'zh' ? ZV.levelOf(o.level) : null;      // 228단계: 중국어는 아직 안 받은 단원도 있으니 이름·낱말 수만 먼저
-      const book = src === 'ja' ? RV_SRC.ja.book() : src === 'zh' ? { id: 'zh-' + o.level, name: zl.name, topics: () => zl.decks.map((d) => ({ id: 'zv-' + d.id, deck: d.id, name: d.nameEn, en: '', theme: d.nameKo, words: Array.from({ length: d.count }, () => ({})) })) }
+      const book = src === 'ja' ? RV_SRC.ja.book() : src === 'zh' ? { id: 'zh-' + o.level, name: zl.name, topics: () => zl.decks.map((d) => ({ id: 'zv-' + d.id, deck: d.id, name: ((typeof Lang !== 'undefined' && Lang.get() === 'ko' && d.nameKo) ? d.nameKo : d.nameEn), en: '', theme: d.nameKo, words: Array.from({ length: d.count }, () => ({})) })) }
         : TEXTBOOKS.find((b) => b.id === o.book) || TEXTBOOKS[0];
       const tps = book.topics(), G = GAMES.find((g) => g.id === o.game);
       const key = 'rv-range:' + book.id; let a = 0, b = tps.length - 1;
@@ -524,7 +524,7 @@
     mount(v) {
       Shell.title('Korean'); Shell.back(() => Shell.go(LangPick)); Sound.song('calm');      // 133단계: 한국어 공부 첫 화면의 뒤로 = 언어 고르기
       v.classList.add('scroll');
-      const wrap = h('section', 'hub');
+      const wrap = h('section', 'hub ko-hub');
       wrap.innerHTML = `<button class="tile-card hub-card hangul" type="button"><span class="hb-big" lang="ko">한글</span><span class="tx"><b>Hangul</b></span><span class="go">${ICON.go}</span></button>
         <button class="tile-card hub-card basic" type="button"><span class="hb-big" lang="ko">표현</span><span class="tx"><b>Basic Expressions</b><small class="hb-prog"></small></span><span class="go">${ICON.go}</span></button>
         <button class="tile-card hub-card vocab" type="button"><span class="hb-big" lang="ko">단어</span><span class="tx"><b>Vocabulary</b></span><span class="go">${ICON.go}</span></button>

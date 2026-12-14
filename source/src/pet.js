@@ -2222,6 +2222,10 @@
         if (fill) room.furn.append(fill);
       }
       const tongue = art.kind === 'water' ? feedingTongue(room.fx) : null;
+      // 햄스터: 고개를 숙이지 않고 서서 씨앗을 양손으로 쥐고 오물오물 먹음 (hold = frames.json 의 손 위치·순서)
+      const hold = art.kind === 'food' ? art.hold : null;
+      const seed = hold ? h('span','lp-seed st','') : null;
+      if (seed) { seed.hidden = true; room.fx.append(seed); }
       const adornments = [[room.body.querySelector('.pa-l:not(.none)'), 'head'],
         [room.dog.classList.contains('collar') && room.body.querySelector('.pet-acc'), 'neck']]
         .filter(([node]) => node);
@@ -2234,6 +2238,7 @@
         closed = true;
         actor.remove();
         tongue?.el.remove();
+        seed?.remove();
         if (behindBowl) {
           bowlParent?.append(spot.el);
           if (fill) fillParent?.append(fill);
@@ -2274,7 +2279,83 @@
         window.dispatchEvent(new CustomEvent('lingopet:feeding-frame',{detail}));
       };
       const wait = (ms) => life.wait(reduced ? Math.max(25,ms*.67) : ms);
+      // 스프라이트 좌표(0~1) → 방 좌표
+      const stagePoint = (pt) => {
+        const board = room.stage.getBoundingClientRect();
+        const {left,right,top,width,height} = room.spr.getBoundingClientRect();
+        return [(plan.dir > 0 ? left : right) - board.left + plan.dir * pt[0] * width, top - board.top + pt[1] * height];
+      };
+      const SEEDS = [['#725548',1],['#ebc377',0],['#d49c55',0]];
+      const placeSeed = (pt, scale, deg) => {
+        seed.style.left = pt[0] + 'px';
+        seed.style.top = pt[1] + 'px';
+        seed.style.transform = `translate(-50%,-50%) rotate(${deg}deg) scale(${scale})`;
+      };
+      const eatHeld = async () => {
+        const width = room.spr.getBoundingClientRect().width;
+        const len = Math.max(7, width * hold.size);
+        seed.style.width = len + 'px';
+        seed.style.height = len * .54 + 'px';
+        const deg = -plan.dir * hold.tilt, paw = stagePoint(hold.paw);
+        const hand = [paw[0], paw[1] - width * .03];
+        feedingPhase('food','eat');
+        show(0);
+        await wait(72);
+        for (const index of art.sequence.approach) {
+          if (!alive()) return false;
+          show(index);
+          await wait(100);
+        }
+        for (let round = 0; round < 3; round++) {
+          const [color,stripe] = SEEDS[round % SEEDS.length];
+          seed.style.background = color;
+          seed.classList.toggle('st', !!stripe);
+          // 그릇 쪽으로 살짝 숙여 씨앗 한 알을 집음
+          if (!alive()) return false;
+          show(hold.reach);
+          await wait(120);
+          onPulse?.({x:plan.contact[0],y:plan.contact[1],contact:plan.contact,level:Math.max(.03,1-(round+1)*.31),index:round,kind:'food'});
+          // 씨앗이 그릇에서 양손 사이로 올라옴
+          const from = plan.contact;
+          placeSeed(hand,1,deg);
+          seed.hidden = false;
+          seed.animate([
+            {transform:`translate(${from[0]-hand[0]}px,${from[1]-hand[1]}px) translate(-50%,-50%) rotate(${deg}deg) scale(.7)`,opacity:.2},
+            {transform:`translate(${(from[0]-hand[0])*.45}px,${(from[1]-hand[1])*.45-width*.07}px) translate(-50%,-50%) rotate(${deg}deg) scale(1)`,opacity:1,offset:.5},
+            {transform:`translate(0,0) translate(-50%,-50%) rotate(${deg}deg) scale(1)`,opacity:1}
+          ],{duration:reduced ? 90 : 150,easing:'ease-out'});
+          for (const index of hold.rise) {
+            if (!alive()) return false;
+            show(index);
+            await wait(80);
+          }
+          Sound.clip('eat',{gain:.7});
+          for (let bite = 0; bite < hold.nibbles; bite++) {
+            for (const [i,index] of hold.nibble.entries()) {
+              if (!alive()) return false;
+              show(index);
+              if (i === 0) {
+                // 한 입 베어 물 때마다 씨앗이 작아지고 부스러기가 떨어짐
+                const left = 1 - (bite + 1) / hold.nibbles;
+                placeSeed(hand,left * .85,deg);
+                const crumb = ['#D9B27A','#E8D2A6','#C9A66B'][(round + bite) % 3];
+                particle(mouth[0] + plan.dir * 3,mouth[1] + 7,`<i class="pr-kib" style="width:3px;height:3px;background:${crumb}"></i>`,'',
+                  plan.dir * (4 + bite * 2),9,260);
+              }
+              await wait(i === 0 ? 110 : 120);
+            }
+          }
+          seed.hidden = true;
+        }
+        for (const [i,index] of hold.recover.entries()) {
+          if (!alive()) return false;
+          show(index);
+          await wait([90,120,80][i] || 90);
+        }
+        return alive();
+      };
       try {
+        if (hold) return await eatHeld();
         feedingPhase(art.kind,art.kind === 'food' ? 'eat' : 'drink');
         show(0);
         await wait(72);

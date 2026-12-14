@@ -9,6 +9,7 @@
     const abs = (p) => { try { return new URL(p, document.baseURI).href; } catch (e) { return p; } };
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const HAN = /[㐀-鿿]/;
+    const zname = (d) => ((typeof Lang !== 'undefined' && Lang.get() === 'ko' && d.nameKo) ? d.nameKo : d.nameEn);      // 한국어 설정이면 주제 이름도 한국어로
     const TINT = ['#FFF1E6', '#EAF2FF', '#EEF7EC', '#F3EDFF', '#FFF4DB', '#E8F6F8', '#FDEDEF', '#EEF2F6'];
     /* ── 자료 ── */
     let CAT = null, catP = null;
@@ -28,7 +29,7 @@
     function topicOf(deck) {
       if (topics.has(deck.id)) return topics.get(deck.id);
       const u = UNIT.get(deck.id), words = u.words.map((x) => wordOf(x, deck)), L = levelOf(deck.level), i = L ? L.decks.findIndex((d) => d.id === deck.id) : 0;
-      const tp = { id: 'zv-' + deck.id, zv: true, lang: 'zh', deck: deck.id, level: deck.level, name: deck.nameEn, en: '', theme: deck.nameKo, tint: TINT[i % TINT.length], words, app: 'zh', noun: ['word', 'words'],
+      const tp = { id: 'zv-' + deck.id, zv: true, lang: 'zh', deck: deck.id, level: deck.level, name: zname(deck), en: '', theme: deck.nameKo, tint: TINT[i % TINT.length], words, app: 'zh', noun: ['word', 'words'],
         exit: () => Shell.go(Modes, tp) };
       topics.set(deck.id, tp); return tp;
     }
@@ -199,9 +200,9 @@
         const draw = () => catalog().then(() => {
           if (!LL || !LL.alive) return; const L = levelOf(level); grid.innerHTML = '';
           L.decks.forEach((d, i) => {
-            const card = h('button', 'tile-card toc-card zv-deck', `<div class="toc-art">${thumbs(pic3(level, i + 1))}</div><div class="toc-cap"><b>${esc(d.nameEn)}</b></div>`);
+            const card = h('button', 'tile-card toc-card zv-deck', `<div class="toc-art">${thumbs(pic3(level, i + 1))}</div><div class="toc-cap"><b>${esc(zname(d))}</b></div>`);
             card.type = 'button'; card.dataset.deck = d.id; card.style.setProperty('--tint', TINT[i % TINT.length]); card.style.setProperty('--i', i);
-            card.setAttribute('aria-label', `${d.nameEn}, ${d.count} words`);
+            card.setAttribute('aria-label', `${zname(d)}, ${d.count} words`);
             card.addEventListener('click', async () => {
               if (card.classList.contains('busy')) return; Sound.tap(); card.classList.add('busy');
               try { const tp = await open(d.id); if (LL && LL.alive) Shell.go(Modes, tp); }

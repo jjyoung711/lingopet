@@ -10,6 +10,8 @@
     const SPR = 0.084, SEP = 0.094, PRICE = 50, MAPPX = 1254;
     const THEMES = ['default', 'basic', 'modern', 'pure_white', 'oak', 'cozy_cabin', 'forest', 'jungle_haven', 'dancheong', 'gothic', 'baroque', 'royal', 'princess', 'ribbon', 'lavender', 'space', 'moon', 'brick_pop'];      // 외관 18종 (manifest.themes 순서 = 동률일 때 우선순위)
     const NAME = { basic: '베이직', modern: '모던 시티', pure_white: '퓨어 화이트', default: '낡은 집', oak: '코지 오크', cozy_cabin: '숲속 오두막', forest: '숲속 코티지', jungle_haven: '정글', dancheong: '단청 한옥', gothic: '고딕', baroque: '바로크', royal: '클래식 로열', princess: '공주', ribbon: '리본 궁전', lavender: '라벤더 드림', space: '우주', moon: '달 기지', brick_pop: '블록 팝' };
+    const NAME_EN = { basic: 'Basic', modern: 'Modern City', pure_white: 'Pure White', default: 'Old House', oak: 'Cozy Oak', cozy_cabin: 'Cozy Cabin', forest: 'Forest Cottage', jungle_haven: 'Jungle Haven', dancheong: 'Hanok Palace', gothic: 'Gothic', baroque: 'Baroque', royal: 'Classic Royal', princess: 'Princess', ribbon: 'Ribbon Palace', lavender: 'Lavender Dream', space: 'Space', moon: 'Moon Station', brick_pop: 'Brick Pop' };
+    const nm = (th) => ((typeof Lang !== 'undefined' && Lang.get() === 'en') ? NAME_EN[th] : NAME[th]) || NAME[th];
     const DIR = 'assets/village/';
     const img = (th) => DIR + 'houses/' + (THEMES.includes(th) ? th : 'default') + '.png';
     const H0 = 'h0';
@@ -57,7 +59,7 @@
       if (v && v.houses.some((o) => o.id !== ignore && Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) < SEP)) return { ok: false, why: 'near' };
       return { ok: true };
     }
-    const WHY = { ground: '여기에는 집을 지을 수 없어요', near: '다른 집과 너무 가까워요' };
+    const WHY = { ground: '여기에는 집을 지을 수 없어요', near: '다른 집과 너무 가까워요' };      // 화면에선 lang_dict_4가 영어로
     /* 추천점 중 비어 있는 것 (처음 집 추첨 · 이전/다음 집터 버튼) */
     const freePlots = (S, ignore) => VILLAGE_GEO.plots.filter((p) => check(S, p.x, p.y, ignore).ok);
 
@@ -85,7 +87,7 @@
     }
     function exterior(S, house) {
       const { out, total } = votes(S, house), th = pickTheme(out, total, house.th), n = total ? out[th] : 0;
-      return { th, name: NAME[th], n, total, pct: total ? Math.round((n / total) * 100) : 0 };
+      return { th, name: nm(th), n, total, pct: total ? Math.round((n / total) * 100) : 0 };
     }
     /* 저장된 외관을 다시 계산해 바뀌었으면 고침 (위치·크기는 그대로) */
     function sync(S) {
@@ -93,7 +95,7 @@
       v.houses.forEach((h) => { const e = exterior(S, h); if (h.th !== e.th) { h.th = e.th; ch = true; } });
       return ch;
     }
-    const label = (e) => (e.total ? `${e.name} · ${e.pct}%` : '낡은 집');
+    const label = (e) => (e.total ? `${e.name} · ${e.pct}%` : nm('default'));
 
     /* ── 처음 한 번: 첫 집 (기존 계정은 예전 방·펫이 그대로 연결) ── */
     function seedOf(S) { return String((S.profile && (S.profile.id || S.profile.created || S.profile.name)) || (S.dog && S.dog.id) || S.created || 'lingopet'); }
@@ -160,7 +162,7 @@
     }
     const notify = () => subs.forEach((f) => { try { f(); } catch (e) { /* 무시 */ } });
     return {
-      THEMES, NAME, SPR, SEP, PRICE, MAPPX, WHY, img, H0,
+      THEMES, NAME, nm, SPR, SEP, PRICE, MAPPX, WHY, img, H0,
       state: V, houseOf: byId, resId, curId, cur, isFirst, homes, decoOf, bathOf, resHomes, resDeco,
       check, freePlots, exterior, label, sync, ensure, firstHouse, buy, moveIn, reconcile, speciesOf, votes, pickTheme, auto,
       setView(id) { view = id && id !== resId(typeof Pet !== 'undefined' ? Pet.S : {}) ? id : null; notify(); },

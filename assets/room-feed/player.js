@@ -39,7 +39,7 @@
     if (image.naturalWidth !== grid[0] * size || image.naturalHeight !== grid[1] * size) {
       throw new Error('Feeding atlas dimensions do not match the frame grid');
     }
-    return {...definition, sequence, size, grid, padding, image, breed, age, kind};
+    return {...definition, sequence: definition.sequence ?? sequence, size, grid, padding, image, breed, age, kind};
   }
 
   function mount(sprite, art) {

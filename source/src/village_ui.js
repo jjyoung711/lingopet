@@ -76,7 +76,7 @@
     /* 지금 집을 바꾸려는 이사 (확인 창) */
     function confirmMove(id, done) {
       const S = Pet.S, D = S.dog, name = D && D.name ? D.name : '';
-      const el = h('div', 'vm-dlg', `<div class="vm-dlg-sh"></div><div class="vm-dlg-box" role="dialog" aria-modal="true"><p>${esc2(name)}${gwa(name)} 함께<br>이 집으로 이사할까요?</p><div class="vm-dlg-btns"><button type="button" class="no" aria-label="Cancel">${I.x}</button><button type="button" class="yes">이사하기</button></div></div>`);
+      const el = h('div', 'vm-dlg', `<div class="vm-dlg-sh"></div><div class="vm-dlg-box" role="dialog" aria-modal="true"><p>${(typeof Lang !== 'undefined' && Lang.get() === 'en') ? `Move into this house<br>with ${esc2(name)}?` : `${esc2(name)}${gwa(name)} 함께<br>이 집으로 이사할까요?`}</p><div class="vm-dlg-btns"><button type="button" class="no" aria-label="Cancel">${I.x}</button><button type="button" class="yes">이사하기</button></div></div>`);
       document.body.appendChild(el);
       const close = () => { el.remove(); };
       el.querySelector('.vm-dlg-sh').addEventListener('click', close);
@@ -243,7 +243,7 @@
         o = o || {}; const vl = o.vl || {}, p = o.pet || null;
         const list = (Array.isArray(vl.h) ? vl.h : []).map((a, i) => (Array.isArray(a) && isFinite(a[0]) && isFinite(a[1]) && a[0] >= 0 && a[0] <= 1 && a[1] >= 0 && a[1] <= 1 ? { i, x: +a[0], y: +a[1], th: Village.THEMES.includes(a[2]) ? a[2] : 'default' } : null)).filter(Boolean);
         const rid = list.some((H) => H.i === vl.r) ? vl.r : (list[0] ? list[0].i : -1), face = p && p.breed ? `icons/pets/${esc2(p.breed)}-192.png` : '';
-        Shell.title(String(o.nick || '') + '의 섬마을'); Shell.back(() => { if (o.back) o.back(); else Shell.go(Room, {}); }); Sound.song('calm');
+        Shell.title((typeof Lang !== 'undefined' && Lang.get() === 'en') ? String(o.nick || '') + "'s Island Village" : String(o.nick || '') + '의 섬마을'); Shell.back(() => { if (o.back) o.back(); else Shell.go(Room, {}); }); Sound.song('calm');
         v.classList.add('scroll');
         const root = h('section', 'vm');
         root.innerHTML = `<div class="vm-wrap"><div class="vm-view"><div class="vm-stage"><img class="vm-island" src="${A}map/island.webp" alt="" draggable="false"><div class="vm-houses"></div></div></div>
@@ -252,7 +252,7 @@
         v.appendChild(root);
         const view = root.querySelector('.vm-view'), stage = root.querySelector('.vm-stage'), pins = root.querySelector('.vm-houses'), chips = root.querySelector('.vm-chips'), card = root.querySelector('.vm-card');
         let sel = rid;
-        const name = (th) => esc2(Village.NAME[th] || Village.NAME.default || '');
+        const name = (th) => esc2(Village.nm(th) || Village.nm('default') || '');
         const zm = zoomer(view, stage);
         const setZoom = (n) => zm.set(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, n))]);
         function focusOn(x, y) { const w = view.scrollWidth; view.scrollTo({ left: x * w - view.clientWidth / 2, top: y * w - view.clientHeight / 2, behavior: 'smooth' }); }

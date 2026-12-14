@@ -2,14 +2,15 @@
      · 사용 시간 = 앱을 켜 두고 쓰고 있던 시간 (어느 화면이든, 탭이 보이고 60초 안에 입력이 있을 때)
      · 코인 = 그날 얻은 코인 (정답 +1, 7-Day Streak +100, 가입 선물). 날짜를 누르면 잃은 코인·마친 게임 수도 보임
      · 기록은 사용자 문서의 days 칸 (계정마다) */
+  const KO = () => typeof Lang !== 'undefined' && Lang.get() === 'ko';      // 한국어 설정이면 분·시간
   const StatsCore = (() => {
     const pad = (n) => String(n).padStart(2, '0');
     const key = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
     /* 0 → '' · 1분 미만 → 1m · 59분 → 59m · 65분 → 1h 5m · 120분 → 2h */
     function fmt(ms) {
       if (!(ms > 0)) return '';
-      const m = Math.max(1, Math.round(ms / 60000));
-      return m < 60 ? m + 'm' : Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : '');
+      const m = Math.max(1, Math.round(ms / 60000)), k = KO(), U = k ? ['분', '시간'] : ['m', 'h'];
+      return m < 60 ? m + U[0] : Math.floor(m / 60) + U[1] + (m % 60 ? ' ' + (m % 60) + U[0] : '');
     }
     /* 한 달: 1일의 요일(0 = 일요일), 날짜 칸, 합계 */
     function month(dayOf, y, m, todayKey) {
@@ -55,7 +56,7 @@
           if (!q('.st-day')) return;      // 28단계: 아래 하루 요약 카드는 뺌 (달력 칸에 시간·코인이 이미 있음)
           const dt = new Date(c.key + 'T12:00:00'), title = `${WD[dt.getDay()]}, ${MONTHS[dt.getMonth()].slice(0, 3)} ${dt.getDate()}`;
           q('.st-day').innerHTML = `<h3>${title}${c.today ? ' <small>Today</small>' : ''}</h3>` + (c.on
-            ? `<ul><li><span class="ic tm">${ICON_CLOCK}</span><span>Time in the app</span><b>${StatsCore.fmt(c.ms) || '0m'}</b></li>
+            ? `<ul><li><span class="ic tm">${ICON_CLOCK}</span><span>Time in the app</span><b>${StatsCore.fmt(c.ms) || (KO() ? '0분' : '0m')}</b></li>
                <li><span class="ic">${coinIc()}</span><span>Coins earned</span><b class="pos">+${c.earn}</b></li>
                ${c.lost ? `<li><span class="ic">${coinIc()}</span><span>Coins lost</span><b class="neg">−${c.lost}</b></li>` : ''}      <!-- 205단계: 이제 코인은 깎이지 않음 (예전 기록이 있을 때만) -->
                <li><span class="ic done">${CHECK_IC}</span><span>Games finished</span><b>${c.done}</b></li></ul>`
@@ -65,7 +66,7 @@
           const M = StatsCore.month((k) => Pet.day(k), y, m, PetCore.dayKey(Pet.now()));
           q('.st-month').textContent = `${MONTHS[m]} ${y}`;
           q('.st-prev').disabled = ym() <= minYM; q('.st-next').disabled = ym() >= maxYM;
-          q('.st-sum').innerHTML = `<div><span class="ic tm">${ICON_CLOCK}</span><b>${StatsCore.fmt(M.total.ms) || '0m'}</b></div>
+          q('.st-sum').innerHTML = `<div><span class="ic tm">${ICON_CLOCK}</span><b>${StatsCore.fmt(M.total.ms) || (KO() ? '0분' : '0m')}</b></div>
             <div><span class="ic">${coinIc()}</span><b>${M.total.earn}</b></div>
             <div><span class="ic cal">${ICON_CAL}</span><b>${M.total.days}</b></div>`;
           const grid = q('.st-grid'); grid.replaceChildren();
@@ -77,7 +78,7 @@
             const b = h('button', 'st-cell' + (c.on ? ' on' : '') + (c.today ? ' today' : '') + (c.future ? ' future' : '') + (c.key === sel ? ' sel' : ''),
               `<b>${c.d}</b>${t ? `<span class="tm">${t}</span>` : ''}${c.earn ? `<span class="cn">${coinIc()}${c.earn}</span>` : ''}${fl ? `<i class="fl" aria-hidden="true">${TAB_IC.progress}</i>` : ''}`);
             b.type = 'button'; b.dataset.k = c.key; b.setAttribute('role', 'gridcell');
-            b.setAttribute('aria-label', `${MONTHS[m]} ${c.d}${c.today ? ', today' : ''}: ${c.on ? `${t || '0 minutes'} in the app, ${c.earn} coins earned` : 'no study'}${fl ? ', streak' : ''}`);
+            b.setAttribute('aria-label', `${MONTHS[m]} ${c.d}${c.today ? ', today' : ''}: ${c.on ? `${t || (KO() ? '0분' : '0 minutes')} in the app, ${c.earn} coins earned` : 'no study'}${fl ? ', streak' : ''}`);
             b.setAttribute('aria-pressed', String(c.key === sel));
             b.addEventListener('click', () => { if (sel === c.key) return; Sound.tap(); sel = c.key; render(); });
             grid.appendChild(b);

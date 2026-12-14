@@ -23,6 +23,9 @@ vs = vs[:vs.index("open('/home/claude/snu/build2/index.html'")]
 vs = vs.replace("rd('dogs.js') + rd('sounds.js')", "rd('dogs.js') + rd('ui_icons_meta.js') + rd('ui_icons_more.js') + rd('ui_icons_shop.js') + rd('fit_meta.js') + rd('pet_sheets.js') + rd('baby_meta.js') + rd('other_meta.js') + rd('baby.js') + rd('sounds.js')")      # 86단계: 방 아이콘 7개
 vs = vs.replace("rd('srs.js') + rd('pet.js')", "rd('srs.js') + rd('act_meta.js') + rd('clip_meta.js') + rd('acc_meta.js') + rd('baby_acc_meta.js') + rd('acc.js') + rd('bowl_meta.js') + rd('ptoys.js') + rd('play_meta.js') + rd('pickup_link.js') + rd('pet.js') + rd('cabinet.js') + rd('picnic_data.js') + rd('yard_play.js') + rd('picnic.js') + rd('bathroom.js') + rd('grad_meta.js') + rd('grad_frames_meta.js') + rd('grad.js') + rd('album.js') + rd('quest.js') + rd('village_ui.js') + rd('farm_model.js') + rd('farm_core.js') + rd('farm_trade.js') + rd('farm.js') + rd('osk.js')")      # 171단계: 졸업      # 156단계: 강아지 액세서리
 vs = vs.replace("rd('swipe.js')", "rd('swipe.js') + rd('walk_meta.js') + rd('walk2_meta.js') + rd('walk.js') + rd('inapp.js')")      # 80단계: 산책
+import glob as _glob
+_LANG = ['lang.js'] + sorted(os.path.basename(x) for x in _glob.glob('/home/claude/hub/src/lang_dict_*.js'))
+vs = vs.replace("rd('core.js') + ", "".join("rd('%s') + " % x for x in _LANG) + "rd('core.js') + ")      # 12.77.6: 앱 언어 (English / 한국어) — 맨 앞에서 불러야 모든 화면 글자가 바뀜
 vs = vs.replace("rd('core.js') + ", "rd('core.js') + rd('deck_core.js') + rd('home_rooms.js') + rd('furn_styles.js') + rd('furn_atlas.js') + rd('home_fx.js') + rd('bowl2_meta.js') + rd('cabinet_meta.js') + rd('home_items.js') + rd('village_geo.js') + rd('village.js') + rd('home_core.js') + rd('deco_core.js') + ")
 ns = {}
 exec(vs, ns)
