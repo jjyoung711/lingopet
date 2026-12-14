@@ -123,13 +123,13 @@
       const own = Pet.leashes().own, bal = Pet.S.coins.balance, W = PET_CONFIG.walk, bags = Pet.bags();
       let pend = Pet.walkPend(); if (pend && pend.petId !== D.id) { Pet.pendClear(); pend = null; }      // 다른 펫의 산책은 이어 가지 않음
       const sec = h('section', 'walk-prep');
-      sec.innerHTML = `<h2 class="h-title wk-h">Go for a walk <span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${IC.love}+${W.aff}</span></h2>
+      sec.innerHTML = `
         <div class="lsh-shop wk-sup">
           <div class="tile-card lsh-buy">${leashPic('mint', 76)}${own ? '<span class="dc-eq">Owned</span>' : `<button class="buy lsh-b${bal < W.price ? ' short' : ''}" type="button" aria-label="Buy a leash for ${W.price} coins">${coinIc()}<span>${W.price}</span></button>`}</div>
           <div class="tile-card lsh-buy wk-bagc"><span class="wk-bagic" role="img" aria-label="Poop Bag">${BAG_IC}</span><span class="have" aria-label="You have ${bags}">×${bags}</span><button class="buy bag-b${bal < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button></div>
         </div>
         <p class="walk-msg" role="status">${note || ''}</p>
-        <button class="cta walk-go" type="button"${own ? '' : ' disabled'}>${pend ? 'Continue walk' : 'Start walk'}</button>`;
+        <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' disabled'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${IC.love}+${W.aff}</span></button>`;
       v.replaceChildren(sec);
       let lock = false;
       const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
@@ -245,12 +245,11 @@
         if (me.music) { me.music = false; setTimeout(() => music(false), 1200); }      // 도착하고 조금 뒤 원래 곡으로
         const r = Pet.walkDone(me.walkId, me.petId, me.leash);              // 목줄 1회 차감 + 애정도 +20 (같은 walkId는 한 번만)
         window.__walkDone = (window.__walkDone || 0) + (r.ok ? 1 : 0);
-        const card = h('div', 'wk-done', r.ok
-          ? `<b class="wk-big">Walk complete!</b><span class="wk-aff"><i class="wk-hrt" aria-hidden="true">❤</i> Affection +${Math.round(r.gain)}${r.value >= 99.5 ? ' · full!' : ''}</span><button class="cta" type="button">Back to my pet</button>`
-          : `<b class="wk-big">Welcome home!</b><span class="wk-lsh">This walk was already counted.</span><button class="cta" type="button">Back to my pet</button>`);
+        /* 12.77.12: 끝 카드 = 애정도 아이콘 + 숫자만 (글씨·단추 없음) → 2초 뒤 저절로 홈으로. 숫자는 산책 보상(+20) 그대로 보여줌 */
+        const WA = r.ok ? PET_CONFIG.walk.aff : 0, card = h('div', 'wk-done wk-done-n', `<span class="sh-aff wk-aff${r.ok ? '' : ' off'}" aria-label="Affection +${WA}">${IC.love}<b>+${WA}</b></span>`);
         E.stage.appendChild(card); window.__walkLog = me.log;
         if (r.ok) { Sound.success && Sound.success(); }
-        card.querySelector('.cta').addEventListener('click', () => { Sound.tap(); leave(); });
+        const myTok = tok; setTimeout(() => { if (tok === myTok && v && v.isConnected) leave(); }, 2000);
         S = null;
       }
     }

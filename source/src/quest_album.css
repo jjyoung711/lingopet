@@ -446,3 +446,6 @@
 .pr-room .rm-ent img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .pr-room .rm-ent[data-art="img"] svg{display:none}
 .vs-room .rm-ent{pointer-events:none;cursor:default}.vs-room .pr-grads{z-index:2}
+
+.pr-dmenu .dm-b{gap:0;width:auto;padding:4px 10px}
+.pr-dmenu .dm-b>svg,.pr-dmenu .dm-b .sc-ic{width:48px;height:46px}

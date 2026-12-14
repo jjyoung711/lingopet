@@ -200,7 +200,7 @@
       unmount() { if (alOff) { alOff(); alOff = null; } const vv = document.getElementById('view'); if (vv) vv.classList.remove('al-view'); },
     };
     /* 크게 보기 (손가락·기울기에 따라 반짝임) */
-    /* 323단계: 포토카드를 그림 파일로 폰에 저장 — 카드 그림 + 별 + 아래 띠(내 펫 이름 · 받은 날짜). 아이폰은 공유 창(사진에 저장), 그 밖에는 내려받기(갤러리 Download) */
+    /* 323단계: 포토카드를 그림 파일로 폰에 저장 — 카드 그림 + 별 + 아래 띠(내 펫 이름 · 받은 날짜). 폰·태블릿은 공유 창(사진 앨범에 저장), 컴퓨터는 내려받기 */
     const SAVE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>';
     const petNameNow = () => { try { return (Pet.S.dog && Pet.S.dog.name) || ''; } catch (e) { return ''; } };
     async function cardBlob(c) {
@@ -228,9 +228,9 @@
         const d = new Date(c.t || Date.now()), ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         const nm = (petNameNow() || 'LingoPet').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'LingoPet';
         const file = new File([blob], `${nm}-${ymd}.png`, { type: 'image/png' });
-        const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const phone = /iP(hone|ad|od)|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);      // 폰·태블릿은 공유 창(사진·갤러리에 저장), 컴퓨터는 내려받기
         let done = false;
-        if (ios && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); done = true; } catch (e) { if (e && e.name === 'AbortError') { btn.classList.remove('busy'); return; } } }
+        if (phone && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); done = true; } catch (e) { if (e && e.name === 'AbortError') { btn.classList.remove('busy'); return; } } }
         if (!done) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
         try { Sound.chime(); } catch (e) { /* 무시 */ }
         btn.classList.add('ok'); setTimeout(() => btn.classList.remove('ok'), 1600);

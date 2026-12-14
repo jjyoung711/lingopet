@@ -4,6 +4,10 @@
 //   · 단계에 들어갈 때 짧은 움직임 한 번 → 멈춰도 뜻이 남게 이름표·숫자를 화면에 남김 · 다시 보기(↻) · 모션 감소면 바로 끝 모습
 import * as R from './rules.mjs';
 import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, crumple, popPoints, Snd } from './cards.mjs';
+const HOLD = 3000;      // 설명 하나를 읽는 시간 — 바뀐 뒤 최소 3초
+let capAt = 0;
+const mark = (quiet) => { capAt = performance.now(); if (!quiet) { try { Snd.bell(1175, 0.05, 0.14); } catch (e) { /* 무시 */ } } };      // 설명이 바뀔 때 가벼운 딩 + 바뀐 시각 기록 (quiet: 소리 없이 시각만)
+const hold = (ms = HOLD) => wait(Math.max(0, ms - (performance.now() - capAt)));      // 설명이 바뀐 지 ms가 될 때까지 기다림
 const kc = (c) => { const k = document.createElement('i'); k.className = 'kc sc-' + c.s; k.innerHTML = `<img src="${ART(c)}" alt=""><b>${c.r}</b>`; return k; };      // 324: 게임 친구 칸과 같은 작은 카드
 
 const ALT2 = {}, PETS = ['pom', 'golden', 'ragdoll', 'hamster', 'lop', 'korshort', 'capybara', 'shihtzu', 'siamese', 'panda', 'yorkie', 'red_panda']; let petK = 0;
@@ -58,7 +62,7 @@ const actChip = (k, on) => h('span', 'tact ' + k + (on ? ' on' : ''), '<b>' + { 
 const eqRow = (box, cls, left, right, label) => { const r = h('div', 'teq ' + cls); const l = h('span', 'tq-l'), m = h('i', 'tq-eq', '='), rr = h('span', 'tq-r'); left(l); right(rr); r.append(l, m, rr, h('b', 'tq-lab', label)); box.append(r); return r; };
 const zbox = () => h('section', 'tbonus tzoom slim');
 const reveal = {      // 칸을 하나씩 켬 (숫자 읽기·목표 단계 공통)
-  async play(o, t) { o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on')); for (const x of o.rows) { await wait(x === o.rows[0] ? 500 : 1600); if (t()) return; x.classList.add('on'); } },      // 324: 2초에 하나씩
+  async play(o, t) { o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on')); for (const x of o.rows) { const first = x === o.rows[0]; await (first ? wait(500) : hold()); if (t()) return; x.classList.add('on'); mark(first); } },      // 칸 하나(설명 하나)에 3초씩
   end(o) { o.boxes.forEach((x) => x.classList.add('on')); o.rows.forEach((x) => x.classList.add('on')); },
 };
 const tipBox = (st, cls, ic, title) => { const b = h('section', 'tbonus ttip ' + cls); if (title) b.append(h('h3', '', `<i class="tic">${ic}</i>${title}`)); st.append(b); return b; };      // 324: 쪽 제목과 겹치는 상자 제목은 안 씀
@@ -132,8 +136,8 @@ export function openTutorial(root, { onClose }) {
         return { rows: [seats, sh, al, hd], cap: pg.cap };
       },
       async play(o, t) {      // 324: 친구 칸 → 진열대 → 내 앨범(별 모으기) → 내 카드, 하나에 2초씩 천천히 (설명 글도 같이 바뀜)
-        for (let k = 0; k < o.rows.length; k++) { if (t()) return; o.rows.forEach((x, i) => x.classList.toggle('hi', i === k)); o.cap.textContent = S1CAP[k]; say(S1CAP[k]); await wait(1600); }
-        if (!t()) { o.rows.forEach((x) => x.classList.remove('hi')); o.cap.textContent = S1CAP[0]; }
+        for (let k = 0; k < o.rows.length; k++) { if (t()) return; o.rows.forEach((x, i) => x.classList.toggle('hi', i === k)); o.cap.textContent = S1CAP[k]; say(S1CAP[k]); mark(k === 0); await hold(); }
+        if (!t()) { o.rows.forEach((x) => x.classList.remove('hi')); o.cap.textContent = S1CAP[0]; mark(); }
       },
       end(o) { o.rows.forEach((x) => x.classList.remove('hi')); o.cap.textContent = S1CAP[0]; },
       text: '맨 위에는 나와 친구의 자리가 있어요. 가운데 진열대는 모두가 함께 써요. 그 아래는 내 앨범이고, 맨 아래는 내 카드예요.',
@@ -232,15 +236,15 @@ export function openTutorial(root, { onClose }) {
         return { fr, tidy, want, junk, add, sh, cap: pg.cap };
       },
       async play(o, t) {
-        const cap = (k) => { o.cap.textContent = TIDY[k]; say(TIDY[k]); };
-        o.fr.classList.add('hi'); cap(0); await wait(1600); if (t()) return;
-        o.fr.classList.remove('hi'); o.want.el.classList.add('sel', 'hi'); cap(1); await wait(1600); if (t()) return;
-        o.tidy.classList.add('on'); o.junk.el.classList.add('sel', 'hi'); cap(2); await wait(1600); if (t()) return;
+        const cap = (k) => { o.cap.textContent = TIDY[k]; say(TIDY[k]); mark(k === 0); };
+        o.fr.classList.add('hi'); cap(0); await hold(); if (t()) return;
+        o.fr.classList.remove('hi'); o.want.el.classList.add('sel', 'hi'); cap(1); await hold(); if (t()) return;
+        o.tidy.classList.add('on'); o.junk.el.classList.add('sel', 'hi'); cap(2); await hold(); if (t()) return;
         o.want.el.classList.remove('hi'); o.junk.el.classList.remove('hi');
         const fr = [o.junk, o.want].map((c) => rect(c.el));      // 324: 두 장이 그 자리에서 구겨지며 사라짐
         [o.junk, o.want].forEach((c) => { c.el.style.visibility = 'hidden'; });
         Snd.crumple(); await Promise.all([o.junk, o.want].map((c, i) => crumple(layer, c, fr[i], { delay: i * 90 }))); if (t()) return;
-        this.end(o);
+        mark(); this.end(o);
       },
       end(o) { if (!o.done) { o.done = true; o.junk.el.remove(); o.want.el.remove(); o.sh.append(cardEl(o.add, 'enter')); } o.fr.classList.remove('hi'); o.tidy.classList.add('on'); o.cap.textContent = TIDY[3]; },
       text: '정리는 내 카드 한 장과 진열대 카드 한 장을 함께 버리는 거예요. 친구가 모으는 컬러의 카드를 진열대에서 치워서, 친구를 막을 때 써요.',
@@ -278,14 +282,14 @@ export function openTutorial(root, { onClose }) {
         return { me, fr, same, extra, cap: pg.cap };
       },
       async play(o, t) {
-        const cap = (k) => { o.cap.textContent = KINGCAP[k]; say(KINGCAP[k]); };
+        const cap = (k) => { o.cap.textContent = KINGCAP[k]; say(KINGCAP[k]); mark(k === 0); };
         const count = async (el, n) => { for (let i = 1; i <= n; i++) { el.textContent = i; await wait(170); if (t()) return; } };
         this.reset(o);
-        o.me.ln.classList.add('on', 'hi'); cap(0); await count(o.me.sum, 6); await wait(800); if (t()) return;
-        o.me.ln.classList.remove('hi'); o.fr.ln.classList.add('on', 'hi'); cap(1); await count(o.fr.sum, 4); await wait(1040); if (t()) return;
-        o.fr.ln.classList.remove('hi'); o.me.ln.classList.add('win', 'hi'); o.me.got.innerHTML = `<i class="crown">${IC.crown}</i>+${R.KING}`; cap(2); Snd.play('clack', 0.2); await wait(1760); if (t()) return;
-        o.fr.rw.append(o.extra.el || (o.extra.el = cardEl(o.extra))); o.fr.sum.textContent = 6; o.me.ln.classList.remove('win'); o.me.got.innerHTML = ''; o.same.textContent = '별이 같으면 왕이 없어요.'; o.same.classList.add('hit'); o.fr.ln.classList.add('hi'); cap(3); await wait(2080); if (t()) return;
-        this.end(o);
+        o.me.ln.classList.add('on', 'hi'); cap(0); await count(o.me.sum, 6); await hold(); if (t()) return;
+        o.me.ln.classList.remove('hi'); o.fr.ln.classList.add('on', 'hi'); cap(1); await count(o.fr.sum, 4); await hold(); if (t()) return;
+        o.fr.ln.classList.remove('hi'); o.me.ln.classList.add('win', 'hi'); o.me.got.innerHTML = `<i class="crown">${IC.crown}</i>+${R.KING}`; cap(2); Snd.play('clack', 0.2); await hold(); if (t()) return;
+        o.fr.rw.append(o.extra.el || (o.extra.el = cardEl(o.extra))); o.fr.sum.textContent = 6; o.me.ln.classList.remove('win'); o.me.got.innerHTML = ''; o.same.textContent = '별이 같으면 왕이 없어요.'; o.same.classList.add('hit'); o.fr.ln.classList.add('hi'); cap(3); await hold(); if (t()) return;
+        mark(); this.end(o);
       },
       reset(o) { o.me.ln.classList.remove('hi'); o.fr.ln.classList.remove('hi'); o.me.ln.classList.remove('on', 'win'); o.fr.ln.classList.remove('on'); o.me.sum.textContent = 0; o.fr.sum.textContent = 0; o.me.got.innerHTML = ''; o.same.textContent = ''; o.same.classList.remove('hit'); if (o.extra.el) o.extra.el.remove(); },
       end(o) { if (o.extra.el) o.extra.el.remove(); o.me.ln.classList.remove('hi'); o.fr.ln.classList.remove('hi'); o.me.ln.classList.add('on', 'win'); o.fr.ln.classList.add('on'); o.me.sum.textContent = 6; o.fr.sum.textContent = 4; o.me.got.innerHTML = `<i class="crown">${IC.crown}</i>+${R.KING}`; o.same.textContent = '별이 같으면 왕이 없어요.'; o.same.classList.remove('hit'); o.cap.textContent = KINGCAP[4]; },
@@ -331,8 +335,8 @@ export function openTutorial(root, { onClose }) {
       },
       async play(o, t) {
         o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on'));
-        for (let k = 0; k < o.rows.length; k++) { await wait(k ? 1600 : 500); if (t()) return; o.hiOf.forEach((x, i) => [].concat(x || []).forEach((e) => e.classList.toggle('zhi', i === k))); o.rows[k].classList.add('on'); }
-        await wait(900); if (!t()) o.hiOf.forEach((x) => [].concat(x || []).forEach((e) => e.classList.remove('zhi')));
+        for (let k = 0; k < o.rows.length; k++) { await (k ? hold() : wait(500)); if (t()) return; o.hiOf.forEach((x, i) => [].concat(x || []).forEach((e) => e.classList.toggle('zhi', i === k))); o.rows[k].classList.add('on'); mark(k === 0); }
+        await hold(); if (!t()) o.hiOf.forEach((x) => [].concat(x || []).forEach((e) => e.classList.remove('zhi')));
       },
       end(o) { reveal.end(o); o.hiOf.forEach((x) => [].concat(x || []).forEach((e) => e.classList.remove('zhi'))); },
       text: `친구 칸에서 큰 숫자는 친구의 점수예요. 작은 카드는 친구가 진열대에서 가져간 카드예요. ${FRCAP}`,
@@ -350,8 +354,8 @@ export function openTutorial(root, { onClose }) {
       },
       async play(o, t) {
         o.rows.forEach((x) => x.classList.remove('on')); o.boxes.forEach((x) => x.classList.add('on'));
-        for (let k = 0; k < o.rows.length; k++) { await wait(k ? 1600 : 500); if (t()) return; o.hiOf.forEach((x, i) => x && x.classList.toggle('zhi', i === k)); o.rows[k].classList.add('on'); }
-        await wait(900); if (!t()) o.hiOf.forEach((x) => x && x.classList.remove('zhi'));
+        for (let k = 0; k < o.rows.length; k++) { await (k ? hold() : wait(500)); if (t()) return; o.hiOf.forEach((x, i) => x && x.classList.toggle('zhi', i === k)); o.rows[k].classList.add('on'); mark(k === 0); }
+        await hold(); if (!t()) o.hiOf.forEach((x) => x && x.classList.remove('zhi'));
       },
       end(o) { reveal.end(o); o.hiOf.forEach((x) => x && x.classList.remove('zhi')); },
       text: '내 앨범 칸에서 큰 숫자는 내가 그 컬러에 붙인 별의 합이에요. 컬러 작은 숫자는 친구가 붙인 별의 합이고, 왕관은 지금 그 컬러의 왕이라는 뜻이에요.',
@@ -371,17 +375,17 @@ export function openTutorial(root, { onClose }) {
         return { sh, pw, pile, nx, nxc, gone, top, nxt, cnt: pile.querySelector('b'), cap: pg.cap };
       },
       async play(o, t) {
-        const cap = (k) => { o.cap.textContent = DECKCAP[k]; say(DECKCAP[k]); };
-        o.pw.classList.add('hi'); cap(0); await wait(1600); if (t()) return;
-        o.pw.classList.remove('hi'); o.nx.classList.add('zhi'); cap(1); await wait(1600); if (t()) return;
+        const cap = (k) => { o.cap.textContent = DECKCAP[k]; say(DECKCAP[k]); mark(k === 0); };
+        o.pw.classList.add('hi'); cap(0); await hold(); if (t()) return;
+        o.pw.classList.remove('hi'); o.nx.classList.add('zhi'); cap(1); await hold(); if (t()) return;
         o.nx.classList.remove('zhi'); o.gone.el.classList.add('sel', 'hi'); cap(2); await wait(1300); if (t()) return; o.gone.el.classList.remove('hi');
         { const r = rect(o.gone.el); o.gone.el.style.visibility = 'hidden'; await fly(layer, o.gone, r, { left: r.left, top: -r.height - 40, width: r.width, height: r.height }, { scale: 0.7, ms: 650 }); if (t()) return; o.gone.el.remove(); }
-        await wait(1040); if (t()) return;
+        await hold(); if (t()) return;
         cap(3);
         { const fr = rect(o.nx.firstElementChild), last = rect(o.sh.lastElementChild), to = { left: last.left + last.width + 6, top: last.top, width: last.width, height: last.height };
           o.nx.firstElementChild.style.visibility = 'hidden';
           await fly(layer, o.top, { left: fr.left, top: fr.top, width: last.width, height: last.height }, to, { scale: 1, ms: 700 }); if (t()) return; }
-        Snd.play('clack', 0.3); this.end(o); await wait(1440); if (t()) return; o.cap.textContent = DECKCAP[4];
+        Snd.play('clack', 0.3); this.end(o); await hold(); if (t()) return; o.cap.textContent = DECKCAP[4]; mark();
       },
       end(o) { if (!o.done) { o.done = true; o.gone.el.remove(); o.sh.append(cardEl(o.top, 'enter')); o.nxc(o.nxt); o.cnt.textContent = '23'; } o.pw.classList.remove('hi'); o.nx.classList.remove('zhi'); o.cap.textContent = DECKCAP[3]; },
       text: '진열대 옆 카드 더미의 숫자는 남은 카드 장수예요. 더미 맨 위 카드는 모두에게 보이고, 누가 진열대 카드를 가져가면 그 카드가 진열대 맨 오른쪽으로 와요.',
@@ -397,14 +401,14 @@ export function openTutorial(root, { onClose }) {
         return { hand, hd, rest, num: sc.querySelector('b'), cap: pg.cap };
       },
       async play(o, t) {
-        const cap = (k) => { o.cap.textContent = RESTCAP[k]; say(RESTCAP[k]); };
+        const cap = (k) => { o.cap.textContent = RESTCAP[k]; say(RESTCAP[k]); mark(k === 0); };
         o.hand.forEach((c) => c.el.classList.remove('dead')); o.num.textContent = '20'; o.rest.classList.remove('zhi');
-        o.hd.classList.add('hi'); cap(0); await wait(1600); if (t()) return;
+        o.hd.classList.add('hi'); cap(0); await hold(); if (t()) return;
         cap(1); await wait(600);
         for (let i = 0; i < o.hand.length; i++) { if (t()) return; const c = o.hand[i]; c.el.classList.add('dead'); popPoints(layer, rect(c.el), '−' + R.REST); o.num.textContent = String(20 - (i + 1) * R.REST); Snd.play('clack', 0.15); await wait(800); }
-        await wait(800); if (t()) return;
-        o.hd.classList.remove('hi'); o.rest.classList.add('zhi'); cap(2); await wait(1920); if (t()) return;
-        this.end(o);
+        await hold(); if (t()) return;
+        o.hd.classList.remove('hi'); o.rest.classList.add('zhi'); cap(2); await hold(); if (t()) return;
+        mark(); this.end(o);
       },
       end(o) { o.hand.forEach((c) => c.el.classList.add('dead')); o.num.textContent = String(20 - 3 * R.REST); o.hd.classList.remove('hi'); o.rest.classList.remove('zhi'); o.cap.textContent = RESTCAP[3]; },
       text: `게임이 끝날 때 손에 남은 카드는 한 장마다 ${R.REST}점씩 빠져요. 그래서 내 마지막 차례에는 새 카드를 받지 않아요.`,
@@ -449,16 +453,16 @@ export function openTutorial(root, { onClose }) {
         return { bar, chip, back: bar.firstElementChild, nap, cr, al, cap: pg.cap };
       },
       async play(o, t) {
-        const cap = (k) => { o.cap.textContent = GOALCAP[k]; say(GOALCAP[k]); };
+        const cap = (k) => { o.cap.textContent = GOALCAP[k]; say(GOALCAP[k]); mark(k === 0); };
         this.reset(o); cap(0); await wait(900); if (t()) return;
-        o.back.classList.add('flip'); await wait(350); if (t()) return; o.back.hidden = true; o.chip.hidden = false; o.chip.classList.add('pop'); Snd.play('clack', 0.2); await wait(1200); if (t()) return;
-        o.cr.style.opacity = '1'; o.cr.classList.add('hi'); o.chip.classList.add('hi'); cap(1); await wait(2080); if (t()) return;
+        o.back.classList.add('flip'); await wait(350); if (t()) return; o.back.hidden = true; o.chip.hidden = false; o.chip.classList.add('pop'); Snd.play('clack', 0.2); await hold(); if (t()) return;
+        o.cr.style.opacity = '1'; o.cr.classList.add('hi'); o.chip.classList.add('hi'); cap(1); await hold(); if (t()) return;
         o.cr.classList.remove('hi'); o.chip.classList.remove('hi');
-        o.bar.classList.add('top'); cap(2); await wait(1920); if (t()) return;
+        o.bar.classList.add('top'); cap(2); await hold(HOLD - 500); if (t()) return;
         o.bar.classList.remove('top'); o.al.style.opacity = '1'; await wait(500); if (t()) return;
         setStars(o.al, 'nap', 5); const sl = o.al.querySelector('[data-s="nap"]'); sl.classList.add('king'); sl.insertAdjacentHTML('afterbegin', `<i class="crown">${IC.crown}</i>`);
-        o.chip.classList.add('hit'); o.al.classList.add('hi'); popPoints(layer, rect(sl), '+' + R.GOAL); Snd.shutter(); cap(3); await wait(2080); if (t()) return;
-        this.end(o);
+        o.chip.classList.add('hit'); o.al.classList.add('hi'); popPoints(layer, rect(sl), '+' + R.GOAL); Snd.shutter(); cap(3); await hold(); if (t()) return;
+        mark(); this.end(o);
       },
       reset(o) { o.al.classList.remove('hi'); o.cr.classList.remove('hi'); o.chip.classList.remove('hi'); o.back.hidden = false; o.back.classList.remove('flip'); o.chip.hidden = true; o.chip.classList.remove('pop', 'hit'); o.cr.style.opacity = '0'; o.al.style.opacity = '0'; o.bar.classList.remove('top'); const sl = o.al.querySelector('[data-s="nap"]'); sl.classList.remove('has', 'king', 'flash'); sl.querySelector('.my em').textContent = '0'; const k = sl.querySelector('.crown'); if (k) k.remove(); },
       end(o) { o.al.classList.remove('hi'); o.back.hidden = true; o.chip.hidden = false; o.chip.classList.add('hit'); o.cr.style.opacity = '1'; o.al.style.opacity = '1'; o.bar.classList.remove('top'); const sl = o.al.querySelector('[data-s="nap"]'); if (!sl.querySelector('.crown')) { setStars(o.al, 'nap', 5); sl.classList.add('king'); sl.insertAdjacentHTML('afterbegin', `<i class="crown">${IC.crown}</i>`); } o.cap.textContent = GOALCAP[4]; },
@@ -556,7 +560,7 @@ export function openTutorial(root, { onClose }) {
         o.res.classList.remove('on'); o.joint.classList.remove('on');
         const seats = [...o.ring.querySelectorAll('.tseat')];
         for (let k = 0; k < 8; k++) { if (t()) return; const s = seats[k % 4], rr = rect(s), base = rect(o.ring); o.marker.style.transform = `translateX(${rr.left - base.left + rr.width / 2 - 7}px)`; seats.forEach((x) => x.classList.toggle('on', x === s)); await wait(420); }
-        if (t()) return; o.res.classList.add('on'); await wait(500); if (t()) return; o.joint.classList.add('on'); say('14점, 14점, 12점, 9점이면 앞의 두 사람이 함께 1등이에요.');
+        if (t()) return; o.res.classList.add('on'); await wait(500); if (t()) return; o.joint.classList.add('on'); mark(); say('14점, 14점, 12점, 9점이면 앞의 두 사람이 함께 1등이에요.');
       },
       end(o) { o.res.classList.add('on'); o.joint.classList.add('on'); },
       text: `2~4명이 차례대로 한 명당 ${R.TURNS}턴씩 해요. 한 턴은 ${R.TURN_MS / 1000}초이고, 시간이 지나면 저절로 둬요. 점수가 가장 높은 사람이 이기고, 점수가 같으면 함께 1등이에요.`,
@@ -569,7 +573,7 @@ export function openTutorial(root, { onClose }) {
     const hd = h('h2', 'tut-h'); hd.textContent = title;
     const stage = h('div', 'tut-stage'), cap = h('div', 'tut-cap'), extra = h('div', 'tut-extra');
     pg.append(hd, stage, cap, extra);
-    if (i < LAST) pg.append(h('div', 'tut-cue', IC.up));      // 324
+    if (i < LAST) pg.append(h('div', 'tut-cue', IC.up + '<span>Swipe</span>'));      // 324
     pages.append(pg);
     built.push({ pg, stage, cap, extra });
   });
@@ -605,6 +609,7 @@ export function openTutorial(root, { onClose }) {
     rebuild(i); fit(i, true);
     say(`${i + 1} / ${N} 단계, ${TITLES[i]}. ${steps[i].text}`);
     if (reduced()) { steps[i].end(state[i]); return; }
+    mark();      // 쪽이 바뀌어 새 설명이 나올 때도 딩
     Promise.resolve(steps[i].play(state[i], stopped)).catch(() => {});
   }
   function goTo(i) {

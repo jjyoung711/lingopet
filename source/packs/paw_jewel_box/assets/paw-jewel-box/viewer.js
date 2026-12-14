@@ -186,6 +186,8 @@
     else box.begin = setTimeout(start, 90);
   }
 
+  const THEME_RATIO = {"baroque":0.808,"basic":0.8645,"brick_pop":0.8,"cozy_cabin":0.8648,"dancheong":0.8682,"default":0.8773,"forest":0.8852,"gothic":0.8261,"jungle_haven":0.8795,"lavender":0.8834,"modern":0.8827,"moon":0.8511,"oak":0.8682,"princess":0.8534,"pure_white":0.8693,"ribbon":0.8716,"royal":0.8499,"space":0.8675};
+
   function open(options) {
     if (!options || !Array.isArray(options.tiers) || options.tiers.length !== 20) return;
     if (current) {
@@ -211,6 +213,8 @@
     closeButton.addEventListener('click', () => close());
     header.append(name, count, closeButton);
     const stage = make('div', 'pjb-stage');
+    // 12.77.12: 열린 그림 비율을 미리 알려 줘서, 그림이 불러와진 뒤 창이 갑자기 길어지며 화면이 튀지 않게
+    const knownRatio = THEME_RATIO[theme]; if (knownRatio) stage.style.setProperty('--pjb-ratio', knownRatio);
     const imagePath = 'art/' + theme;
     const closedArt = boxImage('pjb-closed-art', imagePath + '-closed.webp');
     const bodyArt = boxImage('pjb-open-art pjb-body-art', imagePath + '-open.webp');

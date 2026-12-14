@@ -197,7 +197,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .gt-title{margin:2px 0 0;font-size:clamp(24px,7vw,31px);letter-spacing:-.05em;font-weight:900;text-align:center}
 .gt-stage{flex:1;width:100%;display:grid;place-items:start center;min-height:0}
 .gt-cap{margin:0;min-height:0;padding:0 6px;text-align:center;font-size:clamp(20px,5.9vw,25px);line-height:1.4;font-weight:900;color:#3d3b34;word-break:keep-all;text-wrap:balance}      /* 링고카드 튜토리얼 큰 설명 글씨와 같게 */
-.gt-bot{display:flex;gap:16px;justify-content:center;padding:6px 14px max(14px,env(safe-area-inset-bottom))}
+.gt-cue{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;min-height:26px;padding:2px 0 max(8px,env(safe-area-inset-bottom));color:#9a9381;font:800 13px/1 system-ui,sans-serif;animation:gtcue 1.6s ease-in-out infinite}
+.gt-cue svg{width:18px;height:18px}
+.gt-cue.last{min-height:0;padding:2px 0 max(12px,env(safe-area-inset-bottom));animation:none}
+@keyframes gtcue{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .gt-nav{width:54px;height:54px;border-radius:50%;border:0;padding:0;background:#f1eee3;color:#5a5446;display:grid;place-items:center;box-shadow:0 3px 0 #ddd6c4}
 .gt-nav svg{width:26px;height:26px}.gt-nav:active{transform:translateY(2px);box-shadow:0 1px 0 #ddd6c4}
 .gt-nav.main{width:64px;background:#485e48;color:#fff;box-shadow:0 4px 0 #2f3f30}.gt-nav.main:active{box-shadow:0 1px 0 #2f3f30}
@@ -298,7 +301,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 @keyframes gtpeek{30%{transform:translateY(-14px)}60%{transform:translateY(-4px)}}
 .gt-bravo{display:flex;gap:6px;height:38px;opacity:0;transform:scale(.5)}.gt-bravo svg{width:36px;height:36px}
 .gt-bravo.on{opacity:1;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.3,1.9,.5,1)}
-@media (prefers-reduced-motion:reduce){.gt-page.in-up,.gt-page.in-down,.yt-help.new>span,.gt-arrow,.gt-bset.on .gt-card,.gt-seven.pop .gt-pt,.gt-card.hint,.gt-card.peek,.gt-card.shake,.gt-pair .hand.nudge{animation:none}.gt-flipin,.gt-pair .hand,.gt-dots i,.gt-gsbox,.gt-bset,.gt-kind{transition:none}}
+@media (prefers-reduced-motion:reduce){.gt-cue{animation:none}.gt-page.in-up,.gt-page.in-down,.yt-help.new>span,.gt-arrow,.gt-bset.on .gt-card,.gt-seven.pop .gt-pt,.gt-card.hint,.gt-card.peek,.gt-card.shake,.gt-pair .hand.nudge{animation:none}.gt-flipin,.gt-pair .hand,.gt-dots i,.gt-gsbox,.gt-bset,.gt-kind{transition:none}}
 
 .gt-midrow .gt-floor{--cols:3}
 .gt-pair .floor{transition:transform .45s cubic-bezier(.3,.8,.3,1)}.gt-pair .floor.pull{transform:translateX(calc(var(--cw)*-.3))}

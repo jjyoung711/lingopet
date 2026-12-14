@@ -8,7 +8,7 @@
     ["Korea: your graduates' classroom in Seoul", '한국: 졸업한 펫들의 서울 교실'],
     ['Paw Up photocard', '포토카드 Paw Up'], ['Collected {0}', '{0} 모음'], ['Add to Album', '앨범에 넣기'],
     /* 퀘스트 · 순위 */
-    ["Today's quests", '오늘의 퀘스트'], ['{0}: {1} of {2} done', '{0}: {2}개 중 {1}개 완료'], ['{0} Quests', '{0} 퀘스트'], ['+{0} XP', '+{0} 경험치'], ['{0} of {1} XP', '{0} / {1} 경험치'], ['{0} / {1} XP', '{0} / {1} 경험치'], ['Sign in to join', '로그인하고 참여하기'],
+    ["Today's quests", '오늘의 퀘스트'], ['{0}: {1} of {2} done', '{0}: {2}개 중 {1}개 완료'], ['{0} Quests', '{0} 퀘스트'], ['+{0} XP', '+{0} 경험치'], ['{0} of {1} XP', '{0} / {1} 경험치'], ['{0} / {1} XP', '{0} / {1} XP'], ['Sign in to join', '로그인하고 참여하기'],
     ['Preview: {0}', '미리 듣기: {0}'],
     /* 보석함 */
     ['Jewel box', '보석함'], ['Close jewel box', '보석함 닫기'], ['Paw gem collection', '발바닥 보석 모음'], ['Box layout unavailable', '보석함 배치를 불러올 수 없어요'],

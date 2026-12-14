@@ -216,13 +216,12 @@ export function openGoStopTutorial(root, { onClose } = {}) {
   top.append(dots, h('span', 'gt-sp'), replay, close);
   const page = h('main', 'gt-page'); page.tabIndex = 0;
   const head = h('h2', 'gt-title'); const stage = h('div', 'gt-stage'); const cap = h('p', 'gt-cap');
-  page.append(head, cap, stage);      // 설명 글씨는 제목 바로 아래 크게 · 그림은 그 밑에 붙여서
-  const bot = h('footer', 'gt-bot');
+  const slot = h('div', 'gt-cue');      // 맨 아래: ↑ 스와이프 (마지막 쪽은 ✓)
+  page.append(head, cap, stage, slot);      // 설명 글씨는 제목 바로 아래 크게 · 그림은 그 밑에 붙여서      // 설명 글씨는 제목 바로 아래 크게 · 그림은 그 밑에 붙여서
   const prev = h('button', 'gt-nav', I.up); prev.type = 'button'; prev.setAttribute('aria-label', '이전');
   const next = h('button', 'gt-nav main', I.down); next.type = 'button'; next.setAttribute('aria-label', '다음');
-  bot.append(prev, next);
   const sr = h('p', 'sr'); sr.setAttribute('aria-live', 'polite');
-  root.append(top, page, bot, sr);
+  root.append(top, page, sr);
 
   const ctx = (t) => ({
     W: Math.max(240, (stage.clientWidth || innerWidth - 28)), H: Math.max(200, stage.clientHeight || innerHeight - 230), cw: cw(),
@@ -246,13 +245,14 @@ export function openGoStopTutorial(root, { onClose } = {}) {
   function show(i, dir = 1) {
     i = Math.max(0, Math.min(N - 1, i)); if (i === cur) return;
     const first = cur < 0; cur = i; const t = ++token;
+    const last = i === N - 1; slot.classList.toggle('last', last);      // 마지막 쪽만 ✓, 나머지는 ↑ 스와이프
+    if (last) { next.innerHTML = I.ok; next.setAttribute('aria-label', '끝'); next.classList.add('done'); slot.replaceChildren(next); }
+    else slot.innerHTML = I.up + '<span>스와이프</span>';
     const S = STEPS[i], built = S.build(ctx(t));
     head.textContent = S.title; cap.textContent = S.cap || ''; { const tr = (x) => (window.Lang && Lang.t ? Lang.t(x) : x); sr.textContent = `${i + 1} / ${N}. ${tr(S.title)}. ${tr(S.cap || '')}`; }
     stage.replaceChildren(built.el); stage.dataset.step = String(i);
     page.classList.remove('in-up', 'in-down'); void page.offsetWidth; if (!first && !reduced()) page.classList.add(dir > 0 ? 'in-up' : 'in-down');
     dots.querySelectorAll('i').forEach((d, k) => { d.className = k === i ? 'on' : k < i ? 'past' : ''; });
-    prev.disabled = i === 0; prev.style.visibility = i === 0 ? 'hidden' : '';
-    const last = i === N - 1; next.innerHTML = last ? I.ok : I.down; next.setAttribute('aria-label', last ? '끝' : '다음'); next.classList.toggle('done', last);
     requestAnimationFrame(() => { if (t === token) built.run().catch(() => {}); });
   }
   const go = (d) => { const j = cur + d; if (j < 0) return; if (j >= N) { end(true); return; } show(j, d); };

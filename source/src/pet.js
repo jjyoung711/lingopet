@@ -1324,7 +1324,7 @@
       L.later(blinkLoop, 3800 + Math.random() * 3600);
     }
     /* 255단계: 팁(숨은 규칙)은 연두 말풍선 + 왼쪽 위 'Tip 전구' — 평소 말과 다른 것임을 바로 알게 */
-    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
+    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg>Tip</span>';
     function say(t, ms = 2600, tipMode) {
       if (!t) return; const b = E.bubble;
       b.classList.toggle('tip', !!tipMode); b.setAttribute('lang', tipMode ? 'en' : 'ko');
@@ -3115,7 +3115,7 @@
     /* 161단계: 청소 아래 패널 — 단계 2개(청소기 · 먼지떨이)와 ✕. ✕ = 청소를 시작하기 전 모습으로 되돌림 (빨아들인 먼지·치운 오줌똥·오른 청결도 전부) */
     const CL_DUST_IC = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 36 41 60" stroke="#A0703F" stroke-width="5" stroke-linecap="round"/><path d="M15 12c8-7 27-6 34 4 6 9-1 21-11 23-9 2-19-2-23-9-3-6-5-13 0-18z" fill="#F3C9D6" stroke="#D99AAE" stroke-width="2.5"/><path d="M21 17c6-3 16-3 22 3M19 25c6-2 14-1 20 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></svg>';
     function clPanel() {
-      const chip = (k, ic, t) => `<span class="b3-step" data-s="${k}"><span class="ic">${ic}</span><b>${t}</b><span class="pg"><i></i></span><span class="ck">${CHECK_IC}</span></span>`;
+      const chip = (k, ic, t) => `<span class="b3-step" data-s="${k}" aria-label="${t}"><span class="ic">${ic}</span><span class="pg"><i></i></span><span class="ck">${CHECK_IC}</span></span>`;
       panel(`<div class="b3-steps cl-steps" role="group" aria-label="Cleaning steps">${chip('vac', ICV, 'Vacuum')}${chip('dust', CL_DUST_IC, 'Dust')}<button type="button" class="icon-btn b3-x" aria-label="Cancel cleaning"><span class="xx" aria-hidden="true">✕</span><small aria-hidden="true">Cancel</small></button></div>`);
       E.panel.querySelector('.b3-x').addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); cancelClean(); });
       E.panel.querySelectorAll('.cl-steps .b3-step').forEach((c) => {      // 칩을 누르면 그 도구로 바꿈 (남은 먼지가 있는 도구만)
@@ -3360,13 +3360,13 @@
           const start = x, end = clampX(exit);
           if (!reduced) {
             const length = path.getTotalLength();
-            const frames = Array.from({length: 25}, (_, i) => {
-              const point = path.getPointAtLength(length * i / 24);
-              const bob = Math.sin(i * Math.PI / 2) * Math.sin(i * Math.PI / 24) * 2;
+            const N = 48, frames = Array.from({length: N + 1}, (_, i) => {
+              const point = path.getPointAtLength(length * i / N);
+              const bob = Math.sin(i * Math.PI / 2) * Math.sin(i * Math.PI / N) * 2.5;
               return { transform: `translate(calc(-50% + ${point.x - start}px), ${point.y - floorCenter + bob}px)` };
             });
-            const a = room.dog.animate(frames, { duration: 2050, easing: 'ease-in-out', fill: 'forwards' });
-            try { await life.wait(2050); } finally { a.cancel(); }
+            const a = room.dog.animate(frames, { duration: 3400, easing: 'ease-in-out', fill: 'forwards' });      // 12.77.12: 터널 안에서 3초 넘게 신나게
+            try { await life.wait(3400); } finally { a.cancel(); }
           }
           if (c.alive()) { room.dog.style.left = end + 'px'; x = end; }
         },
@@ -3402,7 +3402,15 @@
         c.turn(c.at >= x ? 1 : -1);
         closeMouth = await showToyMouth(room, life, id);
         if (!c.alive()) return;
+        const playT0 = performance.now();
         await PToys.play[id](c);
+        /* 12.77.12: 어떤 장난감이든 3초 넘게 — 일찍 끝나면 남은 시간 동안 깡충깡충 신나게 */
+        for (let n = 0; c.alive() && performance.now() - playT0 < 3200 && n < 8; n++) {
+          if (n === 0) c.feel(['happy'], 0);
+          c.body([{ transform: 'none' }, { transform: `translateY(${-c.pw * .14}px) rotate(${n % 2 ? 4 : -4}deg)`, offset: .45 }, { transform: 'none' }], { duration: 420 });
+          if (n % 2 === 0) { c.snd.pop(); c.spark(x, c.fy - c.pw * .7); }
+          await c.wait(Math.min(460, Math.max(60, 3200 - (performance.now() - playT0))));
+        }
       } catch (err) {
         ok = false; played = !(err && err.message === 'cancel' && !err.played);
         if (!err || err.message !== 'cancel') console.error(err);
@@ -3743,7 +3751,7 @@
           <div class="rm-bar pr-bar">${btn('food', CARE_IC[SP.id].food, 'Feed')}${btn('water', CARE_IC[SP.id].water, 'Water')}${btn('clean', ICV, 'Clean Room')}${btn('toys', UIC('aff'), 'Toys')}</div>
           <div class="pr-shade" hidden></div>
           <div class="pr-inv" role="dialog" aria-label="Toys" hidden><button type="button" class="iv-grip" aria-label="Close"><i></i></button><p class="iv-tip" role="status"></p><div class="iv-list"></div></div>
-          <div class="pr-dmenu" role="menu" aria-label="Go outside" hidden><button type="button" class="dm-b" data-k="walk" role="menuitem" aria-label="Walk">${WALK_IC}<b>Walk</b></button><button type="button" class="dm-b picnic-cta" data-k="picnic" role="menuitem" aria-label="Picnic">${Picnic.iconHTML()}<b>Picnic</b></button></div>
+          <div class="pr-dmenu" role="menu" aria-label="Go outside" hidden><button type="button" class="dm-b" data-k="walk" role="menuitem" aria-label="Walk">${WALK_IC}</button><button type="button" class="dm-b picnic-cta" data-k="picnic" role="menuitem" aria-label="Picnic">${Picnic.iconHTML()}</button></div>
         </div>`;
         v.appendChild(sec);
         const q = (s) => sec.querySelector(s);
@@ -4414,11 +4422,10 @@
             <i class="dh-sp s1">${SPARK}</i><i class="dh-sp s2">${SPARK}</i><i class="dh-sp s3">${SPARK}</i><i class="dh-sp s4">${SPARK}</i>
             <i class="dh-shadow"></i><div class="dh-petw"><div class="dh-pet"><div class="dh-hop"></div></div></div></div>
           <div class="dh-day"><small>DAY</small><span class="dh-n"><b>${n > 1 && !rm ? n - 1 : n}</b></span></div>
-        </div>
-        <div class="dh-gow"><button class="dh-go" type="button">Let’s go!</button></div>`);
+        </div>`);
       el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Day ${n}. ${words.join(' ')}`);
       el.querySelector('.dh-rayw').appendChild(raysCanvas());
-      const stage = el.querySelector('.dh-stage'), bub = el.querySelector('.dh-bub'), nb = el.querySelector('.dh-n'), btn = el.querySelector('.dh-go'), petw = el.querySelector('.dh-petw');
+      const stage = el.querySelector('.dh-stage'), bub = el.querySelector('.dh-bub'), nb = el.querySelector('.dh-n'), petw = el.querySelector('.dh-petw');
       let P = null; try { P = Cheer.pom(Math.round(S0 * 0.68)); } catch (e) { P = null; }
       if (P) el.querySelector('.dh-hop').appendChild(P.el); else el.classList.add('nopet');
       const fit = () => { const S = size(); el.style.setProperty('--s', S + 'px'); petw.style.setProperty('--pk', (S / S0).toFixed(4)); const r = stage.getBoundingClientRect(); if (r.height) el.style.setProperty('--cy', Math.round(r.top + r.height * 0.53) + 'px'); };
@@ -4460,16 +4467,19 @@
       const close = () => {
         if (closed) return; closed = true; T.forEach(clearTimeout); PT.forEach(clearTimeout); log.out = Date.now();
         try { Sound.unlock && Sound.unlock(); Speech.unlock && Speech.unlock(); } catch (e) { /* 무시 */ }
-        btn.classList.add('dn'); if (P && pi !== 0) phrase(0, false); el.classList.add('bye');
+        if (P && pi !== 0) phrase(0, false); el.classList.add('bye');
         setTimeout(() => { try { Sound.day('go'); } catch (e) { /* 무시 */ } if (P) { try { Cheer.talk(words[0], lang); } catch (e) { /* 무시 */ } } }, needTap ? 140 : 0);
         setTimeout(() => el.classList.add('out'), rm ? 0 : 330); setTimeout(end, rm ? 220 : 800);
       };
-      btn.addEventListener('click', close);
-      el.addEventListener('pointerdown', (e) => { if (e.target.closest('.dh-go') || closed) return; e.preventDefault(); if (needTap) wake(); else if (P && e.target.closest('.dh-stage')) poke(); });
+      let shownAt = 0;
+      /* 화면을 한 번 누르면 닫힘 (아래 단추 없음 — 위 말풍선만) · 막 떠서 손이 닿은 첫 0.4초는 무시 */
+      el.addEventListener('pointerdown', (e) => { e.preventDefault(); if (closed || !shownAt || Date.now() - shownAt < 400) return; close(); });
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); if (shownAt && Date.now() - shownAt >= 400) close(); } });
       el.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });      // 화면이 끌려 움직이지 않게
       const start = () => {
         if (closed) return;
         el.style.setProperty('--s', S0 + 'px'); document.body.appendChild(el); fit(); window.addEventListener('resize', fit);
+        shownAt = Date.now(); el.tabIndex = -1; try { el.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
         metas.forEach((m) => { m.content = '#FF9B53'; });
         try { Sound.unlock && Sound.unlock(); } catch (e) { /* 무시 */ }
         later(() => { if (!jingle()) needTap = true; }, rm ? 60 : 150);

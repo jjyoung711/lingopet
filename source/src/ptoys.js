@@ -238,11 +238,17 @@
         const input = Math.max(low + available * .13, Math.min(high - available * .73, c.at - available * .30));
         const exit = input + available * .60;
         const span = exit - input, glassY = c.fy - c.pw * c.ratio * .47;
-        const lift = Math.max(0, Math.min(c.pw * .7, glassY - diameter / 2 - 12));
-        const d = `M ${input} ${glassY} C ${input + span * .32} ${glassY}, ${input + span * .30} ${glassY - lift}, ${input + span * .50} ${glassY - lift} S ${input + span * .68} ${glassY}, ${exit} ${glassY}`;
+        const lift = 0;      // 12.77.12: 혹 모양 곡선 대신 곧은 유리 튜브 (줄무늬가 어지럽지 않게)
+        const d = `M ${input} ${glassY} L ${exit} ${glassY}`;
         const tube = (layer, contents) => c.el(layer, `<svg viewBox="0 0 ${c.W} ${c.H}" aria-hidden="true">${contents}</svg>`, c.W, c.H);
-        const back = tube('back', `<path class="pt-path" d="${d}" fill="none" stroke="#B7D9F1" stroke-width="${diameter}" stroke-linecap="round"/>`);
-        const front = tube('fx', `<path d="${d}" fill="none" stroke="rgba(157,209,247,.29)" stroke-width="${diameter}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#F2F8FF" stroke-width="3.5" stroke-linecap="round" transform="translate(0,${-diameter * .32})"/><ellipse cx="${input}" cy="${glassY}" rx="${diameter * .16}" ry="${diameter * .51}" fill="none" stroke="#6CADD9" stroke-width="4"/><ellipse cx="${exit}" cy="${glassY}" rx="${diameter * .16}" ry="${diameter * .51}" fill="none" stroke="#6CADD9" stroke-width="4"/>`);
+        /* 12.77.12: 터널 = 곧은 유리 튜브 — 안쪽 뒷벽(진한 하늘색) + 앞 유리(반투명)·줄무늬 링·입구/출구 테·반짝임·바닥 그림자 */
+        const uid = 'tn' + Math.floor(Math.random() * 1e6), tw = diameter, y0 = glassY - tw / 2, n = Math.max(3, Math.round(span / (tw * .42))), rx = tw * .17;
+        const ribsX = Array.from({ length: n - 1 }, (_, k) => input + span * (k + 1) / n);
+        const defs = `<defs><linearGradient id="${uid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE8FB"/><stop offset=".55" stop-color="#9FD0F2"/><stop offset="1" stop-color="#7DB6E6"/></linearGradient><linearGradient id="${uid}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".06"/><stop offset=".8" stop-color="#A8D8F8" stop-opacity=".12"/><stop offset="1" stop-color="#5B9FD6" stop-opacity=".3"/></linearGradient></defs>`;
+        const shadow = `<ellipse cx="${(input + exit) / 2}" cy="${y0 + tw + 2}" rx="${span / 2 + rx}" ry="${tw * .08}" fill="rgba(70,100,140,.2)"/>`;
+        const ring = (x) => `<ellipse cx="${x}" cy="${glassY}" rx="${rx}" ry="${tw / 2}" fill="none" stroke="#3F86C2" stroke-width="5"/><path d="M ${x - rx * .45} ${glassY - tw * .36} A ${rx * .75} ${tw * .4} 0 0 0 ${x - rx * .45} ${glassY + tw * .1}" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`;
+        const back = tube('back', `${defs}${shadow}<path class="pt-path" d="${d}" fill="none" stroke="none"/><rect x="${input}" y="${y0}" width="${span}" height="${tw}" fill="url(#${uid}b)"/>${ribsX.map((x) => `<rect x="${x - 2.5}" y="${y0}" width="5" height="${tw}" fill="#5B9FD6" fill-opacity=".45"/>`).join('')}<ellipse cx="${exit}" cy="${glassY}" rx="${rx}" ry="${tw / 2}" fill="#6FAEE0"/>`);
+        const front = tube('fx', `${defs}<rect x="${input}" y="${y0}" width="${span}" height="${tw}" fill="url(#${uid}f)"/>${ribsX.map((x) => `<rect x="${x - 2}" y="${y0}" width="4" height="${tw}" fill="#3F86C2" fill-opacity=".38"/><rect x="${x - 2}" y="${y0}" width="1.6" height="${tw}" fill="#FFFFFF" fill-opacity=".45"/>`).join('')}<path d="M ${input + tw * .16} ${y0 + tw * .17} H ${exit - tw * .16}" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M ${input + tw * .3} ${y0 + tw * .3} H ${input + tw * .3 + span * .22}" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>${ring(input)}${ring(exit)}`);
         [back, front].forEach(el => A(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: 'none' }));
         await c.walk(Math.max(low, input - c.pw * .42), true); c.turn(1);
         await c.walk(input, false);

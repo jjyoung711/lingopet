@@ -106,7 +106,7 @@
             <div class="rk-myrank" aria-label="My rank"${online && !signed ? ' hidden' : ''}><span>#</span><b>–</b></div>
           </div>
           ${online && !signed ? `<button class="rk-join" type="button">${Cloud.G}<span>Sign in to join</span></button>` : ''}
-          <div class="rk-hall"><div class="rk-hhead">${TROPHY}<b>Hall of Fame</b>${TROPHY}</div>
+          <div class="rk-hall"><div class="rk-hhead">${TROPHY}<b>Ranking</b>${TROPHY}</div>
             ${signed ? `<div class="rk-tabs" role="tablist"><button class="rk-tab" type="button" role="tab" data-t="all"><span aria-hidden="true">🌏</span><b>All</b></button>${CHAT ? `<button class="rk-tab" type="button" role="tab" data-t="chat"><i class="rk-chic">${Chat.IC.bubble}</i><b>Chats</b><i class="ch-un" data-total="1" hidden></i></button>` : `<button class="rk-tab" type="button" role="tab" data-t="fr">${FIC.friends || ''}<b>Friends</b><i class="rk-tbadge" hidden></i></button>`}</div>` : ''}
             <ol class="rk-list" aria-live="polite"><li class="rk-wait"><span class="spin"></span></li></ol></div>`);
         v.appendChild(wrap);
@@ -348,6 +348,7 @@
         const F = furnHTML({ home: { [sp]: { created: 1, items: room.items || {} } } }, sp, feet);
         const gN = (r.album && Array.isArray(r.album.grads)) ? r.album.grads.length : (r.grads || 0);
         const gradList = (r.album && Array.isArray(r.album.grads)) ? r.album.grads.filter((g) => g && g.breed) : [];
+        const isFr = () => typeof Friends !== 'undefined' && !!r && !r.me && !!r.user_id && Friends.rel(r.user_id) === 'friend';      // 12.77.12: 감자 파는 두더지 아저씨는 친구 요청 + 수락이 된 친구 방에서만
         const sec = h('section', 'room pr full vs-room');
         sec.innerHTML = `<div class="pr-room${W0 && W0.id === 'wall-default' ? ' drafty' : ''}"${W0 ? ` data-wall="${W0.theme}"` : ''}${F0 ? ` data-floor="${F0.theme}"` : ''}>
             <div class="pr-wall${W0 && W0.sheet ? ' tiled' : ''}"${W0 ? ` style="background-image:url(${decoImg(W0, sp)})"` : ''}>${W0 && W0.id === 'wall-default' ? DRAFT_HOLE : ''}</div><div class="pr-floorl${F0 && F0.sheet ? ' tiled' : ''}"${F0 ? ` style="background-image:url(${decoImg(F0, sp)})"` : ''}></div>
@@ -363,7 +364,7 @@
               <button class="study-cta vs-btn" type="button" data-k="col" aria-label="Classroom"><span class="sc-ic">${Grad.icon(0)}${gN ? `<i class="vs-badge">${gN}</i>` : ''}</span></button>
               ${room.pk && typeof Picnic !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="pk" aria-label="Picnic">${Picnic.iconHTML()}</button>` : ''}
               ${vlOK(room.vl) && typeof VillageMap !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="vl" aria-label="Village"><span class="sc-ic"><img class="vl-ic" src="assets/village/map/map-icon.png" alt="" draggable="false"></span></button>` : ''}
-              ${typeof FarmTrade !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="mole" aria-label="Potato market"><span class="sc-ic"><img class="mo-ic" src="assets/farm/shop/mole_greet.png" alt="" draggable="false"></span></button>` : ''}
+              ${typeof FarmTrade !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="mole"${isFr() ? '' : ' style="display:none"'} aria-label="Potato market"><span class="sc-ic"><img class="mo-ic" src="assets/farm/shop/mole_greet.png" alt="" draggable="false"></span></button>` : ''}
               <span class="vs-fr">${typeof Friends !== 'undefined' ? Friends.sideHTML(r) : ''}</span>
             </div>
           </div>`;
@@ -383,6 +384,20 @@
           const dg = sec.querySelector('.vs-dog:not(.vs-mine)'); if (!dg) return;
           const size = 1, petH = 0.48, room2 = st + feet * Hs - hb - 100;
           dg.style.height = Math.round(Math.max(34, Math.min(petH * size * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px';
+          /* 12.77.12: 친구 펫이 보석함·밥그릇 위에 겹쳐 서지 않게 — 바닥에 놓인 물건과 안 겹치는 가장 가운데 가까운 자리로 */
+          try {
+            const sr = stg.getBoundingClientRect(), pr = dg.getBoundingClientRect();
+            if (sr.width > 0 && pr.width > 0) {
+              const pw = pr.width / sr.width, hw = pw * 0.5, mg = 0.02;
+              const blk = [...sec.querySelectorAll('.pr-furn .f-item.f-floor, .pr-furn .f-item.f-dish, .pr-furn .f-item.f-bottle')].map((e) => e.getBoundingClientRect())
+                .filter((b) => b.width > 0 && b.bottom > pr.top + pr.height * 0.35 && b.top < pr.bottom)
+                .map((b) => [(b.left - sr.left) / sr.width, (b.right - sr.left) / sr.width]);
+              const lo = hw + mg, hi = 1 - hw - mg, cost = (x) => blk.reduce((t, [l, r2]) => t + Math.max(0, Math.min(x + hw, r2) - Math.max(x - hw, l)), 0);
+              let best = Math.max(lo, Math.min(hi, 0.5)), bc = cost(best);
+              for (let d = 0.01; d <= 0.5 && bc > 0; d += 0.01) for (const x of [0.5 - d, 0.5 + d]) { if (x < lo || x > hi) continue; const c = cost(x); if (c < bc - 1e-6) { bc = c; best = x; if (!c) break; } }
+              dg.style.left = (best * 100).toFixed(2) + '%';
+            }
+          } catch (e) { /* 무시 */ }
           const mn = sec.querySelector('.vs-mine'); if (mn) { const D = Pet.S && Pet.S.dog, s2 = 1; mn.style.height = Math.round(Math.max(34, Math.min(petH * s2 * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px'; }
           sec.querySelectorAll('.vs-guest').forEach((g) => { const b = g.dataset.breed, s3 = 1; g.style.height = Math.round(Math.max(34, Math.min(petH * s3 * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px'; });
         };
@@ -404,7 +419,7 @@
           Shell.go(Grad.Campus, { list: gl.map((g, i) => ({ gid: 'f' + i + ':' + (g.t || 0) + ':' + (g.name || ''), seat: i, breed: g.breed, name: g.name || '', color: g.color, outfit: g.outfit || '' })), back: () => Shell.go(Visit, r) });
         });
         { const vb = sec.querySelector('[data-k="vl"]'); if (vb) vb.addEventListener('click', () => { Sound.tap(); Shell.go(VillageMap.Friend, { nick: r.nick, pet: p, vl: room.vl, back: () => Shell.go(Visit, r) }); }); }      // 친구 마을 구경
-        { const mb = sec.querySelector('[data-k="mole"]'); if (mb) mb.addEventListener('click', () => { Sound.tap(); FarmTrade.open({ from: mb }); }); }      // 친구 방의 두더지 아저씨: 내 감자를 파는 창 (시세·한도는 내 계정 그대로)
+        { const mb = sec.querySelector('[data-k="mole"]'); if (mb) mb.addEventListener('click', () => { if (!isFr()) return; Sound.tap(); FarmTrade.open({ from: mb }); }); }      // 친구 방의 두더지 아저씨: 내 감자를 파는 창 (시세·한도는 내 계정 그대로)
         { const pk = sec.querySelector('[data-k="pk"]'); if (pk) pk.addEventListener('click', () => { Sound.tap(); Picnic.viewFriend(room.pk, () => Shell.go(Visit, r)); }); }      // 298단계: 친구가 꾸민 마당·바닷가·캠핑장
         sec.querySelectorAll('.vs-jb').forEach((jb) => jb.addEventListener('click', (e) => {      // 298단계: 친구의 보석함 — 친구 레벨만큼 모은 보석을 구경 (내 기록은 그대로)
           e.stopPropagation(); if (!window.LingoPetPawBox || window.LingoPetPawBox.isOpen()) return; const it = FURN[jb.dataset.id]; if (!it) return;
@@ -426,7 +441,7 @@
           fit();
         }).catch(() => {});
         if (typeof Friends !== 'undefined') {      // 226단계: ＋ Friend · Accept · Send
-          const slot = sec.querySelector('.vs-fr'), redraw = () => { slot.innerHTML = Friends.sideHTML(r); Friends.wireSide(sec, r, redraw); };
+          const slot = sec.querySelector('.vs-fr'), redraw = () => { slot.innerHTML = Friends.sideHTML(r); Friends.wireSide(sec, r, redraw); const mo = sec.querySelector('[data-k="mole"]'); if (mo) mo.style.display = isFr() ? '' : 'none'; };
           Friends.wireSide(sec, r, redraw);
           if (Friends.signed()) Friends.load().then(() => { if (sec.isConnected) redraw(); }).catch(() => {});
         }

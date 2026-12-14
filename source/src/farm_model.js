@@ -61,8 +61,9 @@
   function activeSales(state, now) {
     return state.marketSales.filter(sale => sale.at > now - WINDOW);
   }
+  const MARKET_LIMIT = 50;      // 12.77.12: 시세 판매 한도 — 72시간 안에 최대 50개 (예전 10개) · 보관함 50개와 같음
   function quota(state, now) {
-    return Math.max(0, 10 - activeSales(state, now).reduce((total, sale) => total + sale.qty, 0));
+    return Math.max(0, MARKET_LIMIT - activeSales(state, now).reduce((total, sale) => total + sale.qty, 0));
   }
   function bedIndices(index) {
     requireRule(Number.isInteger(index) && index >= 0 && index < 50, 'bad_cell');

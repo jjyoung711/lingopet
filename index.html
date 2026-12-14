@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.77.10', pend = false, busy = false;
+  var APPV = '12.77.12', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -3384,7 +3384,7 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 /* 255단계: 팁 말풍선 = 연한 연두 + 왼쪽 위 'Tip 전구' 꼬리표 */
 .bubble.tip{background:#E8F7CF;color:#2F4A12;padding-top:11px}
 .bubble.tip::after{border-top-color:#E8F7CF}
-.bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
+.bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;gap:2px;padding:2px 8px 2px 4px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
 .bubble .bub-tip svg{width:15px;height:15px;flex:none}
 /* 264단계: 방 오른쪽 아이콘 줄(Shop · Work for · Walk · Quests · Album · Move)은 이름표 없이 아이콘만 — 누르면 무엇인지 알 수 있음. 간격은 stackSide가 실제 높이로 맞춤 */
 .pr-hud > .pr-nav .nav-tx,.pr-hud > .study-cta.in-room .sc-tx{display:none}
@@ -3527,6 +3527,21 @@ html[data-lang="en"] .ig-pick button.me::after{content:"This phone"}
 .lp-seed{position:absolute;display:block;border-radius:50%;pointer-events:none;box-shadow:inset -1px -1px 0 rgba(0,0,0,.22);transform-origin:50% 50%;will-change:transform;z-index:3}
 .lp-seed[hidden]{display:none}
 .lp-seed.st::after{content:"";position:absolute;left:12%;right:12%;top:43%;height:14%;background:#c9ac7e;border-radius:1px}
+
+/* 12.77.12: 글씨를 지운 자리는 여백도 없앰 — 산책 시작 단추(산책 아이콘 + ♥+20) · 청소 단계 칩(그림만) */
+.walk-go{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.walk-go .uic{width:34px;height:34px;flex:none}
+.walk-go .wk-aff{padding:4px 11px;border-radius:99px;background:#fff;font-size:18px}
+.walk-go .wk-aff svg{width:20px;height:20px}
+.cl-steps .b3-step{grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto;row-gap:0;column-gap:8px}
+.cl-steps .b3-step .ic{grid-row:auto;width:34px;height:34px}
+
+/* 12.77.12: 산책 끝 — 하트 아이콘 + 숫자만, 단추 없음 (2초 뒤 홈으로) */
+.wk-done.wk-done-n{width:auto;min-width:0;padding:14px 26px;gap:0;flex-direction:row}
+.wk-done-n .wk-aff{display:inline-flex;align-items:center;gap:10px}
+.wk-done-n .wk-aff svg{width:44px;height:44px}
+.wk-done-n .wk-aff b{font:900 40px/1 var(--font-ui);color:#E2457A}
+.wk-done-n .wk-aff.off{opacity:.45}
 
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
@@ -4925,6 +4940,9 @@ svg.il.zv image{image-rendering:auto}
 .pr-room .rm-ent img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .pr-room .rm-ent[data-art="img"] svg{display:none}
 .vs-room .rm-ent{pointer-events:none;cursor:default}.vs-room .pr-grads{z-index:2}
+
+.pr-dmenu .dm-b{gap:0;width:auto;padding:4px 10px}
+.pr-dmenu .dm-b>svg,.pr-dmenu .dm-b .sc-ic{width:48px;height:46px}
 /* 218단계: 화면 자판 (휴대폰 자판 대신) */
 .osk-wrap{flex:none;margin-top:8px}
 .osk{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,14px);padding:9px 4px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px;background:#D7DCE2;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -5714,6 +5732,13 @@ body:has(.pk-club) .top #titleText,body:has(.pk-club) .top #btnBack{color:#fff;t
 .bth .bth-msg>*{pointer-events:auto}
 .bth .bth-msg:not(:empty){margin:0 auto;width:max-content;max-width:90%;padding:2px 12px;border-radius:99px;background:rgba(255,255,255,.88)}
 .app[data-screen="bathroom"] .view.enter{animation:room-in .26s ease-out both}      /* 화장실도 방처럼 옆으로 밀려 들어오지 않고 제자리에서 나타남 (밀리는 동안 화면이 테두리 안에 갇혔다가 끝나면 전체 화면으로 튀던 것) */
+
+/* 12.77.12: 샤워가 끝나면 글씨 없이 청결도 아이콘 + 숫자만 · 글씨를 뺀 자리는 여백도 없앰 */
+.bth-ph:empty{display:none}
+.bth-msg.ok:has(.bth-gain){font-size:0;min-height:0}
+.bth-gain{display:inline-flex;align-items:center;gap:6px}
+.bth-gain .uic{width:32px;height:32px}
+.bth-gain b{font:900 24px/1 var(--font-ui);color:#2FA77F}
 /* ───────── 293단계: 한글 우박 — 글자 없는 화면 · 돌 · 하트 · 내 펫 ───────── */
 .hl-lobby{position:relative;flex:1;min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#E3F1FA}      /* 298: 연한 소라색 (하얀 펫도 잘 보이게) */
 .hl-sky{position:absolute;inset:0;pointer-events:none}
@@ -9164,7 +9189,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['Clean Room', '방 청소'], ['Your room still needs cleaning.', '방을 더 청소해야 해요.'], ['Bath steps', '목욕 순서'], ['Cancel bath', '목욕 취소'], ['The room is already clean.', '방이 이미 깨끗해요.'], ["That's the cleaning limit for now (+35 every 6 hours). More at {0}.", '지금은 청소를 더 할 수 없어요 (6시간마다 +35). {0}에 다시 할 수 있어요.'],
     ['Room {0} · Drag the vacuum over the dust.', '방 {0} · 청소기를 끌어 먼지를 빨아들이세요.'], ['All clean! Tap Done.', '다 깨끗해졌어요! 완료를 누르세요.'], ['Cleaning steps', '청소 순서'], ['Cancel cleaning', '청소 취소'], ['Cleaning canceled. The room is back the way it was.', '청소를 취소했어요. 방이 원래대로 돌아왔어요.'], ['Cleaning canceled.', '청소를 취소했어요.'],
     ['No toys yet.', '아직 장난감이 없어요.'], ['Drag a toy into the room.', '장난감을 던져 주세요.'], ['Drag it up into the room.', '위쪽 방으로 끌어다 놓으세요.'], ['Pet me again tomorrow.', '내일 또 쓰다듬어 주세요.'], ['Your pet has passed away.', '펫이 세상을 떠났어요.'], ['Revive your pet with a Revival Bible.', '부활의 성경으로 펫을 살려요.'],
-    ['Answer {1} review questions to find {2}.', '복습 문제 {1}개를 풀어 {2}을(를) 찾아요.'], ['Find {0}', '{0} 찾기'], ['Find {2}', '{2} 찾기'], ['You found {2}!', '{2}을(를) 찾았어요!'], ['Find my pet', '내 펫 찾기'], ['Pick up my poop on walks: +20 coins!', '산책할 때 내 똥을 주우면 +20코인!'],
+    ['Answer {1} review questions to find {2}.', '복습 문제 {1}개를 풀어 {2}을(를) 찾아요.'], ['Find {0}', '{0} 찾기'], ['Find {2}', '{2} 찾기'], ['You found {2}!', '{2}을(를) 찾았어요!'], ['Find my pet', '내 펫 찾기'], ['Pick up', '줍기'], ['Buy a bag ·', '봉투 사기 ·'], ['Pick up my poop on walks: +20 coins!', '산책할 때 내 똥을 주우면 +20코인!'],
     ['Leave me alone for 2 days and I’ll die… ㅠㅠ', '2일 동안 혼자 두면 나 죽어요… ㅠㅠ'], ['Visit every day for a photo card!', '매일 오면 포토카드를 줘요!'], ['Finish quests to earn XP!', '퀘스트를 끝내면 경험치를 받아요!'], ['Visit at 9am, noon, 6pm, 9pm or midnight for 30 coins!', '오전 9시, 낮 12시, 오후 6시, 9시, 자정에 오면 30코인!'],
     ['Visit friends’ rooms from the Leaderboard!', '순위표에서 친구 방을 놀러 가요!'], ['Food, Water, Cleanliness and Affection go down 12.5 points every hour.', '먹이 · 물 · 청결 · 애정이 한 시간마다 12.5점씩 줄어요.'], ['Feeding, water and cleaning fill the gauge to 100.', '밥 · 물 · 청소로 게이지를 100까지 채워요.'],
     ['Go outside', '밖으로 나가기'], ['Visit bonus: 30 coins. Tap to collect.', '방문 보너스: 30코인. 눌러서 받으세요.'], ['Drag over your pet', '펫 위로 끌어 놓으세요'], ['Your pet is already back.', '펫이 이미 돌아왔어요.'], ['Your pet is back!', '펫이 돌아왔어요!'],
@@ -9209,7 +9234,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   /* 대조표 2 — 순위 · 채팅 · 졸업 · 앱 안 브라우저 · 욕실 · 농장 · 박자 · 읽기 · 말하기 */
   Lang.add([
     /* 순위 · 친구 */
-    ['Player', '플레이어'], ['Classroom', '교실'], ['No', '아니요'], ['Yes', '네'], ['Potato market', '감자 시장'], ['Request sent', '요청을 보냈어요'], ['Leaderboard', '순위표'], ['My rank', '내 순위'], ['Hall of Fame', '명예의 전당'], ['Chats', '채팅'], ['Friends', '친구'], ['Friend', '친구'], ['Accept', '수락'], ['Visit a room to add a friend', '방을 방문해서 친구를 추가해요'], ['Collection', '컬렉션'], ['Village', '마을'],
+    ['Player', '플레이어'], ['Classroom', '교실'], ['No', '아니요'], ['Yes', '네'], ['Potato market', '감자 시장'], ['Request sent', '요청을 보냈어요'], ['Leaderboard', '순위표'], ['My rank', '내 순위'], ['Ranking', '랭킹'], ['Chats', '채팅'], ['Friends', '친구'], ['Friend', '친구'], ['Accept', '수락'], ['Visit a room to add a friend', '방을 방문해서 친구를 추가해요'], ['Collection', '컬렉션'], ['Village', '마을'],
     ['Leaderboard · Lv.{0} {1}', '순위표 · Lv.{0} {1}'], ['Pebble', '조약돌'], ['Stone', '돌'], ['Bronze', '브론즈'], ['Silver', '실버'], ['Gold', '골드'], ['Platinum', '플래티넘'], ['Crystal', '크리스털'], ['Amber', '호박'], ['Jade', '비취'], ['Pearl', '진주'], ['Garnet', '석류석'], ['Amethyst', '자수정'], ['Topaz', '토파즈'], ['Opal', '오팔'], ['Aquamarine', '아쿠아마린'], ['Sapphire', '사파이어'], ['Emerald', '에메랄드'], ['Ruby', '루비'], ['Onyx', '오닉스'], ['Diamond', '다이아몬드'],
     /* 채팅 */
     ['Pause', '일시정지'], ['Group', '그룹'], ['Hello!', '안녕!'], ['Good!', '좋아!'], ['Goodbye!', '잘 가!'], ['Good night', '잘 자'], ['Love you', '사랑해'], ['Yay!', '야호!'], ['Fighting!', '파이팅!'], ['Huh?', '응?'], ['Yum!', '냠냠!'], ['Bath time', '목욕 시간'], ['So fresh', '개운해'], ['Sorry…', '미안…'], ['I’m hungry', '배고파'], ['Thirsty', '목말라'], ['Oops!', '앗!'],
@@ -9368,7 +9393,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ["Korea: your graduates' classroom in Seoul", '한국: 졸업한 펫들의 서울 교실'],
     ['Paw Up photocard', '포토카드 Paw Up'], ['Collected {0}', '{0} 모음'], ['Add to Album', '앨범에 넣기'],
     /* 퀘스트 · 순위 */
-    ["Today's quests", '오늘의 퀘스트'], ['{0}: {1} of {2} done', '{0}: {2}개 중 {1}개 완료'], ['{0} Quests', '{0} 퀘스트'], ['+{0} XP', '+{0} 경험치'], ['{0} of {1} XP', '{0} / {1} 경험치'], ['{0} / {1} XP', '{0} / {1} 경험치'], ['Sign in to join', '로그인하고 참여하기'],
+    ["Today's quests", '오늘의 퀘스트'], ['{0}: {1} of {2} done', '{0}: {2}개 중 {1}개 완료'], ['{0} Quests', '{0} 퀘스트'], ['+{0} XP', '+{0} 경험치'], ['{0} of {1} XP', '{0} / {1} 경험치'], ['{0} / {1} XP', '{0} / {1} XP'], ['Sign in to join', '로그인하고 참여하기'],
     ['Preview: {0}', '미리 듣기: {0}'],
     /* 보석함 */
     ['Jewel box', '보석함'], ['Close jewel box', '보석함 닫기'], ['Paw gem collection', '발바닥 보석 모음'], ['Box layout unavailable', '보석함 배치를 불러올 수 없어요'],
@@ -11763,11 +11788,17 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         const input = Math.max(low + available * .13, Math.min(high - available * .73, c.at - available * .30));
         const exit = input + available * .60;
         const span = exit - input, glassY = c.fy - c.pw * c.ratio * .47;
-        const lift = Math.max(0, Math.min(c.pw * .7, glassY - diameter / 2 - 12));
-        const d = `M ${input} ${glassY} C ${input + span * .32} ${glassY}, ${input + span * .30} ${glassY - lift}, ${input + span * .50} ${glassY - lift} S ${input + span * .68} ${glassY}, ${exit} ${glassY}`;
+        const lift = 0;      // 12.77.12: 혹 모양 곡선 대신 곧은 유리 튜브 (줄무늬가 어지럽지 않게)
+        const d = `M ${input} ${glassY} L ${exit} ${glassY}`;
         const tube = (layer, contents) => c.el(layer, `<svg viewBox="0 0 ${c.W} ${c.H}" aria-hidden="true">${contents}</svg>`, c.W, c.H);
-        const back = tube('back', `<path class="pt-path" d="${d}" fill="none" stroke="#B7D9F1" stroke-width="${diameter}" stroke-linecap="round"/>`);
-        const front = tube('fx', `<path d="${d}" fill="none" stroke="rgba(157,209,247,.29)" stroke-width="${diameter}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#F2F8FF" stroke-width="3.5" stroke-linecap="round" transform="translate(0,${-diameter * .32})"/><ellipse cx="${input}" cy="${glassY}" rx="${diameter * .16}" ry="${diameter * .51}" fill="none" stroke="#6CADD9" stroke-width="4"/><ellipse cx="${exit}" cy="${glassY}" rx="${diameter * .16}" ry="${diameter * .51}" fill="none" stroke="#6CADD9" stroke-width="4"/>`);
+        /* 12.77.12: 터널 = 곧은 유리 튜브 — 안쪽 뒷벽(진한 하늘색) + 앞 유리(반투명)·줄무늬 링·입구/출구 테·반짝임·바닥 그림자 */
+        const uid = 'tn' + Math.floor(Math.random() * 1e6), tw = diameter, y0 = glassY - tw / 2, n = Math.max(3, Math.round(span / (tw * .42))), rx = tw * .17;
+        const ribsX = Array.from({ length: n - 1 }, (_, k) => input + span * (k + 1) / n);
+        const defs = `<defs><linearGradient id="${uid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE8FB"/><stop offset=".55" stop-color="#9FD0F2"/><stop offset="1" stop-color="#7DB6E6"/></linearGradient><linearGradient id="${uid}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".06"/><stop offset=".8" stop-color="#A8D8F8" stop-opacity=".12"/><stop offset="1" stop-color="#5B9FD6" stop-opacity=".3"/></linearGradient></defs>`;
+        const shadow = `<ellipse cx="${(input + exit) / 2}" cy="${y0 + tw + 2}" rx="${span / 2 + rx}" ry="${tw * .08}" fill="rgba(70,100,140,.2)"/>`;
+        const ring = (x) => `<ellipse cx="${x}" cy="${glassY}" rx="${rx}" ry="${tw / 2}" fill="none" stroke="#3F86C2" stroke-width="5"/><path d="M ${x - rx * .45} ${glassY - tw * .36} A ${rx * .75} ${tw * .4} 0 0 0 ${x - rx * .45} ${glassY + tw * .1}" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`;
+        const back = tube('back', `${defs}${shadow}<path class="pt-path" d="${d}" fill="none" stroke="none"/><rect x="${input}" y="${y0}" width="${span}" height="${tw}" fill="url(#${uid}b)"/>${ribsX.map((x) => `<rect x="${x - 2.5}" y="${y0}" width="5" height="${tw}" fill="#5B9FD6" fill-opacity=".45"/>`).join('')}<ellipse cx="${exit}" cy="${glassY}" rx="${rx}" ry="${tw / 2}" fill="#6FAEE0"/>`);
+        const front = tube('fx', `${defs}<rect x="${input}" y="${y0}" width="${span}" height="${tw}" fill="url(#${uid}f)"/>${ribsX.map((x) => `<rect x="${x - 2}" y="${y0}" width="4" height="${tw}" fill="#3F86C2" fill-opacity=".38"/><rect x="${x - 2}" y="${y0}" width="1.6" height="${tw}" fill="#FFFFFF" fill-opacity=".45"/>`).join('')}<path d="M ${input + tw * .16} ${y0 + tw * .17} H ${exit - tw * .16}" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M ${input + tw * .3} ${y0 + tw * .3} H ${input + tw * .3 + span * .22}" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>${ring(input)}${ring(exit)}`);
         [back, front].forEach(el => A(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: 'none' }));
         await c.walk(Math.max(low, input - c.pw * .42), true); c.turn(1);
         await c.walk(input, false);
@@ -13531,7 +13562,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       L.later(blinkLoop, 3800 + Math.random() * 3600);
     }
     /* 255단계: 팁(숨은 규칙)은 연두 말풍선 + 왼쪽 위 'Tip 전구' — 평소 말과 다른 것임을 바로 알게 */
-    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
+    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg>Tip</span>';
     function say(t, ms = 2600, tipMode) {
       if (!t) return; const b = E.bubble;
       b.classList.toggle('tip', !!tipMode); b.setAttribute('lang', tipMode ? 'en' : 'ko');
@@ -15355,7 +15386,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     /* 161단계: 청소 아래 패널 — 단계 2개(청소기 · 먼지떨이)와 ✕. ✕ = 청소를 시작하기 전 모습으로 되돌림 (빨아들인 먼지·치운 오줌똥·오른 청결도 전부) */
     const CL_DUST_IC = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 36 41 60" stroke="#A0703F" stroke-width="5" stroke-linecap="round"/><path d="M15 12c8-7 27-6 34 4 6 9-1 21-11 23-9 2-19-2-23-9-3-6-5-13 0-18z" fill="#F3C9D6" stroke="#D99AAE" stroke-width="2.5"/><path d="M21 17c6-3 16-3 22 3M19 25c6-2 14-1 20 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></svg>';
     function clPanel() {
-      const chip = (k, ic, t) => `<span class="b3-step" data-s="${k}"><span class="ic">${ic}</span><b>${t}</b><span class="pg"><i></i></span><span class="ck">${CHECK_IC}</span></span>`;
+      const chip = (k, ic, t) => `<span class="b3-step" data-s="${k}" aria-label="${t}"><span class="ic">${ic}</span><span class="pg"><i></i></span><span class="ck">${CHECK_IC}</span></span>`;
       panel(`<div class="b3-steps cl-steps" role="group" aria-label="Cleaning steps">${chip('vac', ICV, 'Vacuum')}${chip('dust', CL_DUST_IC, 'Dust')}<button type="button" class="icon-btn b3-x" aria-label="Cancel cleaning"><span class="xx" aria-hidden="true">✕</span><small aria-hidden="true">Cancel</small></button></div>`);
       E.panel.querySelector('.b3-x').addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); cancelClean(); });
       E.panel.querySelectorAll('.cl-steps .b3-step').forEach((c) => {      // 칩을 누르면 그 도구로 바꿈 (남은 먼지가 있는 도구만)
@@ -15600,13 +15631,13 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
           const start = x, end = clampX(exit);
           if (!reduced) {
             const length = path.getTotalLength();
-            const frames = Array.from({length: 25}, (_, i) => {
-              const point = path.getPointAtLength(length * i / 24);
-              const bob = Math.sin(i * Math.PI / 2) * Math.sin(i * Math.PI / 24) * 2;
+            const N = 48, frames = Array.from({length: N + 1}, (_, i) => {
+              const point = path.getPointAtLength(length * i / N);
+              const bob = Math.sin(i * Math.PI / 2) * Math.sin(i * Math.PI / N) * 2.5;
               return { transform: `translate(calc(-50% + ${point.x - start}px), ${point.y - floorCenter + bob}px)` };
             });
-            const a = room.dog.animate(frames, { duration: 2050, easing: 'ease-in-out', fill: 'forwards' });
-            try { await life.wait(2050); } finally { a.cancel(); }
+            const a = room.dog.animate(frames, { duration: 3400, easing: 'ease-in-out', fill: 'forwards' });      // 12.77.12: 터널 안에서 3초 넘게 신나게
+            try { await life.wait(3400); } finally { a.cancel(); }
           }
           if (c.alive()) { room.dog.style.left = end + 'px'; x = end; }
         },
@@ -15642,7 +15673,15 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         c.turn(c.at >= x ? 1 : -1);
         closeMouth = await showToyMouth(room, life, id);
         if (!c.alive()) return;
+        const playT0 = performance.now();
         await PToys.play[id](c);
+        /* 12.77.12: 어떤 장난감이든 3초 넘게 — 일찍 끝나면 남은 시간 동안 깡충깡충 신나게 */
+        for (let n = 0; c.alive() && performance.now() - playT0 < 3200 && n < 8; n++) {
+          if (n === 0) c.feel(['happy'], 0);
+          c.body([{ transform: 'none' }, { transform: `translateY(${-c.pw * .14}px) rotate(${n % 2 ? 4 : -4}deg)`, offset: .45 }, { transform: 'none' }], { duration: 420 });
+          if (n % 2 === 0) { c.snd.pop(); c.spark(x, c.fy - c.pw * .7); }
+          await c.wait(Math.min(460, Math.max(60, 3200 - (performance.now() - playT0))));
+        }
       } catch (err) {
         ok = false; played = !(err && err.message === 'cancel' && !err.played);
         if (!err || err.message !== 'cancel') console.error(err);
@@ -15983,7 +16022,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
           <div class="rm-bar pr-bar">${btn('food', CARE_IC[SP.id].food, 'Feed')}${btn('water', CARE_IC[SP.id].water, 'Water')}${btn('clean', ICV, 'Clean Room')}${btn('toys', UIC('aff'), 'Toys')}</div>
           <div class="pr-shade" hidden></div>
           <div class="pr-inv" role="dialog" aria-label="Toys" hidden><button type="button" class="iv-grip" aria-label="Close"><i></i></button><p class="iv-tip" role="status"></p><div class="iv-list"></div></div>
-          <div class="pr-dmenu" role="menu" aria-label="Go outside" hidden><button type="button" class="dm-b" data-k="walk" role="menuitem" aria-label="Walk">${WALK_IC}<b>Walk</b></button><button type="button" class="dm-b picnic-cta" data-k="picnic" role="menuitem" aria-label="Picnic">${Picnic.iconHTML()}<b>Picnic</b></button></div>
+          <div class="pr-dmenu" role="menu" aria-label="Go outside" hidden><button type="button" class="dm-b" data-k="walk" role="menuitem" aria-label="Walk">${WALK_IC}</button><button type="button" class="dm-b picnic-cta" data-k="picnic" role="menuitem" aria-label="Picnic">${Picnic.iconHTML()}</button></div>
         </div>`;
         v.appendChild(sec);
         const q = (s) => sec.querySelector(s);
@@ -16658,11 +16697,10 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
             <i class="dh-sp s1">${SPARK}</i><i class="dh-sp s2">${SPARK}</i><i class="dh-sp s3">${SPARK}</i><i class="dh-sp s4">${SPARK}</i>
             <i class="dh-shadow"></i><div class="dh-petw"><div class="dh-pet"><div class="dh-hop"></div></div></div></div>
           <div class="dh-day"><small>DAY</small><span class="dh-n"><b>${n > 1 && !rm ? n - 1 : n}</b></span></div>
-        </div>
-        <div class="dh-gow"><button class="dh-go" type="button">Let’s go!</button></div>`);
+        </div>`);
       el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Day ${n}. ${words.join(' ')}`);
       el.querySelector('.dh-rayw').appendChild(raysCanvas());
-      const stage = el.querySelector('.dh-stage'), bub = el.querySelector('.dh-bub'), nb = el.querySelector('.dh-n'), btn = el.querySelector('.dh-go'), petw = el.querySelector('.dh-petw');
+      const stage = el.querySelector('.dh-stage'), bub = el.querySelector('.dh-bub'), nb = el.querySelector('.dh-n'), petw = el.querySelector('.dh-petw');
       let P = null; try { P = Cheer.pom(Math.round(S0 * 0.68)); } catch (e) { P = null; }
       if (P) el.querySelector('.dh-hop').appendChild(P.el); else el.classList.add('nopet');
       const fit = () => { const S = size(); el.style.setProperty('--s', S + 'px'); petw.style.setProperty('--pk', (S / S0).toFixed(4)); const r = stage.getBoundingClientRect(); if (r.height) el.style.setProperty('--cy', Math.round(r.top + r.height * 0.53) + 'px'); };
@@ -16704,16 +16742,19 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       const close = () => {
         if (closed) return; closed = true; T.forEach(clearTimeout); PT.forEach(clearTimeout); log.out = Date.now();
         try { Sound.unlock && Sound.unlock(); Speech.unlock && Speech.unlock(); } catch (e) { /* 무시 */ }
-        btn.classList.add('dn'); if (P && pi !== 0) phrase(0, false); el.classList.add('bye');
+        if (P && pi !== 0) phrase(0, false); el.classList.add('bye');
         setTimeout(() => { try { Sound.day('go'); } catch (e) { /* 무시 */ } if (P) { try { Cheer.talk(words[0], lang); } catch (e) { /* 무시 */ } } }, needTap ? 140 : 0);
         setTimeout(() => el.classList.add('out'), rm ? 0 : 330); setTimeout(end, rm ? 220 : 800);
       };
-      btn.addEventListener('click', close);
-      el.addEventListener('pointerdown', (e) => { if (e.target.closest('.dh-go') || closed) return; e.preventDefault(); if (needTap) wake(); else if (P && e.target.closest('.dh-stage')) poke(); });
+      let shownAt = 0;
+      /* 화면을 한 번 누르면 닫힘 (아래 단추 없음 — 위 말풍선만) · 막 떠서 손이 닿은 첫 0.4초는 무시 */
+      el.addEventListener('pointerdown', (e) => { e.preventDefault(); if (closed || !shownAt || Date.now() - shownAt < 400) return; close(); });
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); if (shownAt && Date.now() - shownAt >= 400) close(); } });
       el.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });      // 화면이 끌려 움직이지 않게
       const start = () => {
         if (closed) return;
         el.style.setProperty('--s', S0 + 'px'); document.body.appendChild(el); fit(); window.addEventListener('resize', fit);
+        shownAt = Date.now(); el.tabIndex = -1; try { el.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
         metas.forEach((m) => { m.content = '#FF9B53'; });
         try { Sound.unlock && Sound.unlock(); } catch (e) { /* 무시 */ }
         later(() => { if (!jingle()) needTap = true; }, rm ? 60 : 150);
@@ -18163,7 +18204,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     const ICON = BATH_DIR + 'art/shared/bathroom-icon.png';
     const iconHTML = () => `<img class="bt-ic" src="${ICON}" alt="" draggable="false">`;      // 아래 줄 욕조 단추 그림 (청소기 앞)
     const ROLLER = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="15" height="6" rx="2" fill="#7EC8E3" stroke="#3E8FB0" stroke-width="1.6"/><path d="M18 6.5h2.2v5.2H11v3" fill="none" stroke="#6B7680" stroke-width="1.8" stroke-linejoin="round"/><rect x="9.2" y="14.3" width="3.6" height="7" rx="1.4" fill="#F2A93B" stroke="#C47F14" stroke-width="1.2"/></svg>';
-    const STEP = { idle: '', brace: 'Jump in', enter: 'Jump in', play: 'Splash!', leave: 'Hop out', land: 'Hop out', soap: 'Scrub', rinse: 'Rinse', dry: 'Dry', saving: '', done: 'All clean!', retry: 'Try again', refused: '' };
+    const STEP = { idle: '', brace: 'Jump in', enter: 'Jump in', play: 'Splash!', leave: 'Hop out', land: 'Hop out', soap: 'Scrub', rinse: 'Rinse', dry: 'Dry', saving: '', done: '', retry: 'Try again', refused: '' };
     const MANUAL = ['soap', 'rinse', 'dry'];
     let libP = null, dataP = null, G = null;
     function js(f) {
@@ -18211,7 +18252,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       if (ph === 'land') { try { Sound.bounce(0.35); } catch (e) { /* 무시 */ } }
       if (ph === 'done') {
         try { Sound.twinkle(); } catch (e) { /* 무시 */ }
-        const r = g.flow.result; if (r && r.gain) msg(`+${r.gain}`, 'ok'); else msg('');
+        const r = g.flow.result; if (r && r.gain) { const n = document.createElement('span'); n.className = 'bth-gain'; n.innerHTML = (typeof UIC === 'function' ? UIC('clean') : '') + `<b>+${r.gain}</b>`; msg(n, 'ok'); } else msg('');
         try { if (typeof Voice !== 'undefined') Voice.bark(Pet.S.dog.breed); } catch (e) { /* 무시 */ }
         paintN();
       }
@@ -19077,7 +19118,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       unmount() { if (alOff) { alOff(); alOff = null; } const vv = document.getElementById('view'); if (vv) vv.classList.remove('al-view'); },
     };
     /* 크게 보기 (손가락·기울기에 따라 반짝임) */
-    /* 323단계: 포토카드를 그림 파일로 폰에 저장 — 카드 그림 + 별 + 아래 띠(내 펫 이름 · 받은 날짜). 아이폰은 공유 창(사진에 저장), 그 밖에는 내려받기(갤러리 Download) */
+    /* 323단계: 포토카드를 그림 파일로 폰에 저장 — 카드 그림 + 별 + 아래 띠(내 펫 이름 · 받은 날짜). 폰·태블릿은 공유 창(사진 앨범에 저장), 컴퓨터는 내려받기 */
     const SAVE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>';
     const petNameNow = () => { try { return (Pet.S.dog && Pet.S.dog.name) || ''; } catch (e) { return ''; } };
     async function cardBlob(c) {
@@ -19105,9 +19146,9 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         const d = new Date(c.t || Date.now()), ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         const nm = (petNameNow() || 'LingoPet').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'LingoPet';
         const file = new File([blob], `${nm}-${ymd}.png`, { type: 'image/png' });
-        const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const phone = /iP(hone|ad|od)|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);      // 폰·태블릿은 공유 창(사진·갤러리에 저장), 컴퓨터는 내려받기
         let done = false;
-        if (ios && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); done = true; } catch (e) { if (e && e.name === 'AbortError') { btn.classList.remove('busy'); return; } } }
+        if (phone && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); done = true; } catch (e) { if (e && e.name === 'AbortError') { btn.classList.remove('busy'); return; } } }
         if (!done) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
         try { Sound.chime(); } catch (e) { /* 무시 */ }
         btn.classList.add('ok'); setTimeout(() => btn.classList.remove('ok'), 1600);
@@ -19834,8 +19875,9 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   function activeSales(state, now) {
     return state.marketSales.filter(sale => sale.at > now - WINDOW);
   }
+  const MARKET_LIMIT = 50;      // 12.77.12: 시세 판매 한도 — 72시간 안에 최대 50개 (예전 10개) · 보관함 50개와 같음
   function quota(state, now) {
-    return Math.max(0, 10 - activeSales(state, now).reduce((total, sale) => total + sale.qty, 0));
+    return Math.max(0, MARKET_LIMIT - activeSales(state, now).reduce((total, sale) => total + sale.qty, 0));
   }
   function bedIndices(index) {
     requireRule(Number.isInteger(index) && index >= 0 && index < 50, 'bad_cell');
@@ -20162,7 +20204,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   /* ───────── 두더지 가게(판매 창) ─────────
      · 두더지 그림은 인사 → (개수 고르는 동안) 감정 → (판매 확정 뒤) 지급, 같은 자리에서 바뀜
      · 개수·오늘 단가·받을 코인·판매 단추는 그림 밖의 진짜 글자·단추
-     · 시세 판매: 오늘 단가(모든 계정 같음), 72시간 안에 최대 10개 / 상시 납품: 개당 4코인, 한도 없음 (서로 따로)
+     · 시세 판매: 오늘 단가(모든 계정 같음), 72시간 안에 최대 50개 / 상시 납품: 개당 4코인, 한도 없음 (서로 따로)
      · 한도보다 많이 고르면 한도로 줄이고, 남는 것은 자동으로 납품하지 않음 */
   const FarmTrade = (() => {
     const F = globalThis.PotatoFarm, C = FarmCore, A = 'assets/farm/';
@@ -21439,13 +21481,13 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       const own = Pet.leashes().own, bal = Pet.S.coins.balance, W = PET_CONFIG.walk, bags = Pet.bags();
       let pend = Pet.walkPend(); if (pend && pend.petId !== D.id) { Pet.pendClear(); pend = null; }      // 다른 펫의 산책은 이어 가지 않음
       const sec = h('section', 'walk-prep');
-      sec.innerHTML = `<h2 class="h-title wk-h">Go for a walk <span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${IC.love}+${W.aff}</span></h2>
+      sec.innerHTML = `
         <div class="lsh-shop wk-sup">
           <div class="tile-card lsh-buy">${leashPic('mint', 76)}${own ? '<span class="dc-eq">Owned</span>' : `<button class="buy lsh-b${bal < W.price ? ' short' : ''}" type="button" aria-label="Buy a leash for ${W.price} coins">${coinIc()}<span>${W.price}</span></button>`}</div>
           <div class="tile-card lsh-buy wk-bagc"><span class="wk-bagic" role="img" aria-label="Poop Bag">${BAG_IC}</span><span class="have" aria-label="You have ${bags}">×${bags}</span><button class="buy bag-b${bal < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button></div>
         </div>
         <p class="walk-msg" role="status">${note || ''}</p>
-        <button class="cta walk-go" type="button"${own ? '' : ' disabled'}>${pend ? 'Continue walk' : 'Start walk'}</button>`;
+        <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' disabled'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${IC.love}+${W.aff}</span></button>`;
       v.replaceChildren(sec);
       let lock = false;
       const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
@@ -21561,12 +21603,11 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         if (me.music) { me.music = false; setTimeout(() => music(false), 1200); }      // 도착하고 조금 뒤 원래 곡으로
         const r = Pet.walkDone(me.walkId, me.petId, me.leash);              // 목줄 1회 차감 + 애정도 +20 (같은 walkId는 한 번만)
         window.__walkDone = (window.__walkDone || 0) + (r.ok ? 1 : 0);
-        const card = h('div', 'wk-done', r.ok
-          ? `<b class="wk-big">Walk complete!</b><span class="wk-aff"><i class="wk-hrt" aria-hidden="true">❤</i> Affection +${Math.round(r.gain)}${r.value >= 99.5 ? ' · full!' : ''}</span><button class="cta" type="button">Back to my pet</button>`
-          : `<b class="wk-big">Welcome home!</b><span class="wk-lsh">This walk was already counted.</span><button class="cta" type="button">Back to my pet</button>`);
+        /* 12.77.12: 끝 카드 = 애정도 아이콘 + 숫자만 (글씨·단추 없음) → 2초 뒤 저절로 홈으로. 숫자는 산책 보상(+20) 그대로 보여줌 */
+        const WA = r.ok ? PET_CONFIG.walk.aff : 0, card = h('div', 'wk-done wk-done-n', `<span class="sh-aff wk-aff${r.ok ? '' : ' off'}" aria-label="Affection +${WA}">${IC.love}<b>+${WA}</b></span>`);
         E.stage.appendChild(card); window.__walkLog = me.log;
         if (r.ok) { Sound.success && Sound.success(); }
-        card.querySelector('.cta').addEventListener('click', () => { Sound.tap(); leave(); });
+        const myTok = tok; setTimeout(() => { if (tok === myTok && v && v.isConnected) leave(); }, 2000);
         S = null;
       }
     }
@@ -24563,7 +24604,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
             <div class="rk-myrank" aria-label="My rank"${online && !signed ? ' hidden' : ''}><span>#</span><b>–</b></div>
           </div>
           ${online && !signed ? `<button class="rk-join" type="button">${Cloud.G}<span>Sign in to join</span></button>` : ''}
-          <div class="rk-hall"><div class="rk-hhead">${TROPHY}<b>Hall of Fame</b>${TROPHY}</div>
+          <div class="rk-hall"><div class="rk-hhead">${TROPHY}<b>Ranking</b>${TROPHY}</div>
             ${signed ? `<div class="rk-tabs" role="tablist"><button class="rk-tab" type="button" role="tab" data-t="all"><span aria-hidden="true">🌏</span><b>All</b></button>${CHAT ? `<button class="rk-tab" type="button" role="tab" data-t="chat"><i class="rk-chic">${Chat.IC.bubble}</i><b>Chats</b><i class="ch-un" data-total="1" hidden></i></button>` : `<button class="rk-tab" type="button" role="tab" data-t="fr">${FIC.friends || ''}<b>Friends</b><i class="rk-tbadge" hidden></i></button>`}</div>` : ''}
             <ol class="rk-list" aria-live="polite"><li class="rk-wait"><span class="spin"></span></li></ol></div>`);
         v.appendChild(wrap);
@@ -24805,6 +24846,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         const F = furnHTML({ home: { [sp]: { created: 1, items: room.items || {} } } }, sp, feet);
         const gN = (r.album && Array.isArray(r.album.grads)) ? r.album.grads.length : (r.grads || 0);
         const gradList = (r.album && Array.isArray(r.album.grads)) ? r.album.grads.filter((g) => g && g.breed) : [];
+        const isFr = () => typeof Friends !== 'undefined' && !!r && !r.me && !!r.user_id && Friends.rel(r.user_id) === 'friend';      // 12.77.12: 감자 파는 두더지 아저씨는 친구 요청 + 수락이 된 친구 방에서만
         const sec = h('section', 'room pr full vs-room');
         sec.innerHTML = `<div class="pr-room${W0 && W0.id === 'wall-default' ? ' drafty' : ''}"${W0 ? ` data-wall="${W0.theme}"` : ''}${F0 ? ` data-floor="${F0.theme}"` : ''}>
             <div class="pr-wall${W0 && W0.sheet ? ' tiled' : ''}"${W0 ? ` style="background-image:url(${decoImg(W0, sp)})"` : ''}>${W0 && W0.id === 'wall-default' ? DRAFT_HOLE : ''}</div><div class="pr-floorl${F0 && F0.sheet ? ' tiled' : ''}"${F0 ? ` style="background-image:url(${decoImg(F0, sp)})"` : ''}></div>
@@ -24820,7 +24862,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
               <button class="study-cta vs-btn" type="button" data-k="col" aria-label="Classroom"><span class="sc-ic">${Grad.icon(0)}${gN ? `<i class="vs-badge">${gN}</i>` : ''}</span></button>
               ${room.pk && typeof Picnic !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="pk" aria-label="Picnic">${Picnic.iconHTML()}</button>` : ''}
               ${vlOK(room.vl) && typeof VillageMap !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="vl" aria-label="Village"><span class="sc-ic"><img class="vl-ic" src="assets/village/map/map-icon.png" alt="" draggable="false"></span></button>` : ''}
-              ${typeof FarmTrade !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="mole" aria-label="Potato market"><span class="sc-ic"><img class="mo-ic" src="assets/farm/shop/mole_greet.png" alt="" draggable="false"></span></button>` : ''}
+              ${typeof FarmTrade !== 'undefined' ? `<button class="study-cta vs-btn" type="button" data-k="mole"${isFr() ? '' : ' style="display:none"'} aria-label="Potato market"><span class="sc-ic"><img class="mo-ic" src="assets/farm/shop/mole_greet.png" alt="" draggable="false"></span></button>` : ''}
               <span class="vs-fr">${typeof Friends !== 'undefined' ? Friends.sideHTML(r) : ''}</span>
             </div>
           </div>`;
@@ -24840,6 +24882,20 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
           const dg = sec.querySelector('.vs-dog:not(.vs-mine)'); if (!dg) return;
           const size = 1, petH = 0.48, room2 = st + feet * Hs - hb - 100;
           dg.style.height = Math.round(Math.max(34, Math.min(petH * size * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px';
+          /* 12.77.12: 친구 펫이 보석함·밥그릇 위에 겹쳐 서지 않게 — 바닥에 놓인 물건과 안 겹치는 가장 가운데 가까운 자리로 */
+          try {
+            const sr = stg.getBoundingClientRect(), pr = dg.getBoundingClientRect();
+            if (sr.width > 0 && pr.width > 0) {
+              const pw = pr.width / sr.width, hw = pw * 0.5, mg = 0.02;
+              const blk = [...sec.querySelectorAll('.pr-furn .f-item.f-floor, .pr-furn .f-item.f-dish, .pr-furn .f-item.f-bottle')].map((e) => e.getBoundingClientRect())
+                .filter((b) => b.width > 0 && b.bottom > pr.top + pr.height * 0.35 && b.top < pr.bottom)
+                .map((b) => [(b.left - sr.left) / sr.width, (b.right - sr.left) / sr.width]);
+              const lo = hw + mg, hi = 1 - hw - mg, cost = (x) => blk.reduce((t, [l, r2]) => t + Math.max(0, Math.min(x + hw, r2) - Math.max(x - hw, l)), 0);
+              let best = Math.max(lo, Math.min(hi, 0.5)), bc = cost(best);
+              for (let d = 0.01; d <= 0.5 && bc > 0; d += 0.01) for (const x of [0.5 - d, 0.5 + d]) { if (x < lo || x > hi) continue; const c = cost(x); if (c < bc - 1e-6) { bc = c; best = x; if (!c) break; } }
+              dg.style.left = (best * 100).toFixed(2) + '%';
+            }
+          } catch (e) { /* 무시 */ }
           const mn = sec.querySelector('.vs-mine'); if (mn) { const D = Pet.S && Pet.S.dog, s2 = 1; mn.style.height = Math.round(Math.max(34, Math.min(petH * s2 * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px'; }
           sec.querySelectorAll('.vs-guest').forEach((g) => { const b = g.dataset.breed, s3 = 1; g.style.height = Math.round(Math.max(34, Math.min(petH * s3 * W * 0.9 * 0.8 * ROOM_S, room2))) + 'px'; });
         };
@@ -24861,7 +24917,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
           Shell.go(Grad.Campus, { list: gl.map((g, i) => ({ gid: 'f' + i + ':' + (g.t || 0) + ':' + (g.name || ''), seat: i, breed: g.breed, name: g.name || '', color: g.color, outfit: g.outfit || '' })), back: () => Shell.go(Visit, r) });
         });
         { const vb = sec.querySelector('[data-k="vl"]'); if (vb) vb.addEventListener('click', () => { Sound.tap(); Shell.go(VillageMap.Friend, { nick: r.nick, pet: p, vl: room.vl, back: () => Shell.go(Visit, r) }); }); }      // 친구 마을 구경
-        { const mb = sec.querySelector('[data-k="mole"]'); if (mb) mb.addEventListener('click', () => { Sound.tap(); FarmTrade.open({ from: mb }); }); }      // 친구 방의 두더지 아저씨: 내 감자를 파는 창 (시세·한도는 내 계정 그대로)
+        { const mb = sec.querySelector('[data-k="mole"]'); if (mb) mb.addEventListener('click', () => { if (!isFr()) return; Sound.tap(); FarmTrade.open({ from: mb }); }); }      // 친구 방의 두더지 아저씨: 내 감자를 파는 창 (시세·한도는 내 계정 그대로)
         { const pk = sec.querySelector('[data-k="pk"]'); if (pk) pk.addEventListener('click', () => { Sound.tap(); Picnic.viewFriend(room.pk, () => Shell.go(Visit, r)); }); }      // 298단계: 친구가 꾸민 마당·바닷가·캠핑장
         sec.querySelectorAll('.vs-jb').forEach((jb) => jb.addEventListener('click', (e) => {      // 298단계: 친구의 보석함 — 친구 레벨만큼 모은 보석을 구경 (내 기록은 그대로)
           e.stopPropagation(); if (!window.LingoPetPawBox || window.LingoPetPawBox.isOpen()) return; const it = FURN[jb.dataset.id]; if (!it) return;
@@ -24883,7 +24939,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
           fit();
         }).catch(() => {});
         if (typeof Friends !== 'undefined') {      // 226단계: ＋ Friend · Accept · Send
-          const slot = sec.querySelector('.vs-fr'), redraw = () => { slot.innerHTML = Friends.sideHTML(r); Friends.wireSide(sec, r, redraw); };
+          const slot = sec.querySelector('.vs-fr'), redraw = () => { slot.innerHTML = Friends.sideHTML(r); Friends.wireSide(sec, r, redraw); const mo = sec.querySelector('[data-k="mole"]'); if (mo) mo.style.display = isFr() ? '' : 'none'; };
           Friends.wireSide(sec, r, redraw);
           if (Friends.signed()) Friends.load().then(() => { if (sec.isConnected) redraw(); }).catch(() => {});
         }
@@ -30640,7 +30696,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.10';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.12';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

@@ -94,22 +94,31 @@
       ellipse(687,370,69,7,'#65523a1c');prop(i.sink,687,371,150);
       const tubW=335,tubH=tubW*i.tub.height/i.tub.width,tx=221,ty=420-tubH;
       const waterX=tx+tub.waterCenter[0]*tubW,waterY=ty+tub.waterCenter[1]*tubH;
-      const rugX=493,rugY=528;image(i.mat,rugX-150,rugY-29,300,65);      // LingoPet 323: 펫이 커져서 매트도 앞으로·크게 (앞 빈 바닥을 씀)
+      const rugX=493,rugY=528;      // LingoPet 323: 펫이 커져서 매트도 앞으로·크게 (앞 빈 바닥을 씀)
       // LingoPet 323: 벽에 걸린 샤워기 헤드는 그리지 않음 (헹굴 때 손가락을 따라오는 샤워기만)
       ellipse(tx+tubW/2,417,tubW*.43,10,'#67523a20');
       image(i.tub,tx,ty,tubW,tubH);image(i.water,tx,ty,tubW,tubH);
       const cell=this.data.actors.cell, crop=variant.frames[f.frame], box=crop.ink;
       const typical=(stage==='baby'?145:183)*actor.scale*PET_K;
       const swimScale=variant.poolStyle==='edge'?.86:1;
-      const imW=typical*(1+.035*Math.sin(Math.PI*f.u));
+      /* 12.77.12: 욕조에서 나온 뒤(나오는 점프 · 착지 · 비누 · 헹굼 · 말림 · 끝)에는 펫이 화면 정중앙에 크게 — 나오는 동안 천천히 커지며 가운데로 */
+      const post=['land','soap','rinse','dry','saving','done','retry','refused'].includes(ph);
+      const e=ph==='leave'?1-f.u:(post?1:0), eEnd=(ph==='leave'||post)?1:0;
+      const rmTop=v.top||0, rmH=Math.max(120,v.ch-rmTop-(v.foot||0));
+      const tcx=(v.cw/2-v.ox)/v.s, tcy=(rmTop+rmH/2-v.oy)/v.s;
+      const bigK=Math.max(1,Math.min(2.2,Math.min(v.cw/v.s*.78,rmH/v.s*.5)/typical)), kk=1+(bigK-1)*e;
+      const imW=typical*kk*(1+.035*Math.sin(Math.PI*f.u));
       const minInk=(box[3]-box[1])*imW;
       const maxDown=(variant.poolStyle==='edge'?.21:.33)*minInk;
       const waterFeet=waterY+maxDown*swimScale;
-      const px=rugX+(waterX-rugX)*f.u;
-      const py=rugY+(waterFeet-rugY)*f.u-H*f.lift*(this.reducedMotion?.48:1);
+      const pxT=tcx+imW*(crop.feet[0]-(box[0]+box[2])/2), pyT=tcy+imW*(crop.feet[1]-(box[1]+box[3])/2);      // 몸 한가운데가 화면 한가운데에 오는 발 자리
+      const endX=rugX+(pxT-rugX)*eEnd, endY=rugY+(pyT-rugY)*eEnd, mx=rugX+(pxT-rugX)*e, my=rugY+(pyT-rugY)*e;
+      image(i.mat,mx-150*kk,my-29*kk,300*kk,65*kk);      // 매트는 펫 발밑으로 같이
+      const px=endX+(waterX-endX)*f.u;
+      const py=endY+(waterFeet-endY)*f.u-H*f.lift*(this.reducedMotion?.48:1);
       const ybase=py-imW*crop.feet[1], xbase=px-imW*crop.feet[0];
       if(!f.behind){
-        const alpha=(1-f.u)*.12+.02;ellipse(rugX,rugY+1,Math.max(14,typical*.26*(1-f.lift*2)),5,'rgba(66,53,40,'+alpha+')');
+        const alpha=(1-f.u)*.12+.02;ellipse(mx,my+1,Math.max(14,typical*kk*.26*(1-f.lift*2)),5,'rgba(66,53,40,'+alpha+')');
       }
       const sx=crop.index%this.data.actors.cols*cell,sy=Math.floor(crop.index/this.data.actors.cols)*cell;
       c.save();c.translate(px,py);c.rotate(this.reducedMotion?0:f.lean);c.scale(1,f.stretch);

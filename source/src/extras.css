@@ -1573,7 +1573,7 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 /* 255단계: 팁 말풍선 = 연한 연두 + 왼쪽 위 'Tip 전구' 꼬리표 */
 .bubble.tip{background:#E8F7CF;color:#2F4A12;padding-top:11px}
 .bubble.tip::after{border-top-color:#E8F7CF}
-.bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
+.bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;gap:2px;padding:2px 8px 2px 4px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
 .bubble .bub-tip svg{width:15px;height:15px;flex:none}
 /* 264단계: 방 오른쪽 아이콘 줄(Shop · Work for · Walk · Quests · Album · Move)은 이름표 없이 아이콘만 — 누르면 무엇인지 알 수 있음. 간격은 stackSide가 실제 높이로 맞춤 */
 .pr-hud > .pr-nav .nav-tx,.pr-hud > .study-cta.in-room .sc-tx{display:none}
@@ -1716,3 +1716,18 @@ html[data-lang="en"] .ig-pick button.me::after{content:"This phone"}
 .lp-seed{position:absolute;display:block;border-radius:50%;pointer-events:none;box-shadow:inset -1px -1px 0 rgba(0,0,0,.22);transform-origin:50% 50%;will-change:transform;z-index:3}
 .lp-seed[hidden]{display:none}
 .lp-seed.st::after{content:"";position:absolute;left:12%;right:12%;top:43%;height:14%;background:#c9ac7e;border-radius:1px}
+
+/* 12.77.12: 글씨를 지운 자리는 여백도 없앰 — 산책 시작 단추(산책 아이콘 + ♥+20) · 청소 단계 칩(그림만) */
+.walk-go{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.walk-go .uic{width:34px;height:34px;flex:none}
+.walk-go .wk-aff{padding:4px 11px;border-radius:99px;background:#fff;font-size:18px}
+.walk-go .wk-aff svg{width:20px;height:20px}
+.cl-steps .b3-step{grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto;row-gap:0;column-gap:8px}
+.cl-steps .b3-step .ic{grid-row:auto;width:34px;height:34px}
+
+/* 12.77.12: 산책 끝 — 하트 아이콘 + 숫자만, 단추 없음 (2초 뒤 홈으로) */
+.wk-done.wk-done-n{width:auto;min-width:0;padding:14px 26px;gap:0;flex-direction:row}
+.wk-done-n .wk-aff{display:inline-flex;align-items:center;gap:10px}
+.wk-done-n .wk-aff svg{width:44px;height:44px}
+.wk-done-n .wk-aff b{font:900 40px/1 var(--font-ui);color:#E2457A}
+.wk-done-n .wk-aff.off{opacity:.45}

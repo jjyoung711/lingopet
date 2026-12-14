@@ -266,7 +266,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['Clean Room', '방 청소'], ['Your room still needs cleaning.', '방을 더 청소해야 해요.'], ['Bath steps', '목욕 순서'], ['Cancel bath', '목욕 취소'], ['The room is already clean.', '방이 이미 깨끗해요.'], ["That's the cleaning limit for now (+35 every 6 hours). More at {0}.", '지금은 청소를 더 할 수 없어요 (6시간마다 +35). {0}에 다시 할 수 있어요.'],
     ['Room {0} · Drag the vacuum over the dust.', '방 {0} · 청소기를 끌어 먼지를 빨아들이세요.'], ['All clean! Tap Done.', '다 깨끗해졌어요! 완료를 누르세요.'], ['Cleaning steps', '청소 순서'], ['Cancel cleaning', '청소 취소'], ['Cleaning canceled. The room is back the way it was.', '청소를 취소했어요. 방이 원래대로 돌아왔어요.'], ['Cleaning canceled.', '청소를 취소했어요.'],
     ['No toys yet.', '아직 장난감이 없어요.'], ['Drag a toy into the room.', '장난감을 던져 주세요.'], ['Drag it up into the room.', '위쪽 방으로 끌어다 놓으세요.'], ['Pet me again tomorrow.', '내일 또 쓰다듬어 주세요.'], ['Your pet has passed away.', '펫이 세상을 떠났어요.'], ['Revive your pet with a Revival Bible.', '부활의 성경으로 펫을 살려요.'],
-    ['Answer {1} review questions to find {2}.', '복습 문제 {1}개를 풀어 {2}을(를) 찾아요.'], ['Find {0}', '{0} 찾기'], ['Find {2}', '{2} 찾기'], ['You found {2}!', '{2}을(를) 찾았어요!'], ['Find my pet', '내 펫 찾기'], ['Pick up my poop on walks: +20 coins!', '산책할 때 내 똥을 주우면 +20코인!'],
+    ['Answer {1} review questions to find {2}.', '복습 문제 {1}개를 풀어 {2}을(를) 찾아요.'], ['Find {0}', '{0} 찾기'], ['Find {2}', '{2} 찾기'], ['You found {2}!', '{2}을(를) 찾았어요!'], ['Find my pet', '내 펫 찾기'], ['Pick up', '줍기'], ['Buy a bag ·', '봉투 사기 ·'], ['Pick up my poop on walks: +20 coins!', '산책할 때 내 똥을 주우면 +20코인!'],
     ['Leave me alone for 2 days and I’ll die… ㅠㅠ', '2일 동안 혼자 두면 나 죽어요… ㅠㅠ'], ['Visit every day for a photo card!', '매일 오면 포토카드를 줘요!'], ['Finish quests to earn XP!', '퀘스트를 끝내면 경험치를 받아요!'], ['Visit at 9am, noon, 6pm, 9pm or midnight for 30 coins!', '오전 9시, 낮 12시, 오후 6시, 9시, 자정에 오면 30코인!'],
     ['Visit friends’ rooms from the Leaderboard!', '순위표에서 친구 방을 놀러 가요!'], ['Food, Water, Cleanliness and Affection go down 12.5 points every hour.', '먹이 · 물 · 청결 · 애정이 한 시간마다 12.5점씩 줄어요.'], ['Feeding, water and cleaning fill the gauge to 100.', '밥 · 물 · 청소로 게이지를 100까지 채워요.'],
     ['Go outside', '밖으로 나가기'], ['Visit bonus: 30 coins. Tap to collect.', '방문 보너스: 30코인. 눌러서 받으세요.'], ['Drag over your pet', '펫 위로 끌어 놓으세요'], ['Your pet is already back.', '펫이 이미 돌아왔어요.'], ['Your pet is back!', '펫이 돌아왔어요!'],
@@ -312,7 +312,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   /* 대조표 2 — 순위 · 채팅 · 졸업 · 앱 안 브라우저 · 욕실 · 농장 · 박자 · 읽기 · 말하기 */
   Lang.add([
     /* 순위 · 친구 */
-    ['Player', '플레이어'], ['Classroom', '교실'], ['No', '아니요'], ['Yes', '네'], ['Potato market', '감자 시장'], ['Request sent', '요청을 보냈어요'], ['Leaderboard', '순위표'], ['My rank', '내 순위'], ['Hall of Fame', '명예의 전당'], ['Chats', '채팅'], ['Friends', '친구'], ['Friend', '친구'], ['Accept', '수락'], ['Visit a room to add a friend', '방을 방문해서 친구를 추가해요'], ['Collection', '컬렉션'], ['Village', '마을'],
+    ['Player', '플레이어'], ['Classroom', '교실'], ['No', '아니요'], ['Yes', '네'], ['Potato market', '감자 시장'], ['Request sent', '요청을 보냈어요'], ['Leaderboard', '순위표'], ['My rank', '내 순위'], ['Ranking', '랭킹'], ['Chats', '채팅'], ['Friends', '친구'], ['Friend', '친구'], ['Accept', '수락'], ['Visit a room to add a friend', '방을 방문해서 친구를 추가해요'], ['Collection', '컬렉션'], ['Village', '마을'],
     ['Leaderboard · Lv.{0} {1}', '순위표 · Lv.{0} {1}'], ['Pebble', '조약돌'], ['Stone', '돌'], ['Bronze', '브론즈'], ['Silver', '실버'], ['Gold', '골드'], ['Platinum', '플래티넘'], ['Crystal', '크리스털'], ['Amber', '호박'], ['Jade', '비취'], ['Pearl', '진주'], ['Garnet', '석류석'], ['Amethyst', '자수정'], ['Topaz', '토파즈'], ['Opal', '오팔'], ['Aquamarine', '아쿠아마린'], ['Sapphire', '사파이어'], ['Emerald', '에메랄드'], ['Ruby', '루비'], ['Onyx', '오닉스'], ['Diamond', '다이아몬드'],
     /* 채팅 */
     ['Pause', '일시정지'], ['Group', '그룹'], ['Hello!', '안녕!'], ['Good!', '좋아!'], ['Goodbye!', '잘 가!'], ['Good night', '잘 자'], ['Love you', '사랑해'], ['Yay!', '야호!'], ['Fighting!', '파이팅!'], ['Huh?', '응?'], ['Yum!', '냠냠!'], ['Bath time', '목욕 시간'], ['So fresh', '개운해'], ['Sorry…', '미안…'], ['I’m hungry', '배고파'], ['Thirsty', '목말라'], ['Oops!', '앗!'],
@@ -474,7 +474,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ["Korea: your graduates' classroom in Seoul", '한국: 졸업한 펫들의 서울 교실'],
     ['Paw Up photocard', '포토카드 Paw Up'], ['Collected {0}', '{0} 모음'], ['Add to Album', '앨범에 넣기'],
     /* 퀘스트 · 순위 */
-    ["Today's quests", '오늘의 퀘스트'], ['{0}: {1} of {2} done', '{0}: {2}개 중 {1}개 완료'], ['{0} Quests', '{0} 퀘스트'], ['+{0} XP', '+{0} 경험치'], ['{0} of {1} XP', '{0} / {1} 경험치'], ['{0} / {1} XP', '{0} / {1} 경험치'], ['Sign in to join', '로그인하고 참여하기'],
+    ["Today's quests", '오늘의 퀘스트'], ['{0}: {1} of {2} done', '{0}: {2}개 중 {1}개 완료'], ['{0} Quests', '{0} 퀘스트'], ['+{0} XP', '+{0} 경험치'], ['{0} of {1} XP', '{0} / {1} 경험치'], ['{0} / {1} XP', '{0} / {1} XP'], ['Sign in to join', '로그인하고 참여하기'],
     ['Preview: {0}', '미리 듣기: {0}'],
     /* 보석함 */
     ['Jewel box', '보석함'], ['Close jewel box', '보석함 닫기'], ['Paw gem collection', '발바닥 보석 모음'], ['Box layout unavailable', '보석함 배치를 불러올 수 없어요'],

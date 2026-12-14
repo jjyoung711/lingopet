@@ -60,7 +60,7 @@
   outline-offset: 1px;
 }
 .pjb-stage {
-  --pjb-ratio: 1.14;
+  --pjb-ratio: .86;
   --pjb-hinge: 31%;
   position: relative;
   width: min(100%, calc((100vh - 170px) * var(--pjb-ratio)));

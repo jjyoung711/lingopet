@@ -1,7 +1,7 @@
   /* 대조표 2 — 순위 · 채팅 · 졸업 · 앱 안 브라우저 · 욕실 · 농장 · 박자 · 읽기 · 말하기 */
   Lang.add([
     /* 순위 · 친구 */
-    ['Player', '플레이어'], ['Classroom', '교실'], ['No', '아니요'], ['Yes', '네'], ['Potato market', '감자 시장'], ['Request sent', '요청을 보냈어요'], ['Leaderboard', '순위표'], ['My rank', '내 순위'], ['Hall of Fame', '명예의 전당'], ['Chats', '채팅'], ['Friends', '친구'], ['Friend', '친구'], ['Accept', '수락'], ['Visit a room to add a friend', '방을 방문해서 친구를 추가해요'], ['Collection', '컬렉션'], ['Village', '마을'],
+    ['Player', '플레이어'], ['Classroom', '교실'], ['No', '아니요'], ['Yes', '네'], ['Potato market', '감자 시장'], ['Request sent', '요청을 보냈어요'], ['Leaderboard', '순위표'], ['My rank', '내 순위'], ['Ranking', '랭킹'], ['Chats', '채팅'], ['Friends', '친구'], ['Friend', '친구'], ['Accept', '수락'], ['Visit a room to add a friend', '방을 방문해서 친구를 추가해요'], ['Collection', '컬렉션'], ['Village', '마을'],
     ['Leaderboard · Lv.{0} {1}', '순위표 · Lv.{0} {1}'], ['Pebble', '조약돌'], ['Stone', '돌'], ['Bronze', '브론즈'], ['Silver', '실버'], ['Gold', '골드'], ['Platinum', '플래티넘'], ['Crystal', '크리스털'], ['Amber', '호박'], ['Jade', '비취'], ['Pearl', '진주'], ['Garnet', '석류석'], ['Amethyst', '자수정'], ['Topaz', '토파즈'], ['Opal', '오팔'], ['Aquamarine', '아쿠아마린'], ['Sapphire', '사파이어'], ['Emerald', '에메랄드'], ['Ruby', '루비'], ['Onyx', '오닉스'], ['Diamond', '다이아몬드'],
     /* 채팅 */
     ['Pause', '일시정지'], ['Group', '그룹'], ['Hello!', '안녕!'], ['Good!', '좋아!'], ['Goodbye!', '잘 가!'], ['Good night', '잘 자'], ['Love you', '사랑해'], ['Yay!', '야호!'], ['Fighting!', '파이팅!'], ['Huh?', '응?'], ['Yum!', '냠냠!'], ['Bath time', '목욕 시간'], ['So fresh', '개운해'], ['Sorry…', '미안…'], ['I’m hungry', '배고파'], ['Thirsty', '목말라'], ['Oops!', '앗!'],

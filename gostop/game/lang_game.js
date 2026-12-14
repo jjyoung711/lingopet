@@ -3,7 +3,7 @@
 if (window.Lang) Lang.add([
   ['나가기', 'Exit'], ['닫기', 'Close'], ['규칙', 'Rules'], ['시작', 'Start'], ['초대', 'Invite'], ['수락', 'Accept'], ['거절', 'Decline'], ['이전', 'Previous'], ['다음', 'Next'], ['끝', 'Done'],
   ['지금 확인해!', 'Check now!'], ['로그인이 필요해요.', 'Please sign in.'], ['인터넷 연결을 확인해 주세요.', 'Please check your internet connection.'],
-  ['잠시 뒤에 다시 해 주세요.', 'Please try again in a moment.'], ['먼저 연결해 주세요.', 'Please connect first.'], ['다시 보기', 'Replay'],
+  ['잠시 뒤에 다시 해 주세요.', 'Please try again in a moment.'], ['먼저 연결해 주세요.', 'Please connect first.'], ['다시 보기', 'Replay'], ['스와이프', 'Swipe'],
   ['소리 끄기', 'Turn sound off'], ['소리 켜기', 'Turn sound on'], ['게임 종료', 'End game'], ['계속', 'Continue'], ['한 판 더', 'Play again'],
   ['고스톱 판', 'Go-Stop table'], ['고스톱', 'Go-Stop'], ['한 판?', 'Play?'], ['고스톱 한 판?', 'Play Go-Stop?'], ['친구와 하기', 'Play with a friend'], ['AI와 하기', 'Play the AI'],
   ['내가 먼저 시작해요', 'I go first'], ['상대가 먼저 시작해요', 'The opponent goes first'], ['나갔어요', 'Left'], ['상대가 나갔어요', 'The opponent left'],

@@ -65,7 +65,7 @@
     const ICON = BATH_DIR + 'art/shared/bathroom-icon.png';
     const iconHTML = () => `<img class="bt-ic" src="${ICON}" alt="" draggable="false">`;      // 아래 줄 욕조 단추 그림 (청소기 앞)
     const ROLLER = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="15" height="6" rx="2" fill="#7EC8E3" stroke="#3E8FB0" stroke-width="1.6"/><path d="M18 6.5h2.2v5.2H11v3" fill="none" stroke="#6B7680" stroke-width="1.8" stroke-linejoin="round"/><rect x="9.2" y="14.3" width="3.6" height="7" rx="1.4" fill="#F2A93B" stroke="#C47F14" stroke-width="1.2"/></svg>';
-    const STEP = { idle: '', brace: 'Jump in', enter: 'Jump in', play: 'Splash!', leave: 'Hop out', land: 'Hop out', soap: 'Scrub', rinse: 'Rinse', dry: 'Dry', saving: '', done: 'All clean!', retry: 'Try again', refused: '' };
+    const STEP = { idle: '', brace: 'Jump in', enter: 'Jump in', play: 'Splash!', leave: 'Hop out', land: 'Hop out', soap: 'Scrub', rinse: 'Rinse', dry: 'Dry', saving: '', done: '', retry: 'Try again', refused: '' };
     const MANUAL = ['soap', 'rinse', 'dry'];
     let libP = null, dataP = null, G = null;
     function js(f) {
@@ -113,7 +113,7 @@
       if (ph === 'land') { try { Sound.bounce(0.35); } catch (e) { /* 무시 */ } }
       if (ph === 'done') {
         try { Sound.twinkle(); } catch (e) { /* 무시 */ }
-        const r = g.flow.result; if (r && r.gain) msg(`+${r.gain}`, 'ok'); else msg('');
+        const r = g.flow.result; if (r && r.gain) { const n = document.createElement('span'); n.className = 'bth-gain'; n.innerHTML = (typeof UIC === 'function' ? UIC('clean') : '') + `<b>+${r.gain}</b>`; msg(n, 'ok'); } else msg('');
         try { if (typeof Voice !== 'undefined') Voice.bark(Pet.S.dog.breed); } catch (e) { /* 무시 */ }
         paintN();
       }
