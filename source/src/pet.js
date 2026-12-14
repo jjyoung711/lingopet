@@ -1324,7 +1324,7 @@
       L.later(blinkLoop, 3800 + Math.random() * 3600);
     }
     /* 255단계: 팁(숨은 규칙)은 연두 말풍선 + 왼쪽 위 'Tip 전구' — 평소 말과 다른 것임을 바로 알게 */
-    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg>Tip</span>';
+    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
     function say(t, ms = 2600, tipMode) {
       if (!t) return; const b = E.bubble;
       b.classList.toggle('tip', !!tipMode); b.setAttribute('lang', tipMode ? 'en' : 'ko');
