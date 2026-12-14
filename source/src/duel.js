@@ -64,6 +64,13 @@
 
     /* ── 앱 전체 접속 표 (친구가 어디에 있든 초대를 받음) ── */
     let hub = null, hubBusy = false;
+    /* 실시간 알림(poke) — 윷놀이·오목·고스톱·링고카드가 "초대 · 수락 · 시작 · 내 수"를 상대에게 바로 알리는 길. 대결 접속 채널에 같이 실음.
+       받으면 상대 게임이 서버 상태를 바로 확인함 (내용은 싣지 않음 → 알림이 위조돼도 서버 확인 한 번뿐). 연결이 없거나 끊겨도 게임의 주기 확인이 그대로 일함 */
+    const pokeLs = new Set();
+    window.LPPoke = {
+      on(f) { pokeLs.add(f); return () => pokeLs.delete(f); },
+      send(to, g) { try { if (hub && hub.ch && Array.isArray(to) && to.length) hub.ch.send('poke', { to: to.slice(0, 8), g: String(g || '').slice(0, 16) }); } catch (e) { /* 무시 */ } },
+    };
     async function hubOn() {
       const uid = meId(); if (!uid || hub || hubBusy) return; hubBusy = true;
       try {
@@ -71,6 +78,7 @@
         ch.onPresence((list) => { if (!hub) return; hub.online = new Map(list.filter((m) => m && m.key && m.key !== uid).map((m) => [m.key, m])); if (room) room.drawFriends(); });
         ch.on('invite', (p) => { if (p && p.to === meId() && !(room && room.match === p.match)) ask(p); });
         ch.on('answer', (p) => { if (p && p.to === meId() && room && room.match === p.match) room.answered(p); });
+        ch.on('poke', (p) => { const me = meId(); if (!p || !me || !Array.isArray(p.to) || !p.to.includes(me)) return; pokeLs.forEach((f) => { try { f(p); } catch (e) { /* 무시 */ } }); });
         hubTrack();
       } catch (e) { console.warn('duel hub', e); } finally { hubBusy = false; }
     }

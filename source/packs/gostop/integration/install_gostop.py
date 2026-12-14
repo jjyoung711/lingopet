@@ -83,7 +83,7 @@ HOST = """  /* 300단계: 고스톱 게임 창 — 윷놀이와 같은 전체 �
       try {
         const { createNetwork } = await import('./gostop/game/net.mjs');
         if (acct !== id || net) return;
-        const n = createNetwork({ base: API, getToken: () => Cloud.yutToken(), pollMs: 12000, fastMs: 12000, onChange: (x) => { if (n !== net) return; snap = x; drawInvite(); paintFriends(); }, onError: () => {} });
+        const n = createNetwork({ base: API, getToken: () => Cloud.yutToken(), pollMs: 6000, fastMs: 6000, onChange: (x) => { if (n !== net) return; snap = x; drawInvite(); paintFriends(); }, onError: () => {} });
         net = n; await n.connect(profile());
       } catch (e) { net?.disconnect(); net = null; snap = null; retryAt = Date.now() + 10000; paintFriends(); }
     }

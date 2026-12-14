@@ -131,16 +131,35 @@ export function createNetwork(options = {}) {
     win?.[method]?.('pagehide',hide);
     win?.[method]?.('pageshow',show);
   }
+  /* 실시간 알림(poke): 앱이 열어 둔 실시간 연결(window.LPPoke)로 "지금 확인해!"를 보내고 받음 — 초대·수락·시작·내 수가 상대 화면에 바로 뜸. 알림이 없거나 끊겨도 주기 확인이 그대로 일함 */
+  const hubOf=()=>{ try { return globalThis.LPPoke || globalThis.parent?.LPPoke || null; } catch { return null; } };
+  const UUID_RE=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+  let offPoke=null, pokeAt=0;
+  const peers=s=>{ const out=new Set(); try { const r=s && s.room ? {...s.room,view:undefined,state:undefined} : null; ((JSON.stringify({r,i:s && s.invites})||'').match(UUID_RE)||[]).forEach(x=>out.add(x.toLowerCase())); } catch {} return out; };
+  const poke=(...sets)=>{ try { const to=new Set(); sets.forEach(x=>x.forEach(y=>to.add(y))); const h=hubOf(); if (h && to.size) h.send([...to].slice(0,8),'yut'); } catch {} };
+  let pokeTimer=null;
+  const onPoke=p=>{
+    if (!wanted || !session || !live(session) || !p || p.g!=='yut' || doc?.hidden || pokeTimer) return;
+    pokeTimer=setTimeout(()=>{      // 연달아 와도 마지막 것까지 한 번은 확인 (너무 자주는 150ms 간격)
+      pokeTimer=null;
+      const s=session; if (!wanted || !s || !live(s)) return;
+      pokeAt=Date.now(); clearTimeout(polling);
+      sync(s,'state').catch(()=>{}).finally(()=>{ if (live(s)) schedule(s); });
+    },Math.max(0,150-(Date.now()-pokeAt)));
+  };
+  const listen=()=>{ if (offPoke) return; const h=hubOf(); if (h) offPoke=h.on(onPoke); };
   function command(action,values={}) {
     if (!session || !live(session)) return Promise.reject(errorWith(409,'먼저 윷놀이에 접속해 주세요.'));
     const body={action,...values,commandId:nonce(),roomId:snapshot.room?.id ?? null};
     if (action==='move' || action==='roll') body.revision=snapshot.room?.state?.revision;
-    return sync(session,'command',body,true);
+    const before=peers(snapshot);
+    return sync(session,'command',body,true).then(r=>{ poke(before,peers(snapshot),typeof values.friendId==='string'?new Set([values.friendId.toLowerCase()]):new Set()); return r; });
   }
   return {
     async connect(value={}) {
       profile={name:value.name,pet:value.pet};
       wanted=true; watch(true);
+      listen();
       return openLease();
     },
     getSnapshot:()=>snapshot,
@@ -153,6 +172,7 @@ export function createNetwork(options = {}) {
     leave:()=>command('leave'),
     disconnect() {
       wanted=false; watch(false); pageHidden=false;
+      try { offPoke?.(); } catch {} offPoke=null;
       return dropLease();
     }
   };

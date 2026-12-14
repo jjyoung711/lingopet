@@ -125,7 +125,7 @@ export function attachHost(app) {
     if (!id || document.hidden) return;
     if (!net && !connecting && Date.now() >= retryAt) {
       connecting = true;
-      const candidate = createNetwork({ base:apiBase, getToken:app.getToken, pollMs:12000, fastMs:12000,      // 링고펫 275: 게임 밖에서는 12초마다 (접속 표시·초대만)
+      const candidate = createNetwork({ base:apiBase, getToken:app.getToken, pollMs:6000, fastMs:6000,      // 링고펫 275: 게임 밖에서는 6초마다 (실시간 알림이 오면 바로) (접속 표시·초대만)
         onChange: state => {
           if (id !== account || candidate !== net) return;
           snapshot = state; drawInvites(); paintFriends();

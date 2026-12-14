@@ -5,13 +5,24 @@ const KEY = 'sb_publishable_IHh7-T02JcP-I2s1k5eP8w_FK9Oo_Zl';
 export function createNetwork(options = {}) {
   const origin = String(options.base || '').replace(/\/(functions|rest).*$/, '').replace(/\/$/, '');
   const getToken = options.getToken;
-  const slow = options.pollMs ?? 4000, fast = options.fastMs ?? 1200;
+  const slow = options.pollMs ?? 3000, fast = options.fastMs ?? 1000;
   const nonce = () => globalThis.crypto?.randomUUID?.() || Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
   const err = (status, message) => Object.assign(new Error(message), { status });
   let wanted = false, timer = null, known = null, seq = 0, applied = 0, profile = {}, connecting = null;
   let snapshot = { self: null, friends: [], invites: [], room: null, connected: false };
   const notify = (next) => { snapshot = next; options.onChange?.(next); };
   const visible = () => !(globalThis.document?.hidden);
+
+  /* 실시간 알림(poke): 앱이 열어 둔 실시간 연결(window.LPPoke)로 "지금 확인해!"를 보내고 받음 — 초대·수락·시작·내 수가 상대 화면에 바로 뜸. 알림이 없거나 끊겨도 아래의 주기 확인이 그대로 일함 */
+  const GAME = 'gostop';
+  const hubOf = () => { try { return globalThis.LPPoke || globalThis.parent?.LPPoke || null; } catch { return null; } };
+  const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+  let offPoke = null, pokeAt = 0;
+  const peers = (s) => { const out = new Set(); try { const r = s && s.room ? { ...s.room, view: undefined, state: undefined } : null; ((JSON.stringify({ r, i: s && s.invites }) || '').match(UUID_RE) || []).forEach((x) => out.add(x.toLowerCase())); } catch { /* 무시 */ } return out; };
+  const poke = (...sets) => { try { const to = new Set(); sets.forEach((x) => x.forEach((y) => to.add(y))); const h = hubOf(); if (h && to.size) h.send([...to].slice(0, 8), GAME); } catch { /* 무시 */ } };
+  let pokeTimer = null;
+  const onPoke = (p) => { if (!wanted || !p || p.g !== GAME || !visible() || pokeTimer) return; pokeTimer = setTimeout(() => { pokeTimer = null; if (!wanted) return; pokeAt = Date.now(); clearTimeout(timer); poll().catch(() => {}).finally(schedule); }, Math.max(0, 150 - (Date.now() - pokeAt))); };      // 연달아 와도 마지막 것까지 한 번은 확인 (너무 자주는 150ms 간격)
+  const listen = () => { if (offPoke) return; const h = hubOf(); if (h) offPoke = h.on(onPoke); };
   async function post(url, body) {
     const t = getToken ? await getToken() : null;
     if (typeof t !== 'string' || !t) throw err(401, '로그인이 필요해요.');
@@ -56,12 +67,14 @@ export function createNetwork(options = {}) {
   }
   async function command(action, values = {}) {
     if (!wanted) throw err(409, '먼저 연결해 주세요.');
+    const before = peers(snapshot);
     const body = { action, roomId: snapshot.room?.id ?? null, rev: snapshot.room?.rev ?? null, ...values, commandId: nonce() };
     const n = ++seq;
     let d;
     try { d = await post(origin + '/functions/v1/gostop', body); }
     catch (e) { if (e.status) throw e; d = await post(origin + '/functions/v1/gostop', body); }      // 끊김이면 같은 번호로 한 번 더 (서버가 한 번만 적용)
     known = null; apply(d.snapshot, n); schedule();
+    poke(before, peers(d.snapshot), typeof values.friendId === 'string' ? new Set([values.friendId.toLowerCase()]) : new Set());      // 상대 화면이 바로 새로 확인하게
     return snapshot;
   }
   function onVisibility() {
@@ -73,6 +86,7 @@ export function createNetwork(options = {}) {
     async connect(value = {}) {
       profile = { name: value.name, pet: value.pet };
       if (!wanted) { wanted = true; globalThis.document?.addEventListener?.('visibilitychange', onVisibility); }
+      listen();
       return open();
     },
     getSnapshot: () => snapshot,
@@ -84,6 +98,6 @@ export function createNetwork(options = {}) {
     again: () => command('again'),
     leave: () => command('leave'),
     nudge: () => command('nudge'),
-    disconnect() { wanted = false; clearTimeout(timer); globalThis.document?.removeEventListener?.('visibilitychange', onVisibility); },
+    disconnect() { wanted = false; clearTimeout(timer); try { offPoke?.(); } catch { /* 무시 */ } offPoke = null; globalThis.document?.removeEventListener?.('visibilitychange', onVisibility); },
   };
 }

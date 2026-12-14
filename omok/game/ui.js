@@ -374,7 +374,7 @@
   async function connectNet() {
     if(!net) {
       const {createNetwork}=await import("./net.mjs");
-      net=createNetwork({base:host.apiBase,getToken:()=>host.getToken(),pollMs:4000,fastMs:1200,onChange:onNet,onOk:()=>setLink(false),onError:()=>setLink(true)});
+      net=createNetwork({base:host.apiBase,getToken:()=>host.getToken(),pollMs:3000,fastMs:1000,onChange:onNet,onOk:()=>setLink(false),onError:()=>setLink(true)});
     }
     await net.connect({name:me,pet:mine});
   }
