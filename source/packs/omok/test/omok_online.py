@@ -66,7 +66,7 @@ class User:
     async def stones(self):
         return await self.fr().evaluate("() => document.querySelectorAll('.point img:not(.ghost):not(.pend)').length")
     async def plays(self): return await self.fr().evaluate("() => window.__plays")
-    async def turn(self): return await self.fr().evaluate("() => document.getElementById('turn').textContent")
+    async def turn(self): return await self.fr().evaluate("() => { const a = document.querySelector('.seat.active strong'); return a ? a.textContent : ''; }")      # 차례 글씨는 없앰 — 색이 채워진 이름 칸이 차례
     async def seats(self): return await self.fr().evaluate("() => [...document.querySelectorAll('#seats .seat')].map(s => ({img: s.querySelector('img').getAttribute('src'), text: s.innerText.replace(/\\n/g, ' ')}))")
     async def tap(self, r, c): await self.fr().locator(f'.point[data-row="{r}"][data-col="{c}"]').click(force=True)
     async def sheet(self): return await self.fr().evaluate("() => { const d = document.getElementById('sheet'); return d.open ? d.innerText.replace(/\\n+/g, ' | ') : ''; }")

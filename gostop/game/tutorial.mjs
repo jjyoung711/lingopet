@@ -211,12 +211,12 @@ export function openGoStopTutorial(root, { onClose } = {}) {
   const top = h('header', 'gt-top');
   const dots = h('div', 'gt-dotsbar'); dots.setAttribute('aria-hidden', 'true');
   for (let i = 0; i < N; i++) dots.append(h('i', ''));
-  const replay = h('button', 'gt-ic', I.replay); replay.type = 'button'; replay.setAttribute('aria-label', '다시 보기');
+  const replay = h('button', 'gt-ic gt-replay', I.replay + '<span>다시 보기</span>'); replay.type = 'button'; replay.setAttribute('aria-label', '다시 보기');      // 링고카드와 같게: ↻ 아래 '다시 보기'
   const close = h('button', 'gt-ic', I.close); close.type = 'button'; close.setAttribute('aria-label', '닫기');
   top.append(dots, h('span', 'gt-sp'), replay, close);
   const page = h('main', 'gt-page'); page.tabIndex = 0;
   const head = h('h2', 'gt-title'); const stage = h('div', 'gt-stage'); const cap = h('p', 'gt-cap');
-  page.append(head, stage, cap);
+  page.append(head, cap, stage);      // 설명 글씨는 제목 바로 아래 크게 · 그림은 그 밑에 붙여서
   const bot = h('footer', 'gt-bot');
   const prev = h('button', 'gt-nav', I.up); prev.type = 'button'; prev.setAttribute('aria-label', '이전');
   const next = h('button', 'gt-nav main', I.down); next.type = 'button'; next.setAttribute('aria-label', '다음');

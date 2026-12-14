@@ -173,8 +173,7 @@
   }
   function requestExit() {
     if(!game || ended() || !game.moves.length){lobby();return;}
-    openSheet("exit","대국을 끝낼까요?");
-    body.append(element("p","explain",mode==="online"?"나가면 기권패가 돼요.":"지금 두던 판이 끝나고 시작 화면으로 돌아가요."));
+    openSheet("exit","대국을 끝낼까요?","exit-ask");
     actions(button("계속 두기","secondary",closeSheet),button("나가기","action",lobby,"leave-match"));
   }
 
@@ -221,7 +220,7 @@
   function buildSeats() {
     const seats=$("seats");seats.replaceChildren();
     [1,2].forEach(side=>{
-      const seat=element("div","seat"+(!ended()&&game.turn===side?" active":""));
+      const on=!ended()&&game.turn===side,seat=element("div","seat"+(on?" active":""));if(on) seat.setAttribute("aria-current","true");
       const details=element("span"), title=element("strong","",owner(side));
       title.title=owner(side);details.append(title);
       seat.append(picture(stone(side),(roster.get(sidePet(side))?.name||"기본 오목알")),details); seats.append(seat);
@@ -249,7 +248,7 @@
     buildSeats();
     $("turn").textContent=terminal?(game.draw?"무승부":owner(game.winner)+" 승리"):
       mode==="online"&&linkDown?"연결을 확인하고 있어요":
-      mode==="ai"&&game.turn!==mySide?"AI가 생각하고 있어요":owner(game.turn)+" 차례";
+      "";      // 누구 차례인지는 위 이름 칸의 색으로만 (글씨 없음)
     $("move-counter").textContent=last?game.moves.length+"수 · "+posName(last.row,last.col):"첫 수";
   }
   function place(row,col) {

@@ -189,12 +189,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .gt-dotsbar i.past{background:#f3b54a99}.gt-dotsbar i.on{width:24px;background:#f3b54a}
 .gt-ic{width:42px;height:42px;border-radius:50%;background:#fffdf7;box-shadow:0 2px 8px #5b4a2a22;display:grid;place-items:center;color:#5a5446;border:0;padding:0}
 .gt-ic svg{width:20px;height:20px}.gt-ic:active{transform:scale(.94)}
+.gt-ic.gt-replay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:auto;min-width:52px;padding:4px 8px;border-radius:16px}
+.gt-replay span{font:800 11px/1 system-ui,sans-serif;color:#5d584c;white-space:nowrap}
 .gt-page{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 14px 6px;overflow:hidden;touch-action:none;outline:none;min-height:0}
 .gt-page.in-up{animation:gtin-up .3s ease-out}.gt-page.in-down{animation:gtin-down .3s ease-out}
 @keyframes gtin-up{from{opacity:0;transform:translateY(46px)}}@keyframes gtin-down{from{opacity:0;transform:translateY(-46px)}}
 .gt-title{margin:2px 0 0;font-size:clamp(24px,7vw,31px);letter-spacing:-.05em;font-weight:900;text-align:center}
-.gt-stage{flex:1;width:100%;display:grid;place-items:center;min-height:0}
-.gt-cap{margin:0;min-height:26px;text-align:center;font-size:16px;font-weight:800;color:#6a6454;word-break:keep-all}
+.gt-stage{flex:1;width:100%;display:grid;place-items:start center;min-height:0}
+.gt-cap{margin:0;min-height:0;padding:0 6px;text-align:center;font-size:clamp(20px,5.9vw,25px);line-height:1.4;font-weight:900;color:#3d3b34;word-break:keep-all;text-wrap:balance}      /* 링고카드 튜토리얼 큰 설명 글씨와 같게 */
 .gt-bot{display:flex;gap:16px;justify-content:center;padding:6px 14px max(14px,env(safe-area-inset-bottom))}
 .gt-nav{width:54px;height:54px;border-radius:50%;border:0;padding:0;background:#f1eee3;color:#5a5446;display:grid;place-items:center;box-shadow:0 3px 0 #ddd6c4}
 .gt-nav svg{width:26px;height:26px}.gt-nav:active{transform:translateY(2px);box-shadow:0 1px 0 #ddd6c4}
@@ -210,7 +212,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .gt-eq{justify-self:end}
 /* 1 판 보기 */
 .gt-board{display:grid;gap:16px;justify-items:center;width:min(100%,400px)}
-.gt-seat{position:relative;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:18px;background:#efe9d8;transition:box-shadow .3s}
+.gt-seat{position:relative;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:18px;background:#cfe99f;transition:box-shadow .3s}
 .gt-pet{width:46px;height:46px;object-fit:contain;flex:none}
 .gt-hand{display:flex;gap:4px}.gt-hand.big{gap:8px}
 .gt-mid{display:flex;align-items:center;gap:12px;padding:12px;border-radius:22px;background:#dfe8d6}
@@ -218,8 +220,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d8272;outline-
 .gt-deck{position:relative;width:var(--cw);aspect-ratio:7/11;border-radius:10px;transition:box-shadow .3s}
 .gt-deck .gt-card{position:absolute;left:0;top:0}.gt-deck .d2{transform:translate(3px,-3px)}.gt-deck .d3{transform:translate(6px,-6px)}.gt-deck .d1{z-index:3}
 .hi{box-shadow:0 0 0 4px #f3b54a}
-.gt-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:8;padding:1px 10px;border-radius:10px;background:#bdb5a0;color:#fff;font:900 12px/1.7 system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .3s}
-.seen>.gt-tag{opacity:1}.hi>.gt-tag{opacity:1;background:#f3b54a}
+.gt-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:8;padding:1px 10px;border-radius:10px;background:#ec7a1c;color:#fff;font:900 13px/1.7 system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .3s,transform .2s}
+.seen>.gt-tag{opacity:1}.hi>.gt-tag{opacity:1;transform:translateX(-50%) scale(1.1)}
 /* 2 짝 맞추기 */
 .gt-pairs{display:grid;gap:26px;justify-items:center}
 .gt-pair{position:relative;display:flex;align-items:center;gap:calc(var(--cw)*.35);padding:14px 22px;border-radius:22px;background:#fff;box-shadow:0 0 0 4px transparent;transition:background .3s,box-shadow .3s}
