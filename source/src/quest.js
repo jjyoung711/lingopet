@@ -45,7 +45,7 @@
       'jv-any': { L: 'ja', cat: 'jav', t: 'Get 5 right in any Japanese word game', sub: 'Japanese · Vocabulary', n: 5, m: (e) => e.k === 'right' && VOC.includes(e.game) && isJv(e), go: 'ja-voc' },
       'jv-finish': { L: 'ja', cat: 'jav', t: 'Finish a Japanese word game', sub: 'Japanese · Vocabulary', n: 1, m: (e) => e.k === 'done' && VOC.includes(e.game) && isJv(e), go: 'ja-voc' },
       /* 중국어 (병음 6단계) */
-      'zh-words': { L: 'zh', cat: 'zhp', t: 'Try with words: 5 right', sub: 'Pinyin 5 · Try with words', n: 5, m: (e) => e.k === 'right' && (e.game === 'zh-words' || e.game === 'zh-word-listen'), go: 'zh-5' },
+      'zh-words': { L: 'zh', cat: 'zhp', t: 'Read words: 5 right', sub: 'Pinyin 5 · Read words', n: 5, m: (e) => e.k === 'right' && (e.game === 'zh-words' || e.game === 'zh-word-listen'), go: 'zh-5' },
       'zh-be': { L: 'zh', cat: 'zhb', t: 'Learn 3 Chinese expressions', sub: 'Chinese · Basic Expressions', n: 1, m: (e) => e.k === 'right' && e.game === 'zh-be-learn', go: 'zh-be' },      // 226단계: 중국어 Basic Expressions (일본어와 같은 퀘스트)
       'zh-match': { L: 'zh', cat: 'zhb', t: 'Get 3 right in Picture Match', sub: 'Chinese · Basic Expressions', n: 3, m: (e) => e.k === 'right' && e.game === 'zh-match', go: 'zh-be' },
       'zh-say': { L: 'zh', cat: 'zhb', t: 'Say 3 Chinese expressions', sub: 'Chinese · Say It', n: 3, m: (e) => e.k === 'right' && e.game === 'zh-say', go: 'zh-be' },

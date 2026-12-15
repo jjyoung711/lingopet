@@ -26,6 +26,7 @@ vs = vs.replace("rd('swipe.js')", "rd('swipe.js') + rd('walk_meta.js') + rd('wal
 import glob as _glob
 _LANG = ['lang.js'] + sorted(os.path.basename(x) for x in _glob.glob('/home/claude/hub/src/lang_dict_*.js'))
 vs = vs.replace("rd('core.js') + ", "".join("rd('%s') + " % x for x in _LANG) + "rd('core.js') + ")      # 12.77.6: 앱 언어 (English / 한국어) — 맨 앞에서 불러야 모든 화면 글자가 바뀜
+vs = vs.replace("rd('lang.js') + ", "rd('diag.js') + rd('lang.js') + ", 1); assert "rd('diag.js')" in vs      # 12.78: 오류·로딩 속도 모으기 — 맨 앞에서 불러야 이후 코드의 오류도 잡힘
 vs = vs.replace("rd('core.js') + ", "rd('core.js') + rd('deck_core.js') + rd('home_rooms.js') + rd('furn_styles.js') + rd('furn_atlas.js') + rd('home_fx.js') + rd('bowl2_meta.js') + rd('cabinet_meta.js') + rd('home_items.js') + rd('village_geo.js') + rd('village.js') + rd('home_core.js') + rd('deco_core.js') + ")
 ns = {}
 exec(vs, ns)

@@ -98,7 +98,7 @@
       // LingoPet 323: 벽에 걸린 샤워기 헤드는 그리지 않음 (헹굴 때 손가락을 따라오는 샤워기만)
       ellipse(tx+tubW/2,417,tubW*.43,10,'#67523a20');
       image(i.tub,tx,ty,tubW,tubH);image(i.water,tx,ty,tubW,tubH);
-      const cell=this.data.actors.cell, crop=variant.frames[f.frame], box=crop.ink;
+      const cell=this.data.actors.cell, crop=variant.frames[(this.config.breed==='red_panda'&&stage==='young'&&f.frame==='scrub')?'foam':f.frame] /* 12.77.13: 레서판다(어린이)는 문지르기 그림의 거품 덩이가 팔 5개처럼 보여서 팔 내린 거품 그림을 씀 */, box=crop.ink;
       const typical=(stage==='baby'?145:183)*actor.scale*PET_K;
       const swimScale=variant.poolStyle==='edge'?.86:1;
       /* 12.77.12: 욕조에서 나온 뒤(나오는 점프 · 착지 · 비누 · 헹굼 · 말림 · 끝)에는 펫이 화면 정중앙에 크게 — 나오는 동안 천천히 커지며 가운데로 */
@@ -111,7 +111,8 @@
       const minInk=(box[3]-box[1])*imW;
       const maxDown=(variant.poolStyle==='edge'?.21:.33)*minInk;
       const waterFeet=waterY+maxDown*swimScale;
-      const pxT=tcx+imW*(crop.feet[0]-(box[0]+box[2])/2), pyT=tcy+imW*(crop.feet[1]-(box[1]+box[3])/2);      // 몸 한가운데가 화면 한가운데에 오는 발 자리
+      const feetLine=(rmTop+rmH*.965-v.oy)/v.s;      // 12.77.13: 아래 단추 바로 위 빈 바닥에 발이 닿게 (가운데가 아니라 아래로)
+      const pxT=tcx+imW*(crop.feet[0]-(box[0]+box[2])/2), pyT=feetLine;
       const endX=rugX+(pxT-rugX)*eEnd, endY=rugY+(pyT-rugY)*eEnd, mx=rugX+(pxT-rugX)*e, my=rugY+(pyT-rugY)*e;
       image(i.mat,mx-150*kk,my-29*kk,300*kk,65*kk);      // 매트는 펫 발밑으로 같이
       const px=endX+(waterX-endX)*f.u;
@@ -137,16 +138,16 @@
         if(ph==='soap'){
           this.touches=this.touches.filter(q=>t-q.t<.65);
           for(const q of this.touches){const g=(t-q.t)/.65;ellipse(q.x+6*g,q.y-10*g,2+g*2,2+g*2,'rgba(247,254,255,'+(1-g)*.8+')');}
-          image(i.hand,p.x-18,p.y-26,42,42);
+          image(i.hand,p.x-18*kk,p.y-26*kk,42*kk,42*kk);
         }else if(ph==='rinse'){
-          const w=65,h=w*i.head.height/i.head.width, nx=p.x,ny=p.y-56;
+          const w=65*kk,h=w*i.head.height/i.head.width, nx=p.x,ny=p.y-56*kk;
           const hx=nx-w*head.nozzleCenter[0],hy=ny-h*head.nozzleCenter[1];image(i.head,hx,hy,w,h);
           for(let j=0;j<head.nozzles.length;j+=2){const n=head.nozzles[j],u=(t*1.8+j*.14)%1;
-            const x=hx+w*n[0]+(j%3-1)*5*u,y=hy+h*n[1]+u*61;
-            c.strokeStyle=hit?'#80cadd':'#a1d4df';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x-1,y+5);c.stroke();}
+            const x=hx+w*n[0]+(j%3-1)*5*u*kk,y=hy+h*n[1]+u*61*kk;
+            c.strokeStyle=hit?'#80cadd':'#a1d4df';c.lineWidth=2*kk;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x-1*kk,y+5*kk);c.stroke();}
         }else if(ph==='dry'){
-          const left=p.x<b.cx,dx=left?p.x-56:p.x+56;c.save();c.translate(dx,p.y-13);c.scale(left?1:-1,1);image(i.dryer,-26,-16,49,49);c.restore();
-          for(let j=0;j<3;j++){let x=dx+(left?1:-1)*(25+(t*50+j*8)%18),y=p.y-7+j*5;c.strokeStyle='#f8f8e7';c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x+(left?9:-9),y-1);c.stroke();}
+          const left=p.x<b.cx,dx=left?p.x-56*kk:p.x+56*kk;c.save();c.translate(dx,p.y-13*kk);c.scale(left?1:-1,1);image(i.dryer,-26*kk,-16*kk,49*kk,49*kk);c.restore();
+          for(let j=0;j<3;j++){let x=dx+(left?1:-1)*(25+(t*50+j*8)%18)*kk,y=p.y-7*kk+j*5*kk;c.strokeStyle='#f8f8e7';c.lineWidth=2*kk;c.beginPath();c.moveTo(x,y);c.lineTo(x+(left?9:-9)*kk,y-1*kk);c.stroke();}
         }
       }
       if(ph==='done'&&this.flow.time<1.8){const u=this.flow.time/1.8;c.fillStyle='#fff4aa';for(let j=0;j<4;j++){const x=b.cx+(j%2?1:-1)*(b.w*.5+u*12),y=b.cy-b.h*.47+(j%3)*15-12*u;const sz=4*Math.sin(Math.PI*u);c.beginPath();c.moveTo(x,y-sz*1.45);c.lineTo(x+sz*.4,y-sz*.3);c.lineTo(x+sz,y);c.lineTo(x+sz*.3,y+sz*.3);c.lineTo(x,y+sz);c.lineTo(x-sz*.3,y+sz*.3);c.lineTo(x-sz,y);c.lineTo(x-sz*.3,y-sz*.3);c.fill();}}

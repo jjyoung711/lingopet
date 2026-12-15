@@ -1128,17 +1128,15 @@ em.neg,b.neg{color:var(--red-deep);font-style:normal}
 .sw-rd{display:inline-flex;gap:4px;margin-right:8px;vertical-align:1px}
 .sw-rd i{width:7px;height:7px;border-radius:50%;background:#DCE2E8}
 .sw-rd i.done{background:#9FE1CB}.sw-rd i.on{background:var(--ink,#26303A)}
-.sw-how{display:flex;gap:12px;width:min(340px,88%)}
-.sw-how .hw{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 14px;border-radius:22px;background:#fff;box-shadow:0 10px 26px -18px rgba(38,48,58,.6)}
-.sw-how .hw b{font:900 17px/1.1 var(--font-ui);white-space:nowrap}
-.sw-how .hw-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff}
-.sw-how .hw-ic svg{width:26px;height:26px}
-.sw-how .hw-ar{width:34px;height:34px}
-.sw-how .hw-ar svg{width:100%;height:100%}
-.sw-how .l{color:#D9771F}.sw-how .l .hw-ic{background:#F2994A}.sw-how .l .hw-ar{transform:scaleX(-1);animation:hw-l 1.2s ease-in-out infinite}
-.sw-how .r{color:#1F9E7C}.sw-how .r .hw-ic{background:#2FC09A}.sw-how .r .hw-ar{animation:hw-r 1.2s ease-in-out infinite}
-@keyframes hw-l{50%{translate:-7px 0}}
-@keyframes hw-r{50%{translate:7px 0}}
+.sw-how{display:flex;gap:20px;width:min(340px,88%)}
+.sw-how .hw{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none;box-shadow:none}
+.sw-how .hw b{font:900 22px/1.1 var(--font-ui);white-space:nowrap}
+.sw-how .hw-ar{width:88px;height:88px}
+.sw-how .hw-ar svg{width:100%;height:100%;display:block}
+.sw-how .l{color:#D9771F}.sw-how .l .hw-ar svg{transform:scaleX(-1)}.sw-how .l .hw-ar{animation:hw-bl 1.5s ease-out infinite}
+.sw-how .r{color:#1F9E7C}.sw-how .r .hw-ar{animation:hw-br 1.5s ease-out infinite}
+@keyframes hw-bl{0%,70%,100%{transform:none}12%{transform:translateX(-18px) scale(1.22,.82)}26%{transform:translateX(6px) scale(.88,1.14)}40%{transform:translateX(-11px) scale(1.12,.9)}54%{transform:translateX(2px) scale(.96,1.05)}}
+@keyframes hw-br{0%,70%,100%{transform:none}12%{transform:translateX(18px) scale(1.22,.82)}26%{transform:translateX(-6px) scale(.88,1.14)}40%{transform:translateX(11px) scale(1.12,.9)}54%{transform:translateX(-2px) scale(.96,1.05)}}
 .sw-fin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;transform:scale(.92);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}
 .sw-fin[hidden]{display:none}
 .sw-fin.on{opacity:1;transform:none}
@@ -3384,7 +3382,7 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 /* 255단계: 팁 말풍선 = 연한 연두 + 왼쪽 위 'Tip 전구' 꼬리표 */
 .bubble.tip{background:#E8F7CF;color:#2F4A12;padding-top:11px}
 .bubble.tip::after{border-top-color:#E8F7CF}
-.bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
+.bubble .bub-tip{position:absolute;left:-6px;top:-11px;display:inline-flex;align-items:center;gap:2px;padding:2px 8px 2px 4px;border-radius:999px;background:#6DBE45;color:#fff;font:900 11px/1.2 var(--font-ui);letter-spacing:.02em;box-shadow:0 2px 6px -2px rgba(40,80,20,.45);white-space:nowrap}
 .bubble .bub-tip svg{width:15px;height:15px;flex:none}
 /* 264단계: 방 오른쪽 아이콘 줄(Shop · Work for · Walk · Quests · Album · Move)은 이름표 없이 아이콘만 — 누르면 무엇인지 알 수 있음. 간격은 stackSide가 실제 높이로 맞춤 */
 .pr-hud > .pr-nav .nav-tx,.pr-hud > .study-cta.in-room .sc-tx{display:none}
@@ -3535,6 +3533,8 @@ html[data-lang="en"] .ig-pick button.me::after{content:"This phone"}
 .walk-go .wk-aff svg{width:20px;height:20px}
 .cl-steps .b3-step{grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto;row-gap:0;column-gap:8px}
 .cl-steps .b3-step .ic{grid-row:auto;width:34px;height:34px}
+.cl-steps .b3-step .ic{display:flex;align-items:center;justify-content:center}
+.cl-steps .b3-step .ic .act{flex:none}
 
 /* 12.77.12: 산책 끝 — 하트 아이콘 + 숫자만, 단추 없음 (2초 뒤 홈으로) */
 .wk-done.wk-done-n{width:auto;min-width:0;padding:14px 26px;gap:0;flex-direction:row}
@@ -8922,6 +8922,111 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
     whimper: null,   // 낑낑거림: 녹음 없음 (파일을 넣으면 재생)
   };
   const SOUND_CREDITS = {"bark_small": {"title": "LBS_FX DOG Small Alert Bark001.wav", "by": "LittleBigSounds", "url": "http://www.freesound.org/people/LittleBigSounds/sounds/163459/"}, "bark_mid": {"title": "dogbark.wav", "by": "ipears1", "url": "http://www.freesound.org/people/ipears1/sounds/118072/"}, "bark_big": {"title": "Dog Barks.wav", "by": "UnderlinedDesigns", "url": "http://www.freesound.org/people/UnderlinedDesigns/sounds/191687/"}, "yip": {"title": "one bark of a poodle dog", "by": "fabiopx", "url": "http://www.freesound.org/people/fabiopx/sounds/170015/"}, "drink": {"title": "Water_Drink.wav", "by": "Q.K.", "url": "http://www.freesound.org/people/Q.K./sounds/56270/"}, "pour_water": {"title": "Pouring Water", "by": "runirasmussen", "url": "http://www.freesound.org/people/runirasmussen/sounds/172377/"}, "splash": {"title": "Water splash 1.wav", "by": "Adam_N", "url": "http://www.freesound.org/people/Adam_N/sounds/164594/"}, "eat": {"title": "Eating Oatmeal", "by": "qubodup", "url": "http://www.freesound.org/people/qubodup/sounds/169907/"}, "scrub": {"title": "brushing teeth", "by": "edhutschek", "url": "http://www.freesound.org/people/edhutschek/sounds/218196/"}, "rustle": {"title": "Brushing teeth.wav", "by": "Ohrwurm", "url": "http://www.freesound.org/people/Ohrwurm/sounds/96904/"}, "meow": {"title": "Cat meowing x5", "by": "peridactyloptrix", "url": "http://www.freesound.org/people/peridactyloptrix/sounds/214759/"}, "meow2": {"title": "Cat meowing x5", "by": "peridactyloptrix", "url": "http://www.freesound.org/people/peridactyloptrix/sounds/214759/"}, "mew": {"title": "cat meow II", "by": "tuberatanka", "url": "http://www.freesound.org/people/tuberatanka/sounds/110010/"}};
+  /* ═════════ 12.78: 폰에서 난 오류·느린 로딩·느린 서버를 서버에 모아 보기 (익명) ═════════
+     · 모으는 것: ① 자바스크립트 오류·깨진 그림/소리 파일 ② 첫 화면까지 걸린 시간(FCP·LCP·load)과 망 종류 ③ 서버(supabase) 요청의 평균·최대 시간과 실패 수
+     · 안 모으는 것: 이름·이메일·계정·펫 기록·입력한 글. 기기마다 임의로 만든 번호(lp-did) 하나만 붙음
+     · 보내는 곳: 서버 함수 diag_report (표 diag_private.events, 30일 뒤 자동 삭제). 앱을 내릴 때·오류가 난 15초 뒤에 묶어서 보냄 (한 번 열 때 최대 4번, 한 번에 25건)
+     · 끄기: localStorage 'lp-diag' = '0'. 어떤 경우에도 앱 동작을 바꾸거나 막지 않음 (모든 코드가 try/catch) */
+  (() => {
+    if (window.__diag) return;
+    const SB = 'https://adswurfrdfyvkktdxgoo.supabase.co', KEY = 'sb_publishable_IHh7-T02JcP-I2s1k5eP8w_FK9Oo_Zl';
+    const MAX_EV = 20, MAX_SEND = 4;
+    const LS = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 무시 */ } } };
+    const off = () => LS.get('lp-diag') === '0' || window.__inClaude;
+    const live = () => window.__diagForce || (location.protocol === 'https:' && !/^(localhost|127\.|\[::1\])/.test(location.hostname));
+    const did = (() => { let d = LS.get('lp-did'); if (!d) { try { d = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join(''); } catch (e) { d = Math.random().toString(16).slice(2, 18); } LS.set('lp-did', d); } return d; })();
+    const ev = new Map();      // 같은 오류는 한 줄로 묶고 횟수(n)만 올림
+    const net = new Map();     // 서버 요청 경로별 합계
+    const perf = { sent: false, x: null };
+    let sends = 0, timer = 0, lt = 0, lcp = 0, fcp = 0;
+    const cut = (s, n) => String(s == null ? '' : s).replace(/\s+/g, ' ').slice(0, n);
+    const add = (k, m, s, x) => {
+      try {
+        const key = k + '|' + cut(m, 120) + '|' + cut(s, 60), hit = ev.get(key);
+        if (hit) { hit.n++; return; }
+        if (ev.size >= MAX_EV) return;
+        ev.set(key, { k, m: cut(m, 300), s: cut(s, 160), x: x || null, n: 1 });
+        if (!timer) timer = setTimeout(() => { timer = 0; flush(); }, 15000);
+      } catch (e) { /* 무시 */ }
+    };
+    const stackHead = (er) => { try { return er && er.stack ? cut(String(er.stack).split('\n').slice(0, 4).join(' | '), 300) : ''; } catch (e) { return ''; } };
+    const urlPath = (u) => { try { return new URL(u, location.href).pathname.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, ':id').replace(/\d{4,}/g, ':n'); } catch (e) { return cut(u, 80); } };
+
+    /* ① 오류 */
+    window.addEventListener('error', (e) => {
+      try {
+        const t = e.target;
+        if (t && t !== window && t.tagName) { add('res', t.tagName + ' ' + urlPath(t.currentSrc || t.src || t.href || ''), '', null); return; }      // 깨진 그림·소리·스크립트 파일
+        add('err', e.message || 'error', (e.filename ? String(e.filename).split('/').pop() : '') + ':' + (e.lineno || 0) + ':' + (e.colno || 0), { st: stackHead(e.error) });
+      } catch (x) { /* 무시 */ }
+    }, true);
+    window.addEventListener('unhandledrejection', (e) => {
+      try { const r = e.reason; add('rej', (r && r.message) || r || 'rejection', '', { st: stackHead(r) }); } catch (x) { /* 무시 */ }
+    });
+
+    /* ③ 서버 요청 시간 (supabase 주소만, 결과·내용은 건드리지 않음) */
+    try {
+      const of = window.fetch;
+      if (typeof of === 'function') {
+        const rec = (u, ms, st) => {
+          try {
+            const k = urlPath(u); let a = net.get(k);
+            if (!a) { if (net.size >= 30) return; a = { n: 0, ms: 0, max: 0, slow: 0, err: 0 }; net.set(k, a); }
+            a.n++; a.ms += ms; if (ms > a.max) a.max = ms; if (ms > 3000) a.slow++; if (st === 0 || st >= 500) a.err++;
+          } catch (e) { /* 무시 */ }
+        };
+        window.fetch = function (inp) {
+          let u = '';
+          try { u = typeof inp === 'string' ? inp : (inp && inp.url) || String(inp || ''); } catch (e) { u = ''; }
+          if (u.indexOf('supabase.co') < 0 || u.indexOf('diag_report') >= 0) return of.apply(this, arguments);
+          const t0 = performance.now();
+          return of.apply(this, arguments).then((r) => { rec(u, performance.now() - t0, r.status); return r; }, (er) => { rec(u, performance.now() - t0, 0); throw er; });
+        };
+      }
+    } catch (e) { /* 무시 */ }
+
+    /* ② 첫 화면까지 */
+    try {
+      if (window.PerformanceObserver) {
+        try { new PerformanceObserver((l) => { for (const e of l.getEntries()) lt += e.duration; }).observe({ type: 'longtask', buffered: true }); } catch (e) { /* 일부 브라우저 없음 */ }
+        try { new PerformanceObserver((l) => { const a = l.getEntries(); if (a.length) lcp = a[a.length - 1].startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) { /* 일부 브라우저 없음 */ }
+        try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.name === 'first-contentful-paint') fcp = e.startTime; }).observe({ type: 'paint', buffered: true }); } catch (e) { /* 일부 브라우저 없음 */ }
+      }
+    } catch (e) { /* 무시 */ }
+    const collectPerf = () => {
+      try {
+        if (perf.x) return;
+        const n = performance.getEntriesByType('navigation')[0], c = navigator.connection || {}, r = (v) => Math.round(v || 0);
+        perf.x = { ttfb: n ? r(n.responseStart) : 0, dcl: n ? r(n.domContentLoadedEventEnd) : 0, load: n ? r(n.loadEventEnd) : 0, fcp: r(fcp), lcp: r(lcp), lt: r(lt), eff: c.effectiveType || '', rtt: c.rtt || 0, dl: c.downlink || 0, mem: navigator.deviceMemory || 0, sw: navigator.serviceWorker && navigator.serviceWorker.controller ? 1 : 0, bytes: n ? r(n.transferSize) : 0 };
+      } catch (e) { /* 무시 */ }
+    };
+    window.addEventListener('load', () => setTimeout(collectPerf, 3000));
+
+    /* 보내기 */
+    function payload() {
+      collectPerf();
+      const list = Array.from(ev.values());
+      if (perf.x && !perf.sent) list.push({ k: 'perf', m: '', s: '', x: perf.x, n: 1 });
+      if (net.size) { const o = {}; net.forEach((a, k) => { o[k] = { n: a.n, avg: Math.round(a.ms / a.n), max: Math.round(a.max), slow: a.slow, err: a.err }; }); list.push({ k: 'net', m: '', s: '', x: o, n: 1 }); }
+      return list;
+    }
+    function flush(final) {
+      try {
+        if (off() || !live() || sends >= MAX_SEND) return false;
+        const list = payload(); if (!list.length) return false;
+        const body = JSON.stringify({ did, ver: window.__APP_VER || '', scr: innerWidth + 'x' + innerHeight + '@' + (window.devicePixelRatio || 1), ua: cut(navigator.userAgent, 180), net: (navigator.connection && navigator.connection.effectiveType) || '', ev: list.slice(0, 25) });
+        if (body.length > 18000) return false;
+        sends++;
+        if (perf.x) perf.sent = true;
+        ev.clear(); net.clear();
+        (window.__diagFetch || fetch.bind(window))(SB + '/rest/v1/rpc/diag_report', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY }, body: JSON.stringify({ p: JSON.parse(body) }) }).catch(() => {});
+        return true;
+      } catch (e) { return false; }
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(true); });
+    window.addEventListener('pagehide', () => flush(true));
+    window.__diag = { ev, net, perf, flush, did, collectPerf };
+  })();
   /* ───────── Lang: 앱 언어 (English / 한국어) ─────────
      · 고른 언어는 이 기기에 저장 (localStorage 'lp-lang'). 처음 열면 "언어 고르기" 화면이 한 번 뜸. 고르기 전에는 English.
      · 방식: 화면 글자는 소스에 쓰인 그대로 만들어지고, 사전(Lang.add)에 있는 글자만 고른 언어로 바꿔 보여 줌 (영어로 쓴 글자 → 한국어 · 한국어로 쓴 글자 → 영어).
@@ -9198,7 +9303,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['This account cannot save here, so you are in Guest demo on this device.', '이 계정은 여기에 저장할 수 없어서 이 기기에서 체험(게스트) 모드로 열렸어요.'], ['Your account could not be reached, so this is a Guest demo on this device for now.', '계정에 연결할 수 없어서 지금은 이 기기에서 체험(게스트) 모드예요.'], ['Guest demo: progress is saved only in this browser on this device.', '체험(게스트) 모드: 진행은 이 기기의 이 브라우저에만 저장돼요.'],
     /* 학습 이름 (언어 · 활동) — '·'로 이은 글은 조각마다 번역됨 */
     ['Korean', '한국어'], ['Chinese', '중국어'], ['Japanese', '일본어'], ['English', '영어'], ['Hangul', '한글'], ['SNU Korean+', '서울대 한국어+'],
-    ['Conjugation', '활용'], ['Four tones', '4성'], ['Vowels', '모음'], ['Initials', '성모'], ['More finals', '운모 더 배우기'], ['Build syllables', '음절 만들기'], ['Try with words', '단어로 해 보기'], ['Listen & Choose', '듣고 고르기'], ['Learn sounds', '소리 배우기'], ['Learn Sounds', '소리 배우기'],
+    ['Conjugation', '활용'], ['Four tones', '4성'], ['Vowels', '모음'], ['Initials', '성모'], ['More finals', '운모 더 배우기'], ['Build syllables', '음절 만들기'], ['Read words', '단어 읽기'], ['Listen & Choose', '듣고 고르기'], ['Learn sounds', '소리 배우기'], ['Learn Sounds', '소리 배우기'],
     ['Basic Expressions', '기본 표현'], ['Picture Match', '그림 맞추기'], ['Say the Word', '단어 말하기'], ['Write', '쓰기'], ['Jamo Game', '자모 게임'], ['Picture Game', '그림 게임'], ['Check the Meaning', '뜻 확인'], ['Word Rain', '단어 소나기'], ['Word Connect', '단어 잇기'], ['Say It on the Beat', '박자에 맞춰 말하기'],
     ['Word Match', '단어 맞추기'], ['Word Swipe', '단어 스와이프'], ['Learn Words', '단어 배우기'], ['Letter Game', '글자 게임'], ['Total Review', '전체 복습'], ['Final Consonants', '받침'], ['Sort', '분류'], ['Listen', '듣기'], ['Build & Read', '만들고 읽기'], ['Word Cards', '단어 카드'], ['Write Letters', '글자 쓰기'], ['Introduction', '소개'], ['Learn', '배우기'],
     ['TOEIC Part 5', '토익 Part 5'], ['TOEIC Part 6–7', '토익 Part 6–7'], ['Vocabulary', '어휘'], ['Reading', '읽기'], ['Review by Game', '게임별 복습'], ['Conjugation Practice', '활용 연습'], ['Improve audio', '오디오 개선'], ['Words from your SNU Korean+ textbook', '서울대 한국어+ 교재에 나오는 단어'], ['Level {0}, {1} units, {2} words', '레벨 {0} · {1}단원 · 단어 {2}개'],
@@ -9213,7 +9318,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['Get 5 right in any word game', '아무 단어 게임에서 5개 맞히기'], ['Vocabulary · any unit', '어휘 · 아무 단원'], ['Finish a word game', '단어 게임 한 판 끝내기'], ['Learn 3 hiragana letters', '히라가나 3글자 배우기'], ['Japanese Letters · ひらがな cards', '일본어 글자 · ひらがな 카드'], ['Learn 3 katakana letters', '가타카나 3글자 배우기'], ['Japanese Letters · カタカナ cards', '일본어 글자 · カタカナ 카드'],
     ['Hiragana: 5 right in Listen & Choose', '히라가나: 듣고 고르기에서 5개 맞히기'], ['Japanese Letters · ひらがな', '일본어 글자 · ひらがな'], ['Katakana: 5 right in Listen & Choose', '가타카나: 듣고 고르기에서 5개 맞히기'], ['Japanese Letters · カタカナ', '일본어 글자 · カタカナ'], ['Write 3 Japanese letters', '일본어 글자 3개 쓰기'], ['Japanese Letters · Write', '일본어 글자 · 쓰기'],
     ['Finish a Japanese letter game', '일본어 글자 게임 한 판 끝내기'], ['Listen & Choose or Write, to the end', '듣고 고르기나 쓰기를 끝까지'], ['Learn 3 Japanese expressions', '일본어 표현 3개 배우기'], ['Japanese · Basic Expressions', '일본어 · 기본 표현'], ['Say 3 Japanese expressions', '일본어 표현 3개 말하기'], ['Japanese · Say It', '일본어 · 말하기'],
-    ['Get 5 right in any Japanese word game', '아무 일본어 단어 게임에서 5개 맞히기'], ['Japanese · Vocabulary', '일본어 · 어휘'], ['Finish a Japanese word game', '일본어 단어 게임 한 판 끝내기'], ['Try with words: 5 right', '단어로 해 보기: 5개 맞히기'], ['Pinyin 5 · Try with words', '병음 5 · 단어로 해 보기'], ['Learn 3 Chinese expressions', '중국어 표현 3개 배우기'],
+    ['Get 5 right in any Japanese word game', '아무 일본어 단어 게임에서 5개 맞히기'], ['Japanese · Vocabulary', '일본어 · 어휘'], ['Finish a Japanese word game', '일본어 단어 게임 한 판 끝내기'], ['Read words: 5 right', '단어 읽기: 5개 맞히기'], ['Pinyin 5 · Read words', '병음 5 · 단어 읽기'], ['Learn 3 Chinese expressions', '중국어 표현 3개 배우기'],
     ['Say 3 Chinese expressions', '중국어 표현 3개 말하기'], ['Chinese · Say It', '중국어 · 말하기'], ['Get 5 right in Pinyin practice', '병음 연습에서 5개 맞히기'], ['Pinyin · Practice', '병음 · 연습'], ['Listen to 3 Pinyin sounds', '병음 소리 3개 듣기'], ['Pinyin · tap the sounds', '병음 · 소리 누르기'], ['Finish a Pinyin practice', '병음 연습 한 판 끝내기'], ['Any Pinyin step, to the end', '병음 단계 아무거나 끝까지'],
     ['Read a story to the end', '이야기 한 편 끝까지 읽기'], ["Today's Reading · hear every sentence", '오늘의 읽기 · 모든 문장 듣기'], ['Read 2 stories to the end', '이야기 2편 끝까지 읽기'], ['Listen to a whole story', '이야기 한 편 전체 듣기'], ["Today's Reading · Listen", '오늘의 읽기 · 듣기'], ['Listen to 5 sentences', '문장 5개 듣기'], ['Check 3 Korean translations', '한국어 번역 3개 확인하기'],
     ['Look up 5 words', '단어 5개 찾아보기'], ["Today's Reading · tap a word", '오늘의 읽기 · 단어 누르기'], ['Save 3 words', '단어 3개 저장하기'], ['Listen to 3 saved words', '저장한 단어 3개 듣기'], ['Shadow 5 sentences', '문장 5개 쉐도잉하기'], ['Finish a Shadowing', '쉐도잉 한 번 끝내기'], ['Shadowing · every sentence', '쉐도잉 · 모든 문장'],
@@ -9299,7 +9404,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     /* 기본 표현 · 일본어 · 중국어 안내 (뜻풀이) */
     ['Hello.', '안녕하세요.'], ['When you meet someone.', '사람을 만날 때 해요.'], ['Nice to meet you.', '만나서 반갑습니다.'], ['When you meet someone for the first time.', '처음 만났을 때 해요.'], ['How have you been?', '잘 지냈어요?'], ['Asking someone you know how they are.', '아는 사람에게 안부를 물을 때 해요.'], ['Thank you.', '고맙습니다.'], ['When someone helps you.', '누가 도와줬을 때 해요.'], ['Answering “Thank you.”', '“고맙습니다”에 대답할 때 해요.'], ["I'm sorry.", '미안합니다.'], ['After you make a mistake.', '실수한 뒤에 해요.'],
     ['Excuse me.', '실례합니다.'], ['Passing by someone, or starting to talk to them.', '지나가거나 말을 걸 때 해요.'], ['Passing by someone, or entering a room.', '지나가거나 방에 들어갈 때 해요.'], ['Goodbye. — said to someone leaving.', '안녕히 가세요. — 떠나는 사람에게'], ['You stay. The other person leaves.', '내가 남고 상대가 떠나요.'], ['Goodbye. — said by the person leaving.', '안녕히 계세요. — 떠나는 사람이'], ['You leave. The other person stays.', '내가 떠나고 상대가 남아요.'], ['Hello? — on the phone.', '여보세요? — 전화에서'], ['Answering or starting a phone call.', '전화를 받거나 걸 때 해요.'],
-    ['Excuse me! — to get a server\'s attention.', '저기요! — 점원을 부를 때'], ["Excuse me! — to get a server's attention.", '저기요! — 점원을 부를 때'], ['Calling a server at a restaurant.', '식당에서 점원을 부를 때 해요.'], ['Listen to the whole expression', '표현 전체 듣기'], ['Learn Expressions', '표현 배우기'], ['Test Yourself', '실력 확인'], ['Games', '게임'], ['Round {0} of {1}', '{1}라운드 중 {0}라운드'], ['Round {0}', '{0}라운드'], ['Round 2', '2라운드'], ['Hiragana', '히라가나'], ['The basic Japanese letters, for Japanese words.', '일본어 단어에 쓰는 기본 글자예요.'], ['Katakana', '가타카나'], ['For words from other languages, like コーヒー (coffee).', 'コーヒー(커피)처럼 외래어에 쓰는 글자예요.'],
+    ['Excuse me! — to get a server\'s attention.', '저기요! — 점원을 부를 때'], ["Excuse me! — to get a server's attention.", '저기요! — 점원을 부를 때'], ['Calling a server at a restaurant.', '식당에서 점원을 부를 때 해요.'], ['Listen to the whole expression', '표현 전체 듣기'], ['Learn Expressions', '배우기'], ['Test Yourself', '테스트하기'], ['Games', '게임'], ['Round {0} of {1}', '{1}라운드 중 {0}라운드'], ['Round {0}', '{0}라운드'], ['Round 2', '2라운드'], ['Hiragana', '히라가나'], ['The basic Japanese letters, for Japanese words.', '일본어 단어에 쓰는 기본 글자예요.'], ['Katakana', '가타카나'], ['For words from other languages, like コーヒー (coffee).', 'コーヒー(커피)처럼 외래어에 쓰는 글자예요.'],
     ['When you meet someone during the day.', '낮에 사람을 만날 때 해요.'], ["You're welcome.", '천만에요.'], ['Take care. — said to someone leaving.', '조심히 가세요. — 떠나는 사람에게'], ['See you. — said by the person leaving.', '또 봐요. — 떠나는 사람이'], ['This browser cannot play Japanese sounds.', '이 브라우저는 일본어 소리를 재생할 수 없어요.'], ['Exam', '시험'], ['Japanese Letters', '일본어 글자'], ['Hear a sound and pick the letter.', '소리를 듣고 글자를 고르세요.'], ['Follow the stroke order.', '획순을 따라 쓰세요.'], ['Stroke order data: KanjiVG by Ulrich Apel (CC BY-SA 3.0)', '획순 자료: Ulrich Apel의 KanjiVG (CC BY-SA 3.0)'],
     ['Start again', '다시 시작'], ['Cards', '카드'], ['Listen: {0}', '듣기: {0}'], ['Listen: {1}', '듣기: {1}'], ['Listen:', '듣기:'], ['Next:', '다음:'], ['That is {0} ({1}). Listen again!', '그건 {0}({1})이에요. 다시 들어 보세요!'], ['Audio unavailable. Tap Listen to retry.', '소리를 낼 수 없어요. 듣기를 눌러 다시 해 보세요.'], ['Show the order', '순서 보기'], ['Next letter', '다음 글자'], ['Writing area', '쓰기 영역'], ['Stroke 1 of {0}', '{0}획 중 1획'], ['Great writing!', '글씨가 멋져요!'], ['Stroke {0} of {1}', '{1}획 중 {0}획'],
     ['Start at the beginning of the stroke (watch the order).', '획의 시작점에서 시작하세요 (순서를 보세요).'], ['Follow the gray line, then try again.', '회색 선을 따라가 보고 다시 해 보세요.'], ['All {0} expressions!', '표현 {0}개 모두!'], ['That one is “{0}”. Listen again!', '그건 “{0}”이에요. 다시 들어 보세요!'], ['Previous', '이전'], ['Swipe', '스와이프'],
@@ -12174,7 +12279,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   const HR = 3600000;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cleanName = (s, n) => String(s || '').replace(/[<>&"'`\\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
-  const GAME_NAMES = { 'toeic-p5': 'English · TOEIC Part 5', 'toeic-rc': 'English · TOEIC Part 6–7', 'zh-tones':'Chinese · Four tones', 'zh-vowels':'Chinese · Vowels', 'zh-initials':'Chinese · Initials', 'zh-finals':'Chinese · More finals', 'zh-syllables':'Chinese · Build syllables', 'zh-words':'Chinese · Try with words', 'zh-word-listen':'Chinese · Listen & Choose', 'zh-sounds':'Chinese · Learn sounds', 'zh-be-learn':'Chinese · Basic Expressions', 'zh-match':'Chinese · Picture Match', 'zh-say':'Chinese · Say the Word', 'ja-listen': 'Japanese · Listen & Choose', 'ja-write': 'Japanese · Write', 'ja-match': 'Japanese · Picture Match', 'ja-say': 'Japanese · Say the Word', conj: 'SNU Korean+ · Conjugation', merge: 'SNU Korean+ · Jamo Game', syllable: 'SNU Korean+ · Picture Game', build: 'SNU Korean+ · Check the Meaning', rain: 'SNU Korean+ · Word Rain', connect: 'SNU Korean+ · Word Connect', beat: 'SNU Korean+ · Say It on the Beat', 'hg-beat': 'Hangul · Say It on the Beat', 'hg-connect': 'Hangul · Word Connect', 'hg-syllable': 'Hangul · Picture Game', match: 'SNU Korean+ · Word Match', swipe: 'SNU Korean+ · Word Swipe', 'hg-swipe': 'Hangul · Learn Words', quest: 'Find my pet',
+  const GAME_NAMES = { 'toeic-p5': 'English · TOEIC Part 5', 'toeic-rc': 'English · TOEIC Part 6–7', 'zh-tones':'Chinese · Four tones', 'zh-vowels':'Chinese · Vowels', 'zh-initials':'Chinese · Initials', 'zh-finals':'Chinese · More finals', 'zh-syllables':'Chinese · Build syllables', 'zh-words':'Chinese · Read words', 'zh-word-listen':'Chinese · Listen & Choose', 'zh-sounds':'Chinese · Learn sounds', 'zh-be-learn':'Chinese · Basic Expressions', 'zh-match':'Chinese · Picture Match', 'zh-say':'Chinese · Say the Word', 'ja-listen': 'Japanese · Listen & Choose', 'ja-write': 'Japanese · Write', 'ja-match': 'Japanese · Picture Match', 'ja-say': 'Japanese · Say the Word', conj: 'SNU Korean+ · Conjugation', merge: 'SNU Korean+ · Jamo Game', syllable: 'SNU Korean+ · Picture Game', build: 'SNU Korean+ · Check the Meaning', rain: 'SNU Korean+ · Word Rain', connect: 'SNU Korean+ · Word Connect', beat: 'SNU Korean+ · Say It on the Beat', 'hg-beat': 'Hangul · Say It on the Beat', 'hg-connect': 'Hangul · Word Connect', 'hg-syllable': 'Hangul · Picture Game', match: 'SNU Korean+ · Word Match', swipe: 'SNU Korean+ · Word Swipe', 'hg-swipe': 'Hangul · Learn Words', quest: 'Find my pet',
     'hg-letter': 'Hangul · Letter Game', 'hg-word': 'Hangul · Picture Game', 'hg-meaning': 'Hangul · Total Review · Check the Meaning', 'hg-build': 'Hangul · Jamo Game', 'hg-rv-build': 'Hangul · Total Review · Jamo Game', 'hg-syl': 'Hangul · Total Review · Picture Game', 'hg-rain': 'Hangul · Total Review · Word Rain',
     'hg-f6-sort': 'Hangul · Final Consonants · Sort', 'hg-f6-listen': 'Hangul · Final Consonants · Listen', 'hg-f6-read': 'Hangul · Final Consonants · Build & Read',
     'hg-sounds': 'Hangul · Learn Sounds', say: 'SNU Korean+ · Say the Word', 'hg-say': 'Hangul · Say the Word', 'be-say': 'Basic Expressions · Say the Word', 'be-match': 'Basic Expressions · Picture Match', 'hg-cards': 'Hangul · Word Cards', 'hg-write': 'Hangul · Write Letters', 'hg-intro-play': 'Hangul · Introduction', 'hg-finals': 'Hangul · Final Consonants', 'hg-f6-learn': 'Hangul · Final Consonants · Learn' };
@@ -13562,7 +13667,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       L.later(blinkLoop, 3800 + Math.random() * 3600);
     }
     /* 255단계: 팁(숨은 규칙)은 연두 말풍선 + 왼쪽 위 'Tip 전구' — 평소 말과 다른 것임을 바로 알게 */
-    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
+    const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg>Tip</span>';
     function say(t, ms = 2600, tipMode) {
       if (!t) return; const b = E.bubble;
       b.classList.toggle('tip', !!tipMode); b.setAttribute('lang', tipMode ? 'en' : 'ko');
@@ -15384,10 +15489,10 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       if (!quiet && vw && vw.dust === 0) { say('깨끗해!', 2000); feel(['happy', 'wag'], 1500); }
     }
     /* 161단계: 청소 아래 패널 — 단계 2개(청소기 · 먼지떨이)와 ✕. ✕ = 청소를 시작하기 전 모습으로 되돌림 (빨아들인 먼지·치운 오줌똥·오른 청결도 전부) */
-    const CL_DUST_IC = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 36 41 60" stroke="#A0703F" stroke-width="5" stroke-linecap="round"/><path d="M15 12c8-7 27-6 34 4 6 9-1 21-11 23-9 2-19-2-23-9-3-6-5-13 0-18z" fill="#F3C9D6" stroke="#D99AAE" stroke-width="2.5"/><path d="M21 17c6-3 16-3 22 3M19 25c6-2 14-1 20 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></svg>';
+    const clIc = (col) => { const aid = actId(PID), m = ACT_META[aid] && ACT_META[aid].c['1' + col]; return actPic(aid, 1, col, true, m ? (m[2] >= m[3] ? 34 : 34 * m[2] / m[3]) : 34); };      // 칩 그림 = 방 안 도구 그림(청소기 1,2 · 먼지털이 1,3) 그대로, 34칸 안에 맞춤
     function clPanel() {
       const chip = (k, ic, t) => `<span class="b3-step" data-s="${k}" aria-label="${t}"><span class="ic">${ic}</span><span class="pg"><i></i></span><span class="ck">${CHECK_IC}</span></span>`;
-      panel(`<div class="b3-steps cl-steps" role="group" aria-label="Cleaning steps">${chip('vac', ICV, 'Vacuum')}${chip('dust', CL_DUST_IC, 'Dust')}<button type="button" class="icon-btn b3-x" aria-label="Cancel cleaning"><span class="xx" aria-hidden="true">✕</span><small aria-hidden="true">Cancel</small></button></div>`);
+      panel(`<div class="b3-steps cl-steps" role="group" aria-label="Cleaning steps">${chip('vac', clIc(2), 'Vacuum')}${chip('dust', clIc(3), 'Dust')}<button type="button" class="icon-btn b3-x" aria-label="Cancel cleaning"><span class="xx" aria-hidden="true">✕</span><small aria-hidden="true">Cancel</small></button></div>`);
       E.panel.querySelector('.b3-x').addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); cancelClean(); });
       E.panel.querySelectorAll('.cl-steps .b3-step').forEach((c) => {      // 칩을 누르면 그 도구로 바꿈 (남은 먼지가 있는 도구만)
         c.setAttribute('role', 'button'); c.tabIndex = 0;
@@ -19255,7 +19360,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       'jv-any': { L: 'ja', cat: 'jav', t: 'Get 5 right in any Japanese word game', sub: 'Japanese · Vocabulary', n: 5, m: (e) => e.k === 'right' && VOC.includes(e.game) && isJv(e), go: 'ja-voc' },
       'jv-finish': { L: 'ja', cat: 'jav', t: 'Finish a Japanese word game', sub: 'Japanese · Vocabulary', n: 1, m: (e) => e.k === 'done' && VOC.includes(e.game) && isJv(e), go: 'ja-voc' },
       /* 중국어 (병음 6단계) */
-      'zh-words': { L: 'zh', cat: 'zhp', t: 'Try with words: 5 right', sub: 'Pinyin 5 · Try with words', n: 5, m: (e) => e.k === 'right' && (e.game === 'zh-words' || e.game === 'zh-word-listen'), go: 'zh-5' },
+      'zh-words': { L: 'zh', cat: 'zhp', t: 'Read words: 5 right', sub: 'Pinyin 5 · Read words', n: 5, m: (e) => e.k === 'right' && (e.game === 'zh-words' || e.game === 'zh-word-listen'), go: 'zh-5' },
       'zh-be': { L: 'zh', cat: 'zhb', t: 'Learn 3 Chinese expressions', sub: 'Chinese · Basic Expressions', n: 1, m: (e) => e.k === 'right' && e.game === 'zh-be-learn', go: 'zh-be' },      // 226단계: 중국어 Basic Expressions (일본어와 같은 퀘스트)
       'zh-match': { L: 'zh', cat: 'zhb', t: 'Get 3 right in Picture Match', sub: 'Chinese · Basic Expressions', n: 3, m: (e) => e.k === 'right' && e.game === 'zh-match', go: 'zh-be' },
       'zh-say': { L: 'zh', cat: 'zhb', t: 'Say 3 Chinese expressions', sub: 'Chinese · Say It', n: 3, m: (e) => e.k === 'right' && e.game === 'zh-say', go: 'zh-be' },
@@ -21267,9 +21372,9 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     const SW_AGAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 3.6v5h5"/></svg>';
 
     const startHTML = () => `<div class="sw-start"><div class="sw-how" role="img" aria-label="Swipe left if you don't know it. Swipe right if you know it.">
-          <span class="hw l"><span class="hw-ar">${SW_ARR}</span><span class="hw-ic">${SW_AGAIN}</span><b>Don't know</b></span>
-          <span class="hw r"><span class="hw-ar">${SW_ARR}</span><span class="hw-ic">${SW_KNOW}</span><b>Know</b></span></div>
-          <button class="cta sw-go" type="button">${ICON.speaker}<span>Tap to start</span></button></div>`;      // 230단계: Learn Expressions도 같은 첫 화면
+          <span class="hw l"><span class="hw-ar">${SW_ARR}</span><b>Don't know</b></span>
+          <span class="hw r"><span class="hw-ar">${SW_ARR}</span><b>Know</b></span></div>
+          <button class="cta sw-go" type="button">${ICON.speaker}<span>Start</span></button></div>`;      // 230단계: Learn Expressions도 같은 첫 화면
 
     function card(w, i) {
       const c = h('section', 'sw-card');
@@ -30696,7 +30801,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.13';           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.13'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

@@ -242,9 +242,9 @@
     const SW_AGAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 3.6v5h5"/></svg>';
 
     const startHTML = () => `<div class="sw-start"><div class="sw-how" role="img" aria-label="Swipe left if you don't know it. Swipe right if you know it.">
-          <span class="hw l"><span class="hw-ar">${SW_ARR}</span><span class="hw-ic">${SW_AGAIN}</span><b>Don't know</b></span>
-          <span class="hw r"><span class="hw-ar">${SW_ARR}</span><span class="hw-ic">${SW_KNOW}</span><b>Know</b></span></div>
-          <button class="cta sw-go" type="button">${ICON.speaker}<span>Tap to start</span></button></div>`;      // 230단계: Learn Expressions도 같은 첫 화면
+          <span class="hw l"><span class="hw-ar">${SW_ARR}</span><b>Don't know</b></span>
+          <span class="hw r"><span class="hw-ar">${SW_ARR}</span><b>Know</b></span></div>
+          <button class="cta sw-go" type="button">${ICON.speaker}<span>Start</span></button></div>`;      // 230단계: Learn Expressions도 같은 첫 화면
 
     function card(w, i) {
       const c = h('section', 'sw-card');

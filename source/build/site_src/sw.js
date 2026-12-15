@@ -12,7 +12,10 @@ function putAsset(p, res) { const k = keyOf(p); if (!k || !res || !res.ok || res
 self.addEventListener('install', (e) => {
   e.waitUntil(Promise.all([
     caches.open(V).then((c) => c.addAll(SHELL)),
-    caches.open(A).then((c) => Promise.all(PRE.filter((p) => H[p]).map((p) => c.match(keyOf(p)).then((hit) => hit || fetch(BASE + p).then((res) => { if (res.ok) return c.put(keyOf(p), res); }).catch(() => {}))))),
+    caches.open(A).then(async (c) => {      // 미리 받기: 340개를 한꺼번에 요청하면 방금 연 앱이 쓰는 그림·소리와 대역을 다투므로 6개씩 차례로 받음. 숨겨 둔 옷(wardrobe)은 미리 받지 않음(쓸 때 받아 저장)
+      const todo = PRE.filter((p) => H[p] && !p.startsWith('assets/wardrobe/')), one = (p) => c.match(keyOf(p)).then((hit) => hit || fetch(BASE + p).then((res) => { if (res.ok) return c.put(keyOf(p), res); }).catch(() => {}));
+      for (let i = 0; i < todo.length; i += 6) await Promise.all(todo.slice(i, i + 6).map(one));
+    }),
   ]).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {

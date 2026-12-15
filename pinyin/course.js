@@ -28,7 +28,7 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     {id:'vowels', name:'Vowels 1', sample:'a  o  e  i  u  ü', ruler:true},
     {id:'finals', name:'Vowels 2', sample:'an  ·  ang  ·  ia  ·  uo  ·  üe', ruler:true},
     {id:'syllables', name:'Vowels 3', sample:'ai  ·  ei  ·  ao  ·  ou', ruler:true},
-    {id:'words', name:'Try with words', sample:'píngguǒ  ·  yǔsǎn'}
+    {id:'words', name:'Read words', sample:'píngguǒ  ·  yǔsǎn'}
   ];
   // The Korean lookup keys select illustrations from the same registry as the vocabulary games.
   const vocabulary = [
@@ -342,9 +342,9 @@ window.makePinyinCourse = function makePinyinCourse({Shell, Sound, AudioHub, Pet
     // LingoPet 215: rounds of 30 words, moving on through the list (the next round starts where this one ended)
     const off = (+(Pet.kv.get(wordsOffKey) || 0)) % all.length, words = all.slice(off).concat(all.slice(0, off)).slice(0, Math.min(WORDS_ROUND, all.length));
     WordArt.preload(words);
-    Shell.go(speaking, {id:'zh:pinyin:words', app:'zh', game:'zh-words', lang:'zh', title:stage[stage.length - 1].name, why:'Chinese · Try with words',
+    Shell.go(speaking, {id:'zh:pinyin:words', app:'zh', game:'zh-words', lang:'zh', title:stage[stage.length - 1].name, why:'Chinese · Read words',
       words, keepOrder:true, penalty:false, noScoreCoin:true, play:w=>play([w.zh]), stop, alternative:()=>openWordListening(all), exit:()=>Shell.go(menu),
-      onTry:w=>tapCoin('words', w.zh, 'Chinese · Try with words', 'word'),      // LingoPet 215: +1 coin each time you try a word (3 a day per word)
+      onTry:w=>tapCoin('words', w.zh, 'Chinese · Read words', 'word'),      // LingoPet 215: +1 coin each time you try a word (3 a day per word)
       onFinish:({graded,total})=>{ Pet.kv.set(wordsOffKey, String((off + words.length) % all.length)); if (graded === total) markDone(stage.find(s => s.id === 'words')); }});
   }
   function openWordListening(words) {
