@@ -9,7 +9,7 @@ if (window.Lang) Lang.add([
   ['내가 먼저 시작해요', 'I go first'], ['상대가 먼저 시작해요', 'The opponent goes first'], ['나갔어요', 'Left'], ['상대가 나갔어요', 'The opponent left'],
   /* 용어 */
   ['광', 'Bright'], ['열끗', 'Animal'], ['띠', 'Ribbon'], ['피', 'Junk'], ['쌍피', 'Double Junk'], ['국진', 'Gukjin'], ['비광', 'Rain Bright'], ['비띠', 'Rain Ribbon'],
-  ['홍단', 'Red Ribbons'], ['초단', 'Grass Ribbons'], ['청단', 'Blue Ribbons'], ['고도리', 'Godori'], ['고', 'Go'], ['스톱', 'Stop'], ['점', 'pts'], ['{0}점', '{0} pts'], ['{0}고', '{0} Go'], ['{0}장', '{0} cards'],
+  ['홍단', 'Red Ribbons'], ['초단', 'Grass Ribbons'], ['청단', 'Blue Ribbons'], ['고도리', 'Godori'], ['고', 'Go'], ['스톱', 'Stop'], ['점', 'pts'], ['{0}점', '{0} pts'], ['1점', '1 pt'], ['{0}고', '{0} Go'], ['{0}장', '{0} cards'],
   ['송학', 'Pine'], ['매조', 'Plum'], ['벚꽃', 'Cherry'], ['흑싸리', 'Black clover'], ['난초', 'Iris'], ['모란', 'Peony'], ['홍싸리', 'Red clover'], ['공산', 'Moon'], ['국화', 'Chrysanthemum'], ['단풍', 'Maple'], ['오동', 'Paulownia'], ['비', 'Rain'],
   ['{0}월 {1}, {2}', '{1} (month {0}), {2}'],
   /* 특별한 일 */
@@ -36,4 +36,16 @@ if (window.Lang) Lang.add([
   ['카드는 네 종류', 'Four kinds of cards'], ['모을수록 점수!', 'The more you collect, the more points!'], ['보너스 점수', 'Bonus points'], ['세 장을 모두 모으면 +점수', 'Collect all three for bonus points'],
   ['7점이 되면?', 'At 7 points?'], ['고 or 스톱을 골라요', 'Choose Go or Stop'], ['더 해요', 'Keep going'], ['점수 쑥 ↑ 하지만 위험!', 'Score jumps ↑ but it’s risky!'], ['끝! 점수 받기', 'Done! Take your points'],
   ['해 볼까요?', 'Let’s try!'], ['같은 꽃 짝을 눌러요', 'Tap the matching flower'],
+  /* 12.77.15 쉬운 튜토리얼 */
+  ['카드를 모으면 점수!', 'Collect cards, get points!'], ['점수가 더 높은 친구가 이겨요', 'The player with more points wins'], ['나', 'Me'],
+  ['카드가 이렇게 있어요', 'The cards look like this'], ['각자 10장씩 받고, 바닥에도 깔아요', 'Each player gets 10 cards. More go on the floor.'],
+  ['꽃 그림이 있어요', 'Cards have flowers'], ['한 달에 꽃 한 가지, 카드는 4장씩!', 'One flower per month, 4 cards each!'], ['같은 꽃 4장', 'Same flower · 4 cards'], ['다른 꽃', 'Different flowers'],
+  ['내 카드와 바닥 카드가 같은 꽃이면 둘 다 가져와요', 'Same flower as a floor card? Take both!'],
+  ['그 카드는 바닥에 내려놓아요', 'Put it down on the floor'],
+  ['더미 맨 위 카드를 뒤집어요. 짝이 있으면 가져가요!', 'Flip the top card. Take any pair!'], ['카드 내기', 'Play a card'], ['한 장 뒤집기', 'Flip one'],
+  ['칸을 모두 채우면 점수를 받아요', 'Fill all the boxes to score'], ['빛나는 카드', 'Shiny card'], ['동물 카드', 'Has an animal'], ['리본 카드', 'Has a ribbon'], ['보통 카드', 'Plain card'],
+  ['세트를 모으면 보너스!', 'Collect a set for a bonus!'], ['같은 세트 3장을 모으면 점수를 더 줘요', 'Collect all 3 cards of a set for extra points'],
+  ['계속할까요, 멈출까요?', 'Keep going, or stop?'], ['계속 해요', 'Keep playing'], ['점수가 더 커져요', 'Your score grows'], ['지면 두 배!', 'Lose and it’s double!'],
+  ['여기서 끝!', 'Stop here!'], ['지금 점수로 이겨요', 'You win with this score'],
+  ['직접 해 봐요!', 'Your turn to try!'], ['초록 테두리 카드와 같은 꽃을 눌러요', 'Tap the card with the same flower as the green one'], ['잘했어요!', 'Great job!'],
 ]);
