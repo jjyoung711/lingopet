@@ -105,8 +105,7 @@
       Shell.title('Basic Expressions'); Shell.back(() => Shell.go(Hub)); Sound.song('calm');
       v.classList.add('scroll');
       const n = BasicExp.count(), demo = `<span class="be-mdemo" aria-hidden="true"><img src="${BASIC_EXP[0].img}" alt=""><b lang="ko">안녕하세요</b></span>`;
-      const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
-        <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
+      const wrap = h('section', 'modes be-menu', `<button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
         <button class="tile-card mode ty-mode" type="button"><span class="ic" aria-hidden="true">${Swipe.TY_IC}</span><span class="tx"><b>Test Yourself</b></span><span class="go">${ICON.go}</span></button>
         <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('bematch', { status: BE_DONE('match'), attrs: 'data-game="match"' })}${GameArt.card('say', { status: BE_DONE('say'), attrs: 'data-game="say"' })}</div>`);
       wrap.querySelector('.ty-mode').addEventListener('click', () => { Sound.tap(); Shell.go(Ja.KoBETest); });      // 231단계: Test Yourself

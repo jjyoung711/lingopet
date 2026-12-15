@@ -387,8 +387,7 @@
         Shell.title('Basic Expressions'); Shell.back(() => Shell.go(JaHub)); Sound.song('calm');
         v.classList.add('scroll');
         const demo = `<span class="be-mdemo" aria-hidden="true"><img src="${JB()[0].img}" alt=""><b lang="ja">こんにちは</b></span>`;
-        const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
-          <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
+        const wrap = h('section', 'modes be-menu', `<button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card mode ty-mode" type="button"><span class="ic" aria-hidden="true">${Swipe.TY_IC}</span><span class="tx"><b>Test Yourself</b></span><span class="go">${ICON.go}</span></button>
           <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('jbematch', { status: done('be:match') ? 2 : 0, attrs: 'data-game="match"' })}${GameArt.card('jbesay', { status: done('be:say') ? 2 : 0, attrs: 'data-game="say"' })}</div>`);
         voiceNote(wrap);
@@ -409,8 +408,7 @@
         Shell.title('Basic Expressions'); Shell.back(() => Shell.go(pinyinCourse().hub)); Sound.song('calm');
         v.classList.add('scroll');
         const demo = `<span class="be-mdemo" aria-hidden="true"><img src="${ZB()[0].img}" alt=""><b lang="zh-CN">你好</b></span>`;
-        const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
-          <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
+        const wrap = h('section', 'modes be-menu', `<button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card mode ty-mode" type="button"><span class="ic" aria-hidden="true">${Swipe.TY_IC}</span><span class="tx"><b>Test Yourself</b></span><span class="go">${ICON.go}</span></button>
           <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('zbematch', { status: done('zbe:match') ? 2 : 0, attrs: 'data-game="match"' })}${GameArt.card('zbesay', { status: done('zbe:say') ? 2 : 0, attrs: 'data-game="say"' })}</div>`);
         wrap.querySelector('.be-mode').addEventListener('click', () => { Sound.tap(); Shell.go(ZhBELearn); });

@@ -110,7 +110,7 @@ rep("""    let backFn = null, current = null;
 rep("""        current = screen;
         screen.mount(view, ...args);""", """        current = screen; currentArgs = args;
         screen.mount(view, ...args);""")
-rep("""      title(t) { $('titleText').textContent = t; },""", """      title(t) { const el = $('titleText'); el.textContent = t; el.style.fontSize = ''; requestAnimationFrame(() => { if (el.textContent !== t || !el.clientWidth) return; let f = parseFloat(getComputedStyle(el).fontSize) || 18; while (f > 13 && el.scrollWidth > el.clientWidth + 1) { f -= 1; el.style.fontSize = f + 'px'; } }); },      // 229단계: 머리줄이 좁으면 제목 글씨를 줄여 다 보이게 (… 대신)
+rep("""      title(t) { $('titleText').textContent = t; },""", """      title(t) { const el = $('titleText'); el.textContent = t; ['font-size', 'white-space', 'display', '-webkit-box-orient', '-webkit-line-clamp', 'line-height'].forEach((k) => el.style.removeProperty(k)); requestAnimationFrame(() => { if (el.textContent !== t || !el.clientWidth) return; let f = parseFloat(getComputedStyle(el).fontSize) || 18; while (f > 13 && el.scrollWidth > el.clientWidth + 1) { f -= 1; el.style.fontSize = f + 'px'; } if (el.scrollWidth > el.clientWidth + 1) { [['font-size', '14px'], ['white-space', 'normal'], ['display', '-webkit-box'], ['-webkit-box-orient', 'vertical'], ['-webkit-line-clamp', '2'], ['line-height', '1.1']].forEach(([k, v]) => el.style.setProperty(k, v)); } }); },      // 12.77.14: 13px로도 안 들어가면 두 줄로 (… 대신)      // 229단계: 머리줄이 좁으면 제목 글씨를 줄여 다 보이게 (… 대신)
       reload() { if (current) this.go(current, ...currentArgs); },
       prev() { return prev; },
       esc(fn) { escFn = fn; },

@@ -3242,6 +3242,11 @@ html[data-lang="en"] .ig-pick button.me::after{content:"This phone"}
 .wk-done-n .wk-aff b{font:900 40px/1 var(--font-ui);color:#E2457A}
 .wk-done-n .wk-aff.off{opacity:.45}
 
+/* 12.77.14: 작은 버튼은 모양은 그대로, 누르는 영역만 넓힘 */
+.study-pop .sp-x::after{content:"";position:absolute;inset:-9px}
+.iv-grip{position:relative}
+.iv-grip::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-8px}
+
 /* ── 끝 화면 코인 (20단계): 'Coins collected' 줄 + 날아가는 코인·반짝임 ── */
 .fin-coins{width:min(100%,264px);margin:10px auto 6px;display:grid;gap:6px}
 .fin-coins .fc-row{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:14px;background:#FFF8E1;border:2px solid #FBE3A3;font:800 15px/1.25 var(--font-ui,system-ui,sans-serif);color:var(--ink,#26303A)}
@@ -7358,7 +7363,7 @@ const REC_READY = (() => { try { return new Promise((go) => { const start = () =
         view.classList.add('enter');
         setTimeout(() => view.classList.remove('enter'), 460);
       },
-      title(t) { const el = $('titleText'); el.textContent = t; el.style.fontSize = ''; requestAnimationFrame(() => { if (el.textContent !== t || !el.clientWidth) return; let f = parseFloat(getComputedStyle(el).fontSize) || 18; while (f > 13 && el.scrollWidth > el.clientWidth + 1) { f -= 1; el.style.fontSize = f + 'px'; } }); },      // 229단계: 머리줄이 좁으면 제목 글씨를 줄여 다 보이게 (… 대신)
+      title(t) { const el = $('titleText'); el.textContent = t; ['font-size', 'white-space', 'display', '-webkit-box-orient', '-webkit-line-clamp', 'line-height'].forEach((k) => el.style.removeProperty(k)); requestAnimationFrame(() => { if (el.textContent !== t || !el.clientWidth) return; let f = parseFloat(getComputedStyle(el).fontSize) || 18; while (f > 13 && el.scrollWidth > el.clientWidth + 1) { f -= 1; el.style.fontSize = f + 'px'; } if (el.scrollWidth > el.clientWidth + 1) { [['font-size', '14px'], ['white-space', 'normal'], ['display', '-webkit-box'], ['-webkit-box-orient', 'vertical'], ['-webkit-line-clamp', '2'], ['line-height', '1.1']].forEach(([k, v]) => el.style.setProperty(k, v)); } }); },      // 12.77.14: 13px로도 안 들어가면 두 줄로 (… 대신)      // 229단계: 머리줄이 좁으면 제목 글씨를 줄여 다 보이게 (… 대신)
       reload() { if (current) this.go(current, ...currentArgs); },
       prev() { return prev; },
       esc(fn) { escFn = fn; },
@@ -26761,8 +26766,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         Shell.title('Basic Expressions'); Shell.back(() => Shell.go(JaHub)); Sound.song('calm');
         v.classList.add('scroll');
         const demo = `<span class="be-mdemo" aria-hidden="true"><img src="${JB()[0].img}" alt=""><b lang="ja">こんにちは</b></span>`;
-        const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
-          <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
+        const wrap = h('section', 'modes be-menu', `<button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card mode ty-mode" type="button"><span class="ic" aria-hidden="true">${Swipe.TY_IC}</span><span class="tx"><b>Test Yourself</b></span><span class="go">${ICON.go}</span></button>
           <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('jbematch', { status: done('be:match') ? 2 : 0, attrs: 'data-game="match"' })}${GameArt.card('jbesay', { status: done('be:say') ? 2 : 0, attrs: 'data-game="say"' })}</div>`);
         voiceNote(wrap);
@@ -26783,8 +26787,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         Shell.title('Basic Expressions'); Shell.back(() => Shell.go(pinyinCourse().hub)); Sound.song('calm');
         v.classList.add('scroll');
         const demo = `<span class="be-mdemo" aria-hidden="true"><img src="${ZB()[0].img}" alt=""><b lang="zh-CN">你好</b></span>`;
-        const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
-          <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
+        const wrap = h('section', 'modes be-menu', `<button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
           <button class="tile-card mode ty-mode" type="button"><span class="ic" aria-hidden="true">${Swipe.TY_IC}</span><span class="tx"><b>Test Yourself</b></span><span class="go">${ICON.go}</span></button>
           <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('zbematch', { status: done('zbe:match') ? 2 : 0, attrs: 'data-game="match"' })}${GameArt.card('zbesay', { status: done('zbe:say') ? 2 : 0, attrs: 'data-game="say"' })}</div>`);
         wrap.querySelector('.be-mode').addEventListener('click', () => { Sound.tap(); Shell.go(ZhBELearn); });
@@ -30228,7 +30231,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.13'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.14'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
@@ -37339,8 +37342,7 @@ function bootHangul(HROOT, HOSTEL, HUB) {
       Shell.title('Basic Expressions'); Shell.back(() => Shell.go(Hub)); Sound.song('calm');
       v.classList.add('scroll');
       const n = BasicExp.count(), demo = `<span class="be-mdemo" aria-hidden="true"><img src="${BASIC_EXP[0].img}" alt=""><b lang="ko">안녕하세요</b></span>`;
-      const wrap = h('section', 'modes be-menu', `<h2 class="h-title">Learn</h2>
-        <button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
+      const wrap = h('section', 'modes be-menu', `<button class="tile-card mode be-mode" type="button"><span class="ic" aria-hidden="true">${demo}</span><span class="tx"><b>Learn Expressions</b></span><span class="go">${ICON.go}</span></button>
         <button class="tile-card mode ty-mode" type="button"><span class="ic" aria-hidden="true">${Swipe.TY_IC}</span><span class="tx"><b>Test Yourself</b></span><span class="go">${ICON.go}</span></button>
         <h2 class="h-title">Games</h2><div class="ggrid">${GameArt.card('bematch', { status: BE_DONE('match'), attrs: 'data-game="match"' })}${GameArt.card('say', { status: BE_DONE('say'), attrs: 'data-game="say"' })}</div>`);
       wrap.querySelector('.ty-mode').addEventListener('click', () => { Sound.tap(); Shell.go(Ja.KoBETest); });      // 231단계: Test Yourself
