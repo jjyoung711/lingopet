@@ -98,7 +98,7 @@
       // LingoPet 323: 벽에 걸린 샤워기 헤드는 그리지 않음 (헹굴 때 손가락을 따라오는 샤워기만)
       ellipse(tx+tubW/2,417,tubW*.43,10,'#67523a20');
       image(i.tub,tx,ty,tubW,tubH);image(i.water,tx,ty,tubW,tubH);
-      const cell=this.data.actors.cell, crop=variant.frames[(this.config.breed==='red_panda'&&stage==='young'&&f.frame==='scrub')?'foam':f.frame] /* 12.77.13: 레서판다(어린이)는 문지르기 그림의 거품 덩이가 팔 5개처럼 보여서 팔 내린 거품 그림을 씀 */, box=crop.ink;
+      const cell=this.data.actors.cell, crop=variant.frames[(this.config.breed==='red_panda'&&stage==='young'&&f.frame==='scrub')?'foam':(this.config.breed==='hamster'&&stage==='young'&&(f.frame==='splashA'||f.frame==='splashB'))?(f.frame==='splashA'?'idle':'land') /* 12.77.17: 골든햄스터(어른) 물장구 그림 2장은 눈·머리가 커서 번갈아 보이면 눈알이 커졌다 작아졌다 함 → 평소 얼굴 그림으로 */:f.frame] /* 12.77.13: 레서판다(어린이)는 문지르기 그림의 거품 덩이가 팔 5개처럼 보여서 팔 내린 거품 그림을 씀 */, box=crop.ink;
       const typical=(stage==='baby'?145:183)*actor.scale*PET_K;
       const swimScale=variant.poolStyle==='edge'?.86:1;
       /* 12.77.12: 욕조에서 나온 뒤(나오는 점프 · 착지 · 비누 · 헹굼 · 말림 · 끝)에는 펫이 화면 정중앙에 크게 — 나오는 동안 천천히 커지며 가운데로 */
@@ -106,7 +106,7 @@
       const e=ph==='leave'?1-f.u:(post?1:0), eEnd=(ph==='leave'||post)?1:0;
       const rmTop=v.top||0, rmH=Math.max(120,v.ch-rmTop-(v.foot||0));
       const tcx=(v.cw/2-v.ox)/v.s, tcy=(rmTop+rmH/2-v.oy)/v.s;
-      const bigK=Math.max(1,Math.min(2.2,Math.min(v.cw/v.s*.78,rmH/v.s*.5)/typical)), kk=1+(bigK-1)*e;
+      const kk=1;      // 12.77.17: 욕조에서 나온 뒤에도 커지지 않음 (가운데로만 이동 · 홈 화면 크기 그대로)
       const imW=typical*kk*(1+.035*Math.sin(Math.PI*f.u));
       const minInk=(box[3]-box[1])*imW;
       const maxDown=(variant.poolStyle==='edge'?.21:.33)*minInk;
