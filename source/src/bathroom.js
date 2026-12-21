@@ -122,7 +122,7 @@
     function sfx(n) { try { if (G && !document.hidden) Sound.clip(n); } catch (e) { /* 무시 */ } }
     function loop(on) {                                          // 헹구기 = 샤워 소리 · 말리기 = 드라이기 소리 (누르는 동안만)
       const g = G; if (!g) return;
-      const want = on && g.scene && g.scene.pointer && (g.flow.phase === 'rinse' || g.flow.phase === 'dry') ? (g.flow.phase === 'rinse' ? 'shower' : g.scene.trial && g.flow.progress < .5 ? '' : 'dryer') : '';      // trial: no dryer sound while the towel rubs
+      const want = on && g.scene && g.scene.pointer && (g.flow.phase === 'rinse' || g.flow.phase === 'dry') ? (g.flow.phase === 'rinse' ? 'shower' : g.scene.trial && g.flow.progress >= .82 ? '' : 'dryer') : '';      // trial round-05: dryer first, no dryer sound for the towel finish
       if (g.loopK === want) return;
       if (g.loopS) { try { g.loopS.stop(); } catch (e) { /* 무시 */ } g.loopS = null; }
       g.loopK = want; if (want) { try { g.loopS = Sound.loop(want) || null; } catch (e) { g.loopS = null; } }

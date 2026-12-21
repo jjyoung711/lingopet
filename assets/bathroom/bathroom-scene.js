@@ -45,7 +45,9 @@
       const paths=Object.fromEntries(Object.entries(chosen).map(([key,v])=>[key,v.image]));
       const trial=TRIAL.has(breed);
       Object.assign(paths,{water:chosen.tub.water,front:chosen.tub.front,pet:trial?variant.image.replace(/\.webp$/,'@2x.webp'):variant.image,mat:'art/shared/mat.png',hand:'art/shared/scrub-hand.png',dryer:'art/shared/dryer.png'});
-      const images=Object.fromEntries(await Promise.all(Object.entries(paths).map(async([k,path])=>[k,await this.load(path)])));
+      if(trial)paths.pet=variant.image.replace(/\.webp$/,'@hd.webp');      // round-05: SDXL-redrawn sheet (768 px cells); falls back to the @2x sheet below
+      const images=Object.fromEntries(await Promise.all(Object.entries(paths).map(async([k,path])=>[k,await this.load(path).catch(e=>{if(k==='pet'&&trial)return this.load(variant.image.replace(/\.webp$/,'@2x.webp'));throw e;})])));
+      if(trial)images.towel=await this.load(variant.image.replace(/\.webp$/,'-towel@hd.webp')).catch(()=>null);      // the towel on its own layer (finish only)
       if(revision!==this.revision) return false;
       this.config={images,variant,actor:pet,stage,breed,tub:rig[equipment.tub],head:rig[equipment.head]};
       this.trial=trial;this.foam=[];this.view=null;this.fit();
@@ -94,11 +96,34 @@
       if(ph==='rinse'&&p&&p.phase==='rinse'&&this.hit(p))for(let j=0;j<3;j++){const u=(t*1.6+j*.33)%1,x=p.x+(j-1)*7*kk,y=yb+imW*(box[1]+.25+.5*u);
         c.fillStyle='rgba(128,202,221,'+(.7*(1-u))+')';c.beginPath();c.ellipse(x,y,1.6*kk,2.6*kk,0,0,2*Math.PI);c.fill();}      // water running down the coat
     }
+    /* trial round-05: the coat gets wet while rinsing (drops on its own layer), stays wet, and the dryer's wind
+       pushes the drops it reaches off the body in the wind direction. The towel comes last, only to finish. */
+    drops(c,ph,xb,yb,imW,box,kk){
+      const D=this.wet||(this.wet=[]),p=this.pointer,t=this.time,pr=this.flow.progress;
+      if(!['rinse','dry'].includes(ph)){D.length=0;return;}
+      if(ph==='rinse')while(D.length<Math.round(30*pr))D.push({u:box[0]+.1+Math.random()*(box[2]-box[0]-.2),v:box[1]+.18+Math.random()*(box[3]-box[1]-.3),vx:0,vy:0,a:1});
+      const live=ph==='dry'&&pr<.82&&p&&p.phase==='dry'&&this.hit(p);
+      const wind=live?(p.x<this.petBounds.cx?1:-1):0, pu=live?(p.x-xb)/imW:0, pv=live?(p.y-yb)/imW:0;
+      let keep=0;for(const q of D)if(!q.vx)keep++;
+      for(let j=D.length-1;j>=0;j--){const q=D[j];
+        if(live&&!q.vx&&Math.abs(q.u-pu)<.2&&Math.abs(q.v-pv)<.24)q.vx=wind*(.9+Math.random()*.5);
+        if(ph==='dry'&&!q.vx&&keep>Math.round(30*(1-pr/.82))+1){q.vx=(Math.random()<.5?-1:1);keep--;}      // drops left behind dry off with the progress
+        if(q.vx){q.u+=q.vx*.016;q.v+=.004;q.a-=.035;if(q.a<=0){D.splice(j,1);continue;}}
+        const x=xb+q.u*imW,y=yb+q.v*imW,s=kk*(1+.4*Math.sin(j));
+        c.fillStyle='rgba(118,192,216,'+(.85*q.a)+')';c.beginPath();c.moveTo(x,y-3.2*s);c.quadraticCurveTo(x+2*s,y,x,y+1.6*s);c.quadraticCurveTo(x-2*s,y,x,y-3.2*s);c.fill();
+        c.fillStyle='rgba(255,255,255,'+(.8*q.a)+')';c.beginPath();c.arc(x-.5*s,y-.4*s,.5*s,0,2*Math.PI);c.fill();}
+    }
     draw(){
       if(!this.ready)return;
       const c=this.ctx,{images:i,tub,head,variant,actor,stage}=this.config;
       const ph=this.flow.phase,f=this.flow.pose(),t=this.time;
-      if(this.trial&&ph==='dry')f.frame=this.flow.progress<.5?'towel':'dry';      // trial: towel rub first, then the dryer (not a dryer on the towel)
+      if(this.trial){      // trial round-05 order: bare body + foam layer → rinse → wet body → dryer → short towel finish → normal
+        if(ph==='soap'||ph==='rinse')f.frame='idle';      // foam and water are their own layers on the bare body
+        else if(ph==='dry')f.frame=this.flow.progress<.82?'idle':'towel';
+        else if(ph==='saving'||(ph==='done'&&this.flow.time<1.2))f.frame='towel';      // the towel stays on briefly, then the normal look
+        if(f.frame==='towel'&&i.towel){f.frame='dry';this.towelAt=this.towelAt??t;} else this.towelAt=null;      // dry body + towel layer (fades in)
+      }
+      this.frameShown=f.frame+(this.towelAt!=null?'+towel':'');
       const image=(img,x,y,w,h)=>c.drawImage(img,x,y,w,h);
       const prop=(img,x,y,w)=>{const h=w*img.height/img.width;image(img,x-w/2,y-h,w,h);};
       const ellipse=(x,y,rx,ry,color)=>{c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,2*Math.PI);c.fill();};
@@ -132,7 +157,7 @@
       const rmTop=v.top||0, rmH=Math.max(120,v.ch-rmTop-(v.foot||0));
       const tcx=(v.cw/2-v.ox)/v.s, tcy=(rmTop+rmH/2-v.oy)/v.s;
       const bigK=this.trial?1:Math.max(1,Math.min(2.2,Math.min(v.cw/v.s*.78,rmH/v.s*.5)/typical)), kk=1+(bigK-1)*e;
-      const imW=typical*kk*(1+.035*Math.sin(Math.PI*f.u));
+      const imW=typical*kk*(1+.035*Math.sin(Math.PI*f.u));this.imW=imW;      // test log: drawn body size (constant across bath frames)
       const minInk=(box[3]-box[1])*imW;
       const maxDown=(variant.poolStyle==='edge'?.21:.33)*minInk;
       const waterFeet=waterY+maxDown*swimScale;
@@ -147,10 +172,13 @@
         const alpha=(1-f.u)*.12+.02;ellipse(mx,my+1,Math.max(14,typical*kk*.26*(1-f.lift*2)),5,'rgba(66,53,40,'+alpha+')');
       }
       const cp=i.pet.width/this.data.actors.cols;      // source cell in image pixels (2x for the @2x sheet)
+      this.artRatio=cp/(imW*v.s*(global.devicePixelRatio||1));      // test log: sheet pixels per device pixel (>= 1 = no upscaling)
       const sx=crop.index%this.data.actors.cols*cp,sy=Math.floor(crop.index/this.data.actors.cols)*cp;
       c.save();c.translate(px,py);c.rotate(this.reducedMotion?0:f.lean);c.scale(1,f.stretch);
-      c.drawImage(i.pet,sx,sy,cp,cp,-imW*crop.feet[0],-imW*crop.feet[1],imW,imW);c.restore();
-      if(this.trial)this.suds(c,ph,xbase,ybase,imW,box,kk);
+      c.drawImage(i.pet,sx,sy,cp,cp,-imW*crop.feet[0],-imW*crop.feet[1],imW,imW);
+      if(this.trial&&this.towelAt!=null){c.globalAlpha=clamp((t-this.towelAt)/.25,0,1);c.drawImage(i.towel,-imW*crop.feet[0],-imW*crop.feet[1],imW,imW);c.globalAlpha=1;}
+      c.restore();
+      if(this.trial){this.petBounds={cx:xbase+imW*(box[0]+box[2])/2,cy:ybase+imW*(box[1]+box[3])/2,w:imW*(box[2]-box[0]),h:imW*(box[3]-box[1])};this.suds(c,ph,xbase,ybase,imW,box,kk);this.drops(c,ph,xbase,ybase,imW,box,kk);}
       if(f.behind) image(i.front,tx,ty,tubW,tubH);
       const b=this.petBounds={cx:xbase+imW*(box[0]+box[2])/2,cy:ybase+imW*(box[1]+box[3])/2,w:imW*(box[2]-box[0]),h:imW*(box[3]-box[1])};
       if(ph==='play'){
@@ -172,8 +200,8 @@
           for(let j=0;j<head.nozzles.length;j+=2){const n=head.nozzles[j],u=(t*1.8+j*.14)%1;
             const x=hx+w*n[0]+(j%3-1)*5*u*kk,y=hy+h*n[1]+u*61*kk;
             c.strokeStyle=hit?'#80cadd':'#a1d4df';c.lineWidth=2*kk;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x-1*kk,y+5*kk);c.stroke();}
-        }else if(ph==='dry'&&this.trial&&f.frame==='towel'){
-          image(i.hand,p.x-18*kk,p.y-26*kk+3*kk*Math.sin(t*14),42*kk,42*kk);      // rubbing the towel
+        }else if(ph==='dry'&&this.trial&&(f.frame==='towel'||this.towelAt!=null)){
+          image(i.hand,p.x-18*kk,p.y-26*kk+3*kk*Math.sin(t*14),42*kk,42*kk);      // a short pat with the towel at the end
         }else if(ph==='dry'){
           const left=p.x<b.cx,dx=left?p.x-56*kk:p.x+56*kk;c.save();c.translate(dx,p.y-13*kk);c.scale(left?1:-1,1);image(i.dryer,-26*kk,-16*kk,49*kk,49*kk);c.restore();
           for(let j=0;j<3;j++){let x=dx+(left?1:-1)*(25+(t*50+j*8)%18)*kk,y=p.y-7*kk+j*5*kk;c.strokeStyle='#f8f8e7';c.lineWidth=2*kk;c.beginPath();c.moveTo(x,y);c.lineTo(x+(left?9:-9)*kk,y-1*kk);c.stroke();}

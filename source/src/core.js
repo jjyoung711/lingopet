@@ -151,7 +151,7 @@
         const o = S.leash || {}, had = !!(o.own || (o.list && o.list.length) || (S.purchases || []).some((x) => x && /^leash/.test(String(x.id))) || Object.keys(S.walks || {}).length);
         S.leash = { own: had, v2: 1 };
       }
-      { const d = S.dog; if (d && !d.outfit && d.outfitHidden) { d.outfit = d.outfitHidden; delete d.outfitHidden; } }      // trial (12/21 사용자): 옷 숨김 해제 — 숨겨 두었던 옷을 다시 입힘
+      { const d = S.dog; if (d && d.outfit) { d.outfitHidden = d.outfit; delete d.outfit; } }      // 옷 기능 숨김: 입고 있던 옷은 벗김 (산 옷 S.outfits와 입었던 옷 기록은 그대로) · 12/21 09:58 ET 사용자: 입는 옷은 없앰, 액세서리는 그대로
       S.bags = Math.max(0, Math.floor(+S.bags || 0));
       return S;
     }

@@ -43,11 +43,20 @@
     if (!m?.turn) return;
     const im = new Image(); im.src = new URL(m.turn.src, location.href).href;
     const fits = m.turn.fits || [];
-    im.decode().then(() => { turnImg = { image: im, grid: m.turn.grid, padding: m.turn.padding, size: im.naturalHeight, frames: [0, 1, 2].map(i => ({ mouth: [0, 0], fit: fits[i] || undefined })) }; setTimeout(turnArt, 1500); }, () => {});
+    im.decode().then(() => warm(im.src)).then(() => { turnImg = { image: im, grid: m.turn.grid, padding: m.turn.padding, size: im.naturalHeight, frames: [0, 1, 2].map(i => ({ mouth: [0, 0], fit: fits[i] || undefined })) }; turnArt(); setInterval(turnArt, 400); }, () => {});      // round-05: dress the poses as soon as an outfit is worn, so the first turn is a real dressed turn
   });
   /* round-04: outfits follow the turn. The pose sheet is dressed once per worn theme (same renderer as the
      idle and feeding sheets); until that copy is decoded the turn is the original plain flip, so the
      outfit never pops off mid-turn. */
+  // a decoded Image is not enough for a CSS background the first time — paint a 1%-opacity copy in the room, then use it
+  const warm = (url) => new Promise(done => {
+    const host = document.querySelector('.rm-dog .rm-flip') || document.body, w = document.createElement('div');
+    w.className = 'lp-warm';
+    Object.assign(w.style, { position: 'absolute', left: '0', top: '0', width: '120px', height: '120px', opacity: '0.01', pointerEvents: 'none',
+      backgroundImage: `url("${url}")`, backgroundSize: '300% 100%', backgroundRepeat: 'no-repeat' });
+    host.appendChild(w);
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { w.remove(); done(); }, 300)));
+  });
   const dressed = new Map();
   const worn = () => window.__pet?.S?.dog?.outfit || '';
   function turnArt() {
@@ -62,32 +71,29 @@
         const im = new Image(); im.src = lease.url;
         // round-04: a decoded Image is not enough for a CSS background from a new blob — the first turn painted an
         // empty layer for ~0.1 s (pet vanished). Paint a 1%-opacity copy in the room first; use it only after that.
-        return im.decode().then(() => new Promise(done => {
-          const host = document.querySelector('.rm-dog .rm-flip') || document.body, w = document.createElement('div');
-          w.className = 'lp-warm';
-          Object.assign(w.style, { position: 'absolute', left: '0', top: '0', width: '120px', height: '120px', opacity: '0.01', pointerEvents: 'none',
-            backgroundImage: `url("${lease.url}")`, backgroundSize: '300% 100%', backgroundRepeat: 'no-repeat' });
-          host.appendChild(w);
-          requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { w.remove(); done(); }, 300)));
-        })).then(() => dressed.set(theme, { ...turnImg, image: im }));
+        return im.decode().then(() => warm(lease.url)).then(() => dressed.set(theme, { ...turnImg, image: im }));
       }).catch(() => {});
     return null;
   }
   function turnPoses(E) {
     turnPose?.(); turnPose = null;
     const P = window.LingoPetFeedingFrames;
+    if (!turnImg && E.spr && E.spr.style.visibility !== 'hidden') { window.__lpTurnFlip = (window.__lpTurnFlip || 0) + 1; (window.__lpTurnFlipAt ||= []).push([performance.now() | 0, 'sheet not ready']); }
     if (!turnImg || !P || !E.spr || E.spr.style.visibility === 'hidden' || E.dog.classList.contains('clip') || E.dog.querySelector('.lp-feed-actor')) return null;
     // round-04: a toy or room motion keeps its mouth point on the side pose (tug rope was tied to the chest mid-turn)
     if (E.dog.dataset.playingToy || E.dog.dataset.roomMotion) return null;
     const art = turnArt();
-    if (!art) return null;
+    if (!art) { window.__lpTurnFlip = (window.__lpTurnFlip || 0) + 1; (window.__lpTurnFlipAt ||= []).push([performance.now() | 0, worn(), !!turnImg]); return null; }      // test counter: turns that had to use the plain flip
+    // round-05: accessories stay on through the turn. Head offsets measured from the eyes of each pose
+    // (pose cell u = 125 + .75 v of the room cell): diagonal +2.6% x; front -5.5% x, -1.3% y and level (+12.8°)
+    const acc = E.dog.querySelector('.pa-l'), ACC_TF = ['', 'translate(2.6%,0)', 'translate(-5.5%,-1.3%) rotate(12.8deg)'];
+    E.dog.dataset.turnPose = '1';
+    if (acc) acc.style.transformOrigin = '65.7% 34.1%';
     const a = P.mount(E.spr, art), timers = [];
     const at = (ms, f) => timers.push(setTimeout(f, ms));
-    const end = () => { timers.forEach(clearTimeout); a.remove(); if (turnPose === end) turnPose = null; };
-    // the live cel stays drawn underneath (same silhouette): if the pose layer is a frame late, the pet never vanishes
-    // the live cel stays under the pose layer only for its first two painted frames, then one image is drawn
+    const end = () => { timers.forEach(clearTimeout); a.remove(); delete E.dog.dataset.turnPose; if (acc) acc.style.transform = ''; if (turnPose === end) turnPose = null; };
     // round-03: single image swap (the sheet is pre-decoded, so the pose paints in the same frame; no idle under it)
-    const pose = (i) => a.show(i);
+    const pose = (i) => { a.show(i); if (acc) acc.style.transform = ACC_TF[i]; };
     pose(1); at(60 * K(), () => pose(2)); at((120 + 75) * K(), () => pose(1)); at((120 + 150) * K(), end);
     turnPose = end; return end;
   }
@@ -120,7 +126,7 @@
      A 1%-opacity copy of the clip layer is painted once as soon as the room appears, so the sheet is
      decoded before any blink/smile needs it. The real clip layer is never touched. */
   const warmed = new Set();
-  function warm(clip) {
+  function warmClip(clip) {
     const url = getComputedStyle(clip).backgroundImage;
     if (!url || url === 'none' || warmed.has(url) || !/maltese/.test(url)) return;
     warmed.add(url);
@@ -135,11 +141,21 @@
   }
   const mo = new MutationObserver(() => {
     const c = document.querySelector('.rm-dog .pet-clip');
-    if (c) { warm(c); if (warmed.size) mo.disconnect(); }
+    if (c) { warmClip(c); if (warmed.size) mo.disconnect(); }
   });
   mo.observe(document.documentElement, { childList: true, subtree: true });
 
+  /* round-05: a meal or turn pose sheet can push the big clip sheet out of the browser's decoded-image memory; the next
+     blink then painted an empty clip (pet vanished ~0.3 s, accessories alone). After each pose layer ends, the clip sheet
+     is painted once more (1% copy) and clips wait 0.7 s, so the pet is the still picture until the sheet is back. */
+  let coldUntil = 0;
+  function rewarm() {
+    const c = document.querySelector('.rm-dog .pet-clip'), u = c && getComputedStyle(c).backgroundImage;
+    if (!u || u === 'none' || !/maltese/.test(u)) return;
+    coldUntil = performance.now() + 700; warm(u.slice(5, -2));
+  }
+  const clipCold = (pid) => on(pid) && performance.now() < coldUntil;
   const feedDef = async (breed, age, kind) => (PIDS.has(breed) && age === 'young' ? (await feedManifest())?.actions?.[kind] || null : null);
   const stopTurnPose = () => { turnPose?.(); };       // a feeding pose takes over: never two pet images at once
-  window.LPTrial = { on, exprFade, turn, feedDef, stopTurnPose, feedFade: () => 0 };   // round-02: rig poses change in small steps; no two-image blend (it showed two faces for a frame)
+  window.LPTrial = { on, exprFade, turn, feedDef, stopTurnPose, rewarm, clipCold, feedFade: () => 0 };   // round-02: rig poses change in small steps; no two-image blend (it showed two faces for a frame)
 })();

@@ -1,0 +1,564 @@
+{
+ "round": 5,
+ "pet": "maltese",
+ "date": "2026-12-21",
+ "test_copy_branch": "trial/maltese-hd-anim",
+ "room_8_runs": [
+  {
+   "run": 1,
+   "errors": 0,
+   "ghost_layers_left": 0,
+   "actor_layers_left": 0,
+   "food_end": "100%",
+   "water_end": "100%",
+   "trial_script": "object",
+   "outfit": null,
+   "outfitHidden": "royal",
+   "acc_shown": "pa-l 1",
+   "outfit_drawn": false,
+   "turns": 4,
+   "turn_width_ratio_min": 1.0,
+   "pet_missing_frames_flagged": 1,
+   "frames": 2426
+  },
+  {
+   "run": 2,
+   "errors": 0,
+   "ghost_layers_left": 0,
+   "actor_layers_left": 0,
+   "food_end": "100%",
+   "water_end": "100%",
+   "trial_script": "object",
+   "outfit": null,
+   "outfitHidden": "royal",
+   "acc_shown": "pa-l 1",
+   "outfit_drawn": false,
+   "turns": 2,
+   "turn_width_ratio_min": 1.0,
+   "pet_missing_frames_flagged": 2,
+   "frames": 2388
+  },
+  {
+   "run": 3,
+   "errors": 0,
+   "ghost_layers_left": 0,
+   "actor_layers_left": 0,
+   "food_end": "100%",
+   "water_end": "100%",
+   "trial_script": "object",
+   "outfit": null,
+   "outfitHidden": "royal",
+   "acc_shown": "pa-l 1",
+   "outfit_drawn": false,
+   "turns": 2,
+   "turn_width_ratio_min": 1.0,
+   "pet_missing_frames_flagged": 1,
+   "frames": 2508
+  },
+  {
+   "run": 4,
+   "errors": 0,
+   "ghost_layers_left": 0,
+   "actor_layers_left": 0,
+   "food_end": "100%",
+   "water_end": "100%",
+   "trial_script": "object",
+   "outfit": null,
+   "outfitHidden": "royal",
+   "acc_shown": "pa-l 1",
+   "outfit_drawn": false,
+   "turns": 2,
+   "turn_width_ratio_min": 1.0,
+   "pet_missing_frames_flagged": 2,
+   "frames": 2371
+  },
+  {
+   "run": 5,
+   "errors": 0,
+   "ghost_layers_left": 0,
+   "actor_layers_left": 0,
+   "food_end": "100%",
+   "water_end": "100%",
+   "trial_script": "object",
+   "outfit": null,
+   "outfitHidden": "royal",
+   "acc_shown": "pa-l 1",
+   "outfit_drawn": false,
+   "turns": 2,
+   "turn_width_ratio_min": 1.0,
+   "pet_missing_frames_flagged": 2,
+   "frames": 2377
+  },
+  {
+   "run": 6,
+   "errors": 0,
+   "ghost_layers_left": 0,
+   "actor_layers_left": 0,
+   "food_end": "100%",
+   "water_end": "100%",
+   "trial_script": "object",
+   "outfit": null,
+   "outfitHidden": "royal",
+   "acc_shown": "pa-l 1",
+   "outfit_drawn": false,
+   "turns": 2,
+   "turn_width_ratio_min": 1.0,
+   "pet_missing_frames_flagged": 2,
+   "frames": 2355
+  },
+  {
+   "run": 7,
+   "errors": 0,
+   "ghost_layers_left": 0,
+   "actor_layers_left": 0,
+   "food_end": "100%",
+   "water_end": "100%",
+   "trial_script": "object",
+   "outfit": null,
+   "outfitHidden": "royal",
+   "acc_shown": "pa-l 1",
+   "outfit_drawn": false,
+   "turns": 2,
+   "turn_width_ratio_min": 1.0,
+   "pet_missing_frames_flagged": 3,
+   "frames": 2395
+  },
+  {
+   "run": 8,
+   "errors": 0,
+   "ghost_layers_left": 0,
+   "actor_layers_left": 0,
+   "food_end": "100%",
+   "water_end": "100%",
+   "trial_script": "object",
+   "outfit": null,
+   "outfitHidden": "royal",
+   "acc_shown": "pa-l 1",
+   "outfit_drawn": false,
+   "turns": 2,
+   "turn_width_ratio_min": 1.0,
+   "pet_missing_frames_flagged": 7,
+   "frames": 2510
+  }
+ ],
+ "room_note": "flagged frames are all at a turn (front pose is narrower than the white-blob median); every flagged frame was saved and checked by eye: pet visible in all",
+ "shower_8_runs": [
+  {
+   "run": 1,
+   "stage": "young",
+   "sheet": "maltese-young@hd.webp",
+   "errors": 0,
+   "phases": [
+    "idle",
+    "brace",
+    "enter",
+    "play",
+    "leave",
+    "land",
+    "soap",
+    "rinse",
+    "dry",
+    "done"
+   ],
+   "foam_max": 50,
+   "drops_max": 30,
+   "foam_end": 0,
+   "drops_end": 0,
+   "towel_layer": true,
+   "art_px_per_device_px": [
+    2.02,
+    2.09
+   ],
+   "acc_after_bath": [
+    "pa-l",
+    "1"
+   ]
+  },
+  {
+   "run": 2,
+   "stage": "young",
+   "sheet": "maltese-young@hd.webp",
+   "errors": 0,
+   "phases": [
+    "idle",
+    "brace",
+    "enter",
+    "play",
+    "leave",
+    "land",
+    "soap",
+    "rinse",
+    "dry",
+    "done"
+   ],
+   "foam_max": 50,
+   "drops_max": 30,
+   "foam_end": 0,
+   "drops_end": 0,
+   "towel_layer": true,
+   "art_px_per_device_px": [
+    2.02,
+    2.09
+   ],
+   "acc_after_bath": [
+    "pa-l",
+    "1"
+   ]
+  },
+  {
+   "run": 3,
+   "stage": "young",
+   "sheet": "maltese-young@hd.webp",
+   "errors": 0,
+   "phases": [
+    "idle",
+    "brace",
+    "enter",
+    "play",
+    "leave",
+    "land",
+    "soap",
+    "rinse",
+    "dry",
+    "done"
+   ],
+   "foam_max": 50,
+   "drops_max": 30,
+   "foam_end": 0,
+   "drops_end": 0,
+   "towel_layer": true,
+   "art_px_per_device_px": [
+    2.02,
+    2.09
+   ],
+   "acc_after_bath": [
+    "pa-l",
+    "1"
+   ]
+  },
+  {
+   "run": 4,
+   "stage": "young",
+   "sheet": "maltese-young@hd.webp",
+   "errors": 0,
+   "phases": [
+    "idle",
+    "brace",
+    "enter",
+    "play",
+    "leave",
+    "land",
+    "soap",
+    "rinse",
+    "dry",
+    "done"
+   ],
+   "foam_max": 50,
+   "drops_max": 30,
+   "foam_end": 0,
+   "drops_end": 0,
+   "towel_layer": true,
+   "art_px_per_device_px": [
+    2.02,
+    2.09
+   ],
+   "acc_after_bath": [
+    "pa-l",
+    "1"
+   ]
+  },
+  {
+   "run": 5,
+   "stage": "baby",
+   "sheet": "maltese-baby@hd.webp",
+   "errors": 0,
+   "phases": [
+    "idle",
+    "brace",
+    "enter",
+    "play",
+    "leave",
+    "land",
+    "soap",
+    "rinse",
+    "dry",
+    "done"
+   ],
+   "foam_max": 50,
+   "drops_max": 30,
+   "foam_end": 0,
+   "drops_end": 0,
+   "towel_layer": false,
+   "art_px_per_device_px": [
+    2.55,
+    2.64
+   ],
+   "acc_after_bath": [
+    "pa-l",
+    "1"
+   ]
+  },
+  {
+   "run": 6,
+   "stage": "baby",
+   "sheet": "maltese-baby@hd.webp",
+   "errors": 0,
+   "phases": [
+    "idle",
+    "brace",
+    "enter",
+    "play",
+    "leave",
+    "land",
+    "soap",
+    "rinse",
+    "dry",
+    "done"
+   ],
+   "foam_max": 50,
+   "drops_max": 30,
+   "foam_end": 0,
+   "drops_end": 0,
+   "towel_layer": false,
+   "art_px_per_device_px": [
+    2.55,
+    2.64
+   ],
+   "acc_after_bath": [
+    "pa-l",
+    "1"
+   ]
+  },
+  {
+   "run": 7,
+   "stage": "baby",
+   "sheet": "maltese-baby@hd.webp",
+   "errors": 0,
+   "phases": [
+    "idle",
+    "brace",
+    "enter",
+    "play",
+    "leave",
+    "land",
+    "soap",
+    "rinse",
+    "dry",
+    "done"
+   ],
+   "foam_max": 50,
+   "drops_max": 30,
+   "foam_end": 0,
+   "drops_end": 0,
+   "towel_layer": false,
+   "art_px_per_device_px": [
+    2.55,
+    2.64
+   ],
+   "acc_after_bath": [
+    "pa-l",
+    "1"
+   ]
+  },
+  {
+   "run": 8,
+   "stage": "baby",
+   "sheet": "maltese-baby@hd.webp",
+   "errors": 0,
+   "phases": [
+    "idle",
+    "brace",
+    "enter",
+    "play",
+    "leave",
+    "land",
+    "soap",
+    "rinse",
+    "dry",
+    "done"
+   ],
+   "foam_max": 50,
+   "drops_max": 30,
+   "foam_end": 0,
+   "drops_end": 0,
+   "towel_layer": false,
+   "art_px_per_device_px": [
+    2.55,
+    2.64
+   ],
+   "acc_after_bath": [
+    "pa-l",
+    "1"
+   ]
+  }
+ ],
+ "sharpness_sheet_px_per_device_px_dpr3": {
+  "original_224": 0.61,
+  "at2x_512": 1.22,
+  "hd_768_round05": "2.02-2.09 young, 2.55-2.64 baby (measured live)"
+ },
+ "reward_happy_face_seconds": [
+  2.47,
+  2.45,
+  2.43,
+  2.46
+ ],
+ "feed_play": {
+  "errors": 0,
+  "steps": [
+   "feed_food",
+   "after_food",
+   "feed_water",
+   "after_water",
+   "toy_'Ball'",
+   "toy_'Tug Rope'"
+  ]
+ },
+ "furniture_real_taps": {
+  "errors": 0,
+  "plain_flip_turns": 0,
+  "steps": [
+   "walk_around",
+   "bed_walk_nap",
+   "wake_return",
+   "house_walk_in_peek",
+   "house_out"
+  ]
+ },
+ "turn_poses": {
+  "errors": 0,
+  "plain_flip_turns": 0,
+  "dpr3_pose_shots": 15
+ },
+ "legacy_save": {
+  "steps": [
+   [
+    "load",
+    {
+     "outfit": null,
+     "outfitHidden": "royal",
+     "outfitsOwned": {
+      "royal": 1,
+      "princess": 1
+     },
+     "coins": 500,
+     "coinsJson": 45,
+     "acc": {
+      "head": "hat-tophat",
+      "neck": "neck-bandana"
+     },
+     "accOwn": {
+      "hat-tophat": 1,
+      "neck-bandana": 1
+     },
+     "accShown": "pa-l 1",
+     "outfitDrawn": false
+    }
+   ],
+   [
+    "outfit_buy_call",
+    "{\"ok\":false,\"err\":\"off\"}",
+    {
+     "outfit": null,
+     "outfitHidden": "royal",
+     "outfitsOwned": {
+      "royal": 1,
+      "princess": 1
+     },
+     "coins": 500,
+     "coinsJson": 45,
+     "acc": {
+      "head": "hat-tophat",
+      "neck": "neck-bandana"
+     },
+     "accOwn": {
+      "hat-tophat": 1,
+      "neck-bandana": 1
+     },
+     "accShown": "pa-l 1",
+     "outfitDrawn": false
+    }
+   ],
+   [
+    "acc_buy_wear",
+    "[{\"ok\":true},{\"ok\":true,\"wear\":{\"head\":\"hat-tophat\",\"neck\":\"neck-velvet\"}}]",
+    {
+     "outfit": null,
+     "outfitHidden": "royal",
+     "outfitsOwned": {
+      "royal": 1,
+      "princess": 1
+     },
+     "coins": 425,
+     "coinsJson": 46,
+     "acc": {
+      "head": "hat-tophat",
+      "neck": "neck-velvet"
+     },
+     "accOwn": {
+      "hat-tophat": 1,
+      "neck-bandana": 1,
+      "neck-velvet": 1
+     },
+     "accShown": "pa-l 1",
+     "outfitDrawn": false
+    }
+   ],
+   [
+    "reload_1",
+    {
+     "outfit": null,
+     "outfitHidden": "royal",
+     "outfitsOwned": {
+      "royal": 1,
+      "princess": 1
+     },
+     "coins": 425,
+     "coinsJson": 46,
+     "acc": {
+      "head": "hat-tophat",
+      "neck": "neck-velvet"
+     },
+     "accOwn": {
+      "hat-tophat": 1,
+      "neck-bandana": 1,
+      "neck-velvet": 1
+     },
+     "accShown": "pa-l 1",
+     "outfitDrawn": false
+    }
+   ],
+   [
+    "reload_2",
+    {
+     "outfit": null,
+     "outfitHidden": "royal",
+     "outfitsOwned": {
+      "royal": 1,
+      "princess": 1
+     },
+     "coins": 425,
+     "coinsJson": 46,
+     "acc": {
+      "head": "hat-tophat",
+      "neck": "neck-velvet"
+     },
+     "accOwn": {
+      "hat-tophat": 1,
+      "neck-bandana": 1,
+      "neck-velvet": 1
+     },
+     "accShown": "pa-l 1",
+     "outfitDrawn": false
+    }
+   ]
+  ],
+  "shop": [
+   "ok",
+   null,
+   0,
+   false
+  ],
+  "errors": []
+ }
+}

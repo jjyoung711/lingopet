@@ -101,7 +101,7 @@
       const upd = () => {
         if (!el.isConnected) return;
         if (E.clip && !E.clip.hidden && C) { const f = frameAt(E.clip.style.backgroundPosition, C.cols, C.rows); pose(el, pid, f == null ? { e: 'normal' } : { f }); return; }
-        if (E.spr && E.spr.style.visibility === 'hidden' && !E.dog.dataset.roomMotion) { el.classList.add('off'); return; }
+        if (E.spr && E.spr.style.visibility === 'hidden' && !E.dog.dataset.roomMotion && !E.dog.dataset.turnPose) { el.classList.add('off'); return; }      // trial round-05: a turn pose keeps the accessories on (moved per pose by the trial motion)
         pose(el, pid, { e: (E.spr && E.spr.dataset.expr) || 'normal' });
       };
       const mo = new MutationObserver(upd);

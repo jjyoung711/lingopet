@@ -67,6 +67,18 @@
     layer.hidden = true;
     sprite.after(layer);
     const previous = sprite.style.visibility;
+    // trial round-05: a new layer can take a few frames before its background is painted. Hiding the live cel
+    // at once made the pet vanish (only the accessories showed). Paint the layer once nearly invisible first;
+    // until then the live cel stays and the pose waits (<= 2 frames).
+    let painted = !(window.LPTrial && (!art.kind || window.LPTrial.on?.(art.breed))), want = 0;
+    if (!painted) {
+      layer.hidden = false; layer.style.opacity = '0.004';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        painted = true; layer.style.opacity = '';
+        if (!layer.isConnected) return;
+        layer.hidden = want === 0; sprite.style.visibility = want === 0 ? previous : 'hidden';
+      }));
+    }
     // one-row / one-column sheets (trial turn sheet is 3x1): avoid 0/0 = NaN, which made the browser ignore the position
     const pos = (index) => `${columns > 1 ? (index % columns) * 100 / (columns - 1) : 0}% ${rows > 1 ? Math.floor(index / columns) * 100 / (rows - 1) : 0}%`;
     // Trial (maltese): blend each pose into the next instead of a hard cut.
@@ -102,6 +114,8 @@
         return frame;
       }
       // Using the live idle cel at both ends preserves even wardrobe and wet-fur filters.
+      want = index;
+      if (!painted) { layer.style.backgroundPosition = pos(index); return frame; }      // trial: the swap happens once the layer has painted
       layer.hidden = index === 0;
       sprite.style.visibility = index === 0 ? previous : 'hidden';
       layer.style.backgroundPosition = pos(index);
@@ -113,6 +127,7 @@
       sprite.style.visibility = previous;
       layer.remove();
       back?.remove();
+      if (window.LPTrial && (!art.kind || window.LPTrial.on?.(art.breed))) window.LPTrial.rewarm?.();      // trial round-05: the clip sheet back in memory before the next blink
     }
 
     return {show, remove, layer};

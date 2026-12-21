@@ -12,6 +12,11 @@ save = json.loads(json.dumps(save).replace('2026-12-20', time.strftime('%Y-%m-%d
 if os.environ.get('LP_OUTFIT'):          # round-04: wear one outfit theme (save edited in memory only)
     _g = json.loads(save['korean-study-guest-v1']); _g.setdefault('outfits', {})[os.environ['LP_OUTFIT']] = 1
     _g['dog']['outfit'] = os.environ['LP_OUTFIT']; _g['dog'].pop('outfitHidden', None); save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)   # same day as the test: no new-day popups
+if os.environ.get('LP_ACC'):             # round-05: wear accessories (head,neck ids), in memory only
+    _g = json.loads(save['korean-study-guest-v1']); _a = os.environ['LP_ACC'].split(','); _g.setdefault('acc', {}).setdefault('own', {}).update({x: 1 for x in _a})
+    _g['acc'].setdefault('wear', {})[_g['dog']['id']] = {'head': _a[0] or None, 'neck': (_a[1] if len(_a) > 1 else None) or None}; save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
+if os.environ.get('LP_OLD_OUTFIT'):      # round-05: a save that wore an outfit before — it must load hidden, with the bought outfit kept
+    _g = json.loads(save['korean-study-guest-v1']); _g.setdefault('outfits', {})[os.environ['LP_OLD_OUTFIT']] = 1; _g['dog']['outfit'] = os.environ['LP_OLD_OUTFIT']; save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 W, H, DPR = 375, 812, 3
 
 PROBE = r"""(() => { const L = window.__lp = { ev: [], samp: [], err: [] };
@@ -32,7 +37,7 @@ DISMISS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dismiss
 CLOSE = """(()=>{const hit=[...document.querySelectorAll('div,section,dialog')].filter(e=>e.offsetParent&&/펫 알람/.test(e.innerText)&&e.querySelectorAll('button').length>=2&&e.querySelectorAll('button').length<=3);
   const box=hit.sort((a,b)=>a.innerText.length-b.innerText.length)[0];if(!box)return 0;box.querySelectorAll('button')[0].click();return 1})()"""
 BTN = "(t)=>[...document.querySelectorAll('button')].find(x=>x.offsetParent&&(x.getAttribute('aria-label')===t||x.textContent.trim()===t))"
-STAT = "(()=>({food:document.querySelector('[aria-label^=\"먹이\"]')?.getAttribute('aria-label'),water:document.querySelector('[aria-label^=\"물 \"]')?.getAttribute('aria-label')}))()"
+STAT = "(()=>({food:document.querySelector('[aria-label^=\"먹이\"]')?.getAttribute('aria-label'),water:document.querySelector('[aria-label^=\"물 \"]')?.getAttribute('aria-label'),outfit:__pet.S.dog.outfit||null,outfitHidden:__pet.S.dog.outfitHidden||null,outfitsOwned:Object.keys(__pet.S.outfits||{}),acc:__pet.accOf?__pet.accOf():null,accShown:(()=>{const l=document.querySelector('.rm-dog .pa-l');return l?l.className+' '+getComputedStyle(l).opacity:null})(),trial:typeof LPTrial,wearShop:!!document.querySelector('[data-outfit-snapshot]:not([data-outfit-snapshot=\"\"])')}))()"
 
 async def one(run, port):
     prof = tempfile.mkdtemp(prefix='edge-lp-')
@@ -85,7 +90,7 @@ async def one(run, port):
                     if quiet >= 3: break
                     await asyncio.sleep(1)
                 if (await js(DISMISS) or {}).get('covered'): raise RuntimeError('start-up layer still covers the room')
-                cons.clear()                                   # only count errors during the scenario
+                cons[:] = [c for c in cons if 'SyntaxError' in c]      # only count errors during the scenario (round-05: but keep script load errors)
                 before = await js(STAT); await js(PROBE)
                 await send('Page.startScreencast', format='jpeg', quality=90, everyNthFrame=1)
                 t0 = time.time()
@@ -162,6 +167,10 @@ def analyse(res, frames, keep_faces):
         # round-04: frames where the pet is (almost) not on screen: white fur under 35% of the run's median
         med = float(np.median([b[3] for _, b in boxes if b])) if any(b for _, b in boxes) else 0
         out['frames_pet_missing'] = [round(t - boxes[0][0], 2) for t, b in boxes if not b or b[3] < .35 * med]
+        if os.environ.get('LP_MISSDIR'):      # round-05: keep the frames the measure calls "missing", to look at them
+            for t, b in boxes:
+                if not b or b[3] < .35 * med:
+                    dict(imgs)[t].save(os.path.join(os.environ['LP_MISSDIR'], f'miss_{t - boxes[0][0]:.2f}.png'))
         out['frames_total'] = len(boxes)
         # double face during feeding crossfade: video frame ~35 ms after each pose change, crop the head
         faces = []

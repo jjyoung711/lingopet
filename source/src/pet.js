@@ -92,7 +92,8 @@
       }
     }
   }
-  const Pet = (() => {
+  const OUTFITS_OFF = true;      // 12/21 09:58 ET 사용자: 입는 옷(몸통 의상) 없앰 — 표시·판매·구매 함수 모두 끔, 저장된 옷 기록은 보존
+const Pet = (() => {
     let S = PetCore.blank('guest', Date.now()), st = null, mode = 'connecting', notice = '', owner = false, offset = 0, skew = 0;
     let shared = { pauses: [] }, sharedRef = null, db = null, unsub = null, ready = false;
     let gradBusy = false;
@@ -448,7 +449,7 @@
         const D = S.dog; if (ready && D && D.outfit === theme) { (S.outfits || (S.outfits = {}))[theme] = 1; commit('wardrobe'); return true; }
         return false;
       },
-      outfitBuy(theme, price, name, op) { const r = PetCore.outfitBuy(S, theme, price, name, now(), op); if (r.ok) commit('coins', 0); return r; },
+      outfitBuy(theme, price, name, op) { if (OUTFITS_OFF) return { ok: false, err: 'off' }; const r = PetCore.outfitBuy(S, theme, price, name, now(), op); if (r.ok) commit('coins', 0); return r; },      // 12/21 사용자: 입는 옷 없앰 — 사는 길도 막음 (코인·구매 기록 그대로, OUTFITS_OFF=false 로 되돌림)
       accBuy(id, op, toyAsAcc) { const r = PetCore.accBuy(S, id, now(), op, toyAsAcc); if (r.ok) commit('coins', 0); return r; },
       accWear(id, on) { const r = PetCore.accWear(S, id, on); if (r.ok) { commit('dog'); try { window.dispatchEvent(new CustomEvent('pet:acc')); } catch (e) { /* 없음 */ } } return r; },
       accOf(petId) { return PetCore.accOf(S, petId); },
@@ -1307,6 +1308,7 @@
       if (E && E.nap && name !== 'sleep' && name !== 'sleepy') wake();      // 63단계: 깨어 있는 동작이 나오면 잠은 끝 (깨어 있는데 Zzz가 떠 있던 오류)
       if (!CLIP || !clipReady || clipOn || !E || !E.clip || busy || mode || walkA || drag || E.slOn || E.bfOn || E.wfOn) return false;
       if (expr !== 'normal' && expr !== 'happy') return false;
+      if (window.LPTrial && LPTrial.clipCold && LPTrial.clipCold(PID)) return false;      // trial: clip sheet still coming back after a pose layer
       const seq = CLIP.seq[name], ms = CLIP.ms[name]; if (!seq) return false;
       clipOn = name; let i = 0; window.__clipLog = window.__clipLog || []; window.__clipLog.push({ name, t: performance.now() }); if (window.__clipLog.length > 200) window.__clipLog.splice(0, 100);
       const show = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; };
