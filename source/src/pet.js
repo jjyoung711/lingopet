@@ -1480,7 +1480,7 @@ const Pet = (() => {
     const stageBox = () => E.stage.getBoundingClientRect();
     function dogW() { return E.dog.getBoundingClientRect().width || 120; }
     function turn(dir) { if (NO_FLIP.has(PID)) { face = 1; E.dog.style.setProperty('--face', 1); return; }      // 45단계: 잭 러셀은 좌우로 뒤집지 않음(얼굴 무늬가 반대쪽으로 가지 않게) → 왼쪽으로 걸을 때는 시트의 왼쪽 걷기 그림
-      if (dir === face) return; const old = face; face = dir; if (window.LPTrial && LPTrial.turn(PID, E, dir, old)) return;      /* trial: maltese crossfade turn */
+      if (dir === face) return; const old = face; face = dir; if (window.LPTrial && Baby.stage() !== 'baby' && LPTrial.turn(PID, E, dir, old)) return;      /* round-06: the turn sheet is young art; baby keeps the plain flip (accessories stay on) */      /* trial: maltese crossfade turn */
       E.dog.style.setProperty('--face', dir); E.flip.classList.remove('turning'); void E.flip.offsetWidth; E.flip.classList.add('turning'); }
     function reach() { const cx = (PM.box[0] + PM.box[2]) / 2; return Math.max(cx - PM.ext[0], PM.ext[2] - cx) / FR[2] * dogW(); }   // 좌우로 돌아도 안 잘리게
     function clampX(px, lim) {      // 299단계: lim = 들어 옮긴 줄에서 옆 단추(XP 막대·오른쪽 단추들)에 몸이 걸리지 않는 가로 범위 (E.xLim)
@@ -3298,7 +3298,7 @@ const Pet = (() => {
        upper lip (a copy of whatever cel is showing, cut to a small ellipse above the mouth) are drawn again over the toy
        every frame: the toy reads as held between the jaws. */
     function trialLip(room, life) {
-      if (!window.LPTrial?.on(PID) || Baby.stage() === 'baby') return null;
+      if (!window.LPTrial?.on(PID)) return null;
       const lip = h('div', 'pt-lip'); lip.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:9;background-repeat:no-repeat;transform-origin:0 0';
       room.fx.append(lip); let raf = 0;
       const tick = () => {
@@ -3309,7 +3309,7 @@ const Pet = (() => {
         if (src && room.dog.dataset.playingToy) {
           // anchored on the mouth marker (it follows every body tilt): local mouth point -> on-screen mouth, same tilt and scale as the body
           const cs = getComputedStyle(src), r = src.getBoundingClientRect(), f = room.fx.getBoundingClientRect(), m = room.mouth.getBoundingClientRect();
-          const w = src.offsetWidth, hh = src.offsetHeight, flip = face < 0, hm = new DOMMatrixReadOnly(getComputedStyle(room.hop).transform === 'none' ? undefined : getComputedStyle(room.hop).transform);
+          const w = src.offsetWidth, hh = src.offsetHeight, flip = new DOMMatrixReadOnly(getComputedStyle(room.flip).transform === 'none' ? undefined : getComputedStyle(room.flip).transform).a < 0, hm = new DOMMatrixReadOnly(getComputedStyle(room.hop).transform === 'none' ? undefined : getComputedStyle(room.hop).transform);
           const th = Math.atan2(hm.b, hm.a), k = r.width / (w * Math.abs(Math.cos(th)) + hh * Math.abs(Math.sin(th)));
           const lx = room.mouth.offsetLeft + room.mouth.offsetWidth / 2 - room.spr.offsetLeft, ly = room.mouth.offsetTop + room.mouth.offsetHeight / 2 - room.spr.offsetTop;
           const mxl = lx;      // the mouth marker sits inside the flip layer: unflipped art coords
@@ -3339,7 +3339,9 @@ const Pet = (() => {
       spr.setAttribute('data-play-mouth', '');
       mouth.style.left = `${(spr.offsetLeft + point[0] * spr.offsetWidth) / (room.hop.offsetWidth || 1) * 100}%`;
       mouth.style.top = `${(spr.offsetTop + point[1] * spr.offsetHeight) / (room.hop.offsetHeight || 1) * 100}%`;
+      const lipOff = trialLip(room, life);      // trial round-06: the upper lip over the toy here too (baby)
       return () => {
+        lipOff?.();
         spr.removeAttribute('data-play-mouth');
         spr.style.removeProperty('--lp-play-mouth-image');
         mouth.style.cssText = oldMouth;
