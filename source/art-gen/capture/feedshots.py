@@ -10,6 +10,9 @@ assert BASE.startswith('http://127.0.0.1:')
 os.makedirs(OUT, exist_ok=True)
 save = json.load(open(SAVE, encoding='utf-8'))
 save = json.loads(json.dumps(save).replace('2026-12-20', time.strftime('%Y-%m-%d')))
+if os.environ.get('LP_OUTFIT'):          # round-04: wear one outfit theme (save edited in memory only)
+    _g = json.loads(save['korean-study-guest-v1']); _g.setdefault('outfits', {})[os.environ['LP_OUTFIT']] = 1
+    _g['dog']['outfit'] = os.environ['LP_OUTFIT']; _g['dog'].pop('outfitHidden', None); save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 HERE = os.path.dirname(os.path.abspath(__file__))
 DISMISS = open(os.path.join(HERE, 'dismiss.js'), encoding='utf-8').read()
 SEED_JS = """(() => { let s = 20261220; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
@@ -66,6 +69,8 @@ async def main():
                     if not r.get('covered') and not r.get('clicked') and k > 3: break
                     await asyncio.sleep(1)
                 await js(LOG)
+                # round-04: expression timeline (data-expr on the room pet) and the done time, to check the face under the bubble
+                await js("window.__EX=[];(function s(){const d=document.querySelector('.rm-dog');if(d&&!d.__id)d.__id=(window.__nid=(window.__nid||0)+1);const sp=d&&d.querySelector('.pet-spr');window.__EX.push([performance.now()|0,d&&d.dataset.expr||'',(window.__feed||{}).phase||'',d&&d.__id,sp&&sp.style.backgroundPosition,!!document.querySelector('.lp-feed-actor')]);setTimeout(s,50)})();1")
                 btn = '밥 주기' if KIND == 'food' else '물'
                 await js(f"[...document.querySelectorAll('button')].find(x=>x.offsetParent&&(x.getAttribute('aria-label')==='{btn}'||x.textContent.trim()==='{btn}')).click();1")
                 seen = set(); shots = 0; t_end = time.time() + 16
@@ -82,7 +87,7 @@ async def main():
                             await js("document.querySelectorAll('.lp-mark').forEach(x=>x.remove());1")
                         seen.add(f); shots += 1
                     await asyncio.sleep(0.02)
-                L = await js('window.__L'); F = await js('window.__F')
+                L = await js('window.__L'); F = await js('window.__F'); EX = await js('window.__EX')
                 pt.cancel()
     finally:
         proc.terminate(); shutil.rmtree(prof, ignore_errors=True)
@@ -99,9 +104,14 @@ async def main():
     res_all = {'raf_frames_whole_run': len(L), 'whole_run_frames_2plus_faces': len([x for x in L if len(faces(x[1])) > 1]),
                'after_meal_2_5s_frames': len(after), 'after_meal_frames_2plus_faces': len([x for x in after if len(faces(x[1])) > 1]),
                'whole_run_examples': [x for x in L if len(faces(x[1])) > 1][:8]}
+    dn = next((x[0] for x in EX if x[2] == 'done'), None)
+    res_all['expr_after_done_2400ms'] = sorted({x[1] for x in EX if dn is not None and dn <= x[0] <= dn + 2400})
+    res_all['frames_no_pet'] = [x[0] for x in L if not x[1].strip()]      # round-04: rAF frames with no pet layer painted at all
+    res_all['expr_timeline'] = [x for x in EX if dn is not None and dn - 1500 <= x[0] <= dn + 5000]
+    res_all['expr_after_2400ms'] = sorted({x[1] for x in EX if dn is not None and dn + 2600 <= x[0] <= dn + 5000})
     res = {**res_all, 'kind': KIND, 'feeding_events': F, 'raf_frames_during_feeding': len(during), 'frames_with_2plus_full_layers': len(multi),
            'examples': multi[:8], 'layer_combos': sorted(combos.items(), key=lambda kv: -kv[1])[:12], 'shots': sorted(seen)}
     json.dump(res, open(os.path.join(OUT, f'live_{KIND}_layers.json'), 'w'), indent=1)
-    print(json.dumps({k: res[k] for k in ('raf_frames_whole_run', 'whole_run_frames_2plus_faces', 'after_meal_frames_2plus_faces', 'whole_run_examples', 'raf_frames_during_feeding', 'frames_with_2plus_full_layers', 'examples', 'layer_combos', 'shots')}))
+    print(json.dumps({k: res[k] for k in ('expr_after_done_2400ms', 'expr_after_2400ms', 'raf_frames_whole_run', 'whole_run_frames_2plus_faces', 'after_meal_frames_2plus_faces', 'whole_run_examples', 'raf_frames_during_feeding', 'frames_with_2plus_full_layers', 'examples', 'layer_combos', 'shots')}))
 
 asyncio.run(main())

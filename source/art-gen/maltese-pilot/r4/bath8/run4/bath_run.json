@@ -1,0 +1,106 @@
+{
+ "scene_ready": true,
+ "phases_ms": [
+  [
+   "enter",
+   0
+  ],
+  [
+   "play",
+   493
+  ],
+  [
+   "leave",
+   2993
+  ],
+  [
+   "land",
+   3699
+  ],
+  [
+   "soap",
+   4037
+  ],
+  [
+   "rinse",
+   7306
+  ],
+  [
+   "dry",
+   10518
+  ],
+  [
+   "done",
+   13785
+  ]
+ ],
+ "shots": [
+  "bath_00_enter_jump_0.png",
+  "bath_01_play_splashA_0.png",
+  "bath_02_play_splashB_0.png",
+  "bath_03_leave_jump_0.png",
+  "bath_04_land_land_0.png",
+  "bath_05_soap_wet_0.1.png",
+  "bath_06_soap_foam_0.2.png",
+  "bath_07_soap_foam_0.3.png",
+  "bath_08_soap_foam_0.5.png",
+  "bath_09_soap_scrub_0.6.png",
+  "bath_10_soap_scrub_0.8.png",
+  "bath_11_soap_scrub_0.9.png",
+  "bath_12_rinse_foam_0.png",
+  "bath_13_rinse_foam_0.2.png",
+  "bath_14_rinse_rinse_0.3.png",
+  "bath_15_rinse_rinse_0.5.png",
+  "bath_16_rinse_rinse_0.6.png",
+  "bath_17_rinse_rinse_0.8.png",
+  "bath_18_rinse_rinse_0.9.png",
+  "bath_19_dry_towel_0.png",
+  "bath_20_dry_towel_0.2.png",
+  "bath_21_dry_towel_0.3.png",
+  "bath_22_dry_towel_0.5.png",
+  "bath_23_dry_towel_0.6.png",
+  "bath_24_dry_towel_0.8.png",
+  "bath_25_dry_dry_0.9.png",
+  "bath_26_done_dry_0.png"
+ ],
+ "config": {
+  "cell": null,
+  "img": "pets/maltese-young.webp",
+  "scale": null
+ },
+ "dpr": 3,
+ "pet_css_width_by_phase": {
+  "enter": [
+   218,
+   225
+  ],
+  "play": [
+   208,
+   208
+  ],
+  "leave": [
+   218,
+   225
+  ],
+  "land": [
+   218,
+   218
+  ],
+  "soap": [
+   202,
+   215
+  ],
+  "rinse": [
+   202,
+   215
+  ],
+  "dry": [
+   170,
+   210
+  ],
+  "done": [
+   210,
+   210
+  ]
+ }
+}

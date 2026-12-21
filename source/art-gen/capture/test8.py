@@ -8,7 +8,10 @@ from PIL import Image, ImageDraw, ImageFont
 EDGE, SAVE, BASE, OUT = sys.argv[1:5]; RUNS = int(sys.argv[5]) if len(sys.argv) > 5 else 8
 assert BASE.startswith('http://127.0.0.1:'); os.makedirs(OUT, exist_ok=True)
 save = json.load(open(SAVE, encoding='utf-8'))
-save = json.loads(json.dumps(save).replace('2026-12-20', time.strftime('%Y-%m-%d')))   # same day as the test: no new-day popups
+save = json.loads(json.dumps(save).replace('2026-12-20', time.strftime('%Y-%m-%d')))
+if os.environ.get('LP_OUTFIT'):          # round-04: wear one outfit theme (save edited in memory only)
+    _g = json.loads(save['korean-study-guest-v1']); _g.setdefault('outfits', {})[os.environ['LP_OUTFIT']] = 1
+    _g['dog']['outfit'] = os.environ['LP_OUTFIT']; _g['dog'].pop('outfitHidden', None); save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)   # same day as the test: no new-day popups
 W, H, DPR = 375, 812, 3
 
 PROBE = r"""(() => { const L = window.__lp = { ev: [], samp: [], err: [] };
@@ -156,6 +159,10 @@ def analyse(res, frames, keep_faces):
                     if abs(tt - t) <= 0.12: im.save(os.path.join(os.environ['LP_JUMPDIR'], f'jump_{t - boxes[0][0]:.2f}_{tt - boxes[0][0]:.2f}.png'))
             prev = b or prev
         out['feet_line_jumps'] = jumps[:10]
+        # round-04: frames where the pet is (almost) not on screen: white fur under 35% of the run's median
+        med = float(np.median([b[3] for _, b in boxes if b])) if any(b for _, b in boxes) else 0
+        out['frames_pet_missing'] = [round(t - boxes[0][0], 2) for t, b in boxes if not b or b[3] < .35 * med]
+        out['frames_total'] = len(boxes)
         # double face during feeding crossfade: video frame ~35 ms after each pose change, crop the head
         faces = []
         for e in fe:

@@ -5,6 +5,8 @@
   const W=800,H=560;
   const PET_K=1.45;      // LingoPet 323: 화장실 펫 1.45배 (너무 작았음)
   const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+  // trial round-04 (maltese only, widen this set to roll out): sharp @2x sheet, home size, gradual foam, rinse wash-off
+  const TRIAL=new Set(['maltese']);
   class BathroomScene {
     constructor(canvas, data, baseURL, flow) {
       this.canvas=canvas; this.ctx=canvas.getContext('2d'); this.data=data;
@@ -15,7 +17,7 @@
     /* LingoPet: 화면 전체 — 가로는 화면 너비에 맞추고(양 끝 조금 잘림), 벽지는 위로(무늬 120px 반복)·바닥은 아래로 늘려 빈 곳 없이.
        top = 위 머리줄 높이 · foot = 아래 단추 자리 (CSS px). 장면 좌표(800×560)·눌러 맞히기는 그대로 */
     fit(){
-      const cv=this.canvas, cw=Math.max(1,cv.clientWidth||W), ch=Math.max(1,cv.clientHeight||H), k=Math.min(2,global.devicePixelRatio||1);
+      const cv=this.canvas, cw=Math.max(1,cv.clientWidth||W), ch=Math.max(1,cv.clientHeight||H), k=Math.min(this.trial?3:2,global.devicePixelRatio||1);
       const v=this.view; if(v&&v.cw===cw&&v.ch===ch&&v.k===k&&v.top===this.top&&v.foot===this.foot) return v;
       const bw=Math.round(cw*k), bh=Math.round(ch*k); if(cv.width!==bw) cv.width=bw; if(cv.height!==bh) cv.height=bh;
       const top=this.top||0, foot=this.foot||0, room=Math.max(120,ch-top-foot), s=Math.min(cw/740,room/H);
@@ -41,10 +43,12 @@
       const pet=actors.pets[breed], variant=pet?.stages[stage];
       if(!variant) throw new Error('Unknown pet or stage');
       const paths=Object.fromEntries(Object.entries(chosen).map(([key,v])=>[key,v.image]));
-      Object.assign(paths,{water:chosen.tub.water,front:chosen.tub.front,pet:variant.image,mat:'art/shared/mat.png',hand:'art/shared/scrub-hand.png',dryer:'art/shared/dryer.png'});
+      const trial=TRIAL.has(breed);
+      Object.assign(paths,{water:chosen.tub.water,front:chosen.tub.front,pet:trial?variant.image.replace(/\.webp$/,'@2x.webp'):variant.image,mat:'art/shared/mat.png',hand:'art/shared/scrub-hand.png',dryer:'art/shared/dryer.png'});
       const images=Object.fromEntries(await Promise.all(Object.entries(paths).map(async([k,path])=>[k,await this.load(path)])));
       if(revision!==this.revision) return false;
       this.config={images,variant,actor:pet,stage,breed,tub:rig[equipment.tub],head:rig[equipment.head]};
+      this.trial=trial;this.foam=[];this.view=null;this.fit();
       this.ready=true; this.draw();return true;
     }
     stop(){this.revision++;this.ready=false;this.drop();}
@@ -70,10 +74,31 @@
       }
       this.draw();
     }
+    /* trial: foam builds up where the pet is rubbed (soap), is washed off where the shower water lands (rinse),
+       and is gone for the towel and dryer. Blobs sit in the pet's own box, so they move with it. Light grey-blue
+       shading so white foam reads on white fur. */
+    suds(c,ph,xb,yb,imW,box,kk){
+      const F=this.foam||(this.foam=[]),p=this.pointer,t=this.time;
+      if(ph==='soap'&&p&&p.phase==='soap'&&this.hit(p)&&F.length<Math.round(6+44*this.flow.progress)&&(!F.last||t-F.last>.05)){
+        F.last=t;const u=clamp((p.x-xb)/imW,box[0]+.06,box[2]-.06),v=clamp((p.y-yb)/imW,box[1]+.12,box[3]-.1);
+        F.push({u:u+(Math.random()-.5)*.07,v:v+(Math.random()-.5)*.06,r:.018+Math.random()*.026,a:0});
+      }
+      if(ph==='rinse'&&p&&p.phase==='rinse'&&this.hit(p)){const wu=(p.x-xb)/imW;for(const q of F)if(Math.abs(q.u-wu)<.13)q.gone=q.gone||t;}
+      if(ph==='rinse'){const keep=1-this.flow.progress;let n=0;for(const q of F)if(!q.gone&&++n>F.length*keep+1)q.gone=t;}
+      if(!['soap','rinse'].includes(ph)){F.length=0;return;}
+      for(let j=F.length-1;j>=0;j--){const q=F[j];q.a=Math.min(1,q.a+.12);const g=q.gone?(t-q.gone)/.45:0;if(g>=1){F.splice(j,1);continue;}
+        const x=xb+q.u*imW,y=yb+q.v*imW+g*imW*.08,r=q.r*imW*(1-.35*g),al=q.a*(1-g);
+        c.fillStyle='rgba(196,214,228,'+(.55*al)+')';c.beginPath();c.arc(x+r*.12,y+r*.16,r,0,2*Math.PI);c.fill();
+        c.fillStyle='rgba(255,255,255,'+(.95*al)+')';c.beginPath();c.arc(x,y,r*.9,0,2*Math.PI);c.fill();
+        c.fillStyle='rgba(255,255,255,'+al+')';c.beginPath();c.arc(x-r*.3,y-r*.32,r*.22,0,2*Math.PI);c.fill();}
+      if(ph==='rinse'&&p&&p.phase==='rinse'&&this.hit(p))for(let j=0;j<3;j++){const u=(t*1.6+j*.33)%1,x=p.x+(j-1)*7*kk,y=yb+imW*(box[1]+.25+.5*u);
+        c.fillStyle='rgba(128,202,221,'+(.7*(1-u))+')';c.beginPath();c.ellipse(x,y,1.6*kk,2.6*kk,0,0,2*Math.PI);c.fill();}      // water running down the coat
+    }
     draw(){
       if(!this.ready)return;
       const c=this.ctx,{images:i,tub,head,variant,actor,stage}=this.config;
       const ph=this.flow.phase,f=this.flow.pose(),t=this.time;
+      if(this.trial&&ph==='dry')f.frame=this.flow.progress<.5?'towel':'dry';      // trial: towel rub first, then the dryer (not a dryer on the towel)
       const image=(img,x,y,w,h)=>c.drawImage(img,x,y,w,h);
       const prop=(img,x,y,w)=>{const h=w*img.height/img.width;image(img,x-w/2,y-h,w,h);};
       const ellipse=(x,y,rx,ry,color)=>{c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,2*Math.PI);c.fill();};
@@ -106,7 +131,7 @@
       const e=ph==='leave'?1-f.u:(post?1:0), eEnd=(ph==='leave'||post)?1:0;
       const rmTop=v.top||0, rmH=Math.max(120,v.ch-rmTop-(v.foot||0));
       const tcx=(v.cw/2-v.ox)/v.s, tcy=(rmTop+rmH/2-v.oy)/v.s;
-      const bigK=Math.max(1,Math.min(2.2,Math.min(v.cw/v.s*.78,rmH/v.s*.5)/typical)), kk=1+(bigK-1)*e;
+      const bigK=this.trial?1:Math.max(1,Math.min(2.2,Math.min(v.cw/v.s*.78,rmH/v.s*.5)/typical)), kk=1+(bigK-1)*e;
       const imW=typical*kk*(1+.035*Math.sin(Math.PI*f.u));
       const minInk=(box[3]-box[1])*imW;
       const maxDown=(variant.poolStyle==='edge'?.21:.33)*minInk;
@@ -121,9 +146,11 @@
       if(!f.behind){
         const alpha=(1-f.u)*.12+.02;ellipse(mx,my+1,Math.max(14,typical*kk*.26*(1-f.lift*2)),5,'rgba(66,53,40,'+alpha+')');
       }
-      const sx=crop.index%this.data.actors.cols*cell,sy=Math.floor(crop.index/this.data.actors.cols)*cell;
+      const cp=i.pet.width/this.data.actors.cols;      // source cell in image pixels (2x for the @2x sheet)
+      const sx=crop.index%this.data.actors.cols*cp,sy=Math.floor(crop.index/this.data.actors.cols)*cp;
       c.save();c.translate(px,py);c.rotate(this.reducedMotion?0:f.lean);c.scale(1,f.stretch);
-      c.drawImage(i.pet,sx,sy,cell,cell,-imW*crop.feet[0],-imW*crop.feet[1],imW,imW);c.restore();
+      c.drawImage(i.pet,sx,sy,cp,cp,-imW*crop.feet[0],-imW*crop.feet[1],imW,imW);c.restore();
+      if(this.trial)this.suds(c,ph,xbase,ybase,imW,box,kk);
       if(f.behind) image(i.front,tx,ty,tubW,tubH);
       const b=this.petBounds={cx:xbase+imW*(box[0]+box[2])/2,cy:ybase+imW*(box[1]+box[3])/2,w:imW*(box[2]-box[0]),h:imW*(box[3]-box[1])};
       if(ph==='play'){
@@ -145,6 +172,8 @@
           for(let j=0;j<head.nozzles.length;j+=2){const n=head.nozzles[j],u=(t*1.8+j*.14)%1;
             const x=hx+w*n[0]+(j%3-1)*5*u*kk,y=hy+h*n[1]+u*61*kk;
             c.strokeStyle=hit?'#80cadd':'#a1d4df';c.lineWidth=2*kk;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x-1*kk,y+5*kk);c.stroke();}
+        }else if(ph==='dry'&&this.trial&&f.frame==='towel'){
+          image(i.hand,p.x-18*kk,p.y-26*kk+3*kk*Math.sin(t*14),42*kk,42*kk);      // rubbing the towel
         }else if(ph==='dry'){
           const left=p.x<b.cx,dx=left?p.x-56*kk:p.x+56*kk;c.save();c.translate(dx,p.y-13*kk);c.scale(left?1:-1,1);image(i.dryer,-26*kk,-16*kk,49*kk,49*kk);c.restore();
           for(let j=0;j<3;j++){let x=dx+(left?1:-1)*(25+(t*50+j*8)%18)*kk,y=p.y-7*kk+j*5*kk;c.strokeStyle='#f8f8e7';c.lineWidth=2*kk;c.beginPath();c.moveTo(x,y);c.lineTo(x+(left?9:-9)*kk,y-1*kk);c.stroke();}

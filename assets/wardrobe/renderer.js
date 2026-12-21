@@ -167,7 +167,9 @@
   }
 
   // Breeds that stand on four legs in their sprites. Their torso is horizontal even when the pose is drawn three-quarter.
-  const walkers = new Set(['chihuahua', 'golden', 'greyhound', 'jrt', 'maltese', 'pom', 'shihtzu', 'yorkie', 'white_poodle', 'giraffe', 'capybara', 'red_panda']);
+  // trial round-04: maltese left out — its normal face kept the calibrated upright fit while sad/hungry faces were
+  // turned ~90°, so the vest spun on an expression change. Every maltese face now uses the calibrated fit.
+  const walkers = new Set(['chihuahua', 'golden', 'greyhound', 'jrt', 'pom', 'shihtzu', 'yorkie', 'white_poodle', 'giraffe', 'capybara', 'red_panda']);
 
   function lieAlongBody(base, rect, fit, sx, sy, breed) {
     const outline = fit[5], view = fit[6] || 'front';
@@ -441,7 +443,8 @@
     const sheet = {
       size: [size * cols, size * rows],
       rects: art.frames.map((_, i) => [size * (i % cols), size * Math.floor(i / cols), size, size]),
-      frames: art.frames.map(frame => feedingFit(fit, art.rig, bowl ? null : frame, padding)),
+      // trial (maltese turn poses): a frame may carry its own fitted torso, already in cell units
+      frames: art.frames.map(frame => frame.fit || feedingFit(fit, art.rig, bowl ? null : frame, padding)),
       bowl
     };
     return acquireSheet(source, 'feeding\n' + themeId + '\n' + source, sheet, theme, opts, original);

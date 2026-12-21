@@ -42,13 +42,46 @@
   feedManifest().then(m => {
     if (!m?.turn) return;
     const im = new Image(); im.src = new URL(m.turn.src, location.href).href;
-    im.decode().then(() => { turnImg = { image: im, grid: m.turn.grid, padding: m.turn.padding, frames: [{ mouth: [0, 0] }, { mouth: [0, 0] }, { mouth: [0, 0] }] }; }, () => {});
+    const fits = m.turn.fits || [];
+    im.decode().then(() => { turnImg = { image: im, grid: m.turn.grid, padding: m.turn.padding, size: im.naturalHeight, frames: [0, 1, 2].map(i => ({ mouth: [0, 0], fit: fits[i] || undefined })) }; setTimeout(turnArt, 1500); }, () => {});
   });
+  /* round-04: outfits follow the turn. The pose sheet is dressed once per worn theme (same renderer as the
+     idle and feeding sheets); until that copy is decoded the turn is the original plain flip, so the
+     outfit never pops off mid-turn. */
+  const dressed = new Map();
+  const worn = () => window.__pet?.S?.dog?.outfit || '';
+  function turnArt() {
+    const theme = worn();
+    if (!theme) return turnImg;
+    if (dressed.has(theme)) return dressed.get(theme);
+    dressed.set(theme, null);
+    const R = window.PetWardrobeRender;
+    if (R?.acquireFeeding) R.acquireFeeding(turnImg.image.src, theme, { breed: 'maltese', stage: 'young', art: turnImg, size: turnImg.size, grid: turnImg.grid })
+      .then(lease => {
+        if (lease.url === turnImg.image.src) return;       // no dressed copy: keep the plain flip
+        const im = new Image(); im.src = lease.url;
+        // round-04: a decoded Image is not enough for a CSS background from a new blob — the first turn painted an
+        // empty layer for ~0.1 s (pet vanished). Paint a 1%-opacity copy in the room first; use it only after that.
+        return im.decode().then(() => new Promise(done => {
+          const host = document.querySelector('.rm-dog .rm-flip') || document.body, w = document.createElement('div');
+          w.className = 'lp-warm';
+          Object.assign(w.style, { position: 'absolute', left: '0', top: '0', width: '120px', height: '120px', opacity: '0.01', pointerEvents: 'none',
+            backgroundImage: `url("${lease.url}")`, backgroundSize: '300% 100%', backgroundRepeat: 'no-repeat' });
+          host.appendChild(w);
+          requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { w.remove(); done(); }, 300)));
+        })).then(() => dressed.set(theme, { ...turnImg, image: im }));
+      }).catch(() => {});
+    return null;
+  }
   function turnPoses(E) {
     turnPose?.(); turnPose = null;
     const P = window.LingoPetFeedingFrames;
     if (!turnImg || !P || !E.spr || E.spr.style.visibility === 'hidden' || E.dog.classList.contains('clip') || E.dog.querySelector('.lp-feed-actor')) return null;
-    const a = P.mount(E.spr, turnImg), timers = [];
+    // round-04: a toy or room motion keeps its mouth point on the side pose (tug rope was tied to the chest mid-turn)
+    if (E.dog.dataset.playingToy || E.dog.dataset.roomMotion) return null;
+    const art = turnArt();
+    if (!art) return null;
+    const a = P.mount(E.spr, art), timers = [];
     const at = (ms, f) => timers.push(setTimeout(f, ms));
     const end = () => { timers.forEach(clearTimeout); a.remove(); if (turnPose === end) turnPose = null; };
     // the live cel stays drawn underneath (same silhouette): if the pose layer is a frame late, the pet never vanishes

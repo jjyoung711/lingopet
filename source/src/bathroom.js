@@ -122,7 +122,7 @@
     function sfx(n) { try { if (G && !document.hidden) Sound.clip(n); } catch (e) { /* 무시 */ } }
     function loop(on) {                                          // 헹구기 = 샤워 소리 · 말리기 = 드라이기 소리 (누르는 동안만)
       const g = G; if (!g) return;
-      const want = on && g.scene && g.scene.pointer && (g.flow.phase === 'rinse' || g.flow.phase === 'dry') ? (g.flow.phase === 'rinse' ? 'shower' : 'dryer') : '';
+      const want = on && g.scene && g.scene.pointer && (g.flow.phase === 'rinse' || g.flow.phase === 'dry') ? (g.flow.phase === 'rinse' ? 'shower' : g.scene.trial && g.flow.progress < .5 ? '' : 'dryer') : '';      // trial: no dryer sound while the towel rubs
       if (g.loopK === want) return;
       if (g.loopS) { try { g.loopS.stop(); } catch (e) { /* 무시 */ } g.loopS = null; }
       g.loopK = want; if (want) { try { g.loopS = Sound.loop(want) || null; } catch (e) { g.loopS = null; } }
@@ -168,6 +168,7 @@
       const ph = g.flow.phase, p = g.scene.pointer;
       if (ph === 'soap' && p && now - (g.scrubT || 0) > 650 && g.scene.hit(p)) { g.scrubT = now; sfx('scrub'); }
       g.scene.tick(dt); accLayer(g, g.scene.ctx);
+      if (ph === 'dry' && g.scene.trial && g.scene.pointer) loop(true);      // trial: the dryer sound starts when the towel part ends
       if (MANUAL.includes(g.flow.phase)) g.pgI.style.width = (g.flow.progress * 100).toFixed(1) + '%';
     }
     function equip() {

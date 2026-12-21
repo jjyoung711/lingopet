@@ -1294,10 +1294,10 @@
       if (e !== 'happy' && was !== '' ) renderChip();
     }
     /* 쓰다듬기·놀이를 실제로 마쳤을 때만: 약 2초 happy → 다시 능력치로 */
-    function beHappy() {
+    function beHappy(ms = PET_EXPR.happyMs) {
       if (D().status !== 'home' || endedOn) return;
-      happyUntil = Date.now() + PET_EXPR.happyMs; setExpr();
-      clearTimeout(happyT); happyT = setTimeout(() => { happyUntil = 0; if (L && L.alive) setExpr(); }, PET_EXPR.happyMs + 30);
+      happyUntil = Date.now() + ms; setExpr();
+      clearTimeout(happyT); happyT = setTimeout(() => { happyUntil = 0; if (L && L.alive) setExpr(); }, ms + 30);
     }
     function feel(c, ms = 1400) { temp = c; paint(); clearTimeout(tempT); if (ms) tempT = setTimeout(() => { temp = []; paint(); }, ms); }
     /* ── 20단계: 동작 프레임 (정글리안: 손 흔들기·눈 깜빡·눈웃음·해바라기씨). 그림은 미리 받아 디코드해 두고,
@@ -2391,7 +2391,7 @@
       const result = Pet.care(kind, operation), label = kind === 'food' ? 'Food' : 'Water';
       if (result.ok) {
         plus(`+${result.gain} ${label}`, kind);
-        hearts(2); say(pick(LINES.done[kind]), 2400);
+        hearts(2); say(pick(LINES.done[kind]), 2400); playExpr = ''; beHappy(2400);      // round-04 (Dot): happy face for as long as the "Yummy!" bubble, not a sad stat face under it
       } else refuse(result, kind, kind === 'food' ? SP.food : label);
       hud();
       feedingPhase(kind, 'done');
@@ -2674,6 +2674,11 @@
             }
           } else {
             particle(contact[0],contact[1],'<i class="pr-drop" style="width:4px;height:5px"></i>','',direction*(5+index%2*3),-10,310);
+            if (window.LPTrial?.on(PID)) {      // round-04 (Dot): each lap ripples the water where the tongue touches it
+              const ring = h('span','pt'); ring.style.cssText = `left:${contact[0]}px;top:${contact[1]}px;width:14px;height:4px;margin:-2px 0 0 -7px;border:1.5px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none`;
+              room.fx.append(ring); made.push(ring);
+              ring.animate([{transform:'scale(.4)',opacity:.95},{transform:'scale(2.2)',opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'}).onfinish = () => ring.remove();
+            }
             particle(px,py,'<i class="pr-drop" style="width:3px;height:4px"></i>','',-direction*5,-8,260);
           }
         },fill);
@@ -3431,7 +3436,7 @@
         setExpr(); feel([], 0); window.__toyCancel = (window.__toyCancel || 0) + 1;
       } else {
         if (!paid) award();
-        setExpr(); Voice.bark(D().breed); hearts(3); say(pick(LINES.toy), 2400);
+        beHappy(2400); Voice.bark(D().breed); hearts(3); say(pick(LINES.toy), 2400);      // round-04: happy face under the toy bubble too (was a sad stat face)
       }
       await L.wait(400); lock(false);
     }

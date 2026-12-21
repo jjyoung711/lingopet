@@ -1,0 +1,134 @@
+{
+ "furniture_idle": {
+  "setup": "1",
+  "state": "{\"inHouse\":null,\"houseGo\":false,\"dy\":0,\"useId\":null,\"front\":[\"dog.jewelbox.basic\"],\"lit\":[],\"glows\":0,\"peek\":false}",
+  "layers": {
+   "127.0.0.1:8765/d7a73a4f-44ef-4126-8e3a-4ebfc80a0e4c pet-spr big": {
+    "n": 151,
+    "min": 1.6393311689203152,
+    "max": 1.6503094646985181,
+    "natural": [
+     1536,
+     1024
+    ],
+    "cssW": 104
+   }
+  }
+ },
+ "nap_bed": {
+  "setup": null,
+  "state": "{\"inHouse\":null,\"houseGo\":false,\"dy\":0,\"useId\":null,\"front\":[\"dog.jewelbox.basic\"],\"lit\":[],\"glows\":0,\"peek\":false}",
+  "layers": {
+   "127.0.0.1:8765/d7a73a4f-44ef-4126-8e3a-4ebfc80a0e4c pet-spr big": {
+    "n": 643,
+    "min": 1.5940175468412396,
+    "max": 1.6524457892082702,
+    "natural": [
+     1536,
+     1024
+    ],
+    "cssW": 103
+   }
+  }
+ },
+ "house": {
+  "setup": "{}",
+  "state": "{\"inHouse\":\"dog.house.1\",\"houseGo\":false,\"dy\":-123.3,\"useId\":\"dog.house.1\",\"front\":[\"dog.jewelbox.basic\"],\"lit\":[],\"glows\":0,\"peek\":true}",
+  "layers": {
+   "127.0.0.1:8765/d7a73a4f-44ef-4126-8e3a-4ebfc80a0e4c pet-spr big": {
+    "n": 161,
+    "min": 1.6061481068336574,
+    "max": 2.6273649131420194,
+    "natural": [
+     1536,
+     1024
+    ],
+    "cssW": 104
+   }
+  }
+ },
+ "house_leave": {
+  "setup": "{}",
+  "state": "{\"inHouse\":null,\"houseGo\":false,\"dy\":0,\"useId\":null,\"front\":[\"dog.jewelbox.basic\"],\"lit\":[],\"glows\":0,\"peek\":false}",
+  "layers": {
+   "127.0.0.1:8765/d7a73a4f-44ef-4126-8e3a-4ebfc80a0e4c pet-spr big": {
+    "n": 189,
+    "min": 1.6058286128566905,
+    "max": 2.839341491786756,
+    "natural": [
+     1536,
+     1024
+    ],
+    "cssW": 60
+   }
+  }
+ },
+ "bed_in_front": {
+  "setup": "{\"ok\":true,\"pos\":[0.189,0.97]}",
+  "state": "{\"inHouse\":null,\"houseGo\":false,\"dy\":0,\"useId\":null,\"front\":[\"dog.jewelbox.basic\",\"dog.bed.1\"],\"lit\":[],\"glows\":0,\"peek\":false}",
+  "layers": {
+   "127.0.0.1:8765/d7a73a4f-44ef-4126-8e3a-4ebfc80a0e4c pet-spr big": {
+    "n": 348,
+    "min": 1.639331409193231,
+    "max": 1.6524457892082702,
+    "natural": [
+     1536,
+     1024
+    ],
+    "cssW": 103
+   }
+  }
+ },
+ "toy_buttons": {
+  "setup": [
+   "\ub2eb\uae30",
+   "Ball, 1 left, Basic, Affection +24. Drag into the room to play",
+   "Bone Toy, 1 left, Mid, Affection +33. Drag into the room to play",
+   "Tug Rope, 1 left, Premium, Affection +96. Drag into the room to play"
+  ],
+  "state": null,
+  "layers": {}
+ },
+ "play_0": {
+  "setup": "\"Ball\"",
+  "state": "{\"inHouse\":null,\"houseGo\":false,\"dy\":0,\"useId\":null,\"front\":[\"dog.jewelbox.basic\",\"dog.bed.1\"],\"lit\":[],\"glows\":0,\"peek\":false}",
+  "layers": {
+   "127.0.0.1:8765/d7a73a4f-44ef-4126-8e3a-4ebfc80a0e4c pet-spr big": {
+    "n": 1614,
+    "min": 1.5482251815948231,
+    "max": 1.6524459112745873,
+    "natural": [
+     1536,
+     1024
+    ],
+    "cssW": 103
+   },
+   "127.0.0.1:8765/8456d00b-a7a0-408e-ae41-ac3e18bc8402 lp-feed-actor": {
+    "n": 32,
+    "min": 2.4085812552283716,
+    "max": 2.469378016769241,
+    "natural": [
+     3072,
+     1024
+    ],
+    "cssW": 139
+   }
+  }
+ },
+ "play_1": {
+  "setup": "\"Tug Rope\"",
+  "state": "{\"inHouse\":null,\"houseGo\":false,\"dy\":0,\"useId\":null,\"front\":[\"dog.jewelbox.basic\",\"dog.bed.1\"],\"lit\":[],\"glows\":0,\"peek\":false}",
+  "layers": {
+   "127.0.0.1:8765/d7a73a4f-44ef-4126-8e3a-4ebfc80a0e4c pet-spr big": {
+    "n": 1649,
+    "min": 1.3651313632146547,
+    "max": 1.6861689693024111,
+    "natural": [
+     1536,
+     1024
+    ],
+    "cssW": 103
+   }
+  }
+ }
+}
