@@ -86,6 +86,20 @@
     const back = fade ? layer.cloneNode(false) : null;     // second layer: the pose we are leaving
     if (back) { back.style.pointerEvents = 'none'; layer.before(back); }
     let shown = 0, fadeAnim = null;
+    // trial round-06 (Dot): chewing moves the lower jaw on its own. A copy of the pose, cut to the muzzle below the
+    // nose, slides down while chewing (chew_down / tongue_out) and back up (chew_up), so bite and chew read apart.
+    const jaw = art.jaw ? layer.cloneNode(false) : null;
+    if (jaw) { jaw.className = 'lp-feed-actor lp-feed-jaw'; jaw.style.pointerEvents = 'none'; jaw.hidden = true; layer.after(jaw); }
+    const JAW = { chew_down: 2.2, tongue_out: 1.4, chew_up: 0 };
+    function jawShow(index, frame) {
+      if (!jaw) return;
+      const d = JAW[frame.name];
+      if (d === undefined || layer.hidden) { jaw.hidden = true; return; }
+      const p = art.padding, fx = p + frame.mouth[0] * (1 - 2 * p), fy = p + frame.mouth[1] * (1 - 2 * p);
+      jaw.style.backgroundPosition = pos(index);
+      jaw.style.clipPath = `ellipse(5.5% 3.6% at ${(fx * 100).toFixed(2)}% ${(fy * 100 + 1.6).toFixed(2)}%)`;
+      jaw.style.translate = `0 ${d}%`; jaw.hidden = false;
+    }
 
     function show(index) {
       const frame = art.frames[index];
@@ -119,6 +133,7 @@
       layer.hidden = index === 0;
       sprite.style.visibility = index === 0 ? previous : 'hidden';
       layer.style.backgroundPosition = pos(index);
+      jawShow(index, frame);
       return frame;
     }
 
@@ -127,6 +142,7 @@
       sprite.style.visibility = previous;
       layer.remove();
       back?.remove();
+      jaw?.remove();
       if (window.LPTrial && (!art.kind || window.LPTrial.on?.(art.breed))) window.LPTrial.rewarm?.();      // trial round-05: the clip sheet back in memory before the next blink
     }
 

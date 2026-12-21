@@ -1500,10 +1500,38 @@ const Pet = (() => {
       const vw = Pet.view(), slow = vw && vw.low < 30 ? 0.55 : vw && vw.low < 60 ? 0.8 : 1;
       return Math.max(250, dist / ((run ? 260 : 120) * slow) * 1000);
     }
-    async function moveTo(px, run, free, keepRoomPose = false, sourceFacing = 1) {
+    /* trial round-06 (Dot): solid floor furniture on the walking line is walked around, not through. If a floor piece
+       stands on the pet's foot line between here and the target, the pet steps to the front of it (feet just below its
+       base, so it is drawn in front), walks past, then steps back. No room in front → it passes behind instead. */
+    function solidOn(a, b) {
+      if (!E) return null;
+      const sb = stageBox(), H = sb.height || 1, feet = homeFeet() + (E.dy || 0), lo = Math.min(a, b), hi = Math.max(a, b), m = dogW() * 0.3; let best = null;
+      for (const el of furnEls()) {
+        if (el.parentNode === E.rug || el.parentNode === E.cab || el === E.feedProp || el.dataset.id === E.useId || el.classList.contains('lift')) continue;
+        const k = el.dataset.k; if (k !== 'floor' && k !== 'back') continue;
+        const r = el.getBoundingClientRect(); if (!r.width) continue;
+        const l = r.left - sb.left + r.width * 0.12, rr = r.right - sb.left - r.width * 0.12, foot = (+el.dataset.y || 0) * H, depth = Math.max(12, r.height * 0.25);
+        if (rr + m < lo || l - m > hi) continue;                          // not on the way
+        if (a > l - m && a < rr + m) continue;                            // already standing at it (leaving it): no detour
+        if (feet < foot - depth || feet > foot + 6) continue;             // not at this piece's depth
+        if (!best || foot > best.foot) best = { id: el.dataset.id, foot, top: foot - depth };
+      }
+      return best;
+    }    async function moveTo(px, run, free, keepRoomPose = false, sourceFacing = 1, noRoute = false) {
       if (E && E.lifted) return;      // 299단계: 손에 든 동안은 걷지 않음
       stopClip(); stopWalk(); if (free) { const W = stageBox().width, r = typeof free === 'number' ? free : reach() * 0.7; px = Math.max(r, Math.min(W - r, px)); } else px = clampX(px);
       const dist = Math.abs(px - x); if (dist < 4) return;
+      if (!noRoute && !keepRoomPose && window.LPTrial && LPTrial.on(PID)) {
+        const ob = solidOn(x, px);
+        if (ob) {
+          const d0 = E.dy || 0, sb = stageBox(), room = sb.height - homeFeet() - 4;
+          let dy = ob.foot - homeFeet() + 14; if (dy > room) dy = ob.top - homeFeet() - 12;      // in front if there is floor, else behind
+          (window.__route ||= []).push([ob.id, Math.round(d0), Math.round(dy), Math.round(x), Math.round(px)]);
+          const myL = L; await goDepth(dy); if (L !== myL) return;
+          await moveTo(px, run, free, false, sourceFacing, true); if (L !== myL) return;
+          await goDepth(d0); return;
+        }
+      }
       turn((px > x ? 1 : -1) * sourceFacing);
       if (keepRoomPose && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         E.dog.style.left = px + 'px'; x = px; motion = ''; paint(); return;
@@ -2248,7 +2276,7 @@ const Pet = (() => {
           if (fill) fillParent?.append(fill);
           if (room.feedProp === spot.el) room.feedProp = null;
         }
-        adornments.forEach(([node],i) => { node.style.translate = previous[i]; });
+        adornments.forEach(([node],i) => { node.style.translate = previous[i]; node.style.rotate = ''; node.style.transformOrigin = ''; node.querySelectorAll?.('.pa-it[data-slot="neck"]').forEach(it => { it.style.opacity = ''; }); });
         if (room.careMotion === cleanup) room.careMotion = null;
       };
       room.careMotion?.();
@@ -2263,6 +2291,19 @@ const Pet = (() => {
         for (const [node,key] of adornments) {
           const old = original[key] || original.mouth;
           const now = frame[key] || frame.mouth;
+          if (key === 'head' && frame.headMatrix && window.LPTrial?.on(PID)) {      // trial round-06: the hat tilts with the lowered head (rig: rotate about the neck joint, then move with it)
+            node.style.rotate = ''; node.style.translate = '';      // measure the box unrotated
+            const sr = room.spr.getBoundingClientRect(), pr = node.getBoundingClientRect(), n0 = original.neck, n1 = frame.neck;
+            const offX = plan.dir > 0 ? pr.left - sr.left : sr.right - pr.right, offY = pr.top - sr.top;
+            node.style.transformOrigin = `${(n0[0]*width - offX).toFixed(1)}px ${(n0[1]*height - offY).toFixed(1)}px`;
+            node.style.rotate = `${(Math.atan2(frame.headMatrix[1], frame.headMatrix[0]) * 180 / Math.PI).toFixed(2)}deg`;
+            node.style.translate = `${(n1[0]-n0[0])*width}px ${(n1[1]-n0[1])*height}px`;
+            const deg = Math.atan2(frame.headMatrix[1], frame.headMatrix[0]) * 180 / Math.PI;
+            node.querySelectorAll('.pa-it[data-slot="neck"]').forEach(it => {      // the lowered head hides the neck (one drawn pose: no layer between head and neck), so neck items go out of sight while it is down
+              it.style.transition = 'opacity .12s'; it.style.opacity = deg > 10 ? '0' : '';
+            });
+            continue;
+          }
           node.style.translate = `${(now[0]-old[0])*width}px ${(now[1]-old[1])*height}px`;
         }
         let tongueTip;
@@ -2282,7 +2323,7 @@ const Pet = (() => {
         Object.assign(window.__feed, {frame:index,contact:detail.gap,bodyOverlap:plan.bodyOverlap});
         window.dispatchEvent(new CustomEvent('lingopet:feeding-frame',{detail}));
       };
-      const wait = (ms) => life.wait(reduced ? Math.max(25,ms*.67) : ms);
+      const wait = (ms) => life.wait((reduced ? Math.max(25,ms*.67) : ms) * (window.__lpSlow || 1));      // __lpSlow: tests only (pose stills)
       // 스프라이트 좌표(0~1) → 방 좌표
       const stagePoint = (pt) => {
         const board = room.stage.getBoundingClientRect();
@@ -2677,9 +2718,11 @@ const Pet = (() => {
           } else {
             particle(contact[0],contact[1],'<i class="pr-drop" style="width:4px;height:5px"></i>','',direction*(5+index%2*3),-10,310);
             if (window.LPTrial?.on(PID)) {      // round-04 (Dot): each lap ripples the water where the tongue touches it
-              const ring = h('span','pt'); ring.style.cssText = `left:${contact[0]}px;top:${contact[1]}px;width:14px;height:4px;margin:-2px 0 0 -7px;border:1.5px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none`;
-              room.fx.append(ring); made.push(ring);
-              ring.animate([{transform:'scale(.4)',opacity:.95},{transform:'scale(2.2)',opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'}).onfinish = () => ring.remove();
+              for (const [k,col] of [[0,'rgba(255,255,255,.95)'],[1,'rgba(96,170,214,.85)']]) {      // round-06: two rings, white + blue, bigger, so the lap is readable at phone size
+                const ring = h('span','pt'); ring.style.cssText = `left:${contact[0]}px;top:${contact[1]}px;width:20px;height:6px;margin:-3px 0 0 -10px;border:2px solid ${col};border-radius:50%;pointer-events:none`;
+                room.fx.append(ring); made.push(ring);
+                ring.animate([{transform:'scale(.35)',opacity:1},{transform:'scale(2.4)',opacity:0}],{duration:520,delay:k*120,easing:'ease-out',fill:'both'}).onfinish = () => ring.remove();
+              }
             }
             particle(px,py,'<i class="pr-drop" style="width:3px;height:4px"></i>','',-direction*5,-8,260);
           }
@@ -3251,8 +3294,38 @@ const Pet = (() => {
        고르기만 하거나 끌다가 취소한 것은 여기까지 오지 않음. 도중에 나가거나 새로고침해도 오른 값은 그대로, 끝나도 다시 주지 않음 */
     const MOUTH_TOYS = new Set(['ball','bone','dog.rope','toy-rubber-duck','toy-donut-squeaker',
       'toy-bungeoppang','ham.seed','rab.carrot']);
+    /* trial round-06 (Dot): no open-mouth art for this age, so the toy sat in front of the face. The pet's own nose and
+       upper lip (a copy of whatever cel is showing, cut to a small ellipse above the mouth) are drawn again over the toy
+       every frame: the toy reads as held between the jaws. */
+    function trialLip(room, life) {
+      if (!window.LPTrial?.on(PID) || Baby.stage() === 'baby') return null;
+      const lip = h('div', 'pt-lip'); lip.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:9;background-repeat:no-repeat;transform-origin:0 0';
+      room.fx.append(lip); let raf = 0;
+      const tick = () => {
+        if (!life.alive || E !== room || !lip.isConnected) return;
+        if (room.fx.lastElementChild !== lip) room.fx.append(lip);
+        const clip = room.dog.querySelector('.pet-clip');
+        const src = [clip, room.spr].find(e => e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).backgroundImage !== 'none');
+        if (src && room.dog.dataset.playingToy) {
+          // anchored on the mouth marker (it follows every body tilt): local mouth point -> on-screen mouth, same tilt and scale as the body
+          const cs = getComputedStyle(src), r = src.getBoundingClientRect(), f = room.fx.getBoundingClientRect(), m = room.mouth.getBoundingClientRect();
+          const w = src.offsetWidth, hh = src.offsetHeight, flip = face < 0, hm = new DOMMatrixReadOnly(getComputedStyle(room.hop).transform === 'none' ? undefined : getComputedStyle(room.hop).transform);
+          const th = Math.atan2(hm.b, hm.a), k = r.width / (w * Math.abs(Math.cos(th)) + hh * Math.abs(Math.sin(th)));
+          const lx = room.mouth.offsetLeft + room.mouth.offsetWidth / 2 - room.spr.offsetLeft, ly = room.mouth.offsetTop + room.mouth.offsetHeight / 2 - room.spr.offsetTop;
+          const mxl = lx;      // the mouth marker sits inside the flip layer: unflipped art coords
+          Object.assign(lip.style, {backgroundImage: cs.backgroundImage, backgroundSize: cs.backgroundSize, backgroundPosition: cs.backgroundPosition, filter: cs.filter, width: w + 'px', height: hh + 'px'});
+          lip.style.transform = `translate(${m.left + m.width / 2 - f.left}px,${m.top + m.height / 2 - f.top}px) rotate(${flip ? -th : th}rad) scale(${flip ? -k : k},${k}) translate(${-mxl}px,${-ly}px)`;
+          lip.style.clipPath = `ellipse(7.5% 5% at ${(mxl / w * 100).toFixed(2)}% ${((ly / hh - .005) * 100).toFixed(2)}%)`;
+          lip.style.visibility = '';
+        } else lip.style.visibility = 'hidden';
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+      return () => { cancelAnimationFrame(raf); lip.remove(); };
+    }
     async function showToyMouth(room, life, id) {
       const point = motionLandmarks()?.openMouth;
+      if (!point && MOUTH_TOYS.has(id)) return trialLip(room, life);
       if (!point || !MOUTH_TOYS.has(id) || D()?.outfit) return null;
       const source = `assets/room-motion/muzzles/${PID}.webp`, im = new Image();
       const ready = new Promise(resolve => {

@@ -38,7 +38,7 @@
   const K = () => window.__lpSlow || 1;
   const base = new URL('.', document.currentScript.src);
   let feedJson = null, turnImg = null;
-  const feedManifest = () => (feedJson ||= fetch(new URL('maltese-feed.json', base)).then(r => r.json()).catch(() => (feedJson = null)));
+  const feedManifest = () => (feedJson ||= fetch(new URL('maltese-feed6.json', base))      /* round-06: deeper head-down poses (mouth reaches the bowl) */.then(r => r.json()).catch(() => (feedJson = null)));
   feedManifest().then(m => {
     if (!m?.turn) return;
     const im = new Image(); im.src = new URL(m.turn.src, location.href).href;
@@ -155,7 +155,8 @@
     coldUntil = performance.now() + 700; warm(u.slice(5, -2));
   }
   const clipCold = (pid) => on(pid) && performance.now() < coldUntil;
-  const feedDef = async (breed, age, kind) => (PIDS.has(breed) && age === 'young' ? (await feedManifest())?.actions?.[kind] || null : null);
+  // round-06 (Dot): food chews with a moving lower jaw (player.js)
+  const feedDef = async (breed, age, kind) => { if (!PIDS.has(breed) || age !== 'young') return null; const d = (await feedManifest())?.actions?.[kind]; return d ? { ...d, jaw: kind === 'food' } : null; };
   const stopTurnPose = () => { turnPose?.(); };       // a feeding pose takes over: never two pet images at once
   window.LPTrial = { on, exprFade, turn, feedDef, stopTurnPose, rewarm, clipCold, feedFade: () => 0 };   // round-02: rig poses change in small steps; no two-image blend (it showed two faces for a frame)
 })();
