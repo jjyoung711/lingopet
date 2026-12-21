@@ -42,6 +42,14 @@
 - 꾸미기 테마 이름은 모든 화면에서 통일: 베이직·오크·통나무집·머쉬룸·정글 헤이븐. 순위 화면 이름은 "랭킹"(Ranking), 경험치는 "XP".
 - 옷(Outfits) 기능은 지금 모든 펫에서 숨겨 둠(옷이 몸에서 떨어져 보이는 문제). 산 옷 기록은 유지.
 
+## 그림(일러스트) 만들기 — 2026-12-21 사용자 규칙
+- 게임 일러스트를 코드나 SVG로 직접 그리지 않기. 사용자 컴퓨터의 ComfyUI(comfy-local MCP)로 생성.
+- 유료 API·클라우드 이미지 생성 금지, 로컬 GPU만. 새 모델 다운로드가 필요하면 받기 전에 먼저 알리기.
+- 원본을 덮어쓰지 말고 별도 파일로 저장해 원본과 나란히 비교. 2등신 비율·캐릭터 정체성 유지, 늘이거나 찌그러뜨리지 않기.
+- 사용자 승인 전에는 게임의 기존 그림·코드를 바꾸지 않기.
+- 그림체 기준: 말티즈 `pets/maltese.webp` 첫 칸(512×512, 보통 표정). 선 거의 없는 파스텔, 구름 같은 흰 털에 옅은 회청색 그림자, 흰 반사점 하나인 큰 까만 눈, 작은 갈색 코, 분홍 혀, 3/4 측면.
+  가장 어긋나는 그림: `omok/game/assets/pets/maltese.webp`, `yut/game/assets/pets/maltese.webp`(베이지 털·점 눈).
+
 ## 화면(UI) 스타일 — 사용자가 계속 지우라고 한 것들, 새 화면에도 넣지 않기
 - 설명·안내 문장 금지(예: "Choose A, B, or C. Swipe up…", "Tap the first unit, then the last one…", "Time counts while…", "Available when…", "What do you want to study?", "Choose a Unit" 같은 제목, 긴 산책 설명). 아이콘·숫자·핵심 단어만.
 - 겹치는 표기 빼기: 언어 이름 아래 원어 표기, 숫자 아래 라벨, "Trying on" 같은 꼬리표. 버튼 문구는 짧게("Buy & revive"→"Revive").
