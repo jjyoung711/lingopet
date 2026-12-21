@@ -1,0 +1,98 @@
+{
+ "cell_0_0": {
+  "hybrid": {
+   "fur_shading_std(orig 2.95)": 2.95,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.18,
+   "alpha_diff_mean": 0.14,
+   "feature_edge_px@x2": 0.71
+  },
+  "lanczos": {
+   "fur_shading_std(orig 2.95)": 2.95,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.08,
+   "alpha_diff_mean": 0.14,
+   "feature_edge_px@x2": 1.31
+  }
+ },
+ "cell_0_1": {
+  "hybrid": {
+   "fur_shading_std(orig 2.89)": 2.89,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.18,
+   "alpha_diff_mean": 0.13,
+   "feature_edge_px@x2": 0.76
+  },
+  "lanczos": {
+   "fur_shading_std(orig 2.89)": 2.89,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.08,
+   "alpha_diff_mean": 0.13,
+   "feature_edge_px@x2": 1.43
+  }
+ },
+ "cell_0_2": {
+  "hybrid": {
+   "fur_shading_std(orig 4.39)": 4.39,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.2,
+   "alpha_diff_mean": 0.13,
+   "feature_edge_px@x2": 0.74
+  },
+  "lanczos": {
+   "fur_shading_std(orig 4.39)": 4.39,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.11,
+   "alpha_diff_mean": 0.13,
+   "feature_edge_px@x2": 1.35
+  }
+ },
+ "cell_1_0": {
+  "hybrid": {
+   "fur_shading_std(orig 2.90)": 2.9,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.21,
+   "alpha_diff_mean": 0.12,
+   "feature_edge_px@x2": 0.72
+  },
+  "lanczos": {
+   "fur_shading_std(orig 2.90)": 2.9,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.11,
+   "alpha_diff_mean": 0.12,
+   "feature_edge_px@x2": 1.38
+  }
+ },
+ "cell_1_1": {
+  "hybrid": {
+   "fur_shading_std(orig 2.88)": 2.89,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.19,
+   "alpha_diff_mean": 0.13,
+   "feature_edge_px@x2": 0.8
+  },
+  "lanczos": {
+   "fur_shading_std(orig 2.88)": 2.89,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.08,
+   "alpha_diff_mean": 0.13,
+   "feature_edge_px@x2": 1.42
+  }
+ },
+ "cell_1_2": {
+  "hybrid": {
+   "fur_shading_std(orig 2.95)": 2.95,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.15,
+   "alpha_diff_mean": 0.13,
+   "feature_edge_px@x2": 0.55
+  },
+  "lanczos": {
+   "fur_shading_std(orig 2.95)": 2.95,
+   "fur_diff_mean": 2.02,
+   "all_diff_mean": 2.08,
+   "alpha_diff_mean": 0.13,
+   "feature_edge_px@x2": 1.17
+  }
+ }
+}

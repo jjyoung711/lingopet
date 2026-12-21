@@ -1,0 +1,200 @@
+{
+ "djungarian": {
+  "img": "clips/djungarian.webp",
+  "cols": 6,
+  "rows": 10,
+  "size": [
+   1536,
+   2560
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "yorkie": {
+  "img": "clips/yorkie.webp",
+  "cols": 6,
+  "rows": 13,
+  "size": [
+   1536,
+   3328
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "jrt": {
+  "img": "clips/jrt.webp",
+  "cols": 6,
+  "rows": 17,
+  "size": [
+   1536,
+   4352
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "maltese": {
+  "img": "clips/maltese@2x.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   3072,
+   4096
+  ],
+  "cell": 512,
+  "mode": "RGBA"
+ },
+ "greyhound": {
+  "img": "clips/greyhound.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "shihtzu": {
+  "img": "clips/shihtzu.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "pom": {
+  "img": "clips/pom.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "golden": {
+  "img": "clips/golden.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "korshort": {
+  "img": "clips/korshort.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "british": {
+  "img": "clips/british.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "siamese": {
+  "img": "clips/siamese.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "ragdoll": {
+  "img": "clips/ragdoll.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "minirex": {
+  "img": "clips/minirex.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "lop": {
+  "img": "clips/lop.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "hamster": {
+  "img": "clips/hamster.webp",
+  "cols": 6,
+  "rows": 8,
+  "size": [
+   1536,
+   2048
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "giraffe": {
+  "img": "clips/giraffe.webp",
+  "cols": 8,
+  "rows": 11,
+  "size": [
+   2048,
+   2816
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "sloth": {
+  "img": "clips/sloth.webp",
+  "cols": 8,
+  "rows": 11,
+  "size": [
+   2048,
+   2816
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ },
+ "chihuahua": {
+  "img": "clips/chihuahua.webp",
+  "cols": 8,
+  "rows": 11,
+  "size": [
+   2048,
+   2816
+  ],
+  "cell": 256,
+  "mode": "RGBA"
+ }
+}

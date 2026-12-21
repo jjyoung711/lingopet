@@ -31,9 +31,11 @@
 
   async function prepare(breed, age, kind) {
     const data = await manifest();
-    const definition = data.actions?.[`${breed}@${age}`]?.[kind];
+    // Trial (maltese): poses built from one body + one head + one tongue (assets/trial/maltese-feed.json)
+    const trial = window.LPTrial?.feedDef ? await window.LPTrial.feedDef(breed, age, kind) : null;
+    const definition = trial || data.actions?.[`${breed}@${age}`]?.[kind];
     if (!definition || definition.frames.length < 6) throw new Error('Feeding frame sequence is incomplete');
-    const {size, grid, sequence} = data;
+    const {size, sequence} = data, grid = definition.grid || data.grid;
     const padding = definition.padding ?? data.padding ?? 0;
     const image = await atlas(definition.src);
     if (image.naturalWidth !== grid[0] * size || image.naturalHeight !== grid[1] * size) {
@@ -43,6 +45,7 @@
   }
 
   function mount(sprite, art) {
+    if (art.kind) window.LPTrial?.stopTurnPose?.();       // trial: end a running turn pose before the meal poses start
     const layer = document.createElement('span');
     layer.className = 'lp-feed-actor';
     layer.setAttribute('aria-hidden', 'true');
@@ -64,21 +67,52 @@
     layer.hidden = true;
     sprite.after(layer);
     const previous = sprite.style.visibility;
+    // one-row / one-column sheets (trial turn sheet is 3x1): avoid 0/0 = NaN, which made the browser ignore the position
+    const pos = (index) => `${columns > 1 ? (index % columns) * 100 / (columns - 1) : 0}% ${rows > 1 ? Math.floor(index / columns) * 100 / (rows - 1) : 0}%`;
+    // Trial (maltese): blend each pose into the next instead of a hard cut.
+    const fade = window.LPTrial ? window.LPTrial.feedFade(art.breed) : 0;
+    const back = fade ? layer.cloneNode(false) : null;     // second layer: the pose we are leaving
+    if (back) { back.style.pointerEvents = 'none'; layer.before(back); }
+    let shown = 0, fadeAnim = null;
 
     function show(index) {
       const frame = art.frames[index];
       if (!frame) throw new Error('Invalid food or drink pose');
       layer.dataset.frame = String(index);
+      // Blend only when the head barely moves (mouth shift < 3% of the cell); a big head move would show
+      // two translucent faces for a moment, so those keep the original hard cut.
+      const ma = art.frames[shown] && art.frames[shown].mouth, mb = frame.mouth;
+      const small = ma && mb && Math.hypot(ma[0] - mb[0], ma[1] - mb[1]) < 0.03;
+      if (fade && !small) { fadeAnim?.finish(); if (back) back.hidden = true; shown = index; }
+      if (fade && small) {
+        fadeAnim?.finish();
+        const from = shown; shown = index;
+        if (index === 0) {                                  // back to the live idle cel: it sits under, the last pose fades off
+          sprite.style.visibility = previous;
+          back.style.backgroundPosition = pos(from); back.hidden = from === 0; layer.hidden = true;
+          fadeAnim = back.animate([{opacity: 1}, {opacity: 0}], {duration: fade});
+          fadeAnim.finished.then(() => { back.hidden = true; }, () => {});
+          return frame;
+        }
+        // new pose on top fades in over the old one (old stays opaque underneath: no see-through fur)
+        if (from === 0) { back.hidden = true; } else { back.style.backgroundPosition = pos(from); back.hidden = false; }
+        layer.style.backgroundPosition = pos(index); layer.hidden = false;
+        fadeAnim = layer.animate([{opacity: 0}, {opacity: 1}], {duration: fade});
+        fadeAnim.finished.then(() => { if (shown === index) { back.hidden = true; sprite.style.visibility = 'hidden'; } }, () => {});
+        return frame;
+      }
       // Using the live idle cel at both ends preserves even wardrobe and wet-fur filters.
       layer.hidden = index === 0;
       sprite.style.visibility = index === 0 ? previous : 'hidden';
-      layer.style.backgroundPosition = `${(index % columns) * 100 / (columns - 1)}% ${Math.floor(index / columns) * 100 / (rows - 1)}%`;
+      layer.style.backgroundPosition = pos(index);
       return frame;
     }
 
     function remove() {
+      fadeAnim?.cancel();
       sprite.style.visibility = previous;
       layer.remove();
+      back?.remove();
     }
 
     return {show, remove, layer};

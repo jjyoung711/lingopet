@@ -1,0 +1,7 @@
+﻿before {'clip': 'url("http://127.0.0.1:8766/clips/maltese.webp")', 'trial': False, 'nap': False}
+before raw frame size (375, 812) (16, 255)
+wrote C:\Users\Jiyoung Chung\Documents\GitHub\lingopet-trial-maltese\source\art-gen\maltese-pilot\before.mp4 1587 raw frames 26.5 s
+after {'clip': 'url("http://127.0.0.1:8765/clips/maltese@2x.webp")', 'trial': True, 'nap': False}
+after raw frame size (375, 812) (16, 255)
+wrote C:\Users\Jiyoung Chung\Documents\GitHub\lingopet-trial-maltese\source\art-gen\maltese-pilot\after.mp4 1585 raw frames 26.5 s
+wrote C:\Users\Jiyoung Chung\Documents\GitHub\lingopet-trial-maltese\source\art-gen\maltese-pilot\before_vs_after.mp4

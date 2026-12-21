@@ -1,0 +1,42 @@
+{
+ "pets/maltese.webp pet-spr big": {
+  "n": 1990,
+  "min": 1.6058215810376708,
+  "max": 1.6524457892082702,
+  "natural": [
+   1536,
+   1024
+  ],
+  "cssW": 103
+ },
+ "trial/maltese-turn.webp lp-feed-actor": {
+  "n": 16,
+  "min": 2.415550288119809,
+  "max": 2.465918199504574,
+  "natural": [
+   3072,
+   1024
+  ],
+  "cssW": 138
+ },
+ "trial/maltese-y-food.webp lp-feed-actor": {
+  "n": 128,
+  "min": 2.478762434282688,
+  "max": 2.478762434282688,
+  "natural": [
+   4096,
+   3072
+  ],
+  "cssW": 138
+ },
+ "trial/maltese-y-water.webp lp-feed-actor": {
+  "n": 130,
+  "min": 2.478762434282688,
+  "max": 2.478762434282688,
+  "natural": [
+   4096,
+   3072
+  ],
+  "cssW": 138
+ }
+}

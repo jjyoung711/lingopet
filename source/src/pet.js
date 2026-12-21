@@ -1289,6 +1289,7 @@
       if (!e) { if (!endedOn) { Pet.settleIfEnded(); ended(); } return; }   // 사망·가출이 먼저
       if (e === expr) return;
       const was = expr; expr = e; E.dog.dataset.expr = e; if (e !== 'normal' && e !== 'happy') stopClip();
+      if (!BB && was && window.LPTrial) LPTrial.exprFade(PID, E.spr);      /* trial: maltese expression crossfade */
       if (BB) { E.spr.style.backgroundPosition = Baby.pos(Baby.frameOf(e, PID), PID); E.spr.dataset.expr = e; } else PetSheet.apply(E.spr, PID, e, FR);
       if (e !== 'happy' && was !== '' ) renderChip();
     }
@@ -1477,7 +1478,8 @@
     const stageBox = () => E.stage.getBoundingClientRect();
     function dogW() { return E.dog.getBoundingClientRect().width || 120; }
     function turn(dir) { if (NO_FLIP.has(PID)) { face = 1; E.dog.style.setProperty('--face', 1); return; }      // 45단계: 잭 러셀은 좌우로 뒤집지 않음(얼굴 무늬가 반대쪽으로 가지 않게) → 왼쪽으로 걸을 때는 시트의 왼쪽 걷기 그림
-      if (dir === face) return; face = dir; E.dog.style.setProperty('--face', dir); E.flip.classList.remove('turning'); void E.flip.offsetWidth; E.flip.classList.add('turning'); }
+      if (dir === face) return; const old = face; face = dir; if (window.LPTrial && LPTrial.turn(PID, E, dir, old)) return;      /* trial: maltese crossfade turn */
+      E.dog.style.setProperty('--face', dir); E.flip.classList.remove('turning'); void E.flip.offsetWidth; E.flip.classList.add('turning'); }
     function reach() { const cx = (PM.box[0] + PM.box[2]) / 2; return Math.max(cx - PM.ext[0], PM.ext[2] - cx) / FR[2] * dogW(); }   // 좌우로 돌아도 안 잘리게
     function clampX(px, lim) {      // 299단계: lim = 들어 옮긴 줄에서 옆 단추(XP 막대·오른쪽 단추들)에 몸이 걸리지 않는 가로 범위 (E.xLim)
       if (lim === undefined) lim = E && E.xLim;
@@ -2221,7 +2223,7 @@
         room.furn.append(spot.el);
         if (fill) room.furn.append(fill);
       }
-      const tongue = art.kind === 'water' ? feedingTongue(room.fx) : null;
+      const tongue = art.kind === 'water' && !art.ownTongue ? feedingTongue(room.fx) : null;   // trial: poses that carry their own tongue skip the drawn one
       // 햄스터: 고개를 숙이지 않고 서서 씨앗을 양손으로 쥐고 오물오물 먹음 (hold = frames.json 의 손 위치·순서)
       const hold = art.kind === 'food' ? art.hold : null;
       const seed = hold ? h('span','lp-seed st','') : null;

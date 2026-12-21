@@ -1,0 +1,6 @@
+{
+ "1": {"class_type": "UpscaleModelLoader", "_meta": {"title": "RealESRGAN anime 6B"}, "inputs": {"model_name": "RealESRGAN_x4plus_anime_6B.pth"}},
+ "2": {"class_type": "LoadImage", "_meta": {"title": "Sheet color (bled)"}, "inputs": {"image": "maltese_clips_rgb_bled.png"}},
+ "4": {"class_type": "ImageUpscaleWithModel", "_meta": {"title": "Upscale 4x"}, "inputs": {"upscale_model": ["1", 0], "image": ["2", 0]}},
+ "6": {"class_type": "SaveImage", "_meta": {"title": "Save"}, "inputs": {"images": ["4", 0], "filename_prefix": "lingopet/clips_esr"}}
+}
