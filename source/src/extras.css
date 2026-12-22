@@ -478,7 +478,7 @@
 .rm-dog{transition:none!important;will-change:transform}
 .rm-dog .pet-body{will-change:transform}
 .rm-flip{transition:transform .26s cubic-bezier(.45,0,.25,1);will-change:transform}
-.rm-flip.turning{animation:lp-turn .26s cubic-bezier(.45,0,.25,1)}      /* drinking stage 4 (Dot, owner): the plain flip went through zero width, the pet blinked out at phone size; it now jumps from 40% to the mirrored 40% */
+.rm-flip,.rm-flip.turning{transition:none!important;animation:none}      /* stage 7 (Dot c72306a): a turn is an instant full-width mirror, never a squashed paper flip */      /* drinking stage 4 (Dot, owner): the plain flip went through zero width, the pet blinked out at phone size; it now jumps from 40% to the mirrored 40% */
 @keyframes lp-turn{0%{transform:scaleX(calc(var(--face) * -1))}49.9%{transform:scaleX(calc(var(--face) * -.4))}50%{transform:scaleX(calc(var(--face) * .4))}100%{transform:scaleX(var(--face))}}
 .rm-dog[data-room-motion] .rm-flip.turning,.rm-dog[data-playing-toy] .rm-flip.turning{animation:none}      /* these already flip instantly (transition:none); keep that */
 .rm-dog .pet-body.walk,.rm-dog .pet-body.run{animation:pb-breathe calc(2.8s * var(--spd,1)) ease-in-out infinite}

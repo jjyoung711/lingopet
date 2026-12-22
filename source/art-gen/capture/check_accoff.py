@@ -9,6 +9,7 @@ assert not os.path.exists(OUT), 'never overwrite'; os.makedirs(OUT)
 base = json.load(open(SAVE, encoding='utf-8')); base = json.loads(json.dumps(base).replace('2026-12-20', time.strftime('%Y-%m-%d')))
 DISMISS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dismiss.js'), encoding='utf-8').read()
 s = dict(base); g = json.loads(s['korean-study-guest-v1']); g['dog']['breed'] = BREED
+if os.environ.get('LP_BABY'): g['dog']['xp'] = {'v': 0}      # baby old save
 g.setdefault('acc', {})['own'] = {'hat-tophat': 1, 'neck-bandana': 1, 'neck-velvet': 1, 'clip-daisy': 1}; g['acc'].setdefault('wear', {})[g['dog']['id']] = {'head': 'hat-tophat', 'neck': 'neck-velvet'}
 g.setdefault('owned', {})['collar'] = 1; g.setdefault('wear', {})['collar'] = True
 s['korean-study-guest-v1'] = json.dumps(g, ensure_ascii=False)
