@@ -14,7 +14,10 @@ if os.environ.get('LP_OUTFIT'):          # round-04: wear one outfit theme (save
     _g = json.loads(save['korean-study-guest-v1']); _g.setdefault('outfits', {})[os.environ['LP_OUTFIT']] = 1
     _g['dog']['outfit'] = os.environ['LP_OUTFIT']; _g['dog'].pop('outfitHidden', None); save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 if os.environ.get('LP_BREED'):          # stage 8: any pet (save edited in memory only)
-    _g = json.loads(save['korean-study-guest-v1']); _g['dog']['breed'] = os.environ['LP_BREED']; save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
+    _g = json.loads(save['korean-study-guest-v1']); _g['dog']['breed'] = os.environ['LP_BREED']
+    for _sp, _pre in (('cat', 'cat'), ('hamster', 'ham'), ('rabbit', 'rab')):      # same rooms for every species, as test8
+        _g.setdefault('home', {})[_sp] = {'created': 0, 'items': {(_pre + k[3:] if k.startswith('dog.') else k): dict(v, sp=_sp) for k, v in _g['home']['dog']['items'].items()}}
+    save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 HERE = os.path.dirname(os.path.abspath(__file__))
 DISMISS = open(os.path.join(HERE, 'dismiss.js'), encoding='utf-8').read()
 SEED_JS = """(() => { let s = 20261220; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
@@ -66,7 +69,7 @@ async def main():
                 while time.time() < t_end and not await js('!!(window.__T&&__T.n>=1)'): await asyncio.sleep(0.5)
                 await asyncio.sleep(0.45)
                 # round-03: if no natural turn came, build the same element set pet.js passes (open floor, pet standing)
-                await js("if(!window.__T){const q=s=>document.querySelector(s);__T={p:'maltese',E:{dog:q('.rm-dog'),flip:q('.rm-flip'),spr:q('.pet-spr')},n:0}};1")
+                await js("if(!window.__T){const q=s=>document.querySelector(s);__T={p:'" + os.environ.get('LP_BREED', 'maltese') + "',E:{dog:q('.rm-dog'),flip:q('.rm-flip'),spr:q('.pet-spr')},n:0}};1")
                 print('dbg', await js('JSON.stringify({T:!!window.__T,n:window.__T&&__T.n,L:(window.__TL||[]).filter(x=>x[0]==="turn"),lp:typeof LPTrial})'))
                 natural = await js('__TL.slice()')
                 shots = []

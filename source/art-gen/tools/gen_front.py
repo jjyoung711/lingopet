@@ -18,12 +18,13 @@ from scipy import ndimage
 lab, _ = ndimage.label(head[..., 3] > 60); L = a[..., :3] @ [.299, .587, .114]; eye = (L < 70) & (lab > 0); ids = np.unique(lab[eye]); head[..., 3] *= np.isin(lab, ids[ids > 0])      # only the part holding the eyes
 ey, ex = np.nonzero(eye & (np.arange(1024)[:, None] < neck)); ec, ed = (ex.min() + ex.max()) / 2, ex.max() - ex.min(); R = float(os.environ.get('LP_HEADR', '1.3')) * ed
 head[:, :int(max(0, ec - R))] = 0; head[:, int(min(1024, ec + R)):] = 0      # a tail touching the head stays out
-hy, hx = np.nonzero(head[..., 3] > 128); hc = int((hx.min() + hx.max()) / 2)
+hy, hx = np.nonzero(head[..., 3] > 128); hc = int((hx.min() + hx.max()) / 2) if not os.environ.get('LP_GSYM') else int(ec)      # LP_GSYM: centre on the eyes
 g = np.roll(fb, 512 - fx, axis=1); hh = np.roll(head, 512 - hc, axis=1); m = hh[..., 3:] / 255.; g = hh * m + g * (1 - m); g[..., 3] = np.maximum(hh[..., 3], np.roll(fb, 512 - fx, axis=1)[..., 3])      # head centred over the chest
-gi = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)); guide = Image.new('RGBA', (1024, 1024), tuple(int(v) for v in os.environ.get('LP_GBG', '236,222,196').split(',')) + (255,))      # LP_GBG: guide backdrop (light blue for cream fur, so the matte keeps the chest); guide.alpha_composite(gi)
+if os.environ.get('LP_GSYM'): g[:, 512:] = g[:, 511::-1]      # LP_GSYM=1: guide made exactly symmetric from its left half (near eye), so the face turns to the viewer
+gi = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)); guide = Image.new('RGBA', (1024, 1024), tuple(int(v) for v in os.environ.get('LP_GBG', '236,222,196').split(',')) + (255,)); guide.alpha_composite(gi)      # LP_GBG: guide backdrop
 ref = Image.new('RGBA', (1024, 1024), BG + (255,)); ref.alpha_composite(cell)
 gp, rp = f'{OUT}/guide_{BREED}.png', f'{OUT}/ref_{BREED}.png'; guide.convert('RGB').save(gp); ref.convert('RGB').save(rp)
-POS = (f'cute chibi {WHO}, same character, front view facing the viewer, standing on four legs, symmetrical, both eyes visible, '
+POS = (f'cute chibi {WHO}, same character, front view facing the viewer, {os.environ.get('LP_STANCE', 'standing on four legs')}, symmetrical, both eyes visible, '
        'kawaii mobile game sprite, clean soft cel shading, smooth edges, plain flat beige background, full body, centered')
 NEG = 'photo, realistic, text, watermark, extra legs, extra eyes, two heads, side view, blurry, jpeg artifacts, thick black outline, shadow on ground, cropped'
 def post(path, data, ctype='application/json'):
