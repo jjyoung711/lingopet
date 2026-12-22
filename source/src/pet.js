@@ -1312,7 +1312,10 @@ const Pet = (() => {
       const seq = CLIP.seq[name], ms = CLIP.ms[name]; if (!seq) return false;
       clipOn = name; let i = 0; window.__clipLog = window.__clipLog || []; window.__clipLog.push({ name, t: performance.now() }); if (window.__clipLog.length > 200) window.__clipLog.splice(0, 100);
       const show = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; };
-      show(seq[0]); E.clip.hidden = false; E.spr.style.visibility = 'hidden'; E.dog.classList.add('clip');
+      show(seq[0]); E.clip.hidden = false; E.dog.classList.add('clip');
+      // drinking stage1 REVISE (Dot e42d718): a meal pose sheet can push the clip sheet out of decoded memory, and the first blink then
+      // painted nothing (lop vanished 3 frames, original too). The still picture stays under the clip until that sheet is decoded again.
+      { const im = new Image(), hide = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (clipOn === name && E && E.clip && !E.clip.hidden) E.spr.style.visibility = 'hidden'; })); im.src = CLIP.img; (im.decode ? im.decode() : Promise.resolve()).then(hide, hide); }
       const step = () => { if (!L || !L.alive || clipOn !== name) return; i++; if (i >= seq.length) { stopClip(); return; } show(seq[i]); clipT = setTimeout(step, ms); };
       clearTimeout(clipT); clipT = setTimeout(step, ms);
       return true;
