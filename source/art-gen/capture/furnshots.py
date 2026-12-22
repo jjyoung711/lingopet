@@ -88,6 +88,10 @@ async def main():
                     out[name] = {'setup': e, 'state': st, 'layers': await js('window.__R')}
                 await js("window.__furnTry('bed');window.__furnTry('house');1"); await asyncio.sleep(2)
                 await scene('furniture_idle', '1', 2)
+                if os.environ.get('LP_SAND'):      # stage 7: hamster sand bath (furniture line 'sandbath'), tapped like a player would
+                    await js("window.__furnTry('sandbath');1"); await asyncio.sleep(2)
+                    await scene('sand', "(()=>{const e=document.querySelector('[data-id*=\"sandbath\"]');if(!e)return 'none';const r=e.getBoundingClientRect();e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));e.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));e.click();return e.dataset.id})()", 0, (0.8, 1.6, 2.4, 3.2, 4, 5, 6, 7.5, 9, 11, 13))
+                    pt.cancel(); json.dump(out, open(os.path.join(OUT, 'sand.json'), 'w'), indent=1); return
                 await scene('nap_bed', '__petNap(true)', 0, (1.5, 3, 5))
                 await js('__petNap(false);1'); await asyncio.sleep(2)
                 await scene('house', '__goHouse(false)', 0, (1, 2.5, 4.5))

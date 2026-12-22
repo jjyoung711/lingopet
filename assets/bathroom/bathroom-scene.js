@@ -83,13 +83,17 @@
       const k=img.src+'|'+crop.index;if(this.maskKey===k)return this.maskPts;
       const cols=this.data.actors.cols,cp=img.width/cols,N=96,cv=document.createElement('canvas');cv.width=cv.height=N;
       const g=cv.getContext('2d');g.drawImage(img,crop.index%cols*cp,Math.floor(crop.index/cols)*cp,cp,cp,0,0,N,N);
-      const d=g.getImageData(0,0,N,N).data,pts=[];let fx0=1,fy0=1,fx1=0,fy1=0;
-      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const o=(y*N+x)*4;if(d[o+3]>200&&d[o]+d[o+1]+d[o+2]<200){fx0=Math.min(fx0,x/N);fy0=Math.min(fy0,y/N);fx1=Math.max(fx1,x/N);fy1=Math.max(fy1,y/N);}}
-      const fw=fx1-fx0,fh=fy1-fy0;fx0-=fw*.3;fx1+=fw*.3;fy0-=fh*.45;fy1+=fh*.55;      // eyes + nose + mouth, with a margin
-      for(let y=1;y<N-1;y+=2)for(let x=1;x<N-1;x+=2){const o=(y*N+x)*4,u=x/N,v=y/N;
-        if(d[o+3]<235||d[o-4+3]<235||d[o+4+3]<235)continue;      // inside the coat, not on its edge
-        if(u>fx0&&u<fx1&&v>fy0&&v<fy1)continue;
-        pts.push([u,v]);}
+      const d=g.getImageData(0,0,N,N).data;let top=N,bot=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>200){top=Math.min(top,y);bot=Math.max(bot,y);}
+      const build=lim=>{let fx0=1,fy0=1,fx1=0,fy1=0,all=0;const pts=[];
+        for(let y=0;y<lim;y++)for(let x=0;x<N;x++){const o=(y*N+x)*4;if(d[o+3]>200&&d[o]+d[o+1]+d[o+2]<200){fx0=Math.min(fx0,x/N);fy0=Math.min(fy0,y/N);fx1=Math.max(fx1,x/N);fy1=Math.max(fy1,y/N);}}
+        const fw=fx1-fx0,fh=fy1-fy0;fx0-=fw*.3;fx1+=fw*.3;fy0-=fh*.45;fy1+=fh*.55;      // eyes + nose + mouth, with a margin
+        for(let y=1;y<N-1;y+=2)for(let x=1;x<N-1;x+=2){const o=(y*N+x)*4,u=x/N,v=y/N;
+          if(d[o+3]<235||d[o-4+3]<235||d[o+4+3]<235)continue;      // inside the coat, not on its edge
+          all++;if(u>fx0&&u<fx1&&v>fy0&&v<fy1)continue;
+          pts.push([u,v]);}
+        return pts.length<all*.25?null:pts;};
+      // stage 7 (Dot c72306a): dark paws/tail (siamese young) stretched the face box over the whole coat and left no foam; then look for the face in the upper body only
+      const pts=build(N)||build(Math.round(top+(bot-top)*.6))||[];
       this.maskKey=k;this.maskPts=pts;return pts;
     }
     suds(c,ph,xb,yb,imW,box,kk,crop){
