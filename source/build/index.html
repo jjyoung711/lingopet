@@ -14161,7 +14161,7 @@ const Pet = (() => {
       const bowlParent = spot.el.parentNode, fillParent = fill?.parentNode;
       // stage 8 (owner 13:46 ET, Dot 7c option): a young panda sits upright with its head down, so its muzzle stays above a floor bowl;
       // it lifts the bowl in its forepaws to the muzzle (bowl stays in front of the paws, original art untouched) and puts it back after
-      const lift = spot.type === 'bowl' && art.breed === 'panda' && art.age === 'young';
+      const lift = spot.type === 'bowl' && (art.breed === 'panda' || art.breed === 'lop') && art.age === 'young';      // stage 10: young lop's lowest muzzle (.60) is also far above a floor bowl
       let liftD = null;
       const behindBowl = spot.type === 'bowl' && !!room.furn && !lift;
       if (behindBowl) {
