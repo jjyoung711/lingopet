@@ -171,6 +171,10 @@ def analyse(res, frames, keep_faces):
                     if abs(tt - t) <= 0.12: im.save(os.path.join(os.environ['LP_JUMPDIR'], f'jump_{t - boxes[0][0]:.2f}_{tt - boxes[0][0]:.2f}.png'))
             prev = b or prev
         out['feet_line_jumps'] = jumps[:10]
+        if os.environ.get('LP_WIN'):      # stage 7b (Dot 989a0ed): keep every frame in a time window (s from the first frame) + its measured feet line
+            a, b = map(float, os.environ['LP_WIN'].split('-')); wd = os.environ['LP_WINDIR']; os.makedirs(wd, exist_ok=True)
+            for (tt, im), (_, bx) in zip(imgs, boxes):
+                if a <= tt - imgs[0][0] <= b: im.save(os.path.join(wd, f'win_{tt - imgs[0][0]:06.2f}_feet{bx[2] if bx else "none"}.png'))
         # round-04: frames where the pet is (almost) not on screen: white fur under 35% of the run's median
         med = float(np.median([b[3] for _, b in boxes if b])) if any(b for _, b in boxes) else 0
         out['frames_pet_missing'] = [round(t - boxes[0][0], 2) for t, b in boxes if not b or b[3] < .35 * med]
