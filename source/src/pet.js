@@ -2269,10 +2269,11 @@ const Pet = (() => {
         room.furn.append(spot.el);
         if (fill) room.furn.append(fill);
       }
-      const tongue = art.kind === 'water' && !art.ownTongue ? feedingTongue(room.fx) : null;   // trial: poses that carry their own tongue skip the drawn one
+      // owner 12/22 09:28 ET (COORDINATION): no drawn pink tongue on any pet; drinking shows the pet's own mouth art, mouth contact and the ripple
+      const tongue = null;
       // drinking rev3 (Dot f593729): the maltese trial stance cannot come closer without hiding the bowl, so its drawn tongue stopped
       // at the bowl wall. At contact / lap_down a short tip in the same pink carries it over the rim into the water; the lap ripple starts there.
-      const tip = art.kind === 'water' && art.ownTongue && art.breed === 'maltese' && /\/trial\//.test(art.src || '') ? feedingTongue(room.fx) : null;
+      const tip = null;
       let lapAt = null;
       // drinking stage 3 (Dot): the bottle sits on the furniture layer, behind the pet, and a baby hamster's mouth is inside its cheek outline,
       // so the nozzle end hid under the cheek and the tongue looked short of it. While it drinks, the same bottle art, cut to the straw, is laid over the face.
