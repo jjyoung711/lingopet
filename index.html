@@ -14686,7 +14686,7 @@ const Pet = (() => {
             const deg = Math.atan2(frame.headMatrix[1], frame.headMatrix[0]) * 180 / Math.PI;
             void deg;
             const lay = room.body.querySelector('.lp-feed-actor:not(.lp-feed-jaw):not(.lp-feed-headov)');
-            const y6 = !!lay && /y6-(food|water)\.webp/.test(lay.style.backgroundImage), hp = art.rig && art.rig.headPath;      // maltese HD poses: drawn head mask · other pets: the rig's head outline moved by headMatrix
+            const y6 = !!lay && /y[67]-(food|water)\.webp/.test(lay.style.backgroundImage), hp = art.rig && art.rig.headPath;      // maltese HD poses: drawn head mask · other pets: the rig's head outline moved by headMatrix
             if (!hov && lay && (y6 || hp) && node.querySelector('.pa-it[data-slot="neck"]')) {
               // draw order: pose < neck item < the head of the same pose (head mask) < chewing jaw < hat
               hov = lay.cloneNode(false); hov.className = 'lp-feed-actor lp-feed-headov';
@@ -14695,7 +14695,7 @@ const Pet = (() => {
               node.querySelectorAll('.pa-it:not([data-slot="neck"])').forEach(it => { it.style.visibility = 'hidden'; });
             }
             if (hov) {
-              const m = lay.style.backgroundImage.replace(/(y6-(?:food|water))\.webp/, '$1-headmask.webp');
+              const m = lay.style.backgroundImage.replace(/(y[67]-(?:food|water))\.webp/, '$1-headmask.webp');
               hov.style.cssText = lay.style.cssText; hov.hidden = lay.hidden; hov.style.zIndex = '3';
               if (!y6) {
                 const [a,b,c,d,tx,ty] = frame.headMatrix, pd = art.padding || 0, base = art.rig.base || 512, W = lay.offsetWidth, Hh = lay.offsetHeight;
