@@ -2149,9 +2149,18 @@ const Pet = (() => {
       const geometry = feedingStage();
       spot.silhouette = await placement.fixtureRows(spot.el, geometry.board);
       if (!spot.el.isConnected) return null;
-      const plan = placement.plan({...geometry, frames:art.frames, spot,
+      let plan = placement.plan({...geometry, frames:art.frames, spot,
         directions:NO_FLIP.has(PID) ? [1] : [face, -face],
         currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind === 'food'});
+      if (plan && plan.gap > 4 && NO_FLIP.has(PID) && spot.type === 'bowl' && spot.silhouette?.rows?.length) {      // drinking stage 4 (Dot): a pet that can't turn round always comes from one side,
+        const other = dishSpot(art.kind !== 'food');      // and the other, empty half of the dish held it back with its mouth short of its own bowl: try again without that half
+        if (other && Math.abs(other.cx - spot.cx) > 2) {
+          const mid = (other.cx + spot.cx) / 2, right = spot.cx > mid;
+          const near = placement.plan({...geometry, frames:art.frames, spot:{...spot, silhouette:{...spot.silhouette, rows:spot.silhouette.rows.map(([y, ...xs]) => { const o = [y]; for (let i = 0; i + 1 < xs.length; i += 2) { const a = right ? Math.max(xs[i], mid) : xs[i], b = right ? xs[i + 1] : Math.min(xs[i + 1], mid); if (b > a) o.push(a, b); } return o; })}},
+            directions:[1], currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind === 'food'});
+          if (near && near.clear && near.gap < plan.gap) plan = near;
+        }
+      }
       if (window.__feed) window.__feed.plan = plan ? {
         cx:plan.cx,feet:plan.feet,dir:plan.dir,gap:plan.gap,bodyOverlap:plan.bodyOverlap,bodyWallOverlap:plan.bodyWallOverlap,
         overlap:plan.overlap,solidOverlap:plan.solidOverlap,faceCoreOverlap:plan.faceCoreOverlap,visiblePropFraction:plan.visiblePropFraction,route:plan.route,contact:plan.contact,sprite:geometry.sprite,actor:geometry.actor,
