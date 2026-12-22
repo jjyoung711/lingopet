@@ -59,7 +59,7 @@
   });
   const dressed = new Map();
   /* stage 8 (owner 13:46 ET): the same turn for other pets — one local-ComfyUI front pose per pet (young), sheet [idle, idle, front] */
-  const TURN = { pom: 'turn/pom-y.webp', korshort: 'turn/korshort-y.webp', lop: 'turn/lop-y.webp', hamster: 'turn/hamster-y.webp' }, turnImgs = {};
+  const TURN = { pom: 'turn/pom-y.webp', korshort: 'turn/korshort-y.webp', lop: 'turn/lop-y.webp', hamster: 'turn/hamster-y-orig.webp' }, turnImgs = {};
   const loadTurn = (pid) => { if (!TURN[pid] || pid in turnImgs) return; turnImgs[pid] = null; const im = new Image(); im.src = new URL(TURN[pid], base).href;
     im.decode().then(() => warm(im.src)).then(() => { turnImgs[pid] = { image: im, grid: [3, 1], padding: .125, size: im.naturalHeight, frames: [0, 1, 2].map(() => ({ mouth: [0, 0] })) }; }, () => {}); };
   setInterval(() => loadTurn(window.__pet?.S?.dog?.breed), 1000);

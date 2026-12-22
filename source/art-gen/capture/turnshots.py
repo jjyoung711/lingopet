@@ -20,7 +20,7 @@ if os.environ.get('LP_BREED'):          # stage 8: any pet (save edited in memor
     save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 HERE = os.path.dirname(os.path.abspath(__file__))
 DISMISS = open(os.path.join(HERE, 'dismiss.js'), encoding='utf-8').read()
-SEED_JS = """(() => { let s = 20261220; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+SEED_JS = """(() => { let s = """ + os.environ.get('LP_SEED', '20261220') + """; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();"""
 HOOK = r"""(()=>{window.__T=null;window.__TL=[];const t0=performance.now();const o=LPTrial.turn;
  LPTrial.turn=(p,E,d,old)=>{const r=o(p,E,d,old);if(r)__T={p,E,d,old,n:(__T?__T.n:0)+1};__TL.push(['turn',Math.round(performance.now()-t0)]);return r};

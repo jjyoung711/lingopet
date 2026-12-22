@@ -9,7 +9,7 @@ import sys, os, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 T, BREED, FRONT, OUT = sys.argv[1:5]; assert not os.path.exists(OUT), 'never overwrite'
-sheet = Image.open(f'{T}/pets/{BREED}.webp').convert('RGBA'); cs = sheet.width // 3
+sheet = Image.open(os.environ.get('LP_SHEET') or f'{T}/pets/{BREED}.webp').convert('RGBA'); NC = int(os.environ.get('LP_COLS', '3')); cs = sheet.width // NC      # LP_SHEET/LP_COLS: baby sheets (baby/<pet>.webp, 7 columns)
 idle = sheet.crop((0, 0, cs, cs)).resize((512, 512), Image.LANCZOS); ia = np.asarray(idle).astype(np.float32)
 im = np.asarray(Image.open(FRONT).convert('RGB')).astype(np.float32)
 bg = np.median(np.concatenate([im[:24].reshape(-1, 3), im[-24:].reshape(-1, 3), im[:, :24].reshape(-1, 3), im[:, -24:].reshape(-1, 3)]), 0)

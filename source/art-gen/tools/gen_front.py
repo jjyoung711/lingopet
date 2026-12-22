@@ -8,8 +8,8 @@ from PIL import Image
 URL = 'http://127.0.0.1:8188'
 T, BREED, CELL, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]; den, ipw, cns = map(float, sys.argv[5:8]); WHO = sys.argv[8]; seeds = [int(s) for s in sys.argv[9:]]
 os.makedirs(OUT, exist_ok=True); BG = (236, 222, 196)
-sheet = Image.open(f'{T}/pets/{BREED}.webp').convert('RGBA'); cs = sheet.width // 3
-cell = sheet.crop(((CELL % 3) * cs, (CELL // 3) * cs, (CELL % 3 + 1) * cs, (CELL // 3 + 1) * cs)).resize((1024, 1024), Image.LANCZOS)
+sheet = Image.open(os.environ.get('LP_SHEET') or f'{T}/pets/{BREED}.webp').convert('RGBA'); NC = int(os.environ.get('LP_COLS', '3')); cs = sheet.width // NC      # LP_SHEET/LP_COLS: baby sheets (baby/<pet>.webp, 7 columns)
+cell = sheet.crop(((CELL % NC) * cs, (CELL // NC) * cs, (CELL % NC + 1) * cs, (CELL // NC + 1) * cs)).resize((1024, 1024), Image.LANCZOS)
 a = np.asarray(cell).astype(float); ys, xs = np.nonzero(a[..., 3] > 128); cx = int((xs.min() + xs.max()) / 2)
 top, bot = ys.min(), ys.max(); neck = int(top + float(os.environ.get('LP_NECK', '.52')) * (bot - top)); fx = int(np.percentile(xs[ys > neck], 72))      # chest = front of the 3/4 body
 body = a.copy(); body[:neck] = 0; w = min(fx, 1024 - fx); fb = np.zeros_like(a); fb[:, fx:fx + w] = body[:, fx:fx + w]; fb[:, fx - w:fx] = body[:, fx:fx + w][:, ::-1]      # front half mirrored: chest + both forelegs
