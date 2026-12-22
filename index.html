@@ -14542,8 +14542,8 @@ const Pet = (() => {
           const mid = (other.cx + spot.cx) / 2, right = spot.cx > mid;
           const half = right ? {...spot.bounds, left:Math.max(spot.bounds.left, mid)} : {...spot.bounds, right:Math.min(spot.bounds.right, mid)};      // no sampled outline: the dish box, cut to this half
           const near = placement.plan({...geometry, frames:art.frames, spot:{...spot, solidRects:[half], silhouette:!spot.silhouette?.rows?.length ? null : {...spot.silhouette, rows:spot.silhouette.rows.map(([y, ...xs]) => { const o = [y]; for (let i = 0; i + 1 < xs.length; i += 2) { const a = right ? Math.max(xs[i], mid) : xs[i], b = right ? xs[i + 1] : Math.min(xs[i + 1], mid); if (b > a) o.push(a, b); } return o; })}},
-            directions:[plan.dir], currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind === 'food'});
-          if (near && near.clear && near.gap < plan.gap) plan = near;
+            directions:[plan.dir], currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind === 'food', occlude:.22});      // stage 6 (Dot 98faad1): contact beats bowl visibility here
+          if (near && near.clear && near.gap < plan.gap) plan = {...near, occlude:.22};
         }
       }
       if (window.__feed) window.__feed.plan = plan ? {
@@ -14889,7 +14889,7 @@ const Pet = (() => {
       // which the torso or paws cross the opaque fixture.
       if (!plan || (plan.bodyWallOverlap ?? plan.bodyOverlap) >= 3) return false;
       if (spot.type === 'nozzle') return (plan.solidOverlap ?? plan.overlap) < 130 && (plan.visiblePropFraction ?? 1) > .80;
-      const shell = plan.solidOverlap ?? plan.overlap, visible = plan.visiblePropFraction ?? 1;
+      const shell = plan.solidOverlap ?? plan.overlap, visible = (plan.visiblePropFraction ?? 1) + (plan.occlude || 0);      // same allowance the short-mouth retry planned with
       // A lop ear or long cheek can project over the back of an intact bowl
       // in this camera angle, while the feet and muzzle remain collision-free.
       const faceCore = plan.faceCoreOverlap ?? shell;
