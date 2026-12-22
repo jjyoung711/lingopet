@@ -2289,6 +2289,7 @@ button.pr-g:active{transform:translateY(1px)}
 .rm-flip{transition:transform .26s cubic-bezier(.45,0,.25,1);will-change:transform}
 .rm-flip.turning{animation:lp-turn .26s cubic-bezier(.45,0,.25,1)}      /* drinking stage 4 (Dot, owner): the plain flip went through zero width, the pet blinked out at phone size; it now jumps from 40% to the mirrored 40% */
 @keyframes lp-turn{0%{transform:scaleX(calc(var(--face) * -1))}49.9%{transform:scaleX(calc(var(--face) * -.4))}50%{transform:scaleX(calc(var(--face) * .4))}100%{transform:scaleX(var(--face))}}
+.rm-dog[data-room-motion] .rm-flip.turning,.rm-dog[data-playing-toy] .rm-flip.turning{animation:none}      /* these already flip instantly (transition:none); keep that */
 .rm-dog .pet-body.walk,.rm-dog .pet-body.run{animation:pb-breathe calc(2.8s * var(--spd,1)) ease-in-out infinite}
 .rm-hop.step{animation:pb-walk var(--step,.36s) ease-in-out infinite}
 .rm-hop.step.jump{animation:jump .5s cubic-bezier(.3,1.4,.5,1)}
@@ -13849,7 +13850,7 @@ const Pet = (() => {
     function dogW() { return E.dog.getBoundingClientRect().width || 120; }
     function turn(dir) { if (NO_FLIP.has(PID)) { face = 1; E.dog.style.setProperty('--face', 1); return; }      // 45단계: 잭 러셀은 좌우로 뒤집지 않음(얼굴 무늬가 반대쪽으로 가지 않게) → 왼쪽으로 걸을 때는 시트의 왼쪽 걷기 그림
       if (dir === face) return; const old = face; face = dir; if (window.LPTrial && Baby.stage() !== 'baby' && LPTrial.turn(PID, E, dir, old)) return;      /* round-06: the turn sheet is young art; baby keeps the plain flip (accessories stay on) */      /* trial: maltese crossfade turn */
-      E.dog.style.setProperty('--face', dir); E.flip.classList.remove('turning'); void E.flip.offsetWidth; E.flip.classList.add('turning'); }
+      E.dog.style.setProperty('--face', dir); E.flip.classList.remove('turning'); void E.flip.offsetWidth; if (parseFloat(getComputedStyle(E.flip).transitionDuration) > 0) E.flip.classList.add('turning'); }      // stage 5: the 40% turn (extras.css lp-turn) only where the flip was animated; an instant flip stays instant
     function reach() { const cx = (PM.box[0] + PM.box[2]) / 2; return Math.max(cx - PM.ext[0], PM.ext[2] - cx) / FR[2] * dogW(); }   // 좌우로 돌아도 안 잘리게
     function clampX(px, lim) {      // 299단계: lim = 들어 옮긴 줄에서 옆 단추(XP 막대·오른쪽 단추들)에 몸이 걸리지 않는 가로 범위 (E.xLim)
       if (lim === undefined) lim = E && E.xLim;
@@ -14535,12 +14536,13 @@ const Pet = (() => {
       let plan = placement.plan({...geometry, frames:art.frames, spot,
         directions:NO_FLIP.has(PID) ? [1] : [face, -face],
         currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind === 'food'});
-      if (plan && plan.gap > 4 && NO_FLIP.has(PID) && spot.type === 'bowl' && spot.silhouette?.rows?.length) {      // drinking stage 4 (Dot): a pet that can't turn round always comes from one side,
+      if (plan && plan.gap > 4 && spot.type === 'bowl' && spot.bounds) {      // stage 5 (Dot bf61adc): any pet whose mouth stops short (white poodle, panda), in the direction it already chose      // drinking stage 4 (Dot): a pet that can't turn round always comes from one side,
         const other = dishSpot(art.kind !== 'food');      // and the other, empty half of the dish held it back with its mouth short of its own bowl: try again without that half
         if (other && Math.abs(other.cx - spot.cx) > 2) {
           const mid = (other.cx + spot.cx) / 2, right = spot.cx > mid;
-          const near = placement.plan({...geometry, frames:art.frames, spot:{...spot, silhouette:{...spot.silhouette, rows:spot.silhouette.rows.map(([y, ...xs]) => { const o = [y]; for (let i = 0; i + 1 < xs.length; i += 2) { const a = right ? Math.max(xs[i], mid) : xs[i], b = right ? xs[i + 1] : Math.min(xs[i + 1], mid); if (b > a) o.push(a, b); } return o; })}},
-            directions:[1], currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind === 'food'});
+          const half = right ? {...spot.bounds, left:Math.max(spot.bounds.left, mid)} : {...spot.bounds, right:Math.min(spot.bounds.right, mid)};      // no sampled outline: the dish box, cut to this half
+          const near = placement.plan({...geometry, frames:art.frames, spot:{...spot, solidRects:[half], silhouette:!spot.silhouette?.rows?.length ? null : {...spot.silhouette, rows:spot.silhouette.rows.map(([y, ...xs]) => { const o = [y]; for (let i = 0; i + 1 < xs.length; i += 2) { const a = right ? Math.max(xs[i], mid) : xs[i], b = right ? xs[i + 1] : Math.min(xs[i + 1], mid); if (b > a) o.push(a, b); } return o; })}},
+            directions:[plan.dir], currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind === 'food'});
           if (near && near.clear && near.gap < plan.gap) plan = near;
         }
       }
