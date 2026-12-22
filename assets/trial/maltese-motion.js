@@ -59,10 +59,12 @@
   });
   const dressed = new Map();
   /* stage 8 (owner 13:46 ET): the same turn for other pets — one local-ComfyUI front pose per pet (young), sheet [idle, idle, front] */
-  const TURN = { pom: 'turn/pom-y.webp', korshort: 'turn/korshort-y.webp', lop: 'turn/lop-y.webp', hamster: 'turn/hamster-y-orig.webp' }, turnImgs = {};
+  const TURN = Object.fromEntries(['yorkie','greyhound','shihtzu','pom','golden','korshort','british','siamese','ragdoll','minirex','lop','hamster'].map(p => [p, 'turn/' + p + '-y-orig.webp'])
+    .concat(['british','djungarian','golden','hamster','korshort','lop','maltese','minirex','pom','ragdoll','shihtzu','siamese'].map(p => [p + '@b', 'turn/' + p + '-b-orig.webp'])))      /* stage 10: baby sheets = baby cell 0 + its own tilt cell 32 (greyhound/yorkie baby tilt looks smaller: plain flip) */      /* stage 10 (Dot 6a900a8): mid pose = the pet's own original clip cell (tilt), no generated fronts */, turnImgs = {};
   const loadTurn = (pid) => { if (!TURN[pid] || pid in turnImgs) return; turnImgs[pid] = null; const im = new Image(); im.src = new URL(TURN[pid], base).href;
     im.decode().then(() => warm(im.src)).then(() => { turnImgs[pid] = { image: im, grid: [3, 1], padding: .125, size: im.naturalHeight, frames: [0, 1, 2].map(() => ({ mouth: [0, 0] })) }; }, () => {}); };
-  setInterval(() => loadTurn(window.__pet?.S?.dog?.breed), 1000);
+  let stageNow = '';
+  setInterval(() => { const b = window.__pet?.S?.dog?.breed || ''; loadTurn(b); loadTurn(b + '@b'); }, 1000);      /* both stages, so the first turn after load already has its sheet */
   const sheetFor = (pid) => pid === 'maltese' ? turnImg : turnImgs[pid];
   const worn = () => window.__pet?.S?.dog?.outfit || '';
   function turnArt(pid = 'maltese') {
@@ -104,7 +106,9 @@
     pose(1); at(60 * K(), () => pose(2)); at((120 + 75) * K(), () => pose(1)); at((120 + 150) * K(), end);
     turnPose = end; return end;
   }
-  function turn(pid, E, dir, old) {
+  function turn(pid, E, dir, old, stage) {
+    stageNow = stage === 'baby' ? '@b' : '';
+    if (stageNow) { if (!TURN[pid + stageNow] || reduced()) return false; pid += stageNow; }      /* the young maltese sheet never shows on a baby */
     if (!(on(pid) || (TURN[pid] && !reduced())) || !E || !E.flip || !E.flip.isConnected) return false;
     loadTurn(pid); turnAnim?.cancel();
     turnPoses(E, pid);

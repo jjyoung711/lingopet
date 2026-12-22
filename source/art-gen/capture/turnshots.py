@@ -18,6 +18,8 @@ if os.environ.get('LP_BREED'):          # stage 8: any pet (save edited in memor
     for _sp, _pre in (('cat', 'cat'), ('hamster', 'ham'), ('rabbit', 'rab')):      # same rooms for every species, as test8
         _g.setdefault('home', {})[_sp] = {'created': 0, 'items': {(_pre + k[3:] if k.startswith('dog.') else k): dict(v, sp=_sp) for k, v in _g['home']['dog']['items'].items()}}
     save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
+if os.environ.get('LP_BABY'):          # stage 10: baby stage (xp 0), as drink_ro
+    _g = json.loads(save['korean-study-guest-v1']); _g['dog']['xp'] = {'v': 0}; save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 HERE = os.path.dirname(os.path.abspath(__file__))
 DISMISS = open(os.path.join(HERE, 'dismiss.js'), encoding='utf-8').read()
 SEED_JS = """(() => { let s = """ + os.environ.get('LP_SEED', '20261220') + """; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
