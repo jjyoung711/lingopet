@@ -13,6 +13,12 @@ assert BASE.startswith('http://127.0.0.1:')
 os.makedirs(OUT, exist_ok=True)
 save = json.load(open(SAVE, encoding='utf-8'))
 save = json.loads(json.dumps(save).replace('2026-12-20', time.strftime('%Y-%m-%d')))
+if os.environ.get('LP_BREED'):          # rollout: any breed (LP_BREED) and the baby stage (LP_BABY=1), save edited in memory only
+    _g = json.loads(save['korean-study-guest-v1']); _g['dog']['breed'] = os.environ['LP_BREED']
+    if os.environ.get('LP_BABY'): _g['dog']['xp'] = {'v': 0}
+    for _sp, _pre in (('cat', 'cat'), ('hamster', 'ham'), ('rabbit', 'rab')):
+        _g.setdefault('home', {})[_sp] = {'created': 0, 'items': {(_pre + k[3:] if k.startswith('dog.') else k): dict(v, sp=_sp) for k, v in _g['home']['dog']['items'].items()}}
+    save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 if os.environ.get('LP_OUTFIT'):          # round-04: wear one outfit theme (save edited in memory only)
     _g = json.loads(save['korean-study-guest-v1']); _g.setdefault('outfits', {})[os.environ['LP_OUTFIT']] = 1
     _g['dog']['outfit'] = os.environ['LP_OUTFIT']; _g['dog'].pop('outfitHidden', None); save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)

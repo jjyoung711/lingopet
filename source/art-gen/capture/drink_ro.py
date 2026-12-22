@@ -7,6 +7,8 @@ import asyncio, base64, io, json, os, subprocess, sys, tempfile, shutil, time
 import aiohttp
 from PIL import Image
 EDGE, SAVE, OUT, BREED = sys.argv[1:5]; BABY = len(sys.argv) > 5 and sys.argv[5] == 'b'
+FOOD = bool(os.environ.get('LP_FOOD'))      # LP_FOOD=1: the same run for eating (tap 밥 주기, food gauge low)
+BTN, GAUGE = ('밥 주기', '먹이 ') if FOOD else ('물', '물 ')
 OUT = os.path.join(OUT, f"{BREED}_{'b' if BABY else 'y'}"); assert not os.path.exists(OUT), 'never overwrite'; os.makedirs(OUT)
 BASES = {'original': 'http://127.0.0.1:8766/', 'revised': 'http://127.0.0.1:8765/'}
 base = json.load(open(SAVE, encoding='utf-8')); base = json.loads(json.dumps(base).replace('2026-12-20', time.strftime('%Y-%m-%d')))
@@ -14,10 +16,10 @@ DISMISS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dismiss
 
 def save_for():
     s = dict(base); g = json.loads(s['korean-study-guest-v1'])
-    g['dog']['breed'] = BREED; g['dog']['food'] = 95; g['dog']['water'] = 20
+    g['dog']['breed'] = BREED; g['dog']['food'] = 20 if FOOD else 95; g['dog']['water'] = 95 if FOOD else 20
     if BABY: g['dog']['xp'] = {'v': 0}
     if os.environ.get('LP_FULL'):      # other gauges full and fresh, so the post-drink face stays normal/happy and the idle blink can run
-        for k in ('food', 'petClean', 'roomClean', 'aff'): g['dog'][k] = 100
+        for k in (('water',) if FOOD else ('food',)) + ('petClean', 'roomClean', 'aff'): g['dog'][k] = 100
         g['dog']['at'] = int(time.time() * 1000)
     if not os.environ.get('LP_NOACC'):      # LP_NOACC=1: bare pet (Dot: closeups without the scarf)
         NK = os.environ.get('LP_NECK', 'neck-velvet')      # 12/21 owner: bandanas removed -> a bow tie by default (LP_NECK=neck-bandana: old-save check)
@@ -73,7 +75,7 @@ async def main():
                     if os.environ.get('LP_JS'): print('LP_JS', await js(open(os.environ['LP_JS'], encoding='utf-8-sig').read()))      # extra probe script (debugging)
                     if os.environ.get('LP_STATE'):      # every animation frame: what each layer of the pet shows (render state, not the capture)
                         await js("window.__ST=[];(function f(){const d=document.querySelector('.rm-dog');if(d)__ST.push([performance.now()|0,[...d.querySelectorAll('*')].filter(e=>e.offsetWidth&&getComputedStyle(e).backgroundImage!=='none').map(e=>{const c=getComputedStyle(e);return (e.className.baseVal??e.className).toString().slice(0,24)+(e.hidden?' H':'')+(c.visibility!=='visible'?' V':'')+(+c.opacity<1?' o'+(+c.opacity).toFixed(2):'')+' '+c.backgroundImage.slice(-34,-2)+' '+c.backgroundPosition}).join(' | '),(__FFL.at(-1)||[0,-1])[1],d.dataset.expr]);if(__ST.length<900)requestAnimationFrame(f)})();1")
-                    await js("[...document.querySelectorAll('button')].find(x=>x.offsetParent&&x.getAttribute('aria-label')==='물').click();1")
+                    await js("[...document.querySelectorAll('button')].find(x=>x.offsetParent&&x.getAttribute('aria-label')===" + json.dumps(BTN) + ").click();1")
                     if os.environ.get('LP_CAST'):      # continuous phone-size video frames (CSS px), Page.screencast, for ~8 s after the tap
                         cast.clear(); fr = []; await send('Page.startScreencast', format='jpeg', quality=88, maxWidth=375, maxHeight=812, everyNthFrame=1); t0 = time.time(); clip = None
                         while time.time() - t0 < float(os.environ.get('LP_CASTSEC', 9)):
@@ -82,7 +84,7 @@ async def main():
                             await asyncio.sleep(0.05)
                         await send('Page.stopScreencast'); cd = os.path.join(OUT, 'cast_' + kind); os.makedirs(cd)
                         for k2, (ts, data) in enumerate(cast): open(os.path.join(cd, f'{k2:04d}.jpg'), 'wb').write(base64.b64decode(data))
-                        log['shots'][kind] = {'clip_css': clip, 'cast': [round(c[0], 4) for c in cast], 'frames_seen': fr, 'water_after': await js("document.querySelector('[aria-label^=\"물 \"]')?.getAttribute('aria-label')"), 'errors': await js('window.__errs||[]'), 'state': await js('window.__ST||[]'), 'ffl': await js('window.__FFL'), 'fx_err': await js('window.__FX.err'), 'probe': await js('window.__PROBE||null'), 'spot': await js('window.__feed&&window.__feed.plan&&window.__feed.plan.contact')}
+                        log['shots'][kind] = {'clip_css': clip, 'cast': [round(c[0], 4) for c in cast], 'frames_seen': fr, 'water_after': await js("document.querySelector('[aria-label^=\"" + GAUGE + "\"]')?.getAttribute('aria-label')"), 'errors': await js('window.__errs||[]'), 'state': await js('window.__ST||[]'), 'ffl': await js('window.__FFL'), 'fx_err': await js('window.__FX.err'), 'probe': await js('window.__PROBE||null'), 'spot': await js('window.__feed&&window.__feed.plan&&window.__feed.plan.contact')}
                         continue
                     shots = []; t0 = time.time(); clip = None
                     while time.time() - t0 < 14 * SL and (not shots or time.time() - t0 < shots[0][1] + 6 * SL):
@@ -93,7 +95,7 @@ async def main():
                             name = f'{kind}_{len(shots):02d}.png'; Image.open(io.BytesIO(base64.b64decode(r['data']))).save(os.path.join(OUT, name))
                             shots.append([name, round(time.time() - t0, 2), b[5]])
                         await asyncio.sleep(0.12)
-                    log['shots'][kind] = {'clip_css': clip, 'shots': shots, 'water_after': await js("document.querySelector('[aria-label^=\"물 \"]')?.getAttribute('aria-label')"),
+                    log['shots'][kind] = {'clip_css': clip, 'shots': shots, 'water_after': await js("document.querySelector('[aria-label^=\"" + GAUGE + "\"]')?.getAttribute('aria-label')"),
                                           'errors': await js('window.__errs||[]'), 'effects': await js('window.__FX'), 'feed_src': await js("[...document.querySelectorAll('.lp-feed-actor')].map(e=>e.style.backgroundImage.slice(-50))")}
                 pt.cancel()
     finally:
