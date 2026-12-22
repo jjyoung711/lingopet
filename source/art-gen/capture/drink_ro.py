@@ -16,6 +16,9 @@ def save_for():
     s = dict(base); g = json.loads(s['korean-study-guest-v1'])
     g['dog']['breed'] = BREED; g['dog']['food'] = 95; g['dog']['water'] = 20
     if BABY: g['dog']['xp'] = {'v': 0}
+    if os.environ.get('LP_FULL'):      # other gauges full and fresh, so the post-drink face stays normal/happy and the idle blink can run
+        for k in ('food', 'petClean', 'roomClean', 'aff'): g['dog'][k] = 100
+        g['dog']['at'] = int(time.time() * 1000)
     if not os.environ.get('LP_NOACC'):      # LP_NOACC=1: bare pet (Dot: closeups without the scarf)
         NK = os.environ.get('LP_NECK', 'neck-velvet')      # 12/21 owner: bandanas removed -> a bow tie by default (LP_NECK=neck-bandana: old-save check)
         g.setdefault('acc', {})['own'] = {'hat-tophat': 1, 'neck-bandana': 1, NK: 1}; g['acc'].setdefault('wear', {})[g['dog']['id']] = {'head': 'hat-tophat', 'neck': NK}

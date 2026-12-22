@@ -14691,7 +14691,7 @@ const Pet = (() => {
             void deg;
             const lay = room.body.querySelector('.lp-feed-actor:not(.lp-feed-jaw):not(.lp-feed-headov)');
             const y6 = !!lay && /y[67]-(food|water)\.webp/.test(lay.style.backgroundImage), hp = art.rig && art.rig.headPath;      // maltese HD poses: drawn head mask · other pets: the rig's head outline moved by headMatrix
-            if (!hov && lay && (y6 || hp) && node.querySelector('.pa-it[data-slot="neck"]')) {
+            if (!hov && lay && (y6 || hp) && art.age !== 'baby' && node.querySelector('.pa-it[data-slot="neck"]')) {      // drinking stage1: a baby's head outline covers its whole neck item (bow tie vanished), so babies keep the item on top
               // draw order: pose < neck item < the head of the same pose (head mask) < chewing jaw < hat
               hov = lay.cloneNode(false); hov.className = 'lp-feed-actor lp-feed-headov';
               hatTop = node.cloneNode(true); hatTop.querySelectorAll('.pa-it[data-slot="neck"]').forEach(it => it.remove());
