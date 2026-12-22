@@ -2743,7 +2743,14 @@ const Pet = (() => {
             }
           } else {
             particle(contact[0],contact[1],'<i class="pr-drop" style="width:4px;height:5px"></i>','',direction*(5+index%2*3),-10,310);
-            if (true) {      // rollout: every pet; round-04 (Dot): each lap ripples the water where the tongue touches it
+            if (artwork.nozzle && currentSpot.el) {      // rollout drinking pilot: a bottle has no water surface to ripple; each lick sends bubbles up the bottle
+              const fr = room.fx.getBoundingClientRect(), br = currentSpot.el.getBoundingClientRect(), bx = br.left - fr.left + br.width * .5, by = br.top - fr.top + br.height * .42;
+              for (let k = 0; k < 2; k++) {
+                const bub = h('span','pt'); const r = 3 + k * 1.5; bub.style.cssText = `left:${bx + (k ? 3 : -2)}px;top:${by}px;width:${r*2}px;height:${r*2}px;margin:-${r}px 0 0 -${r}px;border:1.5px solid rgba(255,255,255,.95);border-radius:50%;background:rgba(170,215,240,.35);pointer-events:none`;
+                room.fx.append(bub); made.push(bub);
+                bub.animate([{transform:'translate(0,0)',opacity:0},{transform:`translate(0,-${br.height*.08}px)`,opacity:1,offset:.2},{transform:`translate(${k?2:-2}px,-${br.height*.3}px)`,opacity:0}],{duration:560,delay:k*110,easing:'ease-out',fill:'both'}).onfinish = () => bub.remove();
+              }
+            } else if (true) {      // rollout: every pet; round-04 (Dot): each lap ripples the water where the tongue touches it
               for (const [k,col] of [[0,'rgba(255,255,255,.95)'],[1,'rgba(96,170,214,.85)']]) {      // round-06: two rings, white + blue, bigger, so the lap is readable at phone size
                 const ring = h('span','pt'); ring.style.cssText = `left:${contact[0]}px;top:${contact[1]}px;width:20px;height:6px;margin:-3px 0 0 -10px;border:2px solid ${col};border-radius:50%;pointer-events:none`;
                 room.fx.append(ring); made.push(ring);

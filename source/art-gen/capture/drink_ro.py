@@ -1,0 +1,84 @@
+"""rollout round-02 drinking pilot: native DPR3 closeups DURING drinking, ORIGINAL (:8766) vs REVISED (:8765),
+same synthetic save (in memory), same display size (375x812 CSS, DPR 3), hat + bandana worn.
+Taps Water, then grabs the pet + water spot every 120 ms for 7 s (Page.captureScreenshot clip, scale 1 = device pixels).
+Also listens to the feeding-frame events, so each closeup carries the pose index it shows.
+Usage: python drink_ro.py <edge.exe> <save.json> <out_dir> <breed> [stage y|b]   (never overwrites)"""
+import asyncio, base64, io, json, os, subprocess, sys, tempfile, shutil, time
+import aiohttp
+from PIL import Image
+EDGE, SAVE, OUT, BREED = sys.argv[1:5]; BABY = len(sys.argv) > 5 and sys.argv[5] == 'b'
+OUT = os.path.join(OUT, f"{BREED}_{'b' if BABY else 'y'}"); assert not os.path.exists(OUT), 'never overwrite'; os.makedirs(OUT)
+BASES = {'original': 'http://127.0.0.1:8766/', 'revised': 'http://127.0.0.1:8765/'}
+base = json.load(open(SAVE, encoding='utf-8')); base = json.loads(json.dumps(base).replace('2026-12-20', time.strftime('%Y-%m-%d')))
+DISMISS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dismiss.js'), encoding='utf-8').read()
+
+def save_for():
+    s = dict(base); g = json.loads(s['korean-study-guest-v1'])
+    g['dog']['breed'] = BREED; g['dog']['food'] = 95; g['dog']['water'] = 20
+    if BABY: g['dog']['xp'] = {'v': 0}
+    g.setdefault('acc', {})['own'] = {'hat-tophat': 1, 'neck-bandana': 1}; g['acc'].setdefault('wear', {})[g['dog']['id']] = {'head': 'hat-tophat', 'neck': 'neck-bandana'}
+    for _sp, _pre in (('cat', 'cat'), ('hamster', 'ham'), ('rabbit', 'rab')):
+        g.setdefault('home', {})[_sp] = {'created': 0, 'items': {(_pre + k[3:] if k.startswith('dog.') else k): dict(v, sp=_sp) for k, v in g['home']['dog']['items'].items()}}
+    s['korean-study-guest-v1'] = json.dumps(g, ensure_ascii=False); return s
+
+HOOK = "window.__FFL=[];window.__FX={ring:0,bubble:0,drop:0,err:[]};addEventListener('error',e=>__FX.err.push(e.message));addEventListener('unhandledrejection',e=>__FX.err.push(String(e.reason)));addEventListener('lingopet:feeding-frame',e=>__FFL.push([performance.now(),e.detail.frame]));new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{const c=n.style&&n.style.cssText||'';if(n.querySelector&&n.querySelector('.pr-drop'))__FX.drop++;if(/170, 215, 240/.test(c))__FX.bubble++;else if(/border-radius: 50%/.test(c)&&/solid/.test(c))__FX.ring++}))).observe(document.body,{childList:true,subtree:true});1"
+BOX = """(()=>{const d=document.querySelector('.rm-dog'),r=d.getBoundingClientRect();const w=[...document.querySelectorAll('.rm-room [data-id*="bowl"], .rm-room [data-id*="water"], .rm-room [data-id*="bottle"]')].map(e=>e.getBoundingClientRect()).filter(b=>b.width);
+ let x0=r.left,y0=r.top,x1=r.right,y1=r.bottom;for(const b of w){if(Math.abs(b.left-r.left)<260){x0=Math.min(x0,b.left);y0=Math.min(y0,b.top);x1=Math.max(x1,b.right);y1=Math.max(y1,b.bottom)}}
+ return [x0,y0,x1,y1,performance.now(),(__FFL.at(-1)||[0,-1])[1]]})()"""
+
+async def main():
+    prof = tempfile.mkdtemp(prefix='edge-lp-'); port = 9475
+    proc = subprocess.Popen([EDGE, '--headless=new', f'--remote-debugging-port={port}', f'--user-data-dir={prof}', '--no-first-run', '--mute-audio', 'about:blank'])
+    log = {'breed': BREED, 'stage': 'baby' if BABY else 'young', 'viewport': [375, 812, 3], 'shots': {}}
+    try:
+        async with aiohttp.ClientSession() as http:
+            for _ in range(80):
+                try:
+                    async with http.get(f'http://127.0.0.1:{port}/json/list') as r:
+                        pages = [p for p in await r.json() if p['type'] == 'page']
+                        if pages: break
+                except Exception: pass
+                await asyncio.sleep(0.25)
+            async with http.ws_connect(pages[0]['webSocketDebuggerUrl'], max_msg_size=0) as ws:
+                n = [0]; wait = {}
+                async def send(method, **params):
+                    n[0] += 1; i = n[0]; fut = asyncio.get_event_loop().create_future(); wait[i] = fut
+                    await ws.send_json({'id': i, 'method': method, 'params': params}); return await fut
+                async def pump():
+                    async for msg in ws:
+                        d = json.loads(msg.data)
+                        if d.get('id') in wait: wait.pop(d['id']).set_result(d.get('result', {}))
+                pt = asyncio.create_task(pump())
+                async def js(e):
+                    r = await send('Runtime.evaluate', expression=e, awaitPromise=True, returnByValue=True); return (r or {}).get('result', {}).get('value')
+                await send('Page.enable')
+                await send('Emulation.setDeviceMetricsOverride', width=375, height=812, deviceScaleFactor=3, mobile=True)
+                for kind, url in BASES.items():
+                    sv = save_for()
+                    await send('Page.navigate', url=url + 'version.txt'); await asyncio.sleep(0.8)
+                    await js('localStorage.clear();' + ''.join(f'localStorage.setItem({json.dumps(k)},{json.dumps(v)});' for k, v in sv.items()) + '1')
+                    await send('Page.navigate', url=url); await asyncio.sleep(5)
+                    for k in range(12):
+                        r = await js(DISMISS) or {}
+                        if not r.get('covered') and not r.get('clicked') and k > 2: break
+                        await asyncio.sleep(0.8)
+                    await asyncio.sleep(1.5); await js(HOOK)
+                    await js("[...document.querySelectorAll('button')].find(x=>x.offsetParent&&x.getAttribute('aria-label')==='물').click();1")
+                    shots = []; t0 = time.time(); clip = None
+                    while time.time() - t0 < 14 and (not shots or time.time() - t0 < shots[0][1] + 6):
+                        b = await js(BOX)
+                        if b and clip is None and b[5] is not None and b[5] >= 0: clip = [max(0, b[0] - 60), max(0, b[1] - 60), b[2] - b[0] + 120, b[3] - b[1] + 90]      # fixed once the first drinking pose shows (pet at the water)
+                        if clip:
+                            r = await send('Page.captureScreenshot', format='png', clip={'x': clip[0], 'y': clip[1], 'width': clip[2], 'height': clip[3], 'scale': 1})
+                            name = f'{kind}_{len(shots):02d}.png'; Image.open(io.BytesIO(base64.b64decode(r['data']))).save(os.path.join(OUT, name))
+                            shots.append([name, round(time.time() - t0, 2), b[5]])
+                        await asyncio.sleep(0.12)
+                    log['shots'][kind] = {'clip_css': clip, 'shots': shots, 'water_after': await js("document.querySelector('[aria-label^=\"물 \"]')?.getAttribute('aria-label')"),
+                                          'errors': await js('window.__errs||[]'), 'effects': await js('window.__FX'), 'feed_src': await js("[...document.querySelectorAll('.lp-feed-actor')].map(e=>e.style.backgroundImage.slice(-50))")}
+                pt.cancel()
+    finally:
+        proc.terminate(); shutil.rmtree(prof, ignore_errors=True)
+    json.dump(log, open(os.path.join(OUT, 'drink.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(BREED, {k: len(v['shots']) for k, v in log['shots'].items()})
+
+asyncio.run(main())

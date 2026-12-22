@@ -156,7 +156,9 @@
   }
   const clipCold = (pid) => on(pid) && performance.now() < coldUntil;
   // round-06 (Dot): food chews with a moving lower jaw (player.js)
-  const feedDef = async (breed, age, kind) => { if (!PIDS.has(breed) || age !== 'young') return null; const d = (await feedManifest())?.actions?.[kind]; return d ? { ...d, jaw: kind === 'food' } : null; };
+  // rollout round-02 drinking pilot (Dot 19:24 ET): other pets' young WATER poses from the same rig (tools/rig_drink6.py); the rest stays original
+  const DRINK6 = { british: 'british-drink6.json' }, drinkJson = {};
+  const feedDef = async (breed, age, kind) => { if (age === 'young' && kind === 'water' && DRINK6[breed] && !reduced()) { const m = await (drinkJson[breed] ||= fetch(new URL(DRINK6[breed], base)).then(r => r.json()).catch(() => (drinkJson[breed] = null))); if (m?.actions?.water) return m.actions.water; } if (!PIDS.has(breed) || age !== 'young') return null; const d = (await feedManifest())?.actions?.[kind]; return d ? { ...d, jaw: kind === 'food' } : null; };
   const stopTurnPose = () => { turnPose?.(); };       // a feeding pose takes over: never two pet images at once
   window.LPTrial = { on, exprFade, turn, feedDef, stopTurnPose, rewarm, clipCold, feedFade: () => 0 };   // round-02: rig poses change in small steps; no two-image blend (it showed two faces for a frame)
 })();

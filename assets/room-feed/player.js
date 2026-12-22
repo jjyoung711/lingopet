@@ -70,7 +70,7 @@
     // trial round-05: a new layer can take a few frames before its background is painted. Hiding the live cel
     // at once made the pet vanish (only the accessories showed). Paint the layer once nearly invisible first;
     // until then the live cel stays and the pose waits (<= 2 frames).
-    let painted = !(window.LPTrial && (!art.kind || window.LPTrial.on?.(art.breed))), want = 0;
+    let painted = !(window.LPTrial && (!art.kind || window.LPTrial.on?.(art.breed) || /\/trial\//.test(art.src || ''))), want = 0;      // rollout: any trial pose sheet is pre-painted
     if (!painted) {
       layer.hidden = false; layer.style.opacity = '0.004';
       requestAnimationFrame(() => requestAnimationFrame(() => {
