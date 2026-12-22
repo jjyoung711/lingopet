@@ -58,9 +58,16 @@
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { w.remove(); done(); }, 300)));
   });
   const dressed = new Map();
+  /* stage 8 (owner 13:46 ET): the same turn for other pets — one local-ComfyUI front pose per pet (young), sheet [idle, idle, front] */
+  const TURN = { pom: 'turn/pom-y.webp' }, turnImgs = {};
+  const loadTurn = (pid) => { if (!TURN[pid] || pid in turnImgs) return; turnImgs[pid] = null; const im = new Image(); im.src = new URL(TURN[pid], base).href;
+    im.decode().then(() => warm(im.src)).then(() => { turnImgs[pid] = { image: im, grid: [3, 1], padding: .125, size: im.naturalHeight, frames: [0, 1, 2].map(() => ({ mouth: [0, 0] })) }; }, () => {}); };
+  setInterval(() => loadTurn(window.__pet?.S?.dog?.breed), 1000);
+  const sheetFor = (pid) => pid === 'maltese' ? turnImg : turnImgs[pid];
   const worn = () => window.__pet?.S?.dog?.outfit || '';
-  function turnArt() {
+  function turnArt(pid = 'maltese') {
     const theme = worn();
+    if (pid !== 'maltese') return sheetFor(pid);      // other pets: no outfits on them (wear is off)
     if (!theme) return turnImg;
     if (dressed.has(theme)) return dressed.get(theme);
     dressed.set(theme, null);
@@ -75,14 +82,14 @@
       }).catch(() => {});
     return null;
   }
-  function turnPoses(E) {
+  function turnPoses(E, pid = 'maltese') {
     turnPose?.(); turnPose = null;
-    const P = window.LingoPetFeedingFrames;
+    const P = window.LingoPetFeedingFrames, turnImg = sheetFor(pid);
     if (!turnImg && E.spr && E.spr.style.visibility !== 'hidden') { window.__lpTurnFlip = (window.__lpTurnFlip || 0) + 1; (window.__lpTurnFlipAt ||= []).push([performance.now() | 0, 'sheet not ready']); }
     if (!turnImg || !P || !E.spr || E.spr.style.visibility === 'hidden' || E.dog.classList.contains('clip') || E.dog.querySelector('.lp-feed-actor')) return null;
     // round-04: a toy or room motion keeps its mouth point on the side pose (tug rope was tied to the chest mid-turn)
     if (E.dog.dataset.playingToy || E.dog.dataset.roomMotion) return null;
-    const art = turnArt();
+    const art = turnArt(pid);
     if (!art) { window.__lpTurnFlip = (window.__lpTurnFlip || 0) + 1; (window.__lpTurnFlipAt ||= []).push([performance.now() | 0, worn(), !!turnImg]); return null; }      // test counter: turns that had to use the plain flip
     // round-05: accessories stay on through the turn. Head offsets measured from the eyes of each pose
     // (pose cell u = 125 + .75 v of the room cell): diagonal +2.6% x; front -5.5% x, -1.3% y and level (+12.8°)
@@ -98,9 +105,9 @@
     turnPose = end; return end;
   }
   function turn(pid, E, dir, old) {
-    if (!on(pid) || !E || !E.flip || !E.flip.isConnected) return false;
-    turnAnim?.cancel();
-    turnPoses(E);
+    if (!(on(pid) || (TURN[pid] && !reduced())) || !E || !E.flip || !E.flip.isConnected) return false;
+    loadTurn(pid); turnAnim?.cancel();
+    turnPoses(E, pid);
     E.flip.classList.remove('turning');
     E.flip.style.transition = 'none';
     const a = E.flip.animate([
