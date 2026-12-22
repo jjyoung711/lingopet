@@ -2264,6 +2264,13 @@ const Pet = (() => {
       // at the bowl wall. At contact / lap_down a short tip in the same pink carries it over the rim into the water; the lap ripple starts there.
       const tip = art.kind === 'water' && art.ownTongue && art.breed === 'maltese' && /\/trial\//.test(art.src || '') ? feedingTongue(room.fx) : null;
       let lapAt = null;
+      // drinking stage 3 (Dot): the bottle sits on the furniture layer, behind the pet, and a baby hamster's mouth is inside its cheek outline,
+      // so the nozzle end hid under the cheek and the tongue looked short of it. While it drinks, the same bottle art, cut to the straw, is laid over the face.
+      const straw = (() => { const im = spot.type === 'nozzle' && art.age === 'baby' && spot.tubeBounds && spot.el?.querySelector('img'); if (!im) return null;
+        const b = spot.bounds, t = spot.tubeBounds, w = h('span','pt'), c = im.cloneNode();
+        w.style.cssText = `left:${t.left}px;top:${t.top}px;width:${t.right - t.left}px;height:${t.bottom - t.top}px;overflow:hidden;pointer-events:none;display:none`;
+        c.removeAttribute('id'); c.alt = ''; c.style.cssText = `position:absolute;left:${b.left - t.left}px;top:${b.top - t.top}px;width:${b.right - b.left}px;height:${b.bottom - b.top}px;max-width:none;filter:${getComputedStyle(im).filter}`;
+        w.setAttribute('aria-hidden','true'); w.append(c); room.fx.append(w); return w; })();
       // 햄스터: 고개를 숙이지 않고 서서 씨앗을 양손으로 쥐고 오물오물 먹음 (hold = frames.json 의 손 위치·순서)
       const hold = art.kind === 'food' ? art.hold : null;
       const seed = hold ? h('span','lp-seed st','') : null;
@@ -2280,7 +2287,7 @@ const Pet = (() => {
         closed = true;
         hov?.remove(); hatTop?.remove(); room.body.querySelectorAll('.pa-it').forEach(it => { it.style.visibility = ''; });
         actor.remove();
-        tongue?.el.remove(); tip?.el.remove();
+        tongue?.el.remove(); tip?.el.remove(); straw?.remove();
         seed?.remove();
         if (behindBowl) {
           bowlParent?.append(spot.el);
@@ -2341,10 +2348,11 @@ const Pet = (() => {
         }
         let tongueTip;
         if (tongue) {
-          if (lick) tongueTip = tongue.draw(mouth,plan.contact,width,plan.facing,spot.type==='nozzle',lick);
+          if (lick) tongueTip = tongue.draw(mouth,plan.contact,width,plan.facing,spot.type==='nozzle' && art.age !== 'baby',lick);      // drinking stage 3 (Dot): a baby hamster's mouth sits further inside its cheek than the nozzle end, so its tongue may reach as far as at a bowl
           else tongue.el.hidden = true;
         }
         let touch = tongueTip || (frame.touch ? [origin[0]+plan.dir*frame.touch[0]*width, origin[1]+frame.touch[1]*height] : mouth);
+        if (straw) straw.style.display = frame.touch && Math.hypot(origin[0]+plan.dir*frame.touch[0]*width - plan.contact[0], origin[1]+frame.touch[1]*height - plan.contact[1]) < 2 ? 'block' : 'none';      // contact poses only
         if (tip) {
           const wet = frame.name === 'lap_down' ? .55 : frame.name === 'contact' ? .75 : 0;      // how far into the water: lap_down reaches deeper
           if (wet) {

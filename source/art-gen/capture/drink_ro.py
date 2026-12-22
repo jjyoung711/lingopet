@@ -78,7 +78,7 @@ async def main():
                         cast.clear(); fr = []; await send('Page.startScreencast', format='jpeg', quality=88, maxWidth=375, maxHeight=812, everyNthFrame=1); t0 = time.time(); clip = None
                         while time.time() - t0 < float(os.environ.get('LP_CASTSEC', 9)):
                             b = await js(BOX)
-                            if b: fr.append([time.time(), b[5]]); clip = clip or ([max(0, b[0] - 60), max(0, b[1] - 60), b[2] - b[0] + 120, b[3] - b[1] + 90] if b[5] is not None and b[5] >= 0 else None)
+                            if b: fr.append([time.time(), b[5], b[0], b[1], b[2], b[3]]); clip = clip or ([max(0, b[0] - 60), max(0, b[1] - 60), b[2] - b[0] + 120, b[3] - b[1] + 90] if b[5] is not None and b[5] >= 0 else None)
                             await asyncio.sleep(0.05)
                         await send('Page.stopScreencast'); cd = os.path.join(OUT, 'cast_' + kind); os.makedirs(cd)
                         for k2, (ts, data) in enumerate(cast): open(os.path.join(cd, f'{k2:04d}.jpg'), 'wb').write(base64.b64decode(data))

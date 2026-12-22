@@ -8,10 +8,13 @@ assert not os.path.exists(OUT), 'never overwrite'
 D = json.load(open(os.path.join(P, 'drink.json'), encoding='utf-8'))['shots']
 cl = [D[k]['clip_css'] for k in ('original', 'revised')]
 x0 = int(min(c[0] for c in cl)); y0 = int(min(c[1] for c in cl)); x1 = int(max(c[0] + c[2] for c in cl)); y1 = int(max(c[1] + c[3] for c in cl))
+if os.environ.get('LP_FULLCROP'):      # union of the pet box over the whole run: the whole body stays in frame after it walks back
+    bx = [r[2:6] for k in ('original', 'revised') for r in D[k]['frames_seen'] if len(r) >= 6]
+    x0 = int(max(0, min(b[0] for b in bx) - 30)); y0 = int(max(0, min(b[1] for b in bx) - 50)); x1 = int(max(b[2] for b in bx) + 30); y1 = int(max(b[3] for b in bx) + 20)
 _fw, _fh = Image.open(os.path.join(P, 'cast_original', '0000.jpg')).size; x1, y1 = min(x1, _fw), min(y1, _fh)      # the clip may run past the screen edge
 W, H = (x1 - x0) // 2 * 2, (y1 - y0) // 2 * 2
 def track(k):
-    v = D[k]; ts = v['cast']; start = next(t for t, f in v['frames_seen'] if f is not None and f >= 0)
+    v = D[k]; ts = v['cast']; start = next(r[0] for r in v['frames_seen'] if r[1] is not None and r[1] >= 0)
     return ts, start, os.path.join(P, 'cast_' + k)
 tr = {k: track(k) for k in ('original', 'revised')}
 c = av.open(OUT, 'w'); s = c.add_stream('libx264', rate=30); s.width = W * 2 + 8; s.height = H + 18; s.pix_fmt = 'yuv420p'; s.options = {'crf': '23', 'preset': 'slow'}

@@ -1,11 +1,11 @@
-﻿"""vanish check on drink_ro LP_CAST frames: counts the pet's own fur pixels only, inside the pet+bowl crop, below the
+"""vanish check on drink_ro LP_CAST frames: counts the pet's own fur pixels only, inside the pet+bowl crop, below the
 speech bubble; bowls (grey/blue), bubble (white) and the orange floor are excluded by colour. Usage: vanish.py <pet_dir> <kind> <fur rgb> [tol]"""
 import sys, os, json
 import numpy as np
 from PIL import Image
 P, K, RGB = sys.argv[1:4]; TOL = float(sys.argv[4]) if len(sys.argv) > 4 else 22
 ref = np.array([int(v) for v in RGB.split(',')])
-D = json.load(open(os.path.join(P, 'drink.json'), encoding='utf-8'))['shots'][K]; ts = D['cast']; st = next(t for t, f in D['frames_seen'] if f is not None and f >= 0)
+D = json.load(open(os.path.join(P, 'drink.json'), encoding='utf-8'))['shots'][K]; ts = D['cast']; st = next(r[0] for r in D['frames_seen'] if r[1] is not None and r[1] >= 0)
 c = D['clip_css']; x0, y0, x1, y1 = int(c[0]), int(c[1] + c[3] * .30), min(375, int(c[0] + c[2])), int(c[1] + c[3])
 out = []
 for n, t in enumerate(ts):
