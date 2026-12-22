@@ -21,7 +21,10 @@ _g['owned'] = {'ball': 1, 'bone': 1, 'dog.rope': 1};
 _g['owned']['collar'] = 1 if os.environ.get('LP_COLLAR') else _g['owned'].get('collar'); _g.setdefault('wear', {})['collar'] = bool(os.environ.get('LP_COLLAR'))      # round-06: the old collar on (owned + worn) or off
 if not os.environ.get('LP_COLLAR'): _g['owned'].pop('collar', None)
 _g.setdefault('inv', {})['shampoo'] = 3      # test run only (in memory)
+if os.environ.get('LP_BREED'): _g['dog']['breed'] = os.environ['LP_BREED']      # rollout: any pet (in memory only)
 if os.environ.get('LP_BABY'): _g['dog']['xp'] = {'v': 0}      # round-05: baby stage test (in memory only)
+for _sp, _pre in (('cat', 'cat'), ('hamster', 'ham'), ('rabbit', 'rab')):      # rollout: the test save only has a dog room; give each species the same room (in memory only)
+    _g.setdefault('home', {})[_sp] = {'created': _g['home']['dog'].get('created', 0), 'items': {(_pre + k[3:] if k.startswith('dog.') else k): dict(v, sp=_sp) for k, v in _g['home']['dog']['items'].items()}}
 save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 HERE = os.path.dirname(os.path.abspath(__file__))
 DISMISS = open(os.path.join(HERE, 'dismiss.js'), encoding='utf-8').read()

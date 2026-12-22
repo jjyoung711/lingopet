@@ -17,6 +17,13 @@ if os.environ.get('LP_ACC'):             # round-05: wear accessories (head,neck
     _g['acc'].setdefault('wear', {})[_g['dog']['id']] = {'head': _a[0] or None, 'neck': (_a[1] if len(_a) > 1 else None) or None}; save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 if os.environ.get('LP_OLD_OUTFIT'):      # round-05: a save that wore an outfit before — it must load hidden, with the bought outfit kept
     _g = json.loads(save['korean-study-guest-v1']); _g.setdefault('outfits', {})[os.environ['LP_OLD_OUTFIT']] = 1; _g['dog']['outfit'] = os.environ['LP_OLD_OUTFIT']; save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
+if os.environ.get('LP_BREED') or os.environ.get('LP_BABY'):      # rollout: any pet / baby stage (in memory only)
+    _g = json.loads(save['korean-study-guest-v1'])
+    if os.environ.get('LP_BREED'): _g['dog']['breed'] = os.environ['LP_BREED']
+    if os.environ.get('LP_BABY'): _g['dog']['xp'] = {'v': 0}
+    for _sp, _pre in (('cat', 'cat'), ('hamster', 'ham'), ('rabbit', 'rab')):      # rollout: the test save only has a dog room; give each species the same room (in memory only)
+        _g.setdefault('home', {})[_sp] = {'created': _g['home']['dog'].get('created', 0), 'items': {(_pre + k[3:] if k.startswith('dog.') else k): dict(v, sp=_sp) for k, v in _g['home']['dog']['items'].items()}}
+    save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 W, H, DPR = 375, 812, 3
 
 PROBE = r"""(() => { const L = window.__lp = { ev: [], samp: [], err: [] };

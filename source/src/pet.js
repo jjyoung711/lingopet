@@ -1503,9 +1503,9 @@ const Pet = (() => {
     /* trial round-06 (Dot): solid floor furniture on the walking line is walked around, not through. If a floor piece
        stands on the pet's foot line between here and the target, the pet steps to the front of it (feet just below its
        base, so it is drawn in front), walks past, then steps back. No room in front → it passes behind instead. */
-    function solidOn(a, b) {
+    function solidOn(a, b, at) {      // at: test another foot line (lane) instead of the pet's own
       if (!E) return null;
-      const sb = stageBox(), H = sb.height || 1, feet = homeFeet() + (E.dy || 0), lo = Math.min(a, b), hi = Math.max(a, b), m = dogW() * 0.3; let best = null;
+      const sb = stageBox(), H = sb.height || 1, feet = at ?? homeFeet() + (E.dy || 0), lo = Math.min(a, b), hi = Math.max(a, b), m = dogW() * 0.3; let best = null;
       for (const el of furnEls()) {
         if (el.parentNode === E.rug || el.parentNode === E.cab || el === E.feedProp || el.dataset.id === E.useId || el.classList.contains('lift')) continue;
         const k = el.dataset.k; if (k !== 'floor' && k !== 'back') continue;
@@ -1521,11 +1521,14 @@ const Pet = (() => {
       if (E && E.lifted) return;      // 299단계: 손에 든 동안은 걷지 않음
       stopClip(); stopWalk(); if (free) { const W = stageBox().width, r = typeof free === 'number' ? free : reach() * 0.7; px = Math.max(r, Math.min(W - r, px)); } else px = clampX(px);
       const dist = Math.abs(px - x); if (dist < 4) return;
-      if (!noRoute && !keepRoomPose && window.LPTrial && LPTrial.on(PID)) {
+      if (!noRoute && !keepRoomPose) {      // rollout: every pet routes around solid floor furniture
         const ob = solidOn(x, px);
         if (ob) {
           const d0 = E.dy || 0, sb = stageBox(), room = sb.height - homeFeet() - 4;
-          let dy = ob.foot - homeFeet() + 14; if (dy > room) dy = ob.top - homeFeet() - 12;      // in front if there is floor, else behind
+          // rollout (Dot: several pieces in a row): step to a lane in front of every solid piece on the way; if none fits, pass behind
+          let dy = ob.foot - homeFeet() + 14;
+          for (let n = 0; n < 5; n++) { const o2 = solidOn(x, px, homeFeet() + dy); if (!o2) break; dy = o2.foot - homeFeet() + 14; }
+          if (dy > room || solidOn(x, px, homeFeet() + dy)) { dy = ob.top - homeFeet() - 12; for (let n = 0; n < 5; n++) { const o2 = solidOn(x, px, homeFeet() + dy); if (!o2) break; dy = o2.top - homeFeet() - 12; } }
           (window.__route ||= []).push([ob.id, Math.round(d0), Math.round(dy), Math.round(x), Math.round(px)]);
           const myL = L; await goDepth(dy); if (L !== myL) return;
           await moveTo(px, run, free, false, sourceFacing, true); if (L !== myL) return;
@@ -2264,10 +2267,11 @@ const Pet = (() => {
       const original = art.frames[0];
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const previous = adornments.map(([node]) => node.style.translate);
-      let closed = false;
+      let closed = false, hov = null, hatTop = null;      // rollout (Dot): head-over copy + hat copy, so the lowered head covers the neck item instead of fading it
       const cleanup = () => {
         if (closed) return;
         closed = true;
+        hov?.remove(); hatTop?.remove(); room.body.querySelectorAll('.pa-it').forEach(it => { it.style.visibility = ''; });
         actor.remove();
         tongue?.el.remove();
         seed?.remove();
@@ -2291,7 +2295,7 @@ const Pet = (() => {
         for (const [node,key] of adornments) {
           const old = original[key] || original.mouth;
           const now = frame[key] || frame.mouth;
-          if (key === 'head' && frame.headMatrix && window.LPTrial?.on(PID)) {      // trial round-06: the hat tilts with the lowered head (rig: rotate about the neck joint, then move with it)
+          if (key === 'head' && frame.headMatrix) {      // rollout: every pet (all feed frames carry the rig's headMatrix) · trial round-06: the hat tilts with the lowered head (rig: rotate about the neck joint, then move with it)
             node.style.rotate = ''; node.style.translate = '';      // measure the box unrotated
             const sr = room.spr.getBoundingClientRect(), pr = node.getBoundingClientRect(), n0 = original.neck, n1 = frame.neck;
             const offX = plan.dir > 0 ? pr.left - sr.left : sr.right - pr.right, offY = pr.top - sr.top;
@@ -2299,9 +2303,31 @@ const Pet = (() => {
             node.style.rotate = `${(Math.atan2(frame.headMatrix[1], frame.headMatrix[0]) * 180 / Math.PI).toFixed(2)}deg`;
             node.style.translate = `${(n1[0]-n0[0])*width}px ${(n1[1]-n0[1])*height}px`;
             const deg = Math.atan2(frame.headMatrix[1], frame.headMatrix[0]) * 180 / Math.PI;
-            node.querySelectorAll('.pa-it[data-slot="neck"]').forEach(it => {      // the lowered head hides the neck (one drawn pose: no layer between head and neck), so neck items go out of sight while it is down
-              it.style.transition = 'opacity .12s'; it.style.opacity = deg > 10 ? '0' : '';
-            });
+            void deg;
+            const lay = room.body.querySelector('.lp-feed-actor:not(.lp-feed-jaw):not(.lp-feed-headov)');
+            const y6 = !!lay && /y6-(food|water)\.webp/.test(lay.style.backgroundImage), hp = art.rig && art.rig.headPath;      // maltese HD poses: drawn head mask · other pets: the rig's head outline moved by headMatrix
+            if (!hov && lay && (y6 || hp) && node.querySelector('.pa-it[data-slot="neck"]')) {
+              // draw order: pose < neck item < the head of the same pose (head mask) < chewing jaw < hat
+              hov = lay.cloneNode(false); hov.className = 'lp-feed-actor lp-feed-headov';
+              hatTop = node.cloneNode(true); hatTop.querySelectorAll('.pa-it[data-slot="neck"]').forEach(it => it.remove());
+              node.after(hov); const jaw = room.body.querySelector('.lp-feed-jaw'); if (jaw) { jaw.style.zIndex = '3'; hov.after(jaw); } (jaw || hov).after(hatTop);
+              node.querySelectorAll('.pa-it:not([data-slot="neck"])').forEach(it => { it.style.visibility = 'hidden'; });
+            }
+            if (hov) {
+              const m = lay.style.backgroundImage.replace(/(y6-(?:food|water))\.webp/, '$1-headmask.webp');
+              hov.style.cssText = lay.style.cssText; hov.hidden = lay.hidden; hov.style.zIndex = '3';
+              if (!y6) {
+                const [a,b,c,d,tx,ty] = frame.headMatrix, pd = art.padding || 0, base = art.rig.base || 512, W = lay.offsetWidth, Hh = lay.offsetHeight;
+                hov.style.clipPath = `path('${hp.replace(/(-?[\d.]+)[ ,]+(-?[\d.]+)/g, (_, x, y) => { const u0 = x / base, v0 = y / base; return `${((pd + (a*u0 + c*v0 + tx) * (1 - 2*pd)) * W).toFixed(1)} ${((pd + (b*u0 + d*v0 + ty) * (1 - 2*pd)) * Hh).toFixed(1)}`; })}')`;
+              } else {
+              hov.style.webkitMaskImage = hov.style.maskImage = `linear-gradient(#000,#000),${m}`;
+              hov.style.webkitMaskSize = hov.style.maskSize = `100% 100%,${lay.style.backgroundSize}`;
+              hov.style.webkitMaskPosition = hov.style.maskPosition = `0 0,${lay.style.backgroundPosition}`;
+              hov.style.webkitMaskRepeat = hov.style.maskRepeat = 'no-repeat';
+              hov.style.webkitMaskComposite = 'xor'; hov.style.maskComposite = 'exclude';
+              }
+              hatTop.style.cssText = node.style.cssText; hatTop.style.zIndex = '4'; hatTop.className = node.className;
+            }
             continue;
           }
           node.style.translate = `${(now[0]-old[0])*width}px ${(now[1]-old[1])*height}px`;
@@ -2717,7 +2743,7 @@ const Pet = (() => {
             }
           } else {
             particle(contact[0],contact[1],'<i class="pr-drop" style="width:4px;height:5px"></i>','',direction*(5+index%2*3),-10,310);
-            if (window.LPTrial?.on(PID)) {      // round-04 (Dot): each lap ripples the water where the tongue touches it
+            if (true) {      // rollout: every pet; round-04 (Dot): each lap ripples the water where the tongue touches it
               for (const [k,col] of [[0,'rgba(255,255,255,.95)'],[1,'rgba(96,170,214,.85)']]) {      // round-06: two rings, white + blue, bigger, so the lap is readable at phone size
                 const ring = h('span','pt'); ring.style.cssText = `left:${contact[0]}px;top:${contact[1]}px;width:20px;height:6px;margin:-3px 0 0 -10px;border:2px solid ${col};border-radius:50%;pointer-events:none`;
                 room.fx.append(ring); made.push(ring);
@@ -3298,7 +3324,7 @@ const Pet = (() => {
        upper lip (a copy of whatever cel is showing, cut to a small ellipse above the mouth) are drawn again over the toy
        every frame: the toy reads as held between the jaws. */
     function trialLip(room, life) {
-      if (!window.LPTrial?.on(PID)) return null;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;      // rollout: every pet
       const lip = h('div', 'pt-lip'); lip.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:9;background-repeat:no-repeat;transform-origin:0 0';
       room.fx.append(lip); let raf = 0;
       const tick = () => {
@@ -3311,7 +3337,7 @@ const Pet = (() => {
           const cs = getComputedStyle(src), r = src.getBoundingClientRect(), f = room.fx.getBoundingClientRect(), m = room.mouth.getBoundingClientRect();
           const w = src.offsetWidth, hh = src.offsetHeight, flip = new DOMMatrixReadOnly(getComputedStyle(room.flip).transform === 'none' ? undefined : getComputedStyle(room.flip).transform).a < 0, hm = new DOMMatrixReadOnly(getComputedStyle(room.hop).transform === 'none' ? undefined : getComputedStyle(room.hop).transform);
           const th = Math.atan2(hm.b, hm.a), k = r.width / (w * Math.abs(Math.cos(th)) + hh * Math.abs(Math.sin(th)));
-          const lx = room.mouth.offsetLeft + room.mouth.offsetWidth / 2 - room.spr.offsetLeft, ly = room.mouth.offsetTop + room.mouth.offsetHeight / 2 - room.spr.offsetTop;
+          const lx = room.mouth.offsetLeft + room.mouth.offsetWidth / 2 - src.offsetLeft, ly = room.mouth.offsetTop + room.mouth.offsetHeight / 2 - src.offsetTop;      // rollout: the cel actually shown (other pets' clip box differs from the still's)
           const mxl = lx;      // the mouth marker sits inside the flip layer: unflipped art coords
           Object.assign(lip.style, {backgroundImage: cs.backgroundImage, backgroundSize: cs.backgroundSize, backgroundPosition: cs.backgroundPosition, filter: cs.filter, width: w + 'px', height: hh + 'px'});
           lip.style.transform = `translate(${m.left + m.width / 2 - f.left}px,${m.top + m.height / 2 - f.top}px) rotate(${flip ? -th : th}rad) scale(${flip ? -k : k},${k}) translate(${-mxl}px,${-ly}px)`;
@@ -3325,7 +3351,7 @@ const Pet = (() => {
     }
     async function showToyMouth(room, life, id) {
       const point = motionLandmarks()?.openMouth;
-      if (!point && MOUTH_TOYS.has(id)) return trialLip(room, life);
+      if (!point && MOUTH_TOYS.has(id)) return window.LPTrial?.on(PID) ? trialLip(room, life) : null;      // rollout round-01: young pets without open-mouth art other than maltese misplace the lip copy (eye pixels) -> previous look until each has a mouth anchor
       if (!point || !MOUTH_TOYS.has(id) || D()?.outfit) return null;
       const source = `assets/room-motion/muzzles/${PID}.webp`, im = new Image();
       const ready = new Promise(resolve => {

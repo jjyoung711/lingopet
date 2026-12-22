@@ -43,10 +43,10 @@
       const pet=actors.pets[breed], variant=pet?.stages[stage];
       if(!variant) throw new Error('Unknown pet or stage');
       const paths=Object.fromEntries(Object.entries(chosen).map(([key,v])=>[key,v.image]));
-      const trial=TRIAL.has(breed);
-      Object.assign(paths,{water:chosen.tub.water,front:chosen.tub.front,pet:trial?variant.image.replace(/\.webp$/,'@2x.webp'):variant.image,mat:'art/shared/mat.png',hand:'art/shared/scrub-hand.png',dryer:'art/shared/dryer.png'});
-      if(trial)paths.pet=variant.image.replace(/\.webp$/,'@hd.webp');      // round-05: SDXL-redrawn sheet (768 px cells); falls back to the @2x sheet below
-      const images=Object.fromEntries(await Promise.all(Object.entries(paths).map(async([k,path])=>[k,await this.load(path).catch(e=>{if(k==='pet'&&trial)return this.load(variant.image.replace(/\.webp$/,'@2x.webp'));throw e;})])));
+      const hd=TRIAL.has(breed), trial=true;      // rollout: the bath order and effect layers for every pet; only the HD sheet is per breed
+      Object.assign(paths,{water:chosen.tub.water,front:chosen.tub.front,pet:hd?variant.image.replace(/\.webp$/,'@2x.webp'):variant.image,mat:'art/shared/mat.png',hand:'art/shared/scrub-hand.png',dryer:'art/shared/dryer.png'});
+      if(hd)paths.pet=variant.image.replace(/\.webp$/,'@hd.webp');      // round-05: SDXL-redrawn sheet (768 px cells); falls back to the @2x sheet below
+      const images=Object.fromEntries(await Promise.all(Object.entries(paths).map(async([k,path])=>[k,await this.load(path).catch(e=>{if(k==='pet'&&hd)return this.load(variant.image.replace(/\.webp$/,'@2x.webp'));throw e;})])));
             // 12/21 user: no towel step (towel layers kept as files, not loaded)      // the towel on its own layer (finish only)
       if(revision!==this.revision) return false;
       this.config={images,variant,actor:pet,stage,breed,tub:rig[equipment.tub],head:rig[equipment.head]};
