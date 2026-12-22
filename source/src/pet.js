@@ -4170,7 +4170,7 @@ const Pet = (() => {
           };
           let n = 0;
           PET_CONFIG.accCats.forEach(([cat, title]) => {
-            const list = PET_CONFIG.acc.filter((a) => a.cat === cat && !a.retired && PetAcc.META[a.id]); if (!list.length) return;      // 168단계: 그만 파는 것은 빼고
+            const list = PET_CONFIG.acc.filter((a) => a.cat === cat && !a.retired && !a.hide && PetAcc.META[a.id]); if (!list.length) return;      // 168단계: 그만 파는 것은 빼고
             const row = h('section', 'sh-line', `<div class="shop-grid wr-grid"></div>`), g = row.querySelector('.wr-grid'); row.setAttribute('aria-label', title);
             list.forEach((a) => g.appendChild(card(a, n++))); box.appendChild(row);
           });

@@ -17,7 +17,8 @@ def save_for():
     g['dog']['breed'] = BREED; g['dog']['food'] = 95; g['dog']['water'] = 20
     if BABY: g['dog']['xp'] = {'v': 0}
     if not os.environ.get('LP_NOACC'):      # LP_NOACC=1: bare pet (Dot: closeups without the scarf)
-        g.setdefault('acc', {})['own'] = {'hat-tophat': 1, 'neck-bandana': 1}; g['acc'].setdefault('wear', {})[g['dog']['id']] = {'head': 'hat-tophat', 'neck': 'neck-bandana'}
+        NK = os.environ.get('LP_NECK', 'neck-velvet')      # 12/21 owner: bandanas removed -> a bow tie by default (LP_NECK=neck-bandana: old-save check)
+        g.setdefault('acc', {})['own'] = {'hat-tophat': 1, 'neck-bandana': 1, NK: 1}; g['acc'].setdefault('wear', {})[g['dog']['id']] = {'head': 'hat-tophat', 'neck': NK}
     for _sp, _pre in (('cat', 'cat'), ('hamster', 'ham'), ('rabbit', 'rab')):
         g.setdefault('home', {})[_sp] = {'created': 0, 'items': {(_pre + k[3:] if k.startswith('dog.') else k): dict(v, sp=_sp) for k, v in g['home']['dog']['items'].items()}}
     s['korean-study-guest-v1'] = json.dumps(g, ensure_ascii=False); return s
@@ -41,7 +42,7 @@ async def main():
                 except Exception: pass
                 await asyncio.sleep(0.25)
             async with http.ws_connect(pages[0]['webSocketDebuggerUrl'], max_msg_size=0) as ws:
-                n = [0]; wait = {}
+                n = [0]; wait = {}; cast = []
                 async def send(method, **params):
                     n[0] += 1; i = n[0]; fut = asyncio.get_event_loop().create_future(); wait[i] = fut
                     await ws.send_json({'id': i, 'method': method, 'params': params}); return await fut
@@ -49,6 +50,7 @@ async def main():
                     async for msg in ws:
                         d = json.loads(msg.data)
                         if d.get('id') in wait: wait.pop(d['id']).set_result(d.get('result', {}))
+                        elif d.get('method') == 'Page.screencastFrame': cast.append((d['params']['metadata']['timestamp'], d['params']['data'])); asyncio.ensure_future(ws.send_json({'id': 0, 'method': 'Page.screencastFrameAck', 'params': {'sessionId': d['params']['sessionId']}}))
                 pt = asyncio.create_task(pump())
                 async def js(e):
                     r = await send('Runtime.evaluate', expression=e, awaitPromise=True, returnByValue=True); return (r or {}).get('result', {}).get('value')
@@ -65,6 +67,16 @@ async def main():
                         await asyncio.sleep(0.8)
                     await asyncio.sleep(1.5); await js(HOOK); SL = float(os.environ.get('LP_FEEDSLOW', '1')); await js(f'window.__lpSlow={SL};1')      # trial page only (pose stills); the original ignores it
                     await js("[...document.querySelectorAll('button')].find(x=>x.offsetParent&&x.getAttribute('aria-label')==='물').click();1")
+                    if os.environ.get('LP_CAST'):      # continuous phone-size video frames (CSS px), Page.screencast, for ~8 s after the tap
+                        cast.clear(); fr = []; await send('Page.startScreencast', format='jpeg', quality=88, maxWidth=375, maxHeight=812, everyNthFrame=1); t0 = time.time(); clip = None
+                        while time.time() - t0 < 9:
+                            b = await js(BOX)
+                            if b: fr.append([time.time(), b[5]]); clip = clip or ([max(0, b[0] - 60), max(0, b[1] - 60), b[2] - b[0] + 120, b[3] - b[1] + 90] if b[5] is not None and b[5] >= 0 else None)
+                            await asyncio.sleep(0.05)
+                        await send('Page.stopScreencast'); cd = os.path.join(OUT, 'cast_' + kind); os.makedirs(cd)
+                        for k2, (ts, data) in enumerate(cast): open(os.path.join(cd, f'{k2:04d}.jpg'), 'wb').write(base64.b64decode(data))
+                        log['shots'][kind] = {'clip_css': clip, 'cast': [round(c[0], 4) for c in cast], 'frames_seen': fr, 'water_after': await js("document.querySelector('[aria-label^=\"물 \"]')?.getAttribute('aria-label')"), 'errors': await js('window.__errs||[]')}
+                        continue
                     shots = []; t0 = time.time(); clip = None
                     while time.time() - t0 < 14 * SL and (not shots or time.time() - t0 < shots[0][1] + 6 * SL):
                         b = await js(BOX)

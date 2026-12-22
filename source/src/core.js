@@ -44,7 +44,7 @@
       { id: 'hat-tophat', name: 'Mini Top Hat', price: 90, slot: 'head', cat: 'hats' },
       { id: 'neck-velvet', name: 'Velvet Bow Tie', price: 75, slot: 'neck', cat: 'neck' },
       { id: 'neck-check', name: 'Check Bow Tie', price: 75, slot: 'neck', cat: 'neck' },
-      { id: 'neck-bandana', name: 'Red Bandana', price: 75, slot: 'neck', cat: 'neck' },
+      { id: 'neck-bandana', name: 'Red Bandana', price: 75, slot: 'neck', cat: 'neck', hide: true },      // 12/21 owner: no bandanas — not sold, not worn, not drawn; ownership/save kept
       { id: 'kr-mugunghwa', name: 'Mugunghwa Clip', price: 60, slot: 'head', cat: 'korean' },
       { id: 'kr-daenggi', name: 'Daenggi Ribbon', price: 60, slot: 'head', cat: 'korean' },
       { id: 'kr-gat', name: 'Mini Gat', price: 120, slot: 'head', cat: 'korean' },
@@ -616,7 +616,7 @@
       /* 156단계: 액세서리 사기 (한 번만, 계정 전체) · 착용 (지금 펫, 머리 1 + 목 1). 장난감 4종은 buy()로 사고, 산 적이 있으면 착용 가능 */
       accBuy(S, id, now, op, toyAsAcc) {                              // 158단계: 강아지 장난감을 못 쓰는 동물은 장난감을 머리 장식으로만 삼 (놀이 수량 없음)
         upgrade(S); const a = ACC[id];
-        if (!a || a.retired || (a.toy && !toyAsAcc)) return { ok: false, why: 'unknown' };
+        if (!a || a.retired || a.hide || (a.toy && !toyAsAcc)) return { ok: false, why: 'unknown' };
         if (S.acc.own[id]) return { ok: false, why: 'owned' };
         if (S.coins.balance < a.price) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: a.price - S.coins.balance };
         if (!once(S, op, now)) return { ok: false, why: 'dup' };
@@ -638,13 +638,13 @@
       },
       accWear(S, id, on) {
         upgrade(S); const D = S.dog; if (!D) return { ok: false, why: 'nopet' };
-        const a = ACC[id]; if (!a || (on && a.retired)) return { ok: false, why: 'unknown' };
+        const a = ACC[id]; if (!a || (on && (a.retired || a.hide))) return { ok: false, why: 'unknown' };
         if (!S.acc.own[id]) return { ok: false, why: 'notown' };
         const w = S.acc.wear[D.id] = Object.assign({ head: null, neck: null }, S.acc.wear[D.id]);
         if (on) w[a.slot] = id; else if (w[a.slot] === id) w[a.slot] = null;
         return { ok: true, wear: Object.assign({}, w) };
       },
-      accOf(S, petId) { const w = S && S.acc && S.acc.wear && S.acc.wear[petId || (S.dog && S.dog.id)]; return { head: (w && w.head) || null, neck: (w && w.neck) || null }; },
+      accOf(S, petId) { const w = S && S.acc && S.acc.wear && S.acc.wear[petId || (S.dog && S.dog.id)], ok = (id) => (id && !(ACC[id] && ACC[id].hide)) ? id : null; return { head: ok(w && w.head), neck: ok(w && w.neck) }; },      // hidden items stay in the save but are never drawn
       /* 153단계: 공용 목줄 — 한 번 사면 끝 (모든 펫). 잔액 확인·차감·지급을 한 번에 */
       leashBuy(S, color, now, op) {
         upgrade(S); const W = C.walk;
