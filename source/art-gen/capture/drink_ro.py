@@ -16,12 +16,13 @@ def save_for():
     s = dict(base); g = json.loads(s['korean-study-guest-v1'])
     g['dog']['breed'] = BREED; g['dog']['food'] = 95; g['dog']['water'] = 20
     if BABY: g['dog']['xp'] = {'v': 0}
-    g.setdefault('acc', {})['own'] = {'hat-tophat': 1, 'neck-bandana': 1}; g['acc'].setdefault('wear', {})[g['dog']['id']] = {'head': 'hat-tophat', 'neck': 'neck-bandana'}
+    if not os.environ.get('LP_NOACC'):      # LP_NOACC=1: bare pet (Dot: closeups without the scarf)
+        g.setdefault('acc', {})['own'] = {'hat-tophat': 1, 'neck-bandana': 1}; g['acc'].setdefault('wear', {})[g['dog']['id']] = {'head': 'hat-tophat', 'neck': 'neck-bandana'}
     for _sp, _pre in (('cat', 'cat'), ('hamster', 'ham'), ('rabbit', 'rab')):
         g.setdefault('home', {})[_sp] = {'created': 0, 'items': {(_pre + k[3:] if k.startswith('dog.') else k): dict(v, sp=_sp) for k, v in g['home']['dog']['items'].items()}}
     s['korean-study-guest-v1'] = json.dumps(g, ensure_ascii=False); return s
 
-HOOK = "window.__FFL=[];window.__FX={ring:0,bubble:0,drop:0,err:[]};addEventListener('error',e=>__FX.err.push(e.message));addEventListener('unhandledrejection',e=>__FX.err.push(String(e.reason)));addEventListener('lingopet:feeding-frame',e=>__FFL.push([performance.now(),e.detail.frame]));new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{const c=n.style&&n.style.cssText||'';if(n.querySelector&&n.querySelector('.pr-drop'))__FX.drop++;if(/170, 215, 240/.test(c))__FX.bubble++;else if(/border-radius: 50%/.test(c)&&/solid/.test(c))__FX.ring++}))).observe(document.body,{childList:true,subtree:true});1"
+HOOK = "window.__FFL=[];window.__FX={ring:0,bubble:0,drop:0,err:[]};addEventListener('error',e=>__FX.err.push(e.message));addEventListener('unhandledrejection',e=>__FX.err.push(String(e.reason)));addEventListener('lingopet:feeding-frame',e=>__FFL.push([performance.now(),e.detail.frame]));new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n0=>[n0,...(n0.querySelectorAll?n0.querySelectorAll('span'):[])].forEach(n=>{const c=n.style&&n.style.cssText||'';if(n.querySelector&&n.querySelector('.pr-drop'))__FX.drop++;if(/170, 215, 240/.test(c))__FX.bubble++;else if(/border-radius: 50%/.test(c)&&/solid/.test(c))__FX.ring++})))).observe(document.body,{childList:true,subtree:true});1"
 BOX = """(()=>{const d=document.querySelector('.rm-dog'),r=d.getBoundingClientRect();const w=[...document.querySelectorAll('.rm-room [data-id*="bowl"], .rm-room [data-id*="water"], .rm-room [data-id*="bottle"]')].map(e=>e.getBoundingClientRect()).filter(b=>b.width);
  let x0=r.left,y0=r.top,x1=r.right,y1=r.bottom;for(const b of w){if(Math.abs(b.left-r.left)<260){x0=Math.min(x0,b.left);y0=Math.min(y0,b.top);x1=Math.max(x1,b.right);y1=Math.max(y1,b.bottom)}}
  return [x0,y0,x1,y1,performance.now(),(__FFL.at(-1)||[0,-1])[1]]})()"""
@@ -62,10 +63,10 @@ async def main():
                         r = await js(DISMISS) or {}
                         if not r.get('covered') and not r.get('clicked') and k > 2: break
                         await asyncio.sleep(0.8)
-                    await asyncio.sleep(1.5); await js(HOOK)
+                    await asyncio.sleep(1.5); await js(HOOK); SL = float(os.environ.get('LP_FEEDSLOW', '1')); await js(f'window.__lpSlow={SL};1')      # trial page only (pose stills); the original ignores it
                     await js("[...document.querySelectorAll('button')].find(x=>x.offsetParent&&x.getAttribute('aria-label')==='물').click();1")
                     shots = []; t0 = time.time(); clip = None
-                    while time.time() - t0 < 14 and (not shots or time.time() - t0 < shots[0][1] + 6):
+                    while time.time() - t0 < 14 * SL and (not shots or time.time() - t0 < shots[0][1] + 6 * SL):
                         b = await js(BOX)
                         if b and clip is None and b[5] is not None and b[5] >= 0: clip = [max(0, b[0] - 60), max(0, b[1] - 60), b[2] - b[0] + 120, b[3] - b[1] + 90]      # fixed once the first drinking pose shows (pet at the water)
                         if clip:

@@ -16,7 +16,8 @@ TSC = float(sys.argv[4]) if len(sys.argv) > 4 else 0.62
 RIG = os.path.join(T, 'source/art-gen/maltese-pilot/rig'); OUTA = os.path.join(T, 'assets/trial')
 J = json.load(open(os.path.join(T, 'assets/room-feed/frames.json'), encoding='utf-8'))
 ORIG = J['actions'][f'{PET}@young']['water']; S = J['size']; RG = ORIG['rig']; PAD = ORIG['padding']
-outs = [os.path.join(OUTA, f'{PET}-y6-water.webp'), os.path.join(OUTA, f'{PET}-y6-water-headmask.webp'), os.path.join(OUTA, f'{PET}-drink6.json')]
+TAG = os.environ.get('LP_TAG', '6')      # round-02 REVISE writes y7 / drink7 (new files; the reviewed y6 set stays as it was)
+outs = [os.path.join(OUTA, f'{PET}-y{TAG}-water.webp'), os.path.join(OUTA, f'{PET}-y{TAG}-water-headmask.webp'), os.path.join(OUTA, f'{PET}-drink{TAG}.json')]
 for p in outs: assert not os.path.exists(p), 'never overwrite ' + p
 
 cols0 = Image.open(os.path.join(T, ORIG['src'])).size[0] // S
@@ -42,11 +43,61 @@ head_hard = (np.asarray(m) > 127) & (alpha > 0.02)
 hb = ndi.binary_erosion(head_hard & (alpha > 0.6), iterations=2); lb, nb = ndi.label(hb)
 big = lb == (1 + int(np.argmax(ndi.sum(hb, lb, range(1, nb + 1)))))
 head_hard &= ~ndi.binary_dilation(hb & ~big, iterations=7)            # tail tips etc. the outline also encloses stay on the body
+_L = rgba[..., :3].mean(-1); _thr = np.median(_L[head_hard & (alpha > .95)]) - 10
+for _x in range(S):        # the real chin: from the bottom of the cut upwards, darker chest fur / see-through fringe goes back to the body
+    _ys = np.where(head_hard[:, _x])[0]
+    if not len(_ys) or _ys[-1] + 3 >= S or alpha[_ys[-1] + 3, _x] < 0.9: continue      # only where the chest is right below
+    for _y in _ys[::-1][:40]:
+        if _L[_y, _x] < _thr or alpha[_y, _x] < 0.6: head_hard[_y, _x] = False
+        else: break
 body_reg = ~head_hard & (alpha > 0.5); d_body = ndi.distance_transform_edt(~body_reg)      # distance to the body fur: only the neck seam overlaps (no ring along the head's outer outline)
-head_a = alpha * np.where(head_hard, np.clip(d_body / 10, 0, 1), 0); body_a = alpha * np.where(head_hard, np.clip(1 - (d_body - 12) / 2, 0, 1), 1)
+_lum0 = rgba[..., :3].mean(-1); head_a = alpha * np.where(head_hard & ~((d_body < 7) & (_lum0 < np.median(_lum0[head_hard & (alpha > .95)]) - 12)), np.clip((d_body - 1) / 2, 0, 1), 0);      # crisp chin edge (no see-through fur fringe, no dark chest pixels); the rebuilt neck dome lies under it
+body_a = alpha * np.where(head_hard, np.clip(1 - (d_body - 12) / 2, 0, 1), 1)
 lum = rgba[..., :3].mean(-1); fur = np.median(lum[(alpha > 0.95) & ~head_hard]); near = ndi.distance_transform_edt(~head_hard) < 30
 body_a = np.where(near & (lum > fur + 35), 0, body_a)      # light rim pixels of the old head edge would show as a sliver once the head moves
+# round-02 drinking REVISE (Dot 3e2cbfb): the head cut left a flat cut-out edge on the body. Rebuild the hidden neck/shoulder as a
+# rounded dome on the body layer (the body alone must look whole), coloured from the body's own fur just below the cut.
+NECK_H = float(os.environ.get('LP_NECKH', 64))
+_top = np.full(S, -1); _cols = []
+for x in range(S):
+    ys = np.where(body_reg[:, x])[0]
+    if len(ys) and ys[0] > 3 and head_hard[max(0, ys[0] - 4), x]: _top[x] = ys[0]; _cols.append(x)
+xl, xr = min(_cols), max(_cols); cut = ndi.median_filter(np.interp(np.arange(S), _cols, _top[_cols]), 9)
+Yg = np.arange(S, dtype=np.float32)[:, None]; Xg = np.arange(S)[None, :]
+uu = np.clip((Xg - xl) / max(1, xr - xl), 0, 1); yt = cut[None, :] - NECK_H * (np.sin(np.pi * uu) ** 1.4)
+inx = (Xg >= xl) & (Xg <= xr)
+dome = np.clip(Yg - yt + 0.5, 0, 1) * inx * (Yg < cut[None, :] + 16)
+lumb = rgba[..., :3].mean(-1)
+src_m = (body_reg & (Yg > cut[None, :] + 4) & (Yg < cut[None, :] + 90) & (np.abs(lumb - fur) < 14)).astype(np.float32)
+_fillc = np.stack([ndi.gaussian_filter(rgba[..., c] / 255 * src_m, 26) / np.maximum(ndi.gaussian_filter(src_m, 26), 1e-4) for c in range(3)], -1)
+_hf = rgba[..., :3] / 255 - np.stack([ndi.gaussian_filter(rgba[..., c] / 255, 3) for c in range(3)], -1)
+_tex = np.roll(_hf, -110, axis=0) * 0.8        # fur grain from the chest below, moved up
+wfill = dome * np.clip((cut[None, :] + 16 - Yg) / 10, 0, 1)        # new fur fades into the original fur over 10 px below the old cut
+_dm = dome > 0
+rgba[..., :3] = np.where(_dm[..., None], (np.clip(_fillc + _tex, 0, 1) * 255) * wfill[..., None] + rgba[..., :3] * (1 - wfill[..., None]), rgba[..., :3])
+body_a = np.where(_dm, np.maximum(dome, body_a * (Yg >= cut[None, :])), body_a)
+body_a = np.where(~head_hard & ~_dm & (alpha <= 0.5) & (d_body > 3), 0, body_a)        # the head's outer anti-alias rim is not bodydef premul(a): b = a.copy(); b[..., :3] *= b[..., 3:4]; return b
 def premul(a): b = a.copy(); b[..., :3] *= b[..., 3:4]; return b
+_seam = ndi.binary_dilation(head_hard, iterations=26) & (Yg < cut.max() + 20)        # round off the cut's corner tabs where the dome meets the back and chest
+_op = ndi.grey_opening(body_a, footprint=(np.hypot(*np.mgrid[-9:10, -9:10]) <= 9))
+body_a = np.where(_seam, np.minimum(body_a, ndi.gaussian_filter(_op, 1.0)), body_a)
+body_a = np.where(head_hard & ~_dm & (Yg < cut[None, :] + 2), 0, body_a)        # above the old cut only the rebuilt dome belongs to the body
+body_a = np.where(_seam & ~_dm & (rgba[..., :3].mean(-1) > fur + 12), 0, body_a)        # pale outline rim left at the cut corners
+# one clean, smooth top outline over the whole neck/shoulder (no step where the dome meets the back, no jagged rim)
+_xa, _xb = max(0, xl - 70), min(S, xr + 25); _top0 = np.full(S, float(S))
+for _x in range(_xa, _xb):
+    _r = np.where(body_a[:, _x] > 0.5)[0]
+    if len(_r): _top0[_x] = _r[0]
+_seg = _top0[_xa:_xb]; _T = _seg.copy(); _ok = _seg < S
+_X = np.arange(_xa, _xb); _w = np.clip((_X - _xa) / max(1, xl - 20 - _xa), 0, 1) * np.clip((_xb - _X) / 25, 0, 1); _w = _w * _w * (3 - 2 * _w)
+_T[_ok] = ndi.gaussian_filter1d(_seg[_ok], 3); _T[_ok] = np.minimum(_seg[_ok], _seg[_ok] - _w[_ok] * (_seg[_ok] - np.minimum(_seg[_ok], ndi.gaussian_filter1d(_seg[_ok], 12))))      # tapered: untouched at both ends
+for _j, _x in enumerate(range(_xa, _xb)):
+    if not _ok[_j] or _w[_j] <= 0 or not (0.5 < _seg[_j] - _T[_j] < 30): continue        # only raise a dip; never fill down a side edge
+    _y0 = int(_T[_j]) - 2; _y1 = int(_seg[_j]) + 6
+    _ys = np.arange(_y0, _y1); _new = np.clip(_ys - _T[_j] + 0.5, 0, 1)
+    _gap = body_a[_ys, _x] < 0.5
+    rgba[_ys[_gap], _x, :3] = np.clip(_fillc[_ys[_gap], _x] + _tex[_ys[_gap], _x], 0, 1) * 255
+    body_a[_ys, _x] = np.maximum(body_a[_ys, _x], _new)
 def part(a): o = rgba.copy() / 255; o[..., 3] = a; return premul(o)
 HEAD, BODY = part(head_a), part(body_a)
 _cl = ndi.grey_closing(BODY[..., 3], size=(11, 11)); _fill = near & (_cl > BODY[..., 3] + 0.08)      # thin see-through gaps at the seam read as a light line: fill them with fur
@@ -133,7 +184,7 @@ for i, (name, rot, m_to, ext, ang, sw) in enumerate(WATER):
     frames.append({'name': name, 'mouth': [round(float(v), 4) for v in c2s(info['mouth'])], 'touch': [round(float(v), 4) for v in c2s(info['touch'])],
                    'neck': [round(float(v), 4) for v in c2s(pt(R, t, NECK))], 'headBox': bbox(img), 'rows': rows_of(img, YS), 'bodyRows': BODY_ROWS,
                    'transform': [0, 0, 0], 'headMatrix': [round(float(R[0, 0]), 5), round(float(R[1, 0]), 5), round(float(R[0, 1]), 5), round(float(R[1, 1]), 5), round(float(t[0] / S), 5), round(float(t[1] / S), 5)]})
-src = f'assets/trial/{PET}-y6-water.webp'
+src = f'assets/trial/{PET}-y{TAG}-water.webp'
 Image.fromarray(sheet, 'RGBA').save(os.path.join(T, src), lossless=False, quality=92, method=6, alpha_quality=100)
 Image.fromarray(np.stack([np.zeros_like(mask)] * 3 + [mask], -1), 'RGBA').save(outs[1], quality=80, alpha_quality=80, method=6)
 d = {k2: v for k2, v in ORIG.items() if k2 not in ('frames', 'src', 'rig')}; d.update({'src': src, 'grid': [cols, rows], 'sequence': SEQ, 'frames': frames, 'ownTongue': True})
@@ -141,5 +192,5 @@ json.dump({'size': S, 'actions': {'water': d}}, open(outs[2], 'w'), separators=(
 w = 300; pv = Image.new('RGB', (cols * w, rows * w), (238, 226, 204))
 for i in range(len(WATER)):
     c = Image.fromarray(sheet[(i // cols) * S:(i // cols + 1) * S, (i % cols) * S:(i % cols + 1) * S], 'RGBA').resize((w, w), Image.LANCZOS); pv.paste(c, ((i % cols) * w, (i // cols) * w), c)
-pv.save(os.path.join(RIG, f'{PET}_poses6_water.png'))
+pv.save(os.path.join(RIG, f'{PET}_poses{TAG}_water.png'))
 print(PET, 'feet', FEET, 'neck', NECK.round(1), [(f['name'], f['mouth'], f['touch']) for f in frames])

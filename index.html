@@ -15133,9 +15133,12 @@ const Pet = (() => {
               }
             } else if (true) {      // rollout: every pet; round-04 (Dot): each lap ripples the water where the tongue touches it
               for (const [k,col] of [[0,'rgba(255,255,255,.95)'],[1,'rgba(96,170,214,.85)']]) {      // round-06: two rings, white + blue, bigger, so the lap is readable at phone size
-                const ring = h('span','pt'); ring.style.cssText = `left:${contact[0]}px;top:${contact[1]}px;width:20px;height:6px;margin:-3px 0 0 -10px;border:2px solid ${col};border-radius:50%;pointer-events:none`;
-                room.fx.append(ring); made.push(ring);
-                ring.animate([{transform:'scale(.35)',opacity:1},{transform:'scale(2.4)',opacity:0}],{duration:520,delay:k*120,easing:'ease-out',fill:'both'}).onfinish = () => ring.remove();
+                // round-02 drinking REVISE (Dot): the ripple stays on the water surface: rings are clipped to the bowl's water opening
+                const ox = currentSpot.cx, oy = currentSpot.cy, rx = (currentSpot.rx || 12) * .94, ry = (currentSpot.ry || 4) * .94, pool = h('span','pt');
+                pool.style.cssText = `left:${ox - rx}px;top:${oy - ry}px;width:${rx * 2}px;height:${ry * 2}px;border-radius:50%;overflow:hidden;pointer-events:none;display:block`;
+                const ring = h('span','pt'); ring.style.cssText = `left:${contact[0] - (ox - rx)}px;top:${Math.min(oy + ry * .5, Math.max(oy - ry * .5, contact[1])) - (oy - ry)}px;width:20px;height:6px;margin:-3px 0 0 -10px;border:2px solid ${col};border-radius:50%;pointer-events:none`;
+                pool.append(ring); room.fx.append(pool); made.push(pool);
+                ring.animate([{transform:'scale(.35)',opacity:1},{transform:'scale(2.4)',opacity:0}],{duration:520,delay:k*120,easing:'ease-out',fill:'both'}).onfinish = () => pool.remove();
               }
             }
             particle(px,py,'<i class="pr-drop" style="width:3px;height:4px"></i>','',-direction*5,-8,260);
