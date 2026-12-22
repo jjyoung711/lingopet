@@ -24,11 +24,13 @@ g['outfits'] = {'basic': 1}; g['dog']['outfit'] = 'basic'
 g.setdefault('acc', {})['own'] = {'ball': 1, 'hat-tophat': 1}; g['acc'].setdefault('wear', {})[g['dog']['id']] = {'head': 'hat-tophat', 'neck': None}
 g['inv']['ball'] = 2; g['owned']['collar'] = 1
 g['purchases'] = [{'t': int(time.time() * 1000) - 86400000, 'id': 'basic', 'price': 60}, {'t': int(time.time() * 1000) - 86000000, 'id': 'ball', 'price': 24}]
+if os.environ.get('LP_FRESH'):      # stage 7e (Dot 0c9acae): fresh timestamps + distinctive nonzero gauges/XP, so a reset or wrong decay would show
+    now = int(time.time() * 1000); d = g['dog']; d.update(at=now, food=63, water=71, petClean=58, roomClean=66, aff=46); d['xp'].update(v=123, at=now, seg=now, nx=now + 86400000); g['savedAt'] = now
 save[KEY] = json.dumps(g, ensure_ascii=False)
 DISMISS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dismiss.js'), encoding='utf-8').read()
 STATE = """(async()=>{const S=JSON.parse(localStorage.getItem('%s')||'{}');const r=await navigator.serviceWorker.getRegistration();
  const ck=await caches.keys();return {appVer:window.__APP_VER||null,ctrl:!!navigator.serviceWorker.controller,sw:r&&r.active?r.active.state:null,
- caches:ck,coins:S.coins&&S.coins.balance,food:S.dog&&Math.round(S.dog.food),water:S.dog&&Math.round(S.dog.water),outfits:S.outfits,outfit:S.dog&&(S.dog.outfit||null),
+ caches:ck,coins:S.coins&&S.coins.balance,food:S.dog&&+(+S.dog.food).toFixed(2),water:S.dog&&+(+S.dog.water).toFixed(2),petClean:S.dog&&+(+S.dog.petClean).toFixed(2),roomClean:S.dog&&+(+S.dog.roomClean).toFixed(2),aff:S.dog&&+(+S.dog.aff).toFixed(2),xp:S.dog&&S.dog.xp&&S.dog.xp.v,dogAt:S.dog&&S.dog.at,now:Date.now(),outfits:S.outfits,outfit:S.dog&&(S.dog.outfit||null),
  outfitHidden:S.dog&&(S.dog.outfitHidden||null),accOwn:S.acc&&S.acc.own,accWear:S.acc&&S.acc.wear,ball:S.inv&&S.inv.ball,purchases:(S.purchases||[]).map(x=>x.id),
  wearShop:!!document.querySelector('[data-outfit-snapshot]:not([data-outfit-snapshot=""])'),
  wearButtons:[...document.querySelectorAll('button,[role=button]')].filter(b=>b.offsetParent&&/옷|Outfit|Wardrobe|입히기|Wear/.test((b.getAttribute('aria-label')||'')+b.textContent)).map(b=>(b.getAttribute('aria-label')||b.textContent).trim().slice(0,30))}})()""" % KEY
@@ -68,8 +70,8 @@ async def main():
                 await send('Page.navigate', url=BASE); await asyncio.sleep(6); await send('Page.reload'); await asyncio.sleep(8); await js(DISMISS)
                 res['A_main'] = await js(STATE); await shot('A_main.jpg')
                 # phase B: the server now serves the candidate; the user just reopens / reloads the app
-                ROOT[0] = CAND; t0 = time.time(); tries = []
-                for k in range(6):
+                ROOT[0] = MAIN if os.environ.get('LP_CONTROL') else CAND; t0 = time.time(); tries = []      # LP_CONTROL: same reloads but no update (normal decay baseline)
+                for k in range(1 if os.environ.get('LP_CONTROL') else 6):
                     await send('Page.reload'); await asyncio.sleep(8); st = await js(STATE); tries.append([round(time.time() - t0, 1), st and st['appVer'], st and st['ctrl'], st and st['caches']])
                     if st and st['appVer'] == '12.77.18' and st['ctrl'] and any('12.77.18' in c for c in st['caches']): break
                 res['B_tries'] = tries; await js(DISMISS); res['B_cand'] = await js(STATE); await shot('B_cand.jpg')
