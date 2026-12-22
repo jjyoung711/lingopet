@@ -143,7 +143,7 @@
       layer.remove();
       back?.remove();
       jaw?.remove();
-      if (window.LPTrial && (!art.kind || window.LPTrial.on?.(art.breed))) window.LPTrial.rewarm?.();      // trial round-05: the clip sheet back in memory before the next blink
+      if (window.LPTrial && (!art.kind || window.LPTrial.on?.(art.breed) || /\/trial\//.test(art.src || ''))) window.LPTrial.rewarm?.();      // trial round-05: the clip sheet back in memory before the next blink
     }
 
     return {show, remove, layer};

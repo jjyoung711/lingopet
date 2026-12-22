@@ -128,7 +128,7 @@
   const warmed = new Set();
   function warmClip(clip) {
     const url = getComputedStyle(clip).backgroundImage;
-    if (!url || url === 'none' || warmed.has(url) || !/maltese/.test(url)) return;
+    if (!url || url === 'none' || warmed.has(url) || !/maltese|british/.test(url)) return;      // drinking rev3 (Dot f593729): the cat's water poses evict its clip sheet too
     warmed.add(url);
     const w = clip.cloneNode(false);
     w.hidden = false; w.removeAttribute('data-f');
@@ -151,10 +151,10 @@
   let coldUntil = 0;
   function rewarm() {
     const c = document.querySelector('.rm-dog .pet-clip'), u = c && getComputedStyle(c).backgroundImage;
-    if (!u || u === 'none' || !/maltese/.test(u)) return;
+    if (!u || u === 'none' || !/maltese|british/.test(u)) return;
     coldUntil = performance.now() + 700; warm(u.slice(5, -2));
   }
-  const clipCold = (pid) => on(pid) && performance.now() < coldUntil;
+  const clipCold = (pid) => (on(pid) || pid === 'british') && performance.now() < coldUntil;
   // round-06 (Dot): food chews with a moving lower jaw (player.js)
   // rollout round-02 drinking pilot (Dot 19:24 ET): other pets' young WATER poses from the same rig (tools/rig_drink6.py); the rest stays original
   const DRINK6 = { british: 'british-drink7.json', maltese: 'maltese-feed7.json' }, drinkJson = {};      // round-02 REVISE (3e2cbfb): y7 = rebuilt neck/shoulder on the body layer; maltese food stays on feed6

@@ -2198,10 +2198,10 @@ const Pet = (() => {
       const [shape, shine] = el.querySelectorAll('path');
       return {
         el,
-        draw(mouth, target, width, facing, nozzle, extent) {
+        draw(mouth, target, width, facing, nozzle, extent, fat = 1) {
           const dx = target[0] - mouth[0], dy = target[1] - mouth[1], dist = Math.hypot(dx,dy);
           const length = Math.min(width * (nozzle ? .047 : .067), Math.max(width * .027, dist + width * .022)) * extent;
-          const thick = clamp2(width * .009, [.65, 2]);
+          const thick = clamp2(width * .009 * fat, [.65, 2 * fat]);
           const xDirection = dist > 2 ? dx / dist : facing * .48;
           const yDirection = dist > 2 ? dy / dist : nozzle ? -.32 : .87;
           const turn = Math.atan2(yDirection,xDirection) * 180 / Math.PI;
@@ -2257,6 +2257,10 @@ const Pet = (() => {
         if (fill) room.furn.append(fill);
       }
       const tongue = art.kind === 'water' && !art.ownTongue ? feedingTongue(room.fx) : null;   // trial: poses that carry their own tongue skip the drawn one
+      // drinking rev3 (Dot f593729): the maltese trial stance cannot come closer without hiding the bowl, so its drawn tongue stopped
+      // at the bowl wall. At contact / lap_down a short tip in the same pink carries it over the rim into the water; the lap ripple starts there.
+      const tip = art.kind === 'water' && art.ownTongue && art.breed === 'maltese' && /\/trial\//.test(art.src || '') ? feedingTongue(room.fx) : null;
+      let lapAt = null;
       // 햄스터: 고개를 숙이지 않고 서서 씨앗을 양손으로 쥐고 오물오물 먹음 (hold = frames.json 의 손 위치·순서)
       const hold = art.kind === 'food' ? art.hold : null;
       const seed = hold ? h('span','lp-seed st','') : null;
@@ -2273,7 +2277,7 @@ const Pet = (() => {
         closed = true;
         hov?.remove(); hatTop?.remove(); room.body.querySelectorAll('.pa-it').forEach(it => { it.style.visibility = ''; });
         actor.remove();
-        tongue?.el.remove();
+        tongue?.el.remove(); tip?.el.remove();
         seed?.remove();
         if (behindBowl) {
           bowlParent?.append(spot.el);
@@ -2337,7 +2341,16 @@ const Pet = (() => {
           if (lick) tongueTip = tongue.draw(mouth,plan.contact,width,plan.facing,spot.type==='nozzle',lick);
           else tongue.el.hidden = true;
         }
-        const touch = tongueTip || (frame.touch ? [origin[0]+plan.dir*frame.touch[0]*width, origin[1]+frame.touch[1]*height] : mouth);
+        let touch = tongueTip || (frame.touch ? [origin[0]+plan.dir*frame.touch[0]*width, origin[1]+frame.touch[1]*height] : mouth);
+        if (tip) {
+          const wet = frame.name === 'lap_down' ? .55 : frame.name === 'contact' ? .75 : 0;      // how far into the water: lap_down reaches deeper
+          if (wet) {
+            const s0 = [touch[0], touch[1] - 1.2], side = Math.sign(s0[0] - spot.cx) || 1;
+            const end = [spot.cx + side * (spot.rx || 8) * wet, spot.cy + (spot.ry || 2) * (frame.name === 'lap_down' ? .2 : -.2)];
+            const dist = Math.hypot(end[0] - s0[0], end[1] - s0[1]), L0 = Math.min(width * .067, Math.max(width * .027, dist + width * .022));
+            touch = lapAt = tip.draw(s0, end, width, plan.facing, false, Math.min(1, (dist + .6) / L0), 1.35);      // as wide as the drawn tongue
+          } else { tip.el.hidden = true; lapAt = null; }
+        }
         const detail = {
           kind:art.kind, age:art.age, breed:art.breed, frame:index,
           assetWidth:art.size,assetHeight:art.size, bodyScale:1, mouth, contact:plan.contact,
@@ -2441,7 +2454,7 @@ const Pet = (() => {
             if (!alive()) return false;
             const lap = art.kind === 'water' ? (i === 0 ? 1 : i === 1 ? .32 : 0) : 0;
             show(index,lap);
-            if (i === 0) onPulse?.({x:mouth[0],y:mouth[1],contact:plan.contact, level:Math.max(.03,1-(bite+1)*.31),index:bite,kind:art.kind});
+            if (i === 0) onPulse?.({x:mouth[0],y:mouth[1],contact:lapAt || plan.contact, level:Math.max(.03,1-(bite+1)*.31),index:bite,kind:art.kind});
             await wait([110,140,170][i] || 116);
           }
         }
