@@ -1281,7 +1281,7 @@ const Pet = (() => {
       if (!E || !E.body) return;
       const t = temp.map((c) => (c === 'happy' ? 'perk' : c)).filter((c) => MOTION.includes(c));
       E.body.setAttribute('class', ['pet-body', ...new Set(t), motion].join(' ').trim());
-      E.dog.classList.toggle('collar', !!(Pet.S.owned.collar && Pet.S.wear.collar));
+      E.dog.classList.toggle('collar', !!(Pet.S.owned.collar && Pet.S.wear.collar && !PET_CONFIG.accOff));
     }
     /* 표정: 지금 능력치(경과 시간 반영)로 고름. 바뀔 때만 칸을 옮기므로 깜빡이지 않음 */
     function setExpr() {
@@ -4008,7 +4008,7 @@ const Pet = (() => {
      가구는 한 번만 결제하는 영구 소유품. 사면 빈 추천 자리에 바로 놓이고, 집에 들어가면 보임 */
   UI_ICON_SRC.stash = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#F7C873"/><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3z" fill="#E59A3C"/><path d="M9.5 12h5" stroke="#8A5A1C" stroke-width="2" stroke-linecap="round"/></svg>');      // 보관 탭: 보관 버튼과 같은 상자 그림
   const SHOP_TAB_IC = { care: 'food', furniture: 'bed', toys: 'toys', decor: 'decor', wear: 'hat', farm: 'potato', mine: 'stash' };      // 탭은 글자 없이 앱 그림 (ui_icons_shop.js)
-  const SHOP_TABS = [['care', 'Care'], ['toys', 'Toys'], ['furniture', 'Furniture'], ['decor', 'Decor'], ['wear', 'Wear'], ['farm', 'Farm'], ['mine', 'Storage']];      // 298단계: Accessories → Wear · My Items → Storage      // 158단계: 착용하는 것은 모두 Accessories
+  const SHOP_TABS = [['care', 'Care'], ['toys', 'Toys'], ['furniture', 'Furniture'], ['decor', 'Decor'], ['wear', 'Wear'], ['farm', 'Farm'], ['mine', 'Storage']].filter(([k]) => k !== 'wear' || !PET_CONFIG.accOff);      // 12/22: no Wear tab while accessories are off      // 298단계: Accessories → Wear · My Items → Storage      // 158단계: 착용하는 것은 모두 Accessories
   /* 자리 고르기: 놓을 수 있는 자리만. 다른 물건이 있으면 그 물건은 보관함으로 */
   const SlotSheet = (() => {
     let el = null;
@@ -4370,7 +4370,7 @@ const Pet = (() => {
             // 158단계: 목줄·똥봉투는 산책하기 화면에서만 보이고 삼 (가게에는 없음)
             if (Shop.focus === 'bible') { Shop.focus = null; bc.classList.add('flash'); requestAnimationFrame(() => { try { bc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { bc.scrollIntoView(); } }); }
           }
-          else if (Shop.tab === 'wear') { body.appendChild(wearTab()); return; }
+          else if (Shop.tab === 'wear' && !PET_CONFIG.accOff) { body.appendChild(wearTab()); return; }
           else if (Shop.tab === 'toys') PET_CONFIG.items.filter((it) => it.kind === 'toy' && canPlayToy(it, sp)).map((it, k) => [it, k]).sort((a, b) => PetCore.priceOf(a[0], sp) - PetCore.priceOf(b[0], sp) || a[1] - b[1]).forEach(([it], i) => grid.appendChild(toyCard(it, i)));      // 228단계: 싼 것부터
           else if (Shop.tab === 'furniture') {
             if (Shop.focus === 'bowl') Shop.place = 'room';      // 방 그릇으로 가는 길은 Room
