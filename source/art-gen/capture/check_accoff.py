@@ -64,7 +64,12 @@ async def main():
                     await asyncio.sleep(0.8)
                 await asyncio.sleep(1.5); res['second_save_clip_check'] = await js(PROBE); await shot('2_clip_check_save.png')
                 res['save_records'] = await js("(()=>{const g=JSON.parse(localStorage.getItem('%s'));return {own:g.acc&&g.acc.own,wear:g.acc&&g.acc.wear,collar:[g.owned&&g.owned.collar,g.wear&&g.wear.collar]}})()" % KEY)
-                res['shop_tabs'] = await js("(async()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/^(Shop|상점)$/.test((x.getAttribute('aria-label')||x.textContent||'').trim()));if(b){b.click();await new Promise(r=>setTimeout(r,1200))}return [...document.querySelectorAll('[role=tab],.sh-tab,.tab')].filter(x=>x.offsetParent).map(x=>x.textContent.trim()).slice(0,12)})()")
+                res['toy_core'] = await js(CORE + "const S4=JSON.parse(JSON.stringify(S));S4.coins.balance=999;const b=C.buy(S4,'ball',Date.now(),'tb');const n=S4.inv&&S4.inv.ball;let u;try{u=C.toyUse(S4,'ball',Date.now(),[], 'tu')}catch(e){u='EXC '+e.message}return {buyBall:b,invBall:n,toyUse:u}})()")
+                res['shop_btns'] = await js("[...document.querySelectorAll('button')].filter(x=>x.offsetParent).map(x=>x.getAttribute('aria-label')||'').filter(Boolean).slice(0,40)")
+                res['shop_open'] = await js("(async()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/shop|상점|샵|store/i.test(x.getAttribute('aria-label')||''));if(!b)return 'no shop button';b.click();await new Promise(r=>setTimeout(r,1500));return [...document.querySelectorAll('button')].filter(x=>x.offsetParent).map(x=>(x.textContent||'').trim()).filter(t=>t&&t.length<14).slice(0,30)})()")
+                await shot('3_shop.png')
+                res['storage_tab'] = await js("(async()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/Storage|보관함/.test((x.getAttribute('aria-label')||x.textContent||'').trim()));if(!b)return 'no storage tab';b.click();await new Promise(r=>setTimeout(r,1000));return {cards:document.querySelectorAll('.shop-grid > *').length, accShown:/(hat-|neck-|clip-|band-)[a-z]/.test(document.body.innerHTML.slice(document.body.innerHTML.indexOf('shop-grid')))}})()")
+                await shot('4_storage.png')
                 res['errors'] = await js('window.__errs||[]')
                 pt.cancel()
     finally:
