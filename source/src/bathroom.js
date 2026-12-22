@@ -84,7 +84,7 @@
     function accLayer(g, ctx) {
       const S = g.scene; if (!S || !S.ready || typeof ACC_META === 'undefined') return;
       if (S.trial) return;      // trial round-06 (Dot): accessories stay hidden through the whole bath (tub jumps too), back in the room after
-      const wear = g.wear; if (!wear || (!wear.head && !wear.neck)) return;
+      const wear = g.wear; if (!wear || (!wear.head && !wear.neck) || g.flow.phase !== 'idle') return;      // 12.77.17: 샤워를 시작하면 끝날 때까지 머리·목 액세서리 숨김
       const cfg = S.config, f = g.flow.pose(), crop = cfg.variant.frames[f.frame], b = S.petBounds; if (!crop || !b) return;
       const at = crop.wear; if (!at) return;
       const ink = crop.ink, imW = b.w / (ink[2] - ink[0]), x0 = b.cx - imW * (ink[0] + ink[2]) / 2, y0 = b.cy - imW * (ink[1] + ink[3]) / 2;
