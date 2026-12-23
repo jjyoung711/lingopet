@@ -117,6 +117,13 @@
         const r = g.flow.result; if (r && r.gain) { const n = document.createElement('span'); n.className = 'bth-gain'; n.innerHTML = (typeof UIC === 'function' ? UIC('clean') : '') + `<b>+${r.gain}</b>`; msg(n, 'ok'); } else msg('');
         try { if (typeof Voice !== 'undefined') Voice.bark(Pet.S.dog.breed); } catch (e) { /* 무시 */ }
         paintN();
+        // The completed care transaction is already committed. Show its
+        // confirmation briefly, then return to the actual pet room automatically.
+        g.go.hidden = true;
+        clearTimeout(g.returnT);
+        g.returnT = setTimeout(() => {
+          if (G === g && g.flow?.phase === 'done') Shell.go(Room, {});
+        }, 700);
       }
       if (ph === 'refused') { const r = g.flow.result || {}; msg(r.why === 'full' ? 'Already clean!' : r.why === 'pet' ? '' : 'Not now.'); }
     }
@@ -241,7 +248,7 @@
       },
       unmount() {
         const g = G; G = null; if (!g) return;
-        cancelAnimationFrame(g.raf); clearTimeout(g.splashT); if (g.ro) g.ro.disconnect();
+        cancelAnimationFrame(g.raf); clearTimeout(g.splashT); clearTimeout(g.returnT); if (g.ro) g.ro.disconnect();
         if (g.loopS) { try { g.loopS.stop(); } catch (e) { /* 무시 */ } }
         document.removeEventListener('visibilitychange', g.vis);
         if (g.flow) g.flow.cancel();      // 저장 중(saving)이면 그대로 마무리됨 · 그 밖에는 아무것도 쓰지 않음
