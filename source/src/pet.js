@@ -2163,22 +2163,97 @@ const Pet = (() => {
           if (near && near.clear && near.gap < plan.gap) plan = {...near, occlude:.22};
         }
       }
+      if(plan) plan.feedTargetId=spot.el?.dataset.id;
+      // The closest mouth position can land on another furniture footprint.
+      // Try the opposite side of the bowl before asking the player to move it.
+      if (plan && spot.type === 'bowl' && !NO_FLIP.has(PID) && !feedingPathSteps(plan,E)) {
+        const alt = placement.plan({...geometry, frames:art.frames, spot,
+          directions:[-plan.dir], currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind==='food'});
+        if(alt) alt.feedTargetId=spot.el?.dataset.id;
+        if (alt && feedingSpace(alt,spot) && feedingPathSteps(alt,E)) plan=alt;
+      }
       if (window.__feed) window.__feed.plan = plan ? {
         cx:plan.cx,feet:plan.feet,dir:plan.dir,gap:plan.gap,bodyOverlap:plan.bodyOverlap,bodyWallOverlap:plan.bodyWallOverlap,
         overlap:plan.overlap,solidOverlap:plan.solidOverlap,faceCoreOverlap:plan.faceCoreOverlap,visiblePropFraction:plan.visiblePropFraction,route:plan.route,contact:plan.contact,sprite:geometry.sprite,actor:geometry.actor,
       } : null;
       return plan;
     }
+    // Route the actual foot anchor around solid furnishings. The feeding pose
+    // flag must never make the approach ignore furniture.
+    function feedingDetour(from, to, plan, room) {
+      const board = stageBox(), margin = typeof plan.margin === 'number' ? plan.margin : reach() * .7;
+      const bottom = room.bar?.getBoundingClientRect()?.top;
+      const left = Math.min(from[0],to[0],margin), right = Math.max(from[0],to[0],board.width-margin);
+      const top = Math.min(from[1],to[1],board.height*.52), floor = Math.max(from[1],to[1],Math.min(board.height-4,Number.isFinite(bottom)?bottom-board.top-5:board.height-4));
+      const pad = dogW()*.3;
+      const blocks = [];
+      for (const el of furnEls()) {
+        if (el.parentNode === room.rug || el.parentNode === room.cab || el === room.feedProp || el.dataset.id === room.useId || el.dataset.id === plan.feedTargetId || el.classList.contains('lift')) continue;
+        if (!['floor','back'].includes(el.dataset.k)) continue;
+        const r=el.getBoundingClientRect(); if (!(r.width>0 && r.height>0)) continue;
+        const foot=(+el.dataset.y || 0)*board.height;
+        blocks.push({l:r.left-board.left+r.width*.12-pad-2,r:r.right-board.left-r.width*.12+pad+2,t:foot-Math.max(12,r.height*.25)-2,b:foot+8,id:el.dataset.id});
+      }
+      const inside = (p,o) => p[0]>o.l && p[0]<o.r && p[1]>o.t && p[1]<o.b;
+      // A bowl placed inside a genuinely occupied floor footprint cannot be approached.
+      if (blocks.some(o=>inside(to,o))) return null;
+      const xs=[from[0],to[0],left,right], ys=[from[1],to[1],top,floor];
+      for (const o of blocks) { if(o.l-1>=left)xs.push(o.l-1); if(o.r+1<=right)xs.push(o.r+1); if(o.t-1>=top)ys.push(o.t-1); if(o.b+1<=floor)ys.push(o.b+1); }
+      const nodes=[from,to];
+      for(const x of xs)for(const y of ys){const p=[x,y];if(x>=left&&x<=right&&y>=top&&y<=floor&&!blocks.some(o=>inside(p,o))&&!nodes.some(q=>Math.abs(q[0]-x)<.01&&Math.abs(q[1]-y)<.01))nodes.push(p);}
+      function clear(a,b) {
+        const horizontal=Math.abs(a[1]-b[1])<.01, vertical=Math.abs(a[0]-b[0])<.01;
+        if(!horizontal&&!vertical)return false;
+        for(const o of blocks) {
+          // If the saved pet already overlaps furniture, allow the shortest exit;
+          // after exiting, all obstacles must remain solid.
+          if(a===from&&inside(a,o)&&!inside(b,o))continue;
+          if(horizontal&&a[1]>o.t&&a[1]<o.b&&Math.max(a[0],b[0])>o.l&&Math.min(a[0],b[0])<o.r)return false;
+          if(vertical&&a[0]>o.l&&a[0]<o.r&&Math.max(a[1],b[1])>o.t&&Math.min(a[1],b[1])<o.b)return false;
+        }
+        return true;
+      }
+      const n=nodes.length,dist=Array(n).fill(Infinity),prev=Array(n).fill(-1),done=Array(n).fill(false);dist[0]=0;
+      for(let step=0;step<n;step++){
+        let i=-1;for(let j=0;j<n;j++)if(!done[j]&&(i<0||dist[j]<dist[i]))i=j;
+        if(i<0||!Number.isFinite(dist[i])||i===1)break;done[i]=true;
+        for(let j=1;j<n;j++)if(!done[j]&&clear(nodes[i],nodes[j])){
+          const d=dist[i]+Math.abs(nodes[i][0]-nodes[j][0])+Math.abs(nodes[i][1]-nodes[j][1])*1.15+2;
+          if(d<dist[j]){dist[j]=d;prev[j]=i;}
+        }
+      }
+      if(!Number.isFinite(dist[1]))return null;
+      const path=[];for(let i=1;i>0;i=prev[i])path.unshift(nodes[i]);
+      return path;
+    }
+    function feedingPathSteps(plan,room) {
+      const b=stageBox(),r=room.dog.getBoundingClientRect();
+      let at=[r.left-b.left+r.width/2,r.bottom-b.top],steps=[];
+      for(const point of plan.route||[plan]){
+        const goal=[point.cx,point.feet],route=feedingDetour(at,goal,plan,room);
+        if(!route)return null;
+        steps.push(...route);at=goal;
+      }
+      return steps;
+    }
     async function reachFeedingTarget(plan, art, life, room) {
       const alive = () => life.alive && E === room;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      for (const point of plan.route || [plan]) {
-        await moveTo(point.cx, false, plan.margin, true, art.direction);
-        if (!alive()) return false;
-        const feetNow = room.dog.getBoundingClientRect().bottom - stageBox().top;
-        const delta = point.feet - feetNow;
-        if (Math.abs(delta) > .12) await goDepth((room.dy || 0) + delta, reduced ? 1 : undefined);
-        if (!alive()) return false;
+      const currentAnchor = () => { const b=stageBox(),r=room.dog.getBoundingClientRect(); return [r.left-b.left+r.width/2,r.bottom-b.top]; };
+      const steps=feedingPathSteps(plan,room);
+      if(!steps) {
+        if(window.__feed)window.__feed.routeBlocked=true;
+        note('Move the furniture or bowl a little so your pet can reach it.');
+        return false;
+      }
+      if(window.__feed)window.__feed.furnitureRoute=steps.map(p=>p.map(v=>Math.round(v*10)/10));
+      for(const point of steps) {
+        if(!alive())return false;
+        const actual=currentAnchor(),dx=point[0]-actual[0],dy=point[1]-actual[1];
+        if(Math.abs(dx)>=4)await moveTo(point[0],false,plan.margin,true,art.direction,true);
+        else if(Math.abs(dx)>.12){x+=dx;room.dog.style.left=x+'px';}
+        if(!alive())return false;
+        if(Math.abs(dy)>.12)await goDepth((room.dy||0)+dy,reduced?1:undefined);
       }
       const board = stageBox();
       // A previous depth step can still be the active Web Animation when its
@@ -2292,7 +2367,7 @@ const Pet = (() => {
         w.setAttribute('aria-hidden','true'); w.append(c); room.fx.append(w); return w; })();
       // 햄스터: 고개를 숙이지 않고 서서 씨앗을 양손으로 쥐고 오물오물 먹음 (hold = frames.json 의 손 위치·순서)
       const hold = art.kind === 'food' ? art.hold : null;
-      const seed = hold ? h('span','lp-seed st','') : null;
+      const seed = hold && !hold.seedBaked ? h('span','lp-seed st','') : null;
       if (seed) { seed.hidden = true; room.fx.append(seed); }
       const adornments = [[room.body.querySelector('.pa-l:not(.none)'), 'head'],
         [room.dog.classList.contains('collar') && room.body.querySelector('.pet-acc'), 'neck']]
@@ -2407,6 +2482,7 @@ const Pet = (() => {
       };
       const SEEDS = [['#725548',1],['#ebc377',0],['#d49c55',0]];
       const placeSeed = (pt, scale, deg) => {
+        if(!seed)return;
         seed.style.left = pt[0] + 'px';
         seed.style.top = pt[1] + 'px';
         seed.style.transform = `translate(-50%,-50%) rotate(${deg}deg) scale(${scale})`;
@@ -2414,8 +2490,7 @@ const Pet = (() => {
       const eatHeld = async () => {
         const width = room.spr.getBoundingClientRect().width;
         const len = Math.max(7, width * hold.size);
-        seed.style.width = len + 'px';
-        seed.style.height = len * .54 + 'px';
+        if(seed){seed.style.width = len + 'px';seed.style.height = len * .54 + 'px';}
         const deg = -plan.dir * hold.tilt, paw = stagePoint(hold.paw);
         const hand = [paw[0], paw[1] - width * .03];
         feedingPhase('food','eat');
@@ -2428,23 +2503,22 @@ const Pet = (() => {
         }
         for (let round = 0; round < 3; round++) {
           const [color,stripe] = SEEDS[round % SEEDS.length];
-          seed.style.background = color;
-          seed.classList.toggle('st', !!stripe);
+          if(seed){seed.style.background = color;seed.classList.toggle('st', !!stripe);}
           // 그릇 쪽으로 살짝 숙여 씨앗 한 알을 집음
           if (!alive()) return false;
-          show(hold.reach);
-          await wait(120);
+          // Pick up food once, then keep the head and body planted while chewing.
+          if(round===0){show(hold.reach);await wait(120);}
           onPulse?.({x:plan.contact[0],y:plan.contact[1],contact:plan.contact,level:Math.max(.03,1-(round+1)*.31),index:round,kind:'food'});
           // 씨앗이 그릇에서 양손 사이로 올라옴
           const from = plan.contact;
           placeSeed(hand,1,deg);
-          seed.hidden = false;
+          if(seed){seed.hidden = false;
           seed.animate([
             {transform:`translate(${from[0]-hand[0]}px,${from[1]-hand[1]}px) translate(-50%,-50%) rotate(${deg}deg) scale(.7)`,opacity:.2},
             {transform:`translate(${(from[0]-hand[0])*.45}px,${(from[1]-hand[1])*.45-width*.07}px) translate(-50%,-50%) rotate(${deg}deg) scale(1)`,opacity:1,offset:.5},
             {transform:`translate(0,0) translate(-50%,-50%) rotate(${deg}deg) scale(1)`,opacity:1}
-          ],{duration:reduced ? 90 : 150,easing:'ease-out'});
-          for (const index of hold.rise) {
+          ],{duration:reduced ? 90 : 150,easing:'ease-out'});}
+          if(round===0)for (const index of hold.rise) {
             if (!alive()) return false;
             show(index);
             await wait(80);
@@ -2453,7 +2527,7 @@ const Pet = (() => {
           for (let bite = 0; bite < hold.nibbles; bite++) {
             for (const [i,index] of hold.nibble.entries()) {
               if (!alive()) return false;
-              show(index);
+              show(art.gptNative ? index : (hold.rise.at(-1) || 1));
               if (i === 0) {
                 // 한 입 베어 물 때마다 씨앗이 작아지고 부스러기가 떨어짐
                 const left = 1 - (bite + 1) / hold.nibbles;
@@ -2465,7 +2539,7 @@ const Pet = (() => {
               await wait(i === 0 ? 110 : 120);
             }
           }
-          seed.hidden = true;
+          if(seed)seed.hidden = true;
         }
         for (const [i,index] of hold.recover.entries()) {
           if (!alive()) return false;
@@ -2701,7 +2775,7 @@ const Pet = (() => {
             const plan = await planFeeding(artwork, spot);
             if (!alive()) return false;
             if (!feedingSpace(plan,spot)) { blocked = true; return false; }
-            if (!await reachFeedingTarget(plan,artwork,life,room)) return false;
+            if (!await reachFeedingTarget(plan,artwork,life,room)) { blocked = !!window.__feed?.routeBlocked; return false; }
             return playFeedingFrames(artwork,spot,plan,life,room,pulse);
           },
           sound:key => key === 'kibble' ? Sound.kibble() : Sound.clip(key, {gain:.85}),
@@ -4144,25 +4218,22 @@ const Pet = (() => {
           const P = PET_CONFIG.revive.price;
           const c = h('div', 'tile-card sh-item sh-bible sq'); c.style.setProperty('--i', i); c.id = 'sh-bible';      // 228단계: 다른 Care 상품과 같은 네모 카드 (펫 샴푸 옆)
           const btn = `<button class="buy rv" type="button" disabled aria-label="Revive for ${P} coins">${coinIc()}<span>${P}</span></button>`;      // 298단계: 'Revive' 글씨 없이 코인 값만 (다른 상품 단추와 같게)
-          c.innerHTML = `<span class="sh-ic" role="img" aria-label="Revival Bible"><img src="img/bible.webp" alt="" draggable="false"></span><small class="sh-note warn" hidden></small>
-            ${btn}<button class="ghost slim earn" type="button" hidden>Earn coins</button>`;
-          const b = c.querySelector('.rv'), earn = c.querySelector('.earn'), note = c.querySelector('.sh-note');
+          c.innerHTML = `<span class="sh-ic" role="img" aria-label="Revival Bible"><img src="img/bible.webp" alt="" draggable="false"></span>${btn}`;
+          const b = c.querySelector('.rv');
           let deathId = null, petAt = null;      // 구매 대상 펫·사망 회차 (refreshBible이 그때그때 고정)
           refreshBible = () => {
-            const vw = Pet.view(), dead = !!(vw && vw.status === 'dead'), need = Math.max(0, P - Pet.S.coins.balance);
+            const vw = Pet.view(), dead = !!(vw && vw.status === 'dead'), short = Pet.S.coins.balance < P;
             deathId = dead ? vw.endAt : null; petAt = Pet.S.dog ? Pet.S.dog.id : null;
-            c.classList.toggle('on', dead); b.classList.toggle('short', !dead || need > 0); b.disabled = !dead || need > 0 || rvBusy;
-            note.hidden = earn.hidden = !dead || need === 0; if (!note.hidden) note.textContent = `${need} more coin${need > 1 ? 's' : ''} needed.`;
+            c.classList.toggle('on', dead); b.classList.toggle('short', !dead || short); b.disabled = !dead || short || rvBusy;
           };
           refreshBible();
-          earn.addEventListener('click', () => { Sound.tap(); Shell.go(LangPick); });
           b.addEventListener('click', () => {
             if (rvBusy || b.disabled) return; rvBusy = true; b.disabled = true;               // 누르는 동안·처리 중에는 다시 못 누름
             if (!Pet.S.dog || Pet.S.dog.id !== petAt) { rvBusy = false; say('Please try again.', 'warn'); render(); return; }
             const r = Pet.revive(deathId);
             if (r.ok) { window.__revived = (window.__revived || 0) + 1; Sound.cash(); revivedFx(); return; }
             rvBusy = false; Sound.error();
-            say(r.why === 'coins' ? `${r.need} more coin${r.need > 1 ? 's' : ''} needed.` : r.why === 'alive' || r.why === 'done' ? 'Your pet is already back.' : 'Please try again.', 'warn'); render();
+            say(r.why === 'coins' ? 'Not enough coins.' : r.why === 'alive' || r.why === 'done' ? 'Your pet is already back.' : 'Please try again.', 'warn'); render();
           });
           return c;
         }
