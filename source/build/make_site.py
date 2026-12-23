@@ -87,7 +87,7 @@ def main():
     shutil.copytree(HERE + '/../packs/room_motion/assets/room-motion', OUT + '/assets/room-motion')      # 22종 먹기·마시기·장난감 모션: 좌표(landmarks.js)·메시 재생(mesh.js)·유아기 입 그림 22장 — 유아기 22종 원화는 room-idle-hd
     shutil.copytree(HERE + '/../packs/hamster_sandbath/assets/hamster-sand-bath', OUT + '/assets/hamster-sand-bath')      # 햄스터 모래 욕조 모션: 골든·정글리안 × 유아·청년 시트 4장 + motion.js (Sand Bath 가구를 누르면 재생, 수치 변화 0)
     shutil.copytree(HERE + '/../packs/room_feed/assets/room-feed', OUT + '/assets/room-feed')
-    for _art in ('hamster-toys-v1', 'deco-hd-v1'):
+    for _art in ('hamster-toys-v1', 'deco-hd-v1', 'deco-hd-v2'):
         shutil.copytree(os.path.abspath(HERE + '/../../assets/' + _art), OUT + '/assets/' + _art)
     # Full reviewed pet cels and fallback motion manifests are kept alongside the served game.
     shutil.copytree(os.path.abspath(HERE + '/../../assets/trial'), OUT + '/assets/trial')      # 22종 × 2단계 밥 먹기·물 마시기 시트 88장 (1024², 8컷) + frames.json(입·발 기준) + player.js — 시트는 지금 펫 것만 그때그때 받음

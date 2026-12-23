@@ -16,9 +16,16 @@
     .concat(DECO_NEW.map(([t, name]) => ({ id: `wall-${t}`, kind: 'wall', theme: t, style: t, sheet: t, name, full: `${name} Wallpaper`, price: decoPrice(t), img: `deco2/wall-${t}-dog.webp` })))
     .concat(DECO_NEW.filter(([t]) => DECO_NEW_FLOOR.includes(t)).map(([t, name]) => ({ id: `floor-${t}`, kind: 'floor', theme: t, style: t, sheet: t, name, full: `${name} Floor`, price: decoPrice(t), img: `deco2/floor-${t}-dog.webp` })));
   const DECO_HD = new Set(['wall-default','floor-default','wall-oak','wall-forest','wall-lavender']);
-  const decoImg = (it, sp) => DECO_HD.has(it.id) ? `assets/deco-hd-v1/${it.id}.webp` : (it.sheet ? `deco2/${it.kind}-${it.sheet}-${['dog', 'cat', 'rabbit', 'hamster'].includes(sp) ? sp : 'dog'}.webp` : it.img);
+  // Explicit source-path map: preserve IDs, prices, purchases and species-specific themes.
+  // Versioned artwork paths also avoid a stale service worker serving old bitmaps.
+  const DECO_HD_V2 = new Set(["deco/floor-forest.webp","deco/floor-lavender.webp","deco/floor-moon.webp","deco/floor-oak.webp","deco/floor-ribbon.webp","deco2/floor-brick_pop-dog.webp","deco2/floor-cozy_cabin-dog.webp","deco2/floor-jungle_haven-dog.webp","deco2/floor-pure_white-dog.webp","deco2/wall-baroque-cat.webp","deco2/wall-baroque-dog.webp","deco2/wall-baroque-hamster.webp","deco2/wall-baroque-rabbit.webp","deco2/wall-brick_pop-cat.webp","deco2/wall-brick_pop-dog.webp","deco2/wall-brick_pop-hamster.webp","deco2/wall-brick_pop-rabbit.webp","deco2/wall-cozy_cabin-cat.webp","deco2/wall-cozy_cabin-dog.webp","deco2/wall-cozy_cabin-hamster.webp","deco2/wall-cozy_cabin-rabbit.webp","deco2/wall-dancheong-cat.webp","deco2/wall-dancheong-dog.webp","deco2/wall-dancheong-hamster.webp","deco2/wall-dancheong-rabbit.webp","deco2/wall-gothic-cat.webp","deco2/wall-gothic-dog.webp","deco2/wall-gothic-hamster.webp","deco2/wall-gothic-rabbit.webp","deco2/wall-jungle_haven-cat.webp","deco2/wall-jungle_haven-dog.webp","deco2/wall-jungle_haven-hamster.webp","deco2/wall-jungle_haven-rabbit.webp","deco2/wall-modern-cat.webp","deco2/wall-modern-dog.webp","deco2/wall-modern-hamster.webp","deco2/wall-modern-rabbit.webp","deco2/wall-princess-cat.webp","deco2/wall-princess-dog.webp","deco2/wall-princess-hamster.webp","deco2/wall-princess-rabbit.webp","deco2/wall-pure_white-cat.webp","deco2/wall-pure_white-dog.webp","deco2/wall-pure_white-hamster.webp","deco2/wall-pure_white-rabbit.webp","deco2/wall-royal-cat.webp","deco2/wall-royal-dog.webp","deco2/wall-royal-hamster.webp","deco2/wall-royal-rabbit.webp","deco2/wall-space-cat.webp","deco2/wall-space-dog.webp","deco2/wall-space-hamster.webp","deco2/wall-space-rabbit.webp"]);
+  const decoImg = (it, sp) => {
+    if (DECO_HD.has(it.id)) return `assets/deco-hd-v1/${it.id}.webp`;
+    const original = it.sheet ? `deco2/${it.kind}-${it.sheet}-${it.kind === 'floor' ? 'dog' : (['dog', 'cat', 'rabbit', 'hamster'].includes(sp) ? sp : 'dog')}.webp` : it.img;
+    return DECO_HD_V2.has(original) ? 'assets/deco-hd-v2/' + original : original;
+  };
   const DECO = Object.fromEntries(DECO_LIST.map((x) => [x.id, x]));
-  window.__decoImgs = () => [...new Set(DECO_LIST.flatMap((it) => ['dog', 'cat', 'rabbit', 'hamster'].map((sp) => decoImg(it, sp)).concat(it.img ? [it.img] : [])))];      // 확인용
+  window.__decoImgs = () => [...new Set(DECO_LIST.flatMap((it) => ['dog', 'cat', 'rabbit', 'hamster'].map((sp) => decoImg(it, sp))))];      // 확인용
   const DecoCore = (() => {
     const push = (arr, x, max) => { arr.unshift(x); if (arr.length > max) arr.length = max; };
     /* 새 집은 적용된 벽지·바닥·문만 집에 따로 두고, 구입 기록(owned)은 계정 전체가 같이 씀 (첫 집은 예전 S.deco 그대로) */

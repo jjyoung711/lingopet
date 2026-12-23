@@ -1,0 +1,8 @@
+# LingoPet 12.77.26 — full home decor HD QA
+
+- Inventory: 60 legacy references attempted, two retired legacy wall references are not live assets. 58 current assets (15 wallpaper products and 10 floor products; wallpaper species variants; 10 shared floors), all upgraded: 53 new native reference-guided raster redraws + 5 existing higher-resolution candidates. Old art retained.
+- 44 style wallpaper variants now ~1668×943 from 1120×633 (2.22× pixels). Remaining older floors and newer tile floors are higher-resolution with crisp original grain/pattern. Generated art matches original composition and categories; fine details and some shades differ, not pixel-identical. No pure interpolation claimed as native HD.
+- Discovered real missing floor bug: four shared floor patterns only have dog assets, but cats/rabbits/hamsters requested 12 nonexistent species variants. Fixed resolver to use shared floor asset while retaining species-specific wallpaper.
+- Actual Chromium guest tests across dog at 390×844 DPR3, cat 384×832 DPR4, rabbit 768×1024 DPR2, hamster 1440×900 DPR2: all 58 actual asset URLs decoded in each context, 100/100 room decoration selections with persisted/reopened room, 100/100 shop card image paths matched, four actual shop previews opened, zero page errors. No real account changed.
+- Versioned asset paths and lazy content-hash caching; no eager predownload of all 53 new backgrounds (~24.3 MB total). Existing ownership IDs, prices, room layout, and pets unchanged. JS/Python syntax checks passed.
+- Includes all 12.77.25 fixes. The 12.77.25 Netlify production deploy attempts were skipped (Netlify reported another deployment queued for the same branch); this release contains those commits' exact functional fixes.
