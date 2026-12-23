@@ -45,7 +45,7 @@ def main():
     head = ('<meta name="theme-color" content="#FFFFFF"><link rel="manifest" id="siteManifest" href="manifest.webmanifest"><link rel="icon" id="siteIcon" href="icons/icon-192.png">'
             '<link rel="apple-touch-icon" id="siteTouch" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
             '<meta name="apple-mobile-web-app-title" content="LingoPet"><meta name="apple-mobile-web-app-status-bar-style" content="default">'
-            '<script src="assets/room-motion/landmarks.js"></script><script src="assets/room-motion/mesh.js"></script><script src="assets/room-motion/feeding-placement.js"></script><script src="assets/room-feed/player.js"></script><script src="assets/hamster-care/geometry.js"></script><script src="assets/hamster-care/care.js"></script><script src="assets/hamster-sand-bath/motion.js"></script>'      # 햄스터 급수기·한 칸 사료그릇 (packs/hamster_care)
+            '<script src="assets/room-motion/landmarks.js"></script><script src="assets/room-motion/mesh.js"></script><script src="assets/room-motion/feeding-placement.js"></script><script src="assets/trial/gpt-native-turn.js"></script><script src="assets/trial/maltese-motion.js"></script><script src="assets/room-feed/player.js"></script><script src="assets/hamster-care/geometry.js"></script><script src="assets/hamster-care/care.js"></script><script src="assets/hamster-sand-bath/motion.js"></script>'      # 햄스터 급수기·한 칸 사료그릇 (packs/hamster_care)
             '<script>' + open(S + 'site.js', encoding='utf-8').read().replace('__APPVER__', ver).replace('</script', '<\\/script') + '</script>')
     assert html.count('<head>') == 1; html = html.replace('<head>', '<head>' + head, 1)
     # 238단계: 흰 푸들(모아나) 팩 — 팩의 등록기(packs/white_poodle/registration/install.py)의 register()를 그대로 써서 매번 붙임 (site.js의 펫 목록 포함이라 여기서)
@@ -86,7 +86,9 @@ def main():
     shutil.copytree(HERE + '/../packs/hamster_care/assets/hamster-care', OUT + '/assets/hamster-care', ignore=shutil.ignore_patterns('poses'))      # 햄스터 돌봄: 사료그릇 12·자세 시트 8·주전자·좌표·재생 코드
     shutil.copytree(HERE + '/../packs/room_motion/assets/room-motion', OUT + '/assets/room-motion')      # 22종 먹기·마시기·장난감 모션: 좌표(landmarks.js)·메시 재생(mesh.js)·유아기 입 그림 22장 — 유아기 22종 원화는 room-idle-hd
     shutil.copytree(HERE + '/../packs/hamster_sandbath/assets/hamster-sand-bath', OUT + '/assets/hamster-sand-bath')      # 햄스터 모래 욕조 모션: 골든·정글리안 × 유아·청년 시트 4장 + motion.js (Sand Bath 가구를 누르면 재생, 수치 변화 0)
-    shutil.copytree(HERE + '/../packs/room_feed/assets/room-feed', OUT + '/assets/room-feed')      # 22종 × 2단계 밥 먹기·물 마시기 시트 88장 (1024², 8컷) + frames.json(입·발 기준) + player.js — 시트는 지금 펫 것만 그때그때 받음
+    shutil.copytree(HERE + '/../packs/room_feed/assets/room-feed', OUT + '/assets/room-feed')
+    # Full reviewed pet cels and fallback motion manifests are kept alongside the served game.
+    shutil.copytree(os.path.abspath(HERE + '/../../assets/trial'), OUT + '/assets/trial')      # 22종 × 2단계 밥 먹기·물 마시기 시트 88장 (1024², 8컷) + frames.json(입·발 기준) + player.js — 시트는 지금 펫 것만 그때그때 받음
     shutil.copytree(HERE + '/../packs/village/assets/village', OUT + '/assets/village')      # 내 섬마을: 섬 지도·지도 아이콘·집 외관 18장 (512² 투명, 아래 중앙 기준) — manifest.json은 팩에 보관용
     shutil.copytree(HERE + '/../packs/farm/assets/farm', OUT + '/assets/farm')      # 감자밭: 밭 그림 · 상점 아이콘 · 두더지 · 펫 서 있는 그림 44 + 동작 시트 396 (펫 그림은 밭에 들어갈 때 받아 둠)
     shutil.copytree(HERE + '/../packs/club/assets/club', OUT + '/assets/club', ignore=shutil.ignore_patterns('pickup'))      # 300단계: 클럽 (배경·가구 72·펫 시트 44·음악)

@@ -83,6 +83,7 @@
        · wear 자리가 없는 칸(기다리기·젖은 자세)에서는 숨김 · 크기 = 액세서리 배율 × 머리 너비 (방 기준점의 머리 너비 비율) */
     function accLayer(g, ctx) {
       const S = g.scene; if (!S || !S.ready || typeof ACC_META === 'undefined') return;
+      if (S.trial) return;      // trial round-06 (Dot): accessories stay hidden through the whole bath (tub jumps too), back in the room after
       const wear = g.wear; if (!wear || (!wear.head && !wear.neck) || g.flow.phase !== 'idle') return;      // 12.77.17: 샤워를 시작하면 끝날 때까지 머리·목 액세서리 숨김
       const cfg = S.config, f = g.flow.pose(), crop = cfg.variant.frames[f.frame], b = S.petBounds; if (!crop || !b) return;
       const at = crop.wear; if (!at) return;
@@ -122,7 +123,7 @@
     function sfx(n) { try { if (G && !document.hidden) Sound.clip(n); } catch (e) { /* 무시 */ } }
     function loop(on) {                                          // 헹구기 = 샤워 소리 · 말리기 = 드라이기 소리 (누르는 동안만)
       const g = G; if (!g) return;
-      const want = on && g.scene && g.scene.pointer && (g.flow.phase === 'rinse' || g.flow.phase === 'dry') ? (g.flow.phase === 'rinse' ? 'shower' : 'dryer') : '';
+      const want = on && g.scene && g.scene.pointer && (g.flow.phase === 'rinse' || g.flow.phase === 'dry') ? (g.flow.phase === 'rinse' ? 'shower' : 'dryer') : '';      // trial round-05: dryer first, no dryer sound for the towel finish
       if (g.loopK === want) return;
       if (g.loopS) { try { g.loopS.stop(); } catch (e) { /* 무시 */ } g.loopS = null; }
       g.loopK = want; if (want) { try { g.loopS = Sound.loop(want) || null; } catch (e) { g.loopS = null; } }
@@ -168,6 +169,7 @@
       const ph = g.flow.phase, p = g.scene.pointer;
       if (ph === 'soap' && p && now - (g.scrubT || 0) > 650 && g.scene.hit(p)) { g.scrubT = now; sfx('scrub'); }
       g.scene.tick(dt); accLayer(g, g.scene.ctx);
+      if (ph === 'dry' && g.scene.trial && g.scene.pointer) loop(true);      // trial: the dryer sound starts when the towel part ends
       if (MANUAL.includes(g.flow.phase)) g.pgI.style.width = (g.flow.progress * 100).toFixed(1) + '%';
     }
     function equip() {

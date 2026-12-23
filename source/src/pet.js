@@ -92,7 +92,8 @@
       }
     }
   }
-  const Pet = (() => {
+  const OUTFITS_OFF = true;      // 12/21 09:58 ET 사용자: 입는 옷(몸통 의상) 없앰 — 표시·판매·구매 함수 모두 끔, 저장된 옷 기록은 보존
+const Pet = (() => {
     let S = PetCore.blank('guest', Date.now()), st = null, mode = 'connecting', notice = '', owner = false, offset = 0, skew = 0;
     let shared = { pauses: [] }, sharedRef = null, db = null, unsub = null, ready = false;
     let gradBusy = false;
@@ -257,7 +258,7 @@
         return { ok: true, nick: n };
       },
       openGift() { const g = PetCore.openGift(S, now()); if (g) commit('coins', g.coins); return g; },      // 229단계: 선물 상자
-      adopt(breed, name, nick) { if (nick) S.profile = Object.assign({}, S.profile, { nick }); const g = PetCore.adopt(S, breed, name, now()); if (!S.hangul) S.hangul = { kv: {} }; if (!S.hangul.kv) S.hangul.kv = {}; S.hangul.kv['sk:hello'] = StreakCore.today(now()); commit('dog'); return g; },      // 162단계: 입양한 날에는 하루 첫 Streak 알림을 띄우지 않음 (다음 날부터)
+      adopt(breed, name, nick) { if (nick) S.profile = Object.assign({}, S.profile, { nick }); const g = PetCore.adopt(S, breed, name, now()); if (!S.hangul) S.hangul = { kv: {} }; if (!S.hangul.kv) S.hangul.kv = {}; S.hangul.kv['sk:hello'] = StreakCore.today(now()); commit('dog'); window.__dailyCardApi?.maybe(900); return g; },      // 162단계: 입양한 날에는 하루 첫 Streak 알림을 띄우지 않음 (다음 날부터)
       canCare(k) { return PetCore.canCare(S, k, now(), pauses()); },
       care(k, op) { const r = PetCore.care(S, k, now(), pauses(), op); if (r.ok) commit('care', k); return r; },
       bond(kind, op) { const r = PetCore.bond(S, kind, now(), pauses(), op); if (r.ok) commit('care', kind); return r; },
@@ -379,7 +380,7 @@
       },
       gradColor(gid, c) { const r = PetCore.gradColor(S, gid, c); if (r.ok) commit('grad', gid); return r; },
       gradFrame(gid, theme, op) { const r = PetCore.gradFrame(S, gid, theme, now(), op); if (r.ok && !r.same) commit('coins', 0); return r; },      // 300단계: 졸업 액자 (그 졸업생만 · 120코인)
-      revive(deathId) { const r = PetCore.revive(S, now(), pauses(), deathId); if (r.ok) commit('revive', 0); return r; },      // 61단계: 코인 차감과 부활을 한 번에 저장
+      revive(deathId) { const r = PetCore.revive(S, now(), pauses(), deathId); if (r.ok) { commit('revive', 0); window.__dailyCardApi?.maybe(900); } return r; },      // 61단계: 코인 차감과 부활을 한 번에 저장
       /* 집·가구 (동물 종류별) */
       /* ───── 내 섬마을: 집 여러 채 ─────
          지갑·집이 걸린 일(분양·이사)은 한 번의 거래: 다른 탭과 겹치지 않게(잠금) → 저장된 최신 상태를 다시 읽고 → 메모리에서 한 번에 바꾼 뒤 → 바로 저장 → 저장이 안 되면 모두 되돌림
@@ -448,7 +449,7 @@
         const D = S.dog; if (ready && D && D.outfit === theme) { (S.outfits || (S.outfits = {}))[theme] = 1; commit('wardrobe'); return true; }
         return false;
       },
-      outfitBuy(theme, price, name, op) { const r = PetCore.outfitBuy(S, theme, price, name, now(), op); if (r.ok) commit('coins', 0); return r; },
+      outfitBuy(theme, price, name, op) { if (OUTFITS_OFF) return { ok: false, err: 'off' }; const r = PetCore.outfitBuy(S, theme, price, name, now(), op); if (r.ok) commit('coins', 0); return r; },      // 12/21 사용자: 입는 옷 없앰 — 사는 길도 막음 (코인·구매 기록 그대로, OUTFITS_OFF=false 로 되돌림)
       accBuy(id, op, toyAsAcc) { const r = PetCore.accBuy(S, id, now(), op, toyAsAcc); if (r.ok) commit('coins', 0); return r; },
       accWear(id, on) { const r = PetCore.accWear(S, id, on); if (r.ok) { commit('dog'); try { window.dispatchEvent(new CustomEvent('pet:acc')); } catch (e) { /* 없음 */ } } return r; },
       accOf(petId) { return PetCore.accOf(S, petId); },
@@ -478,8 +479,9 @@
       checkIn() {      // 접속만 해도 오늘의 포토카드 한 장 (공부와 별개 · 하루 한 번)
         if (!ready || typeof Album === 'undefined') return null;
         try {
-          const t = now(); if (Album.granted(S, t)) return null;
-          const card = Album.add(S, t); if (!card) return null;
+          const t = now(), ps = pauses();
+          if (!Album.canGrantDaily(S, t, ps) || Album.granted(S, t)) return null;
+          const card = Album.add(S, t, ps); if (!card) return null;
           commit('stats'); emit('streak-card', { card, title: 'Daily Photocard' }); return card;
         } catch (e) { return null; }
       },
@@ -1280,7 +1282,7 @@
       if (!E || !E.body) return;
       const t = temp.map((c) => (c === 'happy' ? 'perk' : c)).filter((c) => MOTION.includes(c));
       E.body.setAttribute('class', ['pet-body', ...new Set(t), motion].join(' ').trim());
-      E.dog.classList.toggle('collar', !!(Pet.S.owned.collar && Pet.S.wear.collar));
+      E.dog.classList.toggle('collar', !!(Pet.S.owned.collar && Pet.S.wear.collar && !PET_CONFIG.accOff));
     }
     /* 표정: 지금 능력치(경과 시간 반영)로 고름. 바뀔 때만 칸을 옮기므로 깜빡이지 않음 */
     function setExpr() {
@@ -1289,14 +1291,15 @@
       if (!e) { if (!endedOn) { Pet.settleIfEnded(); ended(); } return; }   // 사망·가출이 먼저
       if (e === expr) return;
       const was = expr; expr = e; E.dog.dataset.expr = e; if (e !== 'normal' && e !== 'happy') stopClip();
+      if (!BB && was && window.LPTrial) LPTrial.exprFade(PID, E.spr);      /* trial: maltese expression crossfade */
       if (BB) { E.spr.style.backgroundPosition = Baby.pos(Baby.frameOf(e, PID), PID); E.spr.dataset.expr = e; } else PetSheet.apply(E.spr, PID, e, FR);
       if (e !== 'happy' && was !== '' ) renderChip();
     }
     /* 쓰다듬기·놀이를 실제로 마쳤을 때만: 약 2초 happy → 다시 능력치로 */
-    function beHappy() {
+    function beHappy(ms = PET_EXPR.happyMs) {
       if (D().status !== 'home' || endedOn) return;
-      happyUntil = Date.now() + PET_EXPR.happyMs; setExpr();
-      clearTimeout(happyT); happyT = setTimeout(() => { happyUntil = 0; if (L && L.alive) setExpr(); }, PET_EXPR.happyMs + 30);
+      happyUntil = Date.now() + ms; setExpr();
+      clearTimeout(happyT); happyT = setTimeout(() => { happyUntil = 0; if (L && L.alive) setExpr(); }, ms + 30);
     }
     function feel(c, ms = 1400) { temp = c; paint(); clearTimeout(tempT); if (ms) tempT = setTimeout(() => { temp = []; paint(); }, ms); }
     /* ── 20단계: 동작 프레임 (정글리안: 손 흔들기·눈 깜빡·눈웃음·해바라기씨). 그림은 미리 받아 디코드해 두고,
@@ -1306,10 +1309,14 @@
       if (E && E.nap && name !== 'sleep' && name !== 'sleepy') wake();      // 63단계: 깨어 있는 동작이 나오면 잠은 끝 (깨어 있는데 Zzz가 떠 있던 오류)
       if (!CLIP || !clipReady || clipOn || !E || !E.clip || busy || mode || walkA || drag || E.slOn || E.bfOn || E.wfOn) return false;
       if (expr !== 'normal' && expr !== 'happy') return false;
+      if (window.LPTrial && LPTrial.clipCold && LPTrial.clipCold(PID)) return false;      // trial: clip sheet still coming back after a pose layer
       const seq = CLIP.seq[name], ms = CLIP.ms[name]; if (!seq) return false;
       clipOn = name; let i = 0; window.__clipLog = window.__clipLog || []; window.__clipLog.push({ name, t: performance.now() }); if (window.__clipLog.length > 200) window.__clipLog.splice(0, 100);
       const show = (f) => { E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; E.clip.dataset.f = f; };
-      show(seq[0]); E.clip.hidden = false; E.spr.style.visibility = 'hidden'; E.dog.classList.add('clip');
+      show(seq[0]); E.clip.hidden = false; E.dog.classList.add('clip');
+      // drinking stage1 REVISE (Dot e42d718): a meal pose sheet can push the clip sheet out of decoded memory, and the first blink then
+      // painted nothing (lop vanished 3 frames, original too). The still picture stays under the clip until that sheet is decoded again.
+      { const im = new Image(), hide = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (clipOn === name && E && E.clip && !E.clip.hidden) E.spr.style.visibility = 'hidden'; })); im.src = CLIP.img; (im.decode ? im.decode() : Promise.resolve()).then(hide, hide); }
       const step = () => { if (!L || !L.alive || clipOn !== name) return; i++; if (i >= seq.length) { stopClip(); return; } show(seq[i]); clipT = setTimeout(step, ms); };
       clearTimeout(clipT); clipT = setTimeout(step, ms);
       return true;
@@ -1477,7 +1484,8 @@
     const stageBox = () => E.stage.getBoundingClientRect();
     function dogW() { return E.dog.getBoundingClientRect().width || 120; }
     function turn(dir) { if (NO_FLIP.has(PID)) { face = 1; E.dog.style.setProperty('--face', 1); return; }      // 45단계: 잭 러셀은 좌우로 뒤집지 않음(얼굴 무늬가 반대쪽으로 가지 않게) → 왼쪽으로 걸을 때는 시트의 왼쪽 걷기 그림
-      if (dir === face) return; face = dir; E.dog.style.setProperty('--face', dir); E.flip.classList.remove('turning'); void E.flip.offsetWidth; E.flip.classList.add('turning'); }
+      if (dir === face) return; const old = face; face = dir; if (window.LPTrial && LPTrial.turn(PID, E, dir, old, Baby.stage())) return;      /* stage 10: baby turns use the baby's own original tilt cell (motion js decides per stage) */      /* round-06: the turn sheet is young art; baby keeps the plain flip (accessories stay on) */      /* trial: maltese crossfade turn */
+      E.dog.style.setProperty('--face', dir); E.flip.classList.remove('turning'); void E.flip.offsetWidth; if (parseFloat(getComputedStyle(E.flip).transitionDuration) > 0) E.flip.classList.add('turning'); }      // stage 5: the 40% turn (extras.css lp-turn) only where the flip was animated; an instant flip stays instant
     function reach() { const cx = (PM.box[0] + PM.box[2]) / 2; return Math.max(cx - PM.ext[0], PM.ext[2] - cx) / FR[2] * dogW(); }   // 좌우로 돌아도 안 잘리게
     function clampX(px, lim) {      // 299단계: lim = 들어 옮긴 줄에서 옆 단추(XP 막대·오른쪽 단추들)에 몸이 걸리지 않는 가로 범위 (E.xLim)
       if (lim === undefined) lim = E && E.xLim;
@@ -1496,10 +1504,41 @@
       const vw = Pet.view(), slow = vw && vw.low < 30 ? 0.55 : vw && vw.low < 60 ? 0.8 : 1;
       return Math.max(250, dist / ((run ? 260 : 120) * slow) * 1000);
     }
-    async function moveTo(px, run, free, keepRoomPose = false, sourceFacing = 1) {
+    /* trial round-06 (Dot): solid floor furniture on the walking line is walked around, not through. If a floor piece
+       stands on the pet's foot line between here and the target, the pet steps to the front of it (feet just below its
+       base, so it is drawn in front), walks past, then steps back. No room in front → it passes behind instead. */
+    function solidOn(a, b, at) {      // at: test another foot line (lane) instead of the pet's own
+      if (!E) return null;
+      const sb = stageBox(), H = sb.height || 1, feet = at ?? homeFeet() + (E.dy || 0), lo = Math.min(a, b), hi = Math.max(a, b), m = dogW() * 0.3; let best = null;
+      for (const el of furnEls()) {
+        if (el.parentNode === E.rug || el.parentNode === E.cab || el === E.feedProp || el.dataset.id === E.useId || el.classList.contains('lift')) continue;
+        const k = el.dataset.k; if (k !== 'floor' && k !== 'back') continue;
+        const r = el.getBoundingClientRect(); if (!r.width) continue;
+        const l = r.left - sb.left + r.width * 0.12, rr = r.right - sb.left - r.width * 0.12, foot = (+el.dataset.y || 0) * H, depth = Math.max(12, r.height * 0.25);
+        if (rr + m < lo || l - m > hi) continue;                          // not on the way
+        if (a > l - m && a < rr + m) continue;                            // already standing at it (leaving it): no detour
+        if (feet < foot - depth || feet > foot + 6) continue;             // not at this piece's depth
+        if (!best || foot > best.foot) best = { id: el.dataset.id, foot, top: foot - depth };
+      }
+      return best;
+    }    async function moveTo(px, run, free, keepRoomPose = false, sourceFacing = 1, noRoute = false) {
       if (E && E.lifted) return;      // 299단계: 손에 든 동안은 걷지 않음
       stopClip(); stopWalk(); if (free) { const W = stageBox().width, r = typeof free === 'number' ? free : reach() * 0.7; px = Math.max(r, Math.min(W - r, px)); } else px = clampX(px);
       const dist = Math.abs(px - x); if (dist < 4) return;
+      if (!noRoute && !keepRoomPose) {      // rollout: every pet routes around solid floor furniture
+        const ob = solidOn(x, px);
+        if (ob) {
+          const d0 = E.dy || 0, sb = stageBox(), room = sb.height - homeFeet() - 4;
+          // rollout (Dot: several pieces in a row): step to a lane in front of every solid piece on the way; if none fits, pass behind
+          let dy = ob.foot - homeFeet() + 14;
+          for (let n = 0; n < 5; n++) { const o2 = solidOn(x, px, homeFeet() + dy); if (!o2) break; dy = o2.foot - homeFeet() + 14; }
+          if (dy > room || solidOn(x, px, homeFeet() + dy)) { dy = ob.top - homeFeet() - 12; for (let n = 0; n < 5; n++) { const o2 = solidOn(x, px, homeFeet() + dy); if (!o2) break; dy = o2.top - homeFeet() - 12; } }
+          (window.__route ||= []).push([ob.id, Math.round(d0), Math.round(dy), Math.round(x), Math.round(px)]);
+          const myL = L; await goDepth(dy); if (L !== myL) return;
+          await moveTo(px, run, free, false, sourceFacing, true); if (L !== myL) return;
+          await goDepth(d0); return;
+        }
+      }
       turn((px > x ? 1 : -1) * sourceFacing);
       if (keepRoomPose && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         E.dog.style.left = px + 'px'; x = px; motion = ''; paint(); return;
@@ -2111,9 +2150,19 @@
       const geometry = feedingStage();
       spot.silhouette = await placement.fixtureRows(spot.el, geometry.board);
       if (!spot.el.isConnected) return null;
-      const plan = placement.plan({...geometry, frames:art.frames, spot,
+      let plan = placement.plan({...geometry, frames:art.frames, spot,
         directions:NO_FLIP.has(PID) ? [1] : [face, -face],
         currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind === 'food'});
+      if (plan && plan.gap > 4 && spot.type === 'bowl' && spot.bounds) {      // stage 5 (Dot bf61adc): any pet whose mouth stops short (white poodle, panda), in the direction it already chose      // drinking stage 4 (Dot): a pet that can't turn round always comes from one side,
+        const other = dishSpot(art.kind !== 'food');      // and the other, empty half of the dish held it back with its mouth short of its own bowl: try again without that half
+        if (other && Math.abs(other.cx - spot.cx) > 2) {
+          const mid = (other.cx + spot.cx) / 2, right = spot.cx > mid;
+          const half = right ? {...spot.bounds, left:Math.max(spot.bounds.left, mid)} : {...spot.bounds, right:Math.min(spot.bounds.right, mid)};      // no sampled outline: the dish box, cut to this half
+          const near = placement.plan({...geometry, frames:art.frames, spot:{...spot, solidRects:[half], silhouette:!spot.silhouette?.rows?.length ? null : {...spot.silhouette, rows:spot.silhouette.rows.map(([y, ...xs]) => { const o = [y]; for (let i = 0; i + 1 < xs.length; i += 2) { const a = right ? Math.max(xs[i], mid) : xs[i], b = right ? xs[i + 1] : Math.min(xs[i + 1], mid); if (b > a) o.push(a, b); } return o; })}},
+            directions:[plan.dir], currentDir:face, mouthSide:art.direction, peak:art.sequence.contactFrame, food:art.kind === 'food', occlude:.22});      // stage 6 (Dot 98faad1): contact beats bowl visibility here
+          if (near && near.clear && near.gap < plan.gap) plan = {...near, occlude:.22};
+        }
+      }
       if (window.__feed) window.__feed.plan = plan ? {
         cx:plan.cx,feet:plan.feet,dir:plan.dir,gap:plan.gap,bodyOverlap:plan.bodyOverlap,bodyWallOverlap:plan.bodyWallOverlap,
         overlap:plan.overlap,solidOverlap:plan.solidOverlap,faceCoreOverlap:plan.faceCoreOverlap,visiblePropFraction:plan.visiblePropFraction,route:plan.route,contact:plan.contact,sprite:geometry.sprite,actor:geometry.actor,
@@ -2163,10 +2212,10 @@
       const [shape, shine] = el.querySelectorAll('path');
       return {
         el,
-        draw(mouth, target, width, facing, nozzle, extent) {
+        draw(mouth, target, width, facing, nozzle, extent, fat = 1) {
           const dx = target[0] - mouth[0], dy = target[1] - mouth[1], dist = Math.hypot(dx,dy);
           const length = Math.min(width * (nozzle ? .047 : .067), Math.max(width * .027, dist + width * .022)) * extent;
-          const thick = clamp2(width * .009, [.65, 2]);
+          const thick = clamp2(width * .009 * fat, [.65, 2 * fat]);
           const xDirection = dist > 2 ? dx / dist : facing * .48;
           const yDirection = dist > 2 ? dy / dist : nozzle ? -.32 : .87;
           const turn = Math.atan2(yDirection,xDirection) * 180 / Math.PI;
@@ -2187,7 +2236,7 @@
       if (!frames) throw new Error('Feeding player is unavailable');
       const art = await frames.prepare(PID,age,kind);
       const theme = D()?.outfit;
-      if (theme && window.PetWardrobeRender?.acquireFeeding) {
+      if (!art.gptNative && theme && window.PetWardrobeRender?.acquireFeeding) {
         let lease;
         try {
           lease = await window.PetWardrobeRender.acquireFeeding(art.image.src, theme,
@@ -2213,7 +2262,11 @@
       if (!(cell.width > 0) || !(cell.height > 0)) return false;
       const actor = window.LingoPetFeedingFrames.mount(room.spr, art);
       const bowlParent = spot.el.parentNode, fillParent = fill?.parentNode;
-      const behindBowl = spot.type === 'bowl' && !!room.furn;
+      // stage 8 (owner 13:46 ET, Dot 7c option): a young panda sits upright with its head down, so its muzzle stays above a floor bowl;
+      // it lifts the bowl in its forepaws to the muzzle (bowl stays in front of the paws, original art untouched) and puts it back after
+      const lift = !art.gptNative && spot.type === 'bowl' && (art.breed === 'panda' || art.breed === 'lop') && art.age === 'young';      // stage 10: young lop's lowest muzzle (.60) is also far above a floor bowl
+      let liftD = null;
+      const behindBowl = spot.type === 'bowl' && !!room.furn && !lift;
       if (behindBowl) {
         // 먹는 동안 펫이 그릇 앞에 그려짐 (그릇이 앞이면 햄스터 몸이 그릇 뒤로 가려져 먹는 모습이 안 보임).
         // 그릇의 자리와 크기는 그대로, 겹치는 순서만 바꾸고 끝나면 원래 층으로 되돌림
@@ -2221,7 +2274,22 @@
         room.furn.append(spot.el);
         if (fill) room.furn.append(fill);
       }
-      const tongue = art.kind === 'water' ? feedingTongue(room.fx) : null;
+      // stage 9 (Dot c8a4ded): only the active bowl lifts: a copy cut to its half rises; the real dish keeps the other bowl rooted (active half hidden)
+      const liftEl = lift && room.fx ? spot.el.cloneNode(true) : null, liftCut = art.kind === 'food' ? ['inset(0 50% 0 0)', 'inset(0 0 0 50%)'] : ['inset(0 0 0 50%)', 'inset(0 50% 0 0)'];
+      if (liftEl) { liftEl.removeAttribute('id'); liftEl.setAttribute('aria-hidden', 'true'); liftEl.style.pointerEvents = 'none'; liftEl.style.clipPath = liftCut[0]; spot.el.style.clipPath = liftCut[1]; room.fx.append(liftEl); if (fill) room.fx.append(fill); }
+      // owner 12/22 09:28 ET (COORDINATION): no drawn pink tongue on any pet; drinking shows the pet's own mouth art, mouth contact and the ripple
+      const tongue = null;
+      // drinking rev3 (Dot f593729): the maltese trial stance cannot come closer without hiding the bowl, so its drawn tongue stopped
+      // at the bowl wall. At contact / lap_down a short tip in the same pink carries it over the rim into the water; the lap ripple starts there.
+      const tip = null;
+      let lapAt = null;
+      // drinking stage 3 (Dot): the bottle sits on the furniture layer, behind the pet, and a baby hamster's mouth is inside its cheek outline,
+      // so the nozzle end hid under the cheek and the tongue looked short of it. While it drinks, the same bottle art, cut to the straw, is laid over the face.
+      const straw = (() => { const im = spot.type === 'nozzle' && (art.age === 'baby' || art.gptNative) && spot.tubeBounds && spot.el?.querySelector('img'); if (!im) return null;
+        const b = spot.bounds, t0 = spot.tubeBounds, t = art.gptNative ? {left:t0.left, top:Math.max(b.top,t0.top-(b.bottom-b.top)*.20), right:Math.min(b.right,t0.right+(b.right-b.left)*.20), bottom:t0.bottom} : t0, w = h('span','pt'), c = im.cloneNode();
+        w.style.cssText = `left:${t.left}px;top:${t.top}px;width:${t.right - t.left}px;height:${t.bottom - t.top}px;overflow:hidden;pointer-events:none;display:none`;
+        c.removeAttribute('id'); c.alt = ''; c.style.cssText = `position:absolute;left:${b.left - t.left}px;top:${b.top - t.top}px;width:${b.right - b.left}px;height:${b.bottom - b.top}px;max-width:none;filter:${getComputedStyle(im).filter}`;
+        w.setAttribute('aria-hidden','true'); w.append(c); room.fx.append(w); return w; })();
       // 햄스터: 고개를 숙이지 않고 서서 씨앗을 양손으로 쥐고 오물오물 먹음 (hold = frames.json 의 손 위치·순서)
       const hold = art.kind === 'food' ? art.hold : null;
       const seed = hold ? h('span','lp-seed st','') : null;
@@ -2232,19 +2300,21 @@
       const original = art.frames[0];
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const previous = adornments.map(([node]) => node.style.translate);
-      let closed = false;
+      let closed = false, hov = null, hatTop = null;      // rollout (Dot): head-over copy + hat copy, so the lowered head covers the neck item instead of fading it
       const cleanup = () => {
         if (closed) return;
         closed = true;
+        hov?.remove(); hatTop?.remove(); room.body.querySelectorAll('.pa-it').forEach(it => { it.style.visibility = ''; });
         actor.remove();
-        tongue?.el.remove();
+        tongue?.el.remove(); tip?.el.remove(); straw?.remove();
+        if (liftEl) { for (const el of [liftEl, fill]) if (el) el.style.translate = ''; setTimeout(() => { liftEl.remove(); spot.el.style.clipPath = ''; if (fill) { fill.style.transition = ''; if (fillParent && fill.parentNode === room.fx) fillParent.append(fill); } }, 260); }
         seed?.remove();
         if (behindBowl) {
           bowlParent?.append(spot.el);
           if (fill) fillParent?.append(fill);
           if (room.feedProp === spot.el) room.feedProp = null;
         }
-        adornments.forEach(([node],i) => { node.style.translate = previous[i]; });
+        adornments.forEach(([node],i) => { node.style.translate = previous[i]; node.style.rotate = ''; node.style.transformOrigin = ''; node.querySelectorAll?.('.pa-it[data-slot="neck"]').forEach(it => { it.style.opacity = ''; }); });
         if (room.careMotion === cleanup) room.careMotion = null;
       };
       room.careMotion?.();
@@ -2259,14 +2329,64 @@
         for (const [node,key] of adornments) {
           const old = original[key] || original.mouth;
           const now = frame[key] || frame.mouth;
+          if (key === 'head' && frame.headMatrix) {      // rollout: every pet (all feed frames carry the rig's headMatrix) · trial round-06: the hat tilts with the lowered head (rig: rotate about the neck joint, then move with it)
+            node.style.rotate = ''; node.style.translate = '';      // measure the box unrotated
+            const sr = room.spr.getBoundingClientRect(), pr = node.getBoundingClientRect(), n0 = original.neck, n1 = frame.neck;
+            const offX = plan.dir > 0 ? pr.left - sr.left : sr.right - pr.right, offY = pr.top - sr.top;
+            node.style.transformOrigin = `${(n0[0]*width - offX).toFixed(1)}px ${(n0[1]*height - offY).toFixed(1)}px`;
+            node.style.rotate = `${(Math.atan2(frame.headMatrix[1], frame.headMatrix[0]) * 180 / Math.PI).toFixed(2)}deg`;
+            node.style.translate = `${(n1[0]-n0[0])*width}px ${(n1[1]-n0[1])*height}px`;
+            const deg = Math.atan2(frame.headMatrix[1], frame.headMatrix[0]) * 180 / Math.PI;
+            void deg;
+            const lay = room.body.querySelector('.lp-feed-actor:not(.lp-feed-jaw):not(.lp-feed-headov)');
+            const y6 = !!lay && /y[67]-(food|water)\.webp/.test(lay.style.backgroundImage), hp = art.rig && art.rig.headPath;      // maltese HD poses: drawn head mask · other pets: the rig's head outline moved by headMatrix
+            if (!hov && lay && (y6 || hp) && art.age !== 'baby' && node.querySelector('.pa-it[data-slot="neck"]')) {      // drinking stage1: a baby's head outline covers its whole neck item (bow tie vanished), so babies keep the item on top
+              // draw order: pose < neck item < the head of the same pose (head mask) < chewing jaw < hat
+              hov = lay.cloneNode(false); hov.className = 'lp-feed-actor lp-feed-headov';
+              hatTop = node.cloneNode(true); hatTop.querySelectorAll('.pa-it[data-slot="neck"]').forEach(it => it.remove());
+              node.after(hov); const jaw = room.body.querySelector('.lp-feed-jaw'); if (jaw) { jaw.style.zIndex = '3'; hov.after(jaw); } (jaw || hov).after(hatTop);
+              node.querySelectorAll('.pa-it:not([data-slot="neck"])').forEach(it => { it.style.visibility = 'hidden'; });
+            }
+            if (hov) {
+              const m = lay.style.backgroundImage.replace(/(y[67]-(?:food|water))\.webp/, '$1-headmask.webp');
+              hov.style.cssText = lay.style.cssText; hov.hidden = lay.hidden; hov.style.zIndex = '3';
+              if (!y6) {
+                const [a,b,c,d,tx,ty] = frame.headMatrix, pd = art.padding || 0, base = art.rig.base || 512, W = lay.offsetWidth, Hh = lay.offsetHeight;
+                hov.style.clipPath = `path('${hp.replace(/(-?[\d.]+)[ ,]+(-?[\d.]+)/g, (_, x, y) => { const u0 = x / base, v0 = y / base; return `${((pd + (a*u0 + c*v0 + tx) * (1 - 2*pd)) * W).toFixed(1)} ${((pd + (b*u0 + d*v0 + ty) * (1 - 2*pd)) * Hh).toFixed(1)}`; })}')`;
+              } else {
+              hov.style.webkitMaskImage = hov.style.maskImage = `linear-gradient(#000,#000),${m}`;
+              hov.style.webkitMaskSize = hov.style.maskSize = `100% 100%,${lay.style.backgroundSize}`;
+              hov.style.webkitMaskPosition = hov.style.maskPosition = `0 0,${lay.style.backgroundPosition}`;
+              hov.style.webkitMaskRepeat = hov.style.maskRepeat = 'no-repeat';
+              hov.style.webkitMaskComposite = 'xor'; hov.style.maskComposite = 'exclude';
+              }
+              hatTop.style.cssText = node.style.cssText; hatTop.style.zIndex = '4'; hatTop.className = node.className;
+            }
+            continue;
+          }
           node.style.translate = `${(now[0]-old[0])*width}px ${(now[1]-old[1])*height}px`;
         }
         let tongueTip;
         if (tongue) {
-          if (lick) tongueTip = tongue.draw(mouth,plan.contact,width,plan.facing,spot.type==='nozzle',lick);
+          if (lick) tongueTip = tongue.draw(mouth,plan.contact,width,plan.facing,spot.type==='nozzle' && art.age !== 'baby',lick);      // drinking stage 3 (Dot): a baby hamster's mouth sits further inside its cheek than the nozzle end, so its tongue may reach as far as at a bowl
           else tongue.el.hidden = true;
         }
-        const touch = tongueTip || (frame.touch ? [origin[0]+plan.dir*frame.touch[0]*width, origin[1]+frame.touch[1]*height] : mouth);
+        if (liftEl) {      // stage 9: the active opening (not the dish centre) comes to the muzzle, its front rim just under the mouth
+          const down = frame.mouth[1] > .55;
+          liftD = down ? [mouth[0] - spot.cx, mouth[1] + (spot.ry || 4) * .25 - spot.cy] : null;
+          for (const el of [liftEl, fill]) if (el) { el.style.transition = 'translate .24s cubic-bezier(.3,.7,.4,1)'; el.style.translate = liftD ? `${liftD[0].toFixed(1)}px ${Math.min(0, liftD[1]).toFixed(1)}px` : ''; }
+        }
+        let touch = tongueTip || (frame.touch ? [origin[0]+plan.dir*frame.touch[0]*width, origin[1]+frame.touch[1]*height] : mouth);
+        if (straw) straw.style.display = frame.touch && Math.hypot(origin[0]+plan.dir*frame.touch[0]*width - plan.contact[0], origin[1]+frame.touch[1]*height - plan.contact[1]) < 2 ? 'block' : 'none';      // contact poses only
+        if (tip) {
+          const wet = frame.name === 'lap_down' ? .55 : frame.name === 'contact' ? .75 : 0;      // how far into the water: lap_down reaches deeper
+          if (wet) {
+            const s0 = [touch[0], touch[1] - 1.2], side = Math.sign(s0[0] - spot.cx) || 1;
+            const end = [spot.cx + side * (spot.rx || 8) * wet, spot.cy + (spot.ry || 2) * (frame.name === 'lap_down' ? .2 : -.2)];
+            const dist = Math.hypot(end[0] - s0[0], end[1] - s0[1]), L0 = Math.min(width * .067, Math.max(width * .027, dist + width * .022));
+            touch = lapAt = tip.draw(s0, end, width, plan.facing, false, Math.min(1, (dist + .6) / L0), 1.35);      // as wide as the drawn tongue
+          } else { tip.el.hidden = true; lapAt = null; }
+        }
         const detail = {
           kind:art.kind, age:art.age, breed:art.breed, frame:index,
           assetWidth:art.size,assetHeight:art.size, bodyScale:1, mouth, contact:plan.contact,
@@ -2278,7 +2398,7 @@
         Object.assign(window.__feed, {frame:index,contact:detail.gap,bodyOverlap:plan.bodyOverlap});
         window.dispatchEvent(new CustomEvent('lingopet:feeding-frame',{detail}));
       };
-      const wait = (ms) => life.wait(reduced ? Math.max(25,ms*.67) : ms);
+      const wait = (ms) => life.wait((reduced ? Math.max(25,ms*.67) : ms) * (window.__lpSlow || 1));      // __lpSlow: tests only (pose stills)
       // 스프라이트 좌표(0~1) → 방 좌표
       const stagePoint = (pt) => {
         const board = room.stage.getBoundingClientRect();
@@ -2370,7 +2490,7 @@
             if (!alive()) return false;
             const lap = art.kind === 'water' ? (i === 0 ? 1 : i === 1 ? .32 : 0) : 0;
             show(index,lap);
-            if (i === 0) onPulse?.({x:mouth[0],y:mouth[1],contact:plan.contact, level:Math.max(.03,1-(bite+1)*.31),index:bite,kind:art.kind});
+            if (i === 0) onPulse?.({x:mouth[0],y:mouth[1],contact:lapAt || (liftD ? [plan.contact[0] + liftD[0], plan.contact[1] + Math.min(0, liftD[1])] : plan.contact), level:Math.max(.03,1-(bite+1)*.31),index:bite,kind:art.kind});
             await wait([110,140,170][i] || 116);
           }
         }
@@ -2389,7 +2509,7 @@
       const result = Pet.care(kind, operation), label = kind === 'food' ? 'Food' : 'Water';
       if (result.ok) {
         plus(`+${result.gain} ${label}`, kind);
-        hearts(2); say(pick(LINES.done[kind]), 2400);
+        hearts(2); say(pick(LINES.done[kind]), 2400); playExpr = ''; beHappy(2400);      // round-04 (Dot): happy face for as long as the "Yummy!" bubble, not a sad stat face under it
       } else refuse(result, kind, kind === 'food' ? SP.food : label);
       hud();
       feedingPhase(kind, 'done');
@@ -2400,7 +2520,7 @@
       // which the torso or paws cross the opaque fixture.
       if (!plan || (plan.bodyWallOverlap ?? plan.bodyOverlap) >= 3) return false;
       if (spot.type === 'nozzle') return (plan.solidOverlap ?? plan.overlap) < 130 && (plan.visiblePropFraction ?? 1) > .80;
-      const shell = plan.solidOverlap ?? plan.overlap, visible = plan.visiblePropFraction ?? 1;
+      const shell = plan.solidOverlap ?? plan.overlap, visible = (plan.visiblePropFraction ?? 1) + (plan.occlude || 0);      // same allowance the short-mouth retry planned with
       // A lop ear or long cheek can project over the back of an intact bowl
       // in this camera angle, while the feet and muzzle remain collision-free.
       const faceCore = plan.faceCoreOverlap ?? shell;
@@ -2672,6 +2792,23 @@
             }
           } else {
             particle(contact[0],contact[1],'<i class="pr-drop" style="width:4px;height:5px"></i>','',direction*(5+index%2*3),-10,310);
+            if (artwork.nozzle && currentSpot.el) {      // rollout drinking pilot: a bottle has no water surface to ripple; each lick sends bubbles up the bottle
+              const fr = room.fx.getBoundingClientRect(), br = currentSpot.el.getBoundingClientRect(), bx = br.left - fr.left + br.width * .5, by = br.top - fr.top + br.height * .42;
+              for (let k = 0; k < 2; k++) {
+                const bub = h('span','pt'); const r = 3 + k * 1.5; bub.style.cssText = `left:${bx + (k ? 3 : -2)}px;top:${by}px;width:${r*2}px;height:${r*2}px;margin:-${r}px 0 0 -${r}px;border:1.5px solid rgba(255,255,255,.95);border-radius:50%;background:rgba(170,215,240,.35);pointer-events:none`;
+                room.fx.append(bub); made.push(bub);
+                bub.animate([{transform:'translate(0,0)',opacity:0},{transform:`translate(0,-${br.height*.08}px)`,opacity:1,offset:.2},{transform:`translate(${k?2:-2}px,-${br.height*.3}px)`,opacity:0}],{duration:560,delay:k*110,easing:'ease-out',fill:'both'}).onfinish = () => bub.remove();
+              }
+            } else if (true) {      // rollout: every pet; round-04 (Dot): each lap ripples the water where the tongue touches it
+              for (const [k,col] of [[0,'rgba(255,255,255,.95)'],[1,'rgba(96,170,214,.85)']]) {      // round-06: two rings, white + blue, bigger, so the lap is readable at phone size
+                // round-02 drinking REVISE (Dot): the ripple stays on the water surface: rings are clipped to the bowl's water opening
+                const ox = currentSpot.cx, oy = currentSpot.cy, rx = (currentSpot.rx || 12) * .94, ry = (currentSpot.ry || 4) * .94, pool = h('span','pt');
+                pool.style.cssText = `left:${ox - rx}px;top:${oy - ry}px;width:${rx * 2}px;height:${ry * 2}px;border-radius:50%;overflow:hidden;pointer-events:none;display:block`;
+                const ring = h('span','pt'); ring.style.cssText = `left:${contact[0] - (ox - rx)}px;top:${Math.min(oy + ry * .5, Math.max(oy - ry * .5, contact[1])) - (oy - ry)}px;width:20px;height:6px;margin:-3px 0 0 -10px;border:2px solid ${col};border-radius:50%;pointer-events:none`;
+                pool.append(ring); room.fx.append(pool); made.push(pool);
+                ring.animate([{transform:'scale(.35)',opacity:1},{transform:'scale(2.4)',opacity:0}],{duration:520,delay:k*120,easing:'ease-out',fill:'both'}).onfinish = () => pool.remove();
+              }
+            }
             particle(px,py,'<i class="pr-drop" style="width:3px;height:4px"></i>','',-direction*5,-8,260);
           }
         },fill);
@@ -3242,8 +3379,38 @@
        고르기만 하거나 끌다가 취소한 것은 여기까지 오지 않음. 도중에 나가거나 새로고침해도 오른 값은 그대로, 끝나도 다시 주지 않음 */
     const MOUTH_TOYS = new Set(['ball','bone','dog.rope','toy-rubber-duck','toy-donut-squeaker',
       'toy-bungeoppang','ham.seed','rab.carrot']);
+    /* trial round-06 (Dot): no open-mouth art for this age, so the toy sat in front of the face. The pet's own nose and
+       upper lip (a copy of whatever cel is showing, cut to a small ellipse above the mouth) are drawn again over the toy
+       every frame: the toy reads as held between the jaws. */
+    function trialLip(room, life) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;      // rollout: every pet
+      const lip = h('div', 'pt-lip'); lip.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:9;background-repeat:no-repeat;transform-origin:0 0';
+      room.fx.append(lip); let raf = 0;
+      const tick = () => {
+        if (!life.alive || E !== room || !lip.isConnected) return;
+        if (room.fx.lastElementChild !== lip) room.fx.append(lip);
+        const clip = room.dog.querySelector('.pet-clip');
+        const src = [clip, room.spr].find(e => e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).backgroundImage !== 'none');
+        if (src && room.dog.dataset.playingToy) {
+          // anchored on the mouth marker (it follows every body tilt): local mouth point -> on-screen mouth, same tilt and scale as the body
+          const cs = getComputedStyle(src), r = src.getBoundingClientRect(), f = room.fx.getBoundingClientRect(), m = room.mouth.getBoundingClientRect();
+          const w = src.offsetWidth, hh = src.offsetHeight, flip = new DOMMatrixReadOnly(getComputedStyle(room.flip).transform === 'none' ? undefined : getComputedStyle(room.flip).transform).a < 0, hm = new DOMMatrixReadOnly(getComputedStyle(room.hop).transform === 'none' ? undefined : getComputedStyle(room.hop).transform);
+          const th = Math.atan2(hm.b, hm.a), k = r.width / (w * Math.abs(Math.cos(th)) + hh * Math.abs(Math.sin(th)));
+          const lx = room.mouth.offsetLeft + room.mouth.offsetWidth / 2 - src.offsetLeft, ly = room.mouth.offsetTop + room.mouth.offsetHeight / 2 - src.offsetTop;      // rollout: the cel actually shown (other pets' clip box differs from the still's)
+          const mxl = lx;      // the mouth marker sits inside the flip layer: unflipped art coords
+          Object.assign(lip.style, {backgroundImage: cs.backgroundImage, backgroundSize: cs.backgroundSize, backgroundPosition: cs.backgroundPosition, filter: cs.filter, width: w + 'px', height: hh + 'px'});
+          lip.style.transform = `translate(${m.left + m.width / 2 - f.left}px,${m.top + m.height / 2 - f.top}px) rotate(${flip ? -th : th}rad) scale(${flip ? -k : k},${k}) translate(${-mxl}px,${-ly}px)`;
+          lip.style.clipPath = `ellipse(7.5% 5% at ${(mxl / w * 100).toFixed(2)}% ${((ly / hh - .005) * 100).toFixed(2)}%)`;
+          lip.style.visibility = '';
+        } else lip.style.visibility = 'hidden';
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+      return () => { cancelAnimationFrame(raf); lip.remove(); };
+    }
     async function showToyMouth(room, life, id) {
       const point = motionLandmarks()?.openMouth;
+      if (!point && MOUTH_TOYS.has(id)) return window.LPTrial?.on(PID) ? trialLip(room, life) : null;      // rollout round-01: young pets without open-mouth art other than maltese misplace the lip copy (eye pixels) -> previous look until each has a mouth anchor
       if (!point || !MOUTH_TOYS.has(id) || D()?.outfit) return null;
       const source = `assets/room-motion/muzzles/${PID}.webp`, im = new Image();
       const ready = new Promise(resolve => {
@@ -3257,7 +3424,9 @@
       spr.setAttribute('data-play-mouth', '');
       mouth.style.left = `${(spr.offsetLeft + point[0] * spr.offsetWidth) / (room.hop.offsetWidth || 1) * 100}%`;
       mouth.style.top = `${(spr.offsetTop + point[1] * spr.offsetHeight) / (room.hop.offsetHeight || 1) * 100}%`;
+      const lipOff = trialLip(room, life);      // trial round-06: the upper lip over the toy here too (baby)
       return () => {
+        lipOff?.();
         spr.removeAttribute('data-play-mouth');
         spr.style.removeProperty('--lp-play-mouth-image');
         mouth.style.cssText = oldMouth;
@@ -3429,7 +3598,7 @@
         setExpr(); feel([], 0); window.__toyCancel = (window.__toyCancel || 0) + 1;
       } else {
         if (!paid) award();
-        setExpr(); Voice.bark(D().breed); hearts(3); say(pick(LINES.toy), 2400);
+        beHappy(2400); Voice.bark(D().breed); hearts(3); say(pick(LINES.toy), 2400);      // round-04: happy face under the toy bubble too (was a sad stat face)
       }
       await L.wait(400); lock(false);
     }
@@ -3764,6 +3933,7 @@
         E = { room: q('.pr-room'), wall: q('.pr-wall'), floorl: q('.pr-floorl'), stage: q('.pr-stage'), dog: q('.rm-dog'), flip: q('.rm-flip'), hop: q('.rm-hop'), body: q('.pet-body'), spr: q('.pet-spr'), bubble: q('.bubble'), fx: q('.rm-fx'), foam: q('.rm-foam'), shower: q('.rm-shower'),
           dust: q('.pr-dustl'), wdl: q('.pr-wdl'), mess: q('.pr-messl'), rug: q('.pr-rug'), cab: q('.pr-cabl'), furn: q('.pr-furn:not(.pr-furnf)'), furnF: q('.pr-furnf'), glow: q('.pr-glowl'), items: q('.pr-items'), vac: q('.pr-vac'), msg: q('.pr-msg'), panel: q('.pr-panel'), pop: q('.pr-pop'), tut: q('.pr-tut'), sleep: q('.pr-sleep'), clock: q('.pr-clock'), ckp: q('.pr-ckp'), sponge: q('.sponge'), card: q('.rm-card'), bar: q('.pr-bar'), tb: q('.pr-toyb'), mouth: q('.pt-mouth'), inv: q('.pr-inv'), shade: q('.pr-shade'), palm: q('.pr-palm'), state: app.querySelector('.logo .pr-state') || h('span'),
           g: { food: q('.pr-g.food'), water: q('.pr-g.water'), clean: q('.pr-g.clean'), aff: q('.pr-g.aff') }, btns: {} };
+        window.LPGPTArtTurn?.warm(PID,Baby.stage());
         sec.querySelectorAll('.it').forEach((b) => { E.btns[b.dataset.k] = b; });
         E.dm = q('.pr-dmenu'); E.btns.shampoo = q('.rm-ent.bath'); E.door = q('.rm-ent.front');      // 현관문 = Walk · Picnic 고르기 · 화장실 문 = 샤워 (아래 단추들과 같은 흐름)
         /* 214단계: 정해진 시간 방문 보상 말풍선 — 누르면 30코인 */
@@ -3863,7 +4033,7 @@
         this.off = () => { off(); offG(); leaveIdleHD(); };
       });
     }
-    function unmount() { stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } hamsterController?.abort(); E.careMotion?.(); if (E.pick) { E.pick.destroy(); E.pick = null; } E.lifted = false; clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
+    function unmount() { window.LPGPTArtTurn?.stop('unmount'); stopClip(); if (E) { if (E.accOff) { E.accOff(); E.accOff = null; } hamsterController?.abort(); E.careMotion?.(); if (E.pick) { E.pick.destroy(); E.pick = null; } E.lifted = false; clearInterval(E.slT); clearInterval(E.wfT); E.slOn = E.wfOn = false; E.bfOn = ''; } clipReady = false; if (E && E.dragEnd && drag) E.dragEnd(); document.querySelectorAll('.iv-ghost').forEach((g) => g.remove()); pd = null; rubFlush(); clearTimeout(rubT); vacOn(false); if (B3) { clearInterval(B3.iv); if (B3.loop) B3.loop.stop(); B3 = null; } { const ms = app.querySelector('.logo .pr-state'); if (ms) ms.remove(); } if (E && E.ro) { E.ro.disconnect(); E.ro = null; } if (L) L.end(); if (Room.off) Room.off(); clearTimeout(tempT); clearTimeout(happyT); happyUntil = 0; busy = false; mode = null; vac = null; playExpr = ''; Sound.stopClips(); }
     return { id: 'room', mount, unmount };
   })();
 
@@ -3872,7 +4042,7 @@
      가구는 한 번만 결제하는 영구 소유품. 사면 빈 추천 자리에 바로 놓이고, 집에 들어가면 보임 */
   UI_ICON_SRC.stash = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#F7C873"/><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3z" fill="#E59A3C"/><path d="M9.5 12h5" stroke="#8A5A1C" stroke-width="2" stroke-linecap="round"/></svg>');      // 보관 탭: 보관 버튼과 같은 상자 그림
   const SHOP_TAB_IC = { care: 'food', furniture: 'bed', toys: 'toys', decor: 'decor', wear: 'hat', farm: 'potato', mine: 'stash' };      // 탭은 글자 없이 앱 그림 (ui_icons_shop.js)
-  const SHOP_TABS = [['care', 'Care'], ['toys', 'Toys'], ['furniture', 'Furniture'], ['decor', 'Decor'], ['wear', 'Wear'], ['farm', 'Farm'], ['mine', 'Storage']];      // 298단계: Accessories → Wear · My Items → Storage      // 158단계: 착용하는 것은 모두 Accessories
+  const SHOP_TABS = [['care', 'Care'], ['toys', 'Toys'], ['furniture', 'Furniture'], ['decor', 'Decor'], ['wear', 'Wear'], ['farm', 'Farm'], ['mine', 'Storage']].filter(([k]) => k !== 'wear' || !PET_CONFIG.accOff);      // 12/22: no Wear tab while accessories are off      // 298단계: Accessories → Wear · My Items → Storage      // 158단계: 착용하는 것은 모두 Accessories
   /* 자리 고르기: 놓을 수 있는 자리만. 다른 물건이 있으면 그 물건은 보관함으로 */
   const SlotSheet = (() => {
     let el = null;
@@ -4050,7 +4220,7 @@
           };
           let n = 0;
           PET_CONFIG.accCats.forEach(([cat, title]) => {
-            const list = PET_CONFIG.acc.filter((a) => a.cat === cat && !a.retired && PetAcc.META[a.id]); if (!list.length) return;      // 168단계: 그만 파는 것은 빼고
+            const list = PET_CONFIG.acc.filter((a) => a.cat === cat && !a.retired && !a.hide && PetAcc.META[a.id]); if (!list.length) return;      // 168단계: 그만 파는 것은 빼고
             const row = h('section', 'sh-line', `<div class="shop-grid wr-grid"></div>`), g = row.querySelector('.wr-grid'); row.setAttribute('aria-label', title);
             list.forEach((a) => g.appendChild(card(a, n++))); box.appendChild(row);
           });
@@ -4234,7 +4404,7 @@
             // 158단계: 목줄·똥봉투는 산책하기 화면에서만 보이고 삼 (가게에는 없음)
             if (Shop.focus === 'bible') { Shop.focus = null; bc.classList.add('flash'); requestAnimationFrame(() => { try { bc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { bc.scrollIntoView(); } }); }
           }
-          else if (Shop.tab === 'wear') { body.appendChild(wearTab()); return; }
+          else if (Shop.tab === 'wear' && !PET_CONFIG.accOff) { body.appendChild(wearTab()); return; }
           else if (Shop.tab === 'toys') PET_CONFIG.items.filter((it) => it.kind === 'toy' && canPlayToy(it, sp)).map((it, k) => [it, k]).sort((a, b) => PetCore.priceOf(a[0], sp) - PetCore.priceOf(b[0], sp) || a[1] - b[1]).forEach(([it], i) => grid.appendChild(toyCard(it, i)));      // 228단계: 싼 것부터
           else if (Shop.tab === 'furniture') {
             if (Shop.focus === 'bowl') Shop.place = 'room';      // 방 그릇으로 가는 길은 Room
@@ -4355,7 +4525,7 @@
   };
   Pet.on((type) => { if (type === 'xp-add') { try { const r = document.querySelector('.pr-room'); if (r && typeof Grad !== 'undefined') Grad.paint({ room: r, stage: r.querySelector('.pr-stage') }); } catch (e) { /* 무시 */ } } });      // 207단계: 퀘스트 XP → 막대
   try { Village.onView(() => { const r = document.querySelector('.pr-room'); if (r && typeof Grad !== 'undefined') Grad.paint({ room: r, stage: r.querySelector('.pr-stage') }); }); } catch (e) { /* 무시 */ }      // 다른 집을 보러 가면 졸업 액자는 바로 사라지고, 사는 집으로 돌아오면 다시 걸림
-  Pet.on((type, d) => { if (type === 'streak-reward') StreakFx.reward(); else if (type === 'streak-card') setTimeout(() => Album.reveal(d.card, d.title), 600); else if (type === 'streak' && d && !d.reward && !d.card) StreakFx.toast(d.run || d.n, d.xp); });
+  Pet.on((type, d) => { if (type === 'streak-reward') StreakFx.reward(); else if (type === 'streak-card') setTimeout(() => { if (String(d.card?.grant || '').startsWith('streak:') && Pet.view()?.status === 'dead') return; Album.reveal(d.card, d.title); }, 600); else if (type === 'streak' && d && !d.reward && !d.card) StreakFx.toast(d.run || d.n, d.xp); });
   window.__gameDoneTest = (g) => Pet.gameDone('test-done:' + Date.now().toString(36), g || 'test');      // 확인용 (한 판 끝 → 불꽃·XP)
 
   /* ───────── 162단계: 하루 첫 Streak 알림 ─────────
@@ -4513,7 +4683,8 @@
       timer = setTimeout(() => {
         if (document.hidden) return;
         if (!Pet.ready || !has()) { if (++tries < 2000) maybe(1000); return; }      // 펫이 생기면(입양 뒤) 그때
-        let got = true; try { got = Album.granted(Pet.S, Date.now()); } catch (e) { got = true; }
+        if (!Album.canGrantDaily(Pet.S, Pet.now(), Pet.pauses())) return; // dead: no daily grant or popup
+        let got = true; try { got = Album.granted(Pet.S, Pet.now()); } catch (e) { got = true; }
         if (got) return;
         if (blocked()) { if (++tries < 2000) maybe(800); return; }
         Pet.checkIn();

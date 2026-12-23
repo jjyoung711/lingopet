@@ -3,7 +3,7 @@
   'use strict';
   const Art = window.PetWardrobeRender;
   /* 옷 기능 숨김: 어떤 펫도 옷을 입은 모습으로 그리지 않고, 옷 탭도 만들지 않음 (산 옷 기록은 지우지 않음) */
-  const HIDE_OUTFITS = true;
+  const HIDE_OUTFITS = true;      // 2026-12-21 09:58 ET user: wearable outfits removed (shop + display off, saved outfits kept); accessories stay
   const assetRoot = new URL('.', document.currentScript.src);
   const candidates = '[style*="url("],[data-sheet],img[src],svg image';
   const styleText = '[data-outfit-layer="bg"]{background-image:var(--lp-outfit-art)!important}' +

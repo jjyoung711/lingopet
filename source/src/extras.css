@@ -478,7 +478,9 @@
 .rm-dog{transition:none!important;will-change:transform}
 .rm-dog .pet-body{will-change:transform}
 .rm-flip{transition:transform .26s cubic-bezier(.45,0,.25,1);will-change:transform}
-.rm-flip.turning{animation:none}
+.rm-flip,.rm-flip.turning{transition:none!important;animation:none}      /* stage 7 (Dot c72306a): a turn is an instant full-width mirror, never a squashed paper flip */      /* drinking stage 4 (Dot, owner): the plain flip went through zero width, the pet blinked out at phone size; it now jumps from 40% to the mirrored 40% */
+@keyframes lp-turn{0%{transform:scaleX(calc(var(--face) * -1))}49.9%{transform:scaleX(calc(var(--face) * -.4))}50%{transform:scaleX(calc(var(--face) * .4))}100%{transform:scaleX(var(--face))}}
+.rm-dog[data-room-motion] .rm-flip.turning,.rm-dog[data-playing-toy] .rm-flip.turning{animation:none}      /* these already flip instantly (transition:none); keep that */
 .rm-dog .pet-body.walk,.rm-dog .pet-body.run{animation:pb-breathe calc(2.8s * var(--spd,1)) ease-in-out infinite}
 .rm-hop.step{animation:pb-walk var(--step,.36s) ease-in-out infinite}
 .rm-hop.step.jump{animation:jump .5s cubic-bezier(.3,1.4,.5,1)}
@@ -1428,9 +1430,9 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .bb-acc{position:absolute;inset:0;pointer-events:none}
 .pet-head.baby{background-repeat:no-repeat}
 /* 197단계: 아기가 눕거나 숙이거나 씻는 동안은 모자·목 장식을 잠깐 숨김 (착용은 그대로, 끝나면 다시 보임) */
-.rm-dog.baby.slpic .bb-acc,.rm-dog.baby.napping.hasslp .bb-acc,.fbath .rm-dog.baby .bb-acc,
-.rm-dog.baby .pet-clip:not([hidden])[data-f="8"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="9"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="10"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="11"]~.bb-acc,
-.rm-dog.baby .pet-clip:not([hidden])[data-f="13"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="14"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="15"]~.bb-acc,
+.fbath .rm-dog.baby .bb-acc,      /* rollout (Dot): no general hide while walking to the bed / lying / eating — those cells have anchors; only bath cells hide */
+
+
 .rm-dog.baby .pet-clip:not([hidden])[data-f="24"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="25"]~.bb-acc,.rm-dog.baby .pet-clip:not([hidden])[data-f="26"]~.bb-acc{visibility:hidden}
 
 /* 204단계: 펫 고르기 — 동물 칸은 동그란 얼굴만, 품종 칸은 그림만 (글씨 없음) */

@@ -28,7 +28,25 @@
       return c;
     }
     function granted(S, now) { return data(S).cards.some((card) => card.grant === 'streak:' + StreakCore.today(now)); }      // 오늘의 카드는 이미 받았나
-    function add(S, now) {
+    // Daily check-in is not a death reward. Evaluate elapsed time and actual freeze intervals,
+    // not the rounded UI gauge or only the persisted status. Graduation gifts remain separate.
+    function canGrantDaily(S, now, pauseList) {
+      if (!S) return false;
+      const D = S.dog;
+      if (!D) {
+        const gl = S.grad && Array.isArray(S.grad.list) ? S.grad.list : [];
+        return !!gl[gl.length - 1]?.breed; // preserve existing post-graduation collection
+      }
+      if (D.status === 'dead') return false;
+      if (D.status !== 'home') return true; // preserve existing non-death rules
+      try {
+        const ps = pauseList ?? (typeof Pet !== 'undefined' && Pet.S === S ? Pet.pauses() : PET_CONFIG.pauses);
+        const v = PetCore.view(D, now, ps);
+        return !!v && v.status !== 'dead';
+      } catch (e) { return false; } // no award when current life status cannot be verified
+    }
+    function add(S, now, pauseList) {
+      if (!canGrantDaily(S, now, pauseList)) return null; // before creating or mutating album data
       const A = data(S), gl = S.grad && Array.isArray(S.grad.list) ? S.grad.list : [], last = gl[gl.length - 1];
       const D = S.dog || (last && last.breed ? { id: last.pid, breed: last.breed, name: last.name, born: last.born } : null);      // 졸업 뒤 새 펫을 입양하기 전에도 카드는 마지막으로 키운 펫 것으로
       if (!D) return null;
@@ -36,7 +54,7 @@
       const existing = A.cards.find(card => card.grant === grant);
       if (existing) return existing;
       const breed = breedOf(D.breed);
-      let stage = ''; try { stage = (S === Pet.S ? Pet.xp() : PetCore.xpView(S, now))?.stage; } catch (e) { stage = ''; }      // 펫 상태가 어떻든 카드는 꼭 만들어짐
+      let stage = ''; try { stage = (S === Pet.S ? Pet.xp() : PetCore.xpView(S, now))?.stage; } catch (e) { stage = ''; }
       const st = stage === 'baby' ? 'baby' : 'adult';
       const pid = D.id || (breed + ':' + D.born);
       const { rarity, m } = Series.draw(pid + '|' + grant, { holo: holoRule(A, pid, st) });
@@ -287,6 +305,6 @@
       try { Sound.fanfare ? Sound.fanfare() : Sound.success(); } catch (e) { /* 무시 */ }
       try { const A = data(); if (A.cards.every((x) => (Number(x.n) || 0) <= (Number(c.n) || 0))) { Pet.albumSeen(); paintBtn(document); } } catch (e) { /* 무시 */ }      // 새 카드를 확인(뒤집기)하면 앨범 숫자도 지움
     }
-    return { add, granted, graduate, data, cardHTML, art, artOf: oldArt, btnHTML, paintBtn, Screen, zoom, reveal, SET };      // 305단계: artOf = 펫 동작 한 칸 (채팅 이모티콘)
+    return { add, granted, canGrantDaily, graduate, data, cardHTML, art, artOf: oldArt, btnHTML, paintBtn, Screen, zoom, reveal, SET };      // 305단계: artOf = 펫 동작 한 칸 (채팅 이모티콘)
   })();
   window.__album = Album; window.__streakCore = StreakCore;      // 확인용
