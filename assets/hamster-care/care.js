@@ -86,7 +86,7 @@
   function oval(g,x,y,rx,ry,color) {
     g.fillStyle = color; g.beginPath(); g.ellipse(x,y,rx,ry,0,0,Math.PI*2); g.fill();
   }
-  function bottle(g, rect, source, rig, level, opened) {
+  function bottle(g, rect, source, rig, level, opened, bub) {      // bub: 0..1 progress of the last lick's bubbles (rollout drinking pilot), else null
     g.save(); g.translate(rect.x,rect.y); g.scale(rect.w,rect.h);
     if (rig.cap && opened > 0) {
       g.save(); g.beginPath(); g.rect(-1,-1,3,3);
@@ -101,7 +101,13 @@
       const ys=rig.tank.map(p=>p[1]), lo=Math.max(...ys), top=lo-(lo-Math.min(...ys))*level;
       g.save(); polygon(g,rig.tank); g.clip();
       g.fillStyle='rgba(88,182,223,.69)'; g.fillRect(0,top,1,1-top);
-      g.fillStyle='rgba(193,239,255,.95)'; g.fillRect(0,top,1,.009); g.restore();
+      g.fillStyle='rgba(193,239,255,.95)'; g.fillRect(0,top,1,.009);
+      if (bub != null && bub < 1) {      // each lick lets air in: two bubbles rise from the nozzle end of the tank to the surface
+        const xs=rig.tank.map(p=>p[0]), cx=(Math.min(...xs)+Math.max(...xs))/2, k=rect.w/rect.h;
+        [[-.035,.024,0],[.03,.017,.18]].forEach(([dx,r,d]) => { const q=Math.min(1,Math.max(0,(bub-d)/(1-d))); if (q<=0||q>=1) return;
+          const y=lo-.025-(lo-top-.05)*q; g.globalAlpha=1-q*.6; oval(g,cx+dx+Math.sin(q*6)*.01,y,r,r*k,'rgba(236,250,255,.95)'); oval(g,cx+dx-.006,y-r*k*.3,r*.35,r*k*.35,'#ffffff'); g.globalAlpha=1; });
+      }
+      g.restore();
     }
     g.restore();
   }
@@ -283,7 +289,7 @@
       const g = canvasContext(canvas,b.width,b.height,st.dpr);
       const local = canvasContext(prop,rect.w*(1+bleedX),rect.h*(1+bleedY),st.dpr);
       const fixture = {x:rect.w*bleedX,y:rect.h*bleedY,w:rect.w,h:rect.h};
-      if(water)bottle(local,fixture,base,rig,st.level,st.cap);
+      if(water)bottle(local,fixture,base,rig,st.level,st.cap,st.pulse ? (performance.now()-st.pulse.started)/650 : null);
       else if(st.level>0)dish(local,fixture,rig.opening,st.level);
       const visualWidth = rect.w * (rig.scale || 1);
       pour(g,st,{...rect,w:visualWidth},c.inlet,jug,b.height,water);

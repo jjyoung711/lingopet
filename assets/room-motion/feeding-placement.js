@@ -328,7 +328,7 @@
     }).map(([cx, feet]) => ({cx, feet}));
   }
 
-  function plan({stage, actor, sprite, frames, spot, directions, currentDir, mouthSide, peak, maxGap = Infinity, seed = null}) {
+  function plan({stage, actor, sprite, frames, spot, directions, currentDir, mouthSide, peak, maxGap = Infinity, seed = null, occlude = 0}) {      // occlude: share of the bowl a drinking muzzle may cover beyond the usual (pet.js retry, mouth short of the water)
     if (!(stage?.width > 0) || !(stage?.height > 0) || !(sprite?.width > 0) || !(sprite?.height > 0) ||
       !actor || !spot?.center || !frames?.length || !directions?.length) return null;
     const foot = actor.footUV?.[1] ?? actor.footUV ?? .944;
@@ -394,11 +394,11 @@
         // Small uncovered samples handle antialiasing and sampling at a curved edge.
         const bodyClear = bodyWallOverlap < 3;
         const headClear = nozzle ? solidOverlap < 130 :      // 짧은 급수기 꼭지: 얼굴이 받침 앞에 살짝 겹쳐도 됨 (펫이 앞에 그려짐)
-          (solidOverlap < 8 && visiblePropFraction > .64) ||
-          (faceCoreOverlap < 7 && visiblePropFraction > .70) ||
-          (faceCoreOverlap < 1.25 && visiblePropFraction > .66);
+          (solidOverlap < 8 && visiblePropFraction > .64 - occlude) ||
+          (faceCoreOverlap < 7 && visiblePropFraction > .70 - occlude) ||
+          (faceCoreOverlap < 1.25 && visiblePropFraction > .66 - occlude);
         const penalty = bodyClear && headClear
-          ? Math.max(0, .76 - visiblePropFraction) * 115 + bodyOverlap * .018 + overlap * .011 + (nozzle ? solidOverlap * .25 : 0)
+          ? Math.max(0, .76 - occlude - visiblePropFraction) * 115 + bodyOverlap * .018 + overlap * .011 + (nozzle ? solidOverlap * .25 : 0)
           : 1e5 + Math.max(0, bodyWallOverlap - .8) * 90 + Math.max(0, faceCoreOverlap - 2) * 34 +
             Math.max(0, solidOverlap - 8) * (nozzle ? 12 : .38) +
             Math.max(0, .74 - visiblePropFraction) * 230 + bodyOverlap * .13 + overlap * .065;
@@ -413,7 +413,7 @@
     }
     if (best && !best.clear && !nozzle && !seed && Number.isFinite(best.arc)) {
       const refined = plan({stage, actor, sprite, frames, spot, directions:[best.dir], currentDir,
-        mouthSide, peak, maxGap, seed:best});
+        mouthSide, peak, maxGap, seed:best, occlude});
       if (refined && refined.score < best.score) return refined;
     }
     if (best) best.route = approachRoute({stance:best, stage, actor, sprite, spot, footprint:frameMetrics[0],
