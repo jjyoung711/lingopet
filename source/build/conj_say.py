@@ -40,8 +40,9 @@ def main():
     for n in topic('1-1'): say.update([n, n + ('이에요' if con(n) else '예요')])
     for n in topic('1-2'): say.update([n, n + ('이 아니에요' if con(n) else '가 아니에요')])
     for n in [x for x in topic('2-1') if x != '교실']: say.update([n] + [n + ('이 ' if con(n) else '가 ') + e for e in ('있어요', '없어요')])
-    os.makedirs('/home/claude/site_out/korean-tamagotchi/conj', exist_ok=True)
+    out_dir = os.environ.get('LINGOPET_SITE_OUT', '/home/claude/site_out/korean-tamagotchi')
+    os.makedirs(os.path.join(out_dir, 'conj'), exist_ok=True)
     L = sorted(say)
-    json.dump({'ko': L}, open('/home/claude/site_out/korean-tamagotchi/conj/say.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'ko': L}, open(os.path.join(out_dir, 'conj/say.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     return L
 if __name__ == '__main__': print(len(main()))

@@ -2215,7 +2215,7 @@ const Pet = (() => {
           })}};
         }
       }
-      const tag=p=>{if(p)p.feedTargetId=spot.el?.dataset.id;return p;};
+      const tag=p=>{if(p){p.feedTargetId=spot.el?.dataset.id;if(!opts.food)p.waterGapLimit=Math.max(7.5,geometry.sprite.width*.045);}return p;};
       const reachable=p=>p && feedingSpace(p,spot) && feedingPathSteps(p,E);
       let plan=tag(placement.plan({...opts,directions}));
       const retry=p=>{
@@ -2244,8 +2244,32 @@ const Pet = (() => {
         }
         if(reachable(clearPlan))plan=clearPlan;
       }
+      // A depth-correct stance can still hide most of the pet behind a bed.
+      // Prefer a visible position on the same bowl, without compromising the
+      // actual muzzle contact or walking through solid furniture.
+      if (plan && reachable(plan)) {
+        const board=geometry.board, sw=geometry.sprite.width, sh=geometry.sprite.height;
+        const ox=geometry.sprite.left-geometry.actor.centerX, oy=geometry.sprite.top-geometry.actor.feet;
+        const frame=art.frames[art.sequence.contactFrame], rows=frame?.rows||[];
+        const fronts=furnEls().filter(el=>el!==spot.el&&el!==E.feedProp&&el.parentNode!==E.rug&&el.parentNode!==E.cab&&!el.classList.contains('lift')&&el.dataset.id!==E.useId&&['floor','back'].includes(el.dataset.k)).map(el=>{const r=el.getBoundingClientRect();return {l:r.left-board.left+r.width*.12,r:r.right-board.left-r.width*.12,t:r.top-board.top+r.height*.09,b:r.bottom-board.top,foot:(+el.dataset.y||0)*board.height};});
+        const hiddenAt=(cx,feet,dir)=>{
+          const fs=fronts.filter(o=>o.foot>feet+board.height*.006);if(!fs.length||!rows.length)return 0;
+          let all=0,hidden=0;for(const [y,...xs] of rows){const py=feet+oy+y*sh;const active=fs.filter(o=>py>=o.t&&py<=o.b);
+            for(let i=0;i+1<xs.length;i+=2){const a=cx+dir*(ox+xs[i]*sw),b=cx+dir*(ox+xs[i+1]*sw),l=Math.min(a,b),r=Math.max(a,b);all+=r-l;
+              if(active.length){const cuts=active.map(o=>[Math.max(l,o.l),Math.min(r,o.r)]).filter(([x,z])=>z>x).sort((a,b)=>a[0]-b[0]);let end=l;for(const [x,z] of cuts){if(z>end){hidden+=z-Math.max(x,end);end=z;}}}
+            }
+          }return all>0?hidden/all:0;
+        };
+        const firstHidden=hiddenAt(plan.cx,plan.feet,plan.dir);plan.occlusion=firstHidden;
+        if(firstHidden>.35){const blocks=feedingBlocks(E,spot.el?.dataset.id,board),limit=Math.max(.24,firstHidden-.22);
+          const canStand=(cx,feet,dir)=>!blocks.some(o=>cx>o.l&&cx<o.r&&feet>o.t&&feet<o.b)&&hiddenAt(cx,feet,dir)<limit;
+          let alt=tag(placement.plan({...opts,directions,canStand}));
+          if(halfSpot&&(!reachable(alt)||alt.gap>4)){const near=tag(placement.plan({...opts,spot:halfSpot,directions,canStand,occlude:.22}));if(near){near.occlude=.22;if(reachable(near)&&(!reachable(alt)||near.gap<alt.gap))alt=near;}}
+          if(reachable(alt)&&alt.gap<=Math.max(9,plan.gap+2)){alt.occlusion=hiddenAt(alt.cx,alt.feet,alt.dir);plan=alt;}
+        }
+      }
       if (window.__feed) window.__feed.plan = plan ? {
-        cx:plan.cx,feet:plan.feet,dir:plan.dir,gap:plan.gap,bodyOverlap:plan.bodyOverlap,bodyWallOverlap:plan.bodyWallOverlap,
+        cx:plan.cx,feet:plan.feet,dir:plan.dir,gap:plan.gap,occlusion:plan.occlusion??0,bodyOverlap:plan.bodyOverlap,bodyWallOverlap:plan.bodyWallOverlap,
         overlap:plan.overlap,solidOverlap:plan.solidOverlap,faceCoreOverlap:plan.faceCoreOverlap,visiblePropFraction:plan.visiblePropFraction,route:plan.route,contact:plan.contact,sprite:geometry.sprite,actor:geometry.actor,
       } : null;
       return plan;
@@ -2705,6 +2729,9 @@ const Pet = (() => {
       // Ignore tiny fractional edge samples, but never accept a pose in
       // which the torso or paws cross the opaque fixture.
       if (!plan || (plan.bodyWallOverlap ?? plan.bodyOverlap) >= 3) return false;
+      // A real tongue must reach the water. If crowded furniture blocks all
+      // valid contact stances, ask to move the bowl instead of drinking air.
+      if (plan.waterGapLimit!=null && plan.gap>plan.waterGapLimit) return false;
       if (spot.type === 'nozzle') return (plan.solidOverlap ?? plan.overlap) < 130 && (plan.visiblePropFraction ?? 1) > .80;
       const shell = plan.solidOverlap ?? plan.overlap, visible = (plan.visiblePropFraction ?? 1) + (plan.occlude || 0);      // same allowance the short-mouth retry planned with
       // A lop ear or long cheek can project over the back of an intact bowl

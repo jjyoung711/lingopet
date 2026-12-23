@@ -365,7 +365,7 @@
         const [mx, my] = candidate.mouth;
         const cx = mx - dir * offset[0], feet = my - offset[1];
         if (cx < margin || cx > stage.width - margin || feet < topLimit || feet > bottomLimit ||
-          Math.abs(feet - absoluteFloor) > maxDepth || (canStand && !canStand(cx,feet))) continue;
+          Math.abs(feet - absoluteFloor) > maxDepth || (canStand && !canStand(cx,feet,dir))) continue;
         const origin = [cx + dir * l, feet + t];
         const mouthRadius = clamp(Math.min(width, height) * .034, 2.1, 7.5);
         const forwardRim = nozzle ? -Infinity : Math.max(candidate.contact[1], spot.center[1]) + Math.max(spot.ry * .14, .75);

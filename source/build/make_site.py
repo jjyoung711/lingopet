@@ -3,7 +3,7 @@
    결과: /home/claude/site_out/korean-tamagotchi/ 와 같은 이름의 .zip (압축 맨 위에 index.html)"""
 import glob, os, re, shutil, zipfile, json, time
 HERE = os.path.dirname(os.path.abspath(__file__)); S = HERE + '/site_src/'
-OUT = '/home/claude/site_out/korean-tamagotchi'
+OUT = os.environ.get('LINGOPET_SITE_OUT', '/home/claude/site_out/korean-tamagotchi')
 PIDS = 'british chihuahua djungarian giraffe golden greyhound hamster jrt korshort lop maltese minirex pom ragdoll shihtzu siamese sloth yorkie'.split()
 WALK = [p for p in PIDS if p not in ('chihuahua', 'giraffe', 'sloth')]
 def files():
@@ -161,14 +161,15 @@ def main():
           if (!sandTray) el.setAttribute('aria-haspopup', 'dialog');
 """
     assert _ih.count(_old) == 1, 'sand bath: keyboard anchor ' + str(_ih.count(_old))
-    _um = "    function unmount() { window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { if (E.accOff)"
+    _um = "    function unmount() { window.LPGPTArtTurn?.stop('unmount'); window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { cancelAnimationFrame(E.bubbleRaf||0);clearTimeout(E.bt); if (E.accOff)"
+    if _um not in _ih: _um = "    function unmount() { window.LingoPetPawBox?.close({ silent: true }); stopClip(); if (E) { if (E.accOff)"
     assert _ih.count(_um) == 1, 'sand bath: unmount anchor ' + str(_ih.count(_um))      # 방을 나가면 모래 욕조 모션을 바로 끊음
-    open(OUT + '/index.html', 'w', encoding='utf-8').write(_ih.replace(_old, _new, 1).replace(_um, _um.replace('if (E) { if (E.accOff)', 'if (E) { E.sandBathAbort?.abort(); if (E.accOff)'), 1))
+    open(OUT + '/index.html', 'w', encoding='utf-8').write(_ih.replace(_old, _new, 1).replace(_um, _um.replace('if (E.accOff)', 'E.sandBathAbort?.abort(); if (E.accOff)'), 1))
     # 미니 플라잉 디스크는 모든 동물에서 없앰 (상점·인벤토리·착용 모두) → 놀이 그림 44장·플레이어 팩은 더 이상 넣지 않음 (팩 파일은 packs/flying_disc에 그대로)
     shutil.copy2(S + 'manifest.webmanifest', OUT + '/manifest.webmanifest')
     open(OUT + '/_headers', 'w').write('/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/sw.js\n  Cache-Control: no-cache\n/manifest.webmanifest\n  Cache-Control: no-cache\n/version.txt\n  Cache-Control: no-cache\n')
     open(OUT + '/version.txt', 'w').write(ver + '\n')      # 160단계: 켜 둔 홈 화면 앱이 새 버전을 알아보는 표
-    z = f'/home/claude/site_out/lingopet-website-v{ver}.zip'
+    z = os.path.join(os.path.dirname(OUT), f'lingopet-website-v{ver}.zip')
     if os.path.exists(z): os.remove(z)
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as Z:
         for root, _, fs in os.walk(OUT):

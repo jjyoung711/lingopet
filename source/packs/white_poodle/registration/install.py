@@ -48,7 +48,8 @@ def register(page, data):
         raise ValueError('This source contains a custom white_poodle registration. Merge its existing key with white_poodle.json.')
     page=replace_once(page,'  const Baby = (() => {',block+'\n\n  const Baby = (() => {')
     page=replace_once(page,'  function adopted() {','  PETS.push("white_poodle");\n  function adopted() {')
-    for anchor in ['const PC_PETS = new Set([','const NO_FLIP = new Set([','const WALK3 = [']:
+    # White poodle uses its native front turn cel; keep NO_FLIP aligned with the source room renderer.
+    for anchor in ['const PC_PETS = new Set([','const WALK3 = [']:
         if anchor == 'const PC_PETS = new Set([' and anchor not in page and 'window.LingoPhotocards' in page: continue      # 300: 포토카드 시리즈(pc/photocards.js)에 이미 들어 있음
         page=replace_once(page,anchor,anchor+'"white_poodle", ')
     page=replace_once(page,'    const RIDE = T.ride;','    T.ride.white_poodle = '+js(data['trainRide'])+';\n    const RIDE = T.ride;')
