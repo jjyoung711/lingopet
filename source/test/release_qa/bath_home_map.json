@@ -1,0 +1,292 @@
+{
+  "pom": {
+    "baby": {
+      "atlas": "baby/pom.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/pom-b.webp"
+    },
+    "young": {
+      "atlas": "pets/pom.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "golden": {
+    "baby": {
+      "atlas": "baby/golden.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/golden-b.webp"
+    },
+    "young": {
+      "atlas": "pets/golden.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "shihtzu": {
+    "baby": {
+      "atlas": "baby/shihtzu.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/shihtzu-b.webp"
+    },
+    "young": {
+      "atlas": "pets/shihtzu.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "maltese": {
+    "baby": {
+      "atlas": "baby/maltese.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/maltese-b.webp"
+    },
+    "young": {
+      "atlas": "pets/maltese.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "greyhound": {
+    "baby": {
+      "atlas": "baby/greyhound.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/greyhound-b.webp"
+    },
+    "young": {
+      "atlas": "pets/greyhound.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "yorkie": {
+    "baby": {
+      "atlas": "baby/yorkie.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/yorkie-b.webp"
+    },
+    "young": {
+      "atlas": "pets/yorkie.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "jrt": {
+    "baby": {
+      "atlas": "baby/jrt.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/jrt-b.webp"
+    },
+    "young": {
+      "atlas": "pets/jrt.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "chihuahua": {
+    "baby": {
+      "atlas": "baby/chihuahua.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/chihuahua-b.webp"
+    },
+    "young": {
+      "atlas": "pets/chihuahua.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "korshort": {
+    "baby": {
+      "atlas": "baby/korshort.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/korshort-b.webp"
+    },
+    "young": {
+      "atlas": "pets/korshort.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "ragdoll": {
+    "baby": {
+      "atlas": "baby/ragdoll.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/ragdoll-b.webp"
+    },
+    "young": {
+      "atlas": "pets/ragdoll.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "siamese": {
+    "baby": {
+      "atlas": "baby/siamese.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/siamese-b.webp"
+    },
+    "young": {
+      "atlas": "pets/siamese.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "british": {
+    "baby": {
+      "atlas": "baby/british.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/british-b.webp"
+    },
+    "young": {
+      "atlas": "pets/british.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "hamster": {
+    "baby": {
+      "atlas": "baby/hamster.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/hamster-b.webp"
+    },
+    "young": {
+      "atlas": "pets/hamster.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "djungarian": {
+    "baby": {
+      "atlas": "baby/djungarian.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/djungarian-b.webp"
+    },
+    "young": {
+      "atlas": "pets/djungarian.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "lop": {
+    "baby": {
+      "atlas": "baby/lop.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/lop-b.webp"
+    },
+    "young": {
+      "atlas": "pets/lop.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "minirex": {
+    "baby": {
+      "atlas": "baby/minirex.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/minirex-b.webp"
+    },
+    "young": {
+      "atlas": "pets/minirex.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "giraffe": {
+    "baby": {
+      "atlas": "baby/giraffe.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/giraffe-b.webp"
+    },
+    "young": {
+      "atlas": "pets/giraffe.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "sloth": {
+    "baby": {
+      "atlas": "baby/sloth.webp",
+      "cols": 7,
+      "index": 0,
+      "hd": "assets/room-idle-hd/sloth-b.webp"
+    },
+    "young": {
+      "atlas": "pets/sloth.webp",
+      "cols": 3,
+      "index": 0
+    }
+  },
+  "capybara": {
+    "baby": {
+      "atlas": "art/capybara-b.webp",
+      "cols": 8,
+      "index": 0,
+      "hd": "assets/room-idle-hd/capybara-b.png"
+    },
+    "young": {
+      "atlas": "art/capybara-y.webp",
+      "cols": 8,
+      "index": 0,
+      "hd": "assets/room-idle-hd/capybara-y.png"
+    }
+  },
+  "panda": {
+    "baby": {
+      "atlas": "art/panda-b.webp",
+      "cols": 8,
+      "index": 0,
+      "hd": "assets/room-idle-hd/panda-b.png"
+    },
+    "young": {
+      "atlas": "art/panda-y.webp",
+      "cols": 8,
+      "index": 0,
+      "hd": "assets/room-idle-hd/panda-y.png"
+    }
+  },
+  "red_panda": {
+    "baby": {
+      "atlas": "art/red_panda-b.webp",
+      "cols": 8,
+      "index": 0,
+      "hd": "assets/room-idle-hd/red_panda-b.png"
+    },
+    "young": {
+      "atlas": "art/red_panda-y.webp",
+      "cols": 8,
+      "index": 0,
+      "hd": "assets/room-idle-hd/red_panda-y.png"
+    }
+  },
+  "white_poodle": {
+    "baby": {
+      "atlas": "art/white_poodle-b.webp",
+      "cols": 8,
+      "index": 0,
+      "hd": "assets/room-idle-hd/white_poodle-b.png"
+    },
+    "young": {
+      "atlas": "art/white_poodle-y.webp",
+      "cols": 8,
+      "index": 0,
+      "hd": "assets/room-idle-hd/white_poodle-y.png"
+    }
+  }
+}

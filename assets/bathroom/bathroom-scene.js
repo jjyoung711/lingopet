@@ -7,13 +7,9 @@
   const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
   // trial round-04 (maltese only, widen this set to roll out): sharp @2x sheet, home size, gradual foam, rinse wash-off
   const TRIAL=new Set(['maltese']);
-  // The hamster in the home and bathroom must be the exact same character.
-  // Use the actual home atlas' first full-body cell throughout the bath; no
-  // alternate bath drawings, head replacement or tint. Water/foam/drops stay separate.
-  const HOME_HAMSTER={
-    hamster:{baby:{cols:7,cell:288,box:[34,23,255,272]},young:{cols:3,cell:512,box:[84,10,451,485]}},
-    djungarian:{baby:{cols:7,cell:288,box:[38,23,251,272]},young:{cols:3,cell:512,box:[46,35,453,481]}}
-  };
+  // The bath uses exactly the same normal home sprite, including the HD file used
+  // by mountRoomIdleHD. Never draw a second, separately generated bath character.
+  const HOME_ART={"pom":{"baby":{"atlas":"baby/pom.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/pom-b.webp"},"young":{"atlas":"pets/pom.webp","cols":3,"index":0}},"golden":{"baby":{"atlas":"baby/golden.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/golden-b.webp"},"young":{"atlas":"pets/golden.webp","cols":3,"index":0}},"shihtzu":{"baby":{"atlas":"baby/shihtzu.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/shihtzu-b.webp"},"young":{"atlas":"pets/shihtzu.webp","cols":3,"index":0}},"maltese":{"baby":{"atlas":"baby/maltese.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/maltese-b.webp"},"young":{"atlas":"pets/maltese.webp","cols":3,"index":0}},"greyhound":{"baby":{"atlas":"baby/greyhound.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/greyhound-b.webp"},"young":{"atlas":"pets/greyhound.webp","cols":3,"index":0}},"yorkie":{"baby":{"atlas":"baby/yorkie.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/yorkie-b.webp"},"young":{"atlas":"pets/yorkie.webp","cols":3,"index":0}},"jrt":{"baby":{"atlas":"baby/jrt.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/jrt-b.webp"},"young":{"atlas":"pets/jrt.webp","cols":3,"index":0}},"chihuahua":{"baby":{"atlas":"baby/chihuahua.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/chihuahua-b.webp"},"young":{"atlas":"pets/chihuahua.webp","cols":3,"index":0}},"korshort":{"baby":{"atlas":"baby/korshort.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/korshort-b.webp"},"young":{"atlas":"pets/korshort.webp","cols":3,"index":0}},"ragdoll":{"baby":{"atlas":"baby/ragdoll.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/ragdoll-b.webp"},"young":{"atlas":"pets/ragdoll.webp","cols":3,"index":0}},"siamese":{"baby":{"atlas":"baby/siamese.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/siamese-b.webp"},"young":{"atlas":"pets/siamese.webp","cols":3,"index":0}},"british":{"baby":{"atlas":"baby/british.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/british-b.webp"},"young":{"atlas":"pets/british.webp","cols":3,"index":0}},"hamster":{"baby":{"atlas":"baby/hamster.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/hamster-b.webp"},"young":{"atlas":"pets/hamster.webp","cols":3,"index":0}},"djungarian":{"baby":{"atlas":"baby/djungarian.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/djungarian-b.webp"},"young":{"atlas":"pets/djungarian.webp","cols":3,"index":0}},"lop":{"baby":{"atlas":"baby/lop.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/lop-b.webp"},"young":{"atlas":"pets/lop.webp","cols":3,"index":0}},"minirex":{"baby":{"atlas":"baby/minirex.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/minirex-b.webp"},"young":{"atlas":"pets/minirex.webp","cols":3,"index":0}},"giraffe":{"baby":{"atlas":"baby/giraffe.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/giraffe-b.webp"},"young":{"atlas":"pets/giraffe.webp","cols":3,"index":0}},"sloth":{"baby":{"atlas":"baby/sloth.webp","cols":7,"index":0,"hd":"assets/room-idle-hd/sloth-b.webp"},"young":{"atlas":"pets/sloth.webp","cols":3,"index":0}},"capybara":{"baby":{"atlas":"art/capybara-b.webp","cols":8,"index":0,"hd":"assets/room-idle-hd/capybara-b.png"},"young":{"atlas":"art/capybara-y.webp","cols":8,"index":0,"hd":"assets/room-idle-hd/capybara-y.png"}},"panda":{"baby":{"atlas":"art/panda-b.webp","cols":8,"index":0,"hd":"assets/room-idle-hd/panda-b.png"},"young":{"atlas":"art/panda-y.webp","cols":8,"index":0,"hd":"assets/room-idle-hd/panda-y.png"}},"red_panda":{"baby":{"atlas":"art/red_panda-b.webp","cols":8,"index":0,"hd":"assets/room-idle-hd/red_panda-b.png"},"young":{"atlas":"art/red_panda-y.webp","cols":8,"index":0,"hd":"assets/room-idle-hd/red_panda-y.png"}},"white_poodle":{"baby":{"atlas":"art/white_poodle-b.webp","cols":8,"index":0,"hd":"assets/room-idle-hd/white_poodle-b.png"},"young":{"atlas":"art/white_poodle-y.webp","cols":8,"index":0,"hd":"assets/room-idle-hd/white_poodle-y.png"}}};
   class BathroomScene {
     constructor(canvas, data, baseURL, flow) {
       this.canvas=canvas; this.ctx=canvas.getContext('2d'); this.data=data;
@@ -50,23 +46,38 @@
       const pet=actors.pets[breed]; let variant=pet?.stages[stage];
       if(!variant) throw new Error('Unknown pet or stage');
       const paths=Object.fromEntries(Object.entries(chosen).map(([key,v])=>[key,v.image]));
-      const hd=TRIAL.has(breed), trial=true;      // rollout: the bath order and effect layers for every pet; only the HD sheet is per breed
+      const hd=false, trial=true;      // rollout: the bath order and effect layers for every pet; only the HD sheet is per breed
       Object.assign(paths,{water:chosen.tub.water,front:chosen.tub.front,pet:hd?variant.image.replace(/\.webp$/,'@2x.webp'):variant.image,mat:'art/shared/mat.png',hand:'art/shared/scrub-hand.png',dryer:'art/shared/dryer.png'});
-      const home=HOME_HAMSTER[breed]?.[stage];
-      if(home){
-        paths.pet='../../'+(stage==='baby'?'baby/':'pets/')+breed+'.webp';
-        const [l,t,r,b]=home.box.map(n=>n/home.cell);
-        const old=variant.frames.idle.ink, scale=(old[3]-old[1])/(b-t);
-        const crop={index:0,cols:home.cols,ink:[l,t,r,b],feet:[(l+r)/2,b],contact:[l+(r-l)*.73,t+(b-t)*.70]};
-        variant={...variant,homeScale:scale,frames:Object.fromEntries(Object.keys(variant.frames).map(k=>[k,crop]))};
+      const home=HOME_ART[breed]?.[stage];
+      if(!home)throw new Error('Missing exact home art '+breed+' '+stage);
+      // Match home resolution preferentially; if that image cannot decode, both
+      // home and bath use the identical original atlas and normal source cell.
+      let cols=home.cols,index=home.index,petImage=null;
+      if(home.hd){
+        try{const candidate=await this.load('../../'+home.hd);if(candidate.width===512&&candidate.height===512){petImage=candidate;cols=1;index=0;}}catch(e){}
       }
-      if(hd)paths.pet=variant.image.replace(/\.webp$/,'@hd.webp');      // round-05: SDXL-redrawn sheet (768 px cells); falls back to the @2x sheet below
-      const images=Object.fromEntries(await Promise.all(Object.entries(paths).map(async([k,path])=>[k,await this.load(path).catch(e=>{if(k==='pet'&&hd)return this.load(variant.image.replace(/\.webp$/,'@2x.webp'));throw e;})])));
+      if(!petImage)petImage=await this.load('../../'+home.atlas);
+      const crop=this.homeCrop(petImage,cols,index);
+      const old=variant.frames.idle.ink,scale=(old[3]-old[1])/(crop.ink[3]-crop.ink[1]);
+      variant={...variant,homeScale:scale,frames:Object.fromEntries(Object.keys(variant.frames).map(k=>[k,crop]))};
+      delete paths.pet; // no old bath atlas may be loaded or drawn
+      const images=Object.fromEntries(await Promise.all(Object.entries(paths).map(async([k,path])=>[k,await this.load(path)])));
+      images.pet=petImage;
             // 12/21 user: no towel step (towel layers kept as files, not loaded)      // the towel on its own layer (finish only)
       if(revision!==this.revision) return false;
       this.config={images,variant,actor:pet,stage,breed,home:!!home,tub:rig[equipment.tub],head:rig[equipment.head]};
       this.trial=trial;this.foam=[];this.view=null;this.fit();
       this.ready=true; this.draw();return true;
+    }
+    homeCrop(img,cols,index){
+      const n=Math.round(img.width/cols);const cv=document.createElement('canvas');cv.width=cv.height=n;
+      const ctx=cv.getContext('2d',{willReadFrequently:true});
+      ctx.drawImage(img,index%cols*n,Math.floor(index/cols)*n,n,n,0,0,n,n);
+      const d=ctx.getImageData(0,0,n,n).data;let l=n,t=n,r=0,b=0;
+      for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(d[(y*n+x)*4+3]>40){l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x+1);b=Math.max(b,y+1);}
+      if(r<=l||b<=t)throw new Error('Blank home cell');
+      l/=n;t/=n;r/=n;b/=n;
+      return {index,cols,ink:[l,t,r,b],feet:[(l+r)/2,b],contact:[l+(r-l)*.73,t+(b-t)*.70]};
     }
     stop(){this.revision++;this.ready=false;this.drop();}
     drop(){this.pointer=null;this.touches=[];}
@@ -205,7 +216,8 @@
       const pxT=tcx+imW*(crop.feet[0]-(box[0]+box[2])/2), pyT=feetLine;
       const endX=rugX+(pxT-rugX)*eEnd, endY=rugY+(pyT-rugY)*eEnd, mx=rugX+(pxT-rugX)*e, my=rugY+(pyT-rugY)*e;
       image(i.mat,mx-150*kk,my-29*kk,300*kk,65*kk);      // 매트는 펫 발밑으로 같이
-      const px=endX+(waterX-endX)*f.u;
+      const swim=ph==='play'&&!this.reducedMotion?Math.sin(t*5.2)*Math.min(9,imW*.055):0;
+      const px=endX+(waterX-endX)*f.u+swim;
       const py=endY+(waterFeet-endY)*f.u-H*f.lift*(this.reducedMotion?.48:1);
       const ybase=py-imW*crop.feet[1], xbase=px-imW*crop.feet[0];
       if(!f.behind){
@@ -251,4 +263,5 @@
     }
   }
   global.LingoPetBathroomScene=BathroomScene;
+  global.LingoPetBathroomSceneVersion='12.77.24';
 })(window);

@@ -74,7 +74,7 @@
         s.onload = () => ok(); s.onerror = () => { s.remove(); no(new Error('Cannot load ' + f)); }; document.head.appendChild(s);
       });
     }
-    const libs = () => libP || (libP = Promise.all([window.LingoPetBathFlow ? 0 : js('bath-flow.js'), window.LingoPetBathroomScene ? 0 : js('bathroom-scene.js')]).catch((e) => { libP = null; throw e; }));
+    const libs = () => libP || (libP = Promise.all([window.LingoPetBathFlow ? 0 : js('bath-flow.js'), window.LingoPetBathroomSceneVersion === '12.77.24' ? 0 : js('bathroom-scene-home-v127724.js').then(() => { if (window.LingoPetBathroomSceneVersion !== '12.77.24') throw new Error('Stale bathroom renderer'); })]).catch((e) => { libP = null; throw e; }));
     const getJSON = (f) => fetch(BATH_DIR + f).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
     const data = () => dataP || (dataP = Promise.all(['manifest.json', 'art/geometry.json', 'pets/index.json'].map(getJSON)).then(([catalog, rig, actors]) => ({ catalog, rig, actors })).catch((e) => { dataP = null; throw e; }));
     const stageOf = () => { try { return typeof Baby !== 'undefined' && Baby.stage && Baby.stage() === 'baby' ? 'baby' : 'young'; } catch (e) { return 'young'; } };      // 앱의 성장 판정 (adult → young)
