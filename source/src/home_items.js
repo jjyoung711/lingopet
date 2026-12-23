@@ -146,7 +146,7 @@
       { line: 'bowl', name: 'Food Bowl', price: 80, slots: ['dish'], w: 0.16, dish: true },
       { line: 'tunnel', name: 'Tunnel', price: 90, slots: ['floorR', 'floorL', 'backC'], w: 0.28 },
       { line: 'sandbath', name: 'Sand Bath', price: 80, slots: ['floorL', 'floorR', 'backC'], w: 0.26 },
-      { line: 'bed', name: 'Bed', price: 110, slots: ['floorL', 'floorR', 'backC'], w: 0.27 },      // 스타일 시트에 있는 햄스터 침대 (Basic 그림은 없음)
+      { line: 'bed', name: 'Bed', price: 110, slots: ['floorL', 'floorR', 'backC'], w: 0.46 },      // 스타일 시트에 있는 햄스터 침대 (Basic 그림은 없음)
     ],
     rabbit: [
       { line: 'house', name: 'House', price: 170, slots: ['backL', 'backR'], w: 0.34 },

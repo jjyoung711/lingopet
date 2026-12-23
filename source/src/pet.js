@@ -1653,7 +1653,7 @@ const Pet = (() => {
       if (!E || gen !== E.bedGen) return false;
       if (!E.nap || busy || mode) { E.bedGo = false; return false; }
       if (!el.isConnected) { E.bedGo = false; setTimeout(() => { if (E && E.nap && !E.onBed && !E.bedGo && !busy && !mode) { if (bedEl()) goBed(); else sleepFrame(true); } }, 120); return false; }      // 걸어가는 사이 침대를 옮기거나 치움 → 새 자리로 (빈 공중에 눕지 않게)
-      const b = stageBox(), r = el.getBoundingClientRect(), feet = b.height * FEETF, top = r.bottom - b.top - r.height * (BB ? 0.4 : 0.22), dy = top - feet;      // 230단계: 아기는 방석 안쪽 깊이 (가장자리에 걸쳐 보이지 않게)
+      const b = stageBox(), r = el.getBoundingClientRect(), feet = b.height * FEETF, top = r.bottom - b.top - r.height * (BB ? 0.4 : SP.id === 'hamster' ? 0.36 : 0.22), dy = top - feet;      // 230단계: 아기는 방석 안쪽 깊이 (가장자리에 걸쳐 보이지 않게)
       E.onBed = el.dataset.id; E.bedDy = dy; E.bedSc = sc; E.bedAt = [r.left - b.left, r.top - b.top, r.width]; window.__onBed = E.onBed; E.useId = el.dataset.id; const dy0 = E.dy || 0; E.dy = dy; depthSort();      // 160단계: 침대는 펫 뒤 (앞뒤 순서)
       try { E.dog.animate([{ translate: `0 ${dy0.toFixed(1)}px` }, { translate: `0 ${(Math.min(dy, dy0) - 26).toFixed(1)}px`, offset: 0.55 }, { translate: `0 ${dy.toFixed(1)}px` }], { duration: 460, easing: 'ease-out' }); E.hop.animate([{ scale: '1' }, { scale: String(sc) }], { duration: 460, easing: 'ease-out' }); } catch (e) { /* 무시 */ }
       E.dog.style.translate = `0 ${dy.toFixed(1)}px`; E.hop.style.scale = String(sc); E.dog.classList.add('on-bed');

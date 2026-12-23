@@ -10429,7 +10429,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       { line: 'bowl', name: 'Food Bowl', price: 80, slots: ['dish'], w: 0.16, dish: true },
       { line: 'tunnel', name: 'Tunnel', price: 90, slots: ['floorR', 'floorL', 'backC'], w: 0.28 },
       { line: 'sandbath', name: 'Sand Bath', price: 80, slots: ['floorL', 'floorR', 'backC'], w: 0.26 },
-      { line: 'bed', name: 'Bed', price: 110, slots: ['floorL', 'floorR', 'backC'], w: 0.27 },      // 스타일 시트에 있는 햄스터 침대 (Basic 그림은 없음)
+      { line: 'bed', name: 'Bed', price: 110, slots: ['floorL', 'floorR', 'backC'], w: 0.46 },      // 스타일 시트에 있는 햄스터 침대 (Basic 그림은 없음)
     ],
     rabbit: [
       { line: 'house', name: 'House', price: 170, slots: ['backL', 'backR'], w: 0.34 },
@@ -10950,7 +10950,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   const DECO_HD_V2 = new Set(["deco/floor-forest.webp","deco/floor-lavender.webp","deco/floor-moon.webp","deco/floor-oak.webp","deco/floor-ribbon.webp","deco2/floor-brick_pop-dog.webp","deco2/floor-cozy_cabin-dog.webp","deco2/floor-jungle_haven-dog.webp","deco2/floor-pure_white-dog.webp","deco2/wall-baroque-cat.webp","deco2/wall-baroque-dog.webp","deco2/wall-baroque-hamster.webp","deco2/wall-baroque-rabbit.webp","deco2/wall-brick_pop-cat.webp","deco2/wall-brick_pop-dog.webp","deco2/wall-brick_pop-hamster.webp","deco2/wall-brick_pop-rabbit.webp","deco2/wall-cozy_cabin-cat.webp","deco2/wall-cozy_cabin-dog.webp","deco2/wall-cozy_cabin-hamster.webp","deco2/wall-cozy_cabin-rabbit.webp","deco2/wall-dancheong-cat.webp","deco2/wall-dancheong-dog.webp","deco2/wall-dancheong-hamster.webp","deco2/wall-dancheong-rabbit.webp","deco2/wall-gothic-cat.webp","deco2/wall-gothic-dog.webp","deco2/wall-gothic-hamster.webp","deco2/wall-gothic-rabbit.webp","deco2/wall-jungle_haven-cat.webp","deco2/wall-jungle_haven-dog.webp","deco2/wall-jungle_haven-hamster.webp","deco2/wall-jungle_haven-rabbit.webp","deco2/wall-modern-cat.webp","deco2/wall-modern-dog.webp","deco2/wall-modern-hamster.webp","deco2/wall-modern-rabbit.webp","deco2/wall-princess-cat.webp","deco2/wall-princess-dog.webp","deco2/wall-princess-hamster.webp","deco2/wall-princess-rabbit.webp","deco2/wall-pure_white-cat.webp","deco2/wall-pure_white-dog.webp","deco2/wall-pure_white-hamster.webp","deco2/wall-pure_white-rabbit.webp","deco2/wall-royal-cat.webp","deco2/wall-royal-dog.webp","deco2/wall-royal-hamster.webp","deco2/wall-royal-rabbit.webp","deco2/wall-space-cat.webp","deco2/wall-space-dog.webp","deco2/wall-space-hamster.webp","deco2/wall-space-rabbit.webp"]);
   const decoImg = (it, sp) => {
     if (DECO_HD.has(it.id)) return `assets/deco-hd-v1/${it.id}.webp`;
-    const original = it.sheet ? `deco2/${it.kind}-${it.sheet}-${it.kind === 'floor' ? 'dog' : (['dog', 'cat', 'rabbit', 'hamster'].includes(sp) ? sp : 'dog')}.webp` : it.img;
+    const original = it.sheet ? `deco2/${it.kind}-${it.sheet}-${['dog', 'cat', 'rabbit', 'hamster'].includes(sp) ? sp : 'dog'}.webp` : it.img;
     return DECO_HD_V2.has(original) ? 'assets/deco-hd-v2/' + original : original;
   };
   const DECO = Object.fromEntries(DECO_LIST.map((x) => [x.id, x]));
@@ -13640,7 +13640,7 @@ const Pet = (() => {
       if (!E || gen !== E.bedGen) return false;
       if (!E.nap || busy || mode) { E.bedGo = false; return false; }
       if (!el.isConnected) { E.bedGo = false; setTimeout(() => { if (E && E.nap && !E.onBed && !E.bedGo && !busy && !mode) { if (bedEl()) goBed(); else sleepFrame(true); } }, 120); return false; }      // 걸어가는 사이 침대를 옮기거나 치움 → 새 자리로 (빈 공중에 눕지 않게)
-      const b = stageBox(), r = el.getBoundingClientRect(), feet = b.height * FEETF, top = r.bottom - b.top - r.height * (BB ? 0.4 : 0.22), dy = top - feet;      // 230단계: 아기는 방석 안쪽 깊이 (가장자리에 걸쳐 보이지 않게)
+      const b = stageBox(), r = el.getBoundingClientRect(), feet = b.height * FEETF, top = r.bottom - b.top - r.height * (BB ? 0.4 : SP.id === 'hamster' ? 0.36 : 0.22), dy = top - feet;      // 230단계: 아기는 방석 안쪽 깊이 (가장자리에 걸쳐 보이지 않게)
       E.onBed = el.dataset.id; E.bedDy = dy; E.bedSc = sc; E.bedAt = [r.left - b.left, r.top - b.top, r.width]; window.__onBed = E.onBed; E.useId = el.dataset.id; const dy0 = E.dy || 0; E.dy = dy; depthSort();      // 160단계: 침대는 펫 뒤 (앞뒤 순서)
       try { E.dog.animate([{ translate: `0 ${dy0.toFixed(1)}px` }, { translate: `0 ${(Math.min(dy, dy0) - 26).toFixed(1)}px`, offset: 0.55 }, { translate: `0 ${dy.toFixed(1)}px` }], { duration: 460, easing: 'ease-out' }); E.hop.animate([{ scale: '1' }, { scale: String(sc) }], { duration: 460, easing: 'ease-out' }); } catch (e) { /* 무시 */ }
       E.dog.style.translate = `0 ${dy.toFixed(1)}px`; E.hop.style.scale = String(sc); E.dog.classList.add('on-bed');
@@ -30945,7 +30945,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.27'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.28'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
