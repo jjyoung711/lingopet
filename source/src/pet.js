@@ -2284,7 +2284,8 @@ const Pet = (() => {
         if (!['floor','back'].includes(el.dataset.k)) continue;
         const r=el.getBoundingClientRect(); if (!(r.width>0 && r.height>0)) continue;
         const foot=(+el.dataset.y || 0)*board.height;
-        blocks.push({l:r.left-board.left+r.width*.12-pad-2,r:r.right-board.left-r.width*.12+pad+2,t:foot-Math.max(12,r.height*.25)-2,b:foot+8,id:el.dataset.id});
+        const solid={l:r.left-board.left+r.width*.12,r:r.right-board.left-r.width*.12,t:foot-Math.max(12,r.height*.25),b:foot+6};
+        blocks.push({l:solid.l-pad-2,r:solid.r+pad+2,t:solid.t-2,b:solid.b+2,id:el.dataset.id,solid});
       }
       return blocks;
     }
@@ -2304,12 +2305,22 @@ const Pet = (() => {
       function clear(a,b) {
         const horizontal=Math.abs(a[1]-b[1])<.01, vertical=Math.abs(a[0]-b[0])<.01;
         if(!horizontal&&!vertical)return false;
+        const crosses=o=>(horizontal&&a[1]>o.t&&a[1]<o.b&&Math.max(a[0],b[0])>o.l&&Math.min(a[0],b[0])<o.r)||(vertical&&a[0]>o.l&&a[0]<o.r&&Math.max(a[1],b[1])>o.t&&Math.min(a[1],b[1])<o.b);
         for(const o of blocks) {
-          // If the saved pet already overlaps furniture, allow the shortest exit;
-          // after exiting, all obstacles must remain solid.
-          if(a===from&&inside(a,o)&&!inside(b,o))continue;
-          if(horizontal&&a[1]>o.t&&a[1]<o.b&&Math.max(a[0],b[0])>o.l&&Math.min(a[0],b[0])<o.r)return false;
-          if(vertical&&a[0]>o.l&&a[0]<o.r&&Math.max(a[1],b[1])>o.t&&Math.min(a[1],b[1])<o.b)return false;
+          // The padded clearance box may include a standing pet whose feet
+          // are outside the actual furniture. An exit must not cross the
+          // solid footprint just because the start is inside that padding.
+          if(a===from&&inside(a,o)&&!inside(b,o)){
+            const real=o.solid||o;
+            if(!inside(a,real)){if(crosses(real))return false;continue;}
+            // If saved furniture already occupies the feet, escape through
+            // the nearest physical edge, not across the entire furniture.
+            const nearest=Math.min(a[0]-real.l,real.r-a[0],a[1]-real.t,real.b-a[1]);
+            const exit=horizontal?(b[0]<a[0]?a[0]-real.l:real.r-a[0]):(b[1]<a[1]?a[1]-real.t:real.b-a[1]);
+            if(exit>nearest+3)return false;
+            continue;
+          }
+          if(crosses(o))return false;
         }
         return true;
       }
