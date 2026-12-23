@@ -49,7 +49,7 @@
           if (!img.naturalWidth || !img.naturalHeight) throw new Error('Missing full cel');
           return [path,img];
         })));
-        return {...definition,...native, hold:null, jaw:null, gptNative:true, images,
+        return {...definition,...native, hold:native.hold || null, jaw:null, gptNative:true, images,
           image:images.values().next().value, size:images.values().next().value.naturalWidth, grid:[1,1], padding:0, breed,age,kind};
       } catch (e) { console.warn('Full feeding cel unavailable; original fallback',breed,age,kind); }
     }
