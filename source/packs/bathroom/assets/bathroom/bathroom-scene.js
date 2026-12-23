@@ -7,6 +7,13 @@
   const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
   // trial round-04 (maltese only, widen this set to roll out): sharp @2x sheet, home size, gradual foam, rinse wash-off
   const TRIAL=new Set(['maltese']);
+  // The hamster in the home and bathroom must be the exact same character.
+  // Use the actual home atlas' first full-body cell throughout the bath; no
+  // alternate bath drawings, head replacement or tint. Water/foam/drops stay separate.
+  const HOME_HAMSTER={
+    hamster:{baby:{cols:7,cell:288,box:[34,23,255,272]},young:{cols:3,cell:512,box:[84,10,451,485]}},
+    djungarian:{baby:{cols:7,cell:288,box:[38,23,251,272]},young:{cols:3,cell:512,box:[46,35,453,481]}}
+  };
   class BathroomScene {
     constructor(canvas, data, baseURL, flow) {
       this.canvas=canvas; this.ctx=canvas.getContext('2d'); this.data=data;
@@ -17,7 +24,7 @@
     /* LingoPet: 화면 전체 — 가로는 화면 너비에 맞추고(양 끝 조금 잘림), 벽지는 위로(무늬 120px 반복)·바닥은 아래로 늘려 빈 곳 없이.
        top = 위 머리줄 높이 · foot = 아래 단추 자리 (CSS px). 장면 좌표(800×560)·눌러 맞히기는 그대로 */
     fit(){
-      const cv=this.canvas, cw=Math.max(1,cv.clientWidth||W), ch=Math.max(1,cv.clientHeight||H), k=Math.min(this.trial?3:2,global.devicePixelRatio||1);
+      const cv=this.canvas, cw=Math.max(1,cv.clientWidth||W), ch=Math.max(1,cv.clientHeight||H), k=Math.min(this.trial?4:2,global.devicePixelRatio||1);
       const v=this.view; if(v&&v.cw===cw&&v.ch===ch&&v.k===k&&v.top===this.top&&v.foot===this.foot) return v;
       const bw=Math.round(cw*k), bh=Math.round(ch*k); if(cv.width!==bw) cv.width=bw; if(cv.height!==bh) cv.height=bh;
       const top=this.top||0, foot=this.foot||0, room=Math.max(120,ch-top-foot), s=Math.min(cw/740,room/H);
@@ -40,16 +47,24 @@
       const {catalog,actors,rig}=this.data;
       const chosen=Object.fromEntries(Object.keys(catalog.slots).map(key=>[key,catalog.items.find(v=>v.slot===key&&v.theme===equipment[key])]));
       if(Object.values(chosen).some(i=>!i)) throw new Error('Unknown bathroom item');
-      const pet=actors.pets[breed], variant=pet?.stages[stage];
+      const pet=actors.pets[breed]; let variant=pet?.stages[stage];
       if(!variant) throw new Error('Unknown pet or stage');
       const paths=Object.fromEntries(Object.entries(chosen).map(([key,v])=>[key,v.image]));
       const hd=TRIAL.has(breed), trial=true;      // rollout: the bath order and effect layers for every pet; only the HD sheet is per breed
       Object.assign(paths,{water:chosen.tub.water,front:chosen.tub.front,pet:hd?variant.image.replace(/\.webp$/,'@2x.webp'):variant.image,mat:'art/shared/mat.png',hand:'art/shared/scrub-hand.png',dryer:'art/shared/dryer.png'});
+      const home=HOME_HAMSTER[breed]?.[stage];
+      if(home){
+        paths.pet='../../'+(stage==='baby'?'baby/':'pets/')+breed+'.webp';
+        const [l,t,r,b]=home.box.map(n=>n/home.cell);
+        const old=variant.frames.idle.ink, scale=(old[3]-old[1])/(b-t);
+        const crop={index:0,cols:home.cols,ink:[l,t,r,b],feet:[(l+r)/2,b],contact:[l+(r-l)*.73,t+(b-t)*.70]};
+        variant={...variant,homeScale:scale,frames:Object.fromEntries(Object.keys(variant.frames).map(k=>[k,crop]))};
+      }
       if(hd)paths.pet=variant.image.replace(/\.webp$/,'@hd.webp');      // round-05: SDXL-redrawn sheet (768 px cells); falls back to the @2x sheet below
       const images=Object.fromEntries(await Promise.all(Object.entries(paths).map(async([k,path])=>[k,await this.load(path).catch(e=>{if(k==='pet'&&hd)return this.load(variant.image.replace(/\.webp$/,'@2x.webp'));throw e;})])));
             // 12/21 user: no towel step (towel layers kept as files, not loaded)      // the towel on its own layer (finish only)
       if(revision!==this.revision) return false;
-      this.config={images,variant,actor:pet,stage,breed,tub:rig[equipment.tub],head:rig[equipment.head]};
+      this.config={images,variant,actor:pet,stage,breed,home:!!home,tub:rig[equipment.tub],head:rig[equipment.head]};
       this.trial=trial;this.foam=[];this.view=null;this.fit();
       this.ready=true; this.draw();return true;
     }
@@ -81,7 +96,7 @@
        back, flank, legs and paws, never floating outside the coat or over the eyes. */
     mask(img,crop){
       const k=img.src+'|'+crop.index;if(this.maskKey===k)return this.maskPts;
-      const cols=this.data.actors.cols,cp=img.width/cols,N=96,cv=document.createElement('canvas');cv.width=cv.height=N;
+      const cols=crop.cols||this.data.actors.cols,cp=img.width/cols,N=96,cv=document.createElement('canvas');cv.width=cv.height=N;
       const g=cv.getContext('2d');g.drawImage(img,crop.index%cols*cp,Math.floor(crop.index/cols)*cp,cp,cp,0,0,N,N);
       const d=g.getImageData(0,0,N,N).data;let top=N,bot=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>200){top=Math.min(top,y);bot=Math.max(bot,y);}
       const build=lim=>{let fx0=1,fy0=1,fx1=0,fy1=0,all=0;const pts=[];
@@ -147,6 +162,7 @@
         
         if(f.frame==='towel'&&i.towel){f.frame=stage==='baby'?'idle':'dry';this.towelAt=this.towelAt??t;}      // baby: the towel is fitted to the idle pose (its dry cell is a shake) else this.towelAt=null;      // dry body + towel layer (fades in)
       }
+      if(this.config.home){f.frame='idle'; f.stretch=1;}
       this.frameShown=f.frame+(this.towelAt!=null?'+towel':'');
       const image=(img,x,y,w,h)=>c.drawImage(img,x,y,w,h);
       const prop=(img,x,y,w)=>{const h=w*img.height/img.width;image(img,x-w/2,y-h,w,h);};
@@ -172,8 +188,8 @@
       // LingoPet 323: 벽에 걸린 샤워기 헤드는 그리지 않음 (헹굴 때 손가락을 따라오는 샤워기만)
       ellipse(tx+tubW/2,417,tubW*.43,10,'#67523a20');
       image(i.tub,tx,ty,tubW,tubH);image(i.water,tx,ty,tubW,tubH);
-      const cell=this.data.actors.cell, crop=variant.frames[(this.config.breed==='red_panda'&&stage==='young'&&f.frame==='scrub')?'foam':(this.config.breed==='hamster'&&stage==='young'&&(f.frame==='splashA'||f.frame==='splashB'))?(f.frame==='splashA'?'idle':'land') /* 12.77.17: 골든햄스터(어른) 물장구 그림 2장은 눈·머리가 커서 번갈아 보이면 눈알이 커졌다 작아졌다 함 → 평소 얼굴 그림으로 */:f.frame] /* 12.77.13: 레서판다(어린이)는 문지르기 그림의 거품 덩이가 팔 5개처럼 보여서 팔 내린 거품 그림을 씀 */, box=crop.ink;
-      const typical=(stage==='baby'?145:183)*actor.scale*PET_K;
+      const cell=this.data.actors.cell, crop=variant.frames[(this.config.breed==='red_panda'&&stage==='young'&&f.frame==='scrub')?'foam':f.frame] /* 12.77.13: 레서판다(어린이)는 문지르기 그림의 거품 덩이가 팔 5개처럼 보여서 팔 내린 거품 그림을 씀 */, box=crop.ink;
+      const typical=(stage==='baby'?145:183)*actor.scale*PET_K*(variant.homeScale||1);
       const swimScale=variant.poolStyle==='edge'?.86:1;
       /* 12.77.12: 욕조에서 나온 뒤(나오는 점프 · 착지 · 비누 · 헹굼 · 말림 · 끝)에는 펫이 화면 정중앙에 크게 — 나오는 동안 천천히 커지며 가운데로 */
       const post=['land','soap','rinse','dry','saving','done','retry','refused'].includes(ph);
@@ -181,7 +197,7 @@
       const rmTop=v.top||0, rmH=Math.max(120,v.ch-rmTop-(v.foot||0));
       const tcx=(v.cw/2-v.ox)/v.s, tcy=(rmTop+rmH/2-v.oy)/v.s;
       const kk=1;      // 12.77.17: 욕조에서 나온 뒤에도 커지지 않음 (가운데로만 이동 · 홈 화면 크기 그대로)
-      const imW=typical*kk*(1+.035*Math.sin(Math.PI*f.u));this.imW=imW;      // test log: drawn body size (constant across bath frames)
+      const imW=typical*kk*(this.config.home?1:1+.035*Math.sin(Math.PI*f.u));this.imW=imW;      // test log: drawn body size (constant across bath frames)
       const minInk=(box[3]-box[1])*imW;
       const maxDown=(variant.poolStyle==='edge'?.21:.33)*minInk;
       const waterFeet=waterY+maxDown*swimScale;
@@ -195,9 +211,9 @@
       if(!f.behind){
         const alpha=(1-f.u)*.12+.02;ellipse(mx,my+1,Math.max(14,typical*kk*.26*(1-f.lift*2)),5,'rgba(66,53,40,'+alpha+')');
       }
-      const cp=i.pet.width/this.data.actors.cols;      // source cell in image pixels (2x for the @2x sheet)
+      const cols=crop.cols||this.data.actors.cols,cp=i.pet.width/cols;      // source cell in image pixels (2x for the @2x sheet)
       this.artRatio=cp/(imW*v.s*(global.devicePixelRatio||1));      // test log: sheet pixels per device pixel (>= 1 = no upscaling)
-      const sx=crop.index%this.data.actors.cols*cp,sy=Math.floor(crop.index/this.data.actors.cols)*cp;
+      const sx=crop.index%cols*cp,sy=Math.floor(crop.index/cols)*cp;
       c.save();c.translate(px,py);c.rotate(this.reducedMotion?0:f.lean);c.scale(1,f.stretch);
       c.drawImage(i.pet,sx,sy,cp,cp,-imW*crop.feet[0],-imW*crop.feet[1],imW,imW);
       if(this.trial&&this.towelAt!=null){c.globalAlpha=clamp((t-this.towelAt)/.25,0,1);c.drawImage(i.towel,-imW*crop.feet[0],-imW*crop.feet[1],imW,imW);c.globalAlpha=1;}

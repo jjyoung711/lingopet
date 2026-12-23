@@ -18,3 +18,5 @@ The JSONL log records actual displayed frames, exact contact landmarks, gauge/in
 배포 전에는 전체 동물과 두 성장 단계를 실제 화면에서 돌리고, 화면에 사라짐·겹침·가구 관통·허공을 마시는 장면이 없는지 확인합니다. 원본 색·표정·비율 유지, 아이템 1개 차감, 저장 데이터 보존도 같이 검증합니다. 가상 테스트와 실제 사람의 베타 테스트는 별개입니다.
 
 Known regression repro (pet starts just inside clearance padding outside a house; it must walk around the solid footprint): `python source/test/release_qa/matrix.py 0 1 8765 random-202612237 qa-output/padding-repro golden@young@food`. The expected outcome is a real feeding completion with zero unintended foot collisions, not a straight path through the house.
+
+- Bathroom identity and completion (all four hamster stages + Maltese; optional breed filters): `python source/test/release_qa/bath_identity.py 8765 qa-output/bath 390,844,3`. Every hamster draw must use the actual home atlas's top-left cell at one size, including water play, rinsing and drying. Successful care must consume exactly one shampoo, reach full cleanliness and return to the home room automatically.

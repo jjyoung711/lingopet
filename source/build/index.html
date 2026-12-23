@@ -18296,6 +18296,13 @@ const Pet = (() => {
         const r = g.flow.result; if (r && r.gain) { const n = document.createElement('span'); n.className = 'bth-gain'; n.innerHTML = (typeof UIC === 'function' ? UIC('clean') : '') + `<b>+${r.gain}</b>`; msg(n, 'ok'); } else msg('');
         try { if (typeof Voice !== 'undefined') Voice.bark(Pet.S.dog.breed); } catch (e) { /* 무시 */ }
         paintN();
+        // The completed care transaction is already committed. Show its
+        // confirmation briefly, then return to the actual pet room automatically.
+        g.go.hidden = true;
+        clearTimeout(g.returnT);
+        g.returnT = setTimeout(() => {
+          if (G === g && g.flow?.phase === 'done') Shell.go(Room, {});
+        }, 700);
       }
       if (ph === 'refused') { const r = g.flow.result || {}; msg(r.why === 'full' ? 'Already clean!' : r.why === 'pet' ? '' : 'Not now.'); }
     }
@@ -18420,7 +18427,7 @@ const Pet = (() => {
       },
       unmount() {
         const g = G; G = null; if (!g) return;
-        cancelAnimationFrame(g.raf); clearTimeout(g.splashT); if (g.ro) g.ro.disconnect();
+        cancelAnimationFrame(g.raf); clearTimeout(g.splashT); clearTimeout(g.returnT); if (g.ro) g.ro.disconnect();
         if (g.loopS) { try { g.loopS.stop(); } catch (e) { /* 무시 */ } }
         document.removeEventListener('visibilitychange', g.vis);
         if (g.flow) g.flow.cancel();      // 저장 중(saving)이면 그대로 마무리됨 · 그 밖에는 아무것도 쓰지 않음
@@ -30724,7 +30731,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.22'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.23'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
