@@ -100,7 +100,7 @@
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
     if (!SAFE[sc]) return false;
-    if (document.querySelector('.gf, .gt-card, .ig.on, .pm, .gy-ov, dialog[open]')) return false;      // 비행·표 사기·안내 창이 열려 있으면 기다림 · 282: 윷놀이 같은 게임 창(dialog)이 열려 있어도 (친구 초대로 펫 방 위에 열릴 수 있음)
+    if (document.querySelector('.gf, .gt-card, .ig.on, .pm, .gy-ov, dialog[open], .pr-bar.busy, .rm-dog[data-playing-toy], .rm-dog[data-room-motion]')) return false;      // 비행·표 사기·안내 창이 열려 있으면 기다림 · 282: 윷놀이 같은 게임 창(dialog)이 열려 있어도 (친구 초대로 펫 방 위에 열릴 수 있음)
     return true;
   }
   var pendVer = '';

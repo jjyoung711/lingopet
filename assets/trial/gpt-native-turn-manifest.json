@@ -1371,6 +1371,50 @@
       }
     ]
   },
+  "white_poodle@baby": {
+    "source": {
+      "nativeSize": [
+        256,
+        256
+      ],
+      "bbox": [
+        50,
+        43,
+        206,
+        217
+      ],
+      "anchor": [
+        122.0,
+        216
+      ],
+      "sha": "76e3b52fb09f79641bd916a72aaa3d4a363ac882",
+      "path": "art/white_poodle-b.webp",
+      "cell": 256,
+      "babyClass": true
+    },
+    "scale": 0.19506726457399104,
+    "frames": [
+      {
+        "nativeSize": [
+          1254,
+          1254
+        ],
+        "bbox": [
+          289,
+          178,
+          965,
+          1070
+        ],
+        "anchor": [
+          627.0,
+          1069
+        ],
+        "path": "beta-chew/turn-white_poodle-baby-front.webp",
+        "sha": "8992040c689e9cca2fe00b4d09dd450f1c0bbd4d",
+        "pose": "front"
+      }
+    ]
+  },
   "white_poodle@young": {
     "source": {
       "nativeSize": [

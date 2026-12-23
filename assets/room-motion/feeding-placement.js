@@ -328,7 +328,7 @@
     }).map(([cx, feet]) => ({cx, feet}));
   }
 
-  function plan({stage, actor, sprite, frames, spot, directions, currentDir, mouthSide, peak, maxGap = Infinity, seed = null, occlude = 0}) {      // occlude: share of the bowl a drinking muzzle may cover beyond the usual (pet.js retry, mouth short of the water)
+  function plan({stage, actor, sprite, frames, spot, directions, currentDir, mouthSide, peak, maxGap = Infinity, seed = null, occlude = 0, canStand = null}) {      // occlude: share of the bowl a drinking muzzle may cover beyond the usual (pet.js retry, mouth short of the water)
     if (!(stage?.width > 0) || !(stage?.height > 0) || !(sprite?.width > 0) || !(sprite?.height > 0) ||
       !actor || !spot?.center || !frames?.length || !directions?.length) return null;
     const foot = actor.footUV?.[1] ?? actor.footUV ?? .944;
@@ -365,7 +365,7 @@
         const [mx, my] = candidate.mouth;
         const cx = mx - dir * offset[0], feet = my - offset[1];
         if (cx < margin || cx > stage.width - margin || feet < topLimit || feet > bottomLimit ||
-          Math.abs(feet - absoluteFloor) > maxDepth) continue;
+          Math.abs(feet - absoluteFloor) > maxDepth || (canStand && !canStand(cx,feet,dir))) continue;
         const origin = [cx + dir * l, feet + t];
         const mouthRadius = clamp(Math.min(width, height) * .034, 2.1, 7.5);
         const forwardRim = nozzle ? -Infinity : Math.max(candidate.contact[1], spot.center[1]) + Math.max(spot.ry * .14, .75);
@@ -413,7 +413,7 @@
     }
     if (best && !best.clear && !nozzle && !seed && Number.isFinite(best.arc)) {
       const refined = plan({stage, actor, sprite, frames, spot, directions:[best.dir], currentDir,
-        mouthSide, peak, maxGap, seed:best, occlude});
+        mouthSide, peak, maxGap, seed:best, occlude,canStand});
       if (refined && refined.score < best.score) return refined;
     }
     if (best) best.route = approachRoute({stance:best, stage, actor, sprite, spot, footprint:frameMetrics[0],

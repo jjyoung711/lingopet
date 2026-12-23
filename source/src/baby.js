@@ -63,6 +63,12 @@
       const gx = (f % m.cols) * S + cx - hr, gy = Math.floor(f / m.cols) * S + cy - hr;
       return `<span class="pet-head baby ${cls}" data-expr="${e}" style="background-image:url(${m.src});background-size:${Pc(W / (2 * hr) * 100)} ${Pc(H / (2 * hr) * 100)};background-position:${Pc(gx / (W - 2 * hr) * 100)} ${Pc(gy / (H - 2 * hr) * 100)}" aria-hidden="true"></span>`;
     }
+    // The house doorway shows the exact currently active age's portrait,
+    // in the door's own clip. Do not substitute the adult room sprite.
+    function peek(id,e,dw,dh){
+      const kk=K(id),m=metaOf(kk),S=m.cell,[cx,cy,hr]=headPt(m),k=dw*.9/Math.max(1,hr*2);
+      return {placement:`left:${Pc((dw/2-cx*k)/dw*100)};top:${Pc((dh*.985-(cy+hr*.86)*k)/dh*100)};width:${Pc(S*k/dw*100)};height:${Pc(S*k/dh*100)}`,sprite:`left:0;top:0;width:100%;height:100%;transform:none;background-image:url(${m.src});background-size:${size(m)};background-position:${pos(frameOf(e,id,kk),id,kk)}`};
+    }
     /* 방: 청년기 틀(FR, 512 기준) 안에 한 칸을 놓는 자리 — 키는 틀의 K배, 발은 바닥선, 가운데 맞춤 */
     function place(id, FR) {
       const m = metaOf(K(id)), S = m.cell, ink = m.ink[m.expr ? m.expr.normal : 0], ih = m.floor - ink[1], cx = (ink[0] + ink[2]) / 2;
@@ -132,6 +138,6 @@
       const fr = f != null ? f : (ex.happy != null ? ex.happy : 0), S = m.cell, ink = m.ink && m.ink[fr];
       return { img: m.src, sw: m.cols * S, sh: m.rows * S, x: (fr % m.cols) * S, y: Math.floor(fr / m.cols) * S, w: S, h: S, ink: ink ? [ink[0], ink[1], ink[2], ink[3]] : null };
     }
-    return { key, is, has, isOther, svg, svgExpr, mini, head, roomStyle, accStyle, accKey, hideCss, cardCell, clip, mouthX, mouthPt, pos, frameOf, src, stage, walk, cheer, djPos, djSize, ride, water, cols: B.cols, rows: B.rows };
+    return { key, is, has, isOther, svg, svgExpr, mini, head, peek, roomStyle, accStyle, accKey, hideCss, cardCell, clip, mouthX, mouthPt, pos, frameOf, src, stage, walk, cheer, djPos, djSize, ride, water, cols: B.cols, rows: B.rows };
   })();
   window.__baby = Baby;

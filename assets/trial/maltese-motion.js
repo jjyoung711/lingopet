@@ -39,7 +39,7 @@
   const base = new URL('.', document.currentScript.src);
   let feedJson = null, turnImg = null;
   const feedManifest = () => (feedJson ||= fetch(new URL('maltese-feed6.json', base))      /* round-06: deeper head-down poses (mouth reaches the bowl) */.then(r => r.json()).catch(() => (feedJson = null)));
-  feedManifest().then(m => {
+  if(!window.LPGPTArtTurn)feedManifest().then(m => {
     if (!m?.turn) return;
     const im = new Image(); im.src = new URL(m.turn.src, location.href).href;
     const fits = m.turn.fits || [];
@@ -64,7 +64,7 @@
   const loadTurn = (pid) => { if (!TURN[pid] || pid in turnImgs) return; turnImgs[pid] = null; const im = new Image(); im.src = new URL(TURN[pid], base).href;
     im.decode().then(() => warm(im.src)).then(() => { turnImgs[pid] = { image: im, grid: [3, 1], padding: .125, size: im.naturalHeight, frames: [0, 1, 2].map(() => ({ mouth: [0, 0] })) }; }, () => {}); };
   let stageNow = '';
-  setInterval(() => { const b = window.__pet?.S?.dog?.breed || ''; loadTurn(b); loadTurn(b + '@b'); }, 1000);      /* both stages, so the first turn after load already has its sheet */
+  if(!window.LPGPTArtTurn)setInterval(() => { const b = window.__pet?.S?.dog?.breed || ''; loadTurn(b); loadTurn(b + '@b'); }, 1000);      /* both stages, so the first turn after load already has its sheet */
   const sheetFor = (pid) => pid === 'maltese' ? turnImg : turnImgs[pid];
   const worn = () => window.__pet?.S?.dog?.outfit || '';
   function turnArt(pid = 'maltese') {

@@ -118,7 +118,7 @@ LEVELS = """  function boundedPawLevel(value) {
   });
 """
 # Each pair has a unique site anchor. Re-installation checks the complete inserted code.
-def edits(dimensions):
+def edits(dimensions, native_turn=False):
     sizes = json.dumps(dimensions, separators=(',', ':'), sort_keys=True)
     catalog = f"  const jewelArtworkSizes = {sizes};\n" + CATALOG
     head = '</head>'
@@ -130,7 +130,8 @@ def edits(dimensions):
     back_event = "    return { get pos() { return pos; } };"
     render_item = "        el.dataset.slot = slot; el.dataset.k = g.k; el.dataset.y = gy;"
     tap = "    function tapFurn1(el) {\n      const ln = lineOf(el);\n"
-    unmount = "    function unmount() { stopClip(); if (E) { if (E.accOff)"
+    unmount = ("    function unmount() { window.LPGPTArtTurn?.stop('unmount'); stopClip(); if (E) {"
+               if native_turn else "    function unmount() { stopClip(); if (E) { if (E.accOff)")
     commit = "    function commit(type, data) {\n      if (!ready) return;\n"
     shop_all = 'fs.forEach((f, t) => g.appendChild(tierCard(f, li * 2 + t)));'
     # Assembly preserves native slot placement, dragging, prices, audio controls, backups and purchases.
@@ -179,10 +180,11 @@ class Incompatible(ValueError):
 
 def patch_page(source, dimensions=None):
     installed = '<!-- LingoPet paw jewel box v1 -->' in source
+    native_turn = "function unmount() { window.LPGPTArtTurn?.stop('unmount');" in source
     existing = re.search(r"^  const jewelArtworkSizes = (\{[^\n]*\});$", source, re.M)
     installed_sizes = json.loads(existing.group(1)) if existing else {}
     if installed:
-        anchors = edits(installed_sizes)
+        anchors = edits(installed_sizes, native_turn)
         for i, (old, new) in enumerate(reversed(anchors), 1):
             if source.count(new) != 1:
                 raise Incompatible(f"Existing Paw Jewel Box integration is different (hook {len(anchors)-i+1}).")
@@ -197,7 +199,7 @@ def patch_page(source, dimensions=None):
         raise Incompatible("The room decoration themes changed.")
     if not ranks or len(re.findall("'[^']+'", ranks.group(1))) != 20:
         raise Incompatible("The original twenty-rank catalog is missing.")
-    anchors = edits(dimensions or installed_sizes or {t: [4, 3] for t in THEMES})
+    anchors = edits(dimensions or installed_sizes or {t: [4, 3] for t in THEMES}, native_turn)
     for i, (old, new) in enumerate(anchors, 1):
         if source.count(old) != 1:
             raise Incompatible(f"Expected one native app hook {i}. Target site has a different structure.")
