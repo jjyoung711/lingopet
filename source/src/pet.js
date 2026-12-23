@@ -601,7 +601,7 @@ const Pet = (() => {
     ball: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="33" r="21" fill="#CFE84D"/><path d="M15 22 Q31 33 15 46" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M49 20 Q33 33 49 46" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="25" cy="21" rx="5" ry="3" fill="#fff" opacity=".45"/></svg>`,
     bone: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 32 32)"><rect x="14" y="27" width="36" height="11" rx="5.5" fill="#F4E3C3"/><circle cx="14" cy="27" r="7.5" fill="#F4E3C3"/><circle cx="14" cy="38" r="7.5" fill="#F4E3C3"/><circle cx="50" cy="27" r="7.5" fill="#F4E3C3"/><circle cx="50" cy="38" r="7.5" fill="#F4E3C3"/><rect x="16" y="34" width="32" height="3.4" rx="1.7" fill="#E2CBA2"/></g></svg>`,
     fish: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 32 32)"><path d="M43 32 L60 19 Q55 32 60 45 Z" fill="#5FB3DE"/><ellipse cx="27" cy="32" rx="20" ry="13" fill="#7FC8EC"/><path d="M33 21 Q38 32 33 43" fill="none" stroke="#5FB3DE" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="29" r="3.2" fill="#24384A"/></g></svg>`,
-    stick: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 32 32)"><rect x="8" y="26" width="48" height="12" rx="6" fill="#DDAE72"/><rect x="15" y="30.5" width="35" height="3.4" rx="1.7" fill="#C4924F"/><circle cx="9" cy="32" r="6" fill="#C4924F"/><circle cx="9" cy="32" r="2.6" fill="#DDAE72"/></g></svg>`,
+    stick: hamToyArt('chew-stick','hamtoy-stick'),
     carrot: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(35 32 32)"><path d="M23 19 H41 Q39 44 32 59 Q25 44 23 19 Z" fill="#FF9A3C"/><path d="M27 28 h5 M33 37 h4 M28 46 h4" stroke="#E87F22" stroke-width="2.6" stroke-linecap="round"/><path d="M32 18 L25 5 M32 18 V3 M32 18 L39 5" stroke="#4CB050" stroke-width="5" stroke-linecap="round"/></g></svg>`,
     ribbon: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M30 31 L9 17 Q2 31 9 45 Z" fill="#FF8FB1"/><path d="M34 31 L55 17 Q62 31 55 45 Z" fill="#FF8FB1"/><path d="M28 35 L19 57 L28 53 Z M36 35 L45 57 L36 53 Z" fill="#FF6F9C"/><circle cx="32" cy="32" r="7.5" fill="#FF6F9C"/></svg>`,
     collar: `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="30" rx="22" ry="14" fill="none" stroke="#2FC09A" stroke-width="8"/><circle cx="32" cy="48" r="7" fill="#FFC94D"/><circle cx="32" cy="48" r="2.6" fill="#F0A92E"/></svg>`,
@@ -1771,6 +1771,28 @@ const Pet = (() => {
         { const lg = document.querySelector('h1.logo'), ap = document.getElementById('app'); if (lg && ap) { const xs = [kr, mp, sb].filter((e) => e && !e.hidden && e.offsetWidth).map((e) => e.getBoundingClientRect().left); ap.style.setProperty('--logo-max', xs.length ? Math.max(56, Math.round(Math.min(...xs) - lg.getBoundingClientRect().left - 6)) + 'px' : 'none'); } }      // 323: 긴 이름은 … 로 줄여 위 줄 아이콘(한국·지도·불꽃)과 겹치지 않게
       }
     }
+      /* Native :active is not reliable on touch when a tap is still a potential scroll.
+     Track only these ordinary controls, not the draggable furniture or toys. */
+    (() => {
+      const SEL = '.dc-prev,.dc-apply,.sh-tier .st-in,.sh-tier .pl,.shop .go-room,.shop .go-mine,.slot-opt,.sty-chip:not(.pl-ic),.sh-tabs:not(.ic) button,.bth-msg .tshop,.pr-gift:not(.opening):not(.gone)';
+      let press = null;
+      const clear = () => { if (press) press.el.classList.remove('lp-ui-press'); press = null; };
+      document.addEventListener('pointerdown', (e) => {
+        if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        clear();
+        const el = e.target.closest?.(SEL);
+        if (!el || el.disabled || el.closest('[aria-disabled="true"],[inert]')) return;
+        press = {el,pid:e.pointerId,x:e.clientX,y:e.clientY};
+        el.classList.add('lp-ui-press');
+      }, true);
+      document.addEventListener('pointermove', (e) => {
+        if (press && e.pointerId===press.pid && Math.hypot(e.clientX-press.x,e.clientY-press.y)>12) clear();
+      }, true);
+      const end = (e) => { if (press && e.pointerId===press.pid) clear(); };
+      ['pointerup','pointercancel','lostpointercapture'].forEach(t=>document.addEventListener(t,end,true));
+      window.addEventListener('blur',clear);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
+    })();
     function wireFurn() {
       const st = E.stage;
       st.addEventListener('pointerdown', (e) => {
@@ -1781,18 +1803,19 @@ const Pet = (() => {
         e.preventDefault();
         if (E.arr) { liftFurn(); return; }                              // 164단계: Move를 켠 동안은 누르자마자 들림
         /* 290단계: 0.6초 꾹 = 들기 (0.15초부터 초록빛이 차오르며 곧 들린다는 걸 보여 줌) */
+        el.classList.add('f-press');
         fp.hold = setTimeout(() => { if (fp && !fp.cancel && !fp.lift) { fp.el.classList.add('hold'); cabHints(fp); } }, 150);      // 298: 조각상이면 진열장 칸마다 '여기에' 표시
         fp.timer = setTimeout(() => { if (fp && !fp.cancel) liftFurn(); }, HOLD_MS);
       });
       L.on(document, 'pointermove', (e) => {      // 문서 전체에서 받음: 가구를 끌다가 손가락이 방 밖(게이지 위 등)으로 나가도 놓을 수 있게
         if (!fp || e.pointerId !== fp.pid) return;
         fp.x = e.clientX; fp.y = e.clientY;
-        if (!fp.lift) { if (Math.hypot(fp.x - fp.x0, fp.y - fp.y0) > fp.slop) { clearTimeout(fp.timer); clearTimeout(fp.hold); fp.el.classList.remove('hold'); fp.cancel = true; cabHints(null); } return; }
+        if (!fp.lift) { if (Math.hypot(fp.x - fp.x0, fp.y - fp.y0) > fp.slop) { clearTimeout(fp.timer); clearTimeout(fp.hold); fp.el.classList.remove('hold', 'f-press'); fp.cancel = true; cabHints(null); } return; }
         e.preventDefault(); dragFurn();
       });
       const end = (e, cancel) => {
         if (!fp || (e && e.pointerId !== fp.pid)) return;
-        const f0 = fp; fp = null; clearTimeout(f0.timer); clearTimeout(f0.hold); f0.el.classList.remove('hold');
+        const f0 = fp; fp = null; clearTimeout(f0.timer); clearTimeout(f0.hold); f0.el.classList.remove('hold', 'f-press');
         if (f0.lift) { dropFurn(f0, cancel); return; }
         cabHints(null);
         if (!cancel && !f0.cancel && performance.now() - f0.t0 < 420 && Math.hypot(f0.x - f0.x0, f0.y - f0.y0) < 12) tapFurn(f0.el);
@@ -1800,10 +1823,10 @@ const Pet = (() => {
       L.on(document, 'pointerup', (e) => end(e, false));
       L.on(document, 'pointercancel', (e) => end(e, true));
       st.addEventListener('contextmenu', (e) => { if (e.target && e.target.closest && e.target.closest('.f-item[data-id]')) e.preventDefault(); });      // 꾹 누를 때 메뉴가 뜨지 않게
-      st.addEventListener('lostpointercapture', (e) => { if (fp && e.pointerId === fp.pid && !fp.lift) { clearTimeout(fp.timer); clearTimeout(fp.hold); fp.el.classList.remove('hold'); fp = null; } });
+      st.addEventListener('lostpointercapture', (e) => { if (fp && e.pointerId === fp.pid && !fp.lift) { clearTimeout(fp.timer); clearTimeout(fp.hold); fp.el.classList.remove('hold', 'f-press'); fp = null; } });
     }
     function liftFurn() {
-      const el = fp.el; if (!furnOK() || !el.isConnected) { fp.cancel = true; return; }
+      const el = fp.el; el.classList.remove('f-press'); if (!furnOK() || !el.isConnected) { fp.cancel = true; return; }
       if (E.inHouse && el.dataset.id === E.inHouse) leaveHouse(true);
       if (E.useId === el.dataset.id && E.nap) wake();
       const sb = stageBox(), r = el.getBoundingClientRect(), k = el.dataset.k;
@@ -2300,8 +2323,8 @@ const Pet = (() => {
       const board = stageBox(), margin = typeof plan.margin === 'number' ? plan.margin : reach() * .7;
       const bottom = room.bar?.getBoundingClientRect()?.top;
       const left = Math.min(from[0],to[0],margin), right = Math.max(from[0],to[0],board.width-margin);
-      const top = Math.min(from[1],to[1],board.height*.52), floor = Math.max(from[1],to[1],Math.min(board.height-4,Number.isFinite(bottom)?bottom-board.top-5:board.height-4));
-      const blocks = feedingBlocks(room,plan.feedTargetId,board);
+      const top = Math.min(from[1],to[1],plan.travelTop ?? board.height*.52), floor = Math.max(from[1],to[1],plan.travelBottom ?? Math.min(board.height-4,Number.isFinite(bottom)?bottom-board.top-5:board.height-4));
+      const blocks = plan.blocks || feedingBlocks(room,plan.feedTargetId,board);
       const inside = (p,o) => p[0]>o.l && p[0]<o.r && p[1]>o.t && p[1]<o.b;
       // A bowl placed inside a genuinely occupied floor footprint cannot be approached.
       if (blocks.some(o=>inside(to,o))) return null;
@@ -2361,22 +2384,22 @@ const Pet = (() => {
       const b=stageBox(),r=room.dog.getBoundingClientRect();
       return [r.left-b.left+r.width/2,r.bottom-b.top];
     }
-    function safeRoomDestination(room,targetX,targetFeet,margin,targetId,adjust=false) {
+    function safeRoomDestination(room,targetX,targetFeet,margin,targetId,adjust=false,routeOptions=null) {
       const from=roomFootAnchor(room),W=stageBox().width;
       const lo=Math.min(W/2,typeof margin==='number'?margin:reach()*.7),hi=W-lo;
       const goal=Math.max(lo,Math.min(hi,targetX)), candidates=[goal];
       if(adjust)for(let d=6;d<=W;d+=6){if(goal-d>=lo)candidates.push(goal-d);if(goal+d<=hi)candidates.push(goal+d);}
       for(const tx of candidates) {
-        const route=feedingDetour(from,[tx,targetFeet],{margin:lo,feedTargetId:targetId},room);
+        const route=feedingDetour(from,[tx,targetFeet],{margin:lo,feedTargetId:targetId,...(routeOptions||{})},room);
         if(route)return {x:tx,route};
       }
       return null;
     }
-    async function walkRoomSafe(room,life,targetX,targetFeet,margin,sourceFacing,targetId,adjust=false,run=false,label='room',keepPose=true,guard=null) {
+    async function walkRoomSafe(room,life,targetX,targetFeet,margin,sourceFacing,targetId,adjust=false,run=false,label='room',keepPose=true,guard=null,routeOptions=null) {
       const gen=room.travelGen||0;
       const alive=()=>life.alive&&E===room&&!room.lifted&&(room.travelGen||0)===gen&&(!guard||guard());
       if(!alive())return false;
-      const dest=safeRoomDestination(room,targetX,targetFeet,margin,targetId,adjust);
+      const dest=safeRoomDestination(room,targetX,targetFeet,margin,targetId,adjust,routeOptions);
       if(!dest)return false;
       (window.__safeRoomRoutes ||= []).push({label,target:[targetX,targetFeet],destination:dest.x,points:dest.route.map(p=>p.map(v=>Math.round(v*10)/10))});
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3574,13 +3597,14 @@ const Pet = (() => {
       if (drag || busy || mode || D().status !== 'home' || (e.pointerType === 'mouse' && e.button !== 0)) return;
       const id = btn.dataset.id, art = btn.querySelector('.art'), r0 = art.getBoundingClientRect();
       const d = drag = { id, pid: e.pointerId, x0: e.clientX, y0: e.clientY, on: false, ghost: null, r0, touch: e.pointerType === 'touch' };
+      btn.classList.add('f-press');
       const move = (ev) => {
         if (ev.pointerId !== d.pid) return;
         const dx = ev.clientX - d.x0, dy = ev.clientY - d.y0;
         if (!d.on) {
           if (Math.hypot(dx, dy) < 8) return;
           if (d.touch && Math.abs(dx) > Math.abs(dy) * 1.2) { end(ev, true); return; }      // 옆으로 = 목록 스크롤 → 꺼내기 아님
-          d.on = true; d.ghost = h('span', 'iv-ghost', itemIc(id)); document.body.appendChild(d.ghost);
+          d.on = true; btn.classList.remove('f-press'); d.ghost = h('span', 'iv-ghost', itemIc(id)); document.body.appendChild(d.ghost);
           d.ghost.style.width = r0.width + 'px'; d.ghost.style.height = r0.height + 'px'; btn.classList.add('out'); Sound.pop(); invClose();
         }
         ev.preventDefault();
@@ -3593,7 +3617,7 @@ const Pet = (() => {
       const end = (ev, cancel) => {
         if (ev && ev.pointerId !== undefined && ev.pointerId !== d.pid) return;
         window.removeEventListener('pointermove', move, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', cancelH, true); document.removeEventListener('visibilitychange', cancelH);
-        drag = null; btn.classList.remove('out');
+        drag = null; btn.classList.remove('out', 'f-press');
         if (!d.on) return;
         const g = d.ghost, sr = E.stage.getBoundingClientRect();
         if (!cancel && d.over && !busy && !mode && L.alive && D().status === 'home') { g.remove(); playToy(id, { x: d.px - sr.left, y: d.py - sr.top }); return; }
@@ -3663,13 +3687,80 @@ const Pet = (() => {
         mouth.style.cssText = oldMouth;
       };
     }
+    /* Toy play uses the same collision-safe route as feeding, but all solid
+       floor fixtures are obstacles (including bowls and cabinets). The larger
+       clearance also leaves room for carrying a toy and the play body pose. */
+    function toyRouteOptions(room,pw=dogW()) {
+      const b=stageBox(),bar=room.bar?.getBoundingClientRect()?.top;
+      const bottom=Math.min(b.height-4,Number.isFinite(bar)?bar-b.top-6:b.height-4);
+      const blocks=furnEls().filter(el=>el.parentNode!==room.rug&&!el.classList.contains('lift')&&['floor','back','dish','cab'].includes(el.dataset.k))
+        .map(el=>{const r=el.getBoundingClientRect(),foot=(+el.dataset.y||0)*b.height;
+          const solid={l:r.left-b.left+r.width*.08,r:r.right-b.left-r.width*.08,t:foot-Math.max(12,r.height*.29),b:foot+7};
+          return {l:solid.l-pw*.37-3,r:solid.r+pw*.37+3,t:solid.t-4,b:solid.b+4,id:el.dataset.id,solid,width:r.width,height:r.height,rect:{l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top,foot}};})
+        .filter(o=>o.width>2&&o.height>2&&o.solid.r>o.solid.l);
+      return {blocks,travelTop:b.height*.66,travelBottom:bottom};
+    }
+    function toyFootClear(opts,cx,feet,half,depth=4) {
+      return !opts.blocks.some(o=>cx+half>o.solid.l&&cx-half<o.solid.r&&feet+depth>o.solid.t&&feet-depth<o.solid.b);
+    }
+    function toyExactRoute(room,from,cx,feet,opts) {
+      if(cx<clampX(0)-.1||cx>clampX(stageBox().width)+.1)return null;
+      return feedingDetour(from,[cx,feet],{margin:reach()+4,...opts},room);
+    }
+    function findToyStage(room,id,drop,pw,sourceFacing) {
+      const b=stageBox(),from=roomFootAnchor(room),lo=clampX(0),hi=clampX(b.width),opts=toyRouteOptions(room,pw);
+      const firstY=Math.max(opts.travelTop,Math.min(opts.travelBottom,from[1])),ys=[firstY];
+      for(let d=7;d<=b.height;d+=7){if(firstY+d<=opts.travelBottom)ys.push(firstY+d);if(firstY-d>=opts.travelTop)ys.push(firstY-d);}
+      const requested=clampX(drop.x),xs=[requested];
+      for(let d=7;d<=b.width;d+=7){if(requested-d>=lo)xs.push(requested-d);if(requested+d<=hi)xs.push(requested+d);}
+      if(!xs.includes(lo))xs.push(lo);if(!xs.includes(hi))xs.push(hi);
+      const fixed=NO_FLIP.has(PID),gapById={'bone':.4,'ball':.34,'toy-rubber-duck':.36,'toy-donut-squeaker':.36,'toy-bungeoppang':.5,'dog.rope':.85,'cat.fly':.9,'rab.ball':.5,'cat.laser':.45};
+      const gap=pw*(gapById[id]||.4);
+      const sizeById={'bone':Math.max(30*ROOM_S,pw*.30),'ball':Math.max(26*ROOM_S,pw*.24),'toy-rubber-duck':pw*.34,'toy-donut-squeaker':pw*.36,'toy-bungeoppang':pw*.5,'dog.rope':pw*.35,'cat.fly':pw*.62,'rab.ball':pw*.4,'cat.laser':22};
+      const candidates=[];
+      // Prefer a play pose the player can actually see. Passing behind a
+      // piece of furniture is legal, but do not choose an obscured stance
+      // when a visible alternative is nearby.
+      const petH=room.dog.getBoundingClientRect().height;
+      const hidden=(cx,feet)=>opts.blocks.reduce((sum,o)=>{
+        const r=o.rect;if(r.foot<=feet+b.height*.006)return sum;
+        return sum+Math.max(0,Math.min(cx+pw*.43,r.r)-Math.max(cx-pw*.43,r.l))*Math.max(0,Math.min(feet,r.b)-Math.max(feet-petH*.88,r.t));
+      },0)/(Math.max(1,pw*.86*petH*.88));
+      for(const feet of ys)for(const at of xs){
+        let propX=at,half=Math.max(11,(sizeById[id]||pw*.35)/2)+2,stances=[];
+        if(id==='ham.seed'||id==='rab.carrot'){
+          const seed=id==='ham.seed',width=Math.min(b.width*.6,Math.max((seed?120:130)*ROOM_S,pw*(seed?1.9:1.7))),left=width/2+pw*.35,right=width/2;
+          propX=Math.max(left+4,Math.min(b.width-right-4,at+pw*.2));half=width/2+3;
+          const separation=width*(seed?.30:.28),offset=pw*(seed?.5:.46);
+          stances=[[propX-separation-offset,1],[propX-offset,1],[propX+separation-offset,1]];
+        }else {
+          const dirs=fixed?[sourceFacing]:(at>=from[0]?[1,-1]:[-1,1]);
+          stances=dirs.map(d=>[at-d*gap,d]);
+        }
+        if(!toyFootClear(opts,propX,feet+Math.min(8,half*.3),half,Math.max(5,half*.2)))continue;
+        // Never snap the contact point onto the wrong side of an obstacle.
+        const good=([cx,dir])=>cx>=lo-.1&&cx<=hi+.1&&!opts.blocks.some(o=>cx>o.l&&cx<o.r&&feet>o.t&&feet<o.b);
+        if(id==='ham.seed'||id==='rab.carrot'){
+          if(!stances.every(good))continue;
+          // A fixed puzzle board must be reachable at each hole, not just the first.
+          candidates.push({at,feet,stances,score:Math.abs(at-requested)+Math.abs(feet-firstY)*1.6+Math.max(...stances.map(([cx])=>hidden(cx,feet)))*120}); 
+        }else for(const stance of stances)if(good(stance))candidates.push({at,feet,stances:[stance],score:Math.abs(at-requested)+Math.abs(feet-firstY)*1.6+hidden(stance[0],feet)*120});
+      }
+      candidates.sort((a,b)=>a.score-b.score);
+      for(const q of candidates){
+        let prev=from,ok=true;
+        for(const [cx] of q.stances){if(!toyExactRoute(room,prev,cx,q.feet,opts)){ok=false;break;}prev=[cx,q.feet];}
+        if(ok)return {...q,dir:q.stances[0][1]};
+      }
+      return null;
+    }
     function findMazeLane(room, dropX, pw, ratio) {
       const b=stageBox(),from=roomFootAnchor(room),low=clampX(0),high=clampX(b.width),available=high-low;
       const diameter=Math.max(pw,pw*ratio)*1.12,rx=diameter*.17;
       const bar=room.bar?.getBoundingClientRect()?.top, bottom=Math.min(b.height-3,Number.isFinite(bar)?bar-b.top-5:b.height-3);
       const ys=[Math.max(b.height*.60,Math.min(bottom,from[1]))];
       for(let d=6;d<=b.height;d+=6){if(from[1]+d<=bottom)ys.push(from[1]+d);if(from[1]-d>=b.height*.60)ys.push(from[1]-d);}
-      const solid=furnEls().filter(el=>el.parentNode!==room.rug&&el.parentNode!==room.cab&&!el.classList.contains('lift')&&['floor','back','dish'].includes(el.dataset.k)).map(el=>{const r=el.getBoundingClientRect();return {l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top};}).filter(o=>o.r-o.l>2&&o.b-o.t>2);
+      const opts=toyRouteOptions(room,pw),solid=furnEls().filter(el=>el.parentNode!==room.rug&&!el.classList.contains('lift')&&['floor','back','dish','cab'].includes(el.dataset.k)).map(el=>{const r=el.getBoundingClientRect();return {l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top};}).filter(o=>o.r-o.l>2&&o.b-o.t>2);
       for(const span of [available*.60,available*.50,available*.40]){
         if(span<Math.max(pw*.9,28))continue;
         const minX=low+rx,maxX=high-span-rx;if(maxX<minX)continue;
@@ -3678,8 +3769,8 @@ const Pet = (() => {
         for(const y of ys)for(const input of starts){
           const exit=input+span,cy=y-pw*ratio*.47,rect={l:input-rx-3,r:exit+rx+3,t:cy-diameter*.5-3,b:cy+diameter*.5+5};
           if(rect.t<b.height*.46||rect.b>bottom+12||solid.some(o=>rect.l<o.r&&rect.r>o.l&&rect.t<o.b&&rect.b>o.t))continue;
-          const toInput=feedingDetour(from,[input,y],{margin:Math.max(1,reach()+4)},room);
-          const clear=feedingDetour([input,y],[exit,y],{margin:Math.max(1,reach()+4)},room);
+          const toInput=toyExactRoute(room,from,input,y,opts);
+          const clear=toyExactRoute(room,[input,y],exit,y,opts);
           if(toInput&&clear&&clear.length===1)return {input,exit,feet:y};
         }
       }
@@ -3690,26 +3781,40 @@ const Pet = (() => {
       if (busy || mode || D().status !== 'home' || !it || !(Pet.S.inv[id] > 0) || !usable(it) || !PToys.play[id]) return;
       lock(true); stopWalk(); motion = ''; feel([], 0); rubFlush(); palm(null);
       const life = L, room = E, b = stageBox(), made = [], offs = [], pw = dogW();
-      let fy = roomFootAnchor(room)[1], mazeLane=null;
+      let fy = roomFootAnchor(room)[1], mazeLane=null, playStage=null;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let bodyMotion = null, activeReach = null;
       const sourceFacing = motionLandmarks()?.mouthSide === -1 ? -1 : 1;
       if(id==='ham.maze'){
         mazeLane=findMazeLane(room,drop.x,pw,FR[3]/FR[2]);
-        if(!mazeLane || !await walkRoomSafe(room,life,mazeLane.input,mazeLane.feet,reach()+4,sourceFacing,null,false,false,'maze-lane')){
+        if(!mazeLane || !await walkRoomSafe(room,life,mazeLane.input,mazeLane.feet,reach()+4,sourceFacing,null,false,false,'maze-lane',true,null,toyRouteOptions(room,pw))){
           if(life.alive&&E===room){note('Move furniture to make space for the tunnel.');lock(false);}return;
         }
         fy=roomFootAnchor(room)[1];mazeLane.feet=fy;
+      }else {
+        playStage=findToyStage(room,id,drop,pw,sourceFacing);
+        if(!playStage){note('Move furniture to make space for the toy.');lock(false);window.__toyCancel=(window.__toyCancel||0)+1;return;}
+        fy=playStage.feet;
       }
+      window.__toyPlan = {id,at:playStage?.at,feet:fy,stances:playStage?.stances,mazeLane};
       // Use an item only after confirming that its play area is reachable.
       if(!life.alive||E!==room)return;
       if (!Pet.toyUse(id, opId('use:' + id)).ok) { lock(false); return; }
       const fixedFace = NO_FLIP.has(PID);
-      const handOff = Math.min(pw * .46, b.width * .17) * sourceFacing;
-      const rawToyX = fixedFace ? Math.max(8, Math.min(b.width - 8, clampX(drop.x - handOff) + handOff)) : clampX(drop.x);
-      const safeClamp = value => safeRoomDestination(room,clampX(value),roomFootAnchor(room)[1],reach()+4,null,true)?.x ?? x;
-      const toyX = safeRoomDestination(room,rawToyX,roomFootAnchor(room)[1],8,null,true)?.x ?? x;
+      const travel=()=>toyRouteOptions(room,pw);
+      const reachable=(tx)=>toyExactRoute(room,roomFootAnchor(room),tx,fy,travel());
+      const safeClamp = value => safeRoomDestination(room,clampX(value),fy,reach()+4,null,true,travel())?.x ?? x;
+      const toyX = playStage?.at ?? (mazeLane.input+mazeLane.exit)/2;
+      // A rolling or dropped toy cannot slide through a piece of furniture.
+      const rollTo=(from,to,half)=>{const opts=travel(),dir=Math.sign(to-from);let dest=Math.max(half+3,Math.min(b.width-half-3,to));
+        if(!dir)return from;
+        for(const o of opts.blocks){if(fy+10<o.solid.t||fy-6>o.solid.b)continue;
+          const l=o.solid.l-half-2,r=o.solid.r+half+2;
+          if(dir>0&&from<=l&&dest>l)dest=l;else if(dir<0&&from>=r&&dest<r)dest=r;
+          else if(from>l&&from<r)dest=from;
+        }return dest;};
       room.dog.dataset.playingToy = id;
+      const oldToyFXDepth=room.fx.style.zIndex;room.fx.style.zIndex='4';
       playExpr = 'normal'; setExpr();
       let paid = null;
       const award = () => {                                          // 이 놀이의 애정도: 한 번만 (op도 놀이마다 하나라 중복 지급 없음)
@@ -3723,7 +3828,10 @@ const Pet = (() => {
         W: b.width, H: b.height, fy, pw, ratio: FR[3] / FR[2], snd: Sound, at: toyX, drop, mazeLane,
         x: () => x, face: () => face * sourceFacing, clamp: safeClamp, feel, particle,
         turn: direction => turn(direction * sourceFacing),
-        walk: async (target, run) => {const feet=roomFootAnchor(room)[1];if(!await walkRoomSafe(room,life,clampX(target),feet,reach()+4,sourceFacing,null,true,run,'toy')){const err=Error('cancel');err.played=false;throw err;}},
+        walk: async (target, run) => {const tx=clampX(target);
+          if(!await walkRoomSafe(room,life,tx,fy,reach()+4,sourceFacing,null,false,run,'toy',true,null,travel())){const err=Error('cancel');err.played=false;throw err;}
+        },
+        rollTo,
         wait: (ms) => life.wait(ms), later: (fn, ms) => life.later(fn, ms), alive: () => life.alive && v.isConnected,
         mouth() {
           if (activeReach) return activeReach.mouth();
@@ -3792,6 +3900,8 @@ const Pet = (() => {
         async crossTunnel(path, floorCenter, exit) {
           if (!c.alive()) return;
           const start = x, end = clampX(exit);
+          const route=toyExactRoute(room,roomFootAnchor(room),end,fy,travel());
+          if(!route||route.length!==1){const err=Error('cancel');err.played=false;throw err;}
           if (!reduced) {
             const length = path.getTotalLength();
             const N = 48, frames = Array.from({length: N + 1}, (_, i) => {
@@ -3808,7 +3918,11 @@ const Pet = (() => {
         spark(px, py) { for (let i = 0; i < 3; i++) particle(px + (i - 1) * 10, py, '<i class="pt-spark"></i>', '', (i - 1) * 16, -22 - (i % 2) * 8, 620); },
         hint(t) { if (t) note(t, 0); else { E.msg.className = 'pr-msg'; E.msg.textContent = ''; } },
         /* 펫이 ax에서 dist만큼 떨어져 설 수 있는 쪽 (지금 있는 쪽 먼저) */
-        sideOf(ax, dist) { if (fixedFace) return sourceFacing; const d0 = ax >= x ? 1 : -1; return Math.abs(clampX(ax - d0 * dist) - (ax - d0 * dist)) > dist * 0.15 ? -d0 : d0; },
+        sideOf(ax, dist) { if (fixedFace) return sourceFacing;
+          const d0 = playStage && Math.abs(ax-playStage.at)<1 ? playStage.dir : ax >= x ? 1 : -1;
+          for(const d of [d0,-d0])if(reachable(ax-d*dist))return d;
+          const err=Error('cancel');err.played=false;throw err;
+        },
         fit(cx, left, right = left) { return Math.max(left + 4, Math.min(b.width - right - 4, cx)); },
         /* 레이저 점: 방 안에서 손가락(마우스)이 가리키는 곳 + 실제로 움직인 시간 */
         aim(p0) {
@@ -3854,6 +3968,7 @@ const Pet = (() => {
         room.careMotion?.();
         closeMouth?.();
         delete room.dog.dataset.playingToy;
+        room.fx.style.zIndex=oldToyFXDepth;
         if (life.alive && E === room) playExpr = '';
       }
       if (!life.alive || E !== room) return;

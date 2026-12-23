@@ -3,7 +3,7 @@
 //   · 점수·합법 행동은 실제 게임과 같은 rules.mjs 함수(act·options·groupPoints·tally·kingsOf·standings)를 부름 · 튜토리얼 상태는 따로 (소장 기록에 손대지 않음)
 //   · 단계에 들어갈 때 짧은 움직임 한 번 → 멈춰도 뜻이 남게 이름표·숫자를 화면에 남김 · 다시 보기(↻) · 모션 감소면 바로 끝 모습
 import * as R from './rules.mjs';
-import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, crumple, popPoints, Snd } from './cards.mjs';
+import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, crumple, popPoints, Snd } from './cards.mjs?lp01-art=2';
 const HOLD = 3000;      // 설명 하나를 읽는 시간 — 바뀐 뒤 최소 3초
 let capAt = 0;
 const mark = (quiet) => { capAt = performance.now(); if (!quiet) { try { Snd.bell(1175, 0.05, 0.14); } catch (e) { /* 무시 */ } } };      // 설명이 바뀔 때 가벼운 딩 + 바뀐 시각 기록 (quiet: 소리 없이 시각만)

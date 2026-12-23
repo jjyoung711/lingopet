@@ -4,7 +4,13 @@ import * as R from './rules.mjs';
 
 export const ROOT = '../../';
 export const PET = (id) => ROOT + 'yut/game/assets/pets/' + R.okBreed(id) + '.webp';
-export const ART = (c) => ROOT + 'pc/series-01/' + R.okBreed(c.b) + '/' + (c.st === 'baby' && c.r < 3 ? 'baby' : 'adult') + '/s' + c.r + '-' + String(R.artNo(c.m, c.r)).padStart(2, '0') + '.webp';
+const describeArt = c => {
+  const record = { breed: R.okBreed(c.b), st: c.st === 'baby' ? 'baby' : 'adult', rarity: c.r, m: c.m };
+  let catalog = globalThis.LingoPhotocards;
+  try { catalog = globalThis.parent?.LingoPhotocards || catalog; } catch (_) { /* standalone or cross-origin */ }
+  return catalog?.describe?.(record) || null;
+};
+export const ART = c => ROOT + (describeArt(c)?.file || ('pc/series-01/' + R.okBreed(c.b) + '/' + (c.st === 'baby' ? 'baby' : 'adult') + '/s' + c.r + '-' + String(R.artNo(c.m, c.r)).padStart(2, '0') + '.webp'));
 export const STAR = ROOT + 'pc/rarity-star.webp';
 const svg = (d, w = 2.4) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const SCENE_IC = { snack: '', bath: '', nap: '', play: '' };      // 324: 테마 그림 없음 — 색만
@@ -35,7 +41,7 @@ export function cardEl(c, cls = '') {
   if (c.id) el.dataset.id = c.id;
   el.dataset.s = c.s; el.dataset.r = c.r;
   el.setAttribute('role', 'img');
-  el.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성' + (R.TITLES[c.m] ? ', ' + R.TITLES[c.m] : ''));
+  el.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성' + ((describeArt(c)?.ko || R.TITLES[c.m]) ? ', ' + (describeArt(c)?.ko || R.TITLES[c.m]) : ''));
   el.innerHTML = `<img class="art" src="${ART(c)}" alt="" draggable="false" loading="eager" decoding="async"><span class="sc sc-${c.s}">${SCENE_IC[c.s]}${R.SCENE_KO[c.s]}</span><span class="st">${('<img src="' + STAR + '" alt="">').repeat(c.r)}</span>`;
   return el;
 }

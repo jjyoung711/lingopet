@@ -4,12 +4,18 @@
      · 그림은 2D SVG. 펫은 원래 그림(표정 시트)을 그대로 쓰고 몸 전체의 이동·기울임·뜀으로 장난감과 맞닿는 동작을 보여 줌
        (원본 그림이 한 장짜리라 앞발·귀만 따로 움직이지는 못함)
      · 위치는 그 펫 그림의 입·머리 좌표(PET_MANIFEST)에서 계산 → 체형이 다른 품종도 입이 장난감에 닿음 */
+  const HAM_TOY_DIR = 'assets/hamster-toys-v1/';
+  const hamToyArt = (name, cls = '') => `<img class="hamtoy-art ${cls}" src="${HAM_TOY_DIR}${name}.webp" alt="" draggable="false">`;
+  const hamToyReady = (names) => Promise.all(names.map(name => {
+    const im = new Image(); im.src = HAM_TOY_DIR + name + '.webp';
+    return im.decode();
+  }));
   const PTOY_ART = {
     'dog.rope': '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M8 20c9-12 17 12 24 0s15-12 24 0" fill="none" stroke="#49A8F2" stroke-width="7.500" stroke-linecap="round"/><path d="M8 20c9-12 17 12 24 0s15-12 24 0" fill="none" stroke="#FF6F6F" stroke-width="7.500" stroke-dasharray="5 11" stroke-linecap="butt"/><circle cx="8" cy="20" r="6.500" fill="#FFC94D"/><circle cx="56" cy="20" r="6.500" fill="#7ED957"/></svg>',
     'cat.laser': '<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="5" y="27" width="30" height="10" rx="5" transform="rotate(-22 20 32)" fill="#5E6E7E"/><rect x="26" y="20" width="9" height="10" rx="3" transform="rotate(-22 30 25)" fill="#8696A6"/><path d="M38 22l9-5" stroke="#FF4A4A" stroke-width="2.200" stroke-dasharray="3 3" stroke-linecap="round"/><circle cx="53" cy="14" r="10" fill="#FF4A4A" opacity=".22"/><circle cx="53" cy="14" r="5.500" fill="#FF3B3B"/></svg>',
     'cat.fly': '<svg viewBox="0 0 64 56" aria-hidden="true"><ellipse cx="32" cy="49" rx="24" ry="6" fill="#C9B8F5"/><rect x="28.500" y="26" width="7" height="24" rx="3.500" fill="#A48BEA"/><path d="M32 27C22 8 12 10 12 10" fill="none" stroke="#8E7AD6" stroke-width="2" stroke-linecap="round"/><g transform="translate(2 0)"><path d="M12 11C5 0-3 4-1 10s8 6 13 1z" fill="#FF8FB1"/><path d="M12 11c6-11 15-8 13-2s-8 6-13 2z" fill="#FFB3C8"/><rect x="11" y="4" width="2.200" height="13" rx="1.100" fill="#6B4E3D"/></g></svg>',
-    'ham.maze': '<svg viewBox="0 0 64 44" aria-hidden="true"><path d="M8 32C22 32 22 12 34 12s12 20 24 20" fill="none" stroke="#7FB6E6" stroke-width="15" stroke-linecap="round"/><path d="M8 32C22 32 22 12 34 12s12 20 24 20" fill="none" stroke="#D6ECFF" stroke-width="11" stroke-linecap="round"/><path d="M12 28c9-1 11-15 21-15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/><circle cx="8" cy="32" r="5.500" fill="#4E86B8"/><circle cx="58" cy="32" r="5.500" fill="#4E86B8"/></svg>',
-    'ham.seed': '<svg viewBox="0 0 64 44" aria-hidden="true"><rect x="4" y="22" width="56" height="16" rx="7" fill="#E8C48C"/><rect x="4" y="22" width="56" height="16" rx="7" fill="none" stroke="#C59B5C" stroke-width="1.600"/><circle cx="16" cy="24" r="8" fill="#F28B5B"/><circle cx="32" cy="24" r="8" fill="#6FCF97"/><circle cx="48" cy="24" r="8" fill="#56A8F5"/><circle cx="16" cy="22" r="2.400" fill="#fff" opacity=".7"/><circle cx="32" cy="22" r="2.400" fill="#fff" opacity=".7"/><circle cx="48" cy="22" r="2.400" fill="#fff" opacity=".7"/></svg>',
+    'ham.maze': hamToyArt('maze-tunnel'),
+    'ham.seed': hamToyArt('seed-puzzle'),
     'rab.carrot': '<svg viewBox="0 0 64 44" aria-hidden="true"><path d="M4 30c0-6 4-9 10-9h36c6 0 10 3 10 9v2c0 5-4 8-10 8H14C8 40 4 37 4 32z" fill="#63C174"/><path d="M8 27l3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6" fill="none" stroke="#3E9E55" stroke-width="2" stroke-linejoin="round"/><g fill="#2E8B45"><path d="M16 22c-3-8 1-12 1-12s3 5 1 12zM32 21c-3-9 1-13 1-13s3 6 1 13zM48 22c-3-8 1-12 1-12s3 5 1 12z"/></g><path d="M29 22h6l-1.500 7h-3z" fill="#FF8A3D"/></svg>',
     'rab.ball': '<svg viewBox="0 0 48 48" aria-hidden="true"><g class="pt-roll"><circle cx="24" cy="24" r="20" fill="#EBD3A2"/><path d="M7 16c12 9 22 9 34 0M7 32c12-9 22-9 34 0M17 5c-7 13-7 25 0 38M31 5c7 13 7 25 0 38M5 24h38" fill="none" stroke="#B98A4A" stroke-width="2.200" stroke-linecap="round"/><circle cx="24" cy="24" r="20" fill="none" stroke="#A9793B" stroke-width="2"/></g></svg>',
   };
@@ -110,23 +116,25 @@
           await c.walk(far, true);
           await c.wait(220);
         } finally { release(); }
-        await c.move(ball, c.fit(ball._x + c.face() * size, size / 2), y, 290, 'ease-in');
+        await c.move(ball, c.rollTo(ball._x,ball._x+c.face()*size,size/2), y, 290, 'ease-in');
         c.snd.bounce(.45);
         await c.wait(380);
         await fade(c, [ball]);
       },
       async bone(c) {
         const size = Math.max(30 * ROOM_S, c.pw * .30), y = c.fy + 6;
-        const bone = c.el('fx', c.icon('bone'), size, size), grip = mouthGrip(c, bone, .4, .42);
+        const icon = c.icon('bone'), wood = icon.includes('hamtoy-stick');
+        if (wood) { await hamToyReady(['chew-stick']); if (!c.alive()) return; }
+        const bone = c.el('fx', icon, size, size), gx = wood ? .5 : .4, gy = wood ? .5 : .42, grip = mouthGrip(c, bone, gx, gy);
         await c.deploy(bone, c.at, y, true);
         await tGo(c, c.at, c.pw * .4);
-        const release = await pickUp(c, bone, gripPoint(bone, c.face() < 0 ? .6 : .4, .42), grip);
+        const release = await pickUp(c, bone, gripPoint(bone, c.face() < 0 ? 1-gx : gx, gy), grip);
         const art = bone.firstElementChild;
         try {
           for (let i = 0; i < 4; i++) {
             c.body([{ transform: 'none' }, { transform: 'rotate(4deg)', offset: .35 }, { transform: 'rotate(-2deg)', offset: .68 }, { transform: 'none' }], { duration: 360 });
             if (art) {
-              art.style.transformOrigin = `${c.face() < 0 ? 60 : 40}% 42%`;
+              art.style.transformOrigin = `${(c.face() < 0 ? 1-gx : gx)*100}% ${gy*100}%`;
               A(art, [{ transform: 'none' }, { transform: 'rotate(-13deg)' }, { transform: 'rotate(9deg)' }, { transform: 'none' }], { duration: 360, fill: 'none' });
             }
             c.snd.clip('eat', { gain: .35, rate: 1.2 });
@@ -241,14 +249,16 @@
         const lift = 0;      // 12.77.12: 혹 모양 곡선 대신 곧은 유리 튜브 (줄무늬가 어지럽지 않게)
         const d = `M ${input} ${glassY} L ${exit} ${glassY}`;
         const tube = (layer, contents) => c.el(layer, `<svg viewBox="0 0 ${c.W} ${c.H}" aria-hidden="true">${contents}</svg>`, c.W, c.H);
-        /* 12.77.12: 터널 = 곧은 유리 튜브 — 안쪽 뒷벽(진한 하늘색) + 앞 유리(반투명)·줄무늬 링·입구/출구 테·반짝임·바닥 그림자 */
-        const uid = 'tn' + Math.floor(Math.random() * 1e6), tw = diameter, y0 = glassY - tw / 2, n = Math.max(3, Math.round(span / (tw * .42))), rx = tw * .17;
-        const ribsX = Array.from({ length: n - 1 }, (_, k) => input + span * (k + 1) / n);
-        const defs = `<defs><linearGradient id="${uid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE8FB"/><stop offset=".55" stop-color="#9FD0F2"/><stop offset="1" stop-color="#7DB6E6"/></linearGradient><linearGradient id="${uid}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".06"/><stop offset=".8" stop-color="#A8D8F8" stop-opacity=".12"/><stop offset="1" stop-color="#5B9FD6" stop-opacity=".3"/></linearGradient></defs>`;
-        const shadow = `<ellipse cx="${(input + exit) / 2}" cy="${y0 + tw + 2}" rx="${span / 2 + rx}" ry="${tw * .08}" fill="rgba(70,100,140,.2)"/>`;
-        const ring = (x) => `<ellipse cx="${x}" cy="${glassY}" rx="${rx}" ry="${tw / 2}" fill="none" stroke="#3F86C2" stroke-width="5"/><path d="M ${x - rx * .45} ${glassY - tw * .36} A ${rx * .75} ${tw * .4} 0 0 0 ${x - rx * .45} ${glassY + tw * .1}" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`;
-        const back = tube('back', `${defs}${shadow}<path class="pt-path" d="${d}" fill="none" stroke="none"/><rect x="${input}" y="${y0}" width="${span}" height="${tw}" fill="url(#${uid}b)"/>${ribsX.map((x) => `<rect x="${x - 2.5}" y="${y0}" width="5" height="${tw}" fill="#5B9FD6" fill-opacity=".45"/>`).join('')}<ellipse cx="${exit}" cy="${glassY}" rx="${rx}" ry="${tw / 2}" fill="#6FAEE0"/>`);
-        const front = tube('fx', `${defs}<rect x="${input}" y="${y0}" width="${span}" height="${tw}" fill="url(#${uid}f)"/>${ribsX.map((x) => `<rect x="${x - 2}" y="${y0}" width="4" height="${tw}" fill="#3F86C2" fill-opacity=".38"/><rect x="${x - 2}" y="${y0}" width="1.6" height="${tw}" fill="#FFFFFF" fill-opacity=".45"/>`).join('')}<path d="M ${input + tw * .16} ${y0 + tw * .17} H ${exit - tw * .16}" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M ${input + tw * .3} ${y0 + tw * .3} H ${input + tw * .3 + span * .22}" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>${ring(input)}${ring(exit)}`);
+        // Painted game sprites (same artwork split into fixed-size endcaps and flexible center).
+        // Keep the original obstacle-tested path and front/back z order. The hamster is not resized.
+        await hamToyReady(['maze-back-left','maze-back-middle','maze-back-right','maze-front-left','maze-front-middle','maze-front-right']);
+        if (!c.alive()) return;
+        const tw = diameter, rx = tw * .17, left = input - rx, y0 = glassY - tw / 2;
+        const width = span + 2 * rx, cap = Math.min(tw * .46, width * .36), center = width - cap * 2;
+        const raster = (layer, piece, x, w) => `<image href="${HAM_TOY_DIR}maze-${layer}-${piece}.webp" x="${x}" y="${y0}" width="${w}" height="${tw}" preserveAspectRatio="none"/>`;
+        const art = layer => raster(layer,'left',left,cap) + raster(layer,'middle',left+cap,center) + raster(layer,'right',left+cap+center,cap);
+        const back = tube('back', `<path class="pt-path" d="${d}" fill="none" stroke="none"/>${art('back')}`);
+        const front = tube('fx', art('front'));
         [back, front].forEach(el => A(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: 'none' }));
         await c.walk(Math.max(low, input - c.pw * .42), true); c.turn(1);
         await c.walk(input, false);
@@ -265,11 +275,13 @@
       },
       /* 햄스터 B: 해바라기 보물찾기 — 낮은 판의 뚜껑을 앞발로 밀어 열고 숨은 씨앗을 찾아 볼에 넣고 오물오물 */
       async 'ham.seed'(c) {
-        const bw = Math.min(c.W * 0.6, Math.max(120 * ROOM_S, c.pw * 1.9)), bh = bw * 0.307, bx = c.fit(c.at + c.pw * 0.2, bw / 2 + c.pw * 0.35, bw / 2), by = c.fy + 12, gap = bw * 0.267, ls = bw * 0.2, ly = by - bh * 0.36;
-        const bd = c.el('back', PTOY_EXTRA.board, bw, bh); c.put(bd, bx, by);
+        await hamToyReady(['seed-board','lid-orange','lid-green','lid-blue','seed']);
+        if (!c.alive()) return;
+        const bw = Math.min(c.W * 0.6, Math.max(120 * ROOM_S, c.pw * 1.9)), bh = bw * .333, bx = c.fit(c.at + c.pw * 0.2, bw / 2 + c.pw * 0.35, bw / 2), by = c.fy + 12, gap = bw * .30, ls = bw * .29, lh = ls * .70, ly = by - bh * .40;
+        const bd = c.el('fx', hamToyArt('seed-board'), bw, bh); c.put(bd, bx, by);
         const hid = 1 + Math.floor(Math.random() * 2), sx = bx + (hid - 1) * gap;
-        const seed = c.el('fx', PTOY_EXTRA.seed, bw * 0.09, bw * 0.117); c.put(seed, sx, ly - ls * 0.2); seed.style.opacity = '0';
-        const lids = ['#F28B5B', '#6FCF97', '#56A8F5'].map((col, i) => { const l = c.el('fx', PTOY_EXTRA.lid(col), ls, ls); c.put(l, bx + (i - 1) * gap, ly); return l; });
+        const seed = c.el('fx', hamToyArt('seed'), bw * .09, bw * .066); c.put(seed, sx, ly - bw * .02); seed.style.opacity = '0';
+        const lids = ['lid-orange','lid-green','lid-blue'].map((name, i) => { const l = c.el('fx', hamToyArt(name), ls, lh); c.put(l, bx + (i - 1) * gap, ly); return l; });
         await c.deploy(bd, bx, by);
         lids.forEach(e => A(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, fill: 'none' }));
         for (const i of [0, hid]) {
@@ -323,7 +335,7 @@
         const ball = c.el('fx', PTOY_ART['rab.ball'], bs, bs); await c.deploy(ball, bx, y, true);
         const roll = ball.querySelector('.pt-roll'); roll.style.transformBox = 'fill-box'; roll.style.transformOrigin = '50% 50%'; let deg = 0;
         for (let i = 0; i < 2; i++) {
-          const dir = bx > c.W / 2 ? -1 : 1, to = c.clamp(bx + dir * c.W * (i === 1 ? 0.2 : 0.3));
+          const dir = c.sideOf(bx,c.pw*.5), to = c.rollTo(bx,c.clamp(bx + dir * c.W * (i === 1 ? 0.2 : 0.3)),bs/2);
           await c.walk(bx - dir * c.pw * 0.5, true); c.turn(dir);
           c.body([{ transform: 'none' }, { transform: 'translate(9px,4px) rotate(10deg)', offset: 0.5 }, { transform: 'none' }], { duration: 340 });      // 코로 톡 밂
           await c.wait(160); c.snd.bounce(0.4);
@@ -332,7 +344,7 @@
           A(roll, [{ transform: `rotate(${deg}deg)` }, { transform: `rotate(${deg + rot}deg)` }], { duration: ms, easing: 'cubic-bezier(.2,.7,.3,1)' }); deg += rot; bx = to;
           await c.wait(ms + 40);
         }
-        const dir = bx >= c.x() ? 1 : -1; await c.walk(bx - dir * c.pw * 0.52, true); c.turn(dir);
+        const dir = c.sideOf(bx,c.pw*.52); await c.walk(bx - dir * c.pw * 0.52, true); c.turn(dir);
         c.feel(['happy'], 0); c.body([{ transform: 'none' }, { transform: `translateY(-${c.pw * 0.3}px) rotate(-8deg)`, offset: 0.4 }, { transform: 'translateY(0) rotate(4deg)', offset: 0.8 }, { transform: 'none' }], { duration: 540, easing: 'cubic-bezier(.3,.6,.4,1)' }); c.snd.bounce(0.6);   // 깡충
         await c.wait(600);
         await fade(c, [ball]);
@@ -354,7 +366,7 @@
         for (let i = 0; i < 2; i++) {                                    // 코로 툭
           c.body([{ transform: 'none' }, { transform: 'translate(10px,6px) rotate(10deg)', offset: 0.4 }, { transform: 'none' }], { duration: 380 });
           await c.wait(150);
-          const nx = c.fit(x + f * c.pw * 0.12, d._w / 2);
+          const nx = c.rollTo(x,c.fit(x + f * c.pw * 0.12, d._w / 2),d._w/2);
           A(d._im, [{ transform: 'none' }, { transform: 'scale(.9,1.06) rotate(' + (f * 4) + 'deg)', offset: 0.35 }, { transform: 'none' }], { duration: 360, fill: 'none' });
           c.snd.crinkle(0.8); await c.move(d, nx, d._y, 260, 'ease-out'); x = nx;
           await c.wait(260);

@@ -15,13 +15,45 @@
       if (mine.some((card) => card.rarity === 3)) return null;      // 어른 홀로는 이미 받음: 그 뒤는 기본 확률
       return mine.length === 0 ? 0.5 : 1;
     }
+    /* Duplicate protection is account-wide, based on the exact catalog image (not award day,
+       pet instance, name or collection serial). Preserve all historical records, including duplicates. */
+    const UNIQUE_IDS = [
+      ['hello','dream','bubble','snack','towel','smile','curious','win','muscle','jump','love','walk'],
+      ['water','bed','bowl','swing','pool','sand','slide','trampoline','toybox','hideout','tug','corner'],
+      ['starship','moonbase','saturn','rose-palace','crystal-ballroom','lantern-garden','brick-castle','brick-playground','brick-fair','versailles','royal-fountains','palace-knight'],
+    ]; // stable LP01 catalog IDs; audit test compares every canonical URL against the catalog
+    function uniqueDraw(A, seed, breed, st, holo, strictHolo = false) {
+      const picture = (c) => Series.describe(c).file;
+      const held = new Set(A.cards.map(picture).filter(Boolean));
+      const tiers = strictHolo ? [3] : (st === 'baby' ? [1, 2] : [1, 2, 3]);
+      const choices = new Map(tiers.map(rarity => [rarity, UNIQUE_IDS[rarity-1].map(m => ({ rarity, m }))
+        .filter(c => { const file = picture({ ...c, breed, st }); return !!file && !held.has(file); })]));
+      if (!tiers.some(r => choices.get(r).length)) return null;
+      const first = Series.draw(seed, { holo });
+      // Keep original tier probabilities and exact deterministic draw whenever still unowned.
+      let tier = first.rarity, pool = choices.get(tier) || [];
+      if (pool.some(c => c.m === first.m)) return first;
+      // Once a tier is exhausted, select only from eligible remaining tiers, weighted 70/25/5.
+      // A forced graduation holographic award never changes rarity (eligible tiers = [3]).
+      const unit = lane => { let h = 2166136261; for (const ch of Series.series + '|' + seed + '|' + lane) h = Math.imul(h ^ ch.codePointAt(0), 16777619); h ^= h >>> 16; h = Math.imul(h, 0x7feb352d); h ^= h >>> 15; h = Math.imul(h, 0x846ca68b); return ((h ^ h >>> 16) >>> 0) / 0x100000000; };
+      if (!pool.length) {
+        const available = tiers.filter(r => choices.get(r).length);
+        const weights = [0, 70, 25, 5];
+        let p = unit('remaining-tier') * available.reduce((sum, r) => sum + weights[r], 0);
+        tier = available.find(r => (p -= weights[r]) < 0) || available[available.length-1];
+        pool = choices.get(tier);
+      }
+      return pool[Math.floor(unit('remaining-art') * pool.length)];
+    }
     /* 졸업 선물: 어른 때 홀로를 못 받았다면 꼭 한 장 (같은 펫은 한 번만) */
     function graduate(S, now, D) {
       if (!D) return null;
       const A = data(S), breed = breedOf(D.breed), pid = D.id || (breed + ':' + D.born), grant = 'grad:' + pid;
       if (A.cards.some((card) => card.grant === grant)) return null;
       if (A.cards.some((card) => card.pid === pid && card.st === 'adult' && card.rarity === 3)) return null;
-      const { rarity, m } = Series.draw(pid + '|' + grant, { holo: 1 });
+      const selected = uniqueDraw(A, pid + '|' + grant, breed, 'adult', 1, true);
+      if (!selected) return null; // all holographic cards for this breed already held
+      const { rarity, m } = selected;
       const n = A.cards.reduce((max, card) => Math.max(max, Number(card.n) || 0), 0) + 1;
       const c = { n, m, rarity, series:Series.series, grant, breed, st:'adult', k:Baby.key(breed), name:D.name || '', t:now, pid };
       A.v = 2; A.cards.push(c);
@@ -57,7 +89,9 @@
       let stage = ''; try { stage = (S === Pet.S ? Pet.xp() : PetCore.xpView(S, now))?.stage; } catch (e) { stage = ''; }
       const st = stage === 'baby' ? 'baby' : 'adult';
       const pid = D.id || (breed + ':' + D.born);
-      const { rarity, m } = Series.draw(pid + '|' + grant, { holo: holoRule(A, pid, st) });
+      const selected = uniqueDraw(A, pid + '|' + grant, breed, st, holoRule(A, pid, st));
+      if (!selected) return null; // the eligible collection is complete; never re-award its art
+      const { rarity, m } = selected;
       const n = A.cards.reduce((max, card) => Math.max(max, Number(card.n) || 0), 0) + 1;
       const c = { n, m, rarity, series:Series.series, grant, breed, st, k:Baby.key(breed),
         name:D.name || '', t:now, pid };
