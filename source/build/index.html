@@ -13627,17 +13627,24 @@ const Pet = (() => {
     /* 펫을 앞뒤로 옮김 (발 높이를 dy px만큼) — 침대·집·옮긴 그릇까지 걸어감 */
     function goDepth(dy, ms) {
       if (!E) return Promise.resolve();
-      const from = E.dy || 0; dy = Math.round(dy * 10) / 10;
-      if (Math.abs(dy - from) < 1.5) { E.dy = dy; E.dog.style.translate = dy ? `0 ${dy}px` : ''; depthSort(); return Promise.resolve(); }
-      ms = ms || Math.max(280, Math.min(1500, Math.abs(dy - from) / 115 * 1000));
-      E.dy = dy;
       const room=E,gen=room.travelGen||0;
-      if(room.depthA)try{room.depthA.cancel();}catch(e){}
-      let anim=null;try { anim=room.depthA=room.dog.animate([{ translate: `0 ${from}px` }, { translate: `0 ${dy}px` }], { duration: ms, easing: 'ease-in-out' }); } catch (e) { /* 무시 */ }
-      E.dog.style.translate = dy ? `0 ${dy}px` : '';
-      E.dog.style.setProperty('--step', '0.36s'); motion = 'walk'; paint(); E.hop.classList.add('step');
-      const myL = L; setTimeout(() => { if (L===myL&&E===room&&(room.travelGen||0)===gen) depthSort(); },ms/2);
-      return L.wait(ms).then(() => { if(E!==room||L!==myL||(room.travelGen||0)!==gen||room.depthA!==anim)return;room.depthA=null;if(!walkA){motion='';paint();room.hop.classList.remove('step');}depthSort(); });
+      // A timer can resolve slightly before Web Animations finishes painting.
+      // Start at the actual foot anchor, and settle every waypoint to its
+      // explicit depth before horizontal travel; never inherit stale translate.
+      const actual=room.dog.getBoundingClientRect().bottom-stageBox().top-homeFeet();
+      const from=Number.isFinite(actual)?actual:(room.dy||0);dy=Math.round(dy*10)/10;
+      if(room.depthA)try{room.depthA.cancel();}catch(e){}room.depthA=null;
+      room.dog.style.translate=from?`0 ${from}px`:'';
+      room.dy=dy;
+      if(Math.abs(dy-from)<1.5){room.dog.style.translate=dy?`0 ${dy}px`:'';depthSort();return Promise.resolve();}
+      ms=ms||Math.max(280,Math.min(1500,Math.abs(dy-from)/115*1000));
+      let anim=null;try{anim=room.depthA=room.dog.animate([{translate:`0 ${from}px`},{translate:`0 ${dy}px`}],{duration:ms,easing:'ease-in-out'});}catch(e){/* 무시 */}
+      room.dog.style.translate=dy?`0 ${dy}px`:'';
+      room.dog.style.setProperty('--step','0.36s');motion='walk';paint();room.hop.classList.add('step');
+      const myL=L;setTimeout(()=>{if(L===myL&&E===room&&(room.travelGen||0)===gen&&room.depthA===anim)depthSort();},ms/2);
+      return L.wait(ms).then(()=>{if(E!==room||L!==myL||(room.travelGen||0)!==gen||room.depthA!==anim)return;
+        if(anim)try{anim.cancel();}catch(e){}room.depthA=null;room.dy=dy;room.dog.style.translate=dy?`0 ${dy}px`:'';
+        if(!walkA){motion='';paint();room.hop.classList.remove('step');}depthSort();});
     }
     /* 가구를 놓을 수 있는 범위 (무대 비율 · 바닥 물건은 아래쪽, 벽 물건은 가운데 기준) */
     /* 240단계: 밥그릇·물그릇은 펫이 그 옆(보통 왼쪽)에 설 자리가 남는 곳까지만 — 방 끝에 두면 펫이 그릇에 겹치거나 허공에서 먹던 것 */
@@ -14307,7 +14314,7 @@ const Pet = (() => {
         if(Math.abs(dx)>=4)await moveTo(point[0],run,margin,keepPose,sourceFacing,true);
         else if(Math.abs(dx)>.12){x+=dx;room.dog.style.left=x+'px';}
         if(!alive())return false;
-        if(Math.abs(dy)>.12)await goDepth((room.dy||0)+dy,reduced?1:undefined);
+        if(Math.abs(dy)>.12)await goDepth(point[1]-homeFeet(),reduced?1:undefined);
       }
       return alive();
     }
@@ -14328,7 +14335,7 @@ const Pet = (() => {
         if(Math.abs(dx)>=4)await moveTo(point[0],false,plan.margin,true,art.direction,true);
         else if(Math.abs(dx)>.12){x+=dx;room.dog.style.left=x+'px';}
         if(!alive())return false;
-        if(Math.abs(dy)>.12)await goDepth((room.dy||0)+dy,reduced?1:undefined);
+        if(Math.abs(dy)>.12)await goDepth(point[1]-homeFeet(),reduced?1:undefined);
       }
       const board = stageBox();
       // A previous depth step can still be the active Web Animation when its
@@ -14337,7 +14344,7 @@ const Pet = (() => {
         if (animation.effect?.getKeyframes().some(key => Object.hasOwn(key,'translate'))) animation.cancel();
       }
       let actor = room.dog.getBoundingClientRect();
-      const dy = plan.feet - (actor.bottom - board.top) + (room.dy || 0);
+      const dy = plan.feet - homeFeet();
       room.dy = dy;
       room.dog.style.translate = dy ? `0 ${dy}px` : '';
       depthSort();
