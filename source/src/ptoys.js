@@ -235,8 +235,8 @@
       async 'ham.maze'(c) {
         const diameter = Math.max(c.pw, c.pw * c.ratio) * 1.12;
         const low = c.clamp(0), high = c.clamp(c.W), available = high - low;
-        const input = Math.max(low + available * .13, Math.min(high - available * .73, c.at - available * .30));
-        const exit = input + available * .60;
+        const input = c.mazeLane?.input ?? Math.max(low + available * .13, Math.min(high - available * .73, c.at - available * .30));
+        const exit = c.mazeLane?.exit ?? (input + available * .60);
         const span = exit - input, glassY = c.fy - c.pw * c.ratio * .47;
         const lift = 0;      // 12.77.12: 혹 모양 곡선 대신 곧은 유리 튜브 (줄무늬가 어지럽지 않게)
         const d = `M ${input} ${glassY} L ${exit} ${glassY}`;

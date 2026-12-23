@@ -273,10 +273,18 @@
 
           /* ── 펫 ── */
           function place(instant) {
-            if (lastCell < 0) { petEl.style.left = '10%'; petEl.style.top = '99%'; return; }
-            const L = land.getBoundingClientRect(), cell = plots[lastCell].getBoundingClientRect(); if (!L.width) return;
-            const ax = (ANCH[pk] || [232, 232, 232, 232])[COL[lastAct]], size = petEl.getBoundingClientRect().width || 80;
-            const x = cell.left - L.left + cell.width * .5 - (ax / 320 - .5) * size, y = cell.top - L.top + cell.height * .71 + (.85 - 263 / 320) * size;
+            const L=land.getBoundingClientRect(),size=petEl.getBoundingClientRect().width||80;
+            if(!L.width||!L.height)return;
+            let x=L.width*.10,y=L.height*.99;
+            if(lastCell>=0){
+              const cell=plots[lastCell].getBoundingClientRect(),ax=(ANCH[pk]||[232,232,232,232])[COL[lastAct]];
+              x=cell.left-L.left+cell.width*.5-(ax/320-.5)*size;
+              y=cell.top-L.top+cell.height*.71+(.85-263/320)*size;
+            }
+            // The sprite sheet may include a raised hoe, tail or watering can
+            // on either side. Keep its entire cell inside the field at edges.
+            x=Math.max(size/2+2,Math.min(L.width-size/2-2,x));
+            y=Math.max(.85*size+2,Math.min(L.height-.15*size-2,y));
             if (instant) petEl.classList.add('now');
             petEl.style.left = (100 * x / L.width) + '%'; petEl.style.top = (100 * y / L.height) + '%';
             if (instant) { void petEl.offsetWidth; petEl.classList.remove('now'); }
