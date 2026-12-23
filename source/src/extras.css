@@ -1764,3 +1764,5 @@ html[data-lang="en"] .ig-pick button.me::after{content:"This phone"}
   .app[data-screen="album"] #btnPet{grid-column:3/5;justify-self:center}
   .app[data-screen="album"] #btnMe{grid-column:5/7;justify-self:center}
 }
+/* 진행 숫자(13/14)가 두 줄로 꺾이지 않게: 한 줄로 고정, 두 자리 수도 들어가도록 최소 너비 */
+.pnum{white-space:nowrap;flex:none;min-width:2.9em}
