@@ -14612,10 +14612,13 @@ const Pet = (() => {
     }
     function feedingPathSteps(plan,room) {
       const b=stageBox(),r=room.dog.getBoundingClientRect();
-      let at=[r.left-b.left+r.width/2,r.bottom-b.top],steps=[];
+      const start=[r.left-b.left+r.width/2,r.bottom-b.top];
+      let at=start,steps=[];
       for(const point of plan.route||[plan]){
         const goal=[point.cx,point.feet],route=feedingDetour(at,goal,plan,room);
-        if(!route)return null;
+        // An original approach waypoint may fall inside furniture even though
+        // the final contact stance is clear. Find a fresh safe path to the goal.
+        if(!route)return feedingDetour(start,[plan.cx,plan.feet],plan,room);
         steps.push(...route);at=goal;
       }
       return steps;
