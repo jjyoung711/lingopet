@@ -436,7 +436,11 @@ const Pet = (() => {
       placeFurn(id, slot) { const r = HomeCore.place(S, id, slot); if (r.ok) commit('home'); return r; },
       moveFurn(id, x, y) { const r = HomeCore.move(S, id, x, y); if (r.ok) commit('home'); return r; },      // 160단계: 가구를 들어서 옮김
       lampFurn(id, on) { const r = HomeCore.lamp(S, id, on); if (r.ok) commit('home'); return r; },      // 160단계: 램프 켜기·끄기
-      storeFurn(id) { const r = HomeCore.store(S, id); if (r.ok) commit('home'); return r; },
+      storeFurn(id) {
+        const f = FURN[id], was = f && Village.homes(S)[f.sp].items[id] && Village.homes(S)[f.sp].items[id].slot, r = HomeCore.store(S, id);
+        if (r.ok && was && !f.free && (f.bottle || f.dish)) { const d = FURN_LIST.find((x) => x.free && x.sp === f.sp && x.line === f.line && (f.bottle ? x.bottle : x.dish)); if (d) HomeCore.place(S, d.id, was); }      // 그릇·물병을 보관하면 같은 자리에 기본(무료) 것을 묻지 않고 바로 놓음
+        if (r.ok) commit('home'); return r;
+      },
       shelveFurn(cabId, idx, itemId) { const r = HomeCore.shelve(S, cabId, idx, itemId); if (r.ok) commit('home'); return r; },      // 295단계: 진열장 칸에 올리기 · 칸끼리 바꾸기
       unshelveFurn(cabId, idx) { const r = HomeCore.unshelve(S, cabId, idx); if (r.ok) commit('home'); return r; },
       giftFurn(k) { const r = HomeCore.gift(S, k, now()); if (r.ok) { try { if (S.dog && S.dog.breed) HomeCore.home(S, (typeof BREEDS !== 'undefined' && BREEDS[S.dog.breed] && BREEDS[S.dog.breed].sp) || 'dog', now()); } catch (e) { /* 무시 */ } commit('gift', k); } return r; },      // 선물 가구 (설정의 Special Thanks 이름 6번)
@@ -2629,7 +2633,7 @@ const Pet = (() => {
           for (const el of [liftEl, fill]) if (el) { el.style.transition = 'translate .24s cubic-bezier(.3,.7,.4,1)'; el.style.translate = liftD ? `${liftD[0].toFixed(1)}px ${Math.min(0, liftD[1]).toFixed(1)}px` : ''; }
         }
         let touch = tongueTip || (frame.touch ? [origin[0]+plan.dir*frame.touch[0]*width, origin[1]+frame.touch[1]*height] : mouth);
-        if (straw) straw.style.display = frame.touch && Math.hypot(origin[0]+plan.dir*frame.touch[0]*width - plan.contact[0], origin[1]+frame.touch[1]*height - plan.contact[1]) < 2 ? 'block' : 'none';      // contact poses only
+        if (straw) straw.style.display = 'block';      // 꼭지는 마시는 내내 항상 보임 (예전엔 입이 닿는 자세에서만 켜져서 깜빡였음)
         if (tip) {
           const wet = frame.name === 'lap_down' ? .55 : frame.name === 'contact' ? .75 : 0;      // how far into the water: lap_down reaches deeper
           if (wet) {
@@ -4429,6 +4433,7 @@ const Pet = (() => {
     function open(id, done) {
       close();
       const f = FURN[id], hm = Village.homes(Pet.S)[f.sp];
+      { const only = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl]); if (only.length === 1) { const r = hm.items[id] && hm.items[id].slot === only[0] ? { ok: true } : Pet.placeFurn(id, only[0]); done(r, only[0]); return; } }      // 자리가 하나뿐이면(그릇·물병) 묻지 않음 — 이미 그 자리여도 시트 없이
       { const can = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl] && !(hm.items[id] && hm.items[id].slot === sl));      // 247단계: 놓을 자리가 하나뿐이면(밥그릇) 묻지 않고 바로 — 있던 것은 My Items로, 옮겨 둔 위치는 그대로
         if (can.length === 1) { const r = Pet.placeFurn(id, can[0]); done(r, can[0]); return; }
         /* 273단계: 묻지 않고 알아서 — 빈자리가 있으면 그중 첫 자리, 없으면 첫 자리에 (있던 것은 My Items로). 모든 가구 같음 */
@@ -4457,7 +4462,7 @@ const Pet = (() => {
       el = h('div', 'sheet-bg');
       el.innerHTML = `<div class="sheet dc-sheet" role="dialog" aria-modal="true" aria-label="${it.full}"><div class="sh-head"><b>${it.full}</b><button class="icon-btn x" type="button" aria-label="Close">✕</button></div>
         <div class="dc-room" data-wall="${wall.theme}" data-floor="${floor.theme}"><div class="w${wall.sheet ? ' tiled' : ''}" style="background-image:url(${decoPic(wall)})"></div><div class="f${floor.sheet ? ' tiled' : ''}" style="background-image:url(${decoPic(floor)})"></div>${D ? `<div class="p">${dogSVG(D.breed)}</div>` : ''}</div>
-        ${on ? '<span class="dc-eq big">Equipped</span>' : `<button type="button" class="cta dc-go">${own ? 'Apply' : `Buy · ${it.price}`}</button>`}</div>`;
+        ${on ? '<span class="dc-eq big">Equipped</span>' : `<button type="button" class="cta dc-go">${own ? 'Apply' : `${coinIc()}<span>${it.price}</span>`}</button>`}</div>`;
       document.body.appendChild(el);
       el.addEventListener('click', (e) => { if (e.target === el) close(); });
       el.querySelector('.x').addEventListener('click', close);
@@ -4626,6 +4631,7 @@ const Pet = (() => {
           c.dataset.f = f.id;
           return c;
         }
+        const dupFree = (f) => sp === 'hamster' && f.tier === 1 && !f.free && (f.bottle || f.dish) && !Village.homes(S)[sp].items[f.id];      // 무료 그릇·물병과 똑같은 그림·기능의 40코인 Basic은 안 보임
         /* 등급 카드: 그림 · 별(등급) · 동전 값. 산 뒤에는 ✓(방에 있음) 또는 놓기 버튼 */
         function tierCard(f, i) {
           const rec = Village.homes(S)[sp].items[f.id], own = !!rec, c = h('div', `tile-card sh-tier t${f.tier}${own ? ' owned' : ''}${rec && rec.slot ? ' placed' : ''}`);
@@ -4661,7 +4667,7 @@ const Pet = (() => {
           const d = Pet.deco(), own = Pet.ownsDeco(it.id), on = d[it.kind] === it.id, c = h('div', `tile-card sh-deco${on ? ' on' : ''}`);
           c.style.setProperty('--i', i); c.dataset.d = it.id;
           c.innerHTML = `<button type="button" class="dc-prev ${it.kind}${it.sheet ? ' tiled' : ''}" data-bg="${decoPic(it)}" aria-label="Preview ${it.full}"></button>
-            ${on ? '<span class="dc-eq">Equipped</span>' : own ? '<button type="button" class="dc-apply">Apply</button>' : `<button type="button" class="dc-buy${S.coins.balance < it.price ? ' short' : ''}" aria-label="Buy ${it.full} for ${it.price} coins">Buy · ${it.price}</button>`}`;
+            ${on ? '<span class="dc-eq">Equipped</span>' : own ? '<button type="button" class="dc-apply">Apply</button>' : `<button type="button" class="dc-buy${S.coins.balance < it.price ? ' short' : ''}" aria-label="Buy ${it.full} for ${it.price} coins">${coinIc()}<span>${it.price}</span></button>`}`;
           c.querySelector('.dc-prev').addEventListener('click', () => { Sound.tap(); DecoPreview.open(it.id, () => decoAct(it)); });
           const b = c.querySelector('.dc-apply, .dc-buy'); if (b) b.addEventListener('click', () => decoAct(it, b));
           lazyBg(c.querySelector('.dc-prev'));      // 79단계: 화면에 보일 때만 그림을 풂 (Decor 탭을 열 때 0.5초 멈춤 방지)
@@ -4699,7 +4705,7 @@ const Pet = (() => {
           ts.forEach((t, i) => {
             const own = Pet.ownsDoor(t.id), price = Pet.doorPrice(t.id), on = cur.every((x) => x === t.id);
             const c = h('div', `tile-card sh-door dr-card${on ? ' on' : ''}`); c.style.setProperty('--i', i); c.dataset.door = t.id;
-            c.innerHTML = `<div class="dr-prev" role="img" aria-label="${esc(t.name)} doors"></div>${on ? '<span class="dc-eq">Equipped</span>' : own ? '<button type="button" class="dc-apply">Apply</button>' : `<button type="button" class="dc-buy${S.coins.balance < price ? ' short' : ''}" aria-label="Buy ${esc(t.name)} doors for ${price} coins">Buy · ${price}</button>`}`;
+            c.innerHTML = `<div class="dr-prev" role="img" aria-label="${esc(t.name)} doors"></div>${on ? '<span class="dc-eq">Equipped</span>' : own ? '<button type="button" class="dc-apply">Apply</button>' : `<button type="button" class="dc-buy${S.coins.balance < price ? ' short' : ''}" aria-label="Buy ${esc(t.name)} doors for ${price} coins">${coinIc()}<span>${price}</span></button>`}`;
             const pv = c.querySelector('.dr-prev'); pv.appendChild(doorThumb(t.id, 'front')); pv.appendChild(doorThumb(t.id, 'bath'));
             const b = c.querySelector('.dc-apply, .dc-buy'); if (b) b.addEventListener('click', () => doorAct(t, b));
             g.appendChild(c);
@@ -4792,13 +4798,13 @@ const Pet = (() => {
             /* 24단계: 스타일 하나를 고르면 종류마다 한 줄(세로로 한 장씩) 대신 한 판에 가로로 (카드마다 종류 이름) */
             if (st !== 'all') {
               const g = h('div', 'sh-tiers sh-one'); let n = 0;
-              (FURN_LINES[sp] || []).flatMap((L) => FURN_LIST.filter((f) => f.sp === sp && f.line === L.line && f.tier && !f.retired && f.style === st).map((f) => [f, L])).sort((a, b) => a[0].price - b[0].price)      // 277단계: 가격 순
+              (FURN_LINES[sp] || []).flatMap((L) => FURN_LIST.filter((f) => f.sp === sp && f.line === L.line && f.tier && !f.retired && !dupFree(f) && f.style === st).map((f) => [f, L])).sort((a, b) => a[0].price - b[0].price)      // 277단계: 가격 순
                 .forEach(([f, L]) => { const c = tierCard(f, n++); c.insertAdjacentHTML('afterbegin', `<b class="sh-nm">${esc(L.name)}</b>`); g.appendChild(c); });
               wrap.appendChild(g.children.length ? g : h('p', 'mi-empty sty-none', `No ${STYLE_NAME[st]} furniture for your ${esc(spOf(D.breed).pet)} yet.`));
               body.appendChild(wrap); return;
             }
             (FURN_LINES[sp] || []).forEach((L, li) => {
-              const fs = FURN_LIST.filter((f) => f.sp === sp && f.line === L.line && f.tier && !f.retired && (st === 'all' || f.style === st))
+              const fs = FURN_LIST.filter((f) => f.sp === sp && f.line === L.line && f.tier && !f.retired && !dupFree(f) && (st === 'all' || f.style === st))
                 .sort((a, b) => a.tier - b.tier || STYLE_ORDER.indexOf(a.style) - STYLE_ORDER.indexOf(b.style) || a.price - b.price);
               if (!fs.length) return;
               const row = h('section', 'sh-line', `<h4>${L.name}</h4><div class="sh-tiers"></div>`), g = row.querySelector('.sh-tiers');

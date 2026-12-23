@@ -69,7 +69,7 @@
       }
       g.putImageData(d, 0, 0); return c;
     }
-    return { get(src, img, hex) { const k = src + '|' + hex; return cache[k] || (cache[k] = make(img, hex)); } };
+    return { get(src, img, hex) { const k = src + '|' + hex; return cache[k] || (img.naturalWidth ? (cache[k] = make(img, hex)) : img); } };
   })();
 
   const WalkScreen = (() => {
@@ -129,7 +129,7 @@
           <div class="tile-card lsh-buy wk-bagc"><span class="wk-bagic" role="img" aria-label="Poop Bag">${BAG_IC}</span><span class="have" aria-label="You have ${bags}">×${bags}</span><button class="buy bag-b${bal < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button></div>
         </div>
         <p class="walk-msg" role="status">${note || ''}</p>
-        <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' disabled'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${IC.love}+${W.aff}</span></button>`;
+        <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' disabled'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${UIC('aff')}+${W.aff}</span></button>`;
       v.replaceChildren(sec);
       let lock = false;
       const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
@@ -170,11 +170,11 @@
           if (!S || S.my !== my) return;
           const bags = Pet.bags(), bal = Pet.S.coins.balance, W = PET_CONFIG.walk;
           ui.innerHTML = bags > 0 || bal < W.bag ? `<button class="wk-pick-b" type="button">${BAG_IC}<span>Pick up</span></button>`      // 282: 코인이 모자라면 줍고 나서 봉투값을 뺌
-            : `<button class="wk-buybag" type="button">${BAG_IC}<span>Buy a bag · ${coinIc()}${W.bag}</span></button>`;
+            : `<button class="wk-buybag" type="button" aria-label="Buy a bag for ${W.bag} coins">${BAG_IC}<span>${coinIc()}${W.bag}</span></button>`;
           place();
           const pk = ui.querySelector('.wk-pick-b'), bb = ui.querySelector('.wk-buybag'), lt = ui.querySelector('.wk-later');
           if (pk) pk.addEventListener('click', pick);
-          if (bb) bb.addEventListener('click', () => { if (busy) return; busy = true; const r = Pet.bagBuy('bag:' + walkId + ':' + Date.now().toString(36)); busy = false; if (r.ok) { Sound.cash(); bagsHud(); paint(); } else { Sound.error(); paint(r.why === 'coins' ? 'Not enough coins for a bag.' : 'Please try again.'); } });
+          if (bb) bb.addEventListener('click', () => { if (busy) return; busy = true; const r = Pet.bagBuy('bag:' + walkId + ':' + Date.now().toString(36)); busy = false; if (r.ok) { Sound.cash(); bagsHud(); paint(); const nb = ui.querySelector('.wk-pick-b'); if (nb) nb.classList.add('bump'); } else { Sound.error(); paint(r.why === 'coins' ? 'Not enough coins for a bag.' : 'Please try again.'); } });
           if (lt) lt.addEventListener('click', () => { Sound.tap(); leave(); });      // 똥은 그대로 남음 → 다음 산책에서 그 자리부터
         };
         function pick() {
@@ -213,7 +213,7 @@
       }).catch(() => null);
       const imgs = [W2 ? W2.img : C.img, art.img].map((src) => { const im = new Image(); im.src = src; return im; });
       E.stage.classList.add('loading');
-      Promise.race([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve())).concat(fp.then((f) => { if (S && S.my === my) S.friend = f; }))), new Promise((ok) => setTimeout(ok, 3000))]).then(() => {
+      Promise.all([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), Promise.race([fp.then((f) => { if (S && S.my === my) S.friend = f; }), new Promise((ok) => setTimeout(ok, 3000))])]).then(() => {
         if (!S || S.my !== my) return;
         const run = W2 ? walkNew(E, W2, imgs[0], lsh, col, id, my) : walkOld(E, C, col, id, my);
         E.stage.classList.remove('loading');
@@ -246,7 +246,7 @@
         const r = Pet.walkDone(me.walkId, me.petId, me.leash);              // 목줄 1회 차감 + 애정도 +20 (같은 walkId는 한 번만)
         window.__walkDone = (window.__walkDone || 0) + (r.ok ? 1 : 0);
         /* 12.77.12: 끝 카드 = 애정도 아이콘 + 숫자만 (글씨·단추 없음) → 2초 뒤 저절로 홈으로. 숫자는 산책 보상(+20) 그대로 보여줌 */
-        const WA = r.ok ? PET_CONFIG.walk.aff : 0, card = h('div', 'wk-done wk-done-n', `<span class="sh-aff wk-aff${r.ok ? '' : ' off'}" aria-label="Affection +${WA}">${IC.love}<b>+${WA}</b></span>`);
+        const WA = r.ok ? PET_CONFIG.walk.aff : 0, card = h('div', 'wk-done wk-done-n', `<span class="sh-aff wk-aff${r.ok ? '' : ' off'}" aria-label="Affection +${WA}">${UIC('aff')}<b>+${WA}</b></span>`);
         E.stage.appendChild(card); window.__walkLog = me.log;
         if (r.ok) { Sound.success && Sound.success(); }
         const myTok = tok; setTimeout(() => { if (tok === myTok && v && v.isConnected) leave(); }, 2000);
