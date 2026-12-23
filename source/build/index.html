@@ -18253,7 +18253,7 @@ const Pet = (() => {
         s.onload = () => ok(); s.onerror = () => { s.remove(); no(new Error('Cannot load ' + f)); }; document.head.appendChild(s);
       });
     }
-    const libs = () => libP || (libP = Promise.all([window.LingoPetBathFlow ? 0 : js('bath-flow.js'), window.LingoPetBathroomScene ? 0 : js('bathroom-scene.js')]).catch((e) => { libP = null; throw e; }));
+    const libs = () => libP || (libP = Promise.all([window.LingoPetBathFlow ? 0 : js('bath-flow.js'), window.LingoPetBathroomSceneVersion === '12.77.24' ? 0 : js('bathroom-scene-home-v127724.js').then(() => { if (window.LingoPetBathroomSceneVersion !== '12.77.24') throw new Error('Stale bathroom renderer'); })]).catch((e) => { libP = null; throw e; }));
     const getJSON = (f) => fetch(BATH_DIR + f).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
     const data = () => dataP || (dataP = Promise.all(['manifest.json', 'art/geometry.json', 'pets/index.json'].map(getJSON)).then(([catalog, rig, actors]) => ({ catalog, rig, actors })).catch((e) => { dataP = null; throw e; }));
     const stageOf = () => { try { return typeof Baby !== 'undefined' && Baby.stage && Baby.stage() === 'baby' ? 'baby' : 'young'; } catch (e) { return 'young'; } };      // 앱의 성장 판정 (adult → young)
@@ -30731,7 +30731,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.23'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.24'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
