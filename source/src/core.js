@@ -1,6 +1,7 @@
   /* ═════════ 펫 키우기 설정 — 값은 여기서만 고치면 됩니다 (통합 명세 기준)
      ※ 가상 게임의 돌봄 주기입니다. 실제 동물의 급식·목욕 지침이 아닙니다. ═════════ */
   const PET_CONFIG = {
+    accOff: true,      // 12/22 owner: all wearable accessories removed (hats, clips, bands, bow ties, collar, toys worn as decor): not sold, not worn, not drawn; saves keep ownership
     coins: { right: 1, wrong: 0, pay: [1, 0] },      // 284단계: 모든 게임 — 첫 시도에 맞히면 +1, 틀린 문제는 0 (깎지 않음)      // 205단계: 첫 시도에 맞히면 +2, 한 번 틀린 뒤 맞히면 +1, 두 번 이상 틀리면 0. 틀려도 깎지 않음 (예전: +1 / −1)                 // 정답·짝 맞추기 성공 +1 (맞힐 때마다), 오답·시간 초과 −1 (문제당 한 번, 0 아래로 안 내려감)
     gift: { coins: 20, food: 3, water: 3, shampoo: 3 },   // 계정마다 한 번만
     items: [
@@ -44,7 +45,7 @@
       { id: 'hat-tophat', name: 'Mini Top Hat', price: 90, slot: 'head', cat: 'hats' },
       { id: 'neck-velvet', name: 'Velvet Bow Tie', price: 75, slot: 'neck', cat: 'neck' },
       { id: 'neck-check', name: 'Check Bow Tie', price: 75, slot: 'neck', cat: 'neck' },
-      { id: 'neck-bandana', name: 'Red Bandana', price: 75, slot: 'neck', cat: 'neck' },
+      { id: 'neck-bandana', name: 'Red Bandana', price: 75, slot: 'neck', cat: 'neck', hide: true },      // 12/21 owner: no bandanas — not sold, not worn, not drawn; ownership/save kept
       { id: 'kr-mugunghwa', name: 'Mugunghwa Clip', price: 60, slot: 'head', cat: 'korean' },
       { id: 'kr-daenggi', name: 'Daenggi Ribbon', price: 60, slot: 'head', cat: 'korean' },
       { id: 'kr-gat', name: 'Mini Gat', price: 120, slot: 'head', cat: 'korean' },
@@ -151,7 +152,7 @@
         const o = S.leash || {}, had = !!(o.own || (o.list && o.list.length) || (S.purchases || []).some((x) => x && /^leash/.test(String(x.id))) || Object.keys(S.walks || {}).length);
         S.leash = { own: had, v2: 1 };
       }
-      { const d = S.dog; if (d && d.outfit) { d.outfitHidden = d.outfit; delete d.outfit; } }      // 옷 기능 숨김: 입고 있던 옷은 벗김 (산 옷 S.outfits와 입었던 옷 기록은 그대로)
+      { const d = S.dog; if (d && d.outfit) { d.outfitHidden = d.outfit; delete d.outfit; } }      // 옷 기능 숨김: 입고 있던 옷은 벗김 (산 옷 S.outfits와 입었던 옷 기록은 그대로) · 12/21 09:58 ET 사용자: 입는 옷은 없앰, 액세서리는 그대로
       S.bags = Math.max(0, Math.floor(+S.bags || 0));
       return S;
     }
@@ -616,7 +617,7 @@
       /* 156단계: 액세서리 사기 (한 번만, 계정 전체) · 착용 (지금 펫, 머리 1 + 목 1). 장난감 4종은 buy()로 사고, 산 적이 있으면 착용 가능 */
       accBuy(S, id, now, op, toyAsAcc) {                              // 158단계: 강아지 장난감을 못 쓰는 동물은 장난감을 머리 장식으로만 삼 (놀이 수량 없음)
         upgrade(S); const a = ACC[id];
-        if (!a || a.retired || (a.toy && !toyAsAcc)) return { ok: false, why: 'unknown' };
+        if (!a || a.retired || a.hide || C.accOff || (a.toy && !toyAsAcc)) return { ok: false, why: 'unknown' };
         if (S.acc.own[id]) return { ok: false, why: 'owned' };
         if (S.coins.balance < a.price) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: a.price - S.coins.balance };
         if (!once(S, op, now)) return { ok: false, why: 'dup' };
@@ -638,13 +639,13 @@
       },
       accWear(S, id, on) {
         upgrade(S); const D = S.dog; if (!D) return { ok: false, why: 'nopet' };
-        const a = ACC[id]; if (!a || (on && a.retired)) return { ok: false, why: 'unknown' };
+        const a = ACC[id]; if (!a || (on && (a.retired || a.hide || C.accOff))) return { ok: false, why: 'unknown' };
         if (!S.acc.own[id]) return { ok: false, why: 'notown' };
         const w = S.acc.wear[D.id] = Object.assign({ head: null, neck: null }, S.acc.wear[D.id]);
         if (on) w[a.slot] = id; else if (w[a.slot] === id) w[a.slot] = null;
         return { ok: true, wear: Object.assign({}, w) };
       },
-      accOf(S, petId) { const w = S && S.acc && S.acc.wear && S.acc.wear[petId || (S.dog && S.dog.id)]; return { head: (w && w.head) || null, neck: (w && w.neck) || null }; },
+      accOf(S, petId) { const w = S && S.acc && S.acc.wear && S.acc.wear[petId || (S.dog && S.dog.id)], ok = (id) => (id && !C.accOff && !(ACC[id] && ACC[id].hide)) ? id : null; return { head: ok(w && w.head), neck: ok(w && w.neck) }; },      // hidden items stay in the save but are never drawn
       /* 153단계: 공용 목줄 — 한 번 사면 끝 (모든 펫). 잔액 확인·차감·지급을 한 번에 */
       leashBuy(S, color, now, op) {
         upgrade(S); const W = C.walk;
