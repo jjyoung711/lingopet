@@ -15,7 +15,8 @@
   const DECO_LIST = ['wall', 'floor'].flatMap((kind) => DECO_THEMES.map(([t, name]) => ({ id: `${kind}-${t}`, kind, theme: t, style: DECO_STYLE[t], sheet: kind === 'wall' ? DECO_SHEET[t] : undefined, name, full: `${name} ${kind === 'wall' ? 'Wallpaper' : 'Floor'}`, price: t === 'default' ? 0 : decoPrice(DECO_STYLE[t]), img: `deco/${kind}-${t}.webp` })))
     .concat(DECO_NEW.map(([t, name]) => ({ id: `wall-${t}`, kind: 'wall', theme: t, style: t, sheet: t, name, full: `${name} Wallpaper`, price: decoPrice(t), img: `deco2/wall-${t}-dog.webp` })))
     .concat(DECO_NEW.filter(([t]) => DECO_NEW_FLOOR.includes(t)).map(([t, name]) => ({ id: `floor-${t}`, kind: 'floor', theme: t, style: t, sheet: t, name, full: `${name} Floor`, price: decoPrice(t), img: `deco2/floor-${t}-dog.webp` })));
-  const decoImg = (it, sp) => (it.sheet ? `deco2/${it.kind}-${it.sheet}-${['dog', 'cat', 'rabbit', 'hamster'].includes(sp) ? sp : 'dog'}.webp` : it.img);
+  const DECO_HD = new Set(['wall-default','floor-default','wall-oak','wall-forest','wall-lavender']);
+  const decoImg = (it, sp) => DECO_HD.has(it.id) ? `assets/deco-hd-v1/${it.id}.webp` : (it.sheet ? `deco2/${it.kind}-${it.sheet}-${['dog', 'cat', 'rabbit', 'hamster'].includes(sp) ? sp : 'dog'}.webp` : it.img);
   const DECO = Object.fromEntries(DECO_LIST.map((x) => [x.id, x]));
   window.__decoImgs = () => [...new Set(DECO_LIST.flatMap((it) => ['dog', 'cat', 'rabbit', 'hamster'].map((sp) => decoImg(it, sp)).concat(it.img ? [it.img] : [])))];      // 확인용
   const DecoCore = (() => {

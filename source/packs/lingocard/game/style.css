@@ -841,3 +841,45 @@ html[data-lang="en"] .album.complete::after,html[data-lang="en"] .tall-al.comple
 .s8v .hn.zhn b{font-size:26px;color:#5d584c}
 .zhb{display:inline-block;width:30px;height:42px;border-radius:5px;background:linear-gradient(135deg,#ffd9c9,#f7b7a3);box-shadow:inset 0 0 0 2px #fff,0 1px 3px #0003}
 .zhb:not(:first-child){margin-left:-12px}
+
+/* LP result: a stable, compact end-of-game panel, scoped to this dialog only. */
+#sheet.result{box-sizing:border-box;width:min(calc(100% - 20px),420px);max-height:calc(100vh - 24px);max-height:calc(100svh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));overflow:hidden;overscroll-behavior:none;touch-action:manipulation;--result-thumb:38px}
+#sheet.result #sheet-body{padding:14px;display:flex;flex-direction:column;gap:7px;box-sizing:border-box}
+#sheet.result .res-head{margin:0;gap:0}
+#sheet.result .res-head img{width:min(62vw,230px);height:clamp(44px,10svh,76px);object-fit:contain}
+#sheet.result .res-head h2{font-size:clamp(27px,8vw,36px);line-height:1.12}
+#sheet.result .rank{margin:0;padding:0;gap:4px}
+#sheet.result .rank li{min-width:0;gap:5px;padding:4px 7px;border-radius:11px}
+#sheet.result .rank .pl{width:18px;flex:none}
+#sheet.result .rank img{width:30px;height:30px;flex:none}
+#sheet.result .rank .mid{gap:2px}
+#sheet.result .rank .mid b{font-size:13px}
+#sheet.result .rank .mid small{gap:2px}
+#sheet.result .rank .mid small i{font-size:10px;padding:2px 3px}
+#sheet.result .rank .v{font-size:19px;flex:none}
+#sheet.result .mypairs{grid-template-columns:repeat(var(--pair-cols,4),minmax(0,1fr));gap:5px 2px;margin:0}
+#sheet.result .mypair{min-width:0;gap:2px}
+#sheet.result .mypair .two{width:100%;min-width:0;justify-content:center;align-items:center;padding:1px 2px}
+#sheet.result .mypair .card{--cw:min(var(--result-thumb),calc((100% - 4px)/var(--spread,1)));flex:none;transform:none}
+#sheet.result .mypair .two .card+.card{margin-left:calc(var(--cw)*-.66);transform:none}
+#sheet.result .mypair small{white-space:nowrap;font-size:10px;line-height:1.2}
+#sheet.result .mypair small b{font-size:11px}
+#sheet.result .res-coin{margin:0;font-size:20px;gap:5px}
+#sheet.result .res-coin i{width:21px;height:21px}
+#sheet.result .actions{margin:0;gap:6px;flex-wrap:nowrap}
+#sheet.result .actions button{min-height:44px;padding:7px 12px;white-space:nowrap}
+#sheet.result.compact #sheet-body{padding:9px;gap:4px}
+#sheet.result.compact .res-head img{height:42px}
+#sheet.result.compact .rank{gap:3px}
+#sheet.result.compact .rank li{padding:3px 5px;gap:4px}
+#sheet.result.compact .rank img{width:25px;height:25px}
+#sheet.result.compact .mypairs{gap:3px 1px}
+#sheet.result.compact .res-coin{font-size:18px}
+#sheet.result.compact .res-coin i{width:18px;height:18px}
+@media(max-height:520px) and (min-width:620px){
+ #sheet.result{width:min(calc(100% - 20px),720px)}
+ #sheet.result #sheet-body{display:grid;grid-template-columns: minmax(220px,1fr) minmax(0,1fr);align-items:center}
+ #sheet.result .res-head,#sheet.result .actions{grid-column:1/-1}
+ #sheet.result .rank{grid-column:1;grid-row:2/4}
+ #sheet.result .mypairs,#sheet.result .res-coin{grid-column:2}
+}

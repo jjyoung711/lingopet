@@ -23,7 +23,7 @@ HOST = """  /* 링고카드 게임 창 — 오목과 같은 전체 화면 dialog
     function open(opts) {
       if (ov) return;
       ov = document.createElement('dialog'); ov.className = 'yut-host-game lingocard-host'; ov.setAttribute('aria-label', '링고카드');
-      const f = document.createElement('iframe'); f.title = '링고카드'; f.src = 'lingocard/game/index.html?host=1' + (opts && opts.online ? '&online=1' : '');
+      const f = document.createElement('iframe'); f.title = '링고카드'; f.src = 'lingocard/game/play-lp01.html?host=1' + (opts && opts.online ? '&online=1' : '');
       ov.addEventListener('cancel', (e) => { e.preventDefault(); back(); });
       ov.append(f); document.body.append(ov); ov.showModal(); f.focus();
     }
@@ -110,3 +110,4 @@ def html(text, api="https://adswurfrdfyvkktdxgoo.supabase.co", net=None):
     text = text.replace('\n</head>', '\n<style>' + CSS + '</style>\n</head>')
     assert text.count(BACK_ANCHOR) == 1, 'lingocard: back anchor'
     return text.replace(BACK_ANCHOR, BACK_ANCHOR + BACK)
+

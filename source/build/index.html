@@ -1713,6 +1713,10 @@ button.pr-g:active{transform:translateY(1px)}
 .pr-toyb{position:absolute;inset:0;z-index:3;pointer-events:none}
 .ptoy{position:absolute;left:0;top:0;display:block;pointer-events:none;will-change:transform}
 .ptoy>svg{display:block;width:100%;height:100%;overflow:visible}
+/* Newly painted hamster props, same art at every interaction and in shop. */
+.ptoy>img.hamtoy-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.iv-it .art .hamtoy-art,.pr-toys .tt .art .hamtoy-art,.iv-ghost .hamtoy-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.sh-ic .hamtoy-art{display:block;width:90%;height:90%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .pt-mouth{position:absolute;width:0;height:0;pointer-events:none}
 .pt-dot{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#FF2D2D 0 38%,rgba(255,60,60,.45) 40% 62%,rgba(255,60,60,0) 72%)}
 .pt-wire{height:2px!important;border-radius:2px;background:#8E7AD6;transform-origin:0 50%}
@@ -6279,6 +6283,41 @@ body.du-on #subbar .pnum{display:none}
   .app[data-screen="album"] #btnPet{grid-column:3/5;justify-self:center}
   .app[data-screen="album"] #btnMe{grid-column:5/7;justify-self:center}
 }
+/* Immediate press feedback for controls missing their own press styling. Do not
+   change action handlers, placement transforms, or tap/hold hit targets. */
+:where(.dc-prev,.dc-apply,.sh-tier .st-in,.sh-tier .pl,.shop .go-room,.shop .go-mine,.slot-opt,.sty-chip:not(.pl-ic),.sh-tabs:not(.ic) button,.bth-msg .tshop):not(:disabled):not([aria-disabled="true"]){
+  transition:scale .09s ease-out;
+}
+:where(.dc-prev,.dc-apply,.sh-tier .st-in,.sh-tier .pl,.shop .go-room,.shop .go-mine,.slot-opt,.sty-chip:not(.pl-ic),.sh-tabs:not(.ic) button,.bth-msg .tshop):not(:disabled):not([aria-disabled="true"]):is(:active,.lp-ui-press){
+  scale:.95;
+}
+/* The furniture wrapper carries world coordinates; scale the artwork, never
+   that wrapper. A cabinet's picture and full-size exhibit layer move together. */
+.pr-stage :where(.f-item[data-id])>:where(img,svg,.cab-ex){
+  transition:scale .09s ease-out;
+}
+.pr-stage .f-item[data-id].f-press:not(.lift)>:is(img,svg,.cab-ex){
+  scale:.95;transform-origin:50% 100%;
+}
+.pr-stage .f-item[data-id].lift>:is(img,svg,.cab-ex){scale:1}
+@media(prefers-reduced-motion:reduce){
+  :where(.dc-prev,.dc-apply,.sh-tier .st-in,.sh-tier .pl,.shop .go-room,.shop .go-mine,.slot-opt,.sty-chip:not(.pl-ic),.sh-tabs:not(.ic) button,.bth-msg .tshop):not(:disabled):not([aria-disabled="true"]):is(:active,.lp-ui-press){
+    scale:1;outline:2px solid rgba(47,192,154,.65);outline-offset:-2px;transition:none;
+  }
+  .pr-stage .f-item[data-id].f-press:not(.lift)>:is(img,svg,.cab-ex){scale:1;transition:none}
+  .pr-stage .f-item[data-id].f-press:not(.lift){outline:2px solid rgba(47,192,154,.65);outline-offset:2px;border-radius:8px;}
+}
+
+/* Gift uses an existing translate and animated SVG. Separate scale preserves that.
+   Inventory measures the toy before marking press, and clears on drag start. */
+.pr-gift:not(.opening):not(.gone):not(:disabled):is(:active,.lp-ui-press)>svg {scale:.94}
+.iv-it:not(.out).f-press {scale:.95}
+.iv-it:not(.out) {transition:scale .09s ease-out}
+@media(prefers-reduced-motion:reduce){
+  .pr-gift:not(.opening):not(.gone):is(:active,.lp-ui-press)>svg,.iv-it:not(.out).f-press {scale:1;transition:none}
+  .iv-it.f-press,.pr-gift:not(.opening):not(.gone):is(:active,.lp-ui-press) {outline:2px solid rgba(47,192,154,.65);outline-offset:-2px;}
+}
+
 </style>
 <script src="acc/fit-v3/data.js"></script>
 <script src="acc/fit-v3/render.js"></script>
@@ -8973,7 +9012,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['Food is already full.', '먹이가 이미 가득해요.'], ['Water is already full.', '물이 이미 가득해요.'], ['No item was used.', '사용한 아이템이 없어요.'], ['You can {0} again at {1} (every 6 hours).', '{1}에 다시 {0} 수 있어요 (6시간마다).'],
     ['Feeding player is unavailable', '밥 주기 화면을 열 수 없어요'], ['The hamster care artwork is still loading. Please try again.', '햄스터 돌봄 그림을 아직 불러오는 중이에요. 다시 시도해 주세요.'], ['A water bottle is needed.', '물병이 필요해요.'], ['A food bowl is needed.', '밥그릇이 필요해요.'],
     ['The hamster furniture is still loading. Please try again.', '햄스터 가구를 아직 불러오는 중이에요. 다시 시도해 주세요.'], ['Move the bowl or bottle a little so your hamster can reach it.', '햄스터가 닿을 수 있게 그릇이나 물병을 조금 옮겨 주세요.'], ['The care animation could not finish. Please try again.', '돌봄 동작을 끝내지 못했어요. 다시 시도해 주세요.'],
-    ['The hamster care artwork could not load. Please try again.', '햄스터 돌봄 그림을 불러오지 못했어요. 다시 시도해 주세요.'], ['Get free bowls', '무료 그릇 받기'], ['Move the bowl a little so your pet can stand beside it.', '펫이 옆에 설 수 있게 그릇을 조금 옮겨 주세요.'], ['Move the furniture or bowl a little so your pet can reach it.', '펫이 닿을 수 있도록 가구나 그릇을 조금 옮겨 주세요.'], ['Move the furniture a little so your hamster can reach the sand bath.', '햄스터가 모래 욕조에 갈 수 있도록 가구를 조금 옮겨 주세요.'], ['Move furniture to make space for the tunnel.', '터널을 놓을 공간이 생기도록 가구를 옮겨 주세요.'], ['The food and drink poses could not load. Please try again.', '먹고 마시는 동작을 불러오지 못했어요. 다시 시도해 주세요.'],
+    ['Move furniture to make space for the toy.', '장난감을 놓을 수 있게 가구를 조금 옮겨 주세요.'], ['The hamster care artwork could not load. Please try again.', '햄스터 돌봄 그림을 불러오지 못했어요. 다시 시도해 주세요.'], ['Get free bowls', '무료 그릇 받기'], ['Move the bowl a little so your pet can stand beside it.', '펫이 옆에 설 수 있게 그릇을 조금 옮겨 주세요.'], ['Move the furniture or bowl a little so your pet can reach it.', '펫이 닿을 수 있도록 가구나 그릇을 조금 옮겨 주세요.'], ['Move the furniture a little so your hamster can reach the sand bath.', '햄스터가 모래 욕조에 갈 수 있도록 가구를 조금 옮겨 주세요.'], ['Move furniture to make space for the tunnel.', '터널을 놓을 공간이 생기도록 가구를 옮겨 주세요.'], ['The food and drink poses could not load. Please try again.', '먹고 마시는 동작을 불러오지 못했어요. 다시 시도해 주세요.'],
     ['Clean Room', '방 청소'], ['Your room still needs cleaning.', '방을 더 청소해야 해요.'], ['Bath steps', '목욕 순서'], ['Cancel bath', '목욕 취소'], ['The room is already clean.', '방이 이미 깨끗해요.'], ["That's the cleaning limit for now (+35 every 6 hours). More at {0}.", '지금은 청소를 더 할 수 없어요 (6시간마다 +35). {0}에 다시 할 수 있어요.'],
     ['Room {0} · Drag the vacuum over the dust.', '방 {0} · 청소기를 끌어 먼지를 빨아들이세요.'], ['All clean! Tap Done.', '다 깨끗해졌어요! 완료를 누르세요.'], ['Cleaning steps', '청소 순서'], ['Cancel cleaning', '청소 취소'], ['Cleaning canceled. The room is back the way it was.', '청소를 취소했어요. 방이 원래대로 돌아왔어요.'], ['Cleaning canceled.', '청소를 취소했어요.'],
     ['No toys yet.', '아직 장난감이 없어요.'], ['Drag a toy into the room.', '장난감을 던져 주세요.'], ['Drag it up into the room.', '위쪽 방으로 끌어다 놓으세요.'], ['Pet me again tomorrow.', '내일 또 쓰다듬어 주세요.'], ['Your pet has passed away.', '펫이 세상을 떠났어요.'], ['Revive your pet with a Revival Bible.', '부활의 성경으로 펫을 살려요.'],
@@ -10905,7 +10944,8 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
   const DECO_LIST = ['wall', 'floor'].flatMap((kind) => DECO_THEMES.map(([t, name]) => ({ id: `${kind}-${t}`, kind, theme: t, style: DECO_STYLE[t], sheet: kind === 'wall' ? DECO_SHEET[t] : undefined, name, full: `${name} ${kind === 'wall' ? 'Wallpaper' : 'Floor'}`, price: t === 'default' ? 0 : decoPrice(DECO_STYLE[t]), img: `deco/${kind}-${t}.webp` })))
     .concat(DECO_NEW.map(([t, name]) => ({ id: `wall-${t}`, kind: 'wall', theme: t, style: t, sheet: t, name, full: `${name} Wallpaper`, price: decoPrice(t), img: `deco2/wall-${t}-dog.webp` })))
     .concat(DECO_NEW.filter(([t]) => DECO_NEW_FLOOR.includes(t)).map(([t, name]) => ({ id: `floor-${t}`, kind: 'floor', theme: t, style: t, sheet: t, name, full: `${name} Floor`, price: decoPrice(t), img: `deco2/floor-${t}-dog.webp` })));
-  const decoImg = (it, sp) => (it.sheet ? `deco2/${it.kind}-${it.sheet}-${['dog', 'cat', 'rabbit', 'hamster'].includes(sp) ? sp : 'dog'}.webp` : it.img);
+  const DECO_HD = new Set(['wall-default','floor-default','wall-oak','wall-forest','wall-lavender']);
+  const decoImg = (it, sp) => DECO_HD.has(it.id) ? `assets/deco-hd-v1/${it.id}.webp` : (it.sheet ? `deco2/${it.kind}-${it.sheet}-${['dog', 'cat', 'rabbit', 'hamster'].includes(sp) ? sp : 'dog'}.webp` : it.img);
   const DECO = Object.fromEntries(DECO_LIST.map((x) => [x.id, x]));
   window.__decoImgs = () => [...new Set(DECO_LIST.flatMap((it) => ['dog', 'cat', 'rabbit', 'hamster'].map((sp) => decoImg(it, sp)).concat(it.img ? [it.img] : [])))];      // 확인용
   const DecoCore = (() => {
@@ -11311,12 +11351,18 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
      · 그림은 2D SVG. 펫은 원래 그림(표정 시트)을 그대로 쓰고 몸 전체의 이동·기울임·뜀으로 장난감과 맞닿는 동작을 보여 줌
        (원본 그림이 한 장짜리라 앞발·귀만 따로 움직이지는 못함)
      · 위치는 그 펫 그림의 입·머리 좌표(PET_MANIFEST)에서 계산 → 체형이 다른 품종도 입이 장난감에 닿음 */
+  const HAM_TOY_DIR = 'assets/hamster-toys-v1/';
+  const hamToyArt = (name, cls = '') => `<img class="hamtoy-art ${cls}" src="${HAM_TOY_DIR}${name}.webp" alt="" draggable="false">`;
+  const hamToyReady = (names) => Promise.all(names.map(name => {
+    const im = new Image(); im.src = HAM_TOY_DIR + name + '.webp';
+    return im.decode();
+  }));
   const PTOY_ART = {
     'dog.rope': '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M8 20c9-12 17 12 24 0s15-12 24 0" fill="none" stroke="#49A8F2" stroke-width="7.500" stroke-linecap="round"/><path d="M8 20c9-12 17 12 24 0s15-12 24 0" fill="none" stroke="#FF6F6F" stroke-width="7.500" stroke-dasharray="5 11" stroke-linecap="butt"/><circle cx="8" cy="20" r="6.500" fill="#FFC94D"/><circle cx="56" cy="20" r="6.500" fill="#7ED957"/></svg>',
     'cat.laser': '<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="5" y="27" width="30" height="10" rx="5" transform="rotate(-22 20 32)" fill="#5E6E7E"/><rect x="26" y="20" width="9" height="10" rx="3" transform="rotate(-22 30 25)" fill="#8696A6"/><path d="M38 22l9-5" stroke="#FF4A4A" stroke-width="2.200" stroke-dasharray="3 3" stroke-linecap="round"/><circle cx="53" cy="14" r="10" fill="#FF4A4A" opacity=".22"/><circle cx="53" cy="14" r="5.500" fill="#FF3B3B"/></svg>',
     'cat.fly': '<svg viewBox="0 0 64 56" aria-hidden="true"><ellipse cx="32" cy="49" rx="24" ry="6" fill="#C9B8F5"/><rect x="28.500" y="26" width="7" height="24" rx="3.500" fill="#A48BEA"/><path d="M32 27C22 8 12 10 12 10" fill="none" stroke="#8E7AD6" stroke-width="2" stroke-linecap="round"/><g transform="translate(2 0)"><path d="M12 11C5 0-3 4-1 10s8 6 13 1z" fill="#FF8FB1"/><path d="M12 11c6-11 15-8 13-2s-8 6-13 2z" fill="#FFB3C8"/><rect x="11" y="4" width="2.200" height="13" rx="1.100" fill="#6B4E3D"/></g></svg>',
-    'ham.maze': '<svg viewBox="0 0 64 44" aria-hidden="true"><path d="M8 32C22 32 22 12 34 12s12 20 24 20" fill="none" stroke="#7FB6E6" stroke-width="15" stroke-linecap="round"/><path d="M8 32C22 32 22 12 34 12s12 20 24 20" fill="none" stroke="#D6ECFF" stroke-width="11" stroke-linecap="round"/><path d="M12 28c9-1 11-15 21-15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/><circle cx="8" cy="32" r="5.500" fill="#4E86B8"/><circle cx="58" cy="32" r="5.500" fill="#4E86B8"/></svg>',
-    'ham.seed': '<svg viewBox="0 0 64 44" aria-hidden="true"><rect x="4" y="22" width="56" height="16" rx="7" fill="#E8C48C"/><rect x="4" y="22" width="56" height="16" rx="7" fill="none" stroke="#C59B5C" stroke-width="1.600"/><circle cx="16" cy="24" r="8" fill="#F28B5B"/><circle cx="32" cy="24" r="8" fill="#6FCF97"/><circle cx="48" cy="24" r="8" fill="#56A8F5"/><circle cx="16" cy="22" r="2.400" fill="#fff" opacity=".7"/><circle cx="32" cy="22" r="2.400" fill="#fff" opacity=".7"/><circle cx="48" cy="22" r="2.400" fill="#fff" opacity=".7"/></svg>',
+    'ham.maze': hamToyArt('maze-tunnel'),
+    'ham.seed': hamToyArt('seed-puzzle'),
     'rab.carrot': '<svg viewBox="0 0 64 44" aria-hidden="true"><path d="M4 30c0-6 4-9 10-9h36c6 0 10 3 10 9v2c0 5-4 8-10 8H14C8 40 4 37 4 32z" fill="#63C174"/><path d="M8 27l3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6" fill="none" stroke="#3E9E55" stroke-width="2" stroke-linejoin="round"/><g fill="#2E8B45"><path d="M16 22c-3-8 1-12 1-12s3 5 1 12zM32 21c-3-9 1-13 1-13s3 6 1 13zM48 22c-3-8 1-12 1-12s3 5 1 12z"/></g><path d="M29 22h6l-1.500 7h-3z" fill="#FF8A3D"/></svg>',
     'rab.ball': '<svg viewBox="0 0 48 48" aria-hidden="true"><g class="pt-roll"><circle cx="24" cy="24" r="20" fill="#EBD3A2"/><path d="M7 16c12 9 22 9 34 0M7 32c12-9 22-9 34 0M17 5c-7 13-7 25 0 38M31 5c7 13 7 25 0 38M5 24h38" fill="none" stroke="#B98A4A" stroke-width="2.200" stroke-linecap="round"/><circle cx="24" cy="24" r="20" fill="none" stroke="#A9793B" stroke-width="2"/></g></svg>',
   };
@@ -11417,23 +11463,25 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
           await c.walk(far, true);
           await c.wait(220);
         } finally { release(); }
-        await c.move(ball, c.fit(ball._x + c.face() * size, size / 2), y, 290, 'ease-in');
+        await c.move(ball, c.rollTo(ball._x,ball._x+c.face()*size,size/2), y, 290, 'ease-in');
         c.snd.bounce(.45);
         await c.wait(380);
         await fade(c, [ball]);
       },
       async bone(c) {
         const size = Math.max(30 * ROOM_S, c.pw * .30), y = c.fy + 6;
-        const bone = c.el('fx', c.icon('bone'), size, size), grip = mouthGrip(c, bone, .4, .42);
+        const icon = c.icon('bone'), wood = icon.includes('hamtoy-stick');
+        if (wood) { await hamToyReady(['chew-stick']); if (!c.alive()) return; }
+        const bone = c.el('fx', icon, size, size), gx = wood ? .5 : .4, gy = wood ? .5 : .42, grip = mouthGrip(c, bone, gx, gy);
         await c.deploy(bone, c.at, y, true);
         await tGo(c, c.at, c.pw * .4);
-        const release = await pickUp(c, bone, gripPoint(bone, c.face() < 0 ? .6 : .4, .42), grip);
+        const release = await pickUp(c, bone, gripPoint(bone, c.face() < 0 ? 1-gx : gx, gy), grip);
         const art = bone.firstElementChild;
         try {
           for (let i = 0; i < 4; i++) {
             c.body([{ transform: 'none' }, { transform: 'rotate(4deg)', offset: .35 }, { transform: 'rotate(-2deg)', offset: .68 }, { transform: 'none' }], { duration: 360 });
             if (art) {
-              art.style.transformOrigin = `${c.face() < 0 ? 60 : 40}% 42%`;
+              art.style.transformOrigin = `${(c.face() < 0 ? 1-gx : gx)*100}% ${gy*100}%`;
               A(art, [{ transform: 'none' }, { transform: 'rotate(-13deg)' }, { transform: 'rotate(9deg)' }, { transform: 'none' }], { duration: 360, fill: 'none' });
             }
             c.snd.clip('eat', { gain: .35, rate: 1.2 });
@@ -11548,14 +11596,16 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         const lift = 0;      // 12.77.12: 혹 모양 곡선 대신 곧은 유리 튜브 (줄무늬가 어지럽지 않게)
         const d = `M ${input} ${glassY} L ${exit} ${glassY}`;
         const tube = (layer, contents) => c.el(layer, `<svg viewBox="0 0 ${c.W} ${c.H}" aria-hidden="true">${contents}</svg>`, c.W, c.H);
-        /* 12.77.12: 터널 = 곧은 유리 튜브 — 안쪽 뒷벽(진한 하늘색) + 앞 유리(반투명)·줄무늬 링·입구/출구 테·반짝임·바닥 그림자 */
-        const uid = 'tn' + Math.floor(Math.random() * 1e6), tw = diameter, y0 = glassY - tw / 2, n = Math.max(3, Math.round(span / (tw * .42))), rx = tw * .17;
-        const ribsX = Array.from({ length: n - 1 }, (_, k) => input + span * (k + 1) / n);
-        const defs = `<defs><linearGradient id="${uid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE8FB"/><stop offset=".55" stop-color="#9FD0F2"/><stop offset="1" stop-color="#7DB6E6"/></linearGradient><linearGradient id="${uid}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".06"/><stop offset=".8" stop-color="#A8D8F8" stop-opacity=".12"/><stop offset="1" stop-color="#5B9FD6" stop-opacity=".3"/></linearGradient></defs>`;
-        const shadow = `<ellipse cx="${(input + exit) / 2}" cy="${y0 + tw + 2}" rx="${span / 2 + rx}" ry="${tw * .08}" fill="rgba(70,100,140,.2)"/>`;
-        const ring = (x) => `<ellipse cx="${x}" cy="${glassY}" rx="${rx}" ry="${tw / 2}" fill="none" stroke="#3F86C2" stroke-width="5"/><path d="M ${x - rx * .45} ${glassY - tw * .36} A ${rx * .75} ${tw * .4} 0 0 0 ${x - rx * .45} ${glassY + tw * .1}" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`;
-        const back = tube('back', `${defs}${shadow}<path class="pt-path" d="${d}" fill="none" stroke="none"/><rect x="${input}" y="${y0}" width="${span}" height="${tw}" fill="url(#${uid}b)"/>${ribsX.map((x) => `<rect x="${x - 2.5}" y="${y0}" width="5" height="${tw}" fill="#5B9FD6" fill-opacity=".45"/>`).join('')}<ellipse cx="${exit}" cy="${glassY}" rx="${rx}" ry="${tw / 2}" fill="#6FAEE0"/>`);
-        const front = tube('fx', `${defs}<rect x="${input}" y="${y0}" width="${span}" height="${tw}" fill="url(#${uid}f)"/>${ribsX.map((x) => `<rect x="${x - 2}" y="${y0}" width="4" height="${tw}" fill="#3F86C2" fill-opacity=".38"/><rect x="${x - 2}" y="${y0}" width="1.6" height="${tw}" fill="#FFFFFF" fill-opacity=".45"/>`).join('')}<path d="M ${input + tw * .16} ${y0 + tw * .17} H ${exit - tw * .16}" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M ${input + tw * .3} ${y0 + tw * .3} H ${input + tw * .3 + span * .22}" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>${ring(input)}${ring(exit)}`);
+        // Painted game sprites (same artwork split into fixed-size endcaps and flexible center).
+        // Keep the original obstacle-tested path and front/back z order. The hamster is not resized.
+        await hamToyReady(['maze-back-left','maze-back-middle','maze-back-right','maze-front-left','maze-front-middle','maze-front-right']);
+        if (!c.alive()) return;
+        const tw = diameter, rx = tw * .17, left = input - rx, y0 = glassY - tw / 2;
+        const width = span + 2 * rx, cap = Math.min(tw * .46, width * .36), center = width - cap * 2;
+        const raster = (layer, piece, x, w) => `<image href="${HAM_TOY_DIR}maze-${layer}-${piece}.webp" x="${x}" y="${y0}" width="${w}" height="${tw}" preserveAspectRatio="none"/>`;
+        const art = layer => raster(layer,'left',left,cap) + raster(layer,'middle',left+cap,center) + raster(layer,'right',left+cap+center,cap);
+        const back = tube('back', `<path class="pt-path" d="${d}" fill="none" stroke="none"/>${art('back')}`);
+        const front = tube('fx', art('front'));
         [back, front].forEach(el => A(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: 'none' }));
         await c.walk(Math.max(low, input - c.pw * .42), true); c.turn(1);
         await c.walk(input, false);
@@ -11572,11 +11622,13 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       },
       /* 햄스터 B: 해바라기 보물찾기 — 낮은 판의 뚜껑을 앞발로 밀어 열고 숨은 씨앗을 찾아 볼에 넣고 오물오물 */
       async 'ham.seed'(c) {
-        const bw = Math.min(c.W * 0.6, Math.max(120 * ROOM_S, c.pw * 1.9)), bh = bw * 0.307, bx = c.fit(c.at + c.pw * 0.2, bw / 2 + c.pw * 0.35, bw / 2), by = c.fy + 12, gap = bw * 0.267, ls = bw * 0.2, ly = by - bh * 0.36;
-        const bd = c.el('back', PTOY_EXTRA.board, bw, bh); c.put(bd, bx, by);
+        await hamToyReady(['seed-board','lid-orange','lid-green','lid-blue','seed']);
+        if (!c.alive()) return;
+        const bw = Math.min(c.W * 0.6, Math.max(120 * ROOM_S, c.pw * 1.9)), bh = bw * .333, bx = c.fit(c.at + c.pw * 0.2, bw / 2 + c.pw * 0.35, bw / 2), by = c.fy + 12, gap = bw * .30, ls = bw * .29, lh = ls * .70, ly = by - bh * .40;
+        const bd = c.el('fx', hamToyArt('seed-board'), bw, bh); c.put(bd, bx, by);
         const hid = 1 + Math.floor(Math.random() * 2), sx = bx + (hid - 1) * gap;
-        const seed = c.el('fx', PTOY_EXTRA.seed, bw * 0.09, bw * 0.117); c.put(seed, sx, ly - ls * 0.2); seed.style.opacity = '0';
-        const lids = ['#F28B5B', '#6FCF97', '#56A8F5'].map((col, i) => { const l = c.el('fx', PTOY_EXTRA.lid(col), ls, ls); c.put(l, bx + (i - 1) * gap, ly); return l; });
+        const seed = c.el('fx', hamToyArt('seed'), bw * .09, bw * .066); c.put(seed, sx, ly - bw * .02); seed.style.opacity = '0';
+        const lids = ['lid-orange','lid-green','lid-blue'].map((name, i) => { const l = c.el('fx', hamToyArt(name), ls, lh); c.put(l, bx + (i - 1) * gap, ly); return l; });
         await c.deploy(bd, bx, by);
         lids.forEach(e => A(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, fill: 'none' }));
         for (const i of [0, hid]) {
@@ -11630,7 +11682,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         const ball = c.el('fx', PTOY_ART['rab.ball'], bs, bs); await c.deploy(ball, bx, y, true);
         const roll = ball.querySelector('.pt-roll'); roll.style.transformBox = 'fill-box'; roll.style.transformOrigin = '50% 50%'; let deg = 0;
         for (let i = 0; i < 2; i++) {
-          const dir = bx > c.W / 2 ? -1 : 1, to = c.clamp(bx + dir * c.W * (i === 1 ? 0.2 : 0.3));
+          const dir = c.sideOf(bx,c.pw*.5), to = c.rollTo(bx,c.clamp(bx + dir * c.W * (i === 1 ? 0.2 : 0.3)),bs/2);
           await c.walk(bx - dir * c.pw * 0.5, true); c.turn(dir);
           c.body([{ transform: 'none' }, { transform: 'translate(9px,4px) rotate(10deg)', offset: 0.5 }, { transform: 'none' }], { duration: 340 });      // 코로 톡 밂
           await c.wait(160); c.snd.bounce(0.4);
@@ -11639,7 +11691,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
           A(roll, [{ transform: `rotate(${deg}deg)` }, { transform: `rotate(${deg + rot}deg)` }], { duration: ms, easing: 'cubic-bezier(.2,.7,.3,1)' }); deg += rot; bx = to;
           await c.wait(ms + 40);
         }
-        const dir = bx >= c.x() ? 1 : -1; await c.walk(bx - dir * c.pw * 0.52, true); c.turn(dir);
+        const dir = c.sideOf(bx,c.pw*.52); await c.walk(bx - dir * c.pw * 0.52, true); c.turn(dir);
         c.feel(['happy'], 0); c.body([{ transform: 'none' }, { transform: `translateY(-${c.pw * 0.3}px) rotate(-8deg)`, offset: 0.4 }, { transform: 'translateY(0) rotate(4deg)', offset: 0.8 }, { transform: 'none' }], { duration: 540, easing: 'cubic-bezier(.3,.6,.4,1)' }); c.snd.bounce(0.6);   // 깡충
         await c.wait(600);
         await fade(c, [ball]);
@@ -11661,7 +11713,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
         for (let i = 0; i < 2; i++) {                                    // 코로 툭
           c.body([{ transform: 'none' }, { transform: 'translate(10px,6px) rotate(10deg)', offset: 0.4 }, { transform: 'none' }], { duration: 380 });
           await c.wait(150);
-          const nx = c.fit(x + f * c.pw * 0.12, d._w / 2);
+          const nx = c.rollTo(x,c.fit(x + f * c.pw * 0.12, d._w / 2),d._w/2);
           A(d._im, [{ transform: 'none' }, { transform: 'scale(.9,1.06) rotate(' + (f * 4) + 'deg)', offset: 0.35 }, { transform: 'none' }], { duration: 360, fill: 'none' });
           c.snd.crinkle(0.8); await c.move(d, nx, d._y, 260, 'ease-out'); x = nx;
           await c.wait(260);
@@ -12529,7 +12581,7 @@ const Pet = (() => {
     ball: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="33" r="21" fill="#CFE84D"/><path d="M15 22 Q31 33 15 46" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M49 20 Q33 33 49 46" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="25" cy="21" rx="5" ry="3" fill="#fff" opacity=".45"/></svg>`,
     bone: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 32 32)"><rect x="14" y="27" width="36" height="11" rx="5.5" fill="#F4E3C3"/><circle cx="14" cy="27" r="7.5" fill="#F4E3C3"/><circle cx="14" cy="38" r="7.5" fill="#F4E3C3"/><circle cx="50" cy="27" r="7.5" fill="#F4E3C3"/><circle cx="50" cy="38" r="7.5" fill="#F4E3C3"/><rect x="16" y="34" width="32" height="3.4" rx="1.7" fill="#E2CBA2"/></g></svg>`,
     fish: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 32 32)"><path d="M43 32 L60 19 Q55 32 60 45 Z" fill="#5FB3DE"/><ellipse cx="27" cy="32" rx="20" ry="13" fill="#7FC8EC"/><path d="M33 21 Q38 32 33 43" fill="none" stroke="#5FB3DE" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="29" r="3.2" fill="#24384A"/></g></svg>`,
-    stick: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 32 32)"><rect x="8" y="26" width="48" height="12" rx="6" fill="#DDAE72"/><rect x="15" y="30.5" width="35" height="3.4" rx="1.7" fill="#C4924F"/><circle cx="9" cy="32" r="6" fill="#C4924F"/><circle cx="9" cy="32" r="2.6" fill="#DDAE72"/></g></svg>`,
+    stick: hamToyArt('chew-stick','hamtoy-stick'),
     carrot: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(35 32 32)"><path d="M23 19 H41 Q39 44 32 59 Q25 44 23 19 Z" fill="#FF9A3C"/><path d="M27 28 h5 M33 37 h4 M28 46 h4" stroke="#E87F22" stroke-width="2.6" stroke-linecap="round"/><path d="M32 18 L25 5 M32 18 V3 M32 18 L39 5" stroke="#4CB050" stroke-width="5" stroke-linecap="round"/></g></svg>`,
     ribbon: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M30 31 L9 17 Q2 31 9 45 Z" fill="#FF8FB1"/><path d="M34 31 L55 17 Q62 31 55 45 Z" fill="#FF8FB1"/><path d="M28 35 L19 57 L28 53 Z M36 35 L45 57 L36 53 Z" fill="#FF6F9C"/><circle cx="32" cy="32" r="7.5" fill="#FF6F9C"/></svg>`,
     collar: `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="30" rx="22" ry="14" fill="none" stroke="#2FC09A" stroke-width="8"/><circle cx="32" cy="48" r="7" fill="#FFC94D"/><circle cx="32" cy="48" r="2.6" fill="#F0A92E"/></svg>`,
@@ -13699,6 +13751,28 @@ const Pet = (() => {
         { const lg = document.querySelector('h1.logo'), ap = document.getElementById('app'); if (lg && ap) { const xs = [kr, mp, sb].filter((e) => e && !e.hidden && e.offsetWidth).map((e) => e.getBoundingClientRect().left); ap.style.setProperty('--logo-max', xs.length ? Math.max(56, Math.round(Math.min(...xs) - lg.getBoundingClientRect().left - 6)) + 'px' : 'none'); } }      // 323: 긴 이름은 … 로 줄여 위 줄 아이콘(한국·지도·불꽃)과 겹치지 않게
       }
     }
+      /* Native :active is not reliable on touch when a tap is still a potential scroll.
+     Track only these ordinary controls, not the draggable furniture or toys. */
+    (() => {
+      const SEL = '.dc-prev,.dc-apply,.sh-tier .st-in,.sh-tier .pl,.shop .go-room,.shop .go-mine,.slot-opt,.sty-chip:not(.pl-ic),.sh-tabs:not(.ic) button,.bth-msg .tshop,.pr-gift:not(.opening):not(.gone)';
+      let press = null;
+      const clear = () => { if (press) press.el.classList.remove('lp-ui-press'); press = null; };
+      document.addEventListener('pointerdown', (e) => {
+        if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        clear();
+        const el = e.target.closest?.(SEL);
+        if (!el || el.disabled || el.closest('[aria-disabled="true"],[inert]')) return;
+        press = {el,pid:e.pointerId,x:e.clientX,y:e.clientY};
+        el.classList.add('lp-ui-press');
+      }, true);
+      document.addEventListener('pointermove', (e) => {
+        if (press && e.pointerId===press.pid && Math.hypot(e.clientX-press.x,e.clientY-press.y)>12) clear();
+      }, true);
+      const end = (e) => { if (press && e.pointerId===press.pid) clear(); };
+      ['pointerup','pointercancel','lostpointercapture'].forEach(t=>document.addEventListener(t,end,true));
+      window.addEventListener('blur',clear);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
+    })();
     function wireFurn() {
       const st = E.stage;
       st.addEventListener('pointerdown', (e) => {
@@ -13709,18 +13783,19 @@ const Pet = (() => {
         e.preventDefault();
         if (E.arr) { liftFurn(); return; }                              // 164단계: Move를 켠 동안은 누르자마자 들림
         /* 290단계: 0.6초 꾹 = 들기 (0.15초부터 초록빛이 차오르며 곧 들린다는 걸 보여 줌) */
+        el.classList.add('f-press');
         fp.hold = setTimeout(() => { if (fp && !fp.cancel && !fp.lift) { fp.el.classList.add('hold'); cabHints(fp); } }, 150);      // 298: 조각상이면 진열장 칸마다 '여기에' 표시
         fp.timer = setTimeout(() => { if (fp && !fp.cancel) liftFurn(); }, HOLD_MS);
       });
       L.on(document, 'pointermove', (e) => {      // 문서 전체에서 받음: 가구를 끌다가 손가락이 방 밖(게이지 위 등)으로 나가도 놓을 수 있게
         if (!fp || e.pointerId !== fp.pid) return;
         fp.x = e.clientX; fp.y = e.clientY;
-        if (!fp.lift) { if (Math.hypot(fp.x - fp.x0, fp.y - fp.y0) > fp.slop) { clearTimeout(fp.timer); clearTimeout(fp.hold); fp.el.classList.remove('hold'); fp.cancel = true; cabHints(null); } return; }
+        if (!fp.lift) { if (Math.hypot(fp.x - fp.x0, fp.y - fp.y0) > fp.slop) { clearTimeout(fp.timer); clearTimeout(fp.hold); fp.el.classList.remove('hold', 'f-press'); fp.cancel = true; cabHints(null); } return; }
         e.preventDefault(); dragFurn();
       });
       const end = (e, cancel) => {
         if (!fp || (e && e.pointerId !== fp.pid)) return;
-        const f0 = fp; fp = null; clearTimeout(f0.timer); clearTimeout(f0.hold); f0.el.classList.remove('hold');
+        const f0 = fp; fp = null; clearTimeout(f0.timer); clearTimeout(f0.hold); f0.el.classList.remove('hold', 'f-press');
         if (f0.lift) { dropFurn(f0, cancel); return; }
         cabHints(null);
         if (!cancel && !f0.cancel && performance.now() - f0.t0 < 420 && Math.hypot(f0.x - f0.x0, f0.y - f0.y0) < 12) tapFurn(f0.el);
@@ -13728,10 +13803,10 @@ const Pet = (() => {
       L.on(document, 'pointerup', (e) => end(e, false));
       L.on(document, 'pointercancel', (e) => end(e, true));
       st.addEventListener('contextmenu', (e) => { if (e.target && e.target.closest && e.target.closest('.f-item[data-id]')) e.preventDefault(); });      // 꾹 누를 때 메뉴가 뜨지 않게
-      st.addEventListener('lostpointercapture', (e) => { if (fp && e.pointerId === fp.pid && !fp.lift) { clearTimeout(fp.timer); clearTimeout(fp.hold); fp.el.classList.remove('hold'); fp = null; } });
+      st.addEventListener('lostpointercapture', (e) => { if (fp && e.pointerId === fp.pid && !fp.lift) { clearTimeout(fp.timer); clearTimeout(fp.hold); fp.el.classList.remove('hold', 'f-press'); fp = null; } });
     }
     function liftFurn() {
-      const el = fp.el; if (!furnOK() || !el.isConnected) { fp.cancel = true; return; }
+      const el = fp.el; el.classList.remove('f-press'); if (!furnOK() || !el.isConnected) { fp.cancel = true; return; }
       if (E.inHouse && el.dataset.id === E.inHouse) leaveHouse(true);
       if (E.useId === el.dataset.id && E.nap) wake();
       const sb = stageBox(), r = el.getBoundingClientRect(), k = el.dataset.k;
@@ -14228,8 +14303,8 @@ const Pet = (() => {
       const board = stageBox(), margin = typeof plan.margin === 'number' ? plan.margin : reach() * .7;
       const bottom = room.bar?.getBoundingClientRect()?.top;
       const left = Math.min(from[0],to[0],margin), right = Math.max(from[0],to[0],board.width-margin);
-      const top = Math.min(from[1],to[1],board.height*.52), floor = Math.max(from[1],to[1],Math.min(board.height-4,Number.isFinite(bottom)?bottom-board.top-5:board.height-4));
-      const blocks = feedingBlocks(room,plan.feedTargetId,board);
+      const top = Math.min(from[1],to[1],plan.travelTop ?? board.height*.52), floor = Math.max(from[1],to[1],plan.travelBottom ?? Math.min(board.height-4,Number.isFinite(bottom)?bottom-board.top-5:board.height-4));
+      const blocks = plan.blocks || feedingBlocks(room,plan.feedTargetId,board);
       const inside = (p,o) => p[0]>o.l && p[0]<o.r && p[1]>o.t && p[1]<o.b;
       // A bowl placed inside a genuinely occupied floor footprint cannot be approached.
       if (blocks.some(o=>inside(to,o))) return null;
@@ -14289,22 +14364,22 @@ const Pet = (() => {
       const b=stageBox(),r=room.dog.getBoundingClientRect();
       return [r.left-b.left+r.width/2,r.bottom-b.top];
     }
-    function safeRoomDestination(room,targetX,targetFeet,margin,targetId,adjust=false) {
+    function safeRoomDestination(room,targetX,targetFeet,margin,targetId,adjust=false,routeOptions=null) {
       const from=roomFootAnchor(room),W=stageBox().width;
       const lo=Math.min(W/2,typeof margin==='number'?margin:reach()*.7),hi=W-lo;
       const goal=Math.max(lo,Math.min(hi,targetX)), candidates=[goal];
       if(adjust)for(let d=6;d<=W;d+=6){if(goal-d>=lo)candidates.push(goal-d);if(goal+d<=hi)candidates.push(goal+d);}
       for(const tx of candidates) {
-        const route=feedingDetour(from,[tx,targetFeet],{margin:lo,feedTargetId:targetId},room);
+        const route=feedingDetour(from,[tx,targetFeet],{margin:lo,feedTargetId:targetId,...(routeOptions||{})},room);
         if(route)return {x:tx,route};
       }
       return null;
     }
-    async function walkRoomSafe(room,life,targetX,targetFeet,margin,sourceFacing,targetId,adjust=false,run=false,label='room',keepPose=true,guard=null) {
+    async function walkRoomSafe(room,life,targetX,targetFeet,margin,sourceFacing,targetId,adjust=false,run=false,label='room',keepPose=true,guard=null,routeOptions=null) {
       const gen=room.travelGen||0;
       const alive=()=>life.alive&&E===room&&!room.lifted&&(room.travelGen||0)===gen&&(!guard||guard());
       if(!alive())return false;
-      const dest=safeRoomDestination(room,targetX,targetFeet,margin,targetId,adjust);
+      const dest=safeRoomDestination(room,targetX,targetFeet,margin,targetId,adjust,routeOptions);
       if(!dest)return false;
       (window.__safeRoomRoutes ||= []).push({label,target:[targetX,targetFeet],destination:dest.x,points:dest.route.map(p=>p.map(v=>Math.round(v*10)/10))});
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15502,13 +15577,14 @@ const Pet = (() => {
       if (drag || busy || mode || D().status !== 'home' || (e.pointerType === 'mouse' && e.button !== 0)) return;
       const id = btn.dataset.id, art = btn.querySelector('.art'), r0 = art.getBoundingClientRect();
       const d = drag = { id, pid: e.pointerId, x0: e.clientX, y0: e.clientY, on: false, ghost: null, r0, touch: e.pointerType === 'touch' };
+      btn.classList.add('f-press');
       const move = (ev) => {
         if (ev.pointerId !== d.pid) return;
         const dx = ev.clientX - d.x0, dy = ev.clientY - d.y0;
         if (!d.on) {
           if (Math.hypot(dx, dy) < 8) return;
           if (d.touch && Math.abs(dx) > Math.abs(dy) * 1.2) { end(ev, true); return; }      // 옆으로 = 목록 스크롤 → 꺼내기 아님
-          d.on = true; d.ghost = h('span', 'iv-ghost', itemIc(id)); document.body.appendChild(d.ghost);
+          d.on = true; btn.classList.remove('f-press'); d.ghost = h('span', 'iv-ghost', itemIc(id)); document.body.appendChild(d.ghost);
           d.ghost.style.width = r0.width + 'px'; d.ghost.style.height = r0.height + 'px'; btn.classList.add('out'); Sound.pop(); invClose();
         }
         ev.preventDefault();
@@ -15521,7 +15597,7 @@ const Pet = (() => {
       const end = (ev, cancel) => {
         if (ev && ev.pointerId !== undefined && ev.pointerId !== d.pid) return;
         window.removeEventListener('pointermove', move, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', cancelH, true); document.removeEventListener('visibilitychange', cancelH);
-        drag = null; btn.classList.remove('out');
+        drag = null; btn.classList.remove('out', 'f-press');
         if (!d.on) return;
         const g = d.ghost, sr = E.stage.getBoundingClientRect();
         if (!cancel && d.over && !busy && !mode && L.alive && D().status === 'home') { g.remove(); playToy(id, { x: d.px - sr.left, y: d.py - sr.top }); return; }
@@ -15591,13 +15667,80 @@ const Pet = (() => {
         mouth.style.cssText = oldMouth;
       };
     }
+    /* Toy play uses the same collision-safe route as feeding, but all solid
+       floor fixtures are obstacles (including bowls and cabinets). The larger
+       clearance also leaves room for carrying a toy and the play body pose. */
+    function toyRouteOptions(room,pw=dogW()) {
+      const b=stageBox(),bar=room.bar?.getBoundingClientRect()?.top;
+      const bottom=Math.min(b.height-4,Number.isFinite(bar)?bar-b.top-6:b.height-4);
+      const blocks=furnEls().filter(el=>el.parentNode!==room.rug&&!el.classList.contains('lift')&&['floor','back','dish','cab'].includes(el.dataset.k))
+        .map(el=>{const r=el.getBoundingClientRect(),foot=(+el.dataset.y||0)*b.height;
+          const solid={l:r.left-b.left+r.width*.08,r:r.right-b.left-r.width*.08,t:foot-Math.max(12,r.height*.29),b:foot+7};
+          return {l:solid.l-pw*.37-3,r:solid.r+pw*.37+3,t:solid.t-4,b:solid.b+4,id:el.dataset.id,solid,width:r.width,height:r.height,rect:{l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top,foot}};})
+        .filter(o=>o.width>2&&o.height>2&&o.solid.r>o.solid.l);
+      return {blocks,travelTop:b.height*.66,travelBottom:bottom};
+    }
+    function toyFootClear(opts,cx,feet,half,depth=4) {
+      return !opts.blocks.some(o=>cx+half>o.solid.l&&cx-half<o.solid.r&&feet+depth>o.solid.t&&feet-depth<o.solid.b);
+    }
+    function toyExactRoute(room,from,cx,feet,opts) {
+      if(cx<clampX(0)-.1||cx>clampX(stageBox().width)+.1)return null;
+      return feedingDetour(from,[cx,feet],{margin:reach()+4,...opts},room);
+    }
+    function findToyStage(room,id,drop,pw,sourceFacing) {
+      const b=stageBox(),from=roomFootAnchor(room),lo=clampX(0),hi=clampX(b.width),opts=toyRouteOptions(room,pw);
+      const firstY=Math.max(opts.travelTop,Math.min(opts.travelBottom,from[1])),ys=[firstY];
+      for(let d=7;d<=b.height;d+=7){if(firstY+d<=opts.travelBottom)ys.push(firstY+d);if(firstY-d>=opts.travelTop)ys.push(firstY-d);}
+      const requested=clampX(drop.x),xs=[requested];
+      for(let d=7;d<=b.width;d+=7){if(requested-d>=lo)xs.push(requested-d);if(requested+d<=hi)xs.push(requested+d);}
+      if(!xs.includes(lo))xs.push(lo);if(!xs.includes(hi))xs.push(hi);
+      const fixed=NO_FLIP.has(PID),gapById={'bone':.4,'ball':.34,'toy-rubber-duck':.36,'toy-donut-squeaker':.36,'toy-bungeoppang':.5,'dog.rope':.85,'cat.fly':.9,'rab.ball':.5,'cat.laser':.45};
+      const gap=pw*(gapById[id]||.4);
+      const sizeById={'bone':Math.max(30*ROOM_S,pw*.30),'ball':Math.max(26*ROOM_S,pw*.24),'toy-rubber-duck':pw*.34,'toy-donut-squeaker':pw*.36,'toy-bungeoppang':pw*.5,'dog.rope':pw*.35,'cat.fly':pw*.62,'rab.ball':pw*.4,'cat.laser':22};
+      const candidates=[];
+      // Prefer a play pose the player can actually see. Passing behind a
+      // piece of furniture is legal, but do not choose an obscured stance
+      // when a visible alternative is nearby.
+      const petH=room.dog.getBoundingClientRect().height;
+      const hidden=(cx,feet)=>opts.blocks.reduce((sum,o)=>{
+        const r=o.rect;if(r.foot<=feet+b.height*.006)return sum;
+        return sum+Math.max(0,Math.min(cx+pw*.43,r.r)-Math.max(cx-pw*.43,r.l))*Math.max(0,Math.min(feet,r.b)-Math.max(feet-petH*.88,r.t));
+      },0)/(Math.max(1,pw*.86*petH*.88));
+      for(const feet of ys)for(const at of xs){
+        let propX=at,half=Math.max(11,(sizeById[id]||pw*.35)/2)+2,stances=[];
+        if(id==='ham.seed'||id==='rab.carrot'){
+          const seed=id==='ham.seed',width=Math.min(b.width*.6,Math.max((seed?120:130)*ROOM_S,pw*(seed?1.9:1.7))),left=width/2+pw*.35,right=width/2;
+          propX=Math.max(left+4,Math.min(b.width-right-4,at+pw*.2));half=width/2+3;
+          const separation=width*(seed?.30:.28),offset=pw*(seed?.5:.46);
+          stances=[[propX-separation-offset,1],[propX-offset,1],[propX+separation-offset,1]];
+        }else {
+          const dirs=fixed?[sourceFacing]:(at>=from[0]?[1,-1]:[-1,1]);
+          stances=dirs.map(d=>[at-d*gap,d]);
+        }
+        if(!toyFootClear(opts,propX,feet+Math.min(8,half*.3),half,Math.max(5,half*.2)))continue;
+        // Never snap the contact point onto the wrong side of an obstacle.
+        const good=([cx,dir])=>cx>=lo-.1&&cx<=hi+.1&&!opts.blocks.some(o=>cx>o.l&&cx<o.r&&feet>o.t&&feet<o.b);
+        if(id==='ham.seed'||id==='rab.carrot'){
+          if(!stances.every(good))continue;
+          // A fixed puzzle board must be reachable at each hole, not just the first.
+          candidates.push({at,feet,stances,score:Math.abs(at-requested)+Math.abs(feet-firstY)*1.6+Math.max(...stances.map(([cx])=>hidden(cx,feet)))*120}); 
+        }else for(const stance of stances)if(good(stance))candidates.push({at,feet,stances:[stance],score:Math.abs(at-requested)+Math.abs(feet-firstY)*1.6+hidden(stance[0],feet)*120});
+      }
+      candidates.sort((a,b)=>a.score-b.score);
+      for(const q of candidates){
+        let prev=from,ok=true;
+        for(const [cx] of q.stances){if(!toyExactRoute(room,prev,cx,q.feet,opts)){ok=false;break;}prev=[cx,q.feet];}
+        if(ok)return {...q,dir:q.stances[0][1]};
+      }
+      return null;
+    }
     function findMazeLane(room, dropX, pw, ratio) {
       const b=stageBox(),from=roomFootAnchor(room),low=clampX(0),high=clampX(b.width),available=high-low;
       const diameter=Math.max(pw,pw*ratio)*1.12,rx=diameter*.17;
       const bar=room.bar?.getBoundingClientRect()?.top, bottom=Math.min(b.height-3,Number.isFinite(bar)?bar-b.top-5:b.height-3);
       const ys=[Math.max(b.height*.60,Math.min(bottom,from[1]))];
       for(let d=6;d<=b.height;d+=6){if(from[1]+d<=bottom)ys.push(from[1]+d);if(from[1]-d>=b.height*.60)ys.push(from[1]-d);}
-      const solid=furnEls().filter(el=>el.parentNode!==room.rug&&el.parentNode!==room.cab&&!el.classList.contains('lift')&&['floor','back','dish'].includes(el.dataset.k)).map(el=>{const r=el.getBoundingClientRect();return {l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top};}).filter(o=>o.r-o.l>2&&o.b-o.t>2);
+      const opts=toyRouteOptions(room,pw),solid=furnEls().filter(el=>el.parentNode!==room.rug&&!el.classList.contains('lift')&&['floor','back','dish','cab'].includes(el.dataset.k)).map(el=>{const r=el.getBoundingClientRect();return {l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top};}).filter(o=>o.r-o.l>2&&o.b-o.t>2);
       for(const span of [available*.60,available*.50,available*.40]){
         if(span<Math.max(pw*.9,28))continue;
         const minX=low+rx,maxX=high-span-rx;if(maxX<minX)continue;
@@ -15606,8 +15749,8 @@ const Pet = (() => {
         for(const y of ys)for(const input of starts){
           const exit=input+span,cy=y-pw*ratio*.47,rect={l:input-rx-3,r:exit+rx+3,t:cy-diameter*.5-3,b:cy+diameter*.5+5};
           if(rect.t<b.height*.46||rect.b>bottom+12||solid.some(o=>rect.l<o.r&&rect.r>o.l&&rect.t<o.b&&rect.b>o.t))continue;
-          const toInput=feedingDetour(from,[input,y],{margin:Math.max(1,reach()+4)},room);
-          const clear=feedingDetour([input,y],[exit,y],{margin:Math.max(1,reach()+4)},room);
+          const toInput=toyExactRoute(room,from,input,y,opts);
+          const clear=toyExactRoute(room,[input,y],exit,y,opts);
           if(toInput&&clear&&clear.length===1)return {input,exit,feet:y};
         }
       }
@@ -15618,26 +15761,40 @@ const Pet = (() => {
       if (busy || mode || D().status !== 'home' || !it || !(Pet.S.inv[id] > 0) || !usable(it) || !PToys.play[id]) return;
       lock(true); stopWalk(); motion = ''; feel([], 0); rubFlush(); palm(null);
       const life = L, room = E, b = stageBox(), made = [], offs = [], pw = dogW();
-      let fy = roomFootAnchor(room)[1], mazeLane=null;
+      let fy = roomFootAnchor(room)[1], mazeLane=null, playStage=null;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let bodyMotion = null, activeReach = null;
       const sourceFacing = motionLandmarks()?.mouthSide === -1 ? -1 : 1;
       if(id==='ham.maze'){
         mazeLane=findMazeLane(room,drop.x,pw,FR[3]/FR[2]);
-        if(!mazeLane || !await walkRoomSafe(room,life,mazeLane.input,mazeLane.feet,reach()+4,sourceFacing,null,false,false,'maze-lane')){
+        if(!mazeLane || !await walkRoomSafe(room,life,mazeLane.input,mazeLane.feet,reach()+4,sourceFacing,null,false,false,'maze-lane',true,null,toyRouteOptions(room,pw))){
           if(life.alive&&E===room){note('Move furniture to make space for the tunnel.');lock(false);}return;
         }
         fy=roomFootAnchor(room)[1];mazeLane.feet=fy;
+      }else {
+        playStage=findToyStage(room,id,drop,pw,sourceFacing);
+        if(!playStage){note('Move furniture to make space for the toy.');lock(false);window.__toyCancel=(window.__toyCancel||0)+1;return;}
+        fy=playStage.feet;
       }
+      window.__toyPlan = {id,at:playStage?.at,feet:fy,stances:playStage?.stances,mazeLane};
       // Use an item only after confirming that its play area is reachable.
       if(!life.alive||E!==room)return;
       if (!Pet.toyUse(id, opId('use:' + id)).ok) { lock(false); return; }
       const fixedFace = NO_FLIP.has(PID);
-      const handOff = Math.min(pw * .46, b.width * .17) * sourceFacing;
-      const rawToyX = fixedFace ? Math.max(8, Math.min(b.width - 8, clampX(drop.x - handOff) + handOff)) : clampX(drop.x);
-      const safeClamp = value => safeRoomDestination(room,clampX(value),roomFootAnchor(room)[1],reach()+4,null,true)?.x ?? x;
-      const toyX = safeRoomDestination(room,rawToyX,roomFootAnchor(room)[1],8,null,true)?.x ?? x;
+      const travel=()=>toyRouteOptions(room,pw);
+      const reachable=(tx)=>toyExactRoute(room,roomFootAnchor(room),tx,fy,travel());
+      const safeClamp = value => safeRoomDestination(room,clampX(value),fy,reach()+4,null,true,travel())?.x ?? x;
+      const toyX = playStage?.at ?? (mazeLane.input+mazeLane.exit)/2;
+      // A rolling or dropped toy cannot slide through a piece of furniture.
+      const rollTo=(from,to,half)=>{const opts=travel(),dir=Math.sign(to-from);let dest=Math.max(half+3,Math.min(b.width-half-3,to));
+        if(!dir)return from;
+        for(const o of opts.blocks){if(fy+10<o.solid.t||fy-6>o.solid.b)continue;
+          const l=o.solid.l-half-2,r=o.solid.r+half+2;
+          if(dir>0&&from<=l&&dest>l)dest=l;else if(dir<0&&from>=r&&dest<r)dest=r;
+          else if(from>l&&from<r)dest=from;
+        }return dest;};
       room.dog.dataset.playingToy = id;
+      const oldToyFXDepth=room.fx.style.zIndex;room.fx.style.zIndex='4';
       playExpr = 'normal'; setExpr();
       let paid = null;
       const award = () => {                                          // 이 놀이의 애정도: 한 번만 (op도 놀이마다 하나라 중복 지급 없음)
@@ -15651,7 +15808,10 @@ const Pet = (() => {
         W: b.width, H: b.height, fy, pw, ratio: FR[3] / FR[2], snd: Sound, at: toyX, drop, mazeLane,
         x: () => x, face: () => face * sourceFacing, clamp: safeClamp, feel, particle,
         turn: direction => turn(direction * sourceFacing),
-        walk: async (target, run) => {const feet=roomFootAnchor(room)[1];if(!await walkRoomSafe(room,life,clampX(target),feet,reach()+4,sourceFacing,null,true,run,'toy')){const err=Error('cancel');err.played=false;throw err;}},
+        walk: async (target, run) => {const tx=clampX(target);
+          if(!await walkRoomSafe(room,life,tx,fy,reach()+4,sourceFacing,null,false,run,'toy',true,null,travel())){const err=Error('cancel');err.played=false;throw err;}
+        },
+        rollTo,
         wait: (ms) => life.wait(ms), later: (fn, ms) => life.later(fn, ms), alive: () => life.alive && v.isConnected,
         mouth() {
           if (activeReach) return activeReach.mouth();
@@ -15720,6 +15880,8 @@ const Pet = (() => {
         async crossTunnel(path, floorCenter, exit) {
           if (!c.alive()) return;
           const start = x, end = clampX(exit);
+          const route=toyExactRoute(room,roomFootAnchor(room),end,fy,travel());
+          if(!route||route.length!==1){const err=Error('cancel');err.played=false;throw err;}
           if (!reduced) {
             const length = path.getTotalLength();
             const N = 48, frames = Array.from({length: N + 1}, (_, i) => {
@@ -15736,7 +15898,11 @@ const Pet = (() => {
         spark(px, py) { for (let i = 0; i < 3; i++) particle(px + (i - 1) * 10, py, '<i class="pt-spark"></i>', '', (i - 1) * 16, -22 - (i % 2) * 8, 620); },
         hint(t) { if (t) note(t, 0); else { E.msg.className = 'pr-msg'; E.msg.textContent = ''; } },
         /* 펫이 ax에서 dist만큼 떨어져 설 수 있는 쪽 (지금 있는 쪽 먼저) */
-        sideOf(ax, dist) { if (fixedFace) return sourceFacing; const d0 = ax >= x ? 1 : -1; return Math.abs(clampX(ax - d0 * dist) - (ax - d0 * dist)) > dist * 0.15 ? -d0 : d0; },
+        sideOf(ax, dist) { if (fixedFace) return sourceFacing;
+          const d0 = playStage && Math.abs(ax-playStage.at)<1 ? playStage.dir : ax >= x ? 1 : -1;
+          for(const d of [d0,-d0])if(reachable(ax-d*dist))return d;
+          const err=Error('cancel');err.played=false;throw err;
+        },
         fit(cx, left, right = left) { return Math.max(left + 4, Math.min(b.width - right - 4, cx)); },
         /* 레이저 점: 방 안에서 손가락(마우스)이 가리키는 곳 + 실제로 움직인 시간 */
         aim(p0) {
@@ -15782,6 +15948,7 @@ const Pet = (() => {
         room.careMotion?.();
         closeMouth?.();
         delete room.dog.dataset.playingToy;
+        room.fx.style.zIndex=oldToyFXDepth;
         if (life.alive && E === room) playExpr = '';
       }
       if (!life.alive || E !== room) return;
@@ -18982,13 +19149,45 @@ const Pet = (() => {
       if (mine.some((card) => card.rarity === 3)) return null;      // 어른 홀로는 이미 받음: 그 뒤는 기본 확률
       return mine.length === 0 ? 0.5 : 1;
     }
+    /* Duplicate protection is account-wide, based on the exact catalog image (not award day,
+       pet instance, name or collection serial). Preserve all historical records, including duplicates. */
+    const UNIQUE_IDS = [
+      ['hello','dream','bubble','snack','towel','smile','curious','win','muscle','jump','love','walk'],
+      ['water','bed','bowl','swing','pool','sand','slide','trampoline','toybox','hideout','tug','corner'],
+      ['starship','moonbase','saturn','rose-palace','crystal-ballroom','lantern-garden','brick-castle','brick-playground','brick-fair','versailles','royal-fountains','palace-knight'],
+    ]; // stable LP01 catalog IDs; audit test compares every canonical URL against the catalog
+    function uniqueDraw(A, seed, breed, st, holo, strictHolo = false) {
+      const picture = (c) => Series.describe(c).file;
+      const held = new Set(A.cards.map(picture).filter(Boolean));
+      const tiers = strictHolo ? [3] : (st === 'baby' ? [1, 2] : [1, 2, 3]);
+      const choices = new Map(tiers.map(rarity => [rarity, UNIQUE_IDS[rarity-1].map(m => ({ rarity, m }))
+        .filter(c => { const file = picture({ ...c, breed, st }); return !!file && !held.has(file); })]));
+      if (!tiers.some(r => choices.get(r).length)) return null;
+      const first = Series.draw(seed, { holo });
+      // Keep original tier probabilities and exact deterministic draw whenever still unowned.
+      let tier = first.rarity, pool = choices.get(tier) || [];
+      if (pool.some(c => c.m === first.m)) return first;
+      // Once a tier is exhausted, select only from eligible remaining tiers, weighted 70/25/5.
+      // A forced graduation holographic award never changes rarity (eligible tiers = [3]).
+      const unit = lane => { let h = 2166136261; for (const ch of Series.series + '|' + seed + '|' + lane) h = Math.imul(h ^ ch.codePointAt(0), 16777619); h ^= h >>> 16; h = Math.imul(h, 0x7feb352d); h ^= h >>> 15; h = Math.imul(h, 0x846ca68b); return ((h ^ h >>> 16) >>> 0) / 0x100000000; };
+      if (!pool.length) {
+        const available = tiers.filter(r => choices.get(r).length);
+        const weights = [0, 70, 25, 5];
+        let p = unit('remaining-tier') * available.reduce((sum, r) => sum + weights[r], 0);
+        tier = available.find(r => (p -= weights[r]) < 0) || available[available.length-1];
+        pool = choices.get(tier);
+      }
+      return pool[Math.floor(unit('remaining-art') * pool.length)];
+    }
     /* 졸업 선물: 어른 때 홀로를 못 받았다면 꼭 한 장 (같은 펫은 한 번만) */
     function graduate(S, now, D) {
       if (!D) return null;
       const A = data(S), breed = breedOf(D.breed), pid = D.id || (breed + ':' + D.born), grant = 'grad:' + pid;
       if (A.cards.some((card) => card.grant === grant)) return null;
       if (A.cards.some((card) => card.pid === pid && card.st === 'adult' && card.rarity === 3)) return null;
-      const { rarity, m } = Series.draw(pid + '|' + grant, { holo: 1 });
+      const selected = uniqueDraw(A, pid + '|' + grant, breed, 'adult', 1, true);
+      if (!selected) return null; // all holographic cards for this breed already held
+      const { rarity, m } = selected;
       const n = A.cards.reduce((max, card) => Math.max(max, Number(card.n) || 0), 0) + 1;
       const c = { n, m, rarity, series:Series.series, grant, breed, st:'adult', k:Baby.key(breed), name:D.name || '', t:now, pid };
       A.v = 2; A.cards.push(c);
@@ -19024,7 +19223,9 @@ const Pet = (() => {
       let stage = ''; try { stage = (S === Pet.S ? Pet.xp() : PetCore.xpView(S, now))?.stage; } catch (e) { stage = ''; }
       const st = stage === 'baby' ? 'baby' : 'adult';
       const pid = D.id || (breed + ':' + D.born);
-      const { rarity, m } = Series.draw(pid + '|' + grant, { holo: holoRule(A, pid, st) });
+      const selected = uniqueDraw(A, pid + '|' + grant, breed, st, holoRule(A, pid, st));
+      if (!selected) return null; // the eligible collection is complete; never re-award its art
+      const { rarity, m } = selected;
       const n = A.cards.reduce((max, card) => Math.max(max, Number(card.n) || 0), 0) + 1;
       const c = { n, m, rarity, series:Series.series, grant, breed, st, k:Baby.key(breed),
         name:D.name || '', t:now, pid };
@@ -30731,7 +30932,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.24'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.25'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

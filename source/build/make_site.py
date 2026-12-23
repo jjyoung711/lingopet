@@ -87,6 +87,8 @@ def main():
     shutil.copytree(HERE + '/../packs/room_motion/assets/room-motion', OUT + '/assets/room-motion')      # 22종 먹기·마시기·장난감 모션: 좌표(landmarks.js)·메시 재생(mesh.js)·유아기 입 그림 22장 — 유아기 22종 원화는 room-idle-hd
     shutil.copytree(HERE + '/../packs/hamster_sandbath/assets/hamster-sand-bath', OUT + '/assets/hamster-sand-bath')      # 햄스터 모래 욕조 모션: 골든·정글리안 × 유아·청년 시트 4장 + motion.js (Sand Bath 가구를 누르면 재생, 수치 변화 0)
     shutil.copytree(HERE + '/../packs/room_feed/assets/room-feed', OUT + '/assets/room-feed')
+    for _art in ('hamster-toys-v1', 'deco-hd-v1'):
+        shutil.copytree(os.path.abspath(HERE + '/../../assets/' + _art), OUT + '/assets/' + _art)
     # Full reviewed pet cels and fallback motion manifests are kept alongside the served game.
     shutil.copytree(os.path.abspath(HERE + '/../../assets/trial'), OUT + '/assets/trial')      # 22종 × 2단계 밥 먹기·물 마시기 시트 88장 (1024², 8컷) + frames.json(입·발 기준) + player.js — 시트는 지금 펫 것만 그때그때 받음
     shutil.copytree(HERE + '/../packs/village/assets/village', OUT + '/assets/village')      # 내 섬마을: 섬 지도·지도 아이콘·집 외관 18장 (512² 투명, 아래 중앙 기준) — manifest.json은 팩에 보관용
@@ -124,13 +126,14 @@ def main():
     open(OUT + '/sw.js', 'w').write(open(S + 'sw.js').read().replace('__VER__', ver + '-' + time.strftime('%Y%m%d%H%M')).replace('__HASHES__', json.dumps(HS, separators=(',', ':'))))
     from pathlib import Path as _P      # 272단계: 옷 파일은 미리 받아 둠 (오프라인에서도 처음 입히는 옷이 보이게) — 팩의 patch_worker
     _sw = _P(OUT + '/sw.js'); _sw.write_text(_WR.patch_worker(_sw.read_text(encoding='utf-8'), sorted(p for p in _P(OUT + '/assets/wardrobe').rglob('*') if p.is_file()), _P(OUT)), encoding='utf-8')
-    _hc = sorted('assets/room-idle-hd/' + p.name for p in _P(OUT + '/assets/room-idle-hd').glob('*.png')) + sorted('assets/hamster-care/' + p.relative_to(OUT + '/assets/hamster-care').as_posix() for p in _P(OUT + '/assets/hamster-care').rglob('*') if p.is_file()) + ['assets/room-motion/landmarks.js', 'assets/room-motion/mesh.js', 'assets/room-motion/feeding-placement.js', 'assets/room-feed/player.js', 'assets/room-feed/frames.json'] + sorted('assets/hamster-sand-bath/' + p.name for p in _P(OUT + '/assets/hamster-sand-bath').iterdir() if p.is_file()) + ['bowl2/sb-' + k + '-bottle.webp' for k in ('natural', 'antique', 'princess', 'space')] + sorted('assets/room-doors/' + p.relative_to(OUT + '/assets/room-doors').as_posix() for p in _P(OUT + '/assets/room-doors').rglob('*') if p.is_file())
+    _hc = sorted('assets/room-idle-hd/' + p.name for p in _P(OUT + '/assets/room-idle-hd').glob('*.png')) + sorted('assets/hamster-care/' + p.relative_to(OUT + '/assets/hamster-care').as_posix() for p in _P(OUT + '/assets/hamster-care').rglob('*') if p.is_file()) + ['assets/room-motion/landmarks.js', 'assets/room-motion/mesh.js', 'assets/room-motion/feeding-placement.js', 'assets/room-feed/player.js', 'assets/room-feed/frames.json'] + sorted('assets/hamster-sand-bath/' + p.name for p in _P(OUT + '/assets/hamster-sand-bath').iterdir() if p.is_file()) + ['bowl2/sb-' + k + '-bottle.webp' for k in ('natural', 'antique', 'princess', 'space')] + sorted('assets/room-doors/' + p.relative_to(OUT + '/assets/room-doors').as_posix() for p in _P(OUT + '/assets/room-doors').rglob('*') if p.is_file()) + sorted('assets/' + pack +'/' + p.name for pack in ('hamster-toys-v1', 'deco-hd-v1') for p in _P(OUT + '/assets/' + pack).glob('*.webp'))
     _sw.write_text(_sw.read_text(encoding='utf-8').replace('const keyOf = ', '/* hamster care assets */\nPRE.push(...' + json.dumps(_hc, separators=(',', ':')) + ');\n/* end hamster care assets */\nconst keyOf = ', 1), encoding='utf-8')
     _vl = sorted('assets/village/' + p.relative_to(OUT + '/assets/village').as_posix() for p in _P(OUT + '/assets/village').rglob('*') if p.is_file() and p.name not in ('manifest.json', 'ground-mask.png'))      # 섬 지도·집 외관: 오프라인에서도 지도가 열리게 미리 받아 둠
     _sw.write_text(_sw.read_text(encoding='utf-8').replace('const keyOf = ', '/* village assets */\nPRE.push(...' + json.dumps(_vl, separators=(',', ':')) + ');\n/* end village assets */\nconst keyOf = ', 1), encoding='utf-8')
     _fm = sorted('assets/farm/' + d + '/' + p.relative_to(OUT + '/assets/farm/' + d).as_posix() for d in ('field', 'shop') for p in _P(OUT + '/assets/farm/' + d).rglob('*') if p.is_file())      # 밭·상점 그림은 미리 받아 둠 (펫 그림은 밭에 들어갈 때 현재 펫 것만)
     _sw.write_text(_sw.read_text(encoding='utf-8').replace('const keyOf = ', '/* farm assets */\nPRE.push(...' + json.dumps(_fm, separators=(',', ':')) + ');\n/* end farm assets */\nconst keyOf = ', 1), encoding='utf-8')
     _sw.write_text(_YT.patch_worker(_sw.read_text(encoding='utf-8')), encoding='utf-8')      # 273단계: yut/·api/yut/는 저장본에 넣지 않음
+    _sw.write_text(_sw.read_text(encoding='utf-8').replace("p.startsWith('yut/')) return;", "p.startsWith('yut/') || p.startsWith('lingocard/')) return;"), encoding='utf-8')
     import subprocess as _SP      # 282단계: 발바닥 보석함 팩 — 팩의 설치기를 만든 사이트에 그대로 실행 (index.html·sw.js 연결 + assets/paw-jewel-box/)
     _pj = _SP.run(['python3', '-I', HERE + '/../packs/paw_jewel_box/install_paw_jewel_box.py', OUT], capture_output=True, text=True)
     if _pj.returncode: raise SystemExit('paw jewel box: ' + (_pj.stderr or _pj.stdout).strip())
@@ -177,3 +180,4 @@ def main():
     n = sum(len(fs) for _, _, fs in os.walk(OUT)); size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(OUT) for f in fs)
     print(json.dumps({'version': ver, 'app_files': len(L) + 1, 'total_files': n, 'MB': round(size / 1e6, 1), 'zip': z, 'zipMB': round(os.path.getsize(z) / 1e6, 1)}))
 main()
+

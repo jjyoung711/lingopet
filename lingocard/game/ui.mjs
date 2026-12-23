@@ -3,8 +3,8 @@
 //   · 화면은 언제나 view 하나로 그림 (render) · 새 턴(view.log)은 하나씩 움직여 보여 준 뒤 최종 view로 맞춤
 //   · 내 턴: 진열대 사진을 누름 → 가져오기 · 붙이기(+점수) · 정리 가운데 하나. 같은 장면 내 사진은 저절로 골라지고, 눌러서 빼거나 넣을 수 있음
 import * as R from './rules.mjs';
-import { PET, ART, IC, SCENE_IC, STAR, cardEl, pill, sceneBadge, Snd, reduced, wait, fly, crumple, popPoints, esc } from './cards.mjs';
-import { openTutorial } from './tutorial.mjs';
+import { PET, ART, IC, SCENE_IC, STAR, cardEl, pill, sceneBadge, Snd, reduced, wait, fly, crumple, popPoints, esc } from './cards.mjs?lp01-art=2';
+import { openTutorial } from './tutorial.mjs?lp01-art=2';
 
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
@@ -372,6 +372,17 @@ function payout(v) {
   try { coins = Math.max(0, Number(host && host.reward && host.reward('lc' + v.gid + ':' + v.me, amount)) || 0); } catch (e) { coins = 0; }
   return coins;
 }
+/* Fit only the finished-match dialog before paint. Result content is not a scroller;
+   allow all ranking rows, every set thumbnail and both actions on small phones. */
+function fitResult() {
+  if (!dialog.open || !dialog.classList.contains('result')) return;
+  dialog.classList.remove('compact'); dialog.style.setProperty('--result-thumb', '38px');
+  const over = () => body.scrollHeight > dialog.clientHeight + 1;
+  if (over()) dialog.classList.add('compact');
+  for (let w = 37; w >= 12 && over(); w--) dialog.style.setProperty('--result-thumb', w + 'px');
+  dialog.scrollTop = 0; body.scrollTop = 0;
+}
+window.addEventListener('resize', fitResult);
 function showResult() {
   const v = view; if (!v || !v.result) return;
   payout(v);
@@ -405,9 +416,9 @@ function showResult() {
   body.append(ol);
   const mine = v.seats[v.me].album;
   if (mine.length) {
-    const g = document.createElement('div'); g.className = 'mypairs'; g.setAttribute('aria-label', '내 묶음');
+    const g = document.createElement('div'); g.className = 'mypairs'; g.setAttribute('aria-label', '내 묶음'); g.style.setProperty('--pair-cols', Math.min(4, mine.length));
     for (const p of mine) {
-      const d = document.createElement('div'); d.className = 'mypair';
+      const d = document.createElement('div'); d.className = 'mypair'; d.style.setProperty('--spread', 1 + .34 * Math.max(0, p.cards.length - 1));
       const two = document.createElement('span'); two.className = 'two'; p.cards.forEach((c) => two.append(cardEl(c)));
       const sm = document.createElement('small'); sm.innerHTML = `${p.cards.length}장 <b>+${p.pts}</b>`;
       d.append(two, sm); g.append(d);
@@ -418,6 +429,7 @@ function showResult() {
   const acts = document.createElement('div'); acts.className = 'actions';
   acts.append(button('한 판 더', 'action', again, 'again'), button('시작 화면', 'secondary', toStart, 'to-start'));
   body.append(acts);
+  fitResult();
   try { Snd.play(win ? 'victory' : 'defeat', 0.45); } catch (e) { /* 무시 */ }
   $('again').focus({ preventScroll: true });
 }
