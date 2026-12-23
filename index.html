@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.77.28', pend = false, busy = false;
+  var APPV = '12.77.29', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -14096,21 +14096,31 @@ const Pet = (() => {
       const all = furnEls().filter(isBed);
       return (E.bedPick && all.find((el) => el.dataset.id === E.bedPick)) || all[0] || null;
     }
+    function bedStep(room,el,b,r) {
+      const own=feedingBlocks(room,null,b).find(o=>o.id===el.dataset.id),cx=r.left-b.left+r.width/2,lo=dogW()*.5+4;if(!own)return null;
+      const at=roomFootAnchor(room),q=own.solid;if(at[0]>q.l&&at[0]<q.r&&at[1]>q.t&&at[1]<q.b)return [...at,el.dataset.id];      // 이미 침대 자리에 서 있으면 그 자리에서 바로 올라감
+      const bar=room.bar?.getBoundingClientRect()?.top,low=Math.min(b.height-4,Number.isFinite(bar)?bar-b.top-5:b.height),front=own.b+1,foot=Math.min(front,low);
+      const spots=front<=low?[0,.25,-.25,.5,-.5].map(k=>[cx+k*r.width,front]):[];
+      spots.push([own.r+1,foot],[own.l-1,foot]);
+      return spots.map(p=>[Math.max(lo,Math.min(b.width-lo,p[0])),p[1]]).find(p=>safeRoomDestination(room,p[0],p[1],lo,null))||null;
+    }
     async function goBed() {
       const el = bedEl(); if (!el || !E.nap || E.onBed || E.bedGo) return false; E.bedWait = false;
       const gen = E.bedGen = (E.bedGen || 0) + 1;      // 연타해서 깨웠다 눕혔다 하면 앞 걸음은 취소 (두 번 눕는 일 없게)
       E.bedGo = true; sleepFrame(false);
       const sc = Math.max(0.5, Math.min(1, (el.getBoundingClientRect().width * (BB ? 0.8 : 0.9)) / dogW()));      // 230단계: 아기는 조금 더 작게      // 침대보다 너무 크지 않게 · 160단계: 침대 안에 쏙 들어가 보이게 (테두리가 둘레로 보임)
       { const room=E,life=L,b=stageBox(),r=el.getBoundingClientRect();
-        const ok=await walkRoomSafe(room,life,r.left-b.left+r.width/2,roomFootAnchor(room)[1],dogW()*sc*.5+4,1,el.dataset.id,false,false,'bed-approach',false,()=>E===room&&room.bedGen===gen&&room.bedGo);
+        const spot=bedStep(room,el,b,r);      // 침대 바로 앞(막혔으면 옆)까지 가구를 돌아서 감 — 침대도 장애물로 쳐서 뚫고 지나가지 않게
+        const ok=!!spot&&await walkRoomSafe(room,life,spot[0],spot[1],dogW()*sc*.5+4,1,spot[2]||null,false,false,'bed-approach',false,()=>E===room&&room.bedGen===gen&&room.bedGo);
         if(!ok){if(E===room&&room.bedGen===gen){room.bedGo=false;sleepFrame(true);}return false;}
       }      // 누운 몸이 화면 밖으로 잘리지 않는 데까지
       if (!E || gen !== E.bedGen) return false;
       if (!E.nap || busy || mode) { E.bedGo = false; return false; }
       if (!el.isConnected) { E.bedGo = false; setTimeout(() => { if (E && E.nap && !E.onBed && !E.bedGo && !busy && !mode) { if (bedEl()) goBed(); else sleepFrame(true); } }, 120); return false; }      // 걸어가는 사이 침대를 옮기거나 치움 → 새 자리로 (빈 공중에 눕지 않게)
       const b = stageBox(), r = el.getBoundingClientRect(), feet = b.height * FEETF, top = r.bottom - b.top - r.height * (BB ? 0.4 : SP.id === 'hamster' ? 0.36 : 0.22), dy = top - feet;      // 230단계: 아기는 방석 안쪽 깊이 (가장자리에 걸쳐 보이지 않게)
+      const cx = r.left - b.left + r.width / 2, sx = roomFootAnchor(E)[0] - cx; E.bedOff = [sx, E.dy || 0]; x -= sx; E.dog.style.left = x + 'px';      // 옆에서 올라가면 가운데로 옮겨 앉고, 내려올 자리를 기억
       E.onBed = el.dataset.id; E.bedDy = dy; E.bedSc = sc; E.bedAt = [r.left - b.left, r.top - b.top, r.width]; window.__onBed = E.onBed; E.useId = el.dataset.id; const dy0 = E.dy || 0; E.dy = dy; depthSort();      // 160단계: 침대는 펫 뒤 (앞뒤 순서)
-      try { E.dog.animate([{ translate: `0 ${dy0.toFixed(1)}px` }, { translate: `0 ${(Math.min(dy, dy0) - 26).toFixed(1)}px`, offset: 0.55 }, { translate: `0 ${dy.toFixed(1)}px` }], { duration: 460, easing: 'ease-out' }); E.hop.animate([{ scale: '1' }, { scale: String(sc) }], { duration: 460, easing: 'ease-out' }); } catch (e) { /* 무시 */ }
+      try { E.dog.animate([{ translate: `${sx.toFixed(1)}px ${dy0.toFixed(1)}px` }, { translate: `${(sx / 2).toFixed(1)}px ${(Math.min(dy, dy0) - 26).toFixed(1)}px`, offset: 0.55 }, { translate: `0 ${dy.toFixed(1)}px` }], { duration: 460, easing: 'ease-out' }); E.hop.animate([{ scale: '1' }, { scale: String(sc) }], { duration: 460, easing: 'ease-out' }); } catch (e) { /* 무시 */ }
       E.dog.style.translate = `0 ${dy.toFixed(1)}px`; E.hop.style.scale = String(sc); E.dog.classList.add('on-bed');
       try { Sound.bounce && Sound.bounce(0.35); } catch (e) { /* 무시 */ }
       await L.wait(480); if (!E || gen !== E.bedGen) return false; E.bedGo = false;
@@ -14118,15 +14128,21 @@ const Pet = (() => {
       return true;
     }
     function offBed() {
-      if (!E || !E.onBed) return; const dy = E.bedDy || 0, sc = E.bedSc || 1; E.onBed = null; window.__onBed = null; E.dog.classList.remove('on-bed');
+      if (!E || !E.onBed) return; const dy = E.bedDy || 0, sc = E.bedSc || 1, [sx, to] = E.bedOff || [0, 0]; E.onBed = null; window.__onBed = null; E.dog.classList.remove('on-bed');
       if(busy){
         const actual=E.dog.getBoundingClientRect().bottom-stageBox().top-homeFeet();
         E.dog.getAnimations().forEach(a=>a.cancel());E.hop.getAnimations().forEach(a=>a.cancel());
-        E.dy=Number.isFinite(actual)?actual:dy;E.dog.style.translate=E.dy?'0 '+E.dy+'px':'';E.hop.style.scale='';
+        x+=sx;E.dog.style.left=x+'px';E.dy=to;E.dog.style.translate=to?'0 '+to+'px':'';E.hop.style.scale='';      // 돌봄이 재는 자리는 곧바로 침대 앞, 보이는 몸만 폴짝 내려옴 (침대를 뚫고 걸어 나오지 않게)
+        const drop=(Number.isFinite(actual)?actual:dy)-to;
+        try{E.hop.animate([{translate:`${-sx}px ${drop}px`,scale:String(sc)},{translate:`${-sx/2}px ${Math.min(drop,0)-20}px`,offset:.4},{translate:'0 0',scale:'1'}],{duration:380,easing:'ease-in'});}catch(e){}
         if(!E.inHouse)E.useId=null;depthSort();return;
       }
-      try { E.dog.animate([{ translate: `0 ${dy.toFixed(1)}px` }, { translate: `0 ${(Math.min(dy, 0) - 20).toFixed(1)}px`, offset: 0.4 }, { translate: '0 0' }], { duration: 380, easing: 'ease-in' }); E.hop.animate([{ scale: String(sc) }, { scale: '1' }], { duration: 380 }); } catch (e) { /* 무시 */ }
-      E.dog.style.translate = ''; E.hop.style.scale = ''; E.dy = 0; if (!E.inHouse) E.useId = null; depthSort();
+      try { x += sx; E.dog.style.left = x + 'px'; E.dog.animate([{ translate: `${(-sx).toFixed(1)}px ${dy.toFixed(1)}px` }, { translate: `${(-sx / 2).toFixed(1)}px ${(Math.min(dy, to) - 20).toFixed(1)}px`, offset: 0.4 }, { translate: `0 ${to.toFixed(1)}px` }], { duration: 380, easing: 'ease-in' }); E.hop.animate([{ scale: String(sc) }, { scale: '1' }], { duration: 380 }); } catch (e) { /* 무시 */ }
+      E.dog.style.translate = to ? `0 ${to}px` : ''; E.hop.style.scale = ''; E.dy = to; if (!E.inHouse) E.useId = null; depthSort();
+      if (to) { const room = E, life = L; setTimeout(() => {      // 올라왔던 자리로 내려온 뒤, 원래 줄까지 가구를 돌아서 걸어감
+        const free = () => E === room && !room.nap && !room.bedGo && !room.onBed && !room.houseGo && !room.inHouse && !busy && !mode && !drag;
+        if (life.alive && free()) walkRoomSafe(room, life, roomFootAnchor(room)[0], homeFeet(), reach() * .7, 1, null, true, false, 'bed-exit', false, free);
+      }, 400); }
     }
     function wake() {
       if (E) { if(E.bedGo)cancelRoomTravel(E); E.bedGo = false; E.bedWait = false; E.bedGen = (E.bedGen || 0) + 1; offBed(); }
@@ -31518,7 +31534,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.28'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.29'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
