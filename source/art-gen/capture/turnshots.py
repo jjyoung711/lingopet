@@ -20,12 +20,16 @@ if os.environ.get('LP_BREED'):          # stage 8: any pet (save edited in memor
     save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 if os.environ.get('LP_BABY'):          # stage 10: baby stage (xp 0), as drink_ro
     _g = json.loads(save['korean-study-guest-v1']); _g['dog']['xp'] = {'v': 0}; save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
+if os.environ.get('LP_NOBOX'):          # stage 10 (Dot): unobstructed feet: drop the auto jewel box from every room (in memory only)
+    _g = json.loads(save['korean-study-guest-v1'])
+    for _h in _g.get('home', {}).values(): _h['items'] = {k: v for k, v in _h.get('items', {}).items() if '.jewelbox.' not in k}
+    save['korean-study-guest-v1'] = json.dumps(_g, ensure_ascii=False)
 HERE = os.path.dirname(os.path.abspath(__file__))
 DISMISS = open(os.path.join(HERE, 'dismiss.js'), encoding='utf-8').read()
 SEED_JS = """(() => { let s = """ + os.environ.get('LP_SEED', '20261220') + """; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();"""
 HOOK = r"""(()=>{window.__T=null;window.__TL=[];const t0=performance.now();const o=LPTrial.turn;
- LPTrial.turn=(p,E,d,old)=>{const r=o(p,E,d,old);if(r)__T={p,E,d,old,n:(__T?__T.n:0)+1};__TL.push(['turn',Math.round(performance.now()-t0)]);return r};
+ LPTrial.turn=(...a)=>{const [p,E,d,old,st]=a;const r=o(...a);if(r)__T={p,E,d,old,st,n:(__T?__T.n:0)+1};__TL.push(['turn',Math.round(performance.now()-t0),st||'']);return r};
  const op=e=>{let v=1;for(let x=e;x&&x!==document.body;x=x.parentElement){const c=getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden'||x.hidden)return 0;v*=+c.opacity}return v};
  const k=()=>{const d=document.querySelector('.rm-dog');if(d){let n=0;const s=d.querySelector('.pet-spr.big');if(s&&op(s)>.97)n++;
    const c=d.querySelector('.pet-clip');if(c&&op(c)>.97)n++;d.querySelectorAll('.lp-feed-actor').forEach(a=>{if(op(a)>.97)n++});
@@ -76,7 +80,8 @@ async def main():
                 natural = await js('__TL.slice()')
                 shots = []
                 for rep, flip in enumerate((True, True)):
-                    await js("window.__lpSlow=10;(()=>{const t=__T;const d=-(+getComputedStyle(t.E.dog).getPropertyValue('--face')||1);LPTrial.turn(t.p,t.E,d,-d)})();1")
+                    ev = await js("({stage_args:(__TL||[]).filter(x=>x[0]==='turn').map(x=>x[2]),replay_stage:window.__T&&window.__T.st||'',sprite:getComputedStyle(document.querySelector('.pet-spr')).backgroundImage.replace(/^.*\\//,'').slice(0,60),turn_sheets:performance.getEntriesByType('resource').map(r=>r.name).filter(n=>/trial\\/turn\\//.test(n)).map(n=>n.replace(/^.*turn\\//,''))})")      # read while the page is still open
+                    await js("window.__lpSlow=10;(()=>{const t=__T;const d=-(+getComputedStyle(t.E.dog).getPropertyValue('--face')||1);LPTrial.turn(t.p,t.E,d,-d,t.st)})();1")
                     t0 = time.time()
                     while time.time() - t0 < 3.0:
                         b = await js("(()=>{const b=document.querySelector('.rm-dog').getBoundingClientRect();const a=document.querySelector('.rm-dog .lp-feed-actor');return [b.x,b.y,b.width,b.height,a?a.dataset.frame||'?':'-']})()")
@@ -91,7 +96,7 @@ async def main():
     turns = [x[1] for x in natural if x[0] == 'turn']
     rows = [x for x in natural if x[0] != 'turn']
     win = [x for x in rows if any(t - 50 <= x[0] <= t + 400 for t in turns)]
-    res = {'natural_turns_ms': turns, 'raf_frames_in_turns': len(win), 'frames_with_0_images': sum(1 for x in win if x[1] == 0),
+    res = {'evidence': ev, 'natural_turns_ms': turns, 'raf_frames_in_turns': len(win), 'frames_with_0_images': sum(1 for x in win if x[1] == 0),
            'frames_with_2plus_images': sum(1 for x in win if x[1] > 1), 'poses_seen': sorted({x[2] for x in win}), 'slow_shots': shots}
     json.dump(res, open(os.path.join(OUT, 'turn_layers.json'), 'w'), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k != 'slow_shots'}), len(shots), 'shots')
