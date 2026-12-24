@@ -129,7 +129,7 @@
           <div class="tile-card lsh-buy wk-bagc"><span class="wk-bagic" role="img" aria-label="Poop Bag">${BAG_IC}</span><span class="have" aria-label="You have ${bags}">×${bags}</span><button class="buy bag-b${bal < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button></div>
         </div>
         <p class="walk-msg" role="status">${note || ''}</p>
-        <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' disabled'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${UIC('aff')}+${W.aff}</span></button>`;
+        <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' aria-disabled="true"'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${UIC('aff')}+${W.aff}</span></button>`;
       v.replaceChildren(sec);
       let lock = false;
       const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
@@ -137,7 +137,10 @@
       const lb = sec.querySelector('.lsh-b'); if (lb) lb.addEventListener('click', tap(() => { const r = Pet.leashBuy('mint', 'leash:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep(''); } else fail(r); }));
       sec.querySelector('.bag-b').addEventListener('click', tap(() => { const r = Pet.bagBuy('bag:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep(''); } else fail(r); }));
       const go = sec.querySelector('.walk-go');
-      go.addEventListener('click', () => { if (go.disabled) return; go.disabled = true; Sound.tap(); start(pend); });      // 연속으로 눌러도 산책은 하나
+      go.addEventListener('click', () => { if (go.disabled) return;
+        if (!own) { const W0 = PET_CONFIG.walk.price; if (bal < W0) fail({ why: 'coins', need: W0 - bal }); else Sound.error();      // 목줄이 없으면 죽은 단추처럼 두지 않고, 사야 할 목줄 칸이 흔들림
+          sec.querySelector('.lsh-buy').animate([{ transform: 'none' }, { transform: 'translateX(-7px) scale(1.04)' }, { transform: 'translateX(7px) scale(1.04)' }, { transform: 'translateX(-4px)' }, { transform: 'none' }], { duration: 420 }); return; }
+        go.disabled = true; Sound.tap(); start(pend); });      // 연속으로 눌러도 산책은 하나
     }
     /* ── 산책 (공통: 무대·배경·음악·완료) ── */
     function start(pend) {
@@ -215,6 +218,7 @@
       E.stage.classList.add('loading');
       Promise.all([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), Promise.race([fp.then((f) => { if (S && S.my === my) S.friend = f; }), new Promise((ok) => setTimeout(ok, 3000))])]).then(() => {
         if (!S || S.my !== my) return;
+        if (!imgs[0].naturalWidth) { prep('Please try again.'); return; }      // 펫 그림을 못 받으면 멈춘 화면 대신 준비 화면으로
         const run = W2 ? walkNew(E, W2, imgs[0], lsh, col, id, my) : walkOld(E, C, col, id, my);
         E.stage.classList.remove('loading');
         const bgLayout = () => {

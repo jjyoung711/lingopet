@@ -571,6 +571,7 @@ const Pet = (() => {
   })();
   const deviceSounds = {};
   DeviceSounds.all().then((m) => { for (const k in m || {}) if (m[k]) { deviceSounds[k] = true; Sound.setClip(k, m[k]); } }).catch(() => {});
+  const decoThumbs = {};
   const decoPic = (it) => decoImg(it, (Pet.S.dog && BREEDS[Pet.S.dog.breed] && BREEDS[Pet.S.dog.breed].sp) || 'dog');      // 벽지 그림: 지금 키우는 동물의 것
 
   /* 펫 목소리: 강아지 짖음·고양이 야옹은 실제 녹음, 햄스터 찍찍·토끼 쿵은 짧은 효과음 */
@@ -4677,7 +4678,11 @@ const Pet = (() => {
           say(r.why === 'coins' ? `Need ${r.need} more coins.` : r.why === 'owned' ? 'You already have this.' : 'Please try again.', 'warn');
           if (r.why === 'coins') StudyCTA.nudge(v);
         }
-        const bgIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; bgIO.unobserve(el); el.style.backgroundImage = `url(${el.dataset.bg})`; }), { rootMargin: '240px 0px' }) : null;
+        const bgThumb = (u) => (decoThumbs[u] ||= fetch(u).then((r) => { if (!r.ok) throw Error(r.status); return r.blob(); }).then((b) => createImageBitmap(b, { resizeWidth: 640, resizeQuality: 'medium' })).then((m) => {
+          const c = document.createElement('canvas'); c.width = m.width; c.height = m.height; c.getContext('2d').drawImage(m, 0, 0); m.close();
+          return new Promise((ok) => c.toBlob((b) => ok(b ? URL.createObjectURL(b) : u), 'image/webp', 0.9));
+        }).catch(() => u));      // 카드에는 줄인 그림 (1668px 원본을 카드마다 풀면 탭이 0.5초 멈춤)
+        const bgIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; bgIO.unobserve(el); bgThumb(el.dataset.bg).then((u) => { el.style.backgroundImage = `url(${u})`; }); }), { rootMargin: '240px 0px' }) : null;
         const lazyBg = (el) => { if (!el) return; if (bgIO) bgIO.observe(el); else el.style.backgroundImage = `url(${el.dataset.bg})`; };
         function decoCard(it, i) {
           const d = Pet.deco(), own = Pet.ownsDeco(it.id), on = d[it.kind] === it.id, c = h('div', `tile-card sh-deco${on ? ' on' : ''}`);

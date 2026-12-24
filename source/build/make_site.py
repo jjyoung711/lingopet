@@ -5,7 +5,7 @@ import glob, os, re, shutil, zipfile, json, time
 HERE = os.path.dirname(os.path.abspath(__file__)); S = HERE + '/site_src/'
 OUT = os.environ.get('LINGOPET_SITE_OUT', '/home/claude/site_out/korean-tamagotchi')
 PIDS = 'british chihuahua djungarian giraffe golden greyhound hamster jrt korshort lop maltese minirex pom ragdoll shihtzu siamese sloth yorkie'.split()
-WALK = [p for p in PIDS if p not in ('chihuahua', 'giraffe', 'sloth')]
+WALK = PIDS      # 빠지면 그 동물의 산책이 줄만 나오고 멈춤
 def files():
     L = []
     for d in ('acc', 'acts', 'bowl2', 'clips', 'deco', 'deco2', 'dj', 'hero', 'journey', 'sprites', 'jv', 'grad', 'baby', 'art', 'pc', 'play', 'gift'):      # 245단계: 놀이 자세 (play/)      # 228단계: 포토카드 504칸 (pc/)      # 189단계: 졸업 그림 (grad/)      # 170단계: 일본어 Vocabulary 그림 (jv/<묶음>/)      # 132단계: 하위 폴더(journey/train · journey/ride)도

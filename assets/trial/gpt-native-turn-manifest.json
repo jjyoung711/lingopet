@@ -37,7 +37,7 @@
           601.0,
           1130
         ],
-        "path": "batch-09/turn-baby-british-front.png",
+        "path": "batch-09/turn-baby-british-front.webp",
         "sha": "3a65997b71e6735c93f3543a6e813806f08d06e1",
         "pose": "front"
       }
@@ -81,7 +81,7 @@
           551.0,
           1171
         ],
-        "path": "batch-04/turn-young-british-front.png",
+        "path": "batch-04/turn-young-british-front.webp",
         "sha": "664932e0c26d105c5e500685a6031a4684d9c55a",
         "pose": "front"
       },
@@ -100,7 +100,7 @@
           534.0,
           1176
         ],
-        "path": "batch-04/turn-young-british-oblique.png",
+        "path": "batch-04/turn-young-british-oblique.webp",
         "sha": "a0cbd64a80578afd9035a00a9f25944f7666abbb",
         "pose": "oblique"
       }
@@ -144,7 +144,7 @@
           612.0,
           1158
         ],
-        "path": "batch-06/turn-baby-djungarian-front-grounded-v2.png",
+        "path": "batch-06/turn-baby-djungarian-front-grounded-v2.webp",
         "sha": "4a7b7fa15effbb05e1184f896bbc1fcc3160a7ee",
         "pose": "front"
       }
@@ -188,7 +188,7 @@
           621.0,
           1160
         ],
-        "path": "batch-02/native1254-djungarian-front.png",
+        "path": "batch-02/native1254-djungarian-front.webp",
         "sha": "f8abba7d4510dcf9a1a89b973c327b7c68c4436e",
         "pose": "front"
       }
@@ -232,7 +232,7 @@
           611.0,
           1179
         ],
-        "path": "batch-09/turn-baby-golden-front.png",
+        "path": "batch-09/turn-baby-golden-front.webp",
         "sha": "e2dc29b30b7c8a7db6a3d935fb258a0667736c0d",
         "pose": "front"
       }
@@ -276,7 +276,7 @@
           585.0,
           1172
         ],
-        "path": "batch-07/turn-young-golden-front.png",
+        "path": "batch-07/turn-young-golden-front.webp",
         "sha": "bafd3908d6b84cfcfa8c3a60f2741c4605e902dc",
         "pose": "front"
       },
@@ -295,7 +295,7 @@
           626.0,
           1163
         ],
-        "path": "batch-07/turn-young-golden-oblique.png",
+        "path": "batch-07/turn-young-golden-oblique.webp",
         "sha": "512782a8341a10caf9bb44c43c673420966e1711",
         "pose": "oblique"
       }
@@ -339,7 +339,7 @@
           609.0,
           1121
         ],
-        "path": "batch-03/native-greyhound-front.png",
+        "path": "batch-03/native-greyhound-front.webp",
         "sha": "6dc2cbfec137159b5498886534eef0e4c63b017b",
         "pose": "front"
       }
@@ -383,7 +383,7 @@
           659.0,
           1204
         ],
-        "path": "batch-08/turn-young-greyhound-front-v2.png",
+        "path": "batch-08/turn-young-greyhound-front-v2.webp",
         "sha": "b963af537520727109222c39b5bb7e7cc732bc89",
         "pose": "front"
       },
@@ -402,7 +402,7 @@
           647.0,
           1197
         ],
-        "path": "batch-08/turn-young-greyhound-oblique-v2.png",
+        "path": "batch-08/turn-young-greyhound-oblique-v2.webp",
         "sha": "8b135e9c94f1362f587a54f8e658ce20859ea815",
         "pose": "oblique"
       }
@@ -446,7 +446,7 @@
           616.5,
           1149
         ],
-        "path": "batch-04/turn-baby-hamster-front.png",
+        "path": "batch-04/turn-baby-hamster-front.webp",
         "sha": "2176a7d8c6166f1bc37e167868733b724027d4b1",
         "pose": "front"
       }
@@ -490,7 +490,7 @@
           616.0,
           1179
         ],
-        "path": "batch-10/turn-young-hamster-front.png",
+        "path": "batch-10/turn-young-hamster-front.webp",
         "sha": "0cbf610b026bc7d9772dd404d75c9fbb14451eb3",
         "pose": "front"
       },
@@ -509,7 +509,7 @@
           629.0,
           1188
         ],
-        "path": "batch-10/turn-young-hamster-oblique.png",
+        "path": "batch-10/turn-young-hamster-oblique.webp",
         "sha": "a1c384fd4b10338bb8e5f1783f69e0a5ef6fb3fa",
         "pose": "oblique"
       }
@@ -553,7 +553,7 @@
           595.0,
           1159
         ],
-        "path": "batch-11/turn-baby-korshort-front-three-stripes-v2.png",
+        "path": "batch-11/turn-baby-korshort-front-three-stripes-v2.webp",
         "sha": "988344df0bc6a38b992a1b8f66dbf85a177c08fb",
         "pose": "front"
       }
@@ -597,7 +597,7 @@
           624.0,
           1191
         ],
-        "path": "batch-06/turn-young-korshort-front.png",
+        "path": "batch-06/turn-young-korshort-front.webp",
         "sha": "9be8b1c1d1dd5e400d71055bfa64485e86ade198",
         "pose": "front"
       },
@@ -616,7 +616,7 @@
           670.0,
           1193
         ],
-        "path": "batch-06/turn-young-korshort-oblique.png",
+        "path": "batch-06/turn-young-korshort-oblique.webp",
         "sha": "acbc7d4339b7031b5e8ade3dd3d0e6ad37bce2b7",
         "pose": "oblique"
       }
@@ -660,7 +660,7 @@
           618.0,
           1156
         ],
-        "path": "batch-10/turn-baby-lop-front-v2.png",
+        "path": "batch-10/turn-baby-lop-front-v2.webp",
         "sha": "887edebe290b167905429903b53f8c5d38807be3",
         "pose": "front"
       }
@@ -704,7 +704,7 @@
           624.0,
           1188
         ],
-        "path": "batch-10/turn-young-lop-front-one-tail-v2.png",
+        "path": "batch-10/turn-young-lop-front-one-tail-v2.webp",
         "sha": "b0078cb092afadefd37f3004384eb870c6a1becb",
         "pose": "front"
       }
@@ -748,7 +748,7 @@
           612.0,
           1127
         ],
-        "path": "batch-08/turn-baby-maltese-front-fringe-v2.png",
+        "path": "batch-08/turn-baby-maltese-front-fringe-v2.webp",
         "sha": "66e1b2fc9c4ab47867cf9fd53beb1c4147a1fa84",
         "pose": "front"
       },
@@ -767,7 +767,7 @@
           610.0,
           1129
         ],
-        "path": "batch-12/turn-baby-maltese-oblique.png",
+        "path": "batch-12/turn-baby-maltese-oblique.webp",
         "sha": "a3a87084bac1aaf086b2e3f19858a319e22cf703",
         "pose": "oblique"
       }
@@ -811,7 +811,7 @@
           601.0,
           1168
         ],
-        "path": "batch-04/turn-young-maltese-front.png",
+        "path": "batch-04/turn-young-maltese-front.webp",
         "sha": "1a50b57b09b776530394d80b0236850abc792323",
         "pose": "front"
       },
@@ -830,7 +830,7 @@
           579.0,
           1166
         ],
-        "path": "batch-04/turn-young-maltese-oblique.png",
+        "path": "batch-04/turn-young-maltese-oblique.webp",
         "sha": "64818c104bd1aadce988b429bb0529cd7e6532c6",
         "pose": "oblique"
       }
@@ -874,7 +874,7 @@
           618.0,
           1127
         ],
-        "path": "batch-10/turn-baby-minirex-front.png",
+        "path": "batch-10/turn-baby-minirex-front.webp",
         "sha": "d0c7f7c18cb07229ba1dd194646d2822d34e4e5b",
         "pose": "front"
       }
@@ -918,7 +918,7 @@
           624.0,
           1202
         ],
-        "path": "batch-06/turn-young-minirex-front.png",
+        "path": "batch-06/turn-young-minirex-front.webp",
         "sha": "51760156da5d37dc7da450ff227e5ca3a9f25d64",
         "pose": "front"
       }
@@ -962,7 +962,7 @@
           598.0,
           1161
         ],
-        "path": "batch-08/turn-baby-pom-front-grounded-v2.png",
+        "path": "batch-08/turn-baby-pom-front-grounded-v2.webp",
         "sha": "9da684c98cf1614f3d4627bdcead90412e9fb3c3",
         "pose": "front"
       },
@@ -981,7 +981,7 @@
           526.0,
           1149
         ],
-        "path": "batch-12/turn-baby-pom-oblique.png",
+        "path": "batch-12/turn-baby-pom-oblique.webp",
         "sha": "17938bdc139a44fc33dfa3fb4b11f5862525ef07",
         "pose": "oblique"
       }
@@ -1025,7 +1025,7 @@
           590.0,
           1150
         ],
-        "path": "batch-05/turn-young-pom-front.png",
+        "path": "batch-05/turn-young-pom-front.webp",
         "sha": "357a236a5cecebf4537ad06f766454d05ec22ced",
         "pose": "front"
       },
@@ -1044,7 +1044,7 @@
           613.0,
           1134
         ],
-        "path": "batch-05/turn-young-pom-oblique.png",
+        "path": "batch-05/turn-young-pom-oblique.webp",
         "sha": "b5969b1f0b23a020818a859270d256ea93951c8f",
         "pose": "oblique"
       }
@@ -1088,7 +1088,7 @@
           567.0,
           1164
         ],
-        "path": "batch-09/turn-baby-ragdoll-front.png",
+        "path": "batch-09/turn-baby-ragdoll-front.webp",
         "sha": "4b54d4857e3ace68e8f520b55045c4bc9a9b63bd",
         "pose": "front"
       }
@@ -1132,7 +1132,7 @@
           451.0,
           1176
         ],
-        "path": "batch-06/turn-young-ragdoll-front.png",
+        "path": "batch-06/turn-young-ragdoll-front.webp",
         "sha": "d59c97021c095b769856525ba6afe8307a77f0fe",
         "pose": "front"
       },
@@ -1151,7 +1151,7 @@
           448.0,
           1189
         ],
-        "path": "batch-06/turn-young-ragdoll-oblique.png",
+        "path": "batch-06/turn-young-ragdoll-oblique.webp",
         "sha": "eb5fa3b1ddbf53051e37e7b47ac776997988b314",
         "pose": "oblique"
       }
@@ -1195,7 +1195,7 @@
           604.0,
           1152
         ],
-        "path": "batch-09/turn-baby-shihtzu-front.png",
+        "path": "batch-09/turn-baby-shihtzu-front.webp",
         "sha": "e324f3a8cef67208d5c857dd3d2f1a904692fcca",
         "pose": "front"
       }
@@ -1239,7 +1239,7 @@
           595.0,
           1130
         ],
-        "path": "batch-07/turn-young-shihtzu-front.png",
+        "path": "batch-07/turn-young-shihtzu-front.webp",
         "sha": "ea3d8661351be426ba382b936d91defb8fec3196",
         "pose": "front"
       },
@@ -1258,7 +1258,7 @@
           604.0,
           1142
         ],
-        "path": "batch-07/turn-young-shihtzu-oblique.png",
+        "path": "batch-07/turn-young-shihtzu-oblique.webp",
         "sha": "2e2d99d9f741b359589a88fb732ae1441942947b",
         "pose": "oblique"
       }
@@ -1302,7 +1302,7 @@
           601.0,
           1143
         ],
-        "path": "batch-09/turn-baby-siamese-front.png",
+        "path": "batch-09/turn-baby-siamese-front.webp",
         "sha": "031215192d09e32eea117a4df257e81310520401",
         "pose": "front"
       }
@@ -1346,7 +1346,7 @@
           530.0,
           1183
         ],
-        "path": "batch-07/turn-young-siamese-front.png",
+        "path": "batch-07/turn-young-siamese-front.webp",
         "sha": "1633472fab4aa421b100747b5134bbbed731aa72",
         "pose": "front"
       },
@@ -1365,7 +1365,7 @@
           512.0,
           1187
         ],
-        "path": "batch-07/turn-young-siamese-oblique.png",
+        "path": "batch-07/turn-young-siamese-oblique.webp",
         "sha": "57135af665bddcd17dca3ce4616743dd3d071ee9",
         "pose": "oblique"
       }
@@ -1453,7 +1453,7 @@
           623.0,
           1177
         ],
-        "path": "batch-12/turn-young-white-poodle-front-v2.png",
+        "path": "batch-12/turn-young-white-poodle-front-v2.webp",
         "sha": "e122080244056e93f9dc81bee6539b0df6747ebc",
         "pose": "front"
       }
@@ -1497,7 +1497,7 @@
           624.0,
           1165
         ],
-        "path": "batch-02/native1254-yorkie-front.png",
+        "path": "batch-02/native1254-yorkie-front.webp",
         "sha": "83d1b589f8deca9a5fb54c30158a09e68cdd8c35",
         "pose": "front"
       }
@@ -1541,7 +1541,7 @@
           606.0,
           1139
         ],
-        "path": "batch-08/turn-young-yorkie-front.png",
+        "path": "batch-08/turn-young-yorkie-front.webp",
         "sha": "1ff2762a89a05dd9b268b0ef836d2de3ee51e17f",
         "pose": "front"
       },
@@ -1560,7 +1560,7 @@
           622.0,
           1121
         ],
-        "path": "batch-08/turn-young-yorkie-oblique.png",
+        "path": "batch-08/turn-young-yorkie-oblique.webp",
         "sha": "1b3b1a8bfb9d0f05cc28b542c81e978c1138711a",
         "pose": "oblique"
       }

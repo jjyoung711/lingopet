@@ -41,7 +41,7 @@
     const definition = trial || data.actions?.[`${breed}@${age}`]?.[kind];
     if (!definition || definition.frames.length < 6) throw new Error('Feeding frame sequence is incomplete');
     const native = (await nativeManifest())?.[`${breed}@${age}`]?.[kind];
-    if (native?.frames?.length >= 6) {
+    if (native?.frames?.length >= 6) for (let tries = 0; tries < 2; tries++) {      // 그림을 못 받으면 한 번 더 (옛 예비 그림은 용량 때문에 뺌)
       try {
         const paths = [...new Set(native.frames.map(f => f.native?.src).filter(Boolean))];
         const images = new Map(await Promise.all(paths.map(async path => {
@@ -51,7 +51,7 @@
         })));
         return {...definition,...native, hold:native.hold || null, jaw:null, gptNative:true, images,
           image:images.values().next().value, size:images.values().next().value.naturalWidth, grid:[1,1], padding:0, breed,age,kind};
-      } catch (e) { console.warn('Full feeding cel unavailable; original fallback',breed,age,kind); }
+      } catch (e) { console.warn('Full feeding cel unavailable',breed,age,kind); }
     }
     const {size, sequence} = data, grid = definition.grid || data.grid;
     const padding = definition.padding ?? data.padding ?? 0;

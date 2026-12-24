@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.77.29', pend = false, busy = false;
+  var APPV = '12.77.30', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -2719,7 +2719,7 @@ button.pr-g:active{transform:translateY(1px)}
 .walk-msg{min-height:1.4em;margin:12px 0 4px;font:700 14px/1.4 var(--font-ui);color:#2E8A57;text-align:center}
 .walk-msg.warn{color:#C2453E}
 .walk-go{display:block;width:100%;margin-top:6px}
-.walk-go[disabled]{opacity:.45}
+.walk-go[disabled],.walk-go[aria-disabled]{opacity:.45}
 .mi-art.lsh{display:grid;place-items:center;background:#F6F3EE}
 .sh-leash .sh-ic{display:grid;place-items:center}
 .walk{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:4px 0 14px}
@@ -3380,7 +3380,7 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 #btnMenu:active{transform:scale(.94)}
 /* 243단계: 펫 말풍선 — 긴 말은 두 줄 · 방 안에 머물게 옆으로 (꼬리는 펫 위) */
 .bubble.wrap{white-space:normal;width:max-content;max-width:min(210px,62vw);text-align:center;line-height:1.3}
-.bubble{transform:translate(calc(-50% + var(--bx,0px)),6px) scale(.9);transition:opacity .25s}
+.bubble{width:max-content;text-align:center;transform:translate(calc(-50% + var(--bx,0px)),6px) scale(.9);transition:opacity .25s}
 .bubble.show{transform:translate(calc(-50% + var(--bx,0px)),0) scale(1)}
 .bubble::after{margin-left:calc(-8px + var(--btail,0px))}
 /* 245단계: 놀이 자세 (시트 3열×2행에서 한 칸) */
@@ -5635,7 +5635,8 @@ svg.il.zv image{image-rendering:auto}
 .pk-sh-none{grid-column:1/-1;display:grid;place-items:center;color:#B8C0BC;padding:18px 0}
 .pk-sh-none svg{width:40px;height:40px}
 /* 상점: Room · Yard · Beach · Camp */
-.pk-places{margin-bottom:6px}
+.pk-places{display:flex;gap:6px;margin-bottom:6px}
+.pk-places .pl-ic{flex:0 1 58px;min-width:0}
 .pk-tier .tier-art img{display:block;max-width:100%;max-height:100%;object-fit:contain}
 .pk-tier .st-in[disabled]{opacity:1}
 @media (prefers-reduced-motion:reduce){.pk-track,.pk-card,.pk-pick .pk-shade,.pk-ball{transition:none!important}}
@@ -6560,6 +6561,9 @@ body.du-on #subbar .pnum{display:none}
 .ch-sug button,.ch-stk button{background:#E4ECDF}
 .ch-sug button+button{margin-left:2px}
 .rk-hall{touch-action:pan-y}      /* 312단계: 좌우로 밀어 All ↔ Chats */
+/* 가구 탭: 화면 밖 줄은 그리지 않음 (탭 열 때 멈춤 방지) */
+.shop-body .sh-line{content-visibility:auto;contain-intrinsic-size:auto 420px}
+
 /* Immediate press feedback for controls missing their own press styling. Do not
    change action handlers, placement transforms, or tap/hold hit targets. */
 :where(.dc-prev,.dc-apply,.sh-tier .st-in,.sh-tier .pl,.shop .go-room,.shop .go-mine,.slot-opt,.sty-chip:not(.pl-ic),.sh-tabs:not(.ic) button,.bth-msg .tshop):not(:disabled):not([aria-disabled="true"]){
@@ -6643,23 +6647,20 @@ body.du-on #subbar .pnum{display:none}
 .app[data-screen="room"] #titleText{white-space:nowrap!important;display:block!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:440px){
   .app[data-screen="bathroom"] .titlebar,.app[data-screen="village"] .titlebar,.app[data-screen="farm"] .titlebar,.app[data-screen="album"] .titlebar{
-    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto;align-items:center;gap:5px 4px;
+    display:grid;grid-template-columns:1fr auto auto auto;grid-template-rows:auto auto;align-items:center;gap:5px 6px;
   }
   .app[data-screen="bathroom"] .titlebar>.logo,.app[data-screen="village"] .titlebar>.logo,.app[data-screen="farm"] .titlebar>.logo,.app[data-screen="album"] .titlebar>.logo{
-    grid-row:1;grid-column:2/6;justify-self:center;max-width:100%;min-width:0;width:max-content;flex:none;margin:0;padding:6px 10px;
+    grid-row:1;grid-column:1/-1;justify-self:center;max-width:calc(100% - 88px);min-width:0;width:max-content;flex:none;margin:0;padding:6px 10px;
   }
   .app[data-screen="bathroom"] #titleText,.app[data-screen="village"] #titleText,.app[data-screen="farm"] #titleText,.app[data-screen="album"] #titleText{
     display:block!important;white-space:nowrap!important;visibility:visible!important;overflow:hidden;text-overflow:ellipsis;font-size:16px!important;line-height:1.15!important;
   }
-  .app[data-screen="bathroom"] #btnBack,.app[data-screen="village"] #btnBack,.app[data-screen="farm"] #btnBack,.app[data-screen="album"] #btnBack{grid-row:1;grid-column:1;justify-self:start}
-  .app[data-screen="bathroom"] #btnMenu,.app[data-screen="village"] #btnMenu,.app[data-screen="farm"] #btnMenu,.app[data-screen="album"] #btnMenu{grid-row:1;grid-column:6;justify-self:end}
-  .app[data-screen="bathroom"] #tools,.app[data-screen="village"] #tools,.app[data-screen="farm"] #tools,.app[data-screen="album"] #tools{grid-row:2;grid-column:1/3;justify-self:start;min-width:0}
-  .app[data-screen="bathroom"] #btnWork,.app[data-screen="village"] #btnWork,.app[data-screen="farm"] #btnWork,.app[data-screen="album"] #btnWork{grid-row:2;grid-column:3;justify-self:center}
-  .app[data-screen="bathroom"] #btnPet,.app[data-screen="village"] #btnPet,.app[data-screen="farm"] #btnPet,.app[data-screen="album"] #btnPet{grid-row:2;grid-column:4;justify-self:center}
-  .app[data-screen="bathroom"] #btnMe,.app[data-screen="village"] #btnMe,.app[data-screen="farm"] #btnMe,.app[data-screen="album"] #btnMe{grid-row:2;grid-column:5/7;justify-self:end}
-  .app[data-screen="album"] #btnWork{grid-column:1/3;justify-self:center}
-  .app[data-screen="album"] #btnPet{grid-column:3/5;justify-self:center}
-  .app[data-screen="album"] #btnMe{grid-column:5/7;justify-self:center}
+  .app[data-screen="bathroom"] #btnBack,.app[data-screen="village"] #btnBack,.app[data-screen="farm"] #btnBack,.app[data-screen="album"] #btnBack{grid-row:1;grid-column:1/-1;justify-self:start}
+  .app[data-screen="bathroom"] #btnMenu,.app[data-screen="village"] #btnMenu,.app[data-screen="farm"] #btnMenu,.app[data-screen="album"] #btnMenu{grid-row:1;grid-column:1/-1;justify-self:end}
+  .app[data-screen="bathroom"] #tools,.app[data-screen="village"] #tools,.app[data-screen="farm"] #tools,.app[data-screen="album"] #tools{grid-row:2;grid-column:1;justify-self:start;min-width:0}
+  .app[data-screen="bathroom"] #btnWork,.app[data-screen="village"] #btnWork,.app[data-screen="farm"] #btnWork,.app[data-screen="album"] #btnWork{grid-row:2;grid-column:2;justify-self:center}
+  .app[data-screen="bathroom"] #btnPet,.app[data-screen="village"] #btnPet,.app[data-screen="farm"] #btnPet,.app[data-screen="album"] #btnPet{grid-row:2;grid-column:3;justify-self:center}
+  .app[data-screen="bathroom"] #btnMe,.app[data-screen="village"] #btnMe,.app[data-screen="farm"] #btnMe,.app[data-screen="album"] #btnMe{grid-row:2;grid-column:4;justify-self:end}
 }
 </style>
 <!-- LingoPet paw jewel box v1 -->
@@ -13011,6 +13012,7 @@ const Pet = (() => {
   })();
   const deviceSounds = {};
   DeviceSounds.all().then((m) => { for (const k in m || {}) if (m[k]) { deviceSounds[k] = true; Sound.setClip(k, m[k]); } }).catch(() => {});
+  const decoThumbs = {};
   const decoPic = (it) => decoImg(it, (Pet.S.dog && BREEDS[Pet.S.dog.breed] && BREEDS[Pet.S.dog.breed].sp) || 'dog');      // 벽지 그림: 지금 키우는 동물의 것
 
   /* 펫 목소리: 강아지 짖음·고양이 야옹은 실제 녹음, 햄스터 찍찍·토끼 쿵은 짧은 효과음 */
@@ -17150,7 +17152,11 @@ const Pet = (() => {
           say(r.why === 'coins' ? `Need ${r.need} more coins.` : r.why === 'owned' ? 'You already have this.' : 'Please try again.', 'warn');
           if (r.why === 'coins') StudyCTA.nudge(v);
         }
-        const bgIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; bgIO.unobserve(el); el.style.backgroundImage = `url(${el.dataset.bg})`; }), { rootMargin: '240px 0px' }) : null;
+        const bgThumb = (u) => (decoThumbs[u] ||= fetch(u).then((r) => { if (!r.ok) throw Error(r.status); return r.blob(); }).then((b) => createImageBitmap(b, { resizeWidth: 640, resizeQuality: 'medium' })).then((m) => {
+          const c = document.createElement('canvas'); c.width = m.width; c.height = m.height; c.getContext('2d').drawImage(m, 0, 0); m.close();
+          return new Promise((ok) => c.toBlob((b) => ok(b ? URL.createObjectURL(b) : u), 'image/webp', 0.9));
+        }).catch(() => u));      // 카드에는 줄인 그림 (1668px 원본을 카드마다 풀면 탭이 0.5초 멈춤)
+        const bgIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; bgIO.unobserve(el); bgThumb(el.dataset.bg).then((u) => { el.style.backgroundImage = `url(${u})`; }); }), { rootMargin: '240px 0px' }) : null;
         const lazyBg = (el) => { if (!el) return; if (bgIO) bgIO.observe(el); else el.style.backgroundImage = `url(${el.dataset.bg})`; };
         function decoCard(it, i) {
           const d = Pet.deco(), own = Pet.ownsDeco(it.id), on = d[it.kind] === it.id, c = h('div', `tile-card sh-deco${on ? ' on' : ''}`);
@@ -22327,7 +22333,7 @@ const Pet = (() => {
           <div class="tile-card lsh-buy wk-bagc"><span class="wk-bagic" role="img" aria-label="Poop Bag">${BAG_IC}</span><span class="have" aria-label="You have ${bags}">×${bags}</span><button class="buy bag-b${bal < W.bag ? ' short' : ''}" type="button" aria-label="Buy a poop bag for ${W.bag} coins">${coinIc()}<span>${W.bag}</span></button></div>
         </div>
         <p class="walk-msg" role="status">${note || ''}</p>
-        <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' disabled'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${UIC('aff')}+${W.aff}</span></button>`;
+        <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' aria-disabled="true"'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${UIC('aff')}+${W.aff}</span></button>`;
       v.replaceChildren(sec);
       let lock = false;
       const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
@@ -22335,7 +22341,10 @@ const Pet = (() => {
       const lb = sec.querySelector('.lsh-b'); if (lb) lb.addEventListener('click', tap(() => { const r = Pet.leashBuy('mint', 'leash:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep(''); } else fail(r); }));
       sec.querySelector('.bag-b').addEventListener('click', tap(() => { const r = Pet.bagBuy('bag:' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 7)); if (r.ok) { Sound.cash(); prep(''); } else fail(r); }));
       const go = sec.querySelector('.walk-go');
-      go.addEventListener('click', () => { if (go.disabled) return; go.disabled = true; Sound.tap(); start(pend); });      // 연속으로 눌러도 산책은 하나
+      go.addEventListener('click', () => { if (go.disabled) return;
+        if (!own) { const W0 = PET_CONFIG.walk.price; if (bal < W0) fail({ why: 'coins', need: W0 - bal }); else Sound.error();      // 목줄이 없으면 죽은 단추처럼 두지 않고, 사야 할 목줄 칸이 흔들림
+          sec.querySelector('.lsh-buy').animate([{ transform: 'none' }, { transform: 'translateX(-7px) scale(1.04)' }, { transform: 'translateX(7px) scale(1.04)' }, { transform: 'translateX(-4px)' }, { transform: 'none' }], { duration: 420 }); return; }
+        go.disabled = true; Sound.tap(); start(pend); });      // 연속으로 눌러도 산책은 하나
     }
     /* ── 산책 (공통: 무대·배경·음악·완료) ── */
     function start(pend) {
@@ -22413,6 +22422,7 @@ const Pet = (() => {
       E.stage.classList.add('loading');
       Promise.all([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), Promise.race([fp.then((f) => { if (S && S.my === my) S.friend = f; }), new Promise((ok) => setTimeout(ok, 3000))])]).then(() => {
         if (!S || S.my !== my) return;
+        if (!imgs[0].naturalWidth) { prep('Please try again.'); return; }      // 펫 그림을 못 받으면 멈춘 화면 대신 준비 화면으로
         const run = W2 ? walkNew(E, W2, imgs[0], lsh, col, id, my) : walkOld(E, C, col, id, my);
         E.stage.classList.remove('loading');
         const bgLayout = () => {
@@ -31534,7 +31544,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.29'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.30'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

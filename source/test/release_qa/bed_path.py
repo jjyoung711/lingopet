@@ -35,7 +35,7 @@ async def main():
                 for _ in range(80):
                     await pg.wait_for_timeout(120)
                     if await pg.evaluate('()=>window.__onBed'): on = True; break
-                await pg.wait_for_timeout(900); await pg.evaluate("()=>{window.__bpWake=window.__bp.length;window.__petNap(false)}"); await pg.wait_for_timeout(2600)
+                await pg.wait_for_timeout(900); await pg.evaluate("()=>{window.__bpWake=window.__bp.length;window.__safeRoomRoutes=[];window.__petNap(false)}"); await pg.wait_for_timeout(2600)
                 T, W = await pg.evaluate('()=>[window.__bp,window.__bpWake]')
                 start = {i for i in T[0][5]}      # already standing in it at the start: leaving is allowed
                 first = next((i for i, s in enumerate(T) if s[3]), len(T))
@@ -44,8 +44,10 @@ async def main():
                     end = min(first + 40, W - 1); jump = round(abs(T[first][2] - T[end][2]))
                 after = [s for s in T[W:] if s[0] > T[W][0] + 640]      # past the hop off
                 off = sorted({i for s in after for i in s[5]})
+                walks = await pg.evaluate("()=>(window.__safeRoomRoutes||[]).map(r=>r.label)")
+                if 'house-approach' in walks: off = [i for i in off if i != HOUSE[sp]]      # idle pets sometimes choose to go into their house
                 fail = bool(go or off or jump > 75); bad += fail      # a longer hop flies over whatever stands between
-                rec = {'pet': pet, 'layout': name, 'onBed': on, 'crossedGoing': go, 'crossedLeaving': off, 'hopHeight': jump, 'endFeet': T[-1][2], 'errors': errs[-1:]}
+                rec = {'pet': pet, 'layout': name, 'onBed': on, 'crossedGoing': go, 'crossedLeaving': off, 'walks': walks, 'hopHeight': jump, 'endFeet': T[-1][2], 'errors': errs[-1:]}
                 (out / f'{br}-{st}-{name}.json').write_text(json.dumps({'rec': rec, 'trace': T})); print('FAIL' if fail else 'ok  ', json.dumps(rec), flush=True)
         await b.close()
     print('crossings', bad, 'errors', errs[:3]); sys.exit(bool(bad or errs))
