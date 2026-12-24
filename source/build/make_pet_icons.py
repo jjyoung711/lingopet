@@ -5,9 +5,9 @@ import os, json
 import numpy as np
 from PIL import Image, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = HERE + '/siteicons/pets/'
-IDS = ['pom', 'golden', 'shihtzu', 'maltese', 'greyhound', 'korshort', 'ragdoll', 'siamese', 'british', 'hamster', 'djungarian', 'lop', 'minirex', 'yorkie', 'jrt', 'chihuahua', 'giraffe', 'sloth']
+IDS = ['pom', 'golden', 'shihtzu', 'maltese', 'greyhound', 'korshort', 'ragdoll', 'siamese', 'british', 'hamster', 'djungarian', 'lop', 'minirex', 'yorkie', 'jrt', 'chihuahua', 'giraffe', 'sloth', 'capybara', 'panda', 'red_panda']
 T, B = (255, 206, 222), (255, 160, 192)
-ADJ = {'maltese': (1.3, 0, 0.03), 'pom': (0.8, 0, 0.07), 'sloth': (1.6, 0, 0), 'korshort': (1.2, 0, 0), 'siamese': (1.05, -0.02, 0)}      # 펫별 손질: (확대 배율, 가로 밀기, 세로 밀기) — 얼굴 비율이 다른 펫
+ADJ = {'capybara': (1.45, 0.05, 0.02), 'maltese': (1.3, 0, 0.03), 'pom': (0.8, 0, 0.07), 'sloth': (1.6, 0, 0), 'korshort': (1.2, 0, 0), 'siamese': (1.05, -0.02, 0)}      # 펫별 손질: (확대 배율, 가로 밀기, 세로 밀기) — 얼굴 비율이 다른 펫
 def src(i):
     p = '/home/claude/hub_originals/pets/' + i + '.webp'
     return Image.open(p if os.path.exists(p) else HERE + '/pets/' + i + '.webp').convert('RGBA')

@@ -785,7 +785,7 @@ const Pet = (() => {
     dry: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="32" width="12" height="28" rx="5" transform="rotate(10 24 46)" fill="#D95C82"/><circle cx="24" cy="24" r="17" fill="#F283A4"/><path d="M34 12l26 4v16l-26 4z" fill="#F283A4"/><rect x="56" y="14" width="6" height="20" rx="2" fill="#C94C73"/><circle cx="24" cy="24" r="8" fill="#FBD0DD"/><circle cx="24" cy="24" r="3" fill="#D95C82"/></svg>',
   };
   /* ── 먹기·마시기·청소 도구 그림: 펫마다 한 장 (acts/<id>.webp, 4열×6행, 한 칸 256px. 칸 정보는 ACT_META) ── */
-  const MOVE_IC = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="13" width="18" height="9" rx="3" fill="#F6C27A" stroke="#C98A3A" stroke-width="1.8"/><path d="M9 22v3M23 22v3" stroke="#C98A3A" stroke-width="2.2" stroke-linecap="round"/><g fill="none" stroke="#1F9E7D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v7M13 6l3-3 3 3"/><path d="M3 17h3M5 14.5 2.5 17 5 19.5"/><path d="M29 17h-3M27 14.5l2.5 2.5-2.5 2.5"/></g></svg>';      // 164단계: 가구 옮기기
+        // 164단계: 가구 옮기기
   const NO_FLIP = new Set(['jrt', 'chihuahua', 'giraffe', 'sloth', 'capybara', 'panda', 'red_panda']);      // 198단계: 기타 동물 3종도 왼쪽 걷기 전용 그림      // 80단계: 새 세 마리는 왼쪽 걷기 전용 그림이 있음      // 45단계: 좌우가 다른 무늬 → 뒤집지 않는 펫
   const ACT_BORROW = { maltese: 'golden', pom: 'golden', yorkie: 'golden', jrt: 'golden' };      // 29단계: 요키·잭 러셀은 그릇·도구 그림만 빌림 (몸은 자기 그림)      // 자기 시트가 없는 펫은 같은 종의 그릇·도구 그림만 빌림(몸은 자기 그림). 정글리안은 20단계에서 자기 시트가 생김
   const actId = (pid) => (ACT_META[pid] ? pid : ACT_BORROW[pid] || 'golden');
@@ -1535,12 +1535,7 @@ const Pet = (() => {
       }
       motion='';room.hop.classList.remove('step');paint();
     }
-    function moveMs(px, run, free) {      // 230단계: moveTo가 걸릴 시간 (붓기가 끝날 때 그릇에 닿게 걷기 시작을 맞춤)
-      if (free) { const W = stageBox().width, r = typeof free === 'number' ? free : reach() * 0.7; px = Math.max(r, Math.min(W - r, px)); } else px = clampX(px);
-      const dist = Math.abs(px - x); if (dist < 4) return 0;
-      const vw = Pet.view(), slow = vw && vw.low < 30 ? 0.55 : vw && vw.low < 60 ? 0.8 : 1;
-      return Math.max(250, dist / ((run ? 260 : 120) * slow) * 1000);
-    }
+    
     /* trial round-06 (Dot): solid floor furniture on the walking line is walked around, not through. If a floor piece
        stands on the pet's foot line between here and the target, the pet steps to the front of it (feet just below its
        base, so it is drawn in front), walks past, then steps back. No room in front → it passes behind instead. */
@@ -2476,33 +2471,7 @@ const Pet = (() => {
       if (window.__feed) window.__feed.liveFeet = room.dog.getBoundingClientRect().bottom - board.top;
       return true;
     }
-    function feedingTongue(host) {
-      const el = h('span', 'lp-feed-tongue');
-      el.hidden = true;
-      el.setAttribute('aria-hidden', 'true');
-      el.innerHTML = '<svg width="1" height="1" aria-hidden="true"><path fill="#EC8797"/><path fill="none" stroke="#F8B5BC" stroke-linecap="round"/></svg>';
-      host.append(el);
-      const [shape, shine] = el.querySelectorAll('path');
-      return {
-        el,
-        draw(mouth, target, width, facing, nozzle, extent, fat = 1) {
-          const dx = target[0] - mouth[0], dy = target[1] - mouth[1], dist = Math.hypot(dx,dy);
-          const length = Math.min(width * (nozzle ? .047 : .067), Math.max(width * .027, dist + width * .022)) * extent;
-          const thick = clamp2(width * .009 * fat, [.65, 2 * fat]);
-          const xDirection = dist > 2 ? dx / dist : facing * .48;
-          const yDirection = dist > 2 ? dy / dist : nozzle ? -.32 : .87;
-          const turn = Math.atan2(yDirection,xDirection) * 180 / Math.PI;
-          el.hidden = false;
-          el.style.left = mouth[0] + 'px';
-          el.style.top = mouth[1] + 'px';
-          el.style.transform = `rotate(${turn}deg)`;
-          shape.setAttribute('d', `M -1,${-thick} Q ${length*.58},${-thick*1.25} ${length},${-thick*.72} Q ${length+thick},0 ${length},${thick*.72} Q ${length*.59},${thick*1.08} -1,${thick*.78} Z`);
-          shine.setAttribute('d', `M ${length*.35},${-.35*thick} Q ${length*.62},${-.55*thick} ${length*.80},${-.28*thick}`);
-          shine.setAttribute('stroke-width', String(Math.max(.4,thick*.32)));
-          return [mouth[0]+xDirection*(length+thick*.45),mouth[1]+yDirection*(length+thick*.45)];
-        }
-      };
-    }
+    
     async function prepareFeedingArt(kind) {
       const age = Baby.stage() === 'baby' ? 'baby' : 'young';
       const frames = window.LingoPetFeedingFrames;

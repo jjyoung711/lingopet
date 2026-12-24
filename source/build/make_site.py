@@ -8,7 +8,7 @@ PIDS = 'british chihuahua djungarian giraffe golden greyhound hamster jrt korsho
 WALK = PIDS      # 빠지면 그 동물의 산책이 줄만 나오고 멈춤
 def files():
     L = []
-    for d in ('acc', 'acts', 'bowl2', 'clips', 'deco', 'deco2', 'dj', 'hero', 'journey', 'sprites', 'jv', 'grad', 'baby', 'art', 'pc', 'play', 'gift'):      # 245단계: 놀이 자세 (play/)      # 228단계: 포토카드 504칸 (pc/)      # 189단계: 졸업 그림 (grad/)      # 170단계: 일본어 Vocabulary 그림 (jv/<묶음>/)      # 132단계: 하위 폴더(journey/train · journey/ride)도
+    for d in ('acc', 'acts', 'bowl2', 'clips', 'deco', 'deco2', 'dj', 'journey', 'sprites', 'jv', 'grad', 'baby', 'art', 'pc', 'play', 'gift'):      # 245단계: 놀이 자세 (play/)      # 228단계: 포토카드 504칸 (pc/)      # 189단계: 졸업 그림 (grad/)      # 170단계: 일본어 Vocabulary 그림 (jv/<묶음>/)      # 132단계: 하위 폴더(journey/train · journey/ride)도
         for root_, _ds, fs in os.walk(HERE + '/' + d):
             L += [os.path.relpath(os.path.join(root_, f), HERE) for f in sorted(fs) if not f.endswith('.json')]
     L += sorted(os.path.relpath(f, HERE) for f in glob.glob(HERE + '/basic/be*.webp')) + [f'bgm/{n}.mp3' for n in ('adventure', 'citypop', 'lofi', 'jazz', 'kpop', 'kfolk', 'game-yut', 'game-omok', 'game-lingocard', 'game-gostop', 'game-hail')]      # game-*: 12.77.5 게임 전용 곡

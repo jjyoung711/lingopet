@@ -428,6 +428,7 @@
 .pr-room .rm-ent:active{transform:scale(.96)}
 .pr-room .rm-ent .n{position:absolute;top:4px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2FB58E;color:#fff;font:800 11px/20px var(--font-ui);text-align:center;box-shadow:0 2px 5px -2px rgba(0,0,0,.4);pointer-events:none}
 .pr-room .rm-ent .n:empty{display:none}
+@media (max-width:345px){.pr-room .rm-ent.bath .n{right:auto;left:-6px}}
 .pr-room .rm-ent.empty .n{background:#B7BEC4}
 .pr-room .rm-ent.care-hint{animation:care-bob .5s cubic-bezier(.3,1.6,.5,1) var(--hd,0ms) 3}
 .pr-room .pr-dmenu{position:absolute;z-index:27;display:flex;gap:4px;padding:8px 10px;border-radius:22px;background:rgba(255,255,255,.98);box-shadow:0 6px 22px -8px rgba(38,48,58,.55);translate:0 -100%;transform-origin:50% 100%;animation:af-pop .2s cubic-bezier(.3,1.5,.5,1)}

@@ -26,6 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # source/ 는 소스 보관용이라 공개 사이트에서 뺌 (Pages 한도 1GB)
+      # 개발용 주석을 뺀 index.html로 공개 (받는 양 약 13% 감소, 실패하면 원본 그대로)
+      - run: node source/tools/strip_comments.cjs index.html
       - run: rm -rf source && du -sh .
       - uses: actions/upload-pages-artifact@v3
         with:
