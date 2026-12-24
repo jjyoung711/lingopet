@@ -29,7 +29,7 @@ export function createNetwork(options = {}) {
     const headers = { apikey: KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' };
     if (url.includes('/functions/v1/')) headers['x-region'] = 'us-east-1';
     let r;
-    try { r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body || {}), cache: 'no-store' }); } catch { throw err(0, '인터넷 연결을 확인해 주세요.'); }
+    try { r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body || {}), cache: 'no-store', signal: AbortSignal.timeout?.(15000) }); } catch { throw err(0, '인터넷 연결을 확인해 주세요.'); }
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw err(r.status, data.error || data.message || '잠시 뒤에 다시 해 주세요.');
     return data;

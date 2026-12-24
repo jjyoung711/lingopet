@@ -102,6 +102,15 @@
   /* ───────── 공통 메뉴: Home · My Pet · Statistics 세 개만 ─────────
      · Home = 공부 항목·단원·게임 (7-Day Streak도 홈 화면 안)  · My Pet = 펫 방·돌보기·상점·꾸미기  · Statistics = 기록·통계
      · 설정(소리·계정)은 메뉴 항목이 아니라 홈 화면 맨 아래의 작은 버튼, 활동 시작 시각은 펫 방 안에서 */
+  /* 사기·적용·보관·시작 단추: 누르면 화면을 새로 그려 단추가 바뀌므로, 푹 눌리는 모습을 먼저 보여 준 뒤 실행 (소리를 꺼도 눌린 걸 알 수 있게) */
+  const pressing = new WeakSet(), PRESS_SEL = '.buy,.cta,.fm-sell,.wk-buybag,.gfp-go,.shop .tile-card button';
+  window.addEventListener('click', (e) => {
+    const el = e.isTrusted && e.target && e.target.closest && e.target.closest(PRESS_SEL); if (!el || el.disabled) return;
+    e.preventDefault(); e.stopImmediatePropagation(); if (pressing.has(el)) return;
+    pressing.add(el); const down = { translate: '0 3px', scale: '.92', filter: 'brightness(.88)' };
+    el.animate([down, Object.assign({ offset: 0.7 }, down), { translate: '0 0', scale: '1', filter: 'none' }], { duration: 230, easing: 'ease-out' });
+    setTimeout(() => { pressing.delete(el); if (el.isConnected) el.click(); }, 150);
+  }, true);
   /* 228단계: 테두리 없는 단추 — 누르면 톡 튀는 반응 (화면이 그대로일 때 보임) */
   document.addEventListener('click', (e) => { const el = e.target && e.target.closest && e.target.closest('.tile-card:not(.sh-care),.gcard,.ghost,.icon-btn,.it,.be-t'); if (!el) return; el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); setTimeout(() => el.classList.remove('tap'), 360); }, true);
   const MENU = [['settings', 'Settings']];      // Statistics는 방의 앨범 아래 Streak 불꽃으로 옮김      // 230단계: My Pet은 위쪽 펫 단추로만 (메뉴에서 뺌)      // 151단계: Study는 서류 가방 단추로만 (메뉴에서 뺌)      // 26단계: 펫 방이 첫 화면, 공부 목차는 'Study'      // Settings = 음량·음악·저장 안내 (화면을 옮기지 않고 그 자리에서 열림)
@@ -401,7 +410,7 @@
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.31'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.32'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

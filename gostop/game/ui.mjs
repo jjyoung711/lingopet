@@ -712,13 +712,15 @@ function drawInvite(it) {
   el.querySelector('[data-no]').onclick = async () => { dismissed = it.id; drawInvite(null); try { await net.respond(it.id, false); } catch (e) { flash(e.message); } };
   document.body.appendChild(el); inviteEl = el;
 }
+let netPrize = null;      // 이 판에서 받은 코인 (결과를 다시 그려도 한 번만 받고 그대로 보여 줌)
 function endSheetNet() {
   const res = S.result; if (!res) return;
   const me = res.winner === ME, nag = res.ending === 'nagari', gone = res.ending === 'left' || !oppMember, two = !!room && room.members.length === 2;
+  if (netPrize?.gid !== gid) netPrize = { gid, coins: nag || res.ending === 'left' ? 0 : Math.max(0, Number(host?.reward?.('net:' + gid, me ? 50 : 10)) || 0) };      // 오목처럼 이기면 50 · 지면 10 (나가리·기권은 없음, 하루 10판)
   const pw = res.powers || {}, PN = { shake_bomb: '흔들기·폭탄', three_plus_go: '3고 이상', gwang_bak: '광박', pi_bak: '피박', seven_animals: '열끗 7장', go_bak: '고박' };
   const tags = Object.entries(pw).filter(([, n]) => n).map(([k, n]) => `<span>${PN[k]}${n > 1 ? ' ×' + 2 ** n : ' ×2'}</span>`).join('');
   const head = res.ending === 'left' ? `<img class="face gone" src="${petImg(oppPet)}" alt=""><b>나갔어요</b>`
-    : `<img class="face" src="${petImg(nag ? myPet : me ? myPet : oppPet)}" alt=""><b>${nag ? '나가리' : me ? '이겼어요' : '졌어요'}</b>${nag ? '' : `<p class="pt">${res.score}점</p>`}${res.ending === 'chongtong' ? '<div class="pw"><span>총통</span></div>' : tags ? `<div class="pw">${tags}</div>` : ''}`;
+    : `<img class="face" src="${petImg(nag ? myPet : me ? myPet : oppPet)}" alt=""><b>${nag ? '나가리' : me ? '이겼어요' : '졌어요'}</b>${nag ? '' : `<p class="pt">${res.score}점</p>`}${netPrize.coins ? `<p class="coin"><i></i>+${netPrize.coins}</p>` : ''}${res.ending === 'chongtong' ? '<div class="pw"><span>총통</span></div>' : tags ? `<div class="pw">${tags}</div>` : ''}`;
   const s = sheet(`<div class="end">${head}
     <div class="row">${two && !gone ? '<button class="again" type="button" data-a="again">한 판 더</button>' : ''}<button class="small" type="button" data-a="exit" aria-label="나가기">${IC.no}</button></div></div>`, 'center');
   const ag = s.querySelector('[data-a="again"]');

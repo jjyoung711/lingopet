@@ -61,7 +61,7 @@
       const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
       let r, j = null;
       try {
-        r = await fetch(C.url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok, apikey: C.key }, body: JSON.stringify(body), signal: ctl.signal });
+        r = await fetch(C.url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok, apikey: C.key, 'x-region': 'us-east-1' }, body: JSON.stringify(body), signal: ctl.signal });
         try { j = await r.json(); } catch (e) { j = null; }
       } catch (e) { const n = new Error('net'); n.code = 'net'; throw n; } finally { clearTimeout(to); }
       if (r.ok && j && j.ok) return j;

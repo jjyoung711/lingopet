@@ -70,4 +70,5 @@
     ['여기로 가기', 'Go here'], ['확인 중', 'Checking'], ['연결 없음', 'Not connected'], ['상태 확인', 'Check status'],
     ['먼저 갈기', 'Plow first'], ['이미 심었어요', 'Already planted'],
       ['윷놀이', 'Yut'], ['고스톱', 'Go-Stop'], ['오목', 'Omok'], ['링고카드', 'LingoCard'],
+      ['수락', 'Accept'], ['거절', 'Decline'], ['{0}님의 윷놀이 초대', '{0} · Yut'], ['{0}님의 고스톱 초대', '{0} · Go-Stop'], ['{0}님의 오목 초대', '{0} · Omok'], ['{0}님의 링고카드 초대', '{0} · LingoCard'],
   ]);

@@ -83,8 +83,12 @@
         const go = el.querySelector('.fs-go'); if (go.disabled) return; if (Pet.sentToday()) { bye(); toast(`${IC.send}<b>1 / day · 🌙 Tomorrow</b>`); return; } go.disabled = true; Sound.tap();
         try {
           const nick = (Pet.S.profile && Pet.S.profile.nick) || 'Player';
-          const id = await Cloud.sendPet(r.user_id, p, min, nick);
-          if (!id || !Pet.goOut({ id, host: r.user_id, hostNick: r.nick || '', to: Pet.now() + min * 60000 })) throw new Error('out');
+          let to = Pet.now() + min * 60000;
+          const id = await Cloud.sendPet(r.user_id, p, min, nick).catch(async (e) => {      // 지난번에 보내진 것이면 그 외출을 이어 감
+            const o = /already out/.test((e && e.message) || '') && await Cloud.myOuting(); if (!o || o.host !== r.user_id) throw e;
+            to = Date.parse(o.ends_at); return o.id;
+          });
+          if (!id || !Pet.goOut({ id, host: r.user_id, hostNick: r.nick || '', to })) throw new Error('out');
           try { Cloud.push(); } catch (e) { /* 무시 */ }
           bye(); try { Sound.fanfare ? Sound.fanfare() : Sound.success(); } catch (e) { /* 무시 */ }
           toast(`${Rank.petFig(p, 'fr-tfig')}<b>${fEsc(p.name)} → ${fEsc(r.nick || '')}</b>`, 3200);
@@ -97,13 +101,12 @@
     let finishing = false;
     async function finish(early) {
       const o = Pet.S && Pet.S.out; if (!o || finishing) return; finishing = true;
-      let n = 0; try { if (signed()) { const x = await Cloud.endOuting(o.id); n = x > 0 ? x : 0; } } catch (e) { n = 0; }
+      let n = 0; try { if (signed()) { const x = await Cloud.endOuting(o.id); n = x > 0 ? x : 0; } } catch (e) { if (early) { finishing = false; toast('↻'); return; } n = 0; }      // 부르기가 서버에 안 닿으면 그대로 둠 (양쪽 방에 같이 있지 않게)
       const r = Pet.comeBack(n); finishing = false; if (!r) return;
       const D = Pet.S.dog; try { Sound.success(); } catch (e) { /* 무시 */ }
       toast(`${IC.heart}<b>${fEsc(D ? D.name : '')} 🏠${r.bonus ? ` ♥ +${r.bonus}` : ''}</b>`, 3400);
       try { Cloud.push(); } catch (e) { /* 무시 */ }
       if (typeof Room !== 'undefined' && document.getElementById('app').dataset.screen === 'room') Shell.go(Room, {});
-      void early;
     }
     const hms = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60; return (hh ? hh + ':' + String(mm).padStart(2, '0') : String(mm)) + ':' + String(ss).padStart(2, '0'); };
     /* ── 내 방 (Room이 부름): 외출 중이면 빈 방 + 남은 시간 · 친구 펫 손님 ── */
@@ -132,7 +135,7 @@
     function room(E, sec) {
       if (!E || !sec) return;
       lastRoom = { E, sec }; takePats();
-      if (!hooked && typeof Cloud !== 'undefined') { hooked = true; Cloud.onChange((st) => { if (st === 'in' && lastRoom && lastRoom.sec.isConnected) guestsIn(lastRoom.E, lastRoom.sec); }); }      // 로그인이 늦게 끝나도 손님 펫이 보이게
+      if (!hooked && typeof Cloud !== 'undefined') { hooked = true; Cloud.onChange((st) => { if (st === 'in' && lastRoom && lastRoom.sec.isConnected) { guestsIn(lastRoom.E, lastRoom.sec); takePats(); } }); }      // 로그인이 늦게 끝나도 손님 펫이 보이고 쓰다듬은 애정이 들어오게
       if (Pet.outStale()) { finish(false); return; }
       const o = Pet.outNow();
       if (o) {
@@ -149,7 +152,7 @@
           setTimeout(love, 8000);
         };
         love();
-        card.querySelector('.fo-back').addEventListener('click', () => { Sound.tap(); clearInterval(tick); finish(true); });
+        card.querySelector('.fo-back').addEventListener('click', () => { Sound.tap(); finish(true); });
         card.querySelector('.fo-visit').addEventListener('click', async (ev) => {      // 262단계: 내 펫이 놀러 간 친구 방 구경 (Back과 떨어져 있어 잘못 누르기 어려움)
           const b = ev.currentTarget; if (b.disabled) return; b.disabled = true; Sound.tap();
           try { const rows = await Cloud.boardOf([o.host]); const r = rows && rows[0]; if (r) { Shell.go(Rank.Visit, Object.assign({ home: true }, r)); return; } } catch (e) { /* 무시 */ }

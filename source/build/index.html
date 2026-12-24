@@ -9210,6 +9210,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['여기로 가기', 'Go here'], ['확인 중', 'Checking'], ['연결 없음', 'Not connected'], ['상태 확인', 'Check status'],
     ['먼저 갈기', 'Plow first'], ['이미 심었어요', 'Already planted'],
       ['윷놀이', 'Yut'], ['고스톱', 'Go-Stop'], ['오목', 'Omok'], ['링고카드', 'LingoCard'],
+      ['수락', 'Accept'], ['거절', 'Decline'], ['{0}님의 윷놀이 초대', '{0} · Yut'], ['{0}님의 고스톱 초대', '{0} · Go-Stop'], ['{0}님의 오목 초대', '{0} · Omok'], ['{0}님의 링고카드 초대', '{0} · LingoCard'],
   ]);
   /* 대조표 5 — 보석함 · 클럽 · 옷장 · 피크닉 · 햄스터 돌봄 · 퀘스트 · 순위 · 말풍선 · 상태 알림 등 (영어 → 한국어) */
   Lang.add([
@@ -20355,7 +20356,7 @@ const Pet = (() => {
       const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
       let r, j = null;
       try {
-        r = await fetch(C.url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok, apikey: C.key }, body: JSON.stringify(body), signal: ctl.signal });
+        r = await fetch(C.url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok, apikey: C.key, 'x-region': 'us-east-1' }, body: JSON.stringify(body), signal: ctl.signal });
         try { j = await r.json(); } catch (e) { j = null; }
       } catch (e) { const n = new Error('net'); n.code = 'net'; throw n; } finally { clearTimeout(to); }
       if (r.ok && j && j.ok) return j;
@@ -24547,9 +24548,14 @@ const Pet = (() => {
       if (!loading) loading = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'supabase.js'; s.async = true; s.onload = () => ok(); s.onerror = () => { loading = null; no(new Error('load')); }; document.head.appendChild(s); });
       return loading;
     }
+    const timed = (u, o) => {      // 연결이 어중간하게 멈추면 20초(파일은 60초) 뒤 실패로 처리 — 저장·채팅이 끝없이 기다리지 않게
+      if (o && o.signal) return fetch(u, o);
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), /\/storage\//.test(String(u && u.url || u)) ? 60000 : 20000);
+      return fetch(u, Object.assign({}, o, { signal: ctl.signal })).finally(() => clearTimeout(t));
+    };
     async function client() {
       await lib();
-      if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'lp-auth' } });
+      if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { global: { fetch: timed }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'lp-auth' } });
       return sb;
     }
     const returning = () => /[?&]code=/.test(location.search) || /[?&#]error(_description)?=/.test(location.search + location.hash);
@@ -24746,6 +24752,10 @@ const Pet = (() => {
       const c = await client(); const { data, error } = await c.from('outings').select('id,owner,owner_nick,pet,ends_at,pets').eq('host', user.id).eq('status', 'out').gt('ends_at', new Date().toISOString());
       if (error) throw error; return data || [];
     }
+    async function myOuting() {      // 서버가 알고 있는 지금 내 펫의 외출 (보내기 대답만 끊겼을 때 이어 주기)
+      const c = await client(); const { data, error } = await c.from('outings').select('id,host,ends_at').eq('owner', user.id).eq('status', 'out').gt('ends_at', new Date().toISOString()).maybeSingle();
+      if (error) throw error; return data;
+    }
     async function outingPets(id) {      // 295단계: 내 펫이 놀러 가 있는 동안 친구가 쓰다듬은 수
       if (!user || !id) return null;
       const c = await client(); const { data, error } = await c.from('outings').select('pets,status').eq('id', id).maybeSingle(); if (error) throw error;
@@ -24771,7 +24781,7 @@ const Pet = (() => {
     const label = () => (user ? (user.email || 'Google account') : 'Sign in with Google');
     let fakeTok = '';      // 검사 전용: fake(사용자, 임시 토큰)으로만 채워짐 (밭 서버 호출 확인용, 서버가 어차피 토큰을 검증함)
     window.__cloud = { get user() { return user; }, get status() { return status; }, push, pull: () => (user ? pull() : null), fake: (u, tok) => { user = u; fakeTok = u && tok ? String(tok) : ''; status = u ? 'in' : 'out'; tell(); } };      // 확인용 (fake = 늦게 온 로그인 확인 흉내)
-    return { on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits, outingPets, fresh,
+    return { on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits, outingPets, myOuting, fresh,
       request: (id) => rpc('request_friend', { target: id }), answer: (id, ok) => rpc('answer_friend', { other: id, ok: !!ok }), unfriend: (id) => rpc('unfriend', { other: id }),
       sendPet: (host, pet, minutes, nick) => rpc('send_pet', { host_id: host, pet_info: pet, minutes, nick }),
       patPet: (host) => rpc('pat_pet', { host_id: host }), takePats: () => rpc('take_pats', {}),      // 298단계: 친구 펫 쓰다듬기 (+5 · 하루 4번) · 내 펫이 받은 쓰다듬기 가져오기
@@ -25403,8 +25413,12 @@ const Pet = (() => {
         const go = el.querySelector('.fs-go'); if (go.disabled) return; if (Pet.sentToday()) { bye(); toast(`${IC.send}<b>1 / day · 🌙 Tomorrow</b>`); return; } go.disabled = true; Sound.tap();
         try {
           const nick = (Pet.S.profile && Pet.S.profile.nick) || 'Player';
-          const id = await Cloud.sendPet(r.user_id, p, min, nick);
-          if (!id || !Pet.goOut({ id, host: r.user_id, hostNick: r.nick || '', to: Pet.now() + min * 60000 })) throw new Error('out');
+          let to = Pet.now() + min * 60000;
+          const id = await Cloud.sendPet(r.user_id, p, min, nick).catch(async (e) => {      // 지난번에 보내진 것이면 그 외출을 이어 감
+            const o = /already out/.test((e && e.message) || '') && await Cloud.myOuting(); if (!o || o.host !== r.user_id) throw e;
+            to = Date.parse(o.ends_at); return o.id;
+          });
+          if (!id || !Pet.goOut({ id, host: r.user_id, hostNick: r.nick || '', to })) throw new Error('out');
           try { Cloud.push(); } catch (e) { /* 무시 */ }
           bye(); try { Sound.fanfare ? Sound.fanfare() : Sound.success(); } catch (e) { /* 무시 */ }
           toast(`${Rank.petFig(p, 'fr-tfig')}<b>${fEsc(p.name)} → ${fEsc(r.nick || '')}</b>`, 3200);
@@ -25417,13 +25431,12 @@ const Pet = (() => {
     let finishing = false;
     async function finish(early) {
       const o = Pet.S && Pet.S.out; if (!o || finishing) return; finishing = true;
-      let n = 0; try { if (signed()) { const x = await Cloud.endOuting(o.id); n = x > 0 ? x : 0; } } catch (e) { n = 0; }
+      let n = 0; try { if (signed()) { const x = await Cloud.endOuting(o.id); n = x > 0 ? x : 0; } } catch (e) { if (early) { finishing = false; toast('↻'); return; } n = 0; }      // 부르기가 서버에 안 닿으면 그대로 둠 (양쪽 방에 같이 있지 않게)
       const r = Pet.comeBack(n); finishing = false; if (!r) return;
       const D = Pet.S.dog; try { Sound.success(); } catch (e) { /* 무시 */ }
       toast(`${IC.heart}<b>${fEsc(D ? D.name : '')} 🏠${r.bonus ? ` ♥ +${r.bonus}` : ''}</b>`, 3400);
       try { Cloud.push(); } catch (e) { /* 무시 */ }
       if (typeof Room !== 'undefined' && document.getElementById('app').dataset.screen === 'room') Shell.go(Room, {});
-      void early;
     }
     const hms = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60; return (hh ? hh + ':' + String(mm).padStart(2, '0') : String(mm)) + ':' + String(ss).padStart(2, '0'); };
     /* ── 내 방 (Room이 부름): 외출 중이면 빈 방 + 남은 시간 · 친구 펫 손님 ── */
@@ -25452,7 +25465,7 @@ const Pet = (() => {
     function room(E, sec) {
       if (!E || !sec) return;
       lastRoom = { E, sec }; takePats();
-      if (!hooked && typeof Cloud !== 'undefined') { hooked = true; Cloud.onChange((st) => { if (st === 'in' && lastRoom && lastRoom.sec.isConnected) guestsIn(lastRoom.E, lastRoom.sec); }); }      // 로그인이 늦게 끝나도 손님 펫이 보이게
+      if (!hooked && typeof Cloud !== 'undefined') { hooked = true; Cloud.onChange((st) => { if (st === 'in' && lastRoom && lastRoom.sec.isConnected) { guestsIn(lastRoom.E, lastRoom.sec); takePats(); } }); }      // 로그인이 늦게 끝나도 손님 펫이 보이고 쓰다듬은 애정이 들어오게
       if (Pet.outStale()) { finish(false); return; }
       const o = Pet.outNow();
       if (o) {
@@ -25469,7 +25482,7 @@ const Pet = (() => {
           setTimeout(love, 8000);
         };
         love();
-        card.querySelector('.fo-back').addEventListener('click', () => { Sound.tap(); clearInterval(tick); finish(true); });
+        card.querySelector('.fo-back').addEventListener('click', () => { Sound.tap(); finish(true); });
         card.querySelector('.fo-visit').addEventListener('click', async (ev) => {      // 262단계: 내 펫이 놀러 간 친구 방 구경 (Back과 떨어져 있어 잘못 누르기 어려움)
           const b = ev.currentTarget; if (b.disabled) return; b.disabled = true; Sound.tap();
           try { const rows = await Cloud.boardOf([o.host]); const r = rows && rows[0]; if (r) { Shell.go(Rank.Visit, Object.assign({ home: true }, r)); return; } } catch (e) { /* 무시 */ }
@@ -30675,6 +30688,15 @@ const Pet = (() => {
   /* ───────── 공통 메뉴: Home · My Pet · Statistics 세 개만 ─────────
      · Home = 공부 항목·단원·게임 (7-Day Streak도 홈 화면 안)  · My Pet = 펫 방·돌보기·상점·꾸미기  · Statistics = 기록·통계
      · 설정(소리·계정)은 메뉴 항목이 아니라 홈 화면 맨 아래의 작은 버튼, 활동 시작 시각은 펫 방 안에서 */
+  /* 사기·적용·보관·시작 단추: 누르면 화면을 새로 그려 단추가 바뀌므로, 푹 눌리는 모습을 먼저 보여 준 뒤 실행 (소리를 꺼도 눌린 걸 알 수 있게) */
+  const pressing = new WeakSet(), PRESS_SEL = '.buy,.cta,.fm-sell,.wk-buybag,.gfp-go,.shop .tile-card button';
+  window.addEventListener('click', (e) => {
+    const el = e.isTrusted && e.target && e.target.closest && e.target.closest(PRESS_SEL); if (!el || el.disabled) return;
+    e.preventDefault(); e.stopImmediatePropagation(); if (pressing.has(el)) return;
+    pressing.add(el); const down = { translate: '0 3px', scale: '.92', filter: 'brightness(.88)' };
+    el.animate([down, Object.assign({ offset: 0.7 }, down), { translate: '0 0', scale: '1', filter: 'none' }], { duration: 230, easing: 'ease-out' });
+    setTimeout(() => { pressing.delete(el); if (el.isConnected) el.click(); }, 150);
+  }, true);
   /* 228단계: 테두리 없는 단추 — 누르면 톡 튀는 반응 (화면이 그대로일 때 보임) */
   document.addEventListener('click', (e) => { const el = e.target && e.target.closest && e.target.closest('.tile-card:not(.sh-care),.gcard,.ghost,.icon-btn,.it,.be-t'); if (!el) return; el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); setTimeout(() => el.classList.remove('tap'), 360); }, true);
   const MENU = [['settings', 'Settings']];      // Statistics는 방의 앨범 아래 Streak 불꽃으로 옮김      // 230단계: My Pet은 위쪽 펫 단추로만 (메뉴에서 뺌)      // 151단계: Study는 서류 가방 단추로만 (메뉴에서 뺌)      // 26단계: 펫 방이 첫 화면, 공부 목차는 'Study'      // Settings = 음량·음악·저장 안내 (화면을 옮기지 않고 그 자리에서 열림)
@@ -30974,7 +30996,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.31'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.32'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

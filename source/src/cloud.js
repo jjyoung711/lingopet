@@ -20,9 +20,14 @@
       if (!loading) loading = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'supabase.js'; s.async = true; s.onload = () => ok(); s.onerror = () => { loading = null; no(new Error('load')); }; document.head.appendChild(s); });
       return loading;
     }
+    const timed = (u, o) => {      // 연결이 어중간하게 멈추면 20초(파일은 60초) 뒤 실패로 처리 — 저장·채팅이 끝없이 기다리지 않게
+      if (o && o.signal) return fetch(u, o);
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), /\/storage\//.test(String(u && u.url || u)) ? 60000 : 20000);
+      return fetch(u, Object.assign({}, o, { signal: ctl.signal })).finally(() => clearTimeout(t));
+    };
     async function client() {
       await lib();
-      if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'lp-auth' } });
+      if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { global: { fetch: timed }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'lp-auth' } });
       return sb;
     }
     const returning = () => /[?&]code=/.test(location.search) || /[?&#]error(_description)?=/.test(location.search + location.hash);
@@ -219,6 +224,10 @@
       const c = await client(); const { data, error } = await c.from('outings').select('id,owner,owner_nick,pet,ends_at,pets').eq('host', user.id).eq('status', 'out').gt('ends_at', new Date().toISOString());
       if (error) throw error; return data || [];
     }
+    async function myOuting() {      // 서버가 알고 있는 지금 내 펫의 외출 (보내기 대답만 끊겼을 때 이어 주기)
+      const c = await client(); const { data, error } = await c.from('outings').select('id,host,ends_at').eq('owner', user.id).eq('status', 'out').gt('ends_at', new Date().toISOString()).maybeSingle();
+      if (error) throw error; return data;
+    }
     async function outingPets(id) {      // 295단계: 내 펫이 놀러 가 있는 동안 친구가 쓰다듬은 수
       if (!user || !id) return null;
       const c = await client(); const { data, error } = await c.from('outings').select('pets,status').eq('id', id).maybeSingle(); if (error) throw error;
@@ -244,7 +253,7 @@
     const label = () => (user ? (user.email || 'Google account') : 'Sign in with Google');
     let fakeTok = '';      // 검사 전용: fake(사용자, 임시 토큰)으로만 채워짐 (밭 서버 호출 확인용, 서버가 어차피 토큰을 검증함)
     window.__cloud = { get user() { return user; }, get status() { return status; }, push, pull: () => (user ? pull() : null), fake: (u, tok) => { user = u; fakeTok = u && tok ? String(tok) : ''; status = u ? 'in' : 'out'; tell(); } };      // 확인용 (fake = 늦게 온 로그인 확인 흉내)
-    return { on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits, outingPets, fresh,
+    return { on, start, signIn, signOut, tap, label, G, push, wipe, top, rankOf, friends, boardOf, guests, visits, outingPets, myOuting, fresh,
       request: (id) => rpc('request_friend', { target: id }), answer: (id, ok) => rpc('answer_friend', { other: id, ok: !!ok }), unfriend: (id) => rpc('unfriend', { other: id }),
       sendPet: (host, pet, minutes, nick) => rpc('send_pet', { host_id: host, pet_info: pet, minutes, nick }),
       patPet: (host) => rpc('pat_pet', { host_id: host }), takePats: () => rpc('take_pats', {}),      // 298단계: 친구 펫 쓰다듬기 (+5 · 하루 4번) · 내 펫이 받은 쓰다듬기 가져오기
