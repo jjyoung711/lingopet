@@ -8,7 +8,7 @@ const HOLD = 3000;      // 설명 하나를 읽는 시간 — 바뀐 뒤 최소 
 let capAt = 0;
 const mark = (quiet) => { capAt = performance.now(); if (!quiet) { try { Snd.bell(1175, 0.05, 0.14); } catch (e) { /* 무시 */ } } };      // 설명이 바뀔 때 가벼운 딩 + 바뀐 시각 기록 (quiet: 소리 없이 시각만)
 const hold = (ms = HOLD) => wait(Math.max(0, ms - (performance.now() - capAt)));      // 설명이 바뀐 지 ms가 될 때까지 기다림
-const kc = (c) => { const k = document.createElement('i'); k.className = 'kc sc-' + c.s; k.innerHTML = `<img src="${ART(c)}" alt=""><b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`; return k; };      // 324: 게임 친구 칸과 같은 작은 카드
+const kc = (c) => { const k = document.createElement('i'); k.className = 'kc sc-' + c.s; k.innerHTML = `<img src="${ART(c)}" alt="">${c.r < 3 ? `<img class="pt" src="${ART(c)}" alt="">` : ''}<b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`; return k; };      // 324: 게임 친구 칸과 같은 작은 카드
 
 const ALT2 = {}, PETS = ['pom', 'golden', 'ragdoll', 'hamster', 'lop', 'korshort', 'capybara', 'shihtzu', 'siamese', 'panda', 'yorkie', 'red_panda']; let petK = 0;
 const nextPet = () => PETS[petK++ % PETS.length];      // 324: 예시 카드 동물을 돌아가며 (말티즈만 나오지 않게)      // 2성 예시는 네 그림을 돌아가며 (같은 그림 두 장이 나란히 안 보이게) · v7: FREE = [1성, 2성 ×4, 3성]
@@ -437,7 +437,7 @@ export function openTutorial(root, { onClose }) {
         const pw = h('div', 'trow tagged tpilew'); pw.dataset.tag = '카드 더미';
         const pile = h('span', 'pile pool zpile tbigpile'); pile.innerHTML = '<i></i><b>24</b>';
         const nx = h('span', 'nx'); pile.append(nx); pw.append(pile);
-        const nxc = (c) => { const e = h('span', 'nxc sc-' + c.s, `<img src="${ART(c)}" alt=""><i class="si">${SCENE_IC[c.s]}</i><b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`); nx.replaceChildren(e); return e; };
+        const nxc = (c) => { const e = h('span', 'nxc sc-' + c.s, `<img src="${ART(c)}" alt="">${c.r < 3 ? `<img class="pt" src="${ART(c)}" alt="">` : ''}<i class="si">${SCENE_IC[c.s]}</i><b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`); nx.replaceChildren(e); return e; };
         nxc(top);
         st.append(sh, pw); pg.stage.append(st);
         pg.cap.textContent = DECKCAP[0];

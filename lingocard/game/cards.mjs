@@ -43,7 +43,7 @@ export function cardEl(c, cls = '') {
   el.dataset.s = c.s; el.dataset.r = c.r;
   el.setAttribute('role', 'img');
   el.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성' + (titleOf(c) ? ', ' + titleOf(c) : ''));
-  el.innerHTML = `<img class="art" src="${ART(c)}" alt="" draggable="false" loading="eager" decoding="async"><span class="st">${('<img src="' + STAR + '" alt="">').repeat(c.r)}</span>`;
+  el.innerHTML = `<img class="art" src="${ART(c)}" alt="" draggable="false" loading="eager" decoding="async">${c.r < 3 ? `<img class="art pt" src="${ART(c)}" alt="">` : ''}<span class="st">${('<img src="' + STAR + '" alt="">').repeat(c.r)}</span>`;
   return el;
 }
 export function sceneBadge(s) {

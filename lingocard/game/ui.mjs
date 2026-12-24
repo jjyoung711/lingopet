@@ -125,7 +125,7 @@ function render(v, ev) {
       const kn = document.createElement('span'); kn.className = 'kn';
       x.known.forEach((c) => {      // 324: 가져간 카드를 작은 카드 그림으로 (컬러 테두리 + 별 수) — 알약은 너무 작아 못 알아봄
         const k = document.createElement('i'); k.className = 'kc sc-' + c.s + (ev && ev.kind === 'take' && ev.seat === i && ev.shelf && ev.shelf.id === c.id ? ' new' : '');
-        k.innerHTML = `<img src="${ART(c)}" alt="" draggable="false"><b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`; k.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성'); kn.append(k);      // 12.77.34: 숫자 대신 작은 별 (숫자는 장수처럼 보였음)
+        k.innerHTML = `<img src="${ART(c)}" alt="" draggable="false">${c.r < 3 ? `<img class="pt" src="${ART(c)}" alt="">` : ''}<b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`; k.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성'); kn.append(k);      // 12.77.34: 숫자 대신 작은 별 (숫자는 장수처럼 보였음)
       });
       const hid = Math.max(0, x.hand - x.known.length);      // 가려진 손패: 장수만 (카드 뒷면 + 숫자) — 가져간 카드 말고 내 덱에서 뽑은 카드도 손에 있음
       if (hid) { const h = document.createElement('i'); h.className = 'hn'; h.setAttribute('aria-label', '손에 든 카드 ' + hid + '장'); h.innerHTML = '<u></u><b>' + hid + '</b>'; kn.append(h); }
@@ -181,7 +181,7 @@ function render(v, ev) {
     gc.classList.toggle('hit', on && K[R.SCENES.indexOf(v.goal)] === v.me); } }
   if (v.goal && (live(v) || v.phase === 'mull') && !intro.on) goalFlash = v.gid;      // 목표 표시는 판마다 처음 한 번만 반짝
   /* 공용 덱 맨 위 1장(모두에게 보임) · 손에 남은 사진 = 끝났을 때 −1장당 */
-  { const nx = $('next'); nx.replaceChildren(); if (v.next) { const c = v.next, el = document.createElement('span'); el.className = 'nxc sc-' + c.s; el.dataset.id = c.id; el.innerHTML = `<img src="${ART(c)}" alt="" draggable="false"><i class="si">${SCENE_IC[c.s]}</i><b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`; nx.append(el); nx.setAttribute('aria-label', '다음에 나올 카드 ' + R.SCENE_KO[c.s] + ' ' + c.r + '성'); } else nx.removeAttribute('aria-label'); nx.hidden = !v.next; }
+  { const nx = $('next'); nx.replaceChildren(); if (v.next) { const c = v.next, el = document.createElement('span'); el.className = 'nxc sc-' + c.s; el.dataset.id = c.id; el.innerHTML = `<img src="${ART(c)}" alt="" draggable="false">${c.r < 3 ? `<img class="pt" src="${ART(c)}" alt="">` : ''}<i class="si">${SCENE_IC[c.s]}</i><b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`; nx.append(el); nx.setAttribute('aria-label', '다음에 나올 카드 ' + R.SCENE_KO[c.s] + ' ' + c.r + '성'); } else nx.removeAttribute('aria-label'); nx.hidden = !v.next; }
   { const rest = $('rest'), n = v.hand.length, left = live(v) ? TURNS(v) - R.turnsDone(v, v.me) : 0; rest.querySelector('b').textContent = n ? '−' + n * R.REST : '0'; rest.classList.toggle('zero', !n); rest.classList.toggle('late', left > 0 && left <= 2 && n > 0);
     rest.setAttribute('aria-label', '끝났을 때 손에 남은 카드 ' + n + '장 = ' + (n ? '−' + n * R.REST + '점' : '감점 없음')); }
   /* 손패 */
