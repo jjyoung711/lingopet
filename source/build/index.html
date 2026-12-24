@@ -3242,7 +3242,7 @@ html[data-lang="en"] .ig-pick button.me::after{content:"This phone"}
 .cl-steps .b3-step .ic .act{flex:none}
 
 /* 12.77.12: 산책 끝 — 하트 아이콘 + 숫자만, 단추 없음 (2초 뒤 홈으로) */
-.wk-done.wk-done-n{width:auto;min-width:0;padding:14px 26px;gap:0;flex-direction:row}
+.wk-done.wk-done-n{width:fit-content;min-width:0;padding:14px 26px;gap:0;flex-direction:row}
 .wk-done-n .wk-aff{display:inline-flex;align-items:center;gap:10px}
 .wk-done-n .wk-aff svg{width:44px;height:44px}
 .wk-done-n .wk-aff b{font:900 40px/1 var(--font-ui);color:#E2457A}
@@ -21799,7 +21799,7 @@ const Pet = (() => {
         </div>
         <p class="walk-msg" role="status">${note || ''}</p>
         <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' aria-disabled="true"'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${UIC('aff')}+${W.aff}</span></button>`;
-      v.replaceChildren(sec);
+      v.replaceChildren(sec); readyFriend();      // 준비 화면에서 미리 불러 둠 (느린 인터넷에서 친구 없이 출발하지 않게)
       let lock = false;
       const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
       const fail = (r) => { Sound.error(); const m = sec.querySelector('.walk-msg'); m.textContent = r.why === 'coins' ? `${r.need} more coin${r.need > 1 ? 's' : ''} needed.` : 'Please try again.'; m.classList.add('warn'); };
@@ -21877,15 +21877,10 @@ const Pet = (() => {
       };
       S.onPoo = (el, run) => pooUI(el, run, false);
       S.onFPoo = (el, run) => pooUI(el, run, true);
-      const fp = pickFriend().then(async (f) => {      // 산책 중 만날 친구 펫 (없으면 만남 없음)
-        if (!f || (pend && Pet.fpooDone(walkId))) return null;
-        const art = friendArt(f.pet);
-        if (art.W2) { const im = new Image(); im.src = art.W2.img; try { await im.decode(); } catch (e) { /* 무시 */ } if (im.naturalWidth) art.img = im; else art.W2 = null; }
-        return Object.assign({}, f, { art });
-      }).catch(() => null);
+      const fp = readyFriend().then((f) => (pend && Pet.fpooDone(walkId) ? null : f)); FR.next = null;      // 산책 중 만날 친구 펫 (없으면 만남 없음)
       const imgs = [W2 ? W2.img : C.img, art.img].map((src) => { const im = new Image(); im.src = src; return im; });
       E.stage.classList.add('loading');
-      Promise.all([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), Promise.race([fp.then((f) => { if (S && S.my === my) S.friend = f; }), new Promise((ok) => setTimeout(ok, 3000))])]).then(() => {
+      Promise.all([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), Promise.race([fp.then((f) => { if (S && S.my === my) S.friend = f; }), new Promise((ok) => setTimeout(ok, 6000))])]).then(() => {
         if (!S || S.my !== my) return;
         if (!imgs[0].naturalWidth) { prep('Please try again.'); return; }      // 펫 그림을 못 받으면 멈춘 화면 대신 준비 화면으로
         const run = W2 ? walkNew(E, W2, imgs[0], lsh, col, id, my) : walkOld(E, C, col, id, my);
@@ -21927,11 +21922,13 @@ const Pet = (() => {
       }
     }
     /* ── 친구 펫 만남: 산책 중 등록된 친구 펫이 반대쪽에서 걸어옴 → 밝게 인사 → 갑자기 똥 → 내가 치우면 +20코인 ── */
-    const FR = { t: 0, list: null };
+    const FR = { t: 0, list: null, next: null };
     async function friendPets() {
       if (Array.isArray(window.__walkFriends)) return window.__walkFriends;      // 확인용
       try {
-        if (typeof Cloud === 'undefined' || typeof Friends === 'undefined' || !Cloud.on() || !Cloud.user) return [];
+        if (typeof Cloud === 'undefined' || typeof Friends === 'undefined' || !Cloud.on()) return [];
+        for (let i = 0; i < 25 && !Cloud.user && localStorage.getItem('lp-cloud') === '1'; i++) await new Promise((ok) => setTimeout(ok, 200));      // 앱을 켠 직후: 로그인 확인이 끝나기를 기다림
+        if (!Cloud.user) return [];
         if (FR.list && Date.now() - FR.t < 600000) return FR.list;
         const rel = await Friends.load(), ids = rel.filter((r) => r.rel === 'friend').map((r) => r.other), rows = ids.length ? await Cloud.boardOf(ids) : [];
         FR.list = rows.filter((r) => r && r.pet && r.pet.breed && (!r.pet.st || r.pet.st === 'home')).map((r) => ({ id: r.user_id, nick: r.nick, pet: r.pet }));      // 밖에 나가 있는 펫은 산책 못 함
@@ -21939,6 +21936,12 @@ const Pet = (() => {
       } catch (e) { return []; }
     }
     async function pickFriend() { const l = await friendPets(); return l.length ? l[Math.floor(Math.random() * l.length)] : null; }      // 누가 나올지 매번 랜덤
+    const readyFriend = () => (FR.next ||= pickFriend().then(async (f) => {      // 만날 친구 + 그림까지 받아 둠
+      if (!f) { FR.next = null; return null; }
+      const art = friendArt(f.pet);
+      if (art.W2) { const im = new Image(); im.src = art.W2.img; try { await im.decode(); } catch (e) { /* 무시 */ } if (im.naturalWidth) art.img = im; else art.W2 = null; }
+      return Object.assign({}, f, { art });
+    }).catch(() => { FR.next = null; return null; }));
     function friendArt(p) {      // 친구 펫의 산책 그림 (시트가 없으면 방 그림으로 대신)
       let id = 'maltese'; try { id = breedOf(p.breed); const k = p.k || ''; if (k && typeof Baby !== 'undefined' && Baby.has(id)) { const w = Baby.walk(id, k); if (w && w.img && w.ax) return { id, W2: w }; } else if (!k && typeof WALK2 !== 'undefined' && WALK2[id]) return { id, W2: WALK2[id] }; } catch (e) { /* 무시 */ }
       return { id, W2: null };
@@ -30971,7 +30974,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.30'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.31'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

@@ -130,7 +130,7 @@
         </div>
         <p class="walk-msg" role="status">${note || ''}</p>
         <button class="cta walk-go" type="button" aria-label="${pend ? 'Continue walk' : 'Start walk'}"${own ? '' : ' aria-disabled="true"'}>${WALK_IC}<span class="sh-aff wk-aff" aria-label="Affection +${W.aff}">${UIC('aff')}+${W.aff}</span></button>`;
-      v.replaceChildren(sec);
+      v.replaceChildren(sec); readyFriend();      // 준비 화면에서 미리 불러 둠 (느린 인터넷에서 친구 없이 출발하지 않게)
       let lock = false;
       const tap = (fn) => () => { if (lock) return; lock = true; setTimeout(() => { lock = false; }, 450); fn(); };      // 두 번 눌러도 한 번만
       const fail = (r) => { Sound.error(); const m = sec.querySelector('.walk-msg'); m.textContent = r.why === 'coins' ? `${r.need} more coin${r.need > 1 ? 's' : ''} needed.` : 'Please try again.'; m.classList.add('warn'); };
@@ -208,15 +208,10 @@
       };
       S.onPoo = (el, run) => pooUI(el, run, false);
       S.onFPoo = (el, run) => pooUI(el, run, true);
-      const fp = pickFriend().then(async (f) => {      // 산책 중 만날 친구 펫 (없으면 만남 없음)
-        if (!f || (pend && Pet.fpooDone(walkId))) return null;
-        const art = friendArt(f.pet);
-        if (art.W2) { const im = new Image(); im.src = art.W2.img; try { await im.decode(); } catch (e) { /* 무시 */ } if (im.naturalWidth) art.img = im; else art.W2 = null; }
-        return Object.assign({}, f, { art });
-      }).catch(() => null);
+      const fp = readyFriend().then((f) => (pend && Pet.fpooDone(walkId) ? null : f)); FR.next = null;      // 산책 중 만날 친구 펫 (없으면 만남 없음)
       const imgs = [W2 ? W2.img : C.img, art.img].map((src) => { const im = new Image(); im.src = src; return im; });
       E.stage.classList.add('loading');
-      Promise.all([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), Promise.race([fp.then((f) => { if (S && S.my === my) S.friend = f; }), new Promise((ok) => setTimeout(ok, 3000))])]).then(() => {
+      Promise.all([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), Promise.race([fp.then((f) => { if (S && S.my === my) S.friend = f; }), new Promise((ok) => setTimeout(ok, 6000))])]).then(() => {
         if (!S || S.my !== my) return;
         if (!imgs[0].naturalWidth) { prep('Please try again.'); return; }      // 펫 그림을 못 받으면 멈춘 화면 대신 준비 화면으로
         const run = W2 ? walkNew(E, W2, imgs[0], lsh, col, id, my) : walkOld(E, C, col, id, my);
@@ -258,11 +253,13 @@
       }
     }
     /* ── 친구 펫 만남: 산책 중 등록된 친구 펫이 반대쪽에서 걸어옴 → 밝게 인사 → 갑자기 똥 → 내가 치우면 +20코인 ── */
-    const FR = { t: 0, list: null };
+    const FR = { t: 0, list: null, next: null };
     async function friendPets() {
       if (Array.isArray(window.__walkFriends)) return window.__walkFriends;      // 확인용
       try {
-        if (typeof Cloud === 'undefined' || typeof Friends === 'undefined' || !Cloud.on() || !Cloud.user) return [];
+        if (typeof Cloud === 'undefined' || typeof Friends === 'undefined' || !Cloud.on()) return [];
+        for (let i = 0; i < 25 && !Cloud.user && localStorage.getItem('lp-cloud') === '1'; i++) await new Promise((ok) => setTimeout(ok, 200));      // 앱을 켠 직후: 로그인 확인이 끝나기를 기다림
+        if (!Cloud.user) return [];
         if (FR.list && Date.now() - FR.t < 600000) return FR.list;
         const rel = await Friends.load(), ids = rel.filter((r) => r.rel === 'friend').map((r) => r.other), rows = ids.length ? await Cloud.boardOf(ids) : [];
         FR.list = rows.filter((r) => r && r.pet && r.pet.breed && (!r.pet.st || r.pet.st === 'home')).map((r) => ({ id: r.user_id, nick: r.nick, pet: r.pet }));      // 밖에 나가 있는 펫은 산책 못 함
@@ -270,6 +267,12 @@
       } catch (e) { return []; }
     }
     async function pickFriend() { const l = await friendPets(); return l.length ? l[Math.floor(Math.random() * l.length)] : null; }      // 누가 나올지 매번 랜덤
+    const readyFriend = () => (FR.next ||= pickFriend().then(async (f) => {      // 만날 친구 + 그림까지 받아 둠
+      if (!f) { FR.next = null; return null; }
+      const art = friendArt(f.pet);
+      if (art.W2) { const im = new Image(); im.src = art.W2.img; try { await im.decode(); } catch (e) { /* 무시 */ } if (im.naturalWidth) art.img = im; else art.W2 = null; }
+      return Object.assign({}, f, { art });
+    }).catch(() => { FR.next = null; return null; }));
     function friendArt(p) {      // 친구 펫의 산책 그림 (시트가 없으면 방 그림으로 대신)
       let id = 'maltese'; try { id = breedOf(p.breed); const k = p.k || ''; if (k && typeof Baby !== 'undefined' && Baby.has(id)) { const w = Baby.walk(id, k); if (w && w.img && w.ax) return { id, W2: w }; } else if (!k && typeof WALK2 !== 'undefined' && WALK2[id]) return { id, W2: WALK2[id] }; } catch (e) { /* 무시 */ }
       return { id, W2: null };
