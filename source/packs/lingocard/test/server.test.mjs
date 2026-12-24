@@ -1,171 +1,174 @@
-// 링고카드 서버 시험 — 진짜 logic.ts + 마이그레이션 303을 PGlite에 올린 가짜 서버(mock_lingocard.mjs)로 2~4인 초대·시작·턴·이탈을 확인
-//   실행: cd packs/lingocard/test && node server.test.mjs
-import { spawn } from 'node:child_process';
+// 링고카드 서버 v7 시험 — 시험 서버(8790, 진짜 logic.ts + Postgres)에 HTTP로: 시작 교체 · 2장 중 1장 · 비공개 · 중복 요청 · 시간 초과 · 끝까지 · v6 판 이어 두기 · 옛 화면 안내
+//   실행: node server.test.mjs   (시험 서버가 8790에 떠 있어야 함 — 서버 함수 소스는 이 저장소에 없음: Supabase 함수 'lingocard' + 리뷰 저장소 사본)
 import * as R from '../game/rules.mjs';
-const PORT = 8794, B = 'http://127.0.0.1:' + PORT;
-const srv = spawn(process.execPath, ['mock_lingocard.mjs', String(PORT)], { cwd: new URL('.', import.meta.url).pathname, stdio: ['ignore', 'pipe', 'inherit'] });
-await new Promise((ok) => srv.stdout.on('data', (d) => { if (String(d).includes('mock lingocard on')) ok(); }));
-let pass = 0, failN = 0;
-const ok = (c, name, extra) => { if (process.env.V) console.log(c ? 'ok  ' : 'FAIL', name); if (c) pass++; else { failN++; console.log('FAIL', name, extra === undefined ? '' : JSON.stringify(extra).slice(0, 400)); } };
-const post = async (path, who, body) => { const r = await fetch(B + path, { method: 'POST', headers: { Authorization: 'Bearer tok-' + who, 'content-type': 'application/json' }, body: JSON.stringify(body || {}) }); return { status: r.status, ...(await r.json()) }; };
-let n = 0;
-const cmd = (who, action, v = {}, id) => post('/functions/v1/lingocard', who, { action, ...v, commandId: id || 'c' + (++n) });
+const R6 = await import(process.env.LC_RULES6 || '/home/claude/lc20/server/rules6.mjs');      // v6 규칙(하던 판을 끝까지 두게 서버에만 남긴 파일) — 서버 함수 소스와 함께 저장소 밖에 있음
+const B = 'http://127.0.0.1:8790', ID = { a: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', b: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', c: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' };
+let pass = 0, failN = 0, n = 0;
+const ok = (c, name, extra) => { if (c) { pass++; if (process.env.V) console.log('ok  ', name); } else { failN++; console.log('FAIL', name, extra === undefined ? '' : JSON.stringify(extra).slice(0, 500)); } };
+const raw = async (path, body) => (await fetch(B + path, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body) })).json();
+const sql = (q) => raw('/__sql', q);
+const post = async (path, who, body) => { const r = await fetch(B + path, { method: 'POST', headers: { Authorization: 'Bearer tok-' + ID[who], 'content-type': 'application/json', 'user-agent': 'node' }, body: JSON.stringify(body || {}) }); return { status: r.status, ...(await r.json().catch(() => ({}))) }; };
+const cmd = (who, action, v = {}, id, modern = true) => post('/functions/v1/lingocard', who, { action, ...(modern ? { rules: 7 } : {}), ...v, commandId: id || 'c' + Date.now().toString(36) + (++n) });
 const snap = async (who) => (await post('/rest/v1/rpc/lingocard_state', who, { p_known: null })).snap;
-const raw = async () => (await (await fetch(B + '/__room')).json());
-const get = (p) => fetch(B + p).then((r) => r.json());
-const ID = { a: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', b: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', c: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', d: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd', e: 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee' };
-const who = (id) => Object.keys(ID).find((k) => ID[k] === id);
-async function reset() { await get('/__reset'); for (const u of 'abcde') await cmd(u, 'connect', { name: u.toUpperCase(), pet: 'pom' }); }
-const inviteOf = async (u) => (await snap(u)).invites[0];
-async function lobby(host, guests) {
-  for (const g of guests) ok((await cmd(host, 'invite', { friendId: ID[g] })).status === 200, 'invite ' + g);
-  for (const g of guests) { const it = await inviteOf(g); ok((await cmd(g, 'respond', { inviteId: it.id, accept: true })).status === 200, g + ' accepts'); }
+const view = async (who) => { const s = await snap(who); return s && s.room && s.room.view; };
+const room = async () => (await sql('select id, status, rev, state, seat_ids from yut_private.lc_rooms order by updated_at desc limit 1'))[0];
+const setDue = (ms) => sql(`update yut_private.lc_rooms set state = jsonb_set(state, '{due}', '${Math.round(ms)}')`);      // 마감 시각을 옮김 (서버 시계 = 이 컴퓨터 시계)
+const dueNow = () => setDue(1);      // 마감이 이미 지난 상태로
+async function reset(users = 'ab') {
+  await raw('/__set', { lat: 0, down: false }); await sql('truncate auth.users cascade');
+  for (const t of ['yut_private.receipts', 'yut_private.players', 'yut_private.lc_rooms', 'yut_private.lc_invites']) await sql(`truncate ${t} cascade`);
+  for (const u of users) await sql(`insert into auth.users values('${ID[u]}')`);
+  for (let i = 0; i < users.length; i++) for (let j = i + 1; j < users.length; j++) await sql(`insert into public.friends(a,b,status) values('${ID[users[i]]}','${ID[users[j]]}','accepted')`);
 }
-/* 사람처럼 두기: 내 화면(view)만 보고 — 같은 장면 3장 이상이면 붙이고, 아니면 맞는 사진을 가져옴 (끝이 가까우면 있는 대로 붙임) */
-function pick(v) {
-  const by = {}; v.hand.forEach((c) => { (by[c.s] = by[c.s] || []).push(c.id); });
-  let best = null; for (const t of v.shelf) { const g = by[t.s]; if (g && (!best || g.length > best.hand.length)) best = { kind: 'meld', shelf: t.id, hand: g }; }
-  if (best && (best.hand.length >= 2 || v.turn >= v.n * 6)) return best;
-  if (v.hand.length < 6) { let tb = v.shelf[0], tv = -1; for (const t of v.shelf) { const val = (by[t.s] || []).length * 10 + t.r; if (val > tv) { tv = val; tb = t; } } return { kind: 'take', shelf: tb.id, hand: [] }; }
-  return best || { kind: 'tidy', shelf: v.shelf[0].id, hand: [v.hand[0].id] };
+async function lobby(users = 'ab', modern = true) {
+  await reset(users);
+  for (const u of users) await cmd(u, 'connect', { name: u.toUpperCase(), pet: 'maltese' }, null, modern);
+  const host = users[0];
+  for (const u of users.slice(1)) { const r = await cmd(host, 'invite', { friendId: ID[u] }, null, modern); if (r.status !== 200) return r; const inv = (await snap(u)).invites[0]; const a = await cmd(u, 'respond', { inviteId: inv.id, accept: true }, null, modern); if (a.status !== 200) return a; }
+  return { status: 200, roomId: (await snap(host)).room.id };
 }
-async function playOut(players, check) {
-  for (let k = 0; k < 200; k++) {
-    let any = false;
-    for (const u of players) {
-      const s = await snap(u); const v = s.room && s.room.view;
-      if (!v || v.phase !== 'play') continue;
-      if (v.cur !== v.me) continue;
-      any = true; const mv = pick(v);
-      const r = await cmd(u, 'act', { ...mv, roomId: s.room.id, turn: v.turn });
-      if (r.status !== 200) { ok(false, 'act ' + u, r); return; }
-      if (check) await check(u, v, r);
-    }
-    if (!any) { const s = await snap(players[0]); if (s.room && s.room.view && s.room.view.phase === 'over') return s.room.view; }
-  }
-  return null;
+const who = (seatIds, seat) => Object.keys(ID).find((k) => ID[k] === seatIds[seat]);
+
+// ── 1. 시작 → 시작 교체 ──
+{ const L = await lobby('ab'); ok(L.status === 200, '대기실 만들기', L);
+  const st = await cmd('a', 'start', { roomId: L.roomId }); ok(st.status === 200, '시작', st);
+  const rm = await room(), s = rm.state; ok(s.v === 7 && s.phase === 'mull' && s.shelf.length === 5 && s.hands.every((h) => h.length === 3) && s.decks.every((d) => d.length === 21), '시작: v7 · 교체 단계 · 진열대 5 · 손패 3 · 덱 21', { v: s.v, phase: s.phase });
+  ok(s.due > Date.now() + 15000 && s.due < Date.now() + 30000, '교체 마감 = 연출 + 15초', s.due - Date.now());
+  const va = await view('a'), vb = await view('b');
+  ok(va.phase === 'mull' && va.hand.length === 3 && JSON.stringify(va.mull) === '[false,false]' && va.cur === -1 && va.shelf.length === 5, '내 화면: 손패 3장 · 준비 표시만', va.mull);
+  ok(!JSON.stringify(va).includes(vb.hand[0].id) && !JSON.stringify(vb).includes(va.hand[0].id), '남의 손패는 내 화면 자료에 없음');
+  const early = await cmd('a', 'act', { roomId: L.roomId, turn: 0, kind: 'take', shelf: va.shelf[0].id }); ok(early.status === 409, '교체 단계에서는 행동 못 함', early);
+  const sa = rm.seat_ids.indexOf(ID.a), back = va.hand.slice(0, 2).map((c) => c.id);
+  const m1 = await cmd('a', 'mull', { roomId: L.roomId, hand: back }); ok(m1.status === 200, '교체 2장', m1);
+  const s2 = (await room()).state, va2 = await view('a'), vb2 = await view('b');
+  ok(va2.hand.length === 3 && !va2.hand.some((c) => back.includes(c.id)) && s2.decks[sa].slice(-2).join() === back.join() && s2.decks[sa].length === 21, '바꾼 2장은 덱 맨 아래 · 새 2장을 받음');
+  ok(va2.mull[va2.me] === true && vb2.mull[va2.me] === true && vb2.mull[vb2.me] === false && vb2.phase === 'mull', '상대에게는 준비됐다는 것만 보임', vb2.mull);
+  ok(!('swap' in vb2) && !JSON.stringify(vb2).includes(back[0]) && vb2.seats[va2.me].hand === 3 && vb2.seats[va2.me].deck === 21, '몇 장을 무엇으로 바꿨는지는 안 보임');
+  const m2 = await cmd('a', 'mull', { roomId: L.roomId, hand: [va2.hand[0].id] }); const s3 = (await room()).state;
+  ok(m2.status === 200 && JSON.stringify(s3.hands[sa]) === JSON.stringify(s2.hands[sa]), '두 번째 교체는 무시됨 (한 번만)');
+  const bad = await cmd('b', 'mull', { roomId: L.roomId, hand: ['zz'] }); ok(bad.status === 409, '없는 카드로 교체 → 거절', bad);
+  const m3 = await cmd('b', 'mull', { roomId: L.roomId, hand: [] }); const s4 = (await room()).state;
+  ok(m3.status === 200 && s4.phase === 'play' && s4.due > Date.now() + 13000 && s4.due <= Date.now() + 15100, '모두 정하면 첫 턴 · 15초 시계 시작', { phase: s4.phase, due: s4.due - Date.now() });
+  ok(va.due === s.due && vb.due === s.due && Math.abs(m3.now - Date.now()) < 1500 && typeof st.now === 'number', '화면에 마감 시각(view.due)과 서버 시계(now)가 감', { due: va.due, now: m3.now });
+
+  // ── 2. 행동 → 2장 중 1장 ──
+  const cur = R.current(s4), me = who(rm.seat_ids, cur), other = who(rm.seat_ids, 1 - cur);
+  const v0 = await view(me);
+  const nudgeEarly = await cmd(other, 'nudge', { roomId: L.roomId, turn: 0, step: v0.seq }); ok(nudgeEarly.status === 409, '시간 전의 재촉은 거절', nudgeEarly);
+  const wrong = await cmd(other, 'act', { roomId: L.roomId, turn: 0, step: v0.seq, kind: 'take', shelf: v0.shelf[0].id }); ok(wrong.status === 409, '남의 차례에 행동 → 거절');
+  const cid = 'same-' + Date.now();
+  const t1 = await cmd(me, 'act', { roomId: L.roomId, turn: 0, step: v0.seq, kind: 'take', shelf: v0.shelf[0].id }, cid);
+  const t1b = await cmd(me, 'act', { roomId: L.roomId, turn: 0, step: v0.seq, kind: 'take', shelf: v0.shelf[1].id }, cid);      // 같은 요청 번호 = 두 번 누름
+  const s5 = (await room()).state, v1 = await view(me), w1 = await view(other);
+  ok(t1.status === 200 && t1b.status === 200 && s5.phase === 'draw' && s5.turn === 0 && s5.hands[cur].length === 4 && s5.shelf.length === 5, '가져오기 → 고르기 단계 (턴은 아직 · 같은 요청 두 번은 한 번만)', { phase: s5.phase, hand: s5.hands[cur].length });
+  ok(v1.draw && v1.draw.seat === cur && v1.draw.opts.length === 2 && v1.draw.opts[0].id === s5.decks[cur][0] && v1.draw.opts[1].id === s5.decks[cur][1], '고르는 사람은 덱 위 2장을 봄');
+  ok(w1.draw && w1.draw.seat === cur && w1.draw.opts === null && !JSON.stringify(w1).includes(v1.draw.opts[0].id) && !JSON.stringify(w1).includes(v1.draw.opts[1].id), '상대는 고르는 중이라는 것만 봄 (두 장은 안 보임)');
+  ok(s5.due === s4.due && v1.due === s4.due && w1.due === s4.due, '고르기 = 그 턴의 마감 그대로 (시간을 새로 주지 않음 · 화면에도 같은 마감)', [s5.due - s4.due, v1.due, w1.due]);
+  const again = await cmd(me, 'act', { roomId: L.roomId, turn: 0, step: v1.seq, kind: 'take', shelf: v1.shelf[0].id }); ok(again.status === 409 && /먼저 골라/.test(again.error || ''), '고르기 전에 또 행동 → 거절', again);
+  const steal = await cmd(other, 'draw', { roomId: L.roomId, turn: 0, step: v1.seq, pick: v1.draw.opts[0].id }); ok(steal.status === 409, '남이 대신 고르기 → 거절', steal);
+  const inj = await cmd(me, 'draw', { roomId: L.roomId, turn: 0, step: v1.seq, pick: s5.decks[cur][5] }); ok(inj.status === 409, '보여 준 두 장이 아닌 카드 고르기 → 거절', inj);
+  const stale = await cmd(me, 'draw', { roomId: L.roomId, turn: 0, step: v1.seq - 1, pick: v1.draw.opts[0].id }); ok(stale.status === 409, '옛 화면(순번이 다름)에서 고르기 → 거절');
+  const pick = v1.draw.opts[1].id, rest = v1.draw.opts[0].id, c1 = 'pick-' + Date.now();
+  const [d1, d2] = await Promise.all([cmd(me, 'draw', { roomId: L.roomId, turn: 0, step: v1.seq, pick }, c1), cmd(me, 'draw', { roomId: L.roomId, turn: 0, step: v1.seq, pick }, c1 + 'x')]);      // 동시에 두 번
+  const s6 = (await room()).state;
+  ok([d1.status, d2.status].sort().join() === '200,409' && s6.phase === 'play' && s6.turn === 1 && s6.hands[cur].includes(pick) && s6.hands[cur].length === 5 && s6.decks[cur][s6.decks[cur].length - 1] === rest && s6.decks[cur].length === 20, '고른 카드는 손으로 · 다른 1장은 덱 맨 아래 · 동시에 두 번 눌러도 한 번만', { st: [d1.status, d2.status], turn: s6.turn, hand: s6.hands[cur].length });
+  const w2 = await view(other); ok(w2.seats[cur].hand === 5 && w2.seats[cur].known.length === 1 && !JSON.stringify(w2).includes(pick), '상대는 장수만 앎 (뽑은 카드는 안 보임)');
+
+  // ── 3. 시간 초과: 행동 + 고르기를 한 번에 대신 ──
+  await dueNow(); const v2 = await view(other);
+  const nd = await cmd(me, 'nudge', { roomId: L.roomId, turn: 1, step: v2.seq }); const s7 = (await room()).state;
+  ok(nd.status === 200 && s7.turn === 2 && s7.phase === 'play' && s7.last.auto === true, '시간이 지나면 재촉 한 번으로 그 턴이 끝남 (고르기까지)', { st: nd.status, turn: s7.turn, phase: s7.phase });
+  // 손패가 6장이 되면 뽑지 않고 바로 다음 턴
+  const v3 = await view(me); const t3 = await cmd(me, 'act', { roomId: L.roomId, turn: 2, step: v3.seq, kind: 'take', shelf: v3.shelf[0].id });
+  const s8 = (await room()).state; ok(t3.status === 200 && s8.hands[cur].length === 6 && s8.phase === 'play' && s8.turn === 3 && s8.decks[cur].length === 20, '손패 6장이면 고르기 없이 다음 턴', { hand: s8.hands[cur].length, phase: s8.phase });
+  const full = await view(me); ok(full.hand.length === 6, '내 화면 손패 6장');
+  // 고르기 단계에서 시간 초과 (상대 차례)
+  const oc = 1 - cur, v4 = await view(other), hb = s8.hands[oc].length;
+  const t4 = await cmd(other, 'act', { roomId: L.roomId, turn: 3, step: v4.seq, kind: hb >= 6 ? 'tidy' : 'take', shelf: v4.shelf[0].id, hand: hb >= 6 ? [v4.hand[0].id] : [] });
+  const s8b = (await room()).state; ok(t4.status === 200 && s8b.phase === 'draw' && s8b.draw.seat === oc, '상대의 고르기 단계', { st: t4.status, phase: s8b.phase });
+  const v5 = await view(me); const n0 = await cmd(me, 'nudge', { roomId: L.roomId, turn: 3, step: v5.seq }); ok(n0.status === 409, '고르는 중에도 시간 전 재촉은 거절', n0);
+  await dueNow(); const n1 = await cmd(me, 'nudge', { roomId: L.roomId, turn: 3, step: v5.seq }); const s9 = (await room()).state;
+  ok(n1.status === 200 && s9.phase === 'play' && s9.turn === 4 && s9.hands[oc].length === s8b.hands[oc].length + 1 && s9.last.kind === 'draw' && s9.last.auto === true && s9.decks[oc].length === s8b.decks[oc].length - 1, '고르기 시간이 지나면 정해진 규칙으로 대신 고름', { turn: s9.turn, phase: s9.phase });
+
+  // ── 4. 끝까지 (시간 초과로 계속 진행) ──
+  let guard = 0, sx = s9;
+  while (sx.phase !== 'over' && guard++ < 60) { await dueNow(); const v = await view('a'); const r = await cmd('a', 'nudge', { roomId: L.roomId, turn: v.turn, step: v.seq }); if (r.status !== 200) { ok(false, '끝까지 진행', r); break; } sx = (await room()).state; }
+  const fin = await room(), va9 = await view('a');
+  ok(sx.phase === 'over' && sx.turn === 40 && fin.status === 'finished' && va9.result && va9.result.scores.length === 2, '20턴씩 40턴에 끝', { turn: sx.turn, phase: sx.phase });
+  ok(va9.seats.every((x) => x.deck >= 1) && va9.shelf.length === 5, '덱이 모자라지 않음 · 진열대는 끝까지 5장', va9.seats.map((x) => x.deck));
+  ok(R.audit(sx) === 2 * 24 + 48, '카드 96장 보존');
+  const ag = await cmd('a', 'again', { roomId: L.roomId }); ok(ag.status === 200 && (await room()).status === 'lobby', '한 판 더 → 대기실');
 }
 
-// 1. 초대: 최대 3명 · 중복 · 자기 자신 · 친구 아님 · 만석
-await reset();
-ok((await cmd('a', 'invite', { friendId: ID.a })).status === 403, 'self invite rejected');
-ok((await cmd('b', 'invite', { friendId: ID.e })).status === 403, 'non-friend rejected');
-await cmd('a', 'invite', { friendId: ID.b }); ok((await cmd('a', 'invite', { friendId: ID.b })).status === 409, 'duplicate invite rejected');
-await cmd('a', 'invite', { friendId: ID.c }); await cmd('a', 'invite', { friendId: ID.d });
-let r = await cmd('a', 'invite', { friendId: ID.e }); ok(r.status === 409 && /4명/.test(r.error), 'fourth invite (5 people) rejected', r);
-let s = await snap('a'); ok(s.room.status === 'lobby' && s.room.members.length === 1 && s.room.waiting.length === 3, 'host lobby: 1 member, 3 waiting', s.room);
-ok((await snap('b')).invites.length === 1 && (await snap('b')).invites[0].fromName === 'A', 'b sees invite from A');
-// 만료된 초대
-await get('/__expire');
-r = await cmd('b', 'respond', { inviteId: (await raw0()).b, accept: true }); ok(r.status === 409 && /끝났/.test(r.error), 'expired invite cannot be accepted', r);
-async function raw0() { const inv = await get('/__invites'); const o = {}; for (const i of inv) o[who(i.to_id)] = i.id; return o; }
-ok((await snap('c')).invites.length === 0, 'expired invite hidden');
-// 다시 초대 → 수락 → 중복 수락은 한 번만
-await reset(); await lobby('a', ['b']);
-s = await snap('b'); ok(s.room && s.room.members.map((m) => m.id).join() === [ID.a, ID.b].join() && s.room.hostId === ID.a, 'b joined, host a');
-ok((await cmd('b', 'invite', { friendId: ID.c })).status === 409, 'only host invites');
-ok((await cmd('b', 'start', { roomId: s.room.id })).status === 409, 'only host starts');
-// 동시 수락: 남은 자리가 하나일 때 (c·d 초대 → 둘 다 수락 신호가 같이 와도 4명을 넘지 않음)
-await cmd('a', 'invite', { friendId: ID.c }); await cmd('a', 'invite', { friendId: ID.d });
-const ic = await inviteOf('c'), id_ = await inviteOf('d');
-const [rc, rd] = await Promise.all([cmd('c', 'respond', { inviteId: ic.id, accept: true }), cmd('d', 'respond', { inviteId: id_.id, accept: true })]);
-s = await snap('a'); ok(rc.status === 200 && rd.status === 200 && s.room.members.length === 4, 'two accepts at once → 4 seats exactly', s.room.members.length);
-ok((await cmd('a', 'invite', { friendId: ID.e })).status === 409, 'full room: no more invites');
-// 2. 시작: 좌석 순서·규칙 버전 확정, 4인 한 판 56턴
-const room0 = s.room.id;
-r = await cmd('a', 'start', { roomId: room0 }); ok(r.status === 200 && r.snapshot.room.status === 'playing', 'host starts with 4', r.error);
-let rw = (await raw())[0]; ok(rw.seat_ids.length === 4 && new Set(rw.seat_ids).size === 4 && rw.state.v === R.RULES && rw.state.n === 4, 'seats + rule version fixed at start');
-ok(R.audit(rw.state) === 128 && rw.state.shelf.length === 4 && rw.state.pool.length === 60 && rw.state.v === 6 && new Set(rw.state.goals).size === 4, '4p deal: 128 cards, shelf 4, pool 60, rules v5, 4 different secret goals');
-// 화면에는 남의 손패·덱이 없음
-for (const u of 'abcd') {
-  const sn = await snap(u), txt = JSON.stringify(sn), seat = rw.seat_ids.indexOf(ID[u]);
-  const hidden = rw.state.hands.flatMap((h, i) => (i === seat ? [] : h.filter((id) => !rw.state.known[i].includes(id)))).concat(rw.state.decks.flat(), rw.state.pool.slice(1));      // v5: 공용 덱 맨 위 1장은 모두에게 보임
-  ok(sn.room.seat === seat && sn.room.view.me === seat && sn.room.view.hand.length === 3 && hidden.every((cid) => !txt.includes('"' + cid + '"')), u + ': own hand only, no hidden ids');
-  ok(sn.room.view.goal === rw.state.goals[seat] && !txt.includes('"goals"') && sn.room.view.next && sn.room.view.next.id === rw.state.pool[0] && rw.state.goals.filter((g, i) => i !== seat).every((g) => g === sn.room.view.goal || !txt.includes('"goal":"' + g + '"')), u + ': 내 비밀 목표만 보임 · 덱 맨 위 1장 공개');
-  const L = sn.room.view.poolLeft, sum = L && R.SCENES.reduce((t, sc) => t + L[sc][0] + L[sc][1] + L[sc][2], 0);
-  ok(L && sum === 60 && sum === sn.room.view.pool && R.SCENES.every((sc) => JSON.stringify(L[sc]) === JSON.stringify(R.poolLeft(rw.state)[sc])), u + ': 공용 덱 남은 사진 표 (장면 × 별 · 합 60) — 카드 ID·순서는 없음', L);
+// ── 5. 시작 교체 시간 초과 · 나가기 ──
+{ const L = await lobby('abc'); await cmd('a', 'start', { roomId: L.roomId });
+  let rm = await room(); const before = JSON.stringify(rm.state.hands);
+  const e = await cmd('b', 'nudge', { roomId: L.roomId, turn: 0, step: 0 }); ok(e.status === 409, '교체 시간 전 재촉은 거절');
+  await cmd('c', 'mull', { roomId: L.roomId, hand: [] });
+  await dueNow(); const t = await cmd('b', 'nudge', { roomId: L.roomId, turn: 0, step: 0 }); rm = await room();
+  ok(t.status === 200 && rm.state.phase === 'play' && JSON.stringify(rm.state.hands) === before && rm.state.mull.filter((x) => x === 'auto').length === 2, '교체 시간이 지나면 안 정한 사람은 그대로 두고 시작', rm.state.mull);
+  // 고르는 중에 나가기 → 정해진 규칙으로 고르고 AI가 이어 둠
+  const cur = R.current(rm.state), me = who(rm.seat_ids, cur), v = await view(me);
+  await cmd(me, 'act', { roomId: L.roomId, turn: 0, step: v.seq, kind: 'take', shelf: v.shelf[0].id }); ok((await room()).state.phase === 'draw', '3인: 고르기 단계');
+  const lv = await cmd(me, 'leave', {}); rm = await room();
+  ok(lv.status === 200 && rm.state.seats[cur].left && rm.state.phase === 'play' && rm.state.turn === 1 && !rm.state.draw, '고르는 중에 나가면 대신 골라지고 판이 이어짐', { phase: rm.state.phase, turn: rm.state.turn });
+  ok(R.audit(rm.state) === 3 * 24 + 72, '카드 144장 보존');
 }
-// 같은 턴 두 번 (같은 요청 번호) → 한 번만 · 오래된 턴 번호 → 거절 · 내 차례 아님 → 거절
-{
-  const cur = rw.seat_ids[R.current(rw.state)], u = who(cur), v = (await snap(u)).room.view, mv = pick(v);
-  const other = who(rw.seat_ids[(R.current(rw.state) + 1) % 4]), ov = (await snap(other)).room.view;
-  ok((await cmd(other, 'act', { kind: 'take', hand: [], shelf: ov.shelf[0].id, roomId: room0, turn: v.turn })).status === 409, 'not your turn rejected');
-  const [x1, x2] = await Promise.all([cmd(u, 'act', { ...mv, roomId: room0, turn: v.turn }, 'dup-1'), cmd(u, 'act', { ...mv, roomId: room0, turn: v.turn }, 'dup-1')]);
-  rw = (await raw())[0]; ok(x1.status === 200 && x2.status === 200 && rw.state.turn === 1, 'double tap (same request id) applied once', [x1.status, x2.status, rw.state.turn]);
-  const u2 = who(rw.seat_ids[R.current(rw.state)]), v2 = (await snap(u2)).room.view;
-  r = await cmd(u2, 'act', { ...pick(v2), roomId: room0, turn: 0 }); ok(r.status === 409 && /바뀌었/.test(r.error), 'stale turn number → refresh and pick again', r);
-  r = await cmd(u2, 'act', { kind: 'take', hand: [], shelf: 'c99', roomId: room0, turn: v2.turn }); ok(r.status === 409 && /이미 없어요/.test(r.error), 'card no longer on shelf → rejected', r);
-  const wrong = v2.shelf.find((t) => t.s !== v2.hand[0].s); if (wrong) { r = await cmd(u2, 'act', { kind: 'meld', hand: [v2.hand[0].id], shelf: wrong.id, roomId: room0, turn: v2.turn }); ok(r.status === 409 && /같은 컬러/.test(r.error), 'different scene meld rejected', r); }
-  r = await cmd(u2, 'act', { kind: 'pair', hand: [v2.hand[0].id], shelf: v2.shelf[0].id, roomId: room0, turn: v2.turn }); ok(r.status === 409, 'old-rule action kind rejected', r);
-}
-let fin = await playOut(['a', 'b', 'c', 'd'], async () => { const x = (await raw())[0]; if (x.state.phase === 'play') R.audit(x.state); });
-rw = (await raw())[0];
-ok(fin && rw.status === 'finished' && rw.state.turn === 56 && rw.state.pool.length === 4 && rw.state.decks.every((d) => d.length <= 13) && rw.state.shelf.length === 4 && rw.state.hands.every((h) => h.length <= 6) && R.audit(rw.state) === 128, '4p normal end: 56 turns, pool 4, shelf 4, 128 cards', rw.state && { turn: rw.state.turn, pool: rw.state.pool.length });
-ok(fin && fin.result && fin.result.ending === 'normal' && fin.result.winners.length >= 1 && fin.result.parts.every((p, i) => p.total === p.meld + p.king + p.complete + p.goal + p.rest && p.rest === -rw.state.hands[i].length && fin.result.scores[i] === p.total) && fin.result.kings.length === 4 && fin.result.goals.join() === rw.state.goals.join(), 'result: winners + 합계 = 묶음 + 왕 + 완성 + 목표 − 남은 손패 · 목표 공개', fin && fin.result);
-// 한 판 더 → 같은 사람들과 대기실
-r = await cmd('b', 'again', { roomId: room0 }); s = await snap('a'); ok(s.room.status === 'lobby' && s.room.members.length === 4 && !s.room.view, 'again → back to lobby with the same 4');
-// 3. 2인·3인 끝까지 (14/21턴) + 소장 카드
-await reset();
-await fetch(B + '/__save?u=a', { method: 'POST', body: JSON.stringify({ S: { album: { cards: [{ n: 1, m: 'bowl', rarity: 2, breed: 'golden', st: 'adult' }, { n: 2, m: 'brick-fair', rarity: 3, breed: 'sloth', st: 'adult' }, { n: 3, m: 'starship', rarity: 3, breed: 'pom', st: 'adult' }] } } }) });
-await lobby('a', ['b']); s = await snap('a'); await cmd('a', 'start', { roomId: s.room.id });
-rw = (await raw())[0]; const seatA = rw.seat_ids.indexOf(ID.a);
-const owned = Object.entries(rw.state.cards).filter(([k, c]) => k.startsWith('p' + seatA + '-') && c.own).map(([, c]) => c.m + ':' + c.b).sort();
-ok(owned.join() === 'bowl:golden,brick-fair:sloth,starship:pom', 'owned photocards slotted from cloud save (all three map to a color)', owned);
-ok(R.audit(rw.state) === 64 && rw.state.pool.length === 28, '2p deal 64 / pool 28');
-fin = await playOut(['a', 'b']); rw = (await raw())[0];
-ok(fin && rw.state.turn === 28 && rw.state.pool.length === 0 && R.audit(rw.state) === 64, '2p normal end: 28 turns, pool 0');
-ok(fin && (fin.result.tie === null || fin.result.tie === 'draw'), '2p tie is draw', fin && fin.result);
-await reset(); await lobby('a', ['b', 'c']); s = await snap('a'); await cmd('a', 'start', { roomId: s.room.id });
-fin = await playOut(['a', 'b', 'c']); rw = (await raw())[0];
-ok(fin && rw.state.turn === 42 && rw.state.pool.length === 2 && R.audit(rw.state) === 96, '3p normal end: 42 turns, pool 2, 96 cards');
-// 4. 시작과 수락이 겹침 → 시작이 확정한 사람만
-await reset(); await lobby('a', ['b', 'c']); await cmd('a', 'invite', { friendId: ID.d });
-s = await snap('a'); const inv = await inviteOf('d');
-const [st, ac] = await Promise.all([cmd('a', 'start', { roomId: s.room.id }), cmd('d', 'respond', { inviteId: inv.id, accept: true })]);
-rw = (await raw())[0];
-ok(st.status === 200 && rw.status === 'playing' && rw.seat_ids.length === rw.state.n && rw.members.length === rw.seat_ids.length && rw.seat_ids.every((x) => rw.members.includes(x)) && ((ac.status === 200 && rw.state.n === 4) || (ac.status === 409 && rw.state.n === 3)), 'start vs accept race: seats = confirmed members only', { st: st.status, ac: ac.status, n: rw.state.n });
-ok((await get('/__invites')).length === 0, 'start closes remaining invites');
-// 5. 이탈: 차례인 사람이 끊김(45초) → 이탈 확정 · AI가 남은 차례 · 우승 자격 없음 / 혼자 남으면 기권승
-await reset(); await lobby('a', ['b', 'c']); s = await snap('a'); await cmd('a', 'start', { roomId: s.room.id });
-rw = (await raw())[0];
-for (let k = 0; k < 6; k++) {      // c 차례가 올 때까지 둠
-  rw = (await raw())[0]; if (rw.seat_ids[R.current(rw.state)] === ID.c) break;
-  const u = who(rw.seat_ids[R.current(rw.state)]), v = (await snap(u)).room.view; await cmd(u, 'act', { ...pick(v), roomId: rw.id, turn: v.turn });
-}
-rw = (await raw())[0]; const cSeat = rw.seat_ids.indexOf(ID.c), tBefore = rw.state.turn;
-ok(rw.seat_ids[R.current(rw.state)] === ID.c, 'c to move');
-r = await cmd('a', 'nudge', { roomId: rw.id, turn: rw.state.turn }); ok(r.status === 409, 'nudge too early refused', r);
-await get('/__age?u=c&s=60');
-r = await cmd('a', 'nudge', { roomId: rw.id, turn: rw.state.turn }); rw = (await raw())[0];
-ok(r.status === 200 && rw.state.seats[cSeat].left && !rw.members.includes(ID.c) && rw.state.turn > tBefore && rw.state.log.some((e) => e.seat === cSeat && e.auto), 'away 45s+ → seat left, AI played its turn', { st: r.status, left: rw.state.seats[cSeat].left });
-s = await snap('a'); ok(s.room.view.seats[cSeat].left === true && s.room.status === 'playing', 'others see the left seat, game goes on');
-fin = await playOut(['a', 'b']); rw = (await raw())[0];
-ok(fin && rw.state.turn === 42 && rw.state.result.ending === 'normal' && !rw.state.result.winners.includes(cSeat), '3p with a left seat: ends at 42, left seat cannot win', rw.state.result);
-await reset(); await lobby('a', ['b']); s = await snap('a'); await cmd('a', 'start', { roomId: s.room.id });
-r = await cmd('b', 'leave'); rw = (await raw())[0]; s = await snap('a');
-ok(rw.status === 'finished' && s.room.view.result.ending === 'forfeit' && s.room.view.result.winners.join() === String(rw.seat_ids.indexOf(ID.a)), '2p: one leaves → forfeit win for the other', s.room.view.result);
-// 6. 오래 안 두면 그 턴만 AI (이탈은 아님)
-await reset(); await lobby('a', ['b']); s = await snap('a'); await cmd('a', 'start', { roomId: s.room.id });
-rw = (await raw())[0]; const mover = who(rw.seat_ids[R.current(rw.state)]), other = mover === 'a' ? 'b' : 'a';
-await get('/__stale?s=70');
-r = await cmd(other, 'nudge', { roomId: rw.id, turn: rw.state.turn }); rw = (await raw())[0];
-ok(r.status === 200 && rw.state.turn === 1 && !rw.state.seats.some((x) => x.left), 'idle 60s+ → AI plays that one turn, no one leaves', r.error);
-// 6a. 한 턴 15초: 차례인 사람 본인도 시간이 지나면 알림 → 그 턴만 간단한 수 · 시간 전에는 거절
-{ rw = (await raw())[0]; const me2 = who(rw.seat_ids[R.current(rw.state)]), t1 = rw.state.turn;
-  r = await cmd(me2, 'nudge', { roomId: rw.id, turn: t1 }); ok(r.status === 409, 'self nudge before 15s refused', r);
-  await get('/__stale?s=16');
-  r = await cmd(me2, 'nudge', { roomId: rw.id, turn: t1 }); rw = (await raw())[0];
-  ok(r.status === 200 && rw.state.turn === t1 + 1 && rw.state.log.some((e) => e.n === t1 + 1 && e.auto) && !rw.state.seats.some((x) => x.left), 'self nudge after 15s → simple move for that turn', r.error);
-  r = await cmd(me2 === 'a' ? 'b' : 'a', 'nudge', { roomId: rw.id, turn: t1 }); ok(r.status === 409, 'old turn nudge refused (no double move)', r); }
-// 6b. 가져간 사진은 남에게 공개 · 덱에서 뽑은 사진은 비공개
-await reset(); await lobby('a', ['b']); s = await snap('a'); await cmd('a', 'start', { roomId: s.room.id });
-rw = (await raw())[0]; { const u = who(rw.seat_ids[R.current(rw.state)]), o2 = u === 'a' ? 'b' : 'a', v = (await snap(u)).room.view; const tk = v.shelf[1];
-  r = await cmd(u, 'act', { kind: 'take', hand: [], shelf: tk.id, roomId: rw.id, turn: v.turn }); const ov = (await snap(o2)).room.view;
-  ok(r.status === 200 && ov.seats[1 - ov.me].known.length === 1 && ov.seats[1 - ov.me].known[0].id === tk.id && ov.seats[1 - ov.me].hand === 5 && ov.last.drew === true, 'taken card is public to others, drawn card is not', ov.last); }
-// 7. 대기실: 손님이 나가면 자리만 비고, 방장이 나가면 닫힘
-await reset(); await lobby('a', ['b', 'c']); await cmd('c', 'leave'); s = await snap('a'); ok(s.room.members.length === 2 && s.room.status === 'lobby', 'guest leaves lobby → seat freed');
-await cmd('a', 'leave'); s = await snap('b'); ok(!s.room, 'host leaves lobby → room closed');
 
-srv.kill();
-console.log(failN ? `FAILED ${failN} (passed ${pass})` : `server OK ${pass}/${pass}`);
+// ── 6. 옛 화면(v6) 안내와 하던 v6 판 ──
+{ await reset('ab'); await cmd('a', 'connect', { name: 'A', pet: 'maltese' }, null, false); await cmd('b', 'connect', { name: 'B', pet: 'pom' }, null, false);
+  const inv = await cmd('a', 'invite', { friendId: ID.b }, null, false); ok(inv.status === 409 && /다시 열어/.test(inv.error || ''), '옛 화면의 새 초대 → "다시 열어 주세요"', inv);
+  // 배포 순간에 하고 있던 v6 판을 그대로 만들어 넣음
+  const seats = [{ id: ID.a, name: 'A', pet: 'maltese' }, { id: ID.b, name: 'B', pet: 'pom' }], s6 = R6.createMatch({ seats, decks: seats.map((x) => R6.freeDeck(x.pet)), pool: R6.poolDeck(2), gid: 'old6' });
+  const views = [0, 1].map((i) => R6.viewFor(s6, i));
+  await sql(`insert into yut_private.lc_rooms (host_id, members, seat_ids, status, state, views) values ('${ID.a}', array['${ID.a}','${ID.b}']::uuid[], array['${ID.a}','${ID.b}']::uuid[], 'playing', '${JSON.stringify(s6).replace(/'/g, "''")}'::jsonb, '${JSON.stringify(views).replace(/'/g, "''")}'::jsonb)`);
+  let rm = await room(); ok(rm.state.v === 6 && rm.state.shelf.length === 4, 'v6 판이 있음');
+  const cur = R6.current(rm.state), me = who(rm.seat_ids, cur), v = await view(me);
+  const newUi = await cmd(me, 'act', { roomId: rm.id, turn: 0, kind: 'take', shelf: v.shelf[0].id }, null, true); rm = await room();
+  ok(newUi.status === 200 && rm.state.v === 6 && rm.state.turn === 1 && rm.state.shelf.length === 4 && rm.state.phase === 'play', 'v6 판은 v6 규칙으로 이어 둠 (4장 진열 · 바로 다음 턴)', { st: newUi.status, turn: rm.state.turn });
+  let guard = 0;
+  while (rm.state.phase !== 'over' && guard++ < 40) { const c = R6.current(rm.state), u = who(rm.seat_ids, c), mv = R6.simpleMove(rm.state, c, Math.random, 2); const r = await cmd(u, 'act', { roomId: rm.id, turn: rm.state.turn, ...mv }, null, false); if (r.status !== 200) { ok(false, 'v6 끝까지', r); break; } rm = await room(); }
+  ok(rm.state.phase === 'over' && rm.state.turn === 28 && rm.status === 'finished' && R6.audit(rm.state) === 64, 'v6 판은 14턴씩 끝까지 · 닫히지 않음', { turn: rm.state.turn });
+  const st = await cmd('a', 'again', { roomId: rm.id }, null, false); ok(st.status === 409 && /다시 열어/.test(st.error || ''), '옛 화면의 한 판 더 → "다시 열어 주세요"');
+  const st7 = await cmd('a', 'again', { roomId: rm.id }, null, true); ok(st7.status === 200 && (await room()).status === 'lobby', '새 화면은 끝난 v6 판에서 한 판 더 → 대기실 (다음 판은 v7)');
+}
+// ── 7. 마감(15초)은 서버가 지킴: 늦은 명령은 적용하지 않음 · 재촉은 마감 뒤에만 · 동시에 와도 한 번만 ──
+{ const L = await lobby('ab'); await cmd('a', 'start', { roomId: L.roomId });
+  let rm = await room(); const h0 = JSON.stringify(rm.state.hands), va = await view('a');
+  // 늦은 시작 교체: 바꿔 달라고 해도 그대로 시작
+  await dueNow(); const lm = await cmd('a', 'mull', { roomId: L.roomId, hand: va.hand.slice(0, 2).map((c) => c.id) }); rm = await room();
+  ok(lm.status === 200 && rm.state.phase === 'play' && JSON.stringify(rm.state.hands) === h0 && rm.state.mull.every((x) => x === 'auto'), '마감 뒤의 교체는 적용 안 됨 → 모두 그대로 시작', rm.state.mull);
+  ok(rm.state.due > Date.now() + 13000, '첫 턴은 새 15초', rm.state.due - Date.now());
+  // 마감 직전의 행동은 적용 · 그때의 재촉은 거절
+  let cur = R.current(rm.state), me = who(rm.seat_ids, cur), other = who(rm.seat_ids, 1 - cur), v = await view(me);
+  await setDue(Date.now() + 1500);
+  const [nE, aE] = await Promise.all([cmd(other, 'nudge', { roomId: L.roomId, turn: 0, step: v.seq }), cmd(me, 'act', { roomId: L.roomId, turn: 0, step: v.seq, kind: 'take', shelf: v.shelf[2].id })]); rm = await room();
+  ok(nE.status === 409 && aE.status === 200 && rm.state.phase === 'draw' && rm.state.hands[cur].includes(v.shelf[2].id) && !rm.state.last.auto, '마감 전: 행동은 적용 · 같이 온 재촉은 거절', { n: nE.status, a: aE.status, phase: rm.state.phase });
+  ok(rm.state.due < Date.now() + 1600, '고르기 단계로 넘어가도 마감은 그대로 (늘지 않음)', rm.state.due - Date.now());
+  // 늦은 고르기: 고른 카드가 아니라 정해진 규칙으로
+  v = await view(me); const want = v.draw.opts[0].id, rule = R.drawPick(rm.state, cur, rm.state.draw.opts);
+  await dueNow(); const lateD = await cmd(me, 'draw', { roomId: L.roomId, turn: 0, step: v.seq, pick: want }); rm = await room();
+  ok(lateD.status === 200 && rm.state.phase === 'play' && rm.state.turn === 1 && rm.state.last.kind === 'draw' && rm.state.last.auto === true && rm.state.hands[cur].includes(rule), '마감 뒤의 고르기는 적용 안 됨 → 정해진 규칙으로 대신 고름', { want, rule, auto: rm.state.last.auto });
+  // 늦은 행동: 요청한 수가 아니라 대신 둔 수 (턴은 한 번만 넘어감)
+  cur = R.current(rm.state); me = who(rm.seat_ids, cur); other = who(rm.seat_ids, 1 - cur); v = await view(me);
+  await dueNow(); const lateA = await cmd(me, 'act', { roomId: L.roomId, turn: 1, step: v.seq, kind: 'take', shelf: v.shelf[4].id }); rm = await room();
+  ok(lateA.status === 200 && rm.state.turn === 2 && rm.state.phase === 'play' && rm.state.log.filter((e) => e.t === 2 || e.t === 1).every((e) => e.auto) && rm.state.log.some((e) => e.auto && e.seat === cur), '마감 뒤의 행동은 적용 안 됨 → 그 턴은 대신 둠 (고르기까지)', { st: lateA.status, turn: rm.state.turn });
+  // 마감 뒤: 늦은 행동과 재촉이 동시에 와도 턴은 한 번만 넘어감
+  cur = R.current(rm.state); me = who(rm.seat_ids, cur); other = who(rm.seat_ids, 1 - cur); v = await view(me);
+  await dueNow();
+  const both = await Promise.all([cmd(me, 'act', { roomId: L.roomId, turn: 2, step: v.seq, kind: 'take', shelf: v.shelf[0].id }), cmd(other, 'nudge', { roomId: L.roomId, turn: 2, step: v.seq }), cmd(me, 'nudge', { roomId: L.roomId, turn: 2, step: v.seq })]); rm = await room();
+  ok(both.filter((r) => r.status === 200).length === 1 && both.filter((r) => r.status === 409).length === 2 && rm.state.turn === 3 && rm.state.last.auto === true && R.audit(rm.state) === 96, '마감 뒤: 늦은 행동·재촉 3개가 동시에 와도 한 번만 처리 (턴 +1 · 카드 96장 그대로)', { st: both.map((r) => r.status), turn: rm.state.turn });
+  // 경계: 마감 0.25초 뒤 = 늦음 · 마감 0.6초 전 = 제때
+  cur = R.current(rm.state); me = who(rm.seat_ids, cur); v = await view(me);
+  await setDue(Date.now() - 250); const b1 = await cmd(me, 'act', { roomId: L.roomId, turn: 3, step: v.seq, kind: 'take', shelf: v.shelf[0].id }); rm = await room();
+  ok(b1.status === 200 && rm.state.turn === 4 && rm.state.last.auto === true, '마감 0.25초 뒤에 닿은 행동 = 늦음 (대신 둠)', { turn: rm.state.turn, auto: rm.state.last.auto });
+  cur = R.current(rm.state); me = who(rm.seat_ids, cur); v = await view(me);
+  const mv = R.simpleMove(rm.state, cur, Math.random, 2);
+  await setDue(Date.now() + 600); const b2 = await cmd(me, 'act', { roomId: L.roomId, turn: 4, step: v.seq, ...mv }); rm = await room();
+  ok(b2.status === 200 && !rm.state.log.find((e) => e.seat === cur && e.t >= 4 && e.kind !== 'draw').auto, '마감 0.6초 전에 닿은 행동 = 제때 (그대로 적용)', rm.state.last);
+  // 끝난 판에는 마감이 없음
+  let guard = 0; while (rm.state.phase !== 'over' && guard++ < 90) { await dueNow(); const w = await view('a'); await cmd('a', 'nudge', { roomId: L.roomId, turn: w.turn, step: w.seq }); rm = await room(); }
+  const fv = await view('a'); ok(rm.state.phase === 'over' && fv.due === null && fv.result, '끝난 판의 화면에는 마감이 없음', fv.due);
+}
+console.log(`server v7: ${pass} passed, ${failN} failed`);
 process.exit(failN ? 1 : 0);

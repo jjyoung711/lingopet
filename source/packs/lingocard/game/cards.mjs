@@ -1,6 +1,6 @@
 // 링고카드 — 카드·아이콘·소리 (게임 화면과 튜토리얼이 같이 씀)
 //   그림은 앱에 이미 있는 것만: 포토카드(pc/series-01) · 별(pc/rarity-star.webp) · 펫 얼굴(yut/game/assets/pets) · 소리(yut/game/assets/audio)
-import * as R from './rules.mjs';
+import * as R from './rules.mjs?lc=7';
 
 export const ROOT = '../../';
 export const PET = (id) => ROOT + 'yut/game/assets/pets/' + R.okBreed(id) + '.webp';
@@ -10,7 +10,8 @@ const describeArt = c => {
   try { catalog = globalThis.parent?.LingoPhotocards || catalog; } catch (_) { /* standalone or cross-origin */ }
   return catalog?.describe?.(record) || null;
 };
-export const ART = c => ROOT + (describeArt(c)?.file || ('pc/series-01/' + R.okBreed(c.b) + '/' + (c.st === 'baby' ? 'baby' : 'adult') + '/s' + c.r + '-' + String(R.artNo(c.m, c.r)).padStart(2, '0') + '.webp'));
+export const ART = c => ROOT + R.artFile(c);      // 그림 경로는 규칙 파일이 정함 (새 2성 그림 = pc/expansion-01/). 앱 본체가 예전 목록을 들고 있어도 새 그림이 옛 그림으로 바뀌어 나오지 않게
+const titleOf = c => (R.EXTRA[c.m] ? R.TITLES[c.m] : describeArt(c)?.ko || R.TITLES[c.m]);
 export const STAR = ROOT + 'pc/rarity-star.webp';
 const svg = (d, w = 2.4) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const SCENE_IC = { snack: '', bath: '', nap: '', play: '' };      // 324: 테마 그림 없음 — 색만
@@ -34,15 +35,15 @@ export const IC = {
   eye: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/>', 2),
 };
 export const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-/* 카드 한 장: 사진 + 장면 배지(아이콘·글자) + 별 */
+/* 카드 한 장: 사진 + 별 (12.77.34: 색 이름 배지는 뺌 — 테두리 색으로 충분) */
 export function cardEl(c, cls = '') {
   const el = document.createElement('div');
-  el.className = 'card r' + c.r + ' sc-' + c.s + (cls ? ' ' + cls : '');      // 324: 카드 테두리 = 색
+  el.className = 'card r' + c.r + ' sc-' + c.s + (c.r === 2 && R.EXTRA[c.m] ? ' x1' : '') + (cls ? ' ' + cls : '');      // 324: 카드 테두리 = 색 · x1 = 새 2성 그림(pc/expansion-01)
   if (c.id) el.dataset.id = c.id;
   el.dataset.s = c.s; el.dataset.r = c.r;
   el.setAttribute('role', 'img');
-  el.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성' + ((describeArt(c)?.ko || R.TITLES[c.m]) ? ', ' + (describeArt(c)?.ko || R.TITLES[c.m]) : ''));
-  el.innerHTML = `<img class="art" src="${ART(c)}" alt="" draggable="false" loading="eager" decoding="async"><span class="sc sc-${c.s}">${SCENE_IC[c.s]}${R.SCENE_KO[c.s]}</span><span class="st">${('<img src="' + STAR + '" alt="">').repeat(c.r)}</span>`;
+  el.setAttribute('aria-label', R.SCENE_KO[c.s] + ' ' + c.r + '성' + (titleOf(c) ? ', ' + titleOf(c) : ''));
+  el.innerHTML = `<img class="art" src="${ART(c)}" alt="" draggable="false" loading="eager" decoding="async"><span class="st">${('<img src="' + STAR + '" alt="">').repeat(c.r)}</span>`;
   return el;
 }
 export function sceneBadge(s) {

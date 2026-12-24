@@ -1,21 +1,21 @@
-// 링고카드 — 세로 스와이프 튜토리얼 18단계 (324: 한 페이지에 한 내용 · 완전한 문장) (시작 화면 오른쪽 위 '튜토리얼'에서 엶 · 열 때마다 같은 연습 카드) · 규칙 v3
+// 링고카드 — 세로 스와이프 튜토리얼 20단계 (324: 한 페이지에 한 내용 · 완전한 문장) (시작 화면 오른쪽 위 '튜토리얼'에서 엶 · 열 때마다 같은 연습 카드) · 규칙 v7 (20턴 · 진열대 5장 · 시작 교체 · 2장 중 1장)
 //   · 한 화면 = 한 단계 (세로 스크롤 스냅) · 위로 밀면 다음, 아래로 밀면 이전 · 이전/다음 단추·키보드도
 //   · 점수·합법 행동은 실제 게임과 같은 rules.mjs 함수(act·options·groupPoints·tally·kingsOf·standings)를 부름 · 튜토리얼 상태는 따로 (소장 기록에 손대지 않음)
 //   · 단계에 들어갈 때 짧은 움직임 한 번 → 멈춰도 뜻이 남게 이름표·숫자를 화면에 남김 · 다시 보기(↻) · 모션 감소면 바로 끝 모습
-import * as R from './rules.mjs';
-import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, crumple, popPoints, Snd } from './cards.mjs?lp01-art=2';
+import * as R from './rules.mjs?lc=7';
+import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, crumple, popPoints, Snd } from './cards.mjs?lc=7';
 const HOLD = 3000;      // 설명 하나를 읽는 시간 — 바뀐 뒤 최소 3초
 let capAt = 0;
 const mark = (quiet) => { capAt = performance.now(); if (!quiet) { try { Snd.bell(1175, 0.05, 0.14); } catch (e) { /* 무시 */ } } };      // 설명이 바뀔 때 가벼운 딩 + 바뀐 시각 기록 (quiet: 소리 없이 시각만)
 const hold = (ms = HOLD) => wait(Math.max(0, ms - (performance.now() - capAt)));      // 설명이 바뀐 지 ms가 될 때까지 기다림
-const kc = (c) => { const k = document.createElement('i'); k.className = 'kc sc-' + c.s; k.innerHTML = `<img src="${ART(c)}" alt=""><b>${c.r}</b>`; return k; };      // 324: 게임 친구 칸과 같은 작은 카드
+const kc = (c) => { const k = document.createElement('i'); k.className = 'kc sc-' + c.s; k.innerHTML = `<img src="${ART(c)}" alt=""><b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`; return k; };      // 324: 게임 친구 칸과 같은 작은 카드
 
 const ALT2 = {}, PETS = ['pom', 'golden', 'ragdoll', 'hamster', 'lop', 'korshort', 'capybara', 'shihtzu', 'siamese', 'panda', 'yorkie', 'red_panda']; let petK = 0;
-const nextPet = () => PETS[petK++ % PETS.length];      // 324: 예시 카드 동물을 돌아가며 (말티즈만 나오지 않게)      // 324: 2성 예시는 두 그림을 번갈아 (같은 그림 두 장이 나란히 안 보이게)
-const P = (s, r, b, m) => ({ s, r, b: b || nextPet(), st: 'adult', m: m || R.FREE[s][r === 1 ? 0 : r === 2 ? ((ALT2[s] = !ALT2[s]) ? 1 : 2) : 3] });      // 연습 카드 (펫은 예시 그림)
-const TITLES = ['화면 보기', '카드 종류', '내 차례에 할 일', '가져오기', '붙이기', '정리', '모아서 한 번에', '컬러 왕', '네 컬러 모두', '친구 칸 읽기', '앨범 칸 읽기', '카드 더미', '남은 카드는 감점', '지금 붙일까, 더 모을까?', '컬러 왕은 별 싸움', '비밀 목표', '직접 해 볼까요?', `모두 ${R.TURNS}번씩 하면 끝`];      // 324단계: 한 내용 = 한 페이지, 설명은 완전한 문장
+const nextPet = () => PETS[petK++ % PETS.length];      // 324: 예시 카드 동물을 돌아가며 (말티즈만 나오지 않게)      // 2성 예시는 네 그림을 돌아가며 (같은 그림 두 장이 나란히 안 보이게) · v7: FREE = [1성, 2성 ×4, 3성]
+const P = (s, r, b, m) => ({ s, r, b: b || nextPet(), st: 'adult', m: m || R.FREE[s][r === 1 ? 0 : r === 2 ? (ALT2[s] = (ALT2[s] || 0) % 4 + 1) : R.FREE[s].length - 1] });      // 연습 카드 (펫은 예시 그림)
+const TITLES = ['화면 보기', '카드 종류', '시작할 때 바꾸기', '내 차례에 할 일', '가져오기', '붙이기', '정리', '두 장 중 한 장', '모아서 한 번에', '컬러 왕', '네 컬러 모두', '친구 칸 읽기', '앨범 칸 읽기', '카드 더미', '남은 카드는 감점', '지금 붙일까, 더 모을까?', '컬러 왕은 별 싸움', '비밀 목표', '직접 해 볼까요?', `모두 ${R.TURNS}번씩 하면 끝`];      // 324단계: 한 내용 = 한 페이지, 설명은 완전한 문장
 const N = TITLES.length, LAST = N - 1, PRACTICE = TITLES.indexOf('직접 해 볼까요?');
-const SEATS2 = [{ name: '나', pet: 'maltese' }, { name: '친구', pet: 'ragdoll' }];
+const SEATS2 = [{ name: '나', pet: 'maltese' }, { name: '친구', pet: 'ragdoll', ai: true }];      // 연습의 친구는 스스로 둠 (2장 중 1장도 스스로 고름)
 const PETIMG = (p) => '../../yut/game/assets/pets/' + p + '.webp';
 
 function h(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -51,12 +51,14 @@ function albumSlot(sc, ex) {      // 게임의 앨범 칸과 같은 모양: 큰 
 }
 const FRCAP = '친구 칸에는 진열대에서 가져간 카드만 보여요. 덱에서 나온 카드는 장수만 보여요.';
 const S1CAP = ['맨 위는 친구 자리예요. 친구의 점수와 가져간 카드가 보여요.', '가운데는 진열대예요. 모두가 여기서 카드를 가져가요.', '그 아래는 내 앨범이에요. 컬러마다 모은 별이 보여요.', '맨 아래는 내 카드예요. 내 손에 든 카드예요.'];      // 324: 1쪽 설명 (하나씩)
+const MULLCAP = ['게임을 시작하면 카드 세 장을 받아요.', '마음에 들지 않는 카드는 한 번 바꿀 수 있어요. 바꿀 카드를 눌러요.', '고른 카드는 내 덱 맨 아래로 가고, 덱 위에서 새 카드를 받아요.', '친구는 내가 무엇을 바꿨는지 볼 수 없어요.', '시작할 때 한 번, 마음에 들지 않는 카드를 새 카드로 바꿀 수 있어요. 바꾸지 않아도 돼요.'];      // v7: 시작 교체 (하나씩)
+const DRAWCAP = ['차례에 할 일을 하고 나면, 내 덱 맨 위의 카드 두 장이 나와요.', '둘 중 한 장을 골라 손에 넣어요. 파랑을 모으고 있으니 파랑을 골라요.', '고르지 않은 카드는 내 덱 맨 아래로 가요.', '이 두 장은 나만 볼 수 있어요. 친구는 내 카드가 한 장 늘었다는 것만 알아요.', `손에 카드가 ${R.HAND_MAX}장이면 받지 않아요. 내 마지막 차례에도 받지 않아요.`, '차례마다 내 덱의 카드 두 장 가운데 한 장을 골라 받아요.'];      // v7: 2장 중 1장 (하나씩)
 const TIDY = ['친구 칸을 보면, 친구가 초록 카드를 모으고 있어요.', '진열대에 친구에게 필요한 초록 카드가 있어요.', '정리를 하면 내 카드 한 장과 그 카드를 함께 버릴 수 있어요.', '이제 친구는 그 초록 카드를 가져갈 수 없어요. 정리는 친구를 막을 때 써요.'];      // 324: 정리 쪽 설명 (하나씩)
 const KINGCAP = ['나는 파랑 카드 3장을 붙였어요. 별을 모두 더하면 6개예요.', '친구는 파랑 카드 2장을 붙였어요. 별을 더하면 4개예요.', `별이 더 많은 내가 파랑 왕이에요. 게임이 끝나면 ${R.KING}점을 더 받아요.`, '만약 친구도 별이 6개라면, 둘 다 왕이 아니에요.', `컬러마다 별을 더해서, 가장 많은 사람이 그 컬러의 왕이 돼요.`];      // 324
 const ALLCAP = ['게임 화면 가운데의 네 칸이 내 앨범이에요. 컬러마다 카드를 한 번씩 붙여 볼까요?', `네 칸을 모두 채우면, 게임이 끝날 때 ${R.COMPLETE}점을 더 받아요. 왕이 아니어도 받아요.`];      // 324: '내 앨범'이 무엇인지 먼저
 const DECKCAP = ['진열대 옆에 카드 더미가 있어요. 숫자는 더미에 남은 카드 장수예요.', '더미 맨 위 카드는 모두에게 보여요. 다음에 진열대로 나올 카드예요.', '누가 진열대에서 카드를 가져가면 빈자리가 생겨요.', '그러면 더미 맨 위 카드가 진열대 맨 오른쪽으로 와요.', '더미를 누르면 남은 카드를 컬러별로 볼 수 있어요.'];      // 324
 const RESTCAP = ['게임이 끝났어요. 내 손에 카드가 3장 남았어요.', `손에 남은 카드는 한 장마다 ${R.REST}점씩 빠져요.`, '게임하는 동안 내 카드 옆의 빨간 숫자가 빠질 점수를 알려 줘요.', '그래서 내 마지막 차례에는 새 카드를 받지 않아요. 끝나기 전에 손에 든 카드를 붙여 두세요.'];
-const GOALCAP = ['게임을 시작하면, 나만 아는 목표 컬러를 하나 받아요.', '목표 표시는 카드 위의 컬러 이름과 똑같아요. 이번 목표는 보라예요.', '목표는 게임하는 동안 화면 맨 위에 계속 보여요.', `게임이 끝났을 때 내가 보라 왕이면 ${R.GOAL}점을 더 받아요.`, '목표는 게임이 끝나면 모두에게 공개돼요.'];
+const GOALCAP = ['게임을 시작하면, 나만 아는 목표 컬러를 하나 받아요.', '목표 표시의 컬러는 카드 테두리 컬러와 같아요. 이번 목표는 보라예요.', '목표는 게임하는 동안 화면 맨 위에 계속 보여요.', `게임이 끝났을 때 내가 보라 왕이면 ${R.GOAL}점을 더 받아요.`, '목표는 게임이 끝나면 모두에게 공개돼요.'];
 const actChip = (k, on) => h('span', 'tact ' + k + (on ? ' on' : ''), '<b>' + { take: '가져오기', meld: '붙이기', tidy: '정리' }[k] + '</b>');
 
 const eqRow = (box, cls, left, right, label) => { const r = h('div', 'teq ' + cls); const l = h('span', 'tq-l'), m = h('i', 'tq-eq', '='), rr = h('span', 'tq-r'); left(l); right(rr); r.append(l, m, rr, h('b', 'tq-lab', label)); box.append(r); return r; };
@@ -127,7 +129,7 @@ export function openTutorial(root, { onClose }) {
       build(pg) {
         const ex = example(), st = h('div', 'tstage s1');
         const seats = h('div', 'seats tseats tagged'); seats.style.setProperty('--n', 2); seats.append(seatChip(0, ex), seatChip(1, ex)); seats.dataset.tag = '나 · 친구';
-        const sh = row([P('bath', 3, 'ragdoll'), P('play', 3, 'pom'), P('snack', 2, 'golden'), P('nap', 1, 'shihtzu')], '', 54);
+        const sh = row([P('bath', 3, 'ragdoll'), P('play', 3, 'pom'), P('snack', 2, 'golden'), P('nap', 1, 'shihtzu'), P('play', 2, 'hamster', 'forest-mushroom')], '', 50);
         const al = h('div', 'album talbum'); R.SCENES.forEach((sc) => al.append(albumSlot(sc, ex)));
         const hd = row([P('nap', 1), P('play', 2), P('snack', 2)], '', 62);
         sh.dataset.tag = '진열대'; al.dataset.tag = '내 앨범'; hd.dataset.tag = '내 카드';
@@ -146,11 +148,11 @@ export function openTutorial(root, { onClose }) {
       build(pg) {
         const st = h('div', 'tstage s2c');
         const grid = h('div', 'tkinds');
-        grid.style.setProperty('--cw', Math.max(44, Math.min(76, Math.floor((Math.min(window.innerWidth, 420) - 48) / 4), Math.floor((window.innerHeight - 340) / 5.9))) + 'px');      // 324: 작은 화면에서도 설명 글이 보이게 높이도 봄
+        grid.style.setProperty('--cw', Math.max(44, Math.min(76, Math.floor((Math.min(window.innerWidth, 440) - 28 - 5 * 5) / R.STARS.length), Math.floor((window.innerHeight - 340) / 5.9))) + 'px');      // 324: 작은 화면에서도 설명 글이 보이게 높이도 봄
         const hd = h('div', 'tk-hd'); hd.append(h('b', '', '★'), h('b', 'two', '★★'), h('b', '', '★★★')); grid.append(hd);
         R.SCENES.forEach((sc, k) => {
           const r = h('div', 'tk-row'); r.dataset.k = k;
-          R.STARS.forEach((rr, i) => r.append(cardEl({ s: sc, r: rr, m: R.FREE[sc][i], b: PETS[(k * 4 + i) % PETS.length], st: 'adult' })));
+          R.STARS.forEach((rr, i) => r.append(cardEl({ s: sc, r: rr, m: R.FREE[sc][i], b: PETS[(k * 5 + i) % PETS.length], st: 'adult' })));
           grid.append(r);
         });
         st.append(grid); pg.stage.append(st);
@@ -159,7 +161,40 @@ export function openTutorial(root, { onClose }) {
       },
       async play(o, t) { o.rows.forEach((r) => r.classList.remove('on')); for (const r of o.rows) { await wait(380); if (t()) return; r.classList.add('on'); } },
       end(o) { o.rows.forEach((r) => r.classList.add('on')); },
-      text: '카드는 노랑, 파랑, 보라, 초록 네 컬러예요. 컬러마다 별 1개 카드 1장, 별 2개 카드 2장, 별 3개 카드 1장이 있어서 한 벌은 16장이에요.',
+      text: `카드는 노랑, 파랑, 보라, 초록 네 컬러예요. 컬러마다 별 1개 카드 1장, 별 2개 카드 4장, 별 3개 카드 1장이 있어서 한 벌은 ${R.DECK}장이에요.`,
+    },
+    { // 시작할 때 바꾸기 — v7: 손패 3장 → 바꿀 카드 고르기 → 덱 맨 아래로 보내고 새 카드 받기 (3초씩)
+      build(pg) {
+        const keep = P('bath', 2, 'maltese', 'snow-globe-wish'), outs = [P('nap', 1, 'maltese'), P('play', 1, 'maltese')], ins = [P('bath', 1, 'maltese'), P('snack', 2, 'maltese', 'honey-toast-picnic')];
+        const st = h('div', 'tstage');
+        const sh = row([P('bath', 3, 'ragdoll'), P('snack', 3, 'pom'), P('bath', 2, 'golden', 'aquarium-bubbles'), P('nap', 2, 'lop', 'lavender-tea'), P('play', 2, 'capybara', 'greenhouse-seedling')], '', 50);
+        const hd = row([outs[0], keep, outs[1]], '', 62), btn = h('span', 'tact mull', '<b>그대로</b>');
+        const pw = h('div', 'trow tagged tdeckw'); pw.dataset.tag = '내 덱'; const pile = h('span', 'pile tdeck', '<i></i>'); pw.append(pile);
+        sh.dataset.tag = '진열대'; hd.dataset.tag = '내 카드'; sh.classList.add('tagged'); hd.classList.add('tagged');
+        st.append(sh, btn, hd, pw); pg.stage.append(st);
+        pg.cap.textContent = MULLCAP[0];
+        return { keep, outs, ins, hd, btn, pile, cap: pg.cap };
+      },
+      async play(o, t) {
+        const cap = (k) => { o.cap.textContent = MULLCAP[k]; say(MULLCAP[k]); mark(k === 0); };
+        this.reset(o); o.hd.classList.add('hi'); cap(0); await hold(); if (t()) return;
+        o.hd.classList.remove('hi'); cap(1); await wait(800); if (t()) return;
+        for (let k = 0; k < 2; k++) { o.outs[k].el.classList.add('swap'); Snd.play('clack', 0.2); o.btn.classList.add('on'); o.btn.innerHTML = `<b>바꾸기</b><i>${k + 1}</i>`; await wait(700); if (t()) return; }
+        await hold(); if (t()) return;
+        cap(2);
+        const pr = rect(o.pile.firstElementChild), fr = o.outs.map((c) => rect(c.el));
+        o.outs.forEach((c) => { c.el.style.visibility = 'hidden'; });
+        await Promise.all(o.outs.map((c, i) => fly(layer, c, fr[i], pr, { scale: 0.3, ms: 560, delay: i * 120 }))); if (t()) return;
+        Snd.play('clack', 0.25);
+        await Promise.all(o.ins.map((c, i) => fly(layer, c, { left: pr.left + pr.width / 2 - fr[i].width / 2, top: pr.top + pr.height / 2 - fr[i].height / 2, width: fr[i].width, height: fr[i].height }, fr[i], { scale: 1, ms: 560, delay: i * 120 }))); if (t()) return;
+        this.fin(o); Snd.play('clack', 0.3); await hold(); if (t()) return;
+        cap(3); await hold(); if (t()) return;
+        cap(4);
+      },
+      reset(o) { o.done = false; o.hd.replaceChildren(cardEl(o.outs[0]), o.keep.el || cardEl(o.keep), cardEl(o.outs[1])); o.outs[0].el = o.hd.children[0]; o.keep.el = o.hd.children[1]; o.outs[1].el = o.hd.children[2]; o.btn.classList.remove('on'); o.btn.innerHTML = '<b>그대로</b>'; },
+      fin(o) { if (!o.done) { o.done = true; o.hd.replaceChildren(cardEl(o.ins[0], 'fresh'), o.keep.el, cardEl(o.ins[1], 'fresh')); } o.hd.classList.remove('hi'); o.btn.classList.add('on'); o.btn.innerHTML = '<b>바꾸기</b><i>2</i>'; },      // 끝 모습: 새 카드 두 장(NEW) · 바꾸기 2
+      end(o) { this.fin(o); o.cap.textContent = MULLCAP[4]; },
+      text: MULLCAP.join(' '),
     },
     { // 내 차례에 할 일 — 세 가지 중 하나
       build(pg) {
@@ -176,13 +211,13 @@ export function openTutorial(root, { onClose }) {
     { // 가져오기
       build(pg) {
         const taken = P('bath', 3, 'ragdoll'), add = P('play', 1, 'capybara');
-        const shelf = [taken, P('snack', 3, 'pom'), P('bath', 2, 'golden'), P('nap', 1, 'shihtzu')], hand = [P('bath', 1, 'maltese'), P('bath', 2, 'maltese'), P('play', 2, 'korshort')];
+        const shelf = [taken, P('snack', 3, 'pom'), P('bath', 2, 'golden'), P('nap', 1, 'shihtzu'), P('snack', 2, 'lop', 'golden-autumn-leaf')], hand = [P('bath', 1, 'maltese'), P('bath', 2, 'maltese'), P('play', 2, 'korshort')];
         const st = h('div', 'tstage');
         const chips = h('div', 'tacts'); chips.append(actChip('take', true), actChip('meld'), actChip('tidy'));
-        const sh = row(shelf, '', 54), hd = row(hand, '', 54);
+        const sh = row(shelf, '', 50), hd = row(hand, '', 54);
         sh.dataset.tag = '진열대'; hd.dataset.tag = '내 카드'; sh.classList.add('tagged'); hd.classList.add('tagged');
         st.append(chips, sh, hd); pg.stage.append(st);
-        pg.cap.textContent = '진열대 카드 한 장을 내 손으로 가져와요. 차례가 끝나면 새 카드도 한 장 받아요.';
+        pg.cap.textContent = '진열대 카드 한 장을 내 손으로 가져와요. 빈자리에는 새 카드가 와요.';
         return { taken, add, sh, hd };
       },
       async play(o, t) {
@@ -194,15 +229,15 @@ export function openTutorial(root, { onClose }) {
         this.end(o); Snd.play('clack', 0.3); say('파랑 별 3개 카드를 내 손으로 가져왔어요. 진열대에는 새 카드가 왔어요.');
       },
       end(o) { if (o.done) return; o.done = true; o.taken.el.remove(); o.hd.append(cardEl(o.taken, 'fresh')); o.sh.append(cardEl(o.add, 'enter')); },
-      text: '가져오기는 진열대 카드 한 장을 내 손으로 가져오는 거예요. 차례가 끝나면 새 카드도 한 장 받아요.',
+      text: '가져오기는 진열대 카드 한 장을 내 손으로 가져오는 거예요. 빈자리에는 새 카드가 와요.',
     },
     { // 붙이기
       build(pg) {
         const a = P('bath', 1, 'maltese'), b = P('bath', 2, 'maltese'), anchor = P('bath', 3, 'ragdoll');
-        const shelf = [anchor, P('snack', 3, 'pom'), P('play', 1, 'capybara'), P('nap', 1, 'shihtzu')], hand = [a, b, P('play', 2, 'korshort')];
+        const shelf = [anchor, P('snack', 3, 'pom'), P('play', 1, 'capybara'), P('nap', 1, 'shihtzu'), P('nap', 2, 'hamster', 'amethyst-stargazing')], hand = [a, b, P('play', 2, 'korshort')];
         const st = h('div', 'tstage');
         const chips = h('div', 'tacts'); chips.append(actChip('take'), actChip('meld', true), actChip('tidy'));
-        const sh = row(shelf, '', 54), al = albumRow(), hd = row(hand, '', 62);
+        const sh = row(shelf, '', 50), al = albumRow(), hd = row(hand, '', 62);
         al.classList.add('plain'); sh.dataset.tag = '진열대'; al.dataset.tag = '내 앨범'; hd.dataset.tag = '내 카드'; [sh, al, hd].forEach((x) => x.classList.add('tagged'));
         st.append(chips, sh, al, hd); pg.stage.append(st);
         pg.cap.innerHTML = '진열대 카드 한 장과 <b>같은 컬러</b>의 내 카드를 함께 앨범에 붙여요.';
@@ -229,7 +264,7 @@ export function openTutorial(root, { onClose }) {
         const st = h('div', 'tstage');
         const fr = h('div', 'seats tseats tagged'); fr.style.setProperty('--n', 1); fr.append(seatChip(1, ex)); fr.dataset.tag = '친구';
         const chips = h('div', 'tacts'); const tidy = actChip('tidy'); chips.append(actChip('take'), actChip('meld'), tidy);
-        const sh = row([P('bath', 2, 'golden'), want, P('snack', 3, 'golden'), P('nap', 1, 'shihtzu')], '', 54), hd = row([P('bath', 1, 'maltese'), P('bath', 2, 'maltese'), junk], '', 54);
+        const sh = row([P('bath', 2, 'golden'), want, P('snack', 3, 'golden'), P('nap', 1, 'shihtzu'), P('snack', 2, 'yorkie', 'honey-toast-picnic')], '', 50), hd = row([P('bath', 1, 'maltese'), P('bath', 2, 'maltese'), junk], '', 54);
         sh.dataset.tag = '진열대'; hd.dataset.tag = '내 카드'; sh.classList.add('tagged'); hd.classList.add('tagged');
         st.append(fr, chips, sh, hd); pg.stage.append(st);
         pg.cap.textContent = TIDY[0];
@@ -248,6 +283,40 @@ export function openTutorial(root, { onClose }) {
       },
       end(o) { if (!o.done) { o.done = true; o.junk.el.remove(); o.want.el.remove(); o.sh.append(cardEl(o.add, 'enter')); } o.fr.classList.remove('hi'); o.tidy.classList.add('on'); o.cap.textContent = TIDY[3]; },
       text: '정리는 내 카드 한 장과 진열대 카드 한 장을 함께 버리는 거예요. 친구가 모으는 컬러의 카드를 진열대에서 치워서, 친구를 막을 때 써요.',
+    },
+    { // 두 장 중 한 장 — v7: 행동 뒤 내 덱 위 2장이 나옴 → 1장은 손으로 → 다른 1장은 덱 맨 아래로 → 나만 봄 → 6장·마지막 차례엔 없음 (3초씩)
+      build(pg) {
+        const pick = P('bath', 2, 'maltese', 'aquarium-bubbles'), other = P('nap', 2, 'maltese', 'lavender-tea');
+        const st = h('div', 'tstage');
+        const box = h('div', 'pick2 tpick'); box.append(h('b', 'p2-cap', '1장 고르기')); const pr = h('div', 'p2-row'); box.append(pr);
+        pr.append(pick.el = cardEl(pick), other.el = cardEl(other));
+        const hd = row([P('bath', 1, 'maltese'), P('bath', 3, 'maltese'), P('play', 1, 'maltese')], '', 58);
+        const slot = cardEl(pick, 'fresh'); slot.style.visibility = 'hidden'; hd.append(slot);      // 받을 자리를 미리 잡아 둠 (카드가 와도 쪽 크기가 달라지지 않게)
+        const pw = h('div', 'trow tagged tdeckw'); pw.dataset.tag = '내 덱'; const pile = h('span', 'pile tdeck', '<i></i>'); pw.append(pile);
+        hd.dataset.tag = '내 카드'; hd.classList.add('tagged');
+        st.append(box, hd, pw); pg.stage.append(st);
+        pg.cap.textContent = DRAWCAP[0];
+        return { pick, other, box, pr, hd, slot, pile, cap: pg.cap };
+      },
+      async play(o, t) {
+        const cap = (k) => { o.cap.textContent = DRAWCAP[k]; say(DRAWCAP[k]); mark(k === 0); };
+        this.reset(o); cap(0); await wait(700); if (t()) return;
+        o.box.classList.add('on'); Snd.play('clack', 0.25); await hold(); if (t()) return;
+        cap(1); o.pick.el.classList.add('sel'); await hold(); if (t()) return;
+        { const fr = rect(o.pick.el), to = rect(o.slot);
+          await fly(layer, o.pick, fr, to, { scale: to.width / fr.width, ms: 560 }); if (t()) return;
+          o.slot.style.visibility = ''; Snd.play('clack', 0.3); }
+        cap(2); o.other.el.classList.add('dead'); await wait(900); if (t()) return;
+        { const fr = rect(o.other.el), to = rect(o.pile.firstElementChild); await fly(layer, o.other, fr, to, { scale: 0.3, ms: 620 }); if (t()) return; }
+        this.fin(o); await hold(); if (t()) return;
+        cap(3); await hold(); if (t()) return;
+        cap(4); await hold(); if (t()) return;
+        cap(5);
+      },
+      reset(o) { o.box.classList.remove('on'); o.pick.el.classList.remove('sel'); o.other.el.classList.remove('dead'); o.slot.style.visibility = 'hidden'; },
+      fin(o) { o.box.classList.add('on'); o.pick.el.classList.add('sel'); o.other.el.classList.add('dead'); o.slot.style.visibility = ''; },      // 끝 모습: 고른 장 표시 · 다른 장 흐리게 · 손에 새 카드
+      end(o) { this.fin(o); o.cap.textContent = DRAWCAP[5]; },
+      text: `${DRAWCAP[0]} 둘 중 한 장을 골라 손에 넣어요. ${DRAWCAP[2]} 이 두 장은 나만 볼 수 있어요. ${DRAWCAP[4]}`,      // 번역은 240자까지라 요점만 (lang.js t())
     },
     { // 모아서 한 번에
       build(pg) {
@@ -273,7 +342,7 @@ export function openTutorial(root, { onClose }) {
         const st = h('div', 'tstage s6b');
         const king = h('section', 'tbonus tb-king on sc-bath');      // 324: 왕 표시는 그 컬러로
         king.append(h('h3', '', `<i class="crown">${IC.crown}</i>컬러 왕 <b>+${R.KING}</b>`));
-        const vs = h('div', 'tvs'); vs.append(sceneBadge('bath'));
+        const vs = h('div', 'tvs');
         const line = (who, pet, cards) => { const ln = h('div', 'tvl'); ln.append(h('span', 'who', `<img src="${PETIMG(pet)}" alt="">${who}`)); const rw = row(cards, 'mini', 34); ln.append(rw); const sum = h('b', 'sum', `<img src="${STAR}" alt=""><em>0</em>`); ln.append(sum, h('span', 'got')); vs.append(ln); return { ln, rw, sum: sum.querySelector('em'), got: ln.querySelector('.got') }; };
         const me = line('나', 'maltese', mineB), fr = line('친구', 'ragdoll', yoursB);
         const same = h('p', 'tsame', '');
@@ -326,7 +395,7 @@ export function openTutorial(root, { onClose }) {
         const ex = example(), st = h('div', 'tstage s7n s8v');
         const a = zbox(); const chip = seatChip(1, ex, true); a.append(chip);
         const r1 = eqRow(a, 'q-sc', (l) => l.append(h('b', 'znum', String(ex.tot[1].total))), (r) => r.append(h('span', 'zpt', '점')), '큰 숫자는 친구의 점수예요.');
-        const r2 = eqRow(a, 'q-pill', (l) => ex.took.forEach((c) => l.append(kc(c))), (r) => { const cs = h('span', 'tq-cards'); ex.took.forEach((c) => cs.append(cardEl(c))); r.append(sceneBadge('nap'), cs); }, '작은 카드는 친구가 진열대에서 가져간 카드예요.');
+        const r2 = eqRow(a, 'q-pill', (l) => ex.took.forEach((c) => l.append(kc(c))), (r) => { const cs = h('span', 'tq-cards'); ex.took.forEach((c) => cs.append(cardEl(c))); r.append(cs); }, '작은 카드는 친구가 진열대에서 가져간 카드예요.');
         const r3 = eqRow(a, 'q-hid', (l) => l.append(h('i', 'hn zhn', `<u></u><b>${ex.hidden}</b>`)), (r) => { for (let k = 0; k < ex.hidden; k++) r.append(h('i', 'zhb')); }, '뒷면 카드의 숫자는 덱에서 나온 카드의 장수예요.');
         st.append(a); pg.stage.append(st);
         pg.cap.classList.add('tcap-l'); pg.cap.textContent = FRCAP;      // 위쪽 큰 설명: 진열대에서 가져간 카드만 보이고 덱에서 나온 카드는 장수만
@@ -364,11 +433,11 @@ export function openTutorial(root, { onClose }) {
       build(pg) {
         const gone = P('snack', 3, 'pom'), top = P('play', 2, 'ragdoll'), nxt = P('bath', 1, 'golden');
         const st = h('div', 'tstage');
-        const sh = row([gone, P('nap', 1, 'shihtzu'), P('bath', 2, 'golden'), P('snack', 1, 'maltese')], '', 54); sh.dataset.tag = '진열대'; sh.classList.add('tagged');
+        const sh = row([gone, P('nap', 1, 'shihtzu'), P('bath', 2, 'golden'), P('snack', 1, 'maltese'), P('nap', 2, 'lop', 'lavender-tea')], '', 50); sh.dataset.tag = '진열대'; sh.classList.add('tagged');
         const pw = h('div', 'trow tagged tpilew'); pw.dataset.tag = '카드 더미';
         const pile = h('span', 'pile pool zpile tbigpile'); pile.innerHTML = '<i></i><b>24</b>';
         const nx = h('span', 'nx'); pile.append(nx); pw.append(pile);
-        const nxc = (c) => { const e = h('span', 'nxc sc-' + c.s, `<img src="${ART(c)}" alt=""><i class="si">${SCENE_IC[c.s]}</i><b>${c.r}</b>`); nx.replaceChildren(e); return e; };
+        const nxc = (c) => { const e = h('span', 'nxc sc-' + c.s, `<img src="${ART(c)}" alt=""><i class="si">${SCENE_IC[c.s]}</i><b>${('<img src="' + STAR + '" alt="">').repeat(c.r)}</b>`); nx.replaceChildren(e); return e; };
         nxc(top);
         st.append(sh, pw); pg.stage.append(st);
         pg.cap.textContent = DECKCAP[0];
@@ -479,8 +548,8 @@ export function openTutorial(root, { onClose }) {
         const draw = () => {
           const s = o.state; st.replaceChildren();
           goal.querySelector('i').textContent = `${Math.min(2, o.mine + 1)} / 2턴 · ${s.scores[0]}점`;
-          const sh = h('div', 'trow'); sh.style.setProperty('--cw', Math.round(56 * K()) + 'px');
-          const tc = o.sel ? s.cards[o.sel] : null;
+          const sh = h('div', 'trow'); sh.style.setProperty('--cw', Math.round(50 * K()) + 'px');
+          const tc = o.sel ? s.cards[o.sel] : null, picking = s.phase === 'draw' && !o.over;      // v7: 행동 뒤 내 덱 위 2장 중 1장
           s.shelf.forEach((id) => {
             const el = cardEl(Object.assign({ id }, s.cards[id]), id === o.sel ? 'sel' : ''); sh.append(el);
             el.tabIndex = 0; el.setAttribute('role', 'button');
@@ -492,18 +561,20 @@ export function openTutorial(root, { onClose }) {
           const bm = h('button', 'act meld', '<span>붙이기</span>' + (opt ? `<b>+${opt.pts}</b>` : '')); bm.type = 'button'; bm.disabled = !opt || o.lock;
           bt.addEventListener('click', () => move({ kind: 'take', shelf: o.sel })); bm.addEventListener('click', () => move({ kind: 'meld', shelf: o.sel }));
           acts.append(bt, bm);
+          const box = h('div', 'pick2 tpick on'); box.append(h('b', 'p2-cap', '1장 고르기')); const pr = h('div', 'p2-row'); box.append(pr);
+          if (picking) s.draw.opts.forEach((id) => { const el = cardEl(Object.assign({ id }, s.cards[id])); el.tabIndex = 0; el.setAttribute('role', 'button'); const go = () => pick(id); el.addEventListener('click', go); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); pr.append(el); });
           const al = albumRow(R.tally(R.albumsOf(s))[0].st); o.al = al;
           const hd = h('div', 'trow'); hd.style.setProperty('--cw', Math.round(Math.min(62, 290 / Math.max(3, s.hands[0].length)) * K()) + 'px');
           s.hands[0].forEach((id) => hd.append(cardEl(Object.assign({ id }, s.cards[id]), tc && s.cards[id].s === tc.s ? 'sel' : '')));
-          st.append(goal, sh, acts, al, hd);
+          st.append(goal, sh, picking ? box : acts, al, hd);
         };
         const fresh = () => {
           o.state = R.buildState({ seats: SEATS2, first: 0,
             hands: [[P('bath', 1, 'maltese'), P('bath', 2, 'maltese'), P('play', 2, 'korshort')], [P('play', 1, 'ragdoll'), P('snack', 2, 'ragdoll'), P('nap', 2, 'ragdoll')]],
-            shelf: [P('bath', 3, 'golden'), P('snack', 3, 'pom'), P('bath', 2, 'lop'), P('nap', 1, 'shihtzu')],
+            shelf: [P('bath', 3, 'golden'), P('snack', 3, 'pom'), P('bath', 2, 'lop'), P('nap', 1, 'shihtzu'), P('play', 2, 'giraffe', 'forest-mushroom')],
             decks: [[P('nap', 2, 'maltese'), P('snack', 1, 'maltese'), P('play', 3, 'maltese')], [P('bath', 1, 'ragdoll'), P('nap', 3, 'ragdoll')]],
             pool: [P('play', 3, 'hamster'), P('snack', 1, 'panda'), P('nap', 3, 'sloth'), P('play', 2, 'giraffe'), P('snack', 2, 'capybara')] });
-          o.sel = null; o.lock = false; o.mine = 0; msg.textContent = '두 턴 안에 6점을 만들어 보세요.'; msg.className = 'tmsg'; again.hidden = true; draw();
+          o.sel = null; o.lock = false; o.mine = 0; o.over = false; msg.textContent = '두 턴 안에 6점을 만들어 보세요.'; msg.className = 'tmsg'; again.hidden = true; draw();
         };
         const move = async (a) => {
           const s = o.state; if (o.lock || !a.shelf) return;
@@ -514,17 +585,26 @@ export function openTutorial(root, { onClose }) {
           if (a.kind === 'meld') popPoints(layer, rect(o.al.querySelector(`[data-s="${scene}"]`)), '+' + r.event.pts, [(r.event.hand.length + 1) + '장']);
           const pts = s.scores[0];
           if (o.mine >= 2 || pts >= 6) {
+            o.over = true; draw();
             if (pts >= 6) { msg.textContent = '한 턴 참았다가 4장을 한 번에 붙여서 6점을 받았어요!'; msg.className = 'tmsg good'; }
             else { msg.textContent = `${pts}점을 받았어요. 먼저 가져온 다음, 한 번에 붙여 보세요.`; msg.className = 'tmsg warn'; }
             again.hidden = false; say(msg.textContent); return;
           }
           msg.className = 'tmsg';
-          msg.textContent = a.kind === 'meld' ? `${pts}점을 받았어요. 한 장 더 모았다면 6점이었어요.` : scene === 'bath' ? '좋아요! 파랑 카드가 3장이에요. 이제 붙여 보세요.' : '파랑 카드를 모아 보세요.';
+          o.tip = a.kind === 'meld' ? `${pts}점을 받았어요. 한 장 더 모았다면 6점이었어요.` : scene === 'bath' ? '좋아요! 파랑 카드가 3장이에요. 이제 붙여 보세요.' : '파랑 카드를 모아 보세요.';
+          msg.textContent = s.phase === 'draw' ? '내 덱에서 두 장이 나왔어요. 한 장을 골라요.' : o.tip;      // v7: 고른 다음에 다음 말을 보여 줌
           if (a.kind === 'meld') again.hidden = false;
           say(msg.textContent);
+          if (s.phase !== 'draw') friend(s);
+        };
+        const pick = (id) => {      // v7: 2장 중 1장 — 나머지는 내 덱 맨 아래로 (실제 규칙 함수)
+          const s = o.state; if (o.over || !R.choose(s, 0, id).ok) return;
+          Snd.play('clack', 0.3); msg.textContent = o.tip; say(msg.textContent); draw(); friend(s);
+        };
+        const friend = async (s) => {
           await wait(reduced() ? 50 : 700);
           if (o.state !== s) return;      // 그 사이 다시 해보기를 누름
-          const other = s.shelf.find((id) => s.cards[id].s !== 'bath') || s.shelf[0];      // 친구의 턴: 파랑이 아닌 카드를 가져감
+          const other = s.shelf.find((id) => s.cards[id].s !== 'bath') || s.shelf[0];      // 친구의 턴: 파랑이 아닌 카드를 가져감 (친구는 스스로 1장을 고름)
           R.act(s, 1, { kind: 'take', shelf: other });
           o.lock = false; draw();
         };
@@ -536,7 +616,7 @@ export function openTutorial(root, { onClose }) {
       end() {},
       text: '내 손에는 파랑 카드가 2장 있고, 진열대에도 파랑 카드가 2장 있어요. 두 턴 안에 6점을 만들어 보세요. 진열대 카드를 누른 다음, 가져오기나 붙이기를 골라요.',
     },
-    { // 10. 모두 14번씩 하면 끝
+    { // 모두 20번씩 하면 끝 (R.TURNS)
       build(pg) {
         const st = h('div', 'tstage s7');
         const ring = h('div', 'tseats'); const pets = ['maltese', 'ragdoll', 'pom', 'golden'];

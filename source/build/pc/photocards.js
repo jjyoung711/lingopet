@@ -282,7 +282,32 @@
     ]
   };
 
+  // LingoCard 20-round expansion (Dec 2026): eight new 2-star scenes, 22 pets x baby/adult = 352 pictures in pc/expansion-01/.
+  // Kept apart from the LP01 tiers on purpose: draw(), setSize and every saved album card keep their old numbers and meaning.
+  const extension = {
+    series: 'LP01X', path: 'pc/expansion-01/',
+    scenes: [
+      {"id": "honey-toast-picnic", "file": "s2-yellow-honey-toast", "color": "snack", "title": "Honey Toast Picnic", "ko": "꿀토스트 소풍"},
+      {"id": "golden-autumn-leaf", "file": "s2-yellow-autumn-leaf", "color": "snack", "title": "Golden Autumn Leaf", "ko": "황금빛 가을 나뭇잎"},
+      {"id": "snow-globe-wish", "file": "s2-snow-globe-wish", "color": "bath", "title": "Snow Globe Wish", "ko": "스노우볼의 소원"},
+      {"id": "aquarium-bubbles", "file": "s2-blue-aquarium-bubbles", "color": "bath", "title": "Aquarium Bubbles", "ko": "수족관의 물방울"},
+      {"id": "lavender-tea", "file": "s2-purple-lavender-tea", "color": "nap", "title": "Lavender Tea", "ko": "라벤더 티타임"},
+      {"id": "amethyst-stargazing", "file": "s2-purple-amethyst-stars", "color": "nap", "title": "Amethyst Stargazing", "ko": "자수정 별구경"},
+      {"id": "forest-mushroom", "file": "s2-green-mushroom", "color": "play", "title": "Forest Mushroom", "ko": "숲속 버섯 쉼터"},
+      {"id": "greenhouse-seedling", "file": "s2-green-seedling", "color": "play", "title": "Greenhouse Seedling", "ko": "온실의 작은 새싹"}
+    ]
+  };
+  function describeExtension(record) {
+    const scene = extension.scenes.find(item => item.id === record?.m);
+    if (!scene) return null;
+    const pet = record.breed, stage = stageOf(record.st);
+    return { rarity: 2, stage, no: scene.file, key: extension.series + '-' + pet + '-' + stage + '-' + scene.id, file: pets.has(pet) ? extension.path + pet + '/' + stage + '/' + scene.file + '.webp' : '',
+      holo: false, id: scene.id, title: scene.title, ko: scene.ko, color: scene.color, extension: true };
+  }
+
   function describe(record) {
+    const extra = describeExtension(record);
+    if (extra) return extra;
     const rarity = rarityOf(record);
     const list = config.tiers[rarity - 1];
     let index = list.findIndex(item => item.id === record.m);
@@ -323,5 +348,5 @@
     return { rarity, m };
   }
 
-  window.LingoPhotocards = Object.freeze({ draw, describe, rarityOf, setSize, series:config.series });
+  window.LingoPhotocards = Object.freeze({ draw, describe, rarityOf, setSize, series:config.series, extension:Object.freeze(extension.scenes.map(scene => Object.freeze({ ...scene }))) });
 })();

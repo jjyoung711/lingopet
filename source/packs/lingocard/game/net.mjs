@@ -6,9 +6,11 @@ export function createNetwork(options = {}) {
   const origin = String(options.base || '').replace(/\/(functions|rest).*$/, '').replace(/\/$/, '');
   const getToken = options.getToken;
   const slow = options.pollMs ?? 4000, fast = options.fastMs ?? 1200;
+  const ver = Number(options.rules) > 0 ? { rules: Number(options.rules) } : {};      // 화면이 아는 규칙 버전 — 새 화면만 보냄 (없으면 서버가 "다시 열어 주세요"라고 알려 줌 · 옛 화면이 새 판을 받지 않게)
   const nonce = () => globalThis.crypto?.randomUUID?.() || Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
   const err = (status, message) => Object.assign(new Error(message), { status });
   let wanted = false, timer = null, known = null, seq = 0, applied = 0, profile = {}, connecting = null;
+  let skew = 0, skewNet = Infinity;      // 서버 시계 − 내 시계. 명령의 답에 실려 오는 now(보낸 때)·took(처리한 시간)으로 잼 — 오가는 데 가장 덜 걸린 답을 믿음 (오차 = 그 시간의 절반 이하)
   let snapshot = { self: null, friends: [], invites: [], room: null, connected: false };
   const notify = (next) => { snapshot = next; options.onChange?.(next); };
   const visible = () => !(globalThis.document?.hidden);
@@ -28,15 +30,21 @@ export function createNetwork(options = {}) {
     if (typeof t !== 'string' || !t) throw err(401, '로그인이 필요해요.');
     const headers = { apikey: KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' };
     if (url.includes('/functions/v1/')) headers['x-region'] = 'us-east-1';
-    let r;
+    let r; const t0 = Date.now();
     try { r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body || {}), cache: 'no-store', signal: AbortSignal.timeout?.(15000) }); } catch { throw err(0, '인터넷 연결을 확인해 주세요.'); }
     const data = await r.json().catch(() => ({}));
+    if (typeof data.now === 'number') { const t1 = Date.now(), took = Math.max(0, Math.min(Number(data.took) || 0, t1 - t0)), way = t1 - t0 - took; if (way <= skewNet) { skewNet = way; skew = data.now - took / 2 - (t0 + t1) / 2; } }
     if (!r.ok) throw err(r.status, data.error || data.message || '잠시 뒤에 다시 해 주세요.');
     return data;
   }
+  /* 늦게 도착한 옛 상태로 화면을 되돌리지 않기: 같은 방이면 방의 rev(바뀔 때마다 서버가 올림)로 순서를 정하고, 아니면 보낸 순서로.
+     (행동 → 2장 중 1장처럼 명령을 잇달아 보낼 때, 사이에 보낸 확인이 서버에서 명령보다 먼저 처리되면 옛 상태를 들고 나중에 도착함) */
   function apply(next, n) {
-    if (!next || n < applied) return;
-    applied = n;
+    if (!next) return;
+    const cur = snapshot.room, got = next.room, have = Number(cur?.rev), came = Number(got?.rev);
+    const byRev = !!cur && !!got && got.id === cur.id && Number.isFinite(have) && Number.isFinite(came) && have !== came;
+    if (byRev ? came < have : n < applied) return;
+    applied = Math.max(applied, n);
     notify(next.connected ? next : { ...snapshot, connected: false });
   }
   async function poll() {
@@ -60,7 +68,7 @@ export function createNetwork(options = {}) {
     if (connecting) return connecting;
     connecting = (async () => {
       const n = ++seq;
-      const d = await post(origin + '/functions/v1/lingocard', { action: 'connect', name: profile.name, pet: profile.pet });
+      const d = await post(origin + '/functions/v1/lingocard', { action: 'connect', name: profile.name, pet: profile.pet, ...ver });
       known = null; apply(d.snapshot, n); schedule();
       return snapshot;
     })();
@@ -69,7 +77,7 @@ export function createNetwork(options = {}) {
   async function command(action, values = {}) {
     if (!wanted) throw err(409, '먼저 연결해 주세요.');
     const before = peers(snapshot);
-    const body = { action, roomId: snapshot.room?.id ?? null, rev: snapshot.room?.rev ?? null, ...values, commandId: nonce() };
+    const body = { action, roomId: snapshot.room?.id ?? null, rev: snapshot.room?.rev ?? null, ...ver, ...values, commandId: nonce() };
     const n = ++seq;
     let d;
     try { d = await post(origin + '/functions/v1/lingocard', body); }
@@ -91,13 +99,16 @@ export function createNetwork(options = {}) {
       return open();
     },
     getSnapshot: () => snapshot,
+    serverNow: () => Date.now() + skew,      // 서버 시계로 지금 (마감 view.due 까지 남은 시간 = due − serverNow)
     refresh: () => { known = null; return poll(); },
     invite: (friendId) => command('invite', { friendId }),
     respond: (inviteId, accept) => command('respond', { inviteId, accept }),
     cancel: (friendId) => command('cancel', { friendId }),
     start: () => command('start'),
-    act: (kind, hand, shelf, turn) => command('act', { kind, hand: Array.isArray(hand) ? hand : hand ? [hand] : [], shelf, turn }),      // kind = take · meld · tidy
-    nudge: (turn) => command('nudge', { turn }),
+    act: (kind, hand, shelf, turn, step) => command('act', { kind, hand: Array.isArray(hand) ? hand : hand ? [hand] : [], shelf, turn, step }),      // kind = take · meld · tidy · step = 화면이 본 사건 번호(view.seq)
+    mull: (hand) => command('mull', { hand: Array.isArray(hand) ? hand : [] }),      // 시작 교체: 바꿀 손패 (빈 배열 = 그대로)
+    draw: (pick, turn, step) => command('draw', { pick, turn, step }),      // 2장 중 1장 고르기
+    nudge: (turn, step) => command('nudge', { turn, step }),
     again: () => command('again'),
     leave: () => command('leave'),
     disconnect() { wanted = false; clearTimeout(timer); try { offPoke?.(); } catch { /* 무시 */ } offPoke = null; globalThis.document?.removeEventListener?.('visibilitychange', onVisibility); },

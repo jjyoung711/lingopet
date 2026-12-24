@@ -1,141 +1,72 @@
-"""링고카드 친구 대전 — 브라우저 네 개(계정 a·b·c·d)로 앱 전체를 돌리는 시험: 앱의 초대 알림으로 받고 · 같은 판을 보고 · 각자 차례를 진행.
-서버 = mock_lingocard.mjs (진짜 서버 코드 + 가짜 Postgres)를 8774에, 사이트는 8766에."""
-import asyncio, sys, json, os, urllib.request, urllib.parse, time
-sys.path.insert(0, '/home/claude/hub/test')
-from playwright.async_api import async_playwright
-from coins import adopt, INIT
-SITE = 'http://127.0.0.1:8766/index.html'; MOCK = 'http://127.0.0.1:8774'
-ID = {'a': 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'b': 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'c': 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'd': 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'}
-NAMES = {'a': '아라', 'b': '바다', 'c': '초코', 'd': '두부'}
-res = []
-def check(name, ok, info=''): res.append(bool(ok)); print(('OK   ' if ok else 'FAIL ') + name + (('  ' + str(info)[:300]) if info != '' else ''), flush=True)
-def mock(path): return json.loads(urllib.request.urlopen(MOCK + path).read())
-def session(k): return json.dumps({'access_token': 'tok-' + k, 'refresh_token': 'r', 'expires_in': 3600, 'expires_at': 4102444800, 'token_type': 'bearer', 'user': {'id': ID[k], 'aud': 'authenticated', 'email': k + '@x.t'}})
-async def until(fn, ok=lambda v: v, timeout=8000, step=200):
-    t0 = time.time(); v = None
-    while (time.time() - t0) * 1000 < timeout:
-        try: v = await fn()
-        except Exception: v = None
-        if ok(v): return v
-        await asyncio.sleep(step / 1000)
-    return v
-class User:
-    def __init__(self, k): self.k = k; self.errs = []
-    async def start(self, b, nth):
-        k = self.k
-        self.ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=1, has_touch=True, is_mobile=True)
-        await self.ctx.add_init_script(INIT + " try { localStorage.setItem('lp-tour2','1'); localStorage.setItem('lp-tour','1'); localStorage.setItem('lingopet.lingocard.tut','1'); } catch (e) {}")
-        await self.ctx.add_init_script("try { localStorage.setItem('lp-auth', %s); } catch (e) {}" % json.dumps(session(k)))
-        async def sb(route):
-            r = route.request
-            if r.method == 'OPTIONS': return await route.fulfill(status=204, headers={'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST,OPTIONS'})
-            for path in ('/functions/v1/lingocard', '/rest/v1/rpc/lingocard_state'):
-                if path in r.url:
-                    try: resp = await route.fetch(url=MOCK + path, method='POST', headers={h: v for h, v in r.headers.items() if h in ('authorization', 'content-type')}, post_data=r.post_data)
-                    except Exception: return await route.abort()
-                    return await route.fulfill(status=resp.status, body=await resp.body(), headers={'content-type': 'application/json', 'access-control-allow-origin': '*'})
-            await route.fulfill(status=404, body='{}', headers={'access-control-allow-origin': '*', 'content-type': 'application/json'})
-        await self.ctx.route('**/*.supabase.co/**', sb)
-        self.pg = await self.ctx.new_page()
-        self.pg.on('pageerror', lambda e: self.errs.append('PAGEERR ' + str(e)[:200]))
-        await self.pg.goto(SITE); await self.pg.wait_for_timeout(1500); await self.pg.mouse.click(5, 300)
-        try: await adopt(self.pg, 'dog', nth, 'P' + k)
-        except Exception as e: print('adopt note', str(e)[:80])
-        await self.pg.evaluate("([u, t]) => { window.__cloud.fake({ id: u, email: 'x@x.t' }, t); window.__pet.S.tutorialDone = true; }", [ID[k], 'tok-' + k]); await self.pg.wait_for_timeout(600)
-        for _ in range(4):
-            if await self.pg.locator('.tour-skip').count(): await self.pg.click('.tour-skip', force=True); await self.pg.wait_for_timeout(300)
-            if await self.pg.locator('.pz-shade').count(): await self.pg.evaluate("() => document.querySelector('.pz-shade').click()"); await self.pg.wait_for_timeout(500)
-        self.pet = await self.pg.evaluate("() => window.__pet.S.dog && window.__pet.S.dog.breed")
-        urllib.request.urlopen(MOCK + '/__nick?u=%s&n=%s&pet=%s' % (k, urllib.parse.quote(NAMES[k]), self.pet)).read()
-        await self.pg.evaluate("([n]) => { const g = window.LingoPetLingoCard.getProfile; window.LingoPetLingoCard.getProfile = () => Object.assign(g(), { name: n }); }", [NAMES[k]])
-    async def to_games(self):
-        await self.pg.evaluate("() => { const a = document.querySelector('.al-ask'); if (a) a.remove(); }")
-        await self.pg.click('.study-main'); await self.pg.wait_for_timeout(700)
-        await self.pg.click('.ja-lc.ko'); await self.pg.wait_for_timeout(600); await self.pg.click('.yut-menu'); await self.pg.wait_for_timeout(700)
-    def fr(self):
-        f = [f for f in self.pg.frames if 'lingocard/game' in f.url]; return f[0] if f else None
-    async def play(self):
-        f = self.fr()
-        await f.evaluate("() => { const b = document.querySelector('#shelf .card.sel'); if (b) b.click(); document.querySelectorAll('#hand .card.sel').forEach(e => e.click()); }")
-        m = await f.evaluate("() => { const v = window.__lc.view; const t = v.shelf.find(c => v.hand.some(h => h.s === c.s)); return { meld: t ? t.id : '', first: v.shelf[0].id, nh: v.hand.length, h0: v.hand[0] ? v.hand[0].id : '' }; }")
-        kind = 'meld' if m['meld'] else 'take' if m['nh'] < 6 else 'tidy'
-        if kind == 'tidy': await f.click(f'#hand .card[data-id="{m["h0"]}"]', force=True, timeout=2000)
-        await f.click(f'#shelf .card[data-id="{m["meld"] or m["first"]}"]', force=True, timeout=2000); await self.pg.wait_for_timeout(150)
-        await f.click('#act-' + kind, timeout=2000)
-        return kind
-    async def view(self): return await self.fr().evaluate("() => { const v = window.__lc.view; return v && { gid: v.gid, cur: v.cur, me: v.me, n: v.n, turn: v.turn, phase: v.phase, shelf: v.shelf.map(c => c.id), hand: v.hand.map(c => c.id), scores: v.seats.map(s => s.score), names: v.seats.map(s => s.name), busy: window.__lc.busy, goal: v.goal, next: v.next && { id: v.next.id }, hasGoals: 'goals' in v }; }")
+"""링고카드 v7 두 계정 온라인 대전을 실제 화면으로 끝까지: 초대 → 수락 → 시작 → 시작 교체 → 20턴(2장 중 1장) → 결과·코인 1회.
+usage: ui_online7.py [OUTDIR] [slow_ms] [lang=ko]"""
+import asyncio, json, os, sys, time
+sys.path.insert(0, '/tmp/two')
+from lib import *
+_run = asyncio.run; asyncio.run = lambda c: c.close()
+import t4
+asyncio.run = _run
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/lc20/shots'; LAT = int(sys.argv[2]) if len(sys.argv) > 2 else 0; LANG = sys.argv[3] if len(sys.argv) > 3 else 'ko'; os.makedirs(OUT, exist_ok=True); g = 'lingocard'
+LC7 = """()=>{const l=window.__lc,v=l&&l.view;if(!v)return 'none';if(v.phase==='over')return 'over';if(document.querySelector('.intro'))return 'intro';if(l.busy)return 'busy';
+ const c=s=>document.querySelector(s);
+ if(((v.phase==='play'&&v.cur===v.me)||(v.phase==='mull'&&!v.mull[v.me]))&&c('#hand').classList.contains('wait'))return 'STUCK-hand';
+ if(v.phase==='draw'&&v.draw&&v.draw.seat===v.me&&v.draw.opts&&(c('#pick2').hidden||c('#pick2').classList.contains('wait')))return 'STUCK-pick';
+ if(v.phase==='mull'){if(v.mull[v.me])return 'mull-wait';const h=document.querySelectorAll('#hand .card');if(!window.__m){window.__m=1;h[v.me%3].click();return 'mull-pick'}c('#act-mull').click();return 'mull-go'}
+ if(v.phase==='draw'){if(v.draw&&v.draw.seat===v.me&&v.draw.opts){const p=document.querySelectorAll('#pick2 .card');if(p.length===2){p[(v.turn>>1)%2].click();return 'draw'}}return 'wait'}
+ if(v.cur!==v.me)return 'wait';const k=c('#shelf .card.sel');if(k)k.click();document.querySelectorAll('#hand .card.sel').forEach(e=>e.click());
+ const t=v.shelf.find(x=>v.hand.filter(h=>h.s===x.s).length>=2)||(v.hand.length>=5?v.shelf.find(x=>v.hand.some(h=>h.s===x.s)):null);const kind=t?'meld':v.hand.length<6?'take':'tidy';
+ if(kind==='tidy')c(`#hand .card[data-id="${v.hand[0].id}"]`).click();c(`#shelf .card[data-id="${(t||v.shelf[0]).id}"]`).click();const b=c('#act-'+kind);if(b&&!b.disabled)b.click();return kind}"""
+SEE = "()=>{const v=window.__lc&&window.__lc.view;return v?{phase:v.phase,turn:v.turn,seq:v.seq,me:v.me,cur:v.cur,hand:v.hand.map(c=>c.id),shelf:v.shelf.length,mull:v.mull,draw:v.draw?{seat:v.draw.seat,opts:v.draw.opts?v.draw.opts.map(c=>c.id):null}:null,others:v.seats.map(s=>s.hand),json:JSON.stringify(v)}:null}"
 async def main():
-    mock('/__reset')
+    reset()
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--autoplay-policy=no-user-gesture-required'])
-        U = {k: User(k) for k in 'abcd'}
-        for i, k in enumerate('abcd'): await U[k].start(b, i)
-        check('네 계정 로그인 · 펫', all(U[k].pet for k in 'abcd'), [U[k].pet for k in 'abcd'])
-        for k in 'abcd': await U[k].to_games()
-        tile = await U['a'].pg.evaluate("() => { const t = document.querySelector('.lingocard-card'); return t && t.innerText.trim(); }")
-        check('Play Games 목록에 링고카드', tile == '링고카드', tile)
-        A = U['a']; await A.pg.click('.lingocard-card'); await A.pg.wait_for_timeout(1500)
-        start = await A.fr().evaluate("() => ({ title: document.querySelector('.lc-title').textContent.replace(/\\s+/g, ' ').trim(), fr: document.getElementById('go-friend').getAttribute('aria-label'), ai: document.getElementById('go-ai').getAttribute('aria-label'), tut: document.getElementById('tut-open').textContent })")
-        check('시작 화면: 링고카드 한 판? · 친구 추가 · AI · 튜토리얼', start == {'title': '링고카드 한 판?', 'fr': '친구 추가', 'ai': 'AI', 'tut': '튜토리얼'}, start)
-        await A.fr().click('#go-friend')
-        rows = await until(lambda: A.fr().evaluate("() => document.querySelectorAll('#sheet .lb-fr').length"), lambda v: v and v >= 3, 8000)
-        check('친구 추가 → 기존 대기실 (친구 줄)', rows and rows >= 3, rows)
-        for k in 'bcd':
-            await until(lambda: A.fr().evaluate("(id) => { const b = document.querySelector(`#sheet .lb-inv[data-id=\"${id}\"]`); return b && !b.disabled; }", ID[k]), timeout=6000)
-            await A.fr().click(f'#sheet .lb-inv[data-id="{ID[k]}"]'); await A.pg.wait_for_timeout(500)
-        w = mock('/__invites'); check('3명 초대 (서버에 대기 초대 3개)', len(w) == 3, len(w))
-        await A.pg.screenshot(path='shots/on_lobby_invited.png')
-        # b·c·d: 게임 밖(Play Games 목록)에서 앱의 초대 카드로 받음
-        for k in 'bcd':
-            u = U[k]
-            card = await until(lambda: u.pg.evaluate("() => { const c = document.querySelector('.lingocard-invite'); return c && c.innerText; }"), timeout=15000)
-            check(f'{k}: 앱 위쪽에 링고카드 초대 카드', card and '링고카드 초대' in card and NAMES['a'] in card, card)
-            await u.pg.click('.lingocard-invite button:first-of-type'); await u.pg.wait_for_timeout(1800)
-        mem = await until(lambda: A.fr().evaluate("() => document.querySelectorAll('#sheet .lb-pick:not(.empty)').length"), lambda v: v == 4, 10000)
-        check('A 대기실: 네 명이 앉음', mem == 4, mem)
-        go = await until(lambda: A.fr().evaluate("() => { const g = document.getElementById('start-net'); return g && !g.disabled; }"), timeout=5000)
-        check('방장 ▶ 켜짐', go)
-        for k in 'bcd':
-            gl = await until(lambda: U[k].fr() and U[k].fr().evaluate("() => { const d = document.getElementById('sheet'); return d.open && d.classList.contains('lobby-sheet') ? d.querySelectorAll('.lb-pick:not(.empty)').length : 0; }"), lambda v: v == 4, 8000)
-            check(f'{k}: 같은 대기실 (4명, ▶ 없음)', gl == 4 and not await U[k].fr().evaluate("() => !!document.getElementById('start-net')"), gl)
-        await A.fr().click('#start-net')
-        vs = {}
-        for k in 'abcd': vs[k] = await until(lambda: U[k].view(), lambda v: v and v['phase'] == 'play', 10000)
-        check('네 화면 모두 같은 판 (gid·진열대 4장·인원 4)', all(vs[k] and vs[k]['gid'] == vs['a']['gid'] and vs[k]['shelf'] == vs['a']['shelf'] and vs[k]['n'] == 4 for k in 'abcd'), {k: vs[k] and vs[k]['shelf'] for k in 'abcd'})
-        check('각자 다른 자리 · 내 손패 3장 (남의 손패는 안 보임)', sorted(vs[k]['me'] for k in 'abcd') == [0, 1, 2, 3] and all(len(vs[k]['hand']) == 3 for k in 'abcd') and len(set(sum((vs[k]['hand'] for k in 'abcd'), []))) == 12)
-        sv = mock('/__room')[0]['state']
-        check('v5: 네 사람이 서로 다른 비밀 목표 · 서버 목표와 같음 · 덱 맨 위 사진(next) 모두 같음 = 서버 덱 맨 위 · 내 화면에는 남의 목표 없음',
-              len({vs[k]['goal'] for k in 'abcd'}) == 4 and all(vs[k]['goal'] == sv['goals'][vs[k]['me']] for k in 'abcd') and len({(vs[k]['next'] or {}).get('id') for k in 'abcd'}) == 1 and vs['a']['next']['id'] == sv['pool'][0] and not any(vs[k]['hasGoals'] for k in 'abcd'),
-              {k: (vs[k]['goal'], (vs[k]['next'] or {}).get('id')) for k in 'abcd'})
-        await A.pg.screenshot(path='shots/on_board_a.png')
-        # 각자 한 번씩 차례 진행 (화면을 눌러서)
-        played = []
-        for step in range(4):
-            v = await U['a'].view(); cur = v['cur']
-            k = [x for x in 'abcd' if (await U[x].view())['me'] == cur][0]; u = U[k]
-            await until(lambda: u.view(), lambda x: x and x['cur'] == x['me'] and not x['busy'], 8000)
-            played.append((k, await u.play()))
-            t = step + 1
-            ok = await until(lambda: asyncio.gather(*[U[x].view() for x in 'abcd']), lambda vv: vv and all(x and x['turn'] == t for x in vv), 12000)
-            check(f'턴 {t}: {k} {played[-1][1]} → 네 화면 모두 턴 {t} · 같은 점수', ok and all(x['scores'] == ok[0]['scores'] and x['shelf'] == ok[0]['shelf'] for x in ok), ok and [x['scores'] for x in ok])
-        check('네 사람이 각자 한 번씩', sorted(x[0] for x in played) == list('abcd'), played)
-        await U['c'].pg.screenshot(path='shots/on_board_c.png')
-        # 끝까지 (48턴) → 결과
-        for _ in range(180):
-            vv = [await U[x].view() for x in 'abcd']
-            if all(x['phase'] == 'over' for x in vv): break
-            for k in 'abcd':
-                v = await U[k].view()
-                if v['phase'] == 'play' and v['cur'] == v['me'] and not v['busy']:
-                    try: await U[k].play()
-                    except Exception as e: print('tap note', str(e)[:80])
-            await asyncio.sleep(0.6)
-        rw = mock('/__room')[0]
-        check('56턴(각자 14턴) 정상 종료 · 공용 덱 4 · 128장 · 규칙 v6', rw['status'] == 'finished' and rw['state']['turn'] == 56 and len(rw['state']['pool']) == 4 and len(rw['state']['cards']) == 128 and rw['state']['v'] == 6, (rw['status'], rw['state']['turn'], len(rw['state']['pool'])))
-        for k in 'abcd':
-            rk = await until(lambda: U[k].fr().evaluate("() => { const d = document.getElementById('sheet'); return d.open && d.classList.contains('result') ? [...d.querySelectorAll('.rank li')].map(l => l.querySelector('.v').textContent) : null; }"), timeout=10000)
-            check(f'{k}: 결과 (참가자 4명 점수 = 서버 합계)', rk and sorted(int(x) for x in rk) == sorted(rw['state']['result']['scores']), rk)
-        await U['b'].pg.screenshot(path='shots/on_result_b.png')
-        for k in 'abcd': check(f'{k}: 오류 없음', not U[k].errs, U[k].errs[:2])
-        print('RESULT', sum(res), '/', len(res)); await b.close()
-if __name__ == "__main__": asyncio.run(main())
+        b = await browser(p); A, B = User('a'), User('b'); await A.start(b, 'hamster'); await B.start(b, 'maltese')
+        for U in (A, B): await U.pg.evaluate("l=>localStorage.setItem('lp-lang',l)", LANG)      # 정하지 않으면 앱 기본값(영어)
+        coin = lambda U: U.ev("k=>JSON.parse(localStorage.getItem(k)).coins.balance", K); c0 = [await coin(A), await coin(B)]
+        ok = await t4.begin(A, B, g)
+        if not ok: print('RESULT begin failed'); return
+        if LAT: server(lat=LAT)
+        await until(lambda: t4.fev(A, g, "()=>!document.querySelector('.intro')&&!!window.__lc.view"), 30000); await until(lambda: t4.fev(B, g, "()=>!document.querySelector('.intro')&&!!window.__lc.view"), 30000)
+        va, vb = await t4.fev(A, g, SEE), await t4.fev(B, g, SEE)
+        check('두 화면 모두 시작 교체 단계 · 진열대 5장 · 손패 3장', va and vb and va['phase'] == 'mull' and vb['phase'] == 'mull' and va['shelf'] == 5 and len(va['hand']) == 3 and len(vb['hand']) == 3, {'a': va and va['phase'], 'b': vb and vb['phase']})
+        check('상대 손패는 내 화면 자료에 없음', not any(i in vb['json'] for i in va['hand']) and not any(i in va['json'] for i in vb['hand']))
+        await fr_shot(A, f'{OUT}/online-a-1mull.jpg'); 
+        await t4.fev(A, g, LC7); await t4.fev(A, g, LC7); await until(lambda: t4.fev(B, g, "()=>window.__lc.view.mull.filter(Boolean).length===1"), 8000)
+        vb2 = await t4.fev(B, g, SEE); await fr_shot(B, f'{OUT}/online-b-2other-ready.jpg')
+        check('A가 교체를 끝내면 B 화면에 준비 표시만 (판은 아직 교체 단계)', vb2['phase'] == 'mull' and sum(1 for x in vb2['mull'] if x) == 1 and await t4.fev(B, g, "()=>document.querySelectorAll('#seats .rdy').length") == 1, vb2['mull'])
+        t0 = time.time(); log = {}; seen_draw = False; leak = 0; pick_shot = False
+        while time.time() - t0 < 420:
+            ov = 0
+            for U, V in ((A, B), (B, A)):
+                try:
+                    s = await t4.fev(U, g, SEE)
+                    if s and s['draw'] and s['draw']['opts']:
+                        o = await t4.fev(V, g, SEE); seen_draw = True
+                        if o and any(i in o['json'] for i in s['draw']['opts']): leak += 1
+                        if not pick_shot: pick_shot = True; await fr_shot(U, f'{OUT}/online-3pick2.jpg'); await fr_shot(V, f'{OUT}/online-4other-choosing.jpg')
+                    v = await t4.fev(U, g, LC7)
+                except Exception as e: v = 'ERR ' + str(e)[:80]
+                log[v] = log.get(v, 0) + 1; ov += v == 'over'
+            if ov == 2: break
+            await asyncio.sleep(.2)
+        server(lat=0); print('    ', log)
+        r = t4.room(g); st = (r or {}).get('state') or {}
+        check(f'끝까지 ({time.time()-t0:.0f}초): 40턴 · 끝남', (r or {}).get('status') == 'finished' and st.get('turn') == 40 and st.get('phase') == 'over', {'status': (r or {}).get('status'), 'turn': st.get('turn')})
+        check('고르기 단계가 있었고, 고르는 두 장이 상대 화면 자료에 없었음', seen_draw and leak == 0, {'seen': seen_draw, 'leak': leak})
+        check('내 차례인데 입력이 닫힌 화면이 없었음', not any(str(k).startswith('STUCK') for k in log), {k: n for k, n in log.items() if str(k).startswith('STUCK')})
+        check('턴 중 자동 대행(시간 초과) 없이 끝남', not any(e.get('auto') for e in st.get('log', [])), [e.get('kind') for e in st.get('log', []) if e.get('auto')])
+        await A.pg.wait_for_timeout(3000); await fr_shot(A, f'{OUT}/online-a-5result.jpg'); await fr_shot(B, f'{OUT}/online-b-5result.jpg')
+        c1 = [await coin(A), await coin(B)]; d = sorted([c1[0] - c0[0], c1[1] - c0[1]])
+        check('보상: 이긴 쪽 50 · 진 쪽 10 (또는 비기면 50·50), 한 번만', d in ([10, 50], [50, 50]), d)
+        await A.pg.wait_for_timeout(2500); c2 = [await coin(A), await coin(B)]; check('기다려도 보상이 또 들어오지 않음', c2 == c1, [c1, c2])
+        errs_all = errors(); stale = [e for e in errs_all if e[2] == 409 and ('판이 바뀌었어요' in str(e) or '다시 골라' in str(e))]
+        check('서버 오류 없음(5xx)', not [e for e in errs_all if e[2] >= 500], [e for e in errs_all if e[2] >= 500][:3])
+        check('지난 화면으로 보낸 명령이 없음 (서버의 "판이 바뀌었어요" 거절 0번)', not stale, [(e[0][-14:], e[2], str(e[5])[:80]) for e in stale][:4])
+        check('화면 오류 없음', not [e for e in A.errs + B.errs if e.startswith('PAGE')], [e for e in A.errs + B.errs if e.startswith('PAGE')][:3])
+        lang_ok = await t4.fev(A, g, "()=>window.Lang?Lang.get():''"); check(f'화면 언어 = {LANG}', lang_ok == LANG, lang_ok)
+        if LANG == 'en': left = await t4.fev(A, g, "()=>Lang.leftovers(document.body)"); check('영어 화면(결과)에 한국어가 남지 않음 — 친구 이름은 빼고', not [x for x in (left or []) if __import__('re').search('[가-힣]', __import__('re').sub('아라|바다|초코', '', x))], [x for x in (left or []) if __import__('re').search('[가-힣]', __import__('re').sub('아라|바다|초코', '', x))])
+        print('RESULT', sum(1 for _, k in res if k), '/', len(res), LANG); await b.close()
+async def fr_shot(U, path):
+    f = t4.fr(U, g); el = await f.frame_element() if f else None
+    if el: await el.screenshot(path=path, type='jpeg', quality=82)
+asyncio.run(main())

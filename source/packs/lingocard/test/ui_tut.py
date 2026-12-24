@@ -1,115 +1,93 @@
-"""튜토리얼 12단계 (규칙 v5 · 화면 보기 · 카드 종류 · 보너스 · 숫자 읽기 · 머리 쓰기 · 덱 위 사진·남은 손패·목표): 진행 표시 · 다음/이전 · 스와이프(스크롤 스냅) · 단계별 끝 모습 · 10단계 직접 해보기(가져오기 → 한 번에 붙이기 6점) · 모션 감소 · 작은 화면. 사이트 8766."""
-import asyncio
+"""링고카드 v7 튜토리얼을 실제 화면으로 한 쪽씩: 끝 모습 캡처 · 넘침 · 영어 번역 남은 글 · 오류 · 직접 해 보기(2장 중 1장) 진행.
+usage: tut7.py PORT OUTDIR [W,H=390,844] [lang=ko] [motion=reduce|full]"""
+import asyncio, json, os, sys
 from playwright.async_api import async_playwright
-U = 'http://127.0.0.1:8766/lingocard/game/index.html'
-res = []
-def check(n, ok, info=''): res.append(bool(ok)); print(('OK   ' if ok else 'FAIL ') + n + (('  ' + str(info)[:300]) if info != '' else ''), flush=True)
-PROG = "() => document.querySelector('.tut-prog') && document.querySelector('.tut-prog').textContent"
-S6 = ".tut-page[data-i='10']"
-ST6 = "() => { const p = document.querySelector(\".tut-page[data-i='10']\"); const rows = p.querySelectorAll('.trow'); return { shelf: [...rows[0].querySelectorAll('.card')].map(c => c.dataset.s + c.dataset.r), hand: [...rows[1].querySelectorAll('.card')].map(c => c.dataset.s + c.dataset.r), sel: [...rows[1].querySelectorAll('.card.sel')].map(c => c.dataset.s), take: !p.querySelector('.act.take').disabled, meld: !p.querySelector('.act.meld').disabled, meldText: p.querySelector('.act.meld').innerText.replace(/\\s+/g, ' ').trim(), msg: p.querySelector('.tmsg').textContent, cls: p.querySelector('.tmsg').className, again: !p.querySelector('.tagain').hidden, goal: p.querySelector('.tgoal').innerText.replace(/\\s+/g, ' ').trim() }; }"
+port, OUT = sys.argv[1], sys.argv[2]
+W, H = [int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '390,844').split(',')]; LANG = sys.argv[4] if len(sys.argv) > 4 else 'ko'; MOTION = sys.argv[5] if len(sys.argv) > 5 else 'reduce'
+os.makedirs(OUT, exist_ok=True); tag = f'{W}x{H}-{LANG}'; res = []
+def check(n, ok, info=''): res.append(bool(ok)); print(('OK   ' if ok else 'FAIL ') + n + (('  ' + str(info)[:700]) if info != '' and not ok else ''), flush=True)
+M = """() => { const pgs = [...document.querySelectorAll('#tut .tut-pages > *')], top = document.querySelector('#tut .tut-top').getBoundingClientRect(), bb = document.querySelector('#tut .tut-bot').getBoundingClientRect(), bot = { top: bb.height ? bb.top : innerHeight };
+  const i = pgs.findIndex(p => { const r = p.getBoundingClientRect(); return r.top > -5 && r.top < innerHeight / 2; }); const p = pgs[i]; if (!p) return null;
+  const st = p.querySelector('.tut-stage'), cap = p.querySelector('.tut-cap'), out = [];
+  for (const e of p.querySelectorAll('.tut-stage .card, .tut-stage .seat, .tut-stage .slot, .tut-cap, .tut-extra button, .tut-stage .pick2.on:not(.gone), .tut-stage .tact')) { const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).visibility === 'hidden') continue; if (r.left < -1 || r.right > innerWidth + 1 || r.top < top.bottom - 2 || r.bottom > bot.top + 2) out.push(e.className.slice(0, 30) + ' ' + [r.left, r.top, r.right, r.bottom].map(Math.round).join(',')); }
+  const imgs = [...p.querySelectorAll('img')].filter(x => x.complete && !x.naturalWidth).map(x => x.src.slice(-60));
+  return { i, n: pgs.length, practice: !!p.querySelector('.tgoal'), title: (p.querySelector('h2, .tut-h, header') || {}).textContent || '', cap: cap ? cap.textContent.trim() : '', zoom: st.style.zoom, out, imgs, cards: p.querySelectorAll('.tut-stage .card').length, left: (window.Lang && Lang.leftovers) ? Lang.leftovers(document.querySelector('#tut')) : [] }; }"""
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
-        await ctx.add_init_script("try{localStorage.setItem('lp-lang','ko')}catch(e){}")      # 언어 고르기 창이 안 뜨게
-        pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
-        await pg.goto(U); await pg.wait_for_timeout(900)
-        box = await pg.evaluate("() => { const r = document.getElementById('tut-open').getBoundingClientRect(); return [r.right, r.top, innerWidth]; }")
-        check('T0. 튜토리얼 단추가 오른쪽 위 (안전 영역 안)', box[0] > box[2] - 120 and 10 <= box[1] < 80, box)
-        await pg.click('#tut-open'); await pg.wait_for_timeout(2500)
-        check('T1. 열면 1 / 12 · 진열대 4장 · 내 앨범 4칸 · 내 사진 3장', await pg.evaluate(PROG) == '1 / 12' and await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='0']\"); return [p.querySelectorAll('.trow')[0].children.length, p.querySelectorAll('.slot').length, p.querySelectorAll('.trow')[1].children.length]; }") == [4, 4, 3])
-        await pg.screenshot(path='shots/tut_1.png')
-        await pg.wait_for_timeout(4500)
-        e1 = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='0']\"); const fr = p.querySelectorAll('.seat')[1]; return { title: p.querySelector('.tut-h').textContent, me: +p.querySelector('.seat.me .sc').textContent, fr: +fr.querySelector('.sc').textContent, pills: [...fr.querySelectorAll('.pill')].map(x => x.textContent), hid: fr.querySelector('.hid').textContent, marks: p.querySelectorAll('.tmk').length, legend: p.querySelectorAll('.tlegend').length, tags: [...p.querySelectorAll('[data-tag]')].map(x => x.dataset.tag), play: p.querySelector('.slot[data-s=play] .oth i:not(.tmk)').textContent, crowns: p.querySelectorAll('.slot .crown').length }; }")
-        check('T1-2. 화면 보기: 게임과 같은 칸 (나 10 · 친구 6 · 낮잠 2·3 · 안 보이는 2장 · 놀이 칸 친구 별 5 · 내 왕관 2) · 이름표 넷 · 번호·설명 줄 없음', e1 == {'title': '화면 보기', 'me': 10, 'fr': 6, 'pills': ['2', '3'], 'hid': '2', 'marks': 0, 'legend': 0, 'tags': ['나 · 친구', '진열대', '내 앨범', '내 사진'], 'play': '5', 'crowns': 2}, e1)
-        titles = []; ends = {}
-        for i in range(2, 13):
-            await pg.click('.tut-bot .action'); await pg.wait_for_timeout(1000 if i != 11 else 700)
-            titles.append(await pg.evaluate(PROG))
-            if i != 11: await pg.wait_for_timeout(6200 if i == 7 else 4200)
-            if i == 2: ends['k'] = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='1']\"); return { rows: [...p.querySelectorAll('.tk-row')].map(r => [...r.querySelectorAll('.card')].map(c => c.dataset.s + c.dataset.r)), on: p.querySelectorAll('.tk-row.on').length, hd: [...p.querySelectorAll('.tk-hd b')].map(b => b.textContent), cap: p.querySelector('.tut-cap').textContent, deck: [...p.querySelectorAll('.tdeck li')].map(l => l.textContent) }; }")
-            if i == 3: ends[2] = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='2']\"); const r = p.querySelectorAll('.trow'); return { on: [...p.querySelectorAll('.tact.on')].map(x => x.textContent), shelf: r[0].querySelectorAll('.card').length, hand: [...r[1].querySelectorAll('.card')].map(c => c.dataset.s + c.dataset.r), fresh: r[1].querySelector('.card.fresh') && r[1].querySelector('.card.fresh').dataset.s, list: [...p.querySelectorAll('.tlist li b')].map(x => x.textContent) }; }")
-            if i == 4: ends[3] = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='3']\"); const sl = p.querySelector('.slot[data-s=bath]'); return { minis: sl.querySelectorAll('.mini').length, loaded: [...sl.querySelectorAll('.mini')].every(i => i.naturalWidth > 0), res: p.querySelector('.tres').textContent, on: p.querySelector('.tres').classList.contains('on'), others: p.querySelectorAll('.slot.grp').length }; }")
-            if i == 5: ends[4] = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='4']\"); return { rungs: [...p.querySelectorAll('.trung')].map(r => [r.querySelectorAll('.tstack i').length, r.querySelector('.pt').textContent, r.classList.contains('on')]), cmp: [...p.querySelectorAll('.tcmp b')].map(x => x.textContent), on: p.querySelector('.tcmp').classList.contains('on') }; }")
-            if i == 6: ends[5] = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='5']\"); return { h: [...p.querySelectorAll('.tbonus h3')].map(x => x.textContent.trim()), lines: [...p.querySelectorAll('.tvl')].map(l => [l.querySelector('.who').textContent, l.querySelectorAll('.card').length, +l.querySelector('.sum').textContent, l.classList.contains('win'), (l.querySelector('.got') || {}).textContent || '']), same: p.querySelector('.tsame').textContent, all: p.querySelectorAll('.tal-s .card').length, ok: p.querySelectorAll('.tal-s .ok').length, on: p.querySelectorAll('.tbonus.on').length }; }")
-            if i == 7: ends['n'] = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='6']\"); return { title: p.querySelector('.tut-h').textContent, rows: [...p.querySelectorAll('.teq')].map(r => r.querySelector('.tq-lab').textContent), on: p.querySelectorAll('.teq.on').length, pills: [...p.querySelectorAll('.q-pill .tq-l .pill')].map(x => x.textContent), cards: p.querySelectorAll('.q-pill .tq-r .card').length, backs: p.querySelectorAll('.q-hid .tback').length, chip: +p.querySelector('.seat.big .sc').textContent, slots: [...p.querySelectorAll('.tslots .slot')].map(x => x.dataset.s), pool: [p.querySelector('.q-pool .pile b').textContent, p.querySelectorAll('.q-pool .zgrid i').length] }; }")
-            if i == 9: ends[7] = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='8']\"); const st = p.querySelector('.tut-stage'); return { title: p.querySelector('.tut-h').textContent, rows: [...p.querySelectorAll('.teq')].map(r => [r.className.replace(/\\s*on/, ''), r.classList.contains('on'), r.querySelector('.tq-lab').textContent]), deck: p.querySelector('.q-next .pile b').textContent, nxc: !!p.querySelector('.q-next .nxc img'), back: p.querySelectorAll('.q-rest .tback').length, neg: p.querySelector('.q-rest .zneg').textContent, fit: st.scrollHeight <= st.clientHeight + 1 && st.scrollWidth <= st.clientWidth + 1 }; }")
-            if i == 10: ends[8] = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='9']\"); const st = p.querySelector('.tut-stage'); return { title: p.querySelector('.tut-h').textContent, rows: [...p.querySelectorAll('.teq')].map(r => [r.className.replace(/\\s*on/, ''), r.classList.contains('on'), r.querySelector('.tq-lab').textContent]), chips: p.querySelectorAll('.zgoal svg').length / 2, back: p.querySelectorAll('.q-get .tback').length, pos: p.querySelector('.q-win .zpt').textContent, eye: !!p.querySelector('.q-open .zeye svg'), fit: st.scrollHeight <= st.clientHeight + 1 && st.scrollWidth <= st.clientWidth + 1, sr: document.querySelector('#tut .sr-only').textContent }; }")
-            if i == 8: ends[6] = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='7']\"); return { tips: [...p.querySelectorAll('.ttip h3')].map(x => x.textContent.trim()), opts: [...p.querySelectorAll('.tt-opt')].map(o => [o.querySelectorAll('.card').length, o.querySelector('em').textContent]), warn: p.querySelector('.tt-warn').textContent, pills: [...p.querySelectorAll('.tt-pills .pill')].map(x => x.textContent), on: p.querySelectorAll('.ttip.on').length }; }")
-            await pg.screenshot(path=f'shots/tut_{i}.png')
-        check('T2. 다음 단추로 2~12단계', titles == [f'{i} / 12' for i in range(2, 13)], titles)
-        e = ends['n']; check('T2-7. 숫자 읽기: 친구 칸 확대(6) · 점수 / 가져간 사진 2·3 = 낮잠 카드 2장 / 안 보이는 사진 = 뒷면 2장 · 앨범 칸(목욕·놀이) · 내 별 / 친구 별 / 왕 · 공용 덱(28 = 작은 표 12칸) · 일곱 줄 모두', e == {'title': '숫자 읽기', 'rows': ['친구 점수', '친구가 진열대에서 가져간 사진', '친구 손의 안 보이는 사진', '내가 붙인 별', '친구가 붙인 별', '지금 그 장면 왕', '진열대에 나올 사진 · 누르면 종류별'], 'on': 7, 'pills': ['2', '3'], 'cards': 2, 'backs': 2, 'chip': 6, 'slots': ['bath', 'play'], 'pool': ['28', 12]}, e)
-        e = ends['k']; check('T2-1. 카드 종류: 장면 4줄 × 별 1·2·2·3 = 16장 · 한 줄에 한 장면 · 덱 설명 줄 없음', e['rows'] == [[sc + '1', sc + '2', sc + '2', sc + '3'] for sc in ('snack', 'bath', 'nap', 'play')] and e['on'] == 4 and e['hd'] == ['★', '★★', '★★★'] and '16장' in e['cap'] and len(e['deck']) == 0, e)
-        e = ends[2]; check('T2-2. 3단계 끝 모습: 가져오기 켜짐 · 목욕 사진이 내 손으로(4장) · 진열대 4장 · 붙이기·정리 설명 줄 없음', e['on'] == ['가져오기'] and e['shelf'] == 4 and e['hand'] == ['bath1', 'bath2', 'play2', 'bath3'] and e['fresh'] == 'bath' and e['list'] == [], e)
-        e = ends[3]; check('T2-3. 4단계 끝 모습: 목욕 칸에 붙인 사진 3장이 보임 · "목욕 3장 = 3점"', e['minis'] == 3 and e['loaded'] and e['res'] == '목욕 3장 = 3점' and e['on'] and e['others'] == 1, e)
-        e = ends[4]; check('T2-4. 5단계: 2·3·4·5장 = 1·3·6·10점 · 2장+2장 2점 vs 4장 6점', e['rungs'] == [[2, '1점', True], [3, '3점', True], [4, '6점', True], [5, '10점', True]] and e['cmp'] == ['2점', '6점'] and e['on'], e)
-        e = ends[5]; check('T2-5. 보너스: 목욕 나 3장 ★6 (왕 +3) vs 친구 2장 ★4 · 같으면 왕 없음 · 네 장면 모두 +3 (4칸 ✓)', e['h'] == ['장면 왕 +3', '네 장면 모두 +3'] and e['lines'] == [['나', 3, 6, True, '+3'], ['친구', 2, 4, False, '']] and e['same'] == '별이 같으면 왕 없음' and e['all'] == 4 and e['ok'] == 4 and e['on'] == 2, e)
-        e = ends[7]; check('T2-8. 새 규칙 2줄(그림): 덱 맨 위 사진 · 남은 손패 3장 = −3 (1장 −1) · 모두 켜짐 · 칸 안에 들어감', e['title'] == '덱 위 사진 · 남은 손패' and [r[0] for r in e['rows']] == ['teq q-next', 'teq q-rest'] and all(r[1] for r in e['rows']) and e['nxc'] and e['back'] == 3 and e['neg'] == '−3' and e['rows'][1][2].endswith('−1') and e['fit'], e)
-        e = ends[8]; check('T2-9. 비밀 목표 단계(그림 3줄 + 이유): 시작할 때 나만 받아요 · 그 장면의 왕 = +2 더 · 끝나면 모두에게 공개 · 모두 켜짐 · 칸 안에 들어감 · 글에 왜 있는지', e['title'] == '비밀 목표' and [r[0] for r in e['rows']] == ['teq q-get', 'teq q-win', 'teq q-open'] and all(r[1] for r in e['rows']) and [r[2] for r in e['rows']] == ['시작할 때 나만 받아요', '그 장면의 왕 = +2 더', '끝나면 모두에게 공개'] and e['chips'] == 3 and e['back'] == 1 and e['pos'] == '+2' and e['eye'] and e['fit'] and '왜 있을까요' in e['sr'] and '낮잠' in e['sr'], e)
-        e = ends[6]; check('T2-6. 머리 쓰기 세 가지: 4장 6점 → 5장 10점 · 손 6장·남은 사진 −1점 · 친구 놀이 알약 3개 · 별 싸움', e['tips'] == ['지금 붙일까, 더 모을까?', '친구가 뭘 모으는지 봐요', '장면 왕은 별 싸움'] and e['opts'] == [[4, '6점'], [5, '10점']] and '−1점' in e['warn'] and '6장' in e['warn'] and e['pills'] == ['2', '1', '3'] and e['on'] == 3, e)
-        check('T3. 10단계: 튜토리얼 완료 · 처음부터 다시 보기, 다음 단추 숨김', await pg.locator('#tut-done').count() == 1 and await pg.locator('#tut-restart').count() == 1 and await pg.locator('.tut-bot .action').is_hidden())
-        joint = await pg.evaluate("() => [...document.querySelectorAll('.trank li')].map(l => [l.querySelector('b').textContent, l.classList.contains('win')])")
-        check('T4. 14·14·12·9 → 앞의 두 사람만 공동 1위 · 각자 14턴', joint == [['14', True], ['14', True], ['12', False], ['9', False]] and await pg.evaluate("() => document.querySelector('.tjoint').textContent") == '공동 1위' and '각자 14턴' in await pg.evaluate("() => document.querySelector('.tfacts').textContent"), joint)
-        await pg.click('#tut-restart'); await pg.wait_for_timeout(1500)
-        check('T5. 처음부터 다시 보기 → 1 / 12', await pg.evaluate(PROG) == '1 / 12')
-        await pg.wait_for_timeout(500)
-        for k in range(2):
-            await pg.evaluate("() => { const p = document.querySelector('.tut-pages'); p.scrollBy({ top: p.clientHeight * 0.7, behavior: 'smooth' }); }"); await pg.wait_for_timeout(1300)
-        check('T6. 위로 밀면 다음 단계에서 멈춤 (스냅)', await pg.evaluate(PROG) == '3 / 12', await pg.evaluate(PROG))
-        await pg.evaluate("() => { const p = document.querySelector('.tut-pages'); p.scrollBy({ top: -p.clientHeight * 0.7, behavior: 'smooth' }); }"); await pg.wait_for_timeout(1300)
-        check('T7. 아래로 밀면 이전 단계', await pg.evaluate(PROG) == '2 / 12', await pg.evaluate(PROG))
-        await pg.click('.tut-bot .secondary'); await pg.wait_for_timeout(1200)
-        check('T8. 이전 단추', await pg.evaluate(PROG) == '1 / 12')
-        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(400)
-        check('T9. 닫으면 시작 화면', await pg.locator('#tut').is_hidden() and await pg.evaluate("() => document.getElementById('app').dataset.screen") == 'start')
-        await pg.click('#tut-open'); await pg.wait_for_timeout(600)
-        check('T10. 다시 열면 1단계부터', await pg.evaluate(PROG) == '1 / 12')
-        for _ in range(10): await pg.click('.tut-bot .action'); await pg.wait_for_timeout(700)
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--disable-dev-shm-usage'])
+        ctx = await b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=2, has_touch=True, is_mobile=W < 700, service_workers='block', reduced_motion='reduce' if MOTION == 'reduce' else 'no-preference')
+        await ctx.add_init_script(f"try{{localStorage.setItem('lp-lang','{LANG}')}}catch(e){{}}")
+        pg = await ctx.new_page(); errs = []; miss = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('response', lambda r: miss.append(r.url[-70:]) if r.status >= 400 else None)
+        pg.on('console', lambda m: errs.append('CON ' + m.text[:200]) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
+        await pg.goto(f'http://127.0.0.1:{port}/lingocard/game/play-lp01.html'); await pg.wait_for_timeout(900)
+        await pg.click('#tut-open'); await pg.wait_for_timeout(1200)
+        seen = []; bad = []; left = {}; practice = -1
+        for k in range(30):
+            await pg.wait_for_timeout(700 if MOTION == 'reduce' else 1500)
+            m = await pg.evaluate(M)
+            if not m: bad.append(('no page', k)); break
+            seen.append(m['i'])
+            if m['out']: bad.append((m['i'], m['out'][:4]))
+            if m['imgs']: bad.append((m['i'], 'img', m['imgs'][:3]))
+            if m['left']: left[m['i']] = m['left'][:8]
+            if m['practice']: practice = m['i']
+            await pg.screenshot(path=f'{OUT}/{tag}-p{m["i"] + 1:02d}.jpg', type='jpeg', quality=80)
+            print(f'  p{m["i"] + 1:02d} cards={m["cards"]} zoom={m["zoom"]} cap={m["cap"][:46]}', flush=True)
+            if m['i'] >= m['n'] - 1: break
+            await pg.evaluate("() => document.querySelector('#tut .tut-bot .action').click()")
+        check(f'쪽 수 20 · 차례대로 ({len(seen)})', seen == list(range(20)), seen)
+        check('넘치는 카드·글·버튼 없음', not bad, bad)
+        check('깨진 그림 없음 · 오류 없음', not errs and not miss, {'errs': errs[:3], 'miss': miss[:4]})
+        if LANG == 'en': check('영어 화면에 한국어가 남지 않음', not left, left)
+        # 직접 해 보기: 가져오기 → 2장 중 1장 → (친구) → 붙이기 = 6점
+        for _ in range(25):
+            m = await pg.evaluate(M)
+            if m['i'] == practice: break
+            await pg.evaluate("() => document.querySelector('#tut .tut-bot .secondary').click()"); await pg.wait_for_timeout(450 if MOTION == 'reduce' else 1200)
+        P = "#tut .tut-pages > :nth-child(%d) " % (practice + 1)
+        check('직접 해 보기: 진열대 5장', await pg.locator(P + '.tstage .trow').first.locator('.card').count() == 5)
+        await pg.locator(P + '.tstage .trow').first.locator('.card').nth(0).click(); await pg.wait_for_timeout(200)
+        await pg.locator(P + '.tacts .act.take').click(); await pg.wait_for_timeout(400)
+        n2 = await pg.locator(P + '.pick2 .card').count(); msg = await pg.locator(P + '.tmsg').inner_text()
+        check('가져온 뒤 내 덱의 2장이 나옴', n2 == 2, {'n': n2, 'msg': msg})
+        await pg.screenshot(path=f'{OUT}/{tag}-practice-pick.jpg', type='jpeg', quality=80)
+        m = await pg.evaluate(M); check('고르기 화면: 넘침 없음' + (' · 영어' if LANG == 'en' else ''), not m['out'] and (LANG != 'en' or not m['left']), {'out': m['out'][:4], 'left': m['left'][:6]})
+        await pg.locator(P + '.pick2 .card').nth(0).click(force=True); await pg.wait_for_timeout(1300)      # force: 움직임을 켜면 고를 카드가 까딱거려서 Playwright 가 '멈출 때까지' 기다리다 시간 초과가 남 (사람은 그냥 누름)
+        hand = await pg.locator(P + '.tstage .trow').nth(1).locator('.card').count()
+        check('고른 뒤 손패 5장 · 친구 차례 뒤 다시 내 차례', hand == 5 and await pg.locator(P + '.pick2').count() == 0, {'hand': hand})
+        blue = P + '.tstage .trow >> nth=0'
+        ids = await pg.evaluate("(sel) => [...document.querySelectorAll(sel + '.tstage .trow')[0].querySelectorAll('.card')].map(e => e.className)", P)
+        k = next((i for i, c in enumerate(ids) if 'sc-bath' in c), -1)
+        await pg.locator(P + '.tstage .trow').first.locator('.card').nth(k).click(); await pg.wait_for_timeout(200)
+        await pg.locator(P + '.tacts .act.meld').click(); await pg.wait_for_timeout(900)
+        msg = await pg.locator(P + '.tmsg').inner_text(); good = await pg.locator(P + '.tmsg.good').count()
+        check('두 턴에 6점 성공 문구', good == 1, msg)
+        await pg.screenshot(path=f'{OUT}/{tag}-practice-done.jpg', type='jpeg', quality=80)
+        # 다시 해보기 · 이전 · 키보드 · 처음부터 · 닫기(건너뛰기) · 다시 열기 · 게임하기
+        cur = "() => { const pgs = [...document.querySelectorAll('#tut .tut-pages > *')]; return pgs.findIndex(p => { const r = p.getBoundingClientRect(); return r.top > -5 && r.top < innerHeight / 2; }); }"
+        prog = "() => document.querySelector('#tut .tut-prog').textContent.replace(/\\s/g, '')"
+        await pg.locator(P + '.tagain').click(); await pg.wait_for_timeout(400)
+        check('다시 해보기: 처음 상태로 (0점 · 손패 3장 · 고르기 없음)', await pg.locator(P + '.tstage .trow').nth(1).locator('.card').count() == 3 and await pg.locator(P + '.pick2').count() == 0 and await pg.locator(P + '.tmsg.good').count() == 0)
+        await pg.evaluate("() => document.querySelector('#tut .tut-bot .secondary').click()"); await pg.wait_for_timeout(700); c1 = await pg.evaluate(cur)
+        await pg.locator('#tut .tut-pages').press('ArrowDown'); await pg.wait_for_timeout(700); c2 = await pg.evaluate(cur)
+        await pg.locator('#tut .tut-pages').press('ArrowUp'); await pg.wait_for_timeout(700); c3 = await pg.evaluate(cur)
+        check('이전 단추 · 키보드 위/아래로 한 쪽씩', c1 == practice - 1 and c2 == practice and c3 == practice - 1, [c1, c2, c3])
+        for _ in range(4): await pg.evaluate("() => document.querySelector('#tut .tut-bot .action').click()"); await pg.wait_for_timeout(500)
+        await pg.click('#tut-restart')
+        try: await pg.wait_for_function("() => document.querySelector('#tut .tut-prog').textContent.replace(/\\s/g, '').startsWith('1/')", timeout=5000)      # 움직임을 켜면 마지막 쪽에서 1쪽까지 부드럽게 올라가는 데 1.3초쯤 걸림 (0.9초에 재면 아직 3쪽)
+        except Exception: pass
         await pg.wait_for_timeout(600)
-        # 6단계 직접 해보기 (실제 규칙 함수)
-        s = await pg.evaluate(ST6)
-        check('T11. 10단계(직접 해 보기): 진열대 목욕3·간식3·목욕2·낮잠1 / 내 사진 목욕1·목욕2·놀이2 / 목표 6점 · 단추 꺼짐', await pg.evaluate(PROG) == '11 / 12' and s['shelf'] == ['bath3', 'snack3', 'bath2', 'nap1'] and s['hand'] == ['bath1', 'bath2', 'play2'] and not s['take'] and not s['meld'] and '6점' in s['goal'] and '1 / 2턴' in s['goal'], s)
-        await pg.screenshot(path='shots/tut_6.png')
-        await pg.click(f"{S6} .trow >> nth=0 >> .card >> nth=1"); await pg.wait_for_timeout(200); s = await pg.evaluate(ST6)
-        check('T12. 간식을 누르면 가져오기만 (같은 장면 내 사진이 없음)', s['take'] and not s['meld'] and s['sel'] == [], s)
-        await pg.click(f"{S6} .trow >> nth=0 >> .card >> nth=0"); await pg.wait_for_timeout(200); s = await pg.evaluate(ST6)
-        check('T13. 목욕을 누르면 내 목욕 2장이 골라지고 붙이기 +3', s['take'] and s['meld'] and s['meldText'] == '붙이기 +3' and s['sel'] == ['bath', 'bath'], s)
-        await pg.click(f"{S6} .act.meld"); await pg.wait_for_timeout(1500); s = await pg.evaluate(ST6)
-        check('T14. 바로 붙이면 3점 → "한 장 더 모았다면 6점" · 다시 해보기', s['msg'].startswith('3점') and '6점' in s['msg'] and s['again'], s)
-        await pg.click(f"{S6} .tagain"); await pg.wait_for_timeout(300); s = await pg.evaluate(ST6)
-        check('T15. 다시 해보기 → 처음 상태', s['shelf'] == ['bath3', 'snack3', 'bath2', 'nap1'] and s['hand'] == ['bath1', 'bath2', 'play2'] and not s['again'] and s['msg'] == '두 턴 안에 6점을 만들어 보세요.', s)
-        await pg.click(f"{S6} .trow >> nth=0 >> .card >> nth=0"); await pg.click(f"{S6} .act.take"); await pg.wait_for_timeout(250); s = await pg.evaluate(ST6)
-        check('T16. 가져오기 → 내 손에 목욕 3장(+덱 1장) · "이제 붙여 보세요"', s['hand'][:4] == ['bath1', 'bath2', 'play2', 'bath3'] and len(s['hand']) == 5 and '붙여' in s['msg'], s)
-        await pg.wait_for_timeout(1200); s = await pg.evaluate(ST6)
-        check('T17. 친구 턴: 목욕이 아닌 사진을 가져감 · 진열대에 목욕 남음 · 2 / 2턴', 'bath2' in s['shelf'] and len(s['shelf']) == 4 and '2 / 2턴' in s['goal'], s)
-        i = s['shelf'].index('bath2'); await pg.click(f"{S6} .trow >> nth=0 >> .card >> nth={i}"); await pg.wait_for_timeout(200); s = await pg.evaluate(ST6)
-        check('T18. 목욕을 누르면 내 목욕 3장 → 붙이기 +6', s['meldText'] == '붙이기 +6' and s['sel'] == ['bath'] * 3, s)
-        await pg.click(f"{S6} .act.meld"); await pg.wait_for_timeout(1500); s = await pg.evaluate(ST6); await pg.screenshot(path='shots/tut_6_done.png')
-        check('T19. 4장 한 번에 = 6점 (목표 달성)', '6점' in s['msg'] and 'good' in s['cls'] and '6점' in s['goal'].split('·')[-1], s)
-        await pg.click('.tut-bot .action'); await pg.wait_for_timeout(900); await pg.click('#tut-done'); await pg.wait_for_timeout(300)
-        check('T20. 튜토리얼 완료 → 시작 화면 · 판·초대는 만들지 않음', await pg.locator('#tut').is_hidden() and await pg.evaluate("() => __lc.mode") == '' and await pg.evaluate("() => localStorage.getItem('lingopet.lingocard.tut')") == '1')
-        check('T21. 오류 없음', not errs, errs[:3])
-        await ctx.close()
-        # 모션 감소 · 작은 화면 · 큰 글자
-        ctx = await b.new_context(viewport={'width': 320, 'height': 568}, device_scale_factor=2, has_touch=True, is_mobile=True, reduced_motion='reduce')
-        await ctx.add_init_script("try{localStorage.setItem('lp-lang','ko')}catch(e){}")      # 언어 고르기 창이 안 뜨게
-        pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
-        await pg.goto(U); await pg.wait_for_timeout(700)
-        await pg.add_style_tag(content='html{font-size:125%} .tut-cap,.tmsg,.tline{font-size:19px!important}')
-        await pg.click('#tut-open'); await pg.wait_for_timeout(300)
-        sr = await pg.evaluate("() => document.querySelector('#tut .sr-only').textContent")
-        check('R1. 스크린리더 문구: 현재 단계', sr.startswith('1 / 12 단계'), sr[:40])
-        for _ in range(3): await pg.click('.tut-bot .action'); await pg.wait_for_timeout(300)
-        st = await pg.evaluate("() => { const p = document.querySelector(\".tut-page[data-i='3']\"); return { minis: p.querySelectorAll('.slot[data-s=bath] .mini').length, on: p.querySelector('.tres').classList.contains('on'), sr: document.querySelector('#tut .sr-only').textContent }; }")
-        check('R2. 모션 감소: 4단계(붙이기)가 바로 끝 모습 + 점수 문구', st['minis'] == 3 and st['on'] and '목욕 3장 = 3점' in st['sr'], st)
-        over = []
-        for i in range(12):
-            o = await pg.evaluate(f"() => {{ const p = document.querySelector(\".tut-page[data-i='{i}']\"); return [p.scrollWidth <= p.clientWidth + 1, document.documentElement.scrollWidth <= innerWidth]; }}")
-            over.append(o)
-        check('R3. 320px·큰 글자: 가로로 넘치지 않음', all(a and b_ for a, b_ in over), over)
-        for i in (5, 6, 7):
-            await pg.click('.tut-bot .action'); await pg.wait_for_timeout(350)
-            await pg.screenshot(path=f'shots/tut_small_{i}.png')
-        check('R4. 오류 없음', not errs, errs[:3])
-        print('RESULT', sum(res), '/', len(res)); await b.close()
+        check('처음부터: 1쪽으로', await pg.evaluate(cur) == 0 and (await pg.evaluate(prog)).startswith('1/20'), await pg.evaluate(prog))
+        for _ in range(4): await pg.evaluate("() => document.querySelector('#tut .tut-bot .action').click()"); await pg.wait_for_timeout(450)
+        await pg.evaluate("() => document.querySelectorAll('#tut .tut-top .tut-ic')[1].click()"); await pg.wait_for_timeout(500)
+        check('닫기(건너뛰기): 시작 화면으로 · 튜토리얼 화면은 비워짐', await pg.evaluate("() => document.querySelector('#tut').hidden && !document.querySelector('#tut').children.length") and await pg.locator('#go-ai').is_visible())
+        await pg.click('#tut-open'); await pg.wait_for_timeout(1000)
+        check('다시 열면 1쪽부터 · 20쪽', await pg.evaluate(cur) == 0 and await pg.evaluate("() => document.querySelectorAll('#tut .tut-pages > *').length") == 20, await pg.evaluate(prog))
+        for _ in range(19): await pg.evaluate("() => document.querySelector('#tut .tut-bot .action').click()"); await pg.wait_for_timeout(380 if MOTION == 'reduce' else 1100)
+        await pg.click('#tut-done'); await pg.wait_for_function("() => window.__lc && __lc.view && !document.querySelector('.intro')", timeout=30000); await pg.wait_for_timeout(400)
+        v = await pg.evaluate("() => ({ phase: __lc.view.phase, n: __lc.view.n, shelf: __lc.view.shelf.length, hand: __lc.view.hand.length, tut: document.querySelector('#tut').hidden })")
+        check('게임하기: 바로 AI 대전(2인) — 시작 교체 단계 · 진열대 5장', v['phase'] == 'mull' and v['n'] == 2 and v['shelf'] == 5 and v['hand'] == 3 and v['tut'], v)
+        await pg.screenshot(path=f'{OUT}/{tag}-after-tutorial-game.jpg', type='jpeg', quality=80)
+        check('끝난 뒤 오류 없음', not errs and not miss, {'errs': errs[:3], 'miss': miss[:4]})
+        print('RESULT', sum(res), '/', len(res), tag, MOTION); await b.close()
 asyncio.run(main())

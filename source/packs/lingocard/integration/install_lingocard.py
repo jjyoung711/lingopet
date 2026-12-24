@@ -77,9 +77,9 @@ NET = r"""const API = __LC_API__;
       if (id !== acct) { const old = net; net = null; snap = null; acct = id; retryAt = 0; old?.disconnect(); drawInvite(); }
       if (!id || document.hidden || net || Date.now() < retryAt) return;
       try {
-        const { createNetwork } = await import('./lingocard/game/net.mjs');
+        const { createNetwork } = await import('./lingocard/game/net.mjs?lc=7');
         if (acct !== id || net) return;
-        const n = createNetwork({ base: API, getToken: () => Cloud.yutToken(), pollMs: 6000, fastMs: 6000, onChange: (x) => { if (n !== net) return; snap = x; drawInvite(); }, onError: () => {} });
+        const n = createNetwork({ base: API, getToken: () => Cloud.yutToken(), pollMs: 6000, fastMs: 6000, rules: 7, onChange: (x) => { if (n !== net) return; snap = x; drawInvite(); }, onError: () => {} });      // rules: 7 = 링고카드 20라운드 규칙을 아는 화면 (초대 수락이 새 판으로 이어짐)
         net = n; await n.connect(profile());
       } catch (e) { net?.disconnect(); net = null; snap = null; retryAt = Date.now() + 10000; }
     }
