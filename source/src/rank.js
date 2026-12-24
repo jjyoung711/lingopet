@@ -67,20 +67,47 @@
       b.setAttribute('aria-label', `Leaderboard · Lv.${lv} ${nameOf(lv)}`);
       b.style.top = '';      // 302: 위치는 CSS(--lc)가 정함: XP 막대 → 남은 XP 글씨 → 트로피 → 앨범
     }
-    /* ── 등급이 오르면 축하 ── */
+    /* ── 등급이 오르면 축하 ── 스트릭·오늘의 포토카드 화면이 떠 있으면 그것이 닫힌 뒤에 따로 (같이 뜨면 둘 다 눈에 안 들어옴)
+       화면: 빛줄기 → 예전 발자국 위에 새 발자국이 쿵 찍힘(고리·반짝이·색종이) → Lv·이름 → 발자국이 트로피 단추로 날아가 들어감 */
     let seenLv = 0;
+    const RK_CONF = ['#FFC93A', '#FF7A7A', '#5DC187', '#65AEDC', '#A77DD0', '#FFFFFF'];
+    function celebrate(lv, from, tries) {
+      if (tries < 60 && document.querySelector('.sk-toast,.sk-fx,.pc-zoom')) { setTimeout(() => celebrate(lv, from, tries + 1), 350); return; }
+      const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const t = h('div', 'rk-up' + (calm ? ' calm' : ''), `<div class="rk-st"><i class="rk-rays" aria-hidden="true"></i><span class="rk-old" aria-hidden="true">${paw(Math.max(1, from), 'big')}</span><span class="rk-new">${paw(lv, 'big')}</span><i class="rk-ring" aria-hidden="true"></i></div><b>Lv.${lv}</b><span class="rk-nm">${nameOf(lv)}</span>`);
+      t.setAttribute('role', 'status'); document.body.appendChild(t);
+      try { Sound.fanfare ? Sound.fanfare() : Sound.success(); } catch (e) { /* 무시 */ }
+      const st = t.querySelector('.rk-st'), timers = []; let closed = false;
+      const close = () => { if (closed) return; closed = true; timers.forEach(clearTimeout); t.classList.add('out'); setTimeout(() => t.remove(), 450); };
+      const bit = (box, cls, css, frames, opt) => { const e = h('i', 'rk-bit ' + cls); e.style.cssText = css; box.appendChild(e); try { e.animate(frames, opt).onfinish = () => e.remove(); } catch (x) { e.remove(); } };
+      const burst = () => {      // 발자국이 찍히는 순간: 반짝이는 사방으로, 색종이는 위로 솟았다가 떨어지고 화면 위에서도 내려옴, 발자국 둘레가 몇 번 반짝임
+        try { Sound.pop(); } catch (e) { /* 무시 */ }
+        for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + 0.26, d = 92 + (i % 3) * 22; bit(st, 'sp', '', [{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d}px)) scale(1)`, opacity: 1, offset: 0.6 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d * 1.15}px),calc(-50% + ${Math.sin(a) * d * 1.15}px)) scale(0)`, opacity: 0 }], { duration: 760, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }); }
+        for (let i = 0; i < 28; i++) { const x = (Math.random() - 0.5) * 300, up = 90 + Math.random() * 130, r = (Math.random() - 0.5) * 720; bit(st, 'cf', `background:${RK_CONF[i % RK_CONF.length]};border-radius:${i % 3 ? 2 : 50}%`, [{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: `translate(calc(-50% + ${x * 0.7}px),calc(-50% - ${up}px)) rotate(${r * 0.5}deg)`, opacity: 1, offset: 0.35 }, { transform: `translate(calc(-50% + ${x}px),calc(-50% + ${150 + Math.random() * 120}px)) rotate(${r}deg)`, opacity: 0 }], { duration: 1500 + Math.random() * 500, delay: Math.random() * 120, easing: 'cubic-bezier(.3,.6,.5,1)', fill: 'both' }); }
+        const fall = window.innerHeight + 60;
+        for (let i = 0; i < 26; i++) { const r = (Math.random() - 0.5) * 900; bit(t, 'cf', `left:${Math.random() * 100}%;top:-20px;background:${RK_CONF[(i + 2) % RK_CONF.length]};border-radius:${i % 3 ? 2 : 50}%`, [{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${(Math.random() - 0.5) * 80}px,${fall}px) rotate(${r}deg)`, opacity: 1 }], { duration: 1900 + Math.random() * 1000, delay: Math.random() * 900, easing: 'cubic-bezier(.3,.2,.7,1)', fill: 'both' }); }
+        [[-62, -44], [66, -30], [-52, 46], [58, 52]].forEach((o, i) => bit(st, 'sp', '', [{ transform: `translate(calc(-50% + ${o[0]}px),calc(-50% + ${o[1]}px)) scale(0) rotate(0)`, opacity: 0 }, { transform: `translate(calc(-50% + ${o[0]}px),calc(-50% + ${o[1]}px)) scale(1.15) rotate(40deg)`, opacity: 1, offset: 0.5 }, { transform: `translate(calc(-50% + ${o[0]}px),calc(-50% + ${o[1]}px)) scale(0) rotate(80deg)`, opacity: 0 }], { duration: 700, delay: 650 + i * 270, fill: 'both' }));
+      };
+      const fly = () => {      // 얻은 발자국이 방의 트로피 단추로 들어감 (단추가 안 보이는 화면에서는 그냥 닫힘)
+        const btn = document.querySelector('.pr-rank'), pw = t.querySelector('.rk-new'), b = btn && !btn.hidden ? btn.getBoundingClientRect() : null;
+        if (calm || closed || !b || !b.width) { close(); return; }
+        const a = pw.getBoundingClientRect(); t.classList.add('fly');
+        try { pw.animate([{ transform: 'none' }, { transform: `translate(${b.left + b.width / 2 - a.left - a.width / 2}px,${b.top + b.height / 2 - a.top - a.height / 2}px) scale(.22)` }], { duration: 620, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }).onfinish = () => { btn.classList.remove('got'); void btn.offsetWidth; btn.classList.add('got'); try { Sound.chime ? Sound.chime() : Sound.pop(); } catch (e) { /* 무시 */ } close(); }; } catch (x) { close(); }
+      };
+      if (!calm) timers.push(setTimeout(burst, 900));
+      timers.push(setTimeout(fly, 3300));
+      t.addEventListener('click', close);
+    }
     function checkUp() {
       if (!Pet.ready || !Pet.S || !Pet.S.dog) return;
       const lv = lvOf(Pet.xpTotal()); let had = 0; try { had = +localStorage.getItem('rk:lv') || 0; } catch (e) { had = 0; }
       if (!had) { try { localStorage.setItem('rk:lv', String(lv)); } catch (e) { /* 무시 */ } seenLv = lv; return; }
       if (lv > had && lv > seenLv) {
         seenLv = lv; try { localStorage.setItem('rk:lv', String(lv)); } catch (e) { /* 무시 */ }
-        const t = h('div', 'rk-up', `${paw(lv, 'big')}<b>Lv.${lv}</b><span>${nameOf(lv)}</span>`); t.setAttribute('role', 'status'); document.body.appendChild(t);
-        try { Sound.fanfare ? Sound.fanfare() : Sound.success(); } catch (e) { /* 무시 */ }
-        t.addEventListener('click', () => t.remove()); setTimeout(() => t.classList.add('out'), 3000); setTimeout(() => t.remove(), 3500);
+        celebrate(lv, had, 0);
       }
     }
-    try { Pet.on((type) => { if (type === 'xp' || type === 'boot' || type === 'change') setTimeout(checkUp, 600); }); } catch (e) { /* 무시 */ }
+    try { Pet.on((type) => { if (type === 'xp' || type === 'boot' || type === 'change') setTimeout(checkUp, 900); }); } catch (e) { /* 무시 */ }      // 900: 오늘의 포토카드(0.6초 뒤에 뜸)보다 늦게 확인해서 그 뒤로 줄을 섬
     /* ── 명예의 전당 ── */
     let Lf = null, chatOff = null;
     const HOF = { key: '', v: null };      // 309단계: 지난번 명예의 전당 목록 (앱을 켜 둔 동안)

@@ -208,10 +208,10 @@
       };
       S.onPoo = (el, run) => pooUI(el, run, false);
       S.onFPoo = (el, run) => pooUI(el, run, true);
-      const fp = readyFriend().then((f) => (pend && Pet.fpooDone(walkId) ? null : f)); FR.next = null;      // 산책 중 만날 친구 펫 (없으면 만남 없음)
+      const fp = readyFriend().then((f) => (!f || !mine(f) || (pend && Pet.fpooDone(walkId)) ? null : f)); FR.next = null;      // 산책 중 만날 친구 펫 (없으면 만남 없음)
       const imgs = [W2 ? W2.img : C.img, art.img].map((src) => { const im = new Image(); im.src = src; return im; });
-      E.stage.classList.add('loading');
-      Promise.all([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), Promise.race([fp.then((f) => { if (S && S.my === my) S.friend = f; }), new Promise((ok) => setTimeout(ok, 6000))])]).then(() => {
+      E.stage.classList.add('loading'); S.fwait = true;
+      Promise.all([Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))), Promise.race([fp.then((f) => { if (S && S.my === my) { S.friend = f; S.fwait = false; } }), new Promise((ok) => setTimeout(ok, 6000))])]).then(() => {
         if (!S || S.my !== my) return;
         if (!imgs[0].naturalWidth) { prep('Please try again.'); return; }      // 펫 그림을 못 받으면 멈춘 화면 대신 준비 화면으로
         const run = W2 ? walkNew(E, W2, imgs[0], lsh, col, id, my) : walkOld(E, C, col, id, my);
@@ -253,26 +253,24 @@
       }
     }
     /* ── 친구 펫 만남: 산책 중 등록된 친구 펫이 반대쪽에서 걸어옴 → 밝게 인사 → 갑자기 똥 → 내가 치우면 +20코인 ── */
-    const FR = { t: 0, list: null, next: null };
+    const FR = { next: null }, mine = (f) => !f.me || (typeof Cloud !== 'undefined' && !!Cloud.user && Cloud.user.id === f.me);      // mine: 그 친구를 찾았을 때의 계정이 지금도 로그인돼 있는지 (미리 찾아 둔 뒤 로그아웃하면 남의 친구가 나오던 것)
     async function friendPets() {
       if (Array.isArray(window.__walkFriends)) return window.__walkFriends;      // 확인용
       try {
         if (typeof Cloud === 'undefined' || typeof Friends === 'undefined' || !Cloud.on()) return [];
         for (let i = 0; i < 25 && !Cloud.user && localStorage.getItem('lp-cloud') === '1'; i++) await new Promise((ok) => setTimeout(ok, 200));      // 앱을 켠 직후: 로그인 확인이 끝나기를 기다림
         if (!Cloud.user) return [];
-        if (FR.list && Date.now() - FR.t < 600000) return FR.list;
-        const rel = await Friends.load(), ids = rel.filter((r) => r.rel === 'friend').map((r) => r.other), rows = ids.length ? await Cloud.boardOf(ids) : [];
-        FR.list = rows.filter((r) => r && r.pet && r.pet.breed && (!r.pet.st || r.pet.st === 'home')).map((r) => ({ id: r.user_id, nick: r.nick, pet: r.pet }));      // 밖에 나가 있는 펫은 산책 못 함
-        FR.t = Date.now(); return FR.list;
+        const me = Cloud.user.id, rel = await Friends.load(true), ids = rel.filter((r) => r.rel === 'friend').map((r) => r.other), rows = ids.length ? await Cloud.boardOf(ids) : [];      // 산책마다 새로 확인: 목록을 기억해 두면 방금 친구가 됐거나 방금 집에 돌아온 펫을 못 만나고, 계정을 바꿔도 옛 목록이 남음
+        return rows.filter((r) => r && r.pet && r.pet.breed && (!r.pet.st || r.pet.st === 'home')).map((r) => ({ id: r.user_id, nick: r.nick, pet: r.pet, me }));      // 밖에 나가 있는 펫은 산책 못 함 · me = 찾은 계정
       } catch (e) { return []; }
     }
     async function pickFriend() { const l = await friendPets(); return l.length ? l[Math.floor(Math.random() * l.length)] : null; }      // 누가 나올지 매번 랜덤
-    const readyFriend = () => (FR.next ||= pickFriend().then(async (f) => {      // 만날 친구 + 그림까지 받아 둠
-      if (!f) { FR.next = null; return null; }
+    const readyFriend = () => { if (FR.next) return FR.next; const drop = () => { if (FR.next === p) FR.next = null; return null; }, p = FR.next = pickFriend().then(async (f) => {      // 만날 친구 + 그림까지 받아 둠 · drop: 늦게 온 '없음'이 그 뒤에 새로 찾는 것을 지우지 않게
+      if (!f) return drop();
       const art = friendArt(f.pet);
       if (art.W2) { const im = new Image(); im.src = art.W2.img; try { await im.decode(); } catch (e) { /* 무시 */ } if (im.naturalWidth) art.img = im; else art.W2 = null; }
       return Object.assign({}, f, { art });
-    }).catch(() => { FR.next = null; return null; }));
+    }).catch(drop); return p; };
     function friendArt(p) {      // 친구 펫의 산책 그림 (시트가 없으면 방 그림으로 대신)
       let id = 'maltese'; try { id = breedOf(p.breed); const k = p.k || ''; if (k && typeof Baby !== 'undefined' && Baby.has(id)) { const w = Baby.walk(id, k); if (w && w.img && w.ax) return { id, W2: w }; } else if (!k && typeof WALK2 !== 'undefined' && WALK2[id]) return { id, W2: WALK2[id] }; } catch (e) { /* 무시 */ }
       return { id, W2: null };
@@ -400,8 +398,9 @@
       const kit = !W2.baby && typeof PetAcc !== 'undefined' ? PetAcc.walkKit(id, Pet.accOf()) : null;
       const order = S.pend && S.pend.order ? S.pend.order : ['sniff', 'hop', 'spin'].map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);      // 풍부화 행동: 셋 다 한 번씩, 순서는 매번 다르게 (이어 하기는 같은 순서)
       S.order = order;
-      const FRIEND = S.friend || null, meetOn = !!FRIEND && !(S.pend && Pet.fpooDone(S.walkId));      // 친구 펫을 만나는 산책 (내 펫 똥 뒤에)
+      let meetOn = (!!S.friend || !!S.fwait) && !(S.pend && Pet.fpooDone(S.walkId));      // 친구 펫을 만나는 산책 (내 펫 똥 뒤에) · fwait = 친구를 아직 찾는 중(느린 망): 만나는 자리에 닿기 전에 찾으면 만남
       let MT = null; S.meet = () => (MT ? MT.state() : null);
+      const mkMeet = () => makeMeet(E, S, S.friend, { X: () => S.X, base: () => S.X0, shift: (v) => { S.sh = v; S.X = S.X0 - v; }, bw: () => W2.bw * S.s, feetY: () => S.feetY, speed: () => S.speed, step: () => S.step });
       const plan = [['stand'], ['walk', 0.17], [order[0]], ['walk', WALK2_CFG.pee], ['pee'], ['walk', 0.52], [order[1]], ['walk', WALK2_CFG.poo], ['poop']].concat(meetOn ? [['walk', MEET_AT], ['meet']] : [], [['walk', 0.86], [order[2]], ['walk', 1], ['happy']]);
       const actMs = plan.reduce((a, p) => a + (p[0] === 'walk' || p[0] === 'meet' ? 0 : WALK2_ACT[p[0]].reduce((x, f) => x + f[1], 0)), 0);
       const hopK = (t) => { let c = 0; for (const f of WALK2_ACT.hop) { c += f[1]; if (t < c) return f[0]; } return 29; };
@@ -416,7 +415,7 @@
         if (S.from == null) S.from = Math.random();
         const keep = S.travel > 1 ? (S.x - S.x0) / S.travel : (S.resumeP || 0), x0 = S.from * Math.max(0, room - travel);
         Object.assign(S, bg, { s, ps, step, speed, travel, x0, x: x0 + keep * travel, X0: bg.W * WALK2_CFG.cx, X: bg.W * WALK2_CFG.cx - (S.sh || 0) });
-        if (meetOn) { if (!MT) MT = makeMeet(E, S, FRIEND, { X: () => S.X, base: () => S.X0, shift: (v) => { S.sh = v; S.X = S.X0 - v; }, bw: () => W2.bw * S.s, feetY: () => S.feetY, speed: () => S.speed, step: () => S.step }); else MT.lay(); }
+        if (meetOn && S.friend) { if (!MT) MT = mkMeet(); else MT.lay(); }
         cv.width = Math.round(bg.W * dpr); cv.height = Math.round(bg.H * dpr); cv.style.width = bg.W + 'px'; cv.style.height = bg.H + 'px';
         g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
         Q.p2 = null; draw(0);
@@ -479,10 +478,11 @@
         const p = plan[Q.seg]; if (!p) return 'home';
         S.phase = p[0];
         if (p[0] === 'meet') {      // 친구 펫 만남: 걸어옴 → 인사 → 똥 → 치우면 헤어짐 (진행은 M이 정함)
-          if (!MT) { if (next()) return 'home'; return ''; }
+          if (!MT && meetOn && S.friend) MT = mkMeet();      // 산책을 시작한 뒤에 찾은 친구 (친구 찾기가 6초를 넘긴 느린 망)
+          if (!MT) { meetOn = false; if (next()) return 'home'; return ''; }      // 만나는 자리까지 못 찾으면 이번 산책은 만남 없이
           const r = MT.step(dt);
           if (r.cam) { S.x += r.cam; S.x0 += r.cam; Q.dist += r.cam; Q.k = 1 + (Math.floor(Q.dist / S.step) % 4); } else if (r.mode === 'hop') Q.k = hopK(r.hop); else Q.k = 5;
-          if (r.done) { MT.destroy(); MT = null; if (next()) { draw(dt); return 'home'; } }
+          if (r.done) { MT.destroy(); MT = null; meetOn = false; if (next()) { draw(dt); return 'home'; } }
           draw(dt); return '';
         }
         if (p[0] === 'walk') {
@@ -515,8 +515,9 @@
     function walkOld(E, C, col, id, my) {
       E.pet = E.root.querySelector('.wk-pet'); E.line = E.root.querySelector('.wk-line'); E.line2 = E.root.querySelector('.wk-line2'); E.lead = E.root.querySelector('.wk-lead'); E.collar = E.root.querySelector('.wk-collar');
       const B = BREEDS[id] || {}, cells = C.cols, rows = C.rows, mb = (PET_MANIFEST.pets[id] || {}).box, FY = mb ? mb[3] : 474;      // FY: 512 공간에서 발 높이
-      const FRIEND = S.friend || null; let MT = null; S.meet = () => (MT ? MT.state() : null);
-      Object.assign(S, { C, ev: null, done: { pee: !!S.pend, poo: !!S.pend, meet: !FRIEND || !!(S.pend && Pet.fpooDone(S.walkId)) } }); S.log = S.pend ? ['pee', 'poo'] : [];
+      let MT = null; S.meet = () => (MT ? MT.state() : null);
+      const mkMeet = () => makeMeet(E, S, S.friend, { X: () => S.W * 0.5, bw: () => S.ps * 0.55, feetY: () => S.feetY, speed: () => S.speed, step: () => S.step });
+      Object.assign(S, { C, ev: null, done: { pee: !!S.pend, poo: !!S.pend, meet: (!S.friend && !S.fwait) || !!(S.pend && Pet.fpooDone(S.walkId)) } }); S.log = S.pend ? ['pee', 'poo'] : [];      // fwait = 친구를 아직 찾는 중: 만나는 자리 전에 찾으면 만남 (시트 산책과 같게)
       function layout(bg) {
         const ps = roomPetH(id, bg.W) / (mb ? (mb[3] - mb[1]) / 512 : 0.7);      // 방에서와 같은 몸 높이
         const step = ps * WALK_CFG.stride / C.seq.wk.length, ms = WALK_CFG.ms, speed = step / ms * 1000, room = Math.max(60, bg.bw - bg.W - (S.done.meet ? 0 : speed * 3.4));
@@ -524,7 +525,7 @@
         if (S.from == null) S.from = Math.random();
         const keep = S.travel > 1 ? (S.x - S.x0) / S.travel : (S.resumeP || 0), x0 = S.from * Math.max(0, room - travel);
         Object.assign(S, bg, { ps, travel, step, ms, speed, x0, x: x0 + keep * travel });
-        if (!S.done.meet) { if (!MT) MT = makeMeet(E, S, FRIEND, { X: () => S.W * 0.5, bw: () => S.ps * 0.55, feetY: () => S.feetY, speed: () => S.speed, step: () => S.step }); else MT.lay(); }
+        if (!S.done.meet && S.friend) { if (!MT) MT = mkMeet(); else MT.lay(); }
         E.pet.style.cssText = `width:${ps}px;height:${ps}px;left:${bg.W * 0.5 - ps * 0.5}px;top:${bg.feetY - ps * (FY / 512)}px;background-image:url(${C.img});background-size:${cells * 100}% ${rows * 100}%`;
         E.lead.setAttribute('viewBox', `0 0 ${bg.W} ${bg.H}`); E.collar.setAttribute('viewBox', `0 0 ${bg.W} ${bg.H}`); S.fi = -1;
         if (!E.pacc && typeof PetAcc !== 'undefined' && PetAcc.has(id)) { E.pet.insertAdjacentHTML('beforeend', PetAcc.layer(id, [0, 0, 512, 512], Pet.accOf())); E.pacc = E.pet.querySelector('.pa-l'); }      // 156단계
@@ -563,7 +564,8 @@
           for (const kind of ['pee', 'poo']) {
             if (!S.done[kind] && p >= WALK_CFG[kind]) { S.done[kind] = true; S.phase = kind; S.ev = 0; S.log.push(kind); break; }
           }
-          if (S.phase === 'walk' && MT && !S.done.meet && S.done.poo && p >= MEET_AT) { S.phase = 'meet'; S.log.push('meet'); }      // 친구 펫 만남
+          if (!MT && !S.done.meet && S.friend) MT = mkMeet();      // 산책을 시작한 뒤에 찾은 친구
+          if (S.phase === 'walk' && !S.done.meet && S.done.poo && p >= MEET_AT) { if (MT) { S.phase = 'meet'; S.log.push('meet'); } else S.done.meet = true; }      // 친구 펫 만남
           if (S.phase === 'walk') { show('wk', Math.floor(S.x / S.step) % C.seq.wk.length); if (p >= 0.9999) { S.phase = 'home'; return 'home'; } }
         } else if (S.phase === 'pee' || S.phase === 'poo') {             // 배변: 배경 멈춤, 그림만 차례로
           S.ev += dt; const q = C.seq[S.phase === 'pee' ? 'wpee' : 'wpoo'], i = Math.min(q.length - 1, Math.floor(S.ev / (WALK_CFG.evMs / q.length)));

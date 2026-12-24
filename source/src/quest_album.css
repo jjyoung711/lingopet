@@ -234,10 +234,31 @@
 .rk-retry{width:56px;height:56px;border:0;border-radius:50%;background:#fff;font:900 26px/1 var(--font-ui);color:#4A5753;box-shadow:0 3px 10px -4px rgba(0,0,0,.3)}
 .rk-gap{text-align:center;color:#B9B2A0;font:900 18px/1 var(--font-ui);letter-spacing:4px}
 /* 등급 오름 */
-.rk-up{position:fixed;left:50%;top:30%;z-index:9800;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 28px 16px;border-radius:26px;background:#fff;box-shadow:0 20px 44px -14px rgba(60,40,10,.5);animation:rk-pop .5s cubic-bezier(.3,1.5,.5,1) both}
-.rk-up .rk-paw{--s:86px}.rk-up b{font:900 26px/1 var(--font-ui);color:#B07D00}.rk-up span{font:900 17px/1 var(--font-ui);color:#22302B}
+.rk-up{position:fixed;inset:0;z-index:9800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-bottom:8vh;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(140,96,22,.86),rgba(28,20,8,.9) 68%);animation:rk-in .28s ease both}
 .rk-up.out{opacity:0;transition:opacity .45s}
-@keyframes rk-pop{from{transform:translate(-50%,-50%) scale(.5);opacity:0}}
+.rk-st{position:relative;width:150px;height:150px;display:grid;place-items:center;margin-bottom:6px}
+.rk-st>span{position:absolute;inset:0;display:grid;place-items:center}
+.rk-st::before{content:'';position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px;border-radius:50%;background:radial-gradient(circle,rgba(255,238,170,.9),rgba(255,214,110,.3) 46%,transparent 70%);pointer-events:none}
+.rk-up .rk-paw{--s:136px;filter:drop-shadow(0 8px 10px rgba(40,25,5,.4))}
+.rk-rays{position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;margin:-65vmax;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 58%);mask:radial-gradient(circle,#000 0,transparent 58%);animation:rk-spin 16s linear infinite}
+.rk-old{animation:rk-old .92s ease both}
+.rk-new{animation:rk-stamp .34s cubic-bezier(.6,0,.9,.4) .58s both}
+.rk-ring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;box-shadow:0 0 0 6px #fff;opacity:0;animation:rk-ring .6s ease-out .9s both}
+.rk-up b{font:900 44px/1 var(--font-ui);color:#fff;text-shadow:0 3px 0 #B07D00,0 8px 16px rgba(50,32,6,.55);animation:rk-rise .45s cubic-bezier(.3,1.5,.5,1) 1.02s both}
+.rk-up .rk-nm{font:900 24px/1 var(--font-ui);color:#FFF1BE;text-shadow:0 2px 8px rgba(50,32,6,.7);animation:rk-rise .45s cubic-bezier(.3,1.5,.5,1) 1.14s both}
+.rk-bit{position:absolute;left:50%;top:50%;pointer-events:none}
+.rk-bit.sp{width:16px;height:16px;background:#FFF6C9;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.rk-bit.cf{width:9px;height:13px}
+.rk-up.fly b,.rk-up.fly .rk-nm,.rk-up.fly .rk-rays,.rk-up.fly .rk-st::before{opacity:0;transition:opacity .3s}
+.rk-up.calm .rk-rays,.rk-up.calm .rk-old,.rk-up.calm .rk-ring{display:none}.rk-up.calm .rk-new,.rk-up.calm b,.rk-up.calm .rk-nm{animation:none}
+.pr-rank.got{animation:rk-got .6s ease}
+@keyframes rk-in{from{opacity:0}}
+@keyframes rk-spin{to{transform:rotate(360deg)}}
+@keyframes rk-old{0%{transform:scale(.4);opacity:0}32%{transform:scale(.84);opacity:1}74%{transform:scale(.84);opacity:1}100%{transform:scale(.6);opacity:0}}
+@keyframes rk-stamp{from{transform:scale(2.7) rotate(-16deg);opacity:0}55%{opacity:1}to{transform:none;opacity:1}}
+@keyframes rk-ring{from{transform:scale(.5);opacity:.95}to{transform:scale(2.2);opacity:0}}
+@keyframes rk-rise{from{transform:translateY(16px) scale(.6);opacity:0}}
+@keyframes rk-got{40%{transform:scale(1.28)}}
 /* 방문하기 */
 .vs{display:grid;gap:14px;padding:2px 0 28px}
 .vs-card{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 1px 0 #EFE7D3,0 10px 24px -16px rgba(60,40,10,.55)}
