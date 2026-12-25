@@ -1,14 +1,17 @@
 """Toys are played with for 5 s or more, eating / drinking shows no "+N Food / Water" text and only fills the gauge.
+A hamster holds its chew stick upright with the top end in its mouth.
 usage: toy_feed.py PORT [breed ...]"""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
 import matrix as mx
 PORT = sys.argv[1]; ONLY = sys.argv[2:]; K = 'korean-study-guest-v1'
 DOG = ['ball', 'bone', 'dog.rope', 'toy-rubber-duck', 'toy-donut-squeaker', 'toy-bungeoppang']
-CASES = [('greyhound', 'young', DOG), ('maltese', 'baby', DOG), ('british', 'young', ['ball', 'cat.laser', 'cat.fly']), ('siamese', 'baby', ['ball', 'cat.laser', 'cat.fly']), ('hamster', 'young', ['bone', 'ham.maze', 'ham.seed']), ('lop', 'young', ['ball', 'rab.carrot', 'rab.ball']), ('capybara', 'young', ['ball', 'bone']), ('panda', 'young', ['ball', 'bone'])]
+CASES = [('greyhound', 'young', DOG), ('maltese', 'baby', DOG), ('british', 'young', ['ball', 'cat.laser', 'cat.fly']), ('siamese', 'baby', ['ball', 'cat.laser', 'cat.fly']), ('hamster', 'young', ['bone', 'ham.maze', 'ham.seed']), ('djungarian', 'baby', ['bone']), ('lop', 'young', ['ball', 'rab.carrot', 'rab.ball']), ('capybara', 'young', ['ball', 'bone']), ('panda', 'young', ['ball', 'bone'])]
 # first and last moment a toy piece is really visible; every floating text that shows up
 WATCH = """()=>{const w=window.__tw={a:0,b:0,txt:[],g:[]};clearInterval(window.__twi);window.__twi=setInterval(()=>{const t=performance.now(),v=[...document.querySelectorAll('.ptoy')].some(e=>{const c=getComputedStyle(e),r=e.getBoundingClientRect();return +c.opacity>.2&&r.width>4});if(v){w.a=w.a||t;w.b=t}
  for(const e of document.querySelectorAll('.pt.txt b'))if(!w.txt.includes(e.textContent))w.txt.push(e.textContent);w.g.push([...document.querySelectorAll('.pr-g .tr i')].map(e=>parseFloat(e.style.width)))},40)}"""
+# held chew stick: its top end (.89 .33 of the art box) minus the mouth marker, and how upright it is
+STICK = """()=>{const a=document.querySelector('.ptoy .hamtoy-stick');if(!a||getComputedStyle(a).transform==='none')return null;const p=a.parentElement.getBoundingClientRect(),m=document.querySelector('.pt-mouth').getBoundingClientRect(),t=new DOMMatrixReadOnly(getComputedStyle(a).transform),deg=Math.atan2(t.b,t.a)*180/Math.PI;return deg<-45&&deg>-75?[p.left+.89*p.width-m.left-m.width/2,p.top+.33*p.height-m.top-m.height/2]:null}"""
 async def setup(pg, br, stage, kind):
     await pg.evaluate(mx.SETUP, [K, br, mx.SP[br], stage, kind, 'baseline'])
     await pg.evaluate("([k,t])=>{const S=JSON.parse(localStorage.getItem(k));t.forEach(x=>S.inv[x]=3);S.rev++;window.__skipExitSave=true;localStorage.setItem(k,JSON.stringify(S))}", [K, ['bone', 'dog.rope', 'cat.laser', 'cat.fly', 'ham.maze', 'ham.seed', 'rab.carrot', 'rab.ball'] + DOG[3:]])
@@ -27,11 +30,17 @@ async def main():
                 await setup(pg, br, stage, 'food'); await pg.evaluate(WATCH); await pg.evaluate("()=>{window.__toyDone=null;window.__toyCancel=0}")
                 await pg.evaluate("()=>document.querySelector('.pr-bar [data-k=\"toys\"]').click()"); await pg.wait_for_timeout(500)
                 if not await pg.evaluate("t=>{const x=document.querySelector(`.iv-it[data-id=\"${t}\"]`);if(!x)return false;(x.matches('button')?x:x.querySelector('button')||x).click();return true}", toy): print('SKIP', br, stage, toy, 'not in the list'); bad += 1; continue
+                held = []
                 for i in range(260):
                     if toy == 'cat.laser': await pg.mouse.move(60 + abs(i * 14 % 520 - 260), 560)
                     await pg.wait_for_timeout(90)
+                    if toy == 'bone' and mx.SP[br] == 'hamster': held += [g for g in [await pg.evaluate(STICK)] if g]
                     if i > 20 and not await pg.locator('.ptoy').count() and await pg.evaluate("()=>window.__toyDone||window.__toyCancel"): break
-                r = await pg.evaluate("()=>({s:(window.__tw.b-window.__tw.a)/1000,d:window.__toyDone,c:window.__toyCancel})"); ok = r['s'] >= 5 and r['d'] and r['d']['ok'] and not r['c'] and not errs; bad += not ok
+                r = await pg.evaluate("()=>({s:(window.__tw.b-window.__tw.a)/1000,d:window.__toyDone,c:window.__toyCancel})"); ok = r['s'] >= 5 and r['d'] and r['d']['ok'] and not r['c'] and not errs
+                if toy == 'bone' and mx.SP[br] == 'hamster':
+                    off = sorted(max(abs(x), abs(y)) for x, y in held); mid = off[len(off) // 2] if off else 99; ok = ok and len(off) >= 10 and mid <= 3
+                    print('     stick in mouth:', len(off), 'samples, typical gap', round(mid, 1), 'px, worst', round(off[-1], 1) if off else '-')
+                bad += not ok
                 print('ok  ' if ok else 'FAIL', br, stage, toy, f"{r['s']:.1f}s", r['d'] and r['d']['gain'], r['c'], errs, flush=True)
             for kind, gi in (('food', 0), ('water', 1)):
                 await setup(pg, br, stage, kind); await pg.evaluate(WATCH); await pg.evaluate("()=>{window.__feed=null}")

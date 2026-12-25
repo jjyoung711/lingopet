@@ -127,22 +127,25 @@
         const size = Math.max(30 * ROOM_S, c.pw * .30), y = c.fy + 6;
         const icon = c.icon('bone'), wood = icon.includes('hamtoy-stick');
         if (wood) { await hamToyReady(['chew-stick']); if (!c.alive()) return; }
-        const bone = c.el('fx', icon, size, size), gx = wood ? .5 : .4, gy = wood ? .5 : .42, grip = mouthGrip(c, bone, gx, gy);
+        const bone = c.el('fx', icon, size, size), gx = wood ? .5 : .4, gy = wood ? .5 : .42, up = wood ? 'rotate(-60deg) ' : '',      // hamster chew stick: upright, its top end (.89 .33 of the art) in the mouth and the rest down to the front paws; lying across the closed mouth it read as stuck on the face
+          grip = wood ? () => { const m = c.mouth(); return [m.x + (.5 - .89) * bone._w, m.y + (1 - .33) * bone._h]; } : mouthGrip(c, bone, gx, gy);
         await c.deploy(bone, c.at, y, true);
         await tGo(c, c.at, c.pw * .4);
         const release = await pickUp(c, bone, gripPoint(bone, c.face() < 0 ? 1-gx : gx, gy), grip);
         const art = bone.firstElementChild;
+        if (art && up) { art.style.transformOrigin = '89% 33%'; A(art, [{ transform: 'none' }, { transform: up }], { duration: 150 }); }
         try {
           for (let i = 0; c.more(i, 4); i++) {
             c.body([{ transform: 'none' }, { transform: 'rotate(4deg)', offset: .35 }, { transform: 'rotate(-2deg)', offset: .68 }, { transform: 'none' }], { duration: 360 });
             if (art) {
-              art.style.transformOrigin = `${(c.face() < 0 ? 1-gx : gx)*100}% ${gy*100}%`;
-              A(art, [{ transform: 'none' }, { transform: 'rotate(-13deg)' }, { transform: 'rotate(9deg)' }, { transform: 'none' }], { duration: 360, fill: 'none' });
+              if (!up) art.style.transformOrigin = `${(c.face() < 0 ? 1-gx : gx)*100}% ${gy*100}%`;
+              A(art, [{ transform: up || 'none' }, { transform: up + 'rotate(-13deg)' }, { transform: up + 'rotate(9deg)' }, { transform: up || 'none' }], { duration: 360, fill: 'none' });
             }
             c.snd.clip('eat', { gain: .35, rate: 1.2 });
             await c.wait(390);
           }
         } finally { release(); }
+        if (art && up) A(art, [{ transform: up }, { transform: 'none' }], { duration: 200 });
         await c.move(bone, bone._x, y, 240, 'ease-in');
         await fade(c, [bone]);
       },
