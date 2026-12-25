@@ -9,7 +9,7 @@ recorded in the game. The known list only shrinks: redraw a picture and run --up
                           new to the list, or worse than its known value. After looking at the cells it names:
                           --accept-new    unchanged pictures that a wider recording showed for the first time
                           --accept-worse  everything (only when the owner has seen the cells and said yes)
-  gate.py --map OUTDIR    add recordings made by record.py to map.json (a cell keeps the largest on-screen size seen;
+  gate.py --map OUTDIR    add recordings made by record.py (or screens/farm.py, screens/cheer.py) to map.json (a cell keeps the largest on-screen size seen;
                           delete map.json first when code made a pet smaller), then
                           run --update (which still refuses anything worse). Needed after code changes a pet's size /
                           placement or a new picture is wired in. OUTDIR may hold any number of pets.
@@ -21,12 +21,12 @@ from scipy.cluster.vq import kmeans2
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..')) + '/'
 # pet pictures (same list the recorder keeps)
 PET = re.compile(r'^(pets|baby|clips|play|walk|hero|cheer|dj|grad)/[^/]+\.(webp|png)$|^art/[a-z_]+-(y|b|yw|bw)\.webp$|^journey/|^assets/(trial/|room-idle-hd/|room-motion/muzzles|club/pets|club/roulette/motion/|pet-pickup/pets|farm/pets|hamster-sand-bath/|yard-play/pets)|^enrichment/atlases/')
-TH = {'room': 1.2, 'bath': 1.2, 'sand': 1.2, 'walk': 2.5, 'picnic': 2.5, 'club': 2.5, 'sheet': 2.5}   # in-place swaps show at 1.2, other screens at 2.5
+TH = {'room': 1.2, 'bath': 1.2, 'sand': 1.2, 'walk': 2.5, 'picnic': 2.5, 'club': 2.5, 'sheet': 2.5, 'farm': 2.5, 'cheer': 2.5}   # in-place swaps show at 1.2, other screens at 2.5
 SIZE = {'room': (.80, 1.22), 'sand': (.80, 1.22), 'bath': (.80, 1.15)}                  # body size on screen relative to home
 TOL_D, TOL_S = .3, .03
 
 def scene(a):
-    for p, s in (('bath', 'bath'), ('out-', 'walk'), ('picnic-club', 'club'), ('picnic', 'picnic')):
+    for p, s in (('bath', 'bath'), ('out-', 'walk'), ('picnic-club', 'club'), ('picnic', 'picnic'), ('farm', 'farm'), ('cheer', 'cheer'), ('dj', None), ('grad', None), ('journey', None)):
         if a.startswith(p): return s
     return 'sand' if a == 'sand-bath' else 'room'
 
@@ -60,10 +60,13 @@ def build_map(outdir):
         for key, v in j['m'].items():
             a, s, c, t = key.split('|')
             if a == 'boot' or not PET.match(s) or 'hands.webp' in s or t.startswith(('pet-head', 'pet-mini', 'hud')): continue
-            e = E[('walk' if t.startswith('canvas.wk') else scene(a), s, tuple(int(x) for x in c.split(',')))]
+            sc = 'walk' if t.startswith('canvas.wk') else scene(a)
+            if sc is None or (sc in ('farm', 'cheer') and not t.startswith(('fm-', 'ch-'))): continue      # DJ / graduation / journey stay whole-sheet checks (sunglasses, uniforms and the wagon hide the body); on the farm and cheer screens only that screen's own pet element counts
+            e = E[(sc, s, tuple(int(x) for x in c.split(',')))]
             e['acts'].add(a); e['k'] += [k for k in v['ks'] if k[0] > 0]; e['n'] += v['n']; e['tag'] = t
         room = [(e['n'], s, c) for (sc, s, c), e in E.items() if sc == 'room' and 'room-idle' in e['acts'] and e['tag'].startswith('pet-spr')]
-        if not room: sys.exit(f + ': no home sprite recorded')
+        if not room:                                                                                                      # a screens/ recording (farm, cheer): no room in it, the pet keeps its recorded home
+            M[j['pet']] = {'home': None, 'cells': [[sc, s, list(c), *([round(v, 4) for v in max(e['k'])[:2]] if e['k'] else [0, 0])] for (sc, s, c), e in sorted(E.items())]}; continue
         _, hs, hc = max(room)                                                                                             # home = the cell shown longest while idle
         big = lambda e: [round(v, 4) for v in max(e['k'])[:2]] if e['k'] else [0, 0]     # a cell's size = the largest it is drawn (beds etc. shrink it on purpose, and which of those a run visits varies)
         M[j['pet']] = {'home': [hs, list(hc), round(float(np.median([k[0] for k in E[('room', hs, hc)]['k']])), 4)],
@@ -78,7 +81,7 @@ def measure(M):
             if not os.path.exists(ROOT + s): out[f'{pet}|{sc}|{s}|{",".join(map(str, c))}'] = 'missing'; continue
             cell = crop(s, c); b = cell.getchannel('A').point(lambda v: 255 * (v > 40)).getbbox()
             if not b or (b[2] - b[0]) * (b[3] - b[1]) < .01 * c[2] * c[3]: continue                      # empty cell
-            try: P = pal(cell); d = dist(H, P) if sc == 'walk' else max(dist(H, P), dist(P, H))          # walk cells carry harness / lead colours: one way only
+            try: P = pal(cell); d = dist(H, P) if sc in ('walk', 'farm', 'cheer') else max(dist(H, P), dist(P, H))          # walk / farm / cheer cells carry a harness, tools or pom-poms: one way only
             except Exception: d = None
             out[f'{pet}|{sc}|{s}|{",".join(map(str, c))}'] = [d, round(float(np.sqrt(area(cell) * k * (ky or k) / A0)), 3) if sc in SIZE and k else None]
     return out
@@ -122,6 +125,9 @@ def main():
         # which cells show up varies a little from run to run (random idle clips), so recordings add to the map; delete map.json first to start clean
         new = build_map(a[a.index('--map') + 1]); old = json.load(open(mp)) if os.path.exists(mp) else {}
         for pet, m in new.items():
+            if m['home'] is None:
+                if pet not in old: sys.exit(pet + ': record it with record.py first')
+                m['home'] = old[pet]['home']; m['cells'] = [c for c in m['cells'] if (c[1], c[2]) != (m['home'][0], m['home'][1])]
             was = {(c[0], c[1], tuple(c[2])): c for c in old.get(pet, {}).get('cells', [])}; seen = set()
             for c in m['cells']:
                 k = (c[0], c[1], tuple(c[2])); seen.add(k)

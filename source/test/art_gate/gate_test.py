@@ -16,4 +16,5 @@ M = {'yorkie@young': 1, 'panda@baby': 1}
 assert gate.owner('assets/farm/pets/motion/panda-baby/approach.webp', M) == 'panda@baby' and gate.owner('grad/c-yorkie.webp', M) == 'yorkie@young'
 assert gate.owner('assets/club/roulette/motion/panda/baby.webp', M) == 'panda@baby' and gate.owner('assets/club/roulette/motion/yorkie/adult.webp', M) == 'yorkie@young'
 assert gate.owner('dj/giraffe.webp', M) is None and gate.owner('journey/train/loco.webp', M) is None
+assert gate.scene('farm-till-worn') == 'farm' and gate.scene('cheer-jump') == 'cheer' and gate.scene('dj-play') is None and gate.scene('room-idle') == 'room' and gate.scene('out-walk') == 'walk'
 print('gate_test: ok')

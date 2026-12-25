@@ -28,8 +28,20 @@ LP_TEST_CHROMIUM=/usr/bin/google-chrome python3 source/test/art_gate/record.py 8
 python3 source/test/art_gate/gate.py --map /tmp/rec     # 기록한 동물을 map.json에 더하고 --update까지 (새로 잡히거나 나빠진 칸이 있으면 거부)
 ```
 
+## 농장·응원·졸업·여행·DJ (screens/)
+record.py가 들르지 않는 화면은 `screens/`의 도구로 실제 게임에서 돌립니다 (LP_TEST_CHROMIUM, 서버는 위와 같음).
+
+```
+python3 source/test/art_gate/screens/farm.py  8784 /tmp/farm  british@young ...   # 서 있기, 갈기·물 주기 3등급, 씨, 수확 (한 마리 약 40초)
+python3 source/test/art_gate/screens/cheer.py 8784 /tmp/cheer british@young ...   # 응원 자세 전부
+python3 source/test/art_gate/screens/study.py 8784 /tmp/study british@young ...   # 한글 여정 기차 + 리듬 게임 DJ
+python3 source/test/art_gate/screens/grad.py  8784 /tmp/grad                      # 22품종 교실 + 비행 (한 번에)
+python3 source/test/art_gate/gate.py --map /tmp/farm ; python3 source/test/art_gate/gate.py --map /tmp/cheer
+```
+농장과 응원은 칸 단위로 관문 목록에 들어갑니다(도구·응원 수술 때문에 색은 한 방향으로 봄). 졸업·여행·DJ는 교복·기차 칸·선글라스가 몸을 가려서 파일 전체 색만 관문이 보고, 화면은 찍힌 사진을 사람이 봅니다.
+
 ## 한계
-- 농장·졸업·응원·DJ·여행 화면과 클럽 룰렛 그림은 게임 기록 없이 파일 전체의 색만 봅니다(크기는 안 봄).
+- 졸업·DJ·여행 화면과 클럽 룰렛 그림은 파일 전체의 색만 봅니다(크기는 안 봄). 농장·응원도 크기는 보지 않습니다.
 - 오목·윷 게임 안의 펫 그림(`omok/`, `yut/`)은 아직 보지 않습니다.
 - 색 측정은 털 색 덩어리 비교라서, 공갈젖꼭지처럼 평소 그림에만 있는 물건이 빠진 그림은 색이 같아도 1~2쯤 나올 수 있습니다. 그런 칸은 알려진 목록에 남습니다.
 - 얼굴 비율·표정 같은 "그림체"는 재지 못합니다. 색과 크기만 봅니다.
