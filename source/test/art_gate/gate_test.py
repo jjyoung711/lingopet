@@ -14,5 +14,6 @@ assert len(bad({K: [1.0, .60]}, {K: [1.0, .70]})) == 1                  # smalle
 assert len(bad({K: 'missing'}, {K: [1.0, 1.0]})) == 1                   # a recorded picture file is gone
 M = {'yorkie@young': 1, 'panda@baby': 1}
 assert gate.owner('assets/farm/pets/motion/panda-baby/approach.webp', M) == 'panda@baby' and gate.owner('grad/c-yorkie.webp', M) == 'yorkie@young'
+assert gate.owner('assets/club/roulette/motion/panda/baby.webp', M) == 'panda@baby' and gate.owner('assets/club/roulette/motion/yorkie/adult.webp', M) == 'yorkie@young'
 assert gate.owner('dj/giraffe.webp', M) is None and gate.owner('journey/train/loco.webp', M) is None
 print('gate_test: ok')

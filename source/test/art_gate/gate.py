@@ -20,7 +20,7 @@ from PIL import Image
 from scipy.cluster.vq import kmeans2
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..')) + '/'
 # pet pictures (same list the recorder keeps)
-PET = re.compile(r'^(pets|baby|clips|play|walk|hero|cheer|dj|grad)/[^/]+\.(webp|png)$|^art/[a-z_]+-(y|b|yw|bw)\.webp$|^journey/|^assets/(trial/|room-idle-hd/|room-motion/muzzles|club/pets|pet-pickup/pets|farm/pets|hamster-sand-bath/|yard-play/pets)|^enrichment/atlases/')
+PET = re.compile(r'^(pets|baby|clips|play|walk|hero|cheer|dj|grad)/[^/]+\.(webp|png)$|^art/[a-z_]+-(y|b|yw|bw)\.webp$|^journey/|^assets/(trial/|room-idle-hd/|room-motion/muzzles|club/pets|club/roulette/motion/|pet-pickup/pets|farm/pets|hamster-sand-bath/|yard-play/pets)|^enrichment/atlases/')
 TH = {'room': 1.2, 'bath': 1.2, 'sand': 1.2, 'walk': 2.5, 'picnic': 2.5, 'club': 2.5, 'sheet': 2.5}   # in-place swaps show at 1.2, other screens at 2.5
 SIZE = {'room': (.80, 1.22), 'sand': (.80, 1.22), 'bath': (.80, 1.15)}                  # body size on screen relative to home
 TOL_D, TOL_S = .3, .03
@@ -84,8 +84,8 @@ def measure(M):
     return out
 
 def owner(f, M):
-    """pet of a picture the recorder never visits (farm, graduation, cheer, DJ, journey): read from its path"""
-    m = re.match(r'assets/farm/pets/motion/([a-z_]+)-(young|baby)/', f) or re.match(r'(?:assets/farm/pets/idle|cheer|dj|grad|play|journey/ride2|pets|clips)/(?:[ct]-)?([a-z_]+?)(?:-(young|baby|y|b))?\.(?:webp|png)$', f)
+    """pet of a picture the recorder does not see (farm, graduation, cheer, DJ, journey, club roulette): read from its path"""
+    m = re.match(r'assets/farm/pets/motion/([a-z_]+)-(young|baby)/', f) or re.match(r'assets/club/roulette/motion/([a-z_]+)/(adult|baby)\.', f) or re.match(r'(?:assets/farm/pets/idle|cheer|dj|grad|play|journey/ride2|pets|clips)/(?:[ct]-)?([a-z_]+?)(?:-(young|baby|y|b))?\.(?:webp|png)$', f)
     pet = m and f"{m[1]}@{'baby' if m[2] in ('baby', 'b') else 'young'}"; return pet if pet in M else None
 def sheets(M, files):
     """whole-sheet colour for those pictures: every main fur colour of the home picture must be in the sheet (props add colours, so one way)"""
