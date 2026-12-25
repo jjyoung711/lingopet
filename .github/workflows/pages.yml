@@ -25,6 +25,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # 그림 관문: 게임에 나오는 모든 펫 그림 칸을 평소 그림과 대조. 알려진 목록보다 나빠졌거나 새로 어긋난 칸이 있으면 여기서 멈춰 공개되지 않음
+      # (쓰는 법: source/test/art_gate/README.md)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 && python3 source/test/art_gate/gate_test.py && python3 source/test/art_gate/gate.py
       # source/ 는 소스 보관용이라 공개 사이트에서 뺌 (Pages 한도 1GB)
       # 개발용 주석을 뺀 index.html로 공개 (받는 양 약 13% 감소, 실패하면 원본 그대로)
       - run: node source/tools/strip_comments.cjs index.html
