@@ -88,11 +88,11 @@
       const release = await pickUp(c, toy, point, () => tHold(c, toy, id));
       toy._im.style.transformOrigin = `${gripX * 100}% ${gripY * 100}%`;
       try {
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; c.more(i, 3); i++) {
           const direction = i % 2 ? -1 : 1;
           c.body([{ transform: 'none' }, { transform: 'rotate(5deg)', offset: .28 }, { transform: `rotate(${-direction * shake}deg)`, offset: .57 }, { transform: `rotate(${direction * shake}deg)`, offset: .8 }, { transform: 'none' }], { duration: 470 });
           A(toy._im, [{ transform: 'none' }, { transform: squeezed, offset: .28 }, { transform: `rotate(${-direction * shake}deg)`, offset: .57 }, { transform: `rotate(${direction * shake}deg)`, offset: .8 }, { transform: 'none' }], { duration: 470, fill: 'none' });
-          c.later(() => c.snd.peepToy(pitch + i * .04), 130);
+          c.later(() => c.snd.peepToy(pitch + i % 3 * .04), 130);
           await c.wait(540);
         }
       } finally { release(); }
@@ -111,10 +111,12 @@
         const release = await pickUp(c, ball, gripPoint(ball, .5, .42), grip);
         c.snd.pop();
         try {
-          const middle = c.clamp(c.W * .5);
-          const far = Math.abs(middle - c.x()) > c.pw * .5 ? middle : c.clamp(c.x() - dir * c.pw * 1.2);
-          await c.walk(far, true);
-          await c.wait(220);
+          const near = c.x(), far = [c.W * .5, near - dir * c.pw * 1.2, near + dir * c.pw * 1.2, near - dir * c.pw * .8, near + dir * c.pw * .8].map(c.clamp).find((p) => Math.abs(p - near) > c.pw * .5 && c.can(p));
+          for (let i = 0; c.more(i, 1); i++) {                          // 공을 물고 왔다 갔다 (가구에 막혀 갈 데가 없으면 제자리에서 흔듦)
+            if (far != null) { await c.walk(i % 2 ? near : far, true); await c.wait(220); continue; }
+            c.body([{ transform: 'none' }, { transform: 'rotate(-6deg)', offset: .3 }, { transform: 'rotate(6deg)', offset: .7 }, { transform: 'none' }], { duration: 440 });
+            await c.wait(500);
+          }
         } finally { release(); }
         await c.move(ball, c.rollTo(ball._x,ball._x+c.face()*size,size/2), y, 290, 'ease-in');
         c.snd.bounce(.45);
@@ -131,7 +133,7 @@
         const release = await pickUp(c, bone, gripPoint(bone, c.face() < 0 ? 1-gx : gx, gy), grip);
         const art = bone.firstElementChild;
         try {
-          for (let i = 0; i < 4; i++) {
+          for (let i = 0; c.more(i, 4); i++) {
             c.body([{ transform: 'none' }, { transform: 'rotate(4deg)', offset: .35 }, { transform: 'rotate(-2deg)', offset: .68 }, { transform: 'none' }], { duration: 360 });
             if (art) {
               art.style.transformOrigin = `${(c.face() < 0 ? 1-gx : gx)*100}% ${gy*100}%`;
@@ -171,7 +173,7 @@
         draw();
         await c.reach(looseEnd, 480, () => { grabbed = true; c.snd.pop(); });
         await c.wait(160);
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; c.more(i, 3); i++) {
           goal = 0;                                                       // 팽팽
           c.body([{ transform: 'none' }, { transform: `translate(${-c.pw * 0.2}px,4px) rotate(-12deg)`, offset: 0.32 }, { transform: `translate(${-c.pw * 0.25}px,5px) rotate(-14deg)`, offset: 0.5 }, { transform: `translate(${-c.pw * 0.2}px,4px) rotate(-11deg)`, offset: 0.68 }, { transform: `translate(${-c.pw * 0.24}px,5px) rotate(-13deg)`, offset: 0.82 }, { transform: 'none' }], { duration: 1150 });   // 앞발로 버티며 뒤로 당김
           c.later(() => c.snd.bounce(0.35), 380);
@@ -191,8 +193,9 @@
         let run = true, pounces = 0;
         const follow = () => { if (!run || !c.alive()) return; const p = aim.pos(); c.put(dot, dot._x + (p.x - dot._x) * 0.35, dot._y + (p.y - dot._y) * 0.35); requestAnimationFrame(follow); };
         follow();
+        c.more(0, 1);                                                     // 5초를 여기서부터 잼
         try {
-          while (aim.moved() < NEED || pounces < 2) {
+          while (aim.moved() < NEED || pounces < 2 || c.more(0, 0)) {
             if (aim.idle() > IDLE) throw Object.assign(new Error('cancel'), { played: aim.moved() > 0 });      // 점을 움직이지 않음 → 완료 아님 (한 번도 안 움직였으면 놀이가 시작되지 않은 것)
             const tx = dot._x, dir = tx >= c.x() ? 1 : -1, gap = Math.abs(tx - c.x());
             c.turn(dir);
@@ -224,18 +227,18 @@
         const wire = c.el('fx', '', 2, 2); wire.classList.add('pt-wire');
         const fw = c.pw * 0.42, fh = fw * 0.78, fl = c.el('fx', PTOY_EXTRA.fly, fw, fh);
         [fl.querySelector('.pt-w1'), fl.querySelector('.pt-w2')].forEach((w, i) => { w.style.transformBox = 'fill-box'; w.style.transformOrigin = i ? '0% 60%' : '100% 60%'; w.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(.4)' }], { duration: 150, iterations: Infinity, direction: 'alternate' }); });
-        let a = dir > 0 ? 0 : Math.PI, spin = 1, on = true, bats = 0, last = 0, swing = 0, prev = performance.now();
+        let a = dir > 0 ? 0 : Math.PI, spin = 1, on = true, last = 0, swing = 0, prev = performance.now();
         const place = () => { const t = performance.now() / 1000, fx = bx + Math.cos(a) * R, fy2 = cy + Math.sin(a) * R * 0.3 - Math.abs(Math.sin(t * 5)) * 7;
           c.put(fl, fx, fy2 + fh / 2); const len = Math.hypot(fx - bx, fy2 - wy);
           wire.style.left = bx + 'px'; wire.style.top = wy + 'px'; wire.style.width = len + 'px'; wire.style.transform = `rotate(${Math.atan2(fy2 - wy, fx - bx)}rad)`; };
         const tick = () => { if (!on || !c.alive()) return; const now = performance.now(), dt = Math.min(50, now - prev) / 1000; prev = now; a += 3.9 * dt * spin; place();
           const near = -Math.cos(a) * dir;                                 // 1 = 고양이 쪽 끝
           if (!swing && near > 0.5 && now - last > 520 && c.ready) { swing = now; c.body([{ transform: 'none' }, { transform: `translate(${c.pw * 0.12}px,-${c.pw * 0.2}px) rotate(-10deg)`, offset: 0.42 }, { transform: 'none' }], { duration: 380 }); }   // 앞발을 뻗어 톡
-          if (swing && (near > 0.92 || now - swing > 240)) { swing = 0; last = now; bats++; spin = -spin; c.snd.pop(); c.spark(bx + Math.cos(a) * R, cy + Math.sin(a) * R * 0.3); A(fl, [{ filter: 'brightness(1)' }, { filter: 'brightness(1.6)' }, { filter: 'brightness(1)' }], { duration: 240, fill: 'none' }); }
+          if (swing && (near > 0.92 || now - swing > 240)) { swing = 0; last = now; spin = -spin; c.snd.pop(); c.spark(bx + Math.cos(a) * R, cy + Math.sin(a) * R * 0.3); A(fl, [{ filter: 'brightness(1)' }, { filter: 'brightness(1.6)' }, { filter: 'brightness(1)' }], { duration: 240, fill: 'none' }); }
           requestAnimationFrame(tick); };
         place(); [st, fl, wire].forEach((e) => A(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: 'none' })); tick();
         await c.walk(bx - dir * (R + c.pw * 0.4), false); c.turn(dir); c.feel(['perk'], 0); c.ready = true;
-        const t0 = performance.now(); while (bats < 3 && performance.now() - t0 < 5200) await c.wait(80);
+        while (c.more(0, 0)) await c.wait(80);
         c.feel(['happy'], 0); await c.wait(480); on = false;
         await fade(c, [st, fl, wire]);
       },
@@ -284,7 +287,8 @@
         const lids = ['lid-orange','lid-green','lid-blue'].map((name, i) => { const l = c.el('fx', hamToyArt(name), ls, lh); c.put(l, bx + (i - 1) * gap, ly); return l; });
         await c.deploy(bd, bx, by);
         lids.forEach(e => A(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, fill: 'none' }));
-        for (const i of [0, hid]) {
+        c.more(0, 1);
+        for (const i of [0, 3 - hid, hid]) {
           const lx = bx + (i - 1) * gap;
           await c.walk(lx - c.pw * 0.5, false); c.turn(1);
           c.body([{ transform: 'none' }, { transform: `translate(${c.pw * 0.13}px,4px) rotate(11deg)`, offset: 0.45 }, { transform: `translate(${c.pw * 0.16}px,4px) rotate(12deg)`, offset: 0.7 }, { transform: 'none' }], { duration: 620 });      // 몸을 숙여 앞발로 뚜껑을 밂
@@ -297,7 +301,7 @@
         await c.wait(200);
         const m = c.mouth(); await c.move(seed, m.x, m.y + bw * 0.06, 340);      // 씨앗을 입으로
         seed.style.visibility = 'hidden';
-        for (let k = 0; k < 4; k++) { c.body([{ transform: 'none' }, { transform: 'rotate(4deg)' }, { transform: 'none' }], { duration: 240 }); c.snd.clip('eat', { gain: 0.3, rate: 1.4 }); await c.wait(250); }      // 볼이 오물오물
+        for (let k = 0; c.more(k, 4); k++) { c.body([{ transform: 'none' }, { transform: 'rotate(4deg)' }, { transform: 'none' }], { duration: 240 }); c.snd.clip('eat', { gain: 0.3, rate: 1.4 }); await c.wait(250); }      // 볼이 오물오물
         await fade(c, [bd, ...lids]);
       },
       /* 토끼 A: 당근 뽑기 노즈워크 매트 — 코로 킁킁 살피다가 당근을 입으로 물고 고개를 젖혀 쏙 뽑음 */
@@ -308,7 +312,7 @@
         await c.deploy(mat, mx, my);
         tops.forEach(e => A(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, fill: 'none' }));
         const pick = 1 + Math.floor(Math.random() * 2);
-        for (const i of [0, pick]) {
+        for (const i of [0, 3 - pick, pick]) {
           await c.walk(mx + (i - 1) * gap - c.pw * 0.46, i === 0); c.turn(1);      // 매트까지는 뛰어가고, 매트 위에서는 걸음
           c.body([{ transform: 'none' }, { transform: 'translate(6px,5px) rotate(11deg)', offset: 0.25 }, { transform: 'translate(3px,4px) rotate(8deg)', offset: 0.45 }, { transform: 'translate(7px,5px) rotate(12deg)', offset: 0.65 }, { transform: 'translate(4px,4px) rotate(9deg)', offset: 0.82 }, { transform: i === pick ? 'translate(7px,5px) rotate(12deg)' : 'none' }], { duration: 760 });      // 코를 대고 킁킁
           A(tops[i], [{ transform: 'none' }, { transform: 'rotate(-12deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'none' }], { duration: 560, delay: 170, fill: 'none' });
@@ -333,6 +337,7 @@
       async 'rab.ball'(c) {
         const bs = c.pw * 0.4, y = c.fy + 8; let bx = c.at;
         const ball = c.el('fx', PTOY_ART['rab.ball'], bs, bs); await c.deploy(ball, bx, y, true);
+        c.more(0, 1);
         const roll = ball.querySelector('.pt-roll'); roll.style.transformBox = 'fill-box'; roll.style.transformOrigin = '50% 50%'; let deg = 0;
         for (let i = 0; i < 2; i++) {
           const dir = c.sideOf(bx,c.pw*.5), to = c.rollTo(bx,c.clamp(bx + dir * c.W * (i === 1 ? 0.2 : 0.3)),bs/2);
@@ -345,8 +350,12 @@
           await c.wait(ms + 40);
         }
         const dir = c.sideOf(bx,c.pw*.52); await c.walk(bx - dir * c.pw * 0.52, true); c.turn(dir);
-        c.feel(['happy'], 0); c.body([{ transform: 'none' }, { transform: `translateY(-${c.pw * 0.3}px) rotate(-8deg)`, offset: 0.4 }, { transform: 'translateY(0) rotate(4deg)', offset: 0.8 }, { transform: 'none' }], { duration: 540, easing: 'cubic-bezier(.3,.6,.4,1)' }); c.snd.bounce(0.6);   // 깡충
-        await c.wait(600);
+        c.feel(['happy'], 0);
+        for (let i = 0; c.more(i, 1); i++) {                              // 깡충 — 공도 따라 통통
+          c.body([{ transform: 'none' }, { transform: `translateY(-${c.pw * 0.3}px) rotate(-8deg)`, offset: 0.4 }, { transform: 'translateY(0) rotate(4deg)', offset: 0.8 }, { transform: 'none' }], { duration: 540, easing: 'cubic-bezier(.3,.6,.4,1)' }); c.snd.bounce(0.6);
+          A(ball, [{ transform: 'none' }, { transform: `translateY(-${bs * 0.4}px)`, offset: 0.5 }, { transform: 'none' }], { duration: 420, delay: 120, fill: 'none' });
+          await c.wait(600);
+        }
         await fade(c, [ball]);
       },
       /* ── 156단계: 강아지 장난감 4종 (그림 = 액세서리 시트, 문 자리 gripPx · 바닥 자리 groundPivotPx) ── */
@@ -363,6 +372,7 @@
         await c.deploy(d, x, tGround(c, d, id));
         await tGo(c, x, c.pw * 0.5); const f = c.face();
         d._im.style.transformOrigin = '50% 100%';
+        c.more(0, 1);
         for (let i = 0; i < 2; i++) {                                    // 코로 툭
           c.body([{ transform: 'none' }, { transform: 'translate(10px,6px) rotate(10deg)', offset: 0.4 }, { transform: 'none' }], { duration: 380 });
           await c.wait(150);
@@ -376,7 +386,7 @@
         const point = gripPoint(d, c.face() > 0 ? 1 - gripX : gripX, gripY);
         const release = await pickUp(c, d, point, () => tHold(c, d, id));
         d._im.style.transformOrigin = `${gripX * 100}% ${gripY * 100}%`;
-        for (let i = 0; i < 3; i++) {                                    // 도리도리 흔들며 바스락
+        for (let i = 0; c.more(i, 3); i++) {                             // 도리도리 흔들며 바스락
           c.body([{ transform: 'none' }, { transform: 'rotate(-6deg)', offset: 0.25 }, { transform: 'rotate(6deg)', offset: 0.6 }, { transform: 'none' }], { duration: 440 });
           A(d._im, [{ transform: 'none' }, { transform: 'scale(.88,1.05) rotate(-10deg)', offset: 0.25 }, { transform: 'scale(.9,1.04) rotate(12deg)', offset: 0.6 }, { transform: 'none' }], { duration: 440, fill: 'none' });
           c.snd.crinkle(1); c.later(() => c.snd.crinkle(0.7), 220);

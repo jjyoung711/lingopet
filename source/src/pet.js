@@ -2749,7 +2749,6 @@ const Pet = (() => {
     function finishFeeding(kind, operation) {
       const result = Pet.care(kind, operation), label = kind === 'food' ? 'Food' : 'Water';
       if (result.ok) {
-        plus(`+${result.gain} ${label}`, kind);
         hearts(2); say(pick(LINES.done[kind]), 2400); playExpr = ''; beHappy(2400);      // round-04 (Dot): happy face for as long as the "Yummy!" bubble, not a sad stat face under it
       } else refuse(result, kind, kind === 'food' ? SP.food : label);
       hud();
@@ -3773,7 +3772,7 @@ const Pet = (() => {
       const life = L, room = E, b = stageBox(), made = [], offs = [], pw = dogW();
       let fy = roomFootAnchor(room)[1], mazeLane=null, playStage=null;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let bodyMotion = null, activeReach = null;
+      let bodyMotion = null, activeReach = null, toyT0 = 0;
       const sourceFacing = motionLandmarks()?.mouthSide === -1 ? -1 : 1;
       if(id==='ham.maze'){
         mazeLane=findMazeLane(room,drop.x,pw,FR[3]/FR[2]);
@@ -3819,10 +3818,11 @@ const Pet = (() => {
         x: () => x, face: () => face * sourceFacing, clamp: safeClamp, feel, particle,
         turn: direction => turn(direction * sourceFacing),
         walk: async (target, run) => {const tx=clampX(target);
-          if(!await walkRoomSafe(room,life,tx,fy,reach()+4,sourceFacing,null,false,run,'toy',true,null,travel())){const err=Error('cancel');err.played=false;throw err;}
+          if(!await walkRoomSafe(room,life,tx,fy,reach()+4,sourceFacing,null,false,run,'toy',true,null,travel())){if(toyT0&&c.alive()){await life.wait(120);return;}const err=Error('cancel');err.played=false;throw err;}      // 놀던 중에 가구에 막히면 그 자리에서 계속
         },
-        rollTo,
+        rollTo, can: (px) => !!reachable(px),
         wait: (ms) => life.wait(ms), later: (fn, ms) => life.later(fn, ms), alive: () => life.alive && v.isConnected,
+        more(i, n) { toyT0 ||= performance.now(); return c.alive() && (i < n || performance.now() - toyT0 < 5000); },      // 장난감을 만지기 시작한 뒤 5초는 갖고 놂
         mouth() {
           if (activeReach) return activeReach.mouth();
           const s = stageBox(), r = room.mouth.getBoundingClientRect();
@@ -3899,8 +3899,8 @@ const Pet = (() => {
               const bob = Math.sin(i * Math.PI / 2) * Math.sin(i * Math.PI / N) * 2.5;
               return { transform: `translate(calc(-50% + ${point.x - start}px), ${point.y - floorCenter + bob}px)` };
             });
-            const a = room.dog.animate(frames, { duration: 3400, easing: 'ease-in-out', fill: 'forwards' });      // 12.77.12: 터널 안에서 3초 넘게 신나게
-            try { await life.wait(3400); } finally { a.cancel(); }
+            const a = room.dog.animate(frames, { duration: 5000, easing: 'ease-in-out', fill: 'forwards' });      // 터널 안에서 5초
+            try { await life.wait(5000); } finally { a.cancel(); }
           }
           if (c.alive()) { room.dog.style.left = end + 'px'; x = end; }
         },
@@ -3911,6 +3911,7 @@ const Pet = (() => {
         sideOf(ax, dist) { if (fixedFace) return sourceFacing;
           const d0 = playStage && Math.abs(ax-playStage.at)<1 ? playStage.dir : ax >= x ? 1 : -1;
           for(const d of [d0,-d0])if(reachable(ax-d*dist))return d;
+          if(toyT0)return d0;
           const err=Error('cancel');err.played=false;throw err;
         },
         fit(cx, left, right = left) { return Math.max(left + 4, Math.min(b.width - right - 4, cx)); },
@@ -3939,15 +3940,7 @@ const Pet = (() => {
         c.turn(c.at >= x ? 1 : -1);
         closeMouth = await showToyMouth(room, life, id);
         if (!c.alive()) return;
-        const playT0 = performance.now();
         await PToys.play[id](c);
-        /* 12.77.12: 어떤 장난감이든 3초 넘게 — 일찍 끝나면 남은 시간 동안 깡충깡충 신나게 */
-        for (let n = 0; c.alive() && performance.now() - playT0 < 3200 && n < 8; n++) {
-          if (n === 0) c.feel(['happy'], 0);
-          c.body([{ transform: 'none' }, { transform: `translateY(${-c.pw * .14}px) rotate(${n % 2 ? 4 : -4}deg)`, offset: .45 }, { transform: 'none' }], { duration: 420 });
-          if (n % 2 === 0) { c.snd.pop(); c.spark(x, c.fy - c.pw * .7); }
-          await c.wait(Math.min(460, Math.max(60, 3200 - (performance.now() - playT0))));
-        }
       } catch (err) {
         ok = false; played = !(err && err.message === 'cancel' && !err.played);
         if (!err || err.message !== 'cancel') console.error(err);

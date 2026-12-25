@@ -30,7 +30,7 @@ def build(pid, src):
     z = lambda v: round(float(v) * K, 1)
     if pid == 'white_poodle': o['tip'] = [ring(S.crop((k % 6 * C, k // 6 * C, k % 6 * C + C, k // 6 * C + C))) for k in range(36)]
     else: o['tip'] = [t and [z(t[0]), z(t[1]), t[2], t[3], z(t[4]), z(t[5])] for t in o['tip']]
-    if pid == 'panda': o['tip'][32] = [214.6, 208.4, -0.76, -0.64, 12.5, 0]      # 뒷모습: 목 둘레가 더 길게 잡혀 짧은 줄 끝을 손으로 잼
+    if pid == 'panda': o['tip'][32] = [173.1, 198.7, -0.64, -0.77, 20, -1]      # 등을 보이는 칸은 줄 끝이 몸 안쪽에 있어 자동으로 못 찾음 → 눈으로 잰 값, -1 = 줄을 몸 앞에 그림
     d = dict(cell=C, m=m, ax=[z(v) for v in o['ax']], gy=[z(v) for v in o['gy']], bw=z(o['bw']), fh=z(o['fh']), tip=o['tip'], img=OUT[pid])
     if o['poo']: d['poo'] = [z(v) for v in o['poo']]
     if o['pee']: d['pee'] = [z(v) for v in o['pee']]

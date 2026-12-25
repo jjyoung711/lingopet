@@ -338,8 +338,9 @@
         if (tag) { tag.style.left = m.fx + 'px'; tag.style.top = top + 'px'; tag.style.opacity = m.phase === 'in' && m.fx > G.W ? 0 : (m.phase === 'leave' ? 0 : 1); }
         if (W2) {
           const k = pose, o = place(k), CELL = W2.cell, sx = W2.m + (k % 6) * CELL, sy = W2.m + Math.floor(k / 6) * CELL;
-          leadF(k, o);
+          const over = W2.tip && W2.tip[k] && W2.tip[k][5] < 0; if (!over) leadF(k, o);
           g.save(); g.translate(o.x + G.ps, o.y); g.scale(-1, 1); g.drawImage(sheet, sx, sy, CELL, CELL, 0, 0, G.ps, G.ps); g.restore();
+          if (over) leadF(k, o);
         } else if (dom) {
           const bob = pose === 'walk' ? Math.abs(Math.sin(m.dist / Math.max(1, G.stepF) * Math.PI / 2)) * G.hF * 0.04 : pose === 'hop' ? Math.abs(Math.sin((m.t - 450) / HOP_MS * Math.PI * 2)) * G.hF * 0.16 : 0;
           dom.style.left = (m.fx - G.ps / 2) + 'px'; dom.style.top = (G.feetY + m.lane - G.hF * 1.25 - bob) + 'px'; dom.style.transform = 'scaleX(-1)';
@@ -439,8 +440,10 @@
       function draw(dt) {
         const k = Q.k, o = at(k), sx = M + (k % 6) * CELL, sy = M + Math.floor(k / 6) * CELL;
         g.clearRect(0, 0, S.W, S.H);
-        lead(k, o, dt);                                                   // 리드줄을 먼저 (빙글 돌 때 머리·몸 뒤로 지나가게)
+        const over = W2.tip[k] && W2.tip[k][5] < 0;                       // 줄 끝이 등 위에 그려진 칸(뒤돌아선 판다)만 줄을 몸 앞에
+        if (!over) lead(k, o, dt);                                        // 리드줄을 먼저 (빙글 돌 때 머리·몸 뒤로 지나가게)
         g.drawImage(sheet, sx, sy, CELL, CELL, o.x, o.y, S.ps, S.ps);
+        if (over) lead(k, o, dt);
         if (kit) kit.draw(g, k, o.x, o.y, S.s);                          // 156단계: 강아지 액세서리
         S.fi = k;
       }
