@@ -64,7 +64,6 @@
   const Bathroom = (() => {
     const ICON = BATH_DIR + 'art/shared/bathroom-icon.png';
     const iconHTML = () => `<img class="bt-ic" src="${ICON}" alt="" draggable="false">`;      // 아래 줄 욕조 단추 그림 (청소기 앞)
-    const ROLLER = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="15" height="6" rx="2" fill="#7EC8E3" stroke="#3E8FB0" stroke-width="1.6"/><path d="M18 6.5h2.2v5.2H11v3" fill="none" stroke="#6B7680" stroke-width="1.8" stroke-linejoin="round"/><rect x="9.2" y="14.3" width="3.6" height="7" rx="1.4" fill="#F2A93B" stroke="#C47F14" stroke-width="1.2"/></svg>';
     const STEP = { idle: '', brace: 'Jump in', enter: 'Jump in', play: 'Splash!', leave: 'Hop out', land: 'Hop out', soap: 'Scrub', rinse: 'Rinse', dry: 'Dry', saving: '', done: '', retry: 'Try again', refused: '' };
     const MANUAL = ['soap', 'rinse', 'dry'];
     let libP = null, dataP = null, G = null;
@@ -223,8 +222,6 @@
         const D = Pet.S.dog;
         if (!D || D.status !== 'home') { setTimeout(() => Shell.go(Room, {}), 0); return; }
         Shell.title('Bathroom'); Shell.back(() => Shell.go(Room, {}));
-        { const t = document.createElement('button'); t.type = 'button'; t.className = 'icon-btn bth-deco'; t.setAttribute('aria-label', 'Decorate'); t.title = 'Decorate'; t.innerHTML = ROLLER;
-          t.addEventListener('click', () => { Sound.tap(); Picnic.openShop('bath'); }); Shell.tools(t); }
         const sec = document.createElement('section'); sec.className = 'bth loading'; sec.dataset.ph = 'idle';
         sec.innerHTML = `<div class="bth-stage"><canvas class="bth-cv" tabindex="0" aria-label="Bathroom"></canvas><span class="en-dot bth-dot" aria-hidden="true"></span></div>
           <div class="bth-bar"><b class="bth-ph" aria-live="polite"></b><span class="bth-pg" hidden><i></i></span>
