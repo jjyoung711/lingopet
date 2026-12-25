@@ -15,16 +15,17 @@ python3 source/test/art_gate/gate_test.py   # 통과·실패 규칙 자체의 �
 ## 알려진 목록 (baseline.json)
 아직 다시 그리지 못한 칸은 지금 값이 적혀 있습니다. 관문은 **그보다 나빠졌거나 새로 어긋난 칸**에서만 실패합니다.
 그림을 고쳐서 좋아졌으면 `gate.py --update`로 목록을 줄입니다. 나빠진 칸이 있으면 `--update`가 거부합니다.
-그 칸을 직접 보고 괜찮다고 정했을 때만 `--accept-worse`를 붙입니다.
+그림은 그대로인데 게임 기록이 넓어져서 처음 잡힌 칸은 `--accept-new`로 올립니다. 전보다 나빠진 칸은 사용자가 직접 보고 괜찮다고 했을 때만 `--accept-worse`를 붙입니다.
 
 ## 게임 기록 (map.json)
 어느 화면에서 어느 파일의 어느 칸이 몇 배 크기로 그려지는지는 실제 게임을 돌려서 기록한 것입니다.
 코드로 크기·위치를 바꿨거나 새 그림을 연결했으면 그 동물을 다시 기록합니다 (한 마리 약 5분).
+칸의 크기는 그 칸이 가장 크게 그려진 때를 씁니다(침대처럼 일부러 줄여 그리는 자리가 있어서). 코드로 펫을 더 작게 만들었다면 map.json을 지우고 44마리를 다시 기록합니다.
 
 ```
 python3 -m http.server 8784                 # 저장소 루트에서
 LP_TEST_CHROMIUM=/usr/bin/google-chrome python3 source/test/art_gate/record.py 8784 /tmp/rec british@young british@baby ...
-python3 source/test/art_gate/gate.py --map /tmp/rec     # 기록한 동물을 map.json에 더하고 --update까지 (나빠진 칸이 있으면 거부)
+python3 source/test/art_gate/gate.py --map /tmp/rec     # 기록한 동물을 map.json에 더하고 --update까지 (새로 잡히거나 나빠진 칸이 있으면 거부)
 ```
 
 ## 한계

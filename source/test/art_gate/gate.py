@@ -5,9 +5,12 @@ Fails when a cell's fur colour or drawn size is off by more than the limit AND w
 recorded in the game. The known list only shrinks: redraw a picture and run --update.
 
   gate.py                 check, exit 1 on failure (no browser, a few minutes)
-  gate.py --update        rewrite baseline.json from the art as it is now (refuses if anything got worse;
-                          add --accept-worse after looking at the cells it names)
-  gate.py --map OUTDIR    add recordings made by record.py to map.json (re-recorded cells get the new on-screen size), then
+  gate.py --update        rewrite baseline.json from the art as it is now. Refuses when a cell is off the limit and
+                          new to the list, or worse than its known value. After looking at the cells it names:
+                          --accept-new    unchanged pictures that a wider recording showed for the first time
+                          --accept-worse  everything (only when the owner has seen the cells and said yes)
+  gate.py --map OUTDIR    add recordings made by record.py to map.json (a cell keeps the largest on-screen size seen;
+                          delete map.json first when code made a pet smaller), then
                           run --update (which still refuses anything worse). Needed after code changes a pet's size /
                           placement or a new picture is wired in. OUTDIR may hold any number of pets.
 Needs: pillow numpy scipy."""
@@ -61,9 +64,10 @@ def build_map(outdir):
             e['acts'].add(a); e['k'] += [k for k in v['ks'] if k[0] > 0]; e['n'] += v['n']; e['tag'] = t
         room = [(e['n'], s, c) for (sc, s, c), e in E.items() if sc == 'room' and 'room-idle' in e['acts'] and e['tag'].startswith('pet-spr')]
         if not room: sys.exit(f + ': no home sprite recorded')
-        _, hs, hc = max(room); med = lambda e, i: round(float(np.median([k[i] for k in e['k']])), 4) if e['k'] else 0      # home = the cell shown longest while idle
-        M[j['pet']] = {'home': [hs, list(hc), med(E[('room', hs, hc)], 0)],
-                       'cells': [[sc, s, list(c), med(e, 0), med(e, 1)] for (sc, s, c), e in sorted(E.items()) if (s, c) != (hs, hc)]}
+        _, hs, hc = max(room)                                                                                             # home = the cell shown longest while idle
+        big = lambda e: [round(v, 4) for v in max(e['k'])[:2]] if e['k'] else [0, 0]     # a cell's size = the largest it is drawn (beds etc. shrink it on purpose, and which of those a run visits varies)
+        M[j['pet']] = {'home': [hs, list(hc), round(float(np.median([k[0] for k in E[('room', hs, hc)]['k']])), 4)],
+                       'cells': [[sc, s, list(c), *big(e)] for (sc, s, c), e in sorted(E.items()) if (s, c) != (hs, hc)]}
     return M
 
 def measure(M):
@@ -118,17 +122,21 @@ def main():
         # which cells show up varies a little from run to run (random idle clips), so recordings add to the map; delete map.json first to start clean
         new = build_map(a[a.index('--map') + 1]); old = json.load(open(mp)) if os.path.exists(mp) else {}
         for pet, m in new.items():
-            seen = {(c[0], c[1], tuple(c[2])) for c in m['cells']} | {('room', m['home'][0], tuple(m['home'][1]))}
-            m['cells'] += [c for c in old.get(pet, {}).get('cells', []) if (c[0], c[1], tuple(c[2])) not in seen and os.path.exists(ROOT + c[1])]; m['cells'].sort()
+            was = {(c[0], c[1], tuple(c[2])): c for c in old.get(pet, {}).get('cells', [])}; seen = set()
+            for c in m['cells']:
+                k = (c[0], c[1], tuple(c[2])); seen.add(k)
+                if k in was and was[k][3] > c[3]: c[3:] = was[k][3:]
+            m['cells'] += [c for k, c in was.items() if k not in seen and k[1:] != (m['home'][0], tuple(m['home'][1])) and os.path.exists(ROOT + c[1])]; m['cells'].sort()
         json.dump({**old, **new}, open(mp, 'w'), separators=(',', ':')); a.append('--update')
     M = json.load(open(mp)); cur = measure(M); used = {m['home'][0] for m in M.values()} | {c[1] for m in M.values() for c in m['cells']}
     cur.update(sheets(M, pet_files() - used)); used |= {k.split('|')[2] for k in cur}
     if '--update' in a:
         old = json.load(open(bp)) if os.path.exists(bp) else None
         worse = compare(cur, old['cells']) if old and '--accept-worse' not in a else []
+        if '--accept-new' in a: worse = [w for w in worse if not w[1].endswith('(new)')]
         if worse:
             for k, w in worse[:60]: print('WORSE', k, w)
-            sys.exit(f'{len(worse)} cells are worse than the known list; look at them, then add --accept-worse')
+            sys.exit(f'{len(worse)} cells are new or worse than the known list; look at them, then add --accept-new / --accept-worse')
         json.dump({'cells': {k: v for k, v in cur.items() if v != 'missing'}, 'unrecorded': sorted(pet_files() - used)}, open(bp, 'w'), separators=(',', ':'))
         over = sum(1 for k, v in cur.items() if v != 'missing' and ((v[0] or 0) >= TH[k.split('|')[1]] or (v[1] is not None and off(v[1], k.split('|')[1]) > 0)))
         print(f'baseline written: {len(cur)} cells, {over} still over the limit (known list)'); return
