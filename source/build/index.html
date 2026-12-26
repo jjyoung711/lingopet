@@ -18690,15 +18690,15 @@ const Pet = (() => {
     const CSW = { navy: ['#22325E', '#22325E'], pink: ['#E68DB9', '#E68DB9'], black: ['#26272B', '#26272B'], whiteNavy: ['#F5F1E8', '#22325E'], whitePink: ['#F5F1E8', '#E68DB9'] };
     const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     const T = (b) => 'grad/t-' + b + '.webp', CL = (b) => 'grad/c-' + b + '.webp';
-    const GC_BIG = { capybara: [1.43, 0.176], panda: [1.36, 0.176], red_panda: [1.49, 0.172], white_poodle: [1.19, 0.24] }, GF_BIG = { capybara: [1.27, 1.38, 1.5], panda: [1.36, 1.38, 1.47], red_panda: [1.35, 1.35, 1.47], white_poodle: [1.2, 1.25, 1.47] };      // 교실 · 비행: 이 품종들은 그림 칸 안에 작게 그려져 있어 다른 품종보다 작게 나옴 → 아래 gcell·fcell이 상자 안에서 그림만 키움
+    const GC_BIG = { capybara: [1.43, 0.176], panda: [1.36, 0.176], red_panda: [1.49, 0.172], white_poodle: [1.19, 0.24] }, GF_BIG = { capybara: [1.27, 1.38, 1.5, 1.5], panda: [1.36, 1.38, 1.47, 1.44], red_panda: [1.35, 1.35, 1.47, 1.44], white_poodle: [1.2, 1.25, 1.47, 1.43] };      // 교실 · 비행: 이 품종들은 그림 칸 안에 작게 그려져 있어 다른 품종보다 작게 나옴 → 아래 gcell·fcell이 상자 안에서 그림만 키움
     const pos = (n, i) => (n > 1 ? (i / (n - 1)) * 100 : 0);
     const cellCss = (url, cols, rows, c, r) => `background-image:url(${url});background-size:${cols * 100}% ${rows * 100}%;background-position:${pos(cols, c)}% ${pos(rows, r)}%`;
     const WALK3 = ['greyhound'];      // 204단계: 여행 칸 boardWalk 자리에 셋째 걸음 컷이 들어 있는 펫 (build/grad_override.py)
     const TR = { boardWalk: [0, 0], boardStep: [1, 0], peek: [2, 0], wave: [3, 0], portrait: [0, 1], walkA: [1, 1], walkB: [2, 1], framed: [3, 1] };
     const tcell = (b, k) => cellCss(T(b), 4, 2, TR[k][0], TR[k][1]);
     /* 비행: 카피바라·판다·레서판다·흰 푸들은 여행 칸 안에 작게(몸이 칸의 60~75%), 발밑 빈칸 15%로 그려져 있음(다른 품종 91%·4%)
-       → 같은 상자 안에서 그림만 키우고(가운데 기준) 발을 다른 품종과 같은 높이(상자 바닥에서 4%)에 둠. 상자 크기·움직임(상자 기준 %)은 그대로 [걷기, 오르기, 창문] */
-    const GF_I = { walkA: 0, walkB: 0, boardWalk: 0, boardStep: 1, peek: 2, wave: 2 };
+       → 같은 상자 안에서 그림만 키우고(가운데 기준) 발을 다른 품종과 같은 높이(상자 바닥에서 4%)에 둠. 상자 크기·움직임(상자 기준 %)은 그대로 [걷기, 오르기, 창문, 창문에서 손 흔들기 — 든 앞발 때문에 너비가 달라 따로] */
+    const GF_I = { walkA: 0, walkB: 0, boardWalk: 0, boardStep: 1, peek: 2, wave: 3 };
     const fcell = (b, key) => {
       const k = (GF_BIG[breedOf(b)] || [])[GF_I[key]]; if (!k) return tcell(b, key);
       const [c, r] = TR[key];
@@ -19030,7 +19030,8 @@ const Pet = (() => {
         later(() => {
           scene('cab'); A(q('.gf-cz'), [{ transform: 'scale(.9)' }, { transform: 'scale(1.06)' }], { duration: 2200, easing: 'ease-out' });
           const f = q('.gf-face'); A(f, [{ transform: 'translateY(62%)' }, { transform: 'translateY(62%)', offset: 0.25 }, { transform: 'translateY(-5%)', offset: 0.8 }, { transform: 'translateY(0)' }], { duration: 1100, easing: 'ease-out' });
-          later(() => { f.setAttribute('style', f.getAttribute('style').replace(/background-image[^;]*;background-size[^;]*;background-position[^;]*/, fcell(b, 'wave'))); }, 1300);
+          // 브라우저가 style을 '; '로 다시 써 두므로 띄어쓰기를 허용해야 맞음 (전에는 안 맞아서 손 흔드는 칸으로 바뀌지 않았음)
+          later(() => { f.setAttribute('style', f.getAttribute('style').replace(/background-image[^;]*;\s*background-size[^;]*;\s*background-position[^;]*/, fcell(b, 'wave'))); }, 1300);
         }, 4400);
         later(() => { scene('gf-approach'); A(q('.gf-pl.gf-approach-plane'), [{ transform: 'translate(-80%, -40%) rotate(4deg) scale(1)' }, { transform: 'translate(110%, 70%) rotate(7deg) scale(.82)' }], { duration: 2000, easing: 'ease-in-out' }); }, 6600);
         later(() => {

@@ -8,6 +8,7 @@
 python3 posesize.py 8784 poses.json british@young ...         # 응원 칸: 몸이 칸에서 차지하는 높이·너비·발밑 빈칸
 POSES=poses.json python3 streak.py 8784 /tmp/st british@young ...   # 스트릭 알림·한글 우박: 몸 높이, 그림자와 발 사이
 python3 gradsize.py 8784 grad.json [찍을 품종 ...]              # 교실(책상 뒤 높이·머리 잘림)·비행(걷기·오르기·창문) 22품종
+python3 wave.py 8784 /tmp/wave                                  # 기내 창문: 손 흔드는 칸으로 실제로 바뀌는지 22품종, 그 순간 촬영·크기·잘림
 python3 bodyh.py /tmp/farm farm /idle/                         # screens/farm.py 기록에서 서 있는 몸 높이·너비 (cheer·dj도 같은 식)
 python3 cmp.py /tmp/before /tmp/after farm                     # 두 기록을 펫마다 대조 (안 건드린 펫은 그대로여야 함)
 ```
