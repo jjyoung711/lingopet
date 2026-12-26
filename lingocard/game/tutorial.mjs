@@ -112,17 +112,25 @@ export function openTutorial(root, { onClose }) {
     const pr = page.getBoundingClientRect(); let L = 1e9, T = 1e9, R2 = -1e9, B = -1e9;
     els.forEach((e) => { const r = e.getBoundingClientRect(); L = Math.min(L, r.left); T = Math.min(T, r.top); R2 = Math.max(R2, r.right); B = Math.max(B, r.bottom); });
     if (!sp) { sp = h('div', 'tspot'); page.prepend(sp); }      // 324: 빨간 테두리 + 빨간 바탕 상자를 그림 뒤에 (설명 글씨는 맨 위)
-    const pad = 8, w = Math.min(pr.width - 16, R2 - L + pad * 2);
+    const box = els[0].closest('.tbonus'), inBox = !!box && els.every((e) => e.closest('.tbonus') === box);      // 바탕이 있는 상자 안: 뒤에 그리면 상자에 가려 안 보이므로 앞에 그리고, 화살표는 상자 위에 둠 (상자 안 글씨·그림을 가리지 않게)
+    sp.classList.toggle('front', inBox);
+    const pad = inBox ? 5 : 8, w = Math.min(pr.width - 16, R2 - L + pad * 2);
     const left = Math.max(8, Math.min(pr.width - w - 8, L - pad - pr.left));
     sp.style.left = left + 'px'; sp.style.width = w + 'px'; sp.style.top = (T - pr.top + page.scrollTop - pad) + 'px';
     sp.style.height = (B - T + pad * 2) + 'px';
     if (!ar) { ar = h('i', 'tarrow'); page.append(ar); }      // v8: 볼 곳을 가리키는 화살표 (상자 위에서 아래로 · 위에 자리가 없으면 아래에서 위로)
-    const top = T - pr.top + page.scrollTop - pad, up = top < 26;
-    ar.classList.toggle('up', up); ar.style.left = (left + w / 2) + 'px'; ar.style.top = (up ? top + B - T + pad * 2 + 4 : top - 20) + 'px';
+    // 화살표는 글씨·그림을 덮지 않는 자리에만: 빨간 상자 위 → 아래 → 둘 다 막혀 있으면 화살표 없이 빨간 상자만 (상자 안을 가리킬 때는 그 상자의 위·아래)
+    const top = T - pr.top + page.scrollTop - pad, bot = top + B - T + pad * 2, vy = pr.top - page.scrollTop, br = inBox ? box.getBoundingClientRect() : null;
+    const yA = (inBox ? Math.min(top, br.top - vy) : top) - 20, yB = (inBox ? Math.max(bot, br.bottom - vy) : bot) + 4, cx = pr.left + left + w / 2;
+    const cap = page.querySelector('.tut-cap'), capY = cap ? cap.getBoundingClientRect().bottom - parseFloat(getComputedStyle(cap).paddingBottom) : 0;
+    const bare = (x, y) => { const e = document.elementFromPoint(x, y + vy); return !e || e === page || e.matches('.tut-stage, .tstage, .tut-extra') || (e === cap && y + vy > capY - 5); };      // 그 점에 바탕만 있는가
+    const okA = yA > 4 && [[0, 13], [-8, -4], [8, -4], [0, 4]].every(([dx, dy]) => bare(cx + dx, yA + dy));
+    const okB = !okA && !inBox && yB + 18 < page.scrollTop + page.clientHeight && [[0, 0], [-8, 14], [8, 14], [0, 9]].every(([dx, dy]) => bare(cx + dx, yB + dy));
+    ar.hidden = !okA && !okB; ar.classList.toggle('up', okB); ar.style.left = (left + w / 2) + 'px'; ar.style.top = (okB ? yB : yA) + 'px';
     page.classList.add('spotting');
   }
-  let sweepT = 0;
-  const mo = new MutationObserver(() => { if (!sweepT) sweepT = requestAnimationFrame(() => { sweepT = 0; sweep(); popCap(); spot(); }); });
+  let sweepT = 0, spotT = 0;
+  const mo = new MutationObserver(() => { if (!sweepT) sweepT = requestAnimationFrame(() => { sweepT = 0; sweep(); popCap(); spot(); }); clearTimeout(spotT); spotT = setTimeout(spot, 450); });      // 카드가 움직임을 마친 뒤 한 번 더: 화살표 자리를 그때의 배치로 다시 봄
   mo.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });      // v8: .hi 를 붙이고 떼는 것만으로도 상자·화살표가 따라감
   const flash = () => { const f = h('div', 'flash-shot'); document.body.append(f); setTimeout(() => f.remove(), 400); };
 

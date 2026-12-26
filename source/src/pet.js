@@ -1339,7 +1339,7 @@ const Pet = (() => {
     /* 255단계: 팁(숨은 규칙)은 연두 말풍선 + 왼쪽 위 'Tip 전구' — 평소 말과 다른 것임을 바로 알게 */
     const TIP_TAG = '<span class="bub-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a6.9 6.9 0 0 0-4.1 12.5c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A6.9 6.9 0 0 0 12 2.6Z" fill="#FFE15A" stroke="#C99A00" stroke-width="1.4"/><path d="M9.3 20.2h5.4M10.2 22.3h3.6" stroke="#5E6B73" stroke-width="1.8" stroke-linecap="round"/></svg>Tip</span>';
     function say(t, ms = 2600, tipMode) {
-      if (!t) return; const b = E.bubble;
+      if (!t || (E.tg && !E.tg.hidden)) return; const b = E.bubble;      // 방문 보상 코인 말풍선이 떠 있는 동안은 말하지 않음 (말풍선이 코인을 가려 못 누르던 문제)
       b.classList.toggle('tip', !!tipMode); b.setAttribute('lang', tipMode ? 'en' : 'ko');
       if (tipMode) { b.innerHTML = TIP_TAG; b.appendChild(document.createTextNode(t)); b.setAttribute('aria-label', 'Tip: ' + t); } else { b.textContent = t; b.removeAttribute('aria-label'); }
       b.classList.toggle('wrap',String(t).length>22);
@@ -1410,7 +1410,7 @@ const Pet = (() => {
       if (E.pop && !E.pop.hidden) popPaint();
       setSpd(); paint(); setExpr();
       Grad.paint(E); DailyQuest.paintBtn(E.room); Album.paintBtn(E.room); StreakBtn.paint(E.room); if (typeof Rank !== 'undefined') Rank.paintBtn(E.room); stackSide();
-      if (E.tg) { const on = !busy && !mode && !!Pet.visitOpen(); if (E.tg.hidden === on) E.tg.hidden = !on; }      // 214단계      // 171단계: XP 바 · 학사모/한국 버튼 · 벽 사진 · 207·208단계: 퀘스트·앨범 단추
+      if (E.tg) { const on = !busy && !mode && !!Pet.visitOpen(); if (E.tg.hidden === on) { E.tg.hidden = !on; if (on) E.bubble.classList.remove('show'); } }      // 214단계      // 171단계: XP 바 · 학사모/한국 버튼 · 벽 사진 · 207·208단계: 퀘스트·앨범 단추
     }
     /* 벽지·바닥: 가구·펫과 따로 있는 배경 층 (바꿔도 가구 배치·펫 상태는 그대로) */
     function paintDeco() {
