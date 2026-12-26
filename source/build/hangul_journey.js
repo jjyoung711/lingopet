@@ -89,7 +89,7 @@
       const k = G.k, W = T.wagon, Lo = T.loco, H = (T.box[3] - T.box[1]) * k, S2 = T.scale;
       const wh = (w, img, cls) => `<img class="jt-wh${cls || ''}" src="journey/train/${img}" alt="" draggable="false" style="left:${((w[0] - w[2]) * k).toFixed(1)}px;top:${((w[1] - w[2]) * k).toFixed(1)}px;width:${(w[2] * 2 * k).toFixed(1)}px;height:${(w[2] * 2 * k).toFixed(1)}px">`;
       const id = HUB.petBreed ? HUB.petBreed() : null, rd = id && RIDE[id], fit = (id && FIT[id]) || [1.5, 0.44];
-      const petH = H * 0.92 * fit[0], seatH = petH * 1.25, rim = W.rim * k, seatC = (W.seat[0] + W.seat[1]) / 2 * k;
+      const petH = H * 0.92 * fit[0] * (id === 'white_poodle' ? (window.__baby && window.__baby.stage && window.__baby.stage() === 'baby' ? 1.37 : 1.77) : 1) /* 흰 푸들만 기차에서 다른 품종의 절반쯤으로 나와서 키움 [유아기, 청년기] */, seatH = petH * 1.25, rim = W.rim * k, seatC = (W.seat[0] + W.seat[1]) / 2 * k;
       let pet = '';
       const bb = id && window.__baby && window.__baby.is(id) ? window.__baby.ride(id) : null;      // 197단계: 아기는 아기 기차 칸(앉기·손 흔들기)
       if (bb) {

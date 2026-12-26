@@ -10,6 +10,7 @@
     const CSW = { navy: ['#22325E', '#22325E'], pink: ['#E68DB9', '#E68DB9'], black: ['#26272B', '#26272B'], whiteNavy: ['#F5F1E8', '#22325E'], whitePink: ['#F5F1E8', '#E68DB9'] };
     const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     const T = (b) => 'grad/t-' + b + '.webp', CL = (b) => 'grad/c-' + b + '.webp';
+    const GC_BIG = { capybara: 1.43, red_panda: 1.21, white_poodle: 1.18 }, GF_BIG = { capybara: 1.34, panda: 1.39, red_panda: 1.3, white_poodle: 1.38 };      // 교실 · 비행: 이 품종들은 그림 칸 안에 작게 그려져 있어 다른 품종보다 작게 나옴 → 발밑 기준으로 키움
     const pos = (n, i) => (n > 1 ? (i / (n - 1)) * 100 : 0);
     const cellCss = (url, cols, rows, c, r) => `background-image:url(${url});background-size:${cols * 100}% ${rows * 100}%;background-position:${pos(cols, c)}% ${pos(rows, r)}%`;
     const WALK3 = ['greyhound'];      // 204단계: 여행 칸 boardWalk 자리에 셋째 걸음 컷이 들어 있는 펫 (build/grad_override.py)
@@ -352,6 +353,7 @@
       };
       // 지금 펫의 여행 컷·배경만 읽음. 늦거나 실패해도 2.5초 뒤에는 시작 (그림 없이도 끝까지 감)
       let go = false; const begin = () => { if (go || ended) return; go = true; start(); };
+      { const big = GF_BIG[breedOf(b)]; if (big) el.querySelectorAll('.gf-face, .gf-pet').forEach((p) => { p.style.transformOrigin = '50% 100%'; p.style.scale = big; }); }
       preload([T(b), 'grad/flightcab.webp', 'grad/kit.webp'], 2500).then(begin); setTimeout(begin, 2600);
       window.__gradFly = { gid, el, finish };
     }
@@ -373,7 +375,7 @@
           const here = fin.filter((g) => Math.floor(g.seat / GC.seats) === cls), bySeat = new Map(here.map((g) => [g.seat % GC.seats, g]));
           sec.innerHTML = `<div class="gc-sc"><div class="gc-room"><i class="gc-bg"></i><i class="gc-owl" aria-hidden="true"></i>
               ${RM.seats.map((s, i) => { const g = bySeat.get(i); if (!g) return ''; const L0 = s.centerX - s.petSize / 2;
-                return `<button class="gc-seat" type="button" data-i="${i}" aria-label="${nameOf(g)}, ${esc(breedName(g.breed))}, seat ${i + 1}" style="left:${(L0 / RW) * 100}%;top:${(s.petTop / RH) * 100}%;width:${(s.petSize / RW) * 100}%;height:${((s.clipY - s.petTop) / RH) * 100}%"><i class="gc-pet" style="height:${(s.petSize / (s.clipY - s.petTop)) * 100}%;${ccell(g.breed, 0, g.color)};animation-delay:-${(hash(g.gid) % 3000) / 1000}s"></i></button>
+                return `<button class="gc-seat" type="button" data-i="${i}" aria-label="${nameOf(g)}, ${esc(breedName(g.breed))}, seat ${i + 1}" style="left:${(L0 / RW) * 100}%;top:${(s.petTop / RH) * 100}%;width:${(s.petSize / RW) * 100}%;height:${((s.clipY - s.petTop) / RH) * 100}%"><i class="gc-pet" style="height:${(s.petSize / (s.clipY - s.petTop)) * 100}%;${ccell(g.breed, 0, g.color)};${GC_BIG[breedOf(g.breed)] ? `scale:${GC_BIG[breedOf(g.breed)]};transform-origin:50% 100%;` : ''}animation-delay:-${(hash(g.gid) % 3000) / 1000}s"></i></button>
                   <span class="gc-nm" style="left:${(s.centerX / RW) * 100}%;top:${((s.desk[1] + s.desk[3] * 0.62) / RH) * 100}%">${nameOf(g)}</span>`; }).join('')}</div></div><div class="gc-head"><button class="icon-btn gc-prev" type="button" aria-label="Previous class" ${cls <= 0 ? 'disabled' : ''}>‹</button><b class="gc-cls" aria-live="polite">Class ${cls + 1} · ${here.length}/${GC.seats}</b><button class="icon-btn gc-next" type="button" aria-label="Next class" ${cls >= classes - 1 ? 'disabled' : ''}>›</button></div>`;
           sec.querySelector('.gc-prev').addEventListener('click', () => { if (cls > 0) { Sound.tap(); cls--; draw(); } });
           sec.querySelector('.gc-next').addEventListener('click', () => { if (cls < classes - 1) { Sound.tap(); cls++; draw(); } });

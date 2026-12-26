@@ -183,6 +183,9 @@
             sb.addEventListener('click', () => { Sound.tap(); Shell.go(Shop, { tab: 'farm' }); });
             land.appendChild(sb); }
           let alive = true, seq = 0, hold = null, inflight = false, lastCell = -1, lastAct = 'till', tipI = -1, tipT = 0, toastT = 0, fxT = 0, homeT = 0, pk = petKey();
+          { /* 이 동물들은 농장 그림 칸 안에 작게 그려져 있어 다른 품종보다 작게 나옴 → 칸 자체를 키움 (도구가 밭에 닿는 자리는 칸 크기로 계산되므로 그대로 맞음) */
+            const big = { 'capybara-baby': 1.36, 'panda-baby': 1.33, 'red_panda-baby': 1.31, 'white_poodle-baby': 1.34, 'white_poodle-young': 1.34 }[pk];
+            if (big) petEl.style.width = `calc(clamp(72px, 23%, 95px) * ${big})`; }
           const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
           /* 5개 구역 × 10칸 */

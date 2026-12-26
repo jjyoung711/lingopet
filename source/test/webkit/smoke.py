@@ -41,6 +41,7 @@ def one(pet):
         try:
             click('.pr-hud .pr-farm',t=4);time.sleep(2.2);log['farm']=js("const a=document.querySelector('.fm-art');return a?getComputedStyle(a).backgroundImage.slice(-36):null");d.save_screenshot(f'{OUT}/{n}-farm.png')
         except Exception as e: log['farm']='FAIL '+str(e)[:60]
+        log['css-scale']=js("return [CSS.supports('scale','1.3'),CSS.supports('width','calc(clamp(72px, 23%, 95px) * 1.36)')]");log['farm-pet-w']=js("const p=document.querySelector('.fm-pet');return p?Math.round(p.getBoundingClientRect().width):null")
         log['errs']=js("return window.__errs||[]")[:5]
     except Exception as e: log['CRASH']=str(e)[:200]
     finally:

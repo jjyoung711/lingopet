@@ -101,7 +101,9 @@
       const me = pass = { tok, pose, word, n: p.n, done, res, el: null, anims: [], endAt: T() + PASS_MS + 400, over: false, t: 0 };
       const layer = document.createElement('div'); layer.id = 'cheerLayer'; layer.setAttribute('aria-hidden', 'true');
       layer.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-      const ref = Math.max(132, Math.min(236, r.width * 0.44)), k = ref / 350;
+      /* 카피바라·판다·레서판다·흰 푸들의 응원 그림은 257px 칸에 작게 들어 있어 같은 배율이면 절반 크기로 나옴 → 다른 품종과 몸 크기가 같아지는 배율 [청년기, 유아기] */
+      const small = { capybara: [1.93, 1.62], panda: [1.96, 1.58], red_panda: [1.83, 1.56], white_poodle: [2.18, 1.53] }[w.id];
+      const ref = Math.max(132, Math.min(236, r.width * 0.44)), k = ref / 350 * (small ? small[typeof Baby !== 'undefined' && Baby.stage && Baby.stage() === 'baby' ? 1 : 0] : 1);
       let pic, pack = null;
       if (w.sheet && w.sheet._pack) {                                       // 모은 그림에서 그 포즈 자리만 보여 줌 (배율은 따로 그림일 때와 같음)
         const [iw, ih, px, py] = w.sheet[pose], [SW, SH] = w.sheet._size; pack = packImg(w);
