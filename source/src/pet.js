@@ -2881,7 +2881,7 @@ const Pet = (() => {
       lock(true); palm(null); prepareCarePose();
       try {
         await player.play({
-          stage: room.stage, target, pet: room.dog, tier: FURN[target.dataset.id]?.tier || 1,
+          stage: room.stage, target, pet: room.dog, tier: (/\.\d$/.test(target.dataset.id) && FURN[target.dataset.id]?.tier) || 1,      // 스타일 모래통은 Basic 모양으로 그려져 있음 (별 등급 모양은 .1~.4만)
           breed: PID, age: BB ? 'baby' : 'young', signal: controller.signal,
           petHeight: () => {
             const h = room.dog.getBoundingClientRect().height;

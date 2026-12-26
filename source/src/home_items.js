@@ -138,6 +138,7 @@
       { line: 'scratcher', name: 'Scratcher', price: 100, slots: ['floorR', 'floorL', 'backL', 'backR'], w: 0.24 },
       { line: 'bowls', name: 'Bowl Set', price: 90, slots: ['dish'], w: 0.18, dish: true },
       { line: 'toy', name: 'Toy', price: 90, slots: ['toy', 'floorL', 'floorR'], h: 0.26 },
+      { line: 'toybox', name: 'Toy Box', price: 90, slots: ['floorR', 'floorL', 'midD', 'midC', 'midB', 'midA'], w: 0.21 },      // 바닥 구석이 차 있으면 다른 가구와 가장 덜 겹치는 자리부터 (세트를 다 놓은 방에서 잰 순서)
     ],
     hamster: [
       { line: 'house', name: 'House', price: 150, slots: ['backL', 'backR'], w: 0.31 },
@@ -146,7 +147,8 @@
       { line: 'bowl', name: 'Food Bowl', price: 80, slots: ['dish'], w: 0.16, dish: true },
       { line: 'tunnel', name: 'Tunnel', price: 90, slots: ['floorR', 'floorL', 'backC'], w: 0.28 },
       { line: 'sandbath', name: 'Sand Bath', price: 80, slots: ['floorL', 'floorR', 'backC'], w: 0.26 },
-      { line: 'bed', name: 'Bed', price: 110, slots: ['floorL', 'floorR', 'backC'], w: 0.46 },      // 스타일 시트에 있는 햄스터 침대 (Basic 그림은 없음)
+      { line: 'bed', name: 'Bed', price: 110, slots: ['floorL', 'floorR', 'backC'], w: 0.46 },      // 스타일 시트에 있는 햄스터 침대
+      { line: 'toybox', name: 'Toy Box', price: 90, slots: ['floorR', 'floorL', 'floorR2', 'floorL2', 'midA', 'midB', 'midC'], w: 0.21 },      // 바닥 구석이 차 있으면 다른 가구와 가장 덜 겹치는 자리부터 (세트를 다 놓은 방에서 잰 순서)
     ],
     rabbit: [
       { line: 'house', name: 'House', price: 170, slots: ['backL', 'backR'], w: 0.34 },
@@ -155,6 +157,7 @@
       { line: 'tunnel', name: 'Tunnel', price: 110, slots: ['floorR', 'floorL'], w: 0.31 },
       { line: 'bowls', name: 'Bowl Set', price: 90, slots: ['dish'], w: 0.17, dish: true },
       { line: 'litter', name: 'Litter Box', price: 90, slots: ['floorL', 'floorR', 'backC'], w: 0.24 },
+      { line: 'toybox', name: 'Toy Box', price: 90, slots: ['floorR', 'floorL', 'floorL2', 'midA', 'midC', 'midB', 'midD'], w: 0.21 },      // 바닥 구석이 차 있으면 다른 가구와 가장 덜 겹치는 자리부터 (세트를 다 놓은 방에서 잰 순서)
     ],
   };
   const FURN_PRE = { dog: 'dog', cat: 'cat', hamster: 'ham', rabbit: 'rab' };

@@ -2,12 +2,18 @@
    · 입력: 코드가 실제로 쓰는 가구 그림 목록 (/tmp/refimgs.json 의 furn — 앱의 window.__furnImgs())
    · 출력: sprites/furn-<동물>-<n>.webp (한 변 2048 이하) + src/furn_atlas.js (그림 경로 → 시트 번호·자리·크기)
    · 그림은 크기를 바꾸지 않고 그대로 옮김. 그림 사이 6px 빈칸 (확대·축소할 때 옆 그림이 비치지 않게)
-   · 새 가구를 추가하면: 그림을 furn2/ 또는 furn3/ 에 두고 이 스크립트를 다시 돌린 뒤 build.py"""
-import json, os, sys
+   · 새 가구를 추가하면: 그림을 furn2/ 또는 furn3/ 에 두고 이 스크립트를 다시 돌린 뒤 build.py
+   · --add: 목록의 그림만 새 시트(furn-<동물>-<다음 번호>)로 덧붙임 — 기존 시트와 자리는 그대로 (옛 낱장 원본이 없어도 됨). 낱장 폴더는 FURN_SRC 로 바꿀 수 있음"""
+import json, os, re, sys
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = HERE + '/../src/'
 MAXW, GAP, Q = 2048, 6, 90
+ADD, IN = '--add' in sys.argv, os.environ.get('FURN_SRC', HERE)
 refs = sorted(set(json.load(open(sys.argv[1] if len(sys.argv) > 1 else '/tmp/refimgs.json'))['furn']))
+old = open(SRC + 'furn_atlas.js', encoding='utf-8').read() if ADD else ''
+files0 = json.loads(re.search(r'FURN_SHEETS = (\[.*?\]);', old).group(1)) if ADD else []
+meta0 = json.loads(re.search(r'FURN_ATLAS = (\{.*?\});', old).group(1)) if ADD else {}
+assert not set(refs) & set(meta0), 'already in a sheet'
 groups = {}
 for p in refs:
     sp = p.split('/')[1]                                    # furn2/<sp>/... · furn3/<sp>/...
@@ -37,14 +43,14 @@ def pack(items):
     return sheets
 
 os.makedirs(HERE + '/sprites', exist_ok=True)
-meta, files, n_in = {}, [], 0
+meta, files, n_in = dict(meta0), list(files0), 0
 for sp in sorted(groups):
     items = []
     for p in groups[sp]:
-        im = Image.open(HERE + '/' + p); items.append((p, im.width, im.height)); n_in += 1
-    for k, (W, H, pl) in enumerate(pack(items), 1):
+        im = Image.open(IN + '/' + p); items.append((p, im.width, im.height)); n_in += 1
+    for k, (W, H, pl) in enumerate(pack(items), 1 + sum(f[0].startswith(f'sprites/furn-{sp}-') for f in files0)):
         sheet = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        for p, x, y, w, h in pl: sheet.paste(Image.open(HERE + '/' + p).convert('RGBA'), (x, y))
+        for p, x, y, w, h in pl: sheet.paste(Image.open(IN + '/' + p).convert('RGBA'), (x, y))
         name = f'sprites/furn-{sp}-{k}.webp'
         sheet.save(HERE + '/' + name, 'WEBP', quality=Q, alpha_quality=100, method=6)
         files.append([name, W, H])
@@ -53,6 +59,6 @@ js = ('  /* make_atlas.py: 가구 그림 → 동물별 스프라이트 시트. F
       f'  const FURN_SHEETS = {json.dumps(files, separators=(",", ":"))};\n'
       f'  const FURN_ATLAS = {json.dumps(meta, separators=(",", ":"))};\n')
 open(SRC + 'furn_atlas.js', 'w', encoding='utf-8').write(js)
-tot = sum(os.path.getsize(HERE + '/' + f[0]) for f in files)
-print(f'{n_in} pictures → {len(files)} sheets, {tot / 1e6:.2f} MB')
-for f in files: print('  ', f, round(os.path.getsize(HERE + '/' + f[0]) / 1e3), 'KB')
+new = files[len(files0):]; tot = sum(os.path.getsize(HERE + '/' + f[0]) for f in new)
+print(f'{n_in} pictures → {len(new)} sheets, {tot / 1e6:.2f} MB')
+for f in new: print('  ', f, round(os.path.getsize(HERE + '/' + f[0]) / 1e3), 'KB')
