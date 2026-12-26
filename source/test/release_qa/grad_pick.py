@@ -2,6 +2,7 @@
   · Graduate window: no jacket caption or colour name, no bottom buttons; Later and the 200-coin buy button sit under the ticket, Later on the left
   · after the flight: Next pet → tap a pet → the Choose button shows in the middle of the screen (not below the list) → name → room
   · room: a long pet name is shown whole next to the Korea / map / streak buttons; the vacuum button has no number
+  · the new pet starts in an empty room and an empty picnic place: what was placed goes to storage (still owned); another animal's room is left alone
 usage: grad_pick.py PORT [--shots DIR] [WIDTH ...]"""
 import asyncio, sys, os, json
 from playwright.async_api import async_playwright
@@ -10,6 +11,10 @@ a = sys.argv[1:]; PORT = a.pop(0); SHOTS = a.pop(a.index('--shots') + 1) if '--s
 if SHOTS: a.remove('--shots'); os.makedirs(SHOTS, exist_ok=True)
 WIDTHS = [int(x) for x in a] or [390, 360]; K = 'korean-study-guest-v1'; NAME = '링고링고링고링'
 GRAD = """k=>{const S=JSON.parse(localStorage.getItem(k)),now=Date.now(),DAY=864e5,D=S.dog;D.born=now-14*DAY-36e5;D.xp={v:70,seg:D.born,nx:D.born+8*DAY,at:now,src:'born',told:1};D.at=now;S.coins.balance=3659;S.rev=(S.rev||0)+5;window.__skipExitSave=true;localStorage.setItem(k,JSON.stringify(S))}"""
+FURNISH = """()=>{const P=window.__pet,S=P.S;S.coins.balance+=5000;const rows=window.__shopDump().furn,out={};      // furnish the dog room (the next pet, a giraffe, uses it) and the hamster's own room, and put two things in the yard
+  for(const sp of ['dog','hamster'])for(const line of ['house','bed','lamp','rug','toybox']){const r=rows.find(x=>x[1]===sp&&x[2]===line);if(!r)continue;const b=P.buyFurn(r[0],'t:'+r[0]);if(!b||b.ok===false)continue;const f=S.home[sp].items[r[0]];if(f&&!f.slot){for(const sl of ['back','back2','back3','floorL','floorR','floorL2','floorR2','midA','midB','midC','midD','rug'])if(P.placeFurn(r[0],sl).ok)break}}
+  const pk=S.picnic||(S.picnic={v:1,own:{},scene:{},visit:null,log:[]});pk.own['yard.baroque.pool']=Date.now();pk.own['yard.baroque.slide']=Date.now();pk.scene.yard={items:{'yard.baroque.pool':{x:.3,y:.7},'yard.baroque.slide':{x:.7,y:.7}},init:1};P.save('test');
+  for(const sp of ['dog','hamster'])out[sp]=Object.keys(S.home[sp].items).filter(i=>S.home[sp].items[i].slot);return out}"""
 TICKET = """()=>{const c=document.querySelector('.gt-card');if(!c)return null;const r=e=>{const b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.right),Math.round(b.bottom)]};
   const tk=c.querySelector('.gt-tk'),ic=tk.querySelector('.gd-ic,svg,img'),later=c.querySelector('.gt-later'),buy=c.querySelector('.gt-buy');
   return {card:r(c),ticket:r(ic),later:later&&r(later),buy:buy&&r(buy),buyIn:!!(buy&&tk.contains(buy)),laterIn:!!(later&&tk.contains(later)),buyText:buy&&buy.innerText.trim(),laterText:later&&later.innerText.trim(),
@@ -29,6 +34,8 @@ async def main():
                 await pg.goto(f'http://127.0.0.1:{PORT}/index.html', wait_until='domcontentloaded'); await pg.wait_for_timeout(1500); await pg.mouse.click(5, 300); await mx.adopt(pg)
                 await pg.evaluate(mx.SETUP, [K, 'hamster', 'hamster', 'young', 'water', 'baseline']); await pg.evaluate(GRAD, K); await mx.enter(pg); await pg.wait_for_timeout(600)
                 await pg.evaluate("()=>document.querySelectorAll('.al-ask button,.pm .pm-x').forEach(b=>b.click())"); await pg.wait_for_timeout(400)
+                before = await pg.evaluate(FURNISH); await pg.wait_for_timeout(300)
+                if len(before['dog']) < 4 or len(before['hamster']) < 4: bad.append(f'{tag}: could not furnish the rooms for the test {before}')
                 # ── Graduate window
                 await pg.evaluate("()=>document.querySelector('.grad-cta').click()"); await pg.wait_for_timeout(900); t = await pg.evaluate(TICKET)
                 if not t: bad.append(f'{tag}: the Graduate window did not open'); await c.close(); continue
@@ -47,9 +54,10 @@ async def main():
                 if t['scroll']: bad.append(f'{tag}: the Graduate window scrolls')
                 await pg.click('.gt-sw button[data-c="pink"]'); await pg.wait_for_timeout(200); await pg.click('.gt-later'); await pg.wait_for_timeout(500)
                 if await pg.locator('.gt-card').count(): bad.append(f'{tag}: Later did not close the window')
+                s0 = json.loads(await pg.evaluate("k=>localStorage.getItem(k)", K))['coins']['balance']
                 await pg.evaluate("()=>document.querySelector('.grad-cta').click()"); await pg.wait_for_timeout(800); await pg.click('.gt-buy'); await pg.wait_for_timeout(1200)
                 s = json.loads(await pg.evaluate("k=>localStorage.getItem(k)", K))
-                if s['coins']['balance'] != 3459 or len(s.get('grad', {}).get('list', [])) != 1: bad.append(f'{tag}: after buying: coins {s["coins"]["balance"]}, tickets {len(s.get("grad", {}).get("list", []))}')
+                if s['coins']['balance'] != s0 - 200 or len(s.get('grad', {}).get('list', [])) != 1: bad.append(f'{tag}: after buying: coins {s["coins"]["balance"]}, tickets {len(s.get("grad", {}).get("list", []))}')
                 for k in range(60):      # the flight
                     await pg.wait_for_timeout(500)
                     if not await pg.locator('.gf').count() and await pg.locator('.gd-new').count(): break
@@ -81,8 +89,17 @@ async def main():
                 elif r['chip'][1] > r['korea']: bad.append(f'{tag}: the name {r["chip"]} runs under the Korea button at {r["korea"]}')
                 if not r['clean'] or r['clean'][0] != '' or r['clean'][1] != 'none': bad.append(f'{tag}: the vacuum button shows {r["clean"]}')
                 if not r['food'] or not r['food'][0]: bad.append(f'{tag}: the food button lost its number {r["food"]}')
+                # ── the new pet's room and picnic place are empty; everything is still owned; the hamster's room is untouched
+                hd = s['home']['dog']['items']; hh = s['home']['hamster']['items']; placed = lambda h: sorted(i for i in h if h[i].get('slot'))
+                shown = await pg.evaluate("()=>[...document.querySelectorAll('.pr-stage .f-item[data-id]')].map(e=>e.dataset.id)")
+                if [i for i in placed(hd) if 'jewelbox.basic' not in i]: bad.append(f'{tag}: the new pet\'s room still has {placed(hd)}')
+                if [i for i in shown if 'jewelbox.basic' not in i]: bad.append(f'{tag}: the room shows {shown}')
+                if [i for i in before['dog'] if i not in hd]: bad.append(f'{tag}: furniture was lost, not stored: {[i for i in before["dog"] if i not in hd]}')
+                if placed(hh) != sorted(before['hamster']): bad.append(f'{tag}: the hamster room changed: {placed(hh)} was {sorted(before["hamster"])}')
+                pk = s.get('picnic') or {}; left = [i for d in (pk.get('scene') or {}).values() for i in (d.get('items') or {}) if i.startswith('yard.baroque')]
+                if left or 'yard.baroque.pool' not in (pk.get('own') or {}): bad.append(f'{tag}: picnic place: still placed {left}, owned {list((pk.get("own") or {}))}')
                 if errs: bad.append(f'{tag}: page error {errs[0]}')
-                print(tag, 'graduate', {k: t[k] for k in ('later', 'buy', 'buyText', 'laterText')}, '| choose', j['rect'], j['text'], '| room', r['name'], 'chip', r['chip'], 'korea', r['korea'], 'vacuum', r['clean'], 'dust', r['dust'], '| furniture', sorted((s.get('home', {}).get('dog', {}).get('items') or {}).keys())[:4], flush=True)
+                print(tag, 'graduate', {k: t[k] for k in ('later', 'buy', 'buyText', 'laterText')}, '| choose', j['rect'], j['text'], '| room', r['name'], 'chip', r['chip'], 'korea', r['korea'], 'vacuum', r['clean'], 'dust', r['dust'], '| dog room placed', placed(hd), 'stored', len(hd) - len(placed(hd)), '| hamster room placed', len(placed(hh)), '| yard', left, flush=True)
                 await c.close()
         await b.close()
     print('FAILED %d' % len(bad) if bad else 'ok 0'); [print('  ', x) for x in bad]

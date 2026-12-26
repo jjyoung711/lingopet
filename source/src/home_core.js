@@ -185,6 +185,14 @@
       h.items[id].slot = null; delete h.items[id].pos;
       return { ok: true };
     }
+    /* 새 펫은 빈 방에서 시작 (12.77.46): 처음 입양했을 때의 방과 같게 — 놓인 가구를 모두 보관함으로 (소유는 그대로) · 보석함은 그대로 두고, 처음 받는 무료 물건(햄스터 급수기·사료그릇)만 제자리에.
+       강아지·고양이·토끼 방에는 처음처럼 그릇이 없음 → 밥 단추를 누르면 'Get free bowls' 안내가 뜸 */
+    function fresh(S, sp) {
+      const h = HM(S)[sp]; if (!h) return false;
+      for (const id in h.items) if (h.items[id].slot && FURN[id] && FURN[id].line !== 'jewelbox') store(S, id);
+      for (const id in h.items) { const f = FURN[id]; if (f && f.free && !f.retired) { const s = freeSlot(h, f); if (s) h.items[id].slot = s; } }
+      return true;
+    }
     /* 160단계: 방에서 꾹 눌러 들어 옮긴 자리 (무대 비율: x = 가운데, y = 바닥에 닿는 아래쪽 · 벽 물건은 가운데) */
     function move(S, id, x, y) {
       const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id];
@@ -202,5 +210,5 @@
     const posOf = (S, id) => { const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id]; return r && r.pos ? r.pos : null; };
     const isOn = (S, id) => { const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id]; return !!(r && r.on); };
     const placed = (S, sp) => { const h = HM(S)[sp]; if (h) { upgrade(h); syncGifts(S, h, sp); } return h ? Object.keys(h.items).filter((id) => h.items[id].slot && FURN[id]).map((id) => [id, h.items[id].slot]) : []; };
-    return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place, store, placed, move, lamp, posOf, isOn, gift, isCab, canShow, shelf, shelfAt, shelve, unshelve, displayables, CAB_N };
+    return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place, store, fresh, placed, move, lamp, posOf, isOn, gift, isCab, canShow, shelf, shelfAt, shelve, unshelve, displayables, CAB_N };
   })();

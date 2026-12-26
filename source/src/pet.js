@@ -258,7 +258,8 @@ const Pet = (() => {
         return { ok: true, nick: n };
       },
       openGift() { const g = PetCore.openGift(S, now()); if (g) commit('coins', g.coins); return g; },      // 229단계: 선물 상자
-      adopt(breed, name, nick) { if (nick) S.profile = Object.assign({}, S.profile, { nick }); const g = PetCore.adopt(S, breed, name, now()); if (!S.hangul) S.hangul = { kv: {} }; if (!S.hangul.kv) S.hangul.kv = {}; S.hangul.kv['sk:hello'] = StreakCore.today(now()); commit('dog'); window.__dailyCardApi?.maybe(900); return g; },      // 162단계: 입양한 날에는 하루 첫 Streak 알림을 띄우지 않음 (다음 날부터)
+      adopt(breed, name, nick) { if (nick) S.profile = Object.assign({}, S.profile, { nick }); const g = PetCore.adopt(S, breed, name, now()); HomeCore.fresh(S, spOf(breed).id); if (S.picnic && S.picnic.scene) for (const dk in S.picnic.scene) S.picnic.scene[dk] = { items: {} };      /* 새 펫은 빈 방·빈 피크닉 장소에서 시작 (놓았던 것은 보관함으로, 산 것은 그대로 · 모닥불 같은 기본 물건은 다음에 열 때 다시 놓임) */
+        if (!S.hangul) S.hangul = { kv: {} }; if (!S.hangul.kv) S.hangul.kv = {}; S.hangul.kv['sk:hello'] = StreakCore.today(now()); commit('dog'); window.__dailyCardApi?.maybe(900); return g; },      // 162단계: 입양한 날에는 하루 첫 Streak 알림을 띄우지 않음 (다음 날부터)
       canCare(k) { return PetCore.canCare(S, k, now(), pauses()); },
       care(k, op) { const r = PetCore.care(S, k, now(), pauses(), op); if (r.ok) commit('care', k); return r; },
       bond(kind, op) { const r = PetCore.bond(S, kind, now(), pauses(), op); if (r.ok) commit('care', kind); return r; },

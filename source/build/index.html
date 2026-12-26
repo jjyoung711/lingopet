@@ -10944,6 +10944,14 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       h.items[id].slot = null; delete h.items[id].pos;
       return { ok: true };
     }
+    /* 새 펫은 빈 방에서 시작 (12.77.46): 처음 입양했을 때의 방과 같게 — 놓인 가구를 모두 보관함으로 (소유는 그대로) · 보석함은 그대로 두고, 처음 받는 무료 물건(햄스터 급수기·사료그릇)만 제자리에.
+       강아지·고양이·토끼 방에는 처음처럼 그릇이 없음 → 밥 단추를 누르면 'Get free bowls' 안내가 뜸 */
+    function fresh(S, sp) {
+      const h = HM(S)[sp]; if (!h) return false;
+      for (const id in h.items) if (h.items[id].slot && FURN[id] && FURN[id].line !== 'jewelbox') store(S, id);
+      for (const id in h.items) { const f = FURN[id]; if (f && f.free && !f.retired) { const s = freeSlot(h, f); if (s) h.items[id].slot = s; } }
+      return true;
+    }
     /* 160단계: 방에서 꾹 눌러 들어 옮긴 자리 (무대 비율: x = 가운데, y = 바닥에 닿는 아래쪽 · 벽 물건은 가운데) */
     function move(S, id, x, y) {
       const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id];
@@ -10961,7 +10969,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     const posOf = (S, id) => { const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id]; return r && r.pos ? r.pos : null; };
     const isOn = (S, id) => { const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id]; return !!(r && r.on); };
     const placed = (S, sp) => { const h = HM(S)[sp]; if (h) { upgrade(h); syncGifts(S, h, sp); } return h ? Object.keys(h.items).filter((id) => h.items[id].slot && FURN[id]).map((id) => [id, h.items[id].slot]) : []; };
-    return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place, store, placed, move, lamp, posOf, isOn, gift, isCab, canShow, shelf, shelfAt, shelve, unshelve, displayables, CAB_N };
+    return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place, store, fresh, placed, move, lamp, posOf, isOn, gift, isCab, canShow, shelf, shelfAt, shelve, unshelve, displayables, CAB_N };
   })();
   /* ───────── 벽지·바닥 (방 꾸미기) + 7일 연속 학습 ─────────
      S.deco   = { wall, floor, owned: { 'wall-oak': 구입 시각, … }, doorOwn: { 문 테마: 구입 시각 }, doors: { front, bath }, doorsV2: 1 }   기본(낡은 벽지·바닥)은 무료, Basic 스타일은 80코인, 나머지는 160코인·영구 소유 (277단계)
@@ -12294,7 +12302,8 @@ const Pet = (() => {
         return { ok: true, nick: n };
       },
       openGift() { const g = PetCore.openGift(S, now()); if (g) commit('coins', g.coins); return g; },      // 229단계: 선물 상자
-      adopt(breed, name, nick) { if (nick) S.profile = Object.assign({}, S.profile, { nick }); const g = PetCore.adopt(S, breed, name, now()); if (!S.hangul) S.hangul = { kv: {} }; if (!S.hangul.kv) S.hangul.kv = {}; S.hangul.kv['sk:hello'] = StreakCore.today(now()); commit('dog'); window.__dailyCardApi?.maybe(900); return g; },      // 162단계: 입양한 날에는 하루 첫 Streak 알림을 띄우지 않음 (다음 날부터)
+      adopt(breed, name, nick) { if (nick) S.profile = Object.assign({}, S.profile, { nick }); const g = PetCore.adopt(S, breed, name, now()); HomeCore.fresh(S, spOf(breed).id); if (S.picnic && S.picnic.scene) for (const dk in S.picnic.scene) S.picnic.scene[dk] = { items: {} };      /* 새 펫은 빈 방·빈 피크닉 장소에서 시작 (놓았던 것은 보관함으로, 산 것은 그대로 · 모닥불 같은 기본 물건은 다음에 열 때 다시 놓임) */
+        if (!S.hangul) S.hangul = { kv: {} }; if (!S.hangul.kv) S.hangul.kv = {}; S.hangul.kv['sk:hello'] = StreakCore.today(now()); commit('dog'); window.__dailyCardApi?.maybe(900); return g; },      // 162단계: 입양한 날에는 하루 첫 Streak 알림을 띄우지 않음 (다음 날부터)
       canCare(k) { return PetCore.canCare(S, k, now(), pauses()); },
       care(k, op) { const r = PetCore.care(S, k, now(), pauses(), op); if (r.ok) commit('care', k); return r; },
       bond(kind, op) { const r = PetCore.bond(S, kind, now(), pauses(), op); if (r.ok) commit('care', kind); return r; },
