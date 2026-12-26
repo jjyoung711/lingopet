@@ -575,15 +575,15 @@ function goBack() {
   quitAsk();
 }
 $('#exit').onclick = goBack;
-/* 시작 화면: "고스톱 한 판?" 아래 왼쪽 친구 · 오른쪽 AI — 친구 단추는 친구 대전 창(윷놀이와 같은 대기실)을 엶 */
+/* 시작 화면: "고스톱" 아래 왼쪽 친구 · 오른쪽 AI — 친구 단추는 친구 대전 창(윷놀이와 같은 대기실)을 엶 */
 function showEntry() {
   document.querySelectorAll('.entry').forEach((x) => x.remove());
   const el = document.createElement('div'); el.className = 'entry'; el.id = 'entry';
-  el.innerHTML = `<h1 class="ask-title" aria-label="고스톱 한 판?"><span class="l1">고스톱</span><span class="l2">한 판?</span></h1><div class="ask-row">${host?.apiBase ? `<button class="ask-btn ask-fr" id="ask-friend" type="button" aria-label="친구와 하기">${IC.team}</button>` : ''}<button class="ask-btn ask-ai" id="ask-ai" type="button" aria-label="AI와 하기">${IC.ai}</button></div>`;
+  el.innerHTML = `<h1 class="ask-title"><span class="l1">고스톱</span></h1><div class="ask-row">${host?.apiBase ? `<button class="ask-btn ask-fr" id="ask-friend" type="button" aria-label="친구와 하기">${IC.team}</button>` : ''}<button class="ask-btn ask-ai" id="ask-ai" type="button" aria-label="AI와 하기">${IC.ai}</button></div>`;
   document.body.appendChild(el);
   el.querySelector('#ask-friend')?.addEventListener('click', () => { if (host?.lobby) host.lobby(); });
   el.querySelector('#ask-ai').addEventListener('click', () => { el.remove(); newRound(); });
-  live('고스톱 한 판?');
+  live('고스톱');
 }
 window.__gsBack = goBack;
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); goBack(); } });

@@ -5,7 +5,7 @@ if (window.Lang) Lang.add([
   ['지금 확인해!', 'Check now!'], ['로그인이 필요해요.', 'Please sign in.'], ['인터넷 연결을 확인해 주세요.', 'Please check your internet connection.'],
   ['잠시 뒤에 다시 해 주세요.', 'Please try again in a moment.'], ['먼저 연결해 주세요.', 'Please connect first.'], ['다시 보기', 'Replay'], ['스와이프', 'Swipe'],
   ['소리 끄기', 'Turn sound off'], ['소리 켜기', 'Turn sound on'], ['게임 종료', 'End game'], ['계속', 'Continue'], ['한 판 더', 'Play again'],
-  ['고스톱 판', 'Go-Stop table'], ['고스톱', 'Go-Stop'], ['한 판?', 'Play?'], ['고스톱 한 판?', 'Play Go-Stop?'], ['친구와 하기', 'Play with a friend'], ['AI와 하기', 'Play the AI'],
+  ['고스톱 판', 'Go-Stop table'], ['고스톱', 'Go-Stop'], ['친구와 하기', 'Play with a friend'], ['AI와 하기', 'Play the AI'],
   ['내가 먼저 시작해요', 'I go first'], ['상대가 먼저 시작해요', 'The opponent goes first'], ['나갔어요', 'Left'], ['상대가 나갔어요', 'The opponent left'],
   /* 용어 */
   ['광', 'Bright'], ['열끗', 'Animal'], ['띠', 'Ribbon'], ['피', 'Junk'], ['쌍피', 'Double Junk'], ['국진', 'Gukjin'], ['비광', 'Rain Bright'], ['비띠', 'Rain Ribbon'],

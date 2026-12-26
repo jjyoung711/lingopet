@@ -8,7 +8,7 @@ if (window.Lang) Lang.add([
   ['무승부', 'Draw'], ['시작 화면', 'Start screen'], ['시작 화면으로', 'To the start screen'], ['내 펫 정보를 확인해 주세요.', 'Please check your pet info.'], ['펫 정보를 확인해 주세요', 'Please check your pet info'],
   ['대기실이 닫혔어요.', 'The waiting room has closed.'], ['친구 대기실에 연결할 수 없어요.', 'Can’t connect to the friend waiting room.'],
   ['내 펫', 'My pet'], ['미리보기에서 내 펫 고르기', 'Choose my pet in the preview'], ['놀이 방법', 'How to play'],
-  ['오목 시작', 'Start Omok'], ['오목 한 판?', 'Play Omok?'], ['오목', 'Omok'], ['한 판?', 'Play?'], ['친구 초대', 'Invite a friend'], ['오목 대국', 'Omok match'],
+  ['오목 시작', 'Start Omok'], ['오목 한 판?', 'Play Omok?'], ['오목', 'Omok'], ['친구 초대', 'Invite a friend'], ['오목 대국', 'Omok match'],
   ['대국자', 'Players'], ['15 곱하기 15 오목판', '15 by 15 Omok board'], ['흑돌', 'Black'], ['백돌', 'White'], ['기본 오목알', 'Default stones'],
   ['내 펫 선택, {*0}', 'Choose my pet, {0}'], ['내 펫 고르기', 'Choose my pet'], ['친구 펫 고르기', 'Choose your friend’s pet'], ['친구 펫', 'Friend’s pet'], ['펫 선택', 'Choose pet'],
   ['이 미리보기에서는 한 기기로 초대를 연습하고 둘이 번갈아 둘 수 있어요.', 'In this preview, you can practice invites on one device and take turns playing.'],

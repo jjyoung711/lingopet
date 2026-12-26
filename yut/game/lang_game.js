@@ -5,7 +5,7 @@ if (window.Lang) Lang.add([
   ['규칙', 'Rules'], ['게임 종료', 'End game'], ['소리 끄기', 'Turn sound off'], ['소리 켜기', 'Turn sound on'], ['초대', 'Invite'], ['시작', 'Start'],
   ['지금 확인해!', 'Check now!'], ['로그인이 필요해요.', 'Please sign in.'], ['인터넷 연결을 확인해 주세요.', 'Please check your internet connection.'],
   ['잠시 뒤에 다시 해 주세요.', 'Please try again in a moment.'], ['먼저 연결해 주세요.', 'Please connect first.'], ['초대를 다시 확인해 주세요.', 'Please check the invitation again.'],
-  ['윷놀이', 'Yutnori'], ['한 판?', 'Play?'], ['윷놀이 한 판?', 'Play Yutnori?'], ['친구와 하기', 'Play with a friend'], ['AI와 하기', 'Play the AI'], ['한 기기에서', 'On this device'],
+  ['윷놀이', 'Yutnori'], ['친구와 하기', 'Play with a friend'], ['AI와 하기', 'Play the AI'], ['한 기기에서', 'On this device'],
   ['참가자 {0}', 'Player {0}'], ['참가자', 'Player'], ['띵!', 'Ding!'], ['윷 던지기', 'Throw the yut sticks'], ['연결됨', 'Connected'], ['접속됨', 'Online'], ['연결 중…', 'Connecting…'],
   ['온라인', 'Online'], ['오프라인', 'Offline'], ['상태 확인 중', 'Checking status'], ['다시 해 주세요.', 'Please try again.'], ['대신 두기', 'Auto-play'],
   ['링고펫 윷놀이', 'LingoPet Yutnori'], ['윷놀이 규칙', 'Yutnori rules'], ['윷놀이 초대', 'Yutnori invitation'], ['{*0}님의 윷놀이 초대', '{0}’s Yutnori invitation'], ['초대 상태를 다시 확인해 주세요.', 'Please check the invitation status again.'],

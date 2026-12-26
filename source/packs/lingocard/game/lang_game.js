@@ -2,9 +2,9 @@
    [한국어, English] 순서 = 한국어를 영어로만 바꿈. ␣ = 띄어쓰기 한 칸. {0} {1} … = 숫자·이름 자리 */
 if (window.Lang) Lang.add([
   /* 단추 · 공통 */
-  ['나가기', 'Exit'], ['닫기', 'Close'], ['이전', 'Previous'], ['다음', 'Next'], ['시작', 'Start'], ['계속', 'Continue'], ['초대', 'Invite'], ['수락', 'Accept'], ['거절', 'Decline'], ['한 판 더', 'One more game'], ['확인', 'OK'],
+  ['나가기', 'Exit'], ['닫기', 'Close'], ['이전', 'Previous'], ['다음', 'Next'], ['시작', 'Start'], ['계속', 'Continue'], ['초대', 'Invite'], ['수락', 'Accept'], ['거절', 'Decline'], ['한 판 더', 'Play again'], ['확인', 'OK'],
   ['소리 끄기', 'Sound off'], ['소리 켜기', 'Sound on'], ['로그인이 필요해요.', 'Please sign in.'], ['잠시 뒤에 다시 해 주세요.', 'Please try again in a moment.'], ['초대를 다시 확인해 주세요.', 'Please check the invite again.'], ['지금 확인해!', 'Check now!'], ['인터넷 연결을 확인해 주세요.', 'Please check your internet connection.'], ['먼저 연결해 주세요.', 'Please connect first.'],
-  ['게임 메뉴', 'Game menu'], ['뒤로', 'Back'], ['튜토리얼', 'Tutorial'], ['링고카드 시작', 'Start LingoCard'], ['링고카드 한 판?', 'A game of LingoCard?'], ['링고카드', 'LingoCard'], ['한 판?', 'A game?'], ['친구 추가', 'Add friend'], ['링고카드 판', 'LingoCard table'], ['참가자', 'Players'], ['진열대', 'Display'], ['공용 덱 — 남은 카드 보기', 'Shared deck — see remaining cards'], ['버림 더미', 'Discard pile'], ['내 앨범', 'My album'], ['내 손패', 'My hand'], ['내 덱', 'My deck'],
+  ['게임 메뉴', 'Game menu'], ['뒤로', 'Back'], ['튜토리얼', 'Tutorial'], ['링고카드 시작', 'Start LingoCard'], ['링고카드', 'LingoCard'], ['친구 추가', 'Add friend'], ['링고카드 판', 'LingoCard table'], ['참가자', 'Players'], ['진열대', 'Display'], ['공용 덱 — 남은 카드 보기', 'Shared deck — see remaining cards'], ['버림 더미', 'Discard pile'], ['내 앨범', 'My album'], ['내 손패', 'My hand'], ['내 덱', 'My deck'],
   ['친구', 'Friend'], ['나', 'Me'], ['점', 'pts'], ['성', '★'], ['장', 'cards'], ['명', 'players'], ['시작 화면', 'Start screen'], ['게임하기', 'Play'], ['처음부터', 'From the start'], ['다시 보기', 'Replay'], ['다시 해보기', 'Try again'],
   ['{0}장', '{0} cards'], ['1장', '1 card'], ['{0}점', '{0} pts'], ['1점', '1 pt'], ['{0}인', '{0} players'], ['인, 나와 AI', ' players, me and AI'], ['{0} / {1} 단계, {*2}', 'Step {0} of {1}, {2}'], ['{0} / {1} 단계, {*2}. {*3}', 'Step {0} of {1}, {2}. {3}'], ['튜토리얼 단계', 'Tutorial steps'],
   /* 게임 화면 */

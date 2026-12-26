@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.77.47', pend = false, busy = false;
+  var APPV = '12.77.48', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -1004,7 +1004,7 @@ em.neg,b.neg{color:var(--red-deep);font-style:normal}
 /* 228단계: 코인 표시 = 누르는 단추가 아님 */
 .me-chip{pointer-events:none;cursor:default}
 
-/* 300단계 → 12.77.47: 펫을 고르면 'Choose this pet' 단추가 화면 한가운데에 뜸 (목록 맨 아래까지 내려가 찾지 않게) */
+/* 300단계 → 12.77.48: 펫을 고르면 'Choose this pet' 단추가 화면 한가운데에 뜸 (목록 맨 아래까지 내려가 찾지 않게) */
 .join .j-next.j-float{position:fixed;left:50%;top:50%;z-index:60;transform:translate(-50%,-50%);margin:0;box-shadow:0 10px 26px rgba(30,40,60,.22),0 4px 0 rgba(0,0,0,.12);animation:j-float-in .28s cubic-bezier(.2,1.5,.4,1)}
 @keyframes j-float-in{from{transform:translate(-50%,calc(-50% + 24px));opacity:0}}
 .join .j-breeds{padding-bottom:84px}
@@ -5969,14 +5969,14 @@ body:has(.pk-club) .top #titleText,body:has(.pk-club) .top #btnBack{color:#fff;t
 .hl-rg{--pw:28px}
 .hl-bot::after{display:none}      /* 300: 두 단추가 같은 크기로 보이게 */
 
-/* 시작 화면: "한글 우박 한 판?" + 친구 · AI (윷놀이·고스톱·오목·링고카드와 같은 제목 글씨) */
-.ask-title{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto;line-height:1.04;letter-spacing:-.06em;font-weight:900;font-size:0;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif}
-.ask-title span{display:block;font-size:clamp(52px,17vw,84px);white-space:nowrap}
+/* 시작 화면: "한글 우박" + 친구 · AI (윷놀이·고스톱·오목·링고카드와 같은 제목 글씨) */
+@font-face{font-family:"LPFat";src:url(fonts/lp-fat.woff2) format("woff2");font-display:block}
+.ask-title{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto;line-height:1.04;letter-spacing:.02em;font-weight:400;font-synthesis:none;font-size:0;font-family:"LPFat","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.ask-title span{display:block;font-size:clamp(52px,17vw,84px);white-space:nowrap;padding:0 .04em .18em;margin-bottom:-.18em}
 .ask-title .l1{background:linear-gradient(180deg,#ff8f87,#ef5f6a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #cf4757) drop-shadow(0 7px 8px rgba(120,60,40,.16))}
-.ask-title .l2{background:linear-gradient(180deg,#ffc35c,#f39a1e 75%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #d47c14) drop-shadow(0 7px 8px rgba(120,60,40,.16))}
 .ask-title::before,.ask-title::after{content:"";position:absolute;background:#f8c430;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .ask-title::before{left:-14px;top:14%;width:16px;height:16px}
-.ask-title::after{right:-14px;top:52%;width:22px;height:22px}
+.ask-title::after{right:-24px;top:56%;width:20px;height:20px}
 .hl-intro{position:relative;z-index:2;margin:auto 0;padding-bottom:10vh;text-align:center}
 .hl-intro .ask-row{display:flex;justify-content:center;gap:44px;margin-top:30px}
 .hl-intro .hl-inv,.hl-intro .hl-bot{position:static;width:76px;height:76px;flex:none}
@@ -9578,7 +9578,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
     ['집 분양받기', 'Get a house'], ['집 분양받기{0}', 'Get a house{0}'], ['여기에 분양받기 · 50코인', 'Get it here · 50 coins'], ['비어 있는 집터가 없어요', 'No empty lots left'], ['낡은 집을 분양받았어요.', 'You got an old house.'], ['코인이 모자라요', 'Not enough coins'],
     ['여기에는 집을 지을 수 없어요', "You can't build here"], ['다른 집과 너무 가까워요', 'Too close to another house'], ['그 집을 찾을 수 없어요', "Can't find that house"], ['친구 집에 가 있는 동안은 이사할 수 없어요', "You can't move while visiting a friend"],
     /* 한글 우박 · 대결 · 기타 */
-    ['한글 우박', 'Hangul Hail'], ['한 판?', 'One round?'], ['한글 우박 한 판?', 'A round of Hangul Hail?'], ['게임 종료', 'Quit game'],
+    ['한글 우박', 'Hangul Hail'], ['게임 종료', 'Quit game'],
     ['승리', 'Victory'], ['패배', 'Defeat'], ['휴대폰에 설치하기', 'Install on your phone'],
     ['앱 안 브라우저', 'In-app browser'], ['링크 복사', 'Copy link'], ['그냥 여기서 할게요', 'Continue here'],
     ['일본어 음성 없음', 'No Japanese voice'], ['음성 없음', 'No voice'], ['뒤로 가기', 'Back'], ['단어 넘기기', 'Skip word'],
@@ -11330,7 +11330,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       h.items[id].slot = null; delete h.items[id].pos;
       return { ok: true };
     }
-    /* 새 펫은 빈 방에서 시작 (12.77.47): 처음 입양했을 때의 방과 같게 — 놓인 가구를 모두 보관함으로 (소유는 그대로) · 보석함은 그대로 두고, 처음 받는 무료 물건(햄스터 급수기·사료그릇)만 제자리에.
+    /* 새 펫은 빈 방에서 시작 (12.77.48): 처음 입양했을 때의 방과 같게 — 놓인 가구를 모두 보관함으로 (소유는 그대로) · 보석함은 그대로 두고, 처음 받는 무료 물건(햄스터 급수기·사료그릇)만 제자리에.
        강아지·고양이·토끼 방에는 처음처럼 그릇이 없음 → 밥 단추를 누르면 'Get free bowls' 안내가 뜸 */
     function fresh(S, sp) {
       const h = HM(S)[sp]; if (!h) return false;
@@ -26887,7 +26887,7 @@ const Pet = (() => {
         const sec = mk('section', 'hl-lobby', `<div class="hl-sky">${[0, 1, 2, 3, 4].map((k) => `<i class="hl-hail h${k}"></i>`).join('')}</div>
           <div class="hl-friends" role="list"></div>
           <div class="hl-floor"><div class="hl-me"></div></div>
-          <div class="hl-intro"><h1 class="ask-title" aria-label="한글 우박 한 판?"><span class="l1">한글 우박</span><span class="l2">한 판?</span></h1><div class="ask-row">${meId() ? `<button class="hl-inv" type="button" aria-label="Invite">${IC.team}</button>` : ''}<button class="hl-bot" type="button" aria-label="AI"><span class="hl-ai">${IC.ai}</span><b>AI</b></button></div></div>`);      // 시작 화면: 윷놀이·고스톱·오목과 같은 제목 + 친구(왼쪽) · AI(오른쪽)
+          <div class="hl-intro"><h1 class="ask-title"><span class="l1">한글 우박</span></h1><div class="ask-row">${meId() ? `<button class="hl-inv" type="button" aria-label="Invite">${IC.team}</button>` : ''}<button class="hl-bot" type="button" aria-label="AI"><span class="hl-ai">${IC.ai}</span><b>AI</b></button></div></div>`);      // 시작 화면: 윷놀이·고스톱·오목과 같은 제목 + 친구(왼쪽) · AI(오른쪽)
         v.appendChild(sec);
         const me = sec.querySelector('.hl-me'), fig = Cheer.poseEl((Cheer.posesOf()[0]) || 'pom', 120); if (fig) me.appendChild(fig);
         sec.querySelector('.hl-bot').addEventListener('click', () => { Sound.tap(); Game.start({ bot: true }); });
@@ -31528,7 +31528,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.47'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.48'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

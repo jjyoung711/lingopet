@@ -115,7 +115,7 @@
         const sec = mk('section', 'hl-lobby', `<div class="hl-sky">${[0, 1, 2, 3, 4].map((k) => `<i class="hl-hail h${k}"></i>`).join('')}</div>
           <div class="hl-friends" role="list"></div>
           <div class="hl-floor"><div class="hl-me"></div></div>
-          <div class="hl-intro"><h1 class="ask-title" aria-label="한글 우박 한 판?"><span class="l1">한글 우박</span><span class="l2">한 판?</span></h1><div class="ask-row">${meId() ? `<button class="hl-inv" type="button" aria-label="Invite">${IC.team}</button>` : ''}<button class="hl-bot" type="button" aria-label="AI"><span class="hl-ai">${IC.ai}</span><b>AI</b></button></div></div>`);      // 시작 화면: 윷놀이·고스톱·오목과 같은 제목 + 친구(왼쪽) · AI(오른쪽)
+          <div class="hl-intro"><h1 class="ask-title"><span class="l1">한글 우박</span></h1><div class="ask-row">${meId() ? `<button class="hl-inv" type="button" aria-label="Invite">${IC.team}</button>` : ''}<button class="hl-bot" type="button" aria-label="AI"><span class="hl-ai">${IC.ai}</span><b>AI</b></button></div></div>`);      // 시작 화면: 윷놀이·고스톱·오목과 같은 제목 + 친구(왼쪽) · AI(오른쪽)
         v.appendChild(sec);
         const me = sec.querySelector('.hl-me'), fig = Cheer.poseEl((Cheer.posesOf()[0]) || 'pom', 120); if (fig) me.appendChild(fig);
         sec.querySelector('.hl-bot').addEventListener('click', () => { Sound.tap(); Game.start({ bot: true }); });

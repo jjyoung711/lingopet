@@ -60,7 +60,7 @@
     ['집 분양받기', 'Get a house'], ['집 분양받기{0}', 'Get a house{0}'], ['여기에 분양받기 · 50코인', 'Get it here · 50 coins'], ['비어 있는 집터가 없어요', 'No empty lots left'], ['낡은 집을 분양받았어요.', 'You got an old house.'], ['코인이 모자라요', 'Not enough coins'],
     ['여기에는 집을 지을 수 없어요', "You can't build here"], ['다른 집과 너무 가까워요', 'Too close to another house'], ['그 집을 찾을 수 없어요', "Can't find that house"], ['친구 집에 가 있는 동안은 이사할 수 없어요', "You can't move while visiting a friend"],
     /* 한글 우박 · 대결 · 기타 */
-    ['한글 우박', 'Hangul Hail'], ['한 판?', 'One round?'], ['한글 우박 한 판?', 'A round of Hangul Hail?'], ['게임 종료', 'Quit game'],
+    ['한글 우박', 'Hangul Hail'], ['게임 종료', 'Quit game'],
     ['승리', 'Victory'], ['패배', 'Defeat'], ['휴대폰에 설치하기', 'Install on your phone'],
     ['앱 안 브라우저', 'In-app browser'], ['링크 복사', 'Copy link'], ['그냥 여기서 할게요', 'Continue here'],
     ['일본어 음성 없음', 'No Japanese voice'], ['음성 없음', 'No voice'], ['뒤로 가기', 'Back'], ['단어 넘기기', 'Skip word'],
