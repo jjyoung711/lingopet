@@ -1,6 +1,6 @@
 """Measure a hamster water-bottle rig picture (assets/hamster-care/bottles/sb-*-bottle.webp) for geometry.js.
 Prints the rig entry: the sipper (tip, tubeRects, tubeBounds) is read from the picture; tank, inlet and cap are copied from a
-base rig, and only when the glass body outline matches that base within 2px (otherwise measure them by hand).
+base rig, and only when the glass wall of the picture keeps the base's tank inside it (otherwise measure them by hand).
 usage: bottle_rig.py PICTURE [BASE_KEY=sb-natural-bottle]      self-check: bottle_rig.py --check"""
 import json, os, re, sys
 import numpy as np
@@ -39,10 +39,10 @@ def measure(path, base_key='sb-natural-bottle'):
     out = {'tip': [(left + 3.2) / W, (top + bot + 1) / 2 / H], 'size': [W, H], 'tubeRects': [n(r) for r in rects],
            'tubeBounds': n([min(r[0] for r in rects), rects[0][1], max(r[2] for r in rects), rects[-1][3]])}
     base = rigs()[base_key]; bim = np.asarray(Image.open(ART + 'bottles/' + base_key + '.webp').convert('RGBA'))[:, :, 3] > 40; mine = A > 40
-    ys = [p[1] for p in base['tank']]; y0, y1 = int(min(ys) * H), int(max(ys) * H); lim = int(max(p[0] for p in base['tank']) * W) + 12      # glass body rows, left of the stand
-    def ext(m): return np.array([[np.nonzero(m[y, :lim])[0].min(), np.nonzero(m[y, :lim])[0].max()] for y in range(y0, y1)])
-    off = int(np.abs(ext(mine) - ext(bim)).max()) if (W, H) == tuple(base['size']) else 99
-    if off <= 2: out.update(inlet=base['inlet'], tank=base['tank'], cap=base['cap'], scale=base['scale'])
+    ys = sorted(p[1] for p in base['tank']); y0, y1 = int(ys[0] * H), int(ys[2] * H); x0 = min(p[0] for p in base['tank']) * W      # rows of the straight glass wall (below them the outline is the collar, which differs by style)
+    def wall(m): return np.array([np.nonzero(m[y])[0].min() for y in range(y0, y1)])
+    off = int(np.abs(wall(mine) - wall(bim)).max()) if (W, H) == tuple(base['size']) else 99
+    if off < x0 - wall(bim).max(): out.update(inlet=base['inlet'], tank=base['tank'], cap=base['cap'], scale=base['scale'])      # the tank stays inside the wall: the wall moved less than the base's own margin
     return out, off
 if __name__ == '__main__':
     if sys.argv[1] == '--check':      # the stored rig of the basic bottle must come back from its own picture
@@ -50,5 +50,5 @@ if __name__ == '__main__':
         d = [abs(got['tip'][0] - want['tip'][0]) * W, abs(got['tip'][1] - want['tip'][1]) * H] + [abs(a - b) * (W if i % 2 == 0 else H) for i, (a, b) in enumerate(zip(got['tubeBounds'], want['tubeBounds']))]
         assert off == 0 and max(d) <= 3, (off, d); print('ok: tip and tube bounds within', round(max(d), 1), 'px of the stored basic rig')
     else:
-        got, off = measure(sys.argv[1], *sys.argv[2:3]); print('glass body outline differs from the base by', off, 'px' + ('' if off <= 2 else ' — measure tank, inlet, cap and scale by hand'), file=sys.stderr)
+        got, off = measure(sys.argv[1], *sys.argv[2:3]); print('glass wall differs from the base by', off, 'px' + ('' if 'tank' in got else ' — measure tank, inlet, cap and scale by hand'), file=sys.stderr)
         print(json.dumps(got))

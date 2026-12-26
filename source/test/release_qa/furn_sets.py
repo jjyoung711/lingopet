@@ -22,7 +22,7 @@ def overlap(a, b):
     w = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]); h = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
     return max(0, w) * max(0, h) / max(1, min(a[2] * a[3], b[2] * b[3]))
 WANT = {'dog': {'house': 12, 'bed': 12, 'bowls': 12, 'toybox': 12, 'rug': 12, 'lamp': 12}, 'cat': {'house': 12, 'bed': 12, 'tower': 12, 'scratcher': 12, 'bowls': 12, 'toy': 12, 'toybox': 12, 'rug': 12, 'lamp': 12},
-        'hamster': {'house': 12, 'wheel': 12, 'bottle': 5, 'bowl': 12, 'tunnel': 12, 'sandbath': 12, 'bed': 12, 'toybox': 12, 'rug': 12, 'lamp': 12}, 'rabbit': {'house': 12, 'bed': 12, 'hay': 12, 'tunnel': 12, 'bowls': 12, 'litter': 12, 'toybox': 12, 'rug': 12, 'lamp': 12}}
+        'hamster': {'house': 12, 'wheel': 12, 'bottle': 12, 'bowl': 12, 'tunnel': 12, 'sandbath': 12, 'bed': 12, 'toybox': 12, 'rug': 12, 'lamp': 12}, 'rabbit': {'house': 12, 'bed': 12, 'hay': 12, 'tunnel': 12, 'bowls': 12, 'litter': 12, 'toybox': 12, 'rug': 12, 'lamp': 12}}
 BUY = {'rabbit': ['rab.toybox.cozy_cabin', 'rab.hay.gothic', 'rab.toybox.1', 'rab.rug.cozy_cabin', 'rab.lamp.gothic'], 'cat': ['cat.toybox.cozy_cabin', 'cat.tower.brick_pop', 'cat.toybox.1', 'cat.rug.1', 'cat.lamp.brick_pop'],
        'hamster': ['ham.toybox.cozy_cabin', 'ham.wheel.jungle_haven', 'ham.bed.1', 'ham.rug.4', 'ham.lamp.modern', 'ham.bottle.cozy_cabin']}
 STATE = "([k,sp])=>{const S=JSON.parse(localStorage.getItem(k)),h=(S.home||{})[sp];return {coins:S.coins.balance,items:h?Object.fromEntries(Object.entries(h.items).map(([id,v])=>[id,v.slot||null])):{}}}"
@@ -106,7 +106,7 @@ async def main():
                 for n in range(SIM): await sim(pg, br, sp, n * len(PETS) + PETS.index(pet), bad)
                 if errs: bad.append(f'{br}: page error {errs[0]}'); errs.clear()
                 await c.close(); continue
-            for st in (['basic', 'gothic', 'cozy_cabin'] if FEED else STYLES):
+            for st in (['basic', 'gothic', 'cozy_cabin'] if FEED and sp != 'hamster' else STYLES):      # every style has its own hamster bottle, so hamsters drink in all twelve
                 tag = f'{pet} {st}'
                 await pg.evaluate(mx.SETUP, [K, br, sp, stage, 'none', 'baseline'])
                 if FEED: await pg.evaluate("k=>{const S=JSON.parse(localStorage.getItem(k));S.dog.food=30;S.dog.water=30;S.rev++;window.__skipExitSave=true;localStorage.setItem(k,JSON.stringify(S))}", K)
