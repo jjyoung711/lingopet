@@ -139,6 +139,8 @@
       { line: 'bowls', name: 'Bowl Set', price: 90, slots: ['dish'], w: 0.18, dish: true },
       { line: 'toy', name: 'Toy', price: 90, slots: ['toy', 'floorL', 'floorR'], h: 0.26 },
       { line: 'toybox', name: 'Toy Box', price: 90, slots: ['floorR', 'floorL', 'midD', 'midC', 'midB', 'midA'], w: 0.21 },      // 바닥 구석이 차 있으면 다른 가구와 가장 덜 겹치는 자리부터 (세트를 다 놓은 방에서 잰 순서)
+      { line: 'rug', name: 'Rug', price: 100, slots: ['rug'], w: 0.56, art: 'dog' },
+      { line: 'lamp', name: 'Lamp', price: 110, slots: ['back3', 'back2', 'midD', 'midA', 'floorR', 'floorL'], h: 0.46, art: 'dog' },
     ],
     hamster: [
       { line: 'house', name: 'House', price: 150, slots: ['backL', 'backR'], w: 0.31 },
@@ -149,6 +151,8 @@
       { line: 'sandbath', name: 'Sand Bath', price: 80, slots: ['floorL', 'floorR', 'backC'], w: 0.26 },
       { line: 'bed', name: 'Bed', price: 110, slots: ['floorL', 'floorR', 'backC'], w: 0.46 },      // 스타일 시트에 있는 햄스터 침대
       { line: 'toybox', name: 'Toy Box', price: 90, slots: ['floorR', 'floorL', 'floorR2', 'floorL2', 'midA', 'midB', 'midC'], w: 0.21 },      // 바닥 구석이 차 있으면 다른 가구와 가장 덜 겹치는 자리부터 (세트를 다 놓은 방에서 잰 순서)
+      { line: 'rug', name: 'Rug', price: 100, slots: ['rug'], w: 0.56, art: 'dog' },
+      { line: 'lamp', name: 'Lamp', price: 110, slots: ['back2', 'back3', 'midA', 'midC', 'floorR', 'floorL'], h: 0.46, art: 'dog' },
     ],
     rabbit: [
       { line: 'house', name: 'House', price: 170, slots: ['backL', 'backR'], w: 0.34 },
@@ -158,6 +162,8 @@
       { line: 'bowls', name: 'Bowl Set', price: 90, slots: ['dish'], w: 0.17, dish: true },
       { line: 'litter', name: 'Litter Box', price: 90, slots: ['floorL', 'floorR', 'backC'], w: 0.24 },
       { line: 'toybox', name: 'Toy Box', price: 90, slots: ['floorR', 'floorL', 'floorL2', 'midA', 'midC', 'midB', 'midD'], w: 0.21 },      // 바닥 구석이 차 있으면 다른 가구와 가장 덜 겹치는 자리부터 (세트를 다 놓은 방에서 잰 순서)
+      { line: 'rug', name: 'Rug', price: 100, slots: ['rug'], w: 0.56, art: 'dog' },
+      { line: 'lamp', name: 'Lamp', price: 110, slots: ['back3', 'back2', 'midD', 'midA', 'floorR', 'floorL'], h: 0.46, art: 'dog' },
     ],
   };
   const FURN_PRE = { dog: 'dog', cat: 'cat', hamster: 'ham', rabbit: 'rab' };
@@ -172,11 +178,12 @@
   const sheetLine = (sp, line) => (sp === 'hamster' && line === 'bowl' ? 'bowls' : line);   // 시트의 '밥·물그릇' 그림: 햄스터는 Food Bowl 자리
   Object.entries(FURN_LINES).forEach(([sp, lines]) => lines.forEach((L) => {
     const add = (id, tier, style, name) => {
-      const k3 = `${sp}/${sheetLine(sp, L.line)}-${style}`, d3 = FURN3_IMG[k3], d2 = /^\d+$/.test(String(id).split('.').pop()) ? FURN_IMG[`${sp}/${L.line}-${tier}`] : null, dim = d3 || d2;
+      const a = L.art || sp;      // 러그·램프는 동물 무늬가 없어서 강아지 그림을 모든 동물이 같이 씀
+      const k3 = `${a}/${sheetLine(sp, L.line)}-${style}`, d3 = FURN3_IMG[k3], d2 = /^\d+$/.test(String(id).split('.').pop()) ? FURN_IMG[`${a}/${L.line}-${tier}`] : null, dim = d3 || d2;
       if (!dim) return;                                                               // 그림이 없는 조합은 상품을 만들지 않음 (다른 그림으로 대신하지 않음)
       const [iw, ih] = dim, w = L.h ? +(L.h * 0.75 * iw / ih).toFixed(3) : L.w;
       FURN_LIST.push({ id, sp, line: L.line, tier, style, name, cat: 'Furniture', price: tier === 1 ? L.price / 2 : L.price, slots: L.slots, w,
-        vb: [iw, ih], img: d3 ? `furn3/${k3}.webp` : `furn2/${sp}/${L.line}-${tier}.webp`, ...(L.dish ? { dish: true } : {}), ...(L.bottle ? { bottle: true } : {}), ...(L.blocks ? { blocks: L.blocks } : {}) });
+        vb: [iw, ih], img: d3 ? `furn3/${k3}.webp` : `furn2/${a}/${L.line}-${tier}.webp`, ...(L.dish ? { dish: true } : {}), ...(L.bottle ? { bottle: true } : {}), ...(L.blocks ? { blocks: L.blocks } : {}) });
     };
     FURN_TIERS.forEach((tn, i) => add(`${FURN_PRE[sp]}.${L.line}.${i + 1}`, i + 1, STYLE_OF_TIER[i], `${STYLE_NAME[STYLE_OF_TIER[i]]} ${L.name}`));      // 기존 상품: ID·가격 그대로
     Object.entries(STYLE_TIER).forEach(([style, tier]) => add(`${FURN_PRE[sp]}.${L.line}.${style}`, tier, style, `${STYLE_NAME[style]} ${L.name}`));
@@ -232,8 +239,8 @@
   /* 자리: x, y = 방 비율. back/floor/dish/rug는 밑변 가운데, wall은 가운데가 그 점. s = 뒤쪽 자리는 조금 작게 */
   const HOME_SLOTS = {
     dog:     { wallL: { x: 0.2, y: 0.2, k: 'wall' }, wallR: { x: 0.8, y: 0.2, k: 'wall' }, backL: { x: 0.19, y: 0.64, k: 'back', s: 0.95 }, lamp: { x: 0.46, y: 0.625, k: 'back', s: 0.92 }, backR: { x: 0.81, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.1, y: 0.83, k: 'floor' }, floorR: { x: 0.9, y: 0.83, k: 'floor' }, dish: { x: 0.67, y: 0.865, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, wallM1: { x: 0.36, y: 0.2, k: 'wall' }, wallM2: { x: 0.64, y: 0.2, k: 'wall' }, back2: { x: 0.34, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.5, y: 0.64, k: 'back', s: 0.95 }, back3: { x: 0.66, y: 0.64, k: 'back', s: 0.95 }, midA: { x: 0.2, y: 0.75, k: 'floor' }, midB: { x: 0.4, y: 0.74, k: 'floor' }, midC: { x: 0.6, y: 0.74, k: 'floor' }, midD: { x: 0.8, y: 0.75, k: 'floor' }, floorL2: { x: 0.27, y: 0.83, k: 'floor' }, floorC: { x: 0.5, y: 0.83, k: 'floor' }, floorR2: { x: 0.73, y: 0.83, k: 'floor' } },
-    cat:     { wallL: { x: 0.17, y: 0.25, k: 'wall' }, wallR: { x: 0.83, y: 0.25, k: 'wall' }, window: { x: 0.5, y: 0.367, k: 'sill' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, toy: { x: 0.39, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.84, k: 'floor' }, floorR: { x: 0.89, y: 0.84, k: 'floor' }, dish: { x: 0.72, y: 0.865, k: 'dish' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, wallM1: { x: 0.34, y: 0.25, k: 'wall' }, wallM2: { x: 0.66, y: 0.25, k: 'wall' }, back2: { x: 0.31, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.52, y: 0.64, k: 'back', s: 0.95 }, back3: { x: 0.67, y: 0.64, k: 'back', s: 0.95 }, midA: { x: 0.2, y: 0.75, k: 'floor' }, midB: { x: 0.4, y: 0.74, k: 'floor' }, midC: { x: 0.6, y: 0.74, k: 'floor' }, midD: { x: 0.8, y: 0.75, k: 'floor' }, floorL2: { x: 0.27, y: 0.84, k: 'floor' }, floorC: { x: 0.5, y: 0.84, k: 'floor' }, floorR2: { x: 0.73, y: 0.84, k: 'floor' } },
-    hamster: { deco: { x: 0.6, y: 0.88, k: 'floor' }, deco2: { x: 0.4, y: 0.9, k: 'floor' }, backL: { x: 0.21, y: 0.655, k: 'back', s: 0.95 }, backC: { x: 0.5, y: 0.64, k: 'back', s: 0.9 }, backR: { x: 0.79, y: 0.655, k: 'back', s: 0.95 }, bottle: { x: 0.645, y: 0.695, k: 'back', s: 0.95 }, floorL: { x: 0.13, y: 0.8, k: 'floor' }, floorR: { x: 0.87, y: 0.8, k: 'floor' }, dish: { x: 0.38, y: 0.825, k: 'dish' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, back2: { x: 0.35, y: 0.655, k: 'back', s: 0.92 }, back3: { x: 0.65, y: 0.655, k: 'back', s: 0.92 }, midA: { x: 0.25, y: 0.73, k: 'floor' }, midB: { x: 0.5, y: 0.72, k: 'floor' }, midC: { x: 0.75, y: 0.73, k: 'floor' }, floorL2: { x: 0.3, y: 0.8, k: 'floor' }, floorC: { x: 0.52, y: 0.8, k: 'floor' }, floorR2: { x: 0.7, y: 0.8, k: 'floor' } },
+    cat:     { wallL: { x: 0.17, y: 0.25, k: 'wall' }, wallR: { x: 0.83, y: 0.25, k: 'wall' }, window: { x: 0.5, y: 0.367, k: 'sill' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, toy: { x: 0.39, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.84, k: 'floor' }, floorR: { x: 0.89, y: 0.84, k: 'floor' }, dish: { x: 0.72, y: 0.865, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, wallM1: { x: 0.34, y: 0.25, k: 'wall' }, wallM2: { x: 0.66, y: 0.25, k: 'wall' }, back2: { x: 0.31, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.52, y: 0.64, k: 'back', s: 0.95 }, back3: { x: 0.67, y: 0.64, k: 'back', s: 0.95 }, midA: { x: 0.2, y: 0.75, k: 'floor' }, midB: { x: 0.4, y: 0.74, k: 'floor' }, midC: { x: 0.6, y: 0.74, k: 'floor' }, midD: { x: 0.8, y: 0.75, k: 'floor' }, floorL2: { x: 0.27, y: 0.84, k: 'floor' }, floorC: { x: 0.5, y: 0.84, k: 'floor' }, floorR2: { x: 0.73, y: 0.84, k: 'floor' } },
+    hamster: { deco: { x: 0.6, y: 0.88, k: 'floor' }, deco2: { x: 0.4, y: 0.9, k: 'floor' }, backL: { x: 0.21, y: 0.655, k: 'back', s: 0.95 }, backC: { x: 0.5, y: 0.64, k: 'back', s: 0.9 }, backR: { x: 0.79, y: 0.655, k: 'back', s: 0.95 }, bottle: { x: 0.645, y: 0.695, k: 'back', s: 0.95 }, floorL: { x: 0.13, y: 0.8, k: 'floor' }, floorR: { x: 0.87, y: 0.8, k: 'floor' }, dish: { x: 0.38, y: 0.825, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, back2: { x: 0.35, y: 0.655, k: 'back', s: 0.92 }, back3: { x: 0.65, y: 0.655, k: 'back', s: 0.92 }, midA: { x: 0.25, y: 0.73, k: 'floor' }, midB: { x: 0.5, y: 0.72, k: 'floor' }, midC: { x: 0.75, y: 0.73, k: 'floor' }, floorL2: { x: 0.3, y: 0.8, k: 'floor' }, floorC: { x: 0.52, y: 0.8, k: 'floor' }, floorR2: { x: 0.7, y: 0.8, k: 'floor' } },
     rabbit:  { wallL: { x: 0.33, y: 0.37, k: 'wall' }, wallR: { x: 0.67, y: 0.37, k: 'wall' }, backL: { x: 0.18, y: 0.64, k: 'back', s: 0.95 }, backC: { x: 0.41, y: 0.63, k: 'back', s: 0.92 }, backR: { x: 0.82, y: 0.64, k: 'back', s: 0.95 }, floorL: { x: 0.11, y: 0.83, k: 'floor' }, floorR: { x: 0.89, y: 0.83, k: 'floor' }, dish: { x: 0.72, y: 0.87, k: 'dish' }, rug: { x: 0.5, y: 0.965, k: 'rug' }, deco: { x: 0.3, y: 0.92, k: 'floor' }, deco2: { x: 0.8, y: 0.93, k: 'floor' } , cab: { x: 0.5, y: 0.625, k: 'cab' }, wallM1: { x: 0.5, y: 0.2, k: 'wall' }, back2: { x: 0.3, y: 0.64, k: 'back', s: 0.95 }, back3: { x: 0.62, y: 0.64, k: 'back', s: 0.95 }, midA: { x: 0.2, y: 0.75, k: 'floor' }, midB: { x: 0.4, y: 0.74, k: 'floor' }, midC: { x: 0.6, y: 0.74, k: 'floor' }, midD: { x: 0.8, y: 0.75, k: 'floor' }, floorL2: { x: 0.27, y: 0.83, k: 'floor' }, floorC: { x: 0.5, y: 0.83, k: 'floor' }, floorR2: { x: 0.73, y: 0.83, k: 'floor' } },
   };
 

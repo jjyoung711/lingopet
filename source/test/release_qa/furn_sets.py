@@ -13,17 +13,18 @@ if SHOTS: a.remove('--shots'); os.makedirs(SHOTS, exist_ok=True)
 SHOP = '--shop' in a; FEED = '--feed' in a; SIM = int(a.pop(a.index('--sim') + 1)) if '--sim' in a else 0; a[:] = [x for x in a if x not in ('--shop', '--sim', '--feed')]
 PETS = a or ['golden', 'british', 'hamster', 'djungarian', 'lop']; K = 'korean-study-guest-v1'
 STYLES = ['basic', 'royal', 'princess', 'space', 'modern', 'gothic', 'baroque', 'dancheong', 'brick_pop', 'cozy_cabin', 'pure_white', 'jungle_haven']
-OWN = {'dog': ['house', 'bed', 'bowls', 'toybox', 'rug', 'lamp'], 'cat': ['house', 'bed', 'tower', 'scratcher', 'bowls', 'toy', 'toybox'],
-       'hamster': ['house', 'wheel', 'bowl', 'tunnel', 'sandbath', 'bed', 'toybox'], 'rabbit': ['house', 'bed', 'hay', 'tunnel', 'bowls', 'litter', 'toybox']}
+OWN = {'dog': ['house', 'bed', 'bowls', 'toybox', 'rug', 'lamp'], 'cat': ['house', 'bed', 'tower', 'scratcher', 'bowls', 'toy', 'toybox', 'rug', 'lamp'],
+       'hamster': ['house', 'wheel', 'bowl', 'tunnel', 'sandbath', 'bed', 'toybox', 'rug', 'lamp'], 'rabbit': ['house', 'bed', 'hay', 'tunnel', 'bowls', 'litter', 'toybox', 'rug', 'lamp']}
 ROOM = """()=>[...document.querySelectorAll('.pr-stage .f-item[data-id]')].map(e=>{const r=e.getBoundingClientRect(),p=e.querySelector('svg.fimg,img,svg')?.getBoundingClientRect();
   return {id:e.dataset.id,line:e.dataset.line||'',slot:e.dataset.slot,k:e.dataset.k,box:[r.x,r.y,r.width,r.height].map(Math.round),pic:p?[p.width,p.height].map(Math.round):null}})"""
 SAVE = "([k,sp])=>{const S=JSON.parse(localStorage.getItem(k)),h=(S.home||{})[sp];return h?Object.fromEntries(Object.entries(h.items).map(([id,v])=>[id,v.slot||null])):null}"
 def overlap(a, b):
     w = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]); h = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
     return max(0, w) * max(0, h) / max(1, min(a[2] * a[3], b[2] * b[3]))
-WANT = {'dog': {'house': 12, 'bed': 12, 'bowls': 12, 'toybox': 12, 'rug': 12, 'lamp': 12}, 'cat': {'house': 12, 'bed': 12, 'tower': 12, 'scratcher': 12, 'bowls': 12, 'toy': 12, 'toybox': 12},
-        'hamster': {'house': 12, 'wheel': 12, 'bottle': 4, 'bowl': 12, 'tunnel': 12, 'sandbath': 12, 'bed': 12, 'toybox': 12}, 'rabbit': {'house': 12, 'bed': 12, 'hay': 12, 'tunnel': 12, 'bowls': 12, 'litter': 12, 'toybox': 12}}
-BUY = {'rabbit': ['rab.toybox.cozy_cabin', 'rab.hay.gothic', 'rab.toybox.1'], 'cat': ['cat.toybox.cozy_cabin', 'cat.tower.brick_pop', 'cat.toybox.1'], 'hamster': ['ham.toybox.cozy_cabin', 'ham.wheel.jungle_haven', 'ham.bed.1']}
+WANT = {'dog': {'house': 12, 'bed': 12, 'bowls': 12, 'toybox': 12, 'rug': 12, 'lamp': 12}, 'cat': {'house': 12, 'bed': 12, 'tower': 12, 'scratcher': 12, 'bowls': 12, 'toy': 12, 'toybox': 12, 'rug': 12, 'lamp': 12},
+        'hamster': {'house': 12, 'wheel': 12, 'bottle': 4, 'bowl': 12, 'tunnel': 12, 'sandbath': 12, 'bed': 12, 'toybox': 12, 'rug': 12, 'lamp': 12}, 'rabbit': {'house': 12, 'bed': 12, 'hay': 12, 'tunnel': 12, 'bowls': 12, 'litter': 12, 'toybox': 12, 'rug': 12, 'lamp': 12}}
+BUY = {'rabbit': ['rab.toybox.cozy_cabin', 'rab.hay.gothic', 'rab.toybox.1', 'rab.rug.cozy_cabin', 'rab.lamp.gothic'], 'cat': ['cat.toybox.cozy_cabin', 'cat.tower.brick_pop', 'cat.toybox.1', 'cat.rug.1', 'cat.lamp.brick_pop'],
+       'hamster': ['ham.toybox.cozy_cabin', 'ham.wheel.jungle_haven', 'ham.bed.1', 'ham.rug.4', 'ham.lamp.modern']}
 STATE = "([k,sp])=>{const S=JSON.parse(localStorage.getItem(k)),h=(S.home||{})[sp];return {coins:S.coins.balance,items:h?Object.fromEntries(Object.entries(h.items).map(([id,v])=>[id,v.slot||null])):{}}}"
 async def fresh(pg, br, sp, coins=None):
     await pg.evaluate(mx.SETUP, [K, br, sp, 'young', 'none', 'baseline'])
@@ -37,10 +38,13 @@ async def catalogue(pg, sp, tag, bad):
         got = [x for x in dump if x[2] == ln and x[3]]
         if len(got) != n or len({x[4] for x in got}) != n: bad.append(f'{tag}: {ln} has {len(got)} products in {len({x[4] for x in got})} styles, want {n}')
     for x in dump:
-        if x[2] == 'toybox' and x[5] != (45 if x[4] == 'basic' else 90): bad.append(f'{tag}: {x[0]} costs {x[5]}')
+        want = {'toybox': 90, 'rug': 100, 'lamp': 110}.get(x[2])
+        if want and x[5] != (want // 2 if x[4] == 'basic' else want): bad.append(f'{tag}: {x[0]} costs {x[5]}')
     return {x[0]: x for x in dump}
 async def shop(pg, br, sp, bad):
-    tag = f'{br} shop'; await fresh(pg, br, sp, 1000); cat = await catalogue(pg, sp, tag, bad); before = await saved(pg, sp)
+    tag = f'{br} shop'; await fresh(pg, br, sp, 1000); cat = await catalogue(pg, sp, tag, bad)
+    if sp == 'rabbit': await pg.evaluate("()=>{const P=window.__pet;P.S.coins.balance+=20;P.buyFurn('rab.mat','t:mat');P.placeFurn('rab.mat','rug')}")      # the old Small Floor Mat sits on the rug spot
+    before = await saved(pg, sp)
     await pg.evaluate("()=>document.querySelector('.pr-hud > .pr-nav button[data-k=\"shop\"]').click()"); await pg.wait_for_timeout(900)
     await pg.evaluate("()=>document.querySelector('.sh-tabs [data-k=\"furniture\"]').click()"); await pg.wait_for_timeout(700); spent = 0
     for fid in BUY[sp]:
@@ -55,6 +59,9 @@ async def shop(pg, br, sp, bad):
     if now['coins'] != before['coins'] - spent: bad.append(f'{tag}: coins {before["coins"]} -> {now["coins"]}, spent {spent}')
     for fid in BUY[sp]:
         if fid not in now['items']: bad.append(f'{tag}: {fid} not owned after buying')
+    if sp == 'rabbit':
+        await pg.evaluate("()=>window.__pet.placeFurn('rab.rug.cozy_cabin','rug')"); now = await saved(pg, sp)
+        if now['items'].get('rab.rug.cozy_cabin') != 'rug' or 'rab.mat' not in now['items'] or now['items']['rab.mat']: bad.append(f'{tag}: rug on the rug spot should send the old mat to storage, still owned: {now["items"].get("rab.rug.cozy_cabin")}, mat {now["items"].get("rab.mat", "gone")}')
     await pg.reload(wait_until='domcontentloaded'); await pg.wait_for_timeout(1200); await mx.enter(pg); await pg.wait_for_timeout(1500)
     room = {r['id']: r['slot'] for r in await pg.evaluate(ROOM)}; after = await pg.evaluate(STATE, [K, sp])
     if after != now: bad.append(f'{tag}: the save changed over a reload: {now} -> {after}')
@@ -119,6 +126,10 @@ async def main():
                 for r in room:
                     if not r['pic'] or min(r['pic']) < 8: bad.append(f'{tag}: {r["id"]} has no picture')
                 over = [(x['id'], y['id'], round(overlap(x['box'], y['box']), 2)) for i, x in enumerate(room) for y in room[i + 1:] if 'rug' not in (x['k'], y['k']) and overlap(x['box'], y['box']) > .35]
+                if any(r['line'] == 'lamp' for r in room):
+                    on = await pg.evaluate("()=>{window.__lampTap();const s=window.__furnState();return [s.lit.length,s.glows]}"); await pg.wait_for_timeout(250)
+                    off = await pg.evaluate("()=>{window.__lampTap();const s=window.__furnState();return [s.lit.length,s.glows]}")
+                    if on != [1, 1] or off != [0, 0]: bad.append(f'{tag}: lamp on/off gave {on} then {off}')
                 tb = next((r for r in room if r['line'] == 'toybox'), None); opened = None
                 if tb:
                     x, y = tb['box'][0] + tb['box'][2] / 2, tb['box'][1] + tb['box'][3] * .6
