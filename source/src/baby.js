@@ -116,8 +116,11 @@
     /* 산책: 산책 화면의 6×6 시트 모양 그대로 — 리드줄은 목(하네스) 고리에서 */
     function walk(id, k) { const kk = K(id, k), m = metaOf(kk); return Object.assign({ baby: true }, m.walk, { img: m.walk.img || `baby/${kk}-w.webp` }); }
     /* 응원: 한 장(_pack)에서 포즈 칸 */
+    /* 선명한 응원 그림(닷): 한 줄에 다섯 칸(512px) — 원래 256px 칸과 같은 자리·크기에 2배 밀도로 그림. 그림 관문에서 지금 그림보다 나빠지지 않은 것만 연결 */
+    const CHEER_HD = { 'panda@y': 'cheer/panda-y.webp', red_panda: 'cheer/red_panda-b.webp', 'white_poodle@y': 'cheer/white_poodle-y.webp', white_poodle: 'cheer/white_poodle-b.webp' };
     function cheer(id) {
-      const m = metaOf(K(id)), S = m.cell, cell = (f) => [S, S, (f % m.cols) * S, Math.floor(f / m.cols) * S], out = { _pack: m.src, _size: [m.cols * S, m.rows * S] };
+      const kk = K(id), m = metaOf(kk), S = m.cell, cell = (f) => [S, S, (f % m.cols) * S, Math.floor(f / m.cols) * S], out = { _pack: m.src, _size: [m.cols * S, m.rows * S] };
+      if (CHEER_HD[kk]) { const hd = { _pack: CHEER_HD[kk], _size: [5 * S, S] }; ['muscle', 'win', 'pom', 'jump', 'cheer'].forEach((k, i) => { hd[k] = [S, S, i * S, 0]; }); return hd; }
       Object.entries(m.cheer).forEach(([k, f]) => { out[k] = cell(f); }); return out;
     }
     /* DJ: 반 박마다 한 칸 */

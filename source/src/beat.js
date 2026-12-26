@@ -60,7 +60,7 @@
         (im.decode ? im.decode() : new Promise((ok) => { im.onload = ok; })).then(() => { if (el) { fig.style.backgroundImage = `url(${meta.img})`; el.classList.remove('loading'); } }, () => { console.warn('DJ: picture failed', meta.img); });
         el.classList.toggle('baby', !!meta.baby); if (meta.baby) { fig.style.backgroundSize = Baby.djSize(id); disc.style.display = 'none'; } else { fig.style.backgroundSize = ''; disc.style.display = ''; }
         { /* 카피바라·판다·레서판다·흰 푸들은 칸 안에 작게 그려져 있어 다른 품종보다 작게 나옴 → 발밑 기준으로 키움 [청년기, 유아기] */
-          const small = { capybara: [1.28, 1.44], panda: [1.29, 1.4], red_panda: [1.2, 1.41], white_poodle: [1.38, 1.26] }[id], bx = el.querySelector('.dj-box');
+          const small = { capybara: [1.28, 1.52], panda: [1.29, 1.4], red_panda: [1.28, 1.48], white_poodle: [1.23, 1.24] }[id], bx = el.querySelector('.dj-box');      // 기준: 몸 높이를 다른 18품종의 가운데 값에(너비는 최대까지만)
           if (bx) { bx.style.transformOrigin = '50% 100%'; bx.style.transform = small ? `translateX(-50%) scale(${small[typeof Baby !== 'undefined' && Baby.stage && Baby.stage() === 'baby' ? 1 : 0]})` : ''; } }
         if (meta.discR) { disc.style.left = (meta.discR[0] / 256 * 100) + '%'; disc.style.top = (meta.discR[1] / 256 * 100) + '%'; }
         window.__dj = { id, ok: true, get f() { return f; } };

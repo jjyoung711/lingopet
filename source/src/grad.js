@@ -10,13 +10,25 @@
     const CSW = { navy: ['#22325E', '#22325E'], pink: ['#E68DB9', '#E68DB9'], black: ['#26272B', '#26272B'], whiteNavy: ['#F5F1E8', '#22325E'], whitePink: ['#F5F1E8', '#E68DB9'] };
     const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     const T = (b) => 'grad/t-' + b + '.webp', CL = (b) => 'grad/c-' + b + '.webp';
-    const GC_BIG = { capybara: 1.43, red_panda: 1.21, white_poodle: 1.18 }, GF_BIG = { capybara: 1.34, panda: 1.39, red_panda: 1.3, white_poodle: 1.38 };      // 교실 · 비행: 이 품종들은 그림 칸 안에 작게 그려져 있어 다른 품종보다 작게 나옴 → 발밑 기준으로 키움
+    const GC_BIG = { capybara: [1.43, 0.176], panda: [1.36, 0.176], red_panda: [1.49, 0.172], white_poodle: [1.19, 0.24] }, GF_BIG = { capybara: [1.27, 1.38, 1.5], panda: [1.36, 1.38, 1.47], red_panda: [1.35, 1.35, 1.47], white_poodle: [1.2, 1.25, 1.47] };      // 교실 · 비행: 이 품종들은 그림 칸 안에 작게 그려져 있어 다른 품종보다 작게 나옴 → 아래 gcell·fcell이 상자 안에서 그림만 키움
     const pos = (n, i) => (n > 1 ? (i / (n - 1)) * 100 : 0);
     const cellCss = (url, cols, rows, c, r) => `background-image:url(${url});background-size:${cols * 100}% ${rows * 100}%;background-position:${pos(cols, c)}% ${pos(rows, r)}%`;
     const WALK3 = ['greyhound'];      // 204단계: 여행 칸 boardWalk 자리에 셋째 걸음 컷이 들어 있는 펫 (build/grad_override.py)
     const TR = { boardWalk: [0, 0], boardStep: [1, 0], peek: [2, 0], wave: [3, 0], portrait: [0, 1], walkA: [1, 1], walkB: [2, 1], framed: [3, 1] };
     const tcell = (b, k) => cellCss(T(b), 4, 2, TR[k][0], TR[k][1]);
+    /* 비행: 카피바라·판다·레서판다·흰 푸들은 여행 칸 안에 작게(몸이 칸의 60~75%), 발밑 빈칸 15%로 그려져 있음(다른 품종 91%·4%)
+       → 같은 상자 안에서 그림만 키우고(가운데 기준) 발을 다른 품종과 같은 높이(상자 바닥에서 4%)에 둠. 상자 크기·움직임(상자 기준 %)은 그대로 [걷기, 오르기, 창문] */
+    const GF_I = { walkA: 0, walkB: 0, boardWalk: 0, boardStep: 1, peek: 2, wave: 2 };
+    const fcell = (b, key) => {
+      const k = (GF_BIG[breedOf(b)] || [])[GF_I[key]]; if (!k) return tcell(b, key);
+      const [c, r] = TR[key];
+      return `background-image:url(${T(b)});background-size:${400 * k}% ${200 * k}%;background-position:${(((1 - k) / 2 - c * k) / (1 - 4 * k) * 100).toFixed(2)}% ${((0.96 + 0.15 * k - k - r * k) / (1 - 2 * k) * 100).toFixed(2)}%`;
+    };
     const ccell = (b, row, color) => cellCss(CL(b), 5, 5, Math.max(0, COLORS.indexOf(color)), row);      // row 0 듣기 · 1 준비 · 2 동작 · 3 마무리
+    /* 교실·재킷 미리보기: 카피바라·판다·레서판다·흰 푸들은 교실 칸 안에 작게(몸이 칸의 59~66%), 몸 아래 빈칸 17~24%로 그려져 있음(다른 품종 91%·4%)
+       → 같은 상자 안에서 그림만 키움(가운데·몸 아래 기준, 너비는 다른 품종 최대까지). 상자째 키우면 자리 틀에 머리가 잘림 [배율, 몸 아래 빈칸] */
+    const gcPos = (b, c, r) => { const z = GC_BIG[breedOf(b)]; if (!z) return `${pos(5, c)}% ${pos(5, r)}%`; const [k, g] = z; return `${(((1 - k) / 2 - c * k) / (1 - 5 * k) * 100).toFixed(2)}% ${((0.961 + g * k - k - r * k) / (1 - 5 * k) * 100).toFixed(2)}%`; };
+    const gcell = (b, r, color) => { const z = GC_BIG[breedOf(b)]; return z ? `background-image:url(${CL(b)});background-size:${500 * z[0]}% ${500 * z[0]}%;background-position:${gcPos(b, Math.max(0, COLORS.indexOf(color)), r)}` : ccell(b, r, color); };
     const framed = (b) => cellCss(CL(b), 5, 5, 0, 4);
     function packCss(pk, name) {
       const P = M.pack[pk], r = P.r[name], [W, H] = P.size;
@@ -253,7 +265,7 @@
         buy.classList.toggle('dim', !!short); buy.setAttribute('aria-disabled', short ? 'true' : 'false');
       };
       const paintCol = () => {
-        q('.gt-prev').setAttribute('style', ccell(b, 0, color)); q('.gt-prev').setAttribute('aria-label', `${D.name} in a ${CNAME[color]} jacket`); q('.gt-cn').textContent = CNAME[color];
+        q('.gt-prev').setAttribute('style', gcell(b, 0, color)); q('.gt-prev').setAttribute('aria-label', `${D.name} in a ${CNAME[color]} jacket`); q('.gt-cn').textContent = CNAME[color];
         O.el.querySelectorAll('.gt-sw button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.c === color)));
       };
       O.el.querySelectorAll('.gt-sw button').forEach((x) => x.addEventListener('click', () => { Sound.tap(); color = x.dataset.c; paintCol(); }));
@@ -283,9 +295,9 @@
       const later = (f, ms) => timers.push(setTimeout(f, ms));
       const FL = M.sheets.flightcab.flight, BG = (k) => { const r = M.backdrops[k], q = FL[2] / 2048; return sheetCss('flightcab', [FL[0] + r[0] * q, FL[1] + r[1] * q, r[2] * q, r[3] * q]); };      // 비행 배경 4장 + 기내 창문 = flightcab.webp 한 장
       const el = h('div', 'gf' + (rm ? ' rm' : ''), `<div class="gf-blur"></div><div class="gf-st" role="img" aria-label="${esc(g.name)} flies to Seoul, Korea">
-          <div class="gf-sc dep on"><i class="gf-bg" style="${BG('depart')}"></i><i class="gf-pl gf-board-plane" style="${packCss('kit', 'planeBoard')}"></i><i class="gf-pet gf-walk" style="${tcell(b, 'walkA')}"></i><i class="gf-pet gf-climb" style="${tcell(b, 'boardStep')}" hidden></i></div>
+          <div class="gf-sc dep on"><i class="gf-bg" style="${BG('depart')}"></i><i class="gf-pl gf-board-plane" style="${packCss('kit', 'planeBoard')}"></i><i class="gf-pet gf-walk" style="${fcell(b, 'walkA')}"></i><i class="gf-pet gf-climb" style="${fcell(b, 'boardStep')}" hidden></i></div>
           <div class="gf-sc sky"><i class="gf-bg gf-pan" style="${BG('sky')}"></i><i class="gf-bg gf-cl2" style="${BG('sky')}"></i><i class="gf-pl gf-cruise-plane" style="${packCss('kit', 'planeCruise')}"></i></div>
-          <div class="gf-sc cab"><div class="gf-cz"><i class="gf-bg" style="${sheetCss('flightcab', M.sheets.flightcab.cabin)}"></i><div class="gf-glass"><i class="gf-face" style="${tcell(b, 'peek')}"></i><i class="gf-sheen"></i></div></div></div>
+          <div class="gf-sc cab"><div class="gf-cz"><i class="gf-bg" style="${sheetCss('flightcab', M.sheets.flightcab.cabin)}"></i><div class="gf-glass"><i class="gf-face" style="${fcell(b, 'peek')}"></i><i class="gf-sheen"></i></div></div></div>
           <div class="gf-sc gf-approach"><i class="gf-bg gf-pan2" style="${BG('approach')}"></i><i class="gf-pl gf-approach-plane" style="${packCss('kit', 'planeCruise')}"></i></div>
           <div class="gf-sc land"><i class="gf-bg" style="${BG('land')}"></i><i class="gf-sh"></i><i class="gf-pl gf-land-plane" style="${packCss('kit', 'planeLand')}"></i><i class="gf-dust d1"></i><i class="gf-dust d2"></i><i class="gf-dust d3"></i></div>
           <p class="gf-msg" role="status" aria-live="polite"></p></div>
@@ -312,7 +324,7 @@
       // 공항: 캐리어를 끄는 두 발 보행 A/B (0.2초씩), 펫+캐리어 한 레이어로 오른쪽 → 계단 첫 단 → 계단 컷으로 바꿔 문까지
       const walk = q('.gf-walk'), climb = q('.gf-climb'); let ab = 0;
       const WSEQ = WALK3.includes(b) ? ['walkA', 'walkB', 'boardWalk', 'walkB'] : ['walkA', 'walkB'];      // 204단계: 세 컷 걸음이 있는 펫은 A→B→C→B
-      const walkT = setInterval(() => { ab = (ab + 1) % WSEQ.length; walk.setAttribute('style', tcell(b, WSEQ[ab])); }, M.suitcaseWalk.frameDurationMs || 200);
+      const walkT = setInterval(() => { ab = (ab + 1) % WSEQ.length; walk.setAttribute('style', fcell(b, WSEQ[ab])); }, M.suitcaseWalk.frameDurationMs || 200);
       const A = (n, kf, o) => { try { return n.animate(kf, Object.assign({ fill: 'forwards' }, o)); } catch (e) { return null; } };
       const start = () => {
         if (rm) {      // 모션 줄이기: 출발 정지 화면 → 서울 도착 정지 화면 → 완료
@@ -338,7 +350,7 @@
         later(() => {
           scene('cab'); A(q('.gf-cz'), [{ transform: 'scale(.9)' }, { transform: 'scale(1.06)' }], { duration: 2200, easing: 'ease-out' });
           const f = q('.gf-face'); A(f, [{ transform: 'translateY(62%)' }, { transform: 'translateY(62%)', offset: 0.25 }, { transform: 'translateY(-5%)', offset: 0.8 }, { transform: 'translateY(0)' }], { duration: 1100, easing: 'ease-out' });
-          later(() => { f.setAttribute('style', f.getAttribute('style').replace(/background-image[^;]*;background-size[^;]*;background-position[^;]*/, tcell(b, 'wave'))); }, 1300);
+          later(() => { f.setAttribute('style', f.getAttribute('style').replace(/background-image[^;]*;background-size[^;]*;background-position[^;]*/, fcell(b, 'wave'))); }, 1300);
         }, 4400);
         later(() => { scene('gf-approach'); A(q('.gf-pl.gf-approach-plane'), [{ transform: 'translate(-80%, -40%) rotate(4deg) scale(1)' }, { transform: 'translate(110%, 70%) rotate(7deg) scale(.82)' }], { duration: 2000, easing: 'ease-in-out' }); }, 6600);
         later(() => {
@@ -353,7 +365,6 @@
       };
       // 지금 펫의 여행 컷·배경만 읽음. 늦거나 실패해도 2.5초 뒤에는 시작 (그림 없이도 끝까지 감)
       let go = false; const begin = () => { if (go || ended) return; go = true; start(); };
-      { const big = GF_BIG[breedOf(b)]; if (big) el.querySelectorAll('.gf-face, .gf-pet').forEach((p) => { p.style.transformOrigin = '50% 100%'; p.style.scale = big; }); }
       preload([T(b), 'grad/flightcab.webp', 'grad/kit.webp'], 2500).then(begin); setTimeout(begin, 2600);
       window.__gradFly = { gid, el, finish };
     }
@@ -375,7 +386,7 @@
           const here = fin.filter((g) => Math.floor(g.seat / GC.seats) === cls), bySeat = new Map(here.map((g) => [g.seat % GC.seats, g]));
           sec.innerHTML = `<div class="gc-sc"><div class="gc-room"><i class="gc-bg"></i><i class="gc-owl" aria-hidden="true"></i>
               ${RM.seats.map((s, i) => { const g = bySeat.get(i); if (!g) return ''; const L0 = s.centerX - s.petSize / 2;
-                return `<button class="gc-seat" type="button" data-i="${i}" aria-label="${nameOf(g)}, ${esc(breedName(g.breed))}, seat ${i + 1}" style="left:${(L0 / RW) * 100}%;top:${(s.petTop / RH) * 100}%;width:${(s.petSize / RW) * 100}%;height:${((s.clipY - s.petTop) / RH) * 100}%"><i class="gc-pet" style="height:${(s.petSize / (s.clipY - s.petTop)) * 100}%;${ccell(g.breed, 0, g.color)};${GC_BIG[breedOf(g.breed)] ? `scale:${GC_BIG[breedOf(g.breed)]};transform-origin:50% 100%;` : ''}animation-delay:-${(hash(g.gid) % 3000) / 1000}s"></i></button>
+                return `<button class="gc-seat" type="button" data-i="${i}" aria-label="${nameOf(g)}, ${esc(breedName(g.breed))}, seat ${i + 1}" style="left:${(L0 / RW) * 100}%;top:${(s.petTop / RH) * 100}%;width:${(s.petSize / RW) * 100}%;height:${((s.clipY - s.petTop) / RH) * 100}%"><i class="gc-pet" style="height:${(s.petSize / (s.clipY - s.petTop)) * 100}%;${gcell(g.breed, 0, g.color)};animation-delay:-${(hash(g.gid) % 3000) / 1000}s"></i></button>
                   <span class="gc-nm" style="left:${(s.centerX / RW) * 100}%;top:${((s.desk[1] + s.desk[3] * 0.62) / RH) * 100}%">${nameOf(g)}</span>`; }).join('')}</div></div><div class="gc-head"><button class="icon-btn gc-prev" type="button" aria-label="Previous class" ${cls <= 0 ? 'disabled' : ''}>‹</button><b class="gc-cls" aria-live="polite">Class ${cls + 1} · ${here.length}/${GC.seats}</b><button class="icon-btn gc-next" type="button" aria-label="Next class" ${cls >= classes - 1 ? 'disabled' : ''}>›</button></div>`;
           sec.querySelector('.gc-prev').addEventListener('click', () => { if (cls > 0) { Sound.tap(); cls--; draw(); } });
           sec.querySelector('.gc-next').addEventListener('click', () => { if (cls < classes - 1) { Sound.tap(); cls++; draw(); } });
@@ -401,7 +412,7 @@
               if (t < p.until || !p.el) return;
               if (!p.seq || p.k >= p.seq.length) { p.seq = p.plan(); p.k = 0; }
               const [ph, ms] = p.seq[p.k++]; p.until = t + ms;
-              p.el.style.backgroundPosition = `${pos(5, Math.max(0, COLORS.indexOf(p.g.color)))}% ${pos(5, ROW[ph])}%`;
+              p.el.style.backgroundPosition = gcPos(p.g.breed, Math.max(0, COLORS.indexOf(p.g.color)), ROW[ph]);
             });
           };
           oNext = performance.now() + OD[0]; loop = L.every(tick, 100);

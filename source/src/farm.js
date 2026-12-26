@@ -184,7 +184,7 @@
             land.appendChild(sb); }
           let alive = true, seq = 0, hold = null, inflight = false, lastCell = -1, lastAct = 'till', tipI = -1, tipT = 0, toastT = 0, fxT = 0, homeT = 0, pk = petKey();
           { /* 이 동물들은 농장 그림 칸 안에 작게 그려져 있어 다른 품종보다 작게 나옴 → 칸 자체를 키움 (도구가 밭에 닿는 자리는 칸 크기로 계산되므로 그대로 맞음) */
-            const big = { 'capybara-baby': 1.36, 'panda-baby': 1.33, 'red_panda-baby': 1.31, 'white_poodle-baby': 1.34, 'white_poodle-young': 1.34 }[pk];
+            const big = { 'capybara-baby': 1.44, 'panda-baby': 1.44, 'red_panda-baby': 1.37, 'white_poodle-baby': 1.25, 'capybara-young': 1.3, 'panda-young': 1.27, 'red_panda-young': 1.16, 'white_poodle-young': 1.3 }[pk];      // 기준: 서 있는 몸 높이를 다른 18품종의 가운데 값에, 너비는 다른 품종 최대까지만(레서판다는 꼬리 때문에 너비에서 멈춤)
             if (big) petEl.style.width = `calc(clamp(72px, 23%, 95px) * ${big})`; }
           const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
