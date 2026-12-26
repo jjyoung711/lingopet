@@ -420,7 +420,7 @@ button{font:inherit;color:inherit;-webkit-user-select:none;user-select:none;touc
 
 /* 가입 */
 .join{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:16px 0 28px}
-.join.enter-j{animation:slide-in .4s cubic-bezier(.2,.8,.3,1) both}
+.join.enter-j{animation:slide-in .4s cubic-bezier(.2,.8,.3,1) backwards}      /* both 로 두면 끝난 뒤에도 transform 이 남아, 떠 있는 단추(position:fixed)가 화면이 아니라 긴 목록을 기준으로 놓임 */
 .j-dots{display:flex;justify-content:center;gap:8px}
 .j-dots i{width:28px;height:8px;border-radius:99px;background:#E6E9EC}
 .j-dots i.on{background:var(--mint)}
@@ -703,11 +703,11 @@ em.neg,b.neg{color:var(--red-deep);font-style:normal}
 /* 228단계: 코인 표시 = 누르는 단추가 아님 */
 .me-chip{pointer-events:none;cursor:default}
 
-/* 300단계: 가입 — 펫을 고르면 'Choose this pet' 단추가 화면 아래 가운데에 떠 있음 */
-.join .j-next.j-float{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);margin:0;box-shadow:0 10px 26px rgba(30,40,60,.22),0 4px 0 rgba(0,0,0,.12);animation:j-float-in .28s cubic-bezier(.2,1.5,.4,1)}
-@keyframes j-float-in{from{transform:translate(-50%,24px);opacity:0}}
+/* 300단계 → 12.77.46: 펫을 고르면 'Choose this pet' 단추가 화면 한가운데에 뜸 (목록 맨 아래까지 내려가 찾지 않게) */
+.join .j-next.j-float{position:fixed;left:50%;top:50%;z-index:60;transform:translate(-50%,-50%);margin:0;box-shadow:0 10px 26px rgba(30,40,60,.22),0 4px 0 rgba(0,0,0,.12);animation:j-float-in .28s cubic-bezier(.2,1.5,.4,1)}
+@keyframes j-float-in{from{transform:translate(-50%,calc(-50% + 24px));opacity:0}}
 .join .j-breeds{padding-bottom:84px}
-.join .j-next.j-float:active{transform:translate(-50%,2px)}
+.join .j-next.j-float:active{transform:translate(-50%,calc(-50% + 2px))}
 /* ───────── 간격 반복 표시 ───────── */
 .pr-dots{display:inline-flex;gap:4px;vertical-align:middle}
 .pr-dots i{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #CFE9E0}
@@ -1347,6 +1347,10 @@ button.pr-g:active{transform:translateY(1px)}
 .app[data-screen="room"] .logo{max-width:var(--logo-max,none);flex:0 1 auto;margin-right:auto;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px -3px rgba(40,30,20,.4)}
 .app[data-screen="room"] .logo .pr-state{width:24px;height:24px;flex:none}
 .app[data-screen="room"] .logo .pr-state svg{width:24px;height:24px}
+.app[data-screen="room"] .logo.tight{position:relative;padding:5px 8px}      /* 긴 이름: 기분 얼굴을 칸 모서리로 올려 글씨 자리를 넓힘 */
+.app[data-screen="room"] .logo.tight .pr-state{position:absolute;top:-7px;right:-5px;width:18px;height:18px}
+.app[data-screen="room"] .logo.tight .pr-state svg{width:18px;height:18px}
+.app[data-screen="room"] #titleText.fit2{white-space:normal!important;overflow-wrap:anywhere;word-break:break-all;line-height:1.12;text-align:center;text-overflow:clip}
 .room.pr.full{position:static;flex:1;padding:0;gap:0}
 .pr-room{position:absolute;inset:0;z-index:1;overflow:hidden;background:#E8DAC2;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .pr-room.bath3{touch-action:none}
@@ -4055,19 +4059,17 @@ svg.il.zv image{image-rendering:auto}
 .gt-sum div{background:#F3F6F4;border-radius:12px;padding:6px 4px}.gt-sum dt{font:800 11px/1.2 var(--font-ui);color:#6B7672}.gt-sum dd{margin:3px 0 0;font:900 17px/1.2 var(--font-ui);display:flex;align-items:center;justify-content:center;gap:3px}
 .gt-sum dd .coin,.gt-sum dd svg{width:18px;height:18px}
 .gt-jk{margin:4px 0 8px;padding:8px;border-radius:16px;background:#F6F3FB}
-.gt-jk>b{display:block;font:900 14px/1.2 var(--font-ui);margin-bottom:6px}.gt-jk>b small{font-weight:800;color:#2FA07F;margin-left:4px}
 .gt-jrow{display:flex;align-items:center;justify-content:center;gap:10px}
 .gt-prev{width:92px;height:92px;flex:none;background-repeat:no-repeat}
 .gt-sw{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .gt-sw button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;background:linear-gradient(90deg,var(--s) 0 22%,var(--b) 22% 78%,var(--s) 78%);box-shadow:0 0 0 2px #D5D9DD}
 .gt-sw button[aria-checked="true"]{box-shadow:0 0 0 3px #2FC09A,0 3px 8px -2px rgba(0,0,0,.35);transform:scale(1.08)}
-.gt-cn{display:block;margin-top:4px;font:800 12px/1.2 var(--font-ui);color:#5B6663}
 .gt-need{margin:4px 0;color:#C0392B;font:900 15px/1.3 var(--font-ui)}
 .gt-need.nope{animation:j-nope .4s}
-.gt-btns{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:8px}
-.gt-btns .ghost{border:2px solid #D6DEDA;border-radius:16px;background:#fff;font:900 16px/1 var(--font-ui);color:#3E4946;cursor:pointer;padding:14px 6px}
-.gt-btns .cta{font-size:15px;padding:14px 8px;line-height:1.2}
-.gt-btns .cta.dim{opacity:.5}
+.gt-acts{display:flex;align-items:stretch;gap:6px;margin-top:6px}      /* 티켓 바로 아래: Later · 코인 200 (사는 단추) */
+.gt-acts .ghost{border:2px solid #D6DEDA;border-radius:16px;background:#fff;font:900 15px/1 var(--font-ui);color:#3E4946;cursor:pointer;padding:10px 12px;white-space:nowrap}
+.gt-acts .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:900 22px/1 var(--font-ui);padding:10px 14px}.gt-acts .cta svg,.gt-acts .cta img,.gt-acts .cta .coin{width:22px;height:22px}
+.gt-acts .cta.dim{opacity:.5}
 /* 사진 모아 보기 · 학생 자세히 */
 .gd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,150px));justify-content:center;gap:10px;margin:4px 0 12px}      /* 사진이 한두 장이어도 가운데 */
 .gd-fig{margin:0}.gd-fig .gp-pic{aspect-ratio:1;height:auto;--gw:110px}.gd-fig figcaption{display:flex;flex-direction:column;gap:1px;margin-top:4px}.gd-fig figcaption b{font:900 14px/1.2 var(--font-ui)}.gd-fig figcaption small{font:700 11px/1.3 var(--font-ui);color:#6B7672}
@@ -4171,8 +4173,6 @@ svg.il.zv image{image-rendering:auto}
 .gc-cls{font-size:16px;min-width:118px}
 
 /* 193단계: 비행기표 밑 가격 (동전 + 200) */
-.gt-tk .gt-price{display:inline-flex;align-items:center;gap:6px;font:900 26px/1 var(--font-ui);color:#3C2A14}
-.gt-tk .gt-price svg,.gt-tk .gt-price img,.gt-tk .gt-price .coin{width:26px;height:26px}
 /* 298단계: 개발자(연습) 모드 도구 — 코인 10,000 · 아기/청년 · 펫 바꾸기 */
 .gy-card{max-height:88dvh;overflow:auto}
 .gy-dev{display:flex;gap:8px;width:100%;justify-content:center}
@@ -13438,7 +13438,6 @@ const Pet = (() => {
       const shownN = (k) => (E.giftRoll && E.giftRoll[k] != null ? E.giftRoll[k] : inv[k]);      // 229단계: 선물 상자를 여는 동안은 올라가는 숫자
       ['food', 'water', 'shampoo'].forEach((k) => { E.btns[k].querySelector('.n').textContent = shownN(k); E.btns[k].classList.toggle('empty', !shownN(k)); });
       giftBox();
-      E.btns.clean.querySelector('.n').textContent = (vw.dust || 0) + (vw.mess || 0) || '';      // 먼지 + 오줌·똥
       if (!E.msg.classList.contains('show')) E.msg.textContent = tip();
       paintClock(vw);
       paintDeco(); renderHome();
@@ -13821,6 +13820,13 @@ const Pet = (() => {
         const kr = hud.querySelector(':scope > .korea-cta');      // 졸업한 펫이 있으면: 한국(서울 교실) = 마을지도 바로 왼쪽 (오른쪽 줄에서 뺌)
         if (kr && !kr.hidden && kr.offsetWidth) { const right = mp && mp.offsetWidth ? parseFloat(mp.style.left) : c.left - 4 - sb.offsetWidth - h.left; kr.style.right = 'auto'; kr.style.left = Math.round(right - 2 - kr.offsetWidth) + 'px'; kr.style.top = Math.round(c.top + (c.height - kr.offsetHeight) / 2 - h.top) + 'px'; }
         { const lg = document.querySelector('h1.logo'), ap = document.getElementById('app'); if (lg && ap) { const xs = [kr, mp, sb].filter((e) => e && !e.hidden && e.offsetWidth).map((e) => e.getBoundingClientRect().left); ap.style.setProperty('--logo-max', xs.length ? Math.max(56, Math.round(Math.min(...xs) - lg.getBoundingClientRect().left - 6)) + 'px' : 'none'); } }      // 323: 긴 이름은 … 로 줄여 위 줄 아이콘(한국·지도·불꽃)과 겹치지 않게
+        { const tt = document.getElementById('titleText'), lg = tt && tt.closest('.logo'); if (lg) {      // 이름을 … 로 자르지 않음: 넘치면 기분 얼굴을 칸 모서리로 올리고 → 글씨를 줄이고 → 그래도 넘치면 여러 줄로
+          const over = () => tt.scrollWidth > tt.clientWidth + 1; let fs = 16;
+          lg.classList.remove('tight'); tt.classList.remove('fit2'); tt.style.fontSize = '';
+          if (over()) lg.classList.add('tight');
+          while (over() && fs > 12) tt.style.fontSize = (--fs) + 'px';
+          if (over()) tt.classList.add('fit2');
+        } }
       }
     }
       /* Native :active is not reliable on touch when a tap is still a potential scroll.
@@ -18949,10 +18955,9 @@ const Pet = (() => {
       const O = overlay('gt', `<div class="gd-card gt-card" role="dialog" aria-modal="true" aria-labelledby="gtH"><button class="gd-x" type="button" aria-label="Close">×</button>
         <h2 id="gtH">${ICON(0, 'sm')}Graduate</h2>
         <div class="gt-top"><span class="gt-photo" style="${tcell(b, 'framed')}" role="img" aria-label="${name}'s graduation photo"><span class="gp-nm">${name}</span></span>
-          <span class="gt-tk">${ICON(2, 'tk')}<b class="gt-price" aria-label="Plane ticket: ${GC.price} coins">${coinIc()} ${GC.price}</b></span></div>
-        <div class="gt-jk"><b>Class jacket <small>free</small></b><div class="gt-jrow"><span class="gt-prev" role="img"></span><div class="gt-sw" role="radiogroup" aria-label="Class jacket color">${COLORS.map((c) => `<button type="button" role="radio" data-c="${c}" aria-label="${CNAME[c]}" style="--b:${CSW[c][0]};--s:${CSW[c][1]}"><i></i></button>`).join('')}</div></div><small class="gt-cn"></small></div>
-        <p class="gt-need" role="alert" hidden></p>
-        <div class="gt-btns"><button class="ghost gt-later" type="button">Later</button><button class="cta gt-buy" type="button">Buy ticket &amp; fly · 200 coins</button></div></div>`);
+          <span class="gt-tk">${ICON(2, 'tk')}<span class="gt-acts"><button class="ghost gt-later" type="button">Later</button><button class="cta gt-buy" type="button" aria-label="Plane ticket: ${GC.price} coins">${coinIc()} ${GC.price}</button></span></span></div>
+        <div class="gt-jk"><div class="gt-jrow"><span class="gt-prev" role="img"></span><div class="gt-sw" role="radiogroup" aria-label="Class jacket color">${COLORS.map((c) => `<button type="button" role="radio" data-c="${c}" aria-label="${CNAME[c]}" style="--b:${CSW[c][0]};--s:${CSW[c][1]}"><i></i></button>`).join('')}</div></div></div>
+        <p class="gt-need" role="alert" hidden></p></div>`);
       const q = (s) => O.el.querySelector(s), buy = q('.gt-buy'), need = q('.gt-need');
       const paintSum = () => {
         const bal = Pet.S.coins.balance, short = Math.max(0, GC.price - bal);
@@ -18960,7 +18965,7 @@ const Pet = (() => {
         buy.classList.toggle('dim', !!short); buy.setAttribute('aria-disabled', short ? 'true' : 'false');
       };
       const paintCol = () => {
-        q('.gt-prev').setAttribute('style', gcell(b, 0, color)); q('.gt-prev').setAttribute('aria-label', `${D.name} in a ${CNAME[color]} jacket`); q('.gt-cn').textContent = CNAME[color];
+        q('.gt-prev').setAttribute('style', gcell(b, 0, color)); q('.gt-prev').setAttribute('aria-label', `${D.name} in a ${CNAME[color]} jacket`);
         O.el.querySelectorAll('.gt-sw button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.c === color)));
       };
       O.el.querySelectorAll('.gt-sw button').forEach((x) => x.addEventListener('click', () => { Sound.tap(); color = x.dataset.c; paintCol(); }));
@@ -18970,10 +18975,10 @@ const Pet = (() => {
       buy.addEventListener('click', async () => {
         if (busy) return;
         if (Pet.S.coins.balance < GC.price) { try { Sound.error(); } catch (e) { /* 무시 */ } need.classList.remove('nope'); void need.offsetWidth; need.classList.add('nope'); return; }
-        busy = true; buy.classList.add('dim'); buy.textContent = 'Buying…';
+        busy = true; buy.classList.add('dim');
         const r = await Pet.graduate(color);
         if (r.ok) { try { Sound.cash(); } catch (e) { /* 무시 */ } O.close(); fly(r.gid); return; }
-        busy = false; buy.classList.remove('dim'); buy.innerHTML = 'Buy ticket &amp; fly · 200 coins'; paintSum();
+        busy = false; buy.classList.remove('dim'); paintSum();
         if (r.why === 'coins') return;
         need.hidden = false; need.textContent = r.why === 'save' ? 'Could not save. Your coins were not used. Please try again.' : r.why === 'dead' ? `${D.name} needs to be revived first.` : r.why === 'xp' ? `${D.name} needs 140 XP to graduate.` : 'Please try again.';
       });
@@ -30941,7 +30946,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.45'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.46'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

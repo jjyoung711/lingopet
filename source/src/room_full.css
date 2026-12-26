@@ -6,6 +6,10 @@
 .app[data-screen="room"] .logo{max-width:var(--logo-max,none);flex:0 1 auto;margin-right:auto;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px -3px rgba(40,30,20,.4)}
 .app[data-screen="room"] .logo .pr-state{width:24px;height:24px;flex:none}
 .app[data-screen="room"] .logo .pr-state svg{width:24px;height:24px}
+.app[data-screen="room"] .logo.tight{position:relative;padding:5px 8px}      /* 긴 이름: 기분 얼굴을 칸 모서리로 올려 글씨 자리를 넓힘 */
+.app[data-screen="room"] .logo.tight .pr-state{position:absolute;top:-7px;right:-5px;width:18px;height:18px}
+.app[data-screen="room"] .logo.tight .pr-state svg{width:18px;height:18px}
+.app[data-screen="room"] #titleText.fit2{white-space:normal!important;overflow-wrap:anywhere;word-break:break-all;line-height:1.12;text-align:center;text-overflow:clip}
 .room.pr.full{position:static;flex:1;padding:0;gap:0}
 .pr-room{position:absolute;inset:0;z-index:1;overflow:hidden;background:#E8DAC2;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .pr-room.bath3{touch-action:none}

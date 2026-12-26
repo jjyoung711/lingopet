@@ -254,10 +254,9 @@
       const O = overlay('gt', `<div class="gd-card gt-card" role="dialog" aria-modal="true" aria-labelledby="gtH"><button class="gd-x" type="button" aria-label="Close">×</button>
         <h2 id="gtH">${ICON(0, 'sm')}Graduate</h2>
         <div class="gt-top"><span class="gt-photo" style="${tcell(b, 'framed')}" role="img" aria-label="${name}'s graduation photo"><span class="gp-nm">${name}</span></span>
-          <span class="gt-tk">${ICON(2, 'tk')}<b class="gt-price" aria-label="Plane ticket: ${GC.price} coins">${coinIc()} ${GC.price}</b></span></div>
-        <div class="gt-jk"><b>Class jacket <small>free</small></b><div class="gt-jrow"><span class="gt-prev" role="img"></span><div class="gt-sw" role="radiogroup" aria-label="Class jacket color">${COLORS.map((c) => `<button type="button" role="radio" data-c="${c}" aria-label="${CNAME[c]}" style="--b:${CSW[c][0]};--s:${CSW[c][1]}"><i></i></button>`).join('')}</div></div><small class="gt-cn"></small></div>
-        <p class="gt-need" role="alert" hidden></p>
-        <div class="gt-btns"><button class="ghost gt-later" type="button">Later</button><button class="cta gt-buy" type="button">Buy ticket &amp; fly · 200 coins</button></div></div>`);
+          <span class="gt-tk">${ICON(2, 'tk')}<span class="gt-acts"><button class="ghost gt-later" type="button">Later</button><button class="cta gt-buy" type="button" aria-label="Plane ticket: ${GC.price} coins">${coinIc()} ${GC.price}</button></span></span></div>
+        <div class="gt-jk"><div class="gt-jrow"><span class="gt-prev" role="img"></span><div class="gt-sw" role="radiogroup" aria-label="Class jacket color">${COLORS.map((c) => `<button type="button" role="radio" data-c="${c}" aria-label="${CNAME[c]}" style="--b:${CSW[c][0]};--s:${CSW[c][1]}"><i></i></button>`).join('')}</div></div></div>
+        <p class="gt-need" role="alert" hidden></p></div>`);
       const q = (s) => O.el.querySelector(s), buy = q('.gt-buy'), need = q('.gt-need');
       const paintSum = () => {
         const bal = Pet.S.coins.balance, short = Math.max(0, GC.price - bal);
@@ -265,7 +264,7 @@
         buy.classList.toggle('dim', !!short); buy.setAttribute('aria-disabled', short ? 'true' : 'false');
       };
       const paintCol = () => {
-        q('.gt-prev').setAttribute('style', gcell(b, 0, color)); q('.gt-prev').setAttribute('aria-label', `${D.name} in a ${CNAME[color]} jacket`); q('.gt-cn').textContent = CNAME[color];
+        q('.gt-prev').setAttribute('style', gcell(b, 0, color)); q('.gt-prev').setAttribute('aria-label', `${D.name} in a ${CNAME[color]} jacket`);
         O.el.querySelectorAll('.gt-sw button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.c === color)));
       };
       O.el.querySelectorAll('.gt-sw button').forEach((x) => x.addEventListener('click', () => { Sound.tap(); color = x.dataset.c; paintCol(); }));
@@ -275,10 +274,10 @@
       buy.addEventListener('click', async () => {
         if (busy) return;
         if (Pet.S.coins.balance < GC.price) { try { Sound.error(); } catch (e) { /* 무시 */ } need.classList.remove('nope'); void need.offsetWidth; need.classList.add('nope'); return; }
-        busy = true; buy.classList.add('dim'); buy.textContent = 'Buying…';
+        busy = true; buy.classList.add('dim');
         const r = await Pet.graduate(color);
         if (r.ok) { try { Sound.cash(); } catch (e) { /* 무시 */ } O.close(); fly(r.gid); return; }
-        busy = false; buy.classList.remove('dim'); buy.innerHTML = 'Buy ticket &amp; fly · 200 coins'; paintSum();
+        busy = false; buy.classList.remove('dim'); paintSum();
         if (r.why === 'coins') return;
         need.hidden = false; need.textContent = r.why === 'save' ? 'Could not save. Your coins were not used. Please try again.' : r.why === 'dead' ? `${D.name} needs to be revived first.` : r.why === 'xp' ? `${D.name} needs 140 XP to graduate.` : 'Please try again.';
       });

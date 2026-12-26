@@ -38,7 +38,7 @@
 
 /* 가입 */
 .join{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:16px 0 28px}
-.join.enter-j{animation:slide-in .4s cubic-bezier(.2,.8,.3,1) both}
+.join.enter-j{animation:slide-in .4s cubic-bezier(.2,.8,.3,1) backwards}      /* both 로 두면 끝난 뒤에도 transform 이 남아, 떠 있는 단추(position:fixed)가 화면이 아니라 긴 목록을 기준으로 놓임 */
 .j-dots{display:flex;justify-content:center;gap:8px}
 .j-dots i{width:28px;height:8px;border-radius:99px;background:#E6E9EC}
 .j-dots i.on{background:var(--mint)}
@@ -321,8 +321,8 @@ em.neg,b.neg{color:var(--red-deep);font-style:normal}
 /* 228단계: 코인 표시 = 누르는 단추가 아님 */
 .me-chip{pointer-events:none;cursor:default}
 
-/* 300단계: 가입 — 펫을 고르면 'Choose this pet' 단추가 화면 아래 가운데에 떠 있음 */
-.join .j-next.j-float{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);margin:0;box-shadow:0 10px 26px rgba(30,40,60,.22),0 4px 0 rgba(0,0,0,.12);animation:j-float-in .28s cubic-bezier(.2,1.5,.4,1)}
-@keyframes j-float-in{from{transform:translate(-50%,24px);opacity:0}}
+/* 300단계 → 12.77.45: 펫을 고르면 'Choose this pet' 단추가 화면 한가운데에 뜸 (목록 맨 아래까지 내려가 찾지 않게) */
+.join .j-next.j-float{position:fixed;left:50%;top:50%;z-index:60;transform:translate(-50%,-50%);margin:0;box-shadow:0 10px 26px rgba(30,40,60,.22),0 4px 0 rgba(0,0,0,.12);animation:j-float-in .28s cubic-bezier(.2,1.5,.4,1)}
+@keyframes j-float-in{from{transform:translate(-50%,calc(-50% + 24px));opacity:0}}
 .join .j-breeds{padding-bottom:84px}
-.join .j-next.j-float:active{transform:translate(-50%,2px)}
+.join .j-next.j-float:active{transform:translate(-50%,calc(-50% + 2px))}

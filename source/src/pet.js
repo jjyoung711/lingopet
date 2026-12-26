@@ -1402,7 +1402,6 @@ const Pet = (() => {
       const shownN = (k) => (E.giftRoll && E.giftRoll[k] != null ? E.giftRoll[k] : inv[k]);      // 229단계: 선물 상자를 여는 동안은 올라가는 숫자
       ['food', 'water', 'shampoo'].forEach((k) => { E.btns[k].querySelector('.n').textContent = shownN(k); E.btns[k].classList.toggle('empty', !shownN(k)); });
       giftBox();
-      E.btns.clean.querySelector('.n').textContent = (vw.dust || 0) + (vw.mess || 0) || '';      // 먼지 + 오줌·똥
       if (!E.msg.classList.contains('show')) E.msg.textContent = tip();
       paintClock(vw);
       paintDeco(); renderHome();
@@ -1785,6 +1784,13 @@ const Pet = (() => {
         const kr = hud.querySelector(':scope > .korea-cta');      // 졸업한 펫이 있으면: 한국(서울 교실) = 마을지도 바로 왼쪽 (오른쪽 줄에서 뺌)
         if (kr && !kr.hidden && kr.offsetWidth) { const right = mp && mp.offsetWidth ? parseFloat(mp.style.left) : c.left - 4 - sb.offsetWidth - h.left; kr.style.right = 'auto'; kr.style.left = Math.round(right - 2 - kr.offsetWidth) + 'px'; kr.style.top = Math.round(c.top + (c.height - kr.offsetHeight) / 2 - h.top) + 'px'; }
         { const lg = document.querySelector('h1.logo'), ap = document.getElementById('app'); if (lg && ap) { const xs = [kr, mp, sb].filter((e) => e && !e.hidden && e.offsetWidth).map((e) => e.getBoundingClientRect().left); ap.style.setProperty('--logo-max', xs.length ? Math.max(56, Math.round(Math.min(...xs) - lg.getBoundingClientRect().left - 6)) + 'px' : 'none'); } }      // 323: 긴 이름은 … 로 줄여 위 줄 아이콘(한국·지도·불꽃)과 겹치지 않게
+        { const tt = document.getElementById('titleText'), lg = tt && tt.closest('.logo'); if (lg) {      // 이름을 … 로 자르지 않음: 넘치면 기분 얼굴을 칸 모서리로 올리고 → 글씨를 줄이고 → 그래도 넘치면 여러 줄로
+          const over = () => tt.scrollWidth > tt.clientWidth + 1; let fs = 16;
+          lg.classList.remove('tight'); tt.classList.remove('fit2'); tt.style.fontSize = '';
+          if (over()) lg.classList.add('tight');
+          while (over() && fs > 12) tt.style.fontSize = (--fs) + 'px';
+          if (over()) tt.classList.add('fit2');
+        } }
       }
     }
       /* Native :active is not reliable on touch when a tap is still a potential scroll.

@@ -83,3 +83,12 @@
 - 러그·램프는 동물 무늬가 없어서 강아지 그림을 모든 동물이 같이 씁니다(`FURN_LINES`의 `art: 'dog'`). 램프 불빛 자리(`LAMP_LIGHT`)는 그림 경로로 찾으므로 그대로 따라옵니다. 토끼의 옛 Small Floor Mat(`rab.mat`)은 러그와 같은 자리를 쓰고, 러그를 놓으면 보관함으로 갑니다.
 - 확인: `source/test/release_qa/furn_sets.py`(4동물×12스타일 배치, `--shop` 실제 상점, `--sim N` 무작위 쇼핑, `--feed` 세트를 놓은 방에서 밥·물), `furn_use.py`(햄스터 모래 목욕·침대).
 - 햄스터 급수기는 가구 그림만으로는 안 됩니다. `assets/hamster-care/bottles/`의 전용 그림(빈 물통 + 긴 빨대)과 `geometry.js`의 기준값(물통·꼭지·뚜껑)이 있어야 물 채우기·마시기가 됩니다. 새 급수기 넣는 순서: 그림을 `assets/hamster-care/bottles/sb-<스타일>-bottle.webp`와 `source/packs/hamster_care/` 사본에 넣기 → `python3 source/packs/hamster_care/bottle_rig.py <그림>`이 잰 값을 두 `geometry.js`에 넣기 → `bowl2_meta.js`(BOWL2·BOWL2_OF)·`furn_styles.js`(FURN3_IMG `hamster/bottle-<스타일>`)·`sw.js` 목록에 추가 → `source/test/release_qa/ham_bottle.py`로 확인. 모래통은 `.1`~`.4`만 별 등급 모양이고 스타일 모래통은 Basic 모양으로 그립니다(`pet.js` playSandBath).
+
+## 링고카드 튜토리얼 v8 · 방 화면 손질 (2026-12-26 사용자 요청)
+- 튜토리얼 원칙: 첫 쪽은 **조삼모사**(조금씩 두 번 = 2점, 모아서 한 번 = 6점), 설명은 한 줄, 볼 곳은 빨간 상자 + 화살표(`.hi`를 붙이면 따라옴), 사이사이 직접 해 보기(`drill('take'|'meld'|'six')`), 점수표는 실제 카드, "카드는 두 곳에서"(진열대 = 모두의 더미 · 내 덱 = 나만).
+  쪽 순서와 제목은 `lingocard/game/tutorial.mjs`의 `steps`(각 쪽의 `title`)에서 정합니다. 같은 파일이 `source/packs/lingocard/game/`에도 있습니다(세 파일: `tutorial.mjs`·`style.css`·`lang_game.js`).
+- 영어 문구는 `lang_game.js`에 [한국어, 영어]로. **같은 한국어 문장은 먼저 적힌 줄이 이깁니다** — 새 줄을 더해도 안 바뀌면 예전 줄을 고치세요.
+- `style.css`에서 `.pt`(카드 별 가리개)와 `.pts`(점수 팝업)는 이미 쓰는 이름입니다. 이 이름을 다른 요소에 쓰면 화면 밖으로 날아갑니다(튜토리얼 점수는 `.tpts`).
+- 확인: `source/test/release_qa/lingocard_tut.py PORT OUT`(전 쪽 재생: 줄 수·넘침·가운데 정렬·영어에 남은 한국어), `--drills`(연습 세 쪽을 빨간 상자대로 눌러 끝까지 + 게임 시작).
+- 졸업 창: 문구·아래 단추 없이 티켓 밑에 `Later` · 코인 200(사는 단추). 다음 펫 고르기: 펫을 누르면 고르기 단추가 화면 한가운데(`.j-float`). 방 머리줄 이름은 자르지 않음(얼굴을 모서리로 → 글씨 줄이기 → 여러 줄, `stackSide()`), 청소기 단추에는 숫자 없음. 확인: `source/test/release_qa/grad_pick.py`.
+- 기린·나무늘보·카피바라·판다·레서판다는 강아지의 방·가구를 같이 씁니다(`dogs.js`의 `other` → id `dog`). 그래서 이 동물을 입양하면 예전 강아지 방 가구가 나옵니다(오류 아님).

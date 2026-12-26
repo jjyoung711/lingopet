@@ -11,7 +11,7 @@ async def main():
         await pg.goto('http://127.0.0.1:8766/index.html#grad-try'); await pg.wait_for_timeout(2200)
         await pg.click('.gy-ready'); await pg.wait_for_timeout(900)
         await pg.click('.grad-cta'); await pg.wait_for_timeout(700)
-        print('ticket price:', await pg.inner_text('.gt-price'))
+        print('ticket price:', await pg.inner_text('.gt-buy'))
         await pg.locator('.gt-card').screenshot(path=SHOT + 'g192_ticket.png')
         await pg.click('.gt-buy'); await pg.wait_for_timeout(5200)
         print('held during flight:', await pg.evaluate("() => window.__bgmHeld"))
