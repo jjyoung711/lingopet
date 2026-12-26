@@ -3765,9 +3765,13 @@ const Pet = (() => {
       }
       return null;
     }
+    /* 장난감은 주는 순간 하나 줄고(S.play = 그 놀이의 애정도를 받을 자격) 애정도는 놀이가 끝나야 올랐음
+       → 놀이가 끝나기 전에 방을 나가거나 앱이 닫히면 장난감만 없어지고 애정도는 못 받았음. 방에 돌아왔을 때(그리고 다음 장난감을 주기 전에) 못 받은 애정도를 줌 */
+    function settlePlay() { const p = Pet.S.play; if (p && D() && D().status === 'home') bondResult(Pet.bond(p.id, opId(p.id)), p.id); }
     async function playToy(id, drop) {
       const it = PetCore.ITEM[id];
       if (busy || mode || D().status !== 'home' || !it || !(Pet.S.inv[id] > 0) || !usable(it) || !PToys.play[id]) return;
+      settlePlay();
       lock(true); stopWalk(); motion = ''; feel([], 0); rubFlush(); palm(null);
       const life = L, room = E, b = stageBox(), made = [], offs = [], pw = dogW();
       let fy = roomFootAnchor(room)[1], mazeLane=null, playStage=null;
@@ -4366,6 +4370,7 @@ const Pet = (() => {
         if (D().status !== 'home') { ended(); return; }
         const touring = Tour.want();
         intro();
+        L.later(settlePlay, 900);
         if (!touring) L.later(() => roomTip(0), 3000);      // 241단계: 방에 들어올 때마다 숨은 규칙 하나 (둘러보기가 있으면 끝난 뒤에)
         L.later(async () => {   // 돌아오면 반갑게
           if (E.nap) return;                                          // 63단계: 낮잠 중이면 인사하러 오지 않음
