@@ -17990,7 +17990,7 @@ const Pet = (() => {
         const fitH = () => baseH();      // 302: 놀이 중에도 펫 몸집은 땅에서와 같게 (기구 크기에 맞춰 줄이지 않음)
         /* 12.77.5: 서는 자리가 맨 아래 가운데의 Bring Home 단추 밑이면 가구 반대쪽에 섬 (작은 펫이 단추에 다 가려졌음) */
         const underHome = (x, y) => { try { const hb = st.root.querySelector('.pk-home'); if (!hb) return false; const r = hb.getBoundingClientRect(), s = st.stage.getBoundingClientRect(), pad = baseH() * st.pet.ar * 0.3; return y > r.top - s.top + 6 && x > r.left - s.left - pad && x < r.right - s.left + pad; } catch (e) { return false; } };
-        const near = () => { const gy = Math.min(st.H * 0.995, bx.gy + 4), sd = st.pet.x < bx.gx ? -1 : 1, at = (d) => Math.min(st.W - 20, Math.max(20, bx.gx + bx.sz * 0.36 * d)); return [underHome(at(sd), gy) && !underHome(at(-sd), gy) ? at(-sd) : at(sd), gy]; };      // 12.77.5: 0.985 → 0.995 — 가구를 맨 아래(0.985)에 두면 서는 자리가 가구와 같은 높이가 돼 앞면(풀장 테두리) 뒤로 숨었음. 가구보다 조금 아래에 서야 앞에 그려짐
+        const near = () => { const gy = Math.min(st.H * 0.995, bx.gy + 4), sd = st.pet.x < bx.gx ? -1 : 1, half = baseH() * (st.pet.ar || 1) / 2 + 4, at = (d) => Math.min(st.W - half, Math.max(half, bx.gx + bx.sz * 0.36 * d)), bad = (x) => underHome(x, gy) || covered(x, gy) > 0.3; return [bad(at(sd)) && !bad(at(-sd)) ? at(-sd) : at(sd), gy]; };      // 12.77.5: 0.985 → 0.995 — 가구를 맨 아래(0.985)에 두면 서는 자리가 가구와 같은 높이가 돼 앞면(풀장 테두리) 뒤로 숨었음. 가구보다 조금 아래에 서야 앞에 그려짐
         expr('normal');
         { let r = null; try { r = Pet.picnicAff(st.dest); } catch (e) { r = null; } if (r && r.ok && r.gain > 0) affPop(); }      // 298·323단계: 어떤 가구든 누르면 애정도 +1 (장소마다 하루 3번)
         if (kind === 'play') { await playEquip(bx, ok, scene); return; }      // 298단계: 트램폴린·그네·미끄럼틀
