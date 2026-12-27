@@ -6,6 +6,7 @@
      · 게임 창(iframe)도 같은 파일을 읽어 같은 언어로 보임 (lang.js 를 따로 불러 씀). */
   const Lang = (() => {
     const KEY = 'lp-lang';
+    const BASE = (() => { try { const c = document.currentScript; return c && c.src ? new URL('.', c.src).href : ''; } catch (e) { return ''; } })();      // 게임 창은 lang.js 를 ../../ 에서 읽으므로 글꼴 주소의 기준
     const okL = (v) => (v === 'en' || v === 'ko' ? v : '');
     let cur = '';
     try { cur = okL(localStorage.getItem(KEY)); } catch (e) { cur = ''; }
@@ -119,6 +120,8 @@
       const a = s.match(/^\s*/)[0], z = s.match(/\s*$/)[0]; return a + glue(r) + z;
     }
     const pick = (o) => (o && (o[cur] !== undefined ? o[cur] : o.en));      // Lang.pick({ en: 'Back', ko: '뒤로' })
+    /* 게임 시작 화면 제목 (링고카드·오목·윷놀이·고스톱·한글 우박): 글자마다 따로 싸서 겹치고 기울인 그래피티 풍선 글씨로 — 모양은 css()의 .ask-title */
+    const title = (s) => { const w = t(s); return `<h1 class="ask-title" aria-label="${w}"><span class="nt" translate="no" aria-hidden="true">${[...w].map((c) => (c === ' ' ? '<i> </i>' : `<i data-c="${c}"${/[acegm-su-z-]/.test(c) ? ' class="x"' : ''}>${c}</i>`)).join('')}</span></h1>`; };      // .x = 키 작은 글자 (빛 자리를 낮춤)
 
     /* ── 화면 글자 바꾸기 ── */
     const ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-tag'];
@@ -178,7 +181,21 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
 .lg-pick button:active{transform:scale(.97);background:#2FC09A;color:#fff}
 .lg-seg{display:inline-grid;grid-auto-flow:column;gap:4px;padding:3px;border-radius:14px;background:#EEF1F3}
 .lg-seg button{min-width:76px;min-height:34px;padding:0 12px;border:0;border-radius:11px;background:transparent;color:#6c7480;font-family:inherit;font-weight:900;font-size:14px;line-height:1;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
-.lg-seg button[aria-checked="true"]{background:#fff;color:#2b2f33;box-shadow:0 1px 4px #0002}`;
+.lg-seg button[aria-checked="true"]{background:#fff;color:#2b2f33;box-shadow:0 1px 4px #0002}
+@font-face{font-family:"LPFat";src:url(${BASE}fonts/lp-fat.woff2) format("woff2");font-display:block}
+.ask-title{position:relative;width:max-content;margin:0 auto;font:400 clamp(50px,16.4vw,82px)/1.12 "LPFat","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-synthesis:none;letter-spacing:0;white-space:nowrap}
+.ask-title::before,.ask-title::after{content:"";position:absolute;background:#f8c430;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.ask-title::before{left:-14px;top:2%;width:16px;height:16px}
+.ask-title::after{right:-13px;top:64%;width:20px;height:20px}
+.ask-title span{display:block;filter:drop-shadow(0 4px 0 #7a2a48) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 7px 7px rgba(120,60,40,.22))}
+.ask-title i{position:relative;display:inline-block;min-width:.24em;margin:0 -.008em;padding:0 .02em .1em;font-style:normal;color:#7a2a48;-webkit-text-stroke:.145em #7a2a48;transform:translateY(var(--y,0)) rotate(var(--r,0)) scale(var(--s,1))}
+.ask-title i::after{content:attr(data-c);position:absolute;inset:0;padding:inherit;-webkit-text-stroke:0;background:radial-gradient(ellipse .13em .055em at 34% var(--h,29%),#fffffff2 94%,#fff0),radial-gradient(circle at 60% calc(var(--h,29%) - 3%),#fffffff2 .028em,#fff0 .034em),linear-gradient(180deg,#ffb7c6 16%,#ff7f97 52%,#ffab62 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ask-title i.x{--h:47%}
+.ask-title i:nth-child(5n+1){--r:-6deg;--y:.02em;--s:1.07}
+.ask-title i:nth-child(5n+2){--r:4deg;--y:-.035em}
+.ask-title i:nth-child(5n+3){--r:-4deg;--y:.045em}
+.ask-title i:nth-child(5n+4){--r:5deg;--y:-.02em;--s:1.04}
+.ask-title i:nth-child(5n){--r:-4deg;--y:.03em}`;
       (document.head || document.documentElement).appendChild(s);
     }
     function mark() { try { document.documentElement.setAttribute('data-lang', cur); document.documentElement.lang = cur; } catch (e) { /* 무시 */ } }
@@ -222,7 +239,7 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
       const go = () => { walk(document.body); if (!chosen && top && !window.__langNoAsk) ask(); };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true }); else go();      // 대조표(lang_dict_*)가 다 불러진 뒤에 처음 훑어야 정적 글자(단추 이름 등)도 바뀜
     }
-    const api = { skip, get: () => cur, is: (l) => cur === l, get chosen() { return chosen; }, set, ask, t, pick, add, walk, leftovers, css, mark, boot, KEY };
+    const api = { skip, get: () => cur, is: (l) => cur === l, get chosen() { return chosen; }, set, ask, t, title, pick, add, walk, leftovers, css, mark, boot, KEY };
     try { window.Lang = api; } catch (e) { /* 무시 */ }
     if (typeof document !== 'undefined') boot();
     return api;

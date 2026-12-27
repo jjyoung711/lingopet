@@ -579,7 +579,7 @@ $('#exit').onclick = goBack;
 function showEntry() {
   document.querySelectorAll('.entry').forEach((x) => x.remove());
   const el = document.createElement('div'); el.className = 'entry'; el.id = 'entry';
-  el.innerHTML = `<h1 class="ask-title"><span class="l1">고스톱</span></h1><div class="ask-row">${host?.apiBase ? `<button class="ask-btn ask-fr" id="ask-friend" type="button" aria-label="친구와 하기">${IC.team}</button>` : ''}<button class="ask-btn ask-ai" id="ask-ai" type="button" aria-label="AI와 하기">${IC.ai}</button></div>`;
+  el.innerHTML = `${Lang.title?.('고스톱') || ''}<div class="ask-row">${host?.apiBase ? `<button class="ask-btn ask-fr" id="ask-friend" type="button" aria-label="친구와 하기">${IC.team}</button>` : ''}<button class="ask-btn ask-ai" id="ask-ai" type="button" aria-label="AI와 하기">${IC.ai}</button></div>`;
   document.body.appendChild(el);
   el.querySelector('#ask-friend')?.addEventListener('click', () => { if (host?.lobby) host.lobby(); });
   el.querySelector('#ask-ai').addEventListener('click', () => { el.remove(); newRound(); });

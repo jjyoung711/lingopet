@@ -196,13 +196,6 @@
 .hl-bot::after{display:none}      /* 300: 두 단추가 같은 크기로 보이게 */
 
 /* 시작 화면: "한글 우박" + 친구 · AI (윷놀이·고스톱·오목·링고카드와 같은 제목 글씨) */
-@font-face{font-family:"LPFat";src:url(fonts/lp-fat.woff2) format("woff2");font-display:block}
-.ask-title{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto;line-height:1.04;letter-spacing:.02em;font-weight:400;font-synthesis:none;font-size:0;font-family:"LPFat","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-.ask-title span{display:block;font-size:clamp(52px,17vw,84px);white-space:nowrap;padding:0 .04em .18em;margin-bottom:-.18em}
-.ask-title .l1{background:linear-gradient(180deg,#ff8f87,#ef5f6a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #cf4757) drop-shadow(0 7px 8px rgba(120,60,40,.16))}
-.ask-title::before,.ask-title::after{content:"";position:absolute;background:#f8c430;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.ask-title::before{left:-14px;top:14%;width:16px;height:16px}
-.ask-title::after{right:-24px;top:56%;width:20px;height:20px}
 .hl-intro{position:relative;z-index:2;margin:auto 0;padding-bottom:10vh;text-align:center}
 .hl-intro .ask-row{display:flex;justify-content:center;gap:44px;margin-top:30px}
 .hl-intro .hl-inv,.hl-intro .hl-bot{position:static;width:76px;height:76px;flex:none}

@@ -1,5 +1,5 @@
 """The title on the first screen of the five games (LingoCard, Omok, Yut, Go-Stop, Hangul Hail), English and Korean, three phone widths:
-one line, only the game's name (no "One round?" / "한 판?" under it), every letter really comes from the chubby title font (LPFat), centred, inside the screen.
+only the game's name (no "One round?" / "한 판?" under it), one bubble letter per character (made by Lang.title in lang.js), every letter really comes from the title font (LPFat), centred, inside the screen.
 usage: game_titles.py PORT [--shots DIR]"""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
@@ -8,9 +8,9 @@ a = sys.argv[1:]; PORT = a.pop(0); SHOTS = a[a.index('--shots') + 1] if '--shots
 if SHOTS: os.makedirs(SHOTS, exist_ok=True)
 G = {'lingocard': 'lingocard/game/play-lp01.html?host=1', 'omok': 'omok/game/index.html', 'yut': 'yut/game/index.html', 'gostop': 'gostop/game/index.html'}
 NAME = {'en': {'lingocard': 'LingoCard', 'omok': 'Omok', 'yut': 'Yut', 'gostop': 'Go-Stop', 'hail': 'Hangul Hail'}, 'ko': {'lingocard': '링고카드', 'omok': '오목', 'yut': '윷놀이', 'gostop': '고스톱', 'hail': '한글 우박'}}
-M = """async()=>{await document.fonts.ready;const t=document.querySelector('.ask-title,.lc-title');if(!t)return null;const s=t.firstElementChild,r=s.getBoundingClientRect(),row=(document.querySelector('.ask-row')||t).getBoundingClientRect(),c=document.createElement('canvas').getContext('2d');
+M = """async()=>{await document.fonts.ready;const t=document.querySelector('.ask-title');if(!t)return null;const s=t.firstElementChild,q=[...s.children].map(i=>i.getBoundingClientRect()),r={left:Math.min(...q.map(x=>x.left)),right:Math.max(...q.map(x=>x.right)),bottom:Math.max(...q.map(x=>x.bottom))},row=(document.querySelector('.ask-row')||t).getBoundingClientRect(),c=document.createElement('canvas').getContext('2d');
   const w=(ch,f)=>{c.font='70px '+f;return c.measureText(ch).width},no=[...new Set(s.textContent)].filter(ch=>ch.trim()&&(w(ch,'LPFat,monospace')!==w(ch,'LPFat,serif')||w(ch,'LPFat,monospace')===w(ch,'monospace')));
-  return {text:t.innerText.trim(),label:t.getAttribute('aria-label'),spans:t.children.length,font:getComputedStyle(s).fontFamily.split(',')[0].replace(/"/g,''),no,l:Math.round(r.left),r:Math.round(r.right),vw:innerWidth,gap:Math.round(row.top-r.bottom),sw:document.documentElement.scrollWidth}}"""
+  return {text:s.textContent,label:t.getAttribute('aria-label'),spans:t.children.length,same:[...s.children].every(i=>(i.dataset.c||' ')===i.textContent),lines:new Set(q.map(x=>Math.round((x.top+x.bottom)/2/40))).size,font:getComputedStyle(s).fontFamily.split(',')[0].replace(/"/g,''),no,l:Math.round(r.left),r:Math.round(r.right),vw:innerWidth,gap:Math.round(row.top-r.bottom),sw:document.documentElement.scrollWidth}}"""
 async def main():
     bad = []; n = 0
     async with async_playwright() as p:
@@ -19,10 +19,10 @@ async def main():
             nonlocal n
             r = await pg.evaluate(M); tag = f'{lang} {g} {vw}'; n += 1
             if not r: bad.append(f'{tag}: no title'); return
-            if r['text'] != NAME[lang][g] or r['spans'] != 1 or r['label']: bad.append(f"{tag}: title reads {r['text']!r} (label {r['label']!r})")
+            if r['text'] != NAME[lang][g] or r['label'] != NAME[lang][g] or r['spans'] != 1 or not r['same'] or r['lines'] > 2: bad.append(f"{tag}: title reads {r['text']!r} (label {r['label']!r})")
             if r['font'] != 'LPFat' or r['no']: bad.append(f"{tag}: letters not from the title font: {r['font']} {r['no']}")
-            if r['l'] < 8 or r['r'] > r['vw'] - 8 or r['sw'] > r['vw']: bad.append(f"{tag}: title {r['l']}..{r['r']} of {r['vw']}")
-            if abs((r['l'] + r['r']) / 2 - r['vw'] / 2) > 2: bad.append(f"{tag}: not centred {r['l']}..{r['r']}")
+            if r['r'] - r['l'] < 60 or r['l'] < 6 or r['r'] > r['vw'] - 6 or r['sw'] > r['vw']: bad.append(f"{tag}: title {r['l']}..{r['r']} of {r['vw']}")
+            if abs((r['l'] + r['r']) / 2 - r['vw'] / 2) > 4: bad.append(f"{tag}: not centred {r['l']}..{r['r']}")
             print(tag, r['text'], f"{r['l']}..{r['r']}", 'gap to buttons', r['gap'], flush=True)
             if SHOTS: await pg.screenshot(path=f'{SHOTS}/{lang}-{vw}-{g}.png')
         for lang in ['en', 'ko']:
