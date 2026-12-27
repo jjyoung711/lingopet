@@ -4,7 +4,7 @@ import asyncio, io, sys
 from PIL import Image
 from playwright.async_api import async_playwright
 BASE = sys.argv[1]; MODE = sys.argv[2] if len(sys.argv) > 2 else 'card'; CROP = sys.argv[3] if len(sys.argv) > 3 else None; SC = 4
-PRE = "const C = await import('./cards.mjs?lc=7'), R = await import('./rules.mjs?lc=7'); document.body.innerHTML = ''; document.body.style.cssText = 'margin:0;padding:20px;background:#fff'; const st0 = document.getElementById('mode') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'mode' })); st0.textContent = '';"
+PRE = "const C = await import('./cards.mjs?lc=8'), R = await import('./rules.mjs?lc=8'); document.body.innerHTML = ''; document.body.style.cssText = 'margin:0;padding:20px;background:#fff'; const st0 = document.getElementById('mode') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'mode' })); st0.textContent = '';"
 JS = "async (a) => { " + PRE + """ const host = document.createElement('div'); host.id = 'host'; host.style.cssText = 'display:inline-block';
   const el = C.cardEl({ id: 'x', s: a.s, r: a.r, m: R.FREE[a.s][a.i], b: a.b, st: 'adult' });
   if (a.mode === 'result') { host.id = 'sheet'; host.className = 'result'; host.style.cssText = 'position:static;display:block;width:340px;padding:0;margin:0;transform:none;animation:none;box-shadow:none;--result-thumb:' + a.w + 'px'; const g = document.createElement('div'); g.className = 'mypairs'; const d = document.createElement('div'); d.className = 'mypair'; const two = document.createElement('span'); two.className = 'two'; d.append(two); g.append(d); host.append(g); two.append(el); }

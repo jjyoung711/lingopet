@@ -1,4 +1,5 @@
-"""링고카드 v7 두 계정 온라인 대전을 실제 화면으로 끝까지: 초대 → 수락 → 시작 → 시작 교체 → 20턴(2장 중 1장) → 결과·코인 1회.
+"""[2026-12-27 전의 규칙: 턴마다 2장 중 1장 고르기를 기다림 — 지금은 roommock.mjs + online_play.py를 씀]
+링고카드 v7 두 계정 온라인 대전을 실제 화면으로 끝까지: 초대 → 수락 → 시작 → 시작 교체 → 20턴(2장 중 1장) → 결과·코인 1회.
 usage: ui_online7.py [OUTDIR] [slow_ms] [lang=ko]"""
 import asyncio, json, os, sys, time
 sys.path.insert(0, '/tmp/two')

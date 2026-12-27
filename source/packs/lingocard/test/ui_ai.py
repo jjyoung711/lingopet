@@ -1,4 +1,4 @@
-"""링고카드 v7 AI 대전을 실제 화면으로 끝까지: 시작 교체 → 턴(행동 + 2장 중 1장) × 20 → 결과. 화면 캡처와 오류 수집.
+"""링고카드 v7 AI 대전을 실제 화면으로 끝까지: 시작 교체 → 턴 × 20 (고르기 없이 덱에서 1장이 저절로 옴) → 결과. 화면 캡처와 오류 수집.
 usage: ui_ai7.py PORT OUTDIR [n=2] [W,H=390,844] [lang=ko] [fast=1]"""
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
@@ -29,20 +29,15 @@ async def main():
         check('바꿀 카드 2장 표시', await pg.locator('#hand .card.swap').count() == 2 and '2' in await pg.locator('#act-mull').inner_text(), await pg.locator('#act-mull').inner_text())
         await pg.screenshot(path=f'{OUT}/{tag}-2mull-picked.jpg', type='jpeg', quality=82); await left(pg, 'mull2')
         before = [c['id'] for c in v['hand']]; await pg.click('#act-mull'); await pg.wait_for_timeout(700); v = await pg.evaluate(V)
-        check('교체 뒤: 손패 3장 · 새 카드 2장 · 턴 시작', len(v['hand']) == 3 and v['phase'] in ('play', 'draw') and before[1] in [c['id'] for c in v['hand']] and before[0] not in [c['id'] for c in v['hand']] and before[2] not in [c['id'] for c in v['hand']] and v['deck'] == 21, v)
-        picks = turns = melds = shots = 0; shelf_min = 9; last_label = ''
+        check('교체 뒤: 손패 3장 · 새 카드 2장 · 턴 시작', len(v['hand']) == 3 and v['phase'] == 'play' and before[1] in [c['id'] for c in v['hand']] and before[0] not in [c['id'] for c in v['hand']] and before[2] not in [c['id'] for c in v['hand']] and v['deck'] == 21, v)
+        picks = turns = melds = 0; shelf_min = 9; last_label = ''
         import time; until = time.time() + 480      # 4인은 내 턴 사이에 AI 세 턴이 지나가서 오래 걸림
         while time.time() < until:
             v = await pg.evaluate(V)
             if not v or v['over'] or v['phase'] == 'over': break
             if v['busy'] or v['cur'] != v['me']: await pg.wait_for_timeout(120); continue
             shelf_min = min(shelf_min, len(v['shelf']))
-            if v['phase'] == 'draw' and v['draw']:
-                if picks == 0:
-                    box = await pg.locator('#pick2').bounding_box(); sh = await pg.locator('#shelf').bounding_box(); hd = await pg.locator('#hand').bounding_box()
-                    check('고르기 상자: 두 장 · 화면 안 · 진열대를 가리지 않음', await pg.locator('#pick2 .card').count() == 2 and box and box['x'] >= 0 and box['x'] + box['width'] <= W + 0.5 and box['y'] >= sh['y'] + sh['height'] - 2, {'box': box, 'shelf': sh, 'hand': hd})
-                    await pg.wait_for_timeout(350); await pg.screenshot(path=f'{OUT}/{tag}-3pick2.jpg', type='jpeg', quality=82); await left(pg, 'pick')      # 창이 다 뜬 다음에 찍음
-                await pg.locator('#pick2 .card').nth(picks % 2).click(force=True); picks += 1; await pg.wait_for_timeout(200); continue
+            if v['phase'] == 'draw' or await pg.locator('#pick2 .card').count(): picks += 1; break      # 고르는 창은 이제 나오면 안 됨
             if v['phase'] != 'play': await pg.wait_for_timeout(120); continue
             last_label = v['label']
             mv = await pg.evaluate("() => __lc.hint ? __lc.hint() : null")
@@ -52,9 +47,10 @@ async def main():
             await pg.click(f'#shelf .card[data-id="{mv["shelf"]}"]', force=True); await pg.wait_for_timeout(90)
             if turns == 3: await pg.screenshot(path=f'{OUT}/{tag}-4turn.jpg', type='jpeg', quality=82)
             if turns in (3, 9, 15): await left(pg, 'turn')
-            await pg.click('#act-' + mv['kind']); turns += 1; melds += mv['kind'] == 'meld'; await pg.wait_for_timeout(150)
-        v = await pg.evaluate(V)
-        check(f'끝까지: 내 턴 {turns}번 (20) · 고르기 {picks}번 · 진열대 최소 {shelf_min}장', v and (v['over'] or v['phase'] == 'over') and turns == 20 and shelf_min == 5 and picks >= 10, {'turns': turns, 'picks': picks, 'v': v and {k: v[k] for k in ('turn', 'phase', 'deck')}})
+            await pg.click('#act-' + mv['kind']); turns += 1; melds += mv['kind'] == 'meld'; await pg.wait_for_timeout(150);
+            if turns == 1: await pg.wait_for_timeout(500); await pg.screenshot(path=f'{OUT}/{tag}-3drew.jpg', type='jpeg', quality=82)
+        v = await pg.evaluate(V); came = 21 - v['deck']      # 교체 뒤 덱 21장에서 줄어든 만큼
+        check(f'끝까지: 내 턴 {turns}번 (20) · 고르기 {picks}번 · 덱에서 저절로 온 카드 {came}장 · 진열대 최소 {shelf_min}장', v and (v['over'] or v['phase'] == 'over') and turns == 20 and shelf_min == 5 and picks == 0 and came >= 10, {'turns': turns, 'picks': picks, 'came': came, 'v': v and {k: v[k] for k in ('turn', 'phase', 'deck')}})
         check('마지막 턴 표시 20/20', last_label.replace(' ', '').endswith('20/20'), last_label)
         await pg.wait_for_selector('dialog[open]', timeout=8000); await pg.wait_for_timeout(1200)
         await pg.screenshot(path=f'{OUT}/{tag}-5result.jpg', type='jpeg', quality=82); await left(pg, 'result')

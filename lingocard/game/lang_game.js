@@ -13,7 +13,7 @@ if (window.Lang) Lang.add([
   ['점, 묶음', ' pts, sets'], ['내 묶음', 'My sets'], ['내 펫 정보를 확인해 주세요.', 'Please check your pet info.'], ['판이 끝났어요.', 'The game is over.'], ['대기실이 닫혔어요.', 'The waiting room was closed.'], ['부터 시작', ' goes first'], ['시간 끝! 대신 뒀어요', 'Time’s up! Played for you'], ['나갈까요?', 'Leave the game?'], ['친구 대기실에 연결할 수 없어요.', 'Can’t connect to the friend lobby.'], ['친구 대전에 연결할 수 없어요.', 'Can’t connect to the friend match.'],
   ['붙이기', 'Attach'], ['가져오기', 'Take'], ['정리', 'Clear'], ['모아서 한 번에 붙이기', 'Gather and attach at once'], ['노랑', 'Yellow'], ['파랑', 'Blue'], ['보라', 'Purple'], ['초록', 'Green'],
   /* 튜토리얼: 제목 */
-  ['화면 보기', 'Overview'], ['카드 종류', 'Card types'], ['시작할 때 바꾸기', 'Swap at the start'], ['두 장 중 한 장', 'Pick one of two'], ['내 차례에 할 일', 'What to do on your turn'], ['모아서 한 번에', 'Gather and attach at once'], ['컬러 왕', 'Color King'], ['네 컬러 모두', 'All four colors'], ['친구 칸 읽기', 'Reading the friend’s area'], ['앨범 칸 읽기', 'Reading the album area'], ['카드 더미', 'The deck'], ['남은 카드는 감점', 'Cards left in hand cost points'],
+  ['화면 보기', 'Overview'], ['카드 종류', 'Card types'], ['시작할 때 바꾸기', 'Swap at the start'], ['내 차례에 할 일', 'What to do on your turn'], ['모아서 한 번에', 'Gather and attach at once'], ['컬러 왕', 'Color King'], ['네 컬러 모두', 'All four colors'], ['친구 칸 읽기', 'Reading the friend’s area'], ['앨범 칸 읽기', 'Reading the album area'], ['카드 더미', 'The deck'], ['남은 카드는 감점', 'Cards left in hand cost points'],
   ['지금 붙일까, 더 모을까?', 'Attach now, or collect more?'], ['컬러 왕은 별 싸움', 'The Color King is a battle of stars'], ['비밀 목표', 'Secret goal'], ['직접 해 볼까요?', 'Want to try it?'], ['모두 {0}번씩 하면 끝', 'Ends after {0} turns each'], ['나 · 친구', 'Me · Friend'], ['내 카드', 'My cards'], ['목표', 'Goal'], ['6점', '6 pts'],
   /* 튜토리얼: 본문 (문장마다) */
   ['맨 위는 친구 자리예요.', 'The top is your friend’s seat.'], ['친구의 점수와 가져간 카드가 보여요.', 'You can see their score and the cards they took.'], ['가운데는 진열대예요.', 'The middle is the display.'], ['모두가 여기서 카드를 가져가요.', 'Everyone takes cards from here.'], ['그 아래는 내 앨범이에요.', 'Below that is my album.'], ['컬러마다 모은 별이 보여요.', 'You can see the stars collected for each color.'], ['맨 아래는 내 카드예요.', 'At the bottom are your cards.'], ['내 손에 든 카드예요.', 'These are the cards in my hand.'],
@@ -58,9 +58,7 @@ if (window.Lang) Lang.add([
   /* 튜토리얼 v7 (문장마다) */
   ['게임을 시작하면 카드 세 장을 받아요.', 'When the game starts, you get three cards.'], ['마음에 들지 않는 카드는 한 번 바꿀 수 있어요.', 'You can swap the cards you don’t like, once.'], ['바꿀 카드를 눌러요.', 'Tap the cards to swap.'], ['고른 카드는 내 덱 맨 아래로 가고, 덱 위에서 새 카드를 받아요.', 'The cards you chose go to the bottom of your deck, and you get new ones from the top.'],
   ['친구는 내가 무엇을 바꿨는지 볼 수 없어요.', 'Your friend can’t see what you swapped.'], ['시작할 때 한 번, 마음에 들지 않는 카드를 새 카드로 바꿀 수 있어요.', 'Once at the start, you can swap cards you don’t like for new ones.'], ['바꾸지 않아도 돼요.', 'You don’t have to swap.'],
-  ['차례에 할 일을 하고 나면, 내 덱 맨 위의 카드 두 장이 나와요.', 'After your action, the top two cards of your deck come out.'], ['둘 중 한 장을 골라 손에 넣어요.', 'Pick one of the two for your hand.'], ['파랑을 모으고 있으니 파랑을 골라요.', 'You’re collecting blue, so pick the blue one.'], ['고르지 않은 카드는 내 덱 맨 아래로 가요.', 'The card you didn’t pick goes to the bottom of your deck.'],
-  ['이 두 장은 나만 볼 수 있어요.', 'Only you can see these two cards.'], ['친구는 내 카드가 한 장 늘었다는 것만 알아요.', 'Your friend only knows you have one more card.'], ['손에 카드가 {0}장이면 받지 않아요.', 'You don’t get one when you hold {0} cards.'], ['내 마지막 차례에도 받지 않아요.', 'You don’t get one on your last turn either.'], ['차례마다 내 덱의 카드 두 장 가운데 한 장을 골라 받아요.', 'Each turn, you pick one of two cards from your deck.'],
-  ['내 덱에서 두 장이 나왔어요.', 'Two cards came from your deck.'], ['한 장을 골라요.', 'Pick one.'],
+  ['손에 카드가 {0}장이면 받지 않아요.', 'You don’t get one when you hold {0} cards.'], 
   ['맨 위에는 나와 친구의 자리가 있어요.', 'At the top are seats for you and your friend.'], ['가운데 진열대는 모두가 함께 써요.', 'The display in the middle is shared by everyone.'], ['그 아래는 내 앨범이고, 맨 아래는 내 카드예요.', 'Below it is your album, and at the bottom are your cards.'],
   /* 화면 읽기용 이름표 (aria-label) */
   ['내 덱에서 2장, 1장 고르기', 'Two cards from your deck, pick one'], ['손에 든 카드 {0}장', 'Cards in hand: {0}'],
@@ -91,8 +89,8 @@ if (window.Lang) Lang.add([
   ['카드를 붙이면 점수를 받아요.', 'Attach cards to score points.'], ['2장씩 두 번 붙이면 {0}점 + {1}점.', 'Two cards, twice: {0} + {1} pts.'], ['4장을 모아서 한 번에 붙이면 {0}점!', 'Gather four and attach at once: {0} pts!'], ['모아서 한 번에! 이것만 기억해요.', 'Gather, then attach at once. Just remember this!'],
   ['가운데는 진열대예요. 모두의 카드!', 'In the middle is the display. Cards for everyone!'], ['여기는 내 앨범이에요. 카드를 붙여요.', 'This is your album. Attach cards here.'], 
   ['컬러는 네 가지, 별은 1~3개예요.', 'Four colors, one to three stars.'], ['내 차례에는 셋 중 하나만 해요.', 'On your turn, do just one of the three.'], ['진열대 카드 한 장을 내 손으로!', 'Take one display card into your hand!'], ['같은 컬러끼리 앨범에 붙여요.', 'Attach same-color cards to your album.'], ['한 번에 많이 붙일수록 점수가 커져요.', 'The more you attach at once, the more points.'],
-  ['진열대 카드는 모두의 더미에서 와요.', 'Display cards come from everyone’s pile.'], ['누구나 가져갈 수 있어요.', 'Anyone can take them.'], ['내 덱은 나만의 카드예요.', 'Your deck is yours alone.'], ['내 덱 카드는 나만 받아요.', 'Only you get cards from your deck.'], ['진열대는 모두가, 내 덱은 나만!', 'The display is for everyone. Your deck is just for you!'],
-  ['내 차례가 끝나면 내 덱에서 두 장!', 'After your turn, two cards come from your deck!'], ['모으는 파랑을 골라요.', 'Pick blue, the color you’re collecting.'], ['다른 한 장은 덱 아래로 가요.', 'The other one goes under your deck.'], ['손에 {0}장이 있으면 받지 않아요.', 'With {0} cards in hand, you don’t get one.'], ['차례마다 두 장 중 한 장!', 'Every turn: pick one of two!'],
+  ['진열대 카드는 모두의 더미에서 와요.', 'Display cards come from everyone’s pile.'], ['누구나 가져갈 수 있어요.', 'Anyone can take them.'], ['내 덱은 나만의 카드예요.', 'Your deck is yours alone.'], ['차례가 끝나면 한 장씩 와요.', 'You get one after each turn.'], ['진열대는 모두가, 내 덱은 나만!', 'The display is for everyone. Your deck is just for you!'],
+  ['손에 {0}장이 있으면 받지 않아요.', 'With {0} cards in hand, you don’t get one.'], 
   ['친구가 초록 카드를 모아요.', 'Your friend is collecting green.'], ['진열대에 초록 카드가 있어요.', 'There’s a green card on the display.'], ['정리! 내 카드 한 장과 함께 버려요.', 'Clear! Throw it away with one of your cards.'], ['친구를 막았어요!', 'You blocked your friend!'],
   ['내 파랑 별은 6개예요.', 'You have 6 blue stars.'], ['친구의 파랑 별은 4개예요.', 'Your friend has 4 blue stars.'], ['별이 많은 내가 파랑 왕! +{0}점', 'More stars: you’re the Blue King! +{0} pts'], ['컬러마다 별이 가장 많으면 왕! +{0}점', 'Most stars in a color = King! +{0} pts'],
   ['내 앨범 네 칸을 모두 채워 볼까요?', 'Shall we fill all four album slots?'], ['네 컬러를 모두 붙이면 +{0}점!', 'Attach all four colors: +{0} pts!'],
@@ -103,6 +101,6 @@ if (window.Lang) Lang.add([
   ['한 명당 {0}번씩! 점수가 높으면 이겨요.', '{0} turns each! The highest score wins.'],
   ['파랑 카드를 눌러요.', 'Tap the blue card.'], ['진열대의 파랑 카드를 눌러요.', 'Tap the blue card on the display.'], ['잘했어요! 카드가 내 손에 왔어요.', 'Well done! The card is in your hand.'], ['잘했어요! {0}장을 붙여서 {1}점!', 'Well done! {0} cards attached: {1} pts!'],
   ['참았다가 4장을 한 번에! 6점!', 'You waited, then attached 4 at once: 6 pts!'], ['{0}점이에요. 먼저 가져오고, 한 번에 붙여 봐요.', '{0} pts. Take first, then attach all at once.'], ['{0}점이에요. 한 장 더 모았다면 6점!', '{0} pts. One more card would have made 6!'],
-  ['좋아요! 이제 한 번에 붙여요.', 'Nice! Now attach them all at once.'], ['파랑 카드를 모아 봐요.', 'Try collecting blue cards.'], ['내 덱에서 두 장! 한 장을 골라요.', 'Two cards from your deck! Pick one.'],
+  ['좋아요! 이제 한 번에 붙여요.', 'Nice! Now attach them all at once.'], ['파랑 카드를 모아 봐요.', 'Try collecting blue cards.'], 
   ['진열대의 파랑 카드를 누른 다음, 가져오기를 눌러요.', 'Tap the blue card on the display, then tap Take.'], ['진열대의 파랑 카드를 누른 다음, 붙이기를 눌러요.', 'Tap the blue card on the display, then tap Attach.'],
 ]);

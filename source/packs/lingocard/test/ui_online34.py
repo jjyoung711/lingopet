@@ -1,4 +1,5 @@
-"""링고카드 v7 온라인 3·4인 대전을 실제 화면(계정마다 따로 띄운 브라우저 화면)으로 끝까지: 초대 → 수락 → 시작 → 시작 교체 → 20턴씩 → 결과·보상 한 번.
+"""[2026-12-27 전의 규칙: 턴마다 2장 중 1장 고르기를 기다림 — 지금은 roommock.mjs + online_play.py를 씀]
+링고카드 v7 온라인 3·4인 대전을 실제 화면(계정마다 따로 띄운 브라우저 화면)으로 끝까지: 초대 → 수락 → 시작 → 시작 교체 → 20턴씩 → 결과·보상 한 번.
 usage: ui_online34.py [OUTDIR] [n=3] [lang=ko]   (8790 서버 + /tmp/two/lib.py 필요)"""
 import asyncio, json, os, sys, time
 sys.path.insert(0, '/tmp/two')

@@ -1,4 +1,5 @@
-"""링고카드 v7 온라인 스트레스(두 계정 · 실제 화면): 고르는 중 새로고침 → 다시 들어오기 · 교체 중 새로고침 · 같은 카드 두 번 누르기 · 인터넷 끊김/다시 연결 · 시간 초과(교체·고르기·행동).
+"""[2026-12-27 전의 규칙: 턴마다 2장 중 1장 고르기를 기다림 — 지금은 roommock.mjs + online_play.py를 씀]
+링고카드 v7 온라인 스트레스(두 계정 · 실제 화면): 고르는 중 새로고침 → 다시 들어오기 · 교체 중 새로고침 · 같은 카드 두 번 누르기 · 인터넷 끊김/다시 연결 · 시간 초과(교체·고르기·행동).
 usage: ui_stress7.py [OUTDIR]   (two-account sim on 8790 + /tmp/two/lib.py 필요)"""
 import asyncio, json, os, sys, time
 sys.path.insert(0, '/tmp/two')

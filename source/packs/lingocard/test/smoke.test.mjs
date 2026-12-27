@@ -16,12 +16,9 @@ for (const n of [2, 3, 4]) for (let seed = 1; seed <= 60; seed++) {
     const seat = R.current(s), mv = R.simpleMove(s, seat, rng, 3);
     if (!mv) { noMove++; throw new Error('no move'); }
     const last = R.turnsDone(s, seat) + 1 === R.TURNS, hb = s.hands[seat].length;
-    const r = R.act(s, seat, mv); if (!r.ok) throw new Error('act ' + r.why); turns++; R.audit(s);
-    if (s.phase === 'draw') { draws++; if (last) throw new Error('draw on last turn'); const o = s.draw.opts, v = R.viewFor(s, seat), w = R.viewFor(s, (seat + 1) % n);
-      if (!v.draw.opts || v.draw.opts.length !== 2 || w.draw.opts !== null) throw new Error('draw privacy');
-      if (R.choose(s, (seat + 1) % n, o[0]).ok) throw new Error('other seat chose'); if (R.choose(s, seat, 'zz').ok) throw new Error('bad pick ok'); if (R.act(s, R.current(s), mv).ok) throw new Error('act during draw');
-      const pick = o[(seed + guard) % 2], other = o.find((x) => x !== pick), dl = s.decks[seat].length; const c = R.choose(s, seat, pick); if (!c.ok) throw new Error('choose');
-      if (!s.hands[seat].includes(pick) || s.decks[seat][s.decks[seat].length - 1] !== other || s.decks[seat].length !== dl - 1) throw new Error('choose result'); if (R.choose(s, seat, pick).ok) throw new Error('double choose'); R.audit(s); }
+    const top = s.decks[seat][0], r = R.act(s, seat, mv); if (!r.ok) throw new Error('act ' + r.why); turns++; R.audit(s);
+    if (s.phase === 'draw') throw new Error('a turn stopped to pick');
+    if (r.event.drew) { draws++; if (last) throw new Error('draw on last turn'); if (r.event.drew !== top || !s.hands[seat].includes(top)) throw new Error('not the top card'); if (R.viewFor(s, (seat + 1) % n).last.drew !== true) throw new Error('draw privacy'); }
     else if (!last && s.phase !== 'over' && s.hands[seat].length < R.HAND_MAX && s.decks[seat].length === 0 && hb) singles++;
     if (s.phase !== 'over') shelfMin = Math.min(shelfMin, s.shelf.length);
   }

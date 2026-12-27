@@ -1,6 +1,6 @@
 // 링고카드 — 카드·아이콘·소리 (게임 화면과 튜토리얼이 같이 씀)
 //   그림은 앱에 이미 있는 것만: 포토카드(pc/series-01) · 별(pc/rarity-star.webp) · 펫 얼굴(yut/game/assets/pets) · 소리(yut/game/assets/audio)
-import * as R from './rules.mjs?lc=7';
+import * as R from './rules.mjs?lc=8';
 
 export const ROOT = '../../';
 export const PET = (id) => ROOT + 'yut/game/assets/pets/' + R.okBreed(id) + '.webp';

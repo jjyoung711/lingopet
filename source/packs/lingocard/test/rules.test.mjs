@@ -1,4 +1,4 @@
-// 링고카드 규칙 v7 시험 (20턴 · 덱 24장 · 진열대 5장 · 2장 중 1장 · 시작 교체) — node rules.test.mjs
+// 링고카드 규칙 v7 시험 (20턴 · 덱 24장 · 진열대 5장 · 시작 교체 · 턴마다 내 덱 맨 위 1장) — node rules.test.mjs
 import * as R from '../game/rules.mjs';
 import { existsSync, readdirSync } from 'node:fs';
 let pass = 0, failN = 0;
@@ -8,7 +8,7 @@ const C = (s, r, b = 'maltese') => ({ s, r, m: R.FREE[s][r === 1 ? 0 : r === 2 ?
 const seatsN = (n) => Array.from({ length: n }, (_, i) => ({ id: 'u' + i, name: 'P' + i, pet: R.BREEDS[i] }));
 const dealt = (n, seed) => { const rng = rngOf(seed); return R.createMatch({ seats: seatsN(n), decks: seatsN(n).map((s) => R.freeDeck(s.pet)), pool: R.poolDeck(n, rng), rng, gid: 'g' + seed }); };      // 시작 교체 단계
 const newGame = (n, seed) => { const s = dealt(n, seed); for (let i = 0; i < n; i++) R.mulligan(s, i, []); return s; };      // 모두 그대로 시작 → 첫 턴
-const turn = (s, seat, mv, pick) => { const r = R.act(s, seat, mv); if (r.ok && s.phase === 'draw') R.choose(s, seat, pick || R.drawPick(s, seat, s.draw.opts)); return r; };      // 사람의 한 턴: 행동 + 2장 중 1장
+const turn = (s, seat, mv) => R.act(s, seat, mv);
 
 // 1. 덱 구성 · 점수표 (v6와 같은 점수 체계 · 평균 별 2)
 { const d = R.freeDeck('pom'); ok(d.length === 24 && R.DECK === 24, 'free deck 24');
@@ -61,48 +61,47 @@ for (const [n, total, pool] of [[2, 96, 43], [3, 144, 67], [4, 192, 91]]) {
   ok(ai.phase === 'mull' && ai.mull[0] === false && ai.mull[1] === 'auto' && ai.hands[1].length === 3 && ai.decks[1].length === 21, 'AI 좌석은 시작할 때 스스로 정함 — 사람만 기다림');
   const mp = R.buildState({ seats: seatsN(2), hands: [[C('bath', 1), C('bath', 2), C('nap', 1)], [C('play', 3), C('snack', 1), C('nap', 2)]], shelf: [C('bath', 3)], decks: [[C('snack', 2)], [C('bath', 1)]], goals: ['snack', 'nap'], phase: 'mull' });
   ok(R.mullPick(mp, 0).join() === mp.hands[0][2] && R.mullPick(mp, 1).join() === mp.hands[1][1], 'AI의 교체: 짝 없는 카드 가운데 목표 컬러도 3성도 아닌 것만'); }
-// 4. 행동: 가져오기 · 붙이기 · 정리 (+ 내 덱 위 2장 중 1장)
-{ const mk = () => R.buildState({ seats: seatsN(2), hands: [[C('bath', 1), C('bath', 2), C('nap', 1)], [C('play', 3), C('snack', 1), C('nap', 2)]], shelf: [C('bath', 3), C('bath', 2), C('nap', 1), C('play', 3), C('snack', 1)],
-    decks: [[C('snack', 2), C('snack', 3), C('bath', 2)], [C('bath', 1), C('bath', 3)]], pool: [C('snack', 1), C('play', 1), C('nap', 3), C('snack', 2), C('nap', 2), C('play', 2)] });
+// 4. 행동: 가져오기 · 붙이기 · 정리 (+ 내 덱 맨 위 1장)
+{ const mk = (x) => R.buildState({ seats: seatsN(2), hands: [[C('bath', 1), C('bath', 2), C('nap', 1)], [C('play', 3), C('snack', 1), C('nap', 2)]], shelf: [C('bath', 3), C('bath', 2), C('nap', 1), C('play', 3), C('snack', 1)],
+    decks: [[C('snack', 2), C('snack', 3), C('bath', 2)], [C('bath', 1), C('bath', 3)]], pool: [C('snack', 1), C('play', 1), C('nap', 3), C('snack', 2), C('nap', 2), C('play', 2)], ...x });
   let s = mk(); const [h0, h1, h2] = s.hands[0], [t0, t1, t2, t3, t4] = s.shelf, [d0, d1, d2] = s.decks[0];
   const o = R.options(s, 0);
   ok(o.melds.length === 3 && o.melds.filter((m) => m.pts === 3).length === 2 && o.melds.find((m) => m.shelf === t2).pts === 1 && o.takes.length === 5 && o.tidy, '할 수 있는 것: 목욕 3장 묶음(진열 2장 중 하나) 3점 · 낮잠 짝 1점 · 가져오기 5', o.melds.map((m) => m.pts));
   ok(R.act(s, 1, { kind: 'take', shelf: t0 }).ok === false, 'not my turn');
   ok(R.act(s, 0, { kind: 'meld', shelf: t3 }).ok === false && R.act(s, 0, { kind: 'meld', shelf: t3, hand: [h0] }).ok === false, '다른 장면은 붙일 수 없음');
   ok(R.act(s, 0, { kind: 'meld', shelf: 'c99', hand: [h0] }).ok === false && s.turn === 0 && s.hands[0].length === 3, 'missing shelf card rejected, state kept');
-  // 가져오기 → 고르기 단계
+  // 가져오기 → 고르지 않고 내 덱 맨 위 1장이 바로 들어옴
   let r = R.act(s, 0, { kind: 'take', shelf: t0 });
-  ok(r.ok && r.draw && s.phase === 'draw' && s.turn === 0 && s.hands[0].length === 4 && s.hands[0].includes(t0) && s.known[0].join() === t0 && s.shelf.join() === [t1, t2, t3, t4, r.event.add].join() && s.scores[0] === 0 && !r.event.drew && s.draw.seat === 0 && s.draw.opts.join() === [d0, d1].join(), '가져오기: 진열대 → 손패(공개) · 진열대는 왼쪽으로 당기고 새 카드는 오른쪽 · 내 덱 위 2장이 나옴 (턴은 아직)', s.shelf);
-  ok(R.act(s, 0, { kind: 'take', shelf: t1 }).why === 'phase' && R.act(s, 1, { kind: 'take', shelf: t1 }).why === 'phase' && R.options(s, 0).takes.length === 0, '고르기 전에는 누구도 행동할 수 없음');
-  ok(R.choose(s, 1, d0).why === 'turn' && R.choose(s, 0, d2).why === 'pick' && R.choose(s, 0, t1).why === 'pick' && s.phase === 'draw' && R.audit(s), '남은 고를 수 없음 · 나온 2장이 아닌 카드는 고를 수 없음');
-  const v0 = R.viewFor(s, 0), v1 = R.viewFor(s, 1);
-  ok(v0.draw.opts.map((c) => c.id).join() === [d0, d1].join() && v1.draw.seat === 0 && v1.draw.opts === null && !JSON.stringify(v1).includes('"' + d0 + '"') && v0.cur === 0 && v1.cur === 0, '고르는 2장은 나만 봄 (남은 누가 고르는 중인지만)');
-  r = R.choose(s, 0, d1);
-  ok(r.ok && s.phase === 'play' && s.turn === 1 && s.hands[0].length === 5 && s.hands[0].includes(d1) && s.decks[0].join() === [d2, d0].join() && r.event.kind === 'draw' && R.viewFor(s, 0).last.drew.id === d1 && R.viewFor(s, 1).last.drew === true && !s.known[0].includes(d1), '1장 고르기: 고른 카드는 손으로 · 다른 1장은 덱 맨 아래 · 턴이 넘어감 · 남에게는 장수만', s.decks[0]);
-  ok(R.choose(s, 0, d0).why === 'phase' && R.act(s, 0, { kind: 'take', shelf: t1 }).ok === false, 'one action · one pick per turn');
+  ok(r.ok && s.phase === 'play' && s.draw === null && s.turn === 1 && s.hands[0].length === 5 && s.hands[0].includes(t0) && s.hands[0].includes(d0) && s.decks[0].join() === [d1, d2].join() && r.event.drew === d0 && s.known[0].join() === t0 && s.shelf.join() === [t1, t2, t3, t4, r.event.add].join() && s.scores[0] === 0, '가져오기: 진열대 → 손패(공개) · 진열대는 왼쪽으로 당기고 새 카드는 오른쪽 · 내 덱 맨 위 1장을 받고 턴이 넘어감', s.shelf);
+  ok(R.viewFor(s, 0).last.drew.id === d0 && R.viewFor(s, 1).last.drew === true && !JSON.stringify(R.viewFor(s, 1)).includes('"' + d0 + '"'), '받은 카드는 나만 봄 (남에게는 장수만)');
+  ok(R.act(s, 0, { kind: 'take', shelf: t1 }).why === 'turn' && R.choose(s, 0, d1).why === 'phase', 'one action per turn · 고르기 없음');
   turn(s, 1, { kind: 'tidy', hand: [s.hands[1][1]], shelf: s.shelf[3] });
-  ok(s.discard.length === 2 && s.scores[1] === 0 && s.shelf.length === 5 && s.hands[1].length === 3 && s.decks[1].length === 1, '정리: 내 사진 1 + 진열대 1(아무거나) → 버림 0점 · 덱 2장 중 1장');
+  ok(s.discard.length === 2 && s.scores[1] === 0 && s.shelf.length === 5 && s.hands[1].length === 3 && s.decks[1].length === 1, '정리: 내 사진 1 + 진열대 1(아무거나) → 버림 0점 · 덱에서 1장');
   // 붙이기 (전부): 목욕 1·2·3(가져온 것) + 진열대 목욕 2 = 4장 = 6점
   r = turn(s, 0, { kind: 'meld', shelf: t1 });
   ok(r.ok && r.event.pts === 6 && r.event.hand.length === 3 && s.albums[0][0].cards.length === 4 && s.scores[0] === 6 && s.known[0].length === 0, '붙이기: 같은 장면 손패 전부 + 진열대 1장 = 4장 6점', r.event);
   ok(s.hands[0].length === 3 && s.turn === 3, 'hand 5 − 3 + 1 = 3');
-  r = R.act(s, 1, { kind: 'take', shelf: s.shelf[0] }); ok(r.ok && !r.draw && r.event.drew && s.phase === 'play' && s.decks[1].length === 0 && s.hands[1].length === 5, '덱이 1장뿐이면 고르지 않고 그냥 받음');
+  r = R.act(s, 1, { kind: 'take', shelf: s.shelf[0] }); ok(r.ok && !r.draw && r.event.drew && s.phase === 'play' && s.decks[1].length === 0 && s.hands[1].length === 5, '덱의 마지막 1장도 받음');
   turn(s, 0, { kind: 'take', shelf: s.shelf[0] }); r = R.act(s, 1, { kind: 'tidy', hand: [s.hands[1][0]], shelf: s.shelf[0] }); ok(r.ok && !r.draw && !r.event.drew && s.phase === 'play' && s.hands[1].length === 4, '덱이 비면 받지 않고 계속 (판은 멈추지 않음)');
   // 일부만 붙이기
   s = mk(); r = turn(s, 0, { kind: 'meld', shelf: s.shelf[0], hand: [s.hands[0][1]] });
   ok(r.ok && r.event.pts === 1 && s.albums[0][0].cards.length === 2 && s.hands[0].length === 3, '일부만 골라 붙이기 (짝 1점)');
-  // 시간 초과로 대신 둔 턴 · AI 좌석: 고르기까지 한 번에
-  s = mk(); r = R.act(s, 0, { kind: 'take', shelf: s.shelf[0], auto: true }); ok(r.ok && s.phase === 'play' && s.turn === 1 && s.hands[0].length === 5 && r.event.drew && r.event.auto, '대신 둔 턴은 고르기까지 한 번에');
-  s = mk(); R.act(s, 0, { kind: 'take', shelf: s.shelf[0] }); const want = R.drawPick(s, 0, s.draw.opts); ok(R.autoStep(s) && s.phase === 'play' && s.turn === 1 && s.hands[0].includes(want) && s.last.auto && s.last.kind === 'draw', '고르다 시간이 지나면 정해진 규칙으로 대신 고름');
+  // 시간 초과로 대신 둔 턴 · AI 좌석도 똑같이 맨 위 1장
+  s = mk(); r = R.act(s, 0, { kind: 'take', shelf: s.shelf[0], auto: true }); ok(r.ok && s.phase === 'play' && s.turn === 1 && s.hands[0].length === 5 && r.event.drew && r.event.auto, '대신 둔 턴도 1장 받음');
+  // 예전 판(서버에서 고르는 중이던 'draw' 단계)도 끝낼 수 있음
+  s = mk({ phase: 'draw', draw: 0 }); const [p0, p1, p2] = s.decks[0], v0 = R.viewFor(s, 0), v1 = R.viewFor(s, 1);
+  ok(R.act(s, 0, { kind: 'take', shelf: s.shelf[0] }).why === 'phase' && R.choose(s, 1, p0).why === 'turn' && R.choose(s, 0, p2).why === 'pick' && v0.draw.opts.map((c) => c.id).join() === [p0, p1].join() && v1.draw.opts === null && !JSON.stringify(v1).includes('"' + p0 + '"') && R.audit(s), '예전 판: 고르는 사람만, 나온 2장 가운데서만 · 남에게는 안 보임');
+  ok(R.choose(s, 0, p1).ok && s.phase === 'play' && s.turn === 1 && s.hands[0].includes(p1) && s.decks[0].join() === [p2, p0].join() && R.choose(s, 0, p0).why === 'phase', '예전 판: 고르면 턴이 넘어감');
+  s = mk({ phase: 'draw', draw: 0 }); const want = R.drawPick(s, 0, s.draw.opts); ok(R.autoStep(s) && s.phase === 'play' && s.turn === 1 && s.hands[0].includes(want) && s.last.auto && s.last.kind === 'draw', '고르다 시간이 지나면 정해진 규칙으로 대신 고름');
   s = R.buildState({ seats: [{ id: 'u0' }, { ai: true }], hands: [[C('bath', 1)], [C('play', 3), C('play', 1)]], shelf: [C('bath', 3), C('play', 2), C('nap', 1), C('snack', 1), C('snack', 2)], decks: [[C('snack', 2), C('snack', 3)], [C('nap', 2), C('play', 2), C('bath', 1)]], pool: [C('nap', 3)], first: 1, goals: ['bath', 'nap'] });
   const [e0, e1, e2] = s.decks[1];      // 보라 2성 · 초록 2성 · 파랑 1성
-  r = R.act(s, 1, { kind: 'take', shelf: s.shelf[2] }); ok(r.ok && s.phase === 'play' && s.turn === 1 && s.hands[1].length === 4 && s.hands[1].includes(e1) && s.decks[1].join() === [e2, e0].join(), 'AI는 바로 고름: 손에 같은 컬러가 많은 쪽(초록) · 다른 1장은 덱 맨 아래', s.decks[1]);
+  r = R.act(s, 1, { kind: 'take', shelf: s.shelf[2] }); ok(r.ok && s.phase === 'play' && s.turn === 1 && s.hands[1].length === 4 && s.hands[1].includes(e0) && s.decks[1].join() === [e1, e2].join(), 'AI도 고르지 않고 맨 위 1장', s.decks[1]);
   // 손패 6장이면 가져오기 불가 · 덱에서도 안 받음
   s = R.buildState({ seats: seatsN(2), hands: [[C('bath', 1), C('bath', 2), C('nap', 1), C('nap', 2), C('snack', 1), C('snack', 2)], [C('play', 1)]], shelf: [C('play', 3), C('play', 2), C('play', 1), C('play', 2), C('play', 3)], decks: [[C('snack', 3), C('nap', 3)], [C('bath', 3)]], pool: [C('nap', 3), C('bath', 3)] });
   ok(R.options(s, 0).takes.length === 0 && R.options(s, 0).melds.length === 0 && R.act(s, 0, { kind: 'take', shelf: s.shelf[0] }).why === 'full', '손패 6장: 가져오기 불가');
-  r = R.act(s, 0, { kind: 'tidy', hand: [s.hands[0][0]], shelf: s.shelf[0] }); ok(r.ok && r.draw && s.hands[0].length === 5 && R.choose(s, 0, s.draw.opts[0]).ok && s.hands[0].length === 6, '정리하면 5장 → 2장 중 1장 = 6장');
+  r = R.act(s, 0, { kind: 'tidy', hand: [s.hands[0][0]], shelf: s.shelf[0] }); ok(r.ok && s.hands[0].length === 6 && s.decks[0].length === 1, '정리하면 5장 → 1장 받아 6장');
   s = R.buildState({ seats: seatsN(2), hands: [[C('bath', 1), C('bath', 2), C('nap', 1), C('nap', 2), C('snack', 1), C('snack', 2)], [C('play', 1)]], shelf: [C('bath', 3), C('play', 2), C('play', 1), C('play', 2), C('play', 3)], decks: [[C('snack', 3), C('nap', 3)], [C('bath', 3)]], pool: [C('nap', 3), C('bath', 3)] });
-  r = R.act(s, 0, { kind: 'meld', shelf: s.shelf[0] }); ok(r.ok && r.draw && s.hands[0].length === 4, '붙이고 나면 4장 → 고르기'); }
+  r = R.act(s, 0, { kind: 'meld', shelf: s.shelf[0] }); ok(r.ok && s.hands[0].length === 5, '붙이고 나면 4장 → 1장 받아 5장'); }
 // 5. 점수: 장면 왕(별 합 혼자 1등) · 네 장면 완성
 { const A = (groups) => groups.map((g) => ({ cards: g, pts: R.groupPoints(g.length) }));
   const al0 = A([[C('bath', 3), C('bath', 2), C('bath', 1)], [C('nap', 1), C('nap', 1)]]), al1 = A([[C('bath', 2), C('bath', 2)], [C('nap', 2), C('nap', 1)], [C('play', 1), C('play', 1)], [C('snack', 3), C('snack', 2)]]);
@@ -128,8 +127,8 @@ for (const [n, total, pool] of [[2, 96, 43], [3, 144, 67], [4, 192, 91]]) {
   ok(v0.next && v0.next.id === s.pool[0] && v1.next.id === v0.next.id, '공용 덱 맨 위 1장이 모두에게 보임', v0.next);
   const seat = R.current(s), nx = s.pool[0], r = turn(s, seat, R.simpleMove(s, seat, rng, 3)); ok(r.ok && r.event.add === nx && s.shelf[s.shelf.length - 1] === nx && R.viewFor(s, 0).next.id === s.pool[0], '미리 보인 사진이 턴이 끝나면 진열대 맨 오른쪽에 · 다음 사진이 새로 보임');
   const g = newGame(2, 99); let last = null;
-  while (g.phase === 'play') { const c = R.current(g), before = g.decks[c].length, rr = R.act(g, c, R.simpleMove(g, c, rng, 3)); if (g.phase === 'draw') R.choose(g, c, g.draw.opts[0]); else if (R.turnsDone(g, c) === R.TURNS) last = { c, drew: rr.event && rr.event.drew, draw: !!rr.draw, deck: g.decks[c].length === before }; }
-  ok(last && !last.drew && !last.draw && last.deck, '내 마지막 턴에는 덱에서 받지 않음 (고르기도 없음)', last);
+  while (g.phase === 'play') { const c = R.current(g), before = g.decks[c].length, rr = R.act(g, c, R.simpleMove(g, c, rng, 3)); if (R.turnsDone(g, c) === R.TURNS) last = { c, drew: rr.event && rr.event.drew, deck: g.decks[c].length === before }; }
+  ok(last && !last.drew && last.deck, '내 마지막 턴에는 덱에서 받지 않음', last);
   ok(g.result.parts.every((p, i) => p.rest === -g.hands[i].length) && g.result.goals.join() === g.goals.join(), '끝나면 남은 손패 감점 · 모두의 목표 공개', g.result.parts.map((p) => p.rest)); }
 { const rng = rngOf(5), s = newGame(3, 7);      // 생각하는 AI: 보이는 맨 위 사진은 그대로 · 남의 목표는 가정 · 목표가 없는 상태(튜토리얼 판)도 문제없이
   const seat = R.current(s), top = s.pool[0], goals0 = s.goals.slice(), deck0 = s.decks.map((d) => d.join()).join('|'), mv = R.botMove(s, seat, rng, { k: 3 });
@@ -145,12 +144,9 @@ for (const [n, turns, total, poolLeft] of [[2, 40, 96, 3], [3, 60, 144, 7], [4, 
     for (let i = 0; i < n; i++) R.mulligan(s, i, seed % 2 ? R.mullPick(s, i) : s.hands[i].slice(0, (seed + i) % 4));
     while (s.phase === 'play') {
       const seat = R.current(s); if (R.turnNo(s, seat) !== counts[seat] + 1) bad = 'turnNo';
-      const mv = seed % 3 === 0 ? R.botMove(s, seat, rng, { k: 2 }) : R.simpleMove(s, seat, rng, 2 + (seat % 2)); const r = R.act(s, seat, mv); if (!r.ok) { bad = 'act ' + r.why + ' ' + JSON.stringify(mv); break; }
-      if (s.phase === 'draw') {
-        const o = s.draw.opts, w = R.viewFor(s, (seat + 1) % n); R.audit(s); picks++;
-        if (w.draw.opts !== null || o.some((id) => JSON.stringify(w).includes('"' + id + '"')) || R.viewFor(s, seat).draw.opts.length !== 2 || counts[seat] + 1 === R.TURNS) bad = 'draw view / last turn draw';
-        if (!R.choose(s, seat, o[(seed + t) % 2]).ok) { bad = 'choose'; break; }
-      }
+      const mv = seed % 3 === 0 ? R.botMove(s, seat, rng, { k: 2 }) : R.simpleMove(s, seat, rng, 2 + (seat % 2)); const top = s.decks[seat][0], r = R.act(s, seat, mv); if (!r.ok) { bad = 'act ' + r.why + ' ' + JSON.stringify(mv); break; }
+      if (s.phase !== 'over' && (s.phase !== 'play' || (r.event.drew || null) !== (counts[seat] + 1 < R.TURNS && s.hands[seat].length - (r.event.drew ? 1 : 0) < R.HAND_MAX ? top : null))) bad = 'draw is not the top card';      // 고르기 없이 늘 맨 위 1장 (마지막 턴·손패 6장이면 없음)
+      if (r.event.drew) picks++;
       counts[seat]++; t++; R.audit(s); if ((s.phase === 'play' && s.shelf.length !== R.SHELF) || s.hands.some((h) => h.length > R.HAND_MAX)) bad = 'shelf/hand at turn ' + t;
       const v = R.viewFor(s, 0), txt = JSON.stringify(v), hidden = s.hands.flatMap((h, i) => (i === 0 ? [] : h.filter((id) => !s.known[i].includes(id)))).concat(s.decks.flat(), s.pool.slice(1));      // 공용 덱 맨 위 1장은 보임
       if (v.turn !== t || v.seq !== s.seq || v.last.n !== s.seq || hidden.some((id) => txt.includes('"' + id + '"')) || 'cards' in v || 'decks' in v || 'goals' in v || (v.next ? v.next.id !== s.pool[0] : s.pool.length) || v.goal !== s.goals[0] || (s.phase === 'play' && v.result)) bad = 'view leaks';
@@ -165,7 +161,7 @@ ok(deckMin === 2 && picks > 3000, '덱이 모자라지 않음: 끝났을 때 개
 // 7. 화면: 내 손패만 + 남이 가져간 사진은 공개
 { const s = newGame(3, 5); const seat = R.current(s), tk = s.shelf[2]; turn(s, seat, { kind: 'take', shelf: tk });
   const other = (seat + 1) % 3, v = R.viewFor(s, other);
-  ok(v.seats[seat].known.length === 1 && v.seats[seat].known[0].id === tk && v.seats[seat].hand === 5 && v.seats[seat].deck === 20 && v.hand.length === 3 && v.turns === 20 && v.last.kind === 'draw' && v.last.drew === true && v.log.some((e) => e.kind === 'take' && e.shelf.id === tk && e.drew === null), '남이 가져간 사진은 보이고, 덱에서 고른 사진은 안 보임', v.last); }
+  ok(v.seats[seat].known.length === 1 && v.seats[seat].known[0].id === tk && v.seats[seat].hand === 5 && v.seats[seat].deck === 20 && v.hand.length === 3 && v.turns === 20 && v.last.kind === 'take' && v.last.shelf.id === tk && v.last.drew === true, '남이 가져간 사진은 보이고, 덱에서 받은 사진은 안 보임', v.last); }
 // 7b. 공용 덱에 남은 사진 (장면 × 별): 처음 = 벌 수 × [1, 4, 1] − 진열대 · 끝까지 '덱 장수 = 표의 합' · 진열대에 나온 만큼만 줄어듦 · 순서는 안 보임
 for (const n of [2, 3, 4]) {
   const s = newGame(n, 50 + n), rng = rngOf(90 + n), sets = R.poolSets(n);
@@ -189,12 +185,13 @@ for (const n of [2, 3, 4]) {
   const s = newGame(3, 9); ok(R.leave(s, 1) && s.phase === 'play' && s.seats[1].auto && R.leave(s, 1) === false, '3인에서 한 명 이탈 → 계속 (AI 대행)');
   ok(R.leave(s, 2) && s.phase === 'over' && s.result.ending === 'forfeit' && s.result.winners.join() === '0', '한 사람만 남으면 기권승', s.result);
   const m = dealt(3, 21); R.mulligan(m, 0, []); ok(R.leave(m, 1) && m.phase === 'mull' && m.mull[1] === 'auto' && R.mulligan(m, 2, []).ok && m.phase === 'play', '교체 중에 나가면 그 사람은 그대로 두고 넘어감');
-  const d = newGame(3, 22), c = R.current(d); R.act(d, c, { kind: 'take', shelf: d.shelf[0] });
-  ok(d.phase === 'draw' && R.leave(d, c) && d.phase === 'play' && d.draw === null && d.hands[c].length === 5 && R.current(d) !== c && R.audit(d) === 144, '고르는 중에 나가면 대신 골라 주고 다음 사람 차례');
-  const e = newGame(2, 23), c2 = R.current(e); R.act(e, c2, { kind: 'take', shelf: e.shelf[0] }); ok(e.phase === 'draw' && R.leave(e, 1 - c2) && e.phase === 'over' && e.draw === null && e.result.winners.join() === String(c2) && R.audit(e) === 96, '상대가 나가 판이 끝나면 고르기도 끝남'); }
+  const old = (g) => { g.phase = 'draw'; g.draw = { seat: R.current(g), opts: g.decks[R.current(g)].slice(0, 2) }; return g; };      // 예전 판: 고르는 중
+  const d = old(newGame(3, 22)), c = R.current(d);
+  ok(d.phase === 'draw' && R.leave(d, c) && d.phase === 'play' && d.draw === null && d.hands[c].length === 4 && R.current(d) !== c && R.audit(d) === 144, '고르는 중에 나가면 대신 골라 주고 다음 사람 차례');
+  const e = old(newGame(2, 23)), c2 = R.current(e); ok(e.phase === 'draw' && R.leave(e, 1 - c2) && e.phase === 'over' && e.draw === null && e.result.winners.join() === String(c2) && R.audit(e) === 96, '상대가 나가 판이 끝나면 고르기도 끝남'); }
 // 9. AI: 늘 둘 수 있는 수 · 시간 · 실력 사다리 (바로 붙이기 < 3장 모으기 < 생각하는 AI)
 { const duel = (A, B, G, seed) => { const rng = rngOf(seed); let w = 0; for (let g = 0; g < G; g++) { const s = newGame(2, seed * 1000 + g); const me = g % 2; while (s.phase === 'play') { const c = R.current(s); turn(s, c, (c === me ? A : B)(s, c, rng)); } const W = s.result.winners; if (W.includes(me)) w += 1 / W.length; } return w / G * 100; };
-  const naive = (s, c, rng) => R.simpleMove(s, c, rng, 2), hoard = (s, c, rng) => R.simpleMove(s, c, rng, 3), bot = (s, c, rng) => R.botMove(s, c, rng, { k: 8 });
+  const naive = (s, c, rng) => R.simpleMove(s, c, rng, 2), hoard = (s, c, rng) => R.simpleMove(s, c, rng, 3), bot = (s, c, rng) => R.botMove(s, c, rng, { k: 18 });      // 게임의 AI_K와 같게
   const a = duel(hoard, naive, 1500, 3), t0 = Date.now(), b = duel(bot, naive, 160, 4), ms = (Date.now() - t0) / (160 * 20), c = duel(bot, hoard, 160, 5);
   console.log(`AI: 3장 모으기 > 바로 붙이기 ${a.toFixed(1)}% · 생각하는 AI > 바로 붙이기 ${b.toFixed(1)}% · 생각하는 AI > 3장 모으기 ${c.toFixed(1)}% · AI 한 수 ${ms.toFixed(1)}ms`);
   ok(a > 60 && b > 65 && c > 50, '실력 사다리', { a, b, c }); ok(ms < 60, 'AI 한 수가 빠름', ms);

@@ -2,10 +2,10 @@
 //   · AI 대전: 판 전체를 이 화면이 가짐 (rules.createMatch) · 친구 대전: 서버가 판을 가지고 내 좌석 화면(view)만 받음
 //   · 화면은 언제나 view 하나로 그림 (render) · 새 턴(view.log)은 하나씩 움직여 보여 준 뒤 최종 view로 맞춤
 //   · 내 턴: 진열대 사진을 누름 → 가져오기 · 붙이기(+점수) · 정리 가운데 하나. 같은 장면 내 사진은 저절로 골라지고, 눌러서 빼거나 넣을 수 있음
-//   · v7: 판을 시작하면 손패에서 바꿀 카드를 고름(시작 교체 · 'mull') → 턴마다 행동한 뒤 내 덱 위 2장 가운데 1장을 고름('draw' · 손패 위에 두 장이 뜸)
-import * as R from './rules.mjs?lc=7';
-import { PET, ART, IC, SCENE_IC, STAR, cardEl, pill, sceneBadge, Snd, reduced, wait, fly, crumple, popPoints, esc } from './cards.mjs?lc=7';
-import { openTutorial } from './tutorial.mjs?lc=7';
+//   · v7: 판을 시작하면 손패에서 바꿀 카드를 고름(시작 교체 · 'mull') → 턴마다 행동한 뒤 내 덱 맨 위 1장을 받음 ('draw' 화면은 서버에서 고르는 중이던 예전 판에만 뜸)
+import * as R from './rules.mjs?lc=8';
+import { PET, ART, IC, SCENE_IC, STAR, cardEl, pill, sceneBadge, Snd, reduced, wait, fly, crumple, popPoints, esc } from './cards.mjs?lc=8';
+import { openTutorial } from './tutorial.mjs?lc=8';
 
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
@@ -19,7 +19,7 @@ let me = { name: '나', pet: 'maltese' }, ready = !hostMode, sound = saved('soun
 Snd.on = () => { if (!sound) return false; try { return !host || host.soundOn?.() !== false; } catch (e) { return false; } };
 let turnShown = '', turnAt = 0; const TURN_POP_MS = 520;      // 324: 차례 칸 '뿅' — 이미 보여 준 차례 (판:턴:자리)와 그 시각
 const SEATC = ['#e0785c', '#4a8fd0', '#4f9a6e', '#9a6ad6'];      // 자리 컬러 (참가자 칸 · 앨범의 별 수)
-const AI_K = 12;      // AI가 한 수마다 가정해 보는 횟수
+const AI_K = 18;      // AI가 한 수마다 가정해 보는 횟수 (2장 중 1장 고르기를 없앤 뒤에도 전과 같은 세기: 12 → 18, 모의 800판)
 
 /* ── 판 상태 ── */
 let mode = '', local = null, view = null, busy = false, shownN = 0, aiTimer = 0, gid = '', paidFor = '', resultFor = '', coins = 0, sheetView = '';
@@ -555,7 +555,7 @@ function askAI() {
 function setLink(d) { linkDown = d; }
 async function connectNet() {
   if (!net) {
-    const { createNetwork } = await import('./net.mjs?lc=7');
+    const { createNetwork } = await import('./net.mjs?lc=8');
     net = createNetwork({ base: host.apiBase, getToken: () => host.getToken(), pollMs: 3000, fastMs: 1000, rules: R.RULES, onChange: onNet, onOk: () => setLink(false), onError: () => setLink(true) });
   }
   await net.connect({ name: me.name, pet: me.pet });
@@ -665,7 +665,7 @@ setInterval(() => {
   const run = on && ((mode === 'ai' && mine && (!dialog.open || sheetView === 'pool')) || (mode === 'online' && online));
   const key = run ? view.gid + ':' + view.turn + ':' + view.phase : '';
   if (key !== tKey) {
-    const now = Date.now(), tk = run ? view.gid + ':' + view.turn : tTurnKey;
+    const now = Date.now(), tk = run ? view.gid + ':' + (mull ? 'mull' : view.turn) : tTurnKey;      // 시작 교체에 쓴 시간이 첫 턴에서 빠지지 않게
     if (!key) tOffAt = now;      // 시계가 멈춤 (창을 엶 · 내 명령을 움직여 보여 주는 중 · 남의 차례)
     if (run && tk !== tTurnKey) { tTurnKey = tk; tTurnAt = now; }      // 새 턴이 시작된 때 (고르기 단계로 넘어가도 그대로)
     else if (run && !tKey && tOffAt) tTurnAt += now - tOffAt;      // 같은 턴으로 돌아옴 → 멈춘 동안은 빼 줌

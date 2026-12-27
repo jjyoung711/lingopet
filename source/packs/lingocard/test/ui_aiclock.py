@@ -1,5 +1,5 @@
-"""링고카드 v7 AI 대전의 시계: 한 턴 15초 = 행동 + 2장 중 1장 고르기 (고르기에 시간을 새로 주지 않음) · 친구 대전과 같은 규칙.
- · 시작 교체를 정하지 않으면 15초 뒤 그대로 시작 · 늦게 행동하면 고르기는 남은 시간만 · 가만히 있으면 15초 뒤 대신 둠
+"""링고카드 v7 AI 대전의 시계: 한 턴 15초 · 친구 대전과 같은 규칙.
+ · 시작 교체를 정하지 않으면 15초 뒤 그대로 시작 · 가만히 있으면 15초 뒤 대신 둠
 usage: ui_aiclock7.py PORT OUTDIR"""
 import asyncio, os, sys, time
 from playwright.async_api import async_playwright
@@ -21,16 +21,10 @@ async def main():
         # 내 차례가 될 때까지 (AI가 먼저면 기다림)
         await pg.wait_for_function("() => { const v = __lc.view; return v.phase === 'play' && v.cur === v.me && !__lc.busy }", timeout=30000); t1 = time.time(); await pg.wait_for_timeout(300)
         v = await pg.evaluate(V); turn = v['turn']; check('내 턴: 15초 시계 시작', v['on'] and v['bar'] > 0.93, v)
-        await pg.wait_for_timeout(int(max(0, 10.5 - (time.time() - t1)) * 1000))      # 10.5초를 쓰고 나서 행동
-        await pg.evaluate("() => document.querySelector('#shelf .card').click()"); await pg.wait_for_timeout(150); vis = await pg.evaluate("() => { const b = document.querySelector('#act-take'), ok = !document.querySelector('#acts').hidden && !b.hidden && !b.disabled; b.click(); return ok }"); t_act = time.time() - t1      # 카드가 까딱거리는 동안 Playwright 의 '멈출 때까지 기다림'을 피하려고 직접 누름
+        await pg.evaluate("() => document.querySelector('#shelf .card').click()"); await pg.wait_for_timeout(150); vis = await pg.evaluate("() => { const b = document.querySelector('#act-take'), ok = !document.querySelector('#acts').hidden && !b.hidden && !b.disabled; b.click(); return ok }")
         check('진열대 카드를 고르면 가져오기 단추가 보임', vis)
-        await pg.wait_for_function("() => document.querySelectorAll('#pick2 .card').length === 2 && !__lc.busy", timeout=5000); await pg.wait_for_timeout(250); v = await pg.evaluate(V); t_box = time.time() - t1
-        check(f'늦게 행동({t_act:.1f}초) → 고르기 창이 떠도 시계가 다시 차지 않음 (막대 {v["bar"]:.2f})', v['phase'] == 'draw' and v['pick2'] == 2 and v['bar'] < 0.32, v)
-        await pg.screenshot(path=f'{OUT}/ai-clock-1-pick-keeps-turn-clock.jpg', type='jpeg', quality=82)
-        await pg.wait_for_function("() => __lc.view.turn > %d || __lc.view.phase === 'over'" % turn, timeout=12000); t_end = time.time() - t1; await pg.wait_for_timeout(150); v = await pg.evaluate(V)
-        tip = v['tip']; check(f'고르지 않으면 그 턴의 15초가 끝날 때({t_end:.1f}초) 대신 고름 — 한 턴이 15초(+카드 움직이는 시간)를 넘지 않음', 14.3 <= t_end <= 17.6 and v['hand'] == 5, {'end': round(t_end, 1), 'hand': v['hand']})
-        check('"시간 끝! 대신 골랐어요" 안내', '시간 끝' in tip and '골랐' in tip, tip)
-        # 다음 내 차례: 가만히 있으면 15초 뒤 대신 둠 (행동 + 고르기 한 번에)
+        await pg.wait_for_function("() => __lc.view.turn > %d" % turn, timeout=3000); v = await pg.evaluate(V); check('가져오면 고르기 없이 덱에서 1장이 오고 턴이 넘어감 (3 + 1 + 1 = 5장)', v['hand'] == 5 and v['pick2'] == 0 and v['phase'] == 'play', v)
+        # 다음 내 차례: 가만히 있으면 15초 뒤 대신 둠
         await pg.wait_for_function("() => { const v = __lc.view; return v.phase === 'play' && v.cur === v.me && !__lc.busy }", timeout=30000); t2 = time.time(); v = await pg.evaluate(V); turn = v['turn']
         await pg.wait_for_function("() => __lc.view.turn > %d" % turn, timeout=22000); idle = time.time() - t2; await pg.wait_for_timeout(200); v = await pg.evaluate(V)
         check(f'가만히 있으면 {idle:.1f}초 뒤 대신 둠 (15초)', 14.3 <= idle <= 17.0, round(idle, 1))

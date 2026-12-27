@@ -3,22 +3,23 @@
 //   · 가져오기 take  — 진열대 사진 1장을 내 손으로 (손패 최대 6장 · 가져간 사진은 모두가 봄)
 //   · 붙이기  meld  — 진열대 사진 1장 + 같은 장면 내 사진 1장 이상을 한 묶음으로 앨범에. 묶음 장수 2·3·4·5장 = 1·3·6·10점
 //   · 정리    tidy  — 내 사진 1장 + 진열대 사진 1장을 버림
-//   턴이 끝나면 진열대를 채우고(새 사진은 맨 오른쪽) 내 덱 위 2장을 보고 1장을 고름(안 고른 1장은 덱 맨 아래로). 각자 20턴.
-//   v7 (2026-12 확장): 20턴 · 개인 덱 24장(컬러마다 1성 1 · 2성 4 · 3성 1) · 진열대 5장 · 2장 보고 1장 고르기 · 시작할 때 손패 3장 가운데 원하는 만큼 한 번 바꾸기
-//     판의 단계(phase): 'mull'(시작 교체 — 모두 끝나야 첫 턴) → 'play'(행동) ⇄ 'draw'(행동한 사람이 2장 중 1장 고르기) → 'over'
+//   턴이 끝나면 진열대를 채우고(새 사진은 맨 오른쪽) 내 덱 맨 위 1장을 받음(시작할 때 섞은 덱이라 무작위). 각자 20턴.
+//   v7 (2026-12 확장): 20턴 · 개인 덱 24장(컬러마다 1성 1 · 2성 4 · 3성 1) · 진열대 5장 · 시작할 때 손패 3장 가운데 원하는 만큼 한 번 바꾸기
+//     판의 단계(phase): 'mull'(시작 교체 — 모두 끝나야 첫 턴) → 'play'(행동) → 'over'
+//     2026-12-27: 턴마다 2장 중 1장 고르기를 없앰(사용자 요청 — 고르기는 시작할 때 한 번만). 'draw' 단계와 choose()는 서버에서 고르는 중이던 판을 끝내기 위해서만 남음
 //     (v6 — 14턴 · 덱 16장 · 진열대 4장. v4 — 8턴보다 모아서 붙이는 쪽이 더 이김: 모의 대전 74% → 89%)
 //   끝나면: 장면마다 앨범의 별 합이 혼자 가장 많은 사람 = 장면 왕 +3 · 네 장면을 모두 모은 사람 +3
 //   v5 더하기: ① 끝났을 때 손에 남은 사진 1장마다 −1 (내 마지막 턴에는 덱에서 더 뽑지 않음) ② 공용 덱 맨 위 1장은 모두에게 보임(턴이 끝나면 진열대 맨 오른쪽으로)
 //             ③ 비밀 목표 장면: 시작할 때 사람마다 다른 장면 하나를 몰래 받고, 그 장면의 왕이 되면 +2 (끝나면 모두에게 공개)
 //   · 매치용 카드 ID(p0-03, c17 …)는 섞은 뒤에 붙임 → ID만 보고는 무슨 카드인지 알 수 없음. 포토카드 정의 ID(m)·소장 번호(own)와는 따로
 //   · 설계 근거(모의 대전): test/design_sim.mjs · design_sim2.mjs — 생각하는 쪽 승률이 예전 규칙 51% → 78%
-export const RULES = 7;      // 7: 20턴 · 덱 24장 · 진열대 5장 · 2장 중 1장 고르기 · 시작 교체 (6: 각자 14턴 · 5: 손패 남은 사진 −1 · 공용 덱 맨 위 공개 · 비밀 목표 장면 +2) — 서버는 하던 v6 판은 v6 규칙으로 끝까지 두게 함
+export const RULES = 7;      // 7: 20턴 · 덱 24장 · 진열대 5장 · 시작 교체 (6: 각자 14턴 · 5: 손패 남은 사진 −1 · 공용 덱 맨 위 공개 · 비밀 목표 장면 +2) — 서버는 하던 v6 판은 v6 규칙으로 끝까지 두게 함
 export const SCENES = ['snack', 'bath', 'nap', 'play'];
 export const SCENE_KO = { snack: '노랑', bath: '파랑', nap: '보라', play: '초록' };      // 324: 장면 테마 대신 색깔 카드 (속 이름 snack·bath·nap·play는 그대로)
 export const STARS = [1, 2, 2, 2, 2, 3];      // 컬러마다 1성 1장 · 2성 4장 · 3성 1장 → 24장 (평균 별 2 그대로)
 export const DECK = SCENES.length * STARS.length;      // 한 벌 = 24장 (개인 덱 · 공용 덱 한 벌)
 export const TURNS = 20, HAND = 3, HAND_MAX = 6, SHELF = 5, KING = 3, COMPLETE = 3, REST = 1, GOAL = 2;
-export const TURN_MS = 15000;      // 한 턴 15초 — 행동과 2장 중 1장 고르기를 합쳐서 (고르기에 시간을 새로 주지 않음). 지나면 그 단계만 대신: 행동 = 간단한 수(바로 붙이기 수준) · 고르기 = 정해진 규칙
+export const TURN_MS = 15000;      // 한 턴 15초. 지나면 대신 간단한 수(바로 붙이기 수준)
 export const MULL_MS = 15000;      // 시작 교체 15초 — 지나면 안 바꾼 사람은 그대로
 export const TABLE = [0, 0, 1, 3, 6, 10, 15, 21];      // 묶음 장수 → 점수 (한 장 더 붙일 때마다 +2, +3, +4 …)
 export const groupPoints = (n) => TABLE[Math.max(0, Math.min(n | 0, TABLE.length - 1))];
@@ -194,8 +195,7 @@ export function options(s, seat) {
 }
 
 const logEvent = (s, e) => { s.last = Object.assign({ n: (s.seq = (s.seq || 0) + 1) }, e); s.log = (s.log || []).concat([s.last]).slice(-12); };      // 화면이 차례대로 보여 줄 최근 사건들 (AI·대신 둔 턴이 이어져도). n = 사건 번호 · t = 그 뒤의 턴 수
-/* 한 턴 확정: 카드 이동 · 득점 · 진열대 보충(왼쪽으로 당기고 새 카드는 맨 오른쪽) · 내 덱 위 2장 중 1장 고르기 · 턴 증가 — 마지막 턴에도 보충까지 한 뒤 끝.
-   사람이 직접 둔 턴은 고르기 단계('draw')에서 멈춰 choose()를 기다림. 모의 대전·AI·시간이 지나 대신 둔 턴은 고르기까지 한 번에 */
+/* 한 턴 확정: 카드 이동 · 득점 · 진열대 보충(왼쪽으로 당기고 새 카드는 맨 오른쪽) · 내 덱 맨 위 1장 받기 · 턴 증가 — 마지막 턴에도 보충까지 한 뒤 끝 */
 export function act(s, seat, a) {
   if (s.phase !== 'play') return { ok: false, why: s.phase === 'over' ? 'over' : 'phase' };
   if (current(s) !== seat) return { ok: false, why: 'turn' };
@@ -222,19 +222,13 @@ export function act(s, seat, a) {
   else if (!s.sim) s.discard.push(...used, a.shelf);
   const add = s.pool.length ? s.pool.shift() : null; if (add) s.shelf.push(add);
   const deck = s.decks[seat], canDraw = turnsDone(s, seat) + 1 < TURNS && hand.length < HAND_MAX && deck.length > 0;      // v5: 내 마지막 턴에는 더 뽑지 않음 (남은 손패가 감점이라)
-  const quick = !!(s.sim || a.auto || s.seats[seat].ai || s.seats[seat].auto);
-  let drew = null;
-  if (canDraw && deck.length === 1) drew = deck.shift();      // 한 장뿐이면 그냥 받음
-  else if (canDraw && quick) { const two = deck.splice(0, 2); drew = drawPick(s, seat, two); deck.push(two[0] === drew ? two[1] : two[0]); }
-  if (drew) hand.push(drew);
-  const waiting = canDraw && !drew;
-  if (!s.sim) logEvent(s, { t: s.turn + (waiting ? 0 : 1), seat, kind, hand: used, shelf: a.shelf, pts, add, drew, auto: !!a.auto });
-  if (waiting) { s.phase = 'draw'; s.draw = { seat, opts: deck.slice(0, 2) }; return { ok: true, event: s.last, draw: true }; }
+  const drew = canDraw ? deck.shift() : null; if (drew) hand.push(drew);
+  if (!s.sim) logEvent(s, { t: s.turn + 1, seat, kind, hand: used, shelf: a.shelf, pts, add, drew, auto: !!a.auto });
   s.turn += 1;
   if (s.turn >= s.n * TURNS) finish(s, 'normal');
   return { ok: true, event: s.last };
 }
-/* 2장 중 1장 고르기 (나만 보는 두 장): 고른 카드는 손으로, 다른 1장은 내 덱 맨 아래로 → 턴이 넘어감. 같은 요청이 두 번 와도 단계가 이미 바뀌어 한 번만 됨 */
+/* 예전 판의 2장 중 1장 고르기 (서버에서 고르는 중이던 판만): 고른 카드는 손으로, 다른 1장은 내 덱 맨 아래로 → 턴이 넘어감. 같은 요청이 두 번 와도 단계가 이미 바뀌어 한 번만 됨 */
 export function choose(s, seat, id, auto = false) {
   if (s.phase !== 'draw' || !s.draw) return { ok: false, why: 'phase' };
   if (s.draw.seat !== seat) return { ok: false, why: 'turn' };
@@ -273,7 +267,7 @@ export function mullPick(s, seat) {
   for (const id of hand) cnt[s.cards[id].s] = (cnt[s.cards[id].s] || 0) + 1;
   return hand.filter((id) => { const c = s.cards[id]; return cnt[c.s] === 1 && c.s !== goal && c.r < 3; });
 }
-/* 시간이 지났을 때 그 단계를 대신 끝냄: 시작 교체 = 안 정한 사람은 그대로 · 고르기 = drawPick · 행동 = 간단한 수(k장 모이면 붙이기) + 고르기까지 */
+/* 시간이 지났을 때 그 단계를 대신 끝냄: 시작 교체 = 안 정한 사람은 그대로 · 고르기 = drawPick · 행동 = 간단한 수(k장 모이면 붙이기) */
 export function autoStep(s, rng = Math.random, k = 2) {
   if (s.phase === 'mull') { let did = false; s.mull.forEach((d, i) => { if (!d) { mulligan(s, i, [], true); did = true; } }); return did; }
   if (s.phase === 'draw' && s.draw) return choose(s, s.draw.seat, drawPick(s, s.draw.seat, s.draw.opts), true).ok;

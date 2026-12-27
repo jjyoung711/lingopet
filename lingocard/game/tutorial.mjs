@@ -2,8 +2,8 @@
 //   · 한 화면 = 한 단계 (세로 스크롤 스냅) · 위로 밀면 다음, 아래로 밀면 이전 · 이전/다음 단추·키보드도
 //   · 점수·합법 행동은 실제 게임과 같은 rules.mjs 함수(act·options·groupPoints·tally·kingsOf·standings)를 부름 · 튜토리얼 상태는 따로 (소장 기록에 손대지 않음)
 //   · 단계에 들어갈 때 짧은 움직임 한 번 → 멈춰도 뜻이 남게 이름표·숫자를 화면에 남김 · 다시 보기(↻) · 모션 감소면 바로 끝 모습
-import * as R from './rules.mjs?lc=7';
-import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, crumple, popPoints, Snd } from './cards.mjs?lc=7';
+import * as R from './rules.mjs?lc=8';
+import { IC, SCENE_IC, STAR, ART, cardEl, sceneBadge, pill, reduced, wait, fly, crumple, popPoints, Snd } from './cards.mjs?lc=8';
 const HOLD = 3000;      // 설명 하나를 읽는 시간 — 바뀐 뒤 최소 3초
 let capAt = 0;
 const mark = (quiet) => { capAt = performance.now(); if (!quiet) { try { Snd.bell(1175, 0.05, 0.14); } catch (e) { /* 무시 */ } } };      // 설명이 바뀔 때 가벼운 딩 + 바뀐 시각 기록 (quiet: 소리 없이 시각만)
@@ -50,10 +50,9 @@ function albumSlot(sc, ex) {      // 게임의 앨범 칸과 같은 모양: 큰 
 }
 const FRCAP = '가져간 카드는 보여요. 덱에서 받은 카드는 장수만!';
 const JOCAP = ['카드를 붙이면 점수를 받아요.', `2장씩 두 번 붙이면 ${R.groupPoints(2)}점 + ${R.groupPoints(2)}점.`, `4장을 모아서 한 번에 붙이면 ${R.groupPoints(4)}점!`, '모아서 한 번에! 이것만 기억해요.'];      // v8: 첫 쪽 — 같은 카드 네 장, 붙이는 때만 다름
-const SRCCAP = ['진열대 카드는 모두의 더미에서 와요.', '누구나 가져갈 수 있어요.', '내 덱은 나만의 카드예요.', '내 덱 카드는 나만 받아요.', '진열대는 모두가, 내 덱은 나만!'];      // v8: 카드가 오는 두 곳
+const SRCCAP = ['진열대 카드는 모두의 더미에서 와요.', '누구나 가져갈 수 있어요.', '내 덱은 나만의 카드예요.', '차례가 끝나면 한 장씩 와요.', `손에 ${R.HAND_MAX}장이 있으면 받지 않아요.`, '진열대는 모두가, 내 덱은 나만!'];      // v8: 카드가 오는 두 곳
 const S1CAP = ['맨 위는 친구 자리예요.', '가운데는 진열대예요. 모두의 카드!', '여기는 내 앨범이에요. 카드를 붙여요.', '맨 아래는 내 카드예요.'];      // 설명은 한 줄씩 (v8)
 const MULLCAP = ['처음에 카드 세 장을 받아요.', '싫은 카드를 눌러요.', '새 카드로 바뀌어요.', '친구는 볼 수 없어요.', '시작할 때 딱 한 번 바꿀 수 있어요.'];
-const DRAWCAP = ['내 차례가 끝나면 내 덱에서 두 장!', '모으는 파랑을 골라요.', '다른 한 장은 덱 아래로 가요.', '이 두 장은 나만 볼 수 있어요.', `손에 ${R.HAND_MAX}장이 있으면 받지 않아요.`, '차례마다 두 장 중 한 장!'];
 const TIDY = ['친구가 초록 카드를 모아요.', '진열대에 초록 카드가 있어요.', '정리! 내 카드 한 장과 함께 버려요.', '친구를 막았어요!'];
 const KINGCAP = ['내 파랑 별은 6개예요.', '친구의 파랑 별은 4개예요.', `별이 많은 내가 파랑 왕! +${R.KING}점`, '별이 같으면 왕이 없어요.', `컬러마다 별이 가장 많으면 왕! +${R.KING}점`];
 const ALLCAP = ['내 앨범 네 칸을 모두 채워 볼까요?', `네 컬러를 모두 붙이면 +${R.COMPLETE}점!`];
@@ -155,8 +154,8 @@ export function openTutorial(root, { onClose }) {
         const s = o.state; st.replaceChildren();
         if (six) goal.querySelector('i').textContent = `${Math.min(2, o.mine + 1)} / 2턴 · ${s.scores[0]}점`;
         const sh = h('div', 'trow'); sh.style.setProperty('--cw', Math.round(50 * K()) + 'px');
-        const tc = o.sel ? s.cards[o.sel] : null, picking = s.phase === 'draw' && !o.over;      // v7: 행동 뒤 내 덱 위 2장 중 1장
-        const guide = !o.over && !o.lock && !picking, blue = s.shelf.filter((id) => s.cards[id].s === 'bath').sort((x, y) => s.cards[y].r - s.cards[x].r)[0];      // v8: 누를 곳(빨간 상자·화살표) — 진열대의 파랑 카드 → 단추
+        const tc = o.sel ? s.cards[o.sel] : null;
+        const guide = !o.over && !o.lock, blue = s.shelf.filter((id) => s.cards[id].s === 'bath').sort((x, y) => s.cards[y].r - s.cards[x].r)[0];      // v8: 누를 곳(빨간 상자·화살표) — 진열대의 파랑 카드 → 단추
         s.shelf.forEach((id) => {
           const el = cardEl(Object.assign({ id }, s.cards[id]), id === o.sel ? 'sel' : ''); sh.append(el);
           if (guide && id === blue && !(tc && tc.s === 'bath')) el.classList.add('hi');
@@ -170,20 +169,18 @@ export function openTutorial(root, { onClose }) {
         bt.addEventListener('click', () => move({ kind: 'take', shelf: o.sel })); bm.addEventListener('click', () => move({ kind: 'meld', shelf: o.sel }));
         if (guide && tc && tc.s === 'bath') ((mode === 'meld' || (six && o.mine > 0)) && opt ? bm : bt).classList.add('hi');
         if (mode !== 'meld') acts.append(bt); if (mode !== 'take') acts.append(bm);
-        const box = h('div', 'pick2 tpick on'); box.append(h('b', 'p2-cap', '1장 고르기')); const pr = h('div', 'p2-row'); box.append(pr);
-        if (picking) s.draw.opts.forEach((id) => { const el = cardEl(Object.assign({ id }, s.cards[id])); el.tabIndex = 0; el.setAttribute('role', 'button'); const go = () => pick(id); el.addEventListener('click', go); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); pr.append(el); });
         const al = albumRow(R.tally(R.albumsOf(s))[0].st); o.al = al;
         const hd = h('div', 'trow'); hd.style.setProperty('--cw', Math.round(Math.min(62, 290 / Math.max(3, s.hands[0].length)) * K()) + 'px');
         s.hands[0].forEach((id) => hd.append(cardEl(Object.assign({ id }, s.cards[id]), tc && s.cards[id].s === tc.s ? 'sel' : '')));
-        st.append(...(six ? [goal] : []), sh, picking ? box : acts, al, hd);
+        st.append(...(six ? [goal] : []), sh, acts, al, hd);
       };
       const fresh = () => {
         o.state = R.buildState({ seats: SEATS2, first: 0,
           hands: [[P('bath', 1, 'maltese'), P('bath', 2, 'maltese'), P('play', 2, 'korshort')], [P('play', 1, 'ragdoll'), P('snack', 2, 'ragdoll'), P('nap', 2, 'ragdoll')]],
           shelf: [P('bath', 3, 'golden'), P('snack', 3, 'pom'), P('bath', 2, 'lop'), P('nap', 1, 'shihtzu'), P('play', 2, 'giraffe', 'forest-mushroom')],
-          decks: [six ? [P('nap', 2, 'maltese'), P('snack', 1, 'maltese'), P('play', 3, 'maltese')] : [], [P('bath', 1, 'ragdoll'), P('nap', 3, 'ragdoll')]],      // 가져오기·붙이기 연습은 내 덱 없이 (두 장 중 한 장은 뒤에서 배움)
+          decks: [six ? [P('nap', 2, 'maltese'), P('snack', 1, 'maltese'), P('play', 3, 'maltese')] : [], [P('bath', 1, 'ragdoll'), P('nap', 3, 'ragdoll')]],      // 가져오기·붙이기 연습은 내 덱 없이 (내 덱은 뒤에서 배움)
           pool: [P('play', 3, 'hamster'), P('snack', 1, 'panda'), P('nap', 3, 'sloth'), P('play', 2, 'giraffe'), P('snack', 2, 'capybara')] });
-        o.sel = null; o.lock = false; o.mine = 0; o.over = false; o.tip = ''; msg.textContent = DRILL[mode].start; msg.className = 'tmsg'; again.hidden = true; draw();
+        o.sel = null; o.lock = false; o.mine = 0; o.over = false; msg.textContent = DRILL[mode].start; msg.className = 'tmsg'; again.hidden = true; draw();
       };
       const move = async (a) => {
         const s = o.state; if (o.lock || !a.shelf) return;
@@ -201,20 +198,15 @@ export function openTutorial(root, { onClose }) {
           again.hidden = false; return;
         }
         msg.className = 'tmsg';
-        o.tip = a.kind === 'meld' ? `${pts}점이에요. 한 장 더 모았다면 6점!` : scene === 'bath' ? '좋아요! 이제 한 번에 붙여요.' : '파랑 카드를 모아 봐요.';
-        msg.textContent = s.phase === 'draw' ? '내 덱에서 두 장! 한 장을 골라요.' : o.tip;      // v7: 고른 다음에 다음 말을 보여 줌
+        msg.textContent = a.kind === 'meld' ? `${pts}점이에요. 한 장 더 모았다면 6점!` : scene === 'bath' ? '좋아요! 이제 한 번에 붙여요.' : '파랑 카드를 모아 봐요.';
         if (a.kind === 'meld') again.hidden = false;
         say(msg.textContent);
-        if (s.phase !== 'draw') friend(s);
-      };
-      const pick = (id) => {      // v7: 2장 중 1장 — 나머지는 내 덱 맨 아래로 (실제 규칙 함수)
-        const s = o.state; if (o.over || !R.choose(s, 0, id).ok) return;
-        Snd.play('clack', 0.3); msg.textContent = o.tip; say(msg.textContent); draw(); friend(s);
+        friend(s);
       };
       const friend = async (s) => {
         await wait(reduced() ? 50 : 700);
         if (o.state !== s) return;      // 그 사이 다시 해보기를 누름
-        const other = s.shelf.find((id) => s.cards[id].s !== 'bath') || s.shelf[0];      // 친구의 턴: 파랑이 아닌 카드를 가져감 (친구는 스스로 1장을 고름)
+        const other = s.shelf.find((id) => s.cards[id].s !== 'bath') || s.shelf[0];      // 친구의 턴: 파랑이 아닌 카드를 가져감
         R.act(s, 1, { kind: 'take', shelf: other });
         o.lock = false; draw();
       };
@@ -407,47 +399,12 @@ export function openTutorial(root, { onClose }) {
         await hold(); if (t()) return; cap(1); await hold(); if (t()) return;
         o.all.classList.remove('hi'); o.me.classList.add('hi'); cap(2); await wait(1000); if (t()) return;
         await send(o.deck, o.slotB, o.mine); if (t()) return; o.slotB.style.visibility = ''; Snd.play('clack', 0.3);
-        await hold(); if (t()) return; cap(3); await hold(); if (t()) return;
-        o.me.classList.remove('hi'); cap(4);
+        await hold(); if (t()) return; cap(3); await hold(); if (t()) return; cap(4); await hold(); if (t()) return;
+        o.me.classList.remove('hi'); cap(5);
       },
       reset(o) { o.slotA.style.visibility = o.slotB.style.visibility = 'hidden'; o.all.classList.remove('hi'); o.me.classList.remove('hi'); },
-      end(o) { o.slotA.style.visibility = o.slotB.style.visibility = ''; o.all.classList.remove('hi'); o.me.classList.remove('hi'); o.cap.textContent = SRCCAP[4]; },
+      end(o) { o.slotA.style.visibility = o.slotB.style.visibility = ''; o.all.classList.remove('hi'); o.me.classList.remove('hi'); o.cap.textContent = SRCCAP[5]; },
       text: SRCCAP.join(' '),
-    },
-    { // 두 장 중 한 장 — v7: 행동 뒤 내 덱 위 2장이 나옴 → 1장은 손으로 → 다른 1장은 덱 맨 아래로 → 나만 봄 → 6장·마지막 차례엔 없음 (3초씩)
-      title: '두 장 중 한 장',
-      build(pg) {
-        const pick = P('bath', 2, 'maltese', 'aquarium-bubbles'), other = P('nap', 2, 'maltese', 'lavender-tea');
-        const st = h('div', 'tstage');
-        const box = h('div', 'pick2 tpick'); box.append(h('b', 'p2-cap', '1장 고르기')); const pr = h('div', 'p2-row'); box.append(pr);
-        pr.append(pick.el = cardEl(pick), other.el = cardEl(other));
-        const hd = row([P('bath', 1, 'maltese'), P('bath', 3, 'maltese'), P('play', 1, 'maltese')], '', 58);
-        const slot = cardEl(pick, 'fresh'); slot.style.visibility = 'hidden'; hd.append(slot);      // 받을 자리를 미리 잡아 둠 (카드가 와도 쪽 크기가 달라지지 않게)
-        const pw = h('div', 'trow tagged tdeckw'); pw.dataset.tag = '내 덱'; const pile = h('span', 'pile tdeck', '<i></i>'); pw.append(pile);
-        hd.dataset.tag = '내 카드'; hd.classList.add('tagged');
-        st.append(box, hd, pw); pg.stage.append(st);
-        pg.cap.textContent = DRAWCAP[0];
-        return { pick, other, box, pr, hd, slot, pile, cap: pg.cap };
-      },
-      async play(o, t) {
-        const cap = (k) => { o.cap.textContent = DRAWCAP[k]; say(DRAWCAP[k]); mark(k === 0); };
-        this.reset(o); cap(0); await wait(700); if (t()) return;
-        o.box.classList.add('on'); Snd.play('clack', 0.25); await hold(); if (t()) return;
-        cap(1); o.pick.el.classList.add('sel'); await hold(); if (t()) return;
-        { const fr = rect(o.pick.el), to = rect(o.slot);
-          await fly(layer, o.pick, fr, to, { scale: to.width / fr.width, ms: 560 }); if (t()) return;
-          o.slot.style.visibility = ''; Snd.play('clack', 0.3); }
-        cap(2); o.other.el.classList.add('dead'); await wait(900); if (t()) return;
-        { const fr = rect(o.other.el), to = rect(o.pile.firstElementChild); await fly(layer, o.other, fr, to, { scale: 0.3, ms: 620 }); if (t()) return; }
-        this.fin(o); await hold(); if (t()) return;
-        cap(3); await hold(); if (t()) return;
-        cap(4); await hold(); if (t()) return;
-        cap(5);
-      },
-      reset(o) { o.box.classList.remove('on'); o.pick.el.classList.remove('sel'); o.other.el.classList.remove('dead'); o.slot.style.visibility = 'hidden'; },
-      fin(o) { o.box.classList.add('on'); o.pick.el.classList.add('sel'); o.other.el.classList.add('dead'); o.slot.style.visibility = ''; },      // 끝 모습: 고른 장 표시 · 다른 장 흐리게 · 손에 새 카드
-      end(o) { this.fin(o); o.cap.textContent = DRAWCAP[5]; },
-      text: `${DRAWCAP[0]} 둘 중 한 장을 골라 손에 넣어요. ${DRAWCAP[2]} 이 두 장은 나만 볼 수 있어요. ${DRAWCAP[4]}`,      // 번역은 240자까지라 요점만 (lang.js t())
     },
     drill('six'),
     { // 정리 — 324: 친구 진영을 먼저 보여 주고, 친구가 원하는 진열대 카드를 내 카드와 함께 버려 막음 (2초씩)

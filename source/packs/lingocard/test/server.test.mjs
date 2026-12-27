@@ -1,3 +1,4 @@
+// [2026-12-27 전의 규칙: 턴마다 2장 중 1장 고르기를 기다림 — 지금은 roommock.mjs + online_play.py를 씀]
 // 링고카드 서버 v7 시험 — 시험 서버(8790, 진짜 logic.ts + Postgres)에 HTTP로: 시작 교체 · 2장 중 1장 · 비공개 · 중복 요청 · 시간 초과 · 끝까지 · v6 판 이어 두기 · 옛 화면 안내
 //   실행: node server.test.mjs   (시험 서버가 8790에 떠 있어야 함 — 서버 함수 소스는 이 저장소에 없음: Supabase 함수 'lingocard' + 리뷰 저장소 사본)
 import * as R from '../game/rules.mjs';
