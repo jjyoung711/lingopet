@@ -31,7 +31,7 @@ window.LingoPetRoomLandmarks = {
   "pom@baby": {"mouth":[0.3512,0.5413],"neck":[0.4587,0.6983],"feet":[0.4132,0.9444],"paw":[0.4463,0.8843],"mouthSide":-1,"pacifier":true,"openMouth":[0.34028,0.55556]},
   "pom@young": {"mouth":[0.7231,0.4091],"neck":[0.6488,0.5744],"feet":[0.5041,0.9062],"paw":[0.6983,0.8595],"mouthSide":1,"pacifier":false},
   "ragdoll@baby": {"mouth":[0.3512,0.562],"neck":[0.4545,0.7025],"feet":[0.4587,0.9444],"paw":[0.4587,0.8802],"mouthSide":-1,"pacifier":true,"openMouth":[0.34028,0.59722]},
-  "ragdoll@young": {"mouth":[0.8388,0.3926],"neck":[0.7438,0.5413],"feet":[0.6612,0.9336],"paw":[0.719,0.8595],"mouthSide":1,"pacifier":false},
+  "ragdoll@young": {"mouth":[0.707,0.397],"neck":[0.7438,0.5413],"feet":[0.6612,0.9336],"paw":[0.719,0.8595],"mouthSide":1,"pacifier":false},
   "red_panda@baby": {"mouth":[0.6281,0.6074],"neck":[0.5826,0.6736],"feet":[0.5537,0.8516],"paw":[0.6653,0.7893],"mouthSide":1,"pacifier":true,"openMouth":[0.625,0.60764]},
   "red_panda@young": {"mouth":[0.686,0.5],"neck":[0.624,0.5868],"feet":[0.5579,0.8516],"paw":[0.719,0.7893],"mouthSide":1,"pacifier":false},
   "shihtzu@baby": {"mouth":[0.3554,0.5165],"neck":[0.4628,0.6694],"feet":[0.4628,0.9444],"paw":[0.4917,0.876],"mouthSide":-1,"pacifier":true,"openMouth":[0.32986,0.55556]},
@@ -40,8 +40,8 @@ window.LingoPetRoomLandmarks = {
   "siamese@young": {"mouth":[0.6736,0.4215],"neck":[0.5744,0.5455],"feet":[0.5083,0.9492],"paw":[0.5992,0.8802],"mouthSide":1,"pacifier":false},
   "sloth@baby": {"mouth":[0.3843,0.5413],"neck":[0.4752,0.7107],"feet":[0.4463,0.9444],"paw":[0.4917,0.876],"mouthSide":-1,"pacifier":true,"openMouth":[0.36111,0.57986]},
   "sloth@young": {"mouth":[0.6901,0.5124],"neck":[0.562,0.6529],"feet":[0.4545,0.9277],"paw":[0.6488,0.8719],"mouthSide":1,"pacifier":false},
-  "white_poodle@baby": {"mouth":[0.624,0.405],"neck":[0.5289,0.5248],"feet":[0.5083,0.8516],"paw":[0.5661,0.7355],"mouthSide":1,"pacifier":true,"openMouth":[0.64236,0.51389]},
-  "white_poodle@young": {"mouth":[0.624,0.405],"neck":[0.5372,0.5289],"feet":[0.4628,0.8516],"paw":[0.5455,0.7314],"mouthSide":1,"pacifier":false},
+  "white_poodle@baby": {"mouth":[0.628,0.502],"neck":[0.5289,0.5248],"feet":[0.5083,0.8516],"paw":[0.5661,0.7355],"mouthSide":1,"pacifier":true,"openMouth":[0.64236,0.51389]},
+  "white_poodle@young": {"mouth":[0.62,0.474],"neck":[0.5372,0.5289],"feet":[0.4628,0.8516],"paw":[0.5455,0.7314],"mouthSide":1,"pacifier":false},
   "yorkie@baby": {"mouth":[0.3884,0.5207],"neck":[0.4793,0.6694],"feet":[0.438,0.9444],"paw":[0.4504,0.8099],"mouthSide":-1,"pacifier":true,"openMouth":[0.375,0.61806]},
-  "yorkie@young": {"mouth":[0.6818,0.4421],"neck":[0.5537,0.5579],"feet":[0.4421,0.9141],"paw":[0.5785,0.7893],"mouthSide":1,"pacifier":false}
+  "yorkie@young": {"mouth":[0.6875,0.516],"neck":[0.5537,0.5579],"feet":[0.4421,0.9141],"paw":[0.5785,0.7893],"mouthSide":1,"pacifier":false}
 };

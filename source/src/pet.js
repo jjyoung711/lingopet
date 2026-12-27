@@ -1583,6 +1583,7 @@ const Pet = (() => {
     function walkFrames(on, dir) {                                    // 걷기 그림 (동작 그림 한 장 안의 칸만 바꿈) · dir 1 = 오른쪽(walk), 그 밖 = 왼쪽(walkL)
       clearInterval(E.wfT); E.wfT = 0;
       const q = CLIP && (dir > 0 ? CLIP.seq.walk : CLIP.seq.walkL);
+      E.wfL = !(dir > 0);
       if (!on || !q || !clipReady || !E.clip) { if (E.wfOn) { E.wfOn = false; E.clip.hidden = true; E.spr.style.visibility = ''; } return; }
       let i = 0; const show = () => { const f = q[i++ % q.length]; E.clip.style.backgroundPosition = `${(f % CLIP.cols) / Math.max(1, CLIP.cols - 1) * 100}% ${Math.floor(f / CLIP.cols) / Math.max(1, CLIP.rows - 1) * 100}%`; };
       E.wfOn = true; show(); E.clip.hidden = false; E.spr.style.visibility = 'hidden'; E.wfT = setInterval(show, (CLIP.ms && CLIP.ms[dir > 0 ? 'walk' : 'walkL']) || 160);
@@ -2050,7 +2051,7 @@ const Pet = (() => {
     /* ── 교감: 1초 이상 문지르면 +1 (빠른 탭은 세지 않음). 공·장난감 +5. 6시간에 +35까지 ── */
     function bondResult(r, kind) {
       if (r && r.ok) beHappy();
-      if (r.gain) { plus(`+${r.gain >= 1 ? Math.round(r.gain) : r.gain} Affection`, 'love'); hearts(4); }
+      if (r.gain) hearts(4);      // 오른 만큼은 위 게이지로만 (숫자 글씨를 띄우지 않음)
       else if (r.full) { hearts(1); if (!capSaid) { capSaid = true; note(`${name()} is so happy! Affection is already full.`); } }
       hud();
     }
@@ -3142,7 +3143,7 @@ const Pet = (() => {
       const r = Pet.care('clean', opId('bath'));
       if (E.bfOn) { await L.wait(500); bathFrame(null); }
       mode = null; E.stage.classList.remove('bathing'); closePanel();
-      if (r.ok) plus(`+${r.gain} ${HY.done}`, 'clean'); else refuse(r, 'clean', SP.shampoo);
+      if (!r.ok) refuse(r, 'clean', SP.shampoo);
       feel(['happy'], 1200); Voice.bark(D().breed); hud(); lock(false);
       const vw = Pet.view();
       if (r.ok && vw.roomClean < vw.petClean - 0.5) note('Your room still needs cleaning. <button type="button" class="tclean">Clean Room</button>', 5000);
@@ -3308,7 +3309,7 @@ const Pet = (() => {
       B3.paid = true; E.panel.querySelectorAll('.b3-x').forEach((x) => { x.disabled = true; });
       const r = Pet.care('clean', opId('bath'));
       bath3Close();
-      if (r.ok) plus(`+${r.gain}`, 'clean'); else refuse(r, 'clean', SP.shampoo);
+      if (!r.ok) refuse(r, 'clean', SP.shampoo);
       Voice.bark(D().breed); hud(); lock(false);
       if (r.ok) say(pick(LINES.done.clean), 2200);
     }
@@ -3364,8 +3365,8 @@ const Pet = (() => {
       E.panel.querySelectorAll('.b3-x').forEach((x) => { x.disabled = true; });
       await life.wait(300); if (!on()) return;
       await toolOut(CL.step); if (mode !== 'clean' || CL !== me) return;
-      const done = Pet.cleanCycle(opId('cycle'));                 // 한 사이클 완료 → 청결도 100 (실제로 오른 만큼만 표시)
-      if (done.ok && done.gain > 0) { const sb = stageBox(); particle(sb.width / 2, sb.height * 0.4, `<b>+${done.gain}</b>`, 'txt clean', 0, -36, 1100); Sound.sparkle && Sound.sparkle(); }
+      const done = Pet.cleanCycle(opId('cycle'));                 // 한 사이클 완료 → 청결도 100
+      if (done.ok && done.gain > 0) Sound.sparkle && Sound.sparkle();
       window.__cleanDone = (window.__cleanDone || 0) + 1;
       endClean();
     }
@@ -3628,40 +3629,11 @@ const Pet = (() => {
     /* 놀이 한 번: (던지기 / 바닥에 놓기 / 레이저 점 조작) → 그 장난감의 놀이
        128단계: 애정도는 놀이가 시작되는 순간 한 번 지급하고 바로 저장 (던지기·놓기 = 방에 떨어뜨린 순간, 레이저 = 점을 처음 움직인 순간).
        고르기만 하거나 끌다가 취소한 것은 여기까지 오지 않음. 도중에 나가거나 새로고침해도 오른 값은 그대로, 끝나도 다시 주지 않음 */
+    const WALKL_MOUTH = { jrt: [.235, .6], chihuahua: [.31, .6], giraffe: [.405, .475], sloth: [.295, .58], capybara: [.195, .555], panda: [.295, .485], red_panda: [.137, .532], 'capybara@baby': [.305, .65], 'panda@baby': [.255, .635], 'red_panda@baby': [.23, .645] };      // 왼쪽 걷기 전용 그림의 입 자리 (칸 너비·높이 대비): 공을 물고 왼쪽으로 걸을 때
     const MOUTH_TOYS = new Set(['ball','bone','dog.rope','toy-rubber-duck','toy-donut-squeaker',
       'toy-bungeoppang','ham.seed','rab.carrot']);
-    /* trial round-06 (Dot): no open-mouth art for this age, so the toy sat in front of the face. The pet's own nose and
-       upper lip (a copy of whatever cel is showing, cut to a small ellipse above the mouth) are drawn again over the toy
-       every frame: the toy reads as held between the jaws. */
-    function trialLip(room, life) {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;      // rollout: every pet
-      const lip = h('div', 'pt-lip'); lip.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:9;background-repeat:no-repeat;transform-origin:0 0';
-      room.fx.append(lip); let raf = 0;
-      const tick = () => {
-        if (!life.alive || E !== room || !lip.isConnected) return;
-        if (room.fx.lastElementChild !== lip) room.fx.append(lip);
-        const clip = room.dog.querySelector('.pet-clip');
-        const src = [clip, room.spr].find(e => e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).backgroundImage !== 'none');
-        if (src && room.dog.dataset.playingToy) {
-          // anchored on the mouth marker (it follows every body tilt): local mouth point -> on-screen mouth, same tilt and scale as the body
-          const cs = getComputedStyle(src), r = src.getBoundingClientRect(), f = room.fx.getBoundingClientRect(), m = room.mouth.getBoundingClientRect();
-          const w = src.offsetWidth, hh = src.offsetHeight, flip = new DOMMatrixReadOnly(getComputedStyle(room.flip).transform === 'none' ? undefined : getComputedStyle(room.flip).transform).a < 0, hm = new DOMMatrixReadOnly(getComputedStyle(room.hop).transform === 'none' ? undefined : getComputedStyle(room.hop).transform);
-          const th = Math.atan2(hm.b, hm.a), k = r.width / (w * Math.abs(Math.cos(th)) + hh * Math.abs(Math.sin(th)));
-          const lx = room.mouth.offsetLeft + room.mouth.offsetWidth / 2 - src.offsetLeft, ly = room.mouth.offsetTop + room.mouth.offsetHeight / 2 - src.offsetTop;      // rollout: the cel actually shown (other pets' clip box differs from the still's)
-          const mxl = lx;      // the mouth marker sits inside the flip layer: unflipped art coords
-          Object.assign(lip.style, {backgroundImage: cs.backgroundImage, backgroundSize: cs.backgroundSize, backgroundPosition: cs.backgroundPosition, filter: cs.filter, width: w + 'px', height: hh + 'px'});
-          lip.style.transform = `translate(${m.left + m.width / 2 - f.left}px,${m.top + m.height / 2 - f.top}px) rotate(${flip ? -th : th}rad) scale(${flip ? -k : k},${k}) translate(${-mxl}px,${-ly}px)`;
-          lip.style.clipPath = `ellipse(7.5% 5% at ${(mxl / w * 100).toFixed(2)}% ${((ly / hh - .005) * 100).toFixed(2)}%)`;
-          lip.style.visibility = '';
-        } else lip.style.visibility = 'hidden';
-        raf = requestAnimationFrame(tick);
-      };
-      tick();
-      return () => { cancelAnimationFrame(raf); lip.remove(); };
-    }
     async function showToyMouth(room, life, id) {
       const point = motionLandmarks()?.openMouth;
-      if (!point && MOUTH_TOYS.has(id)) return window.LPTrial?.on(PID) ? trialLip(room, life) : null;      // rollout round-01: young pets without open-mouth art other than maltese misplace the lip copy (eye pixels) -> previous look until each has a mouth anchor
       if (!point || !MOUTH_TOYS.has(id) || D()?.outfit) return null;
       const source = `assets/room-motion/muzzles/${PID}.webp`, im = new Image();
       const ready = new Promise(resolve => {
@@ -3675,9 +3647,7 @@ const Pet = (() => {
       spr.setAttribute('data-play-mouth', '');
       mouth.style.left = `${(spr.offsetLeft + point[0] * spr.offsetWidth) / (room.hop.offsetWidth || 1) * 100}%`;
       mouth.style.top = `${(spr.offsetTop + point[1] * spr.offsetHeight) / (room.hop.offsetHeight || 1) * 100}%`;
-      const lipOff = trialLip(room, life);      // trial round-06: the upper lip over the toy here too (baby)
       return () => {
-        lipOff?.();
         spr.removeAttribute('data-play-mouth');
         spr.style.removeProperty('--lp-play-mouth-image');
         mouth.style.cssText = oldMouth;
@@ -3836,8 +3806,8 @@ const Pet = (() => {
         more(i, n) { toyT0 ||= performance.now(); return c.alive() && (i < n || performance.now() - toyT0 < 5000); },      // 장난감을 만지기 시작한 뒤 5초는 갖고 놂
         mouth() {
           if (activeReach) return activeReach.mouth();
-          const s = stageBox(), r = room.mouth.getBoundingClientRect();
-          return {x:r.left-s.left, y:r.top-s.top};
+          const s = stageBox(), w = room.wfOn && room.wfL && WALKL_MOUTH[PID + (BB && Baby.stage() === 'baby' ? '@baby' : '')], r = (w ? room.clip : room.mouth).getBoundingClientRect(), [mx, my] = w || [0, 0];
+          return {x:r.left-s.left+r.width*mx, y:r.top-s.top+r.height*my};
         },
         async reach(point, duration, onContact) {
           if (!c.alive()) return;
@@ -3915,7 +3885,7 @@ const Pet = (() => {
           }
           if (c.alive()) { room.dog.style.left = end + 'px'; x = end; }
         },
-        icon: (k) => itemIc(k),
+        icon: (k) => itemIc(k), sp: SP.id,
         spark(px, py) { for (let i = 0; i < 3; i++) particle(px + (i - 1) * 10, py, '<i class="pt-spark"></i>', '', (i - 1) * 16, -22 - (i % 2) * 8, 620); },
         hint(t) { if (t) note(t, 0); else { E.msg.className = 'pr-msg'; E.msg.textContent = ''; } },
         /* 펫이 ax에서 dist만큼 떨어져 설 수 있는 쪽 (지금 있는 쪽 먼저) */
@@ -4011,7 +3981,7 @@ const Pet = (() => {
       if (r && (r.why === 'daycap' || (r.ok && r.left === 0))) rubCapNote();      // 98단계: 오늘 쓰다듬기 한도 (+10)
       if (r && r.ok && r.units) {
         window.__rubDone = (window.__rubDone || 0) + r.units;
-        if (r.gain > 0) { plus(`+${r.gain >= 1 ? Math.round(r.gain) : r.gain} Affection`, 'love'); hearts(1); beHappy(); Sound.pop(); say(pick(LINES.pet), 2000); }      // 26단계: 행복해! / 기분 좋아!     // 실제로 오른 만큼만 표시 (0이면 표시 없음)
+        if (r.gain > 0) { hearts(1); beHappy(); Sound.pop(); say(pick(LINES.pet), 2000); }      // 26단계: 행복해! / 기분 좋아!     // 실제로 오른 만큼만 표시 (0이면 표시 없음)
         hud();
       }
       return r;

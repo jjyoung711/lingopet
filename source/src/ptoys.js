@@ -38,12 +38,15 @@
     function tEl(c, id, k) { const v = TV(id), w = Math.max(30 * ROOM_S, c.pw * k), hh = w * v.ah / v.aw, e = c.el('fx', `<span class="pt-fl"><img class="pt-im" src="${v.img}" alt="" draggable="false"></span>`, w, hh); e._fl = e.querySelector('.pt-fl'); e._im = e.querySelector('.pt-im'); return e; }
     const tGround = (c, e, id) => c.fy + 6 + (1 - TP(id).ground[1]) * e._h;
     /* 300단계(패치 A): 입에 무는 자리 — 펫이 바라보는 쪽에 맞춰 장난감의 잡는 점(grip)이 입을 따라감 (그림은 아래 가운데 기준) */
-    function tHold(c, e, id) {
-      const [gripX, gripY] = TP(id).grip, facingRight = c.face() > 0, anchorX = facingRight ? 1 - gripX : gripX;
-      e._fl.style.transform = facingRight ? 'scaleX(-1)' : '';
-      const mouth = c.mouth();
-      return [mouth.x + (0.5 - anchorX) * e._w, mouth.y + (1 - gripY) * e._h];
+    /* 장난감의 끝(꼬리·도넛 윗부분)을 물고, 나머지는 얼굴 바깥 아래로 늘어뜨림(hang = 기우는 각도) → 얼굴을 덮거나 입이 장난감 위로 뚫고 나와 보이지 않게 */
+    const tFlip = (c, k) => (c.face() > 0) === (k.grip[0] > .5), tAnchor = (c, k) => (tFlip(c, k) ? 1 - k.grip[0] : k.grip[0]);      // k = { grip: 무는 자리, hang } (그림 그대로의 좌표)
+    function tHold(c, e, k) {
+      const dx = (tAnchor(c, k) - .5) * e._w, dy = (k.grip[1] - .5) * e._h, mouth = c.mouth();
+      e._fl.style.transform = `translate(${dx}px,${dy}px) rotate(${(k.hang || 0) * (c.face() > 0 ? 1 : -1)}deg) translate(${-dx}px,${-dy}px)${tFlip(c, k) ? ' scaleX(-1)' : ''}`;
+      return [mouth.x - dx, mouth.y + (1 - k.grip[1]) * e._h];
     }
+    const tLay = (c, e, k) => A(e._fl, [{ transform: e._fl.style.transform }, { transform: tFlip(c, k) ? 'scaleX(-1)' : 'none' }], { duration: 200 });      // 내려놓을 때 다시 바로 눕힘
+    const CHEW = { dog: { grip: [.74, .34], hang: 20 }, cat: { grip: [.86, .38], hang: 25 }, rabbit: { grip: [.12, .8], hang: 70 }, hamster: { grip: [.89, .33], hang: 60 } };      // 씹는 장난감: 뼈다귀 끝 · 생선 꼬리 · 당근 끝 · 나무 막대 위쪽 끝(나머지는 앞발 쪽으로)
     async function tGo(c, x, gap) { const dir = c.sideOf(x, gap); await c.walk(x - dir * gap, true); c.turn(dir); }
     function holdProp(c, prop, holdPoint) {
       let active = true, frame = 0;
@@ -84,8 +87,8 @@
       await c.deploy(toy, c.at, floor, true);
       await tGo(c, c.at, c.pw * .36);
       const [gripX, gripY] = TP(id).grip;
-      const point = gripPoint(toy, c.face() > 0 ? 1 - gripX : gripX, gripY);
-      const release = await pickUp(c, toy, point, () => tHold(c, toy, id));
+      const point = gripPoint(toy, tAnchor(c, TP(id)), gripY);
+      const release = await pickUp(c, toy, point, () => tHold(c, toy, TP(id)));
       toy._im.style.transformOrigin = `${gripX * 100}% ${gripY * 100}%`;
       try {
         for (let i = 0; c.more(i, 3); i++) {
@@ -96,6 +99,7 @@
           await c.wait(540);
         }
       } finally { release(); }
+      tLay(c, toy, TP(id));
       await c.move(toy, toy._x, floor, 240, 'ease-in');
       c.snd.bounce(.3);
       await c.wait(180);
@@ -104,11 +108,11 @@
     const play = {
       async ball(c) {
         const size = Math.max(26 * ROOM_S, c.pw * .24), y = c.fy + 5;
-        const ball = c.el('fx', c.icon('ball'), size, size), grip = mouthGrip(c, ball);
+        const ball = c.el('fx', c.icon('ball'), size, size), grip = mouthGrip(c, ball, .5, .16);      // 공 윗부분을 묾 → 코를 가리지 않음
         await c.deploy(ball, c.at, y, true);
         const dir = c.sideOf(c.at, c.pw * .34);
         await tGo(c, c.at, c.pw * .34);
-        const release = await pickUp(c, ball, gripPoint(ball, .5, .42), grip);
+        const release = await pickUp(c, ball, gripPoint(ball, .5, .16), grip);
         c.snd.pop();
         try {
           const near = c.x(), far = [c.W * .5, near - dir * c.pw * 1.2, near + dir * c.pw * 1.2, near - dir * c.pw * .8, near + dir * c.pw * .8].map(c.clamp).find((p) => Math.abs(p - near) > c.pw * .5 && c.can(p));
@@ -127,25 +131,23 @@
         const size = Math.max(30 * ROOM_S, c.pw * .30), y = c.fy + 6;
         const icon = c.icon('bone'), wood = icon.includes('hamtoy-stick');
         if (wood) { await hamToyReady(['chew-stick']); if (!c.alive()) return; }
-        const bone = c.el('fx', icon, size, size), gx = wood ? .5 : .4, gy = wood ? .5 : .42, up = wood ? 'rotate(-60deg) ' : '',      // hamster chew stick: upright, its top end (.89 .33 of the art) in the mouth and the rest down to the front paws; lying across the closed mouth it read as stuck on the face
-          grip = wood ? () => { const m = c.mouth(); return [m.x + (.5 - .89) * bone._w, m.y + (1 - .33) * bone._h]; } : mouthGrip(c, bone, gx, gy);
+        const k = CHEW[c.sp] || CHEW.dog, bone = c.el('fx', `<span class="pt-fl">${icon}</span>`, size, size); bone._fl = bone.firstElementChild;
         await c.deploy(bone, c.at, y, true);
         await tGo(c, c.at, c.pw * .4);
-        const release = await pickUp(c, bone, gripPoint(bone, c.face() < 0 ? 1-gx : gx, gy), grip);
-        const art = bone.firstElementChild;
-        if (art && up) { art.style.transformOrigin = '89% 33%'; A(art, [{ transform: 'none' }, { transform: up }], { duration: 150 }); }
+        const release = await pickUp(c, bone, gripPoint(bone, tAnchor(c, k), k.grip[1]), () => tHold(c, bone, k));
+        const art = bone._fl.firstElementChild;
         try {
           for (let i = 0; c.more(i, 4); i++) {
             c.body([{ transform: 'none' }, { transform: 'rotate(4deg)', offset: .35 }, { transform: 'rotate(-2deg)', offset: .68 }, { transform: 'none' }], { duration: 360 });
             if (art) {
-              if (!up) art.style.transformOrigin = `${(c.face() < 0 ? 1-gx : gx)*100}% ${gy*100}%`;
-              A(art, [{ transform: up || 'none' }, { transform: up + 'rotate(-13deg)' }, { transform: up + 'rotate(9deg)' }, { transform: up || 'none' }], { duration: 360, fill: 'none' });
+              art.style.transformOrigin = `${k.grip[0] * 100}% ${k.grip[1] * 100}%`;
+              A(art, [{ transform: 'none' }, { transform: 'rotate(-13deg)' }, { transform: 'rotate(9deg)' }, { transform: 'none' }], { duration: 360, fill: 'none' });
             }
             c.snd.clip('eat', { gain: .35, rate: 1.2 });
             await c.wait(390);
           }
         } finally { release(); }
-        if (art && up) A(art, [{ transform: up }, { transform: 'none' }], { duration: 200 });
+        tLay(c, bone, k);
         await c.move(bone, bone._x, y, 240, 'ease-in');
         await fade(c, [bone]);
       },
@@ -167,7 +169,7 @@
         const draw = () => {
           if (!on || !c.alive()) return;
           slack += (goal - slack) * .22;
-          const m = grabbed ? c.mouth() : looseEnd, sag = slack * c.pw * .26;
+          const m = grabbed ? { x: c.mouth().x, y: c.mouth().y + 4 } : looseEnd, sag = slack * c.pw * .26;
           const line = `M ${ax} ${ay} Q ${(ax + m.x) / 2} ${(ay + m.y) / 2 + sag} ${m.x} ${m.y}`;
           r1.setAttribute('d', line); r2.setAttribute('d', line);
           k1.setAttribute('cx', ax); k1.setAttribute('cy', ay); k2.setAttribute('cx', m.x); k2.setAttribute('cy', m.y);
@@ -386,8 +388,8 @@
           await c.walk(x - f * c.pw * 0.5, false); c.turn(f);
         }
         const [gripX, gripY] = TP(id).grip;
-        const point = gripPoint(d, c.face() > 0 ? 1 - gripX : gripX, gripY);
-        const release = await pickUp(c, d, point, () => tHold(c, d, id));
+        const point = gripPoint(d, tAnchor(c, TP(id)), gripY);
+        const release = await pickUp(c, d, point, () => tHold(c, d, TP(id)));
         d._im.style.transformOrigin = `${gripX * 100}% ${gripY * 100}%`;
         for (let i = 0; c.more(i, 3); i++) {                             // 도리도리 흔들며 바스락
           c.body([{ transform: 'none' }, { transform: 'rotate(-6deg)', offset: 0.25 }, { transform: 'rotate(6deg)', offset: 0.6 }, { transform: 'none' }], { duration: 440 });
@@ -395,7 +397,7 @@
           c.snd.crinkle(1); c.later(() => c.snd.crinkle(0.7), 220);
           await c.wait(520);
         }
-        release(); await c.move(d, d._x, tGround(c, d, id), 240, 'ease-in'); c.snd.crinkle(0.5);
+        release(); tLay(c, d, TP(id)); await c.move(d, d._x, tGround(c, d, id), 240, 'ease-in'); c.snd.crinkle(0.5);
         await c.wait(300); await fade(c, [d]);
       },
     };

@@ -70,16 +70,16 @@ async def main():
         # throw the ball → +10
         sec, d, pieces, pops = await play(pg, 'ball', 0.75, shot='inv_ball', shot_at=(0.35, 1.6))
         g3 = await pg.evaluate(G); use = await pg.evaluate("() => window.__toyStart.use"); n8 = (await state(pg))['inv']['ball']
-        ok(d and d['gain'] == 10 and g3[3] == 10 and '+10 Affection' in pops and use == 'throw' and pieces >= 1 and n8 == 0, f'8. Ball dragged into the room → thrown, fetched ({sec:.1f} s) → Basic +10 (0 → 10); 1 ball used (1 → 0)', (d, g3, pops, use, n8))
+        ok(d and d['gain'] == 10 and g3[3] == 10 and not pops and use == 'throw' and pieces >= 1 and n8 == 0, f'8. Ball dragged into the room → thrown, fetched ({sec:.1f} s) → Basic +10 (0 → 10); 1 ball used (1 → 0)', (d, g3, pops, use, n8))
         sec2, d2, _, pops2 = await play(pg, 'bone', 0.3)
         g4 = await pg.evaluate(G)
-        ok(d2 and d2['gain'] == 25 and g4[3] == 35 and '+25 Affection' in pops2, f'9. chew toy → Mid +25 (10 → 35), {sec2:.1f} s', (d2, g4, pops2))
+        ok(d2 and d2['gain'] == 25 and g4[3] == 35 and not pops2, f'9. chew toy → Mid +25 (10 → 35), {sec2:.1f} s', (d2, g4, pops2))
         sec3, d3, _, pops3 = await play(pg, 'dog.duck', 0.7, shot='inv_duck', shot_at=(0.35, 2.4))
         g5 = await pg.evaluate(G)
-        ok(d3 and d3['gain'] == 50 and g5[3] == 85 and '+50 Affection' in pops3, f'10. Squeaky Duck → Premium +50 (35 → 85), {sec3:.1f} s', (d3, g5, pops3))
+        ok(d3 and d3['gain'] == 50 and g5[3] == 85 and not pops3, f'10. Squeaky Duck → Premium +50 (35 → 85), {sec3:.1f} s', (d3, g5, pops3))
         sec4, d4, _, pops4 = await play(pg, 'dog.rope', 0.5)
         g6 = await pg.evaluate(G); use4 = await pg.evaluate("() => window.__toyStart.use")
-        ok(d4 and 14.5 <= d4['gain'] <= 15.5 and g6[3] == 100 and '+15 Affection' in pops4 and use4 == 'place', f'11. Tug Rope set down on the floor → 85 → 100, popup shows the real "+15" ({sec4:.1f} s)', (d4, g6, pops4, use4))
+        ok(d4 and 14.5 <= d4['gain'] <= 15.5 and g6[3] == 100 and not pops4 and use4 == 'place', f'11. Tug Rope set down on the floor → 85 → 100, no popup ({sec4:.1f} s)', (d4, g6, pops4, use4))
         ok(all(3.2 <= x <= 7.0 for x in (sec, sec2, sec3, sec4)), '    play lengths (with the throw) about 4–6 s', [round(x, 1) for x in (sec, sec2, sec3, sec4)])
         S = await state(pg)
         ok(await bal(pg) == c1 and all(S['inv'].get(k) == 0 for k in ('ball', 'bone', 'dog.duck', 'dog.rope')) and S['inv'].get('cat.laser') == 1 and S['coins']['balance'] == c1 and round(S['dog']['aff']) == 100,

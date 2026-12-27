@@ -33,7 +33,7 @@ async def main():
             # 2. 4 rubs → not yet; the 5th → +1
             await rub(pg, 800, 200); s4 = await st(pg); a4 = (await pg.evaluate(G))[3]
             await rub(pg, 200, 200); s5 = await st(pg); pop = await pg.evaluate("() => [...document.querySelectorAll('.pt.txt.love b')].map(x => x.textContent).join('|')")
-            ok(s4 == (40, 4000) and a4 == 40 and s5 == (41, 0) and '+1 Affection' in pop, tag + '2. 4 rubs → still 40 (4 of 5); 1 more rub → 41, "+1 Affection" shown', (s4, s5, pop[:80]))
+            ok(s4 == (40, 4000) and a4 == 40 and s5 == (41, 0) and not pop, tag + '2. 4 rubs → still 40 (4 of 5); 1 more rub → 41, no popup', (s4, s5, pop[:80]))
             # 3. fast or slow, the count is the same: 10 fast + 10 slow → +4
             await rub(pg, 200, 20); await rub(pg, 2500, 250); s6 = await st(pg)
             ok(s6 == (45, 0), tag + '3. 10 very fast rubs + 10 slow rubs → +4 (41 → 45)', s6)
