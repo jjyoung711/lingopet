@@ -120,8 +120,14 @@
       const a = s.match(/^\s*/)[0], z = s.match(/\s*$/)[0]; return a + glue(r) + z;
     }
     const pick = (o) => (o && (o[cur] !== undefined ? o[cur] : o.en));      // Lang.pick({ en: 'Back', ko: '뒤로' })
-    /* 게임 시작 화면 제목 (링고카드·오목·윷놀이·고스톱·한글 우박): 글자마다 따로 싸서 겹치고 기울인 그래피티 풍선 글씨로 — 모양은 css()의 .ask-title */
-    const title = (s) => { const w = t(s); return `<h1 class="ask-title" aria-label="${w}"><span class="nt" translate="no" aria-hidden="true">${[...w].map((c) => (c === ' ' ? '<i> </i>' : `<i data-c="${c}"${/[acegm-su-z-]/.test(c) ? ' class="x"' : ''}>${c}</i>`)).join('')}</span></h1>`; };      // .x = 키 작은 글자 (빛 자리를 낮춤)
+    /* 게임 시작 화면 제목 (링고카드·오목·윷놀이·고스톱·한글 우박): '승리·패배' 그림(yut/game/assets/victory.webp)과 같은 모양 — 테두리 없이 통통한 단색, 앞은 산호색 · 뒤는 주황, 글자마다 연한 빛 점. 모양은 css()의 .ask-title
+       SHINE = 빛이 획 안에 온전히 들어가는 자리 (가로·세로 1/100em, 기울기). 글꼴(LPFat)에서 재서 적은 값이라, 제목에 새 글자를 쓰면 글꼴과 여기에 같이 더함 (없으면 빛만 빠짐) */
+    const SHINE = { 'L': '11 41 -75', 'i': '11 61 -75', 'n': '11 62 -75', 'g': '16 58 -32', 'o': '18 57 -32', 'C': '24 37 -32', 'a': '20 55 -20', 'r': '11 62 -75', 'd': '44 37 -75', 'O': '22 37 -32', 'm': '10 62 -75', 'k': '11 37 -75', 'Y': '14 42 -90', 'u': '11 62 -75', 't': '20 45 -60', '-': '21 60 -8', 'G': '23 36 -32', 'S': '18 37 -32', 'p': '12 62 -75', 'H': '11 41 -75', 'l': '10 37 -75', '링': '20 28 -8', '고': '24 34 -20', '카': '15 35 -20', '드': '24 34 -20', '오': '29 34 -20', '목': '27 26 -8', '윷': '33 25 -8', '놀': '20 35 -90', '이': '21 35 -20', '스': '41 37 -32', '톱': '25 26 0', '한': '19 32 -32', '글': '25 26 -8', '우': '29 29 -8', '박': '19 39 0' };
+    const title = (s) => {
+      const w = t(s), cap = w.slice(1).search(/[A-Z]| /), cut = cap >= 0 ? cap + 1 : w.length >> 1;      // 색이 바뀌는 곳: 둘째 낱말부터 (Lingo|Card · 한글|우박), 한 낱말이면 가운데
+      const one = (c, n) => { const p = (SHINE[c] || '').split(' '); return `<i class="${n < cut ? '' : 'b'}${p[1] ? ' s' : ''}"${p[1] ? ` style="--x:${p[0]};--t:${p[1]};--a:${p[2]}"` : ''}>${c === ' ' ? '&nbsp;' : c}</i>`; };
+      return `<h1 class="ask-title" aria-label="${w}"><span class="nt" translate="no" aria-hidden="true">${[...w].map(one).join('')}</span></h1>`;
+    };
 
     /* ── 화면 글자 바꾸기 ── */
     const ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-tag'];
@@ -183,19 +189,19 @@ h1,h2,h3,h4,button,.btn,label{text-wrap:balance}
 .lg-seg button{min-width:76px;min-height:34px;padding:0 12px;border:0;border-radius:11px;background:transparent;color:#6c7480;font-family:inherit;font-weight:900;font-size:14px;line-height:1;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 .lg-seg button[aria-checked="true"]{background:#fff;color:#2b2f33;box-shadow:0 1px 4px #0002}
 @font-face{font-family:"LPFat";src:url(${BASE}fonts/lp-fat.woff2) format("woff2");font-display:block}
-.ask-title{position:relative;width:max-content;margin:0 auto;font:400 clamp(50px,16.4vw,82px)/1.12 "LPFat","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-synthesis:none;letter-spacing:0;white-space:nowrap}
-.ask-title::before,.ask-title::after{content:"";position:absolute;background:#f8c430;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.ask-title::before{left:-14px;top:2%;width:16px;height:16px}
-.ask-title::after{right:-13px;top:64%;width:20px;height:20px}
-.ask-title span{display:block;filter:drop-shadow(0 4px 0 #7a2a48) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 7px 7px rgba(120,60,40,.22))}
-.ask-title i{position:relative;display:inline-block;min-width:.24em;margin:0 -.008em;padding:0 .02em .1em;font-style:normal;color:#7a2a48;-webkit-text-stroke:.145em #7a2a48;transform:translateY(var(--y,0)) rotate(var(--r,0)) scale(var(--s,1))}
-.ask-title i::after{content:attr(data-c);position:absolute;inset:0;padding:inherit;-webkit-text-stroke:0;background:radial-gradient(ellipse .13em .055em at 34% var(--h,29%),#fffffff2 94%,#fff0),radial-gradient(circle at 60% calc(var(--h,29%) - 3%),#fffffff2 .028em,#fff0 .034em),linear-gradient(180deg,#ffb7c6 16%,#ff7f97 52%,#ffab62 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ask-title i.x{--h:47%}
-.ask-title i:nth-child(5n+1){--r:-6deg;--y:.02em;--s:1.07}
-.ask-title i:nth-child(5n+2){--r:4deg;--y:-.035em}
-.ask-title i:nth-child(5n+3){--r:-4deg;--y:.045em}
-.ask-title i:nth-child(5n+4){--r:5deg;--y:-.02em;--s:1.04}
-.ask-title i:nth-child(5n){--r:-4deg;--y:.03em}`;
+.ask-title{position:relative;width:max-content;margin:0 auto;font:400 clamp(50px,16.4vw,82px)/1.12 "LPFat","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-synthesis:none;letter-spacing:0;white-space:nowrap;color:#ff625b}
+.ask-title::before,.ask-title::after{content:"";position:absolute;width:20px;height:20px;background:#fad80c;clip-path:path("M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z")}
+.ask-title::before{left:-23px;top:32%}
+.ask-title::after{right:-23px;top:58%}
+.ask-title span{display:block;font-size:inherit}
+.ask-title i{position:relative;display:inline-block;margin:0 .006em;font-style:normal;transform:translateY(var(--y,0)) rotate(var(--r,0))}
+html[data-lang="ko"] .ask-title i{margin:0 -.016em}
+.ask-title i.b{color:#f99b22}
+.ask-title i.s::after{content:"";position:absolute;left:calc(var(--x)*.01em);top:calc(var(--t)*.01em);width:.25em;height:.085em;margin:-.0425em 0 0 -.125em;transform:rotate(calc(var(--a)*1deg));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 17'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.45' stroke-linecap='round'%3E%3Cpath stroke-width='13' d='M7 9Q17 5 28 8'/%3E%3Cpath stroke-width='9' d='M45 9h.01'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ask-title i:nth-child(4n+1){--r:-3deg;--y:.01em}
+.ask-title i:nth-child(4n+2){--r:2deg;--y:-.02em}
+.ask-title i:nth-child(4n+3){--r:-2deg;--y:.02em}
+.ask-title i:nth-child(4n){--r:3deg;--y:-.01em}`;
       (document.head || document.documentElement).appendChild(s);
     }
     function mark() { try { document.documentElement.setAttribute('data-lang', cur); document.documentElement.lang = cur; } catch (e) { /* 무시 */ } }
