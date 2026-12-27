@@ -97,7 +97,7 @@
      화면을 계속 켜 둔 경우에도 30분마다 확인해서, 공부·게임 중이 아니라 첫 화면일 때 새로 고침 */
   /* 199단계: 더 빨리 — 앱으로 돌아올 때마다(얼마나 떠나 있었든) · 켜 둔 동안 5분마다 · 열고 5초 뒤 한 번 확인.
      새 버전이 있으면 공부·게임·비행 중이 아닐 때(펫 방·목차 화면) 바로 새로 고침, 게임 중이면 끝나고 안전한 화면에 오면 */
-  var APPV = '12.77.51', pend = false, busy = false;
+  var APPV = '12.77.52', pend = false, busy = false;
   var SAFE = { room: 1, hub: 1, home: 1, levels: 1, books: 1, modes: 1, units: 1, stats: 1, progress: 1, start: 1, lang: 1, hangul: 1, basic: 1, campus: 1, 'ja-hub': 1, 'jv-topics': 1, 'jv-sub': 1, 'jv-modes': 1, 'cj-books': 1, 'cj-levels': 1, review: 1, 'rv-book': 1, 'rv-games': 1 };      // 목차·펫 방 화면
   function safe() {
     var app = document.getElementById('app'), sc = app && app.dataset ? app.dataset.screen : '';
@@ -1004,7 +1004,7 @@ em.neg,b.neg{color:var(--red-deep);font-style:normal}
 /* 228단계: 코인 표시 = 누르는 단추가 아님 */
 .me-chip{pointer-events:none;cursor:default}
 
-/* 300단계 → 12.77.51: 펫을 고르면 'Choose this pet' 단추가 화면 한가운데에 뜸 (목록 맨 아래까지 내려가 찾지 않게) */
+/* 300단계 → 12.77.52: 펫을 고르면 'Choose this pet' 단추가 화면 한가운데에 뜸 (목록 맨 아래까지 내려가 찾지 않게) */
 .join .j-next.j-float{position:fixed;left:50%;top:50%;z-index:60;transform:translate(-50%,-50%);margin:0;box-shadow:0 10px 26px rgba(30,40,60,.22),0 4px 0 rgba(0,0,0,.12);animation:j-float-in .28s cubic-bezier(.2,1.5,.4,1)}
 @keyframes j-float-in{from{transform:translate(-50%,calc(-50% + 24px));opacity:0}}
 .join .j-breeds{padding-bottom:84px}
@@ -11164,31 +11164,48 @@ html[data-lang="ko"] .ask-title i{margin:0 -.016em}
       return true;
     }
     /* 공용 물건: 진열장·유료 보석함은 한 동물 방에서 사면 다른 동물 방에도 같은 테마로 놓임 (무료 · 코인 변화 없음)
-       · 진열장은 빈 칸으로 (전시품은 동물마다 달라서 옮기지 않음) · 보석함은 기본(무료) 것만 있을 때 바꿔 줌 · 직접 산 보석함이 있으면 그대로 */
+       · 진열장은 빈 칸으로 (전시품은 동물마다 달라서 옮기지 않음) · 보석함은 아직 고른 적 없는 방(처음 받은 기본 것뿐)에만 — 다른 방에서 가장 나중에 얻은 것이 놓이고 나머지는 보관함에 */
+    const isBox = (id) => !!(FURN[id] && FURN[id].line === 'jewelbox');
     function shareItems(S, h, sp) {
       if (typeof FURN_PRE === 'undefined' || !FURN_PRE[sp]) return false;
-      const M = HM(S), pre = FURN_PRE[sp]; let ch = false;
+      const M = HM(S), pre = FURN_PRE[sp], bare = !Object.keys(h.items).some((x) => isBox(x) && (!FURN[x].free || h.items[x].u)); let ch = false, last = null;
       for (const o in M) {
         if (o === sp || !M[o] || !M[o].items) continue;
         const src = M[o].items;
         for (const id in src) {
-          const f = FURN[id], r = src[id]; if (!f || !r || f.free) continue;
+          const f = FURN[id], r = src[id]; if (!f || !r || (f.free && !(isBox(id) && r.u))) continue;
           if (f.line === 'displaycabinet') {
             const nid = `${pre}.displaycabinet.${f.cabTheme}`, nf = FURN[nid]; if (!nf || nf.retired || h.items[nid]) continue;
             h.items[nid] = { sp, slot: r.slot ? freeSlot(h, nf) : null, at: r.at || Date.now(), u: 1, shared: 1, shelf: Array(6).fill(null) }; ch = true;
           } else if (f.line === 'jewelbox') {
-            const nid = `${pre}.jewelbox.${f.jewelTheme}`, nf = FURN[nid]; if (!nf || nf.retired || h.items[nid]) continue;
-            const mine = Object.keys(h.items).filter((x) => FURN[x] && FURN[x].line === 'jewelbox');
-            if (mine.some((x) => !FURN[x].free || (h.items[x].u && h.items[x].at > (r.at || 0)))) continue;      // 유료 것을 산 뒤에 직접 고른 Free 보석함은 그대로 (다른 동물 방에 남은 것이 되돌아오지 않게)
-            const old = mine.map((x) => h.items[x]).find((x) => x.slot) || null;
-            mine.forEach((x) => { delete h.items[x]; });
-            const slot = old && nf.slots.includes(old.slot) && HOME_SLOTS[nf.sp][old.slot] && !conflicts(h, nf, old.slot).length ? old.slot : (r.slot ? freeSlot(h, nf) : null);
-            const rec = { sp, slot, at: r.at || Date.now(), u: 1, shared: 1 }; if (old && slot === old.slot && old.pos) rec.pos = old.pos.slice();
-            h.items[nid] = rec; ch = true;
+            const nf = twin(f, sp); if (!bare || !nf) continue;
+            if (!h.items[nf.id]) { h.items[nf.id] = { sp, slot: null, at: r.at || Date.now(), u: 1, shared: 1 }; ch = true; }
+            if (r.slot && (!last || (r.at || 0) > last[1])) last = [nf, r.at || 0];
           }
         }
       }
+      if (last && !h.items[last[0].id].slot) { takeOver(S, h, last[0]); ch = true; }
       return ch;
+    }
+    /* 공용 물건의 같은 테마 짝 (강아지 방의 정글 헤이븐 보석함 ↔ 고양이 방의 정글 헤이븐 보석함) */
+    const twin = (f, sp) => { const g = FURN[`${FURN_PRE[sp]}.${f.line}.${f.cabTheme || f.jewelTheme}`]; return g && !g.retired ? g : null; };
+    /* 새로 얻은 것이 같은 종류의 있던 것 자리·위치에 놓이고, 있던 것은 보관함으로 (소유는 그대로). 있던 것이 없으면 빈자리에 */
+    function takeOver(S, h, f) {
+      const sames = Object.keys(h.items).filter((o) => o !== f.id && f.line && FURN[o] && FURN[o].line === f.line && h.items[o].slot);
+      const s0 = sames.length ? h.items[sames[0]].slot : null, r = s0 && f.slots.includes(s0) && HOME_SLOTS[f.sp][s0] ? place(S, f.id, s0) : { ok: false };
+      sames.forEach((o) => { if (h.items[o].slot && !(r.ok && h.items[f.id].slot === h.items[o].slot)) { if (canShow(FURN[o])) unshelfAll(h, o); h.items[o].slot = null; delete h.items[o].pos; } });
+      if (!h.items[f.id].slot) h.items[f.id].slot = freeSlot(h, f);      // 같은 자리가 안 맞으면 비어 있는 자리에
+      return r.ok ? { ok: true, slot: s0, moved: sames } : null;
+    }
+    /* 공용 물건(보석함·진열장)을 상점에서 새로 얻으면 유료든 무료든 다른 동물 방도 그것으로 바뀜 (있던 것은 그 방 보관함으로) · 보석함은 보관함에서 꺼낼 때도 같음(pick) */
+    function spread(S, f, now) {
+      if (!isBox(f.id) && !isCab(f)) return;
+      const M = HM(S);
+      for (const o in M) {
+        const h = M[o], g = o !== f.sp && h && h.items && FURN_PRE[o] ? twin(f, o) : null; if (!g) continue;
+        if (!h.items[g.id]) h.items[g.id] = Object.assign({ sp: o, slot: null, at: now, u: 1, shared: 1 }, isCab(g) ? { shelf: Array(CAB_N).fill(null) } : {});
+        takeOver(S, h, g);
+      }
     }
     /* 선물 가구: S.gifts[이름] = 받은 때 → 이 동물의 집에 없으면 넣어 줌 (무료 · 비어 있는 앞쪽 자리, 없으면 보관함) */
     function syncGifts(S, h, sp) {
@@ -11210,13 +11227,10 @@ html[data-lang="ko"] .ask-title i{margin:0 -.016em}
       if (!item) return false;
       const boxes = Object.keys(h.items).filter((id) => FURN[id] && FURN[id].line === 'jewelbox');
       if (!boxes.length) { h.items[item.id] = { sp, at: now, slot: freeSlot(h, item), auto: 1 }; return true; }      // auto = 자동 제공 (외관 투표에 세지 않음)
-      if (boxes.length < 2) return false;
-      // One jewel box per home: keep the newest bought one where a box already stood.
-      boxes.sort((a, b) => (FURN[a].free ? 1 : 0) - (FURN[b].free ? 1 : 0) || (h.items[b].at || 0) - (h.items[a].at || 0));
-      const keep = h.items[boxes[0]], spot = boxes.map((id) => h.items[id]).find((r) => r.slot);
-      boxes.slice(1).forEach((id) => { delete h.items[id]; });
-      if (!keep.slot && spot) { keep.slot = spot.slot; if (spot.pos) keep.pos = spot.pos.slice(); }
-      return true;
+      // One jewel box stands in the room (the newest); the others wait in storage.
+      const up = boxes.filter((id) => h.items[id].slot).sort((a, b) => (h.items[b].at || 0) - (h.items[a].at || 0)).slice(1);
+      up.forEach((id) => { h.items[id].slot = null; delete h.items[id].pos; });
+      return up.length > 0;
     }
     function home(S, sp, now) {
       const M = HM(S);
@@ -11300,31 +11314,21 @@ html[data-lang="ko"] .ask-title i{margin:0 -.016em}
       if (S.coins.balance < f.price) return { ok: false, why: 'coins', zero: S.coins.balance <= 0, need: f.price - S.coins.balance };
       if (op) { if (S.seen[op]) return { ok: false, why: 'dup' }; S.seen[op] = now; }
       S.coins.balance -= f.price; S.coins.spent += f.price;
-      /* 294단계: 하나만 두는 물건(보석함)은 새로 사면 있던 것이 없어지고, 새 것이 그 자리·위치에 놓임 */
-      const olds = f.solo ? Object.keys(h.items).filter((o) => o !== id && FURN[o] && FURN[o].line === f.line) : [];
-      const was = olds.map((o) => h.items[o]).find((r) => r.slot) || null;
-      olds.forEach((o) => { delete h.items[o]; });
-      const slot = was && f.slots.includes(was.slot) && HOME_SLOTS[f.sp][was.slot] && !conflicts(h, f, was.slot).length ? was.slot : freeSlot(h, f);                       // 비어 있는 추천 자리에 바로 놓음 (없으면 보관함)
+      const slot = freeSlot(h, f);                       // 비어 있는 추천 자리에 바로 놓음 (없으면 보관함)
       h.items[id] = { sp: f.sp, slot, at: now, u: 1 };      // u = 직접 고른 가구 (외관 투표에 셈)
       if (isCab(f)) h.items[id].shelf = Array(CAB_N).fill(null);
-      if (was && slot === was.slot && was.pos) h.items[id].pos = was.pos.slice();
       push(S.purchases, { t: now, id, price: f.price }, 100);
       push(S.ledger, { t: now, d: -f.price, w: 'Bought ' + f.name }, 200);
       const one = f.slots.filter((sl) => HOME_SLOTS[f.sp][sl]);
-      /* 302단계: 다른 테마의 같은 가구를 사면 방에 있던 것은 자동으로 보관함(Storage)으로 — 새 것이 그 자리·위치에 놓임 (소유는 그대로) */
-      const sames = f.solo ? [] : Object.keys(h.items).filter((o) => o !== id && FURN[o] && FURN[o].line === f.line && h.items[o].slot);
-      if (sames.length) {
-        const s0 = h.items[sames[0]].slot, r = f.slots.includes(s0) && HOME_SLOTS[f.sp][s0] ? place(S, id, s0) : { ok: false };
-        sames.forEach((o) => { if (h.items[o].slot && !(r.ok && h.items[id].slot === h.items[o].slot)) { if (canShow(FURN[o])) unshelfAll(h, o); h.items[o].slot = null; delete h.items[o].pos; } });
-        if (r.ok) return { ok: true, slot: s0, moved: sames };
-        if (!h.items[id].slot) h.items[id].slot = freeSlot(h, f);      // 같은 자리가 안 맞으면 비어 있는 자리에
-      }
+      /* 302단계: 다른 테마의 같은 가구를 새로 얻으면(유료·무료 모두) 방에 있던 것은 자동으로 보관함(Storage)으로 — 새 것이 그 자리·위치에 놓임 (소유는 그대로) · 보석함·진열장은 다른 동물 방도 같이 */
+      const r0 = takeOver(S, h, f); spread(S, f, now); if (r0) return r0;
       if (!slot && one.length === 1) { const r = place(S, id, one[0]); if (r.ok) return { ok: true, slot: one[0], moved: r.moved }; }      // 247단계: 자리가 하나뿐인 물건(밥그릇)은 산 즉시 그 자리로 — 있던 것은 My Items로, 위치는 그대로
       return { ok: true, slot };
     }
     function place(S, id, slot) {
       const f = FURN[id], h = f && HM(S)[f.sp];
       if (!h || !h.items[id]) return { ok: false, why: 'notowned' };
+      if (f.solo) { const o = Object.keys(h.items).find((x) => x !== id && FURN[x] && FURN[x].line === f.line && h.items[x].slot); if (o) slot = h.items[o].slot; }      // 방에 하나만 두는 물건(보석함): 보관함에서 꺼내면 있던 것과 자리를 바꿈
       if (!f.slots.includes(slot) || !HOME_SLOTS[f.sp][slot]) return { ok: false, why: 'slot' };
       if (h.items[id].slot === slot) { delete h.items[id].pos; h.items[id].u = 1; delete h.items[id].auto; return { ok: true, slot, moved: [] }; }      // 160단계: 자리를 다시 고르면 그 자리의 기본 위치로
       const moved = conflicts(h, f, slot);
@@ -11339,6 +11343,12 @@ html[data-lang="ko"] .ask-title i{margin:0 -.016em}
       h.items[id].slot = slot; h.items[id].u = 1; delete h.items[id].auto; if (keep) h.items[id].pos = keep; else delete h.items[id].pos;
       return { ok: true, slot, moved };
     }
+    /* 화면에서 놓기: 보관함에 있던 보석함을 꺼내면 다른 동물 방도 그것으로 (자리만 옮길 때는 그 방만) */
+    function pick(S, id, slot) {
+      const h = homeOf(S, id), kept = !!(h && h.items[id] && !h.items[id].slot), r = place(S, id, slot);
+      if (r.ok && kept && FURN[id].solo) spread(S, FURN[id], Date.now());
+      return r;
+    }
     function store(S, id) {
       const f = FURN[id], h = f && HM(S)[f.sp];
       if (!h || !h.items[id]) return { ok: false, why: 'notowned' };
@@ -11346,12 +11356,12 @@ html[data-lang="ko"] .ask-title i{margin:0 -.016em}
       h.items[id].slot = null; delete h.items[id].pos;
       return { ok: true };
     }
-    /* 새 펫은 빈 방에서 시작 (12.77.51): 처음 입양했을 때의 방과 같게 — 놓인 가구를 모두 보관함으로 (소유는 그대로) · 보석함은 그대로 두고, 처음 받는 무료 물건(햄스터 급수기·사료그릇)만 제자리에.
+    /* 새 펫은 빈 방에서 시작 (12.77.52): 처음 입양했을 때의 방과 같게 — 놓인 가구를 모두 보관함으로 (소유는 그대로) · 보석함은 그대로 두고, 처음 받는 무료 물건(햄스터 급수기·사료그릇)만 제자리에.
        강아지·고양이·토끼 방에는 처음처럼 그릇이 없음 → 밥 단추를 누르면 'Get free bowls' 안내가 뜸 */
     function fresh(S, sp) {
       const h = HM(S)[sp]; if (!h) return false;
       for (const id in h.items) if (h.items[id].slot && FURN[id] && FURN[id].line !== 'jewelbox') store(S, id);
-      for (const id in h.items) { const f = FURN[id]; if (f && f.free && !f.retired) { const s = freeSlot(h, f); if (s) h.items[id].slot = s; } }
+      for (const id in h.items) { const f = FURN[id]; if (f && f.free && !f.retired && !isBox(id)) { const s = freeSlot(h, f); if (s) h.items[id].slot = s; } }
       return true;
     }
     /* 160단계: 방에서 꾹 눌러 들어 옮긴 자리 (무대 비율: x = 가운데, y = 바닥에 닿는 아래쪽 · 벽 물건은 가운데) */
@@ -11371,7 +11381,7 @@ html[data-lang="ko"] .ask-title i{margin:0 -.016em}
     const posOf = (S, id) => { const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id]; return r && r.pos ? r.pos : null; };
     const isOn = (S, id) => { const f = FURN[id], h = f && HM(S)[f.sp], r = h && h.items[id]; return !!(r && r.on); };
     const placed = (S, sp) => { const h = HM(S)[sp]; if (h) { upgrade(h); syncGifts(S, h, sp); } return h ? Object.keys(h.items).filter((id) => h.items[id].slot && FURN[id]).map((id) => [id, h.items[id].slot]) : []; };
-    return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place, store, fresh, placed, move, lamp, posOf, isOn, gift, isCab, canShow, shelf, shelfAt, shelve, unshelve, displayables, CAB_N };
+    return { home, migrate, owned, occupant, conflicts, freeSlot, buy, place: pick, store, fresh, placed, move, lamp, posOf, isOn, gift, isCab, canShow, shelf, shelfAt, shelve, unshelve, displayables, CAB_N };
   })();
   /* ───────── 벽지·바닥 (방 꾸미기) + 7일 연속 학습 ─────────
      S.deco   = { wall, floor, owned: { 'wall-oak': 구입 시각, … }, doorOwn: { 문 테마: 구입 시각 }, doors: { front, bath }, doorsV2: 1 }   기본(낡은 벽지·바닥)은 무료, Basic 스타일은 80코인, 나머지는 160코인·영구 소유 (277단계)
@@ -31544,7 +31554,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.51'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.52'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }

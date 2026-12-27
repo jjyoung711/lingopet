@@ -38,13 +38,10 @@ STARTER = """    function syncJewelStarter(h, sp, now) {
       if (!item) return false;
       const boxes = Object.keys(h.items).filter((id) => FURN[id] && FURN[id].line === 'jewelbox');
       if (!boxes.length) { h.items[item.id] = { sp, at: now, slot: freeSlot(h, item), auto: 1 }; return true; }      // auto = 자동 제공 (외관 투표에 세지 않음)
-      if (boxes.length < 2) return false;
-      // One jewel box per home: keep the newest bought one where a box already stood.
-      boxes.sort((a, b) => (FURN[a].free ? 1 : 0) - (FURN[b].free ? 1 : 0) || (h.items[b].at || 0) - (h.items[a].at || 0));
-      const keep = h.items[boxes[0]], spot = boxes.map((id) => h.items[id]).find((r) => r.slot);
-      boxes.slice(1).forEach((id) => { delete h.items[id]; });
-      if (!keep.slot && spot) { keep.slot = spot.slot; if (spot.pos) keep.pos = spot.pos.slice(); }
-      return true;
+      // One jewel box stands in the room (the newest); the others wait in storage.
+      const up = boxes.filter((id) => h.items[id].slot).sort((a, b) => (h.items[b].at || 0) - (h.items[a].at || 0)).slice(1);
+      up.forEach((id) => { h.items[id].slot = null; delete h.items[id].pos; });
+      return up.length > 0;
     }
 """
 HOME_OLD = """      const M = HM(S);
