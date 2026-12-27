@@ -246,7 +246,16 @@
 .iv-grip{display:block;width:100%;height:22px;border:0;background:none;padding:0;cursor:pointer;touch-action:none}
 .iv-grip i{display:block;width:44px;height:5px;margin:8px auto 0;border-radius:5px;background:#D5DDE3}
 .iv-tip{margin:0 2px 8px;font:800 13.5px/1.25 var(--font-ui);color:var(--ink-2);text-align:center}
+.iv-tip:empty{display:none}
 .iv-tip.nudge{animation:iv-nudge .4s ease}
+.titlebar.tight .me-work,.titlebar.tight2 .me-pet{display:none}      /* 제목이 안 들어가는 화면: 제목이 먼저 */
+/* 진행 막대(가나·듣고 고르기·병음·그림 맞추기): 꾸밈이 한글 화면 안에만 있어서 막대가 안 보이고 글씨가 숫자와 붙어 있었음 */
+.ip-top{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 4px}
+.ip-ch,.ip-n{flex:none;font:700 13px/1 var(--font-ui);color:var(--ink-2)}
+.ip-n{color:var(--muted);min-width:34px;text-align:right}
+.ip-bar{flex:1;height:6px;border-radius:99px;background:#E3E7EB;overflow:hidden}
+.ip-bar i{display:block;height:100%;width:0;border-radius:inherit;background:#2FC09A;transition:width .45s}
+.ja-pm .ip-ch{display:none}      /* 머리줄 제목과 같은 말 */
 @keyframes iv-nudge{30%{transform:translateY(-4px)}60%{transform:translateY(0)}}
 .iv-list{display:flex;gap:8px;overflow-x:auto;overscroll-behavior:contain;padding:2px 2px 4px;justify-content:safe center;scrollbar-width:none}
 .iv-list::-webkit-scrollbar{display:none}
@@ -745,6 +754,8 @@
 /* 52단계: Basic Expressions 메뉴 · Picture Match */
 .be-menu .be-mode .ic{overflow:hidden}
 .be-mdemo{position:relative;display:block;width:100%;height:100%}.be-mdemo img{width:100%;height:100%;object-fit:cover;border-radius:12px}.be-mdemo b{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);padding:1px 6px;border-radius:8px;background:#fff;font:800 11px/1.3 var(--font-ko);color:#1F2A30;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.mode .tx b{font-family:var(--font-ui);font-size:18px}
+.hub-card .hb-prog:empty{display:none}
 .be-mode em{font-style:normal;font-weight:800;color:#1FA37C;white-space:nowrap}
 .bm{display:flex;flex-direction:column;gap:10px;height:100%;min-height:0;padding:6px 14px 14px;box-sizing:border-box}
 .bm-top{width:100%;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
@@ -1462,6 +1473,7 @@ img.bag-ic{object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-
 .ig-card{position:relative}
 .ig-lback{position:absolute;left:12px;top:10px}
 .ig-pick button.me::after{white-space:nowrap}
+.ig-pick:has(.me){margin-top:18px}      /* '이 폰' 꼬리표가 위 제목을 덮지 않게 */
 .ig-atop{gap:6px}.ig-atop b{flex:1;min-width:0;text-align:center;line-height:1.15}
 /* 226단계: 구글 로그인 */
 .g-ic{width:22px;height:22px;flex:none;display:block}

@@ -8,6 +8,7 @@
 .cj-list{display:flex;flex-direction:column;gap:10px}
 .cj-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 12px 12px;border-radius:20px;border:3px solid var(--line,#E3E8EE);background:#fff;cursor:pointer;font:700 14px/1.25 var(--font-ui);color:var(--ink,#26303A);transition:border-color .15s,background .15s,transform .15s}
 .cj-opt:active{transform:scale(.98)}
+.cj-opt .cj-end{max-width:calc(100% - 26px)}      /* 오른쪽 위 동그라미와 겹치지 않게 */
 .cj-opt b{font:900 17px/1.2 var(--font-ui)}.cj-opt small{color:var(--ink-2,#6B7873);font-weight:700;font-size:12px}
 .cj-opt .cj-art{display:flex;gap:4px;margin-bottom:4px}.cj-opt .cj-art>span{width:34px;height:34px;display:grid;place-items:center}.cj-opt .cj-art .wa,.cj-opt .cj-art img,.cj-opt .cj-art svg{max-width:34px;max-height:34px}
 .cj-end{display:inline-block;margin-bottom:4px;padding:6px 9px;border-radius:12px;background:#F1ECFF;color:#5B3CC4;font:900 15px var(--font-ko)}

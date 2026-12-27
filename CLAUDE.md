@@ -108,3 +108,11 @@
   만드는 곳은 한 군데: `source/src/lang.js`의 `Lang.title('오목')`과 `css()`의 `.ask-title`. 다섯 게임이 모두 이것을 부릅니다(게임마다 스타일을 복사하지 말 것).
   글꼴은 `fonts/lp-fat.woff2`(Bagel Fat One OFL에서 영문자 전부 + 제목 한글 15자만 뽑음) — 제목에 새 글자를 쓰면 글꼴과 `SHINE`(빛 자리 표)에 같이 더해야 합니다. 확인: `source/test/release_qa/game_titles.py PORT`. 링고카드 안의 다른 글씨는 그대로 `LPTitle`(Jua).
 - **방문 보상 코인 말풍선**(0·9·12·18·21시 정각부터 30분, `.tg-bub`)이 떠 있는 동안 펫은 말하지 않습니다(`say()` 첫 줄). 예전에는 인사·팁·쓰다듬기 말풍선이 뜰 때마다 코인 말풍선이 숨겨져 누를 수 없었음. 확인: `source/test/release_qa/visit_gift.py PORT`(시계를 9:05 / 15:05로 바꿔 강아지·햄스터·고양이).
+
+## 유형별 전체 점검 (2026-12-27 사용자 요청)
+- 문제 유형 12가지와 점검 결과, GPT가 다시 그릴 그림 목록은 검토 저장소 `lingopet/redraw-list-2026-12-27/`(`README.md`, `PROBLEM-TYPES.md`, `list.csv`)에 있습니다. 닷의 납품은 그 폴더의 `dot-candidates/`.
+- 화면 제목은 말줄임(…)이나 단어 중간 줄바꿈 없이 다 보여야 합니다: `build.py`의 `title()`이 글씨 줄이기 → 두 줄 → `tight`(직업 아이콘 숨김) → `tight2`(펫 얼굴 숨김) 순서로 맞춥니다.
+- 퀴즈 진행 막대(`.ip-top`)는 `extras.css`에 있습니다. 한글 수업(`hangul_module.js`)은 shadow DOM이라 같은 이름의 스타일을 따로 가집니다 — 한쪽만 고치면 다른 쪽은 그대로입니다.
+- 한글 수업의 안내 문장은 화면 읽기 프로그램용(`sr`)으로만 남겼습니다. 화면에 다시 보이게 하지 않습니다.
+- 마당 물건의 처음 자리(`picnic_data.js`의 `ground`)는 7개를 다 놓아도 서로 가리지 않게 정한 값입니다. 이미 놓아둔 물건은 옮기지 않습니다.
+- 확인: `source/test/release_qa/screens_ok.py PORT`(17화면 × 폭 390·360, 코인 123456으로 제목 잘림·진행 막대·남은 안내 문장·글씨 가림·마당 겹침).

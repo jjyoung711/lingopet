@@ -3548,7 +3548,7 @@ const Pet = (() => {
         list.querySelector('.iv-shop').addEventListener('click', () => { Sound.tap(); invClose(); Shell.go(Shop, { tab: 'toys' }); });
         return;
       }
-      tip.textContent = 'Drag a toy into the room.';
+      tip.textContent = '';      // 안내 문장은 넣지 않음
       list.innerHTML = mine.map((it) => { const ok = usable(it), t = toyTier(it.id), who = ok ? '' : (SPECIES[it.sp] || {}).label || '';
         const n = cnt(it), use = ok && n > 0;
         return `<button type="button" class="iv-it${ok ? '' : ' off'}${ok && !n ? ' zero' : ''}" data-id="${it.id}" data-n="${n}" ${use ? '' : 'aria-disabled="true"'} aria-label="${itemName(it)}, ${n} left, ${t.label}, Affection +${t.gain}${use ? '. Drag into the room to play' : ok ? '. None left: buy more in the Pet Shop' : `. For a ${who.toLowerCase()} only`}">

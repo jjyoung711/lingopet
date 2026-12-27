@@ -225,7 +225,7 @@
       v.classList.add('scroll');
       let g = o.group || null, e = o.ending || null;
       const fits = (G0, E0) => !!G0 && !!E0 && E0.kinds.includes(G0.kind);      // 269단계: 동사·형용사·ㅂ 형용사·명사마다 맞는 어미만
-      const wrap = h('section', 'cj-pick', `<h2 class="h-title">Choose Words + Ending</h2>
+      const wrap = h('section', 'cj-pick', `
         <div class="cj-cols"><div class="cj-col"><h3><span class="cj-mark w">Words</span></h3><div class="cj-list" data-side="g"></div></div><div class="cj-col"><h3><span class="cj-mark e">Endings</span></h3><div class="cj-list" data-side="e"></div></div></div>
         <div class="rv-foot"><div class="rv-sum" aria-live="polite"></div><button type="button" class="cta rv-go">Start</button></div>`);
       const gl = wrap.querySelector('[data-side="g"]'), el = wrap.querySelector('[data-side="e"]'), sum = wrap.querySelector('.rv-sum'), go = wrap.querySelector('.rv-go');

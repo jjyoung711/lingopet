@@ -110,7 +110,21 @@ rep("""    let backFn = null, current = null;
 rep("""        current = screen;
         screen.mount(view, ...args);""", """        current = screen; currentArgs = args;
         screen.mount(view, ...args);""")
-rep("""      title(t) { $('titleText').textContent = t; },""", """      title(t) { const el = $('titleText'); el.textContent = t; ['font-size', 'white-space', 'display', '-webkit-box-orient', '-webkit-line-clamp', 'line-height'].forEach((k) => el.style.removeProperty(k)); requestAnimationFrame(() => { if (el.textContent !== t || !el.clientWidth) return; let f = parseFloat(getComputedStyle(el).fontSize) || 18; while (f > 13 && el.scrollWidth > el.clientWidth + 1) { f -= 1; el.style.fontSize = f + 'px'; } if (el.scrollWidth > el.clientWidth + 1) { [['font-size', '14px'], ['white-space', 'normal'], ['display', '-webkit-box'], ['-webkit-box-orient', 'vertical'], ['-webkit-line-clamp', '2'], ['line-height', '1.1']].forEach(([k, v]) => el.style.setProperty(k, v)); } }); },      // 12.77.14: 13px로도 안 들어가면 두 줄로 (… 대신)      // 229단계: 머리줄이 좁으면 제목 글씨를 줄여 다 보이게 (… 대신)
+rep("""      title(t) { $('titleText').textContent = t; },""", """      title(t) {      // 머리줄 제목은 … 로 자르지 않고 낱말 중간에서도 끊지 않음: 글씨 줄이기 → 두 줄 → 그래도 안 들어가면(코인이 많거나 단추가 많은 화면) 공부방 단추(btnWork), 다음엔 펫 단추(btnPet)를 잠시 빼서 자리를 넓힘
+        const el = $('titleText'), bar = el.closest('.titlebar'), two = { 'white-space': 'normal', display: '-webkit-box', '-webkit-box-orient': 'vertical', '-webkit-line-clamp': '2', 'line-height': '1.1', 'overflow-wrap': 'normal', 'word-break': 'keep-all', 'text-overflow': 'clip' };
+        const wide = () => el.scrollWidth > el.clientWidth, over = () => wide() || el.scrollHeight > el.clientHeight + 1;
+        const clear = () => ['font-size', ...Object.keys(two)].forEach((k) => el.style.removeProperty(k));
+        const fit = () => {
+          clear(); let f = parseFloat(getComputedStyle(el).fontSize) || 18;
+          while (f > 13 && wide()) el.style.fontSize = --f + 'px';
+          if (!wide()) return true;
+          for (const k in two) el.style.setProperty(k, two[k]);
+          for (f = 14, el.style.fontSize = '14px'; f > 12 && over();) el.style.fontSize = (f -= .5) + 'px';
+          return !over();
+        };
+        el.textContent = t; clear(); bar.classList.remove('tight', 'tight2');
+        requestAnimationFrame(() => { if (el.textContent !== t || !el.offsetParent || (el.clientWidth && fit())) return; for (const c of ['tight', 'tight2']) { bar.classList.add(c); if (fit()) return; } });
+      },
       reload() { if (current) this.go(current, ...currentArgs); },
       prev() { return prev; },
       esc(fn) { escFn = fn; },

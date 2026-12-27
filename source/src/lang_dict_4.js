@@ -55,7 +55,7 @@
   /* 한국어 → 영어 (화면에 보이는 한국어 안내문; 한국어가 앞에 적힌 줄은 영어 모드에서만 바뀜) */
   Lang.add([
     /* 마을 */
-    ['내 섬마을', 'My Island Village'], ['의 섬마을', "'s Island Village"], ['이사하기', 'Move in'], ['함께 살 펫이 아직 없어요', 'No pet to live there yet'], ['이사는 곧 열려요', 'Moving opens soon'], ['이사하지 못했어요', "Couldn't move"],
+    ['내 섬마을', 'My Island Village'], ['의 섬마을', "'s Island Village"], ['이사하기', 'Move in'], ['방문하기', 'Visit'], ['토익', 'TOEIC'], ['함께 살 펫이 아직 없어요', 'No pet to live there yet'], ['이사는 곧 열려요', 'Moving opens soon'], ['이사하지 못했어요', "Couldn't move"],
     ['이 집으로 이사할까요?', 'Move into this house?'], ['{0} 함께 이 집으로 이사할까요?', 'Move into this house with {0}?'],
     ['집 분양받기', 'Get a house'], ['집 분양받기{0}', 'Get a house{0}'], ['여기에 분양받기 · 50코인', 'Get it here · 50 coins'], ['비어 있는 집터가 없어요', 'No empty lots left'], ['낡은 집을 분양받았어요.', 'You got an old house.'], ['코인이 모자라요', 'Not enough coins'],
     ['여기에는 집을 지을 수 없어요', "You can't build here"], ['다른 집과 너무 가까워요', 'Too close to another house'], ['그 집을 찾을 수 없어요', "Can't find that house"], ['친구 집에 가 있는 동안은 이사할 수 없어요', "You can't move while visiting a friend"],
