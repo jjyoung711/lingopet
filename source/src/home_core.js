@@ -32,7 +32,7 @@
           } else if (f.line === 'jewelbox') {
             const nid = `${pre}.jewelbox.${f.jewelTheme}`, nf = FURN[nid]; if (!nf || nf.retired || h.items[nid]) continue;
             const mine = Object.keys(h.items).filter((x) => FURN[x] && FURN[x].line === 'jewelbox');
-            if (mine.some((x) => !FURN[x].free)) continue;
+            if (mine.some((x) => !FURN[x].free || (h.items[x].u && h.items[x].at > (r.at || 0)))) continue;      // 유료 것을 산 뒤에 직접 고른 Free 보석함은 그대로 (다른 동물 방에 남은 것이 되돌아오지 않게)
             const old = mine.map((x) => h.items[x]).find((x) => x.slot) || null;
             mine.forEach((x) => { delete h.items[x]; });
             const slot = old && nf.slots.includes(old.slot) && HOME_SLOTS[nf.sp][old.slot] && !conflicts(h, nf, old.slot).length ? old.slot : (r.slot ? freeSlot(h, nf) : null);
