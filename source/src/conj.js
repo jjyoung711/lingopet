@@ -87,7 +87,7 @@
       boxes: [{ k: 'ni', label: '이 아니에요' }, { k: 'ga', label: '가 아니에요' }],
       rules: [{ k: 'ni', head: '이 아니에요', ex: [['미국', '이 아니에요']] }, { k: 'ga', head: '가 아니에요', ex: [['친구', '가 아니에요']] }],
     }, {
-      id: 'exist', name: 'There Is / Isn’t', ko: '이 / 가 있어요 · 없어요', short: '있어요/없어요', form: exist, noun: true,
+      id: 'exist', only: 'classroom', name: 'There Is / Isn’t', ko: '이 / 가 있어요 · 없어요', short: '있어요/없어요', form: exist, noun: true,
       boxes: [{ k: 'c', label: '이 있어요' }, { k: 'v', label: '가 있어요' }], labels: (i) => ({ c: '이 ' + EX_V(i), v: '가 ' + EX_V(i) }),
       rules: [{ k: 'c', head: '이 있어요 · 이 없어요', ex: [['책', '이 있어요'], ['책', '이 없어요']] }, { k: 'v', head: '가 있어요 · 가 없어요', ex: [['의자', '가 있어요'], ['의자', '가 없어요']] }],
     }, {
@@ -224,7 +224,7 @@
       Shell.title(b.name + ' ' + lv.id); Shell.back(() => Shell.go(ConjLevels, { book: b.id })); Sound.song('calm');
       v.classList.add('scroll');
       let g = o.group || null, e = o.ending || null;
-      const fits = (G0, E0) => !!G0 && !!E0 && E0.kinds.includes(G0.kind);      // 269단계: 동사·형용사·ㅂ 형용사·명사마다 맞는 어미만
+      const fits = (G0, E0) => !!G0 && !!E0 && E0.kinds.includes(G0.kind) && (!E0.only || E0.only === G0.id);      // 269단계: 동사·형용사·ㅂ 형용사·명사마다 맞는 어미만
       const wrap = h('section', 'cj-pick', `
         <div class="cj-cols"><div class="cj-col"><h3><span class="cj-mark w">Words</span></h3><div class="cj-list" data-side="g"></div></div><div class="cj-col"><h3><span class="cj-mark e">Endings</span></h3><div class="cj-list" data-side="e"></div></div></div>
         <div class="rv-foot"><div class="rv-sum" aria-live="polite"></div><button type="button" class="cta rv-go">Start</button></div>`);

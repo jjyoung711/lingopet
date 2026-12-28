@@ -703,7 +703,7 @@ em.neg,b.neg{color:var(--red-deep);font-style:normal}
 /* 228단계: 코인 표시 = 누르는 단추가 아님 */
 .me-chip{pointer-events:none;cursor:default}
 
-/* 300단계 → 12.77.58: 펫을 고르면 'Choose this pet' 단추가 화면 한가운데에 뜸 (목록 맨 아래까지 내려가 찾지 않게) */
+/* 300단계 → 12.77.59: 펫을 고르면 'Choose this pet' 단추가 화면 한가운데에 뜸 (목록 맨 아래까지 내려가 찾지 않게) */
 .join .j-next.j-float{position:fixed;left:50%;top:50%;z-index:60;transform:translate(-50%,-50%);margin:0;box-shadow:0 10px 26px rgba(30,40,60,.22),0 4px 0 rgba(0,0,0,.12);animation:j-float-in .28s cubic-bezier(.2,1.5,.4,1)}
 @keyframes j-float-in{from{transform:translate(-50%,calc(-50% + 24px));opacity:0}}
 .join .j-breeds{padding-bottom:84px}
@@ -11001,7 +11001,7 @@ html[data-lang="ko"] .ask-title i{margin:0 -.016em}
       h.items[id].slot = null; delete h.items[id].pos;
       return { ok: true };
     }
-    /* 새 펫은 빈 방에서 시작 (12.77.58): 처음 입양했을 때의 방과 같게 — 놓인 가구를 모두 보관함으로 (소유는 그대로) · 보석함은 그대로 두고, 처음 받는 무료 물건(햄스터 급수기·사료그릇)만 제자리에.
+    /* 새 펫은 빈 방에서 시작 (12.77.59): 처음 입양했을 때의 방과 같게 — 놓인 가구를 모두 보관함으로 (소유는 그대로) · 보석함은 그대로 두고, 처음 받는 무료 물건(햄스터 급수기·사료그릇)만 제자리에.
        강아지·고양이·토끼 방에는 처음처럼 그릇이 없음 → 밥 단추를 누르면 'Get free bowls' 안내가 뜸 */
     function fresh(S, sp) {
       const h = HM(S)[sp]; if (!h) return false;
@@ -23703,7 +23703,7 @@ const Pet = (() => {
       boxes: [{ k: 'ni', label: '이 아니에요' }, { k: 'ga', label: '가 아니에요' }],
       rules: [{ k: 'ni', head: '이 아니에요', ex: [['미국', '이 아니에요']] }, { k: 'ga', head: '가 아니에요', ex: [['친구', '가 아니에요']] }],
     }, {
-      id: 'exist', name: 'There Is / Isn’t', ko: '이 / 가 있어요 · 없어요', short: '있어요/없어요', form: exist, noun: true,
+      id: 'exist', only: 'classroom', name: 'There Is / Isn’t', ko: '이 / 가 있어요 · 없어요', short: '있어요/없어요', form: exist, noun: true,
       boxes: [{ k: 'c', label: '이 있어요' }, { k: 'v', label: '가 있어요' }], labels: (i) => ({ c: '이 ' + EX_V(i), v: '가 ' + EX_V(i) }),
       rules: [{ k: 'c', head: '이 있어요 · 이 없어요', ex: [['책', '이 있어요'], ['책', '이 없어요']] }, { k: 'v', head: '가 있어요 · 가 없어요', ex: [['의자', '가 있어요'], ['의자', '가 없어요']] }],
     }, {
@@ -23840,7 +23840,7 @@ const Pet = (() => {
       Shell.title(b.name + ' ' + lv.id); Shell.back(() => Shell.go(ConjLevels, { book: b.id })); Sound.song('calm');
       v.classList.add('scroll');
       let g = o.group || null, e = o.ending || null;
-      const fits = (G0, E0) => !!G0 && !!E0 && E0.kinds.includes(G0.kind);      // 269단계: 동사·형용사·ㅂ 형용사·명사마다 맞는 어미만
+      const fits = (G0, E0) => !!G0 && !!E0 && E0.kinds.includes(G0.kind) && (!E0.only || E0.only === G0.id);      // 269단계: 동사·형용사·ㅂ 형용사·명사마다 맞는 어미만
       const wrap = h('section', 'cj-pick', `
         <div class="cj-cols"><div class="cj-col"><h3><span class="cj-mark w">Words</span></h3><div class="cj-list" data-side="g"></div></div><div class="cj-col"><h3><span class="cj-mark e">Endings</span></h3><div class="cj-list" data-side="e"></div></div></div>
         <div class="rv-foot"><div class="rv-sum" aria-live="polite"></div><button type="button" class="cta rv-go">Start</button></div>`);
@@ -30984,7 +30984,7 @@ const Pet = (() => {
   /* ───────── 홈: Hangul · Vocabulary Practice ───────── */
   const APP_NAME = 'LingoPet';      // 126단계 → 129단계: 앱 이름 LingoPet (링고펫 · 홈 화면 아이콘 이름과 같게)        // 앱 이름: 시작 화면 · 홈 화면 머리줄 · 브라우저 탭 제목
   /* 시작 화면: 앱 이름이 로켓처럼 위로 솟아오르고 그 자리에 목차가 나타남 (새로 연 세션에서 한 번만) */
-  const APP_VER = '12.77.58'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
+  const APP_VER = '12.77.59'; window.__APP_VER = APP_VER;           // 홈 화면 맨 아래에 작게 보임 (새 버전이 열렸는지 확인용)
   /* 26단계: 앱을 열면 시작 화면(MyKoreanTG) 다음 바로 펫 방 (펫이 없으면 입양부터). 공부는 방의 'Let's go study'로 */
   /* 230단계: 'Loading...' 첫 화면은 펫 방(또는 입양 화면)이 뜨면 사라짐 */
   function bootDone() { const b = document.getElementById('bootLoad'); if (!b) return; b.style.opacity = '0'; setTimeout(() => b.remove(), 260); }
