@@ -161,18 +161,20 @@
         if (idx[lang]) return idx[lang];
         const I = idx[lang] = { loc: new Set(), live: new Set() }, web = /^https?:$/.test(location.protocol);
         const get = (u, o) => fetch(u, o).then((r) => (r.ok ? r.text() : '')).then(parse).catch(() => new Set());
-        I.ready = Promise.all([web ? get('tts/' + lang + '/index.txt').then((x) => { I.loc = x; }) : null, web ? get(LIVE + 'tts/' + lang + '/index.txt', { cache: 'no-cache' }).then((x) => { I.live = x; }) : null]);
+        I.got = web ? get('tts/' + lang + '/index.txt').then((x) => { I.loc = x; if (!x.size) delete idx[lang]; }) : null;      // 못 받았으면 다음 요청 때 다시
+        I.ready = Promise.all([I.got, web ? get(LIVE + 'tts/' + lang + '/index.txt', { cache: 'no-cache' }).then((x) => { I.live = x; }) : null]);
         return I;
       }
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       async function url(lang, text, wait) {
         if (!['ko', 'ja', 'zh', 'en'].includes(lang) || !text) return null;
-        const I = load(lang); if (wait) await Promise.race([I.ready, sleep(wait)]);
-        const h = fid(lang, text), p = 'tts/' + lang + '/' + h.slice(0, 2) + '/' + h + '.mp3';
+        const I = load(lang), h = fid(lang, text);
+        if (wait) { await Promise.race([I.got, sleep(8000)]); if (!I.loc.has(h)) await Promise.race([I.ready, sleep(wait)]); }
+        const p = 'tts/' + lang + '/' + h.slice(0, 2) + '/' + h + '.mp3';
         return I.loc.has(h) ? p : I.live.has(h) ? LIVE + p : null;
       }
       function get(u) {      // 받은 mp3 (ArrayBuffer) — 최근 40개만
-        if (!bufs.has(u)) { bufs.set(u, fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null)); if (bufs.size > 40) bufs.delete(bufs.keys().next().value); }
+        if (!bufs.has(u)) { bufs.set(u, fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null).then((b) => { if (!b) bufs.delete(u); return b; })); if (bufs.size > 40) bufs.delete(bufs.keys().next().value); }
         return bufs.get(u);
       }
       function prefetch(lang, list) { (list || []).slice(0, 3).forEach((t) => { url(lang, String(t || '').trim(), 4000).then((u) => { if (u) get(u); }); }); }
@@ -258,11 +260,16 @@
       if (it.rec) { try { ok = await playClip(it); } catch (e) { ok = false; } if (ok || it.dead) return ok; }
       if (it.dead || it.recordedOnly) return false;
       if (it.tl) {      // 268단계: WaveNet 파일 (선생님 녹음 다음 · 음절 이어 붙이기·기기 음성보다 먼저)
-        let u = null; try { u = await TTS.url(it.tl, it.tt, 1500); } catch (e) { u = null; }
-        const ab = u && !it.dead ? await TTS.get(u) : null;
-        if (it.dead) return false;
+        const cut = new Promise((r) => { it.cancel = () => r(null); });      // 느린 망에서 기다리는 중에도 바로 멈출 수 있게
+        let u = null; try { u = await Promise.race([TTS.url(it.tl, it.tt, 1500), cut]); } catch (e) { u = null; }
+        const ab = u && !it.dead ? await Promise.race([TTS.get(u), cut]) : null;
+        it.cancel = null; if (it.dead) return false;
         if (ab) { const w = Object.assign({}, it, { rec: null, ab, ck: u, trim: false, onstart: (d) => { it.via = 'wavenet'; it.t0 = w.t0; it.dur = w.dur; if (it.onstart) it.onstart(d); } }); it.cancel = () => { w.dead = true; if (w.cancel) w.cancel(); };
           try { ok = await playClip(w); } catch (e) { ok = false; } it.cancel = null; if (w.t0) { it.t0 = w.t0; it.dur = w.dur; } if (ok || it.dead) return ok; }
+      }
+      if (it.late) {      // 앱을 켠 직후: 녹음 묶음(voice/rec.json)이 아직 안 왔으면 기다렸다가 녹음으로 (8초까지)
+        await new Promise((r) => { it.cancel = r; REC_READY.then(r); setTimeout(r, 8000); }); it.cancel = null; if (it.dead) return false;
+        it.rec = recOf(it.text, it.lang); if (it.rec) { try { ok = await playClip(it); } catch (e) { ok = false; } if (ok || it.dead) return ok; }
       }
       if (it.recs) { ok = await playSeq(it); if (ok || it.dead) return ok; }      // 229단계: 중국어 낱말 = 음절 녹음을 이어서 (바로 나고 기기마다 같음 · 기기 음성은 늦게 시작하거나 겹치는 일이 있어 마지막 수단)
       if (voiceLevel() <= 0) return false;
@@ -318,7 +325,7 @@
       if (req.group) q = q.filter((x) => { if (x.group !== req.group) return true; x.dead = true; x.done('cut'); log('drop', x); return false; });      // 229단계: 같은 게임의 새 요청 → 아직 차례가 안 온 앞 요청은 버림 (빨리 누르면 소리가 한참 밀려 나오던 것)           // 같은 요청이 아직 차례를 기다리는 중 → 쌓지 않음
       yieldCheer();                                                 // 학습 발음이 먼저: 나고 있던 응원 소리는 비켜 줌
       let done; const p = new Promise((r) => { done = r; });
-      const it = { tl, tt, text, lang, group: req.group || null, recordedOnly: !!req.recordedOnly, recs: req.recs || null, rec: req.rec || (req.noRec ? null : recOf(text, lang)),      /* noRec: 녹음 대신 기기 음성 (비교 음성을 같은 목소리로) */
+      const it = { tl, tt, text, lang, group: req.group || null, recordedOnly: !!req.recordedOnly, recs: req.recs || null, rec: req.rec || (req.noRec ? null : recOf(text, lang)), late: lang === 'ko' && !req.rec && !req.noRec && !window.__recReady && navigator.onLine !== false,      /* noRec: 녹음 대신 기기 음성 (비교 음성을 같은 목소리로) */
          key: req.key, k: key, onstart: req.onstart, at: now, epoch, done, p, dead: false, cancel: null };
       recent.set(key || soft, { at: now, epoch, p });
       if (recent.size > 60) { for (const [k, v] of recent) { if (now - v.at > 2000) recent.delete(k); } }
