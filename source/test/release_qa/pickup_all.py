@@ -13,7 +13,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('LP_TEST_CHROMIUM'))
         for pa in sys.argv[3:]:
-            pet, age = pa.split('@'); c = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True, service_workers='block'); await c.add_init_script(mx.INIT + SPY); g = await c.new_page(); errs = []; g.on('pageerror', lambda e: errs.append(str(e)[:120]))
+            pet, age = pa.split('@'); c = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True, service_workers='block'); await c.add_init_script(mx.INIT + SPY + "try{localStorage.setItem('lp-alarm-ask','9')}catch(e){}"); g = await c.new_page(); errs = []; g.on('pageerror', lambda e: errs.append(str(e)[:120]))
             await c.route('**/*', lambda r: r.continue_() if r.request.url.startswith((f'http://127.0.0.1:{PORT}/', 'data:', 'blob:')) else r.abort())
             await g.goto(U, wait_until='domcontentloaded'); await g.wait_for_timeout(1500); await g.mouse.click(5, 300); await mx.adopt(g); await g.evaluate(mx.SETUP, [K, pet, mx.SP[pet], age, 'none', 'baseline']); await g.evaluate('window.__skipExitSave=true'); await g.goto(U, wait_until='domcontentloaded'); await g.wait_for_timeout(3500)
             s0 = await g.evaluate(SIT); await g.mouse.click(s0[1], s0[2]); await g.wait_for_timeout(6500)      # a napping pet cannot be lifted: wake it first

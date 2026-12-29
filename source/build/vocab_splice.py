@@ -11,7 +11,7 @@ rep('</style>\n</head>', rd('dogs.css') + rd('pet.css') + rd('srs.css') + rd('sw
 # title bar chip
 rep('      <div class="tools" id="tools"></div>', '      <button id="btnMe" class="me-chip" type="button" aria-label="My Page"></button>\n      <div class="tools" id="tools"></div>')
 # sound engine
-rep("    return {\n      unlock, revive, setActive, watch,", rd('sound_ext.js') + "    return {\n      unlock, revive, setActive, watch,")
+rep("    return {\n      unlock, revive, setActive, watch,", rd('sound_ext.js') + "    return {\n      unlock, revive, setActive, watch, stall() { stale = true; },")
 rep("sfx = ctx.createGain(); sfx.gain.value = 0.9;", "sfx = ctx.createGain(); sfx.gain.value = fxLevel();")
 i = src.index('      sparkle() { if (!live()) return;'); j = src.index('\n', i) + 1
 src = src[:j] + rd('sound_methods.js') + src[j:]

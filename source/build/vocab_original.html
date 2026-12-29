@@ -492,7 +492,7 @@ button{font:inherit;color:inherit;-webkit-user-select:none;user-select:none;touc
   const Sound = (() => {
     const MASTER = 0.85, MUSIC = 0.24, DUCKED = 0.06;
     let ctx = null, master, music, sfx, noiseBuf, stoppedSince = 0, active = true;
-    let stale = false, lastT = -1, lastWall = 0, media = null;
+    let stale = false, back = false, lastT = -1, lastWall = 0, media = null;
     const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let timer = 0, step = 0, nextT = 0, musicOn = true, ducks = 0, song = 'calm', unlocked = false;
     const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -552,11 +552,11 @@ button{font:inherit;color:inherit;-webkit-user-select:none;user-select:none;touc
     function revive(fromGesture) {   // 음성·화면 전환 등으로 오디오가 멈췄을 때 다시 켜기
       if (fromGesture && !document.hidden) { active = true; holdSession(); }
       if (!ctx || !active) return;
-      if (ctx.state === 'running' && !stale) return;
-      if (fromGesture && (stale || (stoppedSince && performance.now() - stoppedSince > 1500))) {
+      if (ctx.state === 'running' && !stale && !back) return;
+      if (fromGesture && (stale || back || (stoppedSince && performance.now() - stoppedSince > 1500))) {
         clearInterval(timer); timer = 0;
         try { ctx.onstatechange = null; ctx.close(); } catch (e) { /* 무시 */ }
-        ctx = null; stoppedSince = 0; stale = false; lastT = -1;
+        ctx = null; stoppedSince = 0; stale = back = false; lastT = -1;
         unlock();
         return;
       }
@@ -564,7 +564,7 @@ button{font:inherit;color:inherit;-webkit-user-select:none;user-select:none;touc
       if (fromGesture) kickSilent();
     }
     function setActive(on) {
-      active = on;
+      active = on; if (on && IOS && ctx) back = true;      // 아이폰: 뒤로 갔다 오면 다음 터치에서 소리 장치를 새로 만듦
       if (!on && media) { try { media.pause(); } catch (e) { /* 무시 */ } }
       if (ctx) (on ? ctx.resume() : ctx.suspend()).catch(() => {});
     }

@@ -144,7 +144,7 @@
     }
 
     /* ───────── 학습 발음: 대기열 하나 ───────── */
-    const DUP_MS = 250, MAX_WAIT = 16;
+    const DUP_MS = 250, MAX_WAIT = 16, WAIT = 5000;      // WAIT = 한 낱말의 소리를 기다리는 시간 전체
     let q = [], cur = null, epoch = 0, running = false, duckT = 0, ducked = false;
     const recent = new Map(), clips = new Map(), pending = {};
     /* 268단계: Google WaveNet 소리 파일 — GitHub Actions(.github/tts/gen.py)가 앱이 읽어 주는 글마다 미리 만든 mp3 (폰에 언어팩이 없어도 같은 목소리)
@@ -157,10 +157,11 @@
         return 4294967296 * (2097151 & h2) + (h1 >>> 0); }
       const fid = (l, t) => (cyrb53(l + '\n' + t) % 1099511627776).toString(16).padStart(10, '0');
       const parse = (txt) => { const st = new Set(); for (let i = 0; i + 10 <= txt.length; i += 10) st.add(txt.slice(i, i + 10)); return st; };
+      const grab = (u, read, o) => { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000); return fetch(u, Object.assign({ signal: ac.signal }, o)).then((r) => (r.ok ? read(r) : null)).catch(() => null).then((x) => { clearTimeout(t); return x; }); };      // 응답이 멈춘 요청은 8초 뒤 버림 → 다음에 누르면 새로 받음
       function load(lang) {
         if (idx[lang]) return idx[lang];
         const I = idx[lang] = { loc: new Set(), live: new Set() }, web = /^https?:$/.test(location.protocol);
-        const get = (u, o) => fetch(u, o).then((r) => (r.ok ? r.text() : '')).then(parse).catch(() => new Set());
+        const get = (u, o) => grab(u, (r) => r.text(), o).then((x) => parse(x || ''));
         I.got = web ? get('tts/' + lang + '/index.txt').then((x) => { I.loc = x; if (!x.size) delete idx[lang]; }) : null;      // 못 받았으면 다음 요청 때 다시
         I.ready = Promise.all([I.got, web ? get(LIVE + 'tts/' + lang + '/index.txt', { cache: 'no-cache' }).then((x) => { I.live = x; }) : null]);
         return I;
@@ -174,13 +175,14 @@
         return I.loc.has(h) ? p : I.live.has(h) ? LIVE + p : null;
       }
       function get(u) {      // 받은 mp3 (ArrayBuffer) — 최근 40개만
-        if (!bufs.has(u)) { bufs.set(u, fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null).then((b) => { if (!b) bufs.delete(u); return b; })); if (bufs.size > 40) bufs.delete(bufs.keys().next().value); }
+        if (!bufs.has(u)) { bufs.set(u, grab(u, (r) => r.arrayBuffer()).then((b) => { if (!b) bufs.delete(u); return b; })); if (bufs.size > 40) bufs.delete(bufs.keys().next().value); }
         return bufs.get(u);
       }
       function prefetch(lang, list) { (list || []).slice(0, 3).forEach((t) => { url(lang, String(t || '').trim(), 4000).then((u) => { if (u) get(u); }); }); }
       return { url, get, load, fid, prefetch };
     })();
     window.__tts = TTS;      // 확인용
+    window.addEventListener('load', () => ['ko', 'ja', 'zh', 'en'].forEach(TTS.load), { once: true });      // 첫 터치에서 목록을 기다리지 않게
     function duck(on) {
       clearTimeout(duckT);
       if (on) { if (!ducked) { ducked = true; Sound.setBgm({ duck: true, tc: 0.07 }); Sound.duckFx(true); if (Sound.duckBeat) Sound.duckBeat(true); } }      // 22단계: 리듬 게임 트랙도 살짝(−4 dB)만 낮춤
@@ -198,7 +200,7 @@
     }
     function ctxRunning(ctx) {
       if (ctx.state === 'running') return Promise.resolve(true);
-      return new Promise((res) => { const t = setTimeout(() => res(ctx.state === 'running'), 450); ctx.resume().then(() => { clearTimeout(t); res(ctx.state === 'running'); }, () => { clearTimeout(t); res(false); }); });
+      return new Promise((res) => { const t = setTimeout(() => res(ctx.state === 'running'), 1200); ctx.resume().then(() => { clearTimeout(t); res(ctx.state === 'running'); }, () => { clearTimeout(t); res(false); }); });
     }
     /* 한 건 재생 → true(끝까지) · false(못 냄). it.cancel 로 도중에 멈출 수 있음 */
     const trims = new WeakMap();
@@ -225,6 +227,7 @@
         n.buffer = buf; if (it.gain != null && it.gain !== 1) { g = ctx.createGain(); g.gain.value = it.gain; n.connect(g); g.connect(out); } else n.connect(out); n.onended = () => fin(true);
         it.cancel = () => fin(false);
         try { if (it.trim) n.start(0, off, len); else n.start(); } catch (e) { fin(false); return; }
+        const c0 = ctx.currentTime; setTimeout(() => { if (!done && ctx.currentTime - c0 < 0.05) { Sound.stall(); fin(false); } }, 500);      // 아이폰: 'running'인데 시계가 멈춘 소리 장치 → 무음을 '들음'으로 세지 않고 기기 음성으로
         it.via = 'clip'; it.t0 = performance.now(); it.dur = len; log('start', it); if (it.onstart) { try { it.onstart(buf.duration); } catch (e) { /* 무시 */ } }      // 82단계: 녹음 길이를 알려 줌 (얼마나 들었는지 셀 때)
         window.dispatchEvent(new CustomEvent('voiceclip', { detail: it.text }));
         timer = setTimeout(() => fin(true), len * 1000 + 1500);      // '끝' 이벤트가 오지 않는 오류에 대비한 안전장치
@@ -259,17 +262,13 @@
       if (it.cheer) { try { ok = await playCheer(it); } catch (e) { ok = false; } return ok; }
       if (it.rec) { try { ok = await playClip(it); } catch (e) { ok = false; } if (ok || it.dead) return ok; }
       if (it.dead || it.recordedOnly) return false;
-      if (it.tl) {      // 268단계: WaveNet 파일 (선생님 녹음 다음 · 음절 이어 붙이기·기기 음성보다 먼저)
-        const cut = new Promise((r) => { it.cancel = () => r(null); });      // 느린 망에서 기다리는 중에도 바로 멈출 수 있게
-        let u = null; try { u = await Promise.race([TTS.url(it.tl, it.tt, 1500), cut]); } catch (e) { u = null; }
-        const ab = u && !it.dead ? await Promise.race([TTS.get(u), cut]) : null;
-        it.cancel = null; if (it.dead) return false;
-        if (ab) { const w = Object.assign({}, it, { rec: null, ab, ck: u, trim: false, onstart: (d) => { it.via = 'wavenet'; it.t0 = w.t0; it.dur = w.dur; if (it.onstart) it.onstart(d); } }); it.cancel = () => { w.dead = true; if (w.cancel) w.cancel(); };
+      if (it.tl || it.late) {      // 앱을 켠 직후에는 선생님 녹음 묶음과 WaveNet 파일 가운데 먼저 준비된 것으로 — 둘을 합쳐 WAIT까지만 기다리고 기기 음성으로
+        const need = (x) => x || Promise.reject(), rec = it.late ? REC_READY.then(() => need(recOf(it.text, it.lang))).then((r) => ({ rec: r })) : Promise.reject();
+        const wav = it.tl ? TTS.url(it.tl, it.tt, 1500).then(need).then((u) => TTS.get(u).then(need).then((ab) => ({ rec: null, ab, ck: u, trim: false }))) : Promise.reject();
+        it.wait = true; const got = await Promise.race([Promise.any([rec, wav]).catch(() => null), new Promise((r) => { it.cancel = () => r(null); setTimeout(r, WAIT); })]);
+        it.wait = false; it.cancel = null; if (it.dead) return false;
+        if (got) { const w = Object.assign({}, it, got, { onstart: (d) => { it.via = got.ab ? 'wavenet' : 'clip'; it.t0 = w.t0; it.dur = w.dur; if (it.onstart) it.onstart(d); } }); it.cancel = () => { w.dead = true; if (w.cancel) w.cancel(); };
           try { ok = await playClip(w); } catch (e) { ok = false; } it.cancel = null; if (w.t0) { it.t0 = w.t0; it.dur = w.dur; } if (ok || it.dead) return ok; }
-      }
-      if (it.late) {      // 앱을 켠 직후: 녹음 묶음(voice/rec.json)이 아직 안 왔으면 기다렸다가 녹음으로 (8초까지)
-        await new Promise((r) => { it.cancel = r; REC_READY.then(r); setTimeout(r, 8000); }); it.cancel = null; if (it.dead) return false;
-        it.rec = recOf(it.text, it.lang); if (it.rec) { try { ok = await playClip(it); } catch (e) { ok = false; } if (ok || it.dead) return ok; }
       }
       if (it.recs) { ok = await playSeq(it); if (ok || it.dead) return ok; }      // 229단계: 중국어 낱말 = 음절 녹음을 이어서 (바로 나고 기기마다 같음 · 기기 음성은 늦게 시작하거나 겹치는 일이 있어 마지막 수단)
       if (voiceLevel() <= 0) return false;
@@ -321,7 +320,7 @@
       const key = req.key != null ? 'k:' + req.key : null, soft = 't:' + lang + ':' + text;
       const last = recent.get(key || soft);
       if (last && last.epoch === epoch && now - last.at < DUP_MS) { log('merge', { text, lang, key: req.key }); return last.p; }      // 같은 카드·같은 동작의 실수성 연속 입력
-      if (key) { const w = q.find((x) => x.k === key); if (w) { log('merge', { text, lang, key: req.key }); return w.p; } }
+      { const w = (cur && cur.wait && !cur.dead ? [cur, ...q] : key ? q : []).find((x) => (key ? x.k === key : !x.k && x.text === text && x.lang === lang)); if (w) { log('merge', { text, lang, key: req.key }); return w.p; } }
       if (req.group) q = q.filter((x) => { if (x.group !== req.group) return true; x.dead = true; x.done('cut'); log('drop', x); return false; });      // 229단계: 같은 게임의 새 요청 → 아직 차례가 안 온 앞 요청은 버림 (빨리 누르면 소리가 한참 밀려 나오던 것)           // 같은 요청이 아직 차례를 기다리는 중 → 쌓지 않음
       yieldCheer();                                                 // 학습 발음이 먼저: 나고 있던 응원 소리는 비켜 줌
       let done; const p = new Promise((r) => { done = r; });
